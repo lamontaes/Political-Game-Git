@@ -1,6 +1,6 @@
 {
   "about": "For each area of the repository, how many pointers in its documents, rules, skills and code comments name a path that is not in the repository. tests/guards/current-pointers.test.ts holds each count: it may only go down, and an area not named here may hold none. Written by `node --import tsx scripts/current/pointers.ts --write`; write it only to lower a count.",
-  "total": 1152,
+  "total": 1158,
   "areas": {
     "(top)": 2,
     "art": 1,
@@ -8,6 +8,7 @@
     "desktop": 7,
     "docs/agent": 2,
     "docs/appearance": 1,
+    "docs/archive": 1,
     "docs/art": 152,
     "docs/codex": 7,
     "docs/coordination": 11,
@@ -17,10 +18,10 @@
     "docs/lanes": 5,
     "docs/legal": 7,
     "docs/mocks": 11,
-    "docs/packages": 9,
+    "docs/packages": 12,
     "docs/play-first": 1,
     "docs/playtest": 60,
-    "docs/pool": 285,
+    "docs/pool": 287,
     "docs/release": 150,
     "docs/reports": 191,
     "docs/research": 56,

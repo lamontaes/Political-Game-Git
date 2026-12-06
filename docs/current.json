@@ -2278,7 +2278,193 @@
       "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
     },
     {
-      "old": "docs/archive",
+      "old": "docs/archive/2026-10-23/coordination",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/packages",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/reports",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/astra-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/codex-2026-10-31.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/overnight-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/play-first-2026-10-24.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/pool-reconcile-2026-10-16.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/reissue-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/trial-follow-the-federal-dollar-2026-10-16.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/words-and-director-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60A-narrative-graphics-content-and-life-flow-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60B-full-visual-ui-and-graphics-coverage-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60C-full-dialogue-conversation-branching-and-copy-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60D-our-civic-duty-engine-and-systems-field-guide.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/70A-dialogue-reachability-npc-autonomy-and-life-continuity-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/72A-human-play-conditional-fail-and-character-context-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/74-gemini-visual-generation-and-revision-one-stop-prompt-pack.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/76a-visual-reference-measurement-and-generation-spec.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/76b-post86-mass-visual-generation-command-center-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/77A-pr87-second-human-play-fail-presentation-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/77A-unified-visual-authoring-engine-convergence-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/88A-post-pr87-player-presentation-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/92b-existing-visual-asset-ingestion-and-production-release-reconciliation-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/95-wave-a-morphology-and-recent-drive-ingestion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/BROWSER-SUITE-CASE-LIST.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/BROWSER-SUITE-FLOOR.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/README.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/agent",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/codex",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/handoffs",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/player-facing-text-findings-2026-09-22.md",
       "now": "removed; nothing replaces it (restore from 8c6013c8)",
       "when": "2026-12-06",
       "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
@@ -2819,12 +3005,6 @@
     },
     {
       "old": "docs/packages/DATA-FIX.md",
-      "now": "removed; nothing replaces it (restore from 8c6013c8)",
-      "when": "2026-12-06",
-      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
-    },
-    {
-      "old": "docs/packages/LAW-LINK.md",
       "now": "removed; nothing replaces it (restore from 8c6013c8)",
       "when": "2026-12-06",
       "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
