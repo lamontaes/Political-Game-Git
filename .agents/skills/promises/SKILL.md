@@ -2,7 +2,7 @@
 name: promises
 description: >
   A promise made in a scene is kept, settled and said: the kind as a row in
-  src/director/data/promise-kinds.json, the record that settles it, the tie it
+  src/core2/data/promises/promise-kinds.json, the record that settles it, the tie it
   moves and the next talk that says it; promises are moving into an engine
   module (owner, Nov 15). Use when a scene ending should hold someone to their
   word, or a promise never settles or is said wrong. Not for the scene's own
@@ -20,7 +20,7 @@ two says it, once.
 
 ## Adding a kind
 
-1. **The kind.** Add a row to `kinds` in `src/director/data/promise-kinds.json` (removed)
+1. **The kind.** Add a row to `kinds` in `src/core2/data/promises/promise-kinds.json`
    with these fields:
    - `tie`: the cause facts it carries, for example `billId`, `meetingId`.
    - `settle`: an operation and the `eventKind` or `relationshipCause` that

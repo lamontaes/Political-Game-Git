@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:54:57.853Z
 
 **Rules.** Screen to mock: the Guide uses the shared kit parts (plate, pager, list entry, split screen), never a one-off renderer. No hand-written player text: every term, meaning and article comes from the guide records and every label from the controls words. Replace, never layer: the folded list of headings is deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, the guide-menu browser check hovers a leader's underlined post on Government and reads its meaning, then opens the Guide from the rail and finds at least ten term cards, with the panel not scrolling; screenshots land in `docs/play-first/shots/play-menus-guide-encyclopedia/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, the guide-menu browser check hovers a leader's underlined post on Government and reads its meaning, then opens the Guide from the rail and finds at least ten term cards, with the panel not scrolling; screenshots land in `docs/play-first/shots/play-menus-guide-encyclopedia/` (removed).
 
 **Time box.** 1 hour, Opus (CTO).
 

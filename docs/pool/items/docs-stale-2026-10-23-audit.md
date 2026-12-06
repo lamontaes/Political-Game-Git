@@ -22,7 +22,7 @@ checked: fable 2026-11-10
 
 **What.** On Oct 23 the owner said to stop the stale docs. The live tree still carries ended per-session status files in docs/coordination (BOARD.md, SESSION-A.md, SESSION-B.md, SESSION-C.md, SESSION-D.md, HANDOFF-2026-10-12.md, OPUS-CORE.md, OPUS-GOV.md, OPUS-PEOPLE.md, OPUS-PLAY.md and others), work orders, M0 packages, a long PROGRESS file and old-engine reports, and nothing checks a doc's freshness. The first attempt (PR #5844) archived 49 files under docs/archive/2026-10-23/ but was sent back and never merged. This item redoes it in three parts: archive the ended files with their originals deleted, repair every live pointer, and optionally add a freshness check.
 
-**Cause.** Found in code: `BOARD.md` (`docs/coordination/BOARD.md`), `docs/coordination/SESSION-A.md`, `docs/coordination/HANDOFF-2026-10-12.md` and `docs/coordination/OPUS-CORE.md` still exist in the live tree, while `docs/archive/2026-10-23/`, `scripts/docs/freshness.mjs` and the doc-freshness skill do not exist (the first PR was sent back for an ENOBUFS truncation in freshness.mjs, per the Notes).
+**Cause.** Found in code: `BOARD.md` (`docs/coordination/BOARD.md`), `docs/coordination/SESSION-A.md`, `docs/coordination/HANDOFF-2026-10-12.md` and `docs/coordination/OPUS-CORE.md` still exist in the live tree, while `docs/archive/2026-10-23/` (removed), `scripts/docs/freshness.mjs` and the doc-freshness skill do not exist (the first PR was sent back for an ENOBUFS truncation in freshness.mjs, per the Notes).
 
 **Fix.** Move the ended docs to docs/archive/ with originals deleted and live pointers repaired. Skip the freshness script unless a cheaper stamp check is wanted. The three parts are listed in Waits on.
 

@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T03:45:47.433Z
 
 **Rules.** Screen to mock: the Guide's encyclopedia layout and the shared kit parts (plate, pager, list entry, split screen, select, chips), never a one-off renderer. No hand-written player text: every headline and sentence comes from `PATCH_NOTES.md` through the release machinery, every label from the controls words. Replace, never layer: the column of release plates is deleted. Prior ruling: Sept 8 PATCHNOTES-VERSION1 ("It opens human-readable notes"), Oct 28 sitting point 1 (one release a page, newest first, nothing unreleased).
 
-**Done when.** At 1440 by 900 the title-patch-notes browser check opens Patch notes, finds the newest release chosen with at least one headline card, opens a card and reads its full text beside the cards, chooses an older release and sees its cards, and fails if the sheet body scrolls; screenshots land in `docs/play-first/shots/play-menus-patch-notes-cards/`.
+**Done when.** At 1440 by 900 the title-patch-notes browser check opens Patch notes, finds the newest release chosen with at least one headline card, opens a card and reads its full text beside the cards, chooses an older release and sees its cards, and fails if the sheet body scrolls; screenshots land in `docs/play-first/shots/play-menus-patch-notes-cards/` (removed).
 
 **Time box.** 1 hour, Opus (CTO).
 

@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T06:51:04.933Z
 
 **Rules.** Screen to mock: the shared kit parts from the menu stack (`ui/plate.mjs` plate, factPlates, chips, plateRow; `pager`; `listEntry`; `buttonTray`), never a one-off renderer. The draft card (#6843) and the meeting panel (#6830) keep their `.draft-*` and `.meeting-*` selectors. No hand-written player text: labels from the controls words. Replace, never layer: the old list rows are deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, with the player holding a seat, a browser check opens Your office and finds the seat's fact plates, the budget lines on a plate and the draft card on its own plate, and fails if the sheet body scrolls; `bill-screens.browser.mjs` passes on the new layout; screenshots land in `docs/play-first/shots/play-menus-your-office-plates/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, with the player holding a seat, a browser check opens Your office and finds the seat's fact plates, the budget lines on a plate and the draft card on its own plate, and fails if the sheet body scrolls; `bill-screens.browser.mjs` passes on the new layout; screenshots land in `docs/play-first/shots/play-menus-your-office-plates/` (removed).
 
 **Time box.** 2 hours, Sonnet (lane).
 

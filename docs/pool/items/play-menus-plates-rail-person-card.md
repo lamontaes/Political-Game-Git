@@ -19,7 +19,7 @@ claimed-at: 2026-10-29T22:58:56.998Z
 
 **Rules.** Screen to mock: the card follows the Nov 5 menu look and the shared kit parts, never a one-off renderer. Replace, never layer: the old card renderer and the old tab looks are deleted. No hand-written player text: every label comes from the controls words.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, a person card shows their figure on a framed plate, small fact plates, the closeness meter when there is a tie, a tab rail, and their history as a paged timeline with an icon per record, with nothing scrolling; screenshots beside the mock, and one textured-material example of the same card, land in `docs/play-first/shots/play-menus-plates-rail-person-card/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, a person card shows their figure on a framed plate, small fact plates, the closeness meter when there is a tie, a tab rail, and their history as a paged timeline with an icon per record, with nothing scrolling; screenshots beside the mock, and one textured-material example of the same card, land in `docs/play-first/shots/play-menus-plates-rail-person-card/` (removed).
 
 **Time box.** 4 hours, Opus (CTO).
 

@@ -23,7 +23,7 @@ branch: claude/pool-docs-oct26-rules-match-pool-and-law-status
 
 **What.** PR #6166 introduced useful owner rulings and a SMART process rule, but two documentation claims are stale or broader than the implemented behavior. The rule says the pool check flags an open item without a time box, while the check enforces the Time box only for play-first items (and for items at the standard). The LAW-LINK package describes old handler counts and a single Codex builder in the present tense, which conflicts with the laws and effects lead. Correct those statements without weakening any runtime or release guard.
 
-**Cause.** Found in code: `.agents/rules/smart-and-look-first.md` line 15 says `npm run pool -- --check` flags an open item without a time box, but `scripts/pool/index.ts` (line 173) enforces the Time box only for items with `milestone: play-first`, and `scripts/pool/standard.ts` (`hasHours`) enforces it for items that carry `standard: 2`. `docs/packages/LAW-LINK.md` section "Who builds it, where" names one Codex session as the builder.
+**Cause.** Found in code: `.agents/rules/smart-and-look-first.md` line 15 says `npm run pool -- --check` flags an open item without a time box, but `scripts/pool/index.ts` (line 173) enforces the Time box only for items with `milestone: play-first`, and `scripts/pool/standard.ts` (`hasHours`) enforces it for items that carry `standard: 2`. `docs/packages/LAW-LINK.md` (removed) section "Who builds it, where" names one Codex session as the builder.
 
 **Fix.** Reword line 15 to say what the check enforces now, and mark docs/packages/LAW-LINK.md as dated history routed to the laws lead. Preserve the new owner rulings. Mirror skill files only if one is touched.
 
