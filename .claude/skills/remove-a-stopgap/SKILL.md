@@ -12,7 +12,7 @@ description: >
 
 # Remove a stopgap
 
-A row lives in a family file under `src/core2/data/stopgaps/` (the director's in `src/director/data/stopgaps.json`) and a `stopgap("SG-...")` marker or `stopgapId:` comment in code. An unregistered id throws, and a release is refused while a row is open.
+A row lives in a family file under `src/core2/data/stopgaps/` (the director's in `src/core2/data/stopgaps/director.json`) and a `stopgap("SG-...")` marker or `stopgapId:` comment in code. An unregistered id throws, and a release is refused while a row is open.
 
 ## Order of work
 

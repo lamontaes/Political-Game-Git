@@ -14,7 +14,7 @@ Gathered Nov 5, 2026, 3:17 p.m. Eastern, read only. Nothing was built, committed
 - REC: `docs/reports/owner-record/01-decisions-governing-current-work.md` and `05-overnight.md`
 - NOV5: `cto-notes/menus/RULINGS-nov5.md`, plus today's session (his picks at 12:57 p.m.)
 - Pool: `docs/pool/items/<name>.md`
-- Proof: `docs/lanes/proof/` and `docs/play-first/shots/` on main
+- Proof: `docs/lanes/proof/` (removed) and `docs/play-first/shots/` (removed) on main
 - Nov 1 mocks: `docs/mocks/2026-11-01/` on branch `play-first/mocks-issues-budgets`. Nov 4 board mock: `docs/mocks/2026-11-04/campaign-board.html` on main
 - TPP: The Political Process's install folder on this Mac, `index.html` and `binFiles/*.bin` read with `strings`. Also `docs/design/references/political-process-patterns.md`.
 
@@ -273,7 +273,7 @@ There's no Parties tab. Parties show up in four places:
 
 ### Ours today
 
-- **The tab** (Proof: `docs/play-first/shots/play-parties-says-how-it-knows/after-state-1440x900.png`, Longwood, Florida):
+- **The tab** (Proof: `docs/play-first/shots/play-parties-says-how-it-knows/after-state-1440x900.png` (removed), Longwood, Florida):
   - A state map with your districts labeled and seats colored by party ("Republican · 12 seats").
   - "You are not registered with a party. Joining one lets you file under its name," with Join buttons for each party on the state's ballot.
   - "In office": face cards by party, paged, each with a letter badge in a circle.
@@ -557,7 +557,7 @@ The Oct 30 CTO layout (pool `play-menus-your-office-plates`: seat facts, budget 
 - **Your seat** (Proof: `confirmer-lane1-path6/murray-your-office.jpg`):
   - Office, pay ("$940.00 a year") and next meeting.
   - "What you have done": "April 6, 2027 · Vote · yes · Decided for me"; "January 2, 2027 · Town hall · 40 came; 4 questions · Decided for me."
-- **Drafts** (`docs/play-first/shots/play-menus-your-office-plates/drafts.png`):
+- **Drafts** (`docs/play-first/shots/play-menus-your-office-plates/drafts.png` (removed)):
   - Fellow members' names in a line.
   - "Draft a bill": a subject ("Highways"), "In force today: Not set," "The new amount: $0," and Draft.
 - **Elsewhere in the code** (`src/bench/office.ts`):

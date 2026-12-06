@@ -67,7 +67,7 @@ Opened by clicking your own portrait on the player card. Today it is called "Who
 
 ### What the game shows today
 
-Code: `sheets.who`, `sheets.jobs`, `sheets.history` in `src/bench/play.mjs`; labels in `src/bench/data/controls.json` (`titles`, `who`, `jobs`). Proof: `docs/lanes/proof/confirmer-lane4/who/santa-rita-1960-who.jpg` and `santa-rita-1960-jobs-1440.jpg` (Santa Rita, Guam, a 64-year-old); `docs/play-first/shots/play-menus-fixed-panels/1440x900-who.png`; `docs/play-first/shots/play-menus-jobs-and-your-life/`.
+Code: `sheets.who`, `sheets.jobs`, `sheets.history` in `src/bench/play.mjs`; labels in `src/bench/data/controls.json` (`titles`, `who`, `jobs`). Proof: `docs/lanes/proof/confirmer-lane4/who/santa-rita-1960-who.jpg` (removed) and `santa-rita-1960-jobs-1440.jpg` (Santa Rita, Guam, a 64-year-old); `docs/play-first/shots/play-menus-fixed-panels/1440x900-who.png` (removed); `docs/play-first/shots/play-menus-jobs-and-your-life/` (removed).
 
 - **Opened from:** the first icon on the left rail. The player card has no portrait today; it shows the date, time, Day and Week.
 - **Header:** "Who you are" with a tab rail "Who you are / Jobs and study / Your life".
@@ -140,12 +140,12 @@ What opens when you open anyone: their figure, who they are to you, what they're
 
 ### What the game shows today
 
-Code: `showPerson` in `src/bench/play.mjs`; the card's facts from `knownCard` in `src/bench/card.ts`; labels `controls.person`. Proof: `docs/lanes/proof/confirmer-lane3-path3/storrs-card-0.jpg` (a mother), `storrs-card-3.jpg` (a grandfather), `storrs-official-0.jpg` and `-1.jpg` (selectmen), every card's text in `storrs-cards.json`; `docs/play-first/shots/play-menus-plates-rail-person-card/`.
+Code: `showPerson` in `src/bench/play.mjs`; the card's facts from `knownCard` in `src/bench/card.ts`; labels `controls.person`. Proof: `docs/lanes/proof/confirmer-lane3-path3/storrs-card-0.jpg` (removed) (a mother), `storrs-card-3.jpg` (a grandfather), `storrs-official-0.jpg` and `-1.jpg` (selectmen), every card's text in `storrs-cards.json`; `docs/play-first/shots/play-menus-plates-rail-person-card/` (removed).
 
 - **Opened from:** People (select a face, then "View person"), the family cards on You, member cards in Politics, and the name over a talk. Clicking a person in a room starts a talk instead, so a person standing in front of you is opened only through their name in the talk box.
 - **Left:** their standing figure in a framed box.
 - **Right:** name; "Mother · Age 35" (age only for family and housemates); one line under it ("Works as warehouse worker at Nunez Supply Company. Born in Storrs, Connecticut in 1989." or "Has served as selectman since 2025..."); chips for what you share ("Lives with you", "Works with you · Livingston's Market", party for a public figure); two or three plain sentences about them (only for family, housemates or someone you have a relationship with); boxed plates for Work, Seat held, Home, School; then a tab rail of **History** (a gold timeline, four boxed entries a page, year above each sentence) and **Record** for officials (in office since, votes on record, laws sponsored, laws signed, positions as for or against, and "Knows": colleagues by office with "Works with", "Rival" and the like).
-- **What the history says today:** "1989 Rowan Carter was born in Storrs, Connecticut." "2006 You were born to her." "2021 She went to work at Nunez Supply Company." "2021 She moved to the county." Relatives with nothing recorded get one line: an uncle's whole card history is "Justin Henry was born." A grandfather's is his birth and "He had a child, ..." three times. The confirmer's verdict: "most relatives' stories are one or two lines" (`docs/lanes/proof/confirmer-lane3-path3/README.md`). It waits on his look.
+- **What the history says today:** "1989 Rowan Carter was born in Storrs, Connecticut." "2006 You were born to her." "2021 She went to work at Nunez Supply Company." "2021 She moved to the county." Relatives with nothing recorded get one line: an uncle's whole card history is "Justin Henry was born." A grandfather's is his birth and "He had a child, ..." three times. The confirmer's verdict: "most relatives' stories are one or two lines" (`docs/lanes/proof/confirmer-lane3-path3/README.md` (removed)). It waits on his look.
 
 ### Records that exist to fill it
 
@@ -201,7 +201,7 @@ Missing: how you met; former partners, moves into the county for most townspeopl
 
 ### What the game shows today
 
-Code: `sheets.people` in `src/bench/play.mjs`; `src/bench/ui/people-web.mjs`; labels `controls.people`; who is in it, `personCard` in `src/bench/card.ts`. Proof: `docs/lanes/proof/confirmer-lane2-path1/*-3-people.jpg` (eight towns), `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` and `people-list.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-people.png`.
+Code: `sheets.people` in `src/bench/play.mjs`; `src/bench/ui/people-web.mjs`; labels `controls.people`; who is in it, `personCard` in `src/bench/card.ts`. Proof: `docs/lanes/proof/confirmer-lane2-path1/*-3-people.jpg` (removed) (eight towns), `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` (removed) and `people-list.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-people.png` (removed).
 
 - **Top:** "People", a search box, a List / Web button, and a tab rail of filters: All, Family, Friends, Work, Politics.
 - **Web:** you at the center (your headshot and name), up to **eight** people around you in a ring, each a round headshot ringed in their kind's color with name and relation word underneath ("Sage Carter / father", lowercase); a line from you to each, colored by kind; dashed lines between people who share your home. People outside the chosen filter dim. A key at the bottom: Family, Household, Friends, Work, Politics, Other connections.
@@ -231,7 +231,7 @@ Missing: the one-sentence "how you know them" on a click (the mock's ask); lines
 4. **Talking from People.** Remove the Talk button here too, so talk only starts by clicking someone in the room?
 5. **Lines between other people.** Draw how the people you know know each other (your mother and your uncle, the mayor and her alderman), or only your lines plus your household?
 6. **Changes over time.** Closeness marks are gone. Should real events show at all: someone moved away, died, or is new at work? On the map, on their card, or only in the Journal?
-7. **Is today's map the one you liked?** The crew restored the earlier web from its old code (Oct 28). Look at `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` and say whether that's it.
+7. **Is today's map the one you liked?** The crew restored the earlier web from its old code (Oct 28). Look at `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` (removed) and say whether that's it.
 8. **Web and list both,** or one?
 
 ---
@@ -267,7 +267,7 @@ He has said many times it must read as a story.
 
 ### What the game shows today
 
-Code: `sheets.journal` in `src/bench/play.mjs`; `src/bench/ui/journal-page.mjs`; labels `controls.journal`. Proof: `docs/lanes/proof/confirmer-lane1-path6/murray-journal.jpg`, `docs/lanes/proof/lane3-filed-journal.png`, `docs/play-first/shots/play-menus-journal-shared-look/journal.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-journal.png`.
+Code: `sheets.journal` in `src/bench/play.mjs`; `src/bench/ui/journal-page.mjs`; labels `controls.journal`. Proof: `docs/lanes/proof/confirmer-lane1-path6/murray-journal.jpg` (removed), `docs/lanes/proof/lane3-filed-journal.png` (removed), `docs/play-first/shots/play-menus-journal-shared-look/journal.png` (removed), `docs/play-first/shots/play-menus-fixed-panels/1440x900-journal.png` (removed).
 
 - **The page:** a cream page inside the dark panel, "My life", then "Chapter six · Council member · 2027", a short rule, and the chapter's lines as indented paragraphs, one sentence each. Arrows under the page with "6 of 6". It opens on the latest chapter.
 - **Chapters** open on your own turns or a relative's and are titled by them: "Chapter two · Commissioner · 2025".
