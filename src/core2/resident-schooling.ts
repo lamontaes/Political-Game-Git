@@ -4,12 +4,12 @@
  * residents engine's own writers, moved here as written; modules/residents.ts
  * re-exports both.
  */
-import { ageOn } from "./counted-groups";
 import { makeIsoDate, addDays } from "./kernel/dates";
 import type { CountedSchoolFamily } from "./modules/residents";
 import { ownMap } from "./resident-flows";
 import { schedule } from "./resident-households";
 import { nextMonthDay } from "./residents";
+import { inSchoolClassOn, pastSchoolClassOn } from "./school-class";
 import {
   runtimes,
   householdCashReader,
@@ -17,12 +17,11 @@ import {
 } from "./residents-reads";
 import type { CoreState, PlaceId, Source } from "./types";
 
-/** The counted households of these places with children aged `first` to `last`. */
+/** The counted households of these places with children in this year's school classes (from age `first`). */
 export function countedSchoolFamilies(
   core: CoreState,
   places: ReadonlySet<PlaceId>,
   first: number,
-  last: number,
 ): CountedSchoolFamily[] {
   const rt = runtimes.get(core);
   if (!rt) return [];
@@ -34,9 +33,9 @@ export function countedSchoolFamilies(
     let children = 0,
       adults = 0;
     for (const m of rt.store.countedMembers(h)) {
-      const age = ageOn(rt.store.born[m]!, at);
-      if (age >= first && age <= last) children++;
-      else if (age > last) adults++;
+      const born = rt.store.born[m]!;
+      if (inSchoolClassOn(born, at, first)) children++;
+      else if (pastSchoolClassOn(born, at)) adults++;
     }
     if (!children || !adults) continue;
     out.push({

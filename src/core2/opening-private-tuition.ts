@@ -9,7 +9,8 @@
  * none here (the spending stays with the household's other costs).
  */
 import { placeStateKey } from "./place-map";
-import { ageOnDate, makeIsoDate } from "./kernel/dates";
+import { makeIsoDate } from "./kernel/dates";
+import { inSchoolClassOn, pastSchoolClassOn } from "./school-class";
 import shares from "../../data/research/people/nces-private-enrollment-share-fall-2021.json" with { type: "json" };
 import homeschool from "../../data/research/people/homeschool-share-by-state-2026.json" with { type: "json" };
 import data from "./data/opening-private-tuition.json" with { type: "json" };
@@ -125,16 +126,11 @@ export function withPrivateTuition(input: CoreInput): CoreInput {
     // Only the town's own families: relatives elsewhere use their own schools.
     if (!town.has(home.placeId)) continue;
     const members = home.memberIds.map((id) => people.get(id)!);
-    const children = members.filter((row) => {
-      const age = ageOnDate(makeIsoDate(row.birthDate), start);
-      return (
-        age >= p("openingSchoolAgeFirst") && age <= p("openingSchoolAgeLast")
-      );
-    }).length;
-    const adults = members.filter(
-      (row) =>
-        ageOnDate(makeIsoDate(row.birthDate), start) >
-        p("openingSchoolAgeLast"),
+    const children = members.filter((row) =>
+      inSchoolClassOn(row.birthDate, start, p("openingSchoolAgeFirst")),
+    ).length;
+    const adults = members.filter((row) =>
+      pastSchoolClassOn(row.birthDate, start),
     );
     if (!children || !adults.length) continue;
     byTown.set(home.placeId, [
@@ -178,7 +174,7 @@ export function withPrivateTuition(input: CoreInput): CoreInput {
         tag: "ESTIMATED",
         asOf: start,
         citation: data.citation,
-        estimatedFrom: `${family.children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(input.seed))} a year; this family is among the best-off per child in a town where the private share of school-age children is ${share}.`,
+        estimatedFrom: `${family.children} children in this year's school classes at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(input.seed))} a year; this family is among the best-off per child in a town where the private share of school-age children is ${share}.`,
       };
       contracts.push({
         id: `opening-private-tuition:${family.home.id}:${school.id}`,

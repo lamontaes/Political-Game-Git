@@ -41,9 +41,9 @@ import {
   SCHOOL_MODULE_ID,
   type SchoolMeasureRow,
 } from "../../../src/core2/school-measures";
+import { schoolStartYear } from "../../../src/core2/school-class";
 import {
   SCHOOL_MEASURE,
-  schoolStartYear,
   studentsByPlace,
   type SchoolGroupRow,
   type SchoolResultRow,
