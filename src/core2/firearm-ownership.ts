@@ -1,5 +1,5 @@
 /**
- * Which households keep a gun (SG-GOV-REACH-A-firearms). A household owns a
+ * Which households keep a gun. A household owns a
  * firearm or does not, drawn once from the household's own key against its
  * state's survey rate (`data/people/firearm-ownership.json`, RAND 2020), so
  * the same household is the same answer every time it is asked and a state's

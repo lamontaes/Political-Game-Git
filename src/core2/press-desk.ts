@@ -1225,7 +1225,6 @@ export function runDesk(
     // is the town's business: it involves every follower, named or counted,
     // as a law in force does, so it is not outranked by every law and town
     // hall that week.
-    // stopgapId: SG-TRAITS-press-local-misconduct-reach
     if (
       (item.kind === "justice.charged" || item.kind === "press.exposed") &&
       item.subjectIds.some((id) => servesLocally(api, id))

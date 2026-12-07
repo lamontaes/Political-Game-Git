@@ -162,6 +162,7 @@ export function auditCore2Tripwires(
   }
   const parsedRegistry = parseRegistry(rawRegistry);
   diagnostics.push(...parsedRegistry.diagnostics);
+  inspectOpenRowFiles(root, rawRegistry, diagnostics);
 
   const markers: SourceMarker[] = [];
   const contentIds = new Set<string>();
@@ -339,6 +340,30 @@ export function runTripwiresCli(
 
 function projectRoot(): string {
   return resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+}
+
+/**
+ * An open row names the file that holds its shortcut. When that file is gone
+ * the row describes nothing in the game, so the audit fails on it. Raw rows
+ * are read here, so a row that fails the field checks is still caught.
+ */
+export function inspectOpenRowFiles(
+  root: string,
+  registry: unknown,
+  diagnostics: TripwireDiagnostic[],
+): void {
+  if (!Array.isArray(registry)) return;
+  for (const row of registry) {
+    if (typeof row !== "object" || row === null) continue;
+    const { id, file, status } = row as Record<string, unknown>;
+    if (status !== "open" || typeof file !== "string" || file === "") continue;
+    if (existsSync(join(root, file))) continue;
+    diagnostics.push({
+      code: "stopgap-file-missing",
+      file,
+      message: `Open stopgap ${typeof id === "string" ? id : "(no id)"} names ${file}, which does not exist. Delete the row or point it at the file that holds the shortcut.`,
+    });
+  }
 }
 
 function parseRegistry(value: unknown): ParsedRegistry {

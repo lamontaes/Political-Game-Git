@@ -94,10 +94,8 @@ export function policyAuthority(
     source: basis,
     warning: disputed ? "disputed" : allowed ? "none" : "preempted",
   });
-  const unsettled = (basis = source): Authority => {
-    api.stopgap("SG-GOV-policy-power-unresolved");
-    return result(false, "no-state-law", basis, true);
-  };
+  const unsettled = (basis = source): Authority =>
+    result(false, "no-state-law", basis, true);
   if (!row) return unsettled();
   if (!row.levels.some((reach) => own.includes(reach)))
     return result(false, "level-lacks-power");

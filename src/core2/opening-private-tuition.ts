@@ -15,7 +15,6 @@ import homeschool from "../../data/research/people/homeschool-share-by-state-202
 import data from "./data/opening-private-tuition.json" with { type: "json" };
 import { parameter as p } from "./parameters";
 import { worldLevel, worldRate } from "./world-draw";
-import { stopgap } from "./stopgaps";
 import type { FinanceContractInput } from "./finance-types";
 import type { CoreInput, Source } from "./types";
 
@@ -90,7 +89,6 @@ export function withPrivateTuition(input: CoreInput): CoreInput {
     (row) => row.classification === data.supplierClassification,
   );
   if (!schools.length) return input;
-  stopgap(data.stopgapId);
   const start = makeIsoDate(input.startedAt);
   const people = new Map(input.people.map((row) => [row.id, row]));
   const first = new Date(`${start}T00:00:00Z`);

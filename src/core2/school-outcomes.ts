@@ -247,10 +247,9 @@ export function studentsByPlace(
       movedIn: moved.get(person.householdId)?.id,
     });
   }
-  // stopgapId: SG-SCHOOL-counted-attendance (a counted student, and a full
-  // one with no attendance record yet, attends as the same place's full
-  // students do on average; every day where none is recorded)
-  api.stopgap("SG-SCHOOL-counted-attendance");
+  // A counted student, and a full one with no attendance record yet, attends
+  // as the same place's full students do on average; every day where none is
+  // recorded.
   const meanAttendance = (placeId: string) => {
     const shares = fullShares.get(placeId);
     return shares?.length
@@ -280,7 +279,6 @@ export function studentsByPlace(
         const h = rt.store.households[at]!;
         const weight = rt.store.weightOf(h);
         // A juvenile facility's residents count as the town's students.
-        // stopgapId: SG-GQ-juvenile-school
         const fifth = groupKeyOf(rt, h, date).incomeBand;
         const movedIn = moved.get(record.household.id)?.id;
         for (const kid of kids)
@@ -366,7 +364,6 @@ function normalQuantile(p: number): number {
  * attend the district, over the district's teacher jobs (a named teacher is
  * one, a counted teacher the heads its employer's staffing sets). Null where
  * the place has no teacher.
- * stopgapId: SG-SCHOOL-class-size-cohort
  */
 export function pupilTeacherRatio(
   api: CoreAPI,
@@ -442,12 +439,8 @@ export function decideSchoolOutcome(
 ): SchoolMeasureRow[] {
   const measure = SCHOOL_MEASURE[kind];
   const date = api.state.date;
-  // stopgapId: SG-SCHOOL-hispanic-enrollment (no enrollment by ethnicity; that measure stays the web's ledger)
-  api.stopgap("SG-SCHOOL-hispanic-enrollment");
   // stopgapId: SG-SCHOOL-links-not-running (seven links into school outcomes lack a recorded cause or a per-student exposure record)
   api.stopgap("SG-SCHOOL-links-not-running");
-  // stopgapId: SG-SCHOOL-switch-window (a switch is a household that moved into the town after the school year began; the move's cost to classmates is not applied)
-  if (kind === "math") api.stopgap(data.stopgaps.switchWindow);
   // A student who switched schools this year takes the school-move link's
   // size on their own rate; the web does not run it (carriedBy), the
   // student's own move record is its cause.
@@ -487,7 +480,6 @@ export function decideSchoolOutcome(
           teachers: districtTeachers(api, placeId),
           shiftSd,
         };
-        api.stopgap(data.stopgaps.classSize);
       }
     }
     // Scale the researched gradient so the place's mean is its own level.
@@ -671,8 +663,6 @@ function decideCollege(
   startYear: number,
 ): void {
   if (!graduates.length) return;
-  // stopgapId: SG-SCHOOL-college-decided-at-graduation (enrollment and completion are both decided on the senior year's last day at the NCES national shares, not year by year in college; every completer holds the degree at normal time)
-  api.stopgap(data.stopgaps.collegeDecidedAtGraduation);
   // stopgapId: SG-SCHOOL-college-stock-ledger (the share of adults with a degree stays the outcome web's ledger; the degrees decided here are its yearly flow and are not yet summed into it)
   api.stopgap(data.stopgaps.collegeStockLedger);
   const date = api.state.date;

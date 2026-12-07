@@ -24,7 +24,6 @@ import { placeDistrictJoin } from "../districts/place-membership";
 import { largestPopulationShareDistrict } from "../districts/place-population-share";
 import type { DistrictChamber, DistrictIdentity } from "../districts/types";
 import type { OfficeInput } from "./offices-local";
-import { stopgap } from "./stopgaps";
 
 /** A state's name as people write it, from its jurisdiction key (US-KS). */
 function stateNameOf(stateKey: string): string {
@@ -689,15 +688,12 @@ function chamberOffice(
   // whole territory until the districts are read, as with no roster below:
   // otherwise no seat would cover any of its towns.
   const unplaced = geography.length === 0;
-  if (unplaced && Object.keys(rows).length)
-    stopgap("SG-GOV-territory-legislature-districts");
   for (const [name, members] of Object.entries(rows))
     if (!matched.has(name)) add(name, members, unplaced || /large/i.test(name));
   // A chamber with a recorded size but no district geography or roster (a
   // territory's legislature): its seats are elected by the whole territory
   // until the districts are read, so the body can meet and vote.
   if (!seats.length && chamberRead?.seats) {
-    stopgap("SG-GOV-territory-legislature-districts");
     add(
       "At-large",
       Array.from({ length: chamberRead.seats }, () => null),

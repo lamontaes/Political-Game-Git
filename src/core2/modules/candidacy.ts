@@ -1094,10 +1094,6 @@ export function weighContest(
   const rank = FAMILY_RANK[contest.family];
   const wide = contest.level === "state" || contest.level === "federal";
   const scope = wide ? raceScope(api, contest) : null;
-  if (wide) {
-    // stopgapId: SG-GOV-wide-resident-pool
-    api.stopgap("SG-GOV-wide-resident-pool");
-  }
   const pool = new Map(
     scope
       ? standingPool(api, scope).map(

@@ -2,7 +2,7 @@
  * A tie decided by the legislature in joint session (the statewide offices
  * of 47 states): every member who votes is a person with their own recorded
  * views, filled in the moment they decide, never their party's side standing
- * in for them (SG-GOV-tie-named-member-lean).
+ * in for them.
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -161,9 +161,6 @@ describe("a tie decided by the legislature", () => {
         expect(api.state.people.has(term.personId!), termId).toBe(true);
         expect(officialOf(api, term.personId!), termId).toBeDefined();
       }
-      expect(api.state.stopgapHits.has("SG-GOV-tie-named-member-lean")).toBe(
-        false,
-      );
       process.stdout.write(
         `election-ties ${state} ${key} seed ${seed.slice(0, 12)} ${contest.id}: ${members.length} members voted; passed over: ${passed.join("; ") || "none"}\n`,
       );

@@ -55,8 +55,6 @@ export const boardAppointer: BoardAppointer = (
   const p: MacroParameter = (key) => api.parameter(key);
   // A candidate's place on the scale: lived inflation against the board's own
   // spread, hawkish positive (the Republican side).
-  // stopgapId: SG-WORLD-board-hawk-side
-  api.stopgap("SG-WORLD-board-hawk-side");
   const leans = inflationLeans(
     [...sitting, ...candidates].map((row) => row.experiencedInflationPct),
     p,

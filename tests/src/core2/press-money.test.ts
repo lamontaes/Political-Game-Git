@@ -11,7 +11,6 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import news from "../../../data/research/press/local-news-2026.json" with { type: "json" };
-import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -272,11 +271,6 @@ it(`a paper's revenue is its readers' subscriptions and local businesses' ads, a
       core.organizations.get(ad.advertiserId)?.placeId,
       `${where}: ${ad.advertiserId} is a town business`,
     ).toBe(paper.placeId);
-    // The stopgap is closed.
-    expect(
-      stopgaps.find((row) => row.id === "SG-PEOPLE-press-outlet-revenue")
-        ?.status,
-    ).toBe("resolved");
     const year = months.map(
       (m) =>
         `${m.month}: readers ${m.readers.toFixed(1)}, subscriptions ${subs(m)} (${m.subscriberPayments} full payments), ads ${m.adsMinor} (${m.adPayments}), wider audience ${m.shortfallMinor}`,

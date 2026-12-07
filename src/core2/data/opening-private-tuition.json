@@ -1,6 +1,5 @@
 {
   "version": "core2-opening-private-tuition-v1",
-  "stopgapId": "SG-CORE-private-tuition-average",
   "supplierClassification": "service:private-school",
   "contractKind": "household.customer.private-school",
   "settlementPhaseId": "household-purchases",

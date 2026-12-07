@@ -15,7 +15,6 @@ import reachParameters from "./data/laws/reach-group-a-parameters.json" with { t
 import { moduleState } from "./module-state";
 import { webReach } from "./outcome-web-reach";
 import { parameterValues } from "./parameters";
-import { stopgap } from "./stopgaps";
 import type { CoreState, PersonInput } from "./types";
 
 export type RestingStressRow = Pick<
@@ -60,8 +59,7 @@ function teenDistressFactor(
   if (age < reachParameters.parameters.socialMediaAgeFrom.value)
     return undefined;
   if (age >= votingAge) return undefined;
-  // stopgapId: SG-LAW-age-check-teen-distress: one for one with the share in an episode; no mood or depression record.
-  stopgap("SG-LAW-age-check-teen-distress", core);
+  // One for one with the share in an episode; no mood or depression record.
   return webReach(
     webHost(core),
     row.placeId,

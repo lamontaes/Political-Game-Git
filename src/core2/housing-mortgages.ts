@@ -16,7 +16,6 @@ import type { FinanceContractInput } from "./modules/finance";
 import type { MacroParameter } from "./macro-model";
 import type { ResidentFlowInput } from "./residents";
 import { economyMonthBefore, pastPriceRatio } from "./housing-price-path";
-import { stopgap } from "./stopgaps";
 import type { IsoDate, Source } from "./types";
 
 const DATA = housingData.mortgage;
@@ -280,7 +279,6 @@ export function openingMortgages(input: {
       .slice(0, count))
       owes.add(owner.id);
   }
-  stopgap("SG-WORLD-housing-mortgage-history");
   const contracts: FinanceContractInput[] = [],
     flows: ResidentFlowInput[] = [],
     terms: MortgageTerms[] = [],

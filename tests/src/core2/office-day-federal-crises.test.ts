@@ -1,6 +1,6 @@
 /**
  * The situation room (pool item office-stopgap-office-day-federal-president-
- * missing-record, SG-OFFICE-FED-situation-room): a disaster the disasters
+ * missing-record): a disaster the disasters
  * engine writes from a FEMA declaration opens the president's situation room
  * with the department that answers it, and the daily brief tells the
  * president. A random place from all 56 whose county has a disaster that

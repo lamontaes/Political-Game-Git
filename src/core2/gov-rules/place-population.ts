@@ -16,7 +16,6 @@ import groupQuartersCounts from "../../../data/research/group-quarters/census-20
 import placePopulationTable from "../../../data/tables/place-population.json" with { type: "json" };
 
 import { parameter as p } from "../parameters";
-import { stopgap } from "../stopgaps";
 import {
   GROUP_QUARTERS_TYPES,
   type GroupQuartersType,
@@ -175,8 +174,6 @@ function loadGroupQuarters(): ReadonlyMap<string, PlaceGroupQuarters> {
  */
 export function placeGroupQuarters(key: string): PlaceGroupQuarters | null {
   const row = loadGroupQuarters().get(key) ?? null;
-  // The counts are April 1, 2020's, not a later vintage's.
-  if (row && row.total > p("zero")) stopgap("SG-GQ-census-day-2020");
   return row;
 }
 

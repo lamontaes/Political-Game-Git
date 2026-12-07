@@ -186,8 +186,7 @@ export function levelMayDecide(
   value = 1,
   stateKey?: string,
 ): boolean {
-  // A township is read as the town's own level (SG-GOV-township-law-level: the law chain has no township level).
-  if (level === "township") api.stopgap("SG-GOV-township-law-level");
+  // A township is read as the town's own level.
   const own = level === "township" ? "city" : level;
   if (!questionForLevel(api, question, own, stateKey)) return false;
   const provision: Provision = { kind: "policy-question", question, value };
@@ -366,8 +365,8 @@ function townBodies(api: CoreAPI): readonly string[] {
  * when the list names an engine that reads its law today (`reader`), keyed by
  * the question's own id so the powers catalog's `us-policy-positions` and the
  * list's `us-federal-positions` forms of one question are the same. A standing
- * answer and members' stances are still to come (part 2 of
- * gov-congress-passes-policy-laws; SG-GOV-federal-proposal-coverage).
+ * answer and members' stances are not kept (dropped as too in depth, owner,
+ * Nov 10, 2026).
  */
 const FEDERAL_ADMITTED: ReadonlySet<string> = new Set(
   (
@@ -556,8 +555,6 @@ export function neighborPull(
   for (const state of neighbors) {
     const answer = answers[state]?.answer;
     if (answer !== "yes" && answer !== "no") continue;
-    // stopgapId: SG-LAWS-neighbor-law-starting
-    api.stopgap("SG-LAWS-neighbor-law-starting");
     counted += 1;
     net += (answer === "yes" ? 1 : -1) * direction;
   }
@@ -1589,9 +1586,6 @@ function openSession(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
           .map((kind) => chamber(api, jurisdiction, kind))
           .flatMap((c) => c?.members ?? []),
       ];
-  // stopgapId: SG-GOV-federal-proposal-coverage
-  // Federal-only questions still need stances, opening answers and effect readers.
-  if (federal) api.stopgap("SG-GOV-federal-proposal-coverage");
   const filed = lower
     ? filerGroups.flatMap((filers, group) =>
         fileChanges(api, {
@@ -1735,13 +1729,12 @@ function calendarWaitingBills(api: CoreAPI, row: LegislativeSession): void {
  * overrides). Nothing is filed, drafted or voted per member and no event is
  * written; each result is one law row, put on a day inside the session, with
  * its counts. The roll call is built when someone asks for it
- * (`rollCallOf`). stopgapId: SG-GOV-outside-session-result-only
+ * (`rollCallOf`).
  */
 function openOutsideSession(
   api: CoreAPI,
   work: Readonly<ModuleCalendarWork>,
 ): void {
-  api.stopgap("SG-GOV-outside-session-result-only");
   const [jurisdiction, conveneAt, adjournAt] = work.sourceRecordIds as [
     string,
     string,

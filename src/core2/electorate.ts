@@ -778,7 +778,6 @@ export function countedShareRule(
   appeal: Readonly<Record<string, { readonly total: number }>>,
 ) => Readonly<Record<string, number>> {
   if (partyLabelled(field)) {
-    // stopgapId: SG-GOV-counted-lean-spread
     const whole = new Map<string, Readonly<Record<string, number>>>();
     return (appeal) => {
       const first = countedChoice(appeal);
@@ -872,9 +871,7 @@ export interface PlaceResult {
  * back the right, the rest the left. `gap` is the right's appeal less the left's at the record's
  * own rank; at either end of the lean scale (`atEnd`) the stretch stands whole on one side. A
  * small move in a place's lean or a candidate's pull then moves the count (CTO line 6936407513,
- * Nov 17, 2026: "count ... over a continuous lean distribution, so that small moves matter"; the
- * replacement SG-GOV-counted-lean-spread named: "A spread of leans within each counted record on
- * the lean order").
+ * Nov 17, 2026: "count ... over a continuous lean distribution, so that small moves matter").
  */
 export function rightPartOfRecord(
   gap: number,

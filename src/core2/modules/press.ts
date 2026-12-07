@@ -1171,8 +1171,6 @@ function enrollPressEmployers(api: CoreAPI): void {
     );
     // Its demand is the revenue it can expect (subscriptions and ads); an actual
     // income anchor prevents manufactured zero demand. Its costs other than its people are not on its books.
-    // stopgapId: SG-PEOPLE-press-outlet-other-costs
-    api.stopgap("SG-PEOPLE-press-outlet-other-costs");
     api.addBusinessBooks({
       organizationId: outlet.organizationId,
       kindId: "information",
@@ -2529,8 +2527,6 @@ function reporterFor(
       api.state.people.get(id)?.alive && id !== candidateId && !rivals.has(id),
   );
   if (!reporters.length) return null;
-  // stopgapId: SG-PEOPLE-press-favors-and-leaks
-  api.stopgap("SG-PEOPLE-press-favors-and-leaks");
   return reporters
     .map((id) => ({ id, tie: closeness(api, id, candidateId) }))
     .sort((a, b) => b.tie - a.tie || a.id.localeCompare(b.id))[0]!.id;
@@ -3808,7 +3804,6 @@ function milestones(api: CoreAPI): void {
   };
   // A full resident only: a counted resident's birthday is printed once
   // they are filled in (the notice names them).
-  // stopgapId: SG-WORDS-milestone-birthday-full-people
   const jobs = c.modules.has(JOBS_MODULE_ID)
     ? api.moduleState(JOBS_MODULE_ID)
     : undefined;
@@ -3949,7 +3944,6 @@ function letters(api: CoreAPI): void {
     );
   // A counted reader's view is not moved by what they read, so none of their
   // stances cites a story; their letters wait on that.
-  // stopgapId: SG-WORDS-letters-counted-readers
   for (const outlet of outletsHere(api)) {
     // Letters to the editor are a newspaper's page.
     if (outlet.tier === "national" || outlet.kind !== "newspaper") continue;

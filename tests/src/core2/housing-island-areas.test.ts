@@ -1,6 +1,6 @@
 /**
  * The four island areas with no ACS housing table start from their own
- * Census 2020 owner share, rent and home value (SG-WORLD-housing-island-areas),
+ * Census 2020 owner share, rent and home value,
  * in a played world: a place of one island area drawn by seed, played for a
  * year. Places are drawn until one has enough households for a one-point
  * owner-share check; none having them fails by name.

@@ -128,7 +128,6 @@ export { TRAIT_CHANGE_MODULE } from "./trait-change";
  */
 export interface HealthData {
   version: string;
-  stopgapId: string;
   calibrationCategory: "equal-mixture" | "male" | "female";
   onsetEventKind: string;
   deathEventKind: string;
@@ -168,9 +167,7 @@ export interface HealthData {
     shareParameter: string;
     logOddsPerLevelParameter: string;
     recordPrefix: string;
-    unreadStopgapId: string;
   };
-  traitStopgapId: string;
   onsetSeverity: Severity;
   jobLossSeverity: Severity;
   evictionSeverity: Severity;
@@ -184,12 +181,10 @@ export interface HealthData {
 interface Severity {
   lifeChangeUnitsParameter: string;
   maximumUnitsParameter: string;
-  stopgapId: string;
 }
 
 export const DEFAULT_HEALTH_DATA = healthJson as unknown as HealthData;
 const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
-const RESULTS_OPENING_GAP_STOPGAP = "SG-HEALTH-results-mode-opening-gap";
 
 export interface HealthCase {
   personId: PersonId;
@@ -599,7 +594,6 @@ function scheduleOnset(
   // Their conscientiousness, read now, sets how fast strain builds; the
   // illness's severity below stays the conditions' own.
   const factor = hazardFactor(api, data, row, person);
-  api.stopgap(data.traitStopgapId);
   let searchFrom = from;
   if (lookback) {
     // A real place on its opening day has episodes in progress: strain was
@@ -702,7 +696,6 @@ function housingChanged(
         factor: api.parameter(factors[status] ?? "one"),
       });
     } else plan.evictedOn = date;
-    api.stopgap(data.stopgapId);
     scheduleOnset(api, data, row, person, date);
   }
 }
@@ -755,7 +748,6 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
     // own (the payment keeps a count; the counted flows read no closure or
     // job hours), so the counted tier keeps the place-level twin row and no
     // job-loss or long-hours factor.
-    // stopgapId: SG-HEALTH-own-records-counted
     const own = combineOwn(
       plan.coverageBase && readsOwnCoverage(age)
         ? ownCoverageFactor({
@@ -775,7 +767,6 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
         jobId: held?.id,
       }),
     );
-    if (own) api.stopgap("SG-HEALTH-own-records-counted");
     const web = deathWebFactor(
       api,
       person.placeId,
@@ -794,7 +785,6 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
         factor: ownFactor,
         parts: own?.parts ?? [],
       });
-    api.stopgap(data.stopgapId);
     scheduleOnset(api, data, row, person, today);
   }
 }
@@ -874,8 +864,6 @@ function refreshYouthCannabis(
   row.youthCannabis.clear();
   if (!byPlace.size) return;
   // No other engine reads the record yet (school, the adult condition at 18).
-  // stopgapId: SG-HEALTH-youth-cannabis-record-unread
-  api.stopgap(band.unreadStopgapId);
   for (const [placeId, teens] of [...byPlace].sort((a, b) =>
     a[0].localeCompare(b[0]),
   )) {
@@ -922,7 +910,6 @@ export function youthCannabisRecordOf(
 }
 
 function initialize(api: CoreAPI, data: HealthData, row: HealthRuntime) {
-  api.stopgap(data.stopgapId);
   const p = (key: string) => api.parameter(key);
   const start = makeIsoDate(api.state.startedAt);
   const pay = householdMonthlyPay(api);
@@ -1049,7 +1036,6 @@ function admitStandIn(
     birthDate: who.birthDate,
     traits: who.traits,
   } as unknown as PersonState;
-  api.stopgap(data.stopgapId);
   assignPerson(
     api,
     data,
@@ -1076,7 +1062,6 @@ export function giveHealthRecord(
   const person = api.state.people.get(personId);
   if (!row.initialized || !person?.alive) return;
   if (row.conditionsByPerson.has(personId)) return;
-  api.stopgap(data.stopgapId);
   const today = makeIsoDate(api.state.date);
   assignPerson(
     api,
@@ -1171,7 +1156,6 @@ function hearers(api: CoreAPI, person: Readonly<PersonState>, wide: boolean) {
 }
 
 export function severityImpulse(api: CoreAPI, severity: Severity) {
-  api.stopgap(severity.stopgapId);
   const share =
     api.parameter(severity.lifeChangeUnitsParameter) /
     api.parameter(severity.maximumUnitsParameter);
@@ -1235,7 +1219,6 @@ function hearBookedDay(
     if (!person && found && kept) {
       const who = huskIdentityOf(core, id);
       if (!who) continue;
-      api.stopgap(data.stopgapId);
       const days = remainingDaysAfterOnset({
         age: ageOnDate(makeIsoDate(who.birthDate), date),
         severity: found.severity,
@@ -1251,7 +1234,6 @@ function hearBookedDay(
     // their illness and death, by the same life-table share, and their
     // kept record waits for them to be met again (one model, two tiers).
     if (!person?.alive || !found || isDemoted(person)) continue;
-    api.stopgap(data.stopgapId);
     const event = caseEvent(
       api,
       data,
@@ -1282,7 +1264,6 @@ function hearBookedDay(
     if (holders) {
       const found = row.cases.get(id);
       if (!found?.onsetEventId || found.deathEventId) continue;
-      api.stopgap(data.stopgapId);
       const who = huskIdentityOf(api.state as CoreState, id);
       if (who)
         row.causeOfDeath.set(
@@ -1338,7 +1319,6 @@ function hearBookedDay(
         : undefined);
     const found = row.cases.get(id);
     if (!person?.alive || !found || isDemoted(person)) continue;
-    api.stopgap(data.stopgapId);
     const event = caseEvent(
       api,
       data,
@@ -1422,8 +1402,8 @@ function runHealthDay(api: CoreAPI, data: HealthData): void {
     booked <= today;
     booked = addDays(booked, one)
   ) {
-    // stopgapId: SG-HEALTH-results-mode-opening-gap (a day booked before the engine's first run in results mode is heard on that run)
-    if (booked < today) api.stopgap(RESULTS_OPENING_GAP_STOPGAP);
+    // A day booked before the engine's first run in results mode is heard on
+    // that run.
     hearBookedDay(api, data, row, booked);
   }
   row.lastDay = today;

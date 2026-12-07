@@ -999,7 +999,6 @@ function composeBinding(
       facts.owed = { text: moneySaid(owed), sourceRecordIds: ids };
       if (rent > P.zero) {
         const months = owed / rent;
-        // stopgapId: SG-WORDS-notice-shortfall-bands
         const gap = rulesFile.noticeShortfall;
         if (months < gap.littleBelow.value)
           facts["short-little"] = { text: "yes", sourceRecordIds: ids };
@@ -1053,8 +1052,7 @@ function composeBinding(
   }
   // Someone the player knows who has moved away (moves.ts, `person.moved-away`):
   // where they went, who went with them, and why when the records name a
-  // reason (the rows of `departureWhy`, stopgapId:
-  // SG-WORDS-moving-goodbye-reason-rows); how they stood to the player.
+  // reason (the rows of `departureWhy`); how they stood to the player.
   const departure =
     record?.kind === MOVED_AWAY_EVENT ? departureOf(record.facts) : null;
   if (departure) {
@@ -1093,16 +1091,14 @@ function composeBinding(
   // A prison term (justice.ts): a person home from prison, a sentence handed
   // down or a person held before trial, with how long, the day they get out,
   // the bail, whether the term ended their job and the child at home, each
-  // cited to the records it came from. stopgapId:
-  // SG-WORDS-prison-visit-limits-fixed
+  // cited to the records it came from.
   for (const [key, fact] of Object.entries(
     custodyFacts(core, record, askerId, askedId),
   ))
     facts[key] = fact;
   // A first meeting or a tie that grew (the jobs, school and parties engines'
   // records): the employer, the job, the school, the children at one school,
-  // the party and the town the two share or do not. stopgapId:
-  // SG-WORDS-meeting-no-club-records
+  // the party and the town the two share or do not.
   for (const [key, fact] of Object.entries(
     meetingFacts(core, binding.typeKey, moment.causeId, askerId, askedId),
   ))
@@ -1190,7 +1186,7 @@ function composeBinding(
       },
     ),
     // A new baby (`person-birth`): the child's name, the other parent and the
-    // visitor's town. stopgapId: SG-WORDS-new-baby-ask-unrecorded
+    // visitor's town.
     ...birthFacts(
       core,
       binding.typeKey,

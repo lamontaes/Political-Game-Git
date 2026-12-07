@@ -429,8 +429,7 @@ export function signatureBase(
         recordId: top.recordId,
       };
   }
-  // stopgapId: SG-GOV-recall-signature-groups (registered voters, and votes with no record yet, are sized from the real averages)
-  api.stopgap("SG-GOV-recall-signature-groups");
+  // Registered voters, and votes with no record yet, are sized from the real averages.
   const population = Number(api.state.placeMetadata.referencePopulation);
   const count =
     kind === "registered-voters"
@@ -693,7 +692,7 @@ function heardOfMisconduct(
  * of it, less their closeness to the member and the bar a petition or a
  * removal asks of anyone. A counted voter keeps no record of what they heard,
  * so the share of the town's named adults who heard stands for their
- * exposure (SG-GOV-recall-counted-exposure).
+ * exposure.
  */
 function misconductGrievance(
   api: CoreAPI,
@@ -704,11 +703,7 @@ function misconductGrievance(
 ): number {
   const weight = campaignParameter("recallMisconductWeight");
   const bar = campaignParameter("recallMisconductBar");
-  if (voter.counted) {
-    // stopgapId: SG-GOV-recall-counted-exposure
-    api.stopgap("SG-GOV-recall-counted-exposure");
-    return weight * exposure - bar;
-  }
+  if (voter.counted) return weight * exposure - bar;
   return (
     (heard.has(voter.id) ? weight : 0) -
     feelingBetween(api.state as CoreState, voter.id, memberId) -
@@ -984,7 +979,7 @@ function heardOfAnswers(api: CoreAPI, recall: RecallRow): Set<string> {
  * it too (`recallAnswerWeight`; the last answer said counts). The count
  * moves by those it turned, either way, and keeps its reasons. A counted
  * voter keeps no record of what they heard, so the share of the town's named
- * adults who heard stands for their exposure (SG-GOV-recall-counted-exposure).
+ * adults who heard stands for their exposure.
  */
 function recount(api: CoreAPI, recall: RecallRow): RecallRow {
   const answers = recall.answers ?? [];
@@ -1001,8 +996,6 @@ function recount(api: CoreAPI, recall: RecallRow): RecallRow {
       grievanceOf(p) +
       decisionTraitWeight(api.state, "recalls.sign") *
         decisionLean(api.state, p, "recalls.sign", "sign", "pass");
-    // stopgapId: SG-GOV-recall-counted-exposure
-    if (p.counted) api.stopgap("SG-GOV-recall-counted-exposure");
     const reach = p.counted ? exposure : heard.has(p.id) ? 1 : 0;
     const signs = (g: number) => (g > 0 ? p.weight : 0);
     changed += signs(without - pull * reach) - signs(without);

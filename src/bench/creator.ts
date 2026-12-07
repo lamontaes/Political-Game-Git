@@ -237,7 +237,6 @@ function stateTownFacts(stateKey: string) {
  * records hold no count for
  * opens at the model's own size, so it reads that, marked `estimated`; a name
  * the state repeats carries its county.
- * stopgapId: SG-PLAY-town-count-estimate
  */
 export function creatorTowns(stateKey: string, query: string, seed: string) {
   const apart = stateTownFacts(stateKey);

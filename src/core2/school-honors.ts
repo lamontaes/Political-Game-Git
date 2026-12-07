@@ -81,7 +81,6 @@ export interface HonorDefinition {
   readonly winners?: HonorWinners;
   /** The traits (besides the school standing) that rank students for it. */
   readonly traits: readonly string[];
-  readonly stopgaps: readonly string[];
 }
 
 export const HONORS = data.honors as unknown as readonly HonorDefinition[];
@@ -292,12 +291,8 @@ export function decideSchoolHonors(
     const doneKey = `honors:${honor.key}:${date}`;
     if (done.get(doneKey)) continue;
     done.put({ id: doneKey, date } as never);
-    // stopgapId: SG-SCHOOL-honors-no-history (every place opens owing no honors; the school years before the start give none)
-    if (honor.rate) api.stopgap(data.stopgaps.noHistory);
-    // stopgapId: SG-SCHOOL-honors-athletic-ability (no record gives a student's athletic ability; the honor's traits stand in to rank the seniors)
-    // stopgapId: SG-SCHOOL-honors-one-signing-day (every Division I signing of the class is decided on one day, not across the signing periods)
-    // stopgapId: SG-SCHOOL-honors-every-district-holds-a-bee (every place's district holds a bee and crowns a winner each year)
-    for (const id of honor.stopgaps) api.stopgap(id);
+    // Every place opens owing no honors; the school years before the start
+    // give none.
     const byPlace = new Map<string, Student[]>();
     for (const grade of honor.grades)
       for (const [placeId, list] of studentsByPlace(

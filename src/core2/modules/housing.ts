@@ -257,8 +257,6 @@ function nationTenure(town: { county: string }): [number, number] | undefined {
   if (!town.county.startsWith(`${NATION}:`)) return undefined;
   const island = islandAreaOf(town.county);
   if (island) return [10_000, Math.round(island.ownerShare * 10_000)];
-  // stopgapId: SG-WORLD-housing-island-areas
-  stopgap("SG-WORLD-housing-island-areas");
   return NATIONAL.tenure;
 }
 /** Each state's household-weighted county median rent and value, for a county the ACS gives no median for. */
@@ -563,8 +561,7 @@ function groupDwellings(
   };
   return rooms.map((row): [string, "group", number, string, string?] => {
     const owner = institution[row.quarters!];
-    // Prisons, bases and other institutions have no record in town yet.
-    if (!owner) stopgap("SG-GQ-institution-owner");
+    // Prisons, bases and other institutions have no record in town.
     return owner
       ? [row.id, "group", 0, row.quarters!, owner]
       : [row.id, "group", 0, row.quarters!];
@@ -877,8 +874,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         source,
       });
     else if (account) {
-      // The wider population's cash is pooled by place: its rent is paid from the pool, with no per-household arrears (stopgap).
-      stopgap("SG-WORLD-housing-counted-rent");
+      // The wider population's cash is pooled by place: its rent is paid from the pool, with no per-household arrears.
       flows.push({
         id: `rent:${row.id}`,
         kind: "purchase",
@@ -992,9 +988,8 @@ function openMissingHomes(api: CoreAPI): void {
   }
   // Someone filled in far from the town with no pay and no cost of living
   // (a passed-over nominee, a reserve bank's president) has a home on
-  // record, but no money moves for them (SG-WORLD-coarse-place-no-payroll,
-  // kept as the game's answer, owner, Nov 10), so no rent or mortgage is
-  // owed that nothing could pay.
+  // record, but no money moves for them (the game's answer, owner, Nov 10),
+  // so no rent or mortgage is owed that nothing could pay.
   const paid = new Set(
     jobs.filter((row) => row.wageDailyMinor > 0).map((row) => row.personId),
   );
@@ -1153,13 +1148,10 @@ function steps(
 ): Steps & { usps: string } {
   const row = EVICTION_STEPS[usps];
   if (!row) throw new Error("No recorded eviction steps for this place.");
-  // Steps below "high" confidence are recalled, not read from the statute text yet.
-  if (row.confidence !== "high") stopgap("SG-WORLD-housing-eviction-steps");
+  // Steps below "high" confidence are recalled, not read from the statute text.
   // The steps count calendar days; where a statute counts business days,
   // court days or days without Sundays and holidays, the period runs shorter
   // than the statute gives.
-  // stopgapId: SG-WORLD-housing-eviction-day-counting
-  stopgap("SG-WORLD-housing-eviction-day-counting");
   return { ...row, usps };
 }
 
@@ -3062,7 +3054,6 @@ export const HOUSING_MODULE: PreStartModule = {
       owedAtNoticeMinor: number;
       [key: string]: unknown;
     }[]) {
-      api.stopgap("SG-WORLD-housing-fill-in-arrears");
       api.carryStandingArrears(lease, row.owedAtNoticeMinor, row.noticeAt);
       // The household settles part of it now, from its own cash and traits:
       // what its members hold beyond a month's living, times how far their

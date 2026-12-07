@@ -47,8 +47,8 @@ import {
  * election is a real race, opened by the engine that counts the seat (the
  * town's own seats in the voting engine's contests, every other seat in the
  * world's races). Only a seat no engine can count (a territory's, which has
- * no counted electorate) is filled on its election day by a stand-in
- * (SG-GOV-territory-legislature-race).
+ * no counted electorate) is filled on its election day by the best-suited
+ * eligible person.
  */
 import { countedResidents, registerElectorate } from "../electorate";
 import { partyName } from "../party-sides";
@@ -2984,8 +2984,8 @@ function officesCalendarWork(
     work.sourceRecordIds[0]!,
   ) as unknown as VacancyRow | undefined;
   if (!vacancy || vacancy.status !== "awaiting-election") return;
-  // stopgapId: SG-GOV-territory-legislature-race (a seat no engine can count, a territory's, is filled on its election day by the best-suited eligible person)
-  api.stopgap("SG-GOV-territory-legislature-race");
+  // A seat no engine can count, a territory's, is filled on its election day
+  // by the best-suited eligible person.
   const office = vacancy.unheld
     ? unheldOffice(api, vacancy.unheld)
     : (table(api, "offices").get(vacancy.officeId) as unknown as

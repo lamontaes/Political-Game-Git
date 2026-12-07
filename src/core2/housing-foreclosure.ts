@@ -17,7 +17,6 @@
 import { townOutsideOf } from "./opening-outside-market";
 import { addDays, makeIsoDate } from "./kernel/dates";
 import foreclosureData from "./data/housing/foreclosure.json" with { type: "json" };
-import { stopgap } from "./stopgaps";
 import { transferCash } from "./budgets-treasury";
 import { endFlowPart } from "./resident-flows";
 import { householdIncome, residentsRuntime } from "./residents-reads";
@@ -101,9 +100,6 @@ export function foreclosureSteps(usps: string): StateSteps & {
   redemptionDays: number;
 } {
   const row = DATA.places[usps];
-  // stopgapId: SG-WORLD-housing-foreclosure-steps
-  if (!row || row.confidence !== "high")
-    stopgap("SG-WORLD-housing-foreclosure-steps");
   const statutory =
     (row?.noticeOfDefaultDays ?? 0) + (row?.saleNoticeDays ?? 0);
   return {

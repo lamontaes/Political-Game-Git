@@ -777,11 +777,10 @@ function publishedDistrictRight(
  * 27): the real holder, unless the world's swing carried the seat's 2024
  * share across even against the holder's party, when the other party holds
  * it. A seat with no contested 2024 result on record keeps its holder (an
- * uncontested seat was safe; a chamber that did not vote in 2024 is the
- * stopgap SG-WORLD-roster-no-2024-vote). Generation of who holds what at the
+ * uncontested seat was safe, and so is a chamber that did not vote in 2024).
+ * Generation of who holds what at the
  * start, read from the seat's own vote, never a roll.
  */
-// stopgapId: SG-WORLD-roster-no-2024-vote
 function heldInWorld(
   seed: string,
   usps: string,

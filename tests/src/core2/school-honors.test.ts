@@ -36,7 +36,6 @@ import {
   studentsByPlace,
   type Student,
 } from "../../../src/core2/school-outcomes";
-import { STOPGAPS } from "../../../src/core2/stopgaps";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
@@ -74,19 +73,17 @@ describe("the honors data rows", () => {
     }
   });
 
-  it("keeps each rate inside its stated spread, and every stopgap it names registered", () => {
-    const known = new Set(STOPGAPS.map((row) => row.id));
+  it("keeps each rate inside its stated spread", () => {
     for (const honor of honorsData.honors) {
       if ("rate" in honor) {
         const rate = honor.rate.winnersPerYear / honor.rate.studentsNationally;
         expect(rate).toBeGreaterThanOrEqual(honor.rate.spread.low);
         expect(rate).toBeLessThanOrEqual(honor.rate.spread.high);
       }
-      for (const id of honor.stopgaps) expect(known.has(id)).toBe(true);
       // An honor ranked by traits says where the traits come from.
-      if (honor.traits.length) expect(honor.stopgaps.length).toBeGreaterThan(0);
+      if (honor.traits.length)
+        expect("traitsSource" in honor ? honor.traitsSource : "").toMatch(/\S/);
     }
-    expect(known.has(honorsData.stopgaps.noHistory)).toBe(true);
     // The Division I rate rests on the NCAA table's own arithmetic.
     const signing = HONORS.find((h) => h.key === "division-one-signing")!;
     expect(Math.round(154_946 / 4)).toBe(signing.rate!.winnersPerYear);
@@ -362,7 +359,7 @@ describe(`a played world's honors in ${place.name}, ${place.state} (seed ${seed}
     }
 
     // The signing day, December 3: seed the town owed a student's worth
-    // from the years before (the world opens owing none: SG-SCHOOL-honors-no-history).
+    // from the years before (the world opens owing none).
     advanceCore(core, makeIsoDate("2025-12-02"));
     const signing = HONORS.find((h) => h.key === "division-one-signing")!;
     const seniors =

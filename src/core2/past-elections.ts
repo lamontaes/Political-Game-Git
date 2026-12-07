@@ -411,7 +411,6 @@ export function buildPriorElections(
   const out: PastElectionRow[] = [];
   // Challengers, and the people who held a seat before its holder, are
   // named but not people of the world yet.
-  api.stopgap("SG-CORE-past-named-only");
   const promisesTable = api.state.modules.has(CAMPAIGNS_MODULE_ID)
     ? api.moduleState(CAMPAIGNS_MODULE_ID).table("promises")
     : null;

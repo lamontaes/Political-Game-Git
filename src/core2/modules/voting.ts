@@ -233,7 +233,7 @@ import {
   partyTie,
   stateParties,
 } from "./parties";
-import { ballotCuesOf, ballotForms, ballotOrderRule } from "../ballot-order";
+import { ballotCuesOf, ballotForms } from "../ballot-order";
 import { caucusSide, nationalParty, partySide } from "../party-sides";
 import {
   promisesOf,
@@ -1581,10 +1581,6 @@ function ballotCues(
     contest.primaryDate && api.state.date <= contest.primaryDate
       ? "primary"
       : "general";
-  if (ballotOrderRule(stateKey, stage)?.estimate) {
-    // stopgapId: SG-GOV-ballot-order-estimates
-    api.stopgap("SG-GOV-ballot-order-estimates");
-  }
   const forms = ballotForms({
     stateKey,
     stage,
@@ -3333,10 +3329,6 @@ export function pollingPlaces(api: CoreAPI): readonly PollingPlaceRow[] {
       )
       .map((o) => o.id)
       .sort()[0] ?? null;
-  if (!building) {
-    // stopgapId: SG-GOV-polling-place-kind
-    api.stopgap("SG-GOV-polling-place-kind");
-  }
   const out: PollingPlaceRow[] = [];
   for (let precinct = 1; precinct <= precincts; precinct += 1) {
     const row: PollingPlaceRow = {
@@ -3419,8 +3411,7 @@ function wardsOf(api: CoreAPI, contest: ContestRow): number {
  * represents. Wards are drawn to near equal population: the town's
  * households in their recorded order are cut where each ward has its share
  * of the town's adults, a household falling in the ward its middle adult
- * does. The town has no street map, so no ward has a boundary
- * (SG-GOV-ward-map).
+ * does. The town has no street map, so no ward has a boundary.
  */
 function inWard(
   api: CoreAPI,
@@ -4013,8 +4004,6 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   // conviction can't vote.
   const wards = wardsOf(api, contest);
   const ward = wards > 0 ? Number(contest.district) : 0;
-  // stopgapId: SG-GOV-ward-map
-  if (wards > 0) api.stopgap("SG-GOV-ward-map");
   const named = townAdults(api).filter(
     (p) => !wards || inWard(api, p, wards, ward),
   );
@@ -4581,10 +4570,6 @@ function settleCount(
       contest.level === "federal" ? "usHouse" : contest.family,
     );
     const reason = rule.citation ?? rule.estimatedFrom ?? "";
-    if (rule.tag === "ESTIMATED") {
-      // stopgapId: SG-GOV-empty-race-law
-      api.stopgap("SG-GOV-empty-race-law");
-    }
     table(api, "emptyRaces").put({
       id: `empty:${contest.id}`,
       contestId: contest.id,
@@ -4612,7 +4597,7 @@ function settleCount(
           citation: reason,
           asOf: date,
           ...(rule.tag === "ESTIMATED"
-            ? { estimatedFrom: "SG-GOV-empty-race-law" }
+            ? { estimatedFrom: "src/core2/data/offices/holdover.json" }
             : {}),
         },
         sourceRecordIds: [contest.id],
@@ -7010,8 +6995,9 @@ function racesIn(api: CoreAPI, year: number): readonly Race[] {
       const place = office.jurisdiction;
       if (!counted.has(place)) counted.set(place, countedPlace(api, place));
       if (!counted.get(place)) {
-        // stopgapId: SG-GOV-territory-legislature-race (a territory's legislative seats, governor and statewide executives are not raced: its electorate's places and its own parties are not on record)
-        api.stopgap("SG-GOV-territory-legislature-race");
+        // A territory's legislative seats, governor and statewide executives
+        // are not raced: its electorate's places and its own parties are not
+        // on record.
         continue;
       }
     }
@@ -7023,8 +7009,6 @@ function racesIn(api: CoreAPI, year: number): readonly Race[] {
       researchedHolderParty(office.jurisdiction, seat.id, "elected")?.party ===
         null
     ) {
-      // stopgapId: SG-GOV-outside-nonpartisan-race (another place's statewide office elected without party labels is not raced; its holder serves past the term's end)
-      api.stopgap("SG-GOV-outside-nonpartisan-race");
       nonpartisan = true;
     }
     races.push({

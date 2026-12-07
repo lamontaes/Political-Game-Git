@@ -42,20 +42,6 @@
     "resolvedBy": "stand-in triage"
   },
   {
-    "id": "SG-LAWS-neighbor-law-starting",
-    "kind": "faked-mechanic",
-    "file": "src/core2/modules/world-legislating.ts",
-    "line": 440,
-    "whatItFakes": "A bordering state's law on a question, which weighs on a state legislator's reason to carry the same change (neighborLawWeight), is that state's researched starting law, not its law in force: only the town's state legislates in a played world, so no other state's own acts are recorded and a neighbor never changes its law.",
-    "why": "Other states keep only coarse results; their legislatures do not sit in the played world.",
-    "addedBy": "night:laws-and-effects",
-    "addedAt": "2026-11-08",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Read each bordering state's law in force from the laws a coarse state legislature enacts for it, so a neighbor's change reaches its neighbors the next session.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage"
-  },
-  {
     "id": "SG-LAWS-federal-position-no-reader",
     "kind": "faked-mechanic",
     "file": "src/core2/modules/laws.ts",
@@ -119,20 +105,6 @@
     "addedAt": "2026-11-08",
     "replacement": "States' alternative base period (the last four completed quarters) for a worker with fewer than five, and a worker with under four completed quarters reads the pay on record at the state's rule instead of the last day's pay.",
     "status": "open"
-  },
-  {
-    "id": "SG-LAWS-records-response-unread",
-    "kind": "missing-engine",
-    "file": "data/research/laws/open-meetings-and-records-2026.json",
-    "line": 1,
-    "whatItFakes": "Each state's days to answer a public-records request (recordsDays, 43 of 56 places with a number, the rest ESTIMATED FROM AVERAGE by median) sit in the research file but are not loaded as law: nothing in the game files or answers a records request, so no engine could read the number.",
-    "why": "The game has no records request: a resident, reporter or the player cannot ask an office for a record, and no office answers one within days. The notice hours in the same file are loaded and read (scheduleVote). Dropped by the owner, Nov 10, 2026; its research is kept.",
-    "addedBy": "night:laws-and-effects",
-    "addedAt": "2026-11-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A records request a resident or the player can file with an office, answered within the state's days from the office's own staff time, with the delay and the denial kept as records; then load recordsDaysUsed as a law series and read it where the office answers.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage"
   },
   {
     "id": "SG-LAWS-official-salary-opening-table",

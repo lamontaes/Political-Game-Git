@@ -1,6 +1,5 @@
 {
   "version": "p10-health-producer-v1",
-  "stopgapId": "SG-P10-health-minimal-port",
   "calibrationCategory": "equal-mixture",
   "onsetEventKind": "health.serious-illness",
   "countedOnsetEventKind": "residents.member-fell-ill",
@@ -20,13 +19,11 @@
   "resilienceSpread": "Owner ruling, October 9, 2026: a personal resilience line for each person replaces the same-for-everyone threshold of Ruling 29. Spread: under the SSA 2023 period life table's proportional hazards, the integrated hazard reached at death is a unit exponential (the standard survival-analysis result, e.g. Cox and Oakes, Analysis of Survival Data, 1984, chapter 1); each person's line is that spread read at their stable generation key.",
   "onsetSeverity": {
     "lifeChangeUnitsParameter": "srrsFamilyMemberHealthChange",
-    "maximumUnitsParameter": "srrsMaximumUnits",
-    "stopgapId": "SG-P10-event-severity"
+    "maximumUnitsParameter": "srrsMaximumUnits"
   },
   "deathSeverity": {
     "lifeChangeUnitsParameter": "srrsDeathOfCloseFamilyMember",
-    "maximumUnitsParameter": "srrsMaximumUnits",
-    "stopgapId": "SG-P10-event-severity"
+    "maximumUnitsParameter": "srrsMaximumUnits"
   },
   "source": {
     "tag": "ESTIMATED",
@@ -57,23 +54,18 @@
     "belowAge": 18,
     "shareParameter": "healthYouthCannabisPastMonthShare",
     "logOddsPerLevelParameter": "healthDrugUseLogOddsPerLevel",
-    "recordPrefix": "youth-cannabis",
-    "unreadStopgapId": "SG-HEALTH-youth-cannabis-record-unread"
+    "recordPrefix": "youth-cannabis"
   },
-  "traitStopgapId": "SG-TRAITS-counted-health-no-trait",
   "jobLossSeverity": {
     "lifeChangeUnitsParameter": "srrsFiredAtWork",
-    "maximumUnitsParameter": "srrsMaximumUnits",
-    "stopgapId": "SG-P10-event-severity"
+    "maximumUnitsParameter": "srrsMaximumUnits"
   },
   "evictionSeverity": {
     "lifeChangeUnitsParameter": "srrsForeclosure",
-    "maximumUnitsParameter": "srrsMaximumUnits",
-    "stopgapId": "SG-P10-event-severity"
+    "maximumUnitsParameter": "srrsMaximumUnits"
   },
   "missedPaymentSeverity": {
     "lifeChangeUnitsParameter": "srrsChangeInFinancialState",
-    "maximumUnitsParameter": "srrsMaximumUnits",
-    "stopgapId": "SG-P10-event-severity"
+    "maximumUnitsParameter": "srrsMaximumUnits"
   }
 }

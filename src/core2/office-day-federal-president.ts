@@ -110,11 +110,11 @@ export interface CabinetRow {
     | "nominated"
     | "confirmed"
     | "rejected"
-    /** Left open by the president for now: the department runs under an acting head (SG-OFFICE-FED-acting-head). */
+    /** Left open by the president for now: the department runs under an acting head. */
     | "acting";
   /** The last day an acting head may serve (5 U.S.C. 3346(a)(1), 210 days): the post is open again after it. */
   readonly actingUntil?: string;
-  /** The person serving as acting head, drawn from the wider population and filled in when named (SG-OFFICE-FED-acting-head). */
+  /** The person serving as acting head, drawn from the wider population and filled in when named. */
   readonly actingId?: string;
   readonly nomineeId: string | null;
   readonly nominatedOn: string | null;
@@ -278,8 +278,6 @@ export function leavePostOpen(
   const current = cabinetOf(api).find((c) => c.postId === postId)!;
   if (!open(current, api.state.date))
     throw new Error(`${postId} is ${current.status}`);
-  // stopgapId: SG-OFFICE-FED-acting-head
-  api.stopgap("SG-OFFICE-FED-acting-head");
   const actingId = nameActingHead(api, postId);
   cabinetTable(api).put({
     ...current,
@@ -843,9 +841,8 @@ export function vicePresidentOf(api: CoreAPI): string | null {
  * A town other than the player's keeps a coarse population (coarse-place.ts):
  * each person met is drawn from its counts, so their age and job and the
  * wage that job pays there match what the counts show.
- * Stopgap SG-WORLD-coarse-place-no-payroll: the job is a fact on the person;
- * no employer, payroll or household beyond themselves exists there yet, so
- * SG-OFFICE-FED-trip-residents stays open.
+ * The job is a fact on the person; no employer, payroll or household beyond
+ * themselves exists there.
  */
 export function travelToTown(
   api: CoreAPI,
@@ -864,10 +861,6 @@ export function travelToTown(
   const stateKey = placeStateKey(placeKey);
   if (!place || !stateKey) throw new Error(`No town ${placeKey}`);
   const coarse = coarsePlace(placeKey, (api.state as CoreState).seed);
-  // stopgapId: SG-WORLD-coarse-place-no-payroll
-  api.stopgap("SG-WORLD-coarse-place-no-payroll");
-  // stopgapId: SG-OFFICE-FED-trip-residents
-  api.stopgap("SG-OFFICE-FED-trip-residents");
   const placeId = place.context.jurisdiction.id;
   const tripId = `trip:${traveler}:${placeKey}:${api.state.date}`;
   const day = makeIsoDate(api.state.date);
@@ -978,8 +971,7 @@ export function travelToTown(
  * The orders the president may issue that an engine reads: the executive
  * engine's federal orders (`federalOrderable`, with the authority for each).
  * An unplayed President weighs and issues them in president-acts.ts; the
- * played President has no screen over them yet (stopgap
- * SG-NATION-federal-axis-proxy).
+ * played President has no screen over them yet.
  */
 export function presidentialOrders(): readonly string[] {
   return federalOrderable();
@@ -987,14 +979,11 @@ export function presidentialOrders(): readonly string[] {
 
 /**
  * The convictions a president may pardon: offenses against the United States
- * only (U.S. Const. art. II, sec. 2, cl. 1). None yet.
- * Stopgap SG-OFFICE-FED-pardons: the justice engine tries every crime under
- * the state's law, so there is no federal conviction to pardon until it
- * records which sovereign prosecuted.
+ * only (U.S. Const. art. II, sec. 2, cl. 1). None: the justice engine tries
+ * every crime under the state's law, so there is no federal conviction to
+ * pardon.
  */
-export function pardonable(api: CoreAPI): readonly string[] {
-  // stopgapId: SG-OFFICE-FED-pardons
-  api.stopgap("SG-OFFICE-FED-pardons");
+export function pardonable(): readonly string[] {
   return [];
 }
 

@@ -22,7 +22,6 @@ import {
   levelFromHours,
   openingClosenessHours,
 } from "./closeness";
-import { stopgap } from "./stopgaps";
 import {
   householdCash,
   householdIncome,
@@ -185,12 +184,7 @@ export function shelterBeds(
   placeId: string,
   usps: string,
 ): number {
-  // stopgapId: SG-WORLD-housing-shelter-beds-state-rate
-  stopgap("SG-WORLD-housing-shelter-beds-state-rate");
   const rate = shelterRateFor(usps, api.state.seed);
-  // stopgapId: SG-WORLD-housing-shelter-territory
-  if (!(usps in shelterData.bedsPer10k))
-    stopgap("SG-WORLD-housing-shelter-territory");
   const counts = housingStatusCounts(api, placeId);
   const people =
     counts.housed +
@@ -549,7 +543,7 @@ export function placeRemovedHousehold(
     // With no job holding them here, they go to the relative's town: a
     // counted household leaves the counts for that place's (after its status
     // is announced, so its members hear it while still counted), at the moves
-    // engine's coarse grain (SG-WORLD-housing-counted-rent).
+    // engine's coarse grain.
     if (host.placeId !== placeId && household.counted) {
       setStatus(api, row, "housed");
       moveCountedHouseholdAway(api, household.id, host.placeId, {

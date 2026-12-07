@@ -9,7 +9,6 @@ import unionData from "./data/business/union-membership.json" with { type: "json
 import { makeIsoDate } from "./kernel/dates";
 import type { Parameter } from "./parameters";
 import type { ResidentFlowInput } from "./residents";
-import { stopgap } from "./stopgaps";
 import type { CoreInput, Source } from "./types";
 import { worldUnionRatePct } from "./union-rate";
 
@@ -41,7 +40,6 @@ export function withMembershipDues(input: CoreInput): CoreInput {
     list.push(job.wageDailyMinor);
     pay.set(placeId, list);
   }
-  stopgap("SG-WORLD-business-union-members");
   const flows: ResidentFlowInput[] = [];
   for (const union of unions) {
     const account = residents.accounts.find(

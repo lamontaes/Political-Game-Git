@@ -3,7 +3,6 @@ import regions from "./data/regional/regions.json" with { type: "json" };
 import type { MacroMonth, MacroParameter } from "./macro-model";
 import { publishedMonths } from "./macro-model";
 import { worldOffsetUnit } from "./world-draw";
-import { stopgap } from "./stopgaps";
 import territoryData from "./data/regional/territories.json" with { type: "json" };
 
 const TERRITORY = territoryData;
@@ -114,9 +113,8 @@ export function publishedRegionMonths(
       latest(s.stateHourlyEarnings[fips], month) ??
       national.hourlyEarnings * stateIncomeRatio;
     const stateRpp = rppAt(state.rppPct, year) ?? p("macroHundred");
-    if (stateJobs === undefined)
-      // Territories without BLS state series: the nation's figures, scaled by population when known.
-      stopgap("SG-WORLD-regional-territory-estimate");
+    // Territories without BLS state series (stateJobs undefined): the
+    // nation's figures, scaled by population when known.
     const metros = rows.filter((row) => row.kind === "metro");
     const metroU = new Map(
       metros.map((row) => [
@@ -266,7 +264,7 @@ export interface StateMove {
 /**
  * One month for one region, from its state's month in the country tier. A
  * region inside a state has no cells of its own yet
- * (SG-NATION-regions-read-their-state): it keeps the difference from its
+ *: it keeps the difference from its
  * state it opened with, and its jobs, pay, people and prices move as its
  * state's do.
  */

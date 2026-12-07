@@ -314,7 +314,6 @@ export function standingPool(
  * Another place's legislators stay named on their terms and out of the pool.
  */
 function fillStatewideHolders(api: CoreAPI): void {
-  let legislators = false;
   for (const term of servingTerms(api) as unknown as TermRow[]) {
     if (term.personId) continue;
     const office = officeById(api, term.officeId) as unknown as
@@ -323,11 +322,6 @@ function fillStatewideHolders(api: CoreAPI): void {
     const seat = seatById(api, term.seatId) as unknown as
       { district: string | null } | undefined;
     if (seat?.district === null) holderOf(api, term);
-    else legislators = true;
-  }
-  if (legislators) {
-    // stopgapId: SG-GOV-outside-legislators-national-pool (another place's legislators, named officials on their terms, are not in a national race's pool; the town's own state's are)
-    api.stopgap("SG-GOV-outside-legislators-national-pool");
   }
 }
 
@@ -409,8 +403,6 @@ function buildPool(api: CoreAPI, scope: RaceScope): readonly PoolMember[] {
   }
 
   // Party officers: each party's chair.
-  // stopgapId: SG-POOL-party-officers-local
-  api.stopgap("SG-POOL-party-officers-local");
   for (const party of partyRows(api))
     add(
       party.leaderId,

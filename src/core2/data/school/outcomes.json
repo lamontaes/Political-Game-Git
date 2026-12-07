@@ -47,7 +47,7 @@
         "value": 62,
         "unit": "percent of high school graduates",
         "tag": "SOURCED",
-        "source": "National Center for Education Statistics, Condition of Education 2024, Immediate College Enrollment Rate (https://nces.ed.gov/programs/coe/indicator/cpa/immediate-college-enrollment-rate): \"Of the 3.0 million high school completers who graduated in the first 9 months of 2022, some 1.9 million (or 62 percent) were enrolled in college in October 2022.\" The national figure stands for every place; a place's own level comes from the income fifths of its graduates (SG-SCHOOL-college-decided-at-graduation)."
+        "source": "National Center for Education Statistics, Condition of Education 2024, Immediate College Enrollment Rate (https://nces.ed.gov/programs/coe/indicator/cpa/immediate-college-enrollment-rate): \"Of the 3.0 million high school completers who graduated in the first 9 months of 2022, some 1.9 million (or 62 percent) were enrolled in college in October 2022.\" The national figure stands for every place; a place's own level comes from the income fifths of its graduates."
       },
       "gradientByIncomeFifth": {
         "values": [56.1, 64.6, 64.6, 64.6, 81.9],
@@ -66,7 +66,7 @@
         "value": 64,
         "unit": "percent of enrolled graduates",
         "tag": "SOURCED",
-        "source": "National Center for Education Statistics, Condition of Education 2022, Undergraduate Retention and Graduation Rates (https://nces.ed.gov/programs/coe/indicator/ctr/undergrad-retention-graduation): \"In 2020, the overall 6-year graduation rate for first-time, full-time undergraduate students who began seeking a bachelor's degree at 4-year degree-granting institutions in fall 2014 was 64 percent.\" It counts completions at the school where the student started and leaves out part-time students and transfers, and the 62 percent who enroll include two-year colleges; both are taken as the national rate for every enrolled graduate (SG-SCHOOL-college-decided-at-graduation)."
+        "source": "National Center for Education Statistics, Condition of Education 2022, Undergraduate Retention and Graduation Rates (https://nces.ed.gov/programs/coe/indicator/ctr/undergrad-retention-graduation): \"In 2020, the overall 6-year graduation rate for first-time, full-time undergraduate students who began seeking a bachelor's degree at 4-year degree-granting institutions in fall 2014 was 64 percent.\" It counts completions at the school where the student started and leaves out part-time students and transfers, and the 62 percent who enroll include two-year colleges; both are taken as the national rate for every enrolled graduate."
       },
       "gradient": {
         "eligible": 50,
@@ -84,7 +84,7 @@
       "value": 4,
       "unit": "school years from the senior year's graduation to the degree",
       "tag": "ESTIMATED",
-      "source": "NCES, Condition of Education, Undergraduate Retention and Graduation Rates: the six-year graduation rate is measured at 150 percent of normal time, \"within 6 years for students seeking a 4-year bachelor's degree\", so normal time is four years. Every completer is given the degree at normal time, though about a third of them take longer (SG-SCHOOL-college-decided-at-graduation).",
+      "source": "NCES, Condition of Education, Undergraduate Retention and Graduation Rates: the six-year graduation rate is measured at 150 percent of normal time, \"within 6 years for students seeking a 4-year bachelor's degree\", so normal time is four years. Every completer is given the degree at normal time, though about a third of them take longer.",
       "spread": {
         "low": 4,
         "high": 6,
@@ -108,10 +108,7 @@
     "classSize": "class-size-to-scores"
   },
   "stopgaps": {
-    "collegeDecidedAtGraduation": "SG-SCHOOL-college-decided-at-graduation",
-    "collegeStockLedger": "SG-SCHOOL-college-stock-ledger",
-    "switchWindow": "SG-SCHOOL-switch-window",
-    "classSize": "SG-SCHOOL-class-size-cohort"
+    "collegeStockLedger": "SG-SCHOOL-college-stock-ledger"
   },
   "classSize": {
     "firstGradePercentilePoints": {

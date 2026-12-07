@@ -255,7 +255,7 @@ for (const [classification, row] of Object.entries(
       .join(", ")}`,
   );
 console.log(
-  `  in the town: ${outsideSales.length} outside-sales flows from the existing outside-market shares; no engine reads the buyer classes yet (SG-P8-outside-product-demand-crosswalk stays open)`,
+  `  in the town: ${outsideSales.length} outside-sales flows from the existing outside-market shares; no engine reads the buyer classes`,
 );
 
 if (process.env.OPENING_ONLY) process.exit(0);

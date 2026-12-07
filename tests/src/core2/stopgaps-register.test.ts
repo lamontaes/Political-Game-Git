@@ -19,6 +19,10 @@ import {
   STOPGAP_FOLDER,
   writeStopgapFolder,
 } from "../../../src/core2/stopgaps-folder";
+import {
+  inspectOpenRowFiles,
+  type TripwireDiagnostic,
+} from "../../../scripts/core2/tooling/tripwires";
 
 const ROOT = join(__moveTestsDir, "..", "..");
 
@@ -40,6 +44,12 @@ describe("the stopgap register", () => {
         ids.add(row.id);
       }
     expect(ids.size).toBe(STOPGAPS.length);
+  });
+
+  it("every open entry names a file that exists (the tripwire's check, on the real register)", () => {
+    const missing: TripwireDiagnostic[] = [];
+    inspectOpenRowFiles(ROOT, readStopgapFolder(ROOT), missing);
+    expect(missing.map((row) => row.message)).toEqual([]);
   });
 
   it("adding an entry to one family file changes no other file", () => {

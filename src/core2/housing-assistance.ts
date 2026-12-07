@@ -52,9 +52,6 @@ export function payRentAssistance(
     // line). ESTIMATED from the population share, as renter households are
     // not recorded for the whole government.
     const share = townShare(api, gov);
-    // stopgapId: SG-GOV-rent-help-population-share
-    if (share < 1 && extra > 0)
-      api.stopgap("SG-GOV-rent-help-population-share");
     let slots = (extra * share) / annual;
     if (!(slots > 0)) continue;
     // The measure that last changed this line is the law the help is paid under.

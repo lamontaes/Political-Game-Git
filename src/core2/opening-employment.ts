@@ -428,7 +428,6 @@ export function openingEmploymentFromRecordedRoles(
     // noninstitutional population already; a county's ACS rate counts its
     // institutional residents among its civilians, so read over the rest it
     // is low by the county's institutional share.
-    // stopgapId: SG-GQ-county-employment-denominator
     if (outsideLaborForce.has(resident.personId)) continue;
     const county = countyGeoidByPerson.get(resident.personId);
     const rate = residentEmploymentRate(resident.age, county, seed, rateData);

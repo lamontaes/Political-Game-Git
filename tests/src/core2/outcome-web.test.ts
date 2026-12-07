@@ -251,9 +251,9 @@ describe(`drinking-water violations are read into low birth weight, in a generat
         row.bases["health.low-birthweight"]! * factor,
       );
     }
-    // Nothing in the world writes violations yet (SG-WEB-outcome-drift), so
-    // the cause sits at its opening level and the link adds nothing; one more
-    // violation per system would raise low birth weight by the sized 6%.
+    // Nothing in the world writes violations yet, so the cause sits at its
+    // opening level and the link adds nothing; one more violation per system
+    // would raise low birth weight by the sized 6%.
     expect(rows.every((row) => row.effects[key] === 0)).toBe(true);
     expect(linkEffect(link(key), size, 3.6 + 1, 3.6)).toBeCloseTo(size);
   }, 600_000);

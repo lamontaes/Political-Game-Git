@@ -1,6 +1,6 @@
 /**
- * Selling an owned home when its owners leave town or the last of them dies
- * (the replacement for SG-P15-moves-owners-stay). The home goes on the market
+ * Selling an owned home when its owners leave town or the last of them dies.
+ * The home goes on the market
  * (`sellHome`) and stays the seller's until a buyer takes it: a household that
  * left still owns it, and an estate stays open with the house in it. Its
  * mortgage stops being paid each month and runs on at its rate until the

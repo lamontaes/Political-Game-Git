@@ -74,9 +74,9 @@ When the game needs a counted person to become a full one, `fillInPerson` in `sr
 
 ## Numbers and shortcuts
 
-Every rate, price, share and threshold is a parameter row: the root table `src/core2/data/parameters.json` plus each engine's own `parameters.json` in its data folder, merged at load. A value the world shows (a count, rate, price, level or starting value) is made by the world: its generation at game start, the history from 1925 and its engines (owner, Dec 6: "I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration."). A real figure appears only as the cited strength of a relationship (how strongly one thing moves another, with its citation into `data/research/`) or as the check a run is calibrated against.
+Every rate, price, share and threshold is a parameter row: the root table `src/core2/data/parameters.json` plus each engine's own `parameters.json` in its data folder, merged at load. Each row is tagged **SOURCED** (with a citation into `data/research/`), **ESTIMATED** (with its source and spread) or **TUNABLE** (with the spread it's checked against).
 
-Every shortcut is a row in its family file under `src/core2/data/stopgaps/` (the director has its own in `src/director/data/`), registered in code through `api.stopgap`: what it fakes and what replaces it. `npm run stopgaps:report` lists the open ones. `assertReleaseReady` in `src/core2/stopgaps.ts` and the tripwire tests (`scripts/core2/tooling/tripwires.test.ts`) catch unregistered shortcuts. The release check doesn't yet refuse a release over open rows.
+Every shortcut is a row in the register under `src/core2/data/stopgaps/`, one file per id family (the director's rows included), registered in code through `api.stopgap`: what it fakes and what replaces it. `npm run stopgaps:report` lists the open ones. `assertReleaseReady` in `src/core2/stopgaps.ts` and the tripwire tests (`scripts/core2/tooling/tripwires.test.ts`) catch unregistered shortcuts. The release check doesn't yet refuse a release over open rows.
 
 ## Around the engine
 
@@ -103,7 +103,7 @@ Every shortcut is a row in its family file under `src/core2/data/stopgaps/` (the
 - `data/content/`: trait tables and similar;
 - `data/laws/`, `data/tables/` and the rest.
 
-`src/core2/data/` is what the engine actually loads: parameters, stopgaps, and each engine's tables (starting law, schools, offices, elections and more). Research calibrates and never decides an outcome or sets a value the world shows. A study sets how strongly one thing moves another; the person's own needs, drives and situation decide what they do.
+`src/core2/data/` is what the engine actually loads: parameters, stopgaps, and each engine's tables (starting law, schools, offices, elections and more). Research calibrates and never decides an outcome. A study sets a rate; the person's own needs, drives and situation decide what they do with it.
 
 ## Guards
 
@@ -113,7 +113,7 @@ Every shortcut is a row in its family file under `src/core2/data/stopgaps/` (the
 - `npm run speed:year`: a game year must run inside two minutes, and no change may slow it by more than 20%.
 - `scripts/core2-guard/`: paired base-against-head runs that catch golden-path regressions and slowdowns.
 - `npm run release:check` (`scripts/release/`): every change has a declaration in `docs/release/changes/`. With build and typecheck, it is the client release gate.
-- `npm run pool` (`scripts/pool/`): the work pool. `.github/workflows/pool-done-on-merge.yml` flips an item to `merged` when its PR merges into main; it is `done` only after a second session sees it in the game (`npm run pool -- seen`).
+- `npm run pool` (`scripts/pool/`): the work pool. `.github/workflows/pool-done-on-merge.yml` flips an item to done when its PR merges into main.
 
 ## Where to start reading
 

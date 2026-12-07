@@ -273,9 +273,8 @@ it(`every other place's chambers, governor and statewide executives sit as named
   // opening, by the one seat rule the voting engine races every outside
   // seat by: the seat's own election year, else the office's cycle (a
   // legislator, the governor and every other statewide officer alike). A
-  // place with no counted electorate (a territory) is not raced
-  // (SG-GOV-territory-legislature-race), nor is an office elected without
-  // party labels (SG-GOV-outside-nonpartisan-race).
+  // place with no counted electorate (a territory) is not raced, nor is an
+  // office elected without party labels.
   const opensIn = year(opening);
   const counted = new Map<string, boolean>();
   const isCounted = (key: string) => {

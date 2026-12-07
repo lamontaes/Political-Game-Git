@@ -2,7 +2,7 @@
  * Aggregate evidence only, never imported by actor rules: how a played year's
  * hires, quits, layoffs and other separations compare with the BLS JOLTS
  * annual averages, and the CPS absence rate by industry the wider population's
- * absence will be checked against (SG-CORE-residents-cadence). Real rates
+ * absence will be checked against. Real rates
  * check a town's totals; they never decide one worker's outcome.
  */
 import bands from "../../data/research/people/jolts-cps-turnover-absence-2025.json" with { type: "json" };

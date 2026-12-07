@@ -1,9 +1,8 @@
 /**
  * The labor links that wait, each with the one reason it cannot reach a
- * person's records yet (web-reach-labor). Each cites the labor engine's own
- * stopgap in the unwired list, that stopgap names it, and the reason holds in
- * the code: the cause is a person's own exposure history no record keeps, or
- * the link has no size (or about zero). The day an engine file names one of
+ * person's records yet (web-reach-labor), and the reason holds in the code:
+ * the cause is a person's own exposure history no record keeps, or the link
+ * has no size (or about zero). The day an engine file names one of
  * these outcomes, or an unsized link gets a size, this test fails and says to
  * wire the link. (Having been held while waiting for a hearing is a record the
  * justice engine keeps, so pretrial-detention-to-employment is carried by the
@@ -14,19 +13,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import unwired from "../../../src/core2/data/outcome-web/unwired.json" with { type: "json" };
-import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { engineMeasure, WEB_LINKS } from "../../../src/core2/outcome-web-model";
 
 const WAITING = {
   /** The cause is the person's own exposure history, which no record keeps. */
-  "SG-LABOR-person-exposure": [
+  "person-exposure": [
     "birth-year-pollution-to-adult-earnings",
     "teacher-quality-to-earnings",
     "neighborhood-years-to-adult-outcomes",
   ],
   /** No researched size the game can apply (a link about zero is graded not applicable and is not listed). */
-  "SG-LABOR-unsized-links": [
+  unsized: [
     "transit-loss-to-unemployment",
     "broadband-to-employment",
     "incentive-deal-to-industry-jobs",
@@ -52,8 +49,6 @@ const OTHER_USES: Readonly<Record<string, readonly string[]>> = {
 };
 
 const link = (key: string) => WEB_LINKS.find((row) => row.key === key)!;
-const rows = (unwired as { links: { link: string; stopgapId: string }[] })
-  .links;
 
 /** Engine code and data: every source file under src/core2 but tests and the web's own generated files. */
 function sources(dir = "src/core2"): string[] {
@@ -89,23 +84,11 @@ function readersOf(
 }
 
 describe("labor links that wait, and why", () => {
-  for (const [stopgapId, keys] of Object.entries(WAITING))
+  for (const [reason, keys] of Object.entries(WAITING))
     for (const key of keys)
-      it(`${key} waits on ${stopgapId}`, () => {
-        // The unwired list files it under the labor engine's own stopgap, and
-        // that open row names it.
-        expect(
-          rows.find((row) => row.link === key)?.stopgapId,
-          `${key} in unwired.json`,
-        ).toBe(stopgapId);
-        const row = (
-          stopgaps as { id: string; status?: string; whatItFakes?: string }[]
-        ).find((one) => one.id === stopgapId)!;
-        // Open, or dropped by the Nov 10 stand-in triage (the estimate stays).
-        expect(["open", "resolved"], stopgapId).toContain(row.status);
-        expect(row.whatItFakes, stopgapId).toContain(`(${key})`);
+      it(`${key} waits (${reason})`, () => {
         const web = link(key);
-        if (stopgapId === "SG-LABOR-unsized-links")
+        if (reason === "unsized")
           // No size, or one the research finds about zero.
           expect(
             web.size === null || Math.abs(web.size ?? 0) < 1e-9,

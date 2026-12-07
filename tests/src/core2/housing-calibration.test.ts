@@ -53,7 +53,6 @@ describe("homelessness against the research", { timeout: 1_800_000 }, () => {
       // arrears push 17 households out where rent alone kept them housed. The
       // case is pinned to that count, not to the HUD bound, until the income
       // is corrected (world-counted-renter-income-puerto-rico-third).
-      // stopgapId: SG-WORLD-pr-counted-renter-income-third
       pinnedHomeless: 17,
     },
   ])(

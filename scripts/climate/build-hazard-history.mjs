@@ -4,7 +4,7 @@
  * 2000-01-01 through the record's end. A statewide declaration counts in every
  * county of its state, as the disasters module reads it. Heat and drought are
  * not here: FEMA declares almost none (one drought), so their history is the
- * NOAA storm episodes' work (stopgap SG-NATION-hazard-heat-drought-history).
+ * NOAA storm episodes' work.
  * Run: node scripts/climate/build-hazard-history.mjs
  */
 import { readFileSync, writeFileSync } from "node:fs";

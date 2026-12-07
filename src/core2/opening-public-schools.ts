@@ -1,6 +1,5 @@
 /**
- * The town's public school district as an employer (closes the core side of
- * SG-GOV-REACH-B-public-school-staff). Its teachers come from the generated
+ * The town's public school district as an employer. Its teachers come from the generated
  * town: school-age children times the public share, over the pupil-teacher
  * ratio, taken from the workers the opening couldn't place (jobless adults of
  * working age, in seeded order; seeded generation of who exists). Each new job

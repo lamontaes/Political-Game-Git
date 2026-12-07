@@ -446,11 +446,8 @@ export function staffCandidates(
     if (roomOutsideLaborForce(state, person.householdId)) continue;
     const facts = personFacts(api, person, minimum, review);
     if (!facts.open) continue;
-    if (person.tier === HUSK_TIER) {
-      // stopgapId: SG-WORLD-staff-husk-work
-      api.stopgap("SG-WORLD-staff-husk-work");
-      continue;
-    }
+    // A husk out of work does not apply.
+    if (person.tier === HUSK_TIER) continue;
     const placed = () => ({
       ...reachOf(site, person.placeId, homeCounties(person.countyId)),
       workingAge: facts.workingAge,

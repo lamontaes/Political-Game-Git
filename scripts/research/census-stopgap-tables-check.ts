@@ -5,7 +5,7 @@
  *
  *   node --import tsx scripts/research/census-stopgap-tables-check.ts
  *
- * - census-rerun.results.json: every result names a stopgap row that exists;
+ * - census-rerun.results.json: every result has a recommended value;
  * - census-SG-WORLD-property-tax-rate.json: the game's state property-tax
  *   rates (src/core2/data/housing/property-tax.json) sit inside the table's
  *   own 1-year and 5-year range, and every state and territory is covered;
@@ -19,7 +19,6 @@
  *
  * Prints one line per table and exits nonzero naming each failure.
  */
-import { readStopgapFolder } from "../../src/core2/stopgaps-folder";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -100,22 +99,16 @@ const inRange = (label: string, value: unknown, low: number, high: number) => {
 const report = (name: string, detail: string) =>
   process.stdout.write(`${name}: ${detail}\n`);
 
-// The reruns name stopgap rows that exist.
-const stopgapIds = new Set(
-  readStopgapFolder<{ id: string }>(ROOT).map((r) => r.id),
-);
 const reruns = JSON.parse(
   readFileSync(join(ROOT, CENSUS, "census-rerun.results.json"), "utf8"),
 ) as { id: string; recommended?: unknown }[];
 for (const result of reruns) {
-  if (!stopgapIds.has(result.id))
-    fail(`census-rerun.results: ${result.id} is not a stopgap row`);
   if (!result.recommended)
     fail(`census-rerun.results: ${result.id} has no recommended value`);
 }
 report(
   "census-rerun.results",
-  `${reruns.length} results, each on a stopgap row`,
+  `${reruns.length} results, each with a recommended value`,
 );
 
 // Property tax: the game's state rate sits inside the table's own range.

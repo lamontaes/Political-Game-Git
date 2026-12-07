@@ -519,8 +519,6 @@ export function composeBlocks(
       delete telling.text.lastPersonId;
     }
     const moves = block.moves.filter((row): row is OpeningMove => !!row);
-    // stopgapId: SG-PEOPLE-address-register
-    markWordsStopgap("SG-PEOPLE-address-register");
     // In the President's own voice: their recorded traits pull each pick,
     // and a crafted device is theirs only once the record shows the
     // addresses that earned it. Each move is said on its own, so a name from

@@ -455,7 +455,6 @@ function pushesOf(api: CoreAPI, h: CountedHousehold): Record<string, number> {
   if (h.tenure !== "none") return {};
   const status = householdStatusRow(api, h.id);
   if (!status?.caseId?.startsWith(EVICTION_CASE_PREFIX)) return {};
-  // stopgapId: SG-WORLD-counted-evicted-push-rate
   return { evicted: MOVES.movesEvictedPull!.value };
 }
 
@@ -920,8 +919,6 @@ function month(api: CoreAPI): void {
     if (head.adults === 0) continue;
     const { rate, web } = leavingOf(h, home, ages);
     const pushes = pushesOf(api, h);
-    if (pushes.evicted !== undefined)
-      api.stopgap("SG-WORLD-counted-evicted-push-rate");
     // Nothing scales a place back to a published rate: what holds and pushes
     // its households, and its own conditions, set how many leave.
     const weight =
@@ -1777,7 +1774,6 @@ function admitToRooms(
     // The waiting list is read in order, never drawn: applicants queue in the
     // order of the type's own households (by id), and the next room goes to
     // the next in line.
-    // stopgapId: SG-GQ-waiting-list-order
     const line = [...filled]
       .filter((h) => !left.has(h.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1));

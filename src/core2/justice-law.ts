@@ -237,8 +237,6 @@ export function briberyRange(
   // A life maximum is read as the averaged maximum.
   const maxMonths = resolved?.maxMonths ?? average.maxMonths;
   const read = offense?.basis === "SOURCED";
-  // stopgapId: SG-GOV-justice-bribery-grade
-  if (!read) api.stopgap("SG-GOV-justice-bribery-grade");
   return {
     minMonths,
     maxMonths: Math.max(minMonths, maxMonths),
@@ -246,7 +244,11 @@ export function briberyRange(
       tag: read ? "SOURCED" : "ESTIMATED",
       citation: `data/research/justice/sentencing-ranges-2026.json ${stateKey} ${BRIBERY_OFFENSE}${offense?.citation ? ` (${offense.citation})` : ""}`,
       asOf: api.state.date,
-      ...(read ? {} : { estimatedFrom: "SG-GOV-justice-bribery-grade" }),
+      ...(read
+        ? {}
+        : {
+            estimatedFrom: `The mean of the places read (data/research/justice/sentencing-ranges-2026.json estimateAverages ${BRIBERY_OFFENSE}).`,
+          }),
     },
   };
 }
@@ -261,15 +263,13 @@ export function convictionForfeitsOffice(
   api: CoreAPI,
   stateKey: string,
 ): { forfeits: boolean; source: Source } {
-  // stopgapId: SG-GOV-justice-forfeiture-by-place
-  api.stopgap("SG-GOV-justice-forfeiture-by-place");
   return {
     forfeits: true,
     source: {
       tag: "ESTIMATED",
       citation: `A felony conviction vacates the office in ${stateKey}, the common rule in state law, until the state's forfeiture rule is read.`,
       asOf: api.state.date,
-      estimatedFrom: "SG-GOV-justice-forfeiture-by-place",
+      estimatedFrom: "The common rule in state law.",
     },
   };
 }
@@ -285,15 +285,13 @@ export function bribeProceedsForfeited(
   api: CoreAPI,
   stateKey: string,
 ): { share: number; source: Source } {
-  // stopgapId: SG-GOV-justice-forfeiture-by-place
-  api.stopgap("SG-GOV-justice-forfeiture-by-place");
   return {
     share: 1,
     source: {
       tag: "ESTIMATED",
       citation: `A bribery conviction forfeits the proceeds of the bribe in ${stateKey} (18 U.S.C. 981(a)(1)(C), the common rule in state law), until the state's forfeiture rule is read.`,
       asOf: api.state.date,
-      estimatedFrom: "SG-GOV-justice-forfeiture-by-place",
+      estimatedFrom: "The common rule in state law.",
     },
   };
 }

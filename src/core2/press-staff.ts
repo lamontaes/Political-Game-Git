@@ -194,8 +194,6 @@ export function hireStaffMember(
           .map((pid) => core.people.get(pid))
           .find((p) => p?.alive && p.countyId)
       : undefined;
-  // stopgapId: SG-PEOPLE-press-staff-households
-  api.stopgap("SG-PEOPLE-press-staff-households");
   fillInIdentity(core, {
     id,
     givenName,

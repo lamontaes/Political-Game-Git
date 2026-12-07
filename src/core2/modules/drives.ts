@@ -1752,8 +1752,8 @@ function giftOf(
  * as many of its counted adults as the group's share of the place's full
  * adults, times the share of households that give at all, each giving the
  * mean of what the group's own full members' gift rule gives, from the
- * counted residents' account. Stopgap SG-CORE-counted-giving-stand-in: a
- * counted giver has no drive or cash of their own, so the members' mean gift
+ * counted residents' account. A counted giver has no drive or cash of their
+ * own, so the members' mean gift
  * stands in for theirs, given monthly.
  */
 function raiseFromCounted(
@@ -1814,7 +1814,6 @@ function raiseFromCounted(
       .map((accountId) => ({ accountId, balance: accounts.balance(accountId) }))
       .filter((row) => row.balance > zero);
     const held = funds.reduce((n, row) => n + row.balance, zero);
-    api.stopgap("SG-CORE-counted-giving-stand-in");
     const amount = Math.min(Math.floor((gifts / fullGivers) * givers), held);
     // The month's inputs, for dev mode's trace of the donation.
     api

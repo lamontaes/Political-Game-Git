@@ -67,7 +67,12 @@ import {
   townSeats,
   type TermRow,
 } from "./offices";
-import { appointerWeighing, nominateAndConfirm, type Appointment, type NominationReasons } from "../appointments";
+import {
+  appointerWeighing,
+  nominateAndConfirm,
+  type Appointment,
+  type NominationReasons,
+} from "../appointments";
 import { partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
 import { personLean } from "./campaigns";
@@ -222,8 +227,7 @@ const EXECUTIVE_MODULE: CoreModule = {
  * federal declaration comes only on the governor's request, after the state
  * has acted under its own law (Robert T. Stafford Act, 42 U.S.C. 5170; 44 CFR
  * 206.36). So the cause decides it, never a chance. A player governor
- * decides for themselves: the engine never declares for them (stopgap
- * SG-GOV-player-emergency-offer until the office screen offers it).
+ * decides for themselves: the engine never declares for them.
  */
 function governorAnswersDisaster(api: CoreAPI, hazardRecordId: string): void {
   const hazard = (api.state as CoreState).durableLog.get(hazardRecordId);
@@ -462,7 +466,6 @@ const BOARD_KINDS = ["council", "township-board", "county-board"];
 
 function townAppointer(api: CoreAPI, by: string): TermRow | null {
   const seats = townSeats(api);
-  // stopgapId: SG-EXECUTIVE-administrator-appoints
   // A post the county administrator fills is filled in the board's direction: the board's
   // holder stands in for the administrator as the appointer.
   const kinds = /county executive/.test(by)
@@ -1853,8 +1856,6 @@ export function issueOrder(
   const authority = policyAuthority(api, ORDERABLE[input.order]!, "state");
   const tomorrow = addDays(makeIsoDate(api.state.date), 1);
   const measureId = `order:${state}:${input.order}:${api.state.date}`;
-  // stopgapId: SG-GOV-executive-powers-research
-  api.stopgap("SG-GOV-executive-powers-research");
   const row = enactLaw(api, {
     jurisdiction: state,
     level: "state",
@@ -1920,8 +1921,6 @@ export function issueFederalOrder(
     throw new Error("Only the sitting President issues a federal order.");
   const tomorrow = addDays(makeIsoDate(api.state.date), 1);
   const measureId = `order:US:${input.order}:${api.state.date}`;
-  // stopgapId: SG-NATION-federal-axis-proxy
-  api.stopgap("SG-NATION-federal-axis-proxy");
   const row = enactLaw(api, {
     jurisdiction: "US",
     level: "federal",

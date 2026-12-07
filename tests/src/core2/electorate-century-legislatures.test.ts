@@ -76,7 +76,7 @@ describe("the century elects day one's state legislatures", () => {
         continue;
       }
       // A place with no presidential vote (a territory) has no race places in play: its
-      // legislative seats are not raced after day one (stopgap SG-GOV-territory-legislature-race).
+      // legislative seats are not raced after day one.
       if (!statePlaces(place.state.slice(3), place.seed).length) {
         passed.push(
           `${where}: its seats are not raced in play (no counted places)`,

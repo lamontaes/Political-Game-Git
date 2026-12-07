@@ -8,7 +8,7 @@
  * - newsStoriesPerContact (TUNABLE, data/research/news/pew-2024-2025-news-habits.json):
  *   the share of adults word of mouth reached at least once, against Pew's
  *   share who ever get local news from other residents.
- * - SG-GOV-justice-bribery-grade: the town's bribery range, and every bribery
+ * - Bribery grade: the town's bribery range, and every bribery
  *   sentence of the year against it.
  * - SG-OFFICIALS-unrecorded-party: the officials whose party the rosters
  *   leave unrecorded, read or still estimated.
