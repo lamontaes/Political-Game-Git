@@ -22,18 +22,22 @@
 import type { GovernmentLevel } from "./government-level";
 import provisionQuestions from "../../data/research/legislature/provision-questions.json" with { type: "json" };
 import catalog from "./data/legislature/bill-catalog.json" with { type: "json" };
-import { POLICY_QUESTIONS } from "./policy-answers";
 import { questionAxis } from "./campaign-views";
-import { memberSupportAt } from "./officials-roster";
-import { LAWS_MODULE_ID } from "./modules/laws";
+import { memberSupportAt } from "./officials-identity";
+import {
+  policyAuthority,
+  POLICY_QUESTIONS,
+  type LawRowInput,
+  type PolicyLevel,
+} from "./modules/laws";
+import { centuryLaw } from "./modules/elections";
 import { members } from "./modules/legislature";
 import {
   RECORD_MODULE_ID,
   voteRecordId,
+  recordPastVote,
   type VoteRecordRow,
-} from "./modules/record";
-import type { LawRowInput } from "./laws-starting";
-import type { ModuleRow } from "./module-data";
+} from "./modules/record-writes";
 import type { TermRow } from "./modules/offices";
 import {
   CHAMBER_KINDS,
@@ -55,12 +59,14 @@ import {
   seededUnit,
   shiftDays,
   type LawHistoryRow,
+  type PastBillRecord,
   type PastBillRow,
   type PastElectionRow,
   type RollCall,
 } from "./past-module";
 import { daysBetweenText } from "./kernel/dates";
 import type { CoreAPI } from "./types";
+import { allLawRows } from "./modules/laws-reads";
 
 const SERIES_QUESTION = (
   provisionQuestions as unknown as {
@@ -111,14 +117,14 @@ function serviceStart(term: TermRow): string {
   return term.serviceStart ?? term.startDate;
 }
 
-interface Chamber {
+export interface Chamber {
   readonly office: PastOffice;
   readonly body: string;
   readonly members: readonly TermRow[];
   readonly seats: number;
 }
 
-function chambersOf(api: CoreAPI): readonly Chamber[] {
+export function chambersOf(api: CoreAPI): readonly Chamber[] {
   const out: Chamber[] = [];
   const seen = new Set<string>();
   for (const office of townOffices(api)) {
@@ -214,7 +220,6 @@ function recordVotes(
   passed: boolean,
 ): number {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return 0;
-  const votes = api.moduleState(RECORD_MODULE_ID).table("votes");
   let count = 0;
   for (const [ids, way] of [
     [call.yesIds, 1],
@@ -232,7 +237,7 @@ function recordVotes(
         question,
         passed,
       };
-      votes.put(row as unknown as ModuleRow);
+      recordPastVote(api, row);
       count += 1;
     }
   return count;
@@ -282,7 +287,19 @@ export function buildPriorTerms(
     // Questions the members ran on, then the catalog's, in a seeded order.
     // Only questions this chamber's level can decide: a county board never
     // voted on raising the federal minimum wage, whatever its members ran on.
-    const askable = CATALOG_QUESTIONS[catalogLevel(chamber.office.level)];
+    // The one authority for what a level may enact is the powers catalog
+    // through `policyAuthority` (the check the live bill catalog applies),
+    // not the bill catalog's own level lists: an amount's series speaks to
+    // the question of the state's tax code, so a borough's prior term must
+    // not vote on it.
+    const level =
+      chamber.office.level === "township" ? "city" : chamber.office.level;
+    const askable = CATALOG_QUESTIONS[
+      catalogLevel(chamber.office.level)
+    ].filter(
+      (question) =>
+        policyAuthority(api, question, level as PolicyLevel).allowed,
+    );
     const own = chamber.members
       .flatMap((term) => promised.get(term.personId!) ?? [])
       .filter((question) => askable.includes(question));
@@ -346,6 +363,17 @@ export function buildPriorTerms(
         lawIds: [],
       };
       bills.push(bill);
+      putPast(api, "bills", {
+        id: `${id}|${chamber.office.id}`,
+        billId: id,
+        officeId: chamber.office.id,
+        date,
+        question,
+        position,
+        passed: call.passes,
+        yes: call.yes,
+        no: call.no,
+      } satisfies PastBillRecord);
       votes += recordVotes(
         api,
         id,
@@ -405,12 +433,9 @@ export function buildLawHistories(
 ): { histories: readonly LawHistoryRow[]; votes: number } {
   // A starting answer of no means the place has no such law: nothing passed,
   // so there is no enactment, roll call or signer to record.
-  const laws = (
-    api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as LawRowInput[]
-  ).filter((row) => !noSuchLaw(row));
+  const laws = (allLawRows(api) as unknown as LawRowInput[]).filter(
+    (row) => !noSuchLaw(row),
+  );
   const chambers = chambersOf(api);
   const offices = townOffices(api);
   const chambersFor = (level: string): readonly Chamber[] =>
@@ -421,7 +446,7 @@ export function buildLawHistories(
           ? c.office.level === "state"
           : level === "county"
             ? c.office.kind === "county-board"
-            : c.office.kind === "council",
+            : c.office.kind === "council" || c.office.kind === "township-board",
     );
   const signerOf = (level: string): TermRow | undefined => {
     const kind = SIGNER_KINDS[level];
@@ -464,40 +489,52 @@ export function buildLawHistories(
       const row = rows.slice().sort((a, b) => a.id.localeCompare(b.id))[0]!;
       const id = ids[index]!;
       const phase = phaseOf(row);
+      // A policy question's law in a century world is the century's record (its session, its
+      // chambers' counts); one no session enacted has no history (CTO line 6935086070 on #9747).
+      const policy =
+        row.id.endsWith(":starting") && !!POLICY_QUESTIONS[row.series];
+      const century = policy
+        ? centuryLaw(town.seed, row.jurisdiction, row.series)
+        : undefined;
+      // A question no law stands on (never enacted, or repealed) has nothing to record, as a
+      // recorded answer of no.
+      if (century === null || century?.value === 0) return;
       // Answers read as in force at the opening carry no enactment date.
       const undated =
         phase === town.opening ||
         (row.id.endsWith(":starting") && !!POLICY_QUESTIONS[row.series]);
-      let enactedOn = undated
-        ? shiftDays(
-            town.opening,
-            -Math.round(
-              pastParameter(api, "pastDaysPerYear") *
-                seededBetween(
-                  town.seed,
-                  `${id}:age`,
-                  pastParameter(api, "pastUndatedLawAgeYearsLow"),
-                  pastParameter(api, "pastUndatedLawAgeYearsHigh"),
-                ),
-            ),
-          )
-        : (() => {
-            // A phase taking effect after day one was passed before it:
-            // the lag is at least the days from day one to the phase.
-            const ahead = daysBetweenText(town.opening, phase);
-            const low = Math.max(lagLow, ahead + 1);
-            return shiftDays(
-              phase,
+      let enactedOn = century
+        ? `${century.year}-01-01`
+        : undated
+          ? shiftDays(
+              town.opening,
               -Math.round(
-                seededBetween(
-                  town.seed,
-                  `${id}:lag`,
-                  low,
-                  Math.max(lagHigh, low + lagHigh - lagLow),
-                ),
+                pastParameter(api, "pastDaysPerYear") *
+                  seededBetween(
+                    town.seed,
+                    `${id}:age`,
+                    pastParameter(api, "pastUndatedLawAgeYearsLow"),
+                    pastParameter(api, "pastUndatedLawAgeYearsHigh"),
+                  ),
               ),
-            );
-          })();
+            )
+          : (() => {
+              // A phase taking effect after day one was passed before it:
+              // the lag is at least the days from day one to the phase.
+              const ahead = daysBetweenText(town.opening, phase);
+              const low = Math.max(lagLow, ahead + 1);
+              return shiftDays(
+                phase,
+                -Math.round(
+                  seededBetween(
+                    town.seed,
+                    `${id}:lag`,
+                    low,
+                    Math.max(lagHigh, low + lagHigh - lagLow),
+                  ),
+                ),
+              );
+            })();
       const previous = index
         ? groups.get(keys[index - 1]!)!.find((r) => r.tier === row.tier)
         : undefined;
@@ -505,19 +542,21 @@ export function buildLawHistories(
       const level = row.level;
       const lawChambers = chambersFor(level);
       // A law its serving members would have voted down passed before them.
-      let calls = stance
-        ? lawChambers.map((c) =>
-            rollCall(
-              api,
-              town.seed,
-              c,
-              enactedOn,
-              stance.question,
-              stance.position,
-              true,
-            ),
-          )
-        : [];
+      let calls = century
+        ? []
+        : stance
+          ? lawChambers.map((c) =>
+              rollCall(
+                api,
+                town.seed,
+                c,
+                enactedOn,
+                stance.question,
+                stance.position,
+                true,
+              ),
+            )
+          : [];
       // Each step moves the passage before an opposing member's first day,
       // so fewer serve each time and the loop ends.
       while (calls.some((c) => !c.passes)) {
@@ -547,27 +586,36 @@ export function buildLawHistories(
       }
       // Without a question the record cannot read a stance from, the roll
       // call is the chambers' seats with a generated margin.
-      const rollCalls: RollCall[] = stance
-        ? calls.map(stripPasses)
-        : lawChambers.map((c) => {
-            const yes = Math.ceil(
-              c.seats *
-                seededBetween(
-                  town.seed,
-                  `${id}:${c.body}:margin`,
-                  pastParameter(api, "pastLawMarginLow"),
-                  pastParameter(api, "pastLawMarginHigh"),
-                ),
-            );
-            return {
-              body: c.body,
-              yes: Math.max(yes, Math.floor(c.seats / 2) + 1),
-              no: c.seats - Math.max(yes, Math.floor(c.seats / 2) + 1),
-              yesIds: [],
-              noIds: [],
-              predecessors: c.seats,
-            };
-          });
+      const rollCalls: RollCall[] = century
+        ? century.chambers.map((c) => ({
+            body: c.chamber,
+            yes: c.yes,
+            no: c.no,
+            yesIds: [],
+            noIds: [],
+            predecessors: c.yes + c.no,
+          }))
+        : stance
+          ? calls.map(stripPasses)
+          : lawChambers.map((c) => {
+              const yes = Math.ceil(
+                c.seats *
+                  seededBetween(
+                    town.seed,
+                    `${id}:${c.body}:margin`,
+                    pastParameter(api, "pastLawMarginLow"),
+                    pastParameter(api, "pastLawMarginHigh"),
+                  ),
+              );
+              return {
+                body: c.body,
+                yes: Math.max(yes, Math.floor(c.seats / 2) + 1),
+                no: c.seats - Math.max(yes, Math.floor(c.seats / 2) + 1),
+                yesIds: [],
+                noIds: [],
+                predecessors: c.seats,
+              };
+            });
       const sponsor = sponsorOf(
         api,
         town,
@@ -610,7 +658,7 @@ export function buildLawHistories(
         series: row.series,
         effectiveDate: phase,
         enactedOn,
-        enactedFrom: undated ? "undated" : "effective-date",
+        enactedFrom: undated && !century ? "undated" : "effective-date",
         body: lawChambers.map((c) => c.body).join(" "),
         session,
         billId: id.replace(/^law-history:/, "enacting-bill:"),
@@ -627,15 +675,28 @@ export function buildLawHistories(
         amendedBy: ids[index + 1] ?? null,
         source: {
           tag: "ESTIMATED",
-          citation: undated
-            ? "Enactment year within pastUndatedLawAgeYearsLow..High before day one (stopgap SG-CORE-past-undated-law-age); roll call from the members serving then"
-            : "Effective date from the law's research row; passage before it within pastLawEnactmentLagDaysLow..High; roll call from the members serving then",
+          citation: century
+            ? `The century's session of ${century.year} (${century.id}): each chamber's members voted by the one stance rule${century.overridden ? ", over the executive's veto" : ""}`
+            : undated
+              ? "Enactment year within pastUndatedLawAgeYearsLow..High before day one (stopgap SG-CORE-past-undated-law-age); roll call from the members serving then"
+              : "Effective date from the law's research row; passage before it within pastLawEnactmentLagDaysLow..High; roll call from the members serving then",
         },
       };
       putPast(api, "laws", history);
       histories.push(history);
-      if (stance)
+      if (stance && !century)
         rollCalls.forEach((call, i) => {
+          putPast(api, "bills", {
+            id: `${id}|${lawChambers[i]!.office.id}`,
+            billId: id,
+            officeId: lawChambers[i]!.office.id,
+            date: enactedOn,
+            question: stance.question,
+            position: stance.position,
+            passed: true,
+            yes: call.yes,
+            no: call.no,
+          } satisfies PastBillRecord);
           votes += recordVotes(
             api,
             id,

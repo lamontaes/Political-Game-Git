@@ -9,7 +9,7 @@ status: in-pr
 standard: 2
 claimed-by: claude/pool-play-talk-no-say-nothing-when-nothing-left
 pr: #8517
-after: 
+after:
 blocked-on:
 lead: play-first
 model: sonnet
@@ -33,4 +33,4 @@ claimed-at: 2026-11-11T03:13:35.907Z
 
 **Waits on.** Nothing
 
-**Files.** src/bench/play.mjs, src/bench/ui/talk-box.mjs, src/bench/talk-box.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/ui/talk-box.mjs, tests/src/bench/talk-box.browser.mjs

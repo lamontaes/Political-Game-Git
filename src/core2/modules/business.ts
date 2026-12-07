@@ -12,10 +12,18 @@ import { noteEntryCause } from "../state";
 import { townOutsideOf } from "../opening-outside-market";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./laws";
 import { lawApplied } from "../law-reach/applied";
-import { carriedLink } from "./outcome-web";
+import { carriedLink } from "../outcome-web-model";
 import { chooseAct } from "../choice";
-import { countedHouseholdSavings, countedPayment } from "../counted-money";
-import { depositsHeld, withdrawSavings } from "../accounts";
+import { countedHouseholdSavings } from "../counted-money-moves";
+import { countedPayment } from "../counted-money";
+import { addResidentFlow } from "../resident-flows";
+import {
+  outputLostPerYear,
+  weightedPayrollMinor,
+  purchaseShareOf,
+  shiftPurchaseShare,
+} from "../resident-outside-sales";
+import { depositsHeld, withdrawSavings } from "./budgets";
 import businessData from "../data/business/business.json" with { type: "json" };
 import businessParameters from "../data/business/parameters.json" with { type: "json" };
 import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
@@ -42,26 +50,21 @@ import regions from "../data/regional/regions.json" with { type: "json" };
 import { DEFAULT_BUSINESS_BOOKS_DATA, worldBookRatio } from "../business-books";
 import { worldRate } from "../world-draw";
 import { businessName, businessNameContext } from "../business-names";
-import type { BusinessBooksState } from "../finance-types";
+import type { BusinessBooksState } from "../budgets-treasury";
 import {
-  addResidentFlow,
+  countedJobsOf,
   businessScaleOf,
   countedHeadcountOf,
-  countedJobsOf,
-  outputLostPerYear,
-  weightedPayrollMinor,
-  purchaseShareOf,
-  shiftPurchaseShare,
-} from "../residents-economy";
+} from "../counted-job-heads";
 import {
   residentFacts,
   countedFundOf,
   residentsRuntime,
   supplierBillsOwed,
-} from "./residents";
+} from "../residents-reads";
 import { foundingLoanLimit, lendForFounding } from "./credit";
 import { registerEmployer, strongestPulls } from "./jobs";
-import { transferCash } from "../world-transfer";
+import { transferCash } from "../budgets-treasury";
 import {
   addRegulatoryCost,
   countyNonattainment,
@@ -84,6 +87,18 @@ import {
   premisesTaxYearMinor,
 } from "./budgets";
 import { PLACE_PRICES_MODULE_ID, businessEnergyLawShare } from "./place-prices";
+export { scaleFirmsToCensus } from "../census-firms";
+export { endLivingPlan, setEverydayPurchase } from "../cost-of-living";
+export {
+  CREDIT_PARAMETERS,
+  bankYes,
+  lendMortgage,
+  monthlyIncome,
+  mortgageRoom,
+} from "./credit";
+export type { WorkPayrollCalendarInput } from "../work-pay-period";
+export { admitPublicPayAuthority } from "../public-work-pay";
+export type { ClaimRow } from "../jobs-benefits";
 
 export { BUSINESS_MODULE_ID };
 export { DEFAULT_BUSINESS_BOOKS_DATA };
@@ -95,6 +110,7 @@ export {
 } from "../business-books-view";
 /** What a business paid by name under a law or tax: every payer engine records it here (business-charges.ts). */
 export { firmCharged } from "../business-charges";
+export { businessName, businessNameContext } from "../business-names";
 /** A household's books as other families read them: its medical debt and what it keeps back for its home. */
 export {
   medicalDebtOf,
@@ -186,6 +202,8 @@ interface Market {
   staff: number;
   /** The incumbents' annual demand, nominal. */
   demandMinor: number;
+  /** How many real firms a record of this market stands for: the incumbents' mean payroll weight (1 at the sample's size). */
+  weight: number;
 }
 
 function store(api: CoreAPI) {
@@ -621,9 +639,10 @@ function membershipPayouts(api: CoreAPI): void {
       const job = c.jobs.get(id);
       if (job && job.endsAt === undefined) daily += job.wageDailyMinor;
     }
-    const cushion =
-      ((daily * p("jobsDaysPerYear")) / p("macroMonthsPerYear")) *
-      p("businessCushionMonths");
+    const cushion = firmBufferMinor(
+      daily * p("jobsDaysPerYear"),
+      p("macroMonthsPerYear"),
+    );
     const excess = org.liquidMinor - cushion;
     if (excess > 0)
       transferCash(
@@ -914,6 +933,29 @@ function reviewClosures(api: CoreAPI): void {
     );
 }
 
+/**
+ * The cash a firm keeps back, from its own books: what it pays out in one
+ * booked month (its pay cycle: the books close monthly) plus the largest
+ * shortfall of costs over sales it has met in its own recent months. A firm
+ * with no history keeps back its month's outgo alone. A firm that has run a
+ * thin month keeps more; one that has always covered itself keeps less.
+ */
+export function firmBufferMinor(
+  annualOutgoMinor: number,
+  monthsPerYear: number,
+  recent?: {
+    readonly sales: readonly number[];
+    readonly costs: readonly number[];
+  },
+): number {
+  const month = annualOutgoMinor / monthsPerYear;
+  const shortfall = (recent?.costs ?? []).reduce(
+    (worst, cost, i) => Math.max(worst, cost - (recent?.sales[i] ?? 0)),
+    0,
+  );
+  return Math.round(month + shortfall);
+}
+
 /** A branch of a firm based elsewhere sends its parent the cash above its cushion, out of the profit it has kept. */
 function sweepToParent(api: CoreAPI, row: OwnerRow): void {
   const c = core(api),
@@ -923,9 +965,11 @@ function sweepToParent(api: CoreAPI, row: OwnerRow): void {
   const net = netCash(c, row.id);
   const retained = row.retainedMinor + (net - (row.netThrough ?? net));
   const cash = c.organizations.get(row.id)!.liquidMinor;
-  const cushion =
-    (book.annualPayrollMinor / p("macroMonthsPerYear")) *
-    p("businessCushionMonths");
+  const cushion = firmBufferMinor(
+    book.annualPayrollMinor,
+    p("macroMonthsPerYear"),
+    row.recent,
+  );
   const swept =
     retained > 0
       ? transferCash(
@@ -1686,8 +1730,10 @@ function month(api: CoreAPI): void {
       book.annualPayrollMinor,
       p("jobsDaysPerYear"),
     );
-    const cushion = Math.round(
-      (weightedPayroll / p("macroMonthsPerYear")) * p("businessCushionMonths"),
+    const cushion = firmBufferMinor(
+      weightedPayroll,
+      p("macroMonthsPerYear"),
+      row.recent,
     );
     const { need, short, spare } = ownerDrawCase(p, {
       cashMinor: cash,
@@ -1799,10 +1845,7 @@ export function ownerDrawCase(
 ): { need: number; short: number; spare: number } {
   const buffer = Math.max(
     c.payrollCushionMinor,
-    Math.round(
-      (c.annualOutflowsMinor / p("macroMonthsPerYear")) *
-        p("businessCushionMonths"),
-    ),
+    Math.round(c.annualOutflowsMinor / p("macroMonthsPerYear")),
   );
   return {
     need: 1 / (1 + c.ownerDays / p("businessDaysPerMonth")),
@@ -1858,6 +1901,7 @@ function marketRoom(api: CoreAPI): Market[] {
       demand: number;
       nominal: number;
       capacity: number;
+      weights: number;
       incumbents: string[];
       staff: number;
     }
@@ -1872,6 +1916,7 @@ function marketRoom(api: CoreAPI): Market[] {
       demand: 0,
       nominal: 0,
       capacity: 0,
+      weights: 0,
       incumbents: [],
       staff: 0,
     };
@@ -1879,6 +1924,7 @@ function marketRoom(api: CoreAPI): Market[] {
     row.demand += book.annualDemandMinor / (book.price / book.anchorPrice || 1);
     row.nominal += book.annualDemandMinor;
     row.capacity += book.capacityMinor;
+    row.weights += businessScaleOf(c, id);
     row.incumbents.push(id);
     row.staff += staffNow(c, id);
     out.set(key, row);
@@ -1890,6 +1936,7 @@ function marketRoom(api: CoreAPI): Market[] {
     incumbents: row.incumbents,
     staff: row.staff,
     demandMinor: row.nominal,
+    weight: row.weights / Math.max(1, row.incumbents.length),
   }));
 }
 
@@ -1964,14 +2011,19 @@ function foundings(api: CoreAPI): void {
       monthlyIncome *
         p("macroMonthsPerYear") *
         p("businessFounderLoanIncomeMultiple");
-    return Math.max(0, Math.log((startupCost(api, row) + 1) / (reach + 1)));
+    return Math.max(
+      0,
+      Math.log((startupCost(api, row) / row.weight + 1) / (reach + 1)),
+    );
   };
   /** The owner's prospect against what this person earns now (with a floor for the jobless). */
   const prospect = (row: Market, monthlyIncome: number) => {
     const floor =
       medianPay(row.placeId) * p("businessProspectIncomeFloorShare");
     const income = Math.max(monthlyIncome, floor);
-    return income > 0 ? Math.log((prospectMonthly(api, row) + 1) / income) : 0;
+    return income > 0
+      ? Math.log((prospectMonthly(api, row) / row.weight + 1) / income)
+      : 0;
   };
   const markets = marketRoom(api)
     .filter(
@@ -2106,9 +2158,11 @@ function foundings(api: CoreAPI): void {
         if (!owner?.alive) return;
         const cash =
           c.organizations.get(row.id)!.liquidMinor + depositsHeld(c, row.id);
-        const cushion =
-          (book.annualPayrollMinor / p("macroMonthsPerYear")) *
-          p("businessCushionMonths");
+        const cushion = firmBufferMinor(
+          book.annualPayrollMinor,
+          p("macroMonthsPerYear"),
+          row.recent,
+        );
         // Cash against its cushion, on a sliding scale from -1 (none) toward +1.
         const strength = cushion > 0 ? (cash - cushion) / (cash + cushion) : 0;
         return { row, owner, cash, cushion, strength };
@@ -2242,6 +2296,44 @@ function foundOption(
   };
 }
 
+/**
+ * Whether a market's founding is due this month. A record in a market stands for `weight` real
+ * firms, and one founding of it is `weight` of them opened at once, so a market that attracts a
+ * founder every month would open a firm a month for every record's worth of firms, a flood the
+ * size of the town's weight. The founding builds as a pull of one over the weight a month, as the
+ * jobs engine's turnover builds, and is made when the pull reaches one whole (a market at the
+ * sample's size, weight 1, founds the month a founder is ready, as before).
+ */
+/**
+ * One month's step of a market's founding pull: the pull carried, plus one over the weight when
+ * this is the month's first look, and the founding made (the pull reduced by one) when it reaches
+ * one whole. A market at the sample's size (weight 1) is due every month it is asked.
+ */
+export function foundingPullStep(
+  held: { pull: number; month: string } | undefined,
+  month: string,
+  weight: number,
+): { pull: number; month: string; due: boolean } {
+  if (weight <= 1) return { pull: 0, month, due: true };
+  let pull = (held?.pull ?? 0) + (held?.month === month ? 0 : 1 / weight);
+  const due = pull >= 1;
+  if (due) pull -= 1;
+  return { pull, month, due };
+}
+
+function foundingDue(api: CoreAPI, market: Market): boolean {
+  if (market.weight <= 1) return true;
+  const table = store(api).table("foundingPulls");
+  const key = `${market.placeId}|${market.kindId}`;
+  const step = foundingPullStep(
+    table.get(key) as { pull: number; month: string } | undefined,
+    core(api).date.slice(0, 7),
+    market.weight,
+  );
+  table.put({ id: key, pull: step.pull, month: step.month } as never);
+  return step.due;
+}
+
 function found(
   api: CoreAPI,
   founderId: string,
@@ -2250,6 +2342,7 @@ function found(
 ): boolean {
   const c = core(api),
     p = (key: string) => api.parameter(key);
+  if (!foundingDue(api, market)) return false;
   const kindId = market.kindId;
   const founder = ownerPerson(c, founderId)!.person;
   const id = location
@@ -2566,7 +2659,7 @@ const ownerIdsByDay = new WeakMap<
 >();
 
 /** The people who own a business that is still open (full or counted), for a reader that must not draw them away from it. One scan a day. */
-export function openBusinessOwnerIds(api: CoreAPI): ReadonlySet<string> {
+export function ownersOfOpenBusinesses(api: CoreAPI): ReadonlySet<string> {
   const c = api.state as CoreState;
   if (!c.modules.has(BUSINESS_MODULE_ID)) return new Set();
   const held = ownerIdsByDay.get(c);
@@ -2749,6 +2842,7 @@ export const BUSINESS_MODULE: PreStartModule = {
       draws: { indexes: { byOrganization: { fields: ["organizationId"] } } },
       trading: {},
       foundings: {},
+      foundingPulls: {},
       successions: {},
       closures: {},
       ages: {},

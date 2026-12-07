@@ -22,17 +22,23 @@
 import { taxIndexOf } from "../tax-index";
 import type { GovernmentLevel } from "../government-level";
 import { corePlaceByKey } from "../place-lookup";
-import { placeLocalGovernmentUnits } from "../gov-rules/local-governments";
+import { placeLocalGovernmentUnits } from "./executive";
 import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
+import federalLines from "../data/country/federal-lines.json" with { type: "json" };
 import federal from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
 import openingCash from "../../../data/research/money/treasury-opening-cash.json" with { type: "json" };
 import localYears from "../data/budgets/local-fiscal-years.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
+import { roundExactProduct } from "../kernel/fixed-point";
 import { headsExecutive } from "../offices-executives";
 import priorGrowth from "../data/budgets/prior-year-growth.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import { keepsWhy } from "../why-kept";
-import { OFFICES_MODULE_ID } from "./offices";
+import {
+  officeSeats,
+  officesInJurisdiction,
+  servingTermsOnSeat,
+} from "./offices";
 import { lawApplied, TREASURY_ORGANIZATION_PREFIX } from "../law-reach/applied";
 import type {
   HistoryWriter,
@@ -47,6 +53,7 @@ import type { WorkPayrollJournalReceipt } from "../work-payroll-cash";
 import {
   countyGovernmentUnit,
   governmentUnitJurisdictionId,
+  islandMunicipalityResidents,
   type GovernmentUnitType,
 } from "../reference/government-units";
 import {
@@ -62,7 +69,6 @@ import salesTaxBase from "../data/laws/sales-tax-base.json" with { type: "json" 
 import propertyTaxCaps from "../data/laws/property-tax-caps.json" with { type: "json" };
 import {
   PROPERTY_TAX_AVERAGE_SOURCE,
-  registerPropertyTax,
   stateEffectiveRate,
 } from "../housing-property-tax";
 import { placeStateKey } from "../place-map";
@@ -71,10 +77,10 @@ import {
   startingLawRows,
   type LawChain,
   type LawRowInput,
-} from "../laws-starting";
+} from "../laws-in-force";
 import { resolveLawInForce, type LawInForceAnswer } from "../laws-in-force";
 import { corePlaceByJurisdictionId } from "../place-lookup";
-import { outsideGovernment } from "../outside-governments";
+import { outsideGovernment } from "./executive";
 import { withholdingFor, type WithholdingLine } from "../tax-withholding";
 import { recordIncomeTaxApplied } from "../tax-applied";
 import {
@@ -83,14 +89,18 @@ import {
   notifyTaxWithheld,
 } from "../tax-listeners";
 import {
+  type BudgetDrivers,
+  aidRevenueLines,
+  budgetDrivers,
   applySocialSecurityLevel,
   closeTreasuries,
   treasuryMonthsOf,
   treasuryMonthsPerYear,
   notePublicPay,
-  outsideAccountOf,
+  openOutsideAccountOf,
   sameGovernment,
   landTaxChange,
+  grantPassThrough,
 } from "../budgets-treasury";
 import {
   federalJurisdictionId,
@@ -99,6 +109,8 @@ import {
 import { syncServiceCharges } from "../budgets-service-charges";
 export { chargedServicesOf } from "../budgets-service-charges";
 import { isFeeLevelSeries } from "../fee-levels";
+import { carriersOf, fieldsOf } from "../module-fields";
+import { lawRowById, storedLawRowsOfSeries } from "./laws-reads";
 
 export {
   budgetInForce,
@@ -122,9 +134,6 @@ function sittingExecutiveOf(
   api: CoreAPI,
   gov: Pick<GovernmentRow, "id" | "organizationId" | "jurisdictionId">,
 ): string | null {
-  // A world without the offices module has no one to name.
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   // The offices name a local government by its unit (the treasury's
   // government key), a state by its key and the nation as "US".
   const keys = [
@@ -133,28 +142,18 @@ function sittingExecutiveOf(
     gov.id,
     gov.jurisdictionId,
   ];
+  // A world without the offices module has no one to name: the doors read none.
   let office: { id: string; kind: string } | undefined;
   for (const key of keys) {
     if (!key) continue;
-    office = (
-      offices.table("offices").query("byJurisdiction", [key]) as unknown as {
-        id: string;
-        kind: string;
-      }[]
-    ).find((o) => headsExecutive(o.kind));
+    office = officesInJurisdiction(api, key).find((o) =>
+      headsExecutive(o.kind),
+    );
     if (office) break;
   }
   if (!office) return null;
-  for (const seat of offices
-    .table("seats")
-    .query("byOffice", [office.id]) as unknown as { id: string }[]) {
-    const term = (
-      offices
-        .table("terms")
-        .query("bySeatStatus", [seat.id, "serving"]) as unknown as {
-        personId: string;
-      }[]
-    )[0];
+  for (const seat of officeSeats(api, office.id)) {
+    const term = servingTermsOnSeat(api, seat.id)[0];
     if (term?.personId) return term.personId;
   }
   return null;
@@ -257,11 +256,24 @@ export interface BudgetRow {
   /** Another state's budget: the country tier's row whose ledger it is a view of (outside-budgets). */
   readonly ledgerId?: string;
   /**
-   * What a state's or county's receipts scaled its Census base lines by when this budget was written
-   * (`receiptsFactor`; absent means 1). Kept on the row because the factor reads the treasury months of the
-   * year before, which fill in after a budget is adopted: a line's zero is read with the factor it was adopted with.
+   * Every spending line as it stands with no budget bill and no act: last year's line carried forward at this year's
+   * cost, receipts or people. The one zero a bill's raise is read against (`lineExtra`); the next year starts from it.
+   * The opening row's is the published file's, the one place the file is read.
    */
-  readonly receiptsFactor?: number;
+  readonly baseSpendingMinor?: Readonly<Record<string, number>>;
+  /** The world's people, prices, debt and yield this row's carried lines were written at; next year's lines move by the ratio. */
+  readonly drivers?: BudgetDrivers;
+  /** The budget this row's lines were carried forward from, and the treasury months whose collections set its revenue plan: the records the Trace box opens behind it. */
+  readonly carriedFrom?: string;
+  readonly collectedMonths?: readonly string[];
+  /** The month ("2026-04") the revenue plan stands for: the opening's, or the middle of the year whose collections set it. */
+  readonly revenuePlanMonth?: string;
+  /**
+   * What other governments' bills added to these lines (a federal grant line a bill raised, spent by the state,
+   * county or town that receives it), already in `spendingMinor` and not in `baseSpendingMinor`, so it reads as a
+   * raise. Kept so a later change is applied as the difference.
+   */
+  readonly passThroughMinor?: Readonly<Record<string, number>>;
 }
 
 interface WithholdingRecord {
@@ -443,9 +455,13 @@ function budgetHistory(
   }
 }
 
-export const BUDGETS_MODULE: PreStartModule = {
+const BUDGETS_MODULE: PreStartModule = {
   id: BUDGETS_MODULE_ID,
+  // The property tax terms in force, from the law, for the housing engine's bills.
+  propertyTax: (api, placeId) => propertyTaxTerms(api, placeId),
   preStart: { phase: "government", run: budgetHistory },
+  // What a bill that moved a federal grant line adds to the line a state, county or town spends that grant on.
+  budgetPassThrough: grantPassThrough,
   state: {
     schemaVersion: 1,
     tables: {
@@ -547,8 +563,8 @@ export const BUDGETS_MODULE: PreStartModule = {
  */
 function lawMeasureOf(api: CoreAPI, id: string): string | null {
   if (!id.startsWith("law:")) return id;
-  const laws = api.moduleState(LAWS_MODULE_ID).table("laws");
-  const row = (laws.get(id) ?? laws.get(id.split("#")[0]!)) as unknown as
+  const row = (lawRowById(api, id) ??
+    lawRowById(api, id.split("#")[0]!)) as unknown as
     { terms?: { enactedBy?: unknown } } | undefined;
   const measure = row?.terms?.enactedBy;
   return measure ? String(measure) : null;
@@ -678,9 +694,7 @@ function fundOpeningTreasury(
   if (!calibration)
     throw new Error(`No opening cash calibration for ${profile}`);
   const { id: governmentId, organizationId } = government;
-  const outside = outsideAccountOf(api);
-  if (!outside)
-    throw new Error(`No outside account for opening treasury ${governmentId}`);
+  const outside = openOutsideAccountOf(api);
   api.stopgap(calibration.stopgapId);
   const offset = worldOffsetUnit(
     api.state.seed,
@@ -833,7 +847,33 @@ const FEDERAL_ROW: BaseRow = {
 };
 /** Every government's base row for a place, by row name: the nation's and the place's own. */
 function baseRowsOf(stateKey: string): Partial<Record<BaseRowName, BaseRow>> {
-  return { federal: FEDERAL_ROW, ...bases.places[stateKey]?.governments };
+  const own = bases.places[stateKey]?.governments;
+  return { federal: FEDERAL_ROW, ...islandMunicipalityRow(own), ...own };
+}
+
+/**
+ * An island area's municipality (Guam's villages, the Northern Marianas'
+ * municipalities) has no published budget: the Census finance files cover the
+ * states, so the area's file holds a government row for the area alone. Its
+ * municipalities are funded by what the area's legislature appropriates to
+ * them, so the row is that appropriation, the area's own local aid a resident:
+ * the municipality's intergovernmental revenue, spent on its administration
+ * (council, mayor and departments).
+ * stopgapId: SG-GOV-island-municipality-budget
+ */
+function islandMunicipalityRow(
+  own: Partial<Record<BaseRowName, BaseRow>> | undefined,
+): Partial<Record<"city", BaseRow>> {
+  const aid = own?.state?.spending.localAid;
+  if (own?.city || !aid) return {};
+  return {
+    city: {
+      revenue: { intergovernmental: aid },
+      spending: { administration: aid },
+      stopgapId: "SG-GOV-island-municipality-budget",
+      source: own.state?.source,
+    },
+  };
 }
 
 /** A government's year at the published bases (calibration; play reads `budgetFor`). */
@@ -947,7 +987,12 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   // The town's own government: its city or village, or where the place has
   // none, the township that governs it.
   // (the same units the town's offices are seated for).
-  const local = placeLocalGovernmentUnits(corePlaceByKey(geoid));
+  // The town's own record names its units (a territory's key is not its Census
+  // code); a county-scope place stays looked up by the code its chain ends on.
+  const own = corePlaceByKey(chain.placeKey);
+  const local = placeLocalGovernmentUnits(
+    own?.scope === "locality" ? own : corePlaceByKey(geoid),
+  );
   const city = local.municipal[0] ?? local.townships[0];
   const county = chain.countyGeoids[0];
   const countyUnit = county ? countyGovernmentUnit(county) : null;
@@ -1012,7 +1057,9 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
             "municipal",
             townResidents,
           ),
-          residents: townResidents,
+          // An island municipality governs every village it covers; the town
+          // opened is one of them.
+          residents: islandMunicipalityResidents(city.id) ?? townResidents,
         },
         city.id,
         city.unitType,
@@ -1035,11 +1082,22 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
     const fy = fiscalYearOf(core.date, gov.fiscalYearStart);
     const stopgapId = baseRowsOf(chain.stateKey)[gov.base]?.stopgapId;
     if (stopgapId) api.stopgap(stopgapId);
-    table(api, "budgets").put(
-      budgetFor(api, gov, chain.stateKey, fy, `${fy}-${gov.fiscalYearStart}`, {
-        kind: "opening",
-      }) as unknown as ModuleRow,
+    const opening = budgetFor(
+      api,
+      gov,
+      chain.stateKey,
+      fy,
+      `${fy}-${gov.fiscalYearStart}`,
+      { kind: "opening" },
     );
+    table(api, "budgets").put({
+      ...opening,
+      baseSpendingMinor: opening.spendingMinor,
+      ...(gov.level === "federal" && budgetDrivers(api)
+        ? { drivers: budgetDrivers(api) }
+        : {}),
+      revenuePlanMonth: opening.startsOn.slice(0, 7),
+    } as unknown as ModuleRow);
     calendar.schedule({
       key: `adopt:${gov.id}:${fy + 1}`,
       date: `${fy + 1}-${gov.fiscalYearStart}`,
@@ -1085,11 +1143,10 @@ function scheduleOutsideRevenue(api: CoreAPI, after: string): void {
  * Laws that set a budget line's level (a dedicated levy, a share of one line
  * moved to another) are read by the treasury each month it closes and each
  * year a budget is adopted, so the line it pays is the line the law in force
- * sets. Law reach registers what runs them.
+ * sets. The law reach's module carries what runs them (`standingLineLaws`).
  */
-let standingLineLaws: ((api: CoreAPI) => void) | null = null;
-export function registerStandingLineLaws(run: (api: CoreAPI) => void): void {
-  standingLineLaws = run;
+function runStandingLineLaws(api: CoreAPI): void {
+  for (const run of fieldsOf(api.state, "standingLineLaws")) run(api);
 }
 
 /**
@@ -1101,22 +1158,15 @@ export function registerStandingLineLaws(run: (api: CoreAPI) => void): void {
 function closeMonth(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind !== "outside-revenue") return;
   remitPropertyTax(api, work.source);
-  standingLineLaws?.(api);
+  runStandingLineLaws(api);
   // stopgapId: SG-GOV-outside-revenue-monthly
   api.stopgap("SG-GOV-outside-revenue-monthly");
   closeTreasuries(api, work.source);
   // Standing programs a law has a treasury pay each month (a state's
-  // redistricting commission), registered by the engines that apply them.
-  for (const pay of monthlyPrograms) pay(api, work.source);
+  // redistricting commission), carried (`monthlyProgram`) by the modules of the engines that apply them.
+  for (const pay of fieldsOf(api.state, "monthlyProgram"))
+    pay(api, work.source);
   scheduleOutsideRevenue(api, api.state.date);
-}
-
-const monthlyPrograms: ((api: CoreAPI, source: Source) => void)[] = [];
-/** An engine registers a program its law has a treasury pay at each month's close. */
-export function registerMonthlyProgram(
-  pay: (api: CoreAPI, source: Source) => void,
-): void {
-  if (!monthlyPrograms.includes(pay)) monthlyPrograms.push(pay);
 }
 
 const GROCERY_EXEMPTION =
@@ -1153,7 +1203,6 @@ function baseExemptions(
  * are exempt where a grocery exemption is law. Re-run when a sales-tax law takes effect.
  */
 export function syncSalesTax(api: CoreAPI): void {
-  registerPropertyTax(propertyTaxTerms);
   taxCollector(api);
   if (!api.state.modules.has(BUDGETS_MODULE_ID)) return;
   const answer = lawInForce(api, "sales-tax");
@@ -1490,43 +1539,189 @@ export function baseBudget(
  * budgeted revenue must move; `outside-budgets.ts` does the same for the other
  * states from the country tier's ledgers). Other governments hold 1.
  */
-function collectionsOverBase(
+function collectedLastYear(
   api: CoreAPI,
   gov: GovernmentRow,
   fy: number,
-): number {
+): number | undefined {
   if (
     gov.level !== "federal" &&
     gov.level !== "state" &&
     gov.level !== "county"
   )
-    return 1;
+    return undefined;
   const from = `${fy - 1}-${gov.fiscalYearStart}`;
   const to = `${fy}-${gov.fiscalYearStart}`;
-  const expected = Object.values(
-    baseBudget(api, gov, fy - 1).revenueMinor,
-  ).reduce((a, v) => a + v, 0);
   let collected = 0;
   let months = 0;
   for (const m of treasuryMonthsOf(api, gov.id))
     if (m.date >= from && m.date < to) {
-      collected += m.collectedMinor - m.borrowedMinor;
+      // Its own receipts: what other governments' budgets paid it, and what it borrowed, are not its collections.
+      collected += m.collectedMinor - m.borrowedMinor - m.aidReceivedMinor;
       months += 1;
     }
-  return months === treasuryMonthsPerYear() && expected > 0
+  return months === treasuryMonthsPerYear() ? collected : undefined;
+}
+
+/** A budget's revenue lines the government raises itself: every line but the aid other governments pay it. */
+function ownRevenueMinor(revenue: Readonly<Record<string, number>>): number {
+  const aid = aidRevenueLines();
+  return Object.entries(revenue).reduce(
+    (sum, [line, v]) => (aid.has(line) ? sum : sum + v),
+    0,
+  );
+}
+
+/** The treasury months of the fiscal year before `fy`, by id: the records a re-budgeted plan was set from. */
+function collectedMonthIds(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+): string[] {
+  const from = `${fy - 1}-${gov.fiscalYearStart}`;
+  const to = `${fy}-${gov.fiscalYearStart}`;
+  return treasuryMonthsOf(api, gov.id)
+    .filter((m) => m.date >= from && m.date < to)
+    .map((m) => m.id);
+}
+
+function collectionsOverBase(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+): number | undefined {
+  const collected = collectedLastYear(api, gov, fy);
+  const expected = ownRevenueMinor(baseBudget(api, gov, fy - 1).revenueMinor);
+  return collected !== undefined && expected > 0
     ? collected / expected
-    : 1;
+    : undefined;
+}
+
+/** Where each federal spending line's dollars go: to households (benefits), or elsewhere (interest to bondholders, purchases). */
+const FEDERAL_DESTINATION = federalLines.lines as Readonly<
+  Record<string, string>
+>;
+
+/**
+ * How far a line's cost has moved since the budget it carries forward from was written. A federal line paid to
+ * households moves with the people the country's households hold and the world's prices; net interest with the
+ * debt owed and the yield on it; every other line with prices. A state's or county's lines move with what it
+ * collected last year over what its plan expected (a sliding scale, no threshold). Nothing here reads a
+ * published level: every ratio is between two moments of this world.
+ */
+function lineGrowth(
+  gov: GovernmentRow,
+  line: string,
+  prior: BudgetRow,
+  now: BudgetDrivers | undefined,
+  receipts: { over: number; under: number } | undefined,
+): { over: number[]; under: number[] } {
+  if (gov.level !== "federal")
+    return receipts
+      ? { over: [receipts.over], under: [receipts.under] }
+      : { over: [], under: [] };
+  const then = prior.drivers;
+  if (!then || !now) return { over: [], under: [] };
+  if (line === "netInterest")
+    return { over: [now.debt, now.yield], under: [then.debt, then.yield] };
+  return FEDERAL_DESTINATION[line] === "households"
+    ? { over: [now.people, now.prices], under: [then.people, then.prices] }
+    : { over: [now.prices], under: [then.prices] };
 }
 
 /**
- * The factor a government's spending follows: what a state or county collected
- * last fiscal year over its Census base. The nation's spending is voted, not
- * read from receipts (SG-GOV-spending-vote-state-county), so it holds 1.
+ * The year's lines before any bill: last year's adopted lines carried forward at this year's cost (`lineGrowth`).
+ * The published file is read only where there is no earlier budget, for the opening year.
  */
-function receiptsFactor(api: CoreAPI, gov: GovernmentRow, fy: number): number {
-  if (gov.level !== "state" && gov.level !== "county") return 1;
-  api.stopgap("SG-GOV-spending-vote-state-county");
-  return collectionsOverBase(api, gov, fy);
+function carriedLines(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+  published: BudgetRow,
+  own: BudgetRow | undefined,
+): {
+  spending: Record<string, number>;
+  drivers?: BudgetDrivers;
+  collected: number | undefined;
+  prior?: BudgetRow;
+} {
+  let prior: BudgetRow | undefined;
+  for (const b of budgetsOf(api, gov.id))
+    if (
+      b.fiscalYear < fy &&
+      b.baseSpendingMinor &&
+      (!prior || b.fiscalYear > prior.fiscalYear)
+    )
+      prior = b;
+  const collected = collectionsOverBase(api, gov, fy);
+  if (!prior) return { spending: { ...published.spendingMinor }, collected };
+  const drivers =
+    gov.level === "federal" ? (own?.drivers ?? budgetDrivers(api)) : undefined;
+  // A state's or county's lines follow what it collected over the plan it spent against.
+  const planned = ownRevenueMinor(prior.revenueMinor);
+  const took = collectedLastYear(api, gov, fy);
+  const receipts =
+    (gov.level === "state" || gov.level === "county") &&
+    prior.fiscalYear === fy - 1 &&
+    took !== undefined &&
+    planned > 0
+      ? { over: took, under: planned }
+      : undefined;
+  if (gov.level === "state" || gov.level === "county")
+    api.stopgap("SG-GOV-spending-vote-state-county");
+  const spending: Record<string, number> = {};
+  // Each line is last year's times its ratios, rounded once to the cent from
+  // the exact product (CTO, #9747 6991875920).
+  for (const [line, v] of Object.entries(prior.baseSpendingMinor!)) {
+    const growth = lineGrowth(gov, line, prior, drivers, receipts);
+    spending[line] = roundExactProduct(v, growth.over, growth.under);
+  }
+  for (const [line, v] of Object.entries(published.spendingMinor))
+    if (!(line in spending)) spending[line] = v;
+  return { spending, drivers, collected, prior };
+}
+
+/** The sum of what every registered pass-through adds to each line of a government's budget (`budgetPassThroughs`). */
+function passThroughOf(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  revenueMinor: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const through of fieldsOf(api.state, "budgetPassThrough"))
+    for (const [line, delta] of Object.entries(through(api, gov, revenueMinor)))
+      if (delta !== 0) out[line] = (out[line] ?? 0) + delta;
+  return out;
+}
+
+/**
+ * A federal bill moved a grant line: each state, county and town's budget in
+ * force takes the difference in what it spends that grant on, the same day,
+ * so the line it pays from changes when the extra aid starts to arrive.
+ */
+function refreshPassThroughs(api: CoreAPI): void {
+  for (const gov of governments(api)) {
+    if (gov.level === "federal") continue;
+    const budget = budgetsOf(api, gov.id)
+      .filter((b) => b.startsOn <= api.state.date)
+      .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0];
+    if (!budget) continue;
+    const next = passThroughOf(api, gov, budget.revenueMinor);
+    const was = budget.passThroughMinor ?? {};
+    const spending = { ...budget.spendingMinor };
+    let changed = false;
+    for (const line of new Set([...Object.keys(next), ...Object.keys(was)])) {
+      const delta = (next[line] ?? 0) - (was[line] ?? 0);
+      if (!delta) continue;
+      spending[line] = Math.max(0, (spending[line] ?? 0) + delta);
+      changed = true;
+    }
+    if (!changed) continue;
+    const row: Record<string, unknown> = { ...budget, spendingMinor: spending };
+    if (Object.keys(next).length) row["passThroughMinor"] = next;
+    else delete row["passThroughMinor"];
+    table(api, "budgets").put(row as unknown as ModuleRow);
+  }
 }
 
 function legislatedBudget(
@@ -1544,33 +1739,57 @@ function legislatedBudget(
     api.state.date,
     adoptedBy,
   );
-  // A state or county spends in proportion to what it collected last fiscal
-  // year over what its plan expected (a sliding scale, no threshold).
-  const receipts = receiptsFactor(api, gov, fy);
+  const own = budgetsOf(api, gov.id).find((b) => b.fiscalYear === fy);
+  const {
+    spending: carried,
+    drivers,
+    collected,
+    prior,
+  } = carriedLines(api, gov, fy, base, own);
   // Revenue is re-budgeted every year from what the government collected under
   // the law in force, in the published mix of lines.
-  const collected = collectionsOverBase(api, gov, fy);
+  // Aid other governments pay stays as its payer's budget and any law set it: it does not follow this
+  // government's own collections, which would carry last year's aid (a law's included) into this year twice.
+  const aid = aidRevenueLines();
   const revenue = Object.fromEntries(
     Object.entries(base.revenueMinor).map(([line, v]) => [
       line,
-      Math.round(v * collected),
+      aid.has(line) ? v : Math.round(v * (collected ?? 1)),
     ]),
   );
-  const spending = Object.fromEntries(
-    Object.entries(base.spendingMinor).map(([line, v]) => [
-      line,
-      Math.round(v * receipts),
-    ]),
-  );
+  const spending = { ...carried };
   for (const set of [enactedBudgetChanges(api, gov.id), changes])
     for (const [line, delta] of Object.entries(set))
       spending[line] = Math.max(0, (spending[line] ?? 0) + delta);
+  const through = passThroughOf(api, gov, revenue);
+  for (const [line, delta] of Object.entries(through))
+    spending[line] = Math.max(0, (spending[line] ?? 0) + delta);
+  // A plan set from a year's collections stands at that year's middle; a plan that was not re-budgeted keeps its month.
+  const planMonth =
+    collected !== undefined
+      ? monthsBefore(base.startsOn, treasuryMonthsPerYear() / 2)
+      : (own?.revenuePlanMonth ??
+        prior?.revenuePlanMonth ??
+        base.startsOn.slice(0, 7));
   return {
     ...base,
     revenueMinor: revenue,
     spendingMinor: spending,
-    receiptsFactor: receipts,
+    baseSpendingMinor: carried,
+    ...(Object.keys(through).length ? { passThroughMinor: through } : {}),
+    ...(prior ? { carriedFrom: prior.id } : {}),
+    ...(collected !== undefined
+      ? { collectedMonths: collectedMonthIds(api, gov, fy) }
+      : {}),
+    ...(drivers ? { drivers } : {}),
+    revenuePlanMonth: planMonth,
   };
+}
+
+function monthsBefore(date: string, months: number): string {
+  const d = new Date(`${date.slice(0, 7)}-01T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() - months);
+  return d.toISOString().slice(0, 7);
 }
 
 /**
@@ -1692,10 +1911,9 @@ export function lineWithoutBills(
   fy: number,
   line: string,
 ): number {
-  // The row for the year carries the receipts factor it was written with, so the zero is the line as it was
-  // scaled then; today's factor reads treasury months that filled in after the budget was adopted.
+  // The row for the year keeps its own lines as they stood with no bill, so the zero is read from the row.
   const row = budgetsOf(api, gov.id).find((b) => b.fiscalYear === fy);
-  if (row?.receiptsFactor !== undefined) return lineBase(api, gov, row, line);
+  if (row?.baseSpendingMinor) return row.baseSpendingMinor[line] ?? 0;
   return Math.max(
     0,
     adoptedLine(api, gov, fy, line) -
@@ -1704,26 +1922,10 @@ export function lineWithoutBills(
 }
 
 /**
- * A line as the government's receipts scale its Census base, with no bill and no act: the zero a budget row's
- * line is read against. The factor is the one the row was written with, not today's (see `BudgetRow.receiptsFactor`).
- */
-function lineBase(
-  api: CoreAPI,
-  gov: GovernmentRow,
-  budget: BudgetRow,
-  line: string,
-): number {
-  return Math.round(
-    (baseBudget(api, gov, budget.fiscalYear).spendingMinor[line] ?? 0) *
-      (budget.receiptsFactor ?? 1),
-  );
-}
-
-/**
  * A line's spending above what it would be with no budget bill and no act: the budget row's line less
- * `lineBase`, so every bill the body enacted and every act that amended the line counts. The one reading of
+ * the row's own no-bill line, so every bill the body enacted and every act that amended the line counts. The one reading of
  * "how far a line stands above its base" (owner rule: one engine per mechanic). Subtracting `baseBudget`
- * from a line is wrong for a state or county, whose adopted lines are scaled by `receiptsFactor`, which
+ * from a line is wrong for every government, whose lines carry forward from last year's, which
  * `baseBudget` leaves out: a line no bill raised read as raised (Whitney, Nevada: 475,182,513 of a county's
  * housing line), and a factor below one hid a real raise (Fort Carson, Colorado). A guard
  * (tests/guards/line-extra.test.ts) fails when a reader subtracts it again.
@@ -1756,23 +1958,18 @@ export function putBudget(api: CoreAPI, budget: BudgetRow): void {
   table(api, "budgets").put(budget as unknown as ModuleRow);
 }
 
-let councilBudgetVote:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => BudgetRow | null) | null =
-  null;
-/** The legislature engine registers how a council votes its budget. */
-export function registerBudgetVote(
-  vote: (api: CoreAPI, gov: GovernmentRow, fy: number) => BudgetRow | null,
-): void {
-  councilBudgetVote = vote;
-}
-
-let councilBudgetHearing:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => void) | null = null;
-/** The legislature engine registers how a council holds its public hearing on the budget it will vote. */
-export function registerBudgetHearing(
-  hearing: (api: CoreAPI, gov: GovernmentRow, fy: number) => void,
-): void {
-  councilBudgetHearing = hearing;
+/** How a council votes its budget: the legislature's module carries it (`budgetVote`), the first carrier answers. */
+function councilBudgetVote(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+): BudgetRow | null {
+  const voted = carriersOf(api.state, "budgetVote")[0]?.budgetVote?.(
+    api,
+    gov,
+    fy,
+  );
+  return (voted as BudgetRow | null | undefined) ?? null;
 }
 
 /** The day a government's public hearing on its next budget falls: the hearing lead before the year starts. */
@@ -1811,20 +2008,12 @@ function holdBudgetHearing(
   const gov = table(api, "governments").get(
     work.sourceRecordIds[0]!,
   ) as unknown as GovernmentRow;
-  councilBudgetHearing?.(
+  // The legislature's module carries how a council holds its public hearing on the budget it will vote (`budgetHearing`).
+  carriersOf(api.state, "budgetHearing")[0]?.budgetHearing?.(
     api,
     gov,
     fiscalYearOf(api.state.date, gov.fiscalYearStart) + 1,
   );
-}
-
-let budgetVoteWaits:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => boolean) | null = null;
-/** The legislature engine says when a body's meeting votes the year's budget instead of the calendar. */
-export function registerBudgetVoteWaits(
-  waits: (api: CoreAPI, gov: GovernmentRow, fy: number) => boolean,
-): void {
-  budgetVoteWaits = waits;
 }
 
 function adoptBudget(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
@@ -1834,7 +2023,11 @@ function adoptBudget(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   ) as unknown as GovernmentRow;
   const fy = fiscalYearOf(api.state.date, gov.fiscalYearStart);
   // A body that meets votes its budget at its meeting that day (or already has).
-  if (budgetVoteWaits?.(api, gov, fy)) return;
+  // The legislature's module says when a body's meeting votes the year's budget instead of the calendar (`budgetVoteWaits`).
+  if (
+    carriersOf(api.state, "budgetVoteWaits")[0]?.budgetVoteWaits?.(api, gov, fy)
+  )
+    return;
   adoptYear(api, gov, fy, work.source);
 }
 
@@ -1862,7 +2055,7 @@ function adoptYear(
 ): void {
   // The town's council votes its own budget where the legislature engine runs.
   const enactedBefore = { ...enactedBudgetChanges(api, gov.id) };
-  const voted = councilBudgetVote?.(api, gov, fy) ?? null;
+  const voted = councilBudgetVote(api, gov, fy);
   let budget: BudgetRow;
   if (voted) budget = voted;
   else {
@@ -1871,7 +2064,7 @@ function adoptYear(
     budget = carriedBudget(api, gov, fy, { kind: "rule" });
   }
   // The year's budget carries what the laws that set a line's level say.
-  standingLineLaws?.(api);
+  runStandingLineLaws(api);
   // The notice names who adopted it: the body's vote, or the carry-forward rule.
   api.emit({
     id: `budget-adopted:${budget.id}`,
@@ -1921,6 +2114,8 @@ function adoptYear(
           level: gov.level,
           line,
           deltaMinor: String(delta),
+          // The cut's share of the line it came from, which the director weighs the department head's visit by.
+          ...cutShareFact(budget.spendingMinor[line], delta),
           ...executiveFact(api, gov, delta),
           measureId: `budget:${gov.id}:${fy}`,
         },
@@ -1935,6 +2130,18 @@ function adoptYear(
     sourceRecordIds: [gov.id],
   });
   scheduleBudgetHearing(api, gov, fy + 1, api.state.date);
+}
+
+/** The share of a line a cut took, 0 to 1 (the line as adopted, after the cut, and the cut): none for a raise. */
+function cutShareFact(
+  adoptedMinor: number | undefined,
+  delta: number,
+): { share?: string } {
+  if (delta >= 0 || adoptedMinor === undefined) return {};
+  const cut = -delta;
+  const before = adoptedMinor + cut;
+  if (before <= 0) return {};
+  return { share: String(Math.min(1, cut / before)) };
 }
 
 /** The government account a law row's jurisdiction pays into. */
@@ -1995,10 +2202,7 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .query("bySeriesOnly", [series]) as unknown as readonly LawRowInput[];
+    const recorded = storedLawRowsOfSeries(api, series);
     const seen = new Set(recorded.map((r) => r.id));
     return resolveLawInForce({
       series,
@@ -2387,26 +2591,58 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   // Against the last paycheck of the same kind (a job's payroll, a stipend):
   // a stipend taxed on other lines than a job's pay is not a law's change.
   const kind = (r: WithholdingRecord) => r.payrollReceiptId.split(":")[0];
-  const earlier = withholdingOf(api, record.personId)
+  const earlierOnes = withholdingOf(api, record.personId)
     .filter(
       (r) =>
         r.id !== record.id && r.date < record.date && kind(r) === kind(record),
     )
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const rows = (r: WithholdingRecord) =>
-    new Map(r.lines.map((l) => [`${l.level}|${l.tax}`, l.lawId]));
-  const before = rows(earlier),
-    now = rows(record);
-  const changed = record.lines.find(
-    (l) => (before.get(`${l.level}|${l.tax}`) ?? "") !== l.lawId,
-  );
-  const dropped = earlier.lines.find((l) => !now.has(`${l.level}|${l.tax}`));
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.tax}`;
+  const now = new Set(record.lines.map(keyOf));
+  // A line comes and goes with the size of the pay: a short week under the
+  // withholding floor takes nothing at that level, and the next full week
+  // takes it again. That is no law's change. So a line is read against the
+  // last paycheck that carried it, and a line no earlier paycheck carried, or
+  // one that drops out, counts only when its law row began after the last
+  // paycheck or ended by this one (King William, Virginia, seed
+  // c201bbff-d974-43cf-8b16-058cbfc31d36: the federal income tax "landed" on
+  // the player 13 times in a year, each with a mood and stress impulse and a
+  // Journal line).
+  const lastWith = (key: string) => {
+    for (const r of earlierOnes) {
+      const line = r.lines.find((l) => keyOf(l) === key);
+      if (line) return { r, line };
+    }
+    return undefined;
+  };
+  const lawOf = (lawId: string) =>
+    lawRowById(api, lawId) ?? lawRowById(api, lawId.split("#")[0]!);
+  const began = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || row.effectiveDate > earlier.date;
+  };
+  const ended = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || (row.endDate !== null && row.endDate <= record.date);
+  };
+  let from: WithholdingRecord = earlier;
+  const changed = record.lines.find((l) => {
+    const last = lastWith(keyOf(l));
+    if (!last) return began(l.lawId);
+    if (last.line.lawId === l.lawId) return false;
+    from = last.r;
+    return true;
+  });
+  const dropped = changed
+    ? undefined
+    : earlier.lines.find((l) => !now.has(keyOf(l)) && ended(l.lawId));
   const cause = changed ?? dropped;
   if (!cause) return;
   const take = (r: WithholdingRecord) =>
     1 - r.lines.reduce((n, l) => n + l.minor, 0) / r.paidMinor;
-  const was = take(earlier);
+  const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
     (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
@@ -2419,7 +2655,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     // The law's own change: what its line took of pay then against now, never
     // a bigger or smaller take from the other lines (a graduated rate, a
     // different pay period).
-    share: (lineShare(earlier, cause) - lineShare(record, cause)) / was,
+    share: (lineShare(from, cause) - lineShare(record, cause)) / was,
   });
 }
 
@@ -2524,6 +2760,7 @@ export function amendBudget(
     },
   };
   table(api, "budgets").put(amended as unknown as ModuleRow);
+  if (gov.level === "federal" && !revenue) refreshPassThroughs(api);
   // The change reaches whatever that line pays for (law-effects handlers).
   api.emit({
     id: `budget-line-changed:${budget.id}:${input.line}:${input.measureId}`,
@@ -2544,6 +2781,13 @@ export function amendBudget(
       line: input.line,
       deltaMinor: String(input.deltaMinor),
       ...(revenue ? {} : executiveFact(api, gov, input.deltaMinor)),
+      // The cut's share of the line it came from, which the director weighs the department head's visit by.
+      ...(revenue
+        ? {}
+        : cutShareFact(
+            (budget.spendingMinor[input.line] ?? 0) + input.deltaMinor,
+            input.deltaMinor,
+          )),
       measureId: input.measureId,
       carried: input.carry ? "yes" : "no",
       side: revenue ? "revenue" : "spending",
@@ -2739,3 +2983,5 @@ export {
 } from "./employer-taxes";
 // Re-exported so the climate engine reads the states' bases through this entry (families guard).
 export { residentsOf, STATES } from "./outside-budgets";
+// The director reads the awards a government made (and their bids) through this entry.
+export { awardsOn } from "./contracts";

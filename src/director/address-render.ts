@@ -10,16 +10,19 @@
  * so the words never change after it was given and never differ by who reads
  * them.
  */
-import { SENTENCE_WORDS } from "../english/english-composition";
+import { historyOf } from "../core2/past";
+import { joinPieces } from "../english/english-composition";
+import { articleMarked, saidArticles } from "../english/grounded-english";
 import {
   OPENING_SPEECH_BANK,
   type OpeningLevel,
 } from "../english/english-opening-speech";
 import type { PartTie } from "../english/bank-parts";
+import { OUTLINE_BANK_PARTS } from "../english/outline-planner";
 import { ADDRESS_FACT } from "./opening-facts";
 import { P } from "../core2/parameters";
 import type { CoreState } from "../core2/types";
-import { markWordsStopgap } from "./stopgaps";
+import { markWordsStopgap } from "../core2/stopgaps";
 
 /** One sentence of an address, as its record keeps it. */
 export interface SaidSentence {
@@ -38,12 +41,21 @@ export interface SaidSentence {
   readonly sources: readonly string[];
 }
 
-const TEXT_OF = new Map(
-  OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.text] as const),
-);
-const USES_OF = new Map(
-  OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.uses] as const),
-);
+// The inaugural's pieces come from the outline planner's bank (the Story
+// lead, Nov 24); every other address's from the opening-speech bank.
+const OUTLINE_PARTS = OUTLINE_BANK_PARTS as readonly {
+  key: string;
+  text: string;
+  uses: readonly { subject: string; tie?: PartTie }[];
+}[];
+const TEXT_OF = new Map([
+  ...OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.text] as const),
+  ...OUTLINE_PARTS.map((part) => [part.key, part.text] as const),
+]);
+const USES_OF = new Map<string, readonly { subject: string; tie?: PartTie }[]>([
+  ...OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.uses] as const),
+  ...OUTLINE_PARTS.map((part) => [part.key, part.uses] as const),
+]);
 const SLOT = /\{([\w-]+)\}/g;
 
 /**
@@ -56,31 +68,28 @@ const SLOT = /\{([\w-]+)\}/g;
 export function sentenceText(
   sentence: Pick<SaidSentence, "pieces" | "values" | "bare">,
 ): string {
-  let text = "";
-  for (const key of sentence.pieces) {
-    const template = TEXT_OF.get(key);
-    if (template === undefined) continue;
-    const filled = template.replace(
-      SLOT,
-      (slot, name: string, at: number, whole: string) =>
-        sentence.bare?.[name] !== undefined &&
-        /[,'’]/.test(whole.charAt(at + slot.length))
-          ? sentence.bare[name]!
-          : (sentence.values[name] ?? ""),
-    );
-    // A word that takes a capital only at a sentence's start is said lower
-    // case after a piece that ends on a comma ("Because I hold that ...,
-    // don't look for my name ..."; the Story lead's read of #9831, Alaska).
-    const first = /^[^\s,]+/.exec(filled)?.[P.zero] ?? "";
-    const piece =
-      !text || /[.!?]["”]?$/.test(text)
-        ? filled.charAt(P.zero).toUpperCase() + filled.slice(P.one)
-        : /,$/.test(text) && SENTENCE_WORDS.has(first)
-          ? filled.charAt(P.zero).toLowerCase() + filled.slice(P.one)
-          : filled;
-    text = text ? `${text} ${piece}` : piece;
-  }
-  return text.replace(/,+(?=[.!?;:)"”])/g, "");
+  return joinPieces(
+    sentence.pieces.flatMap((key) => {
+      const template = TEXT_OF.get(key);
+      if (template === undefined) return [];
+      return [
+        saidArticles(
+          template.replace(
+            SLOT,
+            (slot, name: string, at: number, whole: string) =>
+              articleMarked(
+                whole,
+                at,
+                sentence.bare?.[name] !== undefined &&
+                  /[,'’]/.test(whole.charAt(at + slot.length))
+                  ? sentence.bare[name]!
+                  : (sentence.values[name] ?? ""),
+              ),
+          ),
+        ),
+      ];
+    }),
+  );
 }
 
 /**
@@ -158,7 +167,9 @@ export function earlierAddressPieces(
 ): string[] {
   // stopgapId: SG-WORDS-address-pieces-log-scan
   markWordsStopgap("SG-WORDS-address-pieces-log-scan");
-  return [...core.durableLog.values()]
+  // Every address given in play, from the nation's history (a scan of all
+  // of it, which is the stopgap above).
+  return historyOf(core, { nation: true }, { from: "played" })
     .filter(
       (row) =>
         // Before today, so the day's own address, once recorded, composes

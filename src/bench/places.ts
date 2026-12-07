@@ -1,9 +1,10 @@
 // "Go to": the town's places from its organizations and the art library,
 // who works there, who's there now and what the player can do there.
 import { personWorkOf } from "../core2/person-work";
+import fundingData from "../core2/data/opening-income-funding.json" with { type: "json" };
 import { ageOnDate } from "../core2/kernel/dates";
 import { coreAPI, fillInPerson } from "../core2/state";
-import { OFFICES_MODULE_ID, townSeats } from "../core2/modules/offices";
+import { termsOfPerson, townSeats } from "../core2/modules/offices";
 import { upcomingMeeting } from "../core2/modules/office-day";
 import { workSpansOnDateV1 } from "../core2/work-spans-v1";
 import { organizationName } from "../director/words";
@@ -11,7 +12,7 @@ import { backdropStaging } from "./staging";
 import { backdropFor, orgPlace, staffOf, peopleHere } from "./scene";
 import { isOnShift } from "./shift";
 import { hasBackdrop } from "./backdrop-places";
-import type { PlayerPacketV1 } from "../core2/player-v1";
+import type { PlayerPacketV1 } from "../core2/modules/world";
 import type { CoreState } from "../core2/types";
 
 // Engineering page size for the list, not a model value.
@@ -19,6 +20,17 @@ const LISTED = 40;
 // Engineering sizes for a card's "who is there" line and the default hour.
 const PRESENT_NAMED = 2;
 const NOON = 12 * 60;
+
+/**
+ * The organization records that only move money (the retirement paying
+ * accounts and the outside payment flow), named by the one data file that
+ * makes them. They have no building and no staff, so they are not places a
+ * player can go.
+ */
+export const PAYER_RECORD_CLASSIFICATIONS: ReadonlySet<string> = new Set([
+  ...fundingData.eligiblePayerClassifications,
+  fundingData.contributorClassification,
+]);
 
 /** And the state's offices, where an officeholder's work takes them. */
 const STATE_OFFICES = new Set(["sector:state-government-office"]);
@@ -169,17 +181,19 @@ export function townPlaces(
   // office, while they hold a seat on its body or its body meets today.
   // An office listed only for being an office stays out (owner, Oct 26).
   const civic = civicBusiness(core, playerId);
-  const official = coreAPI(core)
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("byPerson", [playerId])
-    .some((row) => (row as { status?: string }).status === "serving");
+  const official = termsOfPerson(coreAPI(core), playerId).some(
+    (term) => term.status === "serving",
+  );
   const rows = [...core.organizations.values()]
     .filter(
       (org) =>
         org.placeId === player.placeId || civic.has(org.name.toLowerCase()),
     )
     .flatMap((org) => {
+      // A payer record (the town's retirement-income paying account) holds
+      // money, not a building: never a place to go (owner, Nov 16:
+      // "Grano, North Dakota retirement-income paying account" was listed).
+      if (PAYER_RECORD_CLASSIFICATIONS.has(org.classification ?? "")) return [];
       const place = orgPlace(core, org.id);
       if (!place || !hasBackdrop(place)) return [];
       const { full, counted } = staffOf(core, org.id);
@@ -256,9 +270,12 @@ export function townPlaces(
           // What the player can do there right now: the core's own offers.
           actions,
           reasons: listed,
-          presentNames: here.slice(0, PRESENT_NAMED).map((id) => {
+          present: here.slice(0, PRESENT_NAMED).map((id) => {
             const row = core.people.get(id)!;
-            return `${row.givenName} ${row.familyName}`;
+            return {
+              personId: id,
+              name: `${row.givenName} ${row.familyName}`,
+            };
           }),
           presentCount: here.length,
           presentation: { imageUrl: backdropFor(core, place, minute).url },

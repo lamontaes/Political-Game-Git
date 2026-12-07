@@ -1,0 +1,31 @@
+{
+  "id": "a-resident-asked-to-run-is-told-the-door-stays-open-until-filing-closes",
+  "kind": "moment",
+  "summary": "Someone asked to run says they need time, and the asker tells them the offer holds until the filing period closes in {place}.",
+  "realLife": "Filing for local office happens in a fixed window set by election officials, so a prospective candidate can decide any day until it closes.",
+  "sources": [
+    "https://www.ncsbe.gov/news/events/candidate-filing-period-even-numbered-year-municipal-elections-2026",
+    "https://www.sos.mn.gov/about-the-office/news-room/candidate-filing-period-now-open/"
+  ],
+  "fits": ["campaign", "home"],
+  "slots": ["{place}"],
+  "gates": ["A filing window is open.", "The person has been asked to run."],
+  "weights": ["Days left in the filing window"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The place's filing-period records carry the deadline.",
+  "turns": [
+    {
+      "turn": "files-in-time",
+      "what": "The person files before the window closes.",
+      "pulledBy": "Neighbors keep asking.",
+      "writesBack": "A filing on the clerk's record."
+    },
+    {
+      "turn": "lets-it-lapse",
+      "what": "The window closes with no filing.",
+      "pulledBy": "Doubt or no support.",
+      "writesBack": "No candidacy, and the ask is remembered."
+    }
+  ]
+}

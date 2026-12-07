@@ -21,7 +21,12 @@
  * writer (`keepCount`) and seated by the one term writer (`seatWinner`).
  */
 import { bookkeeping } from "../bookkeeping";
-import { addDays, ageInYears, makeIsoDate } from "../kernel/dates";
+import {
+  addDays,
+  ageInYears,
+  makeIsoDate,
+  nthWeekdayOfMonth,
+} from "../kernel/dates";
 import {
   countMargin,
   insideRecountMargin,
@@ -55,9 +60,18 @@ import {
   type PlaceResult,
   type RacePlace,
   type SampleVoter,
+  ownMoves,
   countParties,
   partyFieldEntries,
 } from "../electorate";
+import { VOTING_MODULE_ID } from "../voting-module-id";
+import {
+  carryLeans,
+  keptPlaces,
+  leanRow,
+  setOpeningLean as setOpeningLeanRow,
+  type LeanRow,
+} from "../place-leans";
 import {
   applyElectionLaws,
   barredFromVoting,
@@ -67,7 +81,7 @@ import {
   electionLawTurnoutCost,
   automaticRegistrationInForce,
   sameDayRegistrationInForce,
-} from "../law-reach/group-a-voting";
+} from "../laws-in-force";
 import {
   countedParts,
   ensureKeptOff,
@@ -103,9 +117,9 @@ import {
   raceScope,
   standingPool,
 } from "../candidate-pool";
-import { workFromHome } from "../coarse-place";
+import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
-import { closenessBetween } from "../closeness";
+import { feelingBetween } from "../closeness";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -141,9 +155,9 @@ import {
   ELECTIONS_MODULE_ID,
   ballot,
   isLocalFamily,
-  registerWardResidency,
   keepPetitionCheck,
   openPetition,
+  resizePetition,
   petitionOf,
   petitionSigners,
   petitionSignatures,
@@ -166,8 +180,6 @@ import {
   impressionOf,
   parsePlatform,
   pledgesOf,
-  registerDoorChoice,
-  registerPetitionRoll,
   type DoorVisit,
   type PledgeRow,
 } from "./campaigns";
@@ -175,7 +187,6 @@ import { caseWarmthsOf } from "./constituent-cases";
 import {
   isOutsideOffice,
   OFFICES_MODULE_ID,
-  registerSpecialElections,
   seatWinner,
   townSeats,
   endServingTerms,
@@ -184,6 +195,17 @@ import {
   electedWithGovernorOnTicket,
   unheldVacancyWon,
   type TermRow,
+  setSeatElectionYear,
+  officeById,
+  officeSeats,
+  servingTermsOnSeat,
+  termById,
+  seatById,
+  termsOfPerson,
+  vacancyById,
+  endedTermsOnSeat,
+  allOffices,
+  allSeats,
 } from "./offices";
 import {
   INDEPENDENT,
@@ -212,13 +234,19 @@ import {
   stateParties,
 } from "./parties";
 import { ballotCuesOf, ballotForms, ballotOrderRule } from "../ballot-order";
-import { caucusSide, nationalParty, partySide } from "../appointments";
-import { promisesOf, recordAppeal, votesOf, type RecordReason } from "./record";
+import { caucusSide, nationalParty, partySide } from "../party-sides";
+import {
+  promisesOf,
+  recordAppeal,
+  votesCast,
+  type RecordReason,
+} from "./record";
 import {
   candidacyModule,
   CANDIDACY_MODULE_ID,
-  registerClosedContestWeighed,
+  partyFieldsNominee,
 } from "./candidacy";
+import { historyMode } from "../electorate-century";
 import {
   agreementWith,
   countedStanceProfile,
@@ -254,7 +282,7 @@ import {
   type CandidateReasons,
 } from "../electorate-inputs";
 import { residentsRuntime } from "./residents";
-import { scandalsOf } from "./corruption";
+import { scandalsOf } from "../laws-in-force";
 import { convictionsOf } from "./justice";
 import { newsKey, trustWeight } from "./news";
 import { keepsWhy } from "../why-kept";
@@ -271,7 +299,7 @@ function electionsParameter(key: string): number {
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
 
-export const VOTING_MODULE_ID = "core2-voting-v1";
+export { VOTING_MODULE_ID };
 
 /** One named person's vote, with its reasons. */
 export interface BallotRow {
@@ -459,8 +487,18 @@ export interface CountedBallotRow {
   readonly weight: number;
 }
 
-export const VOTING_MODULE: CoreModule = {
+const VOTING_MODULE: CoreModule = {
   id: VOTING_MODULE_ID,
+  // A vacancy's special election runs as a real race: the town's own seats first,
+  // then, where the world's races are open (`openSpecialRace` asks), the seats it counts.
+  specialElections: (api, race: Parameters<typeof openSpecialRace>[1]) => {
+    const contest = specialContestFor(api, race);
+    if (contest) {
+      scheduleContest(api, contest);
+      return true;
+    }
+    return openSpecialRace(api, race);
+  },
   state: {
     schemaVersion: 1,
     tables: {
@@ -491,6 +529,8 @@ export const VOTING_MODULE: CoreModule = {
       recounts: {},
       /** Each place's votes in a contest, counted coarsely. */
       places: { indexes: { byContest: { fields: ["contestId"] } } },
+      /** Where each counted place's people stand now: one row a place, moved by its own last result (place-leans.ts). */
+      leans: {},
       /** Each contest's returns as the night reports them, place by place. */
       returns: {},
       /** The races the town doesn't vote in: each seat's race and the presidency's electors. */
@@ -509,9 +549,18 @@ export const VOTING_MODULE: CoreModule = {
     },
   },
   onCalendarWork: votingCalendarWork,
-  // A filing's petition opens the day it is filed, and the clerk's check of
-  // it goes on the calendar (`openFilingPetition`).
-  eventKinds: ["candidate-filed", "concession"],
+  // What the voting engine gives the engines that cannot import it (they are
+  // read by it): see `CoreModule` (doorChoice, petitionRoll,
+  // closedContestWeighed, wardResidency). Each is read through the installed
+  // modules, so they are in force wherever this engine is installed.
+  doorChoice: doorChoiceOf,
+  petitionRoll: onRollToday,
+  closedContestWeighed: closeAtOpening,
+  wardResidency: candidateInWard,
+  // A filing's petition opens the day it is filed, or the day its candidate
+  // announced, and the clerk's check of it goes on the calendar once it is
+  // filed (`openFilingPetition`).
+  eventKinds: ["candidate-filed", "candidate-announced", "concession"],
   onEvent: (api, event) => {
     if (event.kind === "concession") {
       answerRecountOffer(api, event);
@@ -520,6 +569,7 @@ export const VOTING_MODULE: CoreModule = {
     const filingId = event.facts?.filingId;
     if (typeof filingId !== "string") return;
     openFilingPetition(api, filingId);
+    if (event.kind === "candidate-announced") return;
     // A governor candidate whose state's law joins the ticket at filing
     // files with a running mate.
     const contestId = event.facts?.contestId;
@@ -550,25 +600,12 @@ export function openVoting(core: CoreState): void {
   if (!core.modules.has(CANDIDACY_MODULE_ID))
     registerModule(core, candidacyModule);
   const api = coreAPI(core);
-  registerWardResidency(candidateInWard);
-  registerDoorChoice(doorChoiceOf);
-  registerPetitionRoll(onRollToday);
   rememberOpeningElectorate(api);
   pollingPlaces(api);
   // The world opens already in motion: who is registered, and who moved
   // lately and has not yet registered at the new address.
   registrations(api);
   scheduleRegistrationReview(api);
-  // A vacancy's special election runs as a real race.
-  registerSpecialElections((a, race) => {
-    if (!a.state.modules.has(VOTING_MODULE_ID)) return false;
-    const contest = specialContestFor(a, race);
-    if (contest) scheduleContest(a, contest);
-    return contest !== null;
-  });
-  // A race whose filing closed before the record began is finished once
-  // candidacy has weighed it, so its own runners stand before any stand-in.
-  registerClosedContestWeighed(closeAtOpening);
   for (const contest of api
     .moduleState(ELECTIONS_MODULE_ID)
     .table("contests")
@@ -675,9 +712,17 @@ function openFilingPetition(api: CoreAPI, filingId: string): void {
     .moduleState(ELECTIONS_MODULE_ID)
     .table("filings")
     .get(filingId) as unknown as FilingRow | undefined;
-  if (filing?.status !== "petitioning") return;
+  if (filing?.status !== "petitioning" && filing?.status !== "announced")
+    return;
   const held = petitionOf(api, filingId);
-  if (held && !held.check && held.opened === filing.filedOn) return;
+  // The petition an announced candidate circulated is the one they file:
+  // its signatures stand, and the law of the side they file on sizes it.
+  const carried =
+    !!held &&
+    !held.check &&
+    !!filing.announcedOn &&
+    held.opened === filing.announcedOn;
+  if (held && !held.check && held.opened === filing.filedOn && !carried) return;
   const contest = api
     .moduleState(ELECTIONS_MODULE_ID)
     .table("contests")
@@ -687,10 +732,12 @@ function openFilingPetition(api: CoreAPI, filingId: string): void {
     contest,
     filingSideFor(api, contest, filing.party),
   ).petition;
-  const petition = openPetition(api, filing, {
-    rule,
-    needed: petitionNeededHere(api, contest, rule, filing.party ?? null),
-  });
+  const needed = petitionNeededHere(api, contest, rule, filing.party ?? null);
+  const petition = carried
+    ? resizePetition(api, held!, { rule, needed })
+    : openPetition(api, filing, { rule, needed });
+  // The clerk checks a petition only once it is filed.
+  if (filing.status === "announced") return;
   // Where the law asks no signatures, the clerk takes the filing at the
   // counter: nothing to circulate.
   if (petition.needed === 0) {
@@ -758,7 +805,6 @@ export function lastTownVotesForKind(
 ): { readonly votes: number; readonly recordId: string } | undefined {
   if (!api.state.modules.has(VOTING_MODULE_ID)) return undefined;
   const contests = api.moduleState(ELECTIONS_MODULE_ID).table("contests");
-  const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
   let best: { votes: number; recordId: string; date: string } | undefined;
   for (const result of api
     .moduleState(VOTING_MODULE_ID)
@@ -767,7 +813,7 @@ export function lastTownVotesForKind(
     const contest = contests.get(result.contestId) as unknown as
       ContestRow | undefined;
     const office = contest
-      ? (offices.get(contest.officeId) as unknown as
+      ? (officeById(api, contest.officeId) as unknown as
           { kind?: string } | undefined)
       : undefined;
     if (office?.kind !== officeKind) continue;
@@ -851,17 +897,12 @@ export function recordedBase(
 // stopgapId: SG-GOV-county-petition-even-districts
 function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
   if (contest.family !== "countyOffice") return 1;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(contest.officeId) as unknown as { districted?: boolean } | undefined;
+  const office = officeById(api, contest.officeId) as unknown as
+    { districted?: boolean } | undefined;
   if (!office?.districted) return 1;
   const districts = new Set(
     (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("seats")
-        .query("byOffice", [contest.officeId]) as unknown as {
+      officeSeats(api, contest.officeId) as unknown as {
         district?: string | null;
       }[]
     ).map((seat) => seat.district ?? ""),
@@ -869,6 +910,31 @@ function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
   if (districts <= 1) return 1;
   api.stopgap("SG-GOV-county-petition-even-districts");
   return 1 / districts;
+}
+
+/**
+ * What a candidate's petition for a contest will be asked, before anyone files:
+ * the count this world's clerk checks (`petitionNeededHere`) by the law of the
+ * side they would file on (`filingSideFor`), the same read `openFilingPetition`
+ * makes when the filing opens. Zero where the law asks no signatures. The
+ * clerk's counter and the board read it, so neither keeps its own count.
+ */
+export function petitionAskedOf(
+  api: CoreAPI,
+  contestId: string,
+  party: string | null,
+): number | null {
+  const contest = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  if (!contest) return null;
+  const rule = filingRulesFor(
+    api,
+    contest,
+    filingSideFor(api, contest, party),
+  ).petition;
+  return petitionNeededHere(api, contest, rule, party);
 }
 
 /**
@@ -953,7 +1019,6 @@ function namedElectionTurnout(
     return cycleTurnout(`${last}-11-03`).share;
   }
   if (election === "governor" || election === "secretary-of-state") {
-    const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
     const theirs = (
       api
         .moduleState(ELECTIONS_MODULE_ID)
@@ -961,8 +1026,10 @@ function namedElectionTurnout(
         .rows() as unknown as ContestRow[]
     ).find(
       (c) =>
-        (offices.get(c.officeId) as unknown as { kind?: string } | undefined)
-          ?.kind === election,
+        (
+          officeById(api, c.officeId) as unknown as
+            { kind?: string } | undefined
+        )?.kind === election,
     );
     return theirs
       ? cycleTurnout(theirs.electionDate).share
@@ -1119,10 +1186,7 @@ export function seatHolder(
   api: CoreAPI,
   contest: Pick<ContestRow, "seatId">,
 ): TermRow | undefined {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [contest.seatId, "serving"])[0] as unknown as
+  return servingTermsOnSeat(api, contest.seatId)[0] as unknown as
     TermRow | undefined;
 }
 
@@ -1230,7 +1294,9 @@ export function pledgeDoubt(
     (status) =>
       status.status !== "open" && api.knows(voter.id, status.promise.id),
   );
-  const votes = heard.length ? votesOf(api, pledge.candidateId) : [];
+  const votes = heard.length
+    ? votesCast(api.state as CoreState, pledge.candidateId)
+    : [];
   const broken = heard.filter(
     (status) =>
       status.status === "broken" &&
@@ -1349,7 +1415,7 @@ function relationshipWith(
   candidateId: string,
 ): number {
   if (!voter.knownIds.has(candidateId)) return 0;
-  return closenessBetween(api.state, voter.id, candidateId);
+  return feelingBetween(api.state, voter.id, candidateId);
 }
 
 /** One candidate's appeal to a named voter: the parts every voter weighs, and what only they know. */
@@ -1582,10 +1648,7 @@ function contestView(
   const rows = field.map((f) => {
     const facts = candidateFacts(api, f, contest);
     const heard = named.filter(
-      (p) =>
-        p.id === f.personId ||
-        p.knownIds.has(f.personId) ||
-        (impressionOf(api, p.id, f.personId)?.heardOf ?? false),
+      (p) => p.id === f.personId || hasHeardOf(api, p, f.personId),
     ).length;
     const standing = reasons?.find((r) => r.id === f.personId);
     // The record as the town knows it: in a partisan race, the part of the
@@ -1811,6 +1874,30 @@ export function mayVoteOn(
     ageOn(person, date) >= api.parameter("votingAge") &&
     !barredFromVoting(api, person.id),
   );
+}
+
+/** Whether a voter knows a candidate or has heard of them: the town's recognition reads it. */
+function hasHeardOf(
+  api: CoreAPI,
+  voter: PersonState,
+  candidateId: string,
+): boolean {
+  return (
+    voter.knownIds.has(candidateId) ||
+    (impressionOf(api, voter.id, candidateId)?.heardOf ?? false)
+  );
+}
+
+/**
+ * How many of the town's voters other than the candidate know them or have
+ * heard of them, by the same record the town's recognition reads (playtest
+ * sitting P34: a race's standing said no one had heard of a player whom
+ * people in town knew).
+ */
+export function votersWhoHeardOf(api: CoreAPI, candidateId: string): number {
+  return townAdults(api).filter(
+    (voter) => voter.id !== candidateId && hasHeardOf(api, voter, candidateId),
+  ).length;
 }
 
 function townAdults(api: CoreAPI): readonly PersonState[] {
@@ -2437,6 +2524,15 @@ export function fileStandingCandidates(api: CoreAPI, contestId: string): void {
   formTickets(api, contest, "filing");
 }
 
+/** A contest's right two-party share: its places' votes-weighted lean, the town's own where none is counted. */
+export function contestRightShare(api: CoreAPI, contest: ContestRow): number {
+  const { places } = basePlaces(api, contest);
+  const votes = places.reduce((s, p) => s + p.votes2024, 0);
+  return votes
+    ? places.reduce((s, p) => s + p.votes2024 * p.rightShare, 0) / votes
+    : (1 + townLean(api)) / 2;
+}
+
 /** Each major party's nominee for a statewide partisan race where none of that side filed. */
 function fileNominees(api: CoreAPI, contest: ContestRow): void {
   const contestId = contest.id;
@@ -2444,16 +2540,11 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
   // Whoever holds the seat when filing closes: an appointee to a vacancy,
   // never a holder who died or moved away.
   const incumbent =
-    (api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("bySeatStatus", [contest.seatId, "serving"])[0] as unknown as
+    (servingTermsOnSeat(api, contest.seatId)[0] as unknown as
       TermRow | undefined) ??
     (contest.incumbentTermId
-      ? (api
-          .moduleState(OFFICES_MODULE_ID)
-          .table("terms")
-          .get(contest.incumbentTermId) as unknown as TermRow | undefined)
+      ? (termById(api, contest.incumbentTermId) as unknown as
+          TermRow | undefined)
       : undefined);
   // Each nominee stands where the place's records say filings go, on the
   // same rules any candidate meets, and the filing is announced. A full
@@ -2487,10 +2578,8 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
   const partisan =
     incumbent?.party ??
     (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("seats")
-        .get(contest.seatId) as unknown as { party?: string | null } | undefined
+      seatById(api, contest.seatId) as unknown as
+        { party?: string | null } | undefined
     )?.party;
   if (
     (contest.level !== "federal" && contest.level !== "state") ||
@@ -2498,8 +2587,13 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
     !partisan
   )
     return;
+  // In a century world a party stands its nominee only where its chance in
+  // the seat covers what standing one costs (`partyFieldsNominee`).
+  const century = historyMode(api.state.seed) === "century";
+  const right = century ? contestRightShare(api, contest) : 0.5;
   for (const party of [-1, 1].map((side) => partyOnSide(api, side)))
     if (
+      (!century || partyFieldsNominee(api, partySide(party), right)) &&
       !ballot(api, contestId).some(
         (f) => partySide(f.party ?? null) === partySide(party),
       )
@@ -2558,6 +2652,10 @@ export function holdPrimary(
     .get(contestId) as unknown as ContestRow;
   // A running mate's office is nominated with its governor's ticket.
   if (filledByTickets(api, contest)) return { votes: {}, namedVotes: 0 };
+  // A district that elects several members holds one primary for them all
+  // (`atLargeGroup`), counted once as its first seat's contest.
+  if (atLargeGroup(api, contest)[0]!.id !== contest.id)
+    return { votes: {}, namedVotes: 0 };
   const counted = countPrimary(api, contest);
   formTickets(api, contest, "primary");
   return counted;
@@ -2571,7 +2669,12 @@ function countPrimary(
   readonly namedVotes: number;
 } {
   const contestId = contest.id;
-  const filings = ballot(api, contestId);
+  // A district that elects several members: one primary, one field, each
+  // party nominating as many as the district has seats (`atLargeGroup`).
+  const group = atLargeGroup(api, contest);
+  const seats = group.length;
+  if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
+  const filings = group.flatMap((row) => ballot(api, row.id));
   const parties = partiesHere(api);
   const method = parties[0]?.nominationMethod ?? "party-primary";
   const access = parties[0]?.voterAccess ?? "";
@@ -2622,13 +2725,15 @@ function countPrimary(
       // The player's ballot is the player's own (`castBallot`): counted only
       // where they chose a candidate in this field.
       if (voter.id === (api.state as CoreState).playerId) {
-        const chosen = (
-          table(api, "chosen").get(`${contestId}|${voter.id}`) as unknown as
-            { candidateId: string | null } | undefined
-        )?.candidateId;
-        if (chosen && field.some((f) => f.personId === chosen)) {
-          votes[chosen] = (votes[chosen] ?? 0) + 1;
-          namedVotes += 1;
+        for (const row of group) {
+          const chosen = (
+            table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
+              { candidateId: string | null } | undefined
+          )?.candidateId;
+          if (chosen && field.some((f) => f.personId === chosen)) {
+            votes[chosen] = (votes[chosen] ?? 0) + 1;
+            namedVotes += 1;
+          }
         }
         continue;
       }
@@ -2749,7 +2854,8 @@ function countPrimary(
       .table("filings")
       .put({ ...filing, status: "withdrawn" } as unknown as ModuleRow);
   };
-  const advancing = method === "top-two" ? 2 : method === "top-four" ? 4 : 0;
+  const advancing =
+    (method === "top-two" ? 2 : method === "top-four" ? 4 : 0) * seats;
   if (advancing) {
     countNamed(filings, named);
     countCounted(filings, counted);
@@ -2801,15 +2907,16 @@ function countPrimary(
             (votes[b.personId] ?? 0) - (votes[a.personId] ?? 0) ||
             a.personId.localeCompare(b.personId),
         );
-      // An exact tie at the top eliminates no one (the law's tie rule is
-      // applied by the officials, not modeled yet); a sole name has no one to eliminate.
+      // An exact tie at the cut eliminates no one (the law's tie rule is
+      // applied by the officials, not modeled yet); a party with no more names
+      // than seats has no one to eliminate. The party nominates one per seat.
       if (
-        ranked.length < 2 ||
-        (votes[ranked[0]!.personId] ?? 0) === (votes[ranked[1]!.personId] ?? 0)
+        ranked.length <= seats ||
+        (votes[ranked[seats - 1]!.personId] ?? 0) ===
+          (votes[ranked[seats]!.personId] ?? 0)
       )
         continue;
-      const winner = ranked[0]!;
-      field.filter((f) => f !== winner).forEach(lose);
+      ranked.slice(seats).forEach(lose);
     }
   }
   // Votes are whole: a record standing for many voters counts them at its
@@ -3302,12 +3409,9 @@ const precinctFills = new WeakMap<object, number[]>();
 function wardsOf(api: CoreAPI, contest: ContestRow): number {
   if (contest.family !== "municipalOffice" || contest.district === null)
     return 0;
-  return (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("seats")
-      .query("byOffice", [contest.officeId]) as unknown as SeatInput[]
-  ).filter((s) => s.district !== null).length;
+  return (officeSeats(api, contest.officeId) as unknown as SeatInput[]).filter(
+    (s) => s.district !== null,
+  ).length;
 }
 
 /**
@@ -3687,10 +3791,12 @@ function keepCountedPollDay(api: CoreAPI, date: string): void {
 }
 
 /** The share of a voter's people who registered at the polls and voted on the day (named: 1 or 0), for the law's record. */
-export function registeredAtPollsShare(api: CoreAPI, voterId: string): number {
-  return (
-    decisions.get(api.state)?.get(`${api.state.date}|${voterId}`)?.atPolls ?? 0
-  );
+export function registeredAtPollsShare(
+  api: CoreAPI,
+  voterId: string,
+  date: string,
+): number {
+  return decisions.get(api.state)?.get(`${date}|${voterId}`)?.atPolls ?? 0;
 }
 
 /** Where a named person stands with the rolls for an election day: on them, able to register at the polls (a state that does), or why not. */
@@ -3750,10 +3856,16 @@ export function castBallot(
   contestId: string,
   candidateId: string | null,
 ): void {
-  if (
-    candidateId !== null &&
-    !ballot(api, contestId).some((f) => f.personId === candidateId)
-  )
+  // A body's at-large seats up together are one race, one field (`atLargeGroup`): a voter's
+  // mark in any of its seats is for anyone filed for any of them.
+  const seat = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  const field = (seat ? atLargeGroup(api, seat) : [{ id: contestId }]).flatMap(
+    (row) => ballot(api, row.id),
+  );
+  if (candidateId !== null && !field.some((f) => f.personId === candidateId))
     throw new Error(`${candidateId} isn't on the ballot for ${contestId}`);
   table(api, "chosen").put({
     id: `${contestId}|${voterId}`,
@@ -3769,10 +3881,7 @@ export function winningPersonId(api: CoreAPI, candidateId: string): string {
   const key = candidateId.startsWith("official:")
     ? candidateId.slice("official:".length)
     : candidateId;
-  const term = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .get(key) as unknown as TermRow | undefined;
+  const term = termById(api, key) as unknown as TermRow | undefined;
   return term ? (holderOf(api, term).personId ?? candidateId) : candidateId;
 }
 
@@ -3925,13 +4034,16 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // vote or stay home on their own reasons like everyone else.
     // The player's chosen ballot, kept on whichever seat's contest they
     // marked it in.
-    const chosen = group
+    // At large, the voter marks up to as many candidates as there are seats, one in each seat's
+    // contest: every one marked counts (`choices`), a blank in a seat counts for no one.
+    const marks = group
       .map(
         (row) =>
           table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
             { candidateId: string | null } | undefined,
       )
-      .find(Boolean);
+      .filter((row) => row !== undefined);
+    const chosen = marks[0];
     // The player's ballot is the player's own: the engine never casts it.
     // With none chosen, the player didn't vote in this race.
     if (voter.id === playerId && !chosen) {
@@ -3978,9 +4090,11 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // At large, a voter votes for up to as many as there are seats, by the
     // same choice rule (their first places); the first is kept as their choice.
     const choices: readonly string[] = chosen
-      ? chosen.candidateId
-        ? [chosen.candidateId]
-        : []
+      ? [
+          ...new Set(
+            marks.flatMap((row) => (row.candidateId ? [row.candidateId] : [])),
+          ),
+        ].slice(0, seats)
       : !t.votes
         ? []
         : filings.some((f) => f.personId === voter.id)
@@ -4240,7 +4354,9 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   countedVoted = Math.round(countedVoted * scale);
   countedEligible = Math.round(countedEligible * scale);
   // The rest of the race's electorate, place by place, on the same engine.
-  const places = racePlaces(api, contest, filings, {
+  // The race's wider electorate is read from its first seat's contest, like
+  // every other part of the count, so each seat's count agrees.
+  const places = racePlaces(api, counting, filings, {
     named: named.length,
     counted: countedEligible,
   });
@@ -4338,8 +4454,10 @@ function settleCount(
   // The election laws in force were applied to this electorate: who was
   // mailed a ballot, who registered at the polls, and what the election's
   // administration cost the government that ran it.
-  applyElectionLaws(api, "vote", electorateRoll(api), contestId);
-  keepCountedPollDay(api, date);
+  applyElectionLaws(api, "vote", electorateRoll(api), contestId, {
+    pollDate: contest.electionDate,
+  });
+  keepCountedPollDay(api, contest.electionDate);
   // One race, one result every reader agrees on: those the count put inside
   // the race's seats, and those who missed the cut (`outIds`, on every seat's
   // record). A seat of an at-large race names its own winner, the names tied
@@ -4412,6 +4530,29 @@ function settleCount(
         : {}),
     },
   });
+  // Each person the count left out holds the loss against the one who won:
+  // the drives engine reads this record and answers by the loser's own
+  // temperament (a grudge, a cause or carrying on), never by a roll.
+  const winnerPerson =
+    winnerCandidateId && !undecided ? person(winnerCandidateId) : undefined;
+  if (winnerPerson && api.state.people.has(winnerPerson))
+    for (const loserId of out.filter((id) => id !== winnerPerson))
+      api.emit({
+        id: `race.lost:${contestId}:${loserId}`,
+        date,
+        kind: "race.lost",
+        personIds: [loserId],
+        placeId: townPlaceId,
+        publicRecord: false,
+        topic: winnerPerson,
+        desiredChange: "race.lost",
+        facts: { contestId, winnerId: winnerPerson },
+        source: {
+          tag: "SOURCED",
+          citation: `Lost ${contestId}`,
+          asOf: date,
+        },
+      });
   // The presidency is won in the electoral college (`electoralCollege`);
   // this count is the town's state's popular vote.
   if (contest.officeId === "office:US:president") return result;
@@ -4489,15 +4630,10 @@ function settleCount(
 function termStartsOn(api: CoreAPI, contest: ContestRow): string {
   const date = api.state.date;
   const incumbent = contest.incumbentTermId
-    ? (api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .get(contest.incumbentTermId) as unknown as TermRow | undefined)
+    ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
     : undefined;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(contest.officeId) as unknown as OfficeInput | undefined;
+  const office = officeById(api, contest.officeId) as unknown as
+    OfficeInput | undefined;
   return contest.special
     ? date
     : office
@@ -4515,18 +4651,11 @@ export function resolveEmptyRace(api: CoreAPI, contestId: string): void {
     .moduleState(ELECTIONS_MODULE_ID)
     .table("contests")
     .get(contestId) as unknown as ContestRow;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(contest.officeId) as unknown as OfficeInput;
+  const office = officeById(api, contest.officeId) as unknown as OfficeInput;
   // A holdover needs someone to hold over: a seat no one holds (an office
   // its law created since the last election) is vacant.
   const method =
-    row.method === "holdover" &&
-    !api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("bySeatStatus", [contest.seatId, "serving"]).length
+    row.method === "holdover" && !servingTermsOnSeat(api, contest.seatId).length
       ? "vacancy"
       : row.method;
   const vacancy =
@@ -4777,14 +4906,9 @@ function publicReasons(
   if (byKey.has(key)) return byKey.get(key)!;
   const { places } = basePlaces(api, contest);
   const votes = places.reduce((s, p) => s + p.votes2024, 0);
-  const right = votes
-    ? places.reduce((s, p) => s + p.votes2024 * p.rightShare, 0) / votes
-    : (1 + townLean(api)) / 2;
+  const right = contestRightShare(api, contest);
   const seat = contest.incumbentTermId
-    ? (api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .get(contest.incumbentTermId) as unknown as TermRow | undefined)
+    ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
     : undefined;
   const conditions = raceConditions(api, {
     federal: contest.level === "federal",
@@ -5472,11 +5596,7 @@ function takeOffice(api: CoreAPI, resultId: string): void {
     .moduleState(ELECTIONS_MODULE_ID)
     .table("contests")
     .get(result.contestId) as unknown as ContestRow;
-  const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(contest.officeId) as unknown as OfficeInput;
+  const office = officeById(api, contest.officeId) as unknown as OfficeInput;
   const winner = api.state.people.get(result.winnerId);
   const filing = ballot(api, contest.id).find(
     (f) => f.personId === (result.winnerCandidateId ?? result.winnerId),
@@ -5485,7 +5605,7 @@ function takeOffice(api: CoreAPI, resultId: string): void {
   // a person keeps the identity their earlier terms recorded (a drawn
   // official later filled in keeps the gender drawn for them).
   const earlier = winner
-    ? (terms.query("byPerson", [winner.id]) as unknown as TermRow[]).find(
+    ? (termsOfPerson(api, winner.id) as unknown as TermRow[]).find(
         (t) => t.identity.gender !== "recorded",
       )
     : undefined;
@@ -5849,6 +5969,48 @@ export function raceShare(api: CoreAPI, race: RaceRow): number {
   return (result && republicanShareOf(result)) ?? race.lean;
 }
 
+/**
+ * How far ahead the seat's newest counted race finished, as a share of the
+ * votes cast: the lead of its first place over its second, from the race's
+ * own count. A seat whose races the town doesn't vote in reads its race
+ * rows' major-party votes; a town seat reads its newest counted contest's
+ * totals. Zero where the seat has no counted race (a seat with no standing
+ * is an open race).
+ */
+export function seatLastMargin(api: CoreAPI, seatId: string): number {
+  const lead = (votes: readonly number[]): number => {
+    const sorted = [...votes].sort((a, b) => b - a);
+    const cast = sorted.reduce((sum, n) => sum + n, 0);
+    return cast > 0 ? ((sorted[0] ?? 0) - (sorted[1] ?? 0)) / cast : 0;
+  };
+  const races = (
+    table(api, "races").query("bySeat", [seatId]) as unknown as RaceRow[]
+  )
+    .filter((race) => race.seatedOn <= api.state.date)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const race = races.at(-1);
+  if (race) {
+    const { republican, democratic } = raceVotes(api, race);
+    return lead([republican, democratic]);
+  }
+  const contests = (
+    api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .query("bySeat", [seatId]) as unknown as {
+      id: string;
+      electionDate: string;
+    }[]
+  )
+    .filter((contest) => contest.electionDate <= api.state.date)
+    .sort((a, b) => a.electionDate.localeCompare(b.electionDate));
+  for (let at = contests.length - 1; at >= 0; at -= 1) {
+    const result = resultOf(api, contests[at]!.id);
+    if (result) return lead(Object.values(result.totals));
+  }
+  return 0;
+}
+
 /** The seat a race id names: `race:<seat>:<year>` or `race:<seat>:<date>:special`. */
 function seatOfRaceId(id: string): string | null {
   const m = /^race:(.+?):(\d{4}|\d{4}-\d{2}-\d{2}:special)$/.exec(id);
@@ -5981,8 +6143,6 @@ export function openWorldRaces(core: CoreState): void {
     since: core.date,
   } as unknown as ModuleRow);
   rememberOpeningElectorate(api);
-  // A vacancy outside the town is filled by a race the world counts.
-  registerSpecialElections(openSpecialRace, "world-races");
   let year = Number(core.date.slice(0, 4));
   if (novemberGeneralElectionDay(year) <= core.date) year += 1;
   scheduleElection(api, nextRaceYear(api, year));
@@ -6115,10 +6275,7 @@ function raceWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
 const SPECIAL_KIND = "special-race";
 
 /** The winner takes the seat the day after the count. */
-const dayAfter = (date: string) =>
-  new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000)
-    .toISOString()
-    .slice(0, 10);
+const dayAfter = (date: string) => addDays(makeIsoDate(date), 1);
 
 /**
  * What a seat outside the town is, for a special election: its office's kind
@@ -6142,11 +6299,10 @@ function specialSeatKind(
           jurisdiction: unheld.stateKey,
         }
       : null;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const seat = offices.table("seats").get(seatId) as unknown as
+  const seat = seatById(api, seatId) as unknown as
     { coversTown: boolean; officeId: string } | undefined;
   const office = seat
-    ? (offices.table("offices").get(seat.officeId) as unknown as
+    ? (officeById(api, seat.officeId) as unknown as
         | {
             kind: string;
             elected: boolean;
@@ -6223,8 +6379,7 @@ function openSpecialRace(
 /** Count a special race on its election day. */
 function decideSpecial(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const [vacancyId, seatId, termEnd] = work.sourceRecordIds;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const vacancy = offices.table("vacancies").get(vacancyId!) as unknown as
+  const vacancy = vacancyById(api, vacancyId!) as unknown as
     | {
         status: string;
         unheld?: { stateKey: string; officeKind: string };
@@ -6258,7 +6413,7 @@ function decideSpecial(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     );
     return;
   }
-  const seat = offices.table("seats").get(seatId!) as unknown as
+  const seat = seatById(api, seatId!) as unknown as
     | {
         id: string;
         officeId: string;
@@ -6267,7 +6422,7 @@ function decideSpecial(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       }
     | undefined;
   const office = seat
-    ? (offices.table("offices").get(seat.officeId) as unknown as
+    ? (officeById(api, seat.officeId) as unknown as
         | { kind: string; termYears: number | null; jurisdiction?: string }
         | undefined)
     : undefined;
@@ -6304,9 +6459,7 @@ function specialCandidates(
 ): readonly SpecialCandidate[] {
   const offices = api.moduleState(OFFICES_MODULE_ID);
   const holder = (
-    offices
-      .table("terms")
-      .query("bySeatStatus", [race.seatId, "serving"]) as unknown as TermRow[]
+    servingTermsOnSeat(api, race.seatId) as unknown as TermRow[]
   )[0];
   const loaded = offices.table("loaded").get("town") as unknown as {
     worldSeed: string;
@@ -6344,18 +6497,8 @@ function specialCandidates(
 
 /** The first Tuesday after the second Wednesday in December. */
 export function electorsMeet(year: number): string {
-  let wednesdays = 0;
-  for (let day = 1; day <= 31; day += 1) {
-    const d = new Date(Date.UTC(year, 11, day));
-    if (d.getUTCDay() === 3) wednesdays += 1;
-    if (wednesdays === 2 && d.getUTCDay() === 3) {
-      for (let next = day + 1; next <= day + 7; next += 1) {
-        const t = new Date(Date.UTC(year, 11, next));
-        if (t.getUTCDay() === 2) return t.toISOString().slice(0, 10);
-      }
-    }
-  }
-  throw new Error(`No electors' day in ${year}`);
+  // The Tuesday after a Wednesday is six days on.
+  return addDays(nthWeekdayOfMonth(year, 12, 3, 2), 6);
 }
 
 export interface PresidentialRow {
@@ -6423,7 +6566,13 @@ export function electoralCollege(
   const states = Object.entries(electors.states).map(([key, count]) => {
     const own = key === stateKey && town ? town.republicanShare : null;
     const places =
-      own === null ? statePlaces(key.slice(3), api.state.seed) : [];
+      own === null
+        ? keptPlaces(
+            api,
+            key.slice(3),
+            statePlaces(key.slice(3), api.state.seed),
+          )
+        : [];
     const votes = places.reduce((s, b) => s + b.votes2024, 0);
     const lean = votes
       ? places.reduce((s, b) => s + b.votes2024 * b.rightShare, 0) / votes
@@ -6445,13 +6594,31 @@ export function electoralCollege(
     let share = own;
     let resultId = own === null ? null : town!.resultId;
     if (share === null) {
+      const stateConditions = ownConditionsOf(api, key.slice(3));
+      const statePlacesCounted = coarse(
+        places,
+        key === stateKey,
+        change,
+        holder ? stateConditions.appeal : 0,
+      );
       const { reasons, counted } = countParties(
         sample,
-        coarse(places, key === stateKey, change),
+        statePlacesCounted,
         field,
         { ...conditions, raceVotes: votes },
         townIncumbentLean(api),
       );
+      carryCount(api, {
+        contestId: `presidential:${year}:${key}`,
+        date,
+        election: year,
+        sample,
+        places: statePlacesCounted,
+        holderSide: holder,
+        counted: counted.places,
+        sideOf: (id) => field.find((c) => c.id === id)?.side ?? 0,
+        conditions: stateConditions,
+      });
       // The state's popular vote is a count like any other: kept by the one
       // writer, its winner the side its electors go to.
       const result = keepCount(api, {
@@ -6682,7 +6849,6 @@ function inaugurate(api: CoreAPI, rowId: string): void {
     PresidentialRow | undefined;
   if (!row) return;
   const offices = api.moduleState(OFFICES_MODULE_ID);
-  const terms = offices.table("terms");
   const loaded = offices.table("loaded").get("town") as unknown as {
     worldSeed: string;
   };
@@ -6703,10 +6869,7 @@ function inaugurate(api: CoreAPI, rowId: string): void {
     }
     // The running mate isn't the president's relative: no shared family name.
     const president = (
-      terms.query("bySeatStatus", [
-        "seat:US:president",
-        "serving",
-      ]) as unknown as TermRow[]
+      servingTermsOnSeat(api, "seat:US:president") as unknown as TermRow[]
     )[0];
     const drawn = drawOfficialIdentity({
       worldSeed: loaded.worldSeed,
@@ -6718,7 +6881,7 @@ function inaugurate(api: CoreAPI, rowId: string): void {
         ? { avoidFamilyNames: [president.identity.familyName] }
         : {}),
     });
-    const office = offices.table("offices").get(officeId) as
+    const office = officeById(api, officeId) as
       { readonly title?: string } | undefined;
     seatWinner(api, {
       seatId,
@@ -6765,27 +6928,18 @@ function seatRace(
   },
   year: number,
 ): Race {
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const house = office.kind === "us-house";
   const stateKey = office.jurisdiction?.startsWith("US-")
     ? office.jurisdiction
     : lawChain(api).stateKey;
-  const holder = (
-    offices
-      .table("terms")
-      .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[]
-  )[0];
+  const holder = (servingTermsOnSeat(api, seat.id) as unknown as TermRow[])[0];
   const code = (seat.district ?? "00").padStart(2, "0");
   // A seat emptied by a death or resignation is the last holder's side: the
   // seat's lean is read from that party, so a special election's even count
   // keeps the seat there instead of naming no winner.
   const lastHolder = holder
     ? undefined
-    : (
-        offices
-          .table("terms")
-          .query("bySeatStatus", [seat.id, "ended"]) as unknown as TermRow[]
-      )
+    : (endedTermsOnSeat(api, seat.id) as unknown as TermRow[])
         .filter((term) => term.party)
         .sort((a, b) => String(a.endDate).localeCompare(String(b.endDate)))
         .at(-1);
@@ -6815,11 +6969,9 @@ function seatRace(
 function racesIn(api: CoreAPI, year: number): readonly Race[] {
   const races: Race[] = [];
   const stateKey = lawChain(api).stateKey;
-  // Seats in the town's own state the town doesn't vote for.
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const officeRows = new Map(
     (
-      offices.table("offices").rows() as unknown as {
+      allOffices(api) as unknown as {
         id: string;
         kind: string;
         level: string;
@@ -6831,7 +6983,7 @@ function racesIn(api: CoreAPI, year: number): readonly Race[] {
     ).map((o) => [o.id, o]),
   );
   const counted = new Map<string, boolean>();
-  for (const seat of offices.table("seats").rows() as unknown as {
+  for (const seat of allSeats(api) as unknown as {
     id: string;
     officeId: string;
     district: string | null;
@@ -6953,20 +7105,17 @@ function worldRacePlaces(api: CoreAPI, race: Race): readonly ElectoratePlace[] {
     const delegate = statePlaces(usps, api.state.seed, 1)[0];
     return delegate ? [delegate] : [];
   }
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   // A seat the whole state elects (a senator, a governor, an attorney
   // general) is counted over the state's counties.
   const seat = race.offices
-    ? (offices.table("seats").get(race.offices.seatId) as unknown as
+    ? (seatById(api, race.offices.seatId) as unknown as
         { district: string | null } | undefined)
     : undefined;
   if (race.office === "us-senate" || seat?.district === null)
     return statePlaces(usps, api.state.seed);
   const districts = new Set(
     (
-      offices
-        .table("seats")
-        .query("byOffice", [race.offices!.officeId]) as unknown as {
+      officeSeats(api, race.offices!.officeId) as unknown as {
         district: string | null;
       }[]
     ).map((s) => s.district),
@@ -7006,6 +7155,8 @@ function coarse(
   places: readonly ElectoratePlace[],
   townsState: boolean,
   change: ReturnType<typeof electorateChange>,
+  /** The places' own conditions, appeal units for the party that holds the seat (`ownConditionsOf`). */
+  ownConditions = 0,
 ): readonly RacePlace[] {
   const scale = townsState
     ? (1 - change.barred) / Math.max(1e-9, 1 - change.openingBarred)
@@ -7014,7 +7165,158 @@ function coarse(
     ...p,
     scale,
     readinessShift: townsState ? 0 : change.lawCost,
+    ...(ownConditions ? { ownConditions } : {}),
   }));
+}
+
+/**
+ * A counted place's own conditions, by the town's rule (`candidateReasons`' local part):
+ * the party that holds the seat loses `localUnemploymentShare` of the two-party vote for
+ * each point its state's unemployment rose over the last twelve months beyond the
+ * nation's, and gains it where the state did better. Read from the country tier's kept
+ * state months and the nation's months. Nothing where the world keeps no such months.
+ */
+export function ownConditionsOf(
+  api: CoreAPI,
+  usps: string,
+): {
+  /** Appeal units for the party that holds the seat. */
+  readonly appeal: number;
+  /** Points: the state's change, the nation's, over the same twelve months. */
+  readonly stateChange: number;
+  readonly nationChange: number;
+  readonly month: string | null;
+  readonly recordIds: readonly string[];
+} {
+  const none = {
+    appeal: 0,
+    stateChange: 0,
+    nationChange: 0,
+    month: null,
+    recordIds: [],
+  };
+  if (!api.state.modules.has("macro")) return none;
+  const macro = api.moduleState("macro");
+  const latest = (
+    macro.table("state").get("macro:state") as unknown as
+      { latestMonth: string } | undefined
+  )?.latestMonth;
+  const fips = (
+    macro.table("countryStates").get(`country-state:US-${usps}`) as unknown as
+      { fips: string } | undefined
+  )?.fips;
+  if (!latest || !fips) return none;
+  const [y, m] = latest.split("-").map(Number) as [number, number];
+  const before = `${String(y - 1)}-${String(m).padStart(2, "0")}`;
+  const read = (tableName: string, id: string) =>
+    (
+      macro.table(tableName).get(id) as unknown as
+        { unemploymentPct: number } | undefined
+    )?.unemploymentPct;
+  const ids = [
+    `country-state-month:${fips}:${latest}`,
+    `country-state-month:${fips}:${before}`,
+    `macro-month:${latest}`,
+    `macro-month:${before}`,
+  ] as const;
+  const stateNow = read("countryStateMonths", ids[0]),
+    stateThen = read("countryStateMonths", ids[1]),
+    nationNow = read("months", ids[2]),
+    nationThen = read("months", ids[3]);
+  if (
+    stateNow === undefined ||
+    stateThen === undefined ||
+    nationNow === undefined ||
+    nationThen === undefined
+  )
+    return none;
+  const stateChange = stateNow - stateThen,
+    nationChange = nationNow - nationThen;
+  // stopgapId: SG-GOV-counted-places-hear-their-state (a counted place's people are taken to have heard their state's jobs figures; no press outside the town carries them)
+  api.stopgap("SG-GOV-counted-places-hear-their-state");
+  return {
+    appeal: appealOfShare(
+      -electorateParameter("localUnemploymentShare") *
+        (stateChange - nationChange),
+    ),
+    stateChange,
+    nationChange,
+    month: latest,
+    recordIds: ids,
+  };
+}
+
+/** The world's kept lean for a place (undefined where no count has moved it and no history set it). */
+export function placeLeanRow(
+  api: CoreAPI,
+  placeId: string,
+): LeanRow | undefined {
+  return leanRow(table(api, "leans"), placeId);
+}
+
+/** A place's opening lean, set before any count: a history's last record of where its people stand. */
+export function setOpeningLean(
+  api: CoreAPI,
+  placeId: string,
+  rightShare: number,
+  source: string,
+): void {
+  setOpeningLeanRow(table(api, "leans"), placeId, rightShare, source);
+}
+
+/**
+ * Carry a counted contest into its places' leans (`carryLeans`): each place moves by the
+ * part of its result that was its own, a share of it (`leanCarryShare`).
+ */
+function carryCount(
+  api: CoreAPI,
+  input: {
+    readonly contestId: string;
+    readonly date: string;
+    /** The general election's year. */
+    readonly election: number;
+    readonly sample: readonly SampleVoter[];
+    readonly places: readonly RacePlace[];
+    /** The side of the party that holds the seat (0: none). */
+    readonly holderSide: number;
+    readonly counted: readonly PlaceResult[];
+    readonly sideOf: (candidateId: string) => number;
+    /** What the places' own conditions were read from (`ownConditionsOf`), for the trace. */
+    readonly conditions: ReturnType<typeof ownConditionsOf>;
+  },
+): void {
+  const moves = ownMoves(input.sample, input.places, input.holderSide);
+  if (!moves.size) return;
+  const { month, stateChange, nationChange, recordIds } = input.conditions;
+  carryLeans(table(api, "leans"), {
+    date: input.date,
+    election: String(input.election),
+    contestId: input.contestId,
+    strength: electorateParameter("leanCarryShare"),
+    conditions: {
+      month,
+      stateChange,
+      nationChange,
+      recordIds,
+      holderSide: input.holderSide,
+    },
+    places: input.places.map((place, at) => {
+      const row = input.counted[at];
+      let right = 0,
+        left = 0;
+      for (const [id, votes] of Object.entries(row?.votes ?? {})) {
+        const side = input.sideOf(id);
+        if (side > 0) right += votes;
+        else if (side < 0) left += votes;
+      }
+      return {
+        placeId: place.id,
+        lean: place.rightShare,
+        ownMove: moves.get(place.id) ?? 0,
+        result: right + left > 0 ? right / (right + left) : null,
+      };
+    }),
+  });
 }
 
 /** Each candidate as a counted voter sees them on a race the town doesn't vote in. */
@@ -7079,7 +7381,8 @@ function decide(
   const side = sideOf(race.incumbentParty);
   // stopgapId: SG-GOV-world-race-lean
   api.stopgap("SG-GOV-world-race-lean");
-  const places = worldRacePlaces(api, race);
+  // Each place at the lean the world keeps for it: its own last result carried forward.
+  const places = keptPlaces(api, race.usps, worldRacePlaces(api, race));
   const date = api.state.date;
   const votesAt2024 = places.reduce((s, b) => s + b.votes2024, 0);
   const lean = votesAt2024
@@ -7117,7 +7420,14 @@ function decide(
             incumbent: false,
           },
         ];
-  const candidates = parties.map((c) =>
+  // In a century world each party stands a nominee where its chance in the
+  // seat covers what standing one costs; a seat one side cannot realistically
+  // win is the other's uncontested. A race always keeps at least one side.
+  const fielded =
+    historyMode(api.state.seed) === "century"
+      ? parties.filter((c) => partyFieldsNominee(api, c.side, lean))
+      : parties;
+  const candidates = (fielded.length ? fielded : parties).map((c) =>
     candidateInputs(api, {
       id: `party:${c.side > 0 ? "R" : "D"}`,
       party: c.party,
@@ -7129,9 +7439,18 @@ function decide(
       seatSide: side,
     }),
   );
+  // The seat's party pays or gains for its state's own jobs against the nation's.
+  const ownRaceConditions = ownConditionsOf(api, race.usps);
+  const sample = sampleFor(api, date);
+  const countedPlaces = coarse(
+    places,
+    townsState,
+    electorateChange(api),
+    side ? ownRaceConditions.appeal : 0,
+  );
   const { reasons, counted } = countParties(
-    sampleFor(api, date),
-    coarse(places, townsState, electorateChange(api)),
+    sample,
+    countedPlaces,
     candidates,
     conditions,
     townIncumbentLean(api),
@@ -7169,6 +7488,20 @@ function decide(
     stateKey,
     office: race.office,
   });
+  // A general election's count stays with its places; a special election or a ballot with
+  // no party labels moves no lean.
+  if (!special && !race.nonpartisan)
+    carryCount(api, {
+      contestId: raceId,
+      date,
+      election: year,
+      sample,
+      places: countedPlaces,
+      holderSide: side,
+      counted: counted.places,
+      sideOf: (id) => (id === "party:R" ? 1 : id === "party:D" ? -1 : 0),
+      conditions: ownRaceConditions,
+    });
   keepRace(
     api,
     race,
@@ -7761,10 +8094,7 @@ function decideTicket(
  */
 function onGovernorTicket(api: CoreAPI, race: Race): boolean {
   if (!race.offices) return false;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(race.offices.officeId) as unknown as
+  const office = officeById(api, race.offices.officeId) as unknown as
     { kind: string; jurisdiction: string } | undefined;
   return office
     ? electedWithGovernorOnTicket(office.jurisdiction, office.kind)
@@ -7779,10 +8109,9 @@ function onGovernorTicket(api: CoreAPI, race: Race): boolean {
  */
 function ticketRace(api: CoreAPI, race: Race, year: number): RaceRow | null {
   if (!onGovernorTicket(api, race)) return null;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(race.offices!.officeId) as unknown as { jurisdiction: string };
+  const office = officeById(api, race.offices!.officeId) as unknown as {
+    jurisdiction: string;
+  };
   const governor = table(api, "races").get(
     `race:seat:${office.jurisdiction}:governor:${year}`,
   ) as unknown as RaceRow | undefined;
@@ -7877,9 +8206,7 @@ function seatRaceWinner(api: CoreAPI, raceId: string): void {
   // A seat the offices engine holds: the one term writer ends the term and
   // starts the winner's.
   const offices = api.moduleState(OFFICES_MODULE_ID);
-  const serving = offices
-    .table("terms")
-    .query("bySeatStatus", [race.seatId, "serving"]) as unknown as TermRow[];
+  const serving = servingTermsOnSeat(api, race.seatId) as unknown as TermRow[];
   // A nonpartisan seat's holder has no party to compare: the one the places'
   // lean carried last time is re-elected when the lean carries the same side.
   const lastRace = race.nonpartisan
@@ -7908,7 +8235,7 @@ function seatRaceWinner(api: CoreAPI, raceId: string): void {
     worldSeed: string;
   };
   const named = race.candidates?.find((c) => c.party === race.winnerParty);
-  const office = offices.table("offices").get(race.offices.officeId) as
+  const office = officeById(api, race.offices.officeId) as
     { readonly title?: string; readonly jurisdiction?: string } | undefined;
   // A new holder lives in the office's own state; a local office's is the
   // town's.
@@ -7963,13 +8290,12 @@ function seatRaceWinner(api: CoreAPI, raceId: string): void {
       : {}),
   });
   if (race.special) return;
-  const seatRow = offices.table("seats").get(race.seatId) as unknown as
-    { electionYear?: number } | undefined;
-  if (seatRow && years)
-    offices.table("seats").put({
-      ...seatRow,
-      electionYear: Number(race.date.slice(0, 4)) + years,
-    } as unknown as ModuleRow);
+  if (years)
+    setSeatElectionYear(
+      api,
+      race.seatId,
+      Number(race.date.slice(0, 4)) + years,
+    );
 }
 
 export function racesOf(api: CoreAPI): readonly RaceRow[] {

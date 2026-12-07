@@ -13,8 +13,8 @@
  * SG-GOV-REACH-B-assistance-benefits).
  */
 import type { CoreAPI, CoreState } from "../types";
-import { lawChain, lawInForce } from "../modules/laws";
-import { residentsRuntime } from "../modules/residents";
+import { lawChain, lawInForce } from "../modules/laws-reads";
+import { residentsRuntime } from "../residents-reads";
 import {
   povertyLineDollars,
   reachParameter,
@@ -167,7 +167,7 @@ export function runFoodAid(
       if (unit <= 0) continue;
       const dollars = foodAidDollars(
         stopped.length ? { ...household, size: unit } : household,
-        povertyLineDollars(chain.stateKey, household.size),
+        povertyLineDollars(chain.stateKey, household.size, facts.priceIndex),
         allotment,
       );
       if (dollars <= 0) continue;

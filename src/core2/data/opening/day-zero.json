@@ -60,9 +60,7 @@
       "level": "town (people and places)",
       "call": "stock",
       "filledBy": "day 31",
-      "reason": "Businesses operating state.",
-      "knownRed": "opening-town-life-empty-at-day-0",
-      "knownRedPlaces": ["2338740"]
+      "reason": "Businesses operating state."
     },
     {
       "table": "business.outsideCosts",
@@ -1009,8 +1007,7 @@
       "level": "town, state and federal",
       "call": "stock",
       "filledBy": "year 1",
-      "reason": "Some seats are vacant on any day (resigned, died, not yet filled).",
-      "zeroAtPlaces": ["1150000"]
+      "reason": "Some seats are vacant on any day (resigned, died, not yet filled)."
     },
     {
       "table": "core2-outcome-web-v1.baselines",
@@ -1041,6 +1038,19 @@
       "reason": "An event or result of play after day 0 (a birth, sale, payment, case closed, story told); it has no stock on an ordinary day."
     },
     {
+      "table": "core2-parties-v1.schedule",
+      "level": "town",
+      "call": "stock",
+      "filledBy": "day 1",
+      "reason": "The local committees' next meeting day, set when the parties open."
+    },
+    {
+      "table": "core2-parties-v1.playerAttends",
+      "level": "town",
+      "call": "flow-only",
+      "reason": "The player's answer to a meeting invitation; it exists only once the player has joined a party."
+    },
+    {
       "table": "core2-parties-v1.chairs",
       "level": "town, state and federal",
       "call": "stock",
@@ -1062,6 +1072,13 @@
       "filledBy": "year 1",
       "reason": "Party mentors.",
       "knownRed": "opening-parties-chairs-empty-at-day-0"
+    },
+    {
+      "table": "core2-community-events-v1.events",
+      "level": "town (people and places)",
+      "call": "stock",
+      "filledBy": "day 0",
+      "reason": "The town's events already held this year and last: the module writes them at open from the same table that books the rest."
     },
     {
       "table": "core2-patrol-v1.months",
@@ -1134,7 +1151,7 @@
       "filledBy": "day 31",
       "reason": "Permits held (carry, storage).",
       "knownRed": "opening-town-life-empty-at-day-0",
-      "knownRedPlaces": ["2338740"]
+      "knownRedPlaces": ["1150000"]
     },
     {
       "table": "core2-public-safety-v1.storage",
@@ -1148,9 +1165,7 @@
       "level": "town, state and federal",
       "call": "stock",
       "filledBy": "year 1",
-      "reason": "Officials have voting records from the prior term (OWNER-DECISIONS, Oct: officials have voting records from the prior term). Empty at creation at Washington (and filled by year 1) but already 9,938 rows at Lewiston, so the mark applies at Washington only.",
-      "knownRed": "opening-record-votes-empty-at-day-0",
-      "knownRedPlaces": ["1150000"]
+      "reason": "Officials have voting records from the prior term (OWNER-DECISIONS, Oct: officials have voting records from the prior term). A one-chamber council such as Washington's now has a prior term too (#10392), so Washington opens with its record votes filled (147 rows)."
     },
     {
       "table": "core2-renewal-v1.births",
@@ -1831,13 +1846,6 @@
       "reason": "An event or result of play after day 0 (a birth, sale, payment, case closed, story told); it has no stock on an ordinary day."
     },
     {
-      "table": "part.core2-counted-moves.holdNorm",
-      "level": "town (people and places)",
-      "call": "flow-only",
-      "filledBy": "day 31",
-      "reason": "An event or result of play after day 0 (a birth, sale, payment, case closed, story told); it has no stock on an ordinary day."
-    },
-    {
       "table": "part.core2-counted-moves.leave",
       "level": "town (people and places)",
       "call": "flow-only",
@@ -2379,14 +2387,16 @@
       "level": "town (people and places)",
       "call": "stock",
       "filledBy": "day 31",
-      "reason": "Prices people know and feel."
+      "reason": "Prices people know and feel.",
+      "zeroAtPlaces": ["1150000"]
     },
     {
       "table": "place-prices.learned",
       "level": "town (people and places)",
       "call": "stock",
       "filledBy": "day 31",
-      "reason": "Same."
+      "reason": "Same.",
+      "zeroAtPlaces": ["1150000", "2338740"]
     },
     {
       "table": "place-prices.rules",
@@ -2559,12 +2569,14 @@
     "core2-outcome-web-v1": "classified in rows",
     "core2-parties-v1": "classified in rows",
     "core2-past-v1": "no table is empty at creation and filled later at the two measured places",
+    "core2-community-events-v1": "classified in rows",
     "core2-patrol-v1": "classified in rows",
     "core2-people-p15-v1": "no table is empty at creation and filled later at the two measured places",
     "core2-press-v1": "classified in rows",
     "core2-public-action-v1": "classified in rows",
     "core2-public-projects-v1": "no table is empty at creation and filled later at the two measured places",
     "core2-public-safety-v1": "classified in rows",
+    "core2-promises-v1": "classified in playActOnly: a promise is a word given in a scene the player plays, so no place has one before the first scene",
     "core2-purchase-tax-v1": "no table is empty at creation and filled later at the two measured places",
     "core2-recalls-v1": "no table is empty at creation and filled later at the two measured places",
     "core2-record-v1": "classified in rows",
@@ -2603,6 +2615,8 @@
     "tables": [
       "candidacy.decisions",
       "candidacy.weighed",
+      "core2-promises-v1.promises",
+      "core2-promises-v1.settle",
       "part.core2-decision-detail-player-queue",
       "part.core2-free-block-plans"
     ],

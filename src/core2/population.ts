@@ -1,5 +1,3 @@
-import { resolveLawInForce } from "./laws-in-force";
-import { lawChainForPlace, startingLawRows } from "./laws-starting";
 import {
   DEFAULT_RESIDENT_EMPLOYMENT,
   openingEmploymentFromRecordedRoles,
@@ -63,6 +61,7 @@ import {
   weeklyHoursOf,
 } from "./town-pay";
 import { TOWN_PAY_META } from "./reference/town-pay.generated";
+import { startingMinimumHourlyAt } from "./laws-in-force";
 import { hudRentRowFor } from "./hud-rents";
 import { householdDailyCostMinor } from "./household-cost";
 import { TOWN_RENT_META } from "./reference/town-rent.generated";
@@ -76,7 +75,7 @@ import {
 import {
   placeGovernmentOrganizations,
   placeLocalGovernmentUnits,
-} from "./gov-rules/local-governments";
+} from "./modules/executive";
 import {
   groupQuartersProfileOf,
   outsideLaborForce,
@@ -116,7 +115,7 @@ import {
   type GenderIdentityKey,
 } from "./gov-rules/person-identity";
 import { birthCohortGivenName } from "./gov-rules/given-name-cohorts";
-import { inventedPersonBirthDate } from "./gov-rules/invented-person-age";
+import { inventedPersonBirthDate } from "./person-invented-age";
 import { SeededRng } from "./kernel/rng";
 import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import { buildOpeningKin, OPENING_KIN } from "./opening-kin";
@@ -171,6 +170,13 @@ export interface PopulationOptions {
    * kind of household, so the search draws every shape the place shows.
    */
   playerAge?: number;
+  /**
+   * The gender the creator chose, when a woman or a man: the resident of the
+   * chosen age is searched for among that sex, so the household beside them is
+   * the place's own for it (a town with nobody of that age and sex draws more
+   * households until one holds them, the way it does for the age).
+   */
+  playerGender?: string;
   /**
    * Households (by id) that get kin outside the home. Absent means
    * every household, as the opening has always built it; an empty list leaves
@@ -266,21 +272,6 @@ function countyContexts(place: CorePlace): readonly CountyContext[] {
 }
 
 /** The minimum wage in force on a date at a place, from the starting law, in dollars an hour; null where none is recorded. */
-function startMinimumWage(placeKey: string, date: string): number | null {
-  const chain = lawChainForPlace(placeKey);
-  const answer = resolveLawInForce({
-    series: "minimum-wage",
-    chain,
-    date,
-    // Local minimums are not modeled in pay: the state and federal rows only.
-    rows: startingLawRows(chain).filter(
-      (row) =>
-        row.series === "minimum-wage" &&
-        (row.level === "federal" || row.level === "state"),
-    ),
-  });
-  return answer.value === null ? null : answer.value / p("minorPerDollar");
-}
 
 /** An initialization identity choice among real records, never a behavioral roll. */
 function selectedPlace(
@@ -593,7 +584,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const town = place.context.jurisdiction.id;
   // The floor the opening's pay rests on is the minimum wage the starting law
   // gives on the start date (dollars an hour), not a later year's rate.
-  const startMinimumHourly = startMinimumWage(place.key, startedAt);
+  const startMinimumHourly = startingMinimumHourlyAt(place.key, startedAt);
   const counties = countyContexts(place);
   const jurisdictions = new Map([[town, place.context.jurisdiction]]);
   if (place.stateJurisdictionKey) {
@@ -644,7 +635,30 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   // some housemates are a parent and grown child (opening-partnership.ts).
   // Then the household's children, minor and grown, are born months apart.
   const drawHousehold = (index: number, shape?: HouseholdShape) =>
-    spaceSiblings(drawAged(index, shape));
+    distinctHouseholdNames(spaceSiblings(drawAged(index, shape)));
+  // No two people in a household carry one full name (a father and his grown
+  // son both "Andrew Yarbrough"): a repeat takes another given name.
+  const distinctHouseholdNames = (drawn: ReturnType<typeof drawAged>) => {
+    const taken: string[] = [];
+    const seen = new Set<string>();
+    const people = drawn.people.map((person) => {
+      const key = `${person.givenName}|${person.familyName}`.toLowerCase();
+      const givenName = seen.has(key)
+        ? distinctSiblingGivenName(
+            seedWorld.seed,
+            person.stableKey,
+            { ...person, gender: person.identity?.gender },
+            [...taken, person.givenName],
+          )
+        : person.givenName;
+      taken.push(givenName);
+      seen.add(`${givenName}|${person.familyName}`.toLowerCase());
+      return givenName === person.givenName ? person : { ...person, givenName };
+    });
+    return people.every((person, n) => person === drawn.people[n])
+      ? drawn
+      : { ...drawn, people };
+  };
   const spaceSiblings = (drawn: ReturnType<typeof drawAged>) => {
     const siblings = drawn.skeleton.members.flatMap((member, n) =>
       member.role === "child" || drawn.grownChildren.includes(n) ? [n] : [],
@@ -832,8 +846,13 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     ? mix.shares.filter(([, share]) => share > p("zero"))
     : householdMixForJurisdiction(null).shares;
   const playerAge = options.playerAge;
+  const playerSex =
+    options.playerGender === "female" || options.playerGender === "male"
+      ? options.playerGender
+      : undefined;
   const ofPlayerAge = (person: CharacterHistoryContextPersonInput) =>
-    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge;
+    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge &&
+    (!playerSex || person.identity?.gender === playerSex);
   if (playerAge !== undefined && inputs.length && !inputs.some(ofPlayerAge)) {
     const total = everyShape.reduce((sum, [, share]) => sum + share, p("zero"));
     // Searched no further than as many households again as the town has, and
@@ -1207,7 +1226,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     placeId: town,
     memberIds: plan.ids,
     source,
-    ...(plan.quarters ? { quarters: plan.quarters } : {}),
+    ...(plan.quarters
+      ? { quarters: plan.quarters }
+      : { shape: plan.skeleton.shape }),
   }));
   const familyLinks: FamilyLink[] = [];
   const familyPast = new Map<

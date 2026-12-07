@@ -42,8 +42,8 @@ import type { ModuleRow } from "../module-data";
 import type { ModuleCalendarWork } from "../module-calendar";
 import { lawChain } from "./laws";
 import { residentsRuntime } from "./residents";
-import { isDemoted } from "../counted-groups";
-import { countedResidents } from "../electorate";
+import { isDemoted } from "./residents";
+import { countedResidents } from "./campaigns";
 import {
   ballot,
   ELECTIONS_MODULE_ID,
@@ -64,7 +64,6 @@ import {
   LEGISLATURE_MODULE_ID,
   members,
   provisionStance,
-  registerLegislatureHooks,
   type BillRow,
 } from "./legislature";
 import {
@@ -78,14 +77,17 @@ import {
   type InterviewAnswer,
 } from "./press";
 import { closenessBetween } from "../closeness";
-import { personLean, questionAxis } from "../campaign-views";
+import { personLean, questionAxis } from "./campaigns";
 import { homeDistanceMiles } from "../home-distance";
 import { campaignParameter } from "../campaign-data";
 import { type Stance } from "../campaign-data";
 import { agreementWith, countedLean, viewOn } from "./views";
-import { POLICY_QUESTIONS } from "../policy-answers";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./speech";
+import { POLICY_QUESTIONS } from "./laws";
+import { deliverSpeech, SPEECH_MODULE_ID } from "./people";
 import { ENCOUNTERS, meetAtMeeting } from "./people";
+export { billCatalog } from "../bill-catalog";
+export { openLeadership } from "./leadership";
+export { openSittingSessions, openWorldLegislating } from "./world-legislating";
 
 export const MEETINGS_MODULE_ID = "core2-meetings-v1";
 
@@ -145,7 +147,7 @@ export interface DebateRow {
   readonly audience: number;
 }
 
-export const MEETINGS_MODULE: CoreModule = {
+const MEETINGS_MODULE: CoreModule = {
   id: MEETINGS_MODULE_ID,
   state: {
     schemaVersion: 1,
@@ -162,6 +164,11 @@ export const MEETINGS_MODULE: CoreModule = {
   // The player answers a debate's invitation in the scene it stages.
   eventKinds: ["scene.reply"],
   onEvent: (api, event) => answerDebateInvitation(api, event),
+  // What the meetings add to the legislature: a public comment before a vote and the room's term in a member's position.
+  legislatureHooks: {
+    beforeVote: { name: "public-comment", run: publicComment },
+    positionTerm: roomTerm,
+  },
 };
 
 const table = (api: CoreAPI, name: string) =>
@@ -231,10 +238,6 @@ function takePart<
 }
 
 export function openMeetings(core: CoreState): void {
-  registerLegislatureHooks({
-    beforeVote: { name: "public-comment", run: publicComment },
-    positionTerm: roomTerm,
-  });
   if (core.modules.has(MEETINGS_MODULE_ID)) return;
   registerModule(core, MEETINGS_MODULE);
   scheduleWeek(coreAPI(core), core.date);
@@ -1429,6 +1432,28 @@ function answerDebateInvitation(
   if (ACCEPTING_MOVES.has(move))
     debateAccepted(api, row, cause, candidateId, event.id);
   else if (REFUSING_MOVES.has(move)) holdDebate(api, row, []);
+}
+
+/**
+ * The player accepts a debate's invitation from the menu (the invitation
+ * scene went with the unwritten kinds, owner, Nov 17): the sitting goes on
+ * the record with the moderator who asked, as the scene's yes did. `fromId`
+ * names the choice that said yes, for the record's citation.
+ */
+export function acceptDebate(
+  api: CoreAPI,
+  debateId: string,
+  candidateId: string,
+  fromId: string,
+): void {
+  const row = table(api, "debates").get(debateId) as unknown as
+    DebateRow | undefined;
+  if (row?.status !== "invited")
+    throw new Error(`No debate waiting: ${debateId}`);
+  const cause = api.state.durableLog.get(`${DEBATE_INVITED_EVENT}:${debateId}`);
+  if (!cause || String(cause.facts?.invitedId ?? "") !== candidateId)
+    throw new Error(`No invitation to ${debateId} for ${candidateId}`);
+  debateAccepted(api, row, cause, candidateId, fromId);
 }
 
 /**

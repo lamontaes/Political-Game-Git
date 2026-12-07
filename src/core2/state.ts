@@ -1,5 +1,8 @@
 import { familyTakesChosenOrigin } from "./family-origin";
-import { promoteHusk as promoteHuskOfficial } from "./husk-promoters";
+import {
+  promoteHusk as promoteHuskOfficial,
+  unbuiltHolderOf,
+} from "./husk-promoters";
 import { refreshOfficeStaff } from "./civic-inputs";
 import { initialPersonState } from "./person-state";
 import {
@@ -12,16 +15,7 @@ import {
 } from "./closeness";
 import { validateCompactChoice } from "./compact-choice";
 import { bookkeeping } from "./bookkeeping";
-import {
-  keptDecision,
-  isShortDetailKind,
-  queueCampaignRecord,
-  CAMPAIGN_RECORD_KINDS,
-  queueCircleEntry,
-  queueShortEntry,
-  queueDecisionDetail,
-  queueRelationshipDetail,
-} from "./decision-detail";
+import { index, queueRelationshipDetail, retainLog } from "./decision-detail";
 export { condenseCircleDecisions } from "./decision-detail";
 import { isExperiencedKey, queueExperience } from "./knowledge-retention";
 import { queueEventId } from "./event-id-retention";
@@ -40,7 +34,8 @@ import {
 import { rehourCountedJobs, rerateCountedJobs } from "./residents-economy";
 import { endPurchaseTax, setPurchaseTax } from "./modules/purchase-tax";
 import { openingTemperaments } from "./opening-personality";
-import { forgetTraitLean } from "./choice";
+import { forgetTraitLean } from "./trait-lean";
+export { retainLog };
 import { giveHealthRecord } from "./modules/health";
 import { pastForLater } from "./pre-start";
 import { COUNTED_PLACE_PREFIX, isDemoted } from "./counted-groups";
@@ -143,7 +138,6 @@ import type {
   CoreModule,
   CoreState,
   KnownFact,
-  LogRecord,
   PersonId,
   PersonInput,
   PersonState,
@@ -225,12 +219,6 @@ function copyRelationshipEvidence<T>(value: T, active = new Set<object>()): T {
   }
   active.delete(value);
   return freezeRelationshipEvidence(result) as T;
-}
-
-function index<K>(map: Map<K, Set<string>>, key: K, id: string): void {
-  let ids = map.get(key);
-  if (!ids) map.set(key, (ids = new Set()));
-  ids.add(id);
 }
 
 function admitNumber(value: number, field: string, zero: number): void {
@@ -729,66 +717,6 @@ export function resolveOperation<
     if (operation) return operation as NonNullable<CoreModule[K]>[string];
   }
   return undefined;
-}
-
-export function retainLog(
-  core: CoreState,
-  event: LogRecord,
-  /** A debug check (the audit's trait probe, off in play) asks for the record as the observer would keep it. */
-  debugKeep = false,
-): void {
-  const circle = [...event.personIds, ...(event.witnessIds ?? [])].some(
-    (id) =>
-      core.focusPersonIds.has(id) ||
-      id === core.playerId ||
-      // The person the player controls is the player however they were
-      // chosen (a new life, or an officeholder picked in Advanced): what
-      // names them is theirs to keep, as for the generated player.
-      isExplicitlyControlledPersonV1(core, id),
-  );
-  const publicRecord =
-    event.publicRecord && core.visiblePlaceIds.has(event.placeId);
-  const news = event.news;
-  if (!core.observer && !debugKeep && !circle && !publicRecord && !news) return;
-  if (core.durableLog.has(event.id)) return;
-  const row: LogRecord = {
-    ...event,
-    ...(event.decision
-      ? {
-          decision: keptDecision(
-            core,
-            event.decision,
-            isExplicitlyControlledPersonV1(core, event.decision.actorId),
-          ),
-        }
-      : {}),
-    visibility:
-      core.observer || !(circle || publicRecord || news)
-        ? "observer"
-        : circle
-          ? "circle"
-          : publicRecord
-            ? "public"
-            : "news",
-  };
-  core.durableLog.set(row.id, row);
-  // The circle's reasons are condensed once they're older than the detail
-  // window, the player's own routine ones a year later (condenseCircleDecisions).
-  if (row.decision) queueDecisionDetail(core, core.date, row.id);
-  else if (row.visibility === "circle" && !row.publicRecord && !row.news)
-    (isShortDetailKind(row.kind) ? queueShortEntry : queueCircleEntry)(
-      core,
-      core.date,
-      row.id,
-    );
-  // A campaign gift or endorsement goes a year after its day whoever saw it:
-  // one the player's circle saw is a public record too, so the circle's own
-  // window above does not take it.
-  else if (row.visibility !== "observer" && CAMPAIGN_RECORD_KINDS.has(row.kind))
-    queueCampaignRecord(core, core.date, row.id);
-  for (const id of new Set([...row.personIds, ...(row.witnessIds ?? [])]))
-    index(core.logByPerson, id, row.id);
-  index(core.logByKind, row.kind, row.id);
 }
 
 /** Shared act admission is pure so coupled money writers can validate before payment. */
@@ -1675,6 +1603,28 @@ export function coreAPI(core: CoreState): CoreAPI {
         const member = core.people.get(id);
         if (member && member.familyName === drawn) member.familyName = family;
       }
+      // The family the player is born into carries the chosen name wherever its
+      // members live: parents, brothers and sisters, children, grandparents,
+      // aunts, uncles, nieces and nephews who carried the drawn name, or the
+      // name the player's parents carried (a second adult's own birth name).
+      const lines = new Set([drawn.toLowerCase()]);
+      const kin = (actor.pastFacts ?? []).flatMap((fact) => {
+        const id = fact.facts?.otherPersonId;
+        const other = id
+          ? (core.people.get(id) ?? core.husks.get(id))
+          : undefined;
+        const relation = fact.kind.startsWith("family:")
+          ? fact.kind.slice("family:".length)
+          : "";
+        return other && !["partner", "other-parent"].includes(relation)
+          ? [{ other, relation }]
+          : [];
+      });
+      for (const { other, relation } of kin)
+        if (relation === "parent") lines.add(other.familyName.toLowerCase());
+      for (const { other } of kin)
+        if (lines.has(other.familyName.toLowerCase()))
+          other.familyName = family;
       actor.givenName = given;
       actor.familyName = family;
       actor.birthDate = identity.birthDate;
@@ -1701,7 +1651,26 @@ export function coreAPI(core: CoreState): CoreAPI {
         siblings.map((row) => row.birthDate),
         [identity.birthDate],
       );
-      const siblingNames = [given];
+      // Nobody else in the player's family carries the chosen full name: the
+      // household and relatives who took the family name keep their given
+      // names, and the brothers and sisters are renamed around them.
+      const siblingIds = new Set(siblings.map((row) => row.id));
+      const siblingNames = [
+        given,
+        ...[
+          ...(core.households.get(actor.householdId)?.memberIds ?? []),
+          ...actor.familyIds,
+        ].flatMap((id) => {
+          const other = core.people.get(id);
+          return other &&
+            id !== actor.id &&
+            !siblingIds.has(id) &&
+            other.alive &&
+            other.familyName.toLowerCase() === family.toLowerCase()
+            ? [other.givenName]
+            : [];
+        }),
+      ];
       siblings.forEach((row, i) => {
         row.birthDate = births[i]!;
         // A brother or sister living elsewhere carries the family name too (C27).
@@ -2367,7 +2336,12 @@ export function personOrFillIn(
   personId: PersonId,
 ): PersonState | undefined {
   const full = core.people.get(personId);
-  if (!full && core.husks.has(personId)) {
+  // A husk, or another place's holder nobody has opened, is built by the
+  // engine that keeps them.
+  if (
+    !full &&
+    (core.husks.has(personId) || unbuiltHolderOf(core, personId) !== undefined)
+  ) {
     const promoted = promoteHuskOfficial(core, personId);
     if (promoted) return promoted;
   }

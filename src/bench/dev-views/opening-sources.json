@@ -78,6 +78,34 @@
       "made": "decision",
       "by": "src/core2/electorate-century.ts congressElections: every governor and partisan statewide officer elected in its own cycle from 1925 on the one path (electorate.ts countParties), term limits from data/research/offices/state-offices.json; seated by src/core2/modules/offices.ts worldParties. Under the world setting history \"today\", the real record (the calibration corpus's governors and statewide-executive-parties-2026.json)."
     },
+    "town.legislature": {
+      "made": "decision",
+      "by": "src/core2/electorate-century.ts congressElections: every state legislative seat in its own cycle from 1925 on the one path (electorate.ts countParties), the played town's state seat by seat and every other state's chambers as results (each district its own place), every district's lean carried from its own results; a chamber not elected on the two national sides (Nebraska's) keeps the real record. Seated by src/core2/modules/offices.ts worldParties and read by every engine through electorate-places.ts worldRoster. Under the world setting history \"today\", the real roster (data/research/offices/legislature-party-counts-2026.json)."
+    },
+    "town.stateLean": {
+      "made": "decision",
+      "by": "src/core2/electorate-places.ts statePlaces: in a world whose day one is the century's, every counted place in the state moves by the one shift that puts the state's vote-weighted lean on its last century count (src/core2/electorate-century.ts centuryStateShare); under the world setting history \"today\", the 2024 presidential vote by county moved by the world's swing."
+    },
+    "town.districtLeans": {
+      "made": "decision",
+      "by": "src/core2/modules/officials.ts seatLean: in a world whose day one is the century's, each House and state legislative district stands where the century's last count left it (src/core2/electorate-century.ts centurySignedLean, from its districtLeans); under the world setting history \"today\", the 2024 House and state legislative results (Clerk, MEDSL) moved by the world's swing."
+    },
+    "town.rentalVacancy": {
+      "made": "decision",
+      "by": "src/core2/housing-past.ts openingVacancy: the leases the town's renters signed in the year before day one (each a counted household's weight), each leaving a unit empty for rentalVacantMonths (HVS 2024's median months vacant); who signed in that year comes from the past's moves and the opening's years in place, split by tenure with the moves engine's owner hold (src/core2/opening-tenure.ts tenureScaleOf)."
+    },
+    "town.partyTies": {
+      "made": "decision",
+      "by": "src/core2/modules/parties.ts openParties: in a world whose day one is the century's, each adult takes their side's party when their own lean reaches partyIdentityReach of the way to the party's day-one position, and has no party at or under noPartyReach (centuryTies); under the world setting history \"today\", the published shares (Gallup's 56% with a party, Pew's 7% with none) by quota."
+    },
+    "town.parties": {
+      "made": "decision",
+      "by": "src/core2/electorate-century.ts partyPositionsNow: each party stands where the members it holds in Congress stand after each even November (the mean of their seats' leans, put on the members' scale by centuryPartyLeanScale); its key issues are the policy questions where its stance and the other party's differ most (electorate-century-laws.ts partyKeyIssues, the one stance rule); its presidencies are the century's; its members of Congress are drawn around its day-one position (src/core2/officials-roster.ts drawOfficial). Under the world setting history \"today\", today's real parties."
+    },
+    "town.foundedParties": {
+      "made": "decision",
+      "by": "src/core2/electorate-century.ts foundingStep: each presidential cycle the share of the century's voters left unreached (each by the part of partyIdentityReach of the way to their side's party that their lean falls short of, a sliding scale) adds to a pressure that fades by centuryFoundingFade; a party is founded when the pressure outweighs centuryFoundingCost (stopgap SG-HIST-century-founding-cost), at the centroid of those voters; from the next presidential year it stands a ticket on the one count (electorate-century.ts presidentialElection, position and pull read by electorate.ts countedAppeal), and its share of every vote is the race's (CenturyPresidency.foundedParty); when its share has fallen in each of centuryFoundedPartyFallCycles straight races it merges into the national party nearest its position and its ticket ends. Under the world setting history \"today\", none."
+    },
     "town.congresses": {
       "made": "decision",
       "by": "src/core2/electorate-century.ts congressCount: each chamber's seats by party after every November of the century"
@@ -89,7 +117,7 @@
     },
     "person.birthDate": {
       "made": "generation",
-      "by": "src/core2/population.ts from the place's survey sample; invented people in src/core2/gov-rules/invented-person-age.ts fall only on days 1 to 28",
+      "by": "src/core2/population.ts from the place's survey sample; invented people in src/core2/person-invented-age.ts fall only on days 1 to 28",
       "replace": "Any day of the month"
     },
     "person.playerAge.townAdult": {
@@ -187,6 +215,10 @@
       "by": "src/core2/modules/offices.ts electionBehind: where the research has no record of the race (state legislative and local seats, and federal races before the corpus's years), the world's fine seeded unit keyed by the seat and the term's start, evenly inside the office kind's winner-share band (src/core2/data/offices/tenure.json, estimated)",
       "replace": "The past race's result from the election engine"
     },
+    "office.lastShareCentury": {
+      "made": "decision",
+      "by": "src/core2/electorate-century.ts: the seat's own race in the century run from 1925, counted on the one path (electorate.ts countParties), its record id century:<seat>:<year>; written on the term by src/core2/modules/offices.ts electionBehind"
+    },
     "office.lastShareRecorded": {
       "made": "world-offset",
       "by": "src/core2/offices-past-results.ts recordedRaceShare: the race's real two-party share (data/source/electoral-calibration-2024/corpus.json: the 2024 House, the Senate class last elected, the presidency) moved by the world's drift (pastRealShareDrift)"
@@ -271,12 +303,57 @@
       "what": "Given name by birth-year cohort (own stream)",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/gov-rules/invented-person-age.ts#inventedPersonAge": {
+    "src/core2/modules/climate.ts#restOfWorldTrend": {
+      "made": "generation",
+      "what": "This world's steady yearly change in the rest of the world's fossil CO2, drawn once inside the span the scenarios cover",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/elections.ts#homeDistrict": {
+      "made": "ad-hoc-draw",
+      "what": "The player's home district for a local body, drawn from their household and the office (SG-GOV-home-local-district)",
+      "replace": "The district the home address falls in, from the district map"
+    },
+    "src/core2/modules/national-events.ts#generateFromLevels": {
+      "made": "generation",
+      "what": "How much of a disaster each state and hazard has already built up when the world opens, a seeded fraction (the generation of the world's start)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/offices.ts#half": {
+      "made": "generation",
+      "what": "An official's age at first term, the sum of two draws per seat past the minimum age",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/views-reads.ts#engagementFrom": {
+      "made": "ad-hoc-draw",
+      "what": "How engaged a person is, a hash",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/views-reads.ts#normal": {
+      "made": "generation",
+      "what": "Starting views and lean, a hash (lean allowed by the Oct 14 ruling)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/opening-kin.ts#gapYears": {
+      "made": "generation",
+      "what": "The years between siblings' births, a wait drawn per gap above the gestation (opening family)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/opening-tenure.ts#placed": {
+      "made": "generation",
+      "what": "Years in the home, from mover rates, one draw per household (opening tenure)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/past-reads.ts#seededBetween": {
+      "made": "generation",
+      "what": "Dates and amounts in the opening past, even inside a band",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/person-invented-age.ts#inventedPersonAge": {
       "made": "generation",
       "what": "Age of an invented person, even inside a typed band",
       "replace": "Ages from the office's or role's data"
     },
-    "src/core2/gov-rules/invented-person-age.ts#inventedPersonBirthDate": {
+    "src/core2/person-invented-age.ts#inventedPersonBirthDate": {
       "made": "ad-hoc-draw",
       "what": "Birthday of an invented person: days 1 to 28 only",
       "replace": "Any day of the month, on the world's seeded unit keyed by the record's id"
@@ -376,10 +453,6 @@
       "made": "generation",
       "what": "How much a person can take before illness, a stable hash of the world seed and the person (owner's ruling, Oct 9)"
     },
-    "src/core2/modules/jobs.ts#bandRatio": {
-      "made": "world-offset",
-      "what": "Pay band ratios"
-    },
     "src/core2/modules/jobs.ts#loseAwayWorkByTurnover": {
       "made": "ad-hoc-draw",
       "what": "Turnover pull for work away (SG-LABOR-turnover-fixed-rate)",
@@ -439,16 +512,6 @@
     "src/core2/modules/press.ts#draw": {
       "made": "world-offset",
       "what": "Press audience and outlets"
-    },
-    "src/core2/modules/views.ts#engagementFrom": {
-      "made": "ad-hoc-draw",
-      "what": "How engaged a person is, a hash",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/modules/views.ts#normal": {
-      "made": "generation",
-      "what": "Starting views and lean, a hash (lean allowed by the Oct 14 ruling)",
-      "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/modules/world-legislating.ts#sessionAgenda": {
       "made": "ad-hoc-draw",
@@ -687,11 +750,6 @@
       "what": "The margin a past law passed by",
       "replace": "Each member's vote from their own views"
     },
-    "src/core2/past-module.ts#seededBetween": {
-      "made": "generation",
-      "what": "Dates and amounts in the opening past, even inside a band",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
     "src/core2/past-moves.ts#lineOf": {
       "made": "generation",
       "what": "Past moves, a seeded line (opening past)",
@@ -843,7 +901,7 @@
     },
     "src/core2/electorate-century.ts#centuryShift": {
       "made": "generation",
-      "what": "One starting shift on the lean order in 1925 for the country, each state and each House district, any size between -1 and 1 of its spread equally likely: where each stands when the century starts (CTO line 6935396694)",
+      "what": "One starting shift on the lean order in 1925 for the country, each state, each House district and each state legislative district, any size between -1 and 1 of its spread equally likely: where each stands when the century starts (CTO line 6935396694)",
       "replace": "Nothing: who exists in 1925 is generation, and everything after is the century's count"
     },
     "src/core2/electorate-century.ts#centuryOpening": {
@@ -851,15 +909,24 @@
       "what": "Each state's and the country's place on the lean order in 1925, where the century starts: an even split moved by one seeded shift each, sized by the real map's spread (CTO line 6935396694)",
       "replace": "Nothing: who exists in 1925 is generation, and everything after is the century's count"
     },
+    "src/core2/electorate-century.ts#districtEligible": {
+      "made": "generation",
+      "what": "How many eligible voters a district holds against its chamber's typical (the state's over its districts), one seeded size per district within centuryDistrictSizeSpread: who lives where",
+      "replace": "Each district's eligible voters read from the places it covers as the century's population moves (family 5)"
+    },
     "src/core2/electorate-century.ts#careerOf": {
       "made": "generation",
-      "what": "How many terms a member of Congress serves before leaving the seat open, drawn once when they first win, its mean the completed career the CRS mean service implies",
+      "what": "How many terms a member of Congress, a statewide officer or a state legislator serves before leaving the seat open, drawn once when they first win, its mean the completed career the CRS mean service implies",
       "replace": "A member's own decision to run again from their record (age, health, standing) once past members are filled in on open"
     },
     "src/core2/electorate-century.ts#campaignMeansOf": {
       "made": "generation",
       "what": "A century candidate's campaign means against the typical race's, drawn once per person (their donors, own money and party backing), read by the race rule's spending reason",
       "replace": "Each nominee's own record (donors, wealth, party) once past candidates are filled in on open"
+    },
+    "src/english/outline-planner.ts#drawWeighted": {
+      "made": "generation",
+      "what": "Which wording piece an outline uses, weighted by the speaker's pull (presentation)"
     }
   }
 }

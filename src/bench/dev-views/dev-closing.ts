@@ -8,7 +8,9 @@
  * people and sales by industry month by month. Reads only, except the two
  * controls; every row is record data and every id opens in Trace.
  */
+import { historyOf } from "../../core2/past";
 import { coreAPI } from "../../core2/state";
+import { isOutsideMarket } from "../../director/words";
 import { LAWS_MODULE_ID, lawChain } from "../../core2/modules/laws";
 import { BUSINESS_MODULE_ID } from "../../core2/business-module-id";
 import { closeByChoice, ownerOf } from "../../core2/modules/business";
@@ -29,6 +31,12 @@ import { metricsPanel } from "../../core2/modules/world-panels";
 import type { CoreAPI, CoreState, PersonId } from "../../core2/types";
 import type { DevMode } from "../dev-mode";
 import type { DevView } from "../dev-views";
+import {
+  allJobChanges,
+  countedSeekerOf,
+  seekerOf,
+} from "../../core2/jobs-reads";
+import { allTradingMonths } from "../../core2/business-reads";
 
 /** The closing reason a dev-mode close keeps on the business's books: the record says who closed it. */
 export const DEV_CLOSE_REASON = "dev-mode";
@@ -78,18 +86,12 @@ function staffOf(core: CoreState, organizationId: string): number {
 
 function tradingRows(api: CoreAPI): TradingRow[] {
   if (!has(api.state as CoreState, BUSINESS_MODULE_ID)) return [];
-  return api
-    .moduleState(BUSINESS_MODULE_ID)
-    .table("trading")
-    .rows() as unknown as TradingRow[];
+  return allTradingMonths(api) as unknown as TradingRow[];
 }
 
 function changeRows(api: CoreAPI): ChangeRow[] {
   if (!has(api.state as CoreState, JOBS_MODULE_ID)) return [];
-  return api
-    .moduleState(JOBS_MODULE_ID)
-    .table("changes")
-    .rows() as unknown as ChangeRow[];
+  return allJobChanges(api) as unknown as ChangeRow[];
 }
 
 /** The town's businesses, largest staff first, with their last month's trading. */
@@ -105,7 +107,7 @@ export function townBusinesses(dev: Devish) {
   const rows = [];
   for (const [id, book] of core.finance.businesses) {
     const org = core.organizations.get(id);
-    if (!org || org.placeId !== town || org.outsideFlow) continue;
+    if (!org || org.placeId !== town || isOutsideMarket(org)) continue;
     const month = last.get(id);
     rows.push({
       organizationId: id,
@@ -217,10 +219,7 @@ function whereNow(
         recordId: rehired?.id ?? full.jobId,
         employerId: core.jobs.get(full.jobId)?.organizationId ?? null,
       };
-    const seeking = api
-      .moduleState(JOBS_MODULE_ID)
-      .table("seekers")
-      .get(row.personId);
+    const seeking = seekerOf(api, row.personId);
     return seeking
       ? { now: "looking", recordId: null }
       : { now: "not-looking", recordId: null };
@@ -238,10 +237,7 @@ function whereNow(
       recordId: rehired?.id ?? job.id,
       employerId: job.organizationId,
     };
-  const seeking = api
-    .moduleState(JOBS_MODULE_ID)
-    .table("countedSeekers")
-    .get(row.personId);
+  const seeking = countedSeekerOf(api, row.personId);
   return seeking
     ? { now: "looking", recordId: null }
     : { now: "not-looking", recordId: null };
@@ -285,8 +281,13 @@ export function whatCameOf(
       if (move.direction === "out" && move.date >= from)
         movesOut.set(move.householdId, move);
   const movedFull = new Map<string, string>();
-  for (const id of core.logByKind.get(MOVED_AWAY_EVENT) ?? []) {
-    const event = core.durableLog.get(id);
+  for (const away of historyOf(
+    core,
+    { nation: true },
+    { kinds: [MOVED_AWAY_EVENT], from: "played" },
+  )) {
+    const id = away.id;
+    const event = core.durableLog.get(id as never);
     if (!event || event.date < from) continue;
     for (const personId of event.personIds) movedFull.set(personId, id);
   }
@@ -332,7 +333,7 @@ export function whatCameOf(
   for (const row of tradingRows(api)) {
     if (row.date < from) continue;
     const other = core.organizations.get(row.organizationId);
-    if (!other || other.placeId !== town || other.outsideFlow) continue;
+    if (!other || other.placeId !== town || isOutsideMarket(other)) continue;
     const month = row.date.slice(0, 7);
     const sales = byMonth.get(month) ?? {};
     const industry = other.classification ?? other.kind;

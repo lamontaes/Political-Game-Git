@@ -123,7 +123,11 @@ export function inOrderParagraphs(lines, groups) {
   const paragraphs = [];
   let last;
   for (const line of lines) {
-    const group = at.get(line.kind) ?? groups.length;
+    // A stretch of life told as one telling is a paragraph of its own.
+    const group =
+      line.stretch !== undefined
+        ? `stretch ${line.stretch}`
+        : (at.get(line.kind) ?? groups.length);
     if (!paragraphs.length || group !== last) paragraphs.push([]);
     paragraphs.at(-1).push(line);
     last = group;
@@ -197,11 +201,11 @@ export function peopleSentence(people) {
   return line;
 }
 
-/** Typed rows with a dot leader from the label to the figure: `rows` are { label, value }; a value may be a node (a name that opens its card). */
-export function dotRows(rows) {
+/** Typed rows with a dot leader from the label to the figure: `rows` are { label, value }; a value may be a node (a name that opens its card). `oneLine` keeps each label and figure whole on its row, for a date and a name that must not break. */
+export function dotRows(rows, { oneLine = false } = {}) {
   return el(
     "div",
-    { className: "dotrows" },
+    { className: oneLine ? "dotrows one-line" : "dotrows" },
     ...rows.map((row) =>
       el(
         "div",
@@ -315,7 +319,7 @@ export function voteRows(rows) {
       const node = typedRow(row.title, row.result, row.when);
       if (!row.onOpen) return node;
       // A row with a paper behind it opens it: a button for the pointer and the keyboard.
-      node.classList.add("pick");
+      node.classList.add("open-row");
       node.tabIndex = 0;
       node.setAttribute("role", "button");
       node.addEventListener("click", row.onOpen);
@@ -372,6 +376,8 @@ export function patchNotesScreen({ builds, title }) {
   return rosterScreen({
     title,
     className: "patch-notes",
+    // The panel takes the whole window, so the list shows as many builds as the window holds.
+    maxRows: 20,
     groups: [
       {
         entries: builds.map((build, at) => ({
@@ -387,7 +393,12 @@ export function patchNotesScreen({ builds, title }) {
         stripSection(
           Math.min(at + 2, 5),
           group.heading,
-          ...group.notes.map((note) => introText(note)),
+          // Short bullets under a heading, like a real patch note.
+          el(
+            "ul",
+            { className: "patch-list" },
+            ...group.notes.map((note) => el("li", { textContent: note })),
+          ),
         ),
       ),
   });

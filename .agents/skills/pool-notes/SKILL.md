@@ -13,6 +13,8 @@ description: >
 
 # Pool notes: one bundle an hour
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Owner, Nov 11, 2026, on pull requests that only change the work list: "I feel like it's only worth merging things in the game, right? ... It's causing a lot of unnecessary problems, aren't they?" In three hours that night, 77 of 184 new pull requests touched only docs, the pool or skills. The CTO proposed one bundle an hour and a cap on new work; his answer: "Yes, and update everything that needs to be updated."
 
 The pool stays on main, because sessions on both accounts read it there. What changes is how a note gets there.
@@ -84,6 +86,12 @@ A note is delivered when its commit is on the hour's branch and its line is on t
 ## A merger on any tool (Nov 11)
 
 A merger started from `docs/pool/START-A-MERGER.md` gates the hour's bundle with the pool check alone and merges it pinned to the head in the cut line. A bundle that touches a file outside `docs/pool/` and `docs/release/changes/` is sent back.
+
+## Gotchas
+
+- Nov 18 (Fixer A, two hand-filed items): `npm run pool -- --check` refused `status: in-pr` with no `pr:` line, and a Cause that did not begin with `Found in code:`, `Measured:`, `Design:` or `Needs cause.`. File a hand-written item as `claimed` with `claimed-by: <branch>` until its pull request exists, then set `in-pr` and `pr:` in that pull request's own commit.
+- Nov 24, 01:00Z (Row screens, eight items): items pushed straight to main by `pool add` failed `npm run pool -- --check`, so `guard pool` went red on clean main and on every pull request until c2c6c0f6. Two causes: a Rules line that names a rule with no reason after it (write "<Rule>: <how it applies, six words or more>"), and a Files line naming a browser check not yet on main (add " (new)"). Run `npm run pool -- --check` on the item before any push to main.
+- Nov 24, 21:05Z (Carryover screens, a Notes section): the check reads every path from the **Files.** line to the end of the file, so a `## Notes` section after it is checked as Files. A note naming a file that exists only on an open branch failed with "Files names … which does not exist". In a note, name such code in words ("its new address-anchor reader on #10390"), never by path.
 
 ## More in this folder
 

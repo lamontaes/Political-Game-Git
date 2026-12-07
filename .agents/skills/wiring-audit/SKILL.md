@@ -12,6 +12,8 @@ description: >
 
 # Wiring audit
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **Look first:** run the `look-first` search before building, fixing, filing or asking; a found ruling is built and cited, never asked again.
 
 **SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Each per-family fix PR and each row's `Needs` line is SMART with a time box. Laws and effects share one checker and one matrix; traits rows live in the effects matrix.
@@ -33,7 +35,7 @@ Write the standard before measuring. Each point is shown by record ids in a draw
 Build twin worlds from one seed, with only the thing under test changed (a law enacted against a null law, a cause shifted, traits flattened or mirrored). First prove that unchanged twins match exactly; then report every record kind that moved. Existing checkers:
 
 - `scripts/law-wiring/{catalog,check,matrix,year}.ts`;
-- `src/core2/outcome-web-twins.test.ts` with `scripts/outcome-web/effect-matrix.ts`;
+- `tests/src/core2/outcome-web-twins.test.ts` with `scripts/outcome-web/effect-matrix.ts`;
 - `scripts/traits/trait-wiring-{audit,matrix}.ts` with `trait-calibrate.ts`.
 
 Reuse them; don't build a parallel one.
@@ -80,8 +82,6 @@ Write one test per item that fails when nothing moved. When several PRs share a 
 ## 5. Finish
 
 Rerun the checker on main after the families merge. Put a before and after played year in two drawn places (seed named) at the top of the report: items that reached people, moved money and moved measures, plus the year's run time. Then the final matrix summary: total, wired, partial, stopgapped. Never say "wired" without the row.
-
-- **A trait reader that exports the wrong shape is silently never loaded** (Small fixes, Nov 8: `facet-affectionate.ts` exported a `TraitPack`, so `generate:trait-effects` skipped it and the trait changed nobody's answer). A reader must export `<name>Effects` as `readonly TraitEffectDeclaration[]`; after adding one, run `npm run generate:trait-effects` and look for the new line in `trait-effects/index.ts`.
 
 - **The matrix script writes unformatted files** (Laws and effects, Nov 17: #10025's `repository` check failed on prettier): after `matrix.ts` and `check.ts` write `docs/reports/law-wiring-matrix.json`, the table and a run file, run `npx prettier --write` on them before pushing. A run of only the rows a change moves (`--only`) added to the earlier runs is enough to move those rows; a full regrade is about 35 seconds a law.
 - **A wiring test raises a line on the government that carries it** (Laws and effects, Nov 17: `law-wiring-health-schools` raised every line on the first city, and at Seymour the city carries no schools line, so the raise landed on a line `schoolsLineAboveBase` skips and the link never fired). Pick the lowest government whose budget has the line (`lineBudget(api, line)`).

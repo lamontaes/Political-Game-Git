@@ -27,23 +27,23 @@ import {
 } from "./electorate-inputs";
 import { interestOf, turnoutRule } from "./turnout";
 import type { ElectoratePlace } from "./electorate-places";
-import { bookkeeping } from "./bookkeeping";
 import { placeStateKey } from "./place-map";
-import { residentsRuntime } from "./modules/residents";
-import {
-  ageOn,
-  type CountedHousehold,
-  type CountedStore,
-  isDemoted,
-} from "./counted-groups";
-import { countedLean, VIEWS_MODULE_ID, viewOf } from "./modules/views";
+import { residentsRuntime } from "./residents-reads";
+import { countedLean, viewOf } from "./modules/views-reads";
+import { VIEWS_MODULE_ID } from "./modules/views-constants";
 import { VIEWS_KEYS } from "./views-keys";
 import viewsData from "./data/views/views.json" with { type: "json" };
 import { coreAPI } from "./state";
 import { reportOutcome } from "./trait-decisions";
-import { traitProbe } from "./trait-probe";
+import { traitProbe } from "./trait-decisions";
 import type { GroupQuartersType } from "./group-quarters-types";
 import type { CoreState } from "./types";
+import {
+  countedResidents,
+  eachCountedResident,
+  inIdOrder,
+} from "./elections-reads";
+export { countedResidents } from "./elections-reads";
 
 export interface CountedVoter {
   readonly id: string;
@@ -70,30 +70,6 @@ export interface CountedVoter {
   readonly quarters?: GroupQuartersType;
 }
 
-const employerOf = (
-  employment: NonNullable<CountedHousehold["employment"]>,
-  id: string,
-) => {
-  const row = employment.find((work) => work.personId === id);
-  return row ? { employerId: row.employerId } : {};
-};
-
-/** A counted member's roles, read from their record (opening-roles.ts). */
-function rolesOf(store: CountedStore, m: number) {
-  const text = (key: string) => {
-    const at = store.roleIx[key]?.[m];
-    return at ? store.text(at) : undefined;
-  };
-  const party = text("partyActivity");
-  const owned = text("ownedEmployerId");
-  return {
-    ...(party ? { partyActivity: Number(party) } : {}),
-    ...(owned ? { ownedEmployerId: owned } : {}),
-  };
-}
-
-const cache = new WeakMap<CoreState, { date: string; rows: CountedVoter[] }>();
-
 /** The state key of the world's own town ("US-MA"), the home of its counted people. */
 function townStateKey(core: CoreState): string {
   return placeStateKey(core.placeMetadata?.placeKey ?? "") ?? "";
@@ -110,143 +86,6 @@ export function countedSurveyCell(
     core.startedAt,
     townStateKey(core),
   );
-}
-
-/**
- * Each member of a counted household who is still counted, with their
- * household: read straight from the counted groups' columns, no record per
- * person (one model, two tiers). A full person returned to the counts is
- * counted again.
- */
-function eachCountedResident(
-  core: CoreState,
-  visit: (
-    store: CountedStore,
-    h: CountedHousehold,
-    m: number,
-    id: string,
-  ) => void,
-): void {
-  const store = residentsRuntime(core)?.store;
-  if (!store) return;
-  for (const h of store.liveHouseholds())
-    for (const m of store.countedMembers(h)) {
-      const id = store.ids[m]!;
-      const full = core.people.get(id);
-      if (full && !isDemoted(full)) continue;
-      visit(store, h, m, id);
-    }
-}
-
-/**
- * Each counted store's members in id order (ties by household, then member,
- * the order the walk visits them): sorted once, each later member placed by
- * binary search, so a rebuild reads the order instead of sorting its rows.
- * Kept beside the store, never on it, so it is never saved.
- */
-const idOrder = new WeakMap<CountedStore, { order: number[]; count: number }>();
-
-function membersById(store: CountedStore): readonly number[] {
-  const ids = store.ids;
-  const household = store.household;
-  const cmp = (a: number, b: number) =>
-    ids[a]!.localeCompare(ids[b]!) || household[a]! - household[b]! || a - b;
-  let held = idOrder.get(store);
-  if (!held) {
-    const order = Array.from({ length: store.memberCount }, (_, m) => m);
-    held = { order: order.sort(cmp), count: store.memberCount };
-    idOrder.set(store, held);
-  }
-  // Members are only ever appended (`addMember`).
-  const order = held.order;
-  for (let m = held.count; m < store.memberCount; m++) {
-    let low = 0;
-    let high = order.length;
-    while (low < high) {
-      const mid = (low + high) >>> 1;
-      if (cmp(order[mid]!, m) > 0) high = mid;
-      else low = mid + 1;
-    }
-    order.splice(low, 0, m);
-  }
-  held.count = store.memberCount;
-  return order;
-}
-
-/**
- * A walk's rows in the store's id order: the same rows a stable sort by id
- * gives, since the walk visits by household, then member. With bookkeeping
- * on, that sort is run too and must agree.
- */
-function inIdOrder<Row extends { readonly id: string }>(
-  store: CountedStore | undefined,
-  walked: readonly Row[],
-  slot: Int32Array,
-): Row[] {
-  const rows: Row[] = [];
-  if (store)
-    for (const m of membersById(store)) {
-      const i = slot[m]!;
-      if (i >= 0) rows.push(walked[i]!);
-    }
-  if (bookkeeping()) {
-    const sorted = walked.slice().sort((a, b) => a.id.localeCompare(b.id));
-    if (sorted.length !== rows.length || sorted.some((r, i) => r !== rows[i]))
-      throw new Error("Counted residents left the store's id order.");
-  }
-  return rows;
-}
-
-/** Every counted resident still counted (not filled in), with their record's facts. */
-export function countedResidents(core: CoreState): readonly CountedVoter[] {
-  const hit = cache.get(core);
-  // Kept for the day, until someone is filled in or the people change.
-  const key = `${core.date}|${core.people.size}|${residentsRuntime(core)?.store.membersVersion ?? 0}`;
-  if (hit && hit.date === key) return hit.rows;
-  const counted = residentsRuntime(core)?.store;
-  const walked: CountedVoter[] = [];
-  // Each visited member's row in `walked`.
-  const slot = new Int32Array(counted?.memberCount ?? 0).fill(-1);
-  // Each household's scheduled work and best pay, worked out once for its members.
-  let at: CountedHousehold | undefined;
-  const minutes = new Map<string, number>();
-  const hourly = new Map<string, number>();
-  eachCountedResident(core, (store, h, m, id) => {
-    if (h !== at) {
-      at = h;
-      minutes.clear();
-      hourly.clear();
-      for (const c of h.workCommitments) {
-        if (c.endsAt !== undefined && c.endsAt <= core.date) continue;
-        minutes.set(
-          c.personId,
-          (minutes.get(c.personId) ?? 0) + c.expectedWeeklyMinutes,
-        );
-        hourly.set(
-          c.personId,
-          Math.max(hourly.get(c.personId) ?? 0, c.hourlyMinor),
-        );
-      }
-    }
-    walked.push({
-      id,
-      birthDate: store.born[m]!,
-      placeId: store.text(store.placeIx[m]!)!,
-      householdId: h.id,
-      traits: store.packedTraits(m),
-      weeklyMinutes: minutes.get(id) ?? 0,
-      hourlyMinor: hourly.get(id) ?? 0,
-      weight: store.weightOf(h),
-      ...(h.since ? { yearsInPlace: ageOn(h.since, core.date) } : {}),
-      ...(h.employment ? employerOf(h.employment, id) : {}),
-      ...(h.quarters ? { quarters: h.quarters } : {}),
-      ...rolesOf(store, m),
-    });
-    slot[m] = walked.length - 1;
-  });
-  const rows = inIdOrder(counted, walked, slot);
-  cache.set(core, { date: key, rows });
-  return rows;
 }
 
 /**
@@ -449,6 +288,10 @@ export function townEngagementCenter(core: CoreState): number {
 export interface CountedFieldEntry {
   readonly id: string;
   readonly side: number;
+  /** Where a party off the two national sides stands on the lean scale; read only where set (`CandidateInputs.position`). */
+  readonly position?: number;
+  /** How much of a voter's party appeal the party holds (0 to 1); read only with `position`, 1 where absent. */
+  readonly pull?: number;
   readonly isIncumbent: boolean;
   /** Public standing every voter in the race sees, appeal units. */
   readonly standing: number;
@@ -478,6 +321,11 @@ export interface CountedFieldEntry {
   readonly incumbentLeanCenter?: number;
   /** The groups that backed the candidate, as a counted voter who shares each one's cause hears it. */
   readonly endorsed?: readonly EndorsedBy[];
+  /**
+   * The candidate stands for the party that holds the seat: a counted place's own
+   * conditions (`RacePlace.ownConditions`) are laid to it, as the town's are to its holder.
+   */
+  readonly holdsSeat?: boolean;
 }
 
 /**
@@ -552,8 +400,10 @@ export function liftHeldPledges(
     string,
     { total: number; pledge?: number; pledgeLift?: number }
   >,
+  /** The door-pledge weight, when the caller has already read it for a whole count. */
+  doorPledgeWeight: number = campaignParameter("doorPledgeWeight"),
 ): void {
-  const weight = campaignParameter("doorPledgeWeight");
+  const weight = doorPledgeWeight;
   if (!(weight > 0)) return;
   for (const id in appeal) {
     const own = appeal[id]!;
@@ -585,6 +435,20 @@ export function liftHeldPledges(
  */
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
+/** The two campaign weights a counted voter's appeal reads. */
+export interface AppealWeights {
+  readonly doorPledge: number;
+  readonly countedRecognition: number;
+}
+
+/** Read both from the campaign parameter table now. */
+export function appealWeights(): AppealWeights {
+  return {
+    doorPledge: campaignParameter("doorPledgeWeight"),
+    countedRecognition: campaignParameter("countedRecognitionWeight"),
+  };
+}
+
 export function countedAppeal(
   lean: number,
   field: readonly CountedFieldEntry[],
@@ -592,6 +456,8 @@ export function countedAppeal(
     readonly inTown: boolean;
     readonly local: boolean;
     readonly incumbentLean: number;
+    /** The place's own conditions, appeal units, as the party that holds the seat feels them (`RacePlace.ownConditions`). */
+    readonly ownConditions?: number;
     /** How much the voter trusts the press against the average reader (1); news-weighted parts scale by it. */
     readonly trust?: number;
     /** Which form of the ballot the voter holds (their precinct's place in a rotation). */
@@ -625,15 +491,26 @@ export function countedAppeal(
    * in the same keys, without a new record for every voter.
    */
   into?: Record<string, CountedAppeal>,
+  /**
+   * The two campaign weights this reads, when the caller has read them once for a whole count
+   * (`countPlaces`): the same live values, without a table lookup for every voter.
+   */
+  weights: AppealWeights = appealWeights(),
 ): Record<string, CountedAppeal> {
   const appeal: Record<string, CountedAppeal> = into ?? {};
-  const pledgeWeight = campaignParameter("doorPledgeWeight");
+  const pledgeWeight = weights.doorPledge;
   for (const entry of field) {
-    const party = lean * entry.side;
-    const standing = entry.standing + (where.local ? entry.localStanding : 0);
+    const party =
+      entry.position === undefined
+        ? lean * entry.side
+        : (entry.pull ?? 1) * (1 - Math.abs(lean - entry.position));
+    const standing =
+      entry.standing +
+      (where.local ? entry.localStanding : 0) +
+      (entry.holdsSeat ? (where.ownConditions ?? 0) : 0);
     const recognition = where.inTown
       ? entry.recognition *
-        (campaignParameter("countedRecognitionWeight") +
+        (weights.countedRecognition +
           groupAgreement(lean, entry.platform, where.profile))
       : 0;
     const incumbent = entry.isIncumbent
@@ -690,7 +567,10 @@ export function countedAppeal(
       };
   }
   // A held door yes keeps its candidate ahead, in proportion to how far it holds.
-  liftHeldPledges(appeal as Record<string, Mutable<CountedAppeal>>);
+  liftHeldPledges(
+    appeal as Record<string, Mutable<CountedAppeal>>,
+    pledgeWeight,
+  );
   // The audit's probe (off in play) sees whether the voter backs the
   // incumbent with and without the trait term: one person's first place, or
   // the share of a counted record's people the count gives them.
@@ -963,6 +843,12 @@ export type RacePlace = ElectoratePlace & {
   readonly scale?: number;
   /** The change in the cost of voting its state has seen. */
   readonly readinessShift?: number;
+  /**
+   * What the party that holds the seat gains (or, below zero, loses) among the place's
+   * people for the place's own conditions, appeal units: its state's jobs against the
+   * nation's, by the town's own rule (`ownConditionsOf`, modules/voting.ts).
+   */
+  readonly ownConditions?: number;
 };
 
 /** One place's count. */
@@ -1012,6 +898,9 @@ export function rightPartOfRecord(
  * would split as the place did. Everything that moves in play (standing,
  * conditions, laws, the cycle) moves the vote from there.
  */
+/** Points on the lean order where a sample's share is worked out once for placing places (engineering value). */
+const PLACEMENT_GRID = 512;
+
 function orderPlacement(
   voters: readonly SampleVoter[],
 ): (target: number) => number {
@@ -1044,27 +933,34 @@ function orderPlacement(
     }
     return all ? r / all : right;
   };
-  // Every place's bisection starts from the same midpoints, so the share at
-  // each one is worked out once.
-  const sums = new Map<number, number>();
+  // The share at each place on the order rises smoothly with it (each record
+  // divides over its own stretch, `rightPartOfRecord`), so it is worked out
+  // once on a fine grid and each place's position read from it, rising
+  // linearly between two grid points: a count of many places with their own
+  // leans (the century's districts) no longer searches the order for each.
+  let grid: Float64Array | undefined;
   const cache = new Map<number, number>();
   return (target) => {
     if (!voters.length) return target;
     const hit = cache.get(target);
     if (hit !== undefined) return hit;
+    if (!grid) {
+      grid = new Float64Array(PLACEMENT_GRID + 1);
+      for (let i = 0; i <= PLACEMENT_GRID; i += 1)
+        grid[i] = shareAt(i / PLACEMENT_GRID);
+    }
     let lo = 0,
-      hi = 1;
-    for (let i = 0; i < 24; i += 1) {
-      const mid = (lo + hi) / 2;
-      let sum = sums.get(mid);
-      if (sum === undefined) {
-        sum = shareAt(mid);
-        sums.set(mid, sum);
-      }
-      if (sum < target) lo = mid;
+      hi = PLACEMENT_GRID;
+    if (target <= grid[0]!) return 0;
+    if (target >= grid[hi]!) return 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (grid[mid]! < target) lo = mid;
       else hi = mid;
     }
-    const right = (lo + hi) / 2;
+    const span = grid[hi]! - grid[lo]!;
+    const right =
+      (lo + (span > 0 ? (target - grid[lo]!) / span : 0.5)) / PLACEMENT_GRID;
     cache.set(target, right);
     return right;
   };
@@ -1136,6 +1032,12 @@ export function partyFieldEntries(
   return field.map((c, i) => ({
     id: c.id,
     side: c.side,
+    ...(c.position !== undefined
+      ? {
+          position: c.position,
+          ...(c.pull !== undefined ? { pull: c.pull } : {}),
+        }
+      : {}),
     isIncumbent: c.incumbent,
     // The holder's standing carries the average incumbency advantage, so each
     // voter's own incumbent lean is read against the town's average, as the
@@ -1221,6 +1123,7 @@ export function countPlaces(
   // One record refilled for every voter: each voter's appeal is read here
   // and nothing keeps it (`countedAppeal`'s `into`).
   const scratch: Record<string, CountedAppeal> = {};
+  const weights = appealWeights();
   const rule = turnoutRule();
   const one = countedShareRule(field);
   const shares =
@@ -1261,11 +1164,13 @@ export function countPlaces(
             inTown: place.inTown ?? false,
             local: place.local ?? false,
             incumbentLean: voter.incumbentLean,
+            ownConditions: place.ownConditions,
             // The place's voters hold each form of a rotated ballot in turn.
             ballotForm: form,
             divides: true,
           },
           scratch,
+          weights,
         );
         // The one turnout rule (`turnout.ts`): each sample voter stands for
         // the place's people like them, who turn out at their propensity.
@@ -1315,4 +1220,48 @@ export function countPlaces(
     exacts.push(exact);
   }
   return { votes: totals, cast, places: results, exact: exacts };
+}
+
+/**
+ * The part of each place's result that is the place's own: how its right share moves for
+ * its own conditions alone. Each place is counted twice with no candidate standing and no
+ * national tide, once with its conditions laid to the side that holds the seat and once
+ * without; the difference is the move. A place with none, or a seat no side holds, moves
+ * by exactly nothing. The lean carries this and nothing else (`carryLeans`,
+ * place-leans.ts).
+ */
+export function ownMoves(
+  sample: readonly SampleVoter[],
+  places: readonly RacePlace[],
+  holderSide: number,
+): ReadonlyMap<string, number> {
+  const out = new Map<string, number>();
+  const moved = places.filter(
+    (place) => !place.inTown && (place.ownConditions ?? 0) !== 0,
+  );
+  if (!moved.length || !holderSide) return out;
+  const plain = (holds: boolean): CountedFieldEntry[] =>
+    [1, -1].map((side) => ({
+      id: side > 0 ? "own:right" : "own:left",
+      side,
+      isIncumbent: false,
+      standing: 0,
+      localStanding: 0,
+      recognition: 0,
+      platform: [],
+      holdsSeat: holds && side === holderSide,
+    }));
+  const share = (row: PlaceResult) => {
+    const right = row.votes["own:right"] ?? 0,
+      left = row.votes["own:left"] ?? 0;
+    return right + left > 0 ? right / (right + left) : null;
+  };
+  const felt = countPlaces(sample, moved, plain(true)).places;
+  const still = countPlaces(sample, moved, plain(false)).places;
+  moved.forEach((place, at) => {
+    const a = share(felt[at]!),
+      b = share(still[at]!);
+    if (a !== null && b !== null) out.set(place.id, a - b);
+  });
+  return out;
 }

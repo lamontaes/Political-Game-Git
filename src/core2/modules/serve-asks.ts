@@ -32,7 +32,6 @@ import { workHeld } from "../person-work";
 import { PLATFORM_QUESTIONS, type Stance } from "../campaign-data";
 import { addDays, makeIsoDate } from "../kernel/dates";
 import type { ModuleRow } from "../module-data";
-import { registerModule } from "../state";
 import type {
   CoreAPI,
   CoreEventInput,
@@ -53,7 +52,13 @@ import {
   type ContestRow,
   type FilingRow,
 } from "./elections";
-import { OFFICES_MODULE_ID, type TermRow } from "./offices";
+import {
+  OFFICES_MODULE_ID,
+  servingTermsOf,
+  type TermRow,
+  officeById,
+  termsOfPerson,
+} from "./offices";
 import { officialOf } from "./officials";
 import {
   fillInStateCandidate,
@@ -65,7 +70,7 @@ import {
   statePostsToFill,
 } from "./executive";
 import { appointGovernor, prepareAct } from "./office-day";
-import { campaignParameter } from "../campaign-data";
+import { appointeeHourlyMinor } from "../town-labor-pay";
 import { viewOn } from "./views";
 import { contestPositions } from "../contest-positions";
 import {
@@ -75,7 +80,7 @@ import {
   voterLean,
 } from "./voting";
 
-export const SERVE_ASKS_MODULE_ID = "core2-serve-asks-v1";
+const SERVE_ASKS_MODULE_ID = "core2-serve-asks-v1";
 /** The event an ask is played from: the director's `ask-to-serve` cause. */
 export const SERVE_ASKED_EVENT = "serve-asked";
 
@@ -243,11 +248,6 @@ export const SERVE_ASKS_MODULE: CoreModule = {
   },
 };
 
-export function openServeAsks(core: CoreState): void {
-  if (!core.modules.has(SERVE_ASKS_MODULE_ID))
-    registerModule(core, SERVE_ASKS_MODULE);
-}
-
 const table = (api: CoreAPI) =>
   api.moduleState(SERVE_ASKS_MODULE_ID).table("asks");
 
@@ -290,14 +290,9 @@ function platformOf(api: CoreAPI, filing: FilingRow): readonly Stance[] {
 /** A seat the person holds now, from the offices engine's terms. */
 function servingTerm(api: CoreAPI, personId: string): TermRow | undefined {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return undefined;
-  return (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("byPerson", [personId]) as unknown as TermRow[]
-  )
-    .filter((t) => t.status === "serving")
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  return [...servingTermsOf(api, personId)].sort((a, b) =>
+    a.id.localeCompare(b.id),
+  )[0];
 }
 
 /**
@@ -331,12 +326,8 @@ export function ticketStanding(
         Number(term.endDate.slice(0, 4)) >= year &&
         Number(term.endDate.slice(0, 4)) <= year + 1));
   const seatTitle = term
-    ? ((
-        api
-          .moduleState(OFFICES_MODULE_ID)
-          .table("offices")
-          .get(term.officeId) as { title?: string } | undefined
-      )?.title ?? null)
+    ? ((officeById(api, term.officeId) as { title?: string } | undefined)
+        ?.title ?? null)
     : null;
   // The player's own standing in the race, from what the race keeps.
   const heldOffice = everHeldOffice(api, player.id);
@@ -545,7 +536,7 @@ export function postStanding(
   const held = workHeld(api.state as CoreState, asked.id);
   const working = held !== null;
   const hourlyMinor = held?.hourlyMinor ?? 0;
-  const postHourly = campaignParameter("appointeeHourlyMinor");
+  const postHourly = appointeeHourlyMinor(api);
   const distance = Math.abs(theirStance - playerStance) / 2;
   const terms: Record<string, number> = {
     base: w(seat, "base"),
@@ -618,12 +609,9 @@ export function postStanding(
 /** Whether the player has ever held a seat, from the offices engine's terms. */
 function everHeldOffice(api: CoreAPI, personId: string): boolean {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return false;
-  return (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("byPerson", [personId]) as unknown as TermRow[]
-  ).some((t) => t.startDate <= api.state.date);
+  return (termsOfPerson(api, personId) as unknown as TermRow[]).some(
+    (t) => t.startDate <= api.state.date,
+  );
 }
 
 function knowsEachOther(
@@ -911,7 +899,7 @@ export function askToServe(
       side: standing.grounds.theirStance < 0 ? "no" : "yes",
       // The question a price is named on, one the office can decide, and
       // their side on it: a promise they ask for is to hold it
-      // (promise-kinds.json `hold-question`).
+      // (src/core2/data/promises/promise-kinds.json `hold-question`).
       ...(standing.grounds.priceQuestion
         ? {
             "price-question": standing.grounds.priceQuestion,
@@ -954,12 +942,8 @@ function postFor(api: CoreAPI, appointerId: string, post: string) {
 function appointerOffice(api: CoreAPI, personId: string): string {
   const term = servingTerm(api, personId);
   return term
-    ? ((
-        api
-          .moduleState(OFFICES_MODULE_ID)
-          .table("offices")
-          .get(term.officeId) as { title?: string } | undefined
-      )?.title ?? "")
+    ? ((officeById(api, term.officeId) as { title?: string } | undefined)
+        ?.title ?? "")
     : "";
 }
 
@@ -1069,7 +1053,7 @@ function askToTakePost(
       askedId: personId,
       question: standing.grounds.question,
       // The side they hold on it: a promise they ask for is to hold it
-      // (promise-kinds.json `hold-question`).
+      // (src/core2/data/promises/promise-kinds.json `hold-question`).
       side: standing.grounds.theirStance < 0 ? "no" : "yes",
       reason: standing.reason,
     },

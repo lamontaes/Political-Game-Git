@@ -16,7 +16,7 @@
  * - `termLimitReached` and `lobbyingBarredUntil`: an officeholder's limits.
  */
 import { placeStateKey } from "../place-map";
-import { lawInForce, yesLevels } from "../modules/laws";
+import { lawInForce, yesLevels } from "../modules/laws-reads";
 const EXECUTIVE_TERM_LIMIT = "executive-term-limit";
 import {
   PHOTO_ID,
@@ -42,7 +42,7 @@ import type { CoreAPI, CoreState, PersonState, Source } from "../types";
 import felonyData from "../data/elections/felony-disenfranchisement.json" with { type: "json" };
 import { electionsParameter } from "../elections-calendar";
 import { campaignParameter } from "../campaign-data";
-import { incarceratedMayVote } from "../justice-law";
+import { incarceratedMayVote } from "../justice-parameters";
 import { corePlaceByKey, coreStateName } from "../place-lookup";
 import { lazyValue, readJsonData } from "../reference/lazy-data";
 import {
@@ -51,7 +51,7 @@ import {
   termLimitReachedBy,
   type TermRow,
 } from "../modules/offices";
-import { ELECTIONS_MODULE_ID } from "../modules/elections";
+import { ELECTIONS_MODULE_ID } from "../elections-reads";
 import {
   convictionsOf,
   inCustody,
@@ -62,7 +62,6 @@ import { lawApplied, lawNoLongerApplies } from "./applied";
 import {
   BUDGETS_MODULE_ID,
   governments,
-  registerMonthlyProgram,
   type GovernmentRow,
 } from "../modules/budgets";
 import { chargeLine } from "../budgets-treasury";
@@ -144,7 +143,7 @@ export const votingLaw: PolicyHandler = (api, change) => {
     change.opening ? "opening" : "registration",
     electorateRoll(api),
     null,
-    [change.key],
+    { only: [change.key] },
   );
 };
 
@@ -258,6 +257,7 @@ interface LawSpec {
     api: CoreAPI,
     voter: RollVoter,
     laws: ReadonlySet<string>,
+    pollDate: string,
   ) => number;
 }
 
@@ -289,7 +289,8 @@ const SPECS: readonly LawSpec[] = [
     cost: "sameDayRegistrationCostMinor",
     paidAt: "vote",
     // The share of them the day's record says registered at the polls.
-    share: (api, v) => registeredAtPollsShare(api, v.id),
+    share: (api, v, _laws, pollDate) =>
+      registeredAtPollsShare(api, v.id, pollDate),
   },
   {
     key: ALL_MAIL,
@@ -468,7 +469,13 @@ export function applyElectionLaws(
   moment: Moment,
   roll: readonly RollVoter[],
   contestId: string | null,
-  only?: readonly string[],
+  {
+    only,
+    pollDate = api.state.date,
+  }: {
+    readonly only?: readonly string[];
+    readonly pollDate?: string;
+  } = {},
 ): void {
   const laws = electionLaws(api);
   if (!laws.size || !roll.length) return;
@@ -494,9 +501,13 @@ export function applyElectionLaws(
       api.stopgap("SG-GOV-REACH-A-election-cost-estimates");
     const unit = spec.paidAt === moment ? reachParameter(spec.cost) : 0;
     const planned = roll.map((v) => {
+      if (!unit) return 0;
+      const peopleServed = v.count * spec.share(api, v, laws, pollDate);
       const before = served.get(v.id) ?? 0;
-      served.set(v.id, Math.max(before, v.count));
-      return unit * spec.share(api, v, laws) * Math.max(0, v.count - before);
+      if (peopleServed <= before) return 0;
+      // A ward counted later can add registrations to the same ballot.
+      served.set(v.id, peopleServed);
+      return unit * (peopleServed - before);
     });
     const plannedTotal = planned.reduce((a, b) => a + b, 0);
     // The treasury pays what it holds and owes the rest (payElectionCost), so
@@ -910,7 +921,7 @@ export function revolvingDoorFor(
  * IV, sec. 6(5): appropriated each year the commission operates). The state
  * government is the law's reach. Paid by the budgets engine's monthly close.
  */
-function payRedistrictingCommission(api: CoreAPI, source: Source): void {
+export function payRedistrictingCommission(api: CoreAPI, source: Source): void {
   if (!api.state.modules.has("core2-laws-v1")) return;
   const law = yesLevels(api, REDISTRICTING).find((l) => l.level === "state");
   if (!law) return;
@@ -937,15 +948,6 @@ function payRedistrictingCommission(api: CoreAPI, source: Source): void {
     what: "redistricting-commission-funded",
     amountMinor: -paid,
   });
-}
-
-/**
- * Registers the commission's monthly payment with the budgets engine. Called
- * from `registerGroupA` (the law reach's init), never at module load: the
- * budgets module's registry may not be built yet when this file is imported.
- */
-export function registerVotingMonthlyProgram(): void {
-  registerMonthlyProgram(payRedistrictingCommission);
 }
 
 /**

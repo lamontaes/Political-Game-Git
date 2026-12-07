@@ -1,93 +1,63 @@
+/* global document */
 // Drives the game's character creator from the desktop proofs.
 //
-// The creator asks for a full birthday through the game's own select
-// (GameSelect: a combobox trigger and a portalled listbox), not a native
-// age field. Every desktop proof that starts a life goes through here so the
-// creator's shape is reconciled in one place.
-
-/** Picks `value` on one GameSelect (or a native select where one remains). */
-export async function chooseGameSelectValue(control, value) {
-  const native =
-    (await control.evaluate((element) => element.tagName)) === "SELECT";
-  if (native) {
-    await control.selectOption(value);
-    return;
-  }
-  if ((await control.getAttribute("aria-expanded")) !== "true") {
-    await control.click();
-  }
-  const listId = await control.getAttribute("aria-controls");
-  const list = control.page().locator(`[id=${JSON.stringify(listId ?? "")}]`);
-  await list.waitFor();
-  await list
-    .locator(`[role="option"][data-value=${JSON.stringify(value)}]`)
-    .click();
-  await list.waitFor({ state: "detached" });
-}
+// The creator asks for a gender, a name, a birthday on the game's own date picker (no native
+// age field, no system pop-up) and a typed town. Every desktop proof that starts a life goes
+// through here so the creator's shape is reconciled in one place; the picker and the town field
+// themselves are driven by tests/support/creator.mjs.
+import { birthAgesOffered, setBirthday } from "../../tests/support/creator.mjs";
 
 /**
- * The rest of the character step a new life requires: a gender, a drawn first
- * and last name, and a birth month and day. Answers already given are kept.
+ * The rest of the character step a new life requires: a gender and a drawn first and last
+ * name. The birthday and the town have answers from the first screen (age 18; the town is
+ * chosen by the proof). Answers already given are kept.
  */
 export async function answerCharacterBasics(page) {
+  const given = page.getByLabel("First name", { exact: true });
+  // Randomize draws the whole character, gender included, so a gender comes after it.
+  if (!(await given.inputValue())) {
+    await page.getByTestId("creator-random").click();
+    await page.waitForFunction(() => document.getElementById("cr-given").value);
+  }
   const gender = page.getByTestId("gender-female");
   if ((await gender.getAttribute("aria-pressed")) !== "true") {
     await gender.click();
   }
-  const given = page.getByLabel("First name", { exact: true });
-  if (!(await given.inputValue())) {
-    await page.getByTestId("creator-randomize-name").click();
-  }
-  const month = page.getByTestId("start-birth-month");
-  if (!(await month.getAttribute("data-value"))) {
-    await chooseGameSelectValue(month, "1");
-    await chooseGameSelectValue(page.getByTestId("start-birth-day"), "1");
-  }
 }
 
 /**
- * Chooses the birth year that starts play at `age`. Play begins on
- * January 5, 2026: a birthday later in the year than that has not come round
- * yet, so it needs one year earlier. Month and day, when already chosen, are
- * kept.
+ * Chooses the birth year that starts play at `age`, on the birthday's month and day as they
+ * stand. The years the date picker offers for that month and day come from the server with the
+ * age each makes, so no start date is worked out here.
  */
 export async function chooseStartAge(page, age) {
   /*
    * A build older than the full-birthday creator asks for an age and nothing
-   * else — fed321f7 has start-age, and none of start-birth-year, the gender
+   * else — fed321f7 has start-age, and none of the birthday picker, the gender
    * buttons or the name draw. A continuity proof exists precisely to open a
    * save made on such a build, so the driver has to be able to start a life
    * on one. Newer builds are untouched: the birthday path below still runs
-   * whenever start-birth-year is there.
+   * whenever the birthday picker (start-birthday) is there.
    */
-  if ((await page.getByTestId("start-birth-year").count()) === 0) {
+  if ((await page.getByTestId("start-birthday").count()) === 0) {
     const legacyAge = page.getByTestId("start-age");
     if ((await legacyAge.count()) === 0) {
       throw new Error(
-        "This build's creator has neither start-birth-year nor start-age.",
+        "This build's creator has neither the birthday picker nor start-age.",
       );
     }
-    // It is a plain number input there, not a GameSelect and not a native
-    // select, so it is filled rather than chosen from a list.
+    // It is a plain number input there, not the date picker, so it is filled.
     await legacyAge.fill(String(age));
     await legacyAge.blur();
     return;
   }
   await answerCharacterBasics(page);
-  const month = Number(
-    (await page.getByTestId("start-birth-month").getAttribute("data-value")) ||
-      0,
+  const row = (await birthAgesOffered(page)).find((offer) => offer.age === age);
+  if (!row) throw new Error(`The creator offers no birth year for age ${age}.`);
+  await setBirthday(page, { year: row.year });
+  await page.waitForFunction(
+    (want) =>
+      document.querySelector(".date-trigger").textContent.endsWith(want),
+    `(age ${age})`,
   );
-  const day = Number(
-    (await page.getByTestId("start-birth-day").getAttribute("data-value")) || 0,
-  );
-  const notYet = month > 0 && day > 0 && (month > 1 || day > 5);
-  await chooseGameSelectValue(
-    page.getByTestId("start-birth-year"),
-    String(2026 - age - (notYet ? 1 : 0)),
-  );
-  await page
-    .getByTestId("creator-derived-age")
-    .filter({ hasText: `age ${age},` })
-    .waitFor();
 }

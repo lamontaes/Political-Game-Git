@@ -13,7 +13,6 @@ import {
   MINED_CONVERSATION,
 } from "./mined/conversation-bank";
 import { playable } from "./bank-parts";
-import addressJson from "../../data/english/parts/address.json" with { type: "json" };
 import billPaperJson from "../../data/english/parts/bill-paper.json" with { type: "json" };
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
 import calendarJson from "../../data/english/parts/calendar.json" with { type: "json" };
@@ -21,14 +20,21 @@ import campaignStandingJson from "../../data/english/parts/campaign-standing.jso
 import choiceNamesJson from "../../data/english/parts/choice-names.json" with { type: "json" };
 import conversationJson from "../../data/english/parts/conversation.json" with { type: "json" };
 import headlinesJson from "../../data/english/parts/headlines.json" with { type: "json" };
-import hearingJson from "../../data/english/parts/hearing.json" with { type: "json" };
 import journalJson from "../../data/english/parts/journal.json" with { type: "json" };
-import legislationJson from "../../data/english/parts/legislation.json" with { type: "json" };
 import meetingJson from "../../data/english/parts/meeting.json" with { type: "json" };
-import minutesJson from "../../data/english/parts/minutes.json" with { type: "json" };
 import newsJson from "../../data/english/parts/news.json" with { type: "json" };
 import newscastJson from "../../data/english/parts/newscast.json" with { type: "json" };
 import noticeJson from "../../data/english/parts/notice.json" with { type: "json" };
+import outlineJson from "../../data/english/parts/outline.json" with { type: "json" };
+import loadingStepsJson from "../../data/english/parts/loading-steps.json" with { type: "json" };
+import outlineLoadingJson from "../../data/english/parts/outline-loading.json" with { type: "json" };
+import outlineCallJson from "../../data/english/parts/outline-call.json" with { type: "json" };
+import outlineLocalJson from "../../data/english/parts/outline-local.json" with { type: "json" };
+import outlineThemeJson from "../../data/english/parts/outline-theme.json" with { type: "json" };
+import outlineDiaryJson from "../../data/english/parts/outline-diary.json" with { type: "json" };
+import outlineTalkJson from "../../data/english/parts/outline-talk.json" with { type: "json" };
+import outlineNewsJson from "../../data/english/parts/outline-news.json" with { type: "json" };
+import outlineJournalJson from "../../data/english/parts/outline-journal.json" with { type: "json" };
 import openingSpeechJson from "../../data/english/parts/opening-speech.json" with { type: "json" };
 import personHistoryJson from "../../data/english/parts/person-history.json" with { type: "json" };
 import sceneTalkJson from "../../data/english/parts/scene-talk.json" with { type: "json" };
@@ -39,10 +45,6 @@ const BANKS: Record<
   string,
   { parts: RawPiece[]; slots?: Record<string, string> }
 > = {
-  address: addressJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   "bill-paper": billPaperJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
@@ -71,23 +73,11 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  hearing: hearingJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   journal: journalJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  legislation: legislationJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   meeting: meetingJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  minutes: minutesJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -100,6 +90,46 @@ const BANKS: Record<
     slots?: Record<string, string>;
   },
   notice: noticeJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  outline: outlineJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "loading-steps": loadingStepsJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-loading": outlineLoadingJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-call": outlineCallJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-theme": outlineThemeJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-local": outlineLocalJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-diary": outlineDiaryJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-talk": outlineTalkJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-news": outlineNewsJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-journal": outlineJournalJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -178,12 +208,15 @@ export interface RegisteredLine {
   requires: string[];
   /** Whether an engine can offer it: conversation lines are checked against the engine's own data; other banks are read as a whole by their consumer. */
   reach: Reach;
+  /** The ids of the story elements (docs/story/elements) the piece draws on; empty until it is matched to one (owner, Nov 24: every line needs matching to an element). */
+  elements: string[];
 }
 
 interface RawPiece {
   key: string;
   move?: string;
   text: string;
+  elements?: string[];
   uses?: {
     requiresFacts?: string[];
     onlyWhen?: string[];
@@ -226,7 +259,7 @@ const FRAME_SUBJECTS = new Set([
 ]);
 
 /** The conversation pieces the two conversation paths place (the engine's data and the composed banks). */
-export function reachedConversationKeys(): Set<string> {
+function reachedConversationKeys(): Set<string> {
   const seen = new Set<string>();
   const walkData = (value: unknown): void => {
     if (!value || typeof value !== "object") return;
@@ -294,6 +327,9 @@ function saysNothing(piece: RawPiece, bank: string): boolean {
 let cached: RegisteredLine[] | undefined;
 
 /** Every bank piece, registered (read once: the banks do not change while the game runs). */
+/** Every bank the register reads, by file name, lines or none: the cut (owner, Nov 17) left banks empty, and an empty bank is still a bank. */
+export const bankNames = (): string[] => Object.keys(BANKS).sort();
+
 export function bankLines(): RegisteredLine[] {
   return (cached ??= readBankLines());
 }
@@ -344,6 +380,9 @@ function readBankLines(): RegisteredLine[] {
             : reached.has(piece.key)
               ? "reached"
               : "unreached",
+        elements: Array.isArray(piece.elements)
+          ? piece.elements.filter((id) => typeof id === "string" && id)
+          : [],
       });
   }
   return lines;

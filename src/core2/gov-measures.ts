@@ -30,14 +30,11 @@ import defenseContracts from "../../data/research/federal/defense-contracts-by-s
 import { GOV_MEASURES } from "./gov-measure-keys";
 import type { CoreAPI, CoreState } from "./types";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import {
-  ELECTIONS_MODULE_ID,
-  ballot,
-  isLocalFamily,
-  type ContestRow,
-} from "./modules/elections";
+import type { ContestRow } from "./modules/elections";
+import { ELECTIONS_MODULE_ID, ballot, isLocalFamily } from "./elections-reads";
 import { VOTING_MODULE_ID, resultOf, type ResultRow } from "./modules/voting";
-import { OFFICES_MODULE_ID, type TermRow } from "./modules/offices";
+import type { TermRow } from "./modules/offices";
+import { OFFICES_MODULE_ID } from "./offices-reads";
 import {
   BUDGETS_MODULE_ID,
   baseBudget,
@@ -48,6 +45,9 @@ import {
 } from "./modules/budgets";
 import { townShare } from "./law-reach/group-b-money";
 import { parameter } from "./parameters";
+import { treasuryParameter } from "./budgets-treasury";
+import { countryOpened } from "./macro-reads";
+import { allCountryStates } from "./macro-reads";
 
 export { GOV_MEASURES };
 
@@ -387,14 +387,20 @@ export function defenseBoostPct(
   };
 }
 
-/** What the nation produces in a year, in cents: each state's fiscal 2024 output per resident times its residents (BEA SAGDP1 2024; USAspending's population). */
-const NATIONAL_GDP_MINOR = Math.round(
-  Object.values(
-    defenseContracts.places as unknown as Readonly<
-      Record<string, { population2024: number; gdpPerResident: number }>
-    >,
-  ).reduce((sum, p) => sum + p.population2024 * p.gdpPerResident, 0) * 100,
-);
+/**
+ * What the nation produces in a year, in cents: the country tier's own economy, twelve months of
+ * what every state's sectors sold (the tier's sales are dollars a month). Null before the tier has
+ * stepped its first month, and where the world has no economy.
+ */
+function nationalOutputMinor(api: CoreAPI): number | null {
+  if (!countryOpened(api)) return null;
+  let sold = 0;
+  for (const state of allCountryStates(api))
+    for (const row of state.sectors) sold += row.sales;
+  return sold > 0
+    ? sold * treasuryParameter("monthsPerYear") * parameter("minorPerDollar")
+    : null;
+}
 
 /**
  * How far the federal deficit stands from its base, as percentage points of
@@ -430,10 +436,10 @@ export function federalDeficitChangePct(
   );
   const deficit = (row: typeof budget) =>
     total(row.spendingMinor) - total(row.revenueMinor);
+  const output = nationalOutputMinor(api);
+  if (output === null) return null;
   return {
-    value:
-      ((deficit(budget) - (baseSpending - baseRevenue)) / NATIONAL_GDP_MINOR) *
-      100,
+    value: ((deficit(budget) - (baseSpending - baseRevenue)) / output) * 100,
     recordId: budget.id,
   };
 }

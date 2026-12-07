@@ -21,23 +21,29 @@ import { parameter, type Parameter } from "../parameters";
 import { residentsRuntime } from "./residents";
 import { ageOfMajority } from "../age-of-majority";
 import { notifySalesReceipt } from "./finance";
-import { countedPayment } from "../counted-money";
+import { countedPayment } from "./health";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./laws";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import lawParameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import { firmCharged } from "../business-charges";
 import { DEFAULT_BUSINESS_BOOKS_DATA } from "../business-books";
-import { webLevel, webReach, type Subject } from "../outcome-web-reach";
-import { baseOf } from "../outcome-web-model";
+import { type Subject } from "../laws-in-force";
+import { webLevel } from "../outcome-web-reach";
+import { webReach } from "../outcome-web-reach";
+import { baseOf } from "../laws-in-force";
 import { placeStateKey } from "../place-map";
-import { incomeBandOf } from "./residents";
-import { registerPricesWebGaps } from "./prices-web-gaps";
+import { incomeBandOn } from "./residents";
+import { registerPricesWebGaps } from "../laws-in-force";
 import { sha256Hex } from "../kernel/sha256";
-import { transferCash } from "../world-transfer";
+import { transferCash } from "../budgets-treasury";
 import { newsKey, storiesHeard, type Story } from "./news";
-import { onStoryHeard } from "./news-listeners";
 import { onTaxWithheld, TAX_LAW_SERIES } from "../tax-listeners";
-import { lawApplied, type AppliedTarget } from "../law-reach/applied";
+import {
+  endAppliedBy,
+  lawApplied,
+  type AppliedTarget,
+  emitLawEffectLearned,
+} from "../law-reach/applied";
 import type {
   CoreAPI,
   CoreModule,
@@ -45,6 +51,7 @@ import type {
   KnownFact,
   Source,
 } from "../types";
+import { lawRowById } from "./laws-reads";
 
 export const PLACE_PRICES_MODULE_ID = "place-prices";
 export const PRICES_PARAMETERS = pricesParameters as unknown as Readonly<
@@ -828,8 +835,7 @@ function learnOnHearing(api: CoreAPI, personId: string, story: Story): void {
   // The price rule a law sets is written at the first bill after it takes
   // effect, often after its story ran, so the law's question decides.
   const series = (
-    api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as unknown as
-      { series?: string } | undefined
+    lawRowById(api, lawId) as unknown as { series?: string } | undefined
   )?.series;
   if (
     !series ||
@@ -848,7 +854,6 @@ function learnOnHearing(api: CoreAPI, personId: string, story: Story): void {
     ...(known ? { known: { ...known } } : {}),
   });
 }
-onStoryHeard(learnOnHearing);
 
 /** The person ties the price change to the law, citing the story they heard. */
 function emitLearned(
@@ -874,11 +879,9 @@ function emitLearned(
     -1,
     Math.min(1, moved / Math.max(input.monthlyEarningsMinor, Math.abs(moved))),
   );
-  api.emit({
+  emitLawEffectLearned(api, {
     id: `event:law.effect-learned:${api.state.date}:${personId}:${lawId}`,
-    date: api.state.date,
-    kind: "law.effect-learned",
-    personIds: [personId],
+    personId,
     placeId: person.placeId,
     topic: input.key,
     desiredChange: moved < 0 ? "repeal" : "enact",
@@ -891,7 +894,6 @@ function emitLearned(
       priceRuleId: input.ruleId,
       movedMinor: String(moved),
     },
-    publicRecord: false,
     source: {
       tag: "SOURCED",
       citation: `Learned from ${storyId} that ${lawId} changed what they pay`,
@@ -1153,8 +1155,12 @@ function readPriceLaws(api: CoreAPI): void {
       // End only this statute's price, not a separately recorded service rule.
       if (
         String(store(api).table("rules").get(id)?.cause ?? "").startsWith(cause)
-      )
+      ) {
         endPlaceRule(api, placeId, rule.good, rule.kind, question);
+        // The price is no longer charged, so the law no longer reaches those
+        // it was charged to, even where a lower level still says yes.
+        endAppliedBy(api, question, PLACE_PRICES_MODULE_ID);
+      }
       return;
     }
     if (gap) api.stopgap(gap);
@@ -1551,7 +1557,7 @@ function month(api: CoreAPI): void {
   // The web's factors on this place's use of a good, by income fifth: read once a band, not once a household.
   const bands = new Map<string, ReturnType<typeof webUse>>();
   const useFor = (rule: Rule, payMonthlyMinor: number) => {
-    const fifth = incomeBandOf(payMonthlyMinor * MONTHS);
+    const fifth = incomeBandOn(api, payMonthlyMinor * MONTHS);
     const key = `${rule.placeId}|${rule.good}|${rule.kind}|${rule.cause}|${fifth}`;
     let use = bands.get(key);
     if (!use) {
@@ -1747,6 +1753,11 @@ function openOnce(api: CoreAPI): void {
 
 export const PLACE_PRICES_MODULE: CoreModule = {
   id: PLACE_PRICES_MODULE_ID,
+  // The price engine ties a price change the person's household already paid
+  // to the law a story they heard names.
+  onStoryHeard(api, personId, story) {
+    learnOnHearing(api, personId, story as Story);
+  },
   state: {
     schemaVersion: 1,
     tables: {

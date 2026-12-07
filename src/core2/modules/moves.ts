@@ -1,43 +1,48 @@
 /**
  * Moves (M1-09, part 2): who leaves town, and why. Leaving is a choice, never
  * a draw. Each adult carries a pull to leave that builds month by month: from
- * their stage of life (how often people their age in their state leave the
- * county, American Community Survey 2024) held back by what ties them to the
- * town (a home they own, children at home, relatives here, a job), and from
- * what happens to them (an eviction, a lost job, a parent, child or sibling
- * moving away). Each month every adult weighs leaving against staying through
- * the core's one chooser; the pull is the reason to go. A householder takes
- * their partner and children; a grown child living with a parent leaves on
- * their own. Where they go is a record, never a draw: to a relative living
- * elsewhere, else where people from their county most often move (IRS).
+ * their stage of life (the counted tier's own leaving rule: how often people
+ * their age in their state leave it this month by the country tier, and the
+ * rest of their state as the destination weighing draws it) held back by
+ * what ties them to the town (a home they own, children at home, relatives
+ * here, a job), and from what happens to them (an eviction, a lost job, a
+ * parent, child or sibling moving away), and their region's work against
+ * their state's. Nothing scales the town back to a published rate. Each
+ * month every adult weighs leaving against staying through the core's one
+ * chooser; the pull is the reason to go. A householder takes their partner
+ * and children; a grown child living with a parent leaves on their own.
+ * Where they go is a record, never a draw: to a relative living elsewhere,
+ * else the state the destination weighing ranks highest for their pay and
+ * tenure (the rest of their own state among them).
  *
  * A leaver's records stay. Their job ends, the household's rent and spending
  * here end, they take the destination as their place (with their household,
  * or in a new one there when others stay), so the town's residents and voter
  * rolls no longer list them, and they are no longer simulated in town (the
  * same inactive tier as relatives who live elsewhere). The ACS rates check a
- * year's totals.
+ * year's totals against the simulation, never set them.
  *
  * Every life is simulated (owner, Nov 1, 2026: "EVERY. LIFE. IS. SIMULATED.
  * ... THIS IS LOW INTENSITY STUFF."): a relative or acquaintance who lives
  * in another real place (the inactive tier, kept minimal until met) builds
  * the same monthly pull at their own stage of life, weighs it through the
- * same chooser and moves to a relative's place, else where people from their
- * county most often go, else elsewhere in their state. Their ties are read
+ * same chooser and moves to a relative's place, else the state the
+ * destination weighing ranks highest, else elsewhere in their state. Their ties are read
  * where they live (their household, partner and relatives there). A move
  * there is the same dated record, witnessed by their relatives in town; it
  * moves no money and fills nobody in (two-level population).
  */
+import { DAYS_PER_YEAR } from "../household-income";
+import { dwellingTenure } from "../housing-reads";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
+import { officeholderIds } from "../offices-reads";
 import { worldRateFactor } from "../world-base-rates";
 import { addDays, ageOnDate, makeIsoDate } from "../kernel/dates";
 import {
   corePlaceByJurisdictionId,
-  corePlaceByKey,
   coreStateJurisdiction,
 } from "../place-lookup";
 import moverRates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
-import destinations from "../data/moves/destinations.json" with { type: "json" };
 import rows from "../data/moves/parameters.json" with { type: "json" };
 import { decisionFromScores, scoreOffers } from "../choice";
 import {
@@ -46,15 +51,19 @@ import {
   hardshipReason,
 } from "../trait-decisions";
 import { MORTGAGE_PREFIX } from "../housing-mortgages";
-import { sellHome } from "../housing-sale";
-import { endLivingPlan } from "../cost-of-living";
+import { sellHome } from "../housing-writes";
+import { endLivingPlan } from "./business";
 import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
 import { currentCloseness } from "../closeness";
-import { regionalLevel, regionalRegistered } from "./regional";
-import { webReach, type Subject } from "../outcome-web-reach";
+import {
+  countedLeavingRate,
+  destinationWeights,
+  placeLeavingConditions,
+} from "./counted-moves";
+import { webReach } from "../outcome-web-reach";
+import { type Subject } from "../laws-in-force";
 import { registerModule } from "../state";
 import { isDemoted } from "../counted-groups";
-import { townPlaceOf } from "./residents";
 import type { Parameter } from "../parameters";
 import type { EntityId } from "../kernel/brands";
 import type {
@@ -66,11 +75,16 @@ import type {
   CoreState,
   PersonId,
   PersonState,
-  Source,
 } from "../types";
 import { placeStateKey } from "../place-map";
 import { ageOfMajority } from "../age-of-majority";
-import { registerReturnedMembersLeave } from "../returned-members-move";
+import {
+  INACTIVE_TIER,
+  inGroupQuarters,
+  livesElsewhere,
+  playedTown,
+} from "../moves-reads";
+export { inGroupQuarters, livesElsewhere } from "../moves-reads";
 
 export const MOVES_MODULE_ID = "moves";
 export const MOVES_PARAMETERS = rows as unknown as Readonly<
@@ -81,7 +95,6 @@ const STOPGAP = "SG-P15-moves-weights";
 const ELSEWHERE_STOPGAP = "SG-LIVES-elsewhere-not-into-town";
 const OWNER_STOPGAP = "SG-P15-moves-owners-stay";
 const TAX_STOPGAP = "SG-WEB-moves-full-tax-pull";
-const INACTIVE_TIER = "husk";
 
 type Rates = Readonly<Record<string, number>>;
 const RATES = moverRates as unknown as {
@@ -94,9 +107,8 @@ const RATES = moverRates as unknown as {
     >
   >;
 };
-const TOP_DESTINATION = destinations.topDestinationByCounty as Readonly<
-  Record<string, string>
->;
+/** Where no country tier runs (a world without the economy), the ACS rate stands in for its leaving rate. */
+const NO_TIER_STOPGAP = "SG-LIVES-moves-no-tier-rate";
 
 /** The causes an event adds to the pull, by event kind. */
 const EVENT_PULLS: Readonly<Record<string, string>> = {
@@ -117,7 +129,7 @@ export interface Departure {
   fromPlaceId: string;
   /** The place they went: a county or state jurisdiction, from a record. */
   destinationId: string;
-  destinationBasis: "relative" | "county-flow" | "state";
+  destinationBasis: "relative" | "pull" | "state";
   /** The pull that built up, by cause, the latest pushes and what held them. */
   reasons: Readonly<Record<string, number>>;
   /** The records each reason read, by reason. */
@@ -307,36 +319,6 @@ function inTown(core: CoreState, id: PersonId): boolean {
 }
 
 /**
- * Someone living a life elsewhere at low intensity: alive, of the inactive
- * tier, in a real place outside the played town's full-detail places, and not
- * back in the counts (the counted engines carry those).
- */
-export function livesElsewhere(
-  core: CoreState,
-  person: Readonly<PersonState>,
-): boolean {
-  return (
-    person.alive &&
-    person.tier === INACTIVE_TIER &&
-    !isDemoted(person) &&
-    !playedTown(core, person.placeId) &&
-    placeStateKey(person.placeId) !== null
-  );
-}
-
-const townByCore = new WeakMap<CoreState, { town: string | undefined }>();
-
-/** The played town: its own place (looked up once per world) and any full-detail place. */
-function playedTown(core: CoreState, placeId: string): boolean {
-  let held = townByCore.get(core);
-  if (!held) {
-    held = { town: townPlaceOf(core) };
-    townByCore.set(core, held);
-  }
-  return core.focusPlaceIds.has(placeId) || held.town === placeId;
-}
-
-/**
  * Whether another person is where this person lives: in town for a resident;
  * for someone living elsewhere, alive in the same place.
  */
@@ -386,44 +368,9 @@ function wholeHouseholdGoes(
 
 function ownsHome(api: CoreAPI, householdId: string): boolean {
   const core = api.state as CoreState;
-  if (core.modules.has("housing")) {
-    const row = api
-      .moduleState("housing")
-      .table("dwellings")
-      .get(`dwelling:${householdId}`) as { tenure?: string } | undefined;
-    if (row?.tenure) return row.tenure === "own";
-  }
+  const held = dwellingTenure(api, householdId);
+  if (held) return held.tenure === "own";
   return ownsWithMortgage(core, householdId);
-}
-
-/**
- * Who holds an office today: the officials roster's seated members and the
- * offices engine's serving terms. Read by module id: the offices engine
- * imports this one.
- */
-const officeByCore = new WeakMap<
-  CoreState,
-  { date: string; ids: Set<string> }
->();
-function officeholders(api: CoreAPI): ReadonlySet<PersonId> {
-  const core = api.state as CoreState;
-  const held = officeByCore.get(core);
-  if (held?.date === core.date) return held.ids;
-  const ids = new Set<string>();
-  if (core.modules.has("core2-officials-v1"))
-    for (const row of api
-      .moduleState("core2-officials-v1")
-      .table("officials")
-      .rows())
-      if (row.ended === null) ids.add(row.id);
-  if (core.modules.has("core2-offices-v1"))
-    for (const row of api
-      .moduleState("core2-offices-v1")
-      .table("terms")
-      .query("byStatus", ["serving"]))
-      if (typeof row.personId === "string") ids.add(row.personId);
-  officeByCore.set(core, { date: core.date, ids });
-  return ids;
 }
 
 /** What holds this person in town, each a weight against the pull. */
@@ -471,10 +418,10 @@ export function holdsOf(
     kin: m(api, "movesKinHold") * diminishing(api, relatives),
     // Holding office is a job, and the strongest hold: leaving town gives up the seat.
     job:
-      person.jobId || officeholders(api).has(person.id)
+      person.jobId || officeholderIds(api).has(person.id)
         ? m(api, "movesJobHold")
         : zero,
-    office: officeholders(api).has(person.id)
+    office: officeholderIds(api).has(person.id)
       ? m(api, "movesOfficeHold")
       : zero,
     // A lean toward change and risk loosens the hold; one toward keeping
@@ -533,7 +480,7 @@ export function householdIncome(
   const ids: string[] = [];
   const wages: { personId: string; minor: number }[] = [];
   let minor = api.parameter("zero");
-  const perMonth = m(api, "movesDaysPerYear") / api.parameter("monthsPerYear");
+  const perMonth = DAYS_PER_YEAR / api.parameter("monthsPerYear");
   for (const id of core.households.get(householdId)?.memberIds ?? []) {
     const member = core.people.get(id);
     if (!member?.alive) continue;
@@ -552,6 +499,65 @@ export function householdIncome(
     }
   }
   return { minor, ids, wages, monthDays: perMonth };
+}
+
+/**
+ * What the destination weighing and the leaving rule read of a person, as
+ * they read a counted household: the household's yearly pay per adult in
+ * dollars, and whether it rents (owns no home).
+ */
+function weighedAs(
+  api: CoreAPI,
+  person: Readonly<PersonState>,
+): { wages: number; renter: boolean } {
+  const core = api.state as CoreState;
+  const adultAge = api.parameter("votingAge");
+  const adults = (core.households.get(person.householdId)?.memberIds ?? [])
+    .map((id) => core.people.get(id))
+    .filter((row) => row?.alive && ageOf(api, row) >= adultAge).length;
+  const monthly = householdIncome(api, person.householdId).minor;
+  return {
+    wages:
+      (monthly * api.parameter("monthsPerYear")) /
+      100 /
+      Math.max(api.parameter("one"), adults),
+    renter: !ownsHome(api, person.householdId),
+  };
+}
+
+/**
+ * A person's yearly rate of leaving their county at their stage of life, by
+ * the counted tier's one rule (counted-moves.ts countedLeavingRate) and the
+ * records it read; where no country tier runs (a world without the economy)
+ * the ACS rate for their age and state stands in (registered stopgap).
+ */
+function stageRate(
+  api: CoreAPI,
+  person: Readonly<PersonState>,
+  band: string,
+): { rate: number; reads: string[] } {
+  const { wages, renter } = weighedAs(api, person);
+  const tier = countedLeavingRate(
+    api,
+    person.placeId,
+    ageOf(api, person),
+    wages,
+    renter,
+  );
+  if (tier)
+    return {
+      rate: tier.rate * m(api, "movesLifeStageScale"),
+      reads: tier.reads,
+    };
+  // stopgapId: SG-LIVES-moves-no-tier-rate
+  api.stopgap(NO_TIER_STOPGAP);
+  return {
+    rate:
+      lifeStageRate(api, person, band) *
+      worldRateFactor(api.state.seed, "movers") *
+      m(api, "movesLifeStageScale"),
+    reads: [],
+  };
 }
 
 /** A household's own cash, net of what its members owe on credit lines. */
@@ -592,18 +598,6 @@ function diminishing(api: CoreAPI, n: number): number {
 /** Whether a person decides for themselves where they live: they are of age where they live. */
 function decidesAlone(api: CoreAPI, person: Readonly<PersonState>): boolean {
   return ageOf(api, person) >= ageOfMajority(person.placeId);
-}
-
-/**
- * Whether a person lives in group quarters (a dormitory, a cell, a barracks
- * or a nursing-home room): an institution admits and discharges them, so no
- * household's pull to leave moves them, full or counted alike.
- */
-export function inGroupQuarters(
-  core: CoreState,
-  person: Readonly<PersonState>,
-): boolean {
-  return core.households.get(person.householdId)?.quarters !== undefined;
 }
 
 /**
@@ -690,33 +684,18 @@ export function pushesOf(
 }
 
 /**
- * The town's conditions: unemployment in its region against the nation's,
- * as it has moved since the opening (the ACS rates the pull is scaled to
- * are the opening's). A worsening region speeds everyone's pull, sliding;
- * one that improves slows it.
+ * The place's conditions: unemployment in its region against its state's
+ * this month, by the counted tier's same rule (counted-moves.ts
+ * placeLeavingConditions). A region worse off than its state speeds
+ * everyone's pull, sliding; one better off slows it.
  */
 function placeConditions(
   api: CoreAPI,
   placeId: string,
 ): { factor: number; reads: string[] } {
-  const core = api.state as CoreState;
-  if (!core.modules.has("macro") || !regionalRegistered(api))
-    return { factor: api.parameter("one"), reads: [] };
-  const region = regionalLevel(api, placeId);
-  const nation = region
-    ? (api
-        .moduleState("macro")
-        .table("months")
-        .get(`macro-month:${region.month}`) as
-        { id: string; unemploymentPct: number } | undefined)
-    : undefined;
-  if (!region || !nation) return { factor: api.parameter("one"), reads: [] };
-  const change =
-    region.unemploymentPct - nation.unemploymentPct - region.openingGapPct;
-  return {
-    factor: Math.exp(m(api, "movesUnemploymentGapWeight") * change),
-    reads: [region.id, nation.id],
-  };
+  const { factor, reads } = placeLeavingConditions(api, placeId);
+  if (reads.length) m(api, "movesUnemploymentGapWeight");
+  return { factor, reads };
 }
 
 const sum = (values: Readonly<Record<string, number>>, zero: number) =>
@@ -745,16 +724,19 @@ function action(id: string, leaving: boolean): ActionDefinition {
     ],
   };
 }
-export const MOVE_AWAY = action("move-away", true);
-export const STAY_PUT = action("stay-put", false);
+const MOVE_AWAY = action("move-away", true);
+const STAY_PUT = action("stay-put", false);
 
-/** Where they go: a relative living elsewhere, else the county's most common destination, else the state. */
+/** Where they go: a relative living elsewhere, else the state the destination weighing ranks highest, else their own state. */
 function destinationFor(
   api: CoreAPI,
   person: Readonly<PersonState>,
   goingIds: ReadonlySet<PersonId>,
 ): Pick<Departure, "destinationId" | "destinationBasis"> & {
   countyId?: string;
+  /** Why the weighing ranked it first, and the states it ranked highest. */
+  reasons?: Record<string, number>;
+  reads?: string[];
 } {
   const core = api.state as CoreState;
   const kin = kinOf(core);
@@ -779,17 +761,29 @@ function destinationFor(
         ...(relative.countyId ? { countyId: relative.countyId } : {}),
       };
   }
-  const county = person.countyId
-    ? corePlaceByJurisdictionId(person.countyId as EntityId)
-    : undefined;
-  const top = county?.sourceGeoid
-    ? TOP_DESTINATION[county.sourceGeoid]
-    : undefined;
-  const to = top
-    ? corePlaceByKey(`county:${top}`)?.context.jurisdiction.id
-    : undefined;
+  // Else the state the one destination weighing ranks highest for their pay
+  // and tenure, as it weighs a counted household: the rest of their own
+  // state is one of the places weighed.
+  const { wages, renter } = weighedAs(api, person);
+  const ranked = destinationWeights(api, person.placeId, wages, renter);
+  const own = placeStateKey(person.placeId);
+  const top = ranked[0];
+  const to =
+    top && `US-${top.usps}` !== own
+      ? coreStateJurisdiction(`US-${top.usps}`)?.id
+      : undefined;
   if (to && open(to))
-    return { destinationId: to, destinationBasis: "county-flow", countyId: to };
+    return {
+      destinationId: to,
+      destinationBasis: "pull",
+      reasons: Object.fromEntries(
+        Object.entries(top!.causes).map(([key, value]) => [
+          `destination:${key}`,
+          value,
+        ]),
+      ),
+      reads: ranked.slice(0, 3).map((row) => `country-state:US-${row.usps}`),
+    };
   const stateKey = placeStateKey(person.placeId);
   const state = stateKey ? coreStateJurisdiction(stateKey)?.id : undefined;
   return {
@@ -860,7 +854,12 @@ function leave(
   if (person.tier === INACTIVE_TIER)
     return leaveElsewhere(api, person, pull, holds);
   const going = goingWith(api, person);
-  const { countyId, ...where } = destinationFor(api, person, new Set(going));
+  const {
+    countyId,
+    reasons: whereWhy,
+    reads: whereReads,
+    ...where
+  } = destinationFor(api, person, new Set(going));
   const fromPlaceId = person.placeId;
   const household = core.households.get(person.householdId);
   const staying = (household?.memberIds ?? []).filter(
@@ -885,8 +884,12 @@ function leave(
       ...Object.fromEntries(
         Object.entries(holds).map(([key, value]) => [`hold:${key}`, -value]),
       ),
+      ...whereWhy,
     },
-    reads: pull.reads,
+    reads: {
+      ...pull.reads,
+      ...(whereReads ? { destination: whereReads } : {}),
+    },
   };
   // The inactive tier takes them out of town life; the new place takes them
   // off the town's residents and voter rolls.
@@ -1014,7 +1017,12 @@ function leaveElsewhere(
 ): Departure | null {
   const core = api.state as CoreState;
   const going = goingWith(api, person);
-  const { countyId, ...where } = destinationFor(api, person, new Set(going));
+  const {
+    countyId,
+    reasons: whereWhy,
+    reads: whereReads,
+    ...where
+  } = destinationFor(api, person, new Set(going));
   // Someone recorded only at their state's level who goes to no relative
   // moves within their state (about half of those who leave a county stay in
   // its state, ACS 2024): a new home there, in the same state's record.
@@ -1046,8 +1054,12 @@ function leaveElsewhere(
       ...Object.fromEntries(
         Object.entries(holds).map(([key, value]) => [`hold:${key}`, -value]),
       ),
+      ...whereWhy,
     },
-    reads: pull.reads,
+    reads: {
+      ...pull.reads,
+      ...(whereReads ? { destination: whereReads } : {}),
+    },
   };
   // Their housemates who stay, and their relatives in town, know they moved.
   const witnessIds = [
@@ -1188,27 +1200,24 @@ function webLeavingFor(
 function accumulate(
   api: CoreAPI,
   person: Readonly<PersonState>,
-  typical?: ReadonlyMap<string, number>,
   place?: { factor: number; reads: string[] },
 ): void {
   const band = bandOf(api, person);
   if (!band) return;
   // A seat holds its holder: only a recorded event (a job lost, a death at
   // home, an eviction, kin leaving) builds their pull while they serve.
-  if (officeholders(api).has(person.id)) return;
+  if (officeholderIds(api).has(person.id)) return;
   const pull = pullOf(api, person);
   const { factor, pushes } = netFactor(api, person);
   const conditions = place ?? placeConditions(api, person.placeId);
-  // Records decide who of an age leaves, not how many: the person's pushes
-  // over their ties against the town's typical for their age band. The
-  // region's conditions move how many.
+  // The person's pushes over their ties, their place's conditions and the
+  // web set how fast their pull builds: nothing scales the town back to a
+  // published rate, so a town whose people are held more loses fewer.
   const web = webLeavingFor(api, person);
+  const base = stageRate(api, person, band);
   const stage =
-    ((lifeStageRate(api, person, band) *
-      worldRateFactor(api.state.seed, "movers")) /
-      api.parameter("monthsPerYear")) *
-    m(api, "movesLifeStageScale") *
-    (factor / (typical?.get(band) ?? factor)) *
+    (base.rate / api.parameter("monthsPerYear")) *
+    factor *
     conditions.factor *
     web.factor;
   pull.value += stage;
@@ -1219,6 +1228,7 @@ function accumulate(
   pull.reads = {
     ...pull.reads,
     ...pushes.reads,
+    ...(base.reads.length ? { lifeStage: base.reads } : {}),
     ...(conditions.reads.length ? { placeConditions: conditions.reads } : {}),
   };
   pull.pushes = { ...pushes.parts };
@@ -1242,14 +1252,10 @@ function accumulate(
  * oldest adults leaving, and age would not move the count. Equal records in
  * a band stand at the same place.
  */
-function openingPulls(
-  api: CoreAPI,
-  adults: readonly PersonState[],
-  typical: ReadonlyMap<string, number>,
-): void {
+function openingPulls(api: CoreAPI, adults: readonly PersonState[]): void {
   const zero = api.parameter("zero");
   const one = api.parameter("one");
-  const seated = officeholders(api);
+  const seated = officeholderIds(api);
   const rows = adults
     .filter((person) => bandOf(api, person) && !seated.has(person.id))
     .map((person) => {
@@ -1257,9 +1263,8 @@ function openingPulls(
       const net = netFactor(api, person);
       // How fast their pull will build each month once the town runs.
       const gain =
-        (lifeStageRate(api, person, band) / api.parameter("monthsPerYear")) *
-        m(api, "movesLifeStageScale") *
-        (net.factor / (typical.get(band) ?? net.factor));
+        (stageRate(api, person, band).rate / api.parameter("monthsPerYear")) *
+        net.factor;
       return { person, band, ...net, gain };
     });
   const byBand = new Map<string, typeof rows>();
@@ -1389,7 +1394,7 @@ function decide(api: CoreAPI, person: Readonly<PersonState>): Departure | null {
   }
   // An officeholder in the household leaves only for a recorded cause (an
   // event's pull), never on a partner's stage of life alone.
-  const seated = officeholders(api);
+  const seated = officeholderIds(api);
   if (
     going.some((id) => seated.has(id)) &&
     !Object.keys(pull.causes).some((key) => EVENT_PULLS[key] !== undefined)
@@ -1483,16 +1488,12 @@ function bookReview(api: CoreAPI, personId: PersonId, date: string): void {
 }
 
 /** One adult's month: their pull builds, then they (or their couple) choose. */
-export function reviewMove(
-  api: CoreAPI,
-  personId: PersonId,
-  typical?: ReadonlyMap<string, number>,
-): Departure | null {
+export function reviewMove(api: CoreAPI, personId: PersonId): Departure | null {
   const person = api.state.people.get(personId);
   if (!person || !reviewed(api.state as CoreState, person)) return null;
   if (!decidesAlone(api, person)) return null;
   if (inGroupQuarters(api.state as CoreState, person)) return null;
-  accumulate(api, person, typical);
+  accumulate(api, person);
   return decide(api, person);
 }
 
@@ -1539,49 +1540,16 @@ function monthlyReview(api: CoreAPI): void {
         !inGroupQuarters(core, row),
     )
     .sort((a, b) => a.id.localeCompare(b.id));
-  // The town's typical hold for each age band, from this month's ties.
-  const sums = new Map<string, [number, number]>();
-  for (const person of adults) {
-    const band = bandOf(api, person);
-    if (!band) continue;
-    const [sum, count] = sums.get(band) ?? [
-      api.parameter("zero"),
-      api.parameter("zero"),
-    ];
-    sums.set(band, [
-      sum + netFactor(api, person).factor,
-      count + api.parameter("one"),
-    ]);
-  }
-  const typical = new Map(
-    [...sums].map(([band, [sum, count]]) => [band, sum / count]),
-  );
-  // Everyone living elsewhere, weighed against the typical of their own
-  // kind (their ties are where they live, not the town's).
+  // Everyone living elsewhere, by the same rule (their ties are where they
+  // live, not the town's).
   const elsewhere = [...core.people.values()]
     .filter((row) => livesElsewhere(core, row) && decidesAlone(api, row))
     .sort((a, b) => a.id.localeCompare(b.id));
-  const elsewhereSums = new Map<string, [number, number]>();
-  for (const person of elsewhere) {
-    const band = bandOf(api, person);
-    if (!band) continue;
-    const [sum, count] = elsewhereSums.get(band) ?? [
-      api.parameter("zero"),
-      api.parameter("zero"),
-    ];
-    elsewhereSums.set(band, [
-      sum + netFactor(api, person).factor,
-      count + api.parameter("one"),
-    ]);
-  }
-  const typicalElsewhere = new Map(
-    [...elsewhereSums].map(([band, [sum, count]]) => [band, sum / count]),
-  );
   const state = store(api).table("state").get("moves:state") as
     | { id: string; openingRanked?: boolean; elsewhereRanked?: boolean }
     | undefined;
   if (state && !state.openingRanked) {
-    openingPulls(api, adults, typical);
+    openingPulls(api, adults);
     store(api)
       .table("state")
       .put({ ...state, openingRanked: true });
@@ -1590,7 +1558,7 @@ function monthlyReview(api: CoreAPI): void {
   // spread the same way, once, among themselves.
   const ranked = store(api).table("state").get("moves:state") as typeof state;
   if (ranked && !ranked.elsewhereRanked) {
-    openingPulls(api, elsewhere, typicalElsewhere);
+    openingPulls(api, elsewhere);
     store(api)
       .table("state")
       .put({ ...ranked, elsewhereRanked: true });
@@ -1604,7 +1572,7 @@ function monthlyReview(api: CoreAPI): void {
       places.set(person.placeId, place);
     }
     before.set(person.id, pullOf(api, person).value);
-    accumulate(api, person, typical, place);
+    accumulate(api, person, place);
   }
   for (const person of elsewhere) {
     let place = places.get(person.placeId);
@@ -1613,7 +1581,7 @@ function monthlyReview(api: CoreAPI): void {
       places.set(person.placeId, place);
     }
     before.set(person.id, pullOf(api, person).value);
-    accumulate(api, person, typicalElsewhere, place);
+    accumulate(api, person, place);
   }
   // Each couple or adult alone leaves on the day in the month their pull,
   // building evenly, reaches the point where leaving wins; nobody's choice
@@ -1802,71 +1770,3 @@ export const movesModule: CoreModule = {
     },
   },
 };
-
-/**
- * The people of a departed counted household who keep their own records
- * leave with it: their records move to the state the household went to, as a
- * full mover's do (`destinationFor`'s state basis), and the move is
- * told as a full mover's is, so every engine holding their records lets them
- * go (a search for work, an office, a party). Without it a record stayed in
- * the counted town with no household behind it, a hire named that person, and
- * the press's fill-in of the new hire stopped the game (pool item
- * core-press-staff-counted-job-not-resident; Montpelier, Vermont, seed mont1,
- * 2027; South Hero, Vermont, seed 9bf1ede27ce5a00e).
- */
-function returnedMembersLeave(
-  api: CoreAPI,
-  people: readonly PersonState[],
-  fromPlace: string,
-  toUsps: string,
-): void {
-  if (!people.length) return;
-  const core = api.state as CoreState;
-  const date = core.date;
-  const destination =
-    coreStateJurisdiction(`US-${toUsps}`)?.id ??
-    coreStateJurisdiction(placeStateKey(fromPlace) ?? "")?.id;
-  if (!destination) return;
-  const source: Source = {
-    tag: "ESTIMATED",
-    asOf: date,
-    citation: `Moved away with their counted household (${toUsps}).`,
-    estimatedFrom: "Counted moves: the household's destination state",
-  };
-  // One relocation per household record they share.
-  const byHousehold = new Map<string, PersonState[]>();
-  for (const person of people)
-    byHousehold.set(person.householdId, [
-      ...(byHousehold.get(person.householdId) ?? []),
-      person,
-    ]);
-  for (const [householdId, movers] of byHousehold) {
-    const ids = movers.map((person) => person.id);
-    const home = core.households.get(householdId);
-    const whole =
-      home?.memberIds
-        .filter((id) => core.people.get(id)?.alive)
-        .every((id) => ids.includes(id as PersonId)) ?? false;
-    api.relocatePeopleV1({
-      personIds: ids,
-      placeId: destination,
-      householdId: whole ? householdId : `${householdId}:moved:${date}`,
-      source,
-    });
-  }
-  api.emit({
-    id: `${MOVED_AWAY_EVENT}:counted:${people[0]!.id}:${date}`,
-    date,
-    kind: MOVED_AWAY_EVENT,
-    personIds: people.map((person) => person.id),
-    placeId: fromPlace,
-    publicRecord: false,
-    topic: destination,
-    source,
-    facts: Object.fromEntries(
-      people.map((person) => [`person:${person.id}:residence`, destination]),
-    ),
-  });
-}
-
-registerReturnedMembersLeave(returnedMembersLeave);

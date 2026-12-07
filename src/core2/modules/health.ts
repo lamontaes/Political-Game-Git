@@ -1,9 +1,9 @@
 import healthJson from "../data/health.json" with { type: "json" };
 import { worldRateFactor } from "../world-base-rates";
 import { settleEstate } from "../estates";
+import { HOUSING_STATUS_EVENT } from "../housing-status-event";
 import {
   HEALTH_STATUS_FACTORS,
-  HOUSING_STATUS_EVENT,
   housingHealthFactor,
   type HousingStatus,
 } from "../housing-homeless";
@@ -26,14 +26,15 @@ import {
   deathWebFactor,
   markWaitingHealthLinks,
   youthCannabisWeb,
-} from "../health-web";
+} from "../laws-in-force";
 import {
   assignDeathCause,
+  type DeathCause,
   DEATH_CAUSE_FACT_KEY,
   remainingDaysAfterOnset,
   SUBSTANCE_CONDITION,
 } from "../death-cause";
-import { incomeBandOf } from "../counted-income-fifth";
+import { incomeBandOn } from "../counted-income-fifth";
 import {
   combineOwn,
   coverageSpellsNow,
@@ -56,7 +57,13 @@ import { stableHash } from "../kernel/ids";
 import { parameter } from "../parameters";
 import { countedIllnessOf, endCountedIllness } from "../counted-illness";
 import { isDemoted } from "../counted-groups";
-import { huskIdentityOf, huskIncomeOf } from "../husk-promoters";
+import {
+  huskIdentityOf,
+  huskIncomeOf,
+  unbuiltHolderEngines,
+  unbuiltHolderOf,
+  type UnbuiltHolders,
+} from "../husk-promoters";
 import { personOrFillIn } from "../state";
 import { declareSnapshotCovered, registerWorldMapPart } from "../snapshot";
 import type { EntityId } from "../kernel/brands";
@@ -70,6 +77,44 @@ import type {
   PersonState,
   Source,
 } from "../types";
+export { NATIVITY_FACT } from "../nativity";
+export { ageOn } from "../counted-groups";
+export { fundGroups } from "../counted-money";
+export {
+  countedHouseholdSavings,
+  countedPayment,
+  fundBalance,
+} from "../counted-money";
+export {
+  addResidentFlow,
+  businessScaleOf,
+  outputLostPerYear,
+  purchaseShareOf,
+  scaleOutsideSales,
+  shiftPurchaseShare,
+  staffedScale,
+  weightedPayrollMinor,
+} from "../residents-economy";
+export type { OutsideSectorFactor } from "../residents-economy";
+export { countedPersonOf } from "../counted-actor";
+export { appraiseEvent } from "../emotion";
+export { initialPersonState } from "../person-state";
+export type {
+  CashJournalSourceRef,
+  ResolvedCashJournalSource,
+} from "../journal";
+export type {
+  CashJournalPostedMarker,
+  CashJournalSourceProvider,
+  CashJournalSourceSlot,
+} from "../journal-state";
+export { openEstates } from "../estates";
+export { openPublicAction } from "./public-action";
+export { collapseToTwoLevels, fullPeople } from "../residents";
+export { representativeSample } from "../representative-sample";
+export { retellingsOf, speechModule } from "./speech";
+export { DEFAULT_DRIVES_DATA, createDrivesModule, withDrives } from "./drives";
+export { TRAIT_CHANGE_MODULE } from "./trait-change";
 
 /**
  * P10 producer, not a health engine: the existing Ruling 29/38/39 mortality
@@ -143,7 +188,7 @@ interface Severity {
 }
 
 export const DEFAULT_HEALTH_DATA = healthJson as unknown as HealthData;
-export const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
+const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
 const RESULTS_OPENING_GAP_STOPGAP = "SG-HEALTH-results-mode-opening-gap";
 
 export interface HealthCase {
@@ -180,6 +225,8 @@ interface HealthRuntime {
   seenPeople: number;
   /** How many husks the last pass read, so a day that adds none costs one comparison. */
   seenHusks: number;
+  /** Each unbuilt-holder engine's marker when its holders were last read. */
+  seenUnbuilt: Map<UnbuiltHolders, number>;
   cases: Map<PersonId, HealthCase>;
   onsetsByDate: Map<IsoDate, Set<PersonId>>;
   deathsByDate: Map<IsoDate, Set<PersonId>>;
@@ -246,6 +293,7 @@ function runtime(state: Readonly<CoreState>): HealthRuntime {
       initialized: false,
       seenPeople: zero,
       seenHusks: zero,
+      seenUnbuilt: new Map(),
       cases: new Map(),
       onsetsByDate: new Map(),
       deathsByDate: new Map(),
@@ -521,12 +569,9 @@ function segments(api: CoreAPI, plan: HealthPlan) {
     const own =
       [...plan.own].reverse().find((row) => row.date <= date)?.factor ??
       p("one");
-    // This world's life table: the published hazard times its mortality
-    // factor, the same one counted people die by (one model, two tiers).
-    const world = worldRateFactor(api.state.seed, "mortality");
     return {
       effectiveAt: date,
-      micros: Math.round(plan.micros * housing * evicted * web * own * world),
+      micros: Math.round(plan.micros * housing * evicted * web * own),
     };
   });
 }
@@ -691,7 +736,7 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
       monthly == null ||
       api.state.households.get(person.householdId)?.quarters !== undefined
         ? undefined
-        : incomeBandOf(monthly * p("monthsPerYear"));
+        : incomeBandOn(api, monthly * p("monthsPerYear"));
     plan.fifth = fifth;
     const age = Math.floor(exactAge(api, person.birthDate, today));
     const mine = spells?.get(id);
@@ -892,7 +937,15 @@ function initialize(api: CoreAPI, data: HealthData, row: HealthRuntime) {
       who: who as Readonly<PersonState>,
       monthly: pay.get(who.householdId) ?? null,
     })),
-    ...[...core.husks.keys()].flatMap((id) => {
+    // Another place's holders nobody has opened join the same cohort, so
+    // their episodes already under way on the opening day are booked as
+    // everyone's are (`admitUnbuilt` books the ones seated later).
+    ...[
+      ...core.husks.keys(),
+      ...[...unbuiltHolderEngines()].flatMap((holders) => [
+        ...holders.ids(core),
+      ]),
+    ].flatMap((id) => {
       const who = huskIdentityOf(core, id);
       if (!who) return [];
       const income = huskIncomeOf(core, id);
@@ -961,25 +1014,50 @@ function admitHusks(api: CoreAPI, data: HealthData, row: HealthRuntime) {
   if (core.husks.size === row.seenHusks) return;
   row.seenHusks = core.husks.size;
   const today = makeIsoDate(api.state.date);
-  for (const id of core.husks.keys()) {
-    if (row.conditionsByPerson.has(id)) continue;
-    const who = huskIdentityOf(core, id);
-    if (!who) continue;
-    const stand = {
-      id,
-      birthDate: who.birthDate,
-      traits: who.traits,
-    } as unknown as PersonState;
-    api.stopgap(data.stopgapId);
-    assignPerson(
-      api,
-      data,
-      row,
-      stand,
-      lateConditions(api, data, stand, exactAge(api, who.birthDate, today)),
-      today,
-    );
+  for (const id of core.husks.keys()) admitStandIn(api, data, row, id, today);
+}
+
+/**
+ * Another place's holders nobody has opened are not even husks (CTO, Nov 18
+ * 13:44Z), but they live by the same rule: each gets the health record a
+ * husk gets, from who their engine says they are, on the day they join.
+ */
+function admitUnbuilt(api: CoreAPI, data: HealthData, row: HealthRuntime) {
+  const core = api.state as CoreState;
+  const today = makeIsoDate(api.state.date);
+  for (const holders of unbuiltHolderEngines()) {
+    const marker = holders.marker(core);
+    if (row.seenUnbuilt.get(holders) === marker) continue;
+    row.seenUnbuilt.set(holders, marker);
+    for (const id of holders.ids(core)) admitStandIn(api, data, row, id, today);
   }
+}
+
+/** One husk's or unbuilt holder's health record, from who an engine says they are. */
+function admitStandIn(
+  api: CoreAPI,
+  data: HealthData,
+  row: HealthRuntime,
+  id: PersonId,
+  today: ReturnType<typeof makeIsoDate>,
+): void {
+  if (row.conditionsByPerson.has(id)) return;
+  const who = huskIdentityOf(api.state as CoreState, id);
+  if (!who) return;
+  const stand = {
+    id,
+    birthDate: who.birthDate,
+    traits: who.traits,
+  } as unknown as PersonState;
+  api.stopgap(data.stopgapId);
+  assignPerson(
+    api,
+    data,
+    row,
+    stand,
+    lateConditions(api, data, stand, exactAge(api, who.birthDate, today)),
+    today,
+  );
 }
 
 /**
@@ -1143,15 +1221,18 @@ function hearBookedDay(
   const date = makeIsoDate(api.state.date);
   for (const id of [...(row.onsetsByDate.get(booked) ?? [])].sort()) {
     const core = api.state as CoreState;
+    // A husk or an unbuilt holder is never filled in from the counts.
+    const kept =
+      !api.state.people.has(id) &&
+      (core.husks.has(id) || unbuiltHolderOf(core, id) !== undefined);
     const person =
-      api.state.people.get(id) ??
-      (core.husks.has(id) ? undefined : personOrFillIn(core, id));
+      api.state.people.get(id) ?? (kept ? undefined : personOrFillIn(core, id));
     const found = row.cases.get(id);
     // A husk whose illness begins is not built: nobody close to them is
     // a full person to hear it (the onset is private), so it begins
     // unseen on the same day and their death, on the day it falls due,
-    // builds them (below).
-    if (!person && found && core.husks.has(id)) {
+    // builds them (below). An unbuilt holder's begins the same way.
+    if (!person && found && kept) {
       const who = huskIdentityOf(core, id);
       if (!who) continue;
       api.stopgap(data.stopgapId);
@@ -1192,6 +1273,63 @@ function hearBookedDay(
     api.emit(event);
   }
   for (const id of [...(row.deathsByDate.get(booked) ?? [])].sort()) {
+    // An unbuilt holder's death is not built either: it is written as its
+    // record (a public record, as anyone's death is) and its result, the seat
+    // it leaves (`UnbuiltHolders.died`), and counted.
+    const holders = api.state.people.has(id)
+      ? undefined
+      : unbuiltHolderOf(api.state as CoreState, id);
+    if (holders) {
+      const found = row.cases.get(id);
+      if (!found?.onsetEventId || found.deathEventId) continue;
+      api.stopgap(data.stopgapId);
+      const who = huskIdentityOf(api.state as CoreState, id);
+      if (who)
+        row.causeOfDeath.set(
+          id,
+          deathCauseOf(api, found, {
+            placeId: who.placeId,
+            age: Math.floor(exactAge(api, makeIsoDate(who.birthDate), date)),
+            incomeFifth: row.plans.get(id)?.fifth,
+            substanceUse: (row.conditionsByPerson.get(id) ?? []).includes(
+              SUBSTANCE_CONDITION,
+            ),
+          }).cause,
+        );
+      found.deathEventId = `${data.deathEventKind}:${id}:${date}`;
+      found.deathDate = date;
+      row.deaths += api.parameter("one");
+      // Their death is a public record, as anyone's is (the death
+      // certificate): the seat it leaves names it as its cause. A record
+      // names only the people the world holds, so the holder, never built,
+      // is named by id in its facts, and the press, which names a death's
+      // people, does not print it. It is kept where the world keeps the
+      // seat's vacancy and a member's recorded vote, the player's own
+      // places; where they lived is its fact.
+      if (who)
+        api.emit({
+          id: found.deathEventId,
+          date,
+          kind: data.deathEventKind,
+          personIds: [],
+          placeId: [...api.state.visiblePlaceIds][0] ?? who.placeId,
+          source: { ...data.source, asOf: date },
+          publicRecord: true,
+          news: false,
+          facts: {
+            deceasedId: id,
+            deceasedPlaceId: who.placeId,
+            [`event:${found.deathEventId}:${DEATH_CAUSE_FACT_KEY}`]:
+              row.causeOfDeath.get(id) ?? "",
+          },
+        });
+      holders.died(
+        api.state as CoreState,
+        id,
+        who ? found.deathEventId : undefined,
+      );
+      continue;
+    }
     // A husk whose death falls due is built now, then dies as anyone does.
     const person =
       api.state.people.get(id) ??
@@ -1210,7 +1348,7 @@ function hearBookedDay(
       data.deathSeverity,
       true,
     );
-    const died = assignDeathCause(api, {
+    const died = deathCauseOf(api, found, {
       placeId: person.placeId,
       age: Math.floor(exactAge(api, person.birthDate, date)),
       incomeFifth: row.plans.get(id)?.fifth,
@@ -1242,6 +1380,23 @@ function hearBookedDay(
 }
 
 /**
+ * The cause of a death: a death that follows a recorded condition is of that
+ * condition (the case's own record); only a death with no condition on record,
+ * or the overdose of someone with the substance-use condition, takes its cause
+ * from the place's age-band shares. One rule for a built person's death and an
+ * unbuilt holder's.
+ */
+function deathCauseOf(
+  api: CoreAPI,
+  found: HealthCase,
+  input: Parameters<typeof assignDeathCause>[1],
+): DeathCause {
+  return found.conditionKey && !input.substanceUse
+    ? { cause: found.conditionKey, recordId: null }
+    : assignDeathCause(api, input);
+}
+
+/**
  * The health engine's day: its records begin or admit newcomers, the monthly
  * refreshes run on their day, and every day booked since the last run is
  * heard. It runs once a day whichever clock calls it: the day's loop, or in
@@ -1256,6 +1411,7 @@ function runHealthDay(api: CoreAPI, data: HealthData): void {
   if (!row.initialized) initialize(api, data, row);
   else admitNewcomers(api, data, row);
   if (row.initialized) admitHusks(api, data, row);
+  if (row.initialized) admitUnbuilt(api, data, row);
   if (row.initialized) {
     refreshWebFactors(api, data, row);
     refreshYouthCannabis(api, data, row);
@@ -1463,3 +1619,6 @@ export function healthHazardOf(
 // Re-exported so other engine families read the coverage engine's bills through this entry (families guard).
 export { COVERAGE_MODULE_ID } from "../coverage-module-id";
 export type { MedicalBillRow } from "../medical-bills";
+
+// The people family's face for readers outside it (tests/guards/families.json).
+export { DEATH_CAUSE_FACT_KEY };

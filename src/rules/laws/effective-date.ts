@@ -1,9 +1,7 @@
-/** Standalone date rules for statutes whose enacted records supply no date. */
-import { LAWS_PARAMETERS } from "./parameters";
-
+import { lastDayOfMonth, weekdayOf } from "../../core2/kernel/dates";
 export type DateValue = string;
 
-export type YearlyDay =
+type YearlyDay =
   | { readonly month: number; readonly day: number }
   | {
       readonly month: number;
@@ -54,26 +52,6 @@ export type StatuteEffectiveRule =
 export interface StatuteDateContext {
   readonly sessionEnds?: (year: number) => readonly DateValue[];
   readonly finalPassageAt?: () => DateValue | null;
-}
-
-export type EffectiveDateBasis =
-  "enacted-date" | "state-rule" | "estimated-state-rule" | "game-default";
-
-export interface EnactmentDateFacts {
-  readonly resolvedAt: DateValue;
-  readonly finalPassageAt?: DateValue | null;
-  readonly effectiveAt?: DateValue | null;
-  readonly effectiveDateBasis?: "source-default" | "game-default";
-  readonly gameProfile?: { readonly version?: string; readonly days: number };
-  readonly stateKey?: string | null;
-  readonly stateRule?: StatuteEffectiveRule | null;
-  readonly estimatedStateRule?: boolean;
-  readonly context?: StatuteDateContext;
-}
-
-export interface OperativeDate {
-  readonly date: DateValue;
-  readonly basis: EffectiveDateBasis;
 }
 
 export function stateStatuteOperativeAt(
@@ -153,53 +131,6 @@ export function stateStatuteOperativeAt(
   }
 }
 
-export function operativeDateForEnactment(
-  facts: EnactmentDateFacts,
-): OperativeDate | null {
-  if (facts.effectiveAt) {
-    return {
-      date: facts.effectiveAt,
-      basis:
-        facts.effectiveDateBasis === "game-default"
-          ? "game-default"
-          : "enacted-date",
-    };
-  }
-  if (facts.effectiveDateBasis === "source-default") return null;
-  const profile = facts.gameProfile;
-  if (
-    profile &&
-    (!profile.version ||
-      !Number.isSafeInteger(profile.days) ||
-      profile.days < 0)
-  )
-    throw new Error(
-      "An enactment carries an invalid effective-date game profile.",
-    );
-  const stateRuleAt =
-    !profile && facts.stateKey?.startsWith("US-") && facts.stateRule
-      ? stateStatuteOperativeAt(
-          facts.stateRule,
-          facts.resolvedAt,
-          facts.context ?? {
-            finalPassageAt: () => facts.finalPassageAt ?? null,
-          },
-        )
-      : null;
-  if (stateRuleAt)
-    return {
-      date: stateRuleAt,
-      basis: facts.estimatedStateRule ? "estimated-state-rule" : "state-rule",
-    };
-  return {
-    date: addDays(
-      facts.resolvedAt,
-      profile?.days ?? LAWS_PARAMETERS.defaultEnactmentDays.value,
-    ),
-    basis: "game-default",
-  };
-}
-
 export interface SessionEndRow {
   readonly adjourned?: Readonly<
     Record<string, { readonly dates: readonly string[] }>
@@ -209,7 +140,7 @@ export interface SessionEndRow {
   readonly evenYear?: readonly SessionEndRule[];
 }
 
-export type SessionEndRule =
+type SessionEndRule =
   | { readonly kind: "on"; readonly day: YearlyDay }
   | {
       readonly kind: "after-start";
@@ -251,11 +182,11 @@ function dayInYear(year: number, day: YearlyDay): DateValue {
   if ("day" in day) return dateFromParts(year, day.month, day.day);
   let date: number;
   if (day.nth > 0) {
-    const first = new Date(Date.UTC(year, day.month - 1, 1)).getUTCDay();
+    const first = weekdayOf(dateFromParts(year, day.month, 1));
     date = 1 + ((day.weekday - first + 7) % 7) + (day.nth - 1) * 7;
   } else {
-    const lastDate = new Date(Date.UTC(year, day.month, 0)).getUTCDate();
-    const last = new Date(Date.UTC(year, day.month - 1, lastDate)).getUTCDay();
+    const lastDate = lastDayOfMonth(year, day.month);
+    const last = weekdayOf(dateFromParts(year, day.month, lastDate));
     date = lastDate - ((last - day.weekday + 7) % 7);
   }
   return addDays(dateFromParts(year, day.month, date), day.plusDays ?? 0);
@@ -284,7 +215,7 @@ function addMonths(date: DateValue, months: number): DateValue {
   const index = month - 1 + months;
   const targetYear = year + Math.floor(index / 12);
   const targetMonth = (index % 12) + 1;
-  const lastDay = new Date(Date.UTC(targetYear, targetMonth, 0)).getUTCDate();
+  const lastDay = lastDayOfMonth(targetYear, targetMonth);
   return dateFromParts(targetYear, targetMonth, Math.min(day, lastDay));
 }
 

@@ -1,4 +1,4 @@
-/* global console, process, setTimeout, document, URL */
+/* global console, process, setTimeout, document, URL, fetch */
 /**
  * Bounded packaged-client smoke: launch → title menu → Options opens and
  * closes → New game → the play server (run in-process by the shell) builds
@@ -186,26 +186,33 @@ async function launch() {
       quitShown: !document.getElementById("front-quit")?.hidden,
     };
   });
-  // The title shows exactly the monuments src/bench/title.ts lists, read from
-  // that list so the two cannot drift apart.
-  const monuments = [
-    ...(readFileSync(
-      path.join(
-        path.dirname(fileURLToPath(import.meta.url)),
-        "..",
-        "..",
-        "src",
-        "bench",
-        "title.ts",
-      ),
-      "utf8",
-    )
-      .match(/TITLE_MONUMENTS = \[([^\]]*)\]/)?.[1]
+  // The title shows exactly the monuments src/bench/title.ts lists: the
+  // national ones it names, read from that file, and every state capitol the
+  // art manifest paints (the same rule title.ts applies), so the two cannot
+  // drift apart.
+  const repoRoot = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "..",
+  );
+  const national = [
+    ...(readFileSync(path.join(repoRoot, "src", "bench", "title.ts"), "utf8")
+      .match(/NATIONAL_MONUMENTS = \[([^\]]*)\]/)?.[1]
       ?.matchAll(/"([a-z0-9-]+)"/g) ?? []),
   ].map((m) => m[1]);
-  if (!monuments.length)
+  const manifest = JSON.parse(
+    readFileSync(
+      path.join(repoRoot, "art", "backdrops", "manifest.json"),
+      "utf8",
+    ),
+  );
+  const capitols = manifest.backdrops
+    .map((row) => row.place)
+    .filter((place) => /^state-capitol-[a-z]{2}$/.test(place));
+  const monuments = [...new Set([...national, ...capitols])];
+  if (!national.length || !monuments.length)
     throw new Error(
-      "TITLE_MONUMENTS could not be read from src/bench/title.ts",
+      "NATIONAL_MONUMENTS could not be read from src/bench/title.ts",
     );
   const titleBackdrop = new RegExp(
     `^/art/backdrops/(${monuments.join("|")})__`,
@@ -301,6 +308,53 @@ async function launch() {
     art.length > 0 && art.every((width) => width > 0),
     JSON.stringify(art),
   );
+
+  // Dev mode is part of the installed game: Options' setting opens the play server's dev routes.
+  await page.keyboard.press("Escape");
+  await page.getByTestId("sheet").waitFor();
+  const told = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === "/api/devmode",
+  );
+  await page.getByRole("button", { name: "On", exact: true }).last().click();
+  check("dev mode: the setting tells the play server", (await told).ok());
+  const dev = await page.evaluate(async () => {
+    const state = await fetch("/api/dev/state");
+    const views = await fetch("/api/dev/views");
+    return {
+      state: state.status,
+      date: (await state.json()).date,
+      views: views.status,
+      listed: (await views.json()).length,
+    };
+  });
+  check(
+    "dev mode: a dev panel's call answers in the packaged app",
+    dev.state === 200 && /^\d{4}-\d{2}-\d{2}$/.test(dev.date),
+    JSON.stringify(dev),
+  );
+  check(
+    "dev mode: the dev views are in the packaged app",
+    dev.views === 200 && dev.listed > 0,
+    JSON.stringify(dev),
+  );
+  // The Calendar's dev panels draw, their views' page parts loaded from the packaged client.
+  await page.getByTestId("sheet-close").click();
+  await page
+    .locator('[data-tab="calendar"]')
+    .first()
+    .evaluate((e) => e.click());
+  await page.locator('[data-testid="dev-run"]').waitFor({ timeout: 30000 });
+  check("dev mode: the Calendar's dev panels draw in the packaged app", true);
+  await page.getByTestId("sheet-close").click();
+  await page.getByTestId("sheet").waitFor({ state: "hidden" });
+  await page.keyboard.press("Escape");
+  await page.getByTestId("sheet").waitFor();
+  await page.getByRole("button", { name: "Off", exact: true }).last().click();
+  await page.getByTestId("sheet-close").click();
+  const closed = await page.evaluate(
+    async () => (await fetch("/api/dev/state")).status,
+  );
+  check("dev mode: off again, the routes close", closed === 403, `${closed}`);
 
   // Options from inside play, then Quit to title returns to the title menu.
   await page.keyboard.press("Escape");

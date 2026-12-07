@@ -5,54 +5,25 @@
  * come from each person's own records (jobs, work commitments, household).
  */
 import type { GroupQuartersType } from "../group-quarters-types";
-import parameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import { ageOnDate, makeIsoDate } from "../kernel/dates";
-import { parameter } from "../parameters";
 import { BUSINESS_MODULE_ID } from "../business-module-id";
 import { placeStateKey } from "../place-map";
 import { coreStateKeyOfPlaceholderId } from "../place-lookup";
+import { sinceOpeningIndex } from "../tax-index";
 import {
   countedJob,
   countedParameter,
   residentsRuntime,
   unplacedPayPerWorker,
-} from "../modules/residents";
+} from "../residents-reads";
 import type {
   CoreAPI,
   CoreState,
   JobInput,
   WorkCommitmentInput,
 } from "../types";
-
-interface ParameterRow {
-  readonly value: number;
-  readonly spread?: readonly [number, number];
-}
-const table = parameters as unknown as {
-  parameters: Record<string, ParameterRow>;
-  povertyGuidelineByState: Record<
-    string,
-    { firstPerson: number; perAddedPerson: number }
-  >;
-  graduatedSchedules: Record<
-    "state" | "local",
-    {
-      standardDeduction: number;
-      brackets: readonly { over: number; rate: number }[];
-    }
-  >;
-};
-
-/**
- * A number from the group B parameter table. The voting age is the elections
- * data's one row (`votingAge`, the Twenty-Sixth Amendment), never a copy here.
- */
-export function reachParameter(key: string): number {
-  if (key === "votingAge") return parameter(key);
-  const row = table.parameters[key];
-  if (!row) throw new Error(`Unknown law-reach parameter: ${key}`);
-  return row.value;
-}
+import { reachParameter, table } from "./reach-parameters";
+export { reachParameter } from "./reach-parameters";
 
 /** The low and high ends of a law-reach parameter's spread. */
 export function reachParameterSpread(key: string): readonly [number, number] {
@@ -126,6 +97,8 @@ export interface TownFacts {
   readonly households: ReadonlyMap<string, HouseholdFacts>;
   /** Residents the town's records count, modeled (named plus counted). */
   readonly modeled: number;
+  /** How far this world's prices have moved since it opened, read once when the day's facts are built. */
+  readonly priceIndex: number;
 }
 
 /** Each day's facts by the places read (their ids joined), so a pass reads each set once a day. */
@@ -373,20 +346,30 @@ export function placesFacts(
     residents,
     households,
     modeled: residents.reduce((n, r) => n + (r.scale ?? 1), 0),
+    priceIndex: sinceOpeningIndex(api, "prices"),
   };
   day.byPlaces.set(key, facts);
   return facts;
 }
 
-/** The poverty line for a household of `size` in the town's state. */
-export function povertyLineDollars(stateKey: string, size: number): number {
+/**
+ * The poverty line for a household of `size` in the town's state. The table is
+ * written in 2026 dollars; `priceIndex` (the day's facts' `priceIndex`) moves
+ * it with this world's own prices since it opened, 1 on day one.
+ * stopgapId: SG-WORLD-tax-index-january
+ */
+export function povertyLineDollars(
+  stateKey: string,
+  size: number,
+  priceIndex = 1,
+): number {
   const row = table.povertyGuidelineByState[stateKey];
   const first =
     row?.firstPerson ?? reachParameter("povertyGuidelineFirstPersonDollars");
   const added =
     row?.perAddedPerson ??
     reachParameter("povertyGuidelinePerAddedPersonDollars");
-  return first + added * Math.max(0, size - 1);
+  return (first + added * Math.max(0, size - 1)) * priceIndex;
 }
 
 /** The residents a selector reaches, in id order. */
@@ -434,7 +417,8 @@ export function selectResidents(
     if (
       incomeShare !== undefined &&
       household.incomeDollars >=
-        incomeShare * povertyLineDollars(stateKey, household.size)
+        incomeShare *
+          povertyLineDollars(stateKey, household.size, facts.priceIndex)
     )
       continue;
     if (

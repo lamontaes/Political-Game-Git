@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:54:57.853Z
 
 **Rules.** Screen to mock: the Guide uses the shared kit parts (plate, pager, list entry, split screen), never a one-off renderer. No hand-written player text: every term, meaning and article comes from the guide records and every label from the controls words. Replace, never layer: the folded list of headings is deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, the guide-menu browser check hovers a leader's underlined post on Government and reads its meaning, then opens the Guide from the rail and finds at least ten term cards, with the panel not scrolling; screenshots land in `docs/play-first/shots/play-menus-guide-encyclopedia/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, the guide-menu browser check hovers a leader's underlined post on Government and reads its meaning, then opens the Guide from the rail and finds at least ten term cards, with the panel not scrolling; screenshots land in `docs/play-first/shots/play-menus-guide-encyclopedia/` (removed).
 
 **Time box.** 1 hour, Opus (CTO).
 
@@ -27,6 +27,6 @@ claimed-at: 2026-10-30T02:54:57.853Z
 
 **Screenshot.** The Guide before and after at 1440 by 900.
 
-**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/person-card.mjs, src/bench/data/controls.json, src/bench/guide-menu.browser.mjs, src/bench/politics-people.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/person-card.mjs, src/bench/data/controls.json, tests/src/bench/guide-menu.browser.mjs, tests/src/bench/politics-people.browser.mjs
 
-**Notes.** Filed by the CTO, Oct 30 03:00, the ninth screen of the menu redesign. Read: prior-rulings/screens.md ("Glossary underlines with 'Mark as learned' MUST ship"); OWNER-DECISIONS Oct 29 22:45; searched the pool: guide screen, glossary (no twin).
+**Notes.** Filed by the CTO, Oct 30 03:00, the ninth screen of the menu redesign. Read: OWNER-DECISIONS.md (earlier rulings: screens) ("Glossary underlines with 'Mark as learned' MUST ship"); OWNER-DECISIONS Oct 29 22:45; searched the pool: guide screen, glossary (no twin).

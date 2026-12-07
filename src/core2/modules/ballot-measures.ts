@@ -27,13 +27,17 @@ import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
 import { personLean, personStance, publicOffset } from "../campaign-views";
-import { stateRightShare, stateTwoPartyVotes } from "../electorate-places";
+import { stateTwoPartyVotes } from "../electorate-places";
+import { keptStateRightShare } from "../place-leans";
 import { viewOn } from "./views";
 import { enactLaw, lawChain } from "./laws";
 import { turnoutOn, VOTING_MODULE_ID } from "./voting";
-import { stateActEffectiveDate } from "../state-effective-date";
-
-export const BALLOT_MEASURES_MODULE_ID = "core2-ballot-measures-v1";
+import { stateActEffectiveDate } from "./laws";
+import { BALLOT_MEASURES_MODULE_ID, table } from "./ballot-measures-reads";
+export {
+  BALLOT_MEASURES_MODULE_ID,
+  measureVoteOf,
+} from "./ballot-measures-reads";
 
 export interface MeasureRow {
   readonly id: string;
@@ -110,9 +114,6 @@ const realMeasures = (
     measures: (Omit<MeasureRow, "status"> & { matchNote: string | null })[];
   }
 ).measures;
-
-const table = (api: CoreAPI, name: string) =>
-  api.moduleState(BALLOT_MEASURES_MODULE_ID).table(name);
 
 /** Put a measure on the state's ballot for its election day. */
 export function putOnBallot(
@@ -238,8 +239,7 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const cast = stateTwoPartyVotes(usps, api.state.seed);
   const groups = { yes: 0, no: 0 };
   const unnamed = Math.max(0, (cast || voted) - voted);
-  const rightShare =
-    stateRightShare(usps, api.state.seed) ?? (1 + townLean(api)) / 2;
+  const rightShare = keptStateRightShare(api, usps) ?? (1 + townLean(api)) / 2;
   // Leans spread evenly from 2·right − 2 to 2·right (as named people's do);
   // the share voting yes is the part of that range whose view favors it.
   const low = 2 * rightShare - 2;
@@ -334,17 +334,6 @@ export function measureResult(
   return (
     (table(api, "results").get(`measure-result:${measureId}`) as unknown as
       MeasureResult | undefined) ?? null
-  );
-}
-
-/** One voter's measure vote and its reasons. */
-export function measureVoteOf(
-  api: CoreAPI,
-  measureId: string,
-  personId: string,
-) {
-  return (
-    table(api, "votes").get(`measure-vote:${measureId}:${personId}`) ?? null
   );
 }
 

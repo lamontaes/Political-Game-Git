@@ -11,6 +11,8 @@ description: >
 
 # The rest of the country, as results
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **The country tier (`docs/design/country-tier.md`, Fable, Nov 10).** Every state is people and firms kept as counts with a state treasury, stepped monthly by the rules the town already uses, and the nation is the sum of the states; time can skip with results first. A new national or other-government module reads and writes that tier's rows (and the `national:<state>` place record) and does not keep its own national number or a second formula beside it. This skill's pattern (a state table, a monthly run, detail built on open) is how a module sits beside the tier. Take work with `docs/pool/START-A-BUILDER.md`; an item that says `Needs cause.` is not built.
 
 ## The pattern
@@ -56,3 +58,7 @@ One line each: what happened, its cause, and what to do. From the crew threads (
 - Nov 17, 01:06Z: elections outside the town restarted from the 2024 county map every time. Cause: a real result used as each race's start. Each place's lean carries forward from its own last result.
 - Nov 17, 01:06Z: crime, health, coverage and turnout were rebuilt from 2024 every month in the outcome web. Cause: a real level reloaded monthly. Carry each from last month and move it by the world's own causes.
 - Nov 17, 01:05Z: the presidency's ballot fell back on a `fileNominees` stand-in. Cause: a fallback hides a race with nobody on the ballot (Cross Anchor, South Carolina). Candidacy alone fields the nominees.
+
+## More in this folder
+
+- `references/country-tier-played-part.md`: when a figure of the played state looks wrong, or you change `stepCountry`, `takeOutPart`, `putInPart`, `resolveCountryPart`, `townPartCounts` or `residentsPart` (the played state as a part and a rest; the Nov 17 traps).

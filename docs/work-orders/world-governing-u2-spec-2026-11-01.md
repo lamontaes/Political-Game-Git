@@ -48,11 +48,11 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
   - laws.ts:508 passes every jurisdiction's `local-sales-tax-average` rows. Once another state has one, a town with no local sales-tax row would take whichever state's row comes first.
 - **Today:** no change.
 - **Tests it touches:**
-  - src/core2/laws.test.ts:412-470
+  - tests/src/core2/laws.test.ts:412-470
   - law-enacted-over-scheduled.test.ts, laws-carry-forward.test.ts, laws-in-force-every-question.test.ts
   - withholding-outside-governments.test.ts
-  - law-wiring-prices.test.ts, purchase-tax.test.ts, src/bench/issues-tax-levels.test.ts
-- **Proof (new `src/core2/in-town-chain.test.ts`):** draw a place with `drawPlace(seed, "in-town-chain")` and build `lawChainForPlace(place.key)`.
+  - law-wiring-prices.test.ts, purchase-tax.test.ts, tests/src/bench/issues-tax-levels.test.ts
+- **Proof (new `tests/src/core2/in-town-chain.test.ts`):** draw a place with `drawPlace(seed, "in-town-chain")` and build `lawChainForPlace(place.key)`.
   - `inTownChain` is true for every level.
   - It is false for another state key drawn from `placeStateKeys()` (never the town's), for `place:<another geoid>`, and for `chain.townPlaceId`. A place id is not a law key.
   - `resolveLawInForce("sales-tax")`, given another state's `local-sales-tax-average` row ordered first, still gives the town's city level the town's state's row.
@@ -95,7 +95,7 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
   - state-session-end-effective.test.ts:208-264
   - vote-level.test.ts:56-75
   - laws.test.ts:117
-- **Proof (new `src/core2/body-jurisdiction.test.ts`):** draw places, a bounded number of times.
+- **Proof (new `tests/src/core2/body-jurisdiction.test.ts`):** draw places, a bounded number of times.
   - For every offices row with `coversTown !== false`, the result is a chain level.
   - It also equals c9b60ce1ed's `billJurisdiction` rule, written into the test as the oracle, except in the board-county case, which the test names.
   - Keep drawing until one place has a county-level board and no county law level, and one has a township board. Find them by these data properties, never by a state's name.
@@ -148,7 +148,7 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
   - laws.test.ts:412-470
   - world-legislating.test.ts:52 and :514
   - public-pay-floor-hire.test.ts, press-amount-law.test.ts
-  - src/director/bring-it-up-law.test.ts, src/director/journal-law-effect.test.ts
+  - src/director/bring-it-up-law.test.ts, src/director/journal-law-effect.test.ts (removed)
   - laws-death-taxes.test.ts:164-221. It enacts other states' rows through `enactLaw` and keeps passing.
 - **Proof:** the edge fixture in section 3, plus one new assertion in laws-death-taxes.test.ts:164-221: no `law-took-effect` exists for the other states' rows, and their own readers still tax.
 
@@ -203,7 +203,7 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
   - legislature.test.ts, modules/legislature.traits.test.ts
   - world-legislating.test.ts:52, :269, :341
   - floor-every-bill.test.ts, session-moot-bills.test.ts:43
-  - src/director/desk-scene.test.ts, src/director/journal-signing.test.ts
+  - src/director/desk-scene.test.ts, tests/src/director/journal-signing.test.ts
 - **Proof (new `src/core2/settledness-own-body.test.ts`):** enact a row dated today at another state's key.
   - The settledness of a chain bill on that series does not change.
   - A bill in that state's chamber (step 3's offices row) reads it as fresh.
@@ -231,7 +231,7 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
 - **Tests:**
   - record-vote-per-question.test.ts:108-119
   - legislature-sections.test.ts, income-tax-schedule.test.ts, bill-section-cite.test.ts
-  - src/english/bill-sections.test.ts
+  - tests/src/english/bill-sections.test.ts
   - legislature.test.ts, floor-every-bill.test.ts
   - withholding-outside-governments.test.ts (now runs through the shared helper)
 - **Proof:** in the edge fixture, a wage bill before the other state's chamber is measured against that state's own floor.
@@ -380,7 +380,7 @@ U2 makes each legislature's and council's laws its own, so that once unit U3 ope
   - `votesAreTownNews` (officials.ts:1717-1725) is unchanged, so its two-argument test calls stay valid. The critic wanted `votesAreTownNews` to call `bodyJurisdiction`. That would make officials.ts import legislature.ts, which imports officials.ts. So the gate comes from the one caller as an option instead.
 - **Today:** no change.
 - **Tests:**
-  - src/director/journal-bill-names.test.ts:145-161, journal-relative-acts.test.ts:94-103, ask-before-the-roll.test.ts:271
+  - src/director/journal-bill-names.test.ts (removed):145-161, journal-relative-acts.test.ts:94-103, ask-before-the-roll.test.ts:271
   - record-vote-per-question.test.ts:108-119, :266-283, :433, :458
   - record.test.ts:416-436
 - **Proof:** in the edge fixture, the outside roll call emits no `office.voted` except for the one member put in `focusPersonIds`, and no `vote-recorded`. Its record rows exist under that body.
@@ -433,7 +433,7 @@ Message the governing lead before editing `fileChanges`; its co-sponsor work sit
 - **Tests:**
   - interest-groups.test.ts:48 (`it.each` over chain bodies)
   - interest-groups.traits.test.ts (unaffected)
-  - src/director/desk-visit-scene.test.ts:48 and :340
+  - src/director/desk-visit-scene.test.ts (removed):48 and :340
   - tests/golden-path/played-world-modules.node-test.ts:83
 - **Proof:** in the edge fixture, the outside wage bill forms no group and posts no dues.
 
@@ -550,7 +550,7 @@ The golden-path runner (`node --import tsx tests/golden-path/runner.mjs`) stays 
 
 ## 4. Stopgaps to register
 
-Register each in `src/core2/data/stopgaps.json` with `id`, `kind`, `file`, `line`, `whatItFakes`, `why`, `addedBy`, `addedAt`, `replacement` and `status`, with a `// stopgapId:` marker and an `api.stopgap()` call at the site.
+Register each in `src/core2/data/stopgaps.json` (removed) with `id`, `kind`, `file`, `line`, `whatItFakes`, `why`, `addedBy`, `addedAt`, `replacement` and `status`, with a `// stopgapId:` marker and an `api.stopgap()` call at the site.
 
 | ID                                                                         | Where                                            | What it fakes                                                                                                                                                                                                                                               | Replacement                                                                                                                                              |
 | -------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |

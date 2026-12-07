@@ -16,8 +16,8 @@
  * constituent case in the official's office.
  */
 import { townLean } from "./campaigns";
-import { openBusinessOwnerIds } from "./business";
-import { workedToday } from "../job-lifecycle";
+import { ownersOfOpenBusinesses } from "./business";
+import { workedToday } from "./jobs";
 import {
   coreAPI,
   fillInIdentity,
@@ -27,7 +27,7 @@ import {
 } from "../state";
 import { drawOfficialIdentity } from "../officials-identity";
 import { openingTemperaments } from "../opening-personality";
-import { countedResidents } from "../electorate";
+import { countedResidents } from "./campaigns";
 import {
   corePlaceByJurisdictionId,
   coreSeatOfGovernmentPlace,
@@ -40,6 +40,7 @@ import { residentsRuntime } from "./residents";
 import type { ModuleRow } from "../module-data";
 import { personLean } from "../campaign-views";
 import { campaignParameter } from "../campaign-data";
+import { townPayAt } from "../town-labor-pay";
 import { viewOn } from "./views";
 import { keepsWhy } from "../why-kept";
 import {
@@ -55,7 +56,7 @@ import {
   daysBetweenText,
   makeIsoDate,
 } from "../kernel/dates";
-import { townSeats } from "./offices";
+import { servingTermsOf, townSeats } from "./offices";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import { inCustody } from "./justice";
 import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
@@ -69,15 +70,14 @@ import {
 // The cases engine imports this one; these are read only when a review runs.
 import { caseLoad, recentCasesOf } from "./constituent-cases";
 import {
-  LEGISLATURE_MODULE_ID,
   budgetLineStakes,
   learnStake,
   members,
   provisionStance,
-  registerLegislatureHooks,
   type BillRow,
   type MemberPosition,
 } from "./legislature";
+import { billById } from "./bodies-reads";
 
 export const STAFF_MODULE_ID = "core2-staff-v1";
 /** Relatives living out of town, kept as a name and family ties only. */
@@ -144,7 +144,7 @@ export interface WorkRecord {
   readonly result: Readonly<Record<string, unknown>>;
 }
 
-export const STAFF_MODULE: CoreModule = {
+const STAFF_MODULE: CoreModule = {
   id: STAFF_MODULE_ID,
   state: {
     schemaVersion: 1,
@@ -157,12 +157,13 @@ export const STAFF_MODULE: CoreModule = {
     if (work.kind === "staff-dismiss") dismissDue(api, work);
     else staffReview(api, work);
   },
+  // What the staff add to the legislature: the brief a member is given before a vote.
+  legislatureHooks: {
+    beforeVote: { name: "staff-brief", run: briefBeforeVote },
+  },
 };
 
 export function openStaff(core: CoreState): void {
-  registerLegislatureHooks({
-    beforeVote: { name: "staff-brief", run: briefBeforeVote },
-  });
   if (core.modules.has(STAFF_MODULE_ID)) return;
   registerModule(core, STAFF_MODULE);
   scheduleReview(coreAPI(core), core.date);
@@ -415,14 +416,25 @@ export function staffCandidates(
       (s) => s.personId,
     ),
   );
-  const postHourly = campaignParameter("staffHourlyMinor");
+  const postHourly = postHourlyMinor(api);
+  // Only an office whose government has a budget line that can pay an aide
+  // offers candidates (same pay rule `staffReview` and `hireStaff` read).
+  const employer = employerOf(api, officialId);
+  if (api.state.modules.has(BUDGETS_MODULE_ID) && !employer) return [];
+  const capDaily = employer
+    ? postPayCapDaily(api, employer, `staff:${officialId}`, 1)
+    : undefined;
+  const postPay = lineHourlyMinor(api, postHourly, capDaily);
+  if (postPay <= 0) return [];
   const out: StaffCandidate[] = [];
   // Someone who runs an open business cannot take a post and keep it open:
   // taking it closes the firm (Dickens, Iowa: four owners hired as aides on
   // 2025-02-19, their firms closed with no successor on 2025-03-01).
-  const owners = openBusinessOwnerIds(api);
+  const owners = ownersOfOpenBusinesses(api);
   for (const person of reachablePeople(state, official, town, review)) {
     if (person.id === officialId || hired.has(person.id)) continue;
+    // A sitting officeholder does not apply to be another official's aide.
+    if (servingTermsOf(api, person.id).length > 0) continue;
     // The person the player controls is never hired by the engine's choice
     // (owner, Oct 14: the engine offers, the player decides).
     if (
@@ -457,12 +469,17 @@ export function staffCandidates(
       continue;
     }
     if (person.placeId !== town) continue;
-    if (facts.pay < postHourly)
+    if (facts.pay < postPay)
       out.push(applicantRow(site, person, placed, review));
   }
   // The town's counted adults who earn less than the post pays apply too.
   for (const voter of countedPool(api, town, minimum)) {
-    if (hired.has(voter.id) || owners.has(voter.id) || inCustody(api, voter.id))
+    if (
+      hired.has(voter.id) ||
+      owners.has(voter.id) ||
+      inCustody(api, voter.id) ||
+      servingTermsOf(api, voter.id).length > 0
+    )
       continue;
     const known =
       official.knownIds.has(voter.id) || official.familyIds.has(voter.id);
@@ -556,6 +573,20 @@ function seatApplicant(
   };
 }
 
+/**
+ * What an official's aide is paid an hour, in cents: the median of what the
+ * town's own private jobs pay today (src/core2/town-labor-pay.ts), so the post
+ * moves with the town's labor market and never stands at a published dollar.
+ * Where the town holds no private job yet, the parameter's estimate stands
+ * (stopgapId: SG-LABOR-aide-pay-estimate).
+ */
+export function postHourlyMinor(api: CoreAPI): number {
+  const minor = townPayAt(api, campaignParameter("staffPayQuantile"));
+  if (minor !== null) return minor;
+  api.stopgap("SG-LABOR-aide-pay-estimate");
+  return campaignParameter("staffHourlyMinor");
+}
+
 const pools = new WeakMap<
   CoreState,
   {
@@ -575,7 +606,7 @@ function countedPool(api: CoreAPI, town: string, minimum: number) {
   if (held?.date === state.date) return held.rows;
   // Anyone earning less than the post pays may apply, not only the jobless,
   // except residents of institutions and barracks, outside the labor force.
-  const postHourly = campaignParameter("staffHourlyMinor");
+  const postHourly = postHourlyMinor(api);
   const rows = countedResidents(state)
     .filter(
       (voter) =>
@@ -742,8 +773,7 @@ export function hireStaff(
       personId: input.personId,
       stateKey: site.stateKey,
       annualMinor:
-        campaignParameter("staffHourlyMinor") *
-        treasuryParameter("fullTimeHoursPerYear"),
+        postHourlyMinor(api) * treasuryParameter("fullTimeHoursPerYear"),
       governmentKey: federal ? "US" : site.stateKey,
     });
   // On the payroll of the government the official serves, at the post's
@@ -760,7 +790,7 @@ export function hireStaff(
         employerId: employer,
         post: `staff:${input.officialId}`,
         title: input.role,
-        hourlyMinor: campaignParameter("staffHourlyMinor"),
+        hourlyMinor: postHourlyMinor(api),
         ...(maxDailyMinor !== undefined ? { maxDailyMinor } : {}),
         // A state or federal office with no staff schedule of its own follows the town's.
         scheduleFromPlaceId: lawChain(api).townPlaceId,
@@ -796,7 +826,12 @@ export function hireStaff(
     ...(lives ? { livedThrough: api.state.date } : {}),
   };
   table(api, "staff").put(row as unknown as ModuleRow);
-  api.relationship(input.officialId, input.personId, "contact", 0.1);
+  api.relationship(
+    input.officialId,
+    input.personId,
+    "contact",
+    api.parameter("hiringTalkMinutes") / api.parameter("minutesPerHour"),
+  );
   return row;
 }
 
@@ -810,8 +845,7 @@ function budgetLean(api: CoreAPI, officialId: string): number {
   const employer = employerOf(api, officialId);
   if (!employer) return 0;
   const yearly =
-    campaignParameter("staffHourlyMinor") *
-    treasuryParameter("fullTimeHoursPerYear");
+    postHourlyMinor(api) * treasuryParameter("fullTimeHoursPerYear");
   const years = Math.max(
     0,
     publicPayRoom(api, employer, `staff:${officialId}`) / yearly,
@@ -943,10 +977,7 @@ export function briefOnBill(
   billId: string,
 ): { work: WorkRecord; stakes: readonly MemberPosition[] } {
   const staffer = table(api, "staff").get(stafferId) as unknown as StafferRow;
-  const bill = api
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as BillRow;
+  const bill = billById(api, billId) as unknown as BillRow;
   const question =
     bill.provisions
       .map((p) => provisionStance(api, p)?.question)
@@ -1225,7 +1256,7 @@ function staffReview(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     } as unknown as ModuleRow);
   }
   const state = api.state as CoreState;
-  const postHourly = campaignParameter("staffHourlyMinor");
+  const postHourly = postHourlyMinor(api);
   const officials = [
     ...new Set(
       townSeats(api)
@@ -1300,10 +1331,7 @@ function staffReview(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
 /** Before a vote, each member with a staffer is briefed on where the others stand. */
 function briefBeforeVote(api: CoreAPI, billId: string): void {
   if (!api.state.modules.has(STAFF_MODULE_ID)) return;
-  const bill = api
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as BillRow | undefined;
+  const bill = billById(api, billId) as unknown as BillRow | undefined;
   if (!bill) return;
   for (const term of members(api, bill.bodyOfficeId)) {
     if (!term.personId) continue;

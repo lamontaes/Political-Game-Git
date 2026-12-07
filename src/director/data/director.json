@@ -203,20 +203,6 @@
         "citation": "2021 replication ratio 0.57 to 1967 ratio 0.79."
       }
     },
-    "directorCircumstanceEveryDays": {
-      "value": 7,
-      "tag": "TUNABLE",
-      "citation": "Scenes from circumstance (owner, Oct 27, 2026, 01:30 Eastern: any record can call a scene when the circumstances fit; Oct 26: Wildermyth pacing, scenes cluster where records give cause). A pacing and casting weight, not a measured quantity; set by the director lead on Oct 27, 2026.",
-      "checkRange": {
-        "ref": "DIRECTOR-CIRCUMSTANCE-YEAR"
-      },
-      "spread": {
-        "low": 3,
-        "high": 14,
-        "unit": "days",
-        "citation": "Fewest days between any two scenes from circumstance for one player: at most about one a week, so a played year keeps quiet stretches between clusters (owner, Oct 26: Wildermyth pacing); checked by a played year in a drawn place (src/director/circumstance.test.ts), where a sitting member's year carried a hallway nearly every week at 4 days."
-      }
-    },
     "directorCircumstanceDoorEveryDays": {
       "value": 3,
       "tag": "TUNABLE",
@@ -522,58 +508,6 @@
         "high": 14,
         "unit": "days",
         "citation": "Unverified estimate (Nov 14, 2026): the range the value is checked across in a played year; no study measures it. The owner's answer 7: no study measures how many days grief or recall stays raised around an anniversary; the only measured window is one week."
-      }
-    },
-    "directorPastChildBorn": {
-      "value": 0.39,
-      "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Gain of a new family member' row, 39 life-change units divided by 100 (Holmes and Rahe 1967).",
-      "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
-      "stopgapId": "SG-P13-past-fact-estimates",
-      "spread": {
-        "low": 0.39,
-        "high": 0.52,
-        "unit": "life-change units divided by 100",
-        "citation": "1967 Holmes and Rahe value to the 2021 replication (Wallace and others 2023; 540 mostly British adults online): the 1967 values are the lower bound."
-      }
-    },
-    "directorPastPartner": {
-      "value": 0.5,
-      "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Marriage' row, 50 life-change units divided by 100 (Holmes and Rahe 1967).",
-      "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
-      "stopgapId": "SG-P13-past-fact-estimates",
-      "spread": {
-        "low": 0.5,
-        "high": 0.5,
-        "unit": "life-change units divided by 100",
-        "citation": "1967 Holmes and Rahe value to the 2021 replication (Wallace and others 2023; 540 mostly British adults online): the 1967 values are the lower bound."
-      }
-    },
-    "directorPastSchoolStage": {
-      "value": 0.26,
-      "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Begin or end school' row, 26 life-change units divided by 100 (Holmes and Rahe 1967).",
-      "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
-      "stopgapId": "SG-P13-past-fact-estimates",
-      "spread": {
-        "low": 0.26,
-        "high": 0.34,
-        "unit": "life-change units divided by 100",
-        "citation": "1967 Holmes and Rahe value to the 2021 replication (Wallace and others 2023; 540 mostly British adults online): the 1967 values are the lower bound."
-      }
-    },
-    "directorPastWorkStart": {
-      "value": 0.2,
-      "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Change in work hours or conditions' row, 20 life-change units divided by 100 (Holmes and Rahe 1967).",
-      "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
-      "stopgapId": "SG-P13-past-fact-estimates",
-      "spread": {
-        "low": 0.2,
-        "high": 0.37,
-        "unit": "life-change units divided by 100",
-        "citation": "1967 Holmes and Rahe value to the 2021 replication (Wallace and others 2023; 540 mostly British adults online): the 1967 values are the lower bound."
       }
     },
     "directorMemoryRecentDays": {
@@ -918,6 +852,12 @@
       "citation": "A resident standing up to speak at a public meeting before a vote. No Social Readjustment Rating Scale item covers it (Holmes and Rahe 1967); sized like an officeholder's act (0.15), below filing to run (0.28), so it reaches the speaker's journal and can become a hearing scene without interrupting play (interrupt line 0.5). Checked by the comment appearing as a hearing scene in a played year.",
       "estimatedFrom": "Holmes and Rahe (1967), no matching item; spread 0.05 to 0.28"
     },
+    "directorDeepCutShare": {
+      "value": 0.03,
+      "tag": "ESTIMATED",
+      "citation": "The share of a budget line that a cut takes before the department head's visit counts in full: a sliver of a line is a smaller moment and a deep cut a whole one, on a sliding scale, never a dollar gate (CTO, Nov 29, on #10377). Sized from the cuts the played worlds make: at Springville, Utah (seed cutA) the cuts a town government adopted took 0.07% to 3.2% of their lines, so 3% of a line is a deep cut there.",
+      "estimatedFrom": "The shares of the local cuts printed at three drawn places (Springville, Utah, seed cutA; Pollocksville and Boonville, North Carolina, seeds cut29 and cutC), 0.07% to 0.88% of their lines; spread 0.001 to 0.05"
+    },
     "directorOfficeActImpact": {
       "value": 0.15,
       "tag": "ESTIMATED",
@@ -970,6 +910,20 @@
         "high": 0.25,
         "unit": "lead over the runner-up, as a share of votes cast",
         "citation": "A judgment band for how a journal says a race went, to be checked against published margin-of-victory analyses of U.S. elections (Ballotpedia's state legislative ones bucket races at 10 points or fewer and at half a point or fewer); not yet sourced here."
+      }
+    },
+    "directorGiftRankDonors": {
+      "value": 2,
+      "tag": "TUNABLE",
+      "citation": "The fewest other named donors a campaign needs before a gift reads as one of many (the biggest or one of the smallest checks the candidate has had); with fewer, a rank says nothing (Story lead, Nov 17, the donor's call; donor-ask-facts.ts `donorReads`).",
+      "checkRange": {
+        "ref": "P13-CALIBRATION-YEAR"
+      },
+      "spread": {
+        "low": 1,
+        "high": 4,
+        "unit": "other donors",
+        "citation": "Unverified estimate (Nov 17, 2026): the range checked across drawn places in a played campaign; no study measures it. One other donor would make every gift the biggest or the smallest of two; four would hide a rank in a small race."
       }
     }
   },
@@ -1045,15 +999,6 @@
       "producedByFact": [
         { "eventKind": "scene.reply", "fact": "keeps", "equals": "favor-owed" }
       ]
-    },
-    {
-      "id": "promise",
-      "endsOn": "settling-record",
-      "producedBy": [],
-      "producedByFact": [
-        { "eventKind": "scene.reply", "fact": "promise" },
-        { "eventKind": "promise.answer", "fact": "promise" }
-      ]
     }
   ],
   "broadEventFlags": ["publicRecord", "news"],
@@ -1088,21 +1033,17 @@
   "pastFactMoments": [
     {
       "kindPrefix": "family:child",
-      "parameter": "directorPastChildBorn",
       "counterpart": "child-born-that-day"
     },
     {
       "kindPrefix": "family:partner",
-      "parameter": "directorPastPartner",
       "counterpart": "partner"
     },
     {
-      "kindPrefix": "school.started",
-      "parameter": "directorPastSchoolStage"
+      "kindPrefix": "school.started"
     },
     {
-      "kindPrefix": "work:",
-      "parameter": "directorPastWorkStart"
+      "kindPrefix": "work:"
     }
   ],
   "settingHours": {
@@ -1189,6 +1130,11 @@
     },
     {
       "eventKind": "party-asked",
+      "channel": "cause",
+      "impactParameter": "directorFilingImpact"
+    },
+    {
+      "eventKind": "party-meeting-invited",
       "channel": "cause",
       "impactParameter": "directorFilingImpact"
     },
@@ -1342,6 +1288,11 @@
       "impactParameter": "directorElectionResultImpact"
     },
     {
+      "eventKind": "joint-address",
+      "channel": "cause",
+      "impactParameter": "directorElectionResultImpact"
+    },
+    {
       "eventKind": "executive.emergency-offered",
       "channel": "cause",
       "impactParameter": "directorEmergencyOfferImpact"
@@ -1386,13 +1337,6 @@
       "channel": "feeling",
       "impactParameter": "directorKinContactImpact",
       "scaleFact": "closeness",
-      "minDaysApart": 30
-    },
-    {
-      "eventKind": "work.mentorship-formed",
-      "channel": "feeling",
-      "impactParameter": "directorKinContactImpact",
-      "scaleFact": "seniority",
       "minDaysApart": 30
     },
     {
@@ -1538,7 +1482,9 @@
     {
       "eventKind": "budget-line-changed",
       "channel": "cause",
-      "impactParameter": "directorOfficeActImpact"
+      "impactParameter": "directorOfficeActImpact",
+      "scaleFact": "share",
+      "scaleFullParameter": "directorDeepCutShare"
     },
     {
       "eventKind": "interview-invited",

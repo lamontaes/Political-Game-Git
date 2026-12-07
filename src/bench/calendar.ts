@@ -1,3 +1,4 @@
+import { historyOf } from "../core2/past";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { CLOSENESS, familyFactsOf } from "../core2/modules/people";
 import { bodyOf, nextSittingOf } from "../core2/modules/legislature";
@@ -14,17 +15,28 @@ import { wordArchiveStory, wordPrintedStory } from "./archive-words";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
+  allContests,
+  atLargeGroup,
+  filingOf,
+  filingOfficeFor,
+  LOCAL_LEVELS,
+  playerFilingBar,
+  playerRaceReachable,
   standing,
   type ContestRow,
   type FilingRow,
 } from "../core2/modules/elections";
-import { screenLine, screenPick, screenWays } from "../english/screen-words";
+import {
+  screenLineByMove,
+  screenPick,
+  screenWays,
+} from "../english/screen-words";
 import type { CoreState, LogRecord } from "../core2/types";
 import { freshSince, storiesHeard } from "../core2/modules/news";
 
 const ELECTIONS = "core2-elections-v1";
 // Engineering window for the calendar screen, not a model value.
-const WINDOW_DAYS = 400;
+export const CALENDAR_WINDOW_DAYS = 400;
 
 export interface CalendarItem {
   date: string;
@@ -46,6 +58,12 @@ export interface CalendarItem {
     /** Once marked: the plan in the English engine's words, one wording per meeting. */
     plan: string | null;
   };
+  /**
+   * A race the player may file for today, on its filing deadline's line: the contest and the office
+   * that takes the filing, from the elections engine's one bar (`playerFilingBar`). The screen's
+   * File for it opens that counter.
+   */
+  file?: { contestId: string; filedWith: string };
 }
 
 /** A meeting's hour as people say it: "7 p.m.", "6:30 p.m.", from its record's start minute. */
@@ -55,15 +73,75 @@ const spokenHour = (minuteOfDay: number) => {
   return `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, "0")}` : ""} ${hour < 12 ? "a.m." : "p.m."}`;
 };
 
-/** The levels of the town's own governments. */
-const LOCAL_LEVELS: readonly string[] = ["city", "township", "county"];
-
 const ICON_KINDS = [
   "filing-opens",
   "filing-deadline",
   "primary",
   "election",
 ] as const;
+
+/** A race the player announced for whose filing window is open: a notice that stays until they file. */
+export interface FilingNotice {
+  contestId: string;
+  /** The office that takes the filing (the counter File for it opens). */
+  filedWith: string;
+  /** Open since the window opened; closing in the window's last week; missed once it closed on a race announced and never filed for (until its election day). */
+  stage: "open" | "closing" | "missed";
+  /** The Calendar's own line for that filing date, from the English engine's bank. */
+  line: string;
+}
+
+/**
+ * The notices the player must not miss, derived from the records each time they are asked for (so
+ * a game loaded onto an open window shows one too): for each race the player announced for and has
+ * not filed in, once its window is open, "you can start filing" (the Calendar's filing-opens
+ * line); in the window's last week, "filing closes" (its filing-deadline line). A week is the
+ * world's own `daysPerWeek`; the lead is a choice the CTO is asked about on the PR.
+ */
+export function filingNotices(
+  core: CoreState,
+  personId: string,
+): FilingNotice[] {
+  if (!core.modules.has(ELECTIONS)) return [];
+  const api = coreAPI(core);
+  const week = api.parameter("daysPerWeek");
+  const out: FilingNotice[] = [];
+  const seen = new Set<string>();
+  for (const contest of allContests(api) as unknown as ContestRow[]) {
+    if (
+      filingOf(api, `filing:${contest.id}:${personId}`)?.status !== "announced"
+    )
+      continue;
+    // The window closed on an announcement never filed (`raceAhead` drops it): the race goes by
+    // without the player, until its election day (S44: "the sim passed Aug 6 without a word").
+    const missed =
+      contest.filingDeadline < core.date && contest.electionDate >= core.date;
+    // The engine's one bar: open window, the player may file, nobody has filed for them yet.
+    if (!missed && playerFilingBar(api, contest.id) !== null) continue;
+    const filedWith = filingOfficeFor(api, contest.id)?.filedWith;
+    if (!filedWith) continue;
+    const group = atLargeGroup(api, contest);
+    const first = group[0]!.id;
+    if (seen.has(first)) continue;
+    seen.add(first);
+    const closing =
+      contest.filingDeadline <= addDays(makeIsoDate(core.date), week);
+    const line = screenLineByMove(
+      "calendar",
+      missed ? "filing-missed" : closing ? "filing-deadline" : "filing-opens",
+      group.length > 1 ? "seats" : "plain",
+      { office: contest.title, count: group.length },
+    );
+    if (!line) continue;
+    out.push({
+      contestId: first,
+      filedWith,
+      stage: missed ? "missed" : closing ? "closing" : "open",
+      line,
+    });
+  }
+  return out;
+}
 
 /**
  * The dated things ahead of a person that they act on or feel: the filing dates and
@@ -76,7 +154,7 @@ export function calendarItems(
 ): CalendarItem[] {
   const api = coreAPI(core);
   const from = core.date,
-    through = addDays(makeIsoDate(core.date), WINDOW_DAYS);
+    through = addDays(makeIsoDate(core.date), CALENDAR_WINDOW_DAYS);
   const inWindow = (date: string | null | undefined): date is string =>
     !!date && date >= from && date <= through;
   const items: CalendarItem[] = [];
@@ -97,9 +175,7 @@ export function calendarItems(
         own: boolean;
       }
     >();
-    for (const contest of elections
-      .table("contests")
-      .rows() as unknown as ContestRow[])
+    for (const contest of allContests(api) as unknown as ContestRow[])
       for (const kind of ICON_KINDS) {
         const date = {
           "filing-opens": contest.filingOpens,
@@ -108,6 +184,14 @@ export function calendarItems(
           election: contest.electionDate,
         }[kind];
         if (!inWindow(date)) continue;
+        // The player's own calendar tells them "you can start filing" only for a race the
+        // elections engine says they could run in (one who-can-run rule); an election day is public.
+        if (
+          (kind === "filing-opens" || kind === "filing-deadline") &&
+          personId === core.playerId &&
+          !playerRaceReachable(api, contest.id)
+        )
+          continue;
         const own = filed.has(contest.id);
         // The player's own race stands alone; other seats of one office share a line.
         const key = own
@@ -124,11 +208,23 @@ export function calendarItems(
         groups.set(key, group);
       }
     for (const group of groups.values()) {
-      const variant = group.own ? "own" : group.ids.length > 1 ? "seats" : "1";
-      const line = screenLine("calendar", `calendar.${group.kind}.${variant}`, {
+      const variant = group.own
+        ? "own"
+        : group.ids.length > 1
+          ? "seats"
+          : "plain";
+      const line = screenLineByMove("calendar", group.kind, variant, {
         office: group.office,
         count: group.ids.length,
       });
+      // The player's own calendar only: the engine answers the filing bar for the player alone.
+      const fileable =
+        group.kind === "filing-deadline" && personId === core.playerId
+          ? group.ids.find((id) => playerFilingBar(api, id) === null)
+          : undefined;
+      const filedWith = fileable
+        ? filingOfficeFor(api, fileable)?.filedWith
+        : undefined;
       if (line)
         items.push({
           date: group.date,
@@ -136,12 +232,20 @@ export function calendarItems(
           line,
           own: group.own,
           recordIds: group.ids,
+          ...(fileable && filedWith
+            ? { file: { contestId: fileable, filedWith } }
+            : {}),
         });
     }
   }
   const person = core.people.get(personId);
   // The person's own birthday, beside the family's, first among the day's lines.
-  const yourBirthday = screenLine("calendar", "calendar.your-birthday.1", {});
+  const yourBirthday = screenLineByMove(
+    "calendar",
+    "your-birthday",
+    "plain",
+    {},
+  );
   // Only the next one: two of your own birthdays would both sort first.
   const nextBirthday = person
     ? [Number(from.slice(0, 4)), Number(from.slice(0, 4)) + 1]
@@ -184,7 +288,7 @@ export function calendarItems(
       Number(from.slice(0, 4)) + 1,
     ]) {
       const date = `${year}${other.birthDate.slice(4)}`;
-      const line = screenLine("calendar", "calendar.birthday.1", {
+      const line = screenLineByMove("calendar", "birthday", "plain", {
         name: `${other.givenName} ${other.familyName}`,
       });
       if (inWindow(date) && line)
@@ -203,7 +307,7 @@ export function calendarItems(
   for (const { office } of townSeats(api)) {
     // The town's and county's own councils and boards, not the state's offices
     // that happen to cover the town.
-    if (bodies.has(office.id) || !LOCAL_LEVELS.includes(office.level)) continue;
+    if (bodies.has(office.id) || !LOCAL_LEVELS.has(office.level)) continue;
     // A seat belongs to a body that meets when the legislature's records name one
     // (a council, a township board, a county board: the kind names differ by place).
     const body = bodyOf(api, office.id);
@@ -232,7 +336,7 @@ export function calendarItems(
       });
   }
   for (const [officeId, body] of bodies) {
-    const line = screenLine("calendar", "calendar.meeting.1", {
+    const line = screenLineByMove("calendar", "meeting", "plain", {
       body: body.title,
     });
     // Only the person the clock is held for can mark a meeting (the engine
@@ -273,7 +377,9 @@ export function calendarItems(
       // The holiday's name is the federal calendar's record; the line says it.
       const name = federalHolidayName(id);
       const line = name
-        ? screenLine("calendar", "calendar.holiday.name", { holiday: name })
+        ? screenLineByMove("calendar", "holiday", "plain", {
+            holiday: name,
+          })
         : null;
       if (inWindow(date) && line)
         items.push({
@@ -328,7 +434,10 @@ function newsVisibility(core: CoreState, row: LogRecord) {
 
 /** Public records and news the player can know, newest first. */
 export function newsItems(core: CoreState) {
-  return [...core.durableLog.values()]
+  // The nation's history of play (everything public), as recorded.
+  return historyOf(core, { nation: true }, { from: "played" })
+    .map((event) => core.durableLog.get(event.id as never)!)
+    .filter(Boolean)
     .map((row) => ({ row, visibility: newsVisibility(core, row) }))
     .filter(
       ({ visibility }) => visibility === "public" || visibility === "news",

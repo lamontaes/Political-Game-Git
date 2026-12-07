@@ -1,5 +1,11 @@
 import { governmentProperName } from "../core2/government-proper-name";
-import { openPastTerms, servingTermsOf } from "../core2/modules/offices";
+import {
+  allTerms,
+  servingTermsOf,
+  TERM_HELD,
+  officeById,
+  termById,
+} from "../core2/modules/offices";
 import {
   jobTitleSaid,
   officeInSentence,
@@ -11,26 +17,23 @@ import {
   daysBetween,
   makeIsoDate,
 } from "../core2/kernel/dates";
-import { reachOn } from "../core2/law-reach/host";
+import { reachOn } from "../core2/modules/laws";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import { currentCloseness, lastMetOnRow } from "../core2/closeness";
 import {
-  COUNTED_MOVES_MODULE_ID,
-  countedMoves,
   familyFactsOf,
-  lifeOf,
   livesElsewhere,
-  openWholePast,
   MOVED_AWAY_EVENT,
-  type LifeEvent,
 } from "../core2/modules/people";
 import { townFacts } from "../core2/modules/laws";
-import type { EntityId } from "../core2/kernel/brands";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
 import { jobLeaveBlock } from "../core2/modules/jobs";
-import { PAST_MODULE_ID, bornIn as birthplaceOf } from "../core2/past-module";
+import { PAST_MODULE_ID } from "../core2/past-module";
+
+/** The fact a person is made with that names where they were born (the people engine's own kind). */
+const BIRTHPLACE = "birthplace";
 import { publicKnowledgeOf } from "../core2/past-public";
-import type { CoreState, PersonId } from "../core2/types";
+import type { CoreState, PersonId, PersonState, PlaceId } from "../core2/types";
 import {
   partText,
   screenLine,
@@ -58,7 +61,11 @@ import {
   coreStateKeyOfJurisdictionId,
   coreStateName,
 } from "../core2/place-lookup";
-import { organizationName, stateInSentence } from "../director/words";
+import {
+  isOutsideMarket,
+  organizationName,
+  stateInSentence,
+} from "../director/words";
 import { relationWord, schoolsOf } from "./words";
 import { faceOf, scenePlace } from "./scene";
 import {
@@ -71,9 +78,13 @@ import { VIEWS_MODULE_ID, viewOf } from "../core2/modules/views";
 import { viewKey, viewQuestionKey } from "../director/view-learned";
 import { questionAbout } from "../english/question-names";
 import {
+  PERSON_MOVED_IN,
+  historyOf,
+  openHistory,
+  townWithin,
   organizationName as organizationNameAt,
-  preStartHistory,
   sharedHistory,
+  type HistoryEvent,
 } from "../core2/past";
 
 // Engineering page size for the card's closest people, not a model value.
@@ -92,7 +103,7 @@ function employerName(
   const organization = core.organizations.get(organizationId);
   // Said the way the journal says it ("the Town of Ranchester"; a government's
   // payroll is the government, never "TOWN OF RANCHESTER treasury").
-  return organization && organization.outsideFlow === undefined
+  return organization && !isOutsideMarket(organization)
     ? (employerSaid(organizationName(organization), organization) ?? undefined)
     : undefined;
 }
@@ -119,9 +130,8 @@ export function personCard(core: CoreState, personId: string) {
   const relationOf = (id: string) => relatives.get(id as PersonId)?.relation;
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
   const employer = job ? employerName(core, job.organizationId) : undefined;
-  const outsideWork =
-    !!job &&
-    core.organizations.get(job.organizationId)?.outsideFlow !== undefined;
+  const jobOrg = job ? core.organizations.get(job.organizationId) : undefined;
+  const outsideWork = !!jobOrg && isOutsideMarket(jobOrg);
   const household = core.households.get(person.householdId);
   // Faces for the People map: each the figure a room here would draw.
   const place = scenePlace(core, personId).place;
@@ -190,6 +200,8 @@ export function personCard(core: CoreState, personId: string) {
     alive: person.alive,
     home: household && {
       householdId: household.id,
+      // How the town drew the home (housemates, a couple...), where it did.
+      shape: household.shape,
       members: household.memberIds
         .filter((id) => id !== personId)
         .map((id) => ({
@@ -310,7 +322,6 @@ export function personCard(core: CoreState, personId: string) {
  * how they're related, the tie between you, and, for family and coworkers,
  * where they work. Nothing private (money, mood, drives) shows.
  */
-const OFFICES = "core2-offices-v1";
 
 /** An office's record in the offices engine's table: its title and how many seats it has. */
 function officeRecord(
@@ -320,7 +331,7 @@ function officeRecord(
   // A took-office event that names no office record (its office is told by its words) has no title
   // to look up, and the offices table takes no empty key.
   if (!officeId.trim()) return undefined;
-  return coreAPI(core).moduleState(OFFICES).table("offices").get(officeId) as
+  return officeById(coreAPI(core), officeId) as
     { title?: string; seats?: number } | undefined;
 }
 
@@ -360,8 +371,29 @@ function servingOffices(core: CoreState, personId: string): string[] {
 }
 
 /**
+ * The words under a person's name on a scene's strip of busts (mock C: "Vice
+ * President", or for family the tie, "Dad"): the tie to the viewer where there
+ * is one, the English engine's own relation word; else the office they serve
+ * in now, from the offices engine's own title. None where the records name
+ * neither.
+ */
+export function roleWord(
+  core: CoreState,
+  viewerId: string,
+  otherId: string,
+): string | undefined {
+  const viewer = core.people.get(viewerId as PersonId);
+  const relation = viewer
+    ? familyFactsOf(viewer).get(otherId as PersonId)?.relation
+    : undefined;
+  const word = relationWord(core, otherId, relation);
+  if (word) return word.charAt(0).toUpperCase() + word.slice(1);
+  return servingOffices(core, otherId)[0];
+}
+
+/**
  * A person's life as their card tells it, oldest first: one worded line per
- * event the one life reader returns (`lifeOf`: what they were made with, the
+ * event the one history reader returns (`historyOf`: what they were made with, the
  * simulated past and what the engines recorded in play), each on the record
  * that caused it. Never how close the tie to the viewer is (owner, Oct 29). A
  * record whose words the bank cannot fill is left out.
@@ -372,15 +404,15 @@ function historyLines(
   other: NonNullable<ReturnType<CoreState["people"]["get"]>>,
 ) {
   const lines: HistoryLine[] = [];
-  // A person met or opened for the first time has their whole past written now,
-  // before their schools are read: read first, the school they attend stands
-  // on a record the written past replaces (Holt, Minnesota, seed
-  // f602ba0f9501e66f: "school.started:<person>:2007", a year no record holds).
-  openWholePast(core, other.id);
+  // Their history first: the one reader writes a person's whole past before
+  // it reads it, and their schools are read after, since the school they
+  // attend stands on a record the written past replaces (Holt, Minnesota,
+  // seed f602ba0f9501e66f: "school.started:<person>:2007", a year no record
+  // holds).
+  const life = historyOf(core, { person: other.id });
   const schools = new Map(
     schoolsOf(core, other.id).map((school) => [school.recordId, school]),
   );
-  const life = lifeOf(core, other.id);
   const firstSchool = life.find(
     (event) => event.life === "school" && event.what === "started",
   );
@@ -440,19 +472,41 @@ function historyLines(
       });
   // An official's earlier terms of the same seat, each on its own term record.
   if (other.id.startsWith("official:")) {
-    const rows = coreAPI(core)
-      .moduleState(OFFICES)
-      .table("terms")
-      .rows() as unknown as TermLike[];
-    const own = rows.find(
-      (row) => row.id === other.id.slice("official:".length),
-    );
-    if (own)
+    const own = termById(
+      coreAPI(core),
+      other.id.slice("official:".length),
+    ) as unknown as TermLike | undefined;
+    if (own) {
+      // Their terms as the history tells them: the seat's, and the person's
+      // own in any other seat (a President's years as vice president), each
+      // opened by its id.
+      const ids = new Set(
+        [
+          ...historyOf(
+            core,
+            { nation: true },
+            { kinds: [TERM_HELD], about: own.seatId },
+          ),
+          ...(own.personId
+            ? historyOf(
+                core,
+                { person: own.personId as PersonId },
+                { kinds: [TERM_HELD] },
+              )
+            : []),
+        ].map((event) => event.id),
+      );
+      const rows = [...ids].flatMap((id) => {
+        const term = termById(coreAPI(core), id) as unknown as
+          TermLike | undefined;
+        return term ? [term] : [];
+      });
       lines.push(
         ...officialLines(core, rows, own).filter(
           (line) => line.recordId !== own.id,
         ),
       );
+    }
   }
   return lines;
 }
@@ -481,18 +535,14 @@ function parentSaid(
   const gender = partner?.looks?.gender;
   const role =
     gender === "male" ? "father" : gender === "female" ? "mother" : "parent";
+  // Their children together, by each child's family record (the one reader
+  // of family facts).
+  const parentOf = (child: PersonState, id: string) =>
+    ["parent", "other-parent"].includes(
+      familyFactsOf(child).get(id as PersonId)?.relation ?? "",
+    );
   const children = [...core.people.values()].filter(
-    (child) =>
-      (child.pastFacts ?? []).some(
-        (fact) =>
-          ["family:parent", "family:other-parent"].includes(fact.kind) &&
-          fact.facts?.otherPersonId === partnerId,
-      ) &&
-      (child.pastFacts ?? []).some(
-        (fact) =>
-          ["family:parent", "family:other-parent"].includes(fact.kind) &&
-          fact.facts?.otherPersonId === person.id,
-      ),
+    (child) => parentOf(child, partnerId) && parentOf(child, person.id),
   );
   if (children.some((child) => child.id === viewerId)) return `your ${role}`;
   const only = children.length === 1 ? children[0]! : undefined;
@@ -525,7 +575,7 @@ function lineOf(
   core: CoreState,
   viewerId: string,
   other: NonNullable<ReturnType<CoreState["people"]["get"]>>,
-  event: LifeEvent,
+  event: HistoryEvent,
   schools: ReadonlyMap<string, { name: string; stage: string; grade: number }>,
   firstSchoolId: string | undefined,
   firstChildDate: string | undefined,
@@ -876,7 +926,7 @@ function lineOf(
   }
 }
 
-interface HistoryLine {
+export interface HistoryLine {
   date: string;
   key: string;
   slots: Record<string, string>;
@@ -956,6 +1006,22 @@ function lastElsewhere(
   return undefined;
 }
 
+/** The stretch of life an age falls in, for the bank's `when.band.<stretch>` openings. */
+export function stretchOfLife(age: number): string {
+  if (age <= 12) return "child";
+  if (age <= 19) return "teens";
+  if (age >= 80) return "late";
+  return ["twenties", "thirties", "forties", "fifties", "sixties", "seventies"][
+    Math.floor(age / 10) - 2
+  ]!;
+}
+
+/**
+ * The most years between two lines of one stretch of life (TUNABLE: a stretch
+ * is the run of a life told together; a longer silence starts the next).
+ */
+const STRETCH_GAP_YEARS = 3;
+
 /** The most later terms a run names by year before it is said whole. */
 const TERMS_NAMED = 2;
 
@@ -963,15 +1029,12 @@ const TERMS_NAMED = 2;
 const OFFICE_KEYS = ["office.elected", "office.appointed", "office.entered"];
 
 /**
- * The card's story, oldest first (owner, Nov 1: "Elected legislator, it needs
- * to be told like a story. How many times do I have to say that?"): each
- * record a sentence of a short biography from the bank, the first naming
- * them and the rest using their recorded pronouns, or said to the player of
- * their own life. A run of terms in one office is one sentence ("won
- * election as state representative, and won it again in 1988 and 1990"),
- * and one school is said once. A year is said only where a bank piece has a slot for it.
+ * The card's lines folded as the story tells them: a run of terms or of spells
+ * at one employer is one line, and more than two jobs are one line standing
+ * where the last job began, so a long career is never told as if it were one
+ * moment (CTO, Nov 24, C10: "five jobs at 18").
  */
-function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
+export function foldLines(lines: readonly HistoryLine[]) {
   // Terms in the same office, one after another, fold into the first.
   // By date; on the same day a partner is told before a child (a partner the person was
   // made with carries no day of its own and is placed on the first child's).
@@ -1032,22 +1095,37 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
     ),
   ];
   if (spells.length > 2 && last && earlier.length) {
-    const first = spells[0]!;
     const records = spells.flatMap((line) => [
       line.recordId,
       ...(line.later ?? []),
     ]);
-    first.key = "work.history";
-    first.slots = {
+    // It stands where the last job began, with that job's day, so the years the
+    // career spans are never folded onto the first job's age.
+    last.key = "work.history";
+    last.slots = {
       year: last.date.slice(0, 4),
       employers: joinList(earlier, "and"),
       employer: last.slots.employer!,
     };
-    first.recordId = last.recordId;
-    first.later = records.filter((id) => id !== last.recordId);
-    delete first.again;
-    for (const line of spells.slice(1)) folded.splice(folded.indexOf(line), 1);
+    last.later = records.filter((id) => id !== last.recordId);
+    delete last.again;
+    for (const line of spells.slice(0, -1))
+      folded.splice(folded.indexOf(line), 1);
   }
+  return folded;
+}
+
+/**
+ * The card's story, oldest first (owner, Nov 1: "Elected legislator, it needs
+ * to be told like a story. How many times do I have to say that?"): each
+ * record a sentence of a short biography from the bank, the first naming
+ * them and the rest using their recorded pronouns, or said to the player of
+ * their own life. A run of terms in one office is one sentence ("won
+ * election as state representative, and won it again in 1988 and 1990"),
+ * and one school is said once. A year is said only where a bank piece has a slot for it.
+ */
+function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
+  const folded = foldLines(lines);
   // The player's own life is told in the first person (the bank's `.i` pieces).
   const voice = teller.form === "you" ? "i" : teller.form;
   const said = new Set<string>();
@@ -1064,7 +1142,29 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
     number,
     { year: string; when: string | undefined; framed: boolean }
   >();
-  return folded.flatMap((line) => {
+  // The folded lines in stretches of life: a stage of life ending (they come
+  // of age), a gap of years, or a move to another place closes one; the
+  // lines of one stretch are told as one telling, by one opener.
+  const stage = (line: HistoryLine) =>
+    teller.born && line.date > teller.born
+      ? stretchOfLife(ageInYears(teller.born, line.date))
+      : undefined;
+  const stretchOf = new Map<HistoryLine, number>();
+  let stretches = 0;
+  folded.forEach((line, i) => {
+    const prev = folded[i - 1];
+    if (
+      prev &&
+      (stage(prev) !== stage(line) ||
+        Number(line.date.slice(0, 4)) - Number(prev.date.slice(0, 4)) >
+          STRETCH_GAP_YEARS ||
+        line.key.startsWith("moved."))
+    )
+      stretches += 1;
+    stretchOf.set(line, stretches);
+  });
+  let lastStretch = -1;
+  const told = folded.flatMap((line) => {
     // The same record twice (a move the person's own facts and the moves
     // engine both keep, a school started twice) is said once.
     const key =
@@ -1073,6 +1173,10 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
         : `${line.date.slice(0, 4)} ${line.key} ${JSON.stringify(line.slots)}`;
     if (said.has(key)) return [];
     said.add(key);
+    // Only a stretch's first sentence tells when; the rest follow it.
+    const stretchNo = stretchOf.get(line)!;
+    const opens = stretchNo !== lastStretch;
+    lastStretch = stretchNo;
     // Two or three terms name their years; a longer run is said whole.
     const again = !line.again?.length
       ? line.key
@@ -1083,10 +1187,44 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
     // they form when their record holds none.
     const first = teller.form !== "you" && !named;
     const form = first ? "third" : voice;
+    // Their stretch of life then ("in their forties"), said by the bank, for
+    // a sentence that tells when by it where the year is not the point.
+    const lived =
+      teller.born && line.date > teller.born
+        ? ageInYears(teller.born, line.date)
+        : undefined;
+    const stretch =
+      lived !== undefined && lived > 0 ? stretchOfLife(lived) : undefined;
+    const stretchWay =
+      opens && stretch !== undefined
+        ? pickWay(
+            ["third", "they", "i"].includes(voice)
+              ? [
+                  ...screenWays(
+                    "person-history",
+                    `person-history.then.${stretch}.${voice}`,
+                  ),
+                  ...screenWays(
+                    "person-history",
+                    `person-history.then.${stretch}.any`,
+                  ),
+                ]
+              : [],
+            new Set(),
+            line.recordId,
+            { their: teller.words?.possessive ?? "their" },
+            ":then",
+          )
+        : null;
     const slots = {
       ...line.slots,
+      ...(stretchWay ? { then: stretchWay.text } : {}),
       ...(line.again?.length ? { years: joinList(line.again, "and") } : {}),
-      who: first ? teller.name : (teller.words?.subject ?? ""),
+      // The subject of a sentence about them, from their record's pronouns
+      // (subject is capitalized, as it opens its sentence: the they form says "They", the player's own life "I").
+      who: first
+        ? teller.name
+        : (teller.words?.subject ?? (voice === "i" ? "I" : "They")),
       whom: first ? teller.name : (teller.words?.object ?? ""),
       their: teller.words?.possessive ?? (first ? "their" : ""),
     };
@@ -1102,7 +1240,32 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
         : screenWays("person-history", `person-history.story.${kind}.any`);
     };
     const second = kinds.has(again) ? waysOf(`${again}-second`) : [];
-    const ways = second.length ? second : waysOf(again);
+    const allWays = second.length ? second : waysOf(again);
+    // With the stretch of life known, a wording that tells time by it is
+    // said before one that names the year.
+    const byStretch = stretchWay
+      ? allWays.filter((key) =>
+          partText("person-history", key).includes("{then}"),
+        )
+      : [];
+    // A sentence that follows its stretch's first says no time of its own.
+    const noTime = (key: string) =>
+      !/\{(?:year|then)\}/.test(partText("person-history", key));
+    const ownTimeless = opens ? [] : allWays.filter(noTime);
+    // A they or first-person kind with no time-free wording of its own takes
+    // the third form's, which read the same ({who} is filled for every form).
+    const timeless =
+      opens || ownTimeless.length || voice === "third"
+        ? ownTimeless
+        : screenWays(
+            "person-history",
+            `person-history.story.${again}.third`,
+          ).filter(noTime);
+    const ways = byStretch.length
+      ? byStretch
+      : timeless.length
+        ? timeless
+        : allWays;
     const wording = pickWay(ways, used, line.recordId, slots);
     if (!wording) return [];
     used.add(wording.key);
@@ -1121,14 +1284,16 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
     // and never on a sentence that says how long ("worked for seven years").
     const gap = lastYear ? Number(year) - Number(lastYear) : Infinity;
     const frame =
-      !/\{(?:years?|span)\}/.test(partText("person-history", wording.key)) &&
+      opens &&
+      !/\{(?:years?|span|then)\}/.test(
+        partText("person-history", wording.key),
+      ) &&
       (!last?.framed || gap > 1);
     if (frame) {
-      // Their age then, for what a person does at an age (school, a move,
-      // work); a partner or a child is told by the year.
-      const aged = ["school", "moved", "work"].includes(again.split(".")[0]!);
+      // Their age then, said as a stretch of life ("in their teens") where
+      // the birth is known; the year stays as another way to open.
       const age =
-        aged && teller.born && line.date > teller.born
+        teller.born && line.date > teller.born
           ? ageInYears(teller.born, line.date)
           : undefined;
       const whens = (
@@ -1144,7 +1309,24 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
                   ]
                 : []),
               ...(age !== undefined && age > 0
-                ? ["person-history.when.age", "person-history.when.age-years"]
+                ? [
+                    "person-history.when.age",
+                    "person-history.when.age-years",
+                    // After the first sentence, which opens on the name.
+                    ...(lastYear !== undefined &&
+                    ["third", "they", "i"].includes(voice)
+                      ? [
+                          ...screenWays(
+                            "person-history",
+                            `person-history.when.band.${stretchOfLife(age)}.${voice}`,
+                          ),
+                          ...screenWays(
+                            "person-history",
+                            `person-history.when.band.${stretchOfLife(age)}.any`,
+                          ),
+                        ]
+                      : []),
+                  ]
                 : []),
             ]
       ).filter((key) => key !== lastWhen);
@@ -1152,7 +1334,11 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
         whens,
         new Set(),
         line.recordId,
-        { year, age: String(age ?? "") },
+        {
+          year,
+          age: String(age ?? ""),
+          their: teller.words?.possessive ?? "their",
+        },
         ":when",
       );
       if (when) {
@@ -1183,9 +1369,30 @@ function tellHistory(lines: readonly HistoryLine[], teller: Teller) {
         records: [line.recordId, ...(line.later ?? [])],
         // The bank piece that worded it, so a story can be checked for variety.
         piece: wording.key,
+        // The stretch of life it is told in, one telling for all its lines.
+        stretch: stretchNo,
       },
     ];
   });
+  // One telling for each stretch: its sentences in order, every record kept.
+  return told.reduce<
+    ((typeof told)[number] & {
+      pieces?: string[];
+      kinds?: (string | undefined)[];
+    })[]
+  >((rows, row) => {
+    const prev = rows.at(-1);
+    if (!prev || prev.stretch !== row.stretch) return [...rows, row];
+    rows[rows.length - 1] = {
+      ...prev,
+      text: `${prev.text} ${row.text}`,
+      records: [...prev.records, ...row.records],
+      pieces: [...(prev.pieces ?? [prev.piece]), row.piece],
+      // The kinds of record the telling joins (school, a move, an office).
+      kinds: [...new Set([...(prev.kinds ?? [prev.kind]), row.kind])],
+    };
+    return rows;
+  }, []);
 }
 
 /**
@@ -1200,21 +1407,21 @@ export function townMoves(core: CoreState, town: string) {
   let arrivals = 0;
   let departures = 0;
   const recordIds: string[] = [];
-  if (core.modules.has(COUNTED_MOVES_MODULE_ID))
-    for (const move of countedMoves(api)) {
-      if (move.date < from) continue;
-      if (move.direction === "in" && move.toPlace === town)
-        arrivals += move.people;
-      else if (move.direction === "out" && move.fromPlace === town)
-        departures += move.people;
-      else continue;
-      recordIds.push(move.id);
-    }
-  for (const id of core.logByKind.get(MOVED_AWAY_EVENT) ?? []) {
-    const row = core.durableLog.get(id as EntityId);
-    if (!row || row.placeId !== town || row.date < from) continue;
-    departures += row.personIds?.length ?? 0;
-    recordIds.push(row.id);
+  // This year's moves in and out of the town, from its history: the counted
+  // households' moves and the people who moved away.
+  for (const move of historyOf(
+    core,
+    { place: town as PlaceId },
+    {
+      kinds: ["counted-move:in", "counted-move:out", MOVED_AWAY_EVENT],
+      since: from,
+    },
+  )) {
+    if (move.record === MOVED_AWAY_EVENT) departures += move.personIds.length;
+    else if (move.record === "counted-move:in")
+      arrivals += Number(move.facts?.people ?? 0);
+    else departures += Number(move.facts?.people ?? 0);
+    recordIds.push(move.id);
   }
   return {
     population: Math.round(townFacts(api, town).modeled),
@@ -1247,7 +1454,7 @@ function noJobLine(
   const job = earner?.jobId ? core.jobs.get(earner.jobId) : undefined;
   const employer = job ? core.organizations.get(job.organizationId) : undefined;
   // Work outside the town has no workplace to name: the line without one is told.
-  if (earner && job && employer && employer.outsideFlow === undefined) {
+  if (earner && job && employer && !isOutsideMarket(employer)) {
     const text = screenLine(
       "person-history",
       "person-history.summary.no-work.earner.you",
@@ -1534,7 +1741,12 @@ function officialLines(
     row.identity?.givenName === term.identity?.givenName &&
     row.identity?.familyName === term.identity?.familyName &&
     row.identity?.birthDate === term.identity?.birthDate &&
-    row.seatId === term.seatId;
+    // Their terms in the seat the card tells, and in any other seat the same
+    // person held (a President's years as vice president).
+    (row.seatId === term.seatId ||
+      (row.personId !== undefined &&
+        row.personId !== null &&
+        row.personId === term.personId));
   const lines: HistoryLine[] = [];
   for (const row of rows.filter(same)) {
     const office = officeSlotsOf(core, row.officeId);
@@ -1565,19 +1777,16 @@ function officialLines(
  */
 function officialCard(core: CoreState, viewerId: string, id: string) {
   const api = coreAPI(core);
-  const terms = api.moduleState(OFFICES).table("terms");
   const termId = id.startsWith("official:") ? id.slice("official:".length) : id;
-  const term = (terms.get(termId) ??
-    (terms.rows() as unknown as TermLike[]).find(
+  const term = (termById(api, termId) ??
+    (allTerms(api) as unknown as TermLike[]).find(
       (row) => row.personId === id,
     )) as TermLike | undefined;
   if (!term?.identity) return null;
   // Opened for the first time: their earlier terms of the seat are written now.
-  openPastTerms(api, term.id);
-  const office = api
-    .moduleState(OFFICES)
-    .table("offices")
-    .get(term.officeId) as
+  // The seat's earlier terms, written once, as the history opens an official.
+  openHistory(core, `official:${term.id}` as PersonId);
+  const office = officeById(api, term.officeId) as
     | {
         title?: string;
         governmentName?: string;
@@ -1598,10 +1807,10 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
     publicKnowledge = null;
   }
   const name = `${term.identity.givenName} ${term.identity.familyName}`;
-  const allTerms = terms.rows() as unknown as TermLike[];
+  const everyTerm = allTerms(api) as unknown as TermLike[];
   // Their life from the terms they served (each with its record) and their birth.
   const lines = [
-    ...officialLines(core, allTerms, term),
+    ...officialLines(core, everyTerm, term),
     // Their service began before the term the records hold: the public record's start.
     ...(publicKnowledge?.serviceStart &&
     publicKnowledge.serviceStart < term.startDate &&
@@ -1774,7 +1983,34 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
   // in Angoon" and then "moved to Angoon"); none for a birth abroad, which
   // has no place record to name. Someone with neither record (a person made
   // to hold a role) is told no birthplace.
-  const born = birthplaceOf(core, other);
+  // Where they were born, from their history: the birthplace their record
+  // was made with, else where the move that brought them came from when
+  // they were born before it, else here (a state's record resolved to one of
+  // its towns, the same every time).
+  const madeBirth = historyOf(
+    core,
+    { person: other.id },
+    { kinds: [BIRTHPLACE], from: "built" },
+  ).find((fact) => typeof fact.facts?.placeId === "string");
+  const firstMove = historyOf(
+    core,
+    { person: other.id },
+    { kinds: [PERSON_MOVED_IN], from: "past" },
+  )[0];
+  const movedFrom = String(firstMove?.facts?.fromPlaceId ?? "");
+  const born = madeBirth
+    ? {
+        placeId:
+          townWithin(core, other.id, madeBirth.facts!.placeId!) ??
+          madeBirth.facts!.placeId!,
+        recordId: madeBirth.id,
+      }
+    : firstMove && other.birthDate < firstMove.date
+      ? {
+          placeId: townWithin(core, other.id, movedFrom) ?? movedFrom,
+          recordId: firstMove.id,
+        }
+      : { placeId: other.placeId, recordId: firstMove?.id ?? other.id };
   const bornId =
     born.recordId !== other.id || born.placeId !== other.placeId
       ? born.placeId
@@ -1789,14 +2025,18 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
       (bornStateName ? stateInSentence(bornStateName) : null))
     : null;
   const run = officeRunOf(lines, servingOffices(core, otherId)[0]);
-  // The office a President held before, from their record.
-  const prior = (other.pastFacts ?? []).find(
-    (row) => row.kind === "career:prior-office",
+  // The office a President held before, and the year they won the office
+  // they hold now, from their history (the facts their record was made with).
+  const career = historyOf(
+    core,
+    { person: otherId as PersonId },
+    { kinds: ["career:prior-office", "campaign:elected"] },
+  );
+  const prior = career.find(
+    (row) => row.record === "career:prior-office",
   )?.facts;
-  // The year they won the office they hold now, from the same record.
-  const elected = (other.pastFacts ?? []).find(
-    (row) => row.kind === "campaign:elected",
-  )?.facts?.year;
+  const elected = career.find((row) => row.record === "campaign:elected")?.facts
+    ?.year;
   const priorOffice =
     run && typeof prior?.office === "string"
       ? {
@@ -1813,7 +2053,7 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     office: run,
     // Their work, as the story already tells it of anyone.
     work: job
-      ? core.organizations.get(job.organizationId)?.outsideFlow
+      ? isOutsideMarket(core.organizations.get(job.organizationId) ?? {})
         ? // The market's stand-in for work out of town is no employer: they
           // work outside the town they live in.
           { title: null, employer: null, outside: homePlace }
@@ -1928,18 +2168,19 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     // before day one, each with the term record it stands on.
     // The office they serve in now is dated from the run's first term, as
     // the lines under the name say it.
-    seats: preStartHistory(core, {
-      kind: "office.seat-reached",
-      personId: otherId,
-    }).map((row) => {
-      const office = officeTitle(core, String(row.facts.officeId));
+    seats: historyOf(
+      core,
+      { person: otherId as PersonId },
+      { kinds: ["office.seat-reached"] },
+    ).map((row) => {
+      const office = officeTitle(core, String(row.facts?.officeId));
       const since =
         run && office && inSentence(office) === run.office
           ? run.since
           : row.date;
       return {
         recordId: row.id,
-        termId: String(row.facts.termId),
+        termId: String(row.facts?.termId),
         office,
         year: Number(since.slice(0, 4)),
       };

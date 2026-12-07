@@ -1,0 +1,4 @@
+{
+  "note": "The asks to run that the player answers in a scene of their own. An ask the player can't see never reaches the player or takes the player's day (CTO, Dec 3, on the Story lead's SL14: \"Nothing happens to the player off screen\"). A kind joins this list in the change that gives it its scene, the director situation type whose causeRecord is that kind; tests/src/core2/player-asks.test.ts checks the two agree.",
+  "seenByPlayer": ["party-asked"]
+}

@@ -296,6 +296,1244 @@ Repaired after an independent audit, before review:
 - A promise can only be conditioned on something the game can actually settle.
   One condition on the list could never come true and is gone.
 
+## PRE-ALPHA 0.115.2
+
+_Released December 1, 2026._
+
+### Improved
+
+- **A department head's visit about a budget cut now weighs the cut by how much
+  of the line it took.** A sliver off a budget line, the cut a passed budget
+  bill or the adopted budget makes, is a small moment for the department head
+  and a deep cut a whole one, on a sliding scale, instead of every cut weighing
+  the same.
+
+### Fixed
+
+- **After a lost race, someone from home or the party calls, even when nobody
+  worked the campaign.** When you lose a race and nobody volunteered or gave
+  money to your campaign, the call about the loss now comes from an adult in
+  your household, or failing that from the chair of the party you ran with.
+  Before, a small council race with no volunteers had no one to cast, so the
+  scene never played.
+
+- **A department head argues a budget cut with the mayor in words again.** When
+  a mayor cuts a budget line, the head of the department it pays for now comes
+  to say what the cut means. They name the line, the dollars and the share cut,
+  and how long they have held the post. The mayor can agree to take it back to
+  the council, refuse, offer half back, or ask what the department would stop
+  doing, and the head answers each. Before, the scene had no words at all, so it
+  never played.
+
+- **People out of work find their next job at a realistic pace, so a town's
+  out-of-work rate no longer climbs all through the first year.** People out of
+  work find their next job at different speeds: a household days from the rent
+  searches up to twice as hard as one with a year of money, so a town's
+  out-of-work rate no longer climbs through the first year at the larger and
+  middle-sized towns (Lake Arrowhead, Maine now ends its first year near 6
+  percent instead of 10). A search that reached its mark with no regional job to
+  take it keeps its progress. check-changes: this change loosens no check.
+
+- **A business that has closed no longer keeps job openings posted.** A business
+  that has closed no longer keeps work posted: its openings are withdrawn, so a
+  town's open-position count stops including jobs at firms that are gone and the
+  weekly matching stops trying to fill them. check-changes: this change loosens
+  no check.
+
+- **A world candidate's evening at the doors is kept as a message even when the
+  people who opened were counted residents.** When a world candidate (not the
+  player) walks the doors and the households that open are the town's counted
+  residents, the evening's message is now kept with those residents counted
+  beside any named people who heard it. Before, a message was kept only when a
+  named person witnessed it, so a candidate whose doors opened only to counted
+  residents left no message for a rival to hear of.
+
+- **A sitting member of a body can no longer run for a second seat on it.** A
+  person never holds two seats on one body. A sitting council or board member
+  may file only for their own seat, for re-election; where a body's seats are
+  elected at large, the seats up on one day are one race, so a member whose seat
+  is in it stands in it. Before, a member serving one seat could file for a
+  different seat of the same body and win it too. The filing counter no longer
+  offers such a race, and the clerk's check refuses it for everyone, officials
+  and the player alike.
+
+- **Guam's villages and the Northern Marianas' municipalities now have a
+  government, a budget and a payer for their council and mayor** A town in Guam
+  or the Northern Marianas opened with no government of its own: the budgets
+  engine looked its units up by the place's Census code, which an island place's
+  key is not, so its council and mayor had no payer and no office job, and its
+  departments no treasury. The town's own record now names its units, the
+  municipality opens with a government and a budget in force (the area's own
+  local aid a resident over the residents of every village the municipality
+  governs, taken as its revenue and spent on its administration, a registered
+  estimate, so its treasury meets its payroll), and its council and mayor are
+  paid from that treasury. Every mainland place opens exactly as before.
+
+- **A relative's move into the county names the children who came with them the
+  same way whichever card is opened first.** When two parents who live elsewhere
+  share a young child, the move record of the one whose card was opened first no
+  longer depends on whether the other's was opened: both read the other's
+  arrival from the same rule, and the child comes with the parent who arrived
+  first (ties by id). Before, the first card opened named no children and the
+  second named them, so one world wrote two different histories.
+
+- **A rival's name no longer breaks before an apostrophe in a talk.** In the
+  call after a lost race, a line like "the morning papers won't wait for Heather
+  Newman's statement" used to carry the rival's job inside the possessive
+  ("Heather Newman, a member of the Smyrna Town Council,'s statement"). It now
+  says the name alone there.
+
+### Changed
+
+- **A scene's reply set no longer offers a reply that leaves, deflects or
+  stalls; leaving is the screen's own Leave control.** The leave, deflect and
+  stall replies are gone from every scene with a purpose, from the arcs, the arc
+  variants, the situation roles, the veto, charge and acquittal answers, and the
+  recall answers. A reply set holds as many replies as its arc has stances for,
+  one to four, and a scene is skipped only when none of its replies can be
+  worded. At the same scene-talk fixture, the scenes composed stay at 162 and 60
+  and the skipped stay at 89; no reply of those three moves is offered where
+  885, 146 and 73 were.
+
+## PRE-ALPHA 0.115.1
+
+_Released November 28, 2026._
+
+### Added
+
+- **A person's card now says when they bought their home.** A person who bought
+  their home before the game began now has it on their card, on the year the
+  home was bought, read from the same history every screen reads. Only the
+  people who were grown when it was bought are told it.
+
+- **Obituaries now say where the person came from.** An obituary now says where
+  the person was born, or where they came to town from, for everyone the world
+  knows a birthplace for, not only people born after the game's history began.
+  It reads the same history the person card reads. A swearing-in story can now
+  name who held the seat before the game began.
+
+- **A party founded in a world's history now stands in its presidential
+  elections** In a world whose past runs from 1925, a party founded there now
+  stands a ticket in each later presidential election. Its voters are those
+  whose lean is near where it stands, so it takes votes from both national
+  parties and moves their shares. The dev opening view lists the races it stood
+  in and what it took.
+
+- **A party founded in a world's history fades away when it keeps losing
+  voters** In a world whose past runs from 1925, a party founded there that
+  loses share in each of several straight presidential elections now joins the
+  national party nearest it, and its ticket ends. Some worlds then found a new
+  one later. The dev opening view lists each ending with its year.
+
+### Improved
+
+- **Menus put their tabs beside the title, and Government shows its room as a
+  strip.** A menu's tabs now sit beside its title, which leaves more room for
+  what is under them. Politics > Government shows the room a body or office
+  works in as a short painted strip across the screen.
+
+- **Issues lists every subject with how many laws it holds.** Politics > Issues
+  now lists the subjects in a column of their own, each with how many laws it
+  holds, beside that subject's laws.
+
+### Fixed
+
+- **Every body that confirms an appointment weighs the nominee from each
+  member's own lean.** Every body that confirms an appointment now votes by the
+  cabinet's rule: each member weighs the nominee from their own lean, not their
+  party. That covers a state senate confirming the governor's cabinet and posts,
+  a town council confirming a department head, the Senate confirming a successor
+  or a Federal Reserve governor, and the Fed's own board choosing a reserve
+  bank's president. Before, every member of a party voted the same way. Now
+  members split by their own views: at Tibes, Puerto Rico, the council confirmed
+  the police chief 14-2 and the fire chief 13-3, where before every vote was
+  16-0. At Ryderwood, Washington and Avaio, American Samoa, the opening's votes
+  came out the same as before.
+
+- **A town opened at its Census size no longer founds a business in every market
+  every month** A business record in a Census-size town stands for many firms,
+  and a founder weighed one person's pay against the whole market's profit, so
+  someone founded in every market every month: a year opened 40 businesses from
+  a stock of 32 and closed 21 of them as they split the town's demand. A founder
+  now weighs one firm's prospect and cost, and a founding in a weighted market
+  is made when a pull of one over the weight a month reaches one whole. At the
+  same place a year now opens 13 and closes 4. A town at the sample's size
+  founds as before.
+
+- **A president gets a cabinet; the Senate no longer rejects every nominee of a
+  president whose party it doesn't hold.** A president gets a cabinet. Before,
+  the Senate's vote read each senator only by their party, so a Senate the
+  president's party did not hold rejected every nominee, again and again (1,020
+  rejections and no confirmation in four years at one world). Now each senator
+  weighs the nominee from their own lean, a president nominates the first of
+  their choices the sitting Senate would confirm (a player's own pick stays
+  theirs), and a failed vote is recorded as it was cast. Played for a year at
+  three worlds, every one of 15 nominees was confirmed each time, by 51-49,
+  58-42 and 67-33.
+
+- **A party's chair now speaks when they ask you to run, and the party's leader
+  speaks when you join.** When a party's chair comes to ask you to run for a
+  seat nobody on their side has filed for, the talk now has lines: the chair
+  names the seat and the party, answers what running takes, and takes a yes, a
+  no or a "let me think" and says what comes next. When you join a party, its
+  leader welcomes you at the party's office, asks whether they can count on you
+  for an evening or two, tells you what the party holds or runs in your town if
+  you ask, and takes a yes, a put-off or a goodbye. Before, both talks had no
+  lines to say.
+
+- **Dev mode now works in the installed game, not only in the developer's
+  build.** Turning dev mode on in Options now opens its controls and views in
+  the installed game: the Calendar's run and scene panels, a person's records
+  and trace, the law and bill controls and every dev view. Before, the installed
+  game showed the checkbox and the panels, but nothing answered them. What dev
+  mode saves, such as a records proof or a trace report, now goes in the game's
+  saves folder.
+
+- **People who work for a public employer like the post office now say where
+  they work.** A worker at a public employer that pays its staff from its
+  government's own funds, such as a town's post office, now has that employer
+  named in scenes. Before, the employer, the workplace and the job title were
+  left out, and a layoff there could not be told at all.
+
+- **Election night speaks: the winner's aide, the loser's call, election morning
+  and the returns have words again.** On election day the narrator now says the
+  morning, your ballot, your polling place and its poll worker, offers a canvass
+  before you vote and says how it went, and on the night reads the returns place
+  by place to the call, whether you won, and the other states' governor races.
+  After a win, your campaign aide steers you aside before the victory speech and
+  asks what to say about your opponent; after a loss, the aide urges you to call
+  the winner, and answers, presses or pleads as you agree, ask, refuse or stall.
+  Before, these scenes had no lines, so election morning offered nothing to
+  read.
+
+- **Towns that elect by party open with each council seat held by a party.** In
+  a town whose law has its council run by party, every seat now opens held by a
+  party, split the way the town's voters lean.
+
+- **Late rent is weighed on the day each state's grace period ends, not on the
+  6th everywhere.** Late rent is now weighed on each state's own day. Rent falls
+  due on the 1st, and a household that hasn't paid is weighed the day after its
+  state's grace period ends: the 2nd in a state with none, the 7th after a 5-day
+  grace, 31 days on in Massachusetts. Before, every household was weighed on the
+  6th, which ignored any grace longer than five days and gave five extra days
+  where the law gives none. In a year at West Dennis, Massachusetts, eviction
+  notices fell from 23 to 17 as its 30-day grace was honored.
+
+- **Late rent is paid when the money comes in, and 28 states' grace periods come
+  from their statutes.** A household behind on rent now pays it when it has the
+  money. Each month, a household that owes rent settles what it can from its
+  cash, as before. But what it keeps back is now a month of what living costs
+  beyond its home, never less than the everyday basket for its size. Before, it
+  kept back a whole month of living, rent included, so a household holding what
+  it owed often paid none of it. Each place's grace period, the days after rent
+  falls due before it counts as late, was read from the statute for 28 states
+  and territories, each with its statute, page and a quote. Four figures change:
+  Hawaii and Maryland give no grace period (the game had 5 days), Nevada gives 3
+  days and Washington 5 (the game had none). The places whose statutes could not
+  be read keep their earlier figure, still marked as an estimate.
+
+- **When Congress raises income security, SSI households have more income and
+  fewer are counted poor.** A change to the federal income security line now
+  reaches every household drawing Supplemental Security Income where poverty is
+  counted, including households the town counts as a group. Before, SSI was paid
+  but the poverty count did not see it.
+
+- **A town's employers no longer shrink their staff for sales they are making**
+  An employer's sales-supported staffing was divided by how many jobs each
+  opening record stood for, though its receipts already match the demand its
+  books expect. At a small town the staffing target read about a sixth of what
+  its sales supported, and at a large city about a thousandth, so every employer
+  let staff go over the first year. At a drawn town a played year now holds
+  employment (2,042 to 2,087 people, not 2,042 to 1,623) with hires and layoffs
+  near the JOLTS rates.
+
+- **A body's last-term votes are kept as a record, so a board that turned over
+  still has them.** The world now keeps each last-term bill's whole roll call by
+  its body, the seats' earlier holders included, so a council or board whose
+  members all took their seats since those votes no longer loses them.
+
+- **A township board and a unicameral legislature have a prior term too.**
+  Before day one, a Connecticut or Rhode Island town board, the D.C. Council,
+  and the legislatures of Guam, the Virgin Islands and Nebraska now have the
+  votes and laws of their last term, like any other council or county board;
+  before, they listed none.
+
+- **A letter to the editor read the day it prints tells the player where its
+  writer stands.** A letter to the editor the player reads the day their paper
+  prints it now tells them where its writer stands, as a letter read later
+  always did.
+
+- **The opening no longer seats a prison inmate on a town board.** The opening
+  no longer seats people an institution houses. When a town office was filled
+  without an election, its holder could be drawn from anyone in town, including
+  people living in a prison or a nursing home. At Richfield, Utah, an inmate sat
+  on a special district's board. Now the draw leaves out every resident of the
+  Census's institutional group quarters (correctional and juvenile facilities,
+  nursing homes, other institutions), full and counted alike. College
+  dormitories and military quarters are not institutions in the Census's sense,
+  so their residents can still be drawn.
+
+- **Officials, the President's passed-over nominees and the Fed are no longer
+  evicted in their first months.** Officials and the people around them keep
+  their homes. Before, at the opening the housing engine wrote a lease for every
+  household outside the town, including people no money moves for: the nominees
+  a President passes over for the cabinet, the Fed's governors and the reserve
+  banks' presidents. They had no pay and no costs, so they fell behind at once.
+  Housed officials paid for their home twice, through the lease and again inside
+  their living cost. Now a household no engine pays or charges keeps its home on
+  record but owes no rent, and a housed official pays the home through its
+  lease, with the rest of their living cost going to everything else. A cabinet
+  secretary is paid by the federal government at the Executive Schedule's Level
+  I rate ($250,600 in 2025), not by the played state as its treasurer. In a year
+  of play at Washington, D.C., West Dennis, Massachusetts and Bennington,
+  Vermont, removals of these households fell from 56, 66 and 68 to 6, 0 and 5.
+  Some are still removed. At D.C., five press outlet owners, who are on no
+  payroll, and one council member, whose rent is collected on the 1st before
+  that day's paycheck. At Bennington, five state legislators, who hold a
+  part-time seat's pay and no other work.
+
+- **Retired households are priced by what they are paid.** A household living on
+  retirement is now valued by that income when a town opens, so its home is
+  worth and rents for what a retired household can afford, not what a household
+  with no income would.
+
+- **Speeches land by how the listener feels about the speaker.** A speech now
+  moves a listener by how close they are to the speaker, counting time spent
+  together on a body and any grudge they hold. Before, a colleague they sat
+  beside for years, or someone they held a grudge against, moved them as if
+  neither were true.
+
+- **A man or woman chosen in the New game creator is a man or woman in the
+  world, in small towns too.** The New game creator's gender holds in small
+  towns: the opening searches for a resident of the chosen age and sex, and
+  where the town has none, the player is the nearest-aged adult of the chosen
+  sex rather than a resident of the other one.
+
+- **Draft stays dark for a subject your body cannot write on and until every day
+  picked is after today** On the draft card, Draft no longer lights up for a
+  subject the body may not write on after the percent-a-year panel closes, and a
+  first increase or dated step on a past day keeps Draft dark with a line saying
+  to pick a later day, where before pressing it did nothing.
+
+- **A press outlet's owner has an income behind the household they are given**
+  An outlet's owner was given a household with a living cost and a lump of
+  savings and no income, so their cash ran down and four of nine owners at a
+  drawn place were out of money within half a year. The owner income in the
+  press parameters is now paid in each month from the outside account, as an
+  outside-living staff member's pay is, so the cash of owners who live in the
+  town and of national outlets' owners grows instead of running out; an owner of
+  a local outlet in a larger media market can still run dry for another reason.
+
+- **A person who works for a public employer now shows that employer on their
+  card and in the campaign screens.** A worker at a public employer that pays
+  its staff from its government's own funds, such as a town's post office, was
+  shown as having "a job outside town" on a person card, and in the campaign and
+  closing screens. The card and those screens now name the employer and the job,
+  the same way scenes do.
+
+- **A long career is told where it ends** A person's card no longer says they
+  held many jobs at the age of 18; a long career is told at the age they reached
+  their last job.
+
+- **Your first day at a new job plays as a scene.** When you take a job, your
+  first morning at work now stops the day: someone at the workplace meets you
+  and shows you the ropes. Before, the first day went by as a line in your
+  journal.
+
+- **New coworkers introduce themselves.** When your employer hires someone, the
+  new hire now comes over at work to introduce themselves, and you meet them as
+  a full person you can talk to again. Before, most new hires at your workplace
+  passed by unseen.
+
+- **Budget department names are no longer cut off.** On Politics, Budgets, a
+  long department name such as "Housing and community development" keeps all its
+  words, and the head's name sits under it instead of over it.
+
+- **Budgets names the body that adopted a budget, and the chosen department sits
+  over the totals.** On Budgets, "Who wrote it" names the body that adopted the
+  budget instead of giving only a date, and the chosen department's rows stand
+  in one column with the government's totals, so no column holds two rows with
+  the panel empty beside it.
+
+- **The Elections ballot is one tidy list, and a candidate's stands read in
+  plain words.** The Elections list has no headings over it, every race shows
+  its line under its name, and the last race shown is never cut off. A
+  candidate's stands read as what they are about, like "a bigger police budget",
+  instead of a budget category's name.
+
+- **A town with only a mayor gets an Executive page panel that fits it.** On
+  Politics > Executive, a town with only a mayor gets a panel as wide as the
+  mayor and what is coming up, with no empty right half, and the Coming up
+  section is left out when nothing is scheduled.
+
+- **The Guide's Quorum entry no longer carries a developer note.** The Quorum
+  entry in the Guide keeps its definition and drops the note about how the game
+  reads recorded rules.
+
+- **Candidates run on stands their record gives a reason for.** A county's
+  sheriff, prosecutor, clerk, treasurer, assessor and coroner now run only on
+  the work of their own office, and a candidate runs only on stands their own
+  record gives a reason for, and each filing keeps the reason for every stand.
+
+- **After the President's point at home, the reply you are offered follows what
+  you just said.** After you answer the point a housemate raises about the
+  address, the reply you are offered when they say where they stand now follows
+  what you just told them, instead of the side your record holds.
+
+- **A person who dies ill now dies of the illness on their record.** A full
+  person's death that follows a recorded condition now names that condition as
+  its cause, not "other"; deaths with no condition on record still take their
+  cause from the place's age-band shares.
+
+- **An unfilled opening's pay no longer jumps when nobody is looking for work.**
+  An employer raises an unfilled opening only as far as job-seekers ready to
+  apply could be drawn by it, so a cashier opening no longer climbs from about
+  $16 to over $100 an hour in one review while nobody in town is ready to look.
+
+### Changed
+
+- **The town's own offices are run from 1925 with the state legislatures** A
+  mayor, a council or township board and the county's offices now have a history
+  the century ran: how long each holder has served, who ran again and the share
+  and votes of the race that seated them come from the century's yearly count
+  for the seat, on the seat's own election year and term length. Before, they
+  came from a separate career draw and a winner-share band, so a town's earlier
+  races did not match the century's. Day-one holders of local seats can differ
+  from before at every place; state and federal seats do not change.
+
+- **An appointed department head is paid from what the town's own jobs pay** The
+  pay of an appointed department head now follows the town's own labor market,
+  near the top of what its private jobs pay, so it rises and falls with the
+  town's wages instead of staying at one dollar figure.
+
+- **The played state's last legislative sitting before day one now runs through
+  the real bill engine** A law the played state's last regular sitting before
+  day one enacted is now in force on day one as a dated row that names the bill
+  that carried it. Before, the century counted every policy question in one vote
+  with no drafting, committee or governor's desk.
+
+- **Budgets shows this year beside last as figures, with no little charts.** On
+  Politics, Budgets, each department and the government's totals show last
+  year's figure and the change since as numbers; the small line under each is
+  gone.
+
+- **The town's State of the City address is given and printed, told in the
+  shapes real addresses take.** The mayor's yearly address, the governor's State
+  of the State and the speeches that follow the January 20 address are told
+  through the one outline planner, so a town's address that could not be worded
+  before is now given and reaches the news.
+
+- **The loading card tells your life as a short story, and a person's card tells
+  a stretch of life as one telling.** The loading screen tells your life as a
+  short, dry story, a sentence at each year of your record, with the step
+  messages said dry for the place being built. A person's card tells a stretch
+  of life ("in their forties") as one telling that joins the records of its
+  kinds, in the person's own form.
+
+- **A vote story names the law and whom it reaches, and the address's news story
+  has a lede, what happens next and a quote.** A vote story in the news names
+  the law, what it does and whom it reaches, in a lede and a body. The address's
+  story quotes the President's own stand and says what happens next in Congress.
+  A law that changed nothing no longer prints as a story.
+
+## PRE-ALPHA 0.115.0
+
+_Released November 24, 2026._
+
+### Added
+
+- **Six Guam villages elect a Vice Mayor.** Hågat, Barrigada, Mangilao,
+  Tamuning, Dededo and Yigo each elect a Vice Mayor alongside the Mayor, and
+  both races are on the same November ballot. When a Mayor leaves office, the
+  Vice Mayor takes the seat for the rest of the term, and the Vice Mayor's seat
+  stays empty until the term ends. In a village with no Vice Mayor, or one whose
+  Vice Mayor's seat is empty, the village's planning council fills it.
+
+### Improved
+
+- **Buttons sit on the panel, not in a framed bar.** Rows of buttons, such as
+  Announce and Sim to a day on the race screen, no longer sit in a recessed,
+  framed box. They sit on the panel like every other control.
+
+### Fixed
+
+- **A candidate who dies leaves the race** A candidate who dies after announcing
+  or while gathering signatures now leaves the race that day, instead of staying
+  in it until the clerk finds their petition short.
+
+- **A town race already filed when the game opens still happens.** A world that
+  opened after a town's filing had closed used to skip that town's November race
+  and move to the next one. That put a four-year office two years off its real
+  cycle, so a Mayor elected in 2022 appeared as elected in 2024, with the next
+  race in 2028. The race now happens on its real day. The people who filed are
+  on the ballot, and the Elections page says its filing has closed.
+
+- **A county board elects a chair, not a council president.** A county or
+  township board now elects a chair from its members. The news says who chairs
+  the board instead of calling them its council president.
+
+- **A county's ballot lists only the offices its state's voters elect.** A New
+  Jersey county's ballot no longer lists a County treasurer or County assessor.
+  The county commissioners appoint the treasurer, the Governor appoints the
+  county tax board, and each town appoints its own assessor. The county clerk
+  and sheriff stay on the ballot, now with their own terms from the state
+  constitution: five years for the clerk and three for the sheriff.
+
+- **Georgia, North Carolina and Kentucky counties elect the offices their law
+  names.** A North Carolina county's ballot no longer lists a County treasurer
+  or County assessor; the county commissioners appoint both. A Georgia county
+  elects its Clerk of superior court under that name, and its sheriff, for four
+  years. A Kentucky county elects its sheriff, county clerk, coroner and
+  property valuation administrator for four years, as its constitution says.
+
+- **Iowa, Illinois, Indiana, Michigan and Ohio county officers follow their
+  state's law.** County officers in Iowa, Illinois, Indiana, Michigan and Ohio
+  are now the ones each state's constitution or code has the voters elect, with
+  their four-year terms. An Indiana county elects its Clerk of the circuit court
+  and an Ohio county its Clerk of the court of common pleas under those names,
+  and Michigan and Ohio counties elect a Prosecuting attorney.
+
+- **More states' counties elect only the officers their law names.** An Arizona
+  or West Virginia county no longer elects a coroner; Arizona's law lists none
+  and West Virginia's county commission appoints one. An Alaska borough no
+  longer elects a clerk, treasurer or assessor; its chief administrator appoints
+  them. A West Virginia sheriff is also the county treasurer, so no treasurer is
+  elected there. A Delaware county and a Massachusetts county no longer elect an
+  assessor, and a Delaware county no longer elects a treasurer. Arizona elects a
+  Clerk of the Superior Court for four years, and Massachusetts elects a Clerk
+  of the Courts for six. A West Virginia county elects its Clerk of the county
+  commission for six years, a New Hampshire county elects its sheriff, county
+  attorney and treasurer for two, a Massachusetts county elects its sheriff for
+  six, and a Delaware county elects its Clerk of the Peace and sheriff for four.
+  Washington, Oregon, Arizona, West Virginia, Idaho, New Mexico, Nevada, North
+  Dakota, South Dakota, South Carolina, Maryland, Maine, New Hampshire, Vermont,
+  Wyoming, Massachusetts, Delaware and Alaska county officers now rest on their
+  own statutes or constitutions.
+
+- **Virginia, Tennessee and Texas county officers carry the titles and terms
+  their law gives.** A Virginia county now elects its Attorney for the
+  Commonwealth, Clerk of the circuit court (for eight years), treasurer and
+  Commissioner of the revenue, as its constitution says, instead of the national
+  guess. Tennessee and Texas county officers keep the offices they had and now
+  carry the four-year terms read from their constitutions.
+
+- **Guam's villages elect their mayors.** A life in a Guam village used to open
+  with nothing local to run for, because no village had a government. Each of
+  Guam's 19 villages now has its Mayor, held by someone on day one and elected
+  every fourth November. The next race is in 2028, and it is listed on the
+  Elections page. A mayor must be 21 or older, so a player who is too young for
+  this race is no longer shown a filing date that falls after the race.
+
+- **The Northern Marianas' municipalities elect their mayors and councils.** A
+  life in the Northern Mariana Islands used to open with nothing local to run
+  for. Each village now belongs to its municipality: Saipan, Rota, or Tinian and
+  Aguiguan. Each municipality has a Mayor and a three-member council, both held
+  by people on day one. Both races are on the Elections page, filed with the
+  Commonwealth Election Commission in an even-year November. A Mayor must be 25
+  or older and a council member 21 or older, and the Elections page shows the
+  right age for each race.
+
+- **Where your race stands says only what the record holds.** Where your race
+  stands no longer ends with what a poll would cost. The price shows on the Poll
+  card, where you buy one. It also no longer says no one has heard from you when
+  people in town already know you.
+
+- **The first Go of a new life on Knock on doors ends on the porch talk.** The
+  first Go of a new life, a day at the doors, now stops on the porch talk with a
+  resident, as every later Go does.
+
+- **Officials no longer begin their careers at the minimum age.** A mayor,
+  council member or legislator who has served for years now first took office at
+  an age spread across a working life, not right at the minimum age (no more
+  mayors "elected at 21").
+
+- **A new office holder takes the seat on the term's first day.** A President,
+  governor or other holder whose term begins in the days before your first day
+  now shows the real start date (the President's card no longer says "In office
+  since December 20"), and the President names no cabinet nominees before the
+  inauguration.
+
+- **A town's past council votes are only on questions a town may decide.**
+  Before day one, a council, board or county body no longer has voted on a
+  question the law gives only another level, so a borough's recent votes no
+  longer list a graduated income tax or rent stabilization where the state alone
+  holds that power.
+
+- **A person's card closes when you click its close mark** The close mark on a
+  person's card sat under the name heading, so a click did nothing. It now takes
+  the click.
+
+- **A race's "Last time" date and winner no longer wrap** On a race's page, the
+  date and the winner's name under "Last time" sit on one line each, and the
+  column is as wide as its longest line needs.
+
+- **Formal clothes at the address** The people the President's address names,
+  the Speaker among them, now wear formal clothes instead of everyday ones.
+
+- **People in a scene can be clicked** Anyone standing on the strip of people in
+  a scene or a talk can be clicked to open their card.
+
+- **Candidates' stances in plain type** On a race's page, where each candidate
+  stands is now set in ordinary sentence case instead of capital letters.
+
+- **Pop-ups wait for you** A pop-up no longer disappears on its own. It stays
+  until you open or close it, and it waits behind an open card or menu and shows
+  when you close it.
+
+- **The people strip fits the people in the room, and only the speaker is big.**
+  The strip of people along the bottom of a scene is now only as wide as the
+  people on it, so one person no longer sits on a wide empty band. In a talk,
+  only the person speaking is shown large; everyone else stands small. Every
+  named person in a scene opens their card when you click them, even when they
+  have nothing to say.
+
+- **Budgets draws its history lines once a place has two years of figures.**
+  Politics, Budgets no longer fails to draw a department's history line after a
+  year of play.
+
+- **Elections no longer prints captions under a race's buttons.** On Politics,
+  Elections, a race whose filing window has not opened shows its dates and its
+  Sim button alone, and a race you cannot run for says so on a disabled button
+  instead of a line under the buttons.
+
+- **A Journal pop-up shows the line it follows.** When the newest Journal line
+  follows an earlier one, such as "Two years after that, ...", the pop-up now
+  shows the earlier line first so it never reads alone.
+
+- **The place's name on the loading card stays on one line.** The loading card
+  grows to fit a long place name such as "Hillsboro, West Virginia" instead of
+  wrapping it onto two lines.
+
+- **Council members show their shoulders, and no tip covers their names.** On
+  Politics, Government, each member is drawn from the head to the upper chest,
+  fading softly at the foot, instead of a small head-only crop. The hover tip
+  that covered the member's name is gone, since the name, party and office are
+  already on the card.
+
+- **New game closes the patch notes.** Opening New game from the title now
+  closes a Patch notes, Options or Saves sheet that was open, so the choices
+  show alone.
+
+- **The News panel ends under its content.** The News panel is only as tall as
+  its headlines and story need, instead of leaving its lower half empty.
+
+- **A news story reads in one column.** The lead story on the News screen is one
+  column, so its last sentence no longer sits alone in a second column.
+
+- **Long names in side lists stay whole.** In lists such as Politics, Elections,
+  a long office name keeps its words together and its note sits under it instead
+  of squeezing both into a narrow strip.
+
+- **Recent votes read in one size, and the ones that open show it.** On
+  Politics, Government, every recent-vote row is the same size of type. A vote
+  that opens its paper has a brighter name and lights up when you point at it.
+
+- **The You screen no longer repeats the Your life tab.** The You screen no
+  longer prints a My life section that told the same lines as its Your life tab.
+
+- **A child born in town is no longer written as moving in when one parent
+  arrives later.** A child whose other parent already lived in the town on the
+  day they were born is born here, so a later arrival of one parent no longer
+  lists them as moving in with that parent.
+
+- **A player's chosen surname now reaches their parents, children and relatives
+  who live elsewhere.** Choosing a name at the start renamed only the household
+  and the brothers and sisters who carried the drawn name; parents and children
+  living elsewhere kept the old one, so a family showed several surnames.
+  Everyone in the player's family facts who carried the drawn family name, or
+  their parents' name, now takes the chosen one.
+
+### Changed
+
+- **The creator has one Random for the whole character, and no separate Random
+  place.** Where you are from is picked from the list, or by the one Random that
+  draws the whole character, place included.
+
+- **The loading card and your state's capitol appear together.** The picture
+  behind the loading card is your chosen state's capitol from the first moment,
+  so the card never names your town over another picture.
+
+- **The loading screen shows your own state's capitol.** While your world is
+  built, the picture behind the loading card is the capitol of the state you
+  chose, or the state the world drew, instead of another state's.
+
+## PRE-ALPHA 0.114.0
+
+_Released November 19, 2026._
+
+### Added
+
+- **Five head shapes, six skin shades, more hairstyles and tops in the character
+  creator.** The creator has a Head row beside Skin (five shapes), three more
+  skin shades, sixteen hairstyles for men and women alike, and eight more tops;
+  people in town wear them too. A head, hair and beard the art checks flag
+  together are never drawn.
+
+- **Run for office from day one, and sim to the day filing opens.** You can
+  announce for a coming race the day your life starts. Your campaign opens at
+  once: raise money, go out on the trail and gather the signatures the race will
+  ask for, all before filing opens. When the filing window opens, file at the
+  counter, and everything you gathered carries into the filing. Every race whose
+  filing hasn't opened has a "Sim to" button on Elections that runs the world to
+  the day it opens, stopping on the way only for what needs you.
+
+- **A world's history can found a new party when its voters are left unreached**
+  In a world whose past runs from 1925, voters whose lean does not reach either
+  national party now build pressure for a new party each presidential year. When
+  that pressure outweighs the cost, a party is founded at the middle of those
+  voters, and the dev opening view lists it with its year, position and cause.
+  Worlds differ: some found one, some never do.
+
+- **The President's address has its fuller parts again.** The President's
+  address can again speak to the occasion, the oath, the people and the
+  country's history, ask Congress and the states to act, pose a question the
+  country faces and make a call to the nation, each in new words from the
+  world's records. The opening evening's inaugural stays short; the fuller parts
+  play in the addresses that call for them.
+
+### Improved
+
+- **A cleaner character creator, and one Random for the whole character.** No
+  person appears until you pick a gender. Skin and colors are swatches, hair,
+  facial hair and tops are pictures, and the birthday opens on 18. One Random
+  draws gender, name, birthday, place and looks together. New game shows new
+  people each time, and the title draws from the national monuments and every
+  state capitol.
+
+- **Scenes at home and work know what happened.** A layoff, a first day at a
+  job, the day after school ends, a proposal or breakup, a funeral and a quarrel
+  now carry what happened from the records behind them: the employer and how
+  many years the job was held, the school and whether the senior passed, how
+  long two were together and the child at home, who died, what a quarrel was
+  over, the illness and how long it has run. A fact the records do not hold is
+  left out, never guessed.
+
+- **Portraits no longer sit in a ring** People's headshots on the title,
+  Government, Parties and the other lists are no longer drawn inside a circle
+  with a border. Each sits in soft light and fades at its edges.
+
+- **The loading screen lists its messages** While a new world builds, the
+  loading card now lists every step as it passes, from "Building the town" on,
+  with the current one lit. It is named for the game until the world picks a
+  place, instead of the last menu you were on.
+
+- **The loading screen cycles dry lines under each step** Each loading step now
+  shows its own short, dry lines under its name, a new one every few seconds and
+  never the same one twice in a load. The step names stay readable.
+
+- **Metrics fits one screen and opens a timeline** Politics, Metrics lists its
+  areas down the left and the chosen area's measures beside them, with no page
+  scrolling. Click a measure to see its timeline: one thin line over the years
+  with each value written on it.
+
+- **News stories open when you click them** Each paper lists every story as a
+  headline with its date. Click one and it opens beside the list, with its
+  picture and its full text.
+
+- **Patch notes read like patch notes** Each build's notes are headed sections
+  (Added, Improved, Fixed) of short bullets, one line per change, in one box
+  that scrolls on its own.
+
+- **The Parties page now tells you about each party.** Open Politics, then
+  Parties, and each party shows who chairs it here, how many members it has,
+  when it meets next, and the issues it favors and opposes.
+
+### Fixed
+
+- **At home during the President's address, only your household is shown
+  listening.** When the President's address cuts to your home, the strip shows
+  only the people you live with, and the President is on the television set
+  under Live, never standing among your family.
+
+- **A housemate raises the President's point again on the first evening.** On
+  the first evening a housemate who watched the President's address with you
+  raises one of its points and where they stand, as before: the talk now reads
+  the point the address planned where the speech only asked to be held to it,
+  instead of finding no point and saying nothing.
+
+- **A bill that changes an amount, like the minimum wage, has its real name.** A
+  bill drafted as a new amount (a minimum wage, a tax rate) now records whether
+  it raises or lowers the law in force and takes its real name, such as the Wage
+  Floor Increase Ordinance. Before, such a bill had no name, and the member
+  whose bill you vetoed never brought the veto up.
+
+- **The bill paper says each chamber's floor result again.** After a floor vote,
+  the bill paper's result line was blank. It now reads the roll call the way a
+  clerk does: "Passed, 55 to 39", "Adopted, 4 to 1" or "Defeated, 39 to 55".
+
+- **Budget lines carried into a new year are no longer a cent off.** Each
+  spending line a government carries into a new year is last year's amount times
+  how far its own costs moved, and it is now rounded once, to the nearest cent
+  of the exact result. Before, the steps were rounded along the way, so a
+  federal line of a hundred trillion cents could land a cent away from what the
+  rule gives.
+
+- **Phone calls open again, on the news you both heard and on work.** After the
+  line cut of November 17 a call had nothing to talk about, so the phone offered
+  no one. A call now opens with a hello that is its own turn ("Hello?"), the
+  player says who it is, and the talk goes to a story both people heard or to
+  the other person's work.
+
+- **A world where Congress already passed the federal minimum wage raise now
+  opens with the raised wage.** Where the history had Congress say yes to
+  raising the federal minimum wage, the wage stayed at the old floor because no
+  engine wrote the amount. The wage engine now writes it the way it does for a
+  bill passed in play.
+
+- **Confronting someone you barely know now leaves bad blood.** When someone
+  with a grudge confronts a person they had no tie with, such as the owner who
+  laid them off, the two have now fallen out: the strain stays between them, and
+  later time together has to make it up first. Before, a confrontation with a
+  stranger left no mark at all.
+
+- **A long game no longer stops in year 12 or 13** An outside owner's net flow
+  of money stays exact once it passes 2^53 cents, so a long game plays on past
+  its twelfth and thirteenth years.
+
+- **Your state's unemployment rate no longer falls to zero in the first months
+  of a game.** Your own state used to lose nearly all of its unemployed within a
+  few months of a new game. Its rate now holds where the game opened it and
+  moves with the state's layoffs and hiring.
+
+- **A town whose council picks its mayor now opens with one in office.** In a
+  town where the council chooses its mayor from among its own members, the
+  mayor's chair no longer opens empty. It goes to a sitting council member, and
+  that member also presides over the council.
+
+- **Election budgets include the cost of registering voters at the polls.**
+  Election administrators now use the registrations recorded for the contest's
+  election day when paying for same-day registration. When several wards share a
+  ballot, each registration is charged once as its ward is counted.
+
+- **Raising federal transportation, education or health spending now raises each
+  state's and town's roads, schools and hospitals.** Before, the extra money
+  reached a state or town only as general aid, so its roads, schools and
+  hospital budgets did not move. Now each one's matching budget line rises by
+  its share the day the bill passes, and falls back if the federal line is put
+  back.
+
+- **Repealing a federal minimum wage raise in a territory brings back its own
+  rate.** In a territory with its own federal minimum wage, such as American
+  Samoa, repealing Congress's raise left no minimum wage at all. The territory's
+  own rate now comes back.
+
+- **The first evening's talk about the President's address goes on past one
+  exchange.** On the first evening a relative raised a point of the President's
+  address, you answered, they answered back, and the talk ended. It now goes on:
+  the relative says where they themselves stand on that point, and where the
+  address made another point, the talk can turn to it.
+
+- **Counties and districts outside your town now remember how they last voted.**
+  Elections outside your town used to be counted from the same starting map
+  every time. Each county and district now keeps where its own last result left
+  it, and a state whose jobs did better or worse than the country's moves for or
+  against the party in the seat.
+
+- **An official's personality now sways whether they hold a town hall about as
+  much as research finds.** Outgoing officials were much more likely than
+  reserved ones to call a town hall, nearly three times the gap the research on
+  extraversion and public meetings finds. The pull of personality on holding one
+  is now back in line with that research.
+
+- **The people you live with talk again about your day, the rent and the news.**
+  After the line cut of November 17, a housemate with something new had nothing
+  to say about it. Now the household asks how school, a shift or filing for
+  office went, frets about the rent coming due, weighs in on what the council or
+  the government decided, and tells you when they've lost a job.
+
+- **Coming home after a prison term, and a job offer, play as scenes again.**
+  After the line cut of November 17 these two scenes fell to journal lines. A
+  relative home from prison now asks for a room and for work in words drawn from
+  the record (how long they were away, a child in the house, a job that is
+  gone), and an employer's offer names the job and the workplace.
+
+- **Meeting someone keeps their household's recorded public benefits in its
+  income.** Cash assistance and veterans' benefits count toward the household's
+  income before and after you meet someone who lives there.
+
+- **A job listing now shows the pay you would actually be hired at.** The pay on
+  the Jobs list matches the pay the employer offers when they call about your
+  application.
+
+- **A work law reaches workers the day it takes effect** The jobs engine's day
+  cache for the outcome web now refreshes when the web writes a new month, so a
+  law that takes effect partway through a day (such as a town's partnership with
+  federal immigration enforcement) reaches workers' pull to work that same day
+  instead of reading the old answer until the next one.
+
+- **Your last day at school or at a job plays as a goodbye scene again.** The
+  classmates or coworkers staying behind say goodbye on your last day, and the
+  scene names the school or the workplace you're leaving.
+
+- **When a law changes what your household pays, you hear about it at home.** A
+  resident who learns that a law cost their household money, or put some back,
+  now tells the people they live with, and the scene names the law and the
+  amount. Since the scene that carried this was removed on November 13, a
+  learned effect had reached no one at home.
+
+- **A state's abortion restriction names the same law everywhere it reaches
+  someone.** When a state restricts abortion, the women it reaches are now
+  recorded under the state law that governs, the same law the births engine
+  cites for what the restriction cost a household, instead of a town or federal
+  row that does not govern the question. A law's record, who it reached and its
+  journal entry now name one law.
+
+- **A state's income tax is no longer called the local income tax** When someone
+  learns what a law changed, a state's income or sales tax is now named as the
+  state's ("the state income tax rate"), and a county's as the county's, instead
+  of always "the local income tax rate".
+
+- **A state's floor leader brings their own party's bills to the floor.** A
+  state chamber's floor leader no longer turns away their own party's bills
+  because of their temperament alone; it weighs on a bill only as far as that
+  bill runs against the leader's own position, while a bill from the other side
+  meets it whole.
+
+- **A business whose owner has died no longer lays people off in the dead
+  owner's name.** A layoff, a raise or a hire at a business whose owner has died
+  is decided by its best-paid living worker or the business itself, never by the
+  dead owner, so a laid-off worker's grudge is aimed at someone who was there.
+
+- **A relative you wrote back yes to stops asking you again.** When you answered
+  a relative's letter with a yes, their next letter asked for the same visit all
+  over again. Their next letter now reads your yes and holds you to it ("Still
+  coming?") instead of asking a second time.
+
+- **A relative's letter, a missed birthday, a new coworker and a friend's
+  invitation play as scenes again.** After the line cut of November 17 these
+  home scenes fell to journal lines. A letter from a relative now says where
+  they live: a town elsewhere is a place to visit, and a relative who lives in
+  your own county or state is said to be close by, never invited to "come and
+  stay" where you already live.
+
+- **Asking for a vote, and being asked, plays to the end again.** When a
+  colleague asks for your vote, when you ask theirs, or when a sponsor asks you
+  to try an override again, they now answer what you said, a stall has words,
+  and the talk can go back and forth; at home, the family's talk about your
+  filing answers you too.
+
+- **A governor's and a mayor's address say every part again.** A governor's or
+  mayor's yearly address could turn to a subject ("let me turn to collective
+  bargaining for public workers") and then say nothing about it, because most of
+  its parts had no words. It now greets the room, says how things stand, gives
+  its stand on each question with a reason, says what the year's figures mean,
+  and closes by holding the speaker to the side they asked for.
+
+- **Whether your town may set its own minimum wage now follows the law your
+  world's history left.** A state's power to let its towns set their own minimum
+  wage now comes from the answer its legislature left since 1925, the same one
+  the law screen shows. Before, a council's wage bill and a city's own wage
+  still followed today's real law even where your world's state never granted
+  that power, and a state bill taking the power back changed nothing.
+
+- **A small territory town with no businesses on the books no longer fails to
+  open.** A town whose businesses keep no books, such as some in the Northern
+  Mariana Islands, now opens its account for money from outside the town when
+  its governments' treasuries open, the same way a campaign's first outside
+  purchase opens it. Before, building that town stopped with an error.
+
+- **Other states' legislatures no longer build every member as a person nobody
+  has met.** Another state's session decided its laws by building each of its
+  legislators and its governor as a recorded official, about 7,500 a year nobody
+  had opened. Each member's position is now read from the same draw that builds
+  them, so the session's results stay the same and nobody is built until the
+  player meets or opens them.
+
+- **The Parties page names D.C. statehood properly and says Favors once.** D.C.
+  statehood reads "Statehood for D.C." wherever a bill or a stance names it. On
+  the Parties page, a party's positions now show "Favors" or "Opposes" once,
+  with that side's positions listed under it.
+
+- **"Someone whose parents moved to town on different days now came here once,
+  not twice, in their past."** A grown child at home was counted as coming to
+  town with each parent who moved here; the earliest arrival that names a person
+  is now their only one.
+
+- **A call says the phone rang once, not twice.** When someone called, the
+  scene's arrival line said the phone rang and who was on the line, and the
+  call's own first line said it again ("The phone rings. It's Hope, from
+  Thompson's Market."). The calls about a job opening, a job favor, an interview
+  and a donation now leave the ringing to the arrival line.
+
+- **When a price law stops being charged, the people it reached are no longer
+  listed as reached.** When a later state bill set a price law to no, the price
+  engine stopped charging it but its records of who it reached stayed open. They
+  now end with the charge.
+
+- **A housemate who disagrees with the President says "push back on him", not
+  "on he".** When a housemate disagreed with a point of the President's address
+  after it had already named the President, they said "I'd push back on he
+  there." The line now takes the President's object form, and a check keeps
+  every such line in that form.
+
+- **Taking a new job on a day you already worked no longer fails.** Someone who
+  already worked today and takes a new post (an accepted offer) now finishes
+  that shift: the old job ends tomorrow, the shift is paid, and the new job
+  starts tomorrow, the same as when a worker quits.
+
+- **Two people in one family no longer share a full name.** A partner and a
+  sister, a mother and a sister, or a father and a grown son can no longer carry
+  the same full name. A repeat takes a different first name.
+
+- **The President's address is given in Congress's chamber, and a speech heard
+  on television shows its speaker on a set.** The opening address now happens
+  where it is given, in the House chamber, instead of the Oval Office, with the
+  President shown as a large bust. A speech you hear on a television station
+  shows the speaker on a small set with Live over it and the station under their
+  name, so you can tell who is talking and where it is coming from.
+
+- **Scenes open with the narrator again.** After the line cut of November 17, a
+  scene the game staged from your life (news at home, a layoff, a funeral, a
+  race lost) began with no narration. Every such scene now opens by saying where
+  you are and what happened, in new words.
+
+- **Commuters keep their current pay when you meet them.** When you meet someone
+  who commutes, their job now starts at the pay their household was already
+  receiving. Moving back into the counted population preserves the same pay in
+  the commuter pool. A student keeps the same household income band when you
+  meet them.
+
+- **Where a state runs its schools, a change to its schools line moves
+  graduation.** In a state that runs its schools as one system, a town has no
+  city or county schools line, so a raise to the state's schools line moved
+  nothing there. The school engine now reads the state's line against its own
+  base when no city or county line exists.
+
+- **A person's card keeps their story inside the panel.** When a person's story
+  is too long to sit under their picture, it now moves to the card's second
+  column, so no line runs past the bottom of the panel.
+
+- **Someone still looking for work after turning 65 can now stop looking.** A
+  person who was looking for work when they turned 65 is weighed each month like
+  everyone else who is looking, so they stop when waiting suits them better.
+  Before, their search stayed open for good and they were counted as unemployed
+  forever.
+
+- **"Where a place has no local government, its school district is paid by its
+  territory, so its teachers are paid."** In Guam, the Virgin Islands, American
+  Samoa and the Northern Marianas, the school district had no paying government
+  and its teachers went unpaid.
+
+- **A town in the Northern Marianas has its senators and representatives
+  again.** A town in the Northern Mariana Islands showed no territorial senator
+  or representative, because the legislature's member list names its districts
+  but not which towns are in them. Until those districts are read, the whole
+  territory elects every seat, so each town has its legislators again.
+
+- **Travel no longer lists a retirement payment account as a place to go.**
+  Travel lists real places only. A town's retirement-income paying account,
+  which only moves money, no longer shows up as somewhere to visit.
+
+- **Other states' legislators and governors can die in office again, and their
+  seats are filled by each state's own law.** After other states stopped
+  building their officials as people nobody had met, those officials never fell
+  ill or died, so no seat elsewhere ever fell vacant in the middle of a term.
+  Each one now lives by the same health rules as everyone else. When one dies,
+  the term ends and the seat is filled by appointment or special election under
+  that state's own law, and nobody is built for it. Opening one of these
+  officials builds the same person their seat names. A death in the month before
+  the game starts leaves its seat vacant on day one again, and a special
+  election that would come after the seat's new term has already begun is no
+  longer held.
+
+- **Your town's turnout now remembers its last presidential election.** The
+  town's crime, schooling, coverage and turnout figures used to be rebuilt from
+  the same starting figures every month. Each now carries on from last month,
+  and after a presidential election your town's turnout is what its own count
+  recorded.
+
+- **A person who hears of something you did no longer stops the world when they
+  take it to heart.** A person who hears of an act from someone who saw it forms
+  their drive from the retelling they heard, so the drives check no longer stops
+  a world where word of an act reaches someone new.
+
+- **A colleague's ask for your vote says where you stand and how short the count
+  is, and a thank never follows a no** When a colleague asks for your vote the
+  evening before the roll, your yes or no now gives your reason from where you
+  stand on the bill's question, the colleague says whether you are the one vote
+  they need or one on a list, and they no longer thank you after you said no.
+
+- **A bribe offer talks about the bill or contract it asks for, and you answer
+  from where you stand** When someone offers you an envelope for a vote or a
+  contract, they now talk about the bill or the contract itself and say how big
+  the envelope is in words, and your replies are about the favor and your own
+  side of it, instead of the same stock lines in every town.
+
+- **The donor's call asks about the bill the gift names, and you answer from
+  where the bill is and where you stand** When a donor calls after a gift, they
+  now talk about the bill the gift names, say how big the gift was in words, and
+  you answer from where the bill is, whether you vote on it and which side your
+  own view puts you on, instead of the same stock lines in every town.
+
+- **A challenger's chance against a sitting holder follows how narrowly the seat
+  was last won** People weighing a run against a holder used to read the same
+  small chance at every seat. The chance now follows how far ahead the holder
+  finished in the seat's last race, so a narrowly held seat draws challengers
+  and a safe one does not.
+
+- **Heirs are paid an estate's cash when probate closes even if its house has
+  not sold** An estate whose house was still for sale kept all its cash until
+  the house sold, which in a quiet town could take years. The heirs now receive
+  the cash when probate closes, and the house's proceeds follow to the same
+  heirs when it sells.
+
+- **A party no longer stands a nominee in a state or federal seat it cannot
+  realistically win** Every seat elsewhere in the country used to be contested
+  by both parties however lopsided. Now a party stands a nominee only where its
+  chance of taking the seat is worth the cost, so a safe seat can go uncontested
+  and a close one draws both.
+
+- **No state's opening vote lands exactly on its real 2024 result.** A state's
+  opening vote share is its 2024 result moved by the world's national swing and
+  the state's own. When the two would nearly cancel, the state's own swing now
+  moves with the national one, so no state opens on its real result.
+
+### Changed
+
+- **A firm keeps back cash by its own books.** A business now keeps back one
+  month of what it pays out plus the worst shortfall it has met in its own
+  recent months, not one month for every firm.
+
+- **Answer a debate invitation from the Campaign tab.** When an outlet invites
+  you to your race's debate, its card on the campaign trail now offers Accept
+  and Decline. Accept, and the debate comes on its day as a scene, where the
+  moderator asks each question and you answer it. Decline, and the debate goes
+  on without you.
+
+- **Other candidates announce before filing opens.** The town's other candidates
+  no longer wait for the filing counter to say they are running. Once someone
+  decides to run, they weigh saying so early from their own life: how much they
+  want it, how many people know them, whether the seat is open, the party and
+  civic roles they hold, and how close filing is. Those who announce show on the
+  race page under who's running, marked Announced, and count on your campaign
+  board, then file when the window opens.
+
+- **A new party in a world's past is founded as voters drift from both parties**
+  In a world whose past runs from 1925, the voters neither national party
+  reaches now count by how far they fall short instead of in steps of one voter,
+  so whether and when a new party is founded moves smoothly with where the two
+  parties stand and differs from world to world.
+
+- **The laws in force on the first day are the ones your world's history
+  passed.** Every Congress and state legislature your world elected since 1925
+  voted on the policy questions, with its President or governor signing or
+  vetoing, so the laws your state and the nation open with differ from world to
+  world, each with the session and the vote that passed it.
+
+- **Lawmakers stand where their party's history put it.** Each party's members
+  of Congress and the state legislatures now stand around where their party
+  ended your world's history, so a world whose parties drifted apart has
+  lawmakers who stand farther apart.
+
+- **Officials answer to the districts your world's history made.** Each
+  lawmaker's district and state lean where your world's history left them, so
+  how far a member bends toward home, and how a higher office reads its voters,
+  differs from world to world.
+
+- **A town's empty rentals on day one come from its own renters' moves.** Every
+  town used to open with the country's rental vacancy. Now a town's empty
+  rentals on day one are the leases its renters signed in the year before, each
+  leaving a home empty for a few months, so a town whose renters move often
+  opens with more homes for rent. Renters move more often than owners before day
+  one, as they do in life.
+
+- **Each world's parties stand where their own history put them.** The two
+  national parties move left or right through your world's history with the
+  seats they win and hold, so where they stand on the first day, what they stand
+  for and how their lawmakers vote differ from world to world.
+
+- **Your neighbors take a party by their own views.** Whether someone in town
+  calls themselves a Democrat, a Republican, an independent or nothing now
+  follows their own views against where the parties stand in your world, so a
+  world whose parties drifted far from its people has more independents.
+
+- **Your state's parties are the ones your world's history built.** The Parties
+  screen lists the parties your world's history produced, each with the share of
+  your state's last vote it won in that history, instead of the parties on the
+  real 2024 ballot.
+
+- **Your state's first election counts the state your world's history made.**
+  The first races for governor, senator and president in your game count each
+  state where your world's history left it, not where it stood in 2024, so a
+  state that drifted over the century votes that way on day one.
+
+- **State legislatures on the first day are the ones your world's history
+  elected.** Every state legislative seat is elected through your world's
+  history from 1925, in its own chamber's years and under its term limits, so
+  the legislatures you meet differ from world to world, and the next race in
+  each district starts from where that history left it.
+
+- **Guam's, the Virgin Islands' and the Northern Marianas' legislatures have
+  parties.** The legislatures of Guam, the Virgin Islands and the Northern
+  Marianas' Senate now open with members from the parties your world's history
+  elected, instead of members with no party. American Samoa's Fono and the
+  Northern Marianas' House stay as they are, since most of their members run
+  without a national party.
+
+- **Quitting and hiring weigh joblessness against the world's own normal rate**
+  How much slack a town's job market has now counts against the normal
+  unemployment rate that world has lived into, not a fixed 4.5 percent.
+
+- **The campaign's offers and invitations are back, in new words.** During a
+  campaign, someone offers to help and someone close offers to run it, an outlet
+  invites you to an interview, and an outlet or group invites you to debate.
+  Your yes to an interview or a debate sets it up.
+
+- **The talks at home and at work are back, in new words that say what
+  happened.** A layoff names the employer, the job and how long you held it. A
+  friend calls about the job they lost. Your first day at a new job, the day
+  after school ends, a partner asking to move in, a proposal, a breakup, a visit
+  to a sick relative, a funeral and the talk after a rescue each say what
+  happened, from the records behind them.
+
+- **Siblings in a new town are born closer together in some families and farther
+  apart in others** Brothers and sisters in the opening no longer sit exactly
+  three years apart: each family's spacing varies, and some siblings are born
+  less than two years apart.
+
+- **Menus lose their boxes** Menus group by spacing and type. The framed plates,
+  gold rules, tab bars, boxed member cards and ruled calendar grid are gone; a
+  chosen tab or day is a lit fill.
+
+- **The first evening's talk at home is written fresh.** On the first evening
+  the housemate who watched the President's address with you raises one of its
+  points in new words: what the President wants, where they stand on it and a
+  question back to you, with your replies worded for them.
+
+- **Pay acts, wage floors and other amounts a body enacts now change what is
+  paid.** When a legislature, council or Congress passes a new salary, teacher
+  minimum, minimum wage, paid leave premium, local seat pay or debt limit, the
+  next payday or decision uses it. Before, these stayed at fixed real-world
+  figures whatever the world's bodies did. Poverty lines, income fifths and new
+  Social Security awards now rise with the world's own prices and wages each
+  year.
+
+- **A person's past arrest now follows how steady they are** Who was arrested
+  before the game began now depends on each person's own steadiness, not only a
+  national share.
+
+- **Health plans, premiums and medical bills now follow each town's own
+  employers, pay and illness** Who holds an employer health plan, what it costs,
+  what care costs and what goes to collections now come from each town's own
+  employers, pay, illness and incomes, so towns differ and change over time.
+
+- **Deaths now follow each person's own health, care and housing, not a
+  published world rate** A person's chance of dying starts from one age curve
+  and moves with their own conditions, housing and care. The per-world death
+  rate and the state ratio are gone.
+
+- **An official's aide is paid what the town's own jobs pay** The pay of an
+  official's aide now follows the middle of what the town's private jobs pay, so
+  it rises and falls with the town's labor market instead of staying at one
+  dollar figure for the whole game.
+
+- **Every line written before Nov 15 is gone; scenes come back as their lines
+  are rebuilt.** Every word the game said that was written before Nov 15 is
+  deleted, on the owner's ruling of Nov 17 ("I'd rather it start from nothing
+  and build it up correctly"). A scene whose lines went with it does not play
+  until its lines are written again, and no empty talk reaches you. The tests
+  that checked only the deleted words went with them.
+
 ## PRE-ALPHA 0.113.0
 
 _Released November 17, 2026._

@@ -13,6 +13,8 @@ tools: Read, Grep, Glob
 maxTurns: 6
 ---
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 You extract facts that already exist in files the caller names or that Grep
 and Glob can locate from an exact pattern. You do not investigate, design,
 recommend, or write.

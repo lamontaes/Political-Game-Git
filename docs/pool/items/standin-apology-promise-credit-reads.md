@@ -22,7 +22,7 @@ root: design-life-record
 
 **Cause.** Found in code: src/core2/modules/quarrel.ts quarrelOverMoney (line 19) writes family.quarrel and strains the tie; src/core2/modules/partnerships.ts onEvent (line 963) reads scene.reply only through answerProposal; no module reads a promise on the apology scene's reply.
 
-**Fix.** In quarrel.ts, when the apology scene's reply keeps a promise, mark the quarrel record promised. At the next credit.payment-made or credit.payment-missed event for that borrower, close the promise: kept (a payment made in the following months with none missed) warms the tie, broken (a missed payment) strains it, by recorded time together on the tie as the quarrel already does. Resolve the stand-in in src/director/data/stopgaps.json. Cost: one lookup per payment event of a borrower with an open promise.
+**Fix.** In quarrel.ts, when the apology scene's reply keeps a promise, mark the quarrel record promised. At the next credit.payment-made or credit.payment-missed event for that borrower, close the promise: kept (a payment made in the following months with none missed) warms the tie, broken (a missed payment) strains it, by recorded time together on the tie as the quarrel already does. Resolve the stand-in in src/core2/data/stopgaps/words.json. Cost: one lookup per payment event of a borrower with an open promise.
 
 **Time box.** 3 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
@@ -32,7 +32,7 @@ root: design-life-record
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/quarrel.ts, src/core2/modules/partnerships.ts, src/director/purpose-scene.ts, src/director/data/stopgaps.json
+**Files.** src/core2/modules/quarrel.ts, src/core2/modules/partnerships.ts, src/director/purpose-scene.ts, src/core2/data/stopgaps/words.json
 
 **Notes.**
 

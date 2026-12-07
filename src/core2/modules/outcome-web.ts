@@ -6,9 +6,12 @@
  * On the 3rd of each month (the day after world-metrics writes the town's
  * economic row), and again the day a law takes effect, each place gets one
  * dated record: every cause the links read (engine records, the law in
- * force) and every outcome the web keeps, each its modeled base times its
- * links' factors. A link reads its cause as it stood `lagMonths` ago; an
- * outcome a link moves feeds the links that start from it the next month.
+ * force) and every outcome the web keeps. An outcome is a kept level: its
+ * place's opening level in the first month, and after that last month's
+ * level moved by the month's change in its links' push, so whatever else
+ * moved it (the town's own election, for turnout) stays in it. A link reads
+ * its cause as it stood `lagMonths` ago; an outcome a link moves feeds the
+ * links that start from it the next month.
  *
  * Nothing here draws a level or limits a factor. Engines that set a measure
  * themselves read the web's factor for it through `outcomeWebFactor`.
@@ -41,9 +44,9 @@ import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreEventInput, CoreModule, CoreState } from "../types";
 import { townMetrics, WORLD_METRICS_MODULE_ID } from "./world-metrics";
 import { schoolMeasure } from "../school-measures";
-import { propertyTaxRateInForce } from "../housing-property-tax";
-import { schoolsLineAboveBase } from "../school-budget-line";
-import { inTownChain } from "../laws-in-force";
+import { propertyTaxRateInForce } from "../housing-reads";
+import { schoolsLineAboveBase } from "../budgets-treasury";
+import { inTownChain } from "../laws-resolve";
 import { lawChain, lawInForce, LAWS_MODULE_ID } from "./laws";
 import {
   budgetLineAddedPct,
@@ -54,9 +57,13 @@ import {
   govMeasureRecord,
   snapMaximumChangePct,
 } from "../gov-measures";
-import { monthEvent } from "../outcome-news";
+import { monthEvent } from "./press";
 import { closedNewspapers } from "./press";
 import severityData from "../data/disasters/severity.json" with { type: "json" };
+import { ELECTIONS_MODULE_ID } from "../elections-reads";
+import { VOTING_MODULE_ID } from "../voting-module-id";
+import { store } from "./outcome-web-reads";
+export { outcomeWebFactor, placeOutcome } from "./outcome-web-reads";
 
 /** The disasters engine's news event for a disaster, which carries its severity (src/core2/modules/disasters.ts). */
 const DISASTER_KIND = "hazard.disaster";
@@ -102,6 +109,7 @@ const SCHOOL_MEASURED = new Set([
 ]);
 
 export { OUTCOME_WEB_MODULE_ID, WEB_LINKS };
+export { carriedLink } from "../outcome-web-model";
 /** The factor an engine in another family multiplies its own rate by (medical-bills.ts). */
 export { webReach, type WebReach } from "../outcome-web-reach";
 // The trace of laws the web carries into business prices, for the price engine.
@@ -125,6 +133,12 @@ export interface WebMonth {
   readonly bases: Readonly<Record<string, number>>;
   /** Each running link's effect: a proportional change, or for a level outcome, units added. */
   readonly effects: Readonly<Record<string, number>>;
+  /**
+   * Each kept outcome's push from its links this month: the product of their factors, or
+   * for a level outcome the units they add. Next month's level is this month's moved by
+   * the change in it.
+   */
+  readonly pushes?: Readonly<Record<string, number>>;
   /** Dated producer rows; null means the opening was read directly from live engine records. */
   readonly engineSources: Readonly<Record<string, string | null>>;
 }
@@ -150,7 +164,6 @@ function dateMonthsBefore(date: string, months: number): string {
   return `${monthKey(index)}-${day > LAST_SAFE_DAY ? LAST_SAFE_DAY : day}`;
 }
 
-const store = (api: CoreAPI) => api.moduleState(OUTCOME_WEB_MODULE_ID);
 const webState = (api: CoreAPI) =>
   store(api).table("state").get(STATE_ID) as WebState | undefined;
 const monthRow = (api: CoreAPI, placeId: string, month: string) =>
@@ -455,7 +468,9 @@ function causeAt(r: Reading, measure: string, index: number): number | null {
       ? rowAt(r, Math.min(index, r.index - 1))
       : undefined;
   if (keptOutcome(kept)) {
-    const base = baseOf(kept, r.stateKey, r.api.state.seed).value;
+    // Measured against the place's own opening level, not the published one.
+    const base =
+      r.first[kept] ?? baseOf(kept, r.stateKey, r.api.state.seed).value;
     const value = row?.values[kept] ?? base;
     if (!derived) return value;
     if (derived.suffix === ":pct-of-start")
@@ -555,6 +570,72 @@ function effectOf(r: Reading, link: WebLink): number | null {
   return effect === 0 ? 0 : effect;
 }
 
+/**
+ * The town's presidential turnout, from its own count: the share of the eligible voters
+ * the count reached, named and counted alike (the voting module's result row), for a
+ * presidential general election held after `since`. Null where none was.
+ */
+function townPresidentialTurnout(
+  api: CoreAPI,
+  placeId: string,
+  since: string | null,
+): { value: number; recordId: string } | null {
+  const core = api.state as CoreState;
+  if (
+    !core.modules.has(ELECTIONS_MODULE_ID) ||
+    !core.modules.has(VOTING_MODULE_ID) ||
+    core.people.get(core.playerId ?? "")?.placeId !== placeId
+  )
+    return null;
+  const results = api.moduleState(VOTING_MODULE_ID).table("results");
+  let found: { value: number; recordId: string; date: string } | null = null;
+  for (const contest of api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .rows() as unknown as readonly {
+    id: string;
+    officeId: string;
+    electionDate: string;
+  }[]) {
+    if (contest.officeId !== "office:US:president") continue;
+    const date = contest.electionDate;
+    if (date > core.date || (since !== null && date <= since)) continue;
+    const result = results.get(`result:${contest.id}`) as unknown as
+      | {
+          id: string;
+          namedTurnout: number;
+          namedEligible: number;
+          countedTurnout: number;
+          countedEligible: number;
+        }
+      | undefined;
+    const eligible =
+      (result?.namedEligible ?? 0) + (result?.countedEligible ?? 0);
+    if (!result || eligible <= 0) continue;
+    if (found && found.date >= date) continue;
+    found = {
+      value:
+        (SETTINGS.indexStart * (result.namedTurnout + result.countedTurnout)) /
+        eligible,
+      recordId: result.id,
+      date,
+    };
+  }
+  return found && { value: found.value, recordId: found.recordId };
+}
+
+/** Outcomes the town's own records set when they are made: the level is then the record. */
+const OWN_RECORDS: Readonly<
+  Record<
+    string,
+    (
+      api: CoreAPI,
+      placeId: string,
+      since: string | null,
+    ) => { value: number; recordId: string } | null
+  >
+> = { "voting.turnout-pct": townPresidentialTurnout };
+
 /** Compute and record one place's month. */
 function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
   const date = api.state.date;
@@ -598,22 +679,25 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
       newBaseline = true;
     }
   }
-  if (newBaseline)
-    baselines.put({
-      id: placeId,
-      date: opening?.date ?? date,
-      values: { ...bases },
-    });
   for (const measure of LAW_CAUSES)
     r.values[measure] = lawValue(api, measure.slice(LAW_PREFIX.length), date);
   const effects: Record<string, number> = {};
+  const pushes: Record<string, number> = {};
+  // Last month's record (the nearest earlier one): each outcome carries on from it.
+  const before = rowAt(r, r.index - 1);
   for (const outcome of KEPT_OUTCOMES) {
-    const base = baseOf(outcome, state.stateKey, api.state.seed).value;
-    // An engine's own record of the outcome stands as read (poverty).
-    if (engineOwned(outcome) && r.values[outcome] !== undefined) {
-      bases[outcome] = base;
-      continue;
+    // The place's own opening level, read once: the published level with this world's
+    // draw is the opening only (SG-WEB-opening-levels-published), never a level the
+    // world is rebuilt from.
+    if (bases[outcome] === undefined) {
+      // stopgapId: SG-WEB-opening-levels-published
+      api.stopgap("SG-WEB-opening-levels-published");
+      bases[outcome] = baseOf(outcome, state.stateKey, api.state.seed).value;
+      newBaseline = true;
     }
+    const base = bases[outcome];
+    // An engine's own record of the outcome stands as read (poverty).
+    if (engineOwned(outcome) && r.values[outcome] !== undefined) continue;
     const level = scaleOf(outcome) === "level";
     let product = 1,
       added = 0;
@@ -624,8 +708,27 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
       if (level) added += effect;
       else product *= 1 + effect;
     }
-    bases[outcome] = base;
-    r.values[outcome] = level ? base + added : base * product;
+    const push = level ? added : product;
+    pushes[outcome] = push;
+    const last = before?.values[outcome];
+    const lastPush = before?.pushes?.[outcome];
+    r.values[outcome] =
+      last === undefined || lastPush === undefined
+        ? level
+          ? base + added
+          : base * product
+        : level
+          ? last + (push - lastPush)
+          : lastPush > 0
+            ? last * (push / lastPush)
+            : base * product;
+    // The town's own record of the outcome, where one was made since last month, is
+    // the level from now on (the links go on moving it from there).
+    const own = OWN_RECORDS[outcome]?.(api, placeId, before?.date ?? null);
+    if (own) {
+      r.values[outcome] = own.value;
+      engineSources[outcome] = own.recordId;
+    }
     // An outcome the school engine measures stands on its records: the share
     // its students reached last school year, citing that record.
     const measured = SCHOOL_MEASURED.has(outcome)
@@ -636,6 +739,12 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
       engineSources[outcome] = measured.recordId;
     }
   }
+  if (newBaseline)
+    baselines.put({
+      id: placeId,
+      date: opening?.date ?? date,
+      values: { ...bases },
+    });
   const row: WebMonth = {
     id: `web:${placeId}:${month}`,
     placeId,
@@ -644,6 +753,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
     values: r.values,
     bases,
     effects,
+    pushes,
     engineSources,
   };
   store(api)
@@ -757,63 +867,3 @@ export const OUTCOME_WEB_MODULE: CoreModule = {
     schedule(api);
   },
 };
-
-/** A place's record of a measure in the latest month the web ran. */
-export function placeOutcome(
-  api: CoreAPI,
-  placeId: string,
-  measure: string,
-):
-  | {
-      value: number;
-      base?: number;
-      month: string;
-      recordId: string;
-      engineRecordId: string | null;
-    }
-  | undefined {
-  // A world without the web (a small test world) has no conditions to read.
-  if (!(api.state as CoreState).modules.has(OUTCOME_WEB_MODULE_ID))
-    return undefined;
-  const rows = store(api)
-    .table("months")
-    .query("byPlace", [placeId]) as unknown as readonly WebMonth[];
-  const latest = [...rows].sort((a, b) => b.month.localeCompare(a.month))[0];
-  const value = latest?.values[measure];
-  return latest && value !== undefined
-    ? {
-        value,
-        base: latest.bases[measure],
-        month: latest.month,
-        recordId: latest.id,
-        engineRecordId: latest.engineSources?.[measure] ?? null,
-      }
-    : undefined;
-}
-
-/**
- * The web's factor on a measure in a place: the multiplier its running links
- * put on the measure's base this month (1 where nothing moves it). An engine
- * that sets the measure itself (births, crime, rents) multiplies by this.
- */
-export function outcomeWebFactor(
-  api: CoreAPI,
-  placeId: string,
-  measure: string,
-): number {
-  const record = placeOutcome(api, placeId, measure);
-  if (!record || !record.base) return 1;
-  return scaleOf(measure) === "level" ? 1 : record.value / record.base;
-}
-
-/**
- * A researched link's row, for the engine that carries it (the row's
- * `carriedBy` names that engine): the engine applies the row's size to its
- * own records and the web does not run the link.
- */
-export function carriedLink(key: string): WebLink {
-  const link = WEB_LINKS.find((row) => row.key === key);
-  if (!link?.carriedBy || link.size === null)
-    throw new Error(`${key} is not a carried link with a researched size`);
-  return link;
-}

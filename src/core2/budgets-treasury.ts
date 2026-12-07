@@ -11,23 +11,14 @@
  * short. Social Security paid in town follows the federal line.
  */
 import { publicPayTreasuries } from "./public-work-pay";
-import {
-  lineAdders,
-  linePayers,
-  registerLineAdditions,
-  registerLinePayments,
-  registerTreasuryRule,
-  treasuryRules,
-  type LineAddition,
-} from "./budgets-line-payers";
+import { type LineAddition } from "./budgets-line-payers";
 import spendingData from "./data/budgets/treasury-spending.json" with { type: "json" };
 import payeeData from "./data/budgets/spending-payees.json" with { type: "json" };
 import debtData from "./data/budgets/federal-debt.json" with { type: "json" };
 import federalBudget from "../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
-import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import payerData from "./data/budgets/revenue-payers.json" with { type: "json" };
 import type { CoreAPI, CoreState, OrganizationInput, Source } from "./types";
-import { townOutsideOf } from "./opening-outside-market";
+import { outsideMarketAccount, townOutsideOf } from "./opening-outside-market";
 import type { ModuleRow } from "./module-data";
 import {
   BUDGETS_MODULE_ID,
@@ -41,14 +32,19 @@ import {
   type BudgetRow,
   type GovernmentRow,
 } from "./modules/budgets";
-import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
+import {
+  appliedOn,
+  lawApplied,
+  lawNoLongerApplies,
+  emitLawEffectLearned,
+} from "./law-reach/applied";
 import { LAWS_MODULE_ID, lawChain, lawInForce, webReach } from "./modules/laws";
 import {
   countedRetirementAwards,
   rerateCountedRetirement,
   residentsRuntime,
 } from "./modules/residents";
-import { countedJobHeads, countedJobsOf } from "./residents-economy";
+import { countedJobHeads, countedJobsOf } from "./modules/residents";
 import { setRecipientIncomeAmount } from "./finance-state";
 import { retirementClaims } from "./modules/retirement-claims";
 import {
@@ -57,6 +53,66 @@ import {
   storiesHeard,
   type Story,
 } from "./modules/news";
+import { carriersOf, fieldsOf } from "./module-fields";
+import { allCountryStates, allMacroMonths, macroMonthAt } from "./macro-reads";
+import { lawRowById } from "./modules/laws-reads";
+export { cutRibbon, ribbonsToCut } from "./modules/projects";
+export { employerArrears, profitTaxArrears } from "./modules/employer-taxes";
+export type {
+  EmployerTaxRecord,
+  ProfitTaxRecord,
+} from "./modules/employer-taxes";
+export {
+  bankDepositLiability,
+  drawSavingsToCover,
+  moveBankDeposit,
+} from "./accounts";
+export { financeIndex } from "./finance-state";
+export {
+  FinancePlanningSession,
+  guardWorkFinanceResult,
+  prepareWorkFinancePlan,
+} from "./finance-plan";
+export type { PreparedFinancePlan, PreparedWorkFinance } from "./finance-plan";
+export { cashJournalParameters } from "./cash-host";
+export {
+  admitSelectedCashAct,
+  cancelUncompletedCashAct,
+  resolveSelectedCashAct,
+} from "./act-cash";
+export type { CashActSelection } from "./act-cash";
+export {
+  admitCompositeFinanceCreditSources,
+  cancelCompositeFinanceCreditSources,
+  ensureFinanceCashModule,
+  finishCompositeFinanceCreditSources,
+  releaseCompositeFinanceCreditSources,
+  resolveCompositeFinanceCreditSources,
+} from "./finance-cash";
+export type { CreditReceipt } from "./finance-types";
+export { recordIncomeTaxApplied } from "./tax-applied";
+export {
+  businessAvailableCredit,
+  endRecipientIncomeAtDeath,
+  handOverContractsAtDeath,
+} from "./finance-state";
+export type {
+  BusinessBooksState,
+  ResidentWageShortfall,
+} from "./finance-types";
+export { bankDeposit, personOutflowsForMonth } from "./accounts";
+export { openOutsideBudgets } from "./modules/outside-budgets";
+export { openEmployerTaxes } from "./modules/employer-taxes";
+export { openContracts } from "./modules/contracts";
+export { openProjects } from "./modules/projects";
+export { transferCash } from "./world-transfer";
+export { CONTRACTS_MODULE_ID, OWNER_RELATION } from "./modules/contracts";
+export type { ContractAwardRow } from "./modules/contracts";
+export { FinanceReadGuard } from "./finance-plan";
+export { ACCOUNTS_MODULE } from "./accounts";
+export { PURCHASE_TAX_MODULE } from "./modules/purchase-tax";
+export { schoolsLineAboveBase } from "./school-budget-line";
+export { transfer, transferSplit } from "./accounts";
 
 type Tagged = { value: number; tag: string; source: string; spread?: number[] };
 const DATA = spendingData as unknown as {
@@ -69,6 +125,7 @@ const DATA = spendingData as unknown as {
   aid: {
     flows: { payer: string; payee: string; revenueLine: string }[];
     fromLines: Record<string, string[]>;
+    matchLines: Record<string, string>;
   };
   providers: {
     lines: Record<
@@ -266,40 +323,18 @@ const INTEREST_LINE = "interest";
 const BORROWING_COST = "gov.borrowing-cost";
 
 /**
- * A state's rate on its debt: its interest on general debt over its debt
- * outstanding, both from the Census Bureau's state finances
- * (public-budget-bases.json). A place the survey leaves out (a territory, or
- * D.C., which reports no state debt) takes the median of the states that
- * report both, as an estimate.
+ * What a state pays to borrow, as a fraction a year: the world's own long
+ * Treasury yield in the last completed month (the macro record's
+ * treasury10Pct, a percent). A state borrows at that yield plus its own
+ * spread, so a law that moves the spread moves the cost by its share of the
+ * yield. None where the world keeps no macro record yet.
  */
-const STATE_DEBT_RATES: ReadonlyMap<string, number> = (() => {
-  const places = (
-    budgetBases as unknown as {
-      places: Record<
-        string,
-        { state?: { debt?: number; spending?: { interest?: number } } }
-      >;
-    }
-  ).places;
-  const rates = new Map<string, number>();
-  for (const [key, place] of Object.entries(places)) {
-    const debt = place.state?.debt ?? 0;
-    const interest = place.state?.spending?.interest ?? 0;
-    if (debt > 0 && interest > 0) rates.set(key, interest / debt);
-  }
-  return rates;
-})();
-/** A state's rate on its debt, or the states' median where the survey has none (an estimate). */
-export function stateDebtRate(stateKey: string): number {
-  return STATE_DEBT_RATES.get(stateKey) ?? MEDIAN_STATE_DEBT_RATE;
+export function stateBorrowingRate(api: CoreAPI): number | undefined {
+  const drivers = budgetDrivers(api);
+  return drivers ? drivers.yield / PERCENT : undefined;
 }
-const MEDIAN_STATE_DEBT_RATE = (() => {
-  const sorted = [...STATE_DEBT_RATES.values()].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2
-    ? sorted[mid]!
-    : (sorted[mid - 1]! + sorted[mid]!) / 2;
-})();
+/** A percent is one hundredth (the unit the macro record keeps its yields in). */
+const PERCENT = 100;
 
 /**
  * The share of its planned interest a state owes this month: the outcome
@@ -316,7 +351,8 @@ function interestFactor(api: CoreAPI): number {
   // whole interest line at once, not only the bonds issued after it, and only
   // the state's; no record keeps a government's bonds by issue date.
   api.stopgap("SG-EFFECT-WEB-prices-gov-borrowing");
-  const rate = stateDebtRate(chain.stateKey);
+  const rate = stateBorrowingRate(api);
+  if (rate === undefined) return 1;
   return Math.max(
     0,
     1 + added / treasuryParameter("basisPointsPerUnit") / rate,
@@ -354,11 +390,13 @@ function townResidents(api: CoreAPI): number {
 
 /** The town's residents as a share of the government's (1 for the town's own). */
 export function townShareOf(api: CoreAPI, gov: GovernmentRow): number {
-  if (gov.level === "city") return 1;
+  // A city governs the town and no more, except an island municipality, which
+  // governs every village it covers (its row is sized by all of them).
   const residents =
     gov.level === "federal"
       ? treasuryParameter("usResidents2024")
       : gov.residents;
+  if (gov.level === "city" && !(residents > townResidents(api))) return 1;
   return residents > 0 ? Math.min(1, townResidents(api) / residents) : 0;
 }
 
@@ -378,6 +416,24 @@ export function outsideAccountOf(api: CoreAPI): string | undefined {
   return (
     townOutsideOf(orgs, town) ?? orgs.find((o) => o.outsideFlow !== undefined)
   )?.id;
+}
+
+/**
+ * The outside account, opened when public money is the first thing to come
+ * from beyond the town: a town whose firms keep no books has bought and sold
+ * nothing outside yet, so its one outside account (`outsideMarketAccount`)
+ * opens with the treasury's opening stock, as a campaign's first purchase
+ * from outside opens it (campaigns.ts, `outsideSeller`).
+ */
+export function openOutsideAccountOf(api: CoreAPI): string {
+  const found = outsideAccountOf(api);
+  if (found) return found;
+  const account = outsideMarketAccount(
+    lawChain(api).townPlaceId,
+    api.state.date,
+  );
+  api.addOrganization(account);
+  return account.id;
 }
 
 /**
@@ -409,12 +465,7 @@ export function lineForPost(
 // The registry of in-town engines that pay a line this month without a payday
 // lives in a leaf module: engines register at import time, and a registry held
 // here was read before it was set when an engine's file was entered first.
-export {
-  registerLineAdditions,
-  registerLinePayments,
-  registerTreasuryRule,
-  type LineAddition,
-};
+export type { LineAddition };
 
 /** The recorded payment of a bill's carried change to a line. */
 const BILL_LINE_PAID = "budget-line-paid";
@@ -425,8 +476,8 @@ function lawsOnLine(
   gov: GovernmentRow,
   line: string,
 ): LineAddition[] {
-  const out = lineAdders
-    .flatMap((a) => a.additions(api, gov))
+  const out = fieldsOf(api.state, "lineAdditions")
+    .flatMap((a) => a.additions(api, gov) as readonly LineAddition[])
     .filter((a) => a.line === line);
   const carried = enactedBudgetChanges(api, gov.id)[line] ?? 0;
   const by = carried > 0 ? carriedMeasureOf(api, gov.id, line) : null;
@@ -438,6 +489,49 @@ function lawsOnLine(
       annualMinor: carried,
       what: BILL_LINE_PAID,
     });
+  return out;
+}
+
+/**
+ * What a bill that moved a federal grant line adds to the line a state, county
+ * or town spends that grant on (`DATA.aid.matchLines`): the receiver's federal
+ * aid for the year, times the share of the federal grant lines' base the bill
+ * moved. This is the same share `grantLineChanges` pays on top of the base aid
+ * each month, so the line rises by the dollars that arrive for it.
+ */
+export function grantPassThrough(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  revenueMinor: Readonly<Record<string, number>>,
+): Readonly<Record<string, number>> {
+  const flow = DATA.aid.flows.find(
+    (f) => f.payer === "federal" && f.payee === gov.level,
+  );
+  const aid = flow ? (revenueMinor[flow.revenueLine] ?? 0) : 0;
+  if (aid <= 0) return {};
+  const federalGov = governments(api).find((g) => g.level === "federal");
+  const budget = federalGov
+    ? budgetsOf(api, federalGov.id)
+        .filter((b) => b.startsOn <= api.state.date)
+        .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0]
+    : undefined;
+  if (!federalGov || !budget) return {};
+  const fy = Number(budget.startsOn.slice(0, 4));
+  const grantLines = DATA.aid.fromLines["federal"] ?? [];
+  const baseTotal = grantLines.reduce(
+    (n, line) => n + lineWithoutBills(api, federalGov, fy, line),
+    0,
+  );
+  if (baseTotal <= 0) return {};
+  const out: Record<string, number> = {};
+  for (const [grantLine, spentOn] of Object.entries(DATA.aid.matchLines)) {
+    const byBills =
+      (budget.spendingMinor[grantLine] ?? 0) -
+      lineWithoutBills(api, federalGov, fy, grantLine);
+    if (byBills === 0) continue;
+    out[spentOn] =
+      (out[spentOn] ?? 0) + Math.round((aid * byBills) / baseTotal);
+  }
   return out;
 }
 
@@ -1020,10 +1114,10 @@ export interface ContractAwarder {
     payment: { readonly id: string; readonly amountMinor: number },
   ): void;
 }
-let contractAwarder: ContractAwarder | null = null;
-/** The contracts module registers how a government's body chooses among bids. */
-export function registerContractAwarder(awarder: ContractAwarder): void {
-  contractAwarder = awarder;
+/** How a government's body chooses among bids: the contracts module carries it (`contractAwarder`). */
+function contractAwarderOf(api: CoreAPI): ContractAwarder | undefined {
+  return carriersOf(api.state, "contractAwarder")[0]?.contractAwarder as
+    ContractAwarder | undefined;
 }
 
 /** What this treasury couldn't cover of its opening employers' wages, by the core's own record. */
@@ -1044,6 +1138,8 @@ export interface CountryWithholding {
   readonly month: number;
   readonly federalIncome: number;
   readonly federalPayroll: number;
+  /** The mean month of the federal income tax the tier withheld over its last twelve months (the year a re-budgeted plan was set from). */
+  readonly yearMeanFederalIncome: number;
 }
 /**
  * What the country tier's states withheld in the last month each stepped, read from the macro
@@ -1056,25 +1152,35 @@ function countryWithholdingOf(api: CoreAPI): CountryWithholding | undefined {
   let month = 0;
   let federalIncome = 0;
   let federalPayroll = 0;
-  for (const row of api.moduleState("macro").table("countryStates").rows()) {
-    const moved = (
-      row as unknown as {
-        whatMoved: {
-          month: number;
-          withheld: { level: string; tax: string; dollars: number }[];
-        }[];
-      }
-    ).whatMoved;
+  const incomeByMonth = new Map<number, number>();
+  for (const row of allCountryStates(api)) {
+    const moved = row.whatMoved;
     const last = moved[moved.length - 1];
     if (!last) continue;
     month = Math.max(month, last.month);
+    for (const step of moved)
+      for (const line of step.withheld)
+        if (line.level === "federal" && line.tax === "income")
+          incomeByMonth.set(
+            step.month,
+            (incomeByMonth.get(step.month) ?? 0) + line.dollars,
+          );
     for (const line of last.withheld) {
       if (line.level !== "federal") continue;
       if (line.tax === "income") federalIncome += line.dollars;
       else federalPayroll += line.dollars;
     }
   }
-  return month > 0 ? { month, federalIncome, federalPayroll } : undefined;
+  const lastYear = [...incomeByMonth.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .slice(-treasuryParameter("monthsPerYear"))
+    .map(([, dollars]) => dollars);
+  const yearMeanFederalIncome = lastYear.length
+    ? lastYear.reduce((a, v) => a + v, 0) / lastYear.length
+    : 0;
+  return month > 0
+    ? { month, federalIncome, federalPayroll, yearMeanFederalIncome }
+    : undefined;
 }
 
 /**
@@ -1141,21 +1247,33 @@ function standingDue(api: CoreAPI, account: string, date: string): number {
     );
 }
 
+/** The law series that sets the statutory debt limit, in dollars of total public debt. */
+export const DEBT_LIMIT = "debt-limit";
+
 /**
  * The statutory debt limit in this world's debt held by the public: the
  * public-held debt at the last record plus the room the limit leaves over the
- * total debt then (P.L. 119-21 sec. 72001: $41.1 trillion), moved by the same
- * factor that sized this world's opening debt.
+ * total debt then, moved by the same factor that sized this world's opening
+ * debt. The limit is the one Congress has in force (`DEBT_LIMIT`); before any
+ * act sets it, the opening one (P.L. 119-21 sec. 72001: $41.1 trillion).
+ * stopgapId: SG-LAWS-debt-limit-opening-statute
  */
-function debtLimitMinor(holders: readonly DebtRow[]): number {
+function debtLimitMinor(api: CoreAPI, holders: readonly DebtRow[]): number {
   const budget = federalBudget as unknown as {
     debtHeldByPublic: Record<string, number>;
     totalPublicDebt: Record<string, number>;
     debtLimit: number;
   };
+  const enacted = api.state.modules.has(LAWS_MODULE_ID)
+    ? lawInForce(api, DEBT_LIMIT).levels.find(
+        (l) => l.level === "federal" && typeof l.row?.value === "number",
+      )?.row
+    : undefined;
+  if (!enacted) api.stopgap("SG-LAWS-debt-limit-opening-statute");
+  const limit = enacted?.value ?? budget.debtLimit;
   const held = budget.debtHeldByPublic[DEBT.balanceAsOf] ?? 0;
   const lastDate = Object.keys(budget.totalPublicDebt).sort().pop()!;
-  const room = budget.debtLimit - budget.totalPublicDebt[lastDate]!;
+  const room = limit - budget.totalPublicDebt[lastDate]!;
   const opening = holders.reduce(
     (n, h) => n + balanceOf(h) - borrowedOf(h) + h.repaidMinor,
     0,
@@ -1168,7 +1286,7 @@ function debtLimitMinor(holders: readonly DebtRow[]): number {
 
 /** The statutory debt limit in this world's public-held debt, in minor units, for tests and screens. */
 export function federalDebtLimit(api: CoreAPI): number {
-  return debtLimitMinor(federalDebtOf(api));
+  return debtLimitMinor(api, federalDebtOf(api));
 }
 
 const PAY_FOR_DEBT_LIMIT =
@@ -1202,7 +1320,7 @@ function borrowFederal(
     const owed = holders.reduce((n, h) => n + balanceOf(h), 0);
     amountMinor = Math.max(
       0,
-      Math.min(wantedMinor, debtLimitMinor(holders) - owed),
+      Math.min(wantedMinor, debtLimitMinor(api, holders) - owed),
     );
     // The law reached the U.S. Treasury: its borrowing is held to the room under the limit.
     if (limitLaw.governing)
@@ -1276,16 +1394,43 @@ export function fundFederalStanding(api: CoreAPI, todayMinor = 0): void {
  * every government's base until the states' own bases are read from the
  * regional rows.)
  */
-/** The day the plan was calibrated: the start of the government's first budget, which every later plan repeats. */
-function firstBudgetStart(
-  api: CoreAPI,
-  governmentId: string,
-  fallback: string,
-): string {
-  let first = fallback;
-  for (const row of budgetsOf(api, governmentId))
-    if (row.startsOn < first) first = row.startsOn;
-  return first;
+/**
+ * The revenue lines another government's budget pays into (federal aid, a state's local aid). What a treasury
+ * receives on them is set by the payer's budget and by any law that moves the line, never by this government's own
+ * collections, so a government's receipts for its own next budget leave them out.
+ */
+export function aidRevenueLines(): ReadonlySet<string> {
+  return new Set(DATA.aid.flows.map((f) => f.revenueLine));
+}
+
+/**
+ * What the world's own people, prices, debt and borrowing cost stand at in the last completed month: the drivers a
+ * federal budget's lines move with from one year to the next (people the household lines reach, prices every
+ * purchase is made at, the debt and its yield for interest). A budget row keeps the drivers it was written with, so
+ * next year's budget reads the ratio, never a published level. None when the world keeps no macro record yet.
+ */
+export interface BudgetDrivers {
+  readonly people: number;
+  readonly prices: number;
+  readonly debt: number;
+  readonly yield: number;
+}
+export function budgetDrivers(api: CoreAPI): BudgetDrivers | undefined {
+  if (!(api.state as CoreState).modules.has("macro")) return undefined;
+  const debt = federalDebtOf(api).reduce((n, h) => n + balanceOf(h), 0);
+  const months = allMacroMonths(api);
+  let last: (typeof months)[number] | undefined;
+  for (const m of months) if (!last || m.month > last.month) last = m;
+  let people = 0;
+  for (const row of allCountryStates(api))
+    for (const cell of row.cells ?? []) people += cell.people;
+  if (people <= 0 || !last || debt <= 0) return undefined;
+  return {
+    people,
+    prices: last.priceIndex,
+    debt,
+    yield: Math.max(0.01, last.treasury10Pct),
+  };
 }
 
 export function taxBaseIndex(
@@ -1295,10 +1440,7 @@ export function taxBaseIndex(
 ): number {
   if (!(api.state as CoreState).modules.has("macro")) return 1;
   api.stopgap("SG-GOV-outside-revenue-base-national");
-  const months = api.moduleState("macro").table("months");
-  const row = (month: string) =>
-    months.get(`macro-month:${month}`) as unknown as
-      { payrollJobsThousands: number; hourlyEarnings: number } | undefined;
+  const row = (month: string) => macroMonthAt(api, month);
   const base = row(budgetStartsOn.slice(0, 7));
   const now = row(lastMonth);
   if (!base || !now) return 1;
@@ -1344,18 +1486,25 @@ function tierBaseOf(
   api: CoreAPI,
   gov: GovernmentRow,
   tier: CountryWithholding,
+  budget: BudgetRow,
 ): number | undefined {
-  const id = `${gov.id}:individualIncomeTax`;
+  // Each budget's plan has its own base: the opening plan is the tax in the month it was first read; a plan
+  // re-budgeted from a year's collections is that year's mean month, so growth is counted once, not again each year.
+  const id = `${gov.id}:individualIncomeTax:${budget.id}`;
   const kept = table(api, "tierBases").get(id) as unknown as
     { dollars: number } | undefined;
   if (kept) return kept.dollars > 0 ? kept.dollars : undefined;
-  if (tier.federalIncome <= 0) return undefined;
+  const rebudgeted =
+    budget.revenuePlanMonth !== undefined &&
+    budget.revenuePlanMonth !== budget.startsOn.slice(0, 7);
+  const dollars = rebudgeted ? tier.yearMeanFederalIncome : tier.federalIncome;
+  if (dollars <= 0) return undefined;
   table(api, "tierBases").put({
     id,
-    dollars: tier.federalIncome,
+    dollars,
     month: tier.month,
   } as unknown as ModuleRow);
-  return tier.federalIncome;
+  return dollars;
 }
 
 /**
@@ -1433,7 +1582,15 @@ function payFromTier(
 export function closeTreasuries(api: CoreAPI, source: Source): void {
   const outside = outsideAccountOf(api);
   if (!outside) return;
-  for (const rule of treasuryRules) rule(api);
+  const c = openClose(api, source, outside);
+  payOutsideRevenue(c);
+  payNamedInstallments(c);
+  closeEachTreasury(c);
+}
+
+/** What the close reads once: the parameters, the governments in order, each one's budget, the aid lines and the country tier's withholding. */
+function openClose(api: CoreAPI, source: Source, outside: string) {
+  for (const rule of fieldsOf(api.state, "treasuryRule")) rule(api);
   const accounts = api.accounts();
   const date = api.state.date;
   const months = treasuryParameter("monthsPerYear");
@@ -1452,9 +1609,46 @@ export function closeTreasuries(api: CoreAPI, source: Source): void {
   if (tier)
     for (const gov of govs) {
       if (gov.level !== "federal") continue;
-      const base = tierBaseOf(api, gov, tier);
+      const federal = budgets.get(gov.id);
+      if (!federal) continue;
+      const base = tierBaseOf(api, gov, tier, federal);
       if (base !== undefined) tierBase.set(gov.id, base);
     }
+  return {
+    api,
+    source,
+    outside,
+    accounts,
+    date,
+    months,
+    govs,
+    budgets,
+    aided,
+    fromOutside,
+    namedCollected,
+    tier,
+    tierBase,
+  };
+}
+
+type Close = ReturnType<typeof openClose>;
+
+/** The outside revenue each treasury takes in, and the country tier's withholding where the tier carries it. */
+function payOutsideRevenue(c: Close): void {
+  const {
+    api,
+    source,
+    outside,
+    accounts,
+    date,
+    govs,
+    budgets,
+    aided,
+    fromOutside,
+    namedCollected,
+    tier,
+    tierBase,
+  } = c;
   for (const gov of govs) {
     const budget = budgets.get(gov.id);
     if (!budget) continue;
@@ -1495,6 +1689,20 @@ export function closeTreasuries(api: CoreAPI, source: Source): void {
       amountMinor: receipt.paidMinor,
     } as unknown as ModuleRow);
   }
+}
+
+/** The taxes with named payers: each installment due last month, paid by its group of payers. */
+function payNamedInstallments(c: Close): void {
+  const {
+    api,
+    source,
+    outside,
+    accounts,
+    date,
+    govs,
+    budgets,
+    namedCollected,
+  } = c;
   // The taxes with named payers: each installment due last month is paid by
   // its group of payers, the due date recorded.
   const lastMonth = new Date(
@@ -1514,7 +1722,7 @@ export function closeTreasuries(api: CoreAPI, source: Source): void {
       // The plan's installment moved by the economy's tax base since the budget year began.
       const baseIndex = taxBaseIndex(
         api,
-        firstBudgetStart(api, gov.id, budget.startsOn),
+        budget.revenuePlanMonth ?? budget.startsOn.slice(0, 7),
         lastMonth,
       );
       const installment = Math.round(
@@ -1558,425 +1766,105 @@ export function closeTreasuries(api: CoreAPI, source: Source): void {
       );
     }
   }
+}
+
+/** What the close sets up for every treasury: who provides each line's work, the aid received, the rows recorded for the laws that raised a line, and a line sum. */
+function openRun(c: Close) {
+  const { api } = c;
   const providers = providersIndex(api);
   const aidReceived = new Map<string, number>();
   // The rows the laws that raised a line were recorded on this close, and the
   // keys they could have been recorded under.
   const lineLawRows = new Set<string>();
-  const lineLawKeys = new Set(lineAdders.flatMap((a) => a.keys));
+  const lineLawKeys = new Set(
+    fieldsOf(api.state, "lineAdditions").flatMap((a) => a.keys),
+  );
   const total = (lines: Readonly<Record<string, number>>) =>
     Object.values(lines).reduce((a, b) => a + b, 0);
-  for (const gov of govs) {
-    const budget = budgets.get(gov.id);
-    if (!budget) continue;
-    // Where the finances record a jurisdiction's whole government at a lower
-    // level (one government doing both jobs), this treasury carries no lines
-    // of its own: what it collects passes to the government below that
-    // carries the budget.
-    if (!total(budget.spendingMinor) && !total(budget.revenueMinor)) {
-      const carrier = govs.find(
-        (g) =>
-          LEVEL_ORDER[g.level] > LEVEL_ORDER[gov.level] &&
-          total(budgets.get(g.id)?.spendingMinor ?? {}) > 0,
-      );
-      const main = accounts.main(gov.organizationId);
-      const held = Math.max(0, accounts.balance(main));
-      const paymentIds: string[] = [];
-      if (carrier && held > 0) {
-        const id = `treasury-aid:${gov.id}:${carrier.id}:passThrough:${date}`;
-        const paid = accounts.transfer({
-          id,
-          from: main,
-          to: accounts.main(carrier.organizationId),
-          amountMinor: held,
-          reasonKey: "treasury-aid",
-          source,
-        }).paidMinor;
-        aidReceived.set(carrier.id, (aidReceived.get(carrier.id) ?? 0) + paid);
-        paymentIds.push(id);
-      }
-      table(api, "treasuryMonths").put({
-        id: `treasury-month:${gov.id}:${date}`,
-        governmentId: gov.id,
-        date,
-        budgetId: budget.id,
-        revenueFromOutsideMinor: fromOutside.get(gov.id) ?? 0,
-        collectedMinor: collectedThisMonth(
-          api,
-          gov,
-          (fromOutside.get(gov.id) ?? 0) +
-            (namedCollected.get(gov.id) ?? 0) +
-            (aidReceived.get(gov.id) ?? 0),
-        ),
-        publicPayShortfallMinor: publicPayShortfallOf(api, gov),
-        aidReceivedMinor: aidReceived.get(gov.id) ?? 0,
-        aidPaidMinor: carrier ? held : 0,
-        borrowedMinor: 0,
-        borrowedByHolder: {},
-        interestByHolder: {},
-        lines: {},
-        paymentIds,
-      } satisfies TreasuryMonthRow as unknown as ModuleRow);
-      continue;
-    }
-    const sinceClose = sinceCloseOf(api, gov.id);
-    const since = sinceClose.lines;
-    const chargedSince = sinceClose.charged ?? {};
-    table(api, "sinceClose").put({ id: gov.id, lines: {} } as ModuleRow);
-    const inTown: Record<string, number> = { ...since };
-    for (const payer of linePayers)
-      for (const [line, minor] of Object.entries(payer(api, gov)))
-        inTown[line] = (inTown[line] ?? 0) + minor;
-    // A line pays its twelfth and whatever it fell short last month.
-    const owed =
-      (
-        table(api, "arrears").get(gov.id) as unknown as
-          { lines: Record<string, number> } | undefined
-      )?.lines ?? {};
-    const due: Record<string, number> = {};
-    // A state's interest this month is its twelfth at what it now pays to borrow.
-    const interest = gov.level === "state" ? interestFactor(api) : 1;
-    for (const [line, amount] of Object.entries(budget.spendingMinor))
-      due[line] = Math.round(
-        (amount / months) * (line === INTEREST_LINE ? interest : 1),
-      );
-    for (const [line, minor] of Object.entries(owed))
-      due[line] = (due[line] ?? 0) + minor;
-    // Aid to each lower treasury, charged to the lines that carry it.
-    const aid: AidPayment[] = [];
-    for (const flow of DATA.aid.flows) {
-      if (flow.payer !== gov.level) continue;
-      for (const to of govs.filter((g) => g.level === flow.payee)) {
-        const minor = Math.round(
-          (budgets.get(to.id)?.revenueMinor[flow.revenueLine] ?? 0) / months,
-        );
-        if (minor > 0) aid.push({ to, line: flow.revenueLine, minor });
-      }
-    }
-    // A bill that moved a grant line moves that line's part of the aid: a
-    // raise is paid on top, under the bill's own payment id; a cut comes off.
-    const lineChanges =
-      gov.level === "federal"
-        ? grantLineChanges(api, gov, budget, aid)
-        : { added: [], cut: [] };
-    const lineAid = lineChanges.added;
-    const baseAidTotal = aid.reduce((s, a) => s + a.minor, 0);
-    aid.push(...lineAid);
-    const aidTotal = aid.reduce((s, a) => s + a.minor, 0);
-    const fromLines = (DATA.aid.fromLines[gov.level] ?? []).filter(
-      (l) => (due[l] ?? 0) > 0,
+  return { ...c, providers, aidReceived, lineLawRows, lineLawKeys, total };
+}
+type Run = ReturnType<typeof openRun>;
+type Gov = Close["govs"][number];
+type Budget = NonNullable<ReturnType<Close["budgets"]["get"]>>;
+type Planned = ReturnType<typeof planTreasury>;
+type Funded = Planned & ReturnType<typeof fundTreasury>;
+
+/** Each treasury's own close, in the order of the governments. */
+function closeEachTreasury(c: Close): void {
+  const r = openRun(c);
+  for (const gov of r.govs) closeTreasury(r, gov);
+  settleClose(r);
+}
+
+/** The close's last words: the reserves swept, the federal surplus repaid, the line laws ended, Social Security's level applied and the landed money attributed. */
+function settleClose(r: Run): void {
+  const {
+    api,
+    source,
+    outside,
+    date,
+    govs,
+    budgets,
+    lineLawRows,
+    lineLawKeys,
+  } = r;
+  sweepReserves(api, govs, budgets, outside, date, source);
+  repayFederalSurplus(api, govs, outside, date);
+  endLineLaws(api, lineLawKeys, lineLawRows);
+  applySocialSecurityLevel(api);
+  attributeLanded(api);
+}
+
+/** One treasury's close: it carries its lines or passes them on, plans the month, pays it and keeps it. */
+function closeTreasury(r: Run, gov: Gov): void {
+  const budget = r.budgets.get(gov.id);
+  if (!budget) return;
+  if (carryThrough(r, gov, budget)) return;
+  const planned = planTreasury(r, gov, budget);
+  const funded = { ...planned, ...fundTreasury(r, gov, budget, planned) };
+  keepTreasuryMonth(r, gov, budget, funded);
+}
+
+/** A treasury that carries no lines of its own passes what it collected to the government below that carries the budget. */
+function carryThrough(r: Run, gov: Gov, budget: Budget): boolean {
+  const {
+    api,
+    source,
+    accounts,
+    date,
+    govs,
+    budgets,
+    fromOutside,
+    namedCollected,
+    aidReceived,
+    total,
+  } = r;
+  // Where the finances record a jurisdiction's whole government at a lower
+  // level (one government doing both jobs), this treasury carries no lines
+  // of its own: what it collects passes to the government below that
+  // carries the budget.
+  if (!total(budget.spendingMinor) && !total(budget.revenueMinor)) {
+    const carrier = govs.find(
+      (g) =>
+        LEVEL_ORDER[g.level] > LEVEL_ORDER[gov.level] &&
+        total(budgets.get(g.id)?.spendingMinor ?? {}) > 0,
     );
-    const fromDue = fromLines.reduce((s, l) => s + due[l]!, 0);
-    const aidCharged: Record<string, number> = {};
-    let charged = 0;
-    fromLines.forEach((line, i) => {
-      const share =
-        i === fromLines.length - 1
-          ? Math.min(due[line]!, baseAidTotal - charged)
-          : Math.min(
-              due[line]!,
-              Math.round((baseAidTotal * due[line]!) / fromDue),
-            );
-      aidCharged[line] = Math.max(0, share);
-      charged += aidCharged[line]!;
-    });
-    // What a bill added to a line's aid is charged to that line.
-    for (const a of lineAid)
-      aidCharged[a.from!] = Math.min(
-        due[a.from!] ?? 0,
-        (aidCharged[a.from!] ?? 0) + a.minor,
-      );
-    // The town's share of each line's purchases, to the town's businesses.
-    const share = townShareOf(api, gov);
-    const awarded: Record<string, ContractAward> = {};
-    const plan: Record<string, { providers: number; outside: number }> = {};
-    for (const [line, d] of Object.entries(due)) {
-      const left = Math.max(
-        0,
-        d - (inTown[line] ?? 0) - (aidCharged[line] ?? 0),
-      );
-      const rule = DATA.providers.lines[line];
-      const firms = rule
-        ? rule.classifications.flatMap((k) => providers.get(k) ?? [])
-        : [];
-      const bought = rule
-        ? Math.min(left, Math.round(d * share * rule.purchasedShare.value))
-        : 0;
-      // The body chooses among the town's firms; with no firm, or no
-      // contracts engine, the purchase goes to the outside account.
-      const award =
-        bought > 0 && firms.length && contractAwarder
-          ? contractAwarder.award(api, {
-              gov,
-              line,
-              monthlyMinor: bought,
-              firms,
-            })
-          : null;
-      const providerMinor = award ? bought : 0;
-      if (award) awarded[line] = award;
-      plan[line] = { providers: providerMinor, outside: left - providerMinor };
-    }
-    const need =
-      aidTotal +
-      Object.values(plan).reduce((s, p) => s + p.providers + p.outside, 0);
     const main = accounts.main(gov.organizationId);
-    // The next month's wages, and any earned and unpaid, are kept back from
-    // the lines so the payroll is paid first (a treasury that spent it all at
-    // each close left its own employees unpaid).
-    // The federal treasury keeps back a month of the standing payments laws
-    // set up from its account (a Medicaid share, a benefit): they fall due on
-    // their own dates between closes, and its daily receipts alone do not
-    // cover them in a small town, so the month's borrowing leaves them funded.
-    let have =
-      accounts.balance(main) -
-      (gov.level === "federal"
-        ? standingReserve(api, main)
-        : payrollReserve(api, gov));
-    let borrowed = 0;
-    const borrowedByHolder: Record<string, number> = {};
-    const interestByHolder: Record<string, number> = {};
-    if (gov.level === "federal" && have < need) {
-      // The U.S. Treasury borrows what the month's payments need beyond what
-      // it holds (past the month of standing payments it keeps back), issued
-      // to the groups that hold its debt in their shares.
-      Object.assign(
-        borrowedByHolder,
-        borrowFederal(api, gov, outside, need - have),
-      );
-      borrowed = Object.values(borrowedByHolder).reduce((n, v) => n + v, 0);
-      have += borrowed;
-    }
-    const scale = need > 0 ? Math.min(1, Math.max(0, have) / need) : 1;
+    const held = Math.max(0, accounts.balance(main));
     const paymentIds: string[] = [];
-    const pay = (
-      id: string,
-      to: string,
-      amount: number,
-      reasonKey: string,
-    ): number => {
-      const amountMinor = Math.floor(amount * scale);
-      if (amountMinor <= 0) return 0;
-      const receipt = accounts.transfer({
+    if (carrier && held > 0) {
+      const id = `treasury-aid:${gov.id}:${carrier.id}:passThrough:${date}`;
+      const paid = accounts.transfer({
         id,
         from: main,
-        to,
-        amountMinor,
-        reasonKey,
+        to: accounts.main(carrier.organizationId),
+        amountMinor: held,
+        reasonKey: "treasury-aid",
         source,
-        partial: true,
-      });
-      if (receipt.paidMinor > 0) paymentIds.push(id);
-      return receipt.paidMinor;
-    };
-    /**
-     * One payment to a payee, with each law that raised the line paying its
-     * share under its own payment id (which names the law row) and recording
-     * whom it reached: the firm that won the line's work, and the town's
-     * outside market, where the payee groups elsewhere are paid.
-     */
-    const payOut = (
-      id: string,
-      to: string,
-      amount: number,
-      reasonKey: string,
-      raised: readonly RaisedBy[],
-      payeeId: string,
-    ) => {
-      const parts: { id: string; paid: number }[] = [];
-      let rest = amount;
-      for (const law of raised) {
-        const part = Math.floor(amount * law.share);
-        if (part <= 0) continue;
-        rest -= part;
-        const lawPaymentId = `${id.slice(0, id.length - date.length - 1)}:${law.lawId}:${date}`;
-        const paid = pay(lawPaymentId, to, part, reasonKey);
-        if (paid <= 0) continue;
-        parts.push({ id: lawPaymentId, paid });
-        lawApplied(api, {
-          key: law.key,
-          lawId: law.lawId,
-          targetId: payeeId,
-          target: "organization",
-          engine: BUDGETS_MODULE_ID,
-          what: law.what,
-          amountMinor: paid,
-        });
-        lineLawRows.add(`applied|${law.key}|${payeeId}`);
-      }
-      const base = pay(id, to, rest, reasonKey);
-      return {
-        base,
-        parts,
-        paid: base + parts.reduce((n, part) => n + part.paid, 0),
-      };
-    };
-    let aidPaid = 0;
-    for (const a of aid) {
-      const paid = pay(
-        a.law
-          ? `treasury-aid:${gov.id}:${a.to.id}:${a.line}:${a.from}:${a.law.lawId}:${date}`
-          : `treasury-aid:${gov.id}:${a.to.id}:${a.line}:${date}`,
-        accounts.main(a.to.organizationId),
-        a.minor,
-        "treasury-aid",
-      );
-      aidPaid += paid;
-      aidReceived.set(a.to.id, (aidReceived.get(a.to.id) ?? 0) + paid);
-      if (a.law && paid > 0) {
-        // The government the bill's money reached, and how much.
-        lawApplied(api, {
-          key: a.law.key,
-          lawId: a.law.lawId,
-          targetId: a.to.id,
-          target: "government",
-          engine: BUDGETS_MODULE_ID,
-          what: a.law.what,
-          amountMinor: paid,
-          received: true,
-        });
-        lineLawRows.add(`applied|${a.law.key}|${a.to.id}`);
-      }
+      }).paidMinor;
+      aidReceived.set(carrier.id, (aidReceived.get(carrier.id) ?? 0) + paid);
+      paymentIds.push(id);
     }
-    // A bill that cut a grant line reached each government by the aid it no
-    // longer sends.
-    for (const cut of lineChanges.cut) {
-      lawApplied(api, {
-        key: cut.law.key,
-        lawId: cut.law.lawId,
-        targetId: cut.to.id,
-        target: "government",
-        engine: BUDGETS_MODULE_ID,
-        what: cut.law.what,
-        amountMinor: -cut.minor,
-        received: true,
-      });
-      lineLawRows.add(`applied|${cut.law.key}|${cut.to.id}`);
-    }
-    const lines: Record<string, TreasuryLine> = {};
-    for (const [line, d] of Object.entries(due)) {
-      const p = plan[line]!;
-      let providersPaid = 0;
-      const winner = awarded[line];
-      const raised = raisedBy(api, gov, line, budget.spendingMinor[line] ?? 0);
-      lineLawKeys.add(`budget-line:${line}`);
-      if (winner) {
-        const id = `treasury:${gov.id}:budget-line:${line}:${winner.organizationId}:${date}`;
-        const out = payOut(
-          id,
-          accounts.main(winner.organizationId),
-          p.providers,
-          `treasury-spending:${line}`,
-          raised,
-          winner.organizationId,
-        );
-        providersPaid = out.paid;
-        if (out.base > 0)
-          contractAwarder?.paid(api, winner.id, {
-            id,
-            amountMinor: out.base,
-          });
-        for (const part of out.parts)
-          contractAwarder?.paid(api, winner.id, {
-            id: part.id,
-            amountMinor: part.paid,
-          });
-      }
-      let outsidePaid = 0;
-      if (gov.level === "federal" && line === DEBT.interestLine) {
-        // Net interest is paid to the groups that hold the debt, by what each holds.
-        const holders = federalDebtOf(api);
-        const owed = splitBy(p.outside, holders.map(balanceOf));
-        holders.forEach((holder, i) => {
-          const paid = pay(
-            `treasury-interest:${holder.id}:${gov.id}:${date}`,
-            accounts.main(outside),
-            owed[i]!,
-            "treasury-interest",
-          );
-          if (paid <= 0) return;
-          outsidePaid += paid;
-          interestByHolder[holder.id] = paid;
-          const row = table(api, "federalDebt").get(
-            holder.id,
-          ) as unknown as DebtRow;
-          table(api, "federalDebt").put({
-            ...row,
-            interestPaidMinor: row.interestPaidMinor + paid,
-          } as unknown as ModuleRow);
-        });
-      } else {
-        // The part of the line that leaves the town goes to the groups the
-        // line pays, each by its share of the line.
-        const shares = payeeShares(api, line);
-        const groups = Object.entries(shares);
-        const owed = splitBy(
-          p.outside,
-          groups.map(([, share]) => share),
-        );
-        groups.forEach(([payeeId], i) => {
-          const payee = PAYEES.payees[payeeId]!;
-          const id = `${PAYEE_PREFIX[payee.kind]}:${payeeId}:${gov.id}:budget-line:${line}:${date}`;
-          const out = payOut(
-            id,
-            accounts.main(outside),
-            owed[i]!,
-            `treasury-spending:${payee.kind}`,
-            raised,
-            api.state.organizations.get(outside)?.placeId ?? outside,
-          );
-          if (out.paid <= 0) return;
-          outsidePaid += out.paid;
-          for (const [rowId, paid] of [
-            [id, out.base] as const,
-            ...out.parts.map((part) => [part.id, part.paid] as const),
-          ])
-            if (paid > 0)
-              table(api, "spendingPayments").put({
-                id: rowId,
-                governmentId: gov.id,
-                line,
-                payeeId,
-                payeeName: payee.name,
-                kind: payee.kind,
-                date,
-                amountMinor: paid,
-              } as unknown as ModuleRow);
-        });
-      }
-      const aidLine = aidCharged[line] ?? 0;
-      // Aid is paid in full before the lines when it can be; charge it at the paid rate.
-      const aidPaidLine =
-        aidTotal > 0 ? Math.round((aidLine * aidPaid) / aidTotal) : 0;
-      lines[line] = {
-        dueMinor: d,
-        inTownMinor: inTown[line] ?? 0,
-        ...(chargedSince[line] ? { chargedMinor: chargedSince[line] } : {}),
-        aidMinor: aidPaidLine,
-        providersMinor: providersPaid,
-        outsideMinor: outsidePaid,
-        shortMinor: Math.max(
-          0,
-          d - (inTown[line] ?? 0) - aidPaidLine - providersPaid - outsidePaid,
-        ),
-      };
-    }
-    // In-town pay on a line the budget doesn't carry is still spending from it.
-    for (const [line, minor] of Object.entries(inTown))
-      if (!lines[line] && minor > 0)
-        lines[line] = {
-          dueMinor: 0,
-          inTownMinor: minor,
-          ...(chargedSince[line] ? { chargedMinor: chargedSince[line] } : {}),
-          aidMinor: 0,
-          providersMinor: 0,
-          outsideMinor: 0,
-          shortMinor: 0,
-        };
-    const short: Record<string, number> = {};
-    for (const [line, row] of Object.entries(lines))
-      if (row.shortMinor > 0) short[line] = row.shortMinor;
-    table(api, "arrears").put({ id: gov.id, lines: short } as ModuleRow);
     table(api, "treasuryMonths").put({
       id: `treasury-month:${gov.id}:${date}`,
       governmentId: gov.id,
@@ -1992,19 +1880,456 @@ export function closeTreasuries(api: CoreAPI, source: Source): void {
       ),
       publicPayShortfallMinor: publicPayShortfallOf(api, gov),
       aidReceivedMinor: aidReceived.get(gov.id) ?? 0,
-      aidPaidMinor: aidPaid,
-      borrowedMinor: borrowed,
-      borrowedByHolder,
-      interestByHolder,
-      lines,
+      aidPaidMinor: carrier ? held : 0,
+      borrowedMinor: 0,
+      borrowedByHolder: {},
+      interestByHolder: {},
+      lines: {},
       paymentIds,
     } satisfies TreasuryMonthRow as unknown as ModuleRow);
+    return true;
   }
-  sweepReserves(api, govs, budgets, outside, date, source);
-  repayFederalSurplus(api, govs, outside, date);
-  endLineLaws(api, lineLawKeys, lineLawRows);
-  applySocialSecurityLevel(api);
-  attributeLanded(api);
+  return false;
+}
+
+/** What the treasury owes this month: its lines since the last close, what each is due, the aid it sends and how its purchases are shared with the town's businesses. */
+function planTreasury(r: Run, gov: Gov, budget: Budget) {
+  const { api, months, govs, budgets, providers } = r;
+  const sinceClose = sinceCloseOf(api, gov.id);
+  const since = sinceClose.lines;
+  const chargedSince = sinceClose.charged ?? {};
+  table(api, "sinceClose").put({ id: gov.id, lines: {} } as ModuleRow);
+  const inTown: Record<string, number> = { ...since };
+  for (const carrier of carriersOf(api.state, "linePayments"))
+    for (const [line, minor] of Object.entries(carrier.linePayments!(api, gov)))
+      inTown[line] = (inTown[line] ?? 0) + minor;
+  // A line pays its twelfth and whatever it fell short last month.
+  const owed =
+    (
+      table(api, "arrears").get(gov.id) as unknown as
+        { lines: Record<string, number> } | undefined
+    )?.lines ?? {};
+  const due: Record<string, number> = {};
+  // A state's interest this month is its twelfth at what it now pays to borrow.
+  const interest = gov.level === "state" ? interestFactor(api) : 1;
+  for (const [line, amount] of Object.entries(budget.spendingMinor))
+    due[line] = Math.round(
+      (amount / months) * (line === INTEREST_LINE ? interest : 1),
+    );
+  for (const [line, minor] of Object.entries(owed))
+    due[line] = (due[line] ?? 0) + minor;
+  // Aid to each lower treasury, charged to the lines that carry it.
+  const aid: AidPayment[] = [];
+  for (const flow of DATA.aid.flows) {
+    if (flow.payer !== gov.level) continue;
+    for (const to of govs.filter((g) => g.level === flow.payee)) {
+      const minor = Math.round(
+        (budgets.get(to.id)?.revenueMinor[flow.revenueLine] ?? 0) / months,
+      );
+      if (minor > 0) aid.push({ to, line: flow.revenueLine, minor });
+    }
+  }
+  // A bill that moved a grant line moves that line's part of the aid: a
+  // raise is paid on top, under the bill's own payment id; a cut comes off.
+  const lineChanges =
+    gov.level === "federal"
+      ? grantLineChanges(api, gov, budget, aid)
+      : { added: [], cut: [] };
+  const lineAid = lineChanges.added;
+  const baseAidTotal = aid.reduce((s, a) => s + a.minor, 0);
+  aid.push(...lineAid);
+  const aidTotal = aid.reduce((s, a) => s + a.minor, 0);
+  const fromLines = (DATA.aid.fromLines[gov.level] ?? []).filter(
+    (l) => (due[l] ?? 0) > 0,
+  );
+  const fromDue = fromLines.reduce((s, l) => s + due[l]!, 0);
+  const aidCharged: Record<string, number> = {};
+  let charged = 0;
+  fromLines.forEach((line, i) => {
+    const share =
+      i === fromLines.length - 1
+        ? Math.min(due[line]!, baseAidTotal - charged)
+        : Math.min(
+            due[line]!,
+            Math.round((baseAidTotal * due[line]!) / fromDue),
+          );
+    aidCharged[line] = Math.max(0, share);
+    charged += aidCharged[line]!;
+  });
+  // What a bill added to a line's aid is charged to that line.
+  for (const a of lineAid)
+    aidCharged[a.from!] = Math.min(
+      due[a.from!] ?? 0,
+      (aidCharged[a.from!] ?? 0) + a.minor,
+    );
+  // The town's share of each line's purchases, to the town's businesses.
+  const share = townShareOf(api, gov);
+  const awarded: Record<string, ContractAward> = {};
+  const plan: Record<string, { providers: number; outside: number }> = {};
+  for (const [line, d] of Object.entries(due)) {
+    const left = Math.max(0, d - (inTown[line] ?? 0) - (aidCharged[line] ?? 0));
+    const rule = DATA.providers.lines[line];
+    const firms = rule
+      ? rule.classifications.flatMap((k) => providers.get(k) ?? [])
+      : [];
+    const bought = rule
+      ? Math.min(left, Math.round(d * share * rule.purchasedShare.value))
+      : 0;
+    // The body chooses among the town's firms; with no firm, or no
+    // contracts engine, the purchase goes to the outside account.
+    const awarder = contractAwarderOf(api);
+    const award =
+      bought > 0 && firms.length && awarder
+        ? awarder.award(api, {
+            gov,
+            line,
+            monthlyMinor: bought,
+            firms,
+          })
+        : null;
+    const providerMinor = award ? bought : 0;
+    if (award) awarded[line] = award;
+    plan[line] = { providers: providerMinor, outside: left - providerMinor };
+  }
+  const need =
+    aidTotal +
+    Object.values(plan).reduce((s, p) => s + p.providers + p.outside, 0);
+  return {
+    chargedSince,
+    inTown,
+    due,
+    aid,
+    lineChanges,
+    aidTotal,
+    aidCharged,
+    awarded,
+    plan,
+    need,
+  };
+}
+
+/** Paying the month: what the treasury holds, what the federal treasury borrows, each line paid in order, and the aid sent down. */
+function fundTreasury(r: Run, gov: Gov, budget: Budget, a: Planned) {
+  const { api, source, outside, accounts, date, aidReceived, lineLawRows } = r;
+  const { aid, lineChanges, need } = a;
+  const main = accounts.main(gov.organizationId);
+  // The next month's wages, and any earned and unpaid, are kept back from
+  // the lines so the payroll is paid first (a treasury that spent it all at
+  // each close left its own employees unpaid).
+  // The federal treasury keeps back a month of the standing payments laws
+  // set up from its account (a Medicaid share, a benefit): they fall due on
+  // their own dates between closes, and its daily receipts alone do not
+  // cover them in a small town, so the month's borrowing leaves them funded.
+  let have =
+    accounts.balance(main) -
+    (gov.level === "federal"
+      ? standingReserve(api, main)
+      : payrollReserve(api, gov));
+  let borrowed = 0;
+  const borrowedByHolder: Record<string, number> = {};
+  const interestByHolder: Record<string, number> = {};
+  if (gov.level === "federal" && have < need) {
+    // The U.S. Treasury borrows what the month's payments need beyond what
+    // it holds (past the month of standing payments it keeps back), issued
+    // to the groups that hold its debt in their shares.
+    Object.assign(
+      borrowedByHolder,
+      borrowFederal(api, gov, outside, need - have),
+    );
+    borrowed = Object.values(borrowedByHolder).reduce((n, v) => n + v, 0);
+    have += borrowed;
+  }
+  const scale = need > 0 ? Math.min(1, Math.max(0, have) / need) : 1;
+  const paymentIds: string[] = [];
+  const pay = (
+    id: string,
+    to: string,
+    amount: number,
+    reasonKey: string,
+  ): number => {
+    const amountMinor = Math.floor(amount * scale);
+    if (amountMinor <= 0) return 0;
+    const receipt = accounts.transfer({
+      id,
+      from: main,
+      to,
+      amountMinor,
+      reasonKey,
+      source,
+      partial: true,
+    });
+    if (receipt.paidMinor > 0) paymentIds.push(id);
+    return receipt.paidMinor;
+  };
+  /**
+   * One payment to a payee, with each law that raised the line paying its
+   * share under its own payment id (which names the law row) and recording
+   * whom it reached: the firm that won the line's work, and the town's
+   * outside market, where the payee groups elsewhere are paid.
+   */
+  const payOut = (
+    id: string,
+    to: string,
+    amount: number,
+    reasonKey: string,
+    raised: readonly RaisedBy[],
+    payeeId: string,
+  ) => {
+    const parts: { id: string; paid: number }[] = [];
+    let rest = amount;
+    for (const law of raised) {
+      const part = Math.floor(amount * law.share);
+      if (part <= 0) continue;
+      rest -= part;
+      const lawPaymentId = `${id.slice(0, id.length - date.length - 1)}:${law.lawId}:${date}`;
+      const paid = pay(lawPaymentId, to, part, reasonKey);
+      if (paid <= 0) continue;
+      parts.push({ id: lawPaymentId, paid });
+      lawApplied(api, {
+        key: law.key,
+        lawId: law.lawId,
+        targetId: payeeId,
+        target: "organization",
+        engine: BUDGETS_MODULE_ID,
+        what: law.what,
+        amountMinor: paid,
+      });
+      lineLawRows.add(`applied|${law.key}|${payeeId}`);
+    }
+    const base = pay(id, to, rest, reasonKey);
+    return {
+      base,
+      parts,
+      paid: base + parts.reduce((n, part) => n + part.paid, 0),
+    };
+  };
+  let aidPaid = 0;
+  for (const a of aid) {
+    const paid = pay(
+      a.law
+        ? `treasury-aid:${gov.id}:${a.to.id}:${a.line}:${a.from}:${a.law.lawId}:${date}`
+        : `treasury-aid:${gov.id}:${a.to.id}:${a.line}:${date}`,
+      accounts.main(a.to.organizationId),
+      a.minor,
+      "treasury-aid",
+    );
+    aidPaid += paid;
+    aidReceived.set(a.to.id, (aidReceived.get(a.to.id) ?? 0) + paid);
+    if (a.law && paid > 0) {
+      // The government the bill's money reached, and how much.
+      lawApplied(api, {
+        key: a.law.key,
+        lawId: a.law.lawId,
+        targetId: a.to.id,
+        target: "government",
+        engine: BUDGETS_MODULE_ID,
+        what: a.law.what,
+        amountMinor: paid,
+        received: true,
+      });
+      lineLawRows.add(`applied|${a.law.key}|${a.to.id}`);
+    }
+  }
+  // A bill that cut a grant line reached each government by the aid it no
+  // longer sends.
+  for (const cut of lineChanges.cut) {
+    lawApplied(api, {
+      key: cut.law.key,
+      lawId: cut.law.lawId,
+      targetId: cut.to.id,
+      target: "government",
+      engine: BUDGETS_MODULE_ID,
+      what: cut.law.what,
+      amountMinor: -cut.minor,
+      received: true,
+    });
+    lineLawRows.add(`applied|${cut.law.key}|${cut.to.id}`);
+  }
+  return {
+    borrowed,
+    borrowedByHolder,
+    interestByHolder,
+    paymentIds,
+    pay,
+    payOut,
+    aidPaid,
+  };
+}
+
+/** The month kept: each line's payment, what was left short, and the treasury's month row. */
+function keepTreasuryMonth(r: Run, gov: Gov, budget: Budget, a: Funded): void {
+  const {
+    api,
+    outside,
+    accounts,
+    date,
+    fromOutside,
+    namedCollected,
+    aidReceived,
+    lineLawKeys,
+  } = r;
+  const {
+    chargedSince,
+    inTown,
+    due,
+    aidTotal,
+    aidCharged,
+    awarded,
+    plan,
+    borrowed,
+    borrowedByHolder,
+    interestByHolder,
+    paymentIds,
+    pay,
+    payOut,
+    aidPaid,
+  } = a;
+  const lines: Record<string, TreasuryLine> = {};
+  for (const [line, d] of Object.entries(due)) {
+    const p = plan[line]!;
+    let providersPaid = 0;
+    const winner = awarded[line];
+    const raised = raisedBy(api, gov, line, budget.spendingMinor[line] ?? 0);
+    lineLawKeys.add(`budget-line:${line}`);
+    if (winner) {
+      const id = `treasury:${gov.id}:budget-line:${line}:${winner.organizationId}:${date}`;
+      const out = payOut(
+        id,
+        accounts.main(winner.organizationId),
+        p.providers,
+        `treasury-spending:${line}`,
+        raised,
+        winner.organizationId,
+      );
+      providersPaid = out.paid;
+      if (out.base > 0)
+        contractAwarderOf(api)?.paid(api, winner.id, {
+          id,
+          amountMinor: out.base,
+        });
+      for (const part of out.parts)
+        contractAwarderOf(api)?.paid(api, winner.id, {
+          id: part.id,
+          amountMinor: part.paid,
+        });
+    }
+    let outsidePaid = 0;
+    if (gov.level === "federal" && line === DEBT.interestLine) {
+      // Net interest is paid to the groups that hold the debt, by what each holds.
+      const holders = federalDebtOf(api);
+      const owed = splitBy(p.outside, holders.map(balanceOf));
+      holders.forEach((holder, i) => {
+        const paid = pay(
+          `treasury-interest:${holder.id}:${gov.id}:${date}`,
+          accounts.main(outside),
+          owed[i]!,
+          "treasury-interest",
+        );
+        if (paid <= 0) return;
+        outsidePaid += paid;
+        interestByHolder[holder.id] = paid;
+        const row = table(api, "federalDebt").get(
+          holder.id,
+        ) as unknown as DebtRow;
+        table(api, "federalDebt").put({
+          ...row,
+          interestPaidMinor: row.interestPaidMinor + paid,
+        } as unknown as ModuleRow);
+      });
+    } else {
+      // The part of the line that leaves the town goes to the groups the
+      // line pays, each by its share of the line.
+      const shares = payeeShares(api, line);
+      const groups = Object.entries(shares);
+      const owed = splitBy(
+        p.outside,
+        groups.map(([, share]) => share),
+      );
+      groups.forEach(([payeeId], i) => {
+        const payee = PAYEES.payees[payeeId]!;
+        const id = `${PAYEE_PREFIX[payee.kind]}:${payeeId}:${gov.id}:budget-line:${line}:${date}`;
+        const out = payOut(
+          id,
+          accounts.main(outside),
+          owed[i]!,
+          `treasury-spending:${payee.kind}`,
+          raised,
+          api.state.organizations.get(outside)?.placeId ?? outside,
+        );
+        if (out.paid <= 0) return;
+        outsidePaid += out.paid;
+        for (const [rowId, paid] of [
+          [id, out.base] as const,
+          ...out.parts.map((part) => [part.id, part.paid] as const),
+        ])
+          if (paid > 0)
+            table(api, "spendingPayments").put({
+              id: rowId,
+              governmentId: gov.id,
+              line,
+              payeeId,
+              payeeName: payee.name,
+              kind: payee.kind,
+              date,
+              amountMinor: paid,
+            } as unknown as ModuleRow);
+      });
+    }
+    const aidLine = aidCharged[line] ?? 0;
+    // Aid is paid in full before the lines when it can be; charge it at the paid rate.
+    const aidPaidLine =
+      aidTotal > 0 ? Math.round((aidLine * aidPaid) / aidTotal) : 0;
+    lines[line] = {
+      dueMinor: d,
+      inTownMinor: inTown[line] ?? 0,
+      ...(chargedSince[line] ? { chargedMinor: chargedSince[line] } : {}),
+      aidMinor: aidPaidLine,
+      providersMinor: providersPaid,
+      outsideMinor: outsidePaid,
+      shortMinor: Math.max(
+        0,
+        d - (inTown[line] ?? 0) - aidPaidLine - providersPaid - outsidePaid,
+      ),
+    };
+  }
+  // In-town pay on a line the budget doesn't carry is still spending from it.
+  for (const [line, minor] of Object.entries(inTown))
+    if (!lines[line] && minor > 0)
+      lines[line] = {
+        dueMinor: 0,
+        inTownMinor: minor,
+        ...(chargedSince[line] ? { chargedMinor: chargedSince[line] } : {}),
+        aidMinor: 0,
+        providersMinor: 0,
+        outsideMinor: 0,
+        shortMinor: 0,
+      };
+  const short: Record<string, number> = {};
+  for (const [line, row] of Object.entries(lines))
+    if (row.shortMinor > 0) short[line] = row.shortMinor;
+  table(api, "arrears").put({ id: gov.id, lines: short } as ModuleRow);
+  table(api, "treasuryMonths").put({
+    id: `treasury-month:${gov.id}:${date}`,
+    governmentId: gov.id,
+    date,
+    budgetId: budget.id,
+    revenueFromOutsideMinor: fromOutside.get(gov.id) ?? 0,
+    collectedMinor: collectedThisMonth(
+      api,
+      gov,
+      (fromOutside.get(gov.id) ?? 0) +
+        (namedCollected.get(gov.id) ?? 0) +
+        (aidReceived.get(gov.id) ?? 0),
+    ),
+    publicPayShortfallMinor: publicPayShortfallOf(api, gov),
+    aidReceivedMinor: aidReceived.get(gov.id) ?? 0,
+    aidPaidMinor: aidPaid,
+    borrowedMinor: borrowed,
+    borrowedByHolder,
+    interestByHolder,
+    lines,
+    paymentIds,
+  } satisfies TreasuryMonthRow as unknown as ModuleRow);
 }
 
 /**
@@ -2214,8 +2539,7 @@ function landOn(
   });
   const lawId = measureId?.split("#")[0] ?? "";
   const law = lawId
-    ? (api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as unknown as
-        { series?: string } | undefined)
+    ? (lawRowById(api, lawId) as unknown as { series?: string } | undefined)
     : undefined;
   const row: LandedRow = {
     id,
@@ -2252,11 +2576,9 @@ function attribute(api: CoreAPI, row: LandedRow): void {
   const person = api.state.people.get(row.personId);
   if (!person?.alive) return;
   const scale = treasuryParameter("benefitChangeImpulseScale");
-  api.emit({
+  emitLawEffectLearned(api, {
     id: `event:law.effect-learned:${api.state.date}:${row.obligationId}`,
-    date: api.state.date,
-    kind: "law.effect-learned",
-    personIds: [row.personId],
+    personId: row.personId,
     placeId: person.placeId,
     topic: row.series,
     desiredChange: row.share < 0 ? "repeal" : "enact",
@@ -2268,7 +2590,6 @@ function attribute(api: CoreAPI, row: LandedRow): void {
       learnedFrom: newsKey(story.id),
       landedId: row.id,
     },
-    publicRecord: false,
     source: {
       tag: "SOURCED",
       citation: `Learned from ${story.id} that ${row.lawId} changed their Social Security`,

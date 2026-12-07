@@ -12,13 +12,15 @@ import {
   statePlaces,
   type ElectoratePlace,
 } from "./electorate-places";
-import { partySide } from "./appointments";
-import { townDistrict, type SeatInput } from "./offices-state";
-import { ELECTIONS_MODULE_ID, type ContestRow } from "./modules/elections";
-import { OFFICES_MODULE_ID, type TermRow } from "./modules/offices";
+import { partySide, officeSeats, termById } from "./modules/offices";
+import { townDistrict, type SeatInput } from "./modules/offices";
+import type { ContestRow } from "./modules/elections";
+import { ELECTIONS_MODULE_ID } from "./elections-reads";
+import { type TermRow } from "./modules/offices";
 import territoryPlaces from "./data/places/territory-places.json" with { type: "json" };
 import { shareValue } from "./shares";
 import type { CoreAPI } from "./types";
+import { keptPlaces } from "./place-leans";
 
 function raceTown(api: CoreAPI) {
   return api
@@ -49,7 +51,7 @@ export function basePlaces(
       api.state.placeMetadata.countyNames as string | undefined,
       usps,
     );
-    const places = statePlaces(usps, api.state.seed);
+    const places = keptPlaces(api, usps, statePlaces(usps, api.state.seed));
     return {
       places,
       home: places.some((p) => p.id === county) ? county : null,
@@ -65,7 +67,9 @@ export function basePlaces(
       usps,
     );
     const place = county
-      ? statePlaces(usps, api.state.seed).find((p) => p.id === county)
+      ? keptPlaces(api, usps, statePlaces(usps, api.state.seed)).find(
+          (p) => p.id === county,
+        )
       : undefined;
     return place
       ? { places: [place], home: place.id }
@@ -73,34 +77,31 @@ export function basePlaces(
   }
   if (contest.family === "usHouse") {
     const district = townDistrict(geoid, usps, "congressional", api.state.date);
-    const place = housePlaceByGeoid(
+    const published = housePlaceByGeoid(
       usps,
       district?.geoid ?? null,
       api.state.seed,
     );
+    const place = published && keptPlaces(api, usps, [published])[0];
     return place
       ? { places: [place], home: place.id }
       : { places: [], home: null };
   }
   if (contest.family === "stateLegislative") {
-    const seats = api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("seats")
-      .query("byOffice", [contest.officeId]) as unknown as SeatInput[];
+    const seats = officeSeats(api, contest.officeId) as unknown as SeatInput[];
     const districts = new Set(seats.map((s) => s.district)).size;
     const holder = contest.incumbentTermId
-      ? (api
-          .moduleState(OFFICES_MODULE_ID)
-          .table("terms")
-          .get(contest.incumbentTermId) as unknown as TermRow | undefined)
+      ? (termById(api, contest.incumbentTermId) as unknown as
+          TermRow | undefined)
       : undefined;
     const county = countyPlaceIdOf(
       api.state.placeMetadata.countyNames as string | undefined,
       usps,
     );
     const own = county
-      ? (statePlaces(usps, api.state.seed).find((p) => p.id === county)
-          ?.rightShare ?? null)
+      ? (keptPlaces(api, usps, statePlaces(usps, api.state.seed)).find(
+          (p) => p.id === county,
+        )?.rightShare ?? null)
       : null;
     const place = legislativePlace(
       usps,
@@ -189,12 +190,9 @@ export function wideElectorate(
   const districts =
     contest.family === "stateLegislative"
       ? new Set(
-          (
-            api
-              .moduleState(OFFICES_MODULE_ID)
-              .table("seats")
-              .query("byOffice", [contest.officeId]) as unknown as SeatInput[]
-          ).map((s) => s.district ?? ""),
+          (officeSeats(api, contest.officeId) as unknown as SeatInput[]).map(
+            (s) => s.district ?? "",
+          ),
         ).size || 1
       : 1;
   const eligible = Math.max(

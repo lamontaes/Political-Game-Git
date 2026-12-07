@@ -13,7 +13,9 @@ import { daysBetweenText } from "./kernel/dates";
 import { parameter } from "./parameters";
 import { stopgap } from "./stopgaps";
 import { decisionLean, decisionTraitWeight } from "./trait-decisions";
+import { fieldsOf } from "./module-fields";
 import type {
+  CoreModule,
   CoreState,
   IsoDate,
   PersonId,
@@ -110,13 +112,56 @@ export function closenessBetween(
 }
 
 /**
+ * How strong a grudge the holder carries against another person (0 to 1),
+ * read from the holder's drives. A grudge's id names its target (the drives
+ * engine's `kind:topic`). Zero with none.
+ */
+export function grudgeBetween(
+  core: Pick<CoreState, "people">,
+  holderId: PersonId,
+  targetId: PersonId,
+): number {
+  const drive = core.people
+    .get(holderId)
+    ?.drives.get(`grudge:grudge:${targetId}`);
+  return drive ? Math.min(Math.max(drive.strength, 0), 1) : 0;
+}
+
+/**
+ * How the holder feels toward another person, -1 to 1: closeness less the
+ * holder's grudge. The one read every decision that weighs a person uses
+ * (votes, endorsements, leadership, recalls, the press's regard); closeness
+ * alone cannot go below zero, so a grudge could never turn anyone against
+ * someone they knew. Direction matters: it is the holder's feeling.
+ */
+export function feelingBetween(
+  core: Pick<CoreState, "data" | "date" | "relationships" | "people">,
+  holderId: PersonId,
+  otherId: PersonId,
+): number {
+  return Math.min(
+    Math.max(
+      closenessBetween(core, holderId, otherId) -
+        grudgeBetween(core, holderId, otherId),
+      -1,
+    ),
+    1,
+  );
+}
+
+/**
  * Hours two people have spent together that no relationship row keeps,
  * read from another engine's record when asked (the sittings two members of
  * one body have shared, `sitting-closeness.ts`), already faded to today.
  * Every engine that keeps such a record registers its reader; the hours add.
  */
-type SharedHours = (core: object, a: PersonId, b: PersonId) => number;
-const sharedReaders = new Set<SharedHours>();
+type SharedHours = NonNullable<CoreModule["sharedHours"]>;
+
+/** What every engine that carries a `sharedHours` field says; none for a bare core fixture with no modules. */
+function sharedFields(core: object): readonly SharedHours[] {
+  const state = core as CoreState;
+  return state.modules ? fieldsOf(state, "sharedHours") : [];
+}
 
 /**
  * Who a reader's record says a person knows, and when two of them shared
@@ -136,14 +181,11 @@ export interface KnownThrough {
     b: PersonId,
   ) => { first: IsoDate; last: IsoDate; sourceId: string } | null;
 }
-const knownReaders = new Map<SharedHours, KnownThrough>();
-
-export function registerSharedHours(
-  reader: SharedHours,
-  known?: KnownThrough,
-): void {
-  sharedReaders.add(reader);
-  if (known) knownReaders.set(reader, known);
+/** The readers of who a record says a person knows, from every engine that carries one. */
+function knownReaders(core: object): readonly KnownThrough[] {
+  return sharedFields(core).flatMap((shared) =>
+    shared.known ? [shared.known] : [],
+  );
 }
 
 /**
@@ -168,7 +210,7 @@ export function knownThroughRecords(
   id: PersonId,
 ): ReadonlySet<PersonId> {
   const out = new Set<PersonId>();
-  for (const known of knownReaders.values())
+  for (const known of knownReaders(core))
     for (const other of known.knownTo(core, id)) out.add(other);
   out.delete(id);
   return out;
@@ -203,7 +245,7 @@ export function firstTogetherInRecords(
   b: PersonId,
 ): { date: IsoDate; sourceId: string } | null {
   let first: { date: IsoDate; sourceId: string } | null = null;
-  for (const known of knownReaders.values()) {
+  for (const known of knownReaders(core)) {
     const met = known.together(core, a, b);
     if (met && (!first || met.first < first.date))
       first = { date: met.first, sourceId: met.sourceId };
@@ -240,10 +282,11 @@ function timeTogether(
   const row = core.relationships.get(a < b ? `${a}:${b}` : `${b}:${a}`);
   const shared: { now: number; kind: string }[] = [];
   let last: IsoDate | null = row ? lastMetOnRow(row) : null;
-  for (const [reader, known] of knownReaders) {
+  for (const { hours, known } of sharedFields(core)) {
+    if (!known) continue;
     const met = known.together(core, a, b);
     if (!met) continue;
-    if (withHours) shared.push({ now: reader(core, a, b), kind: known.kind });
+    if (withHours) shared.push({ now: hours(core, a, b), kind: known.kind });
     if (!last || met.last > last) last = met.last as IsoDate;
   }
   return { row, last, shared };
@@ -292,7 +335,7 @@ export function sharedHoursBetween(
 ): number {
   if (a === b) return 0;
   let hours = 0;
-  for (const reader of sharedReaders) hours += reader(core, a, b);
+  for (const shared of sharedFields(core)) hours += shared.hours(core, a, b);
   return hours;
 }
 
@@ -315,7 +358,7 @@ function owedToday(
  * How close two people would be after `hours` more together today (negative
  * takes time away): their tie's hours faded to today, less any strain the
  * row owes, plus the hours another engine's record says they shared
- * (`registerSharedHours`). Never below zero. With no tie and nothing shared
+ * (the `sharedHours` module field). Never below zero. With no tie and nothing shared
  * it is zero; with `hours` zero it is today's closeness.
  */
 export function closenessBetweenAfter(
@@ -354,7 +397,7 @@ function rowHours(
 /**
  * The hours a tie stands on today: its row's hours faded to today, less any
  * strain the row owes, plus the hours another engine's record says the two
- * shared (`registerSharedHours`). What a share of the tie is taken from (a
+ * shared (the `sharedHours` module field). What a share of the tie is taken from (a
  * lie found out, scene-talk-rules endingStrain trust-lost).
  */
 export function tieHoursBetween(
@@ -364,6 +407,23 @@ export function tieHoursBetween(
 ): number {
   const row = core.relationships.get(a < b ? `${a}:${b}` : `${b}:${a}`);
   return rowHours(core, lookup(core), row) + sharedHoursBetween(core, a, b);
+}
+
+/**
+ * The hours trust lost takes off a tie today (a lie found out, a promise
+ * broken): a share of the hours it stands on (`closenessTrustLostShare`), so
+ * it costs a close tie more than a slight one. The one row both the director's
+ * endings and the promises engine read.
+ */
+export function trustLostHours(
+  core: Pick<CoreState, "data" | "date" | "relationships">,
+  a: PersonId,
+  b: PersonId,
+): number {
+  return (
+    parameter("closenessTrustLostShare", core.data.parameters) *
+    tieHoursBetween(core, a, b)
+  );
 }
 
 /**
@@ -777,14 +837,3 @@ export function temperedHours(
   );
   return hours * Math.exp(decisionTraitWeight(core, id) * (lean - center));
 }
-
-// Members of a body know each other from the sittings they share: the engine
-// that keeps the bodies' calendars registers them through this entry.
-export {
-  noSittingTie,
-  registerSittingCalendar,
-  sittingHours,
-  sittingHoursByBody,
-  type SittingCalendar,
-  type SittingDay,
-} from "./sitting-closeness";

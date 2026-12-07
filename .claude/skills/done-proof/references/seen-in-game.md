@@ -95,7 +95,7 @@ npm run pool -- seen <id> --not --by <name> --place "<place>" --seed <seed> --ma
 
 That reopens the item with the reason in Notes, so the next builder reads it.
 
-Either way, comment once on the pull request, starting "Seen:" or "Not seen:", with the place, seed, commit, the steps you took and what each screen showed. Screenshots do not render from a session's comment, so commit them under `docs/seen/<item id>/` with a README naming the place and seed, and give the path.
+Either way, comment once on the pull request, starting "Seen:" or "Not seen:", with the place, seed, commit, the steps you took and what each screen showed. Keep screenshots out of Git: save them under the ignored `test-results/proof/<item id>/` and attach them to the comment, or link the PR's CI artifact, naming the place, seed, viewport and step (`AGENTS.md`, first line).
 
 ## Writing a Done when a second session can run
 

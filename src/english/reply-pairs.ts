@@ -89,7 +89,7 @@ const FACT: Fact = { text: "yes", sourceRecordIds: [] };
  * The scenes the bank is written for, when the caller names none: each
  * purpose any use names, with each key any use of it (or of its family) names.
  */
-export function scenesOf(
+function scenesOf(
   parts: readonly BankPart[],
   families: Readonly<Record<string, string>> = {},
 ): ReplyScene[] {
@@ -116,7 +116,7 @@ export function scenesOf(
 }
 
 /** The step sets the director asks for after each step: one call is one set, and `fitting` takes the closest fit across it. */
-export const STEP_SETS_AFTER: Readonly<
+const STEP_SETS_AFTER: Readonly<
   Record<string, readonly (readonly string[])[]>
 > = {
   open: [["auto"]],
@@ -274,69 +274,82 @@ export function replyPairs(
                 .join(","),
             ),
           );
+          // The beat the picker would word this step inside (scene-talk.ts
+          // beatTag): the line before's own, or, for a continue, the beat it
+          // opens past it.
+          const inBeat = before.use.beat;
+          const opened = `${inBeat ? `${inBeat}>` : ""}${replyMove}`;
+          const beats = steps.includes("continue")
+            ? [inBeat, opened]
+            : [inBeat];
           for (const outcome of outcomes)
             for (const where of asked)
-              for (const names of factSets) {
-                const facts = Object.fromEntries(
-                  names
-                    .split(",")
-                    .filter(Boolean)
-                    .map((name) => [name, FACT]),
-                );
-                const use: SceneMove = {
-                  step: (steps.length === 1
-                    ? steps[0]!
-                    : [...steps]) as SceneMove["step"],
-                  move: replyMove,
-                  role,
-                  purpose: where.purpose,
-                  ...(where.family ? { family: where.family } : {}),
-                  key: scene.key,
-                  after: before.use.move,
-                  afterPiece: before.part.key,
-                  ...(outcome ? { outcome } : {}),
-                };
-                // The same test the picker makes, once per piece (its best use).
-                const fits = new Map<BankPart, number>();
-                for (const row of candidates) {
-                  const score = useFit(row.use, use, steps, facts);
-                  if (score >= 0)
-                    fits.set(
-                      row.part,
-                      Math.max(score, fits.get(row.part) ?? -1),
-                    );
-                }
-                let chosen = [...fits];
-                if (!options.everyFit) {
-                  const following = chosen.filter(([part]) =>
-                    follows(part.key, before.part.key, verdicts),
+              for (const names of factSets)
+                for (const beat of beats) {
+                  const facts = Object.fromEntries(
+                    names
+                      .split(",")
+                      .filter(Boolean)
+                      .map((name) => [name, FACT]),
                   );
-                  if (following.length) chosen = following;
-                  else if (chosen.length && options.onSilenced)
-                    options.onSilenced({
+                  const use: SceneMove = {
+                    step: (steps.length === 1
+                      ? steps[0]!
+                      : [...steps]) as SceneMove["step"],
+                    move: replyMove,
+                    role,
+                    purpose: where.purpose,
+                    ...(where.family ? { family: where.family } : {}),
+                    key: scene.key,
+                    after: before.use.move,
+                    afterPiece: before.part.key,
+                    ...(outcome ? { outcome } : {}),
+                    ...(beat ? { beat } : {}),
+                  };
+                  // The same test the picker makes, once per piece (its best use).
+                  const fits = new Map<BankPart, number>();
+                  for (const row of candidates) {
+                    const score = useFit(row.use, use, steps, facts);
+                    if (score >= 0)
+                      fits.set(
+                        row.part,
+                        Math.max(score, fits.get(row.part) ?? -1),
+                      );
+                  }
+                  let chosen = [...fits];
+                  if (!options.everyFit) {
+                    const following = chosen.filter(([part]) =>
+                      follows(part.key, before.part.key, verdicts),
+                    );
+                    if (following.length) chosen = following;
+                    else if (chosen.length && options.onSilenced)
+                      options.onSilenced({
+                        before: before.part.key,
+                        purpose: scene.purpose,
+                        key: scene.key,
+                        step: steps[0]!,
+                        move: replyMove,
+                      });
+                    const best = Math.max(
+                      0,
+                      ...chosen.map(([, score]) => score),
+                    );
+                    chosen = chosen.filter(([, score]) => score === best);
+                  }
+                  for (const [part] of chosen) {
+                    const id = `${before.part.key}|${part.key}|${scene.purpose}|${scene.key}`;
+                    if (seen.has(id)) continue;
+                    seen.add(id);
+                    pairs.push({
                       before: before.part.key,
+                      reply: part.key,
                       purpose: scene.purpose,
                       key: scene.key,
                       step: steps[0]!,
                       move: replyMove,
                     });
-                  const best = Math.max(0, ...chosen.map(([, score]) => score));
-                  chosen = chosen.filter(([, score]) => score === best);
+                  }
                 }
-                for (const [part] of chosen) {
-                  const id = `${before.part.key}|${part.key}|${scene.purpose}|${scene.key}`;
-                  if (seen.has(id)) continue;
-                  seen.add(id);
-                  pairs.push({
-                    before: before.part.key,
-                    reply: part.key,
-                    purpose: scene.purpose,
-                    key: scene.key,
-                    step: steps[0]!,
-                    move: replyMove,
-                  });
-                }
-              }
         }
       }
     }

@@ -48,7 +48,8 @@ import type {
   Source,
 } from "../types";
 import { CORRUPTION_MODULE_ID, type CrimeRecord } from "./corruption";
-export { SCANDAL_REPORTED } from "./corruption";
+// The director reads a bribe's record and the scandals the engine wrote through this entry.
+export { SCANDAL_REPORTED, crimeRecord } from "./corruption";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import { lawChain } from "./laws";
 import { OFFICES_MODULE_ID, servingTermsOf, vacateSeat } from "./offices";
@@ -71,6 +72,9 @@ import {
   endPretrial,
   type PretrialRow,
 } from "../justice-pretrial";
+export { groupAReachParameter as reachParameter } from "../laws-in-force";
+export { openCrime } from "./crime";
+export { openLawReach } from "./laws";
 
 export const JUSTICE_MODULE_ID = "core2-justice-v1";
 const FINE_KIND = "justice-fine";
@@ -1969,3 +1973,6 @@ export function bribeRefusedBy(
     .get(crimeId) as unknown as CrimeRecord | undefined;
   return crime && !crime.taken ? crime.officialId : undefined;
 }
+
+/** The crime engine's record of a crime against a person or household, read by the director and the press. */
+export { CRIME_EVENT } from "./crime";

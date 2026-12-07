@@ -26,14 +26,16 @@
  * The research behind the rows is docs/research/speech-structure-2026-11-12.md.
  * Nothing here reads a dice roll; ties go by name.
  */
+import { factsMadeWith } from "./life-news";
 import { coreAPI } from "../core2/state";
+import { historyOf } from "../core2/past";
 import { historyMonths, monthKey, shiftMonth } from "../core2/macro-model";
 import type { MacroMonth } from "../core2/macro-model";
 import { MACRO_MODULE_ID } from "../core2/modules/macro";
 import { officialsIn, type OfficialRow } from "../core2/modules/officials";
 import { ownStance, PRESIDENT_FACT } from "../core2/modules/officials";
 import { stanceReader } from "../core2/modules/campaigns";
-import { LAWS_MODULE_ID, reachedBy } from "../core2/modules/laws";
+import { LAW_STATUTE, LAWS_MODULE_ID, reachedBy } from "../core2/modules/laws";
 import {
   BUDGETS_MODULE_ID,
   budgetsOf,
@@ -46,7 +48,7 @@ import {
   type LawRowInput,
   type PolicyLevel,
 } from "../core2/modules/laws";
-import type { CoreAPI, CoreState, PersonState } from "../core2/types";
+import type { CoreAPI, CoreState, PersonId, PersonState } from "../core2/types";
 import type { EntityId } from "../core2/kernel/brands";
 import type {
   GroundedEnglishFact,
@@ -65,6 +67,7 @@ import openingData from "./data/opening-story.json" with { type: "json" };
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionSaid,
   questionFamily,
   questionFigures,
   questionNumber,
@@ -78,6 +81,7 @@ import {
   questionPoint,
 } from "../english/question-names";
 import { OPENING_SPEECH_BANK } from "../english/english-opening-speech";
+import { hasOutline } from "../english/outline-planner";
 import { questionSubject } from "../english/policy-names";
 import addressData from "./data/opening-address.json" with { type: "json" };
 import outlineData from "./data/speech-outlines.json" with { type: "json" };
@@ -85,7 +89,7 @@ import billCatalog from "../core2/data/legislature/bill-catalog.json" with { typ
 import { P } from "../core2/parameters";
 import {
   formKindOf,
-  LEGISLATURE_MODULE_ID,
+  sponsoredBills,
   type BillRow,
 } from "../core2/modules/legislature";
 import { OFFICES_MODULE_ID, type TermRow } from "../core2/modules/offices";
@@ -93,9 +97,9 @@ import { dayParts } from "./day-part";
 import { bodySaid } from "./body-said";
 import { earlierAddressPieces } from "./address-render";
 import { coreStateName } from "../core2/place-lookup";
-import { markWordsStopgap } from "./stopgaps";
-import { stateInSentence } from "./words";
-import { changeSaid, countSaid, moneySaid } from "../english/count-words";
+import { markWordsStopgap } from "../core2/stopgaps";
+import { isOutsideMarket, stateInSentence } from "./words";
+import { changeSaid, countSaid } from "../english/count-words";
 import { measureWords } from "../english/area-names";
 import { addDays, daysBetweenText } from "../core2/kernel/dates";
 import type { IsoDate } from "../core2/kernel/brands";
@@ -406,7 +410,9 @@ function worldFacts(
   const speaker = named("US:us-house", (row) => row.leadership === "presiding");
   if (speaker) facts.speaker = speaker;
   const past = (kindKey: string) =>
-    (president.pastFacts ?? []).find((row) => row.kind === kindKey);
+    factsMadeWith(core, president.id as PersonId).find(
+      (row) => row.kind === kindKey,
+    );
   // No home state: a speech names a place only where its section is about
   // that place (owner, Nov 12: "Why Georgia?").
   const prior = past(PRESIDENT_FACT.priorOffice);
@@ -833,11 +839,27 @@ export function standFacts(
   const sideWords = questionSide(stand.question, side);
   return {
     about: fact(questionAbout(stand.question)!, ...asked),
+    // The subject as people say it, taking no side ("foreign aid", where
+    // `about` is "more foreign aid"): for a line that names the question
+    // without arguing it (the owner, Dec 2, on an inaugural against foreign
+    // aid whose hope said "On more foreign aid, there is more going right").
+    ...(questionSaid(stand.question)
+      ? { said: fact(questionSaid(stand.question)!, ...asked) }
+      : {}),
     to: fact(questionTo(stand.question)!, ...asked),
     ...(questionLaw(stand.question)
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
       : {}),
     ...(sideWords ? { side: fact(sideWords, ...asked) } : {}),
+    // The other side's own words, for the stand that says what it wants done.
+    ...(questionSide(stand.question, side === "for" ? "against" : "for")
+      ? {
+          "other-words": fact(
+            questionSide(stand.question, side === "for" ? "against" : "for")!,
+            ...asked,
+          ),
+        }
+      : {}),
     [stand.stance > P.zero ? "stance-for" : "stance-against"]: fact(
       "yes",
       ...asked,
@@ -903,6 +925,8 @@ export interface OutlineSpeaker {
   readonly local?: {
     readonly level: PolicyLevel;
     readonly officeId: string;
+    /** The speaker's serving term, whose end says the years left; absent for a candidate. */
+    readonly termId?: string;
     readonly party: string | null;
     readonly questions: readonly string[];
     readonly realmName: string | null;
@@ -1033,12 +1057,17 @@ function beliefWords(
   /** The points (question-names.json `points`) the belief must not make: the ones every wording of how the question stands makes. */
   avoid: ReadonlySet<string> = new Set(),
 ): { text: string; piece: string } | null {
-  const move = openingMove(kind, voice, "belief-words");
-  if (!move) return null;
   // Only a principle the question's own row says argues this side (the
   // words lead, Nov 12): the family and pole's clauses, by their place in
-  // key order; otherwise the side's own reason.
+  // key order; otherwise the side's own reason, which is said even where
+  // the bank holds no belief clause for this kind and voice.
   const { principles, reason } = questionReasons(question, side);
+  const own =
+    reason && !avoid.has(questionPoint(question, reason))
+      ? { text: reason, piece: `reason:${question}:${side}` }
+      : null;
+  const move = openingMove(kind, voice, "belief-words");
+  if (!move) return own;
   const ofPole = OPENING_SPEECH_BANK.parts
     .filter((part) =>
       part.uses.some(
@@ -1071,10 +1100,6 @@ function beliefWords(
     ),
   );
   const variants = fitting.filter((variant) => apart.has(textOf(variant.key)));
-  const own =
-    reason && !avoid.has(questionPoint(question, reason))
-      ? { text: reason, piece: `reason:${question}:${side}` }
-      : null;
   if (!variants.length) return own;
   const result = composeAddress(
     packet(
@@ -1236,20 +1261,12 @@ function conditionFigure(country: Country, topic: string): Facts {
     : {};
 }
 
-/** The bills a person sponsored, newest first, from the legislature engine's rows. */
+/** The bills a person sponsored, newest first, as their history tells them (`sponsoredBills`). */
 function billsSponsoredBy(core: CoreState, personId: string): BillRow[] {
-  if (!core.modules.has(LEGISLATURE_MODULE_ID)) return [];
-  return (
-    coreAPI(core)
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .rows() as unknown as BillRow[]
-  )
-    .filter((bill) => bill.sponsorId === personId)
-    .sort(
-      (a, b) =>
-        b.introduced.localeCompare(a.introduced) || a.id.localeCompare(b.id),
-    );
+  return sponsoredBills(core, personId).sort(
+    (a, b) =>
+      b.introduced.localeCompare(a.introduced) || a.id.localeCompare(b.id),
+  );
 }
 
 /** The questions a bill answers: its policy questions and its budget lines. */
@@ -1474,6 +1491,28 @@ export function themeOf(
   least: number,
   person?: PersonState,
 ): string | null {
+  return (
+    themesOnRecord(official, stands, country, national, least, person)[
+      P.zero
+    ] ?? null
+  );
+}
+
+/**
+ * Every theme with enough for this speaker to make their least number of
+ * points, best first, by the same score `themeOf` takes the first of: where
+ * the one theme makes too few points, the next on the record gives the next
+ * (the CTO, Dec 2: "When a theme makes only one point, the second point comes
+ * from the next theme on the record").
+ */
+export function themesOnRecord(
+  official: OfficialRow | undefined,
+  stands: readonly Stand[],
+  country: Country,
+  national: boolean,
+  least: number,
+  person?: PersonState,
+): string[] {
   const w = OUTLINES.theme;
   // How hard the speaker's recorded traits pull toward a theme: the
   // strongest pull of its subjects (speech-outlines.json `subjectPull`),
@@ -1525,7 +1564,7 @@ export function themeOf(
   })
     .filter((row) => row.enough && row.score > P.zero)
     .sort((a, b) => b.score - a.score || a.theme.localeCompare(b.theme));
-  return scored[P.zero]?.theme ?? null;
+  return scored.map((row) => row.theme);
 }
 
 /**
@@ -1629,16 +1668,6 @@ function conditionFacts(
             : "condition-budget-steady"
       ] = before ? fact("yes", before.id) : fact("yes", budget.id);
       out["budget-year"] = fact(String(budget.fiscalYear), budget.id);
-      // How far ahead or short this government's year is, as people say a
-      // sum ("about $40,000"): the year is the same in every world, the gap
-      // is this government's own.
-      if (balance > band || balance < -band)
-        out["budget-gap"] = fact(
-          moneySaid(
-            Math.abs(sum(budget.revenueMinor) - sum(budget.spendingMinor)),
-          ),
-          budget.id,
-        );
     }
   }
   const yearAgo = addDays(
@@ -1646,14 +1675,24 @@ function conditionFacts(
     -Math.round(api.parameter("daysPerMeanYear")),
   );
   // A law under the theme that took effect this past year and reached people.
+  // The jurisdiction's law rows as the laws engine's history tells them
+  // (`law.statute`), each opened by its id.
+  const lawTable = core.modules.has(LAWS_MODULE_ID)
+    ? api.moduleState(LAWS_MODULE_ID).table("laws")
+    : undefined;
   const enacted =
-    jurisdiction && theme && core.modules.has(LAWS_MODULE_ID)
-      ? (
-          api
-            .moduleState(LAWS_MODULE_ID)
-            .table("laws")
-            .rows() as unknown as LawRowInput[]
+    jurisdiction && theme && lawTable
+      ? historyOf(
+          core,
+          { nation: true },
+          { kinds: [LAW_STATUTE], about: jurisdiction, through: core.date },
         )
+          .filter((event) => event.facts?.jurisdiction === jurisdiction)
+          .flatMap((event) => {
+            const row = lawTable.get(event.facts?.lawId ?? "") as unknown as
+              LawRowInput | undefined;
+            return row ? [row] : [];
+          })
           .filter(
             (row) =>
               row.jurisdiction === jurisdiction &&
@@ -1738,7 +1777,7 @@ function closingOfYear(core: CoreState, yearAgo: string): Facts | null {
       org: core.organizations.get(row.organizationId),
       jobs: row.endedJobIds.length + row.endedCountedJobIds.length,
     }))
-    .filter((found) => found.org && !found.org.outsideFlow)
+    .filter((found) => found.org && !isOutsideMarket(found.org))
     .sort(
       (a, b) =>
         b.jobs - a.jobs ||
@@ -2011,6 +2050,9 @@ export function planSpeech(
 ): SpeechPlan {
   const row = outlineOf(kindKey);
   const kind = row.bank;
+  // Told by the outline planner where its row is named by the kind's bank
+  // (`campaign` is told by the row `campaign-speech`).
+  const told = hasOutline(kind ?? kindKey);
   // A kind said at any level (a floor speech, a campaign speech) takes the
   // speaker's own level from their office row.
   const level = speaker.local?.level ?? row.level;
@@ -2049,14 +2091,34 @@ export function planSpeech(
     row.leastPoints,
     person,
   );
-  const themePoints = theme
+  const ownPoints = theme
     ? themeStands(official, stands, theme, person).slice(P.zero, row.points)
     : [];
+  // A theme that makes only one point takes its second from the next theme
+  // on the record, that theme's first stand (the CTO, Dec 2, on Desk Q4: an
+  // address makes 2 or 3 points; points follow the record).
+  const next =
+    theme && ownPoints.length === P.one && row.points > P.one
+      ? themesOnRecord(
+          official,
+          stands,
+          country,
+          federal,
+          row.leastPoints,
+          person,
+        )
+          .filter((other) => other !== theme)
+          .map((other) => themeStands(official, stands, other, person)[P.zero])
+          .find((stand) => stand !== undefined)
+      : undefined;
+  const themePoints = next ? [...ownPoints, next] : ownPoints;
   // The kind of address (owner, Nov 8), from the world and the speaker.
   const situation = addressSituation(core, {
     macroSlide: country.macroSlide,
     areas: country.areas,
-    priorities: themePoints.length,
+    // The kind is read from the theme's own points: one borrowed from the
+    // next theme changes nothing outside the points (the CTO's (b), Dec 2).
+    priorities: ownPoints.length,
     prioritiesMax: Math.max(P.one, row.asks),
   });
   const firstYear =
@@ -2129,7 +2191,7 @@ export function planSpeech(
     ? pointStands.filter((stand) => !answersCondition(stand.question, crisis))
     : [];
   const themeLead = crisis
-    ? (themePoints.find((stand) => !answersCondition(stand.question, crisis)) ??
+    ? (ownPoints.find((stand) => !answersCondition(stand.question, crisis)) ??
       null)
     : null;
   const themeName = theme ? (OUTLINES.themeNames[theme] ?? null) : null;
@@ -2393,6 +2455,9 @@ export function planSpeech(
       ...(asks.length
         ? {
             asked: fact("yes", cited),
+            // Which side the ask took, so a close that holds the speaker to
+            // it says the side the speech asked for (CTO, Nov 19).
+            [`asked-${side}`]: fact("yes", cited),
             // The ask's own question by its name, said in the close.
             ...(questionAbout(first.question)
               ? { "asked-about": fact(questionAbout(first.question)!, cited) }
@@ -2541,7 +2606,7 @@ export function planSpeech(
       },
     ],
     occasion: () => {
-      const prior = (person.pastFacts ?? []).find(
+      const prior = factsMadeWith(core, person.id as PersonId).find(
         (past) => past.kind === PRESIDENT_FACT.priorOffice,
       );
       return [
@@ -2887,8 +2952,11 @@ export function planSpeech(
     )
     // A section the bank has no piece for (one whose pieces carry nothing)
     // is left out before the paragraphs are counted, so the greeting joins
-    // what is actually said next.
-    .filter((draft) => draft.moves.some(Boolean));
+    // what is actually said next. A kind the one outline planner tells keeps
+    // every block: its words live in the outline bank, and the blocks carry
+    // the facts it says (the Story lead, Nov 24: with the old inaugural
+    // pieces deleted, every inaugural lost its stand).
+    .filter((draft) => told || draft.moves.some(Boolean));
   // The world's names and the theme's subjects, which every part may say.
   // A governor or a mayor says the place by name and the theme in words
   // (the words lead, Nov 12: "this state" eight times, the state's name never).
@@ -3015,17 +3083,25 @@ function spanAgrees(topic: string, facts: Facts): boolean {
   return true;
 }
 
-/** The speaker's serving term by its id, with its end, from the offices engine. */
-function termOf(
+/** The speaker's serving term by its id, with its start and end, from the offices engine. */
+export function termOf(
   core: CoreState,
   termId: string | null,
-): { term?: { id: string; endDate: string } } {
+): { term?: { id: string; endDate: string; startDate?: string } } {
   if (!termId || !core.modules.has(OFFICES_MODULE_ID)) return {};
   const row = coreAPI(core)
     .moduleState(OFFICES_MODULE_ID)
     .table("terms")
-    .get(termId) as { endDate?: string } | undefined;
-  return row?.endDate ? { term: { id: termId, endDate: row.endDate } } : {};
+    .get(termId) as { endDate?: string; startDate?: string } | undefined;
+  return row?.endDate
+    ? {
+        term: {
+          id: termId,
+          endDate: row.endDate,
+          ...(row.startDate ? { startDate: row.startDate } : {}),
+        },
+      }
+    : {};
 }
 
 /** An office row's kind, from the offices engine. */

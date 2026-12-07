@@ -11,6 +11,7 @@
  * stand as written.
  */
 import type { CoreAPI, CoreState } from "./types";
+import { macroMonthAt } from "./macro-reads";
 
 /** What an indexed amount moves with. */
 export type TaxIndexBy = "prices" | "wages";
@@ -29,16 +30,31 @@ export function taxIndexOf(
   date: string = api.state.date,
 ): TaxIndex | undefined {
   if (!(api.state as CoreState).modules.has("macro")) return undefined;
-  const months = api.moduleState("macro").table("months");
   const year = Number(date.slice(0, 4));
   return (by, dollarYear) => {
     if (!(year > dollarYear)) return 1;
     // stopgapId: SG-WORLD-tax-index-january
     const at = (y: number) =>
-      months.get(`macro-month:${y}-01`) as unknown as MonthRow | undefined;
+      macroMonthAt(api, `${y}-01`) as MonthRow | undefined;
     const field = by === "prices" ? "priceIndex" : "hourlyEarnings";
     const now = at(year)?.[field];
     const then = at(dollarYear)?.[field];
     return now && then && now > 0 && then > 0 ? now / then : 1;
   };
+}
+
+/**
+ * How far this world's own prices or pay have moved since the year it opened,
+ * for a threshold written in the opening year's dollars: exactly 1 through the
+ * opening year and in a world with no economy, then January's reading over
+ * the opening January. Read once per pass by whoever holds the threshold.
+ */
+export function sinceOpeningIndex(
+  api: CoreAPI,
+  by: TaxIndexBy,
+  date: string = api.state.date,
+): number {
+  const index = taxIndexOf(api, date);
+  if (!index) return 1;
+  return index(by, Number(api.state.startedAt.slice(0, 4)));
 }

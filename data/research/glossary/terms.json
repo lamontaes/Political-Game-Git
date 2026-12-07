@@ -5,7 +5,6 @@
       "term": "Quorum",
       "shortDefinition": "The number of members who must be present before a body can act.",
       "explanation": "A body with fewer members present than its quorum can gather, talk and wait, but it cannot take the decisions that count. Reaching quorum is therefore the first thing a sitting establishes, and losing it stops business until enough members return. The number is set for each body rather than shared across them, so a council and a state chamber can be sitting on the same day under different thresholds.",
-      "contextNote": "The threshold shown for a body in this game is read from that body's own recorded rules; where no quorum rule has been recorded, the game says so instead of assuming a majority.",
       "relatedKeys": ["roll-call", "adjournment", "presiding-officer"],
       "source": {
         "note": "Written from the quorum provisions already captured in the repository's constitutional-process and state-legislature source snapshots; no wording reused.",
@@ -543,6 +542,42 @@
       "relatedKeys": ["governor", "presiding-officer"],
       "source": {
         "note": "Written for this game from the offices the game's own records carry; no wording reused.",
+        "url": null
+      }
+    },
+    {
+      "semanticKey": "pro-tem",
+      "term": "Pro tem",
+      "shortDefinition": "The officer who stands in for the presiding one, for the time being.",
+      "explanation": "\"Pro tem\" is short for the Latin for \"for the time being.\" A mayor pro tem or a speaker pro tem chairs the body when the regular presiding officer is away or the seat is empty. A body picks its own, and what the stand-in may do (vote, sign, break a tie) depends on that body's rules.",
+      "contextNote": "The game reads who holds the stand-in role, and what it lets them do, from that body's own record rather than assuming one rule for every town.",
+      "relatedKeys": ["presiding-officer", "mayor", "president-pro-tempore"],
+      "source": {
+        "note": "Written for this game from what its campaign, party and press records carry; no wording reused.",
+        "url": null
+      }
+    },
+    {
+      "semanticKey": "endorsement",
+      "term": "Endorsement",
+      "shortDefinition": "A public word from a person or group that they back a candidate.",
+      "explanation": "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept. People give one because they agree with the platform, because they are close to the candidate, or they decline because they disagree on a question, prefer a rival, or would rather not back anyone. A yes reaches the people who trust the one who gave it: a group's members, or a person's circle. Some of a group's members then give their time to the campaign.",
+      "contextNote": "The game keeps who was asked, who said yes and the reason, so the news, your rival and the next scene with that person can say it.",
+      "relatedKeys": ["primary", "filing-deadline"],
+      "source": {
+        "note": "Written for this game from what its campaign, party and press records carry; no wording reused.",
+        "url": null
+      }
+    },
+    {
+      "semanticKey": "volunteer",
+      "term": "Volunteer",
+      "shortDefinition": "Someone who gives their own time to a campaign without pay.",
+      "explanation": "Volunteers knock on doors, make calls and help at events. They come from a candidate's friends, from the groups that endorse, and from people who offer when they hear about a race. A campaign with more of them reaches more voters, and a volunteer who is turned down remembers it.",
+      "contextNote": "The game counts the people each campaign's volunteers actually reached.",
+      "relatedKeys": ["endorsement", "primary"],
+      "source": {
+        "note": "Written for this game from what its campaign, party and press records carry; no wording reused.",
         "url": null
       }
     }

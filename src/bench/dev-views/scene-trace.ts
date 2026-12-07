@@ -42,7 +42,15 @@ const FORCE = (
   }
 ).types;
 /** The recipes that already cause a cause through an engine's own function: the map never overrides them. */
-const OWN_RECIPES = ["death", "illness", "layoff"];
+const OWN_RECIPES = [
+  "death",
+  "illness",
+  "layoff",
+  "quit",
+  "file",
+  "join-party",
+  "contest",
+];
 
 const MOMENTS = 20;
 
@@ -260,7 +268,12 @@ const view: DevView = {
             asOf: mode.core.date,
           },
         } as never);
-        mode.advance(addDays(makeIsoDate(mode.core.date), 1));
+        // The scene is reached on the player's own clock, the one a met scene is reached on, so the
+        // stop the director leaves for it is open for the play screen; with no one on the clock the
+        // world takes the day and the scene is staged only.
+        const reached = mode.player?.personId
+          ? mode.reachScene(typeKey, seen)
+          : (mode.advance(addDays(makeIsoDate(mode.core.date), 1)), undefined);
         const staged = !!book?.schedule
           .slice(seen)
           .some((row) =>
@@ -271,6 +284,7 @@ const view: DevView = {
           personId: playerId,
           causeRecords: [eventId],
           staged,
+          ...reached,
           mark: mode.mark("scene-forced", [eventId], {
             typeKey,
             recipe: "event",
@@ -305,6 +319,7 @@ const view: DevView = {
         mark: mode.mark("scene-forced", [], {
           typeKey,
           recipe: String(forced.recipe),
+          ...("opened" in forced ? { opened: String(forced.opened) } : {}),
         }),
       };
     },

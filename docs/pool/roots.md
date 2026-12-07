@@ -2,7 +2,7 @@
 
 An item at the standard (`standard: 2`, `.agents/rules/pool-item-standard.md`) names one of these ids in its `root:` field, or `none` when it belongs to no design and no root cause (a stray bug). One line each: the id, one plain sentence, the document it comes from. `npm run pool -- --check` refuses a root that is not listed here. Add a line here in the same pull request as the first item that needs it.
 
-The ten root causes come from the Fable audit of Nov 9, 2026 (`docs/audits/fable-vision-2026-11-09.md` on branch `audit/fable-vision`), numbered as it ranks them.
+The ten root causes come from the Fable audit of Nov 9, 2026 (`docs/audits/fable-vision-2026-11-09.md` (removed) on branch `audit/fable-vision`), numbered as it ranks them.
 
 ## Root causes (the audit)
 
@@ -29,6 +29,6 @@ The ten root causes come from the Fable audit of Nov 9, 2026 (`docs/audits/fable
 - `design-bill-catalog`: the accepted catalog of bills the legislature can take up. `docs/design/legislative-content-menus-v1.md`.
 - `design-screen-principles`: the checkable rules every menu screen is built to. `docs/design/screens/principles-2026-10-27.md`.
 - `design-guards`: each standing owner rule is held over the whole tree by a named guard on every change. `docs/design/guards.md`.
-- `design-old-core-retirement`: the new game stops reaching into the old engine for its opening town, so what is left of it can be deleted. `docs/design/old-core-retirement-map.md`.
+- `design-old-core-retirement`: the new game stops reaching into the old engine for its opening town, so what is left of it can be deleted. `docs/design/old-core-retirement-map.md` (removed).
 - `design-movements-and-unrest`: protests, strikes and movements arise from conditions and reach officials. `docs/design/proposals/movements-and-unrest-2026-10-14.md`.
 - `day-one-in-motion`: a world opens as a place already running at every level (town, state, federal), not one that starts from empty and fills as the player waits. `.agents/skills/day-one-in-motion/SKILL.md`.

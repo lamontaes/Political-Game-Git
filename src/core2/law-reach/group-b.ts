@@ -17,23 +17,17 @@
  * assistance benefit from the treasury (welfare), and a service level on the
  * people it serves.
  */
-import reach from "../data/laws/reach-group-b.json" with { type: "json" };
-import { payVeterans, veteransIncomeOf } from "./group-b-veterans";
+import { payVeterans } from "./group-b-veterans";
 import type { CoreAPI } from "../types";
 import { registerPolicyHandler } from "./host";
 import { povertyLineDollars } from "./poverty-line";
-import { registerTreasuryRule } from "../budgets-treasury";
 import {
   endPlaceRule,
   PLACE_PRICES_MODULE_ID,
   poorRoadShareAt,
   setRoadCondition,
 } from "../modules/place-prices";
-import {
-  carriedMeasureOf,
-  governments,
-  registerMonthlyProgram,
-} from "../modules/budgets";
+import { carriedMeasureOf, governments } from "../modules/budgets";
 import {
   lawChain,
   lawInForce,
@@ -83,79 +77,16 @@ import {
   payEnergyAssistance,
   payVouchers,
   recordApplied,
-  assistanceIncomeOf,
   residentsOf,
   scalePayroll,
   serviceLevel,
   source,
 } from "./group-b-money";
-import { setAssistanceReader } from "../modules/residents";
 import { equalizeSchoolFunding } from "./group-b-school-aid";
 import { runFoodAid } from "./group-b-food-aid";
 import { lawNoLongerApplies } from "./applied";
-
-type Mechanic =
-  | "records"
-  | "medicaid-coverage"
-  | "ssi-payment"
-  | "preschool-payment"
-  | "child-care-payment"
-  | "energy-assistance-payment"
-  | "compliance-cost"
-  | "assistance-time-limit"
-  | "school-voucher"
-  | "school-aid"
-  | "farm-output"
-  | "property-assessment"
-  | "price-payment"
-  | "housing-construction"
-  | "transit-fares"
-  | "highway-shift"
-  | "teacher-floor"
-  | "income-tax-adopt"
-  | "income-tax-graduated"
-  | "income-tax-rate"
-  | "balanced-budget"
-  | "pension-funding"
-  | "reserve";
-
-interface PolicyDef {
-  readonly mechanic: Mechanic;
-  readonly effect: string;
-  readonly kind: string;
-  readonly people?: PeopleSelector;
-  readonly organizations?: readonly string[];
-  /** The employers it binds gain by it (it pays them or exempts their sales), so they don't organize against it. */
-  readonly employersGain?: boolean;
-  readonly terms?: Readonly<Record<string, string>>;
-  readonly enforcer: string;
-  readonly source: string;
-  readonly stopgapId?: string;
-  /** The engine that applies the law records whom it reached (lawApplied); no reach output is written here. */
-  readonly appliedByEngine?: boolean;
-  /** The treasury re-reads this rule each month as it closes its books (budgets-treasury.ts), not the law-reach review. */
-  readonly reviewedByTreasury?: boolean;
-}
-
-interface LineDef {
-  readonly effect: string;
-  readonly people?: PeopleSelector;
-  readonly organizations?: readonly string[];
-  readonly publicWorkers?: boolean;
-  readonly payroll?: {
-    readonly classifications: readonly string[];
-    readonly compensationShare: string;
-  };
-  readonly benefit?: boolean;
-  /** The line's level sets the share of the town's roads in poor condition. */
-  readonly roadCondition?: boolean;
-  readonly stopgapId?: string;
-}
-
-const data = reach as unknown as {
-  policies: Record<string, PolicyDef>;
-  budgetLines: Record<string, LineDef>;
-};
+import { type PolicyDef, data } from "./reach-parameters";
+export { groupBPolicy } from "./reach-parameters";
 
 const TREASURY_RULE_KEYS = Object.keys(data.policies).filter(
   (key) => data.policies[key]!.reviewedByTreasury,
@@ -166,10 +97,6 @@ export const GROUP_B_KEYS: readonly string[] = [
   ...Object.keys(data.policies),
   ...Object.keys(data.budgetLines).map((line) => `budget-line:${line}`),
 ];
-
-export function groupBPolicy(key: string): PolicyDef | undefined {
-  return data.policies[key];
-}
 
 /** The balanced-budget law's rule for how a gap is closed at this level (data, cited). */
 function balanceRule(def: unknown, level: string): BalanceRule {
@@ -713,7 +640,9 @@ function runPolicy(
           ? [...facts.households.values()].filter(
               (h) =>
                 h.incomeDollars <=
-                (povertyLineDollars(chain.stateKey, h.size) * limit) / 100,
+                (povertyLineDollars(chain.stateKey, h.size, facts.priceIndex) *
+                  limit) /
+                  100,
             )
           : [];
       const paid = payEnergyAssistance(api, {
@@ -1126,7 +1055,7 @@ function rerun(api: CoreAPI, row: ActiveRow): void {
  * the welfare line, preschool, vouchers, and the benefits whose amount or
  * income limit is the law's own value: SSI, child care and home energy
  * assistance). The budgets engine's monthly close runs them
- * (`registerMonthlyProgram`), so who is paid or covered follows the laws in
+ * (the host's `monthlyProgram`), so who is paid or covered follows the laws in
  * force and people's records when the treasury pays, not on a schedule of
  * law reach's own.
  */
@@ -1153,7 +1082,7 @@ function review(api: CoreAPI): void {
 }
 
 /** The treasury's monthly close: each benefit program reads its laws and pays. */
-function runBenefitPrograms(api: CoreAPI): void {
+export function runBenefitPrograms(api: CoreAPI): void {
   forgetTownFacts(api);
   for (const row of rowsOf<ActiveRow>(api, "active"))
     if (PROGRAM_KEYS.has(row.id)) rerun(api, row);
@@ -1166,7 +1095,7 @@ function runBenefitPrograms(api: CoreAPI): void {
  * pension funding, a minimum reserve) before it pays: each one in force is
  * applied to the budget it then pays from.
  */
-function reviewFiscalRules(api: CoreAPI): void {
+export function reviewFiscalRules(api: CoreAPI): void {
   if (!api.state.modules.has(LAWS_MODULE_ID)) return;
   forgetTownFacts(api);
   for (const key of TREASURY_RULE_KEYS) reviewFiscalRule(api, key);
@@ -1193,15 +1122,6 @@ export function registerGroupB(): void {
   if (registered) return;
   registered = true;
   setReachReview(review);
-  // A counted household's public income: the welfare line's assistance and
-  // the veterans line's benefits, both money income in the poverty measure.
-  setAssistanceReader(
-    (core, householdId) =>
-      assistanceIncomeOf(core, householdId) +
-      veteransIncomeOf(core, householdId),
-  );
-  registerMonthlyProgram(runBenefitPrograms);
-  registerTreasuryRule(reviewFiscalRules);
   for (const key of TREASURY_RULE_KEYS)
     registerPolicyHandler(`${LOCAL_POWER_PREFIX}${key}`, (api) => {
       forgetTownFacts(api);

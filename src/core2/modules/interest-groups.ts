@@ -31,46 +31,34 @@ import {
   members,
   provisionStance,
   reachesTown,
-  registerHearingWitnessProvider,
-  registerLegislatureHooks,
   votesOn,
   type BillRow,
   type HearingWitness,
 } from "./legislature";
 import { personLean } from "../campaign-views";
-import { registerStanceListener } from "../stance-listeners";
 import { viewOf, viewOn } from "./views";
-import { makeCase } from "./speech";
+import { makeCase } from "./people";
 import { concerns, meetingParameter } from "./meetings";
 import type { PersonState } from "../types";
-import { OFFICES_MODULE_ID, type TermRow } from "./offices";
+import { type TermRow, officeById, allSeats } from "./offices";
 import { ownerOf } from "./business";
-import { lobbyingBarredUntil } from "../law-reach/group-a-voting";
-import { groupBPolicy } from "../law-reach/group-b";
+import { lobbyingBarredUntil } from "../laws-in-force";
+import { groupBPolicy } from "../laws-in-force";
 import { businessEnergyCostYear } from "./place-prices";
 import { businessDataPrivacyCostYear } from "./business";
-import { jobsAt } from "../law-reach/group-b-money";
-import { reachParameter } from "../law-reach/group-b-people";
+import { jobsAt } from "../laws-in-force";
+import { reachParameter } from "../laws-in-force";
+import { CORRUPTION_MODULE_ID, considerBribe } from "./laws";
+import { settleBribes } from "../laws-in-force";
+
 import {
-  CORRUPTION_MODULE_ID,
-  considerBribe,
-  settleBribes,
-} from "./corruption";
-
-export const INTEREST_GROUPS_MODULE_ID = "core2-interest-groups-v1";
+  groupsHere,
+  groupStance,
+  INTEREST_GROUPS_MODULE_ID,
+  type GroupRow,
+} from "./interest-group-rows";
+export { groupsHere, groupStance, INTEREST_GROUPS_MODULE_ID, type GroupRow };
 const DUES_KIND = "interest-group-dues";
-
-export interface GroupRow {
-  readonly id: string;
-  readonly organizationId: string;
-  readonly interest: string;
-  readonly formedOn: string;
-  readonly formedOver: string;
-  readonly memberOrganizationIds: readonly string[];
-  /** The residents who joined a residents' group. */
-  readonly memberPersonIds?: readonly string[];
-  readonly lobbyistId: string | null;
-}
 
 export interface LobbyMeeting {
   readonly id: string;
@@ -144,32 +132,22 @@ export const INTEREST_GROUPS_MODULE: CoreModule = {
   journalSourceProviders: {
     [DUES_KIND]: (api, reference) => duesSlot(api, reference.id),
   },
+  // What the interest groups add to the legislature: who testifies on a question, how groups organize before a vote, the lobbying term in a member's position and the settling of a bribe after the vote.
+  hearingWitnesses,
+  legislatureHooks: {
+    beforeVote: { name: "interest-organize", run: organize },
+    positionTerm: lobbyTerm,
+    afterVote: settleBribesAfterVote,
+  },
+  stanceListener: reviewMember,
 };
 
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(INTEREST_GROUPS_MODULE_ID).table(name);
 
 export function openInterestGroups(core: CoreState): void {
-  // Registered here, not at import: the legislature module is still loading when this file is.
-  registerHearingWitnessProvider(hearingWitnesses);
   if (!core.modules.has(INTEREST_GROUPS_MODULE_ID))
     registerModule(core, INTEREST_GROUPS_MODULE);
-  registerLegislatureHooks({
-    beforeVote: { name: "interest-organize", run: organize },
-    positionTerm: lobbyTerm,
-    // A bribe taken on the bill is settled by how the official voted.
-    afterVote: (api, billId) => {
-      const votes = new Map(
-        votesOn(api, billId).map((row) => [row.memberId, row.vote]),
-      );
-      settleBribes(api, billId, (officialId) => {
-        const vote = votes.get(officialId);
-        return vote === "yes" || vote === "no" || vote === "abstain"
-          ? vote
-          : undefined;
-      });
-    },
-  });
 }
 
 function bill(api: CoreAPI, billId: string): BillRow {
@@ -384,7 +362,12 @@ function organizeEmployers(
       api.state.people.has(group.lobbyistId) &&
       api.state.people.has(member.personId)
     ) {
-      api.relationship(group.lobbyistId, member.personId, "contact", 0.1);
+      api.relationship(
+        group.lobbyistId,
+        member.personId,
+        "contact",
+        api.parameter("lobbyMeetingMinutes") / api.parameter("minutesPerHour"),
+      );
       // The lobbyist makes the employers' case against the bill.
       if (first && question)
         makeCase(api, {
@@ -537,15 +520,13 @@ function lobbyistFor(
 
 /** Whom the group meets: a town body's members, or the town's own legislators in a larger body. */
 function lobbied(api: CoreAPI, b: BillRow): readonly TermRow[] {
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(b.bodyOfficeId) as unknown as { kind: string } | undefined;
+  const office = officeById(api, b.bodyOfficeId) as unknown as
+    { kind: string } | undefined;
   const local = office?.kind === "council" || office?.kind === "county-board";
   if (local) return members(api, b.bodyOfficeId);
   const seats = new Set(
     (
-      api.moduleState(OFFICES_MODULE_ID).table("seats").rows() as unknown as {
+      allSeats(api) as unknown as {
         id: string;
         coversTown?: boolean;
       }[]
@@ -705,7 +686,13 @@ function organizeResidents(api: CoreAPI, b: BillRow): void {
         side: side * stance.position,
       } satisfies LobbyMeeting as unknown as ModuleRow);
       if (speaker && member.personId && speaker !== member.personId) {
-        api.relationship(speaker, member.personId, "contact", 0.1);
+        api.relationship(
+          speaker,
+          member.personId,
+          "contact",
+          api.parameter("lobbyMeetingMinutes") /
+            api.parameter("minutesPerHour"),
+        );
         if (first)
           makeCase(api, {
             id: `case:${id}`,
@@ -740,28 +727,6 @@ function billQuestionOf(
 
 const groupIdFor = (town: string, question: string, side: number) =>
   `group:${town}:${question}:${side > 0 ? "for" : "against"}`;
-
-/**
- * What a group stands for, as positions on policy questions (read-only, for
- * the engines that weigh a group's backing, such as a campaign's
- * endorsements): a residents' group its question on its own side, an
- * employers' group against the policy that binds its members. An employers'
- * group formed over a wage bill keeps no question on its row, so it states
- * none.
- */
-export function groupStance(
-  group: Readonly<GroupRow>,
-): readonly { readonly question: string; readonly position: number }[] {
-  if (group.interest.startsWith("employers:"))
-    return [
-      { question: group.interest.slice("employers:".length), position: -1 },
-    ];
-  if (group.id.endsWith(":for"))
-    return [{ question: group.interest, position: 1 }];
-  if (group.id.endsWith(":against"))
-    return [{ question: group.interest, position: -1 }];
-  return [];
-}
 
 /**
  * Whether a resident joins a side's group: how hard the side pulls them (their
@@ -984,8 +949,6 @@ function reviewMember(api: CoreAPI, personId: string, question: string): void {
   }
 }
 
-registerStanceListener(reviewMember);
-
 /**
  * What a question reaches in one resident's own life, from their records: the job the policy binds,
  * their own work on a labor or tax question, their lease or mortgage on a housing question, a child at
@@ -1055,6 +1018,8 @@ function hearingWitnesses(
   bill: BillRow,
   question: string,
 ): readonly HearingWitness[] {
+  // The provider is one for every world in the process: a world without groups has no witnesses.
+  if (!api.state.modules.has(INTEREST_GROUPS_MODULE_ID)) return [];
   // The town's groups are its residents: they testify on law that reaches
   // them (the nation's and their own chain's), as they organize over it
   // (`organize`), never at another state's committee.
@@ -1082,8 +1047,12 @@ function hearingWitnesses(
   return out;
 }
 
-export function groupsHere(api: CoreAPI): readonly GroupRow[] {
-  return table(api, "groups").rows() as unknown as GroupRow[];
+/** One group by its id, or undefined where none is kept under it. */
+export function interestGroupOf(
+  api: CoreAPI,
+  groupId: string,
+): GroupRow | undefined {
+  return table(api, "groups").get(groupId) as unknown as GroupRow | undefined;
 }
 
 export function meetingsOn(
@@ -1096,3 +1065,16 @@ export function meetingsOn(
 }
 
 export { coreAPI };
+
+/** A bribe taken on the bill is settled by how the official voted. */
+function settleBribesAfterVote(api: CoreAPI, billId: string): void {
+  const votes = new Map(
+    votesOn(api, billId).map((row) => [row.memberId, row.vote]),
+  );
+  settleBribes(api, billId, (officialId) => {
+    const vote = votes.get(officialId);
+    return vote === "yes" || vote === "no" || vote === "abstain"
+      ? vote
+      : undefined;
+  });
+}

@@ -1,0 +1,31 @@
+{
+  "id": "a-candidate-says-which-side-they-are-on-at-a-labor-forum",
+  "kind": "voice",
+  "summary": "At a forum hosted by workers or a union, a candidate states plainly that they are with the workers.",
+  "realLife": "Unions host mayoral forums and town halls where candidates are asked about their relationship to labor, and endorsements follow the answers.",
+  "sources": [
+    "https://www.bridgedetroit.com/detroit-mayoral-candidates-court-unions/",
+    "https://seiu1021.org/article/exclusive-san-francisco-mayoral-candidate-town-hall-hosted-seiu-1021-members"
+  ],
+  "fits": ["campaign", "speeches"],
+  "slots": ["{place}", "{candidate}"],
+  "gates": ["A group of workers hosts or fills the room."],
+  "weights": ["The candidate's record", "The audience", "Press presence"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A forum record, the candidate's stance on labor and a union's endorsement record carry it.",
+  "turns": [
+    {
+      "turn": "says-it-plainly",
+      "what": "The candidate says they are with the workers.",
+      "pulledBy": "A record that backs the words.",
+      "writesBack": "A promise note in the candidate's file."
+    },
+    {
+      "turn": "hedges",
+      "what": "The candidate talks about both sides.",
+      "pulledBy": "Donors from the other side.",
+      "writesBack": "An unclear stance in the audience's notes."
+    }
+  ]
+}

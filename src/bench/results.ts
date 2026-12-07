@@ -12,8 +12,11 @@ import {
   atLargeGroup,
   type ContestRow,
   type FilingRow,
+  contestOf,
+  filingsInContest,
 } from "../core2/modules/elections";
-import type { CoreAPI, CoreState } from "../core2/types";
+import type { CoreAPI, CoreState, PersonId } from "../core2/types";
+import { historyOf } from "../core2/past";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { backdropFor, peopleHere } from "./scene";
 import { hasBackdrop } from "./backdrop-places";
@@ -70,22 +73,17 @@ const EXIT_POLL_WORDS: Readonly<Record<string, string>> = {
 export function electionResults(core: CoreState, playerId: string) {
   const api = coreAPI(core);
   if (!core.modules.has(ELECTIONS)) return [];
-  const contests = (
-    api
-      .moduleState(ELECTIONS)
-      .table("contests")
-      .rows() as unknown as ContestRow[]
-  )
+  const contests = racesCounted(core)
     .filter((row) => row.electionDate <= core.date)
     .sort((a, b) => b.electionDate.localeCompare(a.electionDate));
   const out = [];
   for (const contest of contests) {
     const result = resultOf(api, contest.id);
     if (!result) continue;
-    const filings = api
-      .moduleState(ELECTIONS)
-      .table("filings")
-      .query("byContest", [contest.id]) as unknown as (FilingRow & {
+    const filings = filingsInContest(
+      api,
+      contest.id,
+    ) as unknown as (FilingRow & {
       party?: string | null;
     })[];
     const party = new Map(
@@ -101,6 +99,14 @@ export function electionResults(core: CoreState, playerId: string) {
       atLargeGroup(api, contest).some(
         (seat) => resultOf(api, seat.id)?.winnerId === playerId,
       );
+    // Everyone the count seated in this race, in votes order: one name for one seat, every seat's
+    // winner for an at-large race (S50: the call named one of three).
+    const seated = new Set(
+      atLargeGroup(api, contest).flatMap((seat) => {
+        const id = resultOf(api, seat.id)?.winnerId;
+        return id ? [id] : [];
+      }),
+    );
     out.push({
       contestId: contest.id,
       title: raceTitle(contest.title, contest.district),
@@ -121,6 +127,11 @@ export function electionResults(core: CoreState, playerId: string) {
       /** One name on the ballot: nobody ran against them. */
       unopposed: Object.keys(result.totals).length === 1,
       winner: result.winnerId ? name(result.winnerId) : null,
+      /** Everyone the count seated in the race, most votes first. */
+      winners: Object.entries(result.totals)
+        .filter(([id]) => seated.has(id))
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([id]) => ({ id, name: name(id) })),
       takesOffice: result.takesOffice,
       /** Every ballot cast in the race: the town's and the rest of its electorate's. */
       electorate: result.electorate,
@@ -164,6 +175,30 @@ export function electionResults(core: CoreState, playerId: string) {
   return out.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
 }
 
+/** The record kind of a count that settled a race (src/core2/modules/voting.ts). */
+const ELECTION_RESULT = "election-result";
+
+/**
+ * The races counted so far, by each count's public record as the one history
+ * reader tells it (the nation's, or a person's: the counts that named them),
+ * in the order the log kept them, each race once.
+ */
+function racesCounted(core: CoreState, personId?: string): ContestRow[] {
+  const out = new Map<string, ContestRow>();
+  for (const event of historyOf(
+    core,
+    personId ? { person: personId as PersonId } : { nation: true },
+    { kinds: [ELECTION_RESULT], from: "played" },
+  )) {
+    const id = event.facts?.contestId;
+    const contest = id
+      ? (contestOf(coreAPI(core), id) as unknown as ContestRow | undefined)
+      : undefined;
+    if (contest && !out.has(contest.id)) out.set(contest.id, contest);
+  }
+  return [...out.values()];
+}
+
 /**
  * The newest race the person ran in that has a result: its seat, whether they
  * won, each side's votes and the public result record every screen cites.
@@ -171,17 +206,13 @@ export function electionResults(core: CoreState, playerId: string) {
 export function ownRace(core: CoreState, personId: string) {
   const api = coreAPI(core);
   if (!core.modules.has(ELECTIONS)) return null;
-  const elections = api.moduleState(ELECTIONS);
   let newest:
     | { contest: ContestRow; result: NonNullable<ReturnType<typeof resultOf>> }
     | undefined;
-  for (const filing of elections
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[]) {
-    const contest = elections
-      .table("contests")
-      .get(filing.contestId) as unknown as ContestRow | undefined;
-    const result = contest && resultOf(api, contest.id);
+  // The counts that named them, as their own history tells them: a count names
+  // everyone who filed for its seat (src/core2/modules/voting.ts).
+  for (const contest of racesCounted(core, personId)) {
+    const result = resultOf(api, contest.id);
     if (!contest || !result || !(personId in result.totals)) continue;
     if (!newest || contest.electionDate > newest.contest.electionDate)
       newest = { contest, result };
