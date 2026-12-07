@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ownerDecisionsSection, readingLineProblem } from "./reading-line.mjs";
 
 const line =
-  "Read: OWNER-DECISIONS (Oct 28), DECISION-REGISTER, prior-rulings/words.md, LAW; searched: talk box";
+  "Read: OWNER-DECISIONS (Oct 28), DECISION-REGISTER, LAW; searched: talk box";
 
 describe("the reading line", () => {
   it("passes a body with no section, an empty one, or one that says none", () => {

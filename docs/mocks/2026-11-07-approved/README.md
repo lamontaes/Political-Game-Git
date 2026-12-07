@@ -6,12 +6,12 @@ The owner approved four screens in this clickable mock on Nov 7, 2026. They are 
 
 Open `menu-examples.html` in a browser, served from this folder so `img/` loads (the fonts come from Google Fonts). The top strip picks an example; the second strip sets Name, Close and Glow.
 
-| Screen      | Pick in the mock                                                                                                                                   | Key                                     | Direct link                                                       | His words (RULINGS-nov5.md)      |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------- | -------------------------------- |
-| You         | The "Mix: strips" You build with the "Middles + fades down" outline (the Outlines button "Middles + fades down"), with Name A, Close A and Glow On | `you-ol-g`                              | `menu-examples.html#you-ol-g~name-a~close-a~glow-on`              | item 53                          |
-| Person card | Person, "Margaret Hale"                                                                                                                            | `per-hale`                              | `menu-examples.html#per-hale`                                     | item 54, "perfect"               |
-| Government  | Government, Local, State and Federal                                                                                                               | `gov-local`, `gov-state`, `gov-federal` | `menu-examples.html#gov-local` (and `#gov-state`, `#gov-federal`) | item 55, "These are acceptable." |
-| Budgets     | Budgets, "Mix: strips"                                                                                                                             | `bud-strips`                            | `menu-examples.html#bud-strips`                                   | item 56, "approved"              |
+| Screen      | Pick in the mock                                                                                                                                   | Key                                     | Direct link                                                       | His words (docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings)) |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| You         | The "Mix: strips" You build with the "Middles + fades down" outline (the Outlines button "Middles + fades down"), with Name A, Close A and Glow On | `you-ol-g`                              | `menu-examples.html#you-ol-g~name-a~close-a~glow-on`              | item 53                                                                     |
+| Person card | Person, "Margaret Hale"                                                                                                                            | `per-hale`                              | `menu-examples.html#per-hale`                                     | item 54, "perfect"                                                          |
+| Government  | Government, Local, State and Federal                                                                                                               | `gov-local`, `gov-state`, `gov-federal` | `menu-examples.html#gov-local` (and `#gov-state`, `#gov-federal`) | item 55, "These are acceptable."                                            |
+| Budgets     | Budgets, "Mix: strips"                                                                                                                             | `bud-strips`                            | `menu-examples.html#bud-strips`                                   | item 56, "approved"                                                         |
 
 The options for every approved screen are Name A (Playfair Display), Close A (the small X) and Glow On. These are the mock's defaults.
 
@@ -36,13 +36,13 @@ The names, numbers, quotes and places in the mock are sample data. The game show
 
 ## The owner's words
 
-His words, verbatim and dated, are items 33 to 58 of `RULINGS-nov5.md`. Items 1 to 32 are the Nov 5 rulings that set the look. `MENU-LOOK.md` is a copy of the CTO's menu-look skill: every menu rule he has set, in one place. Where it points at `cto-notes/menus/examples/`, the same files are in this folder.
+His words, verbatim and dated, are items 33 to 58 of `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). Items 1 to 32 are the Nov 5 rulings that set the look. `MENU-LOOK.md` is a copy of the CTO's menu-look skill: every menu rule he has set, in one place. Where it points at `cto-notes/menus/examples/`, the same files are in this folder.
 
 ## The files
 
 - `menu-examples.html`: the clickable mock. `build.py` writes it from `base-proto.css`, `ex.css` and `ex.js` (run `python3 build.py` in this folder).
 - `base-proto.css`, `ex.css`, `ex.js`: the mock's styles and screens. `ex.js` opens with a line that turns off the repository's linter, because it is a design mock that runs in a browser, not game code.
 - `img/`: the rooms, the panel texture and the people. Every face is a crop of a pack v4 person (`img/people/`).
-- `MENU-LOOK.md` and `RULINGS-nov5.md`: the look rules and the owner's words.
+- `MENU-LOOK.md` and `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings): the look rules and the owner's words.
 
 The files here were formatted with the repository's Prettier, so they differ from the CTO's working copies only in spacing.

@@ -14,6 +14,8 @@ description: >
 
 # Day one is in motion
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Owner, Nov 14, 2026: "The town must be in motion on day one." And: "And not just town, but country and state. Remember, it's all one simulation." A new world opens as a place already running, not one that starts from empty and fills as the player waits.
 
 ## The question every module answers
