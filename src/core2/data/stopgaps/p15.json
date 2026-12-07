@@ -346,7 +346,7 @@
     "file": "src/core2/modules/candidacy.ts",
     "line": 1065,
     "whatItFakes": "The order a party's chair asks its members to run: those the chair is closest to first, then those the most people know. A new 18-year-old member is rarely first unless they are close to the chair or the party has few members.",
-    "why": "Decided by the owner's rulings, not a question: \"The party asks someone to run only with some inroads on record\" (OWNER-DECISIONS, Oct 15, night, batch 13 review) and \"a player with a high-standing job may be propositioned to run for a seat someone needs filled\" (OWNER-DECISIONS, Oct 14, CTO from standing rules); recorded as an acting-lead ruling, Oct 26. Read: OWNER-DECISIONS (Oct 26, evening), DECISION-REGISTER, prior-rulings/elections.md and prior-rulings/words.md, LAW; searched: party asks, propositioned, recruit, Pendergast.",
+    "why": "Decided by the owner's rulings, not a question: \"The party asks someone to run only with some inroads on record\" (OWNER-DECISIONS, Oct 15, night, batch 13 review) and \"a player with a high-standing job may be propositioned to run for a seat someone needs filled\" (OWNER-DECISIONS, Oct 14, CTO from standing rules); recorded as an acting-lead ruling, Oct 26. Read: OWNER-DECISIONS (Oct 26, evening), DECISION-REGISTER, OWNER-DECISIONS.md (earlier rulings: elections) and OWNER-DECISIONS.md (earlier rulings: words), LAW; searched: party asks, propositioned, recruit, Pendergast.",
     "addedBy": "words/party-asks-you-to-run",
     "addedAt": "2026-10-26",
     "replacement": "Resolved: the chair asks members with inroads first (closeness to the chair), then those the most people know (standing), per the rulings quoted in why.",

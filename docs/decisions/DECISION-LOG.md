@@ -193,7 +193,7 @@ Consequence: the system supports unusual and internally tense political combinat
 - Status: ACCEPTED
 - Supersedes: none
 
-Maintain `docs/ROADMAP.md` as the authoritative record of completed-stage reconciliation, future sequencing, and long-range integration intent. Maintain `docs/SYSTEM-DEPENDENCIES.md` as the required ownership/reference/API/persistence checklist for new persistent concepts. These documents remain below the Constitution, accepted decisions, architecture, and implemented system contracts; a future roadmap entry is not permission to invent that system's detailed mechanics early.
+Maintain `docs/ROADMAP.md` as the authoritative record of completed-stage reconciliation, future sequencing, and long-range integration intent. Maintain `docs/SYSTEM-DEPENDENCIES.md` (removed) as the required ownership/reference/API/persistence checklist for new persistent concepts. These documents remain below the Constitution, accepted decisions, architecture, and implemented system contracts; a future roadmap entry is not permission to invent that system's detailed mechanics early.
 
 Consequence: later stages must consume existing stable IDs, append-oriented history, provenance, sparse queries, serialization boundaries, and imperfect-information contracts deliberately. Stage completion is recorded only after implementation, validation, tests, and affected authoritative documents agree.
 
@@ -964,7 +964,7 @@ them.
 
 - Date: 2026-09-01 (amended 2026-09-02 after independent audit)
 - Status: ACCEPTED
-- Supersedes: the `docs/systems/legislation.md` statement that legislation is
+- Supersedes: the `docs/systems/legislation.md` (removed) statement that legislation is
   not implemented, for the bounded scope built here only; no Stage 6 policy,
   election, time, or presentation decision is superseded
 
@@ -2985,7 +2985,7 @@ from the outside distinguishes it from a busy queue.
 
 1. `docs/prose-inventory/README.md` and `docs/prose-inventory/coverage-report.md`
    are generated output that is also committed, and the repository requires any
-   branch touching `src/` to regenerate them. `docs/dehardwire/census.json` is
+   branch touching `src/` to regenerate them. `docs/dehardwire/census.json` (removed) is
    the same shape.
 2. `main` therefore rewrites those files on essentially every source merge. So
    does every branch. Two branches that touch no common source file still

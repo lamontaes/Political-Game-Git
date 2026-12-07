@@ -11,6 +11,8 @@ description: >
 
 # Helper checkout
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **The rule (owner, Oct 29; `AGENTS.md`, "Helpers never copy the whole repository"):** "they shouldn't. They should immediately delete what they don't need, or even more helpfully, only clone what they do need"; "This needs to be a project rule." A full copy is about 3.3 GB, and two thirds of it is images: 1.7 GB of png and 0.4 GB of jpg in `art/`, `docs/` and `public/`. Six full helper worktrees and `.git` filled a cloud session's disk on Oct 29. Every write then failed, and one helper's checkout died partway. A sparse copy is about 0.9 GB.
 
 ## Start a helper
