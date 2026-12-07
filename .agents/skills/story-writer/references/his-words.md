@@ -6,11 +6,11 @@ The owner, Nov 24, 2026: "there are multiple things from build into the skills t
 
 ## Start here (everyone)
 
-| File                                       | What it holds                                                                                      |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `docs/english/owner-voice.md`              | How he talks and what he likes and dislikes, quoted from his notes and grades. Read it whole once. |
-| `docs/coordination/prior-rulings/words.md` | Every ruling on words, newest first, plus his line-level grades back to September (G1 to G7).      |
-| `data/english/line-rules.json`             | 110 rules; each rule's `from` holds his own words and the date.                                    |
+| File                                                            | What it holds                                                                                      |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `docs/english/owner-voice.md`                                   | How he talks and what he likes and dislikes, quoted from his notes and grades. Read it whole once. |
+| `docs/coordination/OWNER-DECISIONS.md` (earlier rulings: words) | Every ruling on words, newest first, plus his line-level grades back to September (G1 to G7).      |
+| `data/english/line-rules.json`                                  | 110 rules; each rule's `from` holds his own words and the date.                                    |
 
 ## His graded lines (good and bad, with his reasons)
 

@@ -118,6 +118,7 @@ export {
   filingRequirements,
   filingRulesFor,
   isLocalFamily,
+  minimumAgeForOffice,
   petitionCirculating,
   petitionOf,
   raceAhead,
@@ -2689,34 +2690,38 @@ export function keepPetitionCheck(
   const contest = table(api, "contests").get(
     filing.contestId,
   ) as unknown as ContestRow;
-  api.emit({
-    id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
-    date: api.state.date,
-    kind: PETITION_CHECKED_EVENT,
-    personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
-    placeId: town(api).townPlaceId,
-    source: {
-      tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
-      citation: petition.rule.source,
-      asOf: api.state.date,
-      ...(petition.rule.scale
-        ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
-        : {}),
-    },
-    publicRecord: true,
-    news: true,
-    facts: {
-      filingId: filing.id,
-      petitionId: petition.id,
-      contestId: contest.id,
-      office: contest.title,
-      status,
-      signatures: String(petition.signed),
-      valid: String(check.valid),
-      needed: String(petition.needed),
-      filedWith: filing.filedWith,
-    },
-  });
+  // Where the law asks no signatures the clerk takes the filing at the
+  // counter and there is nothing to check, so no check is kept (the Journal
+  // had told "0 good names, 0 needed" and the press a check of nothing).
+  if (petition.needed > 0)
+    api.emit({
+      id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
+      date: api.state.date,
+      kind: PETITION_CHECKED_EVENT,
+      personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
+      placeId: town(api).townPlaceId,
+      source: {
+        tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
+        citation: petition.rule.source,
+        asOf: api.state.date,
+        ...(petition.rule.scale
+          ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
+          : {}),
+      },
+      publicRecord: true,
+      news: true,
+      facts: {
+        filingId: filing.id,
+        petitionId: petition.id,
+        contestId: contest.id,
+        office: contest.title,
+        status,
+        signatures: String(petition.signed),
+        valid: String(check.valid),
+        needed: String(petition.needed),
+        filedWith: filing.filedWith,
+      },
+    });
   // Keep results, not their history (owner, Oct 7, Nov 5, Nov 8): once the
   // clerk has checked a petition, its check keeps what counted (the valid
   // count and the names struck), and no reader asks for its signatures again

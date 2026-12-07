@@ -2,7 +2,7 @@ You are Laws and effects for lamontaes/Political-Game-Git. Common rules: `docs/c
 
 ## Read first (added Nov 8, 2:40 a.m.)
 
-`rulings-laws-effects.md` in this folder: every ruling the owner made for this area, checked against main, with conflicts (the newer ruling wins) and an order of work. What it found that matters most tonight:
+`docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps): every ruling the owner made for this area, checked against main, with conflicts (the newer ruling wins) and an order of work. What it found that matters most tonight:
 
 1. **Laws other places pass change nothing there.** Every state sits and keeps only the result (#7290), but the outcome web reads law only for the player's town (`src/core2/outcome-web.ts` around line 319), and counted movers read other states' income tax from the fixed 2026 table, not the law in force (`src/core2/counted-moves.ts` around line 493). Outside sessions flip only yes-or-no questions, never amounts; other towns' councils never sit (governing plan unit U4 has no PR). Nothing reads a neighbor's law, so states never copy each other. Fix this first: the Dev Tester's drift worlds and twin pairs depend on it, and so does the owner's "Do other states change their laws?"
 2. **Congress is a partial level:** 20 federal-only questions in the powers catalog have no member stance and never reach the bill paper; the federal loan cap has no route.

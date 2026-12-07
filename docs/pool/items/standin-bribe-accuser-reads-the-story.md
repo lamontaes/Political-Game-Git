@@ -34,4 +34,4 @@ root: design-story-director
 
 **Waits on.** Nothing.
 
-**Files.** src/director/circumstance.ts, src/director/data/circumstances.json, src/core2/modules/news.ts, src/director/data/stopgaps.json
+**Files.** src/director/circumstance.ts, src/director/data/circumstances.json, src/core2/modules/news.ts, src/core2/data/stopgaps/words.json

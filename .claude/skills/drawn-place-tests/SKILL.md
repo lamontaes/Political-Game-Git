@@ -13,6 +13,8 @@ description: >
 
 # Tests that draw their place
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 A test that builds a world draws its place from all 56 (`drawPlace` in `scripts/core2-year/place.ts`) and names the place and seed in every message. That rule (`AGENTS.md`, "One rule, all 56 places") has a trap: the place drawn may not hold the case the test needs. On Nov 10, 2026 three reds on main were this trap and none was a defect in the game.
 
 ## The three ways it goes wrong
@@ -131,6 +133,7 @@ One line each: what happened, its cause, and what to do. From the crew threads (
 - Nov 27 (Green main, `early-filing-once`, `tie-history-scenes`): "no race the player could enter" at every drawn place. Cause: the test built a world for the default age, then applied a 1985 birthday; since Nov 16 `applyChosenPerson` keeps the drawn birth date when the ages differ (`creator.ts`), so the player stayed 19 and every race refused on minimum age. Build the world for the birthday you apply (`playerBirthDate`) and play to the first filing day (`advanceToFilingOpen`).
 - Nov 27 (Green main, `terms-and-vacancies`): `Duplicate institutional calendar key` from a test that held two races by id order. Cause: seats up on one day are one at-large field and `holdElection` counts the whole field, so the second call seated the same winner again. Take the second race from outside the first race's `atLargeGroup`.
 - Nov 27 (Green main, `offices-local-names`, `health-coverage`, `counted-weight-housing`): three reds that were the test's world, not the game: "Walla Walla County" read as a kind said twice; a person filled in from a counted record carries a paid month with no journal entry (the counted group paid it as one); and `.rows()` returns a read-only array, so sort a copy. Narrow the case to what the assertion is about and keep the assertion.
+- Dec 1 (Carryover screens, #10617 and #9745): a test that calls `buildBenchWorld` itself must pass over a place that opens no game: catch `NoPlayerHereError` and only that, name the place, draw the next, and fail by name when none opens (`budget-desk` failed before the budget existed at Evergreen Colony, South Dakota, where all 54 adults live in group quarters). Cause: #9712 put the passover in the new-game flow, not in direct callers. A test file added or moved under `tests/src/core2/` also needs its entry in its family's paths in `tests/guards/families.json` and a regenerated `.github/CODEOWNERS` (`node --import tsx scripts/guards/codeowners.ts`), or `families` fails on it.
 
 ## More in this folder
 

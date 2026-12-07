@@ -32,4 +32,4 @@ root: rc8-law-judged-by-paperwork
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/campaigns.ts, src/core2/modules/interest-groups.ts, src/director/circumstance.ts, src/director/data/stopgaps.json
+**Files.** src/core2/modules/campaigns.ts, src/core2/modules/interest-groups.ts, src/director/circumstance.ts, src/core2/data/stopgaps/words.json

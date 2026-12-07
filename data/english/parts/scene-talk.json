@@ -48452,36 +48452,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-and-i-ll-check-ea",
-      "move": "state-tell",
-      "kind": "spoken",
-      "text": "For {office}, it comes down to names. {signatures} of them, in by {due}, and I'll check each one.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "requiresFacts": ["office", "signatures", "due"],
-          "setsFacts": ["due-said"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "filed"
-      },
-      "elements": [
-        "filing-at-the-clerks-counter",
-        "petition-struck-names-decide-it"
-      ]
-    },
-    {
       "key": "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
       "move": "state-tell",
       "kind": "spoken",
@@ -48548,7 +48518,7 @@
           "move": "agree",
           "role": "asked",
           "requiresFacts": ["due"],
-          "excludesFacts": ["due-said"]
+          "excludesFacts": ["due-said", "experience-asked", "no-petition"]
         }
       ],
       "bearing": "calm",
@@ -48565,7 +48535,7 @@
       "key": "scene-talk.reply-agree.thanks-i-ll-start-collecting-names-in-place-today",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thanks. I'll start collecting names in {place} today.",
+      "text": "Thanks. I'll start collecting names for {office} today.",
       "uses": [
         {
           "subject": "scene",
@@ -48574,7 +48544,8 @@
           "step": "reply",
           "move": "agree",
           "role": "asked",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"],
+          "excludesFacts": ["experience-asked", "no-petition", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -48586,35 +48557,6 @@
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.reply-ask.who-counts-as-a-valid-signer-anyone-in-place",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Who counts as a valid signer? Anyone in {place}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "ask",
-        "key": "filed"
-      },
-      "elements": [
-        "filing-the-first-time-is-new-to-the-clerk",
-        "petition-struck-names-decide-it"
-      ]
     },
     {
       "key": "scene-talk.reply-ask.what-happens-if-i-m-a-few-names-short-on-due",
@@ -48630,7 +48572,7 @@
           "move": "ask",
           "role": "asked",
           "requiresFacts": ["due"],
-          "excludesFacts": ["due-said"]
+          "excludesFacts": ["experience-asked", "no-petition", "one-signature"]
         }
       ],
       "bearing": "curious",
@@ -48661,7 +48603,7 @@
           "move": "ask",
           "role": "asked",
           "requiresFacts": ["due"],
-          "excludesFacts": ["due-said"]
+          "excludesFacts": ["experience-asked", "no-petition", "one-signature"]
         }
       ],
       "bearing": "curious",
@@ -48675,89 +48617,10 @@
       "elements": ["filing-the-first-time-is-new-to-the-clerk"]
     },
     {
-      "key": "scene-talk.reply-confront.that-s-a-lot-to-ask-in-place-who-decided-how-many-names-it-takes",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "That's a lot to ask in {place}. Who decided how many names it takes?",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "confront",
-        "key": "filed"
-      },
-      "elements": ["filing-the-first-time-is-new-to-the-clerk"]
-    },
-    {
-      "key": "scene-talk.reply-confront.is-this-really-how-a-regular-person-gets-on-the-ballot-in-place",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Is this really how a regular person gets on the ballot in {place}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "confront",
-        "key": "filed"
-      },
-      "elements": ["filing-the-first-time-is-new-to-the-clerk"]
-    },
-    {
-      "key": "scene-talk.follow-thank.glad-to-have-your-papers-don-t-wait-on-the-names-in-place",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Glad to have your papers. Don't wait on the names in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "requiresFacts": ["place"],
-          "after": "agree"
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "thank",
-        "key": "filed"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.follow-answer.short-on-the-last-day-means-the-petition-doesn-t-count-i-can-t-bend-that-for-anyone-in-p",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Short on the last day means the petition doesn't count. I can't bend that for anyone in {place}.",
+      "text": "Short on the last day means the petition doesn't count. I can't bend that for anyone filing for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -48766,8 +48629,8 @@
           "step": "follow",
           "move": "answer",
           "role": "asker",
-          "requiresFacts": ["place"],
-          "after": "ask"
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-happens-if-i-m-a-few-names-short-on-due"
         }
       ],
       "bearing": "calm",
@@ -48787,7 +48650,7 @@
       "key": "scene-talk.follow-answer.yes-you-can-bring-sheets-in-as-you-go-it-saves-a-rush-on-the-last-day-in-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Yes, you can bring sheets in as you go. It saves a rush on the last day in {place}.",
+      "text": "Yes, you can bring sheets in as you go. It saves a rush on {due}.",
       "uses": [
         {
           "subject": "scene",
@@ -48796,8 +48659,8 @@
           "step": "follow",
           "move": "answer",
           "role": "asker",
-          "requiresFacts": ["place"],
-          "after": "ask"
+          "requiresFacts": ["due"],
+          "after": "scene-talk.reply-ask.can-the-sheets-be-turned-in-early-a-few-at-a-time-before-due"
         }
       ],
       "bearing": "calm",
@@ -48812,93 +48675,6 @@
         "filing-at-the-clerks-counter",
         "filing-the-first-time-is-new-to-the-clerk"
       ]
-    },
-    {
-      "key": "scene-talk.follow-refuse.the-rule-is-set-by-the-state-not-by-me-i-only-take-the-sheets-in-place",
-      "move": "follow-refuse",
-      "kind": "spoken",
-      "text": "The rule is set by the state, not by me. I only take the sheets in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "follow",
-          "move": "refuse",
-          "role": "asker",
-          "requiresFacts": ["place"],
-          "after": "confront"
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "refuse",
-        "key": "filed"
-      },
-      "elements": [
-        "filing-at-the-clerks-counter",
-        "filing-the-first-time-is-new-to-the-clerk"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-refuse.i-understand-it-s-a-lot-the-requirement-stays-as-it-is-for-everyone-in-place",
-      "move": "follow-refuse",
-      "kind": "spoken",
-      "text": "I understand it's a lot. The requirement stays as it is for everyone in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "follow",
-          "move": "refuse",
-          "role": "asker",
-          "requiresFacts": ["place"],
-          "after": "confront"
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "refuse",
-        "key": "filed"
-      },
-      "elements": [
-        "filing-at-the-clerks-counter",
-        "filing-the-first-time-is-new-to-the-clerk"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.alright-the-rule-is-the-rule-i-ll-work-with-it-and-gather-names-in-place",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Alright, the rule is the rule. I'll work with it and gather names in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["place"],
-          "after": "refuse"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.yes-absolutely",
@@ -73873,81 +73649,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-agree.i-m-a-yes-on-bill-and-i-ll-say-so-out-loud",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I'm a yes on {bill}, and I'll say so out loud.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.you-can-put-me-down-for-bill",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "You can put me down for {bill}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.bill-has-my-vote",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "{bill} has my vote.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
       "key": "scene-talk.reply-refuse.i-m-a-no-on-bill-and-i-d-rather-say-it-now-than-surprise-you",
       "move": "reply-refuse",
       "kind": "spoken",
@@ -85515,33 +85216,6 @@
       "elements": ["victory-opponent-thanked-by-office-not-name"]
     },
     {
-      "key": "scene-talk.follow-accept.good-that-s-the-line-for-office-i-ll-have-it-ready-for-the-screens",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good, that's the line for {office}. I'll have it ready for the screens.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "tell",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
       "key": "scene-talk.follow-press.this-is-the-wrong-time-to-leave-opponent-out-the-room-will-notice",
       "move": "follow-press",
       "kind": "spoken",
@@ -87408,10 +87082,10 @@
       "elements": ["mayor-wins-by-dozens-and-the-recount-grows-it"]
     },
     {
-      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-place-by-place",
+      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-ballot-by-ballot",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The count for {office} begins, place by place.",
+      "text": "The count for {office} begins, ballot by ballot.",
       "uses": [
         {
           "subject": "scene",
@@ -94339,33 +94013,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is {lead} votes enough that nobody will argue with it?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-          "requiresFacts": ["lead"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
       "move": "reply-boast",
       "kind": "spoken",
@@ -94447,33 +94094,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It's enough that nobody in {place} has a reason to argue. Say it plainly and let the count do the rest.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
       "move": "follow-warn",
       "kind": "spoken",
@@ -94496,60 +94116,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "warn",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-to-place-and-i-won-t-say-more-than-the-count-does",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly to {place}, and I won't say more than the count does.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-in-place-counted-and-that-i-ll-work-for-the",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'm telling the room every vote in {place} counted, and that I'll work for the ones who didn't give me theirs.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
@@ -95897,33 +95463,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-in-place-that-backed-me-came-out-and-the-oth",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly: the places in {place} that backed me came out, and the others will get my time too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-best-place-and-leave-the-score-out-of-it",
       "move": "reply-apologize",
       "kind": "spoken",
@@ -97073,60 +96612,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-the-right-size-for-it-in-place-a-start-and-not-a-finish",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's the right size for it in {place}. A start, and not a finish.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.a-win-we-earned-and-a-start-not-a-finish-place-has-a-lot-of-work-ahead",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-in-place",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's honest, and it'll get quoted tomorrow in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-say-the-work-starts-tomorrow-and-that-lead-votes-is-where-i-begin-n",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
       "move": "follow-answer",
       "kind": "spoken",
@@ -97203,60 +96688,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-ll-thank-the-people-of-place-who-voted-and-let-the-count-speak",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll thank the people of {place} who voted, and let the count speak.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-apologize.fair-enough-i-ll-call-it-a-win-in-place-and-leave-the-verdict-to-someone-else",
-      "move": "reply-apologize",
-      "kind": "spoken",
-      "text": "Fair enough. I'll call it a win in {place} and leave the verdict to someone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "apologize",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "contrite",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "apologize",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
@@ -100484,7 +99915,7 @@
       "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not.",
+      "text": "I can keep the screen off in here tonight. The count for {office} is public, though, so some of them will see it before you get to them. Don't make them wait long.",
       "uses": [
         {
           "subject": "scene",
@@ -100494,14 +99925,13 @@
           "purpose": "concession-call",
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
-          "beat": "condition",
-          "requiresFacts": ["office"]
+          "beat": "condition"
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "tag": {
         "move": "accept",
         "key": "loss"
@@ -100987,7 +100417,7 @@
       "key": "scene-talk.narrate-returns-open.the-polls-are-closed-and-the-clerks-have-started-counting-the-race-for-office-th",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The polls are closed, and the clerks have started counting the race for {office}. The first places report soon.",
+      "text": "The polls are closed, and the clerks have started counting the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100998,35 +100428,6 @@
           "role": "narrator",
           "requiresFacts": ["office"],
           "excludesFacts": ["daytime"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-open.the-race-for-office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-a",
-      "move": "narrate-returns-open",
-      "kind": "spoken",
-      "text": "The race for {office} is on the screen now, and each place reports as its ballots are counted.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-open",
-          "role": "narrator",
-          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -107311,6 +106712,4364 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.morning-i-m-name-you-file-with-the-where-and-filings-for-place-come-through-me-w",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Morning. I'm {name}. You file with the {where}, and filings for {place} come through me. Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.place-filings-go-in-with-the-where-and-i-m-who-you-talk-to-what-are-you-filing-f",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "{place} filings go in with the {where}, and I'm who you talk to. What are you filing for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.you-re-in-the-right-place-i-m-name-and-you-file-with-the-where-i-take-the-papers",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "You're in the right place. I'm {name}, and you file with the {where}. I take the papers for {place}. Which race?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.name-if-you-re-here-to-put-your-name-on-the-ballot-in-place-you-file-with-the-wh",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "{name}. If you're here to put your name on the ballot in {place}, you file with the {where}. Tell me the office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "blunt",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.come-on-up-i-m-with-the-where-and-i-take-the-candidates-papers-for-place-what-ar",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Come on up. I'm with the {where}, and I take the candidates' papers for {place}. What are you running for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.you-ll-file-with-the-where-and-i-m-the-one-who-checks-your-papers-i-m-name-which",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "You'll file with the {where}, and I'm the one who checks your papers. I'm {name}. Which office do you want?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.hello-this-is-where-candidates-for-place-file-with-the-where-i-m-name-which-offi",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Hello. This is where candidates for {place} file, with the {where}. I'm {name}. Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.i-m-name-take-your-time-your-papers-go-in-with-the-where-and-i-ll-help-with-whic",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "I'm {name}. Take your time. Your papers go in with the {where}, and I'll help with whichever office in {place} you're thinking about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.i-m-name-papers-for-place-go-in-with-the-where-are-you-filing-for-something-or-j",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "I'm {name}. Papers for {place} go in with the {where}. Are you filing for something, or just asking what it takes?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.place-files-with-the-where-and-the-rules-are-the-rules-i-m-name-tell-me-the-offi",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "{place} files with the {where}, and the rules are the rules. I'm {name}. Tell me the office and I'll tell you what we need.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.morning-filings-for-place-go-in-with-the-where-which-office",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Morning. Filings for {place} go in with the {where}. Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.you-file-with-the-where-for-place-what-are-you-filing-for",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "You file with the {where} for {place}. What are you filing for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.come-on-up-candidates-for-place-file-with-the-where-what-are-you-running-for",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Come on up. Candidates for {place} file with the {where}. What are you running for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.everything-for-place-that-goes-on-the-ballot-comes-through-here-with-the-where-w",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Everything for {place} that goes on the ballot comes through here, with the {where}. Which office do you want?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place", "where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.morning-i-take-the-filings-for-place-which-office",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Morning. I take the filings for {place}. Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.come-on-up-if-you-re-running-for-something-in-place-i-have-the-papers-what-s-it",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Come on up. If you're running for something in {place}, I have the papers. What's it going to be?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.filing-for-place-tell-me-the-office-and-i-ll-start-you-on-the-forms",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Filing for {place}? Tell me the office and I'll start you on the forms.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.this-is-where-candidates-file-with-the-where-which-office",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "This is where candidates file, with the {where}. Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.papers-for-the-ballot-go-in-with-the-where-what-are-you-filing-for",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Papers for the ballot go in with the {where}. What are you filing for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["where"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.here-to-file",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Here to file?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-counter.which-office",
+      "move": "state-greet-counter",
+      "kind": "spoken",
+      "text": "Which office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-counter",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-counter",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.back-again-your-papers-for-filed-office-are-in-is-this-about-another-race",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "Back again? Your papers for {filed-office} are in. Is this about another race?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.you-re-already-filed-for-filed-office-is-this-about-a-different-office",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "You're already filed for {filed-office}. Is this about a different office?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.filed-office-is-done-and-on-the-record-which-other-office-did-you-have-in-mind",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "{filed-office} is done and on the record. Which other office did you have in mind?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.good-to-see-you-again-your-filing-for-filed-office-is-in-what-else-can-i-do-for",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "Good to see you again. Your filing for {filed-office} is in. What else can I do for you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.i-have-you-down-for-filed-office-i-take-one-filing-per-person-per-race-so-if-it",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "I have you down for {filed-office}. I take one filing per person per race, so if it's another office, say which.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.your-papers-for-filed-office-went-in-already-if-you-want-a-second-race-tell-me-w",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "Your papers for {filed-office} went in already. If you want a second race, tell me which one and we'll look at it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-greet-back.filed-office-is-in-are-you-thinking-about-a-second-race-or-did-you-come-to-check",
+      "move": "state-greet-back",
+      "kind": "spoken",
+      "text": "{filed-office} is in. Are you thinking about a second race, or did you come to check on that one?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "greet-back",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "greet-back",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-m-here-for-office",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I'm here for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-want-to-file-for-office",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I want to file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.office-i-d-like-the-papers-for-that",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "{office}. I'd like the papers for that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-m-running-for-office",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I'm running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.office-please",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "{office}, please.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-ve-decided-on-office",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I've decided on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-d-like-to-run-for-office-where-do-i-start",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I'd like to run for {office}. Where do I start?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.put-me-down-for-office",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "Put me down for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-pick-office.i-m-filing-for-office-i-m-ready-when-you-are",
+      "move": "state-pick-office",
+      "kind": "spoken",
+      "text": "I'm filing for {office}. I'm ready when you are.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "pick-office",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "pick-office",
+        "key": "routine"
+      },
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-walk-into-counter-name-looks-up-from-the-desk",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}, you walk into {counter}. {name} looks up from the desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-counter-is-quiet-when-you-come-in-and-name-is-the-one-at-the-counter",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. {counter} is quiet when you come in, and {name} is the one at the counter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-wait-your-turn-at-counter-and-then-name-waves-you-up",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. You wait your turn at {counter}, and then {name} waves you up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-go-to-counter-name-is-the-post-and-there-is-a-stack-of-forms-by-the-p",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}, you go to {counter}. {name} is the {post}, and there is a stack of forms by the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "post", "first-visit"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-at-counter-the-post-is-name-and-the-forms-are-stacked-at-the-edge-of-the",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. At {counter}, the {post} is {name}, and the forms are stacked at the edge of the desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "post", "first-visit"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-go-back-to-counter-name-recognizes-you-before-you-reach-the-counter",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}, you go back to {counter}. {name} recognizes you before you reach the counter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "back-again"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-come-back-to-counter-and-name-is-already-pulling-your-file",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. You come back to {counter}, and {name} is already pulling your file.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "back-again"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-name-is-at-counter-again-and-glances-up-when-you-come-in",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. {name} is at {counter} again, and glances up when you come in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "back-again"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-step-up-to-the-counter-at-counter-name-the-post-is-writing-something-down",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "You step up to the counter at {counter}. {name}, the {post}, is writing something down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["name", "counter", "post", "first-visit"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.counter-name-is-the-post-and-there-is-nobody-ahead-of-you",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{counter}. {name} is the {post}, and there is nobody ahead of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["name", "counter", "post", "first-visit"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-come-back-to-counter-name-has-a-ledger-open-on-the-desk",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "You come back to {counter}. {name} has a ledger open on the desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["name", "counter", "back-again"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-reach-counter-and-wait-for-name-to-finish-with-the-phone",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}, you reach {counter} and wait for {name} to finish with the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-go-to-counter-name-is-the-post-and-there-is-nobody-else-at-the-counter",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "You go to {counter}. {name} is the {post}, and there is nobody else at the counter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["name", "counter", "post", "first-visit"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-running.office-then",
+      "move": "state-tell-running",
+      "kind": "spoken",
+      "text": "{office}, then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-running",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-running",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-running.office-alright-let-me-pull-what-we-have-on-it",
+      "move": "state-tell-running",
+      "kind": "spoken",
+      "text": "{office}. Alright, let me pull what we have on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-running",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-running",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-running.good-office-it-is",
+      "move": "state-tell-running",
+      "kind": "spoken",
+      "text": "Good. {office} it is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-running",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-running",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-running.office-is-open-this-year",
+      "move": "state-tell-running",
+      "kind": "spoken",
+      "text": "{office} is open this year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-running",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-running",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-running.then-we-ll-start-with-office",
+      "move": "state-tell-running",
+      "kind": "spoken",
+      "text": "Then we'll start with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-running",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-running",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-so-far-and-opponent-was-first-when",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "I have {filed-so-far} on the list so far, and {opponent} was first, {when}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-so-far", "opponent", "when"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.right-now-i-ve-got-filed-so-far-for-it-opponent-filed-when",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "Right now I've got {filed-so-far} for it. {opponent} filed {when}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-so-far", "opponent", "when"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-so-far-and-opponent-is-one-of-them",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "I have {filed-so-far} on the list so far, and {opponent} is one of them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-so-far", "opponent"],
+          "excludesFacts": ["when"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.right-now-it-s-filed-so-far-for-it-opponent-first",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "Right now it's {filed-so-far} for it, {opponent} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-so-far", "opponent"],
+          "excludesFacts": ["when"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-for-it-so-far",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "I have {filed-so-far} on the list for it so far.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["filed-so-far"],
+          "excludesFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.nobody-has-filed-for-seat-yet-yours-would-be-the-first-name-on-my-list",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "Nobody has filed for {seat} yet. Yours would be the first name on my list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["none-filed", "seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.the-list-for-seat-is-empty-so-far-you-d-be-first",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "The list for {seat} is empty so far. You'd be first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["none-filed", "seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-race.i-don-t-have-anyone-for-seat-yet-that-could-change-by-the-end-of-the-week",
+      "move": "state-tell-race",
+      "kind": "spoken",
+      "text": "I don't have anyone for {seat} yet. That could change by the end of the week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-race",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["none-filed", "seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-race",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-duty.it-s-a-term-year-term",
+      "move": "state-tell-duty",
+      "kind": "spoken",
+      "text": "It's a {term}-year term.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-duty",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["term"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-duty",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-duty.you-d-serve-term-years-if-you-win",
+      "move": "state-tell-duty",
+      "kind": "spoken",
+      "text": "You'd serve {term} years if you win.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-duty",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["term"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-duty",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline-the-primary-is-primary-and-the-general-is-general",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "Papers are due by {deadline}. The primary is {primary}, and the general is {general}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline", "primary", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.i-need-your-papers-by-deadline-after-that-the-primary-is-primary-and-the-general",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "I need your papers by {deadline}. After that, the primary is {primary} and the general is {general}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline", "primary", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.filing-closes-deadline-primary-is-the-primary-and-general-is-the-general",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "Filing closes {deadline}. {primary} is the primary, and {general} is the general.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline", "primary", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline-there-s-no-primary-for-it-so-general-is-the-only-vote",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "Papers are due by {deadline}. There's no primary for it, so {general} is the only vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline", "general", "no-primary"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.filing-closes-deadline-and-there-s-no-primary-general-decides-it",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "Filing closes {deadline}, and there's no primary: {general} decides it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline", "general", "no-primary"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline",
+      "move": "state-tell-deadline",
+      "kind": "spoken",
+      "text": "Papers are due by {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell-deadline",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-closes-on-deadline-and-today-isn-t-inside-the-window-i-can-t-tak",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "Filing for {seat} closes on {deadline}, and today isn't inside the window. I can't take your papers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.i-wish-i-could-but-the-window-for-seat-runs-to-deadline-and-today-is-outside-it",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "I wish I could, but the window for {seat} runs to {deadline}, and today is outside it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.the-dates-for-seat-are-set-papers-up-to-deadline-today-isn-t-one-of-them-so-i-ca",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "The dates for {seat} are set: papers up to {deadline}. Today isn't one of them, so I can't file you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-hasn-t-opened-yet-when-it-does-it-runs-to-deadline-and-i-can-t-t",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "Filing for {seat} hasn't opened yet. When it does it runs to {deadline}, and I can't take your papers before then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.it-s-too-early-for-seat-the-window-isn-t-open-and-it-closes-deadline-come-back-o",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "It's too early for {seat}. The window isn't open, and it closes {deadline}. Come back once it opens.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.i-know-you-re-ready-but-seat-isn-t-open-for-filing-yet-it-closes-deadline-so-you",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "I know you're ready, but {seat} isn't open for filing yet. It closes {deadline}, so you have time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-closed-deadline-i-can-t-take-papers-now-and-i-can-t-change-the-d",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "Filing for {seat} closed {deadline}. I can't take papers now, and I can't change the date.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.i-m-sorry-the-window-for-seat-ended-deadline-there-s-nothing-i-can-do-on-this-en",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "I'm sorry. The window for {seat} ended {deadline}. There's nothing I can do on this end.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.that-one-s-closed-seat-stopped-taking-papers-deadline",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "That one's closed. {seat} stopped taking papers {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-filing-deadline",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-already-filed.you-re-already-on-the-list-for-seat-i-take-one-filing-per-person-for-a-race",
+      "move": "state-rule-already-filed",
+      "kind": "spoken",
+      "text": "You're already on the list for {seat}. I take one filing per person for a race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-already-filed",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-already-filed",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-already-filed.your-name-is-in-for-seat-it-only-goes-in-once-so-there-s-nothing-for-me-to-take",
+      "move": "state-rule-already-filed",
+      "kind": "spoken",
+      "text": "Your name is in for {seat}. It only goes in once, so there's nothing for me to take.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-already-filed",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-already-filed",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-already-filed.good-news-actually-you-already-filed-for-seat-you-don-t-need-to-do-it-twice",
+      "move": "state-rule-already-filed",
+      "kind": "spoken",
+      "text": "Good news, actually: you already filed for {seat}. You don't need to do it twice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-already-filed",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-already-filed",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-minimum-age.seat-needs-you-to-be-at-least-required-you-re-actual-so-i-can-t-take-it",
+      "move": "state-rule-minimum-age",
+      "kind": "spoken",
+      "text": "{seat} needs you to be at least {required}. You're {actual}, so I can't take it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-minimum-age",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-minimum-age",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-minimum-age.the-age-for-seat-is-required-and-up-and-my-records-have-you-at-actual",
+      "move": "state-rule-minimum-age",
+      "kind": "spoken",
+      "text": "The age for {seat} is {required} and up, and my records have you at {actual}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-minimum-age",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-minimum-age",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-minimum-age.you-have-to-be-required-to-file-for-seat-you-re-actual-that-s-all-it-comes-down",
+      "move": "state-rule-minimum-age",
+      "kind": "spoken",
+      "text": "You have to be {required} to file for {seat}. You're {actual}. That's all it comes down to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-minimum-age",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-minimum-age",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-minimum-age.i-m-sorry-seat-takes-someone-who-s-required-and-you-re-actual-i-can-t-change-tha",
+      "move": "state-rule-minimum-age",
+      "kind": "spoken",
+      "text": "I'm sorry. {seat} takes someone who's {required}, and you're {actual}. I can't change that on this end.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-minimum-age",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-minimum-age",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-residency.you-have-to-live-in-required-to-file-for-seat-and-my-records-have-you-somewhere",
+      "move": "state-rule-residency",
+      "kind": "spoken",
+      "text": "You have to live in {required} to file for {seat}, and my records have you somewhere else. I can't take it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-residency",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "no-actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-residency",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-residency.to-file-for-seat-you-have-to-live-in-required-the-records-put-you-outside-it",
+      "move": "state-rule-residency",
+      "kind": "spoken",
+      "text": "To file for {seat}, you have to live in {required}. The records put you outside it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-residency",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "no-actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-residency",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-residency.it-s-a-residency-rule-required-you-re-not-on-the-books-there-so-i-can-t-file-you",
+      "move": "state-rule-residency",
+      "kind": "spoken",
+      "text": "It's a residency rule: {required}. You're not on the books there, so I can't file you for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-residency",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "no-actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-residency",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-district-residency.that-seat-is-for-district-required-and-you-live-in-district-actual-i-can-t-take",
+      "move": "state-rule-district-residency",
+      "kind": "spoken",
+      "text": "That seat is for district {required}, and you live in district {actual}. I can't take {seat} from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-district-residency",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-district-residency",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-district-residency.seat-is-for-district-required-the-address-i-have-for-you-is-in-district-actual",
+      "move": "state-rule-district-residency",
+      "kind": "spoken",
+      "text": "{seat} is for district {required}. The address I have for you is in district {actual}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-district-residency",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required", "actual"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-district-residency",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-party-member.to-file-for-seat-under-that-label-you-d-have-to-be-a-required-and-that-isn-t-wha",
+      "move": "state-rule-party-member",
+      "kind": "spoken",
+      "text": "To file for {seat} under that label, you'd have to be a {required}, and that isn't what I have for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-party-member",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-party-member",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-party-member.seat-under-a-party-takes-a-required-i-can-t-take-it-until-the-party-s-records-sa",
+      "move": "state-rule-party-member",
+      "kind": "spoken",
+      "text": "{seat} under a party takes a {required}. I can't take it until the party's records say you are.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-party-member",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-party-member",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-party-member.under-that-party-the-rule-is-that-you-have-to-be-a-required-i-don-t-have-you-as",
+      "move": "state-rule-party-member",
+      "kind": "spoken",
+      "text": "Under that party, the rule is that you have to be a {required}. I don't have you as one, so I can't take {seat} yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-party-member",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "required"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-party-member",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-the-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take",
+      "move": "state-rule-one-seat-per-body",
+      "kind": "spoken",
+      "text": "You already sit on the {body}, and nobody holds two seats on one body. I can't take {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-seat-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "body"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-one-seat-per-body",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-seat-per-body.the-body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-seat",
+      "move": "state-rule-one-seat-per-body",
+      "kind": "spoken",
+      "text": "The {body} can't have you in two seats, and you're in one now. That rules out {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-seat-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "body"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-one-seat-per-body",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-seat-per-body.nobody-holds-two-seats-on-one-body-and-you-already-hold-one-i-can-t-take-your-pa",
+      "move": "state-rule-one-seat-per-body",
+      "kind": "spoken",
+      "text": "Nobody holds two seats on one body, and you already hold one. I can't take your papers for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-seat-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-one-seat-per-body",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-term-limit.you-ve-served-all-the-years-the-law-allows-in-this-office-i-can-t-take-a-filing",
+      "move": "state-rule-term-limit",
+      "kind": "spoken",
+      "text": "You've served all the years the law allows in this office. I can't take a filing for {seat} from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-term-limit",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-term-limit",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-term-limit.there-s-a-term-limit-on-this-office-and-your-years-are-used-up-i-can-t-file-you",
+      "move": "state-rule-term-limit",
+      "kind": "spoken",
+      "text": "There's a term limit on this office, and your years are used up. I can't file you for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-term-limit",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "rule-term-limit",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.i-understand-i-won-t-file-for-seat-today",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "I understand. I won't file for {seat} today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.then-seat-will-have-to-wait-i-ll-look-at-what-i-can-change",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "Then {seat} will have to wait. I'll look at what I can change.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.i-see-i-ll-find-out-what-i-can-do-about-seat",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "I see. I'll find out what I can do about {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.that-s-not-what-i-hoped-to-hear-about-seat-but-i-understand",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "That's not what I hoped to hear about {seat}, but I understand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.understood",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "Understood.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-accept-terms.that-s-a-fair-rule-for-seat-i-ll-come-back-when-i-can-meet-it",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "That's a fair rule for {seat}. I'll come back when I can meet it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-file-me-for-seat",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. File me for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-ready-take-my-papers-for-seat",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm ready. Take my papers for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ve-thought-it-over-and-i-m-filing-for-seat",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I've thought it over, and I'm filing for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.let-s-do-it-i-d-rather-file-for-seat-before-deadline-gets-close",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Let's do it. I'd rather file for {seat} before {deadline} gets close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.file-it-general-is-the-general-for-seat-and-i-want-my-name-on-that-ballot",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "File it. {general} is the general for {seat}, and I want my name on that ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-know-opponent-is-already-in-i-m-filing-for-seat-anyway",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I know {opponent} is already in. I'm filing for {seat} anyway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-s-in-for-seat-yet-let-s-get-my-name-on-the-list-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Nobody's in for {seat} yet. Let's get my name on the list first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "none-filed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-sure-go-ahead-and-take-my-papers-for-seat",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm sure. Go ahead and take my papers for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.go-ahead-i-want-seat-and-i-m-not-going-to-wait-for-someone-else-to-want-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Go ahead. I want {seat}, and I'm not going to wait for someone else to want it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-that-settles-it-file-me-for-seat-before-deadline",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright, that settles it. File me for {seat} before {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-what-i-needed-to-know-take-my-papers-for-seat-and-general-is-the-date-i-l",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's what I needed to know. Take my papers for {seat}, and {general} is the date I'll be working toward.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["seat", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.good-then-i-m-filing-for-seat-now-and-term-years-is-a-fair-price",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Good. Then I'm filing for {seat} now, and {term} years is a fair price.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["seat", "term"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-let-s-get-seat-filed-before-deadline-gets-any-closer",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. Let's get {seat} filed before {deadline} gets any closer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-file-me",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then file me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.okay-seat-and-i-m-in-for-the-whole-run-to-general",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Okay. {seat}, and I'm in for the whole run to {general}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["seat", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What happens once you've taken my papers, {clerk}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["clerk"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is there anything that would keep me off the {general} ballot?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.once-i-log-it-your-name-is-on-the-list-for-seat-whatever-the-filing-calls-for-af",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Once I log it, your name is on the list for {seat}. Whatever the filing calls for after that, I'll go over with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-log-it-i-stamp-your-copy-and-you-re-a-candidate-for-seat-the-weeks-after-that",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I log it, I stamp your copy, and you're a candidate for {seat}. The weeks after that are the campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-check-the-age-and-where-you-live-first-if-those-hold-your-name-goes-in-the-boo",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I check the age and where you live first. If those hold, your name goes in the book for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-ones-i-check-are-your-age-where-you-live-and-whether-you-ve-filed-for-seat-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The ones I check are your age, where you live, and whether you've filed for {seat} already. If those hold, I can take it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.age-residency-and-one-filing-per-person-per-race-if-you-pass-all-three-for-seat",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Age, residency, and one filing per person per race. If you pass all three for {seat}, there's nothing in my way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.for-seat-it-comes-down-to-whether-you-re-old-enough-whether-you-live-in-the-righ",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "For {seat}, it comes down to whether you're old enough, whether you live in the right place, and whether you've filed before. I check them while you're standing here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.nothing-i-d-hold-against-you-today-if-a-rule-stops-a-filing-for-seat-i-tell-you",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing I'd hold against you today. If a rule stops a filing for {seat}, I tell you which one, in person, before I take anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do I need to be in a party to be on the {general} ballot?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I want a party behind me for {general}, who do I see?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I file on my own, {clerk}, or does a party have to back me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["clerk"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-i-take-your-papers-for-seat-whether-you-have-a-party-or-not-whether-a-party-p",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "No. I take your papers for {seat} whether you have a party or not. Whether a party puts its name on you for the race is the county party's call, and their office is where you'd ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.you-can-file-for-seat-on-your-own-and-plenty-do-a-party-s-name-on-the-ballot-is",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You can file for {seat} on your own, and plenty do. A party's name on the ballot is a different thing, and the county party decides that, not me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-county-party-i-only-take-papers-but-they-re-the-ones-who-decide-who-carries",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The county party. I only take papers, but they're the ones who decide who carries their name for {seat}, and I'd see them before {deadline} comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.start-with-the-county-party-s-office-they-ll-tell-you-what-they-want-from-a-cand",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with the county party's office. They'll tell you what they want from a candidate for {seat}, and they can tell you faster than I can before {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-s-a-question-for-the-county-party-not-for-me-i-d-go-and-ask-them-what-they",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That's a question for the county party, not for me. I'd go and ask them what they look for in a candidate before {deadline} passes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["office", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.on-your-own-is-fine-i-file-everyone-the-same-way-and-nothing-in-my-book-says-a-p",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "On your own is fine. I file everyone the same way, and nothing in my book says a party has to sign for you. If you want the county party behind you for {seat}, go and see them, and do it before {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.neither-your-papers-for-seat-go-in-with-me-the-same-either-way-a-party-backing-y",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Neither. Your papers for {seat} go in with me the same either way. A party backing you is something you'd get from the county party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-seat-and-the-rest-is-yours-to-find-out",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I can tell you what the records say about {seat}, and the rest is yours to find out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-s-one-i-can-answer-once-your-papers-are-in-for-seat",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That's one I can answer once your papers are in for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.done-your-name-is-in-for-seat",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Done. Your name is in for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-have-it-you-re-filed-for-seat-and-general-is-the-date-to-keep-in-mind",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I have it. You're filed for {seat}, and {general} is the date to keep in mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat", "general"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-in-your-name-is-on-the-list-for-seat-along-with-filed",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's in. Your name is on the list for {seat}, along with {filed}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat", "filed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.yours-is-the-first-name-on-the-list-for-seat-that-counts-for-something",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Yours is the first name on the list for {seat}. That counts for something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat", "none-filed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-seat-is-yours-to-run-for-the-primary-is-primary",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. {seat} is yours to run for. The primary is {primary}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat", "primary"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.papers-are-in-you-re-a-candidate-for-seat-as-of-today",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Papers are in. You're a candidate for {seat} as of today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-it-s-on-the-record-seat-filed-today",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then it's on the record. {seat}, filed today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "agree",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "A petition for {office} takes {signatures} voters' names, and I need them by {due}. Have you run a campaign before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said", "experience-asked"],
+          "requiresFacts": ["office", "signatures", "due", "first-filing"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Filing for {office} is done, and no signatures are asked here. What's left is the campaign before {vote-day}. Have you run a campaign before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "first-filing"
+          ],
+          "setsFacts": ["experience-asked"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You're on file for {office}, and there's no petition to carry. The next vote is {vote-day}. Have you run a campaign before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "first-filing"
+          ],
+          "setsFacts": ["experience-asked"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Your papers for {office} are in order. All the petition needs is a single voter's signature, in by {due}. One more thing: have you run a campaign before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said", "experience-asked"],
+          "requiresFacts": ["office", "one-signature", "due", "first-filing"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Your papers for {office} are in order. The petition takes one voter's signature, due {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Your papers for {office} are in order. One voter's signature on the petition by {due}, and I'll check it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Filing for {office} is done, and no signatures are asked here. The race itself is next, with the vote on {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "repeat-filing"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You're on file for {office}, there's no petition to carry, and the next vote is {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "repeat-filing"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I've run before, and I know what a race for {office} takes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "No, I haven't run a campaign before. Can you walk me through what a race for {office} takes?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most of it is door knocking and money. Knocking on doors is how you get the names, and money buys the ads in the {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "outlet", "office"],
+          "excludesFacts": ["no-petition", "one-signature"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": ["door-count-is-how-people-measure-effort"]
+    },
+    {
+      "key": "scene-talk.follow-answer.two-things-carry-a-campaign-doors-and-money-you-knock-until-people-know-your-nam",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Two things carry a campaign: knocking on doors and money. You knock until people know your name, and money buys the ads in the {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "outlet", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": ["door-count-is-how-people-measure-effort"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-it-s-doors-and-money-doors-because-every-name-on-your-petition-is-a-neigh",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly it's door knocking and money. Door knocking, because every name on your petition is a neighbor who opened a door. Money, because ads, signs and gas cost something, and nobody hands it over. Start by knocking on doors in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "office", "place"],
+          "excludesFacts": ["no-petition", "one-signature", "outlet"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": ["door-count-is-how-people-measure-effort"]
+    },
+    {
+      "key": "scene-talk.follow-answer.doors-and-money-doors-are-where-your-signatures-come-from-and-money-is-what-pays",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Door knocking and money. Knocking on doors is where your support comes from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "office", "place"],
+          "excludesFacts": ["outlet"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": ["door-count-is-how-people-measure-effort"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-you-know-more-than-most-who-stand-at-this-counter-i-ll-keep-to-the-papers-f",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then you know more than most who stand at this counter. The rest of the race for {office} is yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "agree",
+          "requiresFacts": ["first-filing", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Elections (E8; Story to rewrite or replace)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     }
   ]
 }

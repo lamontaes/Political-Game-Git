@@ -5,7 +5,7 @@ area: office
 kind: bug
 priority: 2
 size: S
-status: merged
+status: open
 standard: 2
 claimed-by:
 pr: #11456
@@ -18,7 +18,7 @@ root: rc9-place-facts-one-default
 source: "Account lead T25 playtest, Nov 13, 2026 (Danville, Iowa, seed 4b0fc31d-ba59-4168-8b84-d7c0e3f826b6, train c39bbb71)"
 checked:
 claimed-at:
-merged-at: 2026-12-04T18:11:16.799Z
+merged-at:
 ---
 
 **What.** Politics, Your office for a council member of a 900-person town shows 'Pay $1,102.00 a year' and a 'Your staff' list of eight people to Hire. They include Alex Franco, a sitting council member ('Applied · Work 90% · Lives near 100% · Age for the work 96%'), and county commissioners Riley Akhtar and Lisa Preston ('Someone you know · ... Knows you 10%'). A small-town council member has no staff, and a sitting official does not apply to be one. Seen: Politics, Your office, the Your staff list.
@@ -36,3 +36,5 @@ merged-at: 2026-12-04T18:11:16.799Z
 **Waits on.** Nothing.
 
 **Files.** src/core2/modules/staff.ts, src/bench/office.ts
+
+**Notes.** Not seen in the game (2026-12-05, Screens): Norwich, VT (drawn at an empty Place field) and Danville, IA (the item's own place), seed 8be1fdac-45bf-4220-a574-9479ee8f4e97 at Norwich; 4b0fc31d-ba59-4168-8b84-d7c0e3f826b6 at Danville, main d225d6f7c42: At Danville a council member's Your office still lists eight applicants with Hire buttons, and in twelve worlds no state legislator showed staff to hire; cause not traced (comment 7434626650)

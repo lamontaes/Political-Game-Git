@@ -202,7 +202,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 5. Screens (Ultra): the look, wave 2
 
-**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with their `RULINGS-nov5.md`. A screen with no mock follows the look of the set.
+**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with the menu rulings in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). A screen with no mock follows the look of the set.
 
 **Work, in order:**
 

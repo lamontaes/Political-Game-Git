@@ -184,6 +184,28 @@ export interface OfficeActRow {
 }
 
 /**
+ * Short keys written into `OfficeActRow.detail` by the town office day:
+ * never JSON and never free English. Screens words these keys alongside
+ * the state act keys.
+ */
+export const TOWN_ACT_DETAILS = [
+  "before-start",
+  "0",
+  "attend:items",
+  "yes",
+  "no",
+  "abstain",
+  "for",
+  "against",
+  "stop-off",
+  "sign:yes",
+  "veto:yes",
+  "item-veto:yes",
+] as const;
+
+export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
+
+/**
  * An official's act in office as history (`office-act`, the kind the state
  * office's log keeps for its own acts): a vote, a signing, a veto, a town
  * hall, an interview, by the act's own id.
@@ -457,7 +479,7 @@ export function openingActs(api: CoreAPI): void {
           how: "own-choice",
           recordId: `${kind}:before-start`,
           position: null,
-          detail: "before the start",
+          detail: "before-start",
         },
         date,
       );
@@ -486,7 +508,7 @@ export function openingActs(api: CoreAPI): void {
         how: "own-choice",
         recordId: `state-of-the-city:${year - 1}`,
         position: null,
-        detail: "before the start",
+        detail: "before-start",
       },
       date,
     );
@@ -936,8 +958,8 @@ export function leaveMeeting(api: CoreAPI, meetingIdValue: string): void {
     how: "did",
     recordId: row.id,
     position: null,
-    // How many items were before the body when they came.
-    detail: String(row.agenda.length),
+    // Whether any items were before the body when they came ("0" keeps office.ts's empty-meeting check).
+    detail: row.agenda.length > 0 ? "attend:items" : "0",
   });
   releaseHeld(api, row.id);
 }
@@ -1621,7 +1643,7 @@ function deskOwnChoice(api: CoreAPI, billId: string): void {
     how: "own-choice",
     recordId: billId,
     position: lean,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
   });
   executiveDecision(api, billId, sign);
 }
@@ -1668,7 +1690,7 @@ export function decideDesk(
     how: "did",
     recordId: billId,
     position: null,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
     ...(reason
       ? { reason: reason.key, reasonRecordIds: [...reason.recordIds] }
       : {}),
@@ -1708,7 +1730,7 @@ export function decideDeskItems(
     how: "did",
     recordId: billId,
     position: null,
-    detail: JSON.stringify(itemIndices),
+    detail: "item-veto:yes",
   });
   releaseHeld(api, deskStopId(billId));
   return decided;
