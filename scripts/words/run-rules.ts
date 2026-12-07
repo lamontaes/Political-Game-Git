@@ -462,8 +462,9 @@ function main() {
   if (rose.length) process.exitCode = 1;
   for (const line of brokenLines) console.error(line);
   if (brokenLines.length) {
+    const keys = new Set(brokenLines.map((line) => line.split(" ")[0])).size;
     console.error(
-      `${brokenLines.length} line${brokenLines.length === 1 ? "" : "s"} must be deleted from its bank or changed (owner, Dec 2: "No, don't block. Remove. Change.").`,
+      `${keys} line${keys === 1 ? "" : "s"} must be deleted from its bank or changed (owner, Dec 2: "No, don't block. Remove. Change.").`,
     );
     process.exitCode = 1;
   }
