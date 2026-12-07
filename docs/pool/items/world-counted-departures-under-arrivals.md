@@ -38,3 +38,5 @@ branch:
 **Files.** src/core2/modules/counted-moves.ts
 
 **Notes.** Filed by Account lead T28 on branch claude/project-thread-ojvmv1.
+
+Reader, Dec 4 (R26): Congress's C18 shows a different cause at Linville and La France, where arrivals from abroad are shared out among a state's counted places; it is world-counted-arrivals-from-abroad-go-to-the-small-towns. Trace both together.

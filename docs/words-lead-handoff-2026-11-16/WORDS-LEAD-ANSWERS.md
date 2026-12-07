@@ -174,7 +174,7 @@ Stamped and needing nothing: #9067 58b72209, #9167 1ebcc044, #9187 291e10ea, #92
   | #9407 cause forms | TRAIN-READY (words only) posted for bd176502; #9417 to fold after | #8928 Nov 15 06:08Z |
   | #9433 rule 113 at adff98ec | One added line not in played file ('I will. I'll print what I find.'); sent back for that only; lies PR separate; asked for repo search on how a lie shows to the player | Nov 15 06:12Z |
   | #9416 at d899f7ff | Lines check passes (14 play); sent back for thank-you answers that do not follow and the repeated 'It's about {issue}'; one more head | Nov 15 06:18Z |
-  | #9433 rule 113 | TRAIN-READY (words only) posted for adff98ec; lies PR next (scales ruling Oct 2, prior-rulings/people.md line 32) | #8928 Nov 15 06:22Z |
+  | #9433 rule 113 | TRAIN-READY (words only) posted for adff98ec; lies PR next (scales ruling Oct 2, OWNER-DECISIONS.md (earlier rulings: people) line 32) | #8928 Nov 15 06:22Z |
   | #9369 at 9b56a971 | 13 new lines play; sent back: two unplayed openings (hallway, door) deleted, 'is in' reworded 'You go to see {first}.'; then second reader + my post | Nov 15 06:32Z |
   | player-speech design (speeches thread) | Answered three questions 06:40Z: preview = planner's sentences; old opener/closer deleted; personal parts listed, deleted in PR 1 and rewritten as planner blocks for PR 2 | Nov 15 06:40Z |
   | put-offs kept on the record (short replies) | Three call-back openings written: put-offs/call-back-openings.md | Nov 15 06:45Z |
