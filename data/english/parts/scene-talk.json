@@ -85216,33 +85216,6 @@
       "elements": ["victory-opponent-thanked-by-office-not-name"]
     },
     {
-      "key": "scene-talk.follow-accept.good-that-s-the-line-for-office-i-ll-have-it-ready-for-the-screens",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good, that's the line for {office}. I'll have it ready for the screens.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "tell",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
       "key": "scene-talk.follow-press.this-is-the-wrong-time-to-leave-opponent-out-the-room-will-notice",
       "move": "follow-press",
       "kind": "spoken",
@@ -94040,33 +94013,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is {lead} votes enough that nobody will argue with it?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-          "requiresFacts": ["lead"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
       "move": "reply-boast",
       "kind": "spoken",
@@ -94148,33 +94094,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It's enough that nobody in {place} has a reason to argue. Say it plainly and let the count do the rest.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
       "move": "follow-warn",
       "kind": "spoken",
@@ -94197,60 +94116,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "warn",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-to-place-and-i-won-t-say-more-than-the-count-does",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly to {place}, and I won't say more than the count does.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-in-place-counted-and-that-i-ll-work-for-the",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'm telling the room every vote in {place} counted, and that I'll work for the ones who didn't give me theirs.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
@@ -95598,33 +95463,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-in-place-that-backed-me-came-out-and-the-oth",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly: the places in {place} that backed me came out, and the others will get my time too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-best-place-and-leave-the-score-out-of-it",
       "move": "reply-apologize",
       "kind": "spoken",
@@ -96774,60 +96612,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-the-right-size-for-it-in-place-a-start-and-not-a-finish",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's the right size for it in {place}. A start, and not a finish.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.a-win-we-earned-and-a-start-not-a-finish-place-has-a-lot-of-work-ahead",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-in-place",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's honest, and it'll get quoted tomorrow in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-say-the-work-starts-tomorrow-and-that-lead-votes-is-where-i-begin-n",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
       "move": "follow-answer",
       "kind": "spoken",
@@ -96904,60 +96688,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-ll-thank-the-people-of-place-who-voted-and-let-the-count-speak",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll thank the people of {place} who voted, and let the count speak.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-apologize.fair-enough-i-ll-call-it-a-win-in-place-and-leave-the-verdict-to-someone-else",
-      "move": "reply-apologize",
-      "kind": "spoken",
-      "text": "Fair enough. I'll call it a win in {place} and leave the verdict to someone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "apologize",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "contrite",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "apologize",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
