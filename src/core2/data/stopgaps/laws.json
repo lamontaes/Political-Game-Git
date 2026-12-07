@@ -254,5 +254,27 @@
     "addedBy": "claude/real-figures-3e1-benefits",
     "addedAt": "2026-12-07",
     "status": "open"
+  },
+  {
+    "id": "SG-LAWS-contribution-limit-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "A state that limits gifts limits them for every office, and its limits for the state senate, the state house and local races are the same shares of its governor's limit in every state; every limit counts per election.",
+    "why": "No real state's limits are read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's legislatures vote one limit, the governor's.",
+    "replacement": "The century's legislatures vote each office's limit and how it is counted (per election, per cycle or per year) as amounts of their own.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-executive-term-limit-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "Every state whose law limits its governor's terms allows the same number of terms in a row; none counts them over a lifetime.",
+    "why": "No real state's constitution is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century decides only whether the governor's terms are limited.",
+    "replacement": "The century's sessions vote how many terms a governor may serve and whether they count in a row or over a lifetime.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
   }
 ]

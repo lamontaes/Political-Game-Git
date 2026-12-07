@@ -710,6 +710,7 @@
 /tests/src/core2/law-wiring-taxes.test.ts @lamontaes
 /tests/src/core2/law-wiring-youth-cannabis.test.ts @lamontaes
 /tests/src/core2/laws.test.ts @lamontaes
+/tests/src/core2/laws-starting-rules.test.ts @lamontaes
 /tests/src/core2/lobbying-departure.test.ts @lamontaes
 /tests/src/core2/local-income-tax-grant.test.ts @lamontaes
 /tests/src/core2/local-minimum-wage-bars.test.ts @lamontaes

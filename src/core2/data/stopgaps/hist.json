@@ -428,5 +428,49 @@
     "addedBy": "claude/real-figures-3e1-benefits",
     "addedAt": "2026-12-07",
     "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-contribution-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's bodies set the most one person may give a campaign by how their members stand on officials and money: Congress on banning members' stock trades, a legislature on barring former officials from lobbying; and a state limits gifts at all only where its law bars former officials from lobbying, because the catalog has no campaign finance question.",
+    "why": "No real state's or the nation's contribution limit is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on campaign gifts.",
+    "replacement": "The catalog gains a campaign finance question (whether to limit gifts, and how far) at each level, with its party stances, and the century's sessions vote the limits on it.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-aid-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets its child care help's income limit by how its members stand on universal preschool, and its home energy help's limit by how they stand on widening Medicaid, because the catalog has no child care or energy help question.",
+    "why": "No real state's program limits are read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on these programs.",
+    "replacement": "The catalog gains child care and home energy help questions with their party stances, and the century's legislatures vote each program's limit on its own question.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-meeting-notice-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets the hours of public notice a meeting needs by how its members stand on barring former officials from lobbying, read as wanting officials held to account, because the catalog has no open meetings question.",
+    "why": "No real state's open meetings law is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on public notice.",
+    "replacement": "The catalog gains an open meetings question with its party stances, and the century's legislatures vote the notice hours on it.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-executive-term-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "A state limits its governor's terms where the century left its legislative term limits question in force, because the catalog has no question on the governor's terms.",
+    "why": "No real state's constitution is read for the governor's limit (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have one on legislators' terms only.",
+    "replacement": "The catalog gains a question on the governor's terms with its party stances, and the century's sessions decide it (and how many terms) on its own.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
   }
 ]

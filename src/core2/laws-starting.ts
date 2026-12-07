@@ -17,6 +17,7 @@ import { corePlaceByKey } from "./place-lookup";
 import { placeLocalGovernmentUnits } from "./gov-rules/local-governments";
 import { worldOpeningScale } from "./world-opening-scale";
 import { parameter } from "./parameters";
+import { openingRuleRows } from "./laws-starting-rules";
 import centuryAmounts from "./data/laws/century-amounts.json" with { type: "json" };
 import {
   openingLocalRows,
@@ -361,6 +362,18 @@ export function openingAmountRows(
       );
     }
   }
+  out.push(
+    ...openingRuleRows(
+      place,
+      startedAt,
+      scale.hourlyEarnings,
+      shareOf,
+      since,
+      ids,
+      row,
+      (q) => questionReader?.(seed, place, q) ?? null,
+    ),
+  );
   return out;
 }
 

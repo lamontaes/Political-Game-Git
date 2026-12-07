@@ -501,6 +501,162 @@
         "citation": "A rate is set in percent, so pay growing does not wear it down."
       },
       "cutByLaw": true
+    },
+    "campaign-contribution-limit": {
+      "questions": {
+        "federal": "us-federal-positions:government.ban-congressional-stock-trading",
+        "state": "us-policy-positions:government-operations.ban-lobbying-after-office"
+      },
+      "raiseIs": -1,
+      "scale": "hourly-earnings",
+      "unit": "USD/election",
+      "neutralShare": {
+        "federal": {
+          "value": 100,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [60, 240],
+          "citation": "The most a member with no stance on keeping money away from officials would let one person give a candidate for Congress in one election, in hours of average pay. Checked against the federal limit: about 230 hours of average pay in 1975 ($1,000 over $4.53) and about 93 in 2026 ($3,500 over $37.81) (52 U.S.C. 30116; BLS CES)."
+        },
+        "state": {
+          "value": 160,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [80, 300],
+          "citation": "The most a member with no stance on keeping money away from officials would let one person give a candidate for governor in one election, in hours of average pay, where the state's law limits gifts at all. Checked against the median state limit on a gift to a governor's campaign, about 106 hours of average pay ($4,000 over $37.81; NCSL, 'State Limits on Contributions to Candidates, 2025-2026')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 0.015,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.0075, 0.03],
+          "citation": "How much a member's support for keeping money away from officials lowers the federal gift limit they would set, per hour of average pay. Read on the question of banning members' stock trades, the catalog's federal question on officials and money, until it has a campaign finance question (stopgap SG-HIST-century-contribution-limit-question).",
+          "stopgapId": "SG-HIST-century-contribution-limit-question"
+        },
+        "state": {
+          "value": 0.0005,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.00025, 0.001],
+          "citation": "How much a member's support for keeping money away from officials lowers the state gift limit they would set, per hour of average pay. Read on the question of barring former officials from lobbying, the catalog's state question on officials and money, until it has a campaign finance question (stopgap SG-HIST-century-contribution-limit-question). Checked against the middle half of state limits on a gift to a governor's campaign, about 60 to 160 hours of average pay (NCSL, 2025-2026).",
+          "stopgapId": "SG-HIST-century-contribution-limit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0.01,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0, 0.031],
+        "citation": "The federal limit and many state limits are raised with prices, not pay, so they fall behind pay by the gap between the two, about one point a year (52 U.S.C. 30116(c); BLS CES and CPI-U, 2002 to 2026)."
+      },
+      "cutByLaw": true
+    },
+    "child-care-income-limit": {
+      "questions": {
+        "state": "us-policy-positions:education.universal-preschool"
+      },
+      "raiseIs": 1,
+      "scale": "hourly-earnings",
+      "unit": "USD/month",
+      "neutralShare": {
+        "state": {
+          "value": 150,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [100, 200],
+          "citation": "The monthly income, in hours of average pay, under which a member with no stance on paying for young children's care would let a family of three have the state's child care help. Checked against the federal ceiling of 85 percent of state median income, about 164 hours of average pay a month for a family of three ($6,200 over $37.81; ACF Office of Child Care, 'CCDF Family Income Eligibility Levels by State', January 2025)."
+        }
+      },
+      "supportPerShare": {
+        "state": {
+          "value": 0.003,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.0015, 0.006],
+          "citation": "How much a member's support for paying for young children's care raises the child care income limit they would set, per hour of average pay a month. Read on the universal preschool question until the catalog has a child care question (stopgap SG-HIST-century-aid-limit-question). Checked against the spread of state limits for a family of three, about 66 to 242 hours of average pay a month, median 123 (ACF Office of Child Care, January 2025).",
+          "stopgapId": "SG-HIST-century-aid-limit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0, 0.031],
+        "citation": "States set the limit as a share of the state median income and update it each plan period, so it keeps pace with pay (45 CFR 98.21)."
+      },
+      "cutByLaw": true
+    },
+    "energy-assistance-income-limit": {
+      "questions": {
+        "state": "us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "percent-of-poverty-line",
+      "neutralShare": {
+        "state": {
+          "value": 110,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [100, 150],
+          "citation": "The income, in percent of the poverty line, under which a member with no stance on widening aid would let a household have the state's home energy help. Checked against the federal statute's band, from 110 percent (no household below it excluded) to 150 percent (42 U.S.C. 8624(b)(2)(B))."
+        }
+      },
+      "supportPerShare": {
+        "state": {
+          "value": 0.008,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.004, 0.016],
+          "citation": "How much a member's support for widening aid to households with little income raises the energy help limit they would set, per point of the poverty line. Read on the Medicaid eligibility question, as the unemployment amounts are, until the catalog has an energy help question (stopgap SG-HIST-century-aid-limit-question). Checked against the federal band of 110 to 150 percent and the 60 percent of state median income a state may use instead, about 200 percent (42 U.S.C. 8624(b)(2)(B)).",
+          "stopgapId": "SG-HIST-century-aid-limit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A count of hours or a ratio to the poverty line does not lose value as prices and pay grow."
+      },
+      "cutByLaw": true
+    },
+    "meeting-notice-hours": {
+      "questions": {
+        "state": "us-policy-positions:government-operations.ban-lobbying-after-office"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "hours",
+      "neutralShare": {
+        "state": {
+          "value": 48,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [24, 72],
+          "citation": "The hours of public notice before a meeting a member with no stance on holding officials to account would have the state's law require. Checked against the median of the states whose open meetings law sets a number, 48 hours, middle half 24 to 72 (state open meetings statutes, read November 2026)."
+        }
+      },
+      "supportPerShare": {
+        "state": {
+          "value": 0.001,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.0005, 0.002],
+          "citation": "How much a member's support for holding officials to account raises the notice hours they would require, per hour. Read on the question of barring former officials from lobbying, the catalog's state question on officials' conduct, until it has an open meetings question (stopgap SG-HIST-century-meeting-notice-question). Checked against the spread of state notice requirements, 24 to 168 hours.",
+          "stopgapId": "SG-HIST-century-meeting-notice-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A count of hours or a ratio to the poverty line does not lose value as prices and pay grow."
+      },
+      "cutByLaw": true
     }
   },
   "incomeTaxSchedule": {
@@ -792,6 +948,42 @@
         "places": ["US-AS", "US-MP", "US-PR"],
         "citation": "Where SNAP does not run: it covers the 50 states, D.C., Guam and the Virgin Islands (7 U.S.C. 2012(r)); Puerto Rico, American Samoa and the Northern Mariana Islands get a nutrition block grant instead (7 U.S.C. 2028)."
       }
+    }
+  },
+  "contributionLimitByOffice": {
+    "about": "A state's limit on one person's gift to a campaign for each office, as a share of its limit for governor, the amount the century's legislatures vote. Checked against the median ratio across the states that set both, 2025-2026 (NCSL, 'State Limits on Contributions to Candidates, 2025-2026'). The federal limit is one amount for every federal race.",
+    "stopgapId": "SG-LAWS-contribution-limit-shape",
+    "stateSenate": {
+      "value": 0.55,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.4, 1],
+      "citation": "A state senate campaign's limit over the governor's: median 0.53."
+    },
+    "stateHouse": {
+      "value": 0.5,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.35, 1],
+      "citation": "A state house campaign's limit over the governor's: median 0.50."
+    },
+    "local": {
+      "value": 0.55,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.3, 1],
+      "citation": "A local campaign's limit over the governor's: median 0.55."
+    }
+  },
+  "executiveTermLimit": {
+    "about": "Where a state's law limits its governor's terms (the century's legislative term limits question in force, stopgap SG-HIST-century-executive-term-limit-question), how many terms a governor may serve in a row.",
+    "stopgapId": "SG-LAWS-executive-term-limit-shape",
+    "terms": {
+      "value": 2,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [1, 2],
+      "citation": "Of the 41 states that limit their governor's terms, 40 allow two and one allows one; 32 count terms in a row and 9 over a lifetime (state constitutions, read November 2026)."
     }
   }
 }
