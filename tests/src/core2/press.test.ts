@@ -1,7 +1,7 @@
 /**
  * Campaign interviews (BOARD "next" item 1), in a random place: the town's
- * outlets are sized from its state's real counts; people follow them by their
- * age band's real habits; a candidate asks for an interview and answers
+ * outlets are as many as its market's readers and advertisers keep; people follow them by their
+ * own ages and habits; a candidate asks for an interview and answers
  * questions drawn from the race; the answers go on the record as promises only
  * the audience heard, each reader moved with a recorded cause; outlets seek
  * out the candidates on the ballot in the final weeks.
@@ -117,7 +117,7 @@ describe("campaign interviews", () => {
         (o) => o.tier !== "national" && o.kind !== "television",
       );
       if (!print) continue;
-      // Followers are the town's adults, by their age band's real habits.
+      // Followers are the town's adults, by their own ages and habits.
       const town = [
         ...(core.peopleByPlace.get(lawChain(api).townPlaceId) ?? []),
       ];

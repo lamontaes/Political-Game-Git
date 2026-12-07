@@ -130,6 +130,7 @@ export interface SchoolHonorRow {
 const stateOf = (api: CoreAPI) => api.moduleState(SCHOOL_MODULE_ID);
 
 /** The honor's national rate: winners a year over students nationally, per student of its grades. */
+// stopgapId: SG-SCHOOL-honors-national-rates
 export function honorRate(honor: HonorDefinition): number {
   if (!honor.rate)
     throw new Error(`${honor.key} crowns winners per place and has no rate`);

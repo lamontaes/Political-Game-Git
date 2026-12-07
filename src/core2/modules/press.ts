@@ -1,8 +1,9 @@
 /**
  * The press (BOARD "next" item 1, campaign interviews). The town's local
- * outlets (newspapers, television stations and news radio) are records sized
- * from its state's real counts, and each adult follows the kinds of outlet
- * people their age follow, the most dutiful and deliberate first.
+ * outlets (newspapers, television stations and news radio) are as many as
+ * its market's own readers and advertisers keep, and each adult follows a
+ * kind by their own age and habit of keeping up, the most dutiful and
+ * deliberate first.
  *
  * A candidate asks an outlet for an interview, or in the weeks before a
  * general election an outlet asks the candidates on the ballot, the most
@@ -448,6 +449,15 @@ function townFollowing(api: CoreAPI): TownFollowing {
       counted.set(kind, (counted.get(kind) ?? 0) + mass);
     }
   }
+  // A world that counts none of the town's people keeps its full people as
+  // the town's sample: they stand for its whole recorded population.
+  const fullPeople = core.peopleByPlace.get(town)?.size ?? 0;
+  const population = Number(core.placeMetadata.referencePopulation) || 0;
+  if (countedAdults === 0 && fullPeople > 0 && population > fullPeople) {
+    const factor = population / fullPeople;
+    adults *= factor;
+    for (const [kind, n] of followers) followers.set(kind, n * factor);
+  }
   const reading: TownFollowing = {
     date,
     adults,
@@ -499,11 +509,37 @@ function incomePerAdultYearMinor(api: CoreAPI): number {
   };
   let read = tally((placeId) => placeId === town);
   if (!(read.adults > 0)) read = tally(() => true);
+  // A world that counts no households reads its full adults' own pay.
+  if (!(read.adults > 0)) read = fullTownPay(api, town);
   const minor = read.adults > 0 ? read.income / read.adults : 0;
   incomeCache.set(api.state, { month: api.state.date.slice(0, 7), minor });
   return minor;
 }
 const incomeCache = new WeakMap<object, { month: string; minor: number }>();
+
+/** The town's full adults and what their open jobs pay them in a year, at each job's scheduled hours. */
+function fullTownPay(
+  api: CoreAPI,
+  town: string,
+): { income: number; adults: number } {
+  const core = api.state as CoreState;
+  const adultAge = api.parameter("votingAge");
+  let income = 0,
+    adults = 0;
+  for (const id of core.peopleByPlace.get(town) ?? []) {
+    const p = core.people.get(id);
+    if (!p?.alive || ageOn(p, core.date) < adultAge) continue;
+    adults += 1;
+    for (const commitmentId of core.work.commitmentsByPerson.get(id) ?? []) {
+      const commitment = core.work.commitments.get(commitmentId);
+      if (!commitment || commitment.endsAt !== undefined) continue;
+      income +=
+        ((commitment.hourlyMinor * commitment.expectedWeeklyMinutes) / 60) *
+        pressParameter("weeksPerYear");
+    }
+  }
+  return { income, adults };
+}
 
 /** What a paper charges a reader in a year: its price strength on the yearly income per adult where it sells. */
 export function subscriptionYearMinor(api: CoreAPI): number {

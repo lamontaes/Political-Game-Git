@@ -175,5 +175,41 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-teachers-from-real-ratio",
+    "kind": "assumed-data",
+    "file": "src/core2/opening-public-schools.ts",
+    "line": 127,
+    "whatItFakes": "The town's public school teachers at the opening are its school-age children times the national public-school share (openingPublicSchoolShare) over the national pupil-teacher ratio (openingPupilTeacherRatio), both published levels; the school outcomes engine also reads the ratio as its reference class size.",
+    "why": "Owner, Dec 7: no real figures in the game. The teachers a district keeps should come from its own budget and the law in force (what its instruction line pays at the world's own teacher pay), and the public share from the world's own families choosing public or private school; the opening of public schools runs before the budgets open, and the ratio's other reader, src/core2/school-outcomes.ts, belongs to another session (the outcome web and college factor).",
+    "replacement": "Teachers sized from the district's instruction spending over the world's own teacher pay once its budget opens (the one budget engine), the public share from the world's own private schools and families, and the outcomes engine's class-size reference read from the world's own class sizes; then delete openingPublicSchoolShare and openingPupilTeacherRatio from src/core2/data/parameters.json.",
+    "addedBy": "claude/f7-press-helper",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-honors-national-rates",
+    "kind": "assumed-data",
+    "file": "src/core2/school-honors.ts",
+    "line": 133,
+    "whatItFakes": "A rate honor (src/core2/data/school/honors.json) is owed to a place at the published national winners a year over the published students nationally (spelling bee, NCAA 2022-23), times the place's students; who wins is decided by the students' own standing, but how many win is a real rate.",
+    "why": "Owner, Dec 7: no real figures in the game. How many of a town's students reach a national honor should come from their own standing against a field the world makes, and the national field is not simulated.",
+    "replacement": "A national field of competitors the world makes (other places' students at the coarse level, by the same standing rule), and a place's winners those of its students who beat it; then delete winnersPerYear and studentsNationally from honors.json.",
+    "addedBy": "claude/f7-press-helper",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-joint-use-regional-share",
+    "kind": "assumed-data",
+    "file": "src/core2/civic-inputs.ts",
+    "line": 80,
+    "whatItFakes": "Whether a school district opens its rooms to outside groups (a joint use agreement) is drawn once with the world at its Census region's published share of districts with one (CDC SHPPS 2012, data/research/core/shpps-2012-joint-use.json).",
+    "why": "Owner, Dec 7: no real figures in the game, and no dice. A district's agreement should come from a cause the world records (its board's decision, the law in force on school facility use, its insurance and liability); no engine decides it yet.",
+    "replacement": "The district's board deciding a joint use agreement through the one body engine, from its members' views, the law in force and its budget, at the opening by the history from 1925; then delete shpps-2012-joint-use.json and districtHasJointUse's share read.",
+    "addedBy": "claude/f7-press-helper",
+    "addedAt": "2026-12-07",
+    "status": "open"
   }
 ]
