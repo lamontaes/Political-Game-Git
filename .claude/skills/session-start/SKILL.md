@@ -10,6 +10,8 @@ description: >
 
 # Session start
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **The loop is one page: `docs/pool/START-A-BUILDER.md` (owner, Nov 10).** It says how to take work (`npm run pool -- next --model <level> --agent <name>`), how to read the item, what to run, what goes on the item's pull request, how to hand off and what you never do. Follow it. This skill keeps only what that page does not say.
 
 ## Two rules for every session (owner, Nov 26)
