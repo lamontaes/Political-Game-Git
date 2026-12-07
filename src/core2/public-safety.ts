@@ -2,8 +2,9 @@
  * Ordinary crime, courts, jail and prison, firearm laws, civilian oversight
  * and fire service for the town, at both tiers (one model, two tiers). Once a
  * month the crimes the crime engine recorded and the police were told of
- * (its month record for the town) become expected arrests by offense, at
- * each offense's clearance rate and the police the town's lines fund, shared
+ * (its month record for the town) become expected arrests by offense: the
+ * share cleared rises with the police hours the town's lines pay (the patrol
+ * engine's month row) for each crime reported that month, shared
  * across age bands in proportion to the recorded ages of every person. The
  * cases are filed, decided and served in the justice engine (one case and
  * sentence engine, engine map E13); this engine brings the arrests, posts and
@@ -61,7 +62,12 @@ import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
 import { baseOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
-import { latestCrimeMonth, type CrimeMonth } from "./modules/crime";
+import {
+  CRIME_TYPES,
+  latestCrimeMonth,
+  type CrimeMonth,
+} from "./modules/crime";
+import { patrolMonth } from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,
@@ -542,6 +548,14 @@ export interface SafetyMonth {
   /** Sworn officers per 1,000 residents: the state's recorded rate times the town's police service. */
   readonly officersPer1000: number;
   readonly arrests: number;
+  /**
+   * The police hours the patrol engine's month row says the lines paid, its
+   * row id, and those hours per crime reported to police this month: what
+   * the clearance of each reported crime stands on.
+   */
+  readonly patrolHours: number;
+  readonly patrolRecordId: string;
+  readonly hoursPerReport: number;
   /** The minor-offense arrests among them, the rate they were made at and the web month row that rate stood on. */
   readonly lowLevelArrests: number;
   readonly lowLevelRatePer1000: number;
@@ -593,6 +607,9 @@ const carryOf = (api: CoreAPI, id: string): Carry =>
 
 interface Tally {
   arrests: number;
+  patrolHours: number;
+  patrolRecordId: string;
+  hoursPerReport: number;
   /** Of those, the minor offenses (the state's rate times the web's police factor). */
   lowLevelArrests: number;
   /** The rate they were made at, arrests per 1,000 residents a year, and the web month it stood on. */
@@ -655,6 +672,9 @@ export function runSafetyMonth(api: CoreAPI): void {
   ]);
   const tally: Tally = {
     arrests: 0,
+    patrolHours: 0,
+    patrolRecordId: "",
+    hoursPerReport: 0,
     lowLevelArrests: 0,
     lowLevelRatePer1000: 0,
     lowLevelWebId: "",
@@ -724,6 +744,9 @@ export function openingSafetyMonth(api: CoreAPI): void {
       api.state.seed,
     ).value,
     arrests: 0,
+    patrolHours: 0,
+    patrolRecordId: "",
+    hoursPerReport: 0,
     lowLevelArrests: 0,
     lowLevelRatePer1000: baseOf(
       LOW_LEVEL_MEASURE,
@@ -747,7 +770,17 @@ export function openingSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-const cleared = (o: OffenseKey) => safetyParameter(`cleared${cap(o)}`);
+/**
+ * The share of an offense's reported crimes the police clear this month:
+ * 1 - exp(-strength x hours per report). The hours are the world's own (what
+ * the police lines pay), the reports its own people's; the strength is how
+ * strongly police time clears a report.
+ */
+export const clearedShare = (o: OffenseKey, hoursPerReport: number): number =>
+  1 -
+  Math.exp(
+    -safetyParameter(`clearancePerHourPerReport${cap(o)}`) * hoursPerReport,
+  );
 const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
 /** The age at which adult court begins: raised where the juvenile age law is in force. */
@@ -869,17 +902,24 @@ function arrest(
   // The crimes the crime engine recorded this month and the police were told
   // of; a month it has not recorded (no web month for the town) brings none.
   const crimes = crimeMonthOf(api, census.placeId, month);
-  const service = Math.pow(
-    police.ratio,
-    safetyParameter("policeServiceElasticity"),
-  );
+  // The police time the lines paid this month (the patrol engine's row, on
+  // the 5th), spread over every crime reported to police: a place with no
+  // police hours clears nothing.
+  const patrol = patrolMonth(api, census.placeId, month);
+  const reports = crimes
+    ? CRIME_TYPES.reduce((n, type) => n + crimes.types[type].reported, 0)
+    : 0;
+  tally.patrolHours = patrol?.hours ?? 0;
+  tally.patrolRecordId = patrol?.id ?? "";
+  tally.hoursPerReport = reports ? tally.patrolHours / reports : 0;
   if (crimes)
     for (const offense of OFFENSES)
       streams.push({
         key: offense.key,
         violent: offense.violent,
         expected:
-          crimes.types[offense.crime].reported * cleared(offense.key) * service,
+          crimes.types[offense.crime].reported *
+          clearedShare(offense.key, tally.hoursPerReport),
         ratios: BANDS.map((b) => b.ratio),
         weight: weightTotal,
         crimeRecordId: crimes.id,

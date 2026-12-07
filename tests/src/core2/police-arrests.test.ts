@@ -4,10 +4,12 @@
  * safety from the same rates). Each month the counted cases filed for an
  * offense with a victim name the crime engine's month record they followed,
  * and their defendants add up to that record's crimes reported to police,
- * times the offense's clearance rate and the police service the town's lines
- * fund. The police line is doubled the day after the opening, so the service
- * is not one. A place drawn from all 56; a place with no police line, or no
- * reported crime in the months run, is passed over and named.
+ * times the share the police clear: 1 - exp(-strength x the police hours the
+ * lines paid that month per crime reported). The realized clearance lands
+ * near the FBI's published shares it was fitted to (a check, never a value
+ * the game reads), and more hours a report clear more. A place drawn from all
+ * 56; a place with no police hours, or no reported crime in the months run,
+ * is passed over and named.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -26,23 +28,39 @@ import { crimeMonths } from "../../../src/core2/modules/crime";
 import { countedCases } from "../../../src/core2/modules/justice";
 import { lawChain } from "../../../src/core2/modules/laws";
 import {
+  clearedShare,
   PUBLIC_SAFETY_MODULE_ID,
-  safetyParameter,
   type SafetyMonth,
 } from "../../../src/core2/public-safety";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
-/** Public safety's offense, the crime engine's kind it follows, and its clearance row. */
+/**
+ * Public safety's offense, the crime engine's kind it follows, and the FBI's
+ * published share cleared (Crime in the United States 2019, Table 25) the
+ * strength was fitted to: a calibration check only.
+ */
 const FOLLOWS = [
   // Assault is left out: self-defense claims end some adult cases at charging.
-  { offense: "robbery", crime: "robbery", cleared: "clearedRobbery" },
-  { offense: "burglary", crime: "burglary", cleared: "clearedBurglary" },
-  { offense: "property", crime: "other-property", cleared: "clearedProperty" },
+  { offense: "robbery", crime: "robbery", fbi2019: 0.305 },
+  { offense: "burglary", crime: "burglary", fbi2019: 0.138 },
+  { offense: "property", crime: "other-property", fbi2019: 0.174 },
 ] as const;
+/** Reports of one offense over the months run before its cleared share is compared with the FBI's. */
+const MIN_REPORTS_FOR_A_SHARE = 10;
 
-it(`a month's arrests are the crime engine's reported crimes, cleared, at the police the lines fund (seed ${seed})`, () => {
+it("more police hours a report clear a larger share of each offense", () => {
+  for (const { offense } of FOLLOWS) {
+    expect(clearedShare(offense, 0)).toBe(0);
+    expect(clearedShare(offense, 400)).toBeGreaterThan(
+      clearedShare(offense, 100),
+    );
+    expect(clearedShare(offense, 1e6)).toBeLessThanOrEqual(1);
+  }
+});
+
+it(`a month's arrests are the crime engine's reported crimes, cleared by the police hours the lines pay (seed ${seed})`, () => {
   setBookkeeping(false);
   try {
     const tried: string[] = [];
@@ -80,15 +98,15 @@ it(`a month's arrests are the crime engine's reported crimes, cleared, at the po
         ...countedCases(api, "charged"),
         ...countedCases(api, "decided"),
       ];
-      const elasticity = safetyParameter("policeServiceElasticity");
       const checked: string[] = [];
+      const shares = new Map<string, { reported: number; charged: number }>();
       for (const crimes of crimeMonths(api, town)) {
         const safety = api
           .moduleState(PUBLIC_SAFETY_MODULE_ID)
           .table("months")
           .get(`safety:${crimes.month}`) as unknown as SafetyMonth | undefined;
         if (!safety) continue;
-        for (const { offense, crime, cleared } of FOLLOWS) {
+        for (const { offense, crime } of FOLLOWS) {
           const reported = crimes.types[crime].reported;
           if (!reported) continue;
           const filed = cases.filter(
@@ -96,15 +114,17 @@ it(`a month's arrests are the crime engine's reported crimes, cleared, at the po
           );
           const defendants = filed.reduce((n, c) => n + c.count, 0);
           const expected =
-            reported *
-            safetyParameter(cleared) *
-            Math.pow(safety.policeService, elasticity);
+            reported * clearedShare(offense, safety.hoursPerReport);
+          const share = shares.get(offense) ?? { reported: 0, charged: 0 };
+          share.reported += reported;
+          share.charged += defendants;
+          shares.set(offense, share);
           expect(
             defendants,
             `${where}: ${offense} in ${crimes.id}, ${reported} reported`,
           ).toBeCloseTo(expected, 6);
           checked.push(
-            `${crimes.id} ${offense}: ${reported} reported, ${defendants.toFixed(3)} charged in ${filed.length} cases (${filed[0]!.id})`,
+            `${crimes.id} ${offense}: ${reported} reported, ${safety.patrolHours.toFixed(0)} police hours (${safety.patrolRecordId}), ${defendants.toFixed(3)} charged in ${filed.length} cases (${filed[0]?.id ?? "none"})`,
           );
         }
         // No case follows a crime record other than this place's.
@@ -119,18 +139,33 @@ it(`a month's arrests are the crime engine's reported crimes, cleared, at the po
         ),
         where,
       ).toBe(true);
-      const service = (
+      const hours = (
         api
           .moduleState(PUBLIC_SAFETY_MODULE_ID)
           .table("months")
           .rows() as unknown as SafetyMonth[]
-      ).map((m) => m.policeService);
-      // A place whose lines fund police only at the baseline never exercises
-      // the service factor, so its equal-to-baseline counts prove nothing
-      // about it: pass it over and draw the next place.
-      if (!(Math.max(...service) > 1)) {
-        tried.push(`${where}: police service never above the baseline`);
+      ).map((m) => m.patrolHours ?? 0);
+      // A place whose police are paid no hours clears nothing, which proves
+      // nothing about clearance: pass it over and draw the next place.
+      if (!(Math.max(...hours) > 0)) {
+        tried.push(`${where}: no police hours paid`);
         continue;
+      }
+      // The calibration check: over the months run, the world's own
+      // clearance of each offense with enough reports to mean anything (a
+      // single report in a small town says nothing about a share) lands
+      // within a factor of three of the FBI's published share (its staffing
+      // and reports are its own).
+      for (const { offense, fbi2019 } of FOLLOWS) {
+        const share = shares.get(offense);
+        if (!share || share.reported < MIN_REPORTS_FOR_A_SHARE) continue;
+        const realized = share.charged / share.reported;
+        expect(realized, `${where}: ${offense} cleared`).toBeGreaterThan(
+          fbi2019 / 3,
+        );
+        expect(realized, `${where}: ${offense} cleared`).toBeLessThan(
+          Math.min(1, fbi2019 * 3),
+        );
       }
       console.log(
         `POLICE-ARRESTS ${where}: ${checked.length} offense-months; ${checked[0]}; passed over: ${tried.join("; ") || "none"}`,

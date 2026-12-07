@@ -11,35 +11,52 @@
       "tag": "SOURCED",
       "citation": "A billing month of jail days."
     },
-    "clearedAssault": {
-      "value": 0.523,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Aggravated assault 52.3 percent."
-    },
-    "clearedRobbery": {
-      "value": 0.305,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Robbery 30.5 percent."
-    },
-    "clearedBurglary": {
-      "value": 0.138,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Burglary 13.8 percent."
-    },
-    "clearedProperty": {
-      "value": 0.174,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Larceny-theft 17.4 percent."
-    },
-    "policeServiceElasticity": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "citation": "How far a police line above or below its base moves clearance: a share of the staffing change reaches the arrest rate.",
+    "clearancePerHourPerReportAssault": {
+      "value": 0.003739,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported assault: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
       "spread": {
-        "low": 0.25,
-        "high": 1.0,
-        "unit": "elasticity",
-        "citation": "Checked against the researched police-to-violent-crime link size (-0.34 per unit of officers per 1,000)."
+        "low": 0.001869,
+        "high": 0.007477,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportRobbery": {
+      "value": 0.001838,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported robbery: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.0009188,
+        "high": 0.003675,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportBurglary": {
+      "value": 0.00075,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported burglary: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.000375,
+        "high": 0.0015,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportProperty": {
+      "value": 0.0009655,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported property crime other than burglary: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.0004827,
+        "high": 0.001931,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
       }
     },
     "serviceFloor": {
