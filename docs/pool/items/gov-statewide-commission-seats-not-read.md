@@ -5,9 +5,9 @@ area: gov
 kind: bug
 priority: 3
 size: M
-status: open
+status: merged
 claimed-by:
-pr:
+pr: #11575
 blocked-on:
 standard: 2
 model: opus
@@ -18,6 +18,7 @@ source: Account lead, Nov 15, found while moving the notes out of office names
 claimed-at:
 after:
 checked:
+merged-at: 2026-12-07T09:19:40.696Z
 ---
 
 **What.** The research record says the Corporation Commission of Arizona has 5 members elected in staggered 4-year terms, and the Public Service Commission of Georgia has 5, but the game builds each as an office of one seat. Feeds: gov-board-seats-that-are-separate-offices. Seen: Politics, Local, State, the commission's page.

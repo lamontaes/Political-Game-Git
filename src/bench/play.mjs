@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -2636,18 +2636,65 @@ function markLife(node) {
 }
 /**
  * A card never runs past its panel (owner's menu rule; CTO, Nov 18). The life
- * story sits under the bust; when it does not fit there it moves to the card's
- * second column, which has the room, and stays under the bust when the panel
- * holds it either way.
+ * story sits under the bust; when it is longer than the room there it moves to
+ * the card's second column, which has more, and stays under the bust when it
+ * fits. Either way a story longer than its section scrolls inside it.
  */
 function fitLifeStory(facts) {
   const life = facts.querySelector('[data-life="1"]');
   if (!life || life.closest(".mx3col")) return;
-  const panel = $("person").getBoundingClientRect();
-  if (life.getBoundingClientRect().bottom <= panel.bottom - 8) return;
+  // The card is bounded by its panel, so the story scrolls inside its own section when it is
+  // longer than the room under the bust: it goes to the second column instead, which has more.
+  const body = life.querySelector(".secbody");
+  if (!body || body.scrollHeight <= body.clientHeight + 1) return;
   const columns = facts.querySelectorAll(".mx3col");
   const target = columns[columns.length - 1];
   if (target) target.append(life);
+}
+/**
+ * A story that scrolls in its section ends on its last whole line, the way a list ends on its last
+ * whole row (the CTO's Dec 2 ruling): the box is cut back to the foot of the last line it shows
+ * whole, so no line is half under the box's edge. The lists' `wholeRowsWithin` is not used here: a
+ * story's rows are its sentences, which wrap over several lines, and cutting back to a whole one
+ * shrank the card by up to 150 pixels where a line is 21. The box is measured from its own lines,
+ * so a late face or a resize asks again.
+ */
+function endStoryOnWholeLine(facts) {
+  const body = facts.querySelector('[data-life="1"] .secbody');
+  if (!body) return;
+  body.style.maxHeight = "";
+  body.scrollTop = 0;
+  const layoutRoom = body.clientHeight;
+  if (body.scrollHeight <= layoutRoom + 1) return;
+  // Lines are measured on screen and the box is sized in its own pixels: the ratio is the page's
+  // scale above 1440 by 900.
+  const scale = body.getBoundingClientRect().height / body.offsetHeight || 1;
+  const top = body.getBoundingClientRect().top + body.clientTop * scale;
+  const lines = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.nodeValue.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    for (const line of range.getClientRects())
+      if (line.height > 4 * scale)
+        lines.push([(line.top - top) / scale, (line.bottom - top) / scale]);
+  }
+  // The foot moves up to the top of any line it would cut; a line shares its row with taller
+  // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
+  let foot = layoutRoom;
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const [from, to] of lines)
+      if (from < foot - 0.5 && to > foot + 2.5) {
+        foot = from;
+        moved = true;
+      }
+  }
+  // Nothing whole fits (a very short box): leave the box as the card made it.
+  if (foot < 40 || foot >= layoutRoom) return;
+  const height = parseFloat(getComputedStyle(body).height);
+  body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
 async function showPerson(person) {
   const request = ++personRequest;
@@ -2661,6 +2708,14 @@ async function showPerson(person) {
   show("person", true);
   fitLifeStory($("person-facts"));
   $("game").classList.add("person-open");
+  // The story's face loads just after a card opens and changes where its lines wrap, so the story is
+  // fitted again once the faces are in (the wait fitPagersNow makes for the lists).
+  document.fonts?.ready.then(() =>
+    requestAnimationFrame(() => {
+      fitLifeStory($("person-facts"));
+      endStoryOnWholeLine($("person-facts"));
+    }),
+  );
   $("person-close").focus();
 }
 $("person-close").addEventListener("click", closePerson);
@@ -6062,6 +6117,9 @@ document.addEventListener("fullscreenchange", () => {
 
 fitUiScale();
 window.addEventListener("resize", fitUiScale);
+window.addEventListener("resize", () => {
+  if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
+});
 
 // A dock that comes into view under a resting pointer (the click that began the
 // life, a scene that ends, a sheet that closes) shows no hover light until the
