@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:46:20.621Z
 
 **Rules.** Screen to mock: the screen follows the Nov 5 menu look and the shared kit parts (plate, plate row, the one chart part), never a one-off renderer. One engine per mechanic: one helper writes a record's capitalized name (`properName`), and the duplicate `readable` is deleted. No hand-written player text: every label comes from the controls words and every amount is rounded.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, Budgets shows the government's year and total in large type, the revenue and spending as rings with each of the largest lines' amounts and the rest as Other, and the treasury's books, with every amount rounded and nothing scrolling; the words test proves "COUNTY OF CARBON" reads "County of Carbon"; screenshots beside the mock land in `docs/play-first/shots/play-menus-budgets-to-mock/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, Budgets shows the government's year and total in large type, the revenue and spending as rings with each of the largest lines' amounts and the rest as Other, and the treasury's books, with every amount rounded and nothing scrolling; the words test proves "COUNTY OF CARBON" reads "County of Carbon"; screenshots beside the mock land in `docs/play-first/shots/play-menus-budgets-to-mock/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 

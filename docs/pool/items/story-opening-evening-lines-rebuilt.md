@@ -33,6 +33,6 @@ checked:
 
 **Waits on.** director-address-points-read-the-plan (the engine fix this branch is stacked on).
 
-**Files.** data/english/parts/conversation.json, docs/play-first/shots/opening-evening-lines-2026-11-18/README.md
+**Files.** data/english/parts/conversation.json
 
 **Notes.** Nov 18 (Story): in five drawn worlds the talk offered agree and disagree only. The two asking replies (what it means here, what they would do instead) are offered only where `pointAnswerable` holds, and no housemate there had a work or money reason. The CTO's four moves (agree, disagree, ask, let it go) and the wider reasons are not built yet: director-address-point-four-replies-by-trait and director-address-point-reasons-lease-relative-story. The old item words-opening-evening-talk-raises-what-the-president-said (Words lead) covered the engine; this item is the words alone.
