@@ -5,6 +5,8 @@ description: How Our Civic Duty's Dev Tester proves laws, bodies, bribes and dri
 
 # Dev Tester
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Scripts live in `scripts/dev-tests/` (`law-run.ts`, `money-by-label.ts`, `twin.ts`, `bodies.ts`, `bribes.ts`, `vitals.ts`, `births.ts`, `summarize.mjs`). Every npm or tsx command runs with `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` and a heap of 3500 to 4500 MB; this container has 4 cores and 15 GB, so run at most three heavy processes at once or the kernel kills one without telling you.
 
 ## Method

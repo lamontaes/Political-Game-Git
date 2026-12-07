@@ -11,6 +11,8 @@ description: >
 
 # Red main
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Red main comes first (owner, Oct 15; `AGENTS.md` "How every session works", step 2). One red, one branch, one ready PR whose line 1 is `Touches pool item: release-main-red-standing`. A fix to a red check is a check or tooling change, so it merges ahead of other pull requests (owner, Nov 10: rules, checks and skills merge first; `merger` section 0b). Put the red's test, place and seed and your progress on that PR, where the next agent on any tool finds it. Fix at the root; never skip, disable, quarantine or allowlist a test, and never widen a bound without saying why in the PR body.
 
 ## 1. Read the verdicts first

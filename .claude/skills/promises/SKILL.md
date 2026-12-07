@@ -11,6 +11,8 @@ description: >
 
 # Promises
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **Promises move into the engine (owner, Nov 15, `docs/coordination/OWNER-DECISIONS.md`).** The promise record, its settlement and the tie it moves go from the director (`src/director/promises.ts`, `src/director/promise-talk.ts`) into an engine module as the first follow-up (item `core-promises-kept-and-settled-by-the-engine`). No new promise kind is added in the director until then; the traps below still hold for the kinds that exist.
 
 A promise is a kept fact the director holds for the one who promised, owed to

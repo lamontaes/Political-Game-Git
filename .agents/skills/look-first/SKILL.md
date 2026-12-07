@@ -11,6 +11,8 @@ description: >
 
 # Look first
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, Oct 27, 2026: "Look at previous decisions. Search the drive. Search logs. I'm going to pull my hair out. I've talked about businesses and towns before. Find it... Not just the CTO, but every session. Every skill needs to have it... because I'm sick of seeing stuff fixed or asked that I've already done." Oct 14: "Look before you ask." Most of what looks open was decided.
 
 ## When

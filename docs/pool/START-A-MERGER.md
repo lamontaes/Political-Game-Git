@@ -4,6 +4,8 @@ Owner, Nov 11, 2026: "you and Fable make a merge command, just like we talked ab
 
 This page is for any agent, on any tool or account, with no context: Codex first, Claude, Muse or another. It tells you how to take the pull requests that are built, check each one, and merge it or send it back. It uses only git, npm and `gh` (or your tool's own GitHub functions). You build nothing new.
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 ## The command to paste
 
 The owner pastes this as it is. Nothing in it is filled in by him:
