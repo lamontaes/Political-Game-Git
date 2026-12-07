@@ -99,7 +99,6 @@ import {
   lawChain,
   lawInForce,
   lawRows,
-  minimumWageHistoryRows,
   seriesRows,
 } from "./laws-reads";
 export {
@@ -292,7 +291,7 @@ export function openLaws(core: CoreState): LawChain {
   state.table("chain").put({ id: CHAIN_ID, ...chain } as unknown as ModuleRow);
   const calendar = api.moduleCalendar(LAWS_MODULE_ID);
   const today = api.state.date;
-  for (const row of startingLawRows(chain)) {
+  for (const row of startingLawRows(chain, api.state.seed, today)) {
     state.table("laws").put(row as unknown as ModuleRow);
     if (row.effectiveDate > today)
       calendar.schedule({
@@ -305,13 +304,6 @@ export function openLaws(core: CoreState): LawChain {
   }
   for (const row of startingCalibrationRows(chain))
     state.table("calibrations").put(row as unknown as ModuleRow);
-  // The minimum wage's dated changes since 2000, before the starting rows
-  // (owner's history ruling; OPUS-WEB reads the law at past dates).
-  for (const row of minimumWageHistoryRows(chain.stateKey, [
-    ...state.table("laws").rows(),
-  ] as unknown as LawRowInput[]))
-    if (!state.table("laws").get(row.id))
-      state.table("laws").put(row as unknown as ModuleRow);
   // Social Security's retirement ages are federal law (owner, Oct 12).
   for (const row of socialSecurityRows(today))
     if (!state.table("laws").get(row.id))

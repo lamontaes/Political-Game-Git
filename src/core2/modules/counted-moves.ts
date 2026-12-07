@@ -236,10 +236,10 @@ function stateIncomeTax(
       usps === rt.townState
         ? lawInForce(api, "income-tax")
         : stateLawInForce(api, `US-${usps}`, "income-tax");
-  // A world without the laws module reads the research's starting law by the
+  // A world without the laws module reads the law it opened with by the
   // same rule, on today's date (never a table of its own).
   else
-    answer = startingLawReader(core.date, core.startedAt)(
+    answer = startingLawReader(core.seed, core.date, core.startedAt)(
       `US-${usps}`,
       "income-tax",
     );

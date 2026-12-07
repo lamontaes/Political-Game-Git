@@ -203,6 +203,7 @@
 /tests/src/core2/candidacy-open-seat.test.ts @lamontaes
 /tests/src/core2/candidacy.test.ts @lamontaes
 /tests/src/core2/carry-ask-played.test.ts @lamontaes
+/tests/src/core2/century-amounts.test.ts @lamontaes
 /tests/src/core2/century-board-seats.test.ts @lamontaes
 /tests/src/core2/civic-inputs.test.ts @lamontaes
 /tests/src/core2/civic-joint-use.test.ts @lamontaes
@@ -714,7 +715,6 @@
 /tests/src/core2/local-power-bar.test.ts @lamontaes
 /tests/src/core2/medicare-line-medical-debt.test.ts @lamontaes
 /tests/src/core2/metrics-labor-force.test.ts @lamontaes
-/tests/src/core2/minimum-wage-history.test.ts @lamontaes
 /tests/src/core2/modules/public-action-counted.test.ts @lamontaes
 /tests/src/core2/modules/public-action-movement.test.ts @lamontaes
 /tests/src/core2/modules/public-action-rally.test.ts @lamontaes
@@ -860,6 +860,8 @@
 /tests/src/core2/macro-model.ts @lamontaes
 /src/core2/macro-reads.ts @lamontaes
 /tests/src/core2/macro-reads.ts @lamontaes
+/src/core2/world-opening-scale.ts @lamontaes
+/tests/src/core2/world-opening-scale.ts @lamontaes
 /src/core2/regional-model.ts @lamontaes
 /tests/src/core2/regional-model.ts @lamontaes
 /src/core2/regional-reads.ts @lamontaes
@@ -916,7 +918,6 @@
 /tests/src/core2/town-jobs-real-work.test.ts @lamontaes
 /tests/src/core2/trade-area.test.ts @lamontaes
 /tests/src/core2/unemployment-base-period.test.ts @lamontaes
-/tests/src/core2/unemployment-basis.test.ts @lamontaes
 /tests/src/core2/unemployment-state-fund.test.ts @lamontaes
 /tests/src/core2/unfilled-opening-pay.test.ts @lamontaes
 /tests/src/core2/wholesale-outside-buyers.test.ts @lamontaes

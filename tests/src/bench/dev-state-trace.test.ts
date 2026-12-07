@@ -32,7 +32,7 @@ const start = gameStartDate();
 const taxed = new Set(
   placeStateKeys()
     .filter((stateKey) =>
-      stateOpeningLawRows(stateKey, start).some(
+      stateOpeningLawRows(stateKey, start, seed).some(
         (row) =>
           row.series === "income-tax" &&
           row.level === "state" &&

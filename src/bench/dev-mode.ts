@@ -412,6 +412,27 @@ const BILL_CATALOG_SERIES: readonly string[] = (
   ),
 );
 
+/** Each law amount's unit as the bill catalog writes it: a world whose century left a law unset still knows its unit. */
+const BILL_CATALOG_UNITS: ReadonlyMap<string, string> = new Map(
+  (
+    billCatalogData as unknown as {
+      subjects: {
+        topics: {
+          policies: { kind: string; series?: string; unit?: string }[];
+        }[];
+      }[];
+    }
+  ).subjects.flatMap((subject) =>
+    subject.topics.flatMap((topic) =>
+      topic.policies.flatMap((policy) =>
+        policy.kind === "law-amount" && policy.series && policy.unit
+          ? [[policy.series, policy.unit] as const]
+          : [],
+      ),
+    ),
+  ),
+);
+
 /** Every law series the law data knows: in force here, or in a catalog. */
 export function lawSeriesCatalog(api: CoreAPI): readonly string[] {
   const out = new Set<string>([
@@ -692,6 +713,7 @@ export class DevMode {
       (
         storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
+      BILL_CATALOG_UNITS.get(input.series) ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
     const measureId = `${DEV_MODE}-${this.sequence + 1}`;
@@ -1236,7 +1258,8 @@ export class DevMode {
         input.unit ??
           (
             storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
-          ).find((row) => row.unit)?.unit,
+          ).find((row) => row.unit)?.unit ??
+          BILL_CATALOG_UNITS.get(series),
         value,
       );
       // A policy question (a yes or no the law answers) is a section of its own kind.

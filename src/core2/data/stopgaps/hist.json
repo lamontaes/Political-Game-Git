@@ -257,7 +257,7 @@
     "id": "SG-HIST-century-law-sessions",
     "kind": "partial-model",
     "file": "src/core2/electorate-century-laws.ts",
-    "whatItFakes": "Each Congress and each state legislature the century elects sits one session after its November, and every policy question comes up in it: no bill is drafted, no committee or leader holds one back, and members stand at their party's typical position moved by their seat, not as people with their own records. The played state's last regular sitting before day one is no longer one of these: it runs through the real bill engine (src/core2/past-sessions.ts). What stays faked is every earlier session of the played state, Congress, and every other state.",
+    "whatItFakes": "Each Congress and each state legislature the century elects sits one session after its November, and every policy question and every amount the century sets (the minimum wage, the unemployment maximum and weeks) comes up in it: no bill is drafted, no committee or leader holds one back, and members stand at their party's typical position moved by their seat, not as people with their own records. The played state's last regular sitting before day one is no longer one of these: it runs through the real bill engine (src/core2/past-sessions.ts). What stays faked is every earlier session of the played state, Congress, and every other state.",
     "why": "The century runs a hundred years of every body before day one; the bill engine runs one played body's bills, and the century's members are results until someone opens them.",
     "addedBy": "History lane (claude/history-laws)",
     "addedAt": "2026-11-17",

@@ -1,17 +1,22 @@
 /**
- * The start date's real law for every level that covers a place.
+ * The law a world opens with, for every level that covers a place.
  *
- * Rows come from `data/laws/starting-law.json`, which
- * `scripts/research/build-starting-law.py` builds from the sourced research
- * files. A place's chain is federal, its state (or district or territory), its
- * county areas, the township over it where one governs, and the place itself; only those jurisdictions' rows load, so a
- * world never carries another place's law.
+ * The amounts the century's bodies set (the minimum wage and unemployment
+ * insurance so far) come from the world's own history from 1925
+ * (`centuryAmount`), as a share of the world's own opening pay (owner, Dec 7,
+ * 2026: "No real figures in my game"). The series not yet moved there still
+ * come from `data/laws/starting-law.json`. A place's chain is federal, its
+ * state (or district or territory), its county areas, the township over it
+ * where one governs, and the place itself; only those jurisdictions' rows
+ * load, so a world never carries another place's law.
  */
 import type { GovernmentLevelWithTownship } from "./government-level";
 import startingLaw from "./data/laws/starting-law.json" with { type: "json" };
 import { placeCounty, placeRow, placeStateKey } from "./place-map";
 import { corePlaceByKey } from "./place-lookup";
 import { placeLocalGovernmentUnits } from "./gov-rules/local-governments";
+import { worldOpeningScale } from "./world-opening-scale";
+import { parameter } from "./parameters";
 
 export type LawLevelName = GovernmentLevelWithTownship;
 
@@ -145,13 +150,147 @@ export function startingCalibrationRows(
   ];
 }
 
-/** Every starting-law row for the jurisdictions in a place's chain. */
-export function startingLawRows(chain: LawChain): readonly LawRowInput[] {
+/** An amount the century left in a place's law, as a share of its scale on the world's first day. */
+export interface OpeningAmount {
+  /** The century's record of it. */
+  readonly id: string;
+  readonly share: number;
+  /** The year its last change took force, or null when none did. */
+  readonly changedYear: number | null;
+}
+
+type AmountReader = (
+  seed: string,
+  place: string,
+  series: string,
+  openingYear: number,
+) => OpeningAmount | null | undefined;
+
+let amountReader: AmountReader | undefined;
+
+/** The century hands its amounts over here when it loads (`electorate-century.ts`), so the law rows need not load it. */
+export function setCenturyAmountReader(read: AmountReader): void {
+  amountReader = read;
+}
+
+/** Every starting-law row for the jurisdictions in a place's chain, in a world with this seed. */
+export function startingLawRows(
+  chain: LawChain,
+  seed: string,
+  startedAt: string,
+): readonly LawRowInput[] {
+  if (!seed) throw new Error("A world's opening law needs its seed.");
   const rows: LawRowInput[] = [];
   for (const { jurisdiction } of chain.levels)
     for (const row of data.jurisdictions[jurisdiction] ?? [])
       rows.push({ ...row, jurisdiction, id: lawRowId(jurisdiction, row) });
+  for (const { level, jurisdiction } of chain.levels)
+    if (level === "federal" || level === "state")
+      rows.push(...openingAmountRows(seed, jurisdiction, startedAt));
   return rows;
+}
+
+/**
+ * The amounts a place's law opens with, as the century's bodies left them: each a share of the
+ * world's own opening scale, written in the row's unit only here. None where no session set one
+ * (a state with no minimum wage of its own, or no unemployment program).
+ */
+export function openingAmountRows(
+  seed: string,
+  place: string,
+  startedAt: string,
+): readonly LawRowInput[] {
+  if (!amountReader)
+    throw new Error("The century is not loaded to open a world's law amounts.");
+  const read = amountReader;
+  const federal = place === "US";
+  const level = federal ? ("federal" as const) : ("state" as const);
+  const scale = worldOpeningScale(seed, startedAt);
+  const openingYear = Number(startedAt.slice(0, 4));
+  const amounts = new Map<string, OpeningAmount>();
+  const shareOf = (series: string): number => {
+    const amount = read(seed, place, series, openingYear);
+    if (!amount) return 0;
+    amounts.set(series, amount);
+    return amount.share;
+  };
+  const since = (...series: string[]): string => {
+    const years = series
+      .map((s) => amounts.get(s)?.changedYear)
+      .filter((y): y is number => typeof y === "number");
+    const at = `${years.length ? Math.max(...years) : openingYear}-01-01`;
+    return at < startedAt ? at : startedAt;
+  };
+  const row = (
+    series: string,
+    value: number,
+    unit: string,
+    effectiveDate: string,
+    records: readonly string[],
+    terms?: Readonly<Record<string, unknown>>,
+  ): LawRowInput => {
+    const base = {
+      level,
+      series,
+      tier: "general",
+      value,
+      effectiveDate,
+      endDate: null,
+      source: records,
+      retrieved: startedAt,
+      estimate: false,
+      unit,
+      terms: { centuryRecordIds: records, ...terms },
+    };
+    return { ...base, jurisdiction: place, id: lawRowId(place, base) };
+  };
+  const out: LawRowInput[] = [];
+  const ids = (...series: string[]) =>
+    series.flatMap((s) => {
+      const id = amounts.get(s)?.id;
+      return id ? [id] : [];
+    });
+  const wage = Math.round(
+    shareOf("minimum-wage") *
+      scale.hourlyEarnings *
+      parameter("minorPerDollar"),
+  );
+  if (wage > 0)
+    out.push(
+      row(
+        "minimum-wage",
+        wage,
+        "minor/hour",
+        since("minimum-wage"),
+        ids("minimum-wage"),
+      ),
+    );
+  if (!federal) {
+    const weekly = Math.round(
+      shareOf("unemployment-weekly-maximum") * scale.hourlyEarnings,
+    );
+    const weeks = Math.round(shareOf("unemployment-max-weeks"));
+    if (weekly > 0 && weeks > 0) {
+      // The program's other terms are the jobs engine's parameters.
+      // stopgapId: SG-LAWS-unemployment-program-terms
+      const both = ["unemployment-weekly-maximum", "unemployment-max-weeks"];
+      const at = since(...both);
+      out.push(
+        row("unemployment-insurance", 1, "program", at, ids(...both), {
+          hasProgram: true,
+          maxWeeks: weeks,
+        }),
+        row(
+          "unemployment-weekly-maximum",
+          weekly,
+          "USD/week",
+          at,
+          ids("unemployment-weekly-maximum"),
+        ),
+      );
+    }
+  }
+  return out;
 }
 
 /**

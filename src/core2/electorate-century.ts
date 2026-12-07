@@ -26,6 +26,7 @@
  * officer (pull request 3a). The legislatures, the economy and the laws follow, each on the same
  * steps.
  */
+import { setCenturyAmountReader } from "./laws-starting";
 import {
   candidateReasons,
   nationalParty,
@@ -38,6 +39,9 @@ import { countParties, type RacePlace, type SampleVoter } from "./electorate";
 import { governmentProperName } from "./government-proper-name";
 import {
   lawSession,
+  amountSeries,
+  amountSession,
+  type CenturyAmount,
   sessionQuestions,
   type CenturyLaw,
   type PartyPositions,
@@ -266,6 +270,8 @@ export interface Century {
   readonly districtLeans: Readonly<Record<string, number>>;
   /** The nation's law in force on each federal policy question: its last change, by `US|<question>`. */
   readonly laws: ReadonlyMap<string, CenturyLaw>;
+  /** The amounts the nation's law sets (the minimum wage and the rest), by `US|<series>`. */
+  readonly amounts: ReadonlyMap<string, CenturyAmount>;
   /** The parties the century's races are fought between, each with where it has stood. */
   readonly parties: readonly CenturyParty[];
   /** The parties founded in the century's own history, oldest first (family 9b). */
@@ -1856,6 +1862,7 @@ export function* runCentury(
   const presidencies: CenturyPresidency[] = [];
   const congresses: CenturyCongress[] = [];
   const laws = new Map<string, CenturyLaw>();
+  const amounts = new Map<string, CenturyAmount>();
   const governorSides = new Map<string, { year: number; side: number }[]>();
   const parties = [-1, 1].map((side) => ({
     id: `party:${side > 0 ? "R" : "D"}`,
@@ -1942,13 +1949,23 @@ export function* runCentury(
         foundingPressure = step.pressure;
         if (step.founding) foundings.push(step.founding);
       }
+      const congress = congressChambers(seats, leans, districtLeans);
       lawSession(
         "US",
         year,
-        congressChambers(seats, leans, districtLeans),
+        congress,
         sittingSide,
         sessionQuestions(true),
         laws,
+        now,
+      );
+      amountSession(
+        "US",
+        year,
+        congress,
+        sittingSide,
+        amountSeries(true),
+        amounts,
         now,
       );
     }
@@ -1965,6 +1982,7 @@ export function* runCentury(
     congresses,
     districtLeans,
     laws,
+    amounts,
     governorSides,
     parties,
     foundings,
@@ -2043,6 +2061,7 @@ export function* runLegislatures(
       seats.set(key, seat);
   const voters = centuryVoters();
   const stateLaws = new Map<string, CenturyLaw>();
+  const stateAmounts = new Map<string, CenturyAmount>();
   const pastSitting = townState ? townSittings.get(seed) : undefined;
   let pastRoster:
     | {
@@ -2097,6 +2116,7 @@ export function* runLegislatures(
         let governor = (century.leans[stateKey] ?? 0.5) >= 0.5 ? 1 : -1;
         for (const change of century.governorSides.get(stateKey) ?? [])
           if (change.year <= year) governor = change.side;
+        const positions = partyPositionsAt(century.parties, year);
         lawSession(
           stateKey,
           year,
@@ -2104,7 +2124,16 @@ export function* runLegislatures(
           governor,
           sessionQuestions(false),
           stateLaws,
-          partyPositionsAt(century.parties, year),
+          positions,
+        );
+        amountSession(
+          stateKey,
+          year,
+          chambers,
+          governor,
+          amountSeries(false),
+          stateAmounts,
+          positions,
         );
       }
     yield { year, done: at + 1, total: years.length };
@@ -2119,6 +2148,7 @@ export function* runLegislatures(
   localRuns.set(key, local);
   legislatureRuns.set(key, seats);
   legislatureLaws.set(key, stateLaws);
+  legislatureAmounts.set(key, stateAmounts);
   if (townState && pastSitting && pastRoster)
     pastPlans.set(key, {
       stateKey: townState,
@@ -2132,6 +2162,10 @@ export function* runLegislatures(
 }
 
 const legislatureLaws = new Map<string, ReadonlyMap<string, CenturyLaw>>();
+const legislatureAmounts = new Map<
+  string,
+  ReadonlyMap<string, CenturyAmount>
+>();
 
 /** Congress at a session: the senators and the voting House members (of places with senators). */
 function congressChambers(
@@ -2216,6 +2250,44 @@ export function centuryLaw(
   const key = `${seed}|${centuryYears(start).at(-1) ?? ""}`;
   return legislatureLaws.get(key)?.get(`${place}|${question}`) ?? null;
 }
+
+/**
+ * An amount the century's bodies left in a place's law on day one (the minimum wage and the
+ * rest, as a share of the world's own scale): null where no session ever set it, undefined at a
+ * place whose legislature the century does not elect or for a series that level does not set.
+ */
+export function centuryAmount(
+  seed: string,
+  place: string,
+  series: string,
+): CenturyAmount | null | undefined {
+  if (!amountSeries(place === "US").some((row) => row.series === series))
+    return undefined;
+  const start = openingOf(seed);
+  if (place === "US")
+    return centuryOf(seed, start).amounts.get(`US|${series}`) ?? null;
+  const seats = centuryLegislatures(seed, start);
+  if (![...seats.values()].some((seat) => seat.stateKey === place))
+    return undefined;
+  const key = `${seed}|${centuryYears(start).at(-1) ?? ""}`;
+  return legislatureAmounts.get(key)?.get(`${place}|${series}`) ?? null;
+}
+
+// The law rows read each amount as a share on the world's first day: a dollar amount has lost the
+// ground pay gained from the last session to then too.
+setCenturyAmountReader((seed, place, series, openingYear) => {
+  const amount = centuryAmount(seed, place, series);
+  if (!amount) return amount;
+  const row = amountSeries(place === "US").find((r) => r.series === series)!;
+  return {
+    id: amount.id,
+    share:
+      amount.share *
+      (1 - row.erosionPerYear.value) **
+        Math.max(0, openingYear - amount.satYear),
+    changedYear: amount.changedYear,
+  };
+});
 
 /**
  * The played state's last sitting before day one and who sat for it, for the small world that runs

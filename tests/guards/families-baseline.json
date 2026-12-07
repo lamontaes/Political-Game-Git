@@ -42,7 +42,6 @@
     "src/core2/past-public.ts": 1,
     "src/core2/world-transfer.ts": 1,
     "src/director/conversation.ts": 1,
-    "src/director/law-names.ts": 1,
     "src/director/ledger.ts": 2,
     "src/director/opening-story.ts": 2,
     "src/english/mined/conversation-bank.ts": 1,

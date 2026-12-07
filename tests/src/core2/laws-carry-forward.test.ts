@@ -15,6 +15,7 @@ import {
   type StartingLawRow,
 } from "../../../src/core2/laws-starting";
 import { resolveLawInForce } from "../../../src/core2/laws-in-force";
+import { gameStartDate } from "../../../src/core2/game-start";
 import { withholdingFor } from "../../../src/core2/tax-withholding";
 import {
   searchCorePlaces,
@@ -68,7 +69,7 @@ describe("starting law carries forward until a law changes it", () => {
     const place =
       process.env.GOLDEN_PATH_PLACE_KEY ?? pick(places, "place").key;
     const chain = lawChainForPlace(place);
-    const rows = startingLawRows(chain);
+    const rows = startingLawRows(chain, seed, gameStartDate());
     const law = (series: string, date: string) =>
       resolveLawInForce({
         series,

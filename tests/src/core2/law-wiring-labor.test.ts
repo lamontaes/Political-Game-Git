@@ -14,6 +14,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { minimumWageExempt } from "../../../src/core2/wage-floor";
+import { minimumWageTarget } from "../../../src/core2/question-wages";
 import { coreAPI } from "../../../src/core2/state";
 import { setJournalTrace } from "../../../src/core2/journal-state";
 import {
@@ -33,7 +34,6 @@ import { governments } from "../../../src/core2/modules/budgets";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { jobsAt } from "../../../src/core2/law-reach/group-b-money";
 import { reachParameter } from "../../../src/core2/law-reach/group-b-people";
-import { reachParameter as reachA } from "../../../src/core2/law-reach/group-a-records";
 import { draftBill } from "../../../src/core2/modules/legislature";
 import { fileClaim } from "../../../src/core2/jobs-benefits";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
@@ -202,7 +202,7 @@ function run(specId: string) {
   // century passed set their pay), the lowest-paid full and the lowest-paid
   // counted job are set (through the core's own pay seam) to the floor in
   // force, an employer that pays the least the law allows.
-  const federalFloor = reachA("federalMinimumWageTargetMinor");
+  const federalFloor = minimumWageTarget(api, "federal");
   const floorNow = lawInForce(api, "minimum-wage").value ?? 0;
   // Only a job the town's floor reaches counts: an employer in the played
   // place, not exempt (a commuter's job elsewhere keeps its own law).

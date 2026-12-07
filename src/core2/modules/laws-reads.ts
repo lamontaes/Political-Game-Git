@@ -2,7 +2,6 @@ import type { CoreAPI } from "../types";
 import type { LawRowInput } from "../laws-starting";
 import { default as data } from "../data/laws/public-pay-floor.json";
 import type { LawLevelName } from "../laws-starting";
-import { default as wageHistory } from "../../../data/research/laws/minimum-wage-history-2000-2026.json";
 import { type LawChain, startingLawRows } from "../laws-starting";
 import type { CoreState } from "../types";
 import { POLICY_SERIES_BY_LEVEL, POLICY_QUESTIONS } from "../policy-answers";
@@ -111,74 +110,6 @@ export const CHAIN_ID = "chain";
 /** The policy question whose state answer grants places their own minimum wage (`localAuthority`). */
 export const LOCAL_WAGE_AUTHORITY_QUESTION =
   "us-policy-positions:labor-workforce.local-minimum-wage-authority";
-
-type WageStep = {
-  effectiveDate: string;
-  rateMinor: number;
-  sourceId: string;
-  estimated?: string;
-};
-
-const WAGE_HISTORY = wageHistory as unknown as {
-  sources: { id: string; citation?: string; url?: string; title?: string }[];
-  federal: WageStep[];
-  places: Record<string, WageStep[] | { noStateMinimum?: boolean }>;
-};
-
-/**
- * Earlier minimum wage rows for the federal level and the town's state: each
- * step ends where the next begins, and the last ends where that level's first
- * general starting row begins (a side tier recorded from an earlier date, such
- * as a small employer's rate, does not cut the general wage's history short). Levels without a starting row get none (no state law).
- */
-export function minimumWageHistoryRows(
-  stateKey: string,
-  existing: readonly LawRowInput[],
-): LawRowInput[] {
-  const out: LawRowInput[] = [];
-  const levels: [string, "federal" | "state", WageStep[]][] = [
-    ["US", "federal", WAGE_HISTORY.federal],
-  ];
-  const own = WAGE_HISTORY.places[stateKey];
-  if (Array.isArray(own)) levels.push([stateKey, "state", own]);
-  for (const [jurisdiction, level, steps] of levels) {
-    const first = existing
-      .filter(
-        (r) =>
-          r.series === "minimum-wage" &&
-          r.tier === "general" &&
-          r.level === level &&
-          r.jurisdiction === jurisdiction,
-      )
-      .map((r) => r.effectiveDate)
-      .sort()[0];
-    if (!first) continue;
-    const before = steps
-      .filter((s) => s.effectiveDate < first)
-      .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
-    for (const [i, step] of before.entries()) {
-      const source = WAGE_HISTORY.sources.find((s) => s.id === step.sourceId);
-      out.push({
-        id: `law:${jurisdiction}:${level}:minimum-wage:general:${step.effectiveDate}`,
-        jurisdiction,
-        level,
-        series: "minimum-wage",
-        tier: "general",
-        value: step.rateMinor,
-        unit: "minor/hour",
-        effectiveDate: step.effectiveDate,
-        endDate: before[i + 1]?.effectiveDate ?? first,
-        source: [
-          "data/research/laws/minimum-wage-history-2000-2026.json",
-          source?.url ?? step.sourceId,
-        ].join(" ; "),
-        retrieved: "2026-10-13",
-        estimate: step.estimated !== undefined || step.sourceId === "RECALL",
-      });
-    }
-  }
-  return out;
-}
 
 export function lawChain(api: CoreAPI): LawChain {
   const chain = api.moduleState(LAWS_MODULE_ID).table("chain").get(CHAIN_ID);
@@ -297,24 +228,17 @@ const outsideChain = (stateKey: string): LawChain => ({
 export function stateOpeningLawRows(
   stateKey: string,
   startedAt: string,
-  seed?: string,
+  seed: string,
 ): readonly LawRowInput[] {
-  const kept = `${stateKey}|${startedAt}|${seed ?? ""}`;
+  const kept = `${stateKey}|${startedAt}|${seed}`;
   let rows = outsideStartingRows.get(kept);
   if (!rows) {
     const chain = outsideChain(stateKey);
-    const starting = [
-      ...startingLawRows(chain),
-      ...(seed !== undefined && questionRowsFor
-        ? questionRowsFor(seed, chain, startedAt)
-        : []),
-    ];
-    const held = new Set(starting.map((row) => row.id));
+    if (!questionRowsFor)
+      throw new Error("The laws engine is not loaded to open a state's law.");
     const dated = [
-      ...starting,
-      ...minimumWageHistoryRows(stateKey, starting).filter(
-        (row) => !held.has(row.id),
-      ),
+      ...startingLawRows(chain, seed, startedAt),
+      ...questionRowsFor(seed, chain, startedAt),
     ];
     outsideStartingRows.set(
       kept,
