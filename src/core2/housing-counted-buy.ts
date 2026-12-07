@@ -157,8 +157,9 @@ export interface CountedBuyWorld {
 /**
  * Households that moved into the town since the last review find a home:
  * each looks for a home like the town household it was drawn like. It weighs
- * buying it by the same rule a renter does, with what it brought as its share of its group's account and no
- * years in a lease; one that does not buy rents it from that home's landlord.
+ * buying it by the same rule a renter does, with what it brought as its share
+ * of its group's account and no years in a lease; one that does not buy rents
+ * it from that home's landlord.
  * Newcomers to the county's other places, which the housing engine does not
  * keep, stay as they are.
  */
