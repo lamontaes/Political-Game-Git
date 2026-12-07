@@ -23,7 +23,7 @@ branch: claude/pool-words-election-notice-printed
 
 **What.** The notice of election the owner graded good ("NOTICE OF ELECTION NOTICE IS HEREBY GIVEN that an election will be held in {place} on {date} for the following Officers: {office}.") sits in data/english/parts/notice.json under stopgap SG-WORDS-notice-no-reader. No engine prints it: the filing visit has no notice and the paper prints no election notice. Print it in the newspaper before each election from the contest records, as a real town's paper does. Seen: the town paper, which prints a notice of the election before each election day.
 
-**Cause.** Found in code: data/english/parts/notice.json holds notice.election.notice-of-election and src/director/data/stopgaps.json (line 652) holds SG-WORDS-notice-no-reader; nothing prints it, since src/bench/printed-words.ts has no election notice.
+**Cause.** Found in code: data/english/parts/notice.json (line 13) holds the election notice wording; its stand-in SG-WORDS-notice-no-reader is no longer in src/core2/data/stopgaps/words.json (pointer fixed Dec 7, the old director stopgap file was removed), and the bank's own description now says the paper's election notice reads it, so check whether this item is already met; nothing prints it, since src/bench/printed-words.ts has no election notice.
 
 **Fix.** Three pieces, in this order. (1) A public notice record: write one from each contest some days before election day (its place, date, office titles and the filing place the records give) in src/core2/modules/elections.ts, where `candidate-filed` is written today (about line 1268), so the press wire has something to print; the number of days is a tagged parameter. (2) A builder `election-notice` in `BUILDERS` in src/bench/printed-words.ts (about line 3300; compare `filing` at line 1501), filling `place`, `date` and `office` from that record. (3) Reach the bank piece `notice.election.notice-of-election` from the builder: read how `story()` and the printed bank loader find a piece first, and route through them, never a second loader. Then add the test beside tests/src/bench/printed-words.test.ts (a one-year run in a drawn place; the notice appears before an election day, by contest record id) and delete SG-WORDS-notice-no-reader and its row. One notice names every office on that day's ballot.
 
@@ -35,7 +35,7 @@ branch: claude/pool-words-election-notice-printed
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/notice.json, src/bench/printed-words.ts, tests/src/bench/printed-words.test.ts, src/director/filing-visit.ts, src/director/data/stopgaps.json
+**Files.** data/english/parts/notice.json, src/bench/printed-words.ts, tests/src/bench/printed-words.test.ts, src/director/filing-visit.ts, src/core2/data/stopgaps/words.json
 
 **Notes.** Added Nov 8 by the Story session with the restore of the owner's liked lines (`scripts/dialogue-batch/liked-lines-kept.test.ts`). The graded keys stay in a bank until a scene reads them.
 

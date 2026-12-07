@@ -23,7 +23,7 @@ branch: claude/pool-words-eviction-moment-at-fill-in
 
 **What.** Since evicted counted households stay counted (core-evicted-counted-stays-counted), a household evicted while counted holds its housing case and status row but no director moment labeled feeling:event:housing.eviction. When the player later meets one of its people and they are filled in, nothing they say brings up the eviction or where they are staying. The gap is registered as SG-WORDS-eviction-moment-at-fill-in, with its marker in src/director/conversation.ts.
 
-**Cause.** Found in code: src/director/conversation.ts (line 633) carries the marker for SG-WORDS-eviction-moment-at-fill-in (src/director/data/stopgaps.json, line 460): a counted household evicted while counted keeps its housing case and status row (event:housing.eviction:<caseId>, removedAt) but no director moment, so a filled-in person never mentions it.
+**Cause.** Found in code: src/director/conversation.ts (line 633) carries the marker for SG-WORDS-eviction-moment-at-fill-in (src/core2/data/stopgaps/words.json): a counted household evicted while counted keeps its housing case and status row (event:housing.eviction:<caseId>, removedAt) but no director moment, so a filled-in person never mentions it.
 
 **Fix.** At fill-in, build a feeling:event:housing.eviction moment dated from the case, citing the case and event record ids, so the person's talk can bring it up; clear the stopgap.
 
@@ -35,7 +35,7 @@ branch: claude/pool-words-eviction-moment-at-fill-in
 
 **Waits on.** Nothing. (core-evicted-counted-stays-counted is done.)
 
-**Files.** src/director/conversation.ts, src/director/ledger.ts, src/director/data/stopgaps.json
+**Files.** src/director/conversation.ts, src/director/ledger.ts, src/core2/data/stopgaps/words.json
 
 **Notes.** Lead: words. Filed by the speed lead, Nov 1, from the second review of speed/evicted-stay-counted.
 

@@ -6754,53 +6754,6 @@
       "date": "2026-11-19"
     },
     {
-      "key": "opening-speech.ask.n19-polished-my-reason-is-simple-belief",
-      "move": "ask",
-      "kind": "spoken",
-      "text": "My reason is simple: {belief}.",
-      "uses": [
-        {
-          "move": "ask",
-          "subject": "inaugural",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        },
-        {
-          "move": "ask",
-          "subject": "state-of-the-union",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        },
-        {
-          "move": "ask",
-          "subject": "town-address",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        },
-        {
-          "move": "ask",
-          "subject": "state-of-the-state",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        }
-      ],
-      "voice": "polished",
-      "piece": {
-        "part": "closer"
-      },
-      "origin": "authored",
-      "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
-    },
-    {
       "key": "opening-speech.ask.n19-polished-i-hold-this-view-because-belief",
       "move": "ask",
       "kind": "spoken",
@@ -6824,37 +6777,6 @@
         }
       ],
       "voice": "polished",
-      "piece": {
-        "part": "closer"
-      },
-      "origin": "authored",
-      "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
-    },
-    {
-      "key": "opening-speech.ask.n19-plain-the-reason-s-simple-belief",
-      "move": "ask",
-      "kind": "spoken",
-      "text": "The reason's simple: {belief}.",
-      "uses": [
-        {
-          "move": "ask",
-          "subject": "inaugural",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        },
-        {
-          "move": "ask",
-          "subject": "state-of-the-union",
-          "role": "ask",
-          "choice": "ask",
-          "requiresFacts": ["belief", "belief-after"],
-          "tie": "stand"
-        }
-      ],
-      "voice": "plain",
       "piece": {
         "part": "closer"
       },

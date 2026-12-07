@@ -23,7 +23,7 @@ Done when, each proven in the running game from its own screens on a random plac
 
 Order: 1 and 5 and 6 first (small, and they make every later proof faster), then 2, then 3 and 4, then 7, then 8 and 9.
 
-Read first: AGENTS.md; the files named above; `docs/mocks/2026-11-07-approved/` (README, MENU-LOOK.md, RULINGS-nov5.md) for the look; the "Dev mode" lines in `docs/coordination/OWNER-DECISIONS.md` (Oct 14: pass or repeal any law at any level instantly, make any person or body take any decision, jump time, trace any record, what-ifs; a player feature in early access). Dev controls are bare control names and record data; no hand-written sentences on player screens (the English engine writes any sentence).
+Read first: AGENTS.md; the files named above; `docs/mocks/2026-11-07-approved/` (README, MENU-LOOK.md, docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings)) for the look; the "Dev mode" lines in `docs/coordination/OWNER-DECISIONS.md` (Oct 14: pass or repeal any law at any level instantly, make any person or body take any decision, jump time, trace any record, what-ifs; a player feature in early access). Dev controls are bare control names and record data; no hand-written sentences on player screens (the English engine writes any sentence).
 
 Who else is working: the Fixer builds the approved Government and Budgets screens on `fixer/` branches in `src/bench` (play.mjs, play.css, ui/strips.mjs); put your controls in their own files (for example `src/bench/ui/dev-*.mjs`), touch play.mjs only to mount them, and merge main often. State Sessions works on speed in campaigns, electorate and views; don't touch those. The merge desk merges.
 
@@ -33,7 +33,7 @@ Stop when 1 to 9 hold on main. Report what you proved, with places and seeds, an
 
 ## Read first (added Nov 8, 2:45 a.m.)
 
-`rulings-devmode-tester-speed.md` in this folder: every ruling the owner made on dev mode, testing and speed, checked against main (a1124e0e), conflicts first (the newer ruling wins), then one section each for Dev Mode, the Dev Tester and Speed, not-done first. Read your section before your next piece.
+`docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps): every ruling the owner made on dev mode, testing and speed, checked against main (a1124e0e), conflicts first (the newer ruling wins), then one section each for Dev Mode, the Dev Tester and Speed, not-done first. Read your section before your next piece.
 
 CTO calls on its open questions:
 
@@ -46,9 +46,9 @@ CTO calls on its open questions:
 
 - **No subtexts** (owner, verbatim, on the dev mode person mock): "remove all those subtexts. I'm seeing make her decide. Only what the game offers her today. Remove all of those submenus. Kept. That's why she holds the tax at 35 mils... Fades about October too. Those, I already said I don't like those." No caption or explaining line under a heading, control, memory or item. The memory view lists what a person remembers, nothing under each.
 - **The look:** the conditionally approved dev mode mocks are in `docs/mocks/2026-11-08-front/` on branch `docs/night-2026-11-08` (fr-dev-run, fr-dev-bill, fr-dev-person, fr-dev-scene, fr-dev-trace, fr-options), as they land there tonight; build to them, without their subtext lines.
-- **Rules every session follows** (read them): `docs/coordination/night-2026-11-08/README.md`, section "Rules for every session", on the same branch; tonight's rulings in `rulings-nov8.md` there. Dev mode merges first at the merge desk.
+- **Rules every session follows** (read them): `docs/coordination/night-2026-11-08/README.md`, section "Rules for every session", on the same branch; tonight's rulings in `OWNER-DECISIONS.md` (Nov 7 to 8) there. Dev mode merges first at the merge desk.
 
-## Added Nov 8, 3:05 a.m. (from `rulings-screens.md`)
+## Added Nov 8, 3:05 a.m. (from `OWNER-DECISIONS.md` (Nov 8 night sweeps))
 
 - Options still opens the separate /dev page; the dev mode setting lives in Options itself with its state shown, and the /dev page goes when every control has a home.
 - Which scenes may stop the player's day: on by default, and "you can customize it" (Oct 29); the Options mock (`fr-options`) shows it.
