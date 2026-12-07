@@ -18,6 +18,10 @@ import { placeLocalGovernmentUnits } from "./gov-rules/local-governments";
 import { worldOpeningScale } from "./world-opening-scale";
 import { parameter } from "./parameters";
 import centuryAmounts from "./data/laws/century-amounts.json" with { type: "json" };
+import {
+  openingLocalRows,
+  openingPropertyTaxRows,
+} from "./laws-starting-local";
 
 export type LawLevelName = GovernmentLevelWithTownship;
 
@@ -60,31 +64,8 @@ export interface LawRowInput extends StartingLawRow {
   readonly jurisdiction: string;
 }
 
-interface PropertyTaxTable {
-  readonly series: string;
-  readonly unit: string;
-  readonly source: readonly string[];
-  readonly method: string;
-  readonly retrieved: string;
-  readonly states: Readonly<
-    Record<
-      string,
-      {
-        rate: number;
-        spreadLow: number;
-        spreadHigh: number;
-        source?: string;
-        basis?: string;
-      }
-    >
-  >;
-  readonly counties: Readonly<Record<string, number>>;
-}
-
 const data = startingLaw as unknown as {
   jurisdictions: Readonly<Record<string, readonly StartingLawRow[]>>;
-  calibrations: Readonly<Record<string, readonly StartingLawRow[]>>;
-  propertyTax: PropertyTaxTable;
 };
 
 export function lawChainForPlace(placeKey: string): LawChain {
@@ -131,24 +112,16 @@ export function lawRowId(
   return `law:${jurisdiction}:${row.level}:${row.series}:${row.tier}:${row.effectiveDate}`;
 }
 
-/** Sourced fallback estimates, kept separately from statutes and ordinances. */
+/**
+ * Estimates kept apart from statutes and ordinances: the combined tax on a home a world opens
+ * with (`openingPropertyTaxRows`), which the first dated property-tax law replaces.
+ */
 export function startingCalibrationRows(
   chain: LawChain,
+  seed: string,
+  startedAt: string,
 ): readonly LawRowInput[] {
-  const rows = chain.levels.flatMap(({ jurisdiction }) =>
-    (data.calibrations[jurisdiction] ?? []).map((row) => ({
-      ...row,
-      jurisdiction,
-      id: `estimate:${lawRowId(jurisdiction, row).slice("law:".length)}`,
-    })),
-  );
-  return [
-    ...rows,
-    ...propertyTaxRows(chain).map((row) => ({
-      ...row,
-      id: `estimate:${row.id.slice("law:".length)}`,
-    })),
-  ];
+  return openingPropertyTaxRows(chain, seed, startedAt, lawRowId);
 }
 
 /** An amount the century left in a place's law, as a share of its scale on the world's first day. */
@@ -261,6 +234,9 @@ export function startingLawRows(
   for (const { level, jurisdiction } of chain.levels)
     if (level === "federal" || level === "state")
       rows.push(...openingAmountRows(seed, jurisdiction, startedAt));
+  rows.push(
+    ...openingLocalRows(chain, seed, startedAt, rows, questionReader, lawRowId),
+  );
   return rows;
 }
 
@@ -533,55 +509,4 @@ function openingTaxRows(
     );
   }
   return out;
-}
-
-/**
- * Property tax is a survey estimate of every level's tax on a home together:
- * median taxes paid over median value, by county, from the Census Bureau's
- * American Community Survey; the state figure where the county is not
- * published, with the state's middle half of county rates as its spread.
- */
-function propertyTaxRows(chain: LawChain): readonly LawRowInput[] {
-  const table = data.propertyTax;
-  const state = table.states[chain.stateKey];
-  const county = chain.countyGeoids.find((id) => id in table.counties);
-  const base = {
-    series: "property-tax",
-    tier: "general",
-    effectiveDate: "2026-01-01",
-    endDate: null,
-    retrieved: table.retrieved,
-    estimate: true,
-    unit: "percent-of-home-value",
-  };
-  if (county !== undefined) {
-    const jurisdiction = `county:${county}`;
-    const row = {
-      ...base,
-      level: "county" as const,
-      value: table.counties[county]!,
-      source: table.source,
-      terms: {
-        method: table.method,
-        spreadLow: state?.spreadLow ?? null,
-        spreadHigh: state?.spreadHigh ?? null,
-      },
-    };
-    return [{ ...row, jurisdiction, id: lawRowId(jurisdiction, row) }];
-  }
-  if (!state) return [];
-  const jurisdiction = chain.stateKey;
-  const row = {
-    ...base,
-    level: "state" as const,
-    value: state.rate,
-    source: state.source ?? table.source,
-    terms: {
-      method: state.basis ?? table.method,
-      spreadLow: state.spreadLow,
-      spreadHigh: state.spreadHigh,
-      appliesAs: "state estimate: the county is not published",
-    },
-  };
-  return [{ ...row, jurisdiction, id: lawRowId(jurisdiction, row) }];
 }

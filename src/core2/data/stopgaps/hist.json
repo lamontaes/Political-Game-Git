@@ -406,5 +406,16 @@
     "addedAt": "2026-12-07",
     "replacement": "The catalog gains a state sales tax question with its party stances, and the century's legislatures vote the rate on it.",
     "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-local-tax-authority-question",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-local.ts",
+    "whatItFakes": "A state lets its places tax income where its century's sessions broadened local authority (home rule), because the catalog has no question on local income-tax authority.",
+    "why": "No real state's grant of local income-tax authority is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the state policy questions have none on it.",
+    "addedBy": "claude/real-figures-3d-local",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains a question on letting places tax income, with its party stances, and the century's legislatures vote it.",
+    "status": "open"
   }
 ]

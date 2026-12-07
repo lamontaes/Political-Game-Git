@@ -210,5 +210,16 @@
     "addedAt": "2026-12-07",
     "replacement": "The century's sessions vote where the brackets fall and how steeply they rise, a state's estate tax its own slide, and an inheritance tax as a question of its own, so each place's schedule is its own history's.",
     "status": "open"
+  },
+  {
+    "id": "SG-LAWS-opening-local-taxes",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-local.ts",
+    "whatItFakes": "A county's and a town's opening income and sales taxes, and the combined tax on a home, are drawn from the world's seed inside a band (century-amounts.json openingLocalTaxes): each levied by the government closest to the people that has one (the town where it is incorporated, else the township over it, else a county with a government): a local income tax as a share of the state's top rate wherever the state grants the power and taxes income on its own (a territory whose code stands in place of the federal one has none), a local sales tax as a share of the state's rate wherever the state has one, and nonresidents owe the residents' rate.",
+    "why": "No real place's rate is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century sits no county or town sessions.",
+    "addedBy": "claude/real-figures-3d-local",
+    "addedAt": "2026-12-07",
+    "replacement": "The century sits county and town sessions from 1925, which vote their own income, sales and property taxes, so each place opens with its own history's rates.",
+    "status": "open"
   }
 ]

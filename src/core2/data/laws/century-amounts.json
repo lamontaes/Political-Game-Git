@@ -423,5 +423,29 @@
   "taxCodeInPlaceOfFederal": {
     "places": ["US-AS", "US-GU", "US-MP", "US-PR", "US-VI"],
     "citation": "Where federal law has a territory tax its own residents' income in place of the federal tax: Guam, the Virgin Islands and the Northern Mariana Islands by a mirror of the federal code (48 U.S.C. 1421i, 1397, 1801), Puerto Rico and American Samoa by codes of their own (26 U.S.C. 933, 931). In the game every one of them mirrors the federal rates the century's Congress set (stopgap SG-LAWS-income-tax-schedule-shape)."
+  },
+  "openingLocalTaxes": {
+    "about": "The taxes a world's counties and towns open with, before the century sits local sessions of its own (stopgap SG-LAWS-opening-local-taxes): each a seeded draw inside its band, as a share of the world's own state law where one exists. A local income tax stands only where the state's own law grants the power and taxes income itself; a local sales tax only where the state has a sales tax of its own. No place's published rate is read.",
+    "incomeTaxShareOfStateTop": {
+      "value": 0.4,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.2, 0.6],
+      "citation": "A local income tax as a share of its state's top rate. Tax Foundation, Local Income Taxes: A Primer (2023), Tables 1-4: where states let their places tax income, the local rates ran about a fifth to three fifths of the state's own top rate."
+    },
+    "salesTaxShareOfStateRate": {
+      "value": 0.6,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0, 1.2],
+      "citation": "Every local level's sales tax together as a share of its state's rate. Tax Foundation, State and Local Sales Tax Rates (2026): the average local rate ran from none beside the state's rate to a little above it."
+    },
+    "propertyTaxPercentOfValue": {
+      "value": 1.0,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.3, 2.2],
+      "citation": "Every level's tax on a home together, a percent of its value a year. U.S. Census Bureau, American Community Survey 2019-2023 5-year estimates (B25103 over B25077): county medians of taxes paid over home value centered near 1 percent, most between 0.3 and 2.2."
+    }
   }
 }

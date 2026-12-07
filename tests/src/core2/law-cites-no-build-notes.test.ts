@@ -28,7 +28,8 @@ it("holds no build note, script name or file path in any cite a player can read"
     "starting-law.json",
     found,
   );
-  expect(found.length, "cites were read").toBeGreaterThan(100);
+  // The cites left are those of the research rows the world's history does not set yet.
+  expect(found.length, "cites were read").toBeGreaterThan(0);
   const bad = found.filter(([, cite]) => BUILD_NOTE.test(cite));
   expect(bad.map(([where, cite]) => `${where}: ${cite}`)).toEqual([]);
 });

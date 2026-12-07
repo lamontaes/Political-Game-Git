@@ -50,7 +50,6 @@ const CANNABIS = `${P}business-commerce.legalize-cannabis-sales`;
 const GROCERIES = `${P}fiscal.exempt-groceries-from-sales-tax`;
 const GAS_BAN = `${P}environment-energy.ban-new-gas-hookups`;
 const SALES_TAX = "sales-tax";
-const LOCAL_AVERAGE = "local-sales-tax-average";
 
 /** Laws a monthly price settlement applies, with the good whose rule carries each and whether a treasury or provider is paid. */
 const PRICE_LAWS: readonly {
@@ -453,14 +452,14 @@ function run(
     };
   }
 
-  // Sales tax: sellers collect under the row in force (the place's own or the state's average local rate).
+  // Sales tax: sellers collect under the rows in force (the state's and the town's own).
   {
     const city = lawInForce(api, SALES_TAX).levels;
     const series = city
       .filter((l) => l.row && !l.setAside && l.level !== "federal")
       .map((l) => l.row!.series);
     expect(
-      series.every((s) => s === SALES_TAX || s === LOCAL_AVERAGE),
+      series.every((s) => s === SALES_TAX),
       `${where}: sales tax rows ${series.join(",")}`,
     ).toBe(true);
     for (const l of city) {
@@ -469,10 +468,7 @@ function run(
         (r) => r.lawId === l.row!.id,
       );
       // A row at a rate of zero or less taxes no sale (syncSalesTax collects
-      // under positive rates only), so it applies to no seller. New Jersey's
-      // state average local rate is such a row: Tax Foundation shows -0.02
-      // because Salem County charges half the state rate, which pulls the
-      // average below zero.
+      // under positive rates only), so it applies to no seller.
       if (!((l.row.value ?? 0) > 0)) {
         expect(
           rows,
