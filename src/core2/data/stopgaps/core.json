@@ -558,11 +558,11 @@
     "kind": "missing-engine",
     "file": "src/core2/modules/crime.ts",
     "line": 498,
-    "whatItFakes": "Crimes happen to households with no offender: nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
+    "whatItFakes": "Offending is the place's pool: its people 12 and older, weighted by the arrest strength of their age and the hardship of their income fifth, make the month's count of each kind, but nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
     "why": "A full crime engine (offenders deciding to offend, police, courts) comes later; the web needs only victimization records.",
     "addedBy": "effect-web-crime",
     "addedAt": "2026-10-20",
-    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances, so the national rate is a check on its total.",
+    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances through the one chooser (the one crime system, owner Nov 2026), with the published victimization rates as the check on its total in tests.",
     "status": "open"
   },
   {
@@ -628,5 +628,29 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
+    "id": "SG-CORE-crime-offending-income-proxy",
+    "kind": "estimated-data",
+    "file": "src/core2/modules/crime.ts",
+    "line": 525,
+    "whatItFakes": "How strongly a household's income fifth moves its people's offending is read from the BJS gradient of violent victimization by income (data/crime/victimization.json `offending.hardshipByIncomeFifth`), on the ground that offenders and victims are mostly the same neighbors; no study of offending by income is read.",
+    "why": "Only victimization tables by income were in the record when crime levels were moved off the published rates (Dec 7, 2026).",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "An offending-by-family-income strength from a register or panel study (for example Swedish register data on family income and violent offending, or the NLSY97 self-reported offending by income), stored as the hardship strength.",
+    "status": "open"
+  },
+  {
+    "id": "SG-CORE-crime-reported-shares",
+    "kind": "estimated-data",
+    "file": "src/core2/modules/crime.ts",
+    "line": 527,
+    "whatItFakes": "The share of victims who tell police is each kind's published 2024 share (BJS Criminal Victimization 2024, table 4), the same in every world, year and place: a victim's own trust in the police, insurance and the harm done do not decide it.",
+    "why": "Reporting from causes needs a victim's view of the police and an insurance record that the crime engine does not read yet (Dec 7, 2026).",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Each victim household decides whether to report from its own view of the police (the views engine), whether the loss is insured (its insurance record) and the harm, with reporting strengths fitted from the NCVS reasons for not reporting; the published shares become a check in tests.",
+    "status": "open"
   }
 ]

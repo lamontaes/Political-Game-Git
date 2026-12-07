@@ -26,6 +26,7 @@ import {
   crimeChange,
   crimeMonths,
   householdExposure,
+  offendingWeight,
   personExposure,
   type CrimeMonth,
 } from "../../../../src/core2/modules/crime";
@@ -158,13 +159,40 @@ describe(`victimization records (${place.name}, ${place.state}, seed ${seed})`, 
     expect(control.core.logByKind.get(CRIME_EVENT)?.size ?? 0).toBe(
       fullVictims,
     );
-    // Crimes were expected at the NCVS scale: some happened in three months.
+    // Crimes come from the town's own people: some happened in three months.
     expect(
       rows.reduce(
         (n, r) => n + Object.values(r.types).reduce((m, t) => m + t.count, 0),
         0,
       ),
     ).toBeGreaterThan(0);
+  });
+
+  it("makes the level from the town's own people, near the published national level it was fitted to", () => {
+    // Offending is a relationship: the young offend more than the old, the
+    // poorest fifth more than the richest, and a child under 12 not at all.
+    expect(offendingWeight(20, 2)).toBeGreaterThan(offendingWeight(60, 2) * 3);
+    expect(offendingWeight(30, 0)).toBeGreaterThan(offendingWeight(30, 4));
+    expect(offendingWeight(8, 0)).toBe(0);
+    // The calibration check: the world's own violent and property levels in
+    // its opening month land within a factor of three of BJS Criminal
+    // Victimization 2024 (violent 21.3 per 1,000 persons 12 and older,
+    // property 97.6 per 1,000 households), as a town's age and income makeup
+    // moves it. The published figures live only here, never in the game.
+    const first = rowsOf(control)[0]!;
+    const yearly = (kinds: (keyof CrimeMonth["types"])[]) =>
+      kinds.reduce(
+        (n, k) => n + first.types[k].expected / first.types[k].factor,
+        0,
+      ) * 12;
+    const violent = (1000 * yearly(["robbery", "assault"])) / first.persons12;
+    const property =
+      (1000 * yearly(["burglary", "other-property"])) / first.households;
+    const where = `${first.id}: violent ${violent.toFixed(1)}, property ${property.toFixed(1)}`;
+    expect(violent, where).toBeGreaterThan(21.3 / 3);
+    expect(violent, where).toBeLessThan(21.3 * 3);
+    expect(property, where).toBeGreaterThan(97.6 / 3);
+    expect(property, where).toBeLessThan(97.6 * 3);
   });
 
   it("moves burglary, robbery and assault by the researched size when unemployment rises", () => {
