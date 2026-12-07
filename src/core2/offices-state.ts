@@ -24,6 +24,7 @@ import { placeDistrictJoin } from "../districts/place-membership";
 import { largestPopulationShareDistrict } from "../districts/place-population-share";
 import type { DistrictChamber, DistrictIdentity } from "../districts/types";
 import type { OfficeInput } from "./offices-local";
+import { stopgap } from "./stopgaps";
 
 /** A state's name as people write it, from its jurisdiction key (US-KS). */
 function stateNameOf(stateKey: string): string {
