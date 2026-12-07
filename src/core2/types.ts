@@ -1846,6 +1846,16 @@ export interface CoreAPI {
   rerateJob(jobId: string, hourlyMinor: number, source: Source): void;
   /** New daily hours for a job from today: its shifts shrink or grow in proportion, open pay periods keep what was earned, and the next payday pays the new hours. */
   rehourJob(jobId: string, hoursDaily: number, source: Source): void;
+  /** A named job takes a new week of shifts; its hours and day's wage follow from it. */
+  reweekJob(
+    jobId: string,
+    week: {
+      readonly anchorDate: IsoDate;
+      readonly periodDays: number;
+      readonly slots: readonly WorkScheduleSlot[];
+    },
+    source: Source,
+  ): void;
   /**
    * v19: a public pay authority draws its wages from a government's cash
    * (its treasury) on each payday; what the treasury can't cover, the

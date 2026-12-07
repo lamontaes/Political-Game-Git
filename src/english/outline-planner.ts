@@ -109,7 +109,7 @@ interface OutlineRow {
     Record<
       string,
       {
-        readonly said: string;
+        readonly said?: string;
         readonly endings?: Readonly<Record<string, string>>;
       }
     >
