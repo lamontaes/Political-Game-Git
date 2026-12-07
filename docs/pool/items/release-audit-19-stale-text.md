@@ -35,7 +35,7 @@ merged-at: 2026-11-15T22:35:38.296Z
 
 **Waits on.** Nothing.
 
-**Files.** .prettierignore, docs/design/old-core-retirement-map.md, docs/archive/2026-10-23/coordination/core.md, src/core2/data/stopgaps/world.json, tests/src/core2/territory-deposits.test.ts
+**Files.** .prettierignore, src/core2/data/stopgaps/world.json, tests/src/core2/territory-deposits.test.ts
 
 **Notes.** Item 19 of docs/reports/merge-audit-2026-10-20.md, split from release-merge-audit-oct20-fixes. Released from idle draft #5180 by the CTO, Oct 26.
 

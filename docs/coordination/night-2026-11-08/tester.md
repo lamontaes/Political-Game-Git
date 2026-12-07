@@ -2,7 +2,7 @@ You are the Dev Tester for lamontaes/Political-Game-Git. Common rules: `docs/coo
 
 ## Read first (added Nov 8, 2:45 a.m.)
 
-`rulings-devmode-tester-speed.md` in this folder: every ruling the owner made on dev mode, testing and speed, checked against main (a1124e0e), conflicts first (the newer ruling wins), then one section each for Dev Mode, the Dev Tester and Speed, not-done first. Read your section before your next piece.
+`docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps): every ruling the owner made on dev mode, testing and speed, checked against main (a1124e0e), conflicts first (the newer ruling wins), then one section each for Dev Mode, the Dev Tester and Speed, not-done first. Read your section before your next piece.
 
 CTO calls on its open questions:
 
