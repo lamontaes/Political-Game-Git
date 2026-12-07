@@ -209,3 +209,54 @@ describe(`the played bench world of a place whose survey reads all owned (seed $
     );
   }, 600_000);
 });
+
+describe(`opening renter leases have per-household rent and due-day spread across 3 drawn places (seed ${seed})`, () => {
+  it("gives zero-income opening renters distinct rents and distinct due days of the month", () => {
+    const checked: string[] = [];
+    const passedOver: string[] = [];
+    for (let attempt = 0; attempt < 40 && checked.length < 3; attempt++) {
+      const drawSeed =
+        attempt === 0 ? `${seed}:spread` : `${seed}:spread:${attempt}`;
+      const drawn = drawPlace(drawSeed, "housing-opening-renter-spread");
+      const label = `${drawn.name} (${drawn.key}, seed ${drawSeed})`;
+      // Build an opening where all town households have zero recorded income
+      // (matching outside-town relatives' households at opening).
+      const baseInput = input(drawn, 30);
+      const zeroIncomeInput: CoreInput = {
+        ...baseInput,
+        seed: drawSeed,
+        jobs: [],
+      };
+      const opened = withHousing(zeroIncomeInput);
+      const leases = (opened.finance?.contracts ?? []).filter((row) =>
+        row.id.startsWith("lease:"),
+      );
+      if (leases.length < 3) {
+        passedOver.push(`${label} (${leases.length} renters)`);
+        continue;
+      }
+      const distinctRents = new Set(leases.map((row) => row.amountMinor));
+      const dueDays = leases.map((row) => Number(row.dueAt.slice(8, 10)));
+      const distinctDueDays = new Set(dueDays);
+      expect(
+        distinctRents.size,
+        `${label}: zero-income renters should not all share one rent (${leases.map((r) => r.amountMinor).join(", ")})`,
+      ).toBeGreaterThan(1);
+      expect(
+        distinctDueDays.size,
+        `${label}: opening leases should not all share one due day (${dueDays.join(", ")})`,
+      ).toBeGreaterThan(1);
+      for (const day of dueDays) {
+        expect(day, `${label}: due day in 1..28`).toBeGreaterThanOrEqual(1);
+        expect(day, `${label}: due day in 1..28`).toBeLessThanOrEqual(28);
+      }
+      checked.push(
+        `${label} (${leases.length} renters, ${distinctRents.size} distinct rents, ${distinctDueDays.size} distinct due days)`,
+      );
+    }
+    expect(checked.length).toBe(3);
+    console.log(
+      `housing-opening-renter-spread passed: ${checked.join("; ")}. Passed over: ${passedOver.length ? passedOver.join("; ") : "none"}`,
+    );
+  });
+});

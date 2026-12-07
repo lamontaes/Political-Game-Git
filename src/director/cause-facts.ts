@@ -17,7 +17,7 @@ import { monthsOfRentDays } from "../english/count-words";
 import { jobSaid, memberOfBody, seatSaid } from "../english/journal-words";
 import { spanSaid } from "../english/span-words";
 import type { Fact } from "../english/scene-words";
-import { billName, lawName, lawTopic } from "./journal";
+import { billName, lawName, lawTopic } from "./law-names";
 import { organizationName } from "./words";
 import { titleInSentence } from "./filing-visit";
 
