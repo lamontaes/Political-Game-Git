@@ -5,13 +5,14 @@
  * the colleague the player asked on an earlier bill on the same question, who
  * voted no on it, is asked again: the opening says they voted against the
  * player's last bill on it, every no says it was asked before, and a second
- * no is let go, never pressed a third time. Pinned to a place whose record
- * holds such a second ask.
+ * no is let go, never pressed a third time. Banks, Idaho is the one labeled
+ * case; the state House case draws its places until one holds a second ask.
  */
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { billStage, chooseOwnVote } from "../../../src/bench/bill-stage";
 import { seatAct, seatView } from "../../../src/bench/legislature";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -39,12 +40,9 @@ import {
  * Banks, Idaho: a town board; the second ask comes on 2025-03-03, before the
  * roll on the redrafted bill, and no colleague there drafts a bill of their
  * own in a played year, so nothing the player did for them is on the record.
- * Wilmont, Minnesota: the state House; seat 47B drafts HF 66 in the world's
- * own running, the player votes yes on it through their seat (2025-02-24),
- * and asks 47B again for a vote on 2025-05-11 (found by a probe outside the
- * test, Nov 15: four places, a colleague's own bill the player voted for and
- * that colleague later asked; Manteca, Wiggins and Parrottsville, Tennessee
- * held none in 300 days).
+ * Wilmont, Minnesota held a state House case here once (seat 47B drafted HF 66
+ * and the player asked 47B again on 2025-05-11, found by a probe, Nov 15); it
+ * holds none now, and the case is drawn (below).
  */
 const PINS = [
   {
@@ -55,19 +53,32 @@ const PINS = [
     mostDays: 120,
     backing: false,
   },
-  {
-    name: "Wilmont, Minnesota",
-    place: () => ({
-      name: "Wilmont, Minnesota",
-      key: "2770582",
-      seed: "2cb5aaf15d55f6b06548834319221a87402931e3d1570c6e674f546d2ff2025f",
-    }),
-    state: true,
-    drafts: Infinity,
-    mostDays: 140,
-    backing: true,
-  },
 ] as const;
+
+/**
+ * The state House case, drawn (drawn-place-tests): a state's House, every
+ * question the body can take drafted at the start, a colleague's own bill the
+ * player votes for. Wilmont, Minnesota was pinned here and held no second
+ * ask in its played year once the engine asked a colleague only where the
+ * count could carry the bill (the redrafts HF 61 to 64 reached the floor and
+ * no one was asked again), so the case is searched for among drawn places.
+ * It keeps the pinned case's every assertion, the player's yes behind a
+ * second ask included: a place counts as found only where both played.
+ */
+const DRAWN = {
+  state: true,
+  drafts: Infinity,
+  mostDays: 140,
+  backing: true,
+} as const;
+/** Drawn places tried before the search gives up, each named when passed over. */
+const DRAWS = 12;
+type Pin = {
+  readonly state: boolean;
+  readonly drafts: number;
+  readonly mostDays: number;
+  readonly backing: boolean;
+};
 
 function readsAskedBefore(key: string): boolean {
   return (
@@ -122,10 +133,15 @@ function playedTalk(
 
 // Banks, ID: the cut of Nov 17 left the second ask's lines unwritten;
 // the lines are story-lines-office-press-and-pressure (CTO, Nov 19 00:38Z
-// on #9750). Wilmont, MN is red on the train as well and is not marked.
-function secondAskIsRemembered(pin: (typeof PINS)[number]): void {
-  const place = pin.place();
-  expect(place.name).toBe(pin.name);
+// on #9750).
+/**
+ * One place's played year: the second asks played there and how many had the
+ * player's yes behind them. Null where the place holds no body to play it in.
+ */
+function trial(
+  place: { name: string; key: string; seed: string },
+  pin: Pin,
+): { played: number; backed: number; where: string } | null {
   const where = `${place.name} (${place.key}), world seed ${place.seed}`;
   setBookkeeping(false);
   const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
@@ -151,7 +167,8 @@ function secondAskIsRemembered(pin: (typeof PINS)[number]): void {
         )
         .map((row) => [row.office.id, row.office] as const),
     ).values(),
-  ].sort((a, b) => full(b.id).length - full(a.id).length)[0]!;
+  ].sort((a, b) => full(b.id).length - full(a.id).length)[0];
+  if (!body) return null;
   const seated = full(body.id);
   core.playerId = seated[0]! as PersonId;
   const player = core.playerId;
@@ -321,11 +338,20 @@ function secondAskIsRemembered(pin: (typeof PINS)[number]): void {
         ).toEqual(["accept"]);
     }
   }
-  expect(played, `${where}: no second ask played`).toBeGreaterThan(0);
+  return { played, backed, where };
+}
+
+function secondAskIsRemembered(pin: (typeof PINS)[number]): void {
+  const place = pin.place();
+  expect(place.name).toBe(pin.name);
+  const result = trial(place, pin);
+  expect(result?.played, `${place.name}: no second ask played`).toBeGreaterThan(
+    0,
+  );
   if (pin.backing)
     expect(
-      backed,
-      `${where}: a second ask with the player's yes behind it`,
+      result?.backed,
+      `${place.name}: a second ask with the player's yes behind it`,
     ).toBeGreaterThan(0);
 }
 
@@ -335,3 +361,38 @@ for (const pin of PINS) {
   if (pin.name.startsWith("Banks")) it.fails(name, { timeout: 170_000 }, run);
   else it(name, { timeout: 170_000 }, run);
 }
+
+it(
+  "a colleague asked again for their vote says they were asked before (a drawn state House)",
+  { timeout: 1_300_000 },
+  () => {
+    const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    const passed: string[] = [];
+    for (let attempt = 0; attempt < DRAWS; attempt += 1) {
+      const place = drawPlace(seed, `vote-asked-again:${attempt}`);
+      const where = `${place.name} (${place.key}), world seed ${place.seed}`;
+      let result: ReturnType<typeof trial>;
+      try {
+        result = trial(place, DRAWN);
+      } catch (error) {
+        // A place where no player can live is passed over by name
+        // (drawn-place-tests).
+        if (!(error instanceof NoPlayerHereError)) throw error;
+        passed.push(`${where}: ${error.message}`);
+        continue;
+      }
+      if (result && result.played > 0 && result.backed > 0) {
+        process.stdout.write(
+          `VOTE ASKED AGAIN FOUND ${where} after ${passed.length} places passed over: ${passed.join("; ") || "none"}\n`,
+        );
+        return;
+      }
+      passed.push(
+        `${where}: ${!result ? "no body with more than two seated" : result.played ? "no second ask with the player's yes behind it" : "no colleague asked again"}`,
+      );
+    }
+    expect.fail(
+      `no second ask with the player's yes behind it in ${DRAWS} drawn places (seed ${seed}): ${passed.join("; ")}`,
+    );
+  },
+);
