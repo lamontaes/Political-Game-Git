@@ -150,17 +150,15 @@ function checkPlace(placeKey: string) {
     levels: want.chain.levels.map((l) => l.jurisdiction),
   };
   // Minimum wage: the governing floor is the highest of the levels' own (each the century's).
+  // A world whose century set no wage at either level has none of theirs to hold.
   const wage = lawInForce(api, "minimum-wage");
-  expect(wage.value).toBeGreaterThanOrEqual(
-    Math.max(
-      ...wage.levels
-        .filter(
-          (l) =>
-            l.row && !l.setAside && l.level !== "city" && l.level !== "county",
-        )
-        .map((l) => l.row!.value ?? 0),
-    ),
-  );
+  const wageFloors = wage.levels
+    .filter(
+      (l) => l.row && !l.setAside && l.level !== "city" && l.level !== "county",
+    )
+    .map((l) => l.row!.value ?? 0);
+  if (wageFloors.length)
+    expect(wage.value).toBeGreaterThanOrEqual(Math.max(...wageFloors));
   // Income tax: federal and state schedules, each the century's.
   expect(level("income-tax", "federal")).toBe(want.federalIncomeTop);
   expect(level("income-tax", "state") ?? null).toBe(want.stateIncomeTop);
