@@ -2,6 +2,8 @@
 
 How the game is built, as it is today. Written for someone who will open files but does not write code. Rules for working on the game live in `AGENTS.md`; the docs map is `docs/README.md`.
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 ## One engine
 
 `src/core2` is the engine. It holds the world: the date, every person, every account, every office, and the record of what happened. Everything else in the repository is a client of it: the game screen, Dev mode, the story director, the English engine, the desktop shell, the tests.

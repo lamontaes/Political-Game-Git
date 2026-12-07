@@ -12,6 +12,8 @@ description: >
 
 # Pre-grade: grade the way he grades
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and complaints and see what you think I would say." His approved plan of Nov 23: his ear is the gate; a separate session pre-grades a played life as him, and only what passes goes to him.
 
 **Why this skill exists.** On Nov 24 the pre-grade scored 8 of 8 on its plants in every chunk and passed every line he failed that morning, among them "You were born in 2007, and nobody asked you first.", "So the President wants a higher top income tax rate. I'm glad she said it out loud." and four work replies that gave one answer. The plants were lines that fail on their face, and the read went one line at a time by piece id, so it never saw a reply set, a line after the line before it, or the same opener in every life. Owner, Nov 24: "we're going against rules that I've had for months."

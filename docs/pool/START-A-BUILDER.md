@@ -4,6 +4,8 @@ Owner, Nov 10, 2026: "can you make a general pool command again? ... it needs to
 
 This page is for any agent, on any tool or account, with no context: Claude, Codex, Muse or another. It tells you how to take the next right item from the pool, build it, and leave it so the next agent can carry on. It uses only git, npm and a way to open a pull request (`gh`, or your tool's own GitHub functions).
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 ## The command to paste
 
 The owner pastes this as it is. Nothing in it is filled in by him:

@@ -12,6 +12,8 @@ description: >
 
 # Words stamp read
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 A words read answers one question for one exact sha: can a player meet every word this pull request adds or moves, and does each one read right where it is said? The reader writes no lines, makes no ruling, never marks ready, merges or pushes. The owner's scene rules themselves live in words-reads; this is the reader's method and the builder's send list. A question the rules do not answer goes to the Words lead.
 
 ## What a builder sends
