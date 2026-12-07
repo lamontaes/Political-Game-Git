@@ -13,6 +13,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
+import { minimumWageExempt } from "../../../src/core2/wage-floor";
 import { coreAPI } from "../../../src/core2/state";
 import { setJournalTrace } from "../../../src/core2/journal-state";
 import {
@@ -203,12 +204,24 @@ function run(specId: string) {
   // force, an employer that pays the least the law allows.
   const federalFloor = reachA("federalMinimumWageTargetMinor");
   const floorNow = lawInForce(api, "minimum-wage").value ?? 0;
+  // Only a job the town's floor reaches counts: an employer in the played
+  // place, not exempt (a commuter's job elsewhere keeps its own law).
+  const floorReaches = (j: JobInput) => {
+    const employer = core.organizations.get(j.organizationId);
+    return (
+      !!employer &&
+      !minimumWageExempt(core, j.id, j.organizationId) &&
+      (!core.visiblePlaceIds.size || core.visiblePlaceIds.has(employer.placeId))
+    );
+  };
   const under = (jobs: readonly JobInput[]) =>
-    jobs.some((j) => (j.hourlyMinor ?? Infinity) < federalFloor);
+    jobs.some(
+      (j) => floorReaches(j) && (j.hourlyMinor ?? Infinity) < federalFloor,
+    );
   for (const jobs of [readFull, readCounted]) {
     if (under(jobs()) || floorNow >= federalFloor) continue;
     const lowest = jobs()
-      .filter((j) => (j.hourlyMinor ?? 0) > 0)
+      .filter((j) => floorReaches(j) && (j.hourlyMinor ?? 0) > 0)
       .sort((a, b) => a.hourlyMinor! - b.hourlyMinor!)[0];
     if (lowest)
       api.rerateJob(lowest.id, floorNow, {
