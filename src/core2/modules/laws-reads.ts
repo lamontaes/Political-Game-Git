@@ -249,8 +249,28 @@ export function lawInForce(
   return answer;
 }
 
-/** The starting law of each state outside the town's chain, read once from the research. */
+/** The starting law of each state outside the town's chain, built once per world. */
 const outsideStartingRows = new Map<string, readonly LawRowInput[]>();
+
+/**
+ * The policy questions' opening rows for a chain, which the laws engine owns
+ * and builds from the century (laws.ts, openingQuestionRows); it hands the
+ * builder here when it loads, so a state read from outside opens with them.
+ */
+let questionRowsFor:
+  | ((seed: string, chain: LawChain, today: string) => readonly LawRowInput[])
+  | undefined;
+
+/** Set by the laws engine as it loads: its builder of the opening question rows. */
+export function setOpeningQuestionRows(
+  build: (
+    seed: string,
+    chain: LawChain,
+    today: string,
+  ) => readonly LawRowInput[],
+): void {
+  questionRowsFor = build;
+}
 
 /** The chain a state is read by from outside it: the nation and the state, no county or town. */
 const outsideChain = (stateKey: string): LawChain => ({
@@ -268,19 +288,27 @@ const outsideChain = (stateKey: string): LawChain => ({
 
 /**
  * A state's law as a world opens with it, for a state read from outside: the
- * research's starting rows, the minimum wage's dated history before them, and
- * every series recorded only from a later date carried to the world's first
- * day. The same three steps the played town's own state is opened with (one
- * rule, all 56 places), so no state waits a year for its own law.
+ * starting rows, the minimum wage's dated history before them, every series
+ * recorded only from a later date carried to the world's first day, and, for
+ * a world with a seed, the policy questions as its own century left them. The
+ * same steps the played town's own state is opened with (one rule, all 56
+ * places), so no state waits a year for its own law.
  */
 export function stateOpeningLawRows(
   stateKey: string,
   startedAt: string,
+  seed?: string,
 ): readonly LawRowInput[] {
-  const kept = `${stateKey}|${startedAt}`;
+  const kept = `${stateKey}|${startedAt}|${seed ?? ""}`;
   let rows = outsideStartingRows.get(kept);
   if (!rows) {
-    const starting = startingLawRows(outsideChain(stateKey));
+    const chain = outsideChain(stateKey);
+    const starting = [
+      ...startingLawRows(chain),
+      ...(seed !== undefined && questionRowsFor
+        ? questionRowsFor(seed, chain, startedAt)
+        : []),
+    ];
     const held = new Set(starting.map((row) => row.id));
     const dated = [
       ...starting,
@@ -311,7 +339,11 @@ export function stateLawInForce(
 ): LawInForceAnswer {
   if (stateKey === lawChain(api).stateKey) return lawInForce(api, series, date);
   const chain = outsideChain(stateKey);
-  const starting = stateOpeningLawRows(stateKey, api.state.startedAt);
+  const starting = stateOpeningLawRows(
+    stateKey,
+    api.state.startedAt,
+    api.state.seed,
+  );
   const enacted = seriesRows(api, series).filter(
     (row) =>
       row.jurisdiction === stateKey ||

@@ -93,6 +93,7 @@ export {
 // import ring.
 export { LAWS_MODULE_ID } from "./laws-reads";
 import { LAWS_MODULE_ID } from "./laws-reads";
+import { setOpeningQuestionRows } from "./laws-reads";
 import {
   CHAIN_ID,
   lawChain,
@@ -330,28 +331,47 @@ export function openLaws(core: CoreState): LawChain {
         if (!target.get(row.id)) target.put(row as unknown as ModuleRow);
     }
   }
-  // The law in force on each policy question is what the century's bodies
-  // left (owner, Dec 7, 2026: "It's all simulated by the game"): a federal
-  // question Congress's, every other the state legislature's. No federal law
-  // reaches a state question, as the century's Congress votes only the
-  // federal ones (stopgap SG-HIST-century-federal-mandates).
+  for (const row of openingQuestionRows(api.state.seed, chain, today, (id) =>
+    api.stopgap(id),
+  ))
+    if (!state.table("laws").get(row.id))
+      state.table("laws").put(row as unknown as ModuleRow);
+  return chain;
+}
+
+/**
+ * The law in force on each policy question as a chain opens: what the
+ * century's bodies left (owner, Dec 7, 2026: "It's all simulated by the
+ * game"), a federal question Congress's, every other the state legislature's.
+ * No federal law reaches a state question, as the century's Congress votes
+ * only the federal ones (stopgap SG-HIST-century-federal-mandates). The laws
+ * engine writes these rows for the town's chain and hands the same builder to
+ * the reader, so a state read from outside opens with its own century's law.
+ */
+export function openingQuestionRows(
+  seed: string,
+  chain: LawChain,
+  today: string,
+  stopgap: (id: string) => void = () => {},
+): LawRowInput[] {
+  const rows: LawRowInput[] = [];
   const federal = chain.levels.find((l) => l.level === "federal");
+  if (!federal) return rows;
   for (const question of Object.keys(POLICY_QUESTIONS)) {
     const isFederal = question.startsWith(FEDERAL_QUESTION_PREFIX);
-    if (!federal) continue;
     const place = isFederal ? federal.jurisdiction : chain.stateKey;
-    const enacted = centuryLaw(api.state.seed, place, question);
+    const enacted = centuryLaw(seed, place, question);
     if (enacted === undefined) {
       // A legislature elected without party labels sits no century session,
       // so its state opens with no law of its own on any question.
       // stopgapId: SG-HIST-century-nonpartisan-chambers
-      api.stopgap("SG-HIST-century-nonpartisan-chambers");
+      stopgap("SG-HIST-century-nonpartisan-chambers");
       continue;
     }
     // stopgapId: SG-HIST-century-federal-mandates
-    api.stopgap("SG-HIST-century-federal-mandates");
+    stopgap("SG-HIST-century-federal-mandates");
     const since = enacted ? `${enacted.year}-01-01` : CENTURY_LAW_START;
-    const row: LawRowInput = {
+    rows.push({
       id: `law:${place}:${isFederal ? "federal" : "state"}:${question}:general:starting`,
       jurisdiction: place,
       level: isFederal ? "federal" : "state",
@@ -366,12 +386,11 @@ export function openLaws(core: CoreState): LawChain {
       retrieved: today,
       estimate: false,
       ...(enacted ? { terms: { centuryRecordId: enacted.id } } : {}),
-    };
-    if (!state.table("laws").get(row.id))
-      state.table("laws").put(row as unknown as ModuleRow);
+    });
   }
-  return chain;
+  return rows;
 }
+setOpeningQuestionRows(openingQuestionRows);
 
 /**
  * Questions on federal law (answered once for the nation). Seven of them have
