@@ -60,7 +60,7 @@ try {
     .click();
   await page.locator(".campaign-board").first().waitFor();
   const raisedBefore = dollarsIn(
-    await page.locator(".campaign-board .money-figure").first().innerText(),
+    await page.locator(".campaign-head .money-figure").first().innerText(),
   );
   console.log("Raised before:", raisedBefore);
   await page.screenshot({ path: `${out}/${mode}-1-campaigns.png` });
@@ -111,7 +111,7 @@ try {
       .click();
     await page.locator(".campaign-board").first().waitFor();
     const raisedAfter = dollarsIn(
-      await page.locator(".campaign-board .money-figure").first().innerText(),
+      await page.locator(".campaign-head .money-figure").first().innerText(),
     );
     if (Number.isNaN(raisedAfter))
       console.log(
@@ -134,10 +134,7 @@ try {
       console.log(
         "Before: the screen after the call reads:",
         (
-          await page
-            .locator(".campaign-board .money-figure")
-            .first()
-            .innerText()
+          await page.locator(".campaign-head .money-figure").first().innerText()
         ).slice(0, 300),
       );
     }
