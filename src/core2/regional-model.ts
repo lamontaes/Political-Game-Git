@@ -263,10 +263,9 @@ export interface StateMove {
 
 /**
  * One month for one region, from its state's month in the country tier. A
- * region inside a state has no cells of its own yet
- *: it keeps the difference from its
- * state it opened with, and its jobs, pay, people and prices move as its
- * state's do.
+ * region inside a state has no cells of its own yet: it keeps the difference
+ * from its state it opened with, and its jobs, pay, people and prices move as
+ * its state's do.
  */
 export function regionMonthFromState(
   first: Readonly<RegionMonth>,
