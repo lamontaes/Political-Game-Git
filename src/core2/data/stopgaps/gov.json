@@ -2189,6 +2189,18 @@
     "status": "open"
   },
   {
+    "id": "SG-GOV-statewide-board-century-and-stagger",
+    "kind": "faked-mechanic",
+    "file": "src/core2/offices-state.ts",
+    "line": 593,
+    "whatItFakes": "offices-state.ts assigns the staggered seats of a multi-seat statewide board (13 boards in state-offices.json) their election years by seat index mod (termYears / 2), because state-offices.json records only staggered: true without per-seat cycle classes. The century reads the same years from the seat rows (electorate-century.ts statewideExecutives), so it follows whatever this assigns.",
+    "why": "state-offices.json has no per-seat cycle class array yet, so a board whose classes are unequal (a seat of five, a term of six) is staggered by an even rotation, not by the real classes.",
+    "addedBy": "Offices (Neon)",
+    "addedAt": "2026-12-04",
+    "replacement": "state-offices.json carries per-seat cycle classes where staggered boards have unequal classes, and executiveOffice reads them in place of the index rotation.",
+      "status": "open"
+    },
+    {
     "id": "SG-GOV-century-ballot-measures",
     "kind": "missing-engine",
     "file": "src/core2/modules/ballot-measures.ts",

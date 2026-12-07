@@ -35,6 +35,7 @@ import {
 } from "../core2/past-sessions";
 import type { EntityId } from "../core2/kernel/brands";
 import { coreAPI, registerModule } from "../core2/state";
+import { giveControlledJobFullWeek } from "../core2/modules/jobs";
 import { openStartingCircle } from "../core2/modules/people";
 import { openOffices } from "../core2/modules/offices";
 import {
@@ -900,6 +901,8 @@ function* benchWorldStages(
   // Last, so everyone the opening seated has a health coverage record on day one
   // (people who arrive later get theirs on the next 1st); the household pays its premium.
   openCoverage(core);
+  // The job the player starts with is a full-time week like any they take.
+  if (playerId) giveControlledJobFullWeek(coreAPI(core), playerId);
   if (warmUp) {
     yield "warmup";
     director.whileWarming(() => warmUpOpening(core, startDate, playerId));

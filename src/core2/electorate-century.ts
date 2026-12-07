@@ -1019,12 +1019,16 @@ export function chamberLabel(
  * Every statewide office elected on a party ballot, at every place that has one: the governor
  * and the other partisan executives, each with its term, a year of its cycle and its term limit
  * (data/research/offices/state-offices.json; which run with party labels from
- * statewide-executive-parties-2026.json's `partisanElection`, never its parties).
+ * statewide-executive-parties-2026.json's `partisanElection`, never its parties). An office the
+ * offices engine builds as several seats (a commission of five) is one entry per seat, keyed by
+ * the engine's own seat id and cycling in the year the engine gives that seat, as a
+ * legislature's seats are (`seatId`); an office of one seat stays one entry under its kind.
  */
 // stopgapId: SG-HIST-century-tickets
-function statewideExecutives(): readonly {
+function statewideExecutives(startDate: string): readonly {
   stateKey: string;
   kind: string;
+  seatId?: string;
   termYears: number;
   cycleYear: number;
   termLimit?: number;
@@ -1032,11 +1036,13 @@ function statewideExecutives(): readonly {
   const out: {
     stateKey: string;
     kind: string;
+    seatId?: string;
     termYears: number;
     cycleYear: number;
     termLimit?: number;
   }[] = [];
-  for (const stateKey of Object.keys(STATE_OFFICES).sort())
+  for (const stateKey of Object.keys(STATE_OFFICES).sort()) {
+    const built = stateOffices(stateKey, "", startDate);
     for (const office of STATE_OFFICES[stateKey]!.executives ?? []) {
       if (!office.nextRegularElectionYear) continue;
       const partisan =
@@ -1047,14 +1053,29 @@ function statewideExecutives(): readonly {
         office.termLimit && office.termLimit.kind !== "none"
           ? office.termLimit.terms
           : undefined;
-      out.push({
+      const row = {
         stateKey,
         kind: office.key,
         termYears: office.termYears ?? 4,
         cycleYear: office.nextRegularElectionYear,
         ...(limit ? { termLimit: limit } : {}),
-      });
+      };
+      const board = built.find(
+        (entry) => entry.office.id === `office:${stateKey}:${office.key}`,
+      );
+      if (!board || board.seats.length < 2) {
+        out.push(row);
+        continue;
+      }
+      for (const seat of board.seats)
+        out.push({
+          ...row,
+          seatId: seat.id,
+          cycleYear:
+            seat.electionYear ?? board.office.nextElectionYear ?? row.cycleYear,
+        });
     }
+  }
   return out;
 }
 
@@ -1314,6 +1335,7 @@ function openingSeats(
   seed: string,
   leans: Readonly<Record<string, number>>,
   districtLeans: Record<string, number>,
+  startDate: string,
 ): Map<string, CenturySeat> {
   const first = centuryParameter("centuryFirstYear");
   const seats = new Map<string, CenturySeat>();
@@ -1352,8 +1374,8 @@ function openingSeats(
       ),
     );
   }
-  for (const office of statewideExecutives()) {
-    const key = `${office.stateKey}:executive:${office.kind}`;
+  for (const office of statewideExecutives(startDate)) {
+    const key = office.seatId ?? `${office.stateKey}:executive:${office.kind}`;
     seats.set(key, {
       key,
       stateKey: office.stateKey,
@@ -1829,7 +1851,7 @@ export function* runCentury(
   const opening = centuryOpening(seed);
   const leans: Record<string, number> = { ...opening.leans };
   const districtLeans: Record<string, number> = {};
-  const seats = openingSeats(seed, leans, districtLeans);
+  const seats = openingSeats(seed, leans, districtLeans, startDate);
   const voters = centuryVoters();
   const presidencies: CenturyPresidency[] = [];
   const congresses: CenturyCongress[] = [];
@@ -2381,6 +2403,10 @@ export function centurySeatKeys(
     return [`${stateKey}:senate:${seat.id.split(":").at(-1)}`];
   if (office.kind.startsWith("legislature-")) return [seat.id];
   const executive = `${stateKey}:executive:${office.kind}`;
+  // A statewide board's seat is the century's under the offices engine's seat id; an office of
+  // one seat is under its kind.
+  if (stateKey !== "US" && !office.kind.startsWith("us-"))
+    return [seat.id, executive];
   if (office.kind === "us-house" || office.kind === "us-house-delegate")
     return [
       executive,
