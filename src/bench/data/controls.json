@@ -829,6 +829,7 @@
     "pay": "Pay",
     "hours": "Hours",
     "daily": "per day",
+    "weekHours": "{hours} hours a week, {from} to {to}",
     "noJob": "No current job",
     "workAndSchool": "Work and school",
     "openings": "Open in town",
