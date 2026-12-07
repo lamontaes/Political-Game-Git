@@ -595,10 +595,10 @@ describe(`justice and public safety laws in a played world (seed ${seed})`, () =
         `${a.where}: arrests`,
       ).toBeGreaterThan(0);
 
-      // The minor offenses were recorded as cases, read the web's police
-      // factor, and the sized link moved their rate: the raised police line
-      // reached these arrests (disorderly conduct, loitering, drug possession
-      // and the like).
+      // The minor offenses were recorded as cases made from the police hours
+      // the lines buy (each names the patrol row it stood on), and the web's
+      // sized link moved its own measure with the raised police line
+      // (disorderly conduct, loitering, drug possession and the like).
       expect(
         a.minorCases.length,
         `${a.where}: minor-offense cases`,
@@ -611,18 +611,18 @@ describe(`justice and public safety laws in a played world (seed ${seed})`, () =
         (a.web.get("police-to-low-level-arrests") ?? []).some((e) => e > 0),
         `${a.where}: police-to-low-level-arrests moved up with the raised police line (links seen: ${[...a.web.keys()].join(", ")})`,
       ).toBe(true);
-      const minor = a.minorCases.find((c) => c.webRecordId);
+      const minor = a.minorCases.find((c) => c.patrolRecordId);
       expect(
         minor,
-        `${a.where}: a minor case that names its web row`,
+        `${a.where}: a minor case that names its patrol row`,
       ).toBeDefined();
       const drug = a.minorCases.find((c) => c.category === "drugPossession");
       expect(
-        drug?.webRecordId,
-        `${a.where}: a drug possession case that names its web row`,
+        drug?.patrolRecordId,
+        `${a.where}: a drug possession case that names its patrol row`,
       ).toBeTruthy();
       console.log(
-        `law-wiring-justice minor offenses in ${a.where}: ${a.minorCases.length} cases, e.g. ${minor?.id} read ${minor?.webRecordId} at ${minor?.officersPer1000?.toFixed(3)} officers per 1,000; drug possession ${drug?.id} read ${drug?.webRecordId}`,
+        `law-wiring-justice minor offenses in ${a.where}: ${a.minorCases.length} cases, e.g. ${minor?.id} read ${minor?.patrolRecordId} at ${minor?.officersPer1000?.toFixed(3)} officers per 1,000; drug possession ${drug?.id} read ${drug?.patrolRecordId}`,
       );
 
       // Every law recorded an application, and the counted tier by count.
