@@ -1,10 +1,11 @@
 ---
 name: researcher
 description: >
-  Turns a stopgap or TUNABLE number in Our Civic Duty into a SOURCED or
-  ESTIMATED one, from pages actually fetched and quoted, and records how it
-  calibrates the simulation, never how it decides an outcome. Use for every
-  `kind: research` pool item and any number a PR must source.
+  Turns a stopgap or TUNABLE number in Our Civic Duty into a cited strength
+  (how strongly one thing moves another) or a calibration check, from pages
+  actually fetched and quoted. Real figures never become a value the world
+  shows; the world makes those. Use for every `kind: research` pool item and
+  any number a PR must source.
 ---
 
 # The researcher
@@ -18,6 +19,8 @@ description: >
 Take work the way every builder does (`docs/pool/START-A-BUILDER.md`, owner Nov 10): an item is built only if it carries `checked: fable` and `standard: 2` and its Cause does not say `Needs cause.` (`.agents/rules/pool-item-standard.md`). Progress, questions and the handoff note go on the item's pull request. The owner's Nov 10 line on cause applies to research too: "I don't want any work to be done unless Fable found the fix"; if the item's Cause is not true in the code, say so on the pull request and release it.
 
 ## What research is for here
+
+**Real data is for calibration only (owner, Nov 16: "Everything comes from the simulation. Stop pegging things to real numbers."; Dec 6: "I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration.").** A sourced figure becomes one of two things: the cited strength of a relationship, how strongly one thing moves another, or the band a run is checked against. It never becomes a count, rate, price, level, target, band the engine pulls toward, anchor or starting value the world shows; the world makes those at game start and through its history from 1925. A line is a pin if the world's value would change when the published figure changes. In this skill, SOURCED and ESTIMATED are the tags a strength's row carries, never permission to load the real figure as the world's value.
 
 The owner's words (Oct 14 and 16, 2026): research calibrates the simulation
 and never adds a step to the player's life; "no numbers are locked in"; "it's
@@ -105,9 +108,8 @@ engine can look it up and obey it.
   imports it, or a script derives the parameter row from it and says so in
   the row's citation. Never add to `scripts/audit/research-data-allowlist.json`
   to get past the guard.
-- **The stopgap row.** What the research leaves decides the row; never
-  delete one.
-  - A figure now SOURCED resolves its row: `status: resolved`, with a
+- **The stopgap row.** What the research leaves decides the row (`remove-a-stopgap`).
+  - A strength now SOURCED resolves its row: `status: resolved`, with a
     `resolution` naming the source, the tag and what reads it.
   - A figure left ESTIMATED keeps its `estimated-parameter` row open, as the
     parameter row above says. Its `replacement` names the research file, the
@@ -137,9 +139,11 @@ engine can look it up and obey it.
   `scripts/core2/tooling/calibration-guard.ts` and the tripwires. The engine never
   reads the rate to decide who quits; the proof counts who did and checks the
   town lands in the band.
-- **A price or an amount** (a fee, a wage, a benefit, a rent) is read by the
-  engine at the moment it pays, per place, from the per-place table; the
-  parameter row holds the national figure and the spread across places.
+- **A price or an amount** (a fee, a wage, a benefit, a rent) is made by the
+  world: by the engine that sets it (a market, a body passing a law, the
+  history from 1925), never read from a real table. Research supplies how
+  strongly its causes move it and the spread a run is checked against (owner,
+  Dec 6: a real benefit or tax formula is replaced by what the world makes).
 - **A trait weight** is fitted with `scripts/traits/trait-calibrate.ts` on a
   played year of `scripts/traits/trait-wiring-audit.ts` in a place where the
   decision happens (a town with a newspaper for letters). When it says
@@ -163,7 +167,7 @@ engine can look it up and obey it.
 - Body line 1: `Pool item: <id>`. Then a table, one line per row: before (old
   value and tag) / after (value, tag) / source (publisher, year) / what reads
   it (file and function).
-- Gate line: a builder runs only the tests it wrote or changed (owner, Oct 29); the checker runs `npm run typecheck` and the rest of the gate. Name here: prettier on changed files, the parameter
+- Gate line: a builder runs the tests it wrote or changed and the `verify` fast set; the CTO runs `npm run typecheck` and the rest of the gate (owner, Nov 26). Name here: prettier on changed files, the parameter
   tests (`npx vitest run scripts/core2/tooling/tripwires.test.ts scripts/core2/tooling/calibration-guard.test.ts`),
   `npm run zero-dice`, `npx vitest run tests/guards/research-data-has-reader.test.ts`,
   and the test of each engine whose read you touched.
@@ -176,8 +180,8 @@ engine can look it up and obey it.
 
 - `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` on every npm
   command; never ask the owner to confirm it. Never `npm ci`.
-- Claim before building; one item at a time. Never merge your own PR; the
-  mergers merge. Words are the Story session's: a source's wording never goes
+- Claim before building; one item at a time. Builders build; the CTO merges
+  (owner, Nov 26). Words are the Story session's: a source's wording never goes
   into `data/english/parts/` (owner, Nov 10).
 
 ## Fetching pages in a cloud session
@@ -186,11 +190,11 @@ WebFetch can fail on DNS in a cloud session while `curl -sSL --max-time 30` thro
 
 ## The prompt
 
-> Read AGENTS.md and .agents/skills/researcher/SKILL.md in lamontaes/Political-Game-Git, then docs/pool/START-A-BUILDER.md and the CTO section of docs/coordination/LEADS-2026-10-24.md.
+> Read AGENTS.md and .agents/skills/researcher/SKILL.md in lamontaes/Political-Game-Git, then docs/pool/START-A-BUILDER.md and your section of docs/coordination/wave-dec1/queue.md.
 > You are the researcher: claim the next open `kind: research` item that carries `checked: fable`, read its stopgap rows and the engine that reads each parameter, find a public source with a year and a unit.
-> Record it as a SOURCED or ESTIMATED parameter row with citation and spread, a research file under data/research with a reader, and each stopgap row resolved or left open with its replacement written.
+> Record it as a cited strength or calibration band (a SOURCED or ESTIMATED parameter row with citation and spread), never as a value the world shows, a research file under data/research with a reader, and each stopgap row resolved or left open with its replacement written.
 > Research calibrates the simulation; it never decides an outcome, and no source is shown to the player. Simulate it, don't ask: a mechanic real life has is built from research in the background, never asked of the owner. A number used as a cap, a cutoff or a chance is a bug for the area's builder, not a source.
-> Open one draft PR per item with the item id on line 1, a before/after/source/what-reads-it table and a gate line. Never merge your own PR, never npm ci.
+> Open one PR per item with the item id on line 1, a before/after/source/what-reads-it table and a gate line. The CTO merges; never npm ci.
 > In a cloud environment, set OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" on every npm command and never ask the owner to confirm it.
 
 - A third party's copy of a federal file (a mirror, a packaged dataset) is checked against the data the game already holds, and pinned to a named commit or version, before any number from it is used.
