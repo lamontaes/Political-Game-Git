@@ -35,6 +35,8 @@ import { webReach, type WebPart } from "../outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
+import { patrolMonth, patrolToday } from "./police-patrol";
+import { clearedShare, fundedPolice } from "../police-clearance";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 
@@ -50,7 +52,10 @@ const TYPES = data.types as Record<
     unit: "household" | "person";
     /** Victimizations of this kind a year per 1,000 offending units: a strength, not a level. */
     offendingStrengthPer1000Units: number;
-    reportedShare: number;
+    /** How strongly the harm of this kind moves a victim to tell the police; null where every counted one is known to police. */
+    reportStrength: number | null;
+    /** The offense whose clearance the victim weighs (public safety's offense key). */
+    clearedAs: string | null;
     webMeasures: string[];
   }
 >;
@@ -73,10 +78,13 @@ export interface TypeMonth {
   count: number;
   fullCount: number;
   countedCount: number;
-  /** Of those, how many were reported to police (the NCVS share, carried). */
+  /** Of those, how many were reported to police (each victim's weighing of harm and police action, carried). */
   reported: number;
   /** The fraction of a report carried in from the months before, as `carriedIn` for reports. */
   reportedCarriedIn: number;
+  /** The share of this kind's victims who told the police, and the share of reports they expected the police to clear. */
+  reportedShare: number;
+  clearedExpected: number;
   /** The web's factor on the national rate for this place and kind. */
   factor: number;
   /** The web links behind the factor. */
@@ -328,6 +336,64 @@ function typeFactor(
   return { factor, links: [...links].sort(), recordId };
 }
 
+/** The month before a YYYY-MM month. */
+function monthBefore(month: string): string {
+  const total = Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 2;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
+}
+
+/**
+ * The share of each kind's victims who tell the police, from the place's own
+ * police and its own victims: a victim reports at 1 - exp(-harm x (1 +
+ * weight x cleared)), where cleared is the share of a report the police hours
+ * the place's lines bought last month (the patrol engine's row) clear when
+ * spread over every report this month's victims make. Reports and clearance
+ * are settled together (a few rounds to a fixed point): more police time
+ * makes victims expect action and report more, and more reports stretch each
+ * hour thinner. A kind counted only from police records is all reported.
+ */
+function reportShares(
+  api: CoreAPI,
+  placeId: string,
+  month: string,
+  types: Record<CrimeType, TypeMonth>,
+): { share: Record<CrimeType, number>; cleared: Record<CrimeType, number> } {
+  const patrol =
+    patrolMonth(api, placeId, monthBefore(month)) ?? patrolToday(api, placeId);
+  const hours = fundedPolice(api, patrol).hours;
+  const share = {} as Record<CrimeType, number>;
+  const cleared = {} as Record<CrimeType, number>;
+  for (const type of CRIME_TYPES) {
+    share[type] = TYPES[type].reportStrength === null ? 1 : 0;
+    cleared[type] = 0;
+  }
+  for (let round = 0; round < REPORT_ROUNDS; round += 1) {
+    const reports = CRIME_TYPES.reduce(
+      (n, type) => n + types[type].count * share[type],
+      0,
+    );
+    const perReport = hours / Math.max(1, reports);
+    for (const type of CRIME_TYPES) {
+      const row = TYPES[type];
+      if (row.reportStrength === null || !row.clearedAs) continue;
+      cleared[type] = clearedShare(row.clearedAs, perReport);
+      share[type] = reportShareAt(type, cleared[type]);
+    }
+  }
+  return { share, cleared };
+}
+const REPORT_ROUNDS = 6;
+
+/** The share of a kind's victims who tell the police when they expect this share of reports cleared. */
+export function reportShareAt(type: CrimeType, cleared: number): number {
+  const strength = TYPES[type].reportStrength;
+  if (strength === null) return 1;
+  return (
+    1 -
+    Math.exp(-strength * (1 + data.reportPoliceActionWeight.value * cleared))
+  );
+}
+
 function runPlace(
   api: CoreAPI,
   placeId: string,
@@ -458,21 +524,37 @@ function runPlace(
       }
     }
     const count = fullCount + countedCount;
-    const reportKey = `${placeId}:${type}:reported`;
-    const reportedCarriedIn = carried(api, reportKey);
-    const reportedTotal = reportedCarriedIn + count * TYPES[type].reportedShare;
-    const reported = Math.floor(reportedTotal);
-    keep(api, reportKey, reportedTotal - reported);
     types[type] = {
       expected: expectedFull + expectedCounted,
       carriedIn,
       count,
       fullCount,
       countedCount,
-      reported,
-      reportedCarriedIn,
+      reported: 0,
+      reportedCarriedIn: 0,
+      reportedShare: 0,
+      clearedExpected: 0,
       factor,
       links,
+    };
+  }
+  // Who tells the police: each victim weighs the harm of the kind against
+  // whether the police would do anything, the share of reports the place's
+  // police hours clear when spread over every report made this month.
+  const told = reportShares(api, placeId, month, types);
+  for (const type of CRIME_TYPES) {
+    const reportKey = `${placeId}:${type}:reported`;
+    const reportedCarriedIn = carried(api, reportKey);
+    const reportedTotal =
+      reportedCarriedIn + types[type].count * told.share[type];
+    const reported = Math.floor(reportedTotal);
+    keep(api, reportKey, reportedTotal - reported);
+    types[type] = {
+      ...types[type],
+      reported,
+      reportedCarriedIn,
+      reportedShare: told.share[type],
+      clearedExpected: told.cleared[type],
     };
   }
   // The place's first month is where its index starts.
@@ -528,8 +610,6 @@ function run(api: CoreAPI): void {
   api.stopgap("SG-CORE-crime-offenders");
   // stopgapId: SG-CORE-crime-offending-income-proxy
   api.stopgap("SG-CORE-crime-offending-income-proxy");
-  // stopgapId: SG-CORE-crime-reported-shares
-  api.stopgap("SG-CORE-crime-reported-shares");
   // stopgapId: SG-CORE-crime-arrests
   api.stopgap("SG-CORE-crime-arrests");
   // stopgapId: SG-WEB-crime-justice-links-unread

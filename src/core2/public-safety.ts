@@ -79,6 +79,7 @@ import {
   type CountedFacility,
 } from "./modules/justice";
 import { residentsRuntime } from "./modules/residents";
+import { clearedShare, fundedPolice } from "./police-clearance";
 import { ownedHomes } from "./housing-reads";
 import { MORTGAGE_PREFIX } from "./housing-mortgages";
 import type { CoreAPI, CoreState, PersonId, Source } from "./types";
@@ -724,32 +725,6 @@ export function runSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/**
- * The police a patrol month row says the town's lines buy: the line's wage
- * money at the department's own pay an hour (its staff's pay over their
- * hours), and the officers those hours are at its staff's own hours each.
- * Where no budget is in force the staff's paid hours stand; a department with
- * no one on it has no pay to read and buys nothing.
- */
-function fundedPolice(
-  api: CoreAPI,
-  patrol: PatrolMonth | undefined,
-): {
-  hours: number;
-  officers: number;
-} {
-  if (!patrol || patrol.staff <= 0 || patrol.staffHours <= 0)
-    return { hours: 0, officers: 0 };
-  // stopgapId: SG-JUSTICE-police-hours-from-line-money
-  api.stopgap("SG-JUSTICE-police-hours-from-line-money");
-  const hoursEach = patrol.staffHours / patrol.staff;
-  if (patrol.lineWagesMinor === null || patrol.staffPayMinor <= 0)
-    return { hours: patrol.hours, officers: patrol.hours / hoursEach };
-  const hours =
-    patrol.lineWagesMinor / (patrol.staffPayMinor / patrol.staffHours);
-  return { hours, officers: hours / hoursEach };
-}
-
 /** The world's own officers per 1,000 residents: what the town's police lines buy (the patrol engine's month row, or today's police where none stands yet). */
 function officersPer1000(
   api: CoreAPI,
@@ -804,18 +779,7 @@ export function openingSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/**
- * The share of an offense's reported crimes the police clear this month:
- * 1 - exp(-strength x hours per report). The hours are the world's own (what
- * the police lines pay), the reports its own people's; the strength is how
- * strongly police time clears a report.
- */
-export const clearedShare = (o: OffenseKey, hoursPerReport: number): number =>
-  1 -
-  Math.exp(
-    -safetyParameter(`clearancePerHourPerReport${cap(o)}`) * hoursPerReport,
-  );
-const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+export { clearedShare };
 
 /** The age at which adult court begins: raised where the juvenile age law is in force. */
 function adultCourtAge(api: CoreAPI): { age: number; lawId: string | null } {
@@ -1931,12 +1895,15 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
   const homes = new Map<string, PersonId[]>();
   for (const id of core.peopleByPlace.get(census.placeId) ?? []) {
     const p = core.people.get(id);
-    if (p?.alive) homes.set(p.householdId, [...(homes.get(p.householdId) ?? []), id]);
+    if (p?.alive)
+      homes.set(p.householdId, [...(homes.get(p.householdId) ?? []), id]);
   }
   for (const [householdId, ids] of homes) {
     const head = [...ids].sort(
       (a, b) =>
-        core.people.get(a)!.birthDate.localeCompare(core.people.get(b)!.birthDate) ||
+        core.people
+          .get(a)!
+          .birthDate.localeCompare(core.people.get(b)!.birthDate) ||
         a.localeCompare(b),
     )[0]!;
     const c = carryOf(api, head);
@@ -1948,7 +1915,9 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
     } as unknown as ModuleRow);
     if (!burns) continue;
     const value = owned.get(householdId);
-    const mortgaged = core.finance.contracts.has(`${MORTGAGE_PREFIX}${householdId}`);
+    const mortgaged = core.finance.contracts.has(
+      `${MORTGAGE_PREFIX}${householdId}`,
+    );
     // Renters' and mortgaged homes are insured by their landlord and lender.
     if (value === undefined || mortgaged) continue;
     people.set(head, value * share);

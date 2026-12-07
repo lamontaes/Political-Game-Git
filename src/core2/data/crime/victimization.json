@@ -4,8 +4,12 @@
     "burglary": {
       "unit": "household",
       "offendingStrengthPer1000Units": 4.395,
-      "reportedShare": 0.407,
-      "webMeasures": ["crime.burglary", "crime.property"],
+      "reportStrength": 0.458,
+      "clearedAs": "burglary",
+      "webMeasures": [
+        "crime.burglary",
+        "crime.property"
+      ],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -13,19 +17,21 @@
         "asOf": "2024-12-31",
         "estimatedFrom": "The strength is fitted once so that a world whose people have the 2024 national age makeup (Census population estimates by age) and an even spread of income fifths lands near the published national level; that level is a check a run is held against in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads. A world with younger or poorer people offends more, an older or richer one less, and the outcome web's factor (police, unemployment, the laws in force) moves it from there."
       },
-      "reportedShareSource": {
-        "tag": "SOURCED",
-        "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547, https://bjs.ojp.gov/document/cv24.pdf), table 4: 40.7 percent of burglaries reported to police.",
+      "reportStrengthSource": {
+        "tag": "ESTIMATED",
+        "citation": "How strongly the harm of a burglary moves its victim to tell the police: the share told is 1 - exp(-strength x (1 + reportPoliceActionWeight x the share of a report the place's police clear)). Fitted once so a place whose police clear the national share (FBI, Crime in the United States 2019, table 25: 0.141) is told of the national share (BJS Criminal Victimization 2024, table 4: 0.407); that share is a check in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads.",
         "asOf": "2024-12-31"
       },
-      "reportedShareStopgapId": "SG-CORE-crime-reported-shares",
       "note": "Burglary is a property crime, so the web's property factor (police, for one) acts on it as well as its own."
     },
     "other-property": {
       "unit": "household",
       "offendingStrengthPer1000Units": 47.92,
-      "reportedShare": 0.2955,
-      "webMeasures": ["crime.property"],
+      "reportStrength": 0.2959,
+      "clearedAs": "property",
+      "webMeasures": [
+        "crime.property"
+      ],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -33,18 +39,20 @@
         "asOf": "2024-12-31",
         "estimatedFrom": "The strength is fitted once so that a world whose people have the 2024 national age makeup (Census population estimates by age) and an even spread of income fifths lands near the published national level; that level is a check a run is held against in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads. A world with younger or poorer people offends more, an older or richer one less, and the outcome web's factor (police, unemployment, the laws in force) moves it from there."
       },
-      "reportedShareSource": {
+      "reportStrengthSource": {
         "tag": "ESTIMATED",
-        "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 4: the reported shares of trespassing (40.7 percent), motor vehicle theft (75.0) and other theft (25.4), weighted by how often each happens (table 2), 29.55 percent.",
+        "citation": "How strongly the harm of a other property moves its victim to tell the police: the share told is 1 - exp(-strength x (1 + reportPoliceActionWeight x the share of a report the place's police clear)). Fitted once so a place whose police clear the national share (FBI, Crime in the United States 2019, table 25: 0.184) is told of the national share (BJS Criminal Victimization 2024, table 4: 0.2955); that share is a check in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads.",
         "asOf": "2024-12-31"
-      },
-      "reportedShareStopgapId": "SG-CORE-crime-reported-shares"
+      }
     },
     "vandalism": {
       "unit": "household",
       "offendingStrengthPer1000Units": 4.309,
-      "reportedShare": 1,
-      "webMeasures": ["crime.vandalism"],
+      "reportStrength": null,
+      "clearedAs": null,
+      "webMeasures": [
+        "crime.vandalism"
+      ],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -52,19 +60,22 @@
         "asOf": "2024-12-31",
         "estimatedFrom": "The strength is fitted once so that a world whose people have the 2024 national age makeup (Census population estimates by age) and an even spread of income fifths lands near the published national level; that level is a check a run is held against in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads. A world with younger or poorer people offends more, an older or richer one less, and the outcome web's factor (police, unemployment, the laws in force) moves it from there."
       },
-      "reportedShareSource": {
+      "reportStrengthSource": {
         "tag": "ESTIMATED",
-        "citation": "NIBRS counts only incidents known to police (FBI Crime Data Explorer, NIBRS Estimates, Data Year 2024), so every counted vandalism is reported.",
+        "citation": "This kind's offending strength is fitted to NIBRS, which counts only incidents known to police (FBI Crime Data Explorer, NIBRS Estimates, Data Year 2024), so every counted one is known to the police by construction.",
         "asOf": "2024-12-31"
       },
-      "reportedShareStopgapId": "SG-CORE-crime-reported-shares",
       "note": "Vandalism is a property crime in the NIBRS but not in the NCVS's property total, so the web's property factor (police, for one) does not act on it; its own measure, crime.vandalism, does."
     },
     "robbery": {
       "unit": "person",
       "offendingStrengthPer1000Units": 2.498,
-      "reportedShare": 0.734,
-      "webMeasures": ["crime.robbery", "crime.violent"],
+      "reportStrength": 1.0148,
+      "clearedAs": "robbery",
+      "webMeasures": [
+        "crime.robbery",
+        "crime.violent"
+      ],
       "exposure": "person",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -72,18 +83,21 @@
         "asOf": "2024-12-31",
         "estimatedFrom": "The strength is fitted once so that a world whose people have the 2024 national age makeup (Census population estimates by age) and an even spread of income fifths lands near the published national level; that level is a check a run is held against in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads. A world with younger or poorer people offends more, an older or richer one less, and the outcome web's factor (police, unemployment, the laws in force) moves it from there."
       },
-      "reportedShareSource": {
-        "tag": "SOURCED",
-        "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 4: 73.4 percent of robberies reported to police.",
+      "reportStrengthSource": {
+        "tag": "ESTIMATED",
+        "citation": "How strongly the harm of a robbery moves its victim to tell the police: the share told is 1 - exp(-strength x (1 + reportPoliceActionWeight x the share of a report the place's police clear)). Fitted once so a place whose police clear the national share (FBI, Crime in the United States 2019, table 25: 0.305) is told of the national share (BJS Criminal Victimization 2024, table 4: 0.734); that share is a check in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads.",
         "asOf": "2024-12-31"
-      },
-      "reportedShareStopgapId": "SG-CORE-crime-reported-shares"
+      }
     },
     "assault": {
       "unit": "person",
       "offendingStrengthPer1000Units": 21.69,
-      "reportedShare": 0.474,
-      "webMeasures": ["crime.assault", "crime.violent"],
+      "reportStrength": 0.4219,
+      "clearedAs": "assault",
+      "webMeasures": [
+        "crime.assault",
+        "crime.violent"
+      ],
       "exposure": "person",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -91,17 +105,27 @@
         "asOf": "2024-12-31",
         "estimatedFrom": "The strength is fitted once so that a world whose people have the 2024 national age makeup (Census population estimates by age) and an even spread of income fifths lands near the published national level; that level is a check a run is held against in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads. A world with younger or poorer people offends more, an older or richer one less, and the outcome web's factor (police, unemployment, the laws in force) moves it from there."
       },
-      "reportedShareSource": {
-        "tag": "SOURCED",
-        "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 4: 47.4 percent of assaults reported to police.",
+      "reportStrengthSource": {
+        "tag": "ESTIMATED",
+        "citation": "How strongly the harm of a assault moves its victim to tell the police: the share told is 1 - exp(-strength x (1 + reportPoliceActionWeight x the share of a report the place's police clear)). Fitted once so a place whose police clear the national share (FBI, Crime in the United States 2019, table 25: 0.523) is told of the national share (BJS Criminal Victimization 2024, table 4: 0.474); that share is a check in tests (tests/src/core2/modules/crime.test.ts), never a value the game reads.",
         "asOf": "2024-12-31"
-      },
-      "reportedShareStopgapId": "SG-CORE-crime-reported-shares"
+      }
     }
+  },
+  "reportPoliceActionWeight": {
+    "value": 1,
+    "tag": "TUNABLE",
+    "citation": "How strongly a victim's expectation that the police will act (the share of reports the place's police clear) moves them to report: at weight 1, a department that clears every report doubles the harm's pull to report against one that clears none. 'Police would not or could not help' is among the leading reasons victims give for not reporting (BJS, Victimizations Not Reported to the Police, 2006-2010, NCJ 238536). Spread 0.5 to 2."
   },
   "householdExposure": {
     "about": "Relative burglary risk of a household, each factor against its national mean (1 is average). Household income fifths and the BJS tables are marginal, so a poor renter's product overstates the gap; the weights only rank households, and the place's expected count does not depend on them.",
-    "incomeFifth": [1.556, 1.093, 0.949, 0.736, 0.666],
+    "incomeFifth": [
+      1.556,
+      1.093,
+      0.949,
+      0.736,
+      0.666
+    ],
     "tenure": {
       "own": 0.795,
       "rent": 1.471
@@ -154,7 +178,13 @@
         "rate": 7.5
       }
     ],
-    "incomeFifth": [1.359, 0.983, 1.009, 0.779, 0.87],
+    "incomeFifth": [
+      1.359,
+      0.983,
+      1.009,
+      0.779,
+      0.87
+    ],
     "source": {
       "tag": "ESTIMATED",
       "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 3 (rate of total violent crime per 1,000 persons age 12 or older by age and household income, 2024) and appendix table 19 (person populations).",
@@ -164,7 +194,13 @@
   },
   "offending": {
     "about": "Who offends in a place: every person 12 or older, weighted by their age band's arrest strength (the age profile in src/core2/data/public-safety/parameters.json `ageProfile.bands`, one table for both engines) times their household's hardship strength by income fifth (poorest first). The weights are relationship strengths: how strongly age and money move offending, not a level.",
-    "hardshipByIncomeFifth": [1.359, 0.983, 1.009, 0.779, 0.87],
+    "hardshipByIncomeFifth": [
+      1.359,
+      0.983,
+      1.009,
+      0.779,
+      0.87
+    ],
     "hardshipSource": {
       "tag": "ESTIMATED",
       "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 3 (violent victimization by household income), cut into national fifths of persons (see personExposure below): the gradient of violent victimization by income, used for offending because offenders and victims are mostly the same neighbors.",
