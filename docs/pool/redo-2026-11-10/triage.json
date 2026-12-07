@@ -962,7 +962,7 @@
       }
     ],
     "stalePaths": {
-      "prior-rulings/people.md": "docs/coordination/prior-rulings/people.md"
+      "OWNER-DECISIONS.md (earlier rulings: people)": "docs/coordination/OWNER-DECISIONS.md (earlier rulings: people)"
     }
   },
   {
@@ -8270,7 +8270,7 @@
     "verdict": "rewrite",
     "reason": "The look is built (play-menus-budgets-to-mock done; 'Mix: strips' approved, RULINGS-nov5 item 56) and the picker already lists every government in the budgets engine (governments(api) in src/core2/modules/budgets.ts). What remains is the budget period dates and the states the engine does not yet keep.",
     "causeKind": "Design",
-    "cause": "Design: owner, Nov 1 playtest of v0.73.0 ('look at the political process... remove in force at the opening... put when it is enforced') and docs/mocks/2026-11-07-approved/RULINGS-nov5.md items 19, 38, 59, 56; budgetView in src/bench/budget.ts lists only governments the budgets table holds.",
+    "cause": "Design: owner, Nov 1 playtest of v0.73.0 ('look at the political process... remove in force at the opening... put when it is enforced') and docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings) items 19, 38, 59, 56; budgetView in src/bench/budget.ts lists only governments the budgets table holds.",
     "fix": "Show the budget's start and end dates in words on Budgets, remove the 'in force at the opening' line, and list every state and territory budget the engine keeps once the country tier gives them a treasury.",
     "root": "design-country-tier",
     "model": "sonnet",
@@ -8877,7 +8877,7 @@
   {
     "id": "play-m6-02-every-screen-one-at",
     "verdict": "drop-replaced",
-    "reason": "Replaced by the owner's approved mocks and per-screen items: docs/mocks/2026-11-07-approved/RULINGS-nov5.md (item-by-item approvals) and docs/design/screens/principles-2026-10-27.md, with the screen-to-mock skill. This umbrella is blocked with 'Done when: each screen gets design approval' and no list a model can build.",
+    "reason": "Replaced by the owner's approved mocks and per-screen items: docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings) (item-by-item approvals) and docs/design/screens/principles-2026-10-27.md, with the screen-to-mock skill. This umbrella is blocked with 'Done when: each screen gets design approval' and no list a model can build.",
     "critical": false
   },
   {
@@ -12745,7 +12745,7 @@
       }
     ],
     "stalePaths": {
-      "prior-rulings/words.md": "docs/coordination/prior-rulings/words.md"
+      "OWNER-DECISIONS.md (earlier rulings: words)": "docs/coordination/OWNER-DECISIONS.md (earlier rulings: words)"
     }
   },
   {

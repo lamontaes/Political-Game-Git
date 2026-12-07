@@ -22,7 +22,7 @@ root: design-life-record
 
 **Cause.** Found in code: src/director/purpose-scene.ts replyInScene (around line 1805) writes owedWith, owedTopic and owedDueOn only for a family-stake put-off; src/core2/modules/people.ts, kin-contact.ts and partnerships.ts read no promise from a scene.reply on the first-meeting, reunion, letter, celebration or gathering types (kin-contact.ts writes only the monthly contact hours).
 
-**Fix.** Extend the owed-talk record of people-owed-talk-record (do not add a second table): when a reply to a first-meeting, reunion, letter, celebration or gathering scene keeps a promise, write the owed record with the person it is owed to, the topic taken from the scene type and the due day. On the due day the people engine books the two together if both are in town (or adds a kin contact if the person lives elsewhere), and closeness rises when the time together happened and falls when the day passed with none. Resolve the three stand-ins in src/director/data/stopgaps.json. Cost: the record is written on a reply (rare) and read from the module calendar on its due day, never scanned daily.
+**Fix.** Extend the owed-talk record of people-owed-talk-record (do not add a second table): when a reply to a first-meeting, reunion, letter, celebration or gathering scene keeps a promise, write the owed record with the person it is owed to, the topic taken from the scene type and the due day. On the due day the people engine books the two together if both are in town (or adds a kin contact if the person lives elsewhere), and closeness rises when the time together happened and falls when the day passed with none. Resolve the three stand-ins in src/core2/data/stopgaps/words.json. Cost: the record is written on a reply (rare) and read from the module calendar on its due day, never scanned daily.
 
 **Time box.** 5 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
@@ -32,7 +32,7 @@ root: design-life-record
 
 **Waits on.** people-owed-talk-record (open).
 
-**Files.** src/director/purpose-scene.ts, src/core2/modules/people.ts, src/core2/modules/kin-contact.ts, src/director/data/purpose-arcs.json, src/director/data/stopgaps.json
+**Files.** src/director/purpose-scene.ts, src/core2/modules/people.ts, src/core2/modules/kin-contact.ts, src/director/data/purpose-arcs.json, src/core2/data/stopgaps/words.json
 
 **Notes.**
 

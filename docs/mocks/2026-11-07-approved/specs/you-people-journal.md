@@ -19,12 +19,12 @@ Gathered Thursday, Nov 5, 2026, about 3:15 p.m. Eastern, read-only, to redesign 
 ## 0. Rules that bind all four screens
 
 1. **Never a scale for how someone feels about you.** His words, Oct 29, about 7 p.m. Eastern, on a person card with a "How close you are" bar: "Oh no, not that kind of what she thinks of you. No scale like that. No, that is not allowed in this game... none of that how close you are bullshit. No, no, no, that's not how this game works." And: "you need to find a different way to display stuff other than bars like that. No, this is not that kind of game." Recorded rule: no bar, meter, scale, number, colored dot or band word for how a person feels about the player, on any screen. A relationship shows as what they are to you (Father, Coworker), what you share ("Lives with you"), what happened between you (their history), and how they act and talk. Bars that count real things (a roll call, money) are allowed. Source: OD, Oct 29 23:00 UTC. Older rule it restates: relationships are "never a visible meter" (`docs/coordination/DECISION-REGISTER.md`, line 328, OCD-LIFE-008).
-2. **Mood shows through behavior, never mood words.** "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings." Sept 6, owner-locked verdicts (`docs/coordination/prior-rulings/people.md`, item 24).
+2. **Mood shows through behavior, never mood words.** "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings." Sept 6, owner-locked verdicts (`docs/coordination/OWNER-DECISIONS.md` (earlier rulings: people), item 24).
 3. **Every life is simulated, from the birth year, at low intensity.** His words, Nov 1: "EVERY. LIFE. IS. SIMULATED. WHAT DO YOU NOT UNDERSTAND. THIS IS LOW INTENSITY STUFF." (OD, Nov 1 16:50 UTC). Oct 28, 10:50 a.m.: "Yes, simulate to the birth year. Remember, it doesn't have to be any kind of depth. It's just got to be general to make the game flow." (OD, Oct 28 14:50 UTC). Oct 27: "fix history not simulating before 2025! no hotfix! i keep getting told it's fixed and it isn't" (OD, Oct 27, 5:40 to 6:15 PM Eastern).
 4. **Detail is generated on demand from what was simulated.** His words, Nov 5, 12:49 p.m.: "just simulate based on the people there and then you can fill in the gaps based on what was simulated when things need to be generated. generate on demand" (OD, Nov 5). For people: a person is filled in when the player opens them, matching the records already kept, the same every time (OD, Oct 14 CTO standing rule "Generated versus simulated people"; Oct 8 owner note, recorded: when a person first matters, build their family and histories on demand, working backward from their record so it fits the world and leads to them, memory `husk-people-and-montage`).
 5. **One history, read by every screen.** His words, Oct 28: "There needs to be one. Everything needs to pull from the same history." And: "It's just different ways of displaying the same information." (OD, Oct 28 04:00 UTC). Screens read records and never make up a line.
 6. **Every named person is a real person you can open.** Sept 30, 1:07 a.m.: everyone named anywhere exists and is viewable, his example "click Will Smith and see: he lives here" (memory `every-named-person-is-a-person`; restated Nov 5 in OD).
-7. **Portraits are standing figures.** His words, Oct 29: "people shouldn't be sitting in their image creator. They should all be standing, or in the character creator, or in their like profile or whatever." (OD, Oct 29 18:45 UTC). Small cards use headshots; full records show the saved full-body person (Sept 19 register line, `docs/coordination/prior-rulings/screens.md`, item 20).
+7. **Portraits are standing figures.** His words, Oct 29: "people shouldn't be sitting in their image creator. They should all be standing, or in the character creator, or in their like profile or whatever." (OD, Oct 29 18:45 UTC). Small cards use headshots; full records show the saved full-body person (Sept 19 register line, `docs/coordination/OWNER-DECISIONS.md` (earlier rulings: screens), item 20).
 8. **No initials, ever.** Oct 28 sitting, point 12: "No initials in circles anywhere in the game. Pictures: headshots or body shots." (`docs/coordination/playtest/2026-10-28-1.md`). A person with no figure yet shows an empty ring (`docs/pool/items/people-web-no-initials.md`).
 9. **Faces are on screen the moment a menu opens.** His words, Oct 29: "It shouldn't take 5 seconds after you open a menu for it to load. It should be there instantly." (OD, Oct 29 16:30 UTC; built, `docs/pool/items/play-faces-show-the-moment-a-menu-opens.md`).
 10. **Plain words.** No trait names (rule under You and the person card), no developer text, people named by who they are on first mention, never a person the player can't place ("who is Jenna?") (Oct 1, memory `journal-is-a-story`). American English only (menu-look).
@@ -41,7 +41,7 @@ Opened by clicking your own portrait on the player card. Today it is called "Who
 
 - Recorded, Oct 14 night: "Who you are is a character screen... Portrait, name, age, birthday, home and family, school or work, traits and views in words, money in one line, like any game's character screen. Law effects on the player belong under Politics, written as sentences, never as keys with 'undefined'." (OD, "Owner rulings from the Oct 14 night playthrough"; LAW line 20.)
 - Recorded, Oct 20, from his menu study: "Clicking your own portrait opens You, with Work and study as its second tab." (OD, Oct 20, "The menu structure".)
-- Why the portrait is on the player card at all, Sept 29, 1:45 a.m.: "Next to the date and time, show the player character's current portrait, so the player always sees how old they look." (`docs/coordination/prior-rulings/screens.md`, item 6.)
+- Why the portrait is on the player card at all, Sept 29, 1:45 a.m.: "Next to the date and time, show the player character's current portrait, so the player always sees how old they look." (`docs/coordination/OWNER-DECISIONS.md` (earlier rulings: screens), item 6.)
 
 ### Rulings in force
 
@@ -67,7 +67,7 @@ Opened by clicking your own portrait on the player card. Today it is called "Who
 
 ### What the game shows today
 
-Code: `sheets.who`, `sheets.jobs`, `sheets.history` in `src/bench/play.mjs`; labels in `src/bench/data/controls.json` (`titles`, `who`, `jobs`). Proof: `docs/lanes/proof/confirmer-lane4/who/santa-rita-1960-who.jpg` and `santa-rita-1960-jobs-1440.jpg` (Santa Rita, Guam, a 64-year-old); `docs/play-first/shots/play-menus-fixed-panels/1440x900-who.png`; `docs/play-first/shots/play-menus-jobs-and-your-life/`.
+Code: `sheets.who`, `sheets.jobs`, `sheets.history` in `src/bench/play.mjs`; labels in `src/bench/data/controls.json` (`titles`, `who`, `jobs`). Proof: `docs/lanes/proof/confirmer-lane4/who/santa-rita-1960-who.jpg` (removed) and `santa-rita-1960-jobs-1440.jpg` (Santa Rita, Guam, a 64-year-old); `docs/play-first/shots/play-menus-fixed-panels/1440x900-who.png` (removed); `docs/play-first/shots/play-menus-jobs-and-your-life/` (removed).
 
 - **Opened from:** the first icon on the left rail. The player card has no portrait today; it shows the date, time, Day and Week.
 - **Header:** "Who you are" with a tab rail "Who you are / Jobs and study / Your life".
@@ -110,7 +110,7 @@ What opens when you open anyone: their figure, who they are to you, what they're
 
 - His words, Oct 27, 9 p.m., on People: "You should be able to click on people and then view that person, and then that's where you see that stuff. But again, it doesn't have any history." Recorded: "Click a person to View person, and that is where their history shows." (OD, Oct 28 01:00 UTC.)
 - His words, Oct 29, after v0.64.0: "nobody has any record. I still don't see anybody's history being simulated when you open their profiles." (OD, Oct 29 16:30 UTC.)
-- Sept 29: the dossier must show why someone is a boss: "no history pops up about anybody" (memory `owner-rulings-sept29-pm`). The same day, recorded for every officeholder: "the office stated plainly at the top; age, home state, party; career before office; family; positions on the big questions; approval; what she has signed or vetoed in office. Estimate from averages where a value isn't read (no UNKNOWN)." (`docs/coordination/prior-rulings/people.md`, item 5.)
+- Sept 29: the dossier must show why someone is a boss: "no history pops up about anybody" (memory `owner-rulings-sept29-pm`). The same day, recorded for every officeholder: "the office stated plainly at the top; age, home state, party; career before office; family; positions on the big questions; approval; what she has signed or vetoed in office. Estimate from averages where a value isn't read (no UNKNOWN)." (`docs/coordination/OWNER-DECISIONS.md` (earlier rulings: people), item 5.)
 - Recorded, Oct 29, from his Government answers: Government is for "jumping to anyone's card, where you act; one way to each action." (OD, Oct 29 22:10 UTC.)
 
 ### Rulings in force
@@ -140,12 +140,12 @@ What opens when you open anyone: their figure, who they are to you, what they're
 
 ### What the game shows today
 
-Code: `showPerson` in `src/bench/play.mjs`; the card's facts from `knownCard` in `src/bench/card.ts`; labels `controls.person`. Proof: `docs/lanes/proof/confirmer-lane3-path3/storrs-card-0.jpg` (a mother), `storrs-card-3.jpg` (a grandfather), `storrs-official-0.jpg` and `-1.jpg` (selectmen), every card's text in `storrs-cards.json`; `docs/play-first/shots/play-menus-plates-rail-person-card/`.
+Code: `showPerson` in `src/bench/play.mjs`; the card's facts from `knownCard` in `src/bench/card.ts`; labels `controls.person`. Proof: `docs/lanes/proof/confirmer-lane3-path3/storrs-card-0.jpg` (removed) (a mother), `storrs-card-3.jpg` (a grandfather), `storrs-official-0.jpg` and `-1.jpg` (selectmen), every card's text in `storrs-cards.json`; `docs/play-first/shots/play-menus-plates-rail-person-card/` (removed).
 
 - **Opened from:** People (select a face, then "View person"), the family cards on You, member cards in Politics, and the name over a talk. Clicking a person in a room starts a talk instead, so a person standing in front of you is opened only through their name in the talk box.
 - **Left:** their standing figure in a framed box.
 - **Right:** name; "Mother · Age 35" (age only for family and housemates); one line under it ("Works as warehouse worker at Nunez Supply Company. Born in Storrs, Connecticut in 1989." or "Has served as selectman since 2025..."); chips for what you share ("Lives with you", "Works with you · Livingston's Market", party for a public figure); two or three plain sentences about them (only for family, housemates or someone you have a relationship with); boxed plates for Work, Seat held, Home, School; then a tab rail of **History** (a gold timeline, four boxed entries a page, year above each sentence) and **Record** for officials (in office since, votes on record, laws sponsored, laws signed, positions as for or against, and "Knows": colleagues by office with "Works with", "Rival" and the like).
-- **What the history says today:** "1989 Rowan Carter was born in Storrs, Connecticut." "2006 You were born to her." "2021 She went to work at Nunez Supply Company." "2021 She moved to the county." Relatives with nothing recorded get one line: an uncle's whole card history is "Justin Henry was born." A grandfather's is his birth and "He had a child, ..." three times. The confirmer's verdict: "most relatives' stories are one or two lines" (`docs/lanes/proof/confirmer-lane3-path3/README.md`). It waits on his look.
+- **What the history says today:** "1989 Rowan Carter was born in Storrs, Connecticut." "2006 You were born to her." "2021 She went to work at Nunez Supply Company." "2021 She moved to the county." Relatives with nothing recorded get one line: an uncle's whole card history is "Justin Henry was born." A grandfather's is his birth and "He had a child, ..." three times. The confirmer's verdict: "most relatives' stories are one or two lines" (`docs/lanes/proof/confirmer-lane3-path3/README.md` (removed)). It waits on his look.
 
 ### Records that exist to fill it
 
@@ -201,7 +201,7 @@ Missing: how you met; former partners, moves into the county for most townspeopl
 
 ### What the game shows today
 
-Code: `sheets.people` in `src/bench/play.mjs`; `src/bench/ui/people-web.mjs`; labels `controls.people`; who is in it, `personCard` in `src/bench/card.ts`. Proof: `docs/lanes/proof/confirmer-lane2-path1/*-3-people.jpg` (eight towns), `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` and `people-list.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-people.png`.
+Code: `sheets.people` in `src/bench/play.mjs`; `src/bench/ui/people-web.mjs`; labels `controls.people`; who is in it, `personCard` in `src/bench/card.ts`. Proof: `docs/lanes/proof/confirmer-lane2-path1/*-3-people.jpg` (removed) (eight towns), `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` (removed) and `people-list.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-people.png` (removed).
 
 - **Top:** "People", a search box, a List / Web button, and a tab rail of filters: All, Family, Friends, Work, Politics.
 - **Web:** you at the center (your headshot and name), up to **eight** people around you in a ring, each a round headshot ringed in their kind's color with name and relation word underneath ("Sage Carter / father", lowercase); a line from you to each, colored by kind; dashed lines between people who share your home. People outside the chosen filter dim. A key at the bottom: Family, Household, Friends, Work, Politics, Other connections.
@@ -231,7 +231,7 @@ Missing: the one-sentence "how you know them" on a click (the mock's ask); lines
 4. **Talking from People.** Remove the Talk button here too, so talk only starts by clicking someone in the room?
 5. **Lines between other people.** Draw how the people you know know each other (your mother and your uncle, the mayor and her alderman), or only your lines plus your household?
 6. **Changes over time.** Closeness marks are gone. Should real events show at all: someone moved away, died, or is new at work? On the map, on their card, or only in the Journal?
-7. **Is today's map the one you liked?** The crew restored the earlier web from its old code (Oct 28). Look at `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` and say whether that's it.
+7. **Is today's map the one you liked?** The crew restored the earlier web from its old code (Oct 28). Look at `docs/play-first/shots/play-menus-people-no-closeness/people-web.png` (removed) and say whether that's it.
 8. **Web and list both,** or one?
 
 ---
@@ -267,7 +267,7 @@ He has said many times it must read as a story.
 
 ### What the game shows today
 
-Code: `sheets.journal` in `src/bench/play.mjs`; `src/bench/ui/journal-page.mjs`; labels `controls.journal`. Proof: `docs/lanes/proof/confirmer-lane1-path6/murray-journal.jpg`, `docs/lanes/proof/lane3-filed-journal.png`, `docs/play-first/shots/play-menus-journal-shared-look/journal.png`, `docs/play-first/shots/play-menus-fixed-panels/1440x900-journal.png`.
+Code: `sheets.journal` in `src/bench/play.mjs`; `src/bench/ui/journal-page.mjs`; labels `controls.journal`. Proof: `docs/lanes/proof/confirmer-lane1-path6/murray-journal.jpg` (removed), `docs/lanes/proof/lane3-filed-journal.png` (removed), `docs/play-first/shots/play-menus-journal-shared-look/journal.png` (removed), `docs/play-first/shots/play-menus-fixed-panels/1440x900-journal.png` (removed).
 
 - **The page:** a cream page inside the dark panel, "My life", then "Chapter six · Council member · 2027", a short rule, and the chapter's lines as indented paragraphs, one sentence each. Arrows under the page with "6 of 6". It opens on the latest chapter.
 - **Chapters** open on your own turns or a relative's and are titled by them: "Chapter two · Commissioner · 2025".
