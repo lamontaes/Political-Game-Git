@@ -484,6 +484,61 @@ export interface BroughtUp {
   resultId?: string;
 }
 
+/**
+ * A printed story a talk said as its topic reaches the listener as told, the same record `bringItUp`
+ * writes for the speaker's newest change: the change the story's read event names, no blame (none was
+ * said). Nothing is written, and null returned, when the speaker knows no such change or the listener
+ * already has it; else the told record's id.
+ */
+export function tellStorySaid(
+  core: CoreState,
+  speakerId: PersonId,
+  listenerId: PersonId,
+  storyId: string,
+  options: { rows?: BringRows } = {},
+): string | null {
+  const data = options.rows ?? BRING_IT_UP_ROWS;
+  // The change the speaker perceived, else (a story they were told, not read) the one their own
+  // knowledge of it makes, in the form `bringItUp` reads a story's change.
+  const known = core.knowledgeByPerson.get(speakerId);
+  const story = known?.get(`news:${storyId}`);
+  const outlet = known?.get(`news:${storyId}:outlet`);
+  const row = data.changes.find((entry) => entry.story);
+  const change =
+    changesKnownTo(core, speakerId, data).find(
+      (found) => storyOfReadEvent(found.eventId) === storyId,
+    ) ??
+    (story && outlet && row
+      ? {
+          eventId: `${row.eventIdPrefix ?? `${row.eventKind}:`}${storyId}:${story.learnedAt}`,
+          institutionId: outlet.value,
+        }
+      : undefined);
+  if (!change) return null;
+  if (
+    core.knowledgeByPerson
+      .get(listenerId)
+      ?.has(`${data.heardKey}:${change.eventId}`)
+  )
+    return null;
+  const toldEventId = `${data.toldEvent}:${speakerId}:${listenerId}:${change.eventId}:${core.date}`;
+  applyCoreEvent(core, {
+    id: toldEventId,
+    date: core.date,
+    kind: data.toldEvent,
+    personIds: [listenerId],
+    placeId: core.people.get(speakerId)!.placeId,
+    facts: { [`${data.heardKey}:${change.eventId}`]: change.institutionId },
+    source: {
+      tag: "SOURCED",
+      citation:
+        "Recorded conversation: a person said a printed story as the talk's topic.",
+      asOf: core.date,
+    },
+  });
+  return toldEventId;
+}
+
 /** The speaker brings up the newest change they know of, and tells the listener. */
 export function bringItUp(
   core: CoreState,
