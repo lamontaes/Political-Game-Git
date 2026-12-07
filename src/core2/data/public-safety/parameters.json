@@ -613,33 +613,28 @@
       "tag": "SOURCED",
       "citation": "8 CFR 287.7(d): a detainer asks a jail to hold a person up to 48 hours beyond release."
     },
-    "fireStructureRatePer1000": {
-      "value": 3.8,
-      "tag": "SOURCED",
-      "citation": "National Fire Protection Association, Fire Loss in the United States 2022: about 499,000 structure fires against 131 million households."
-    },
-    "fireLossMinor": {
-      "value": 2400000,
+    "fireStrengthPerResidentYear": {
+      "value": 0.0015,
       "tag": "ESTIMATED",
-      "citation": "National Fire Protection Association, Fire Loss in the United States 2022: structure fire direct property damage per fire.",
-      "estimatedFrom": "Mean direct property loss per structure fire.",
+      "citation": "How strongly the people living in a home make structure fires (cooking and heating cause most home fires, NFPA Home Structure Fires 2023): fires a year per resident. Fitted once so a world with the national population lands near NFPA, Fire Loss in the United States 2022 (about 499,000 structure fires against about 333 million residents); that count is a check in tests, never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own homes: a fuller home burns more often than an emptier one, and a town's fires follow its own people.",
       "spread": {
-        "low": 1500000,
-        "high": 4000000,
-        "unit": "minor units per fire",
-        "citation": "NFPA 2018 to 2022 range."
+        "low": 0.001,
+        "high": 0.0025,
+        "unit": "fires per resident-year",
+        "citation": "NFPA 2018 to 2022 structure fire counts against Census population."
       }
     },
-    "fireUninsuredShare": {
-      "value": 0.3,
+    "fireLossShareOfValue": {
+      "value": 0.065,
       "tag": "ESTIMATED",
-      "citation": "Insurance Information Institute: about three in ten households lack adequate fire coverage; renters least.",
-      "estimatedFrom": "Share of a fire loss the household pays.",
+      "citation": "How much of a home's value one fire destroys: NFPA's mean direct property loss per structure fire (Fire Loss in the United States 2022, about $24,000) against the mean value of an owner-occupied home (Census ACS 2022, about $370,000). The loss a world plays is this share of its own homes' values; the NFPA mean is a check in tests.",
+      "estimatedFrom": "Mean loss per fire over mean home value.",
       "spread": {
-        "low": 0.15,
-        "high": 0.5,
-        "unit": "share of loss",
-        "citation": "III renters and homeowners coverage surveys."
+        "low": 0.04,
+        "high": 0.1,
+        "unit": "share of the home's value",
+        "citation": "NFPA 2018 to 2022 loss per fire against ACS home values in the same years."
       }
     },
     "fireServiceLossSlope": {
@@ -694,7 +689,15 @@
       "tag": "ESTIMATED",
       "source": "FBI, Crime in the United States 2019, Table 38 (arrests by age; copy read at https://learninglink.oup.com/protected/files/content/file/1621790390873-1--Arrests-by-Age-2019.pdf): each band's share of arrests for disorderly conduct, drunkenness, liquor laws, vagrancy and curfew and loitering violations, over its share of arrests for violent and property crime, times the band's ratio in bands below. Drug possession takes the same ratios: the table's only drug row, 'Drug abuse violations' (1,067,764 arrests), counts sale and possession together and gives possession no row of its own. Age 12 is taken as a third of the table's 10 to 12 group.",
       "spread": "plus or minus 30 percent per band",
-      "ratios": [0.98, 2.92, 3.37, 2.15, 1.25, 0.76, 0.36]
+      "ratios": [
+        0.98,
+        2.92,
+        3.37,
+        2.15,
+        1.25,
+        0.76,
+        0.36
+      ]
     },
     "tag": "ESTIMATED",
     "source": "FBI, Crime in the United States 2019, Table 38 (arrests by age) against Census population by age: each age band's arrest share over its population share, for violent and property offenses together.",
@@ -756,22 +759,22 @@
       {
         "key": "drunkenness",
         "label": "drunkenness",
-        "perPatrolHour": 4.829e-6
+        "perPatrolHour": 4.829e-06
       },
       {
         "key": "liquorLaw",
         "label": "liquor law violations",
-        "perPatrolHour": 7.235e-5
+        "perPatrolHour": 7.235e-05
       },
       {
         "key": "loiteringCurfew",
         "label": "curfew and loitering violations",
-        "perPatrolHour": 5.28e-6
+        "perPatrolHour": 5.28e-06
       },
       {
         "key": "vagrancy",
         "label": "vagrancy",
-        "perPatrolHour": 1.823e-5
+        "perPatrolHour": 1.823e-05
       },
       {
         "key": "drugPossession",

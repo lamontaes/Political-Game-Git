@@ -79,6 +79,8 @@ import {
   type CountedFacility,
 } from "./modules/justice";
 import { residentsRuntime } from "./modules/residents";
+import { ownedHomes } from "./housing-reads";
+import { MORTGAGE_PREFIX } from "./housing-mortgages";
 import type { CoreAPI, CoreState, PersonId, Source } from "./types";
 
 export const PUBLIC_SAFETY_MODULE_ID = "core2-public-safety-v1";
@@ -259,6 +261,8 @@ export interface GroupCensus {
   readonly youthTeens: number;
   /** What the group's people hold, in minor units. */
   readonly cash: number;
+  /** How the group's households hold their homes (counted-groups tenure). */
+  readonly tenure: string;
 }
 
 export interface Census {
@@ -354,6 +358,7 @@ export function takeCensus(api: CoreAPI): Census {
           youth: 0,
           youthTeens: 0,
           cash: 0,
+          tenure: store.groups[h.group]!.tenure,
         };
         groups.set(h.group, g);
       }
@@ -652,6 +657,7 @@ function namedResidents(api: CoreAPI, census: Census): GroupCensus {
     youth: 0,
     youthTeens: 0,
     cash,
+    tenure: "none",
   };
 }
 
@@ -1887,42 +1893,65 @@ function oversight(api: CoreAPI, census: Census): void {
     });
 }
 
-/** Structure fires: more loss where the fire line has been cut. */
+/**
+ * Structure fires, from each home's own record: a home burns from the people
+ * living in it (cooking and heating, the causes of most home fires) at one
+ * strength per resident-year, each full household carried until its owed
+ * fires reach one, a counted group's households paying their expected part.
+ * The loss is a share of what the home is worth (an owned home's own value,
+ * else the town's owned homes as the world values them), more where the fire
+ * line has been cut. Who pays is read from the home's tenure: a mortgage's
+ * terms require hazard insurance, so the insurer pays; a renter's building is
+ * the landlord's; an owner with no mortgage pays the loss.
+ */
 function fireService(api: CoreAPI, census: Census, fire: Service): number {
-  // stopgapId: SG-JUSTICE-structure-fire-rates
-  api.stopgap("SG-JUSTICE-structure-fire-rates");
-  const outside = outsideOf(api);
+  const core = api.state as CoreState;
   const months = safetyParameter("monthsPerYear");
-  const incidents =
-    (census.households * safetyParameter("fireStructureRatePer1000")) /
-    1000 /
-    months;
+  const strength = safetyParameter("fireStrengthPerResidentYear") / months;
+  const incidents = census.residents * strength;
+  const outside = outsideOf(api);
   if (!outside || incidents <= 0) return incidents;
   const factor = Math.max(
-    0.3,
+    0,
     1 + safetyParameter("fireServiceLossSlope") * (1 - fire.ratio),
   );
-  const loss =
-    safetyParameter("fireLossMinor") *
-    factor *
-    safetyParameter("fireUninsuredShare");
+  const share = safetyParameter("fireLossShareOfValue") * factor;
+  const owned = new Map(
+    ownedHomes(api, census.placeId).map((h) => [h.householdId, h.valueMinor]),
+  );
+  const values = [...owned.values()];
+  const townHome = values.length
+    ? values.reduce((a, b) => a + b, 0) / values.length
+    : 0;
   const groups = new Map<number, number>();
+  for (const g of census.groups)
+    if (g.tenure === "other")
+      groups.set(g.index, g.people * strength * townHome * share);
   const people = new Map<PersonId, number>();
-  const per = incidents / Math.max(1, census.households);
-  for (const g of census.groups) groups.set(g.index, g.households * per * loss);
-  const heads = new Map<string, FullPerson>();
-  for (const p of census.full)
-    if (!heads.has(p.householdId) || p.age > heads.get(p.householdId)!.age)
-      heads.set(p.householdId, p);
-  for (const p of heads.values()) {
-    const c = carryOf(api, p.id);
-    const owed = c.fire + per;
+  const homes = new Map<string, PersonId[]>();
+  for (const id of core.peopleByPlace.get(census.placeId) ?? []) {
+    const p = core.people.get(id);
+    if (p?.alive) homes.set(p.householdId, [...(homes.get(p.householdId) ?? []), id]);
+  }
+  for (const [householdId, ids] of homes) {
+    const head = [...ids].sort(
+      (a, b) =>
+        core.people.get(a)!.birthDate.localeCompare(core.people.get(b)!.birthDate) ||
+        a.localeCompare(b),
+    )[0]!;
+    const c = carryOf(api, head);
+    const owed = c.fire + ids.length * strength;
     const burns = owed >= 1 - 1e-9;
     table(api, "carry").put({
       ...c,
       fire: burns ? owed - 1 : owed,
     } as unknown as ModuleRow);
-    if (burns) people.set(p.id, loss);
+    if (!burns) continue;
+    const value = owned.get(householdId);
+    const mortgaged = core.finance.contracts.has(`${MORTGAGE_PREFIX}${householdId}`);
+    // Renters' and mortgaged homes are insured by their landlord and lender.
+    if (value === undefined || mortgaged) continue;
+    people.set(head, value * share);
   }
   const paid = levy(api, {
     id: `public-safety:fire-loss:${api.state.date}`,
@@ -1930,8 +1959,8 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
     reason: "public-safety:fire-repair",
     source: sourceOf(
       api,
-      "Uninsured share of direct structure fire loss (NFPA Fire Loss in the United States 2022; Insurance Information Institute).",
-      "Households' share of the loss per fire.",
+      "A home fire's loss, a share of the home's value, paid by an owner with no mortgage (a mortgage requires hazard insurance; a rented building is the landlord's).",
+      "The share of a home's value one fire costs, fitted once to NFPA Fire Loss in the United States 2022.",
     ),
     groups,
     people,

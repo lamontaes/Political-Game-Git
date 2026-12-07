@@ -72,18 +72,6 @@
     "status": "open"
   },
   {
-    "id": "SG-JUSTICE-structure-fire-rates",
-    "kind": "estimated-data",
-    "file": "src/core2/public-safety.ts",
-    "line": 1892,
-    "whatItFakes": "Structure fires happen to every household at the NFPA 2022 national rate (fireStructureRatePer1000), each costing the NFPA's mean loss (fireLossMinor) at a fixed uninsured share: no home's age, condition, heating or wiring, and no household's insurance record, decides.",
-    "why": "Homes keep no condition or hazard record the fire service could read; not reached in the Dec 7, 2026 real-figures pass.",
-    "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "Fires from each dwelling's own hazard record (its age and condition from the housing engine, heating and smoking in the household), with the loss from the home's own value and the uninsured part from its insurance record; the NFPA rate and loss become checks in tests.",
-    "status": "open"
-  },
-  {
     "id": "SG-JUSTICE-federal-prison-flows",
     "kind": "estimated-data",
     "file": "src/core2/modules/federal-courts.ts",
