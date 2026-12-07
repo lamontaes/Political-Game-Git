@@ -76,7 +76,7 @@ One pull request at a time, in your own checkout. Never wait on GitHub's checks 
 
 ## The words bar
 
-Owner, Nov 11, 2:03 a.m., through the CTO. A pull request that changes lines the player reads (anything under `data/english/`, or a string a screen shows) merges only when its body or its `docs/seen/` folder holds:
+Owner, Nov 11, 2:03 a.m., through the CTO. A pull request that changes lines the player reads (anything under `data/english/`, or a string a screen shows) merges only when its body or a comment on it holds (pictures attached, never committed; `AGENTS.md`, first line):
 
 - the scene on screen before and after, at 1440x900, in three drawn places named with their seeds;
 - the lines as played;
