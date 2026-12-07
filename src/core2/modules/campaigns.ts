@@ -72,7 +72,7 @@ import { transferCash } from "../budgets-treasury";
 import { notifySalesReceipt } from "./finance";
 import { filingClerkFor } from "./filing-clerk";
 import { medianTransactionBalance } from "./budgets";
-import { districtLean, groupAgreement, personLean } from "../campaign-views";
+import { groupAgreement, personLean } from "../campaign-views";
 import {
   campaignParameter,
   PLATFORM_QUESTIONS,
@@ -145,7 +145,6 @@ import {
   campaigning,
   centurySignedLean,
   ELECTIONS_MODULE_ID,
-  historyMode,
   petitionCirculating,
   petitionOf,
   petitionSigners,
@@ -157,7 +156,6 @@ import {
   type ContestRow,
   type FilingRow,
   type PetitionSigner,
-  worldSwing,
 } from "./elections";
 export {
   STANCE_LOADINGS,
@@ -752,26 +750,18 @@ export function openCampaigns(core: CoreState): void {
   );
   // stopgapId: SG-GOV-views-stand-in
   api.stopgap("SG-GOV-views-stand-in");
-  // A world whose day one is the century's stands where the century left the
-  // town's House district (else its state); only "Just like today" reads the
-  // real 2024 House vote.
+  // The town stands where the century left its House district (else its state).
   const seed = api.state.seed;
   const lean =
-    historyMode(seed) === "century"
-      ? (centurySignedLean(
-          seed,
-          town.stateKey,
-          district
-            ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
-            : undefined,
-        ) ??
-        centurySignedLean(seed, town.stateKey) ??
-        0)
-      : districtLean(
-          district?.geoid ?? null,
-          town.stateKey,
-          worldSwing(seed, town.stateKey.slice(3)),
-        );
+    centurySignedLean(
+      seed,
+      town.stateKey,
+      district
+        ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
+        : undefined,
+    ) ??
+    centurySignedLean(seed, town.stateKey) ??
+    0;
   table(api, "town").put({
     id: "town",
     ...town,

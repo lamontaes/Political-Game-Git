@@ -41,7 +41,7 @@ import {
   openElections,
   runCentury,
   runLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../core2/modules/elections";
 import { openCampaigns } from "../core2/modules/campaigns";
 import { openParties } from "../core2/modules/campaigns";
@@ -569,10 +569,9 @@ function* benchWorldStages(
   options.onPlace?.(place);
   const settings = options.settings ?? {};
   checkWorldSettings(settings);
-  // Day one from the century or from today's real record (CTO line 6935086070 on #9747, point 5).
-  setHistoryMode(
+  // Day one is what the century from 1925 left (owner, Dec 7: "It's all simulated by the game").
+  setCenturyOpening(
     seed,
-    settings.history ?? "century",
     startDate,
     placeStateKey(place.key) ?? undefined,
     // The played state's last sitting before day one runs through the real bill engine (row 14).

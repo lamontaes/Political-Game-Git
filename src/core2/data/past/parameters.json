@@ -70,17 +70,6 @@
       "citation": "Ballotpedia state legislative competitiveness reports: most incumbents win by 10 to 40 points."
     }
   },
-  "pastRealShareDrift": {
-    "value": 0.02,
-    "tag": "TUNABLE",
-    "citation": "Half-width of a world's drift from a seat's real 2024 two-party share (owner: recognizable with drift). Spread 0 to 0.05.",
-    "spread": {
-      "low": 0,
-      "high": 0.05,
-      "unit": "share of the vote",
-      "citation": "Register OCD-SIM-003: normal starts stay close to the reference world or differ modestly."
-    }
-  },
   "pastGroupSplitSlope": {
     "value": 0.35,
     "tag": "TUNABLE",

@@ -37,8 +37,9 @@ import {
  * (sociability, sense of duty, reliability) hold the seats at the opening;
  * this is generation of who exists, not a decision anyone makes. A state or
  * federal seat is held by a named official: a stable identity from the world
- * seed and the seat, with the party that really holds the seat, filled in as
- * a full person by CORE's fill-in the first time their seat is read.
+ * seed and the seat, in the party the world's own century left holding it,
+ * filled in as a full person by CORE's fill-in the first time their seat is
+ * read.
  *
  * Vacancies: a holder's death (`life.death`), move out of the office's
  * jurisdiction (`person.moved-away`), resignation or removal opens a vacancy
@@ -52,7 +53,6 @@ import {
  */
 import { countedResidents, registerElectorate } from "../electorate";
 import { partyName } from "../party-sides";
-import { recordedRaceShare } from "../offices-past-results";
 import { leanedScore } from "../trait-decisions";
 import { coreAPI, fillInPerson, registerModule } from "../state";
 import { carriersOf } from "../module-fields";
@@ -1660,7 +1660,7 @@ const TERM_LIMITS =
  * per seat from the world's seed: who exists, not what anyone decides), never
  * younger than the minimum age at the first term, and never past the state's
  * legislative term limit where it has one. The presidency's career is the
- * century's (century.ts), or the real record under "today".
+ * century's (century.ts).
  */
 function pastTerms(
   api: CoreAPI,
@@ -1680,7 +1680,6 @@ function pastTerms(
   const start = termStartInYear(office, shiftYears(term.endDate, -years));
   // The federal executive's career is the century's (century.ts): the current term began a full
   // term before it ends, and a President the century elected twice served the term before it.
-  // Under "today" no earlier term is written, as the real record has none in the world.
   if (office.kind === "president" || office.kind === "vice-president") {
     const century = centuryPresidency(worldSeed, opening);
     const prior = century ? century.personTerms - 1 : 0;
@@ -1941,18 +1940,6 @@ function electionBehind(
     Number(date.slice(0, 4)),
   );
   if (century) return { date, share: century.winnerShare };
-  // The race's real result where the research has it (the 2024 House, the
-  // Senate class last elected, the presidency), as this world drifts it.
-  const recorded = office.jurisdiction.startsWith("US-")
-    ? recordedRaceShare(worldSeed, {
-        officeKind: office.kind,
-        seatId,
-        usps: office.jurisdiction.split("-").at(-1)!,
-        party,
-        date,
-      })
-    : null;
-  if (recorded) return { date, share: recorded.share };
   // No record of the race: drawn inside the office kind's band
   // (offices.ts#electionBehind on the opening list, to be replaced by the
   // past race the election engine runs).
@@ -3047,8 +3034,6 @@ export { partySide } from "../party-sides";
 export { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
 export {
   CORPUS,
-  realResult,
-  recordedRaceShare,
   worldWinnerShare,
   type PastRace,
 } from "../offices-past-results";

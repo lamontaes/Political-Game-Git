@@ -62,7 +62,7 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
         /^law:([^:]+):(?:federal|state):(.+):general:starting$/.exec(id);
       if (!match) return undefined;
       // In a world whose day one is the century's, the answer is the century's law (CTO line
-      // 6935086070 on #9747); under "just like today", the research's.
+      // 6935086070 on #9747); otherwise the research's until the century enacts every question.
       const century = centuryLaw(seed, match[1]!, match[2]!);
       if (century !== undefined) return century?.value === 1 ? "yes" : "no";
       return POLICY_QUESTIONS[match[2]!]?.answers[match[1]!]?.answer;

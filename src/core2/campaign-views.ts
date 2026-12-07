@@ -5,8 +5,8 @@
  * for the questions a recorded circumstance bears on, what their tenure,
  * income, work, health plan, young children and government job add
  * (`stakeShift`, `src/core2/life-stakes.ts`). For the rest (SG-GOV-views-stand-in), a
- * person's lean starts from how their own congressional district voted in
- * 2024 (Clerk of the House), placed by the personality facets the research
+ * person's lean starts from where the world's own history left their place,
+ * placed by the personality facets the research
  * links to ideology, at the small share the research measures, and by the
  * upbringing and family the facets don't capture
  * (`data/campaigns/parameters.json`). Their stance on a
@@ -15,61 +15,12 @@
  */
 import support from "../../data/research/campaigns/policy-support-2026.json" with { type: "json" };
 import lineAxes from "./data/legislature/budget-line-axes.json" with { type: "json" };
-import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
-import delegates from "../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import stanceLoadings from "../../data/research/people/opening-stance-loadings.json" with { type: "json" };
 import { axisOf, campaignParameter, type Stance } from "./campaign-data";
 import { stableHash } from "./kernel/ids";
 import { stakeShift, type LifeStake } from "./life-stake-rule";
 import { worldRate } from "./world-draw";
 import type { PersonState } from "./types";
-
-const districtShare = new Map<string, number>(
-  (
-    calibration as unknown as {
-      house: {
-        districtGeoid: string;
-        democraticTwoPartyShare: number | null;
-      }[];
-    }
-  ).house
-    .filter((row) => row.democraticTwoPartyShare !== null)
-    .map((row) => [row.districtGeoid, row.democraticTwoPartyShare!]),
-);
-
-/**
- * The town's starting lean: right minus left share of its House district's
- * 2024 vote as this world's swing moved it (`worldSwing`, right positive), in
- * [-1, 1].
- */
-export function districtLean(
-  districtGeoid: string | null,
-  stateKey: string,
-  swing: number,
-): number {
-  const share =
-    (districtGeoid ? districtShare.get(districtGeoid) : undefined) ??
-    delegateShare(stateKey);
-  return share === undefined
-    ? 0
-    : Math.max(-1, Math.min(1, 1 - 2 * (share - swing)));
-}
-
-function delegateShare(stateKey: string): number | undefined {
-  const rows = (
-    delegates as unknown as {
-      places: Record<
-        string,
-        { democraticPercent: number; republicanPercent: number }
-      >;
-    }
-  ).places;
-  const row = rows[stateKey.slice(3)];
-  if (!row) return undefined;
-  return (
-    row.democraticPercent / (row.democraticPercent + row.republicanPercent)
-  );
-}
 
 /** How far a person's personality leans right, by the facets the research links to ideology. */
 function personalityLean(

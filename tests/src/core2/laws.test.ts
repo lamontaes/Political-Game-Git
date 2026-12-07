@@ -20,7 +20,6 @@ import {
   lawInForce,
   openLaws,
 } from "../../../src/core2/modules/laws";
-import { setHistoryMode } from "../../../src/core2/electorate-century";
 import { resolveLawInForce } from "../../../src/core2/laws-in-force";
 import {
   lawChainForPlace,
@@ -376,53 +375,47 @@ describe("M1-01 laws in force, every level", () => {
       /preempts/,
     );
     expect(answer.value).toBeLessThan(2500);
-    // A real local ordinance where the state allows it governs above the state floor.
-    const local = (
-      research.localWage.rows as {
-        kind: string;
-        stateKey: string;
-        censusGeoid: string;
-        rate: number;
-        effectiveDate: string;
-        endDateExclusive: string | null;
-      }[]
-    ).filter(
-      (r) =>
-        r.kind === "city" &&
-        authority[r.stateKey]?.answer === "yes" &&
-        on(r, START),
-    );
-    const hash = parseInt(
-      createHash("sha256").update(`${seed}:local`).digest("hex").slice(0, 8),
-      16,
-    );
-    const city = local[hash % local.length]!;
-    // The research says this state allows a city its own wage, which is the
-    // law in a world opened "just like today"; a century world's grant is
-    // whatever its sessions left (CTO line 6993623183 on #9747).
-    setHistoryMode(seed, "today", START);
-    let cityCore: ReturnType<typeof world>;
-    try {
-      cityCore = world(city.censusGeoid);
-    } finally {
-      setHistoryMode(seed, "century");
-    }
-    const cityWage = lawInForce(coreAPI(cityCore), "minimum-wage");
+    // Once the state grants its cities their own wage, the same ordinance governs above the
+    // state's floor: a later state row on the authority, as a session's enactment writes it.
+    const authorityRows = api
+      .moduleState(LAWS_MODULE_ID)
+      .table("laws")
+      .query("bySeriesOnly", [
+        "local-minimum-wage-authority",
+      ]) as unknown as LawRowInput[];
+    const grant: LawRowInput = {
+      id: "fixture-grant",
+      jurisdiction: chain.stateKey,
+      level: "state",
+      series: "local-minimum-wage-authority",
+      tier: "general",
+      value: 1,
+      effectiveDate: "2025-06-01",
+      endDate: null,
+      source: "fixture",
+      retrieved: START,
+      estimate: false,
+    };
+    const granted = resolveLawInForce({
+      series: "minimum-wage",
+      chain,
+      date: START,
+      rows: [...rows, ordinance],
+      authorityRows: [
+        ...authorityRows.filter((r) => r.jurisdiction !== chain.stateKey),
+        grant,
+      ],
+    });
     govReport(
       "laws",
       JSON.stringify({
         preemptingPlace: place.displayName,
-        localOrdinance: lawChain(coreAPI(cityCore)).placeName,
-        governing: cityWage.governing?.level,
-        value: cityWage.value,
+        governing: granted.governing?.level,
+        value: granted.value,
       }),
     );
-    expect(cityWage.value).toBe(
-      Math.max(
-        Math.round(city.rate * 100),
-        cityWage.levels.find((l) => l.level === "state")?.row?.value ?? 0,
-      ),
-    );
+    expect(granted.governing?.level).toBe("city");
+    expect(granted.value).toBe(2500);
   });
 
   it("a phase not yet in effect doesn't apply until its date, then takes effect and raises a named worker", () => {

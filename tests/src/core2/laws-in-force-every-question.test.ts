@@ -62,7 +62,7 @@ it("every policy question's law in force is read at each level by record id, by 
       (l) => l.level === level,
     )?.jurisdiction;
     // The answer the world opened with: the century's law where its bodies decide the
-    // question (CTO line 6935086070 on #9747), else the research's ("just like today").
+    // question (CTO line 6935086070 on #9747), else the research's until the century enacts every question.
     const century = jurisdiction
       ? centuryLaw(place.seed, jurisdiction, question)
       : undefined;

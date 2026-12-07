@@ -1,12 +1,11 @@
 /**
  * Personality in the ballot measures engine (civic family): a voter's lean
  * toward change over keeping things as they are adds to their support for a
- * measure. A drawn place in a state with a measure on its November 2026
- * ballot (the state and place come from the seed), every resident a full
- * person. No study gives a size for this, so the decision runs at the
- * general weight.
+ * measure. A drawn place from all 56 (the seed picks it), with a made-up
+ * measure put on its state's November ballot through the engine's own front
+ * door, every resident a full person. No study gives a size for this, so the
+ * decision runs at the general weight.
  */
-import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildPopulation } from "../../../../src/core2/population";
 import { advanceCore, createLifeCore } from "../../../../src/core2/life";
@@ -14,53 +13,27 @@ import { coreAPI } from "../../../../src/core2/state";
 import { openLaws } from "../../../../src/core2/modules/laws";
 import { openCampaigns } from "../../../../src/core2/modules/campaigns";
 import { openOffices } from "../../../../src/core2/modules/offices";
-import {
-  openElections,
-  setHistoryMode,
-} from "../../../../src/core2/modules/elections";
+import { openElections } from "../../../../src/core2/modules/elections";
 import { openParties } from "../../../../src/core2/modules/parties";
 import { openVoting } from "../../../../src/core2/modules/voting";
 import {
   measuresOf,
   measureVoteOf,
   openBallotMeasures,
+  putOnBallot,
 } from "../../../../src/core2/modules/ballot-measures";
 import { decisionLean } from "../../../../src/core2/trait-decisions";
 import { weightOf } from "../../../support/trait-test-kit";
-import measures from "../../../../src/core2/data/elections/ballot-measures.json" with { type: "json" };
-import { searchCorePlaces } from "../../../../src/core2/place-lookup";
+import { drawPlace } from "../../../../scripts/core2-year/place";
 
 const START = "2026-10-26";
 const SEED = process.env.GOLDEN_PATH_SEED ?? "d3";
-const pick = <T>(list: readonly T[], salt: string): T =>
-  list[
-    parseInt(
-      createHash("sha256").update(`${SEED}:${salt}`).digest("hex").slice(0, 8),
-      16,
-    ) % list.length
-  ]!;
-const states = [
-  ...new Set(
-    measures.measures
-      .filter((m) => m.electionDate > START)
-      .map((m) => m.stateKey),
-  ),
-].sort();
+const place = drawPlace(SEED, "ballot-measures-traits");
 
 describe("ballot-measures.vote reads the voter's calibrated lean toward change", () => {
   it("each voter's support carries their trait term, and the ones who lean toward change back a measure more than the ones who lean toward keeping things", () => {
-    const state = pick(states, "state");
-    const key = pick(
-      [
-        ...searchCorePlaces("", Number.MAX_SAFE_INTEGER, {
-          stateJurisdictionKey: state,
-          scope: "locality",
-        }),
-      ].sort((a, b) => a.key.localeCompare(b.key)),
-      "place",
-    ).key;
-    // Real measures are read only by a world started from today's record.
-    setHistoryMode(SEED, "today");
+    const state = place.state;
+    const key = place.key;
     const core = createLifeCore(
       buildPopulation({
         seed: SEED,
@@ -77,6 +50,19 @@ describe("ballot-measures.vote reads the voter's calibrated lean toward change",
     openVoting(core);
     openBallotMeasures(core);
     const api = coreAPI(core);
+    putOnBallot(api, {
+      id: `measure:test:${state}`,
+      stateKey: state,
+      title: "Test measure on mail voting",
+      kind: "legislative referral",
+      question: "us-policy-positions:government-operations.all-mail-voting",
+      yesMeans: "enact",
+      electionDate: "2026-11-03",
+      passShare: 0.5,
+      passRule: "simple majority",
+      enactsOnApproval: true,
+      source: "Put on the ballot by the test to show voters weigh it",
+    });
     // The town's own state's measures are decided by its named voters.
     const onBallot = measuresOf(api).filter((m) => m.stateKey === state);
     expect(onBallot.length, `${state} ${key}`).toBeGreaterThan(0);
@@ -111,5 +97,5 @@ describe("ballot-measures.vote reads the voter's calibrated lean toward change",
     expect(yes.length).toBeGreaterThan(0);
     expect(no.length).toBeGreaterThan(0);
     expect(mean(yes)).toBeGreaterThan(mean(no));
-  });
+  }, 180_000);
 });

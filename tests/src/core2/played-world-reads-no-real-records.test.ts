@@ -1,7 +1,6 @@
 /**
- * Only the "Just like today" start may read real present-day tables (owner,
- * Dec 6, 2026: "It needs to come from the game ... when you start the game").
- * A world whose history runs from 1925 opens from its own record:
+ * No real figures in the game (owner, Dec 7, 2026: "It's all simulated by the
+ * game"). Every world's history runs from 1925 and it opens from its own record:
  *
  * - no real upcoming ballot measure is on any ballot;
  * - no official's party or lean comes from today's researched holders or the
@@ -22,17 +21,14 @@ import {
   CAMPAIGNS_MODULE_ID,
   townLean,
 } from "../../../src/core2/modules/campaigns";
-import {
-  centurySignedLean,
-  historyMode,
-} from "../../../src/core2/modules/elections";
+import { centurySignedLean } from "../../../src/core2/modules/elections";
 import { OFFICIALS_MODULE_ID } from "../../../src/core2/modules/officials";
 import { townDistrict } from "../../../src/core2/offices-state";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.CENTURY_READS_SEED ?? randomBytes(8).toString("hex");
 
-/** Labels a reader writes when it reads a today table. */
+/** Labels a reader would write if it read a real 2024 or 2026 table. */
 const TODAY_LABELS = [
   "unrecorded-holder-parties-2026",
   "the party that carried the state in 2024",
@@ -41,15 +37,14 @@ const TODAY_LABELS = [
   "state's 2024 presidential vote",
 ];
 
-it(`a world started in 1925 reads none of today's tables (seed ${seed})`, () => {
-  const place = drawPlace(seed, "century-reads-no-today-tables");
+it(`a played world reads no real 2024 vote, roster or ballot measure (seed ${seed})`, () => {
+  const place = drawPlace(seed, "played-world-reads-no-real-records");
   const where = `${place.name} (${place.key}), seed ${place.seed}`;
   const { core } = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: place.key,
   });
   const api = coreAPI(core);
-  expect(historyMode(core.seed), where).toBe("century");
 
   const measures = api
     .moduleState(BALLOT_MEASURES_MODULE_ID)
