@@ -252,7 +252,6 @@ export interface BudgetRow {
   readonly adoptedBy: BudgetAdoption;
   readonly revenueMinor: Readonly<Record<string, number>>;
   readonly spendingMinor: Readonly<Record<string, number>>;
-  readonly source: string;
   /** Another state's budget: the country tier's row whose ledger it is a view of (outside-budgets). */
   readonly ledgerId?: string;
   /**
@@ -399,7 +398,7 @@ function budgetHistory(
       source: {
         tag: "ESTIMATED",
         asOf: api.state.date,
-        citation: `Budget record ${budget.id}: ${budget.source}`,
+        citation: `Budget record ${budget.id}`,
         estimatedFrom:
           "The opening's carried budget and its adoption date, as the world recorded them.",
       },
@@ -602,7 +601,6 @@ interface BaseRow {
   readonly stopgapId?: string;
   /** The nation's statement is whole dollars, not dollars a resident. */
   readonly totalDollars?: boolean;
-  readonly source?: string;
 }
 const bases = budgetBases as unknown as {
   calibration: { factor: number };
@@ -831,19 +829,14 @@ function budgetFor(
     ...published,
     revenueMinor: moved(published.revenueMinor),
     spendingMinor: moved(published.spendingMinor),
-    source: `${published.source}; this world's lines, drawn around it (budgetWorldLineSpreadShare)`,
   };
 }
 
-const BASES_SOURCE =
-  "data/research/money/public-budget-bases.json (Census state and local finances, fiscal 2022, calibrated to the opening year)";
 const FEDERAL_ROW: BaseRow = {
   revenue: (federal as unknown as { receipts: Record<string, number> })
     .receipts,
   spending: (federal as unknown as { outlays: Record<string, number> }).outlays,
   totalDollars: true,
-  source:
-    "U.S. Treasury, Monthly Treasury Statement, fiscal 2025 (data/research/money/federal-budget-fy2025.json)",
 };
 /** Every government's base row for a place, by row name: the nation's and the place's own. */
 function baseRowsOf(stateKey: string): Partial<Record<BaseRowName, BaseRow>> {
@@ -871,7 +864,6 @@ function islandMunicipalityRow(
       revenue: { intergovernmental: aid },
       spending: { administration: aid },
       stopgapId: "SG-GOV-island-municipality-budget",
-      source: own.state?.source,
     },
   };
 }
@@ -904,7 +896,6 @@ export function publishedBudgetFor(
     Object.fromEntries(Object.entries(side).map(([k, v]) => [k, amount(v)]));
   const revenue = lines(row?.revenue);
   const spending = lines(row?.spending);
-  const source = row?.source ?? BASES_SOURCE;
   const startsOn = `${fiscalYear}-${gov.fiscalYearStart}`;
   return {
     id: `budget:${gov.id}:${fiscalYear}`,
@@ -915,7 +906,6 @@ export function publishedBudgetFor(
     adoptedBy,
     revenueMinor: revenue,
     spendingMinor: spending,
-    source,
   };
 }
 
@@ -1130,8 +1120,7 @@ function scheduleOutsideRevenue(api: CoreAPI, after: string): void {
     kind: "outside-revenue",
     source: {
       tag: "ESTIMATED",
-      citation:
-        "Census per-resident revenue and spending (public-budget-bases.json); Treasury fiscal 2025 statement (federal-budget-fy2025.json)",
+      citation: "Outside governments' monthly revenue and spending",
       asOf: api.state.date,
       estimatedFrom: "SG-GOV-outside-revenue-monthly",
     },

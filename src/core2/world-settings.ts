@@ -3,9 +3,9 @@ import type { CoreInput } from "./types";
 
 /** Population, past, civic records, the player's peers and circle, then the economy. */
 /**
- * Custom-world settings (M6-04). A new game uses real data unless the player
- * changes something; every setting is recorded on the world so engines and
- * screens can show it as the player's choice, not as real data.
+ * Custom-world settings (M6-04). A new game's world makes its own values;
+ * these settings move them, and every setting is recorded on the world so
+ * engines and screens can show it as the player's choice.
  */
 export interface WorldSettings {
   /** Residents generated (at least), default from targetPopulation. */
@@ -120,7 +120,7 @@ export function applyOpeningSettings(
         ? input.gaps
         : [
             ...input.gaps,
-            `Custom world: the player changed real data (${Object.keys(settings).join(", ")}); see placeMetadata.worldSettings.`,
+            `Custom world: the player changed the world's settings (${Object.keys(settings).join(", ")}); see placeMetadata.worldSettings.`,
           ],
     people:
       cash === 1

@@ -74,11 +74,7 @@ import {
   type Zoning,
 } from "../housing-construction";
 import { countUnmetBuyer, takeHomes } from "../housing-listings";
-import {
-  ACS_VALUE_DATE,
-  housingWorldOffset,
-  type PriceLevel,
-} from "../housing-prices";
+import { housingWorldOffset, type PriceLevel } from "../housing-prices";
 import { economyMonthBefore } from "../housing-price-path";
 import {
   countBuyer,
@@ -236,7 +232,6 @@ interface IslandArea {
   readonly ownerShare: number;
   readonly medianRentUsd: number;
   readonly medianValueUsd: number;
-  readonly valueDate: string;
 }
 const ISLAND_AREAS = (
   housingData as unknown as {
@@ -248,10 +243,6 @@ function islandAreaOf(county: string): IslandArea | undefined {
   return county.startsWith(`${NATION}:`)
     ? ISLAND_AREAS[`US-${county.slice(NATION.length + 1)}`]
     : undefined;
-}
-/** The date a county's median home value stands at: the census for an island area, else the ACS window's middle. */
-export function valueDateOf(county: string): string {
-  return islandAreaOf(county)?.valueDate ?? ACS_VALUE_DATE;
 }
 function nationTenure(town: { county: string }): [number, number] | undefined {
   if (!town.county.startsWith(`${NATION}:`)) return undefined;
