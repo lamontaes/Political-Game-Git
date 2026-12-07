@@ -380,8 +380,7 @@ export const LOCAL_POWER_PREFIX = "local-power:";
  * Whether the town's state bars its places from making their own rule on a
  * policy question on a date. The state's own law decides: a state bill that
  * bars (0) or grants (1) the power is a row on `local-power:<question>`, in
- * force from its effective date; with none, the researched starting answer
- * (`preempts`, data/research/laws/starting-law-2026) is the law in force.
+ * force from its effective date; with none, the state has not barred it.
  */
 export function localPowerBarred(
   api: CoreAPI,
@@ -389,18 +388,14 @@ export function localPowerBarred(
   date: string = api.state.date,
 ): boolean {
   const series = `${LOCAL_POWER_PREFIX}${question}`;
-  // Most questions have no grant/bar act yet. An empty series cannot change
-  // the researched starting rule; do not build an empty answer for each read.
+  // Most questions have no grant/bar act yet; do not build an empty answer
+  // for each read.
   const row = seriesRows(api, series).length
     ? lawInForce(api, series, date).levels.find(
         (level) => level.level === "state",
       )?.row
     : undefined;
-  if (row && row.value !== null) return row.value === 0;
-  return (
-    POLICY_QUESTIONS[question]?.answers[lawChain(api).stateKey]?.preempts ===
-    true
-  );
+  return row?.value === 0;
 }
 
 /** Today's answers by series, kept while the laws engine's tables are unwritten. */

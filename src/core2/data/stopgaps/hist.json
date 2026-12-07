@@ -268,11 +268,22 @@
     "id": "SG-HIST-century-federal-mandates",
     "kind": "missing-mechanic",
     "file": "src/core2/modules/laws.ts",
-    "whatItFakes": "In a century world no federal law reaches a state policy question: the century's Congress votes only the federal questions, so a state's own law stands alone on day one.",
-    "why": "Which federal statutes preempt a state's law on a question is the research's real record; the century's Congress has not yet been given those questions to vote.",
+    "whatItFakes": "No federal law reaches a state policy question: the century's Congress votes only the federal questions, so a state's own law stands alone on day one.",
+    "why": "No real federal statute is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's Congress has not yet been given the state questions to vote.",
     "addedBy": "History lane (claude/history-laws)",
     "addedAt": "2026-11-17",
     "replacement": "The century's Congress votes the state questions federal law can reach, by the question's preemption rule, and its enactments load beside each state's law.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-nonpartisan-chambers",
+    "kind": "missing-mechanic",
+    "file": "src/core2/modules/laws.ts",
+    "whatItFakes": "A state whose legislature is elected without party labels (Nebraska, American Samoa) opens with no law of its own on any policy question: the century seats only chambers elected on the two national sides, so no session of that state ever sits.",
+    "why": "No real state's law is read (owner, Dec 7, 2026: \"It's all simulated by the game\"), and the century has no nonpartisan chamber yet to enact one.",
+    "addedBy": "claude/real-figures-3-starting-law",
+    "addedAt": "2026-12-07",
+    "replacement": "The century seats nonpartisan chambers (members with leans and no party side) and sits their sessions through the same session vote, so every state's law on day one is its own history's.",
     "status": "open"
   },
   {

@@ -56,11 +56,11 @@ import {
   LAWS_MODULE_ID,
   lawChain,
   lawInForce,
-  POLICY_QUESTIONS,
   webReach,
   yesLevels,
 } from "./laws";
 import { lawApplied } from "../law-reach/applied";
+import { centuryLaw } from "./elections";
 import lawParameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
 
 const CREDIT_PULL = "credit:pull";
@@ -183,15 +183,6 @@ export function townBankFor(input: CoreInput): TownBank | undefined {
 }
 
 type SmallDollarProduct = "payday" | "installment";
-interface SmallDollarRow {
-  apr: number;
-  product: SmallDollarProduct;
-  source: string;
-}
-const SMALL_DOLLAR_SOURCES = smallDollarData.sources as Record<
-  string,
-  { tag: "SOURCED" | "ESTIMATED"; citation: string }
->;
 
 /** What a state's law and the sourced table say of a small-dollar lender in it. */
 export interface SmallDollarTerms {
@@ -199,37 +190,24 @@ export interface SmallDollarTerms {
   product: SmallDollarProduct;
   /** The annual rate (a ratio) the product's fee schedule works out to. */
   annualRate: number;
-  /** The table's source key (crl, nclc), or fallback for a state it prints no rate for. */
+  /** Where the rate comes from: the product's typical rate (fallback). */
   source: string;
   tag: "SOURCED" | "ESTIMATED";
 }
 
 /**
- * A small-dollar lender operates in a state only where the state's starting
- * answer to the consumer-loan cap question is no (a 36 percent cap ends
- * payday lending): the one record of which states allow them is the starting
- * law (data/research/laws/starting-law-2026). Its rate is the table's for the
- * state, else the national typical rate as an estimate. Undefined where the
- * state's law ends the product.
+ * A small-dollar lender operates in a state only where the state's law does
+ * not cap consumer loan rates (a 36 percent cap ends payday lending): the law
+ * the world's own century left the state, never a real state's. It charges
+ * the product's typical rate, an estimate. Undefined where the law ends it.
  */
 export function smallDollarTerms(
+  seed: string,
   stateKey: string | undefined,
 ): SmallDollarTerms | undefined {
   if (!stateKey) return undefined;
-  const answer =
-    POLICY_QUESTIONS[smallDollarData.question]?.answers[stateKey]?.answer;
-  if (answer !== smallDollarData.allowedWhenStartingAnswer) return undefined;
-  const row = (smallDollarData.states as Record<string, SmallDollarRow>)[
-    stateKey
-  ];
-  if (row)
-    return {
-      stateKey,
-      product: row.product,
-      annualRate: row.apr,
-      source: row.source,
-      tag: SMALL_DOLLAR_SOURCES[row.source]!.tag,
-    };
+  if (centuryLaw(seed, stateKey, smallDollarData.question)?.value === 1)
+    return undefined;
   return {
     stateKey,
     product: "payday",
@@ -275,7 +253,7 @@ export function smallDollarLenderFor(
   bank: TownBank,
 ): SmallDollarLender | undefined {
   const key = input.placeMetadata?.placeKey;
-  const terms = smallDollarTerms(placeStateKey(key) ?? undefined);
+  const terms = smallDollarTerms(input.seed, placeStateKey(key) ?? undefined);
   if (!terms) return undefined;
   const households = townHouseholds(input, bank.placeId);
   const borrowers =
@@ -991,6 +969,7 @@ export const CREDIT_MODULE: CoreModule = {
       (row) => row.kind === smallDollarData.lenderKind,
     );
     const terms = smallDollarTerms(
+      api.state.seed,
       placeStateKey(core(api).placeMetadata?.placeKey) ?? undefined,
     );
     if (small && terms)
@@ -2054,9 +2033,9 @@ function askStorefront(run: ApplicationRun, quote: ShortfallQuote): void {
     principal,
     true,
     {
-      tag: lender.rateSource === "fallback" ? "ESTIMATED" : "SOURCED",
+      tag: "ESTIMATED",
       asOf: c.date,
-      citation: `${smallDollarData.sources[lender.rateSource as "crl" | "nclc"]?.citation ?? "CFPB, Payday Loans and Deposit Advance Products (2013)"}`,
+      citation: "CFPB, Payday Loans and Deposit Advance Products (2013)",
       estimatedFrom: `A ${lender.product} loan quoted at ${quoted}, from the lender's ${lender.annualRate}${lawId ? ` under ${lawId}` : ""}, a share of the household's documented monthly pay.`,
     },
   );
