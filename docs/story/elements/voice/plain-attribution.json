@@ -15,7 +15,7 @@
   "weights": {
     "address": 1.0
   },
-  "usedBy": [],
+  "usedBy": ["news-address"],
   "turns": [
     {
       "name": "a description instead of a name",

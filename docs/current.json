@@ -3761,52 +3761,16 @@
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     },
     {
-      "old": "data/english/parts/outline-news.json",
-      "now": "data/english/parts/news.json and data/english/parts/headlines.json: the news stories the game prints are worded by the newscast engine from those banks (src/bench/printed-words.ts builds their facts)",
-      "when": "2026-12-07",
-      "why": "The outline planner's news kinds (news-address, news-roll-call and their headlines) had no caller in src/ or data/, so these 168 lines could never print."
-    },
-    {
-      "old": "data/english/parts/outline-journal.json",
-      "now": "data/english/parts/journal.json: the Journal's chapters are worded by the Journal's own composer (src/director/journal.ts)",
-      "when": "2026-12-07",
-      "why": "The journal-chapter-open outline kind had no caller: src/director/journal.ts never reaches the planner and the reader the row named, src/director/journal-chapter-open.ts, was already gone."
-    },
-    {
-      "old": "data/english/parts/outline-diary.json",
-      "now": "nothing stands in its place: the Journal's evening entry is worded by src/director/journal.ts and its own bank, data/english/parts/journal.json",
-      "when": "2026-12-07",
-      "why": "The journal-evening outline kind had no caller: the reader the data named, src/director/journal-evening.ts, was already gone."
-    },
-    {
-      "old": "scripts/sameness/news-inputs.ts",
-      "now": "nothing stands in its place: it wrote the sameness inputs for the news outline kinds, deleted with them",
-      "when": "2026-12-07",
-      "why": "The news outline kinds it fed are gone."
-    },
-    {
-      "old": "scripts/sameness/inputs/news-address-six.jsonl",
-      "now": "nothing stands in its place: the news outline kinds it was the gate input for are deleted",
-      "when": "2026-12-07",
-      "why": "Written by scripts/sameness/news-inputs.ts, deleted with it."
-    },
-    {
-      "old": "scripts/sameness/inputs/news-address-headline-six.jsonl",
-      "now": "nothing stands in its place: the news outline kinds it was the gate input for are deleted",
-      "when": "2026-12-07",
-      "why": "Written by scripts/sameness/news-inputs.ts, deleted with it."
-    },
-    {
       "old": "scripts/sameness/inputs/news-roll-call-six.jsonl",
-      "now": "nothing stands in its place: the news outline kinds it was the gate input for are deleted",
+      "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
       "when": "2026-12-07",
-      "why": "Written by scripts/sameness/news-inputs.ts, deleted with it."
+      "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
     },
     {
       "old": "scripts/sameness/inputs/news-roll-call-headline-six.jsonl",
-      "now": "nothing stands in its place: the news outline kinds it was the gate input for are deleted",
+      "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
       "when": "2026-12-07",
-      "why": "Written by scripts/sameness/news-inputs.ts, deleted with it."
+      "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
     }
   ]
 }

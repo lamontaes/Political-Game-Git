@@ -27,7 +27,10 @@ import outlineLoadingBank from "../../data/english/parts/outline-loading.json" w
 import outlineCallBank from "../../data/english/parts/outline-call.json" with { type: "json" };
 import outlineLocalBank from "../../data/english/parts/outline-local.json" with { type: "json" };
 import outlineThemeBank from "../../data/english/parts/outline-theme.json" with { type: "json" };
+import outlineDiaryBank from "../../data/english/parts/outline-diary.json" with { type: "json" };
 import outlineTalkBank from "../../data/english/parts/outline-talk.json" with { type: "json" };
+import outlineNewsBank from "../../data/english/parts/outline-news.json" with { type: "json" };
+import outlineJournalBank from "../../data/english/parts/outline-journal.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
@@ -106,7 +109,7 @@ interface OutlineRow {
     Record<
       string,
       {
-        readonly said: string;
+        readonly said?: string;
         readonly endings?: Readonly<Record<string, string>>;
       }
     >
@@ -210,6 +213,17 @@ interface TellingUse {
 export const DISASTER_WORDS: Readonly<Record<string, string>> =
   OUTLINES.disasterWords;
 
+/** The Journal's first evening's settings (outlines.json `journalEvening`), read by src/director/journal-evening.ts. */
+export const JOURNAL_EVENING = (
+  outlineData as unknown as {
+    journalEvening: {
+      watchersNamed: { value: number };
+      self: { subject: string; object: string };
+      letterDays: { value: number };
+    };
+  }
+).journalEvening;
+
 /** One piece of the planner's bank. */
 interface TellingPart {
   readonly key: string;
@@ -231,7 +245,10 @@ export const OUTLINE_BANK_PARTS: readonly TellingPart[] = [
   outlineCallBank,
   outlineThemeBank,
   outlineLocalBank,
+  outlineDiaryBank,
   outlineTalkBank,
+  outlineNewsBank,
+  outlineJournalBank,
 ].flatMap((bank) => (bank as unknown as { parts: TellingPart[] }).parts);
 
 const PARTS: readonly TellingPart[] = admittedParts(OUTLINE_BANK_PARTS);

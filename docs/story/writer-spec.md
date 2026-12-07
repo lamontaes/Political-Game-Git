@@ -106,6 +106,7 @@ npx vitest run tests/guards/english tests/english-parts-banks.test.ts tests/src/
 KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-six.jsonl
 SIXES=10 KIND=inaugural node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/inaugural-drawn.jsonl
 BANK=data/english/parts/<your bank>.json KIND=<kind> node --import tsx scripts/sameness/draw-count.ts scripts/sameness/inputs/<kind>-drawn.jsonl
+KIND=journal-evening node --import tsx scripts/sameness/gate.ts scripts/sameness/inputs/journal-evening-six.jsonl
 SEEDS=aecea4,66265b,bd3806,2d2283,3c42e6,d8e52e node --import tsx scripts/words/first-evening-packet.ts > packet.md
 ```
 
@@ -171,6 +172,24 @@ SEEDS=aecea4,66265b,bd3806,2d2283,3c42e6,d8e52e node --import tsx scripts/words/
 - **Then:** the governor's and mayor's addresses. They aren't on the planner yet; the Story lead will add their spec.
 - **Target:** 20 or more lines per move that's said in most addresses (`value`, `send-off`, `creed`, `pledge`, `stand`, `stand-reason`).
 
+### Diary: `data/english/parts/outline-diary.json`
+
+The Journal's entry for the first evening, written in the first person and in the past tense (`kind: "written"`).
+
+- **Moves:**
+
+  | Move      | Requires                                                                                                        | Follows               |
+  | --------- | --------------------------------------------------------------------------------------------------------------- | --------------------- |
+  | `watched` | `we` / `us` / `watched-many` / `alone`, and `president-name`                                                    |                       |
+  | `stance`  | `about` and `president-for` / `president-against` (with `law-in-force`: "means to keep", "wants to get rid of") | start, watched, said  |
+  | `said`    | `theme-name`                                                                                                    | watched, said, stance |
+  | `mine`    | `stand-with` / `stand-against` / `stand-unsure`, and `theme-short` or `about`                                   | said, stance          |
+  | `ahead`   | `place`                                                                                                         |                       |
+
+- **Your side:** the player's side is written only where they gave it at the table. The `mine` lines are the point of the entry.
+- **Then:** a week as a paragraph. The Story lead will add its spec.
+- **Target:** 20 or more per move, no two sharing a frame. Now: 2 to 7 per move.
+
 ### Talk at home: `data/english/parts/outline-talk.json`
 
 The housemate's word on the address, and the player's replies.
@@ -188,6 +207,15 @@ The housemate's word on the address, and the player's replies.
   - Every reply set must hold two or more replies. The "changed my mind" pair landed in 76d4b89.
   - Write replies there in your branch; only you touch that file.
 - **Target:** 20 or more per lead and verdict move. Every reply set has two or more replies.
+
+### News: `data/english/parts/outline-news.json`
+
+A story's lede and body (`kind: "written"`).
+
+- **Kinds:** `news-address` and `news-address-headline` (the inaugural's story), told by `composeNewsStory` in `src/english/english-newscast.ts`.
+- **Their facts** are built by the address builder in `src/bench/printed-words.ts`: `name`, `surname`, `date`, `about`, `president-for` / `president-against`, `quote`.
+- **No headline repeats its lede.**
+- **Then:** the story kinds the packet shows most (a business opens, break-ins, the jobless rate, a council vote). They're worded from `news.json` and `headlines.json` today and move onto the planner. The Story lead will add their kinds to `outlines.json` as you reach them.
 
 ## Scenes: one engine, depth in what plays (the CTO, Nov 24, 13:51Z: "Depth, not breadth")
 
