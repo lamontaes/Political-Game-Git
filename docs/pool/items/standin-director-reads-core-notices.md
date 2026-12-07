@@ -22,7 +22,7 @@ root: design-director-on-core2
 
 **Cause.** Found in code: src/director/ledger.ts, the call to appraiseEvent near line 1751 (stand-in SG-P13-appraisal-recompute) repeats what src/core2/modules/life.ts onEvent (line 481 to 489) already computes and publishes with api.publishEventAppraisal; the module hook onEventAppraisal exists (src/core2/types.ts line 1035) and the director module does not use it. The tie read at ledger.ts line 970 (stand-in SG-P13-tie-day-order) loops over every relationship at day end, while the core's relationship-change notice (module hook onRelationshipChange, used at ledger.ts line 1880 only to re-rate) arrives at each change.
 
-**Fix.** Add an onEventAppraisal hook to the director module that stores, for each watched person and event, the mood and stress the core published; in the reach code near line 1751 read that stored receipt for people who learned of the event and drop the appraiseEvent call. In onRelationshipChange, queue each change (person, other, new level, day order number) for the watched person; make the day-end tie read consume that queue in order instead of looping every relationship. Delete both directorStopgap calls and mark both stand-ins resolved in src/director/data/stopgaps.json. Keep the ledger's output identical: the moments, thread turns and ratings of a played year must match before and after, apart from tie changes now carrying their order. Cost: it only stores what the core already publishes and visits only the persons whose ties changed, so a played year stays inside the two-minute bar.
+**Fix.** Add an onEventAppraisal hook to the director module that stores, for each watched person and event, the mood and stress the core published; in the reach code near line 1751 read that stored receipt for people who learned of the event and drop the appraiseEvent call. In onRelationshipChange, queue each change (person, other, new level, day order number) for the watched person; make the day-end tie read consume that queue in order instead of looping every relationship. Delete both directorStopgap calls and mark both stand-ins resolved in src/core2/data/stopgaps/p13.json. Keep the ledger's output identical: the moments, thread turns and ratings of a played year must match before and after, apart from tie changes now carrying their order. Cost: it only stores what the core already publishes and visits only the persons whose ties changed, so a played year stays inside the two-minute bar.
 
 **Time box.** 5 hours for one Sonnet session.
 
@@ -32,4 +32,4 @@ root: design-director-on-core2
 
 **Waits on.** Nothing.
 
-**Files.** src/director/ledger.ts, src/core2/modules/life.ts, src/core2/types.ts, src/director/data/stopgaps.json
+**Files.** src/director/ledger.ts, src/core2/modules/life.ts, src/core2/types.ts, src/core2/data/stopgaps/p13.json

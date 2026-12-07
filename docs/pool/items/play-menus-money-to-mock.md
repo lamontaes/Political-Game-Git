@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:02:01.323Z
 
 **Rules.** Screen to mock: the screen follows the Nov 5 menu look and the shared kit parts (plate, fact plates, one chart style), never a one-off renderer. No hand-written player text: every label comes from the controls words and every figure from a record, rounded for reading. Replace, never layer: the old line-list Money screen is deleted.
 
-**Done when.** In a drawn place played into its third month at 1440 by 900, named with its seed, Money shows the cash in large type, one column per month the credit engine reviewed, the household's last month as a ring with each reason's share, the home with its worth or rent, and what is owned and owed as plates, all read from `/api/bank` records, with no figure contradicting another and nothing scrolling; screenshots beside the mock land in `docs/play-first/shots/play-menus-money/`.
+**Done when.** In a drawn place played into its third month at 1440 by 900, named with its seed, Money shows the cash in large type, one column per month the credit engine reviewed, the household's last month as a ring with each reason's share, the home with its worth or rent, and what is owned and owed as plates, all read from `/api/bank` records, with no figure contradicting another and nothing scrolling; screenshots beside the mock land in `docs/play-first/shots/play-menus-money/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 

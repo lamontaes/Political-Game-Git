@@ -76,6 +76,10 @@ interface JournalWordRow {
   sameDay?: string;
   /** A fact told once: a later moment with the same text for it is skipped. */
   oncePer?: string;
+  /** A row that sums up a run: one person is never told in a wording used for them before. */
+  wordOnce?: boolean;
+  /** The stage a run's first told line takes, whatever came before the Journal began. */
+  firstToldStage?: string;
   /** What happens around a young person (a death, a move): their age frames it. */
   framesAge?: boolean;
   /** The kind of look-back the moment takes: only a memorable one for a birth. */
@@ -109,6 +113,8 @@ interface RowShape {
   turnFor?: JournalWordRow["turnFor"];
   sameDay?: string;
   oncePer?: string;
+  wordOnce?: boolean;
+  firstToldStage?: string;
   framesAge?: boolean;
   lookBack?: "memorable";
   /** The line says its own time ("Today I turned eighteen."): no words of time passed open it. */
@@ -135,6 +141,7 @@ export interface JournalRows {
   metRelations?: JournalWords["metRelations"];
   countWords: JournalWords["countWords"];
   manyTimes: string;
+  seasonWords?: JournalWords["seasonWords"];
   billForms?: JournalWords["billForms"];
   lines: readonly RowShape[];
   firstTitle: JournalWords["firstTitle"];
@@ -166,6 +173,8 @@ export interface JournalWords {
   metRelations?: readonly string[];
   countWords: readonly string[];
   manyTimes: string;
+  /** The season each month is in, January first, as the person says it ("summer"). */
+  seasonWords?: readonly string[];
   /** The word a bill's form goes by before its number ("Ordinance 2027-3"). */
   billForms?: Readonly<Record<string, string>>;
   lines: readonly JournalWordRow[];
@@ -644,6 +653,20 @@ export function memberOfBody(
     (seatWords.memberBodies as Readonly<Record<string, string>>)[
       last.toLowerCase()
     ] ?? null
+  );
+}
+
+/**
+ * A seat said again in a scene, after its full words (`seat-words.json`
+ * `again`: "the council seat", "the mayor's job"): the first row whose words
+ * the seat's own words hold, or null where none does.
+ */
+export function seatAgain(said: string): string | null {
+  const lower = said.toLowerCase();
+  return (
+    (seatWords.again as readonly { has: string; said: string }[]).find((row) =>
+      lower.includes(row.has),
+    )?.said ?? null
   );
 }
 

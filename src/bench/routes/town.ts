@@ -22,6 +22,7 @@ import { personOrFillIn } from "../../core2/state";
 import { openingsView } from "../openings";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import type { Route } from "../session-state";
+import type { PersonId } from "../../core2/types";
 import {
   namesFor,
   requireCore,
@@ -74,7 +75,7 @@ export const townRoutes: readonly Route[] = [
         picture: there.backdrop.url,
         who: there.people
           .filter((person) => person.personId !== id)
-          .map((person) => person.name),
+          .map((person) => ({ personId: person.personId, name: person.name })),
       });
       return;
     },
@@ -130,8 +131,25 @@ export const townRoutes: readonly Route[] = [
       state.visit = arrived
         ? { organizationId: visit.organizationId, date: arrived.date }
         : undefined;
+      // Someone a waiting scene waits on is here: that scene plays now
+      // (director-a-waiting-scene-is-never-played, fix 3), as a talk with
+      // them would open it.
+      const met =
+        state.director && arrived
+          ? state.director.meetWaiting(
+              state.player.personId as PersonId,
+              Object.keys(visit.names).filter(
+                (id) => id !== state.player?.personId,
+              ) as PersonId[],
+              {
+                date: makeIsoDate(arrived.date),
+                minuteOfDay: arrived.minuteOfDay,
+              },
+            )
+          : undefined;
       send(200, {
         ...visit,
+        ...(met ? { sceneMomentId: met } : {}),
         ...(spent
           ? {
               packet: spent.packet,

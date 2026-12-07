@@ -1,7 +1,7 @@
 /**
  * What the words machine has read besides the rules' own words: the owner's
- * rulings about words from his rulings log, the playtest blocks, the prior
- * rulings and the play-first law (`data/english/rulings-read.json`), and his
+ * rulings about words from his rulings log, the playtest blocks and the
+ * play-first law (`data/english/rulings-read.json`), and his
  * grade notes, with the reason each note that no rule cites is not a rule
  * (`data/english/notes-not-rules.json`). Both files are read by the report of
  * `npm run words:rules`; `line-rules.test.ts` checks them.
@@ -45,6 +45,14 @@ interface NoteNotRule {
 export interface NotesNotRulesFile {
   readonly schema: "english-notes-not-rules/1";
   readonly about: string;
+  /**
+   * Phrases he says of many lines ("I don't like that"), each with why: four
+   * words that hold one are never a citation (the CTO, Dec 2, 7:51 p.m.).
+   */
+  readonly stockPhrases?: readonly {
+    readonly words: string;
+    readonly why: string;
+  }[];
   readonly notes: readonly NoteNotRule[];
 }
 
@@ -70,6 +78,15 @@ const normalWords = (text: string): string[] =>
     .match(/[a-z0-9']+/g) ?? [];
 
 const GRAM = 4;
+
+/**
+ * A voice note's heading, when he gave it and for which batch ("Oct 16,
+ * morning: batch 15 review:"), says where the note sits, not what he said:
+ * every note of a batch shares it, so a rule quoting one note of the batch
+ * shares four words with all of them ("liked" and "good" beside "a weird
+ * answer").
+ */
+const HEADING = /^(?:[^:]*:\s*)?batch \d+ review:\s*/i;
 const grams = (words: readonly string[]): string[] =>
   words
     .slice(0, Math.max(0, words.length - GRAM + 1))
@@ -91,19 +108,36 @@ export function gradeNotesOf(
 /**
  * Whether a rule cites the note: some four words of the note run through
  * the words a rule keeps from him (`from` and `examples`), or the whole note
- * sits inside one of them.
+ * sits inside one of them. Four words that hold a stock phrase (`stock`)
+ * cite nothing: he says them of many lines.
  */
-function noteMatcher(rules: readonly LineRule[]): (note: string) => boolean {
-  const sources = rules.flatMap((rule) => [
-    ...rule.from.map((entry) => normalWords(entry.words)),
-    ...(rule.examples ?? []).map((entry) => normalWords(entry.words)),
+function noteMatcher(
+  rules: readonly LineRule[],
+  stock: readonly string[] = [],
+): (note: string) => boolean {
+  const stockRuns = stock.map((words) => ` ${normalWords(words).join(" ")} `);
+  const cites = (gram: string) =>
+    !stockRuns.some((run) => ` ${gram} `.includes(run));
+  const said = rules.flatMap((rule) => [
+    ...rule.from.map((entry) => entry.words),
+    ...(rule.examples ?? []).map((entry) => entry.words),
   ]);
-  const seen = new Set(sources.flatMap(grams));
+  const sources = said.map(normalWords);
+  // The four words a note and a rule share are words he said, never the
+  // heading every note of a batch shares (`HEADING`).
+  const seen = new Set(
+    said.map((words) => normalWords(words.replace(HEADING, ""))).flatMap(grams),
+  );
   const padded = sources.map((words) => ` ${words.join(" ")} `);
   return (note) => {
     const words = normalWords(note);
     if (!words.length) return false;
-    if (grams(words).some((gram) => seen.has(gram))) return true;
+    if (
+      grams(normalWords(note.replace(HEADING, ""))).some(
+        (gram) => seen.has(gram) && cites(gram),
+      )
+    )
+      return true;
     const whole = ` ${words.join(" ")} `;
     return padded.some((source) => source.includes(whole));
   };
@@ -124,7 +158,6 @@ export interface ReadingReport {
 const PLACES: readonly [string, (source: string) => boolean][] = [
   ["OWNER-DECISIONS.md", (s) => s.includes("coordination/OWNER-DECISIONS.md")],
   ["playtest blocks", (s) => s.includes("coordination/playtest/")],
-  ["prior-rulings", (s) => s.includes("coordination/prior-rulings/")],
   ["play-first LAW.md", (s) => s.includes("play-first/LAW.md")],
 ];
 
@@ -135,7 +168,10 @@ export function readingOf(
   rulings: RulingsReadFile,
   reasons: NotesNotRulesFile,
 ): ReadingReport {
-  const attached = noteMatcher(rules);
+  const attached = noteMatcher(
+    rules,
+    (reasons.stockPhrases ?? []).map((phrase) => phrase.words),
+  );
   const why = new Map(
     reasons.notes.map((row) => [`${row.file}::${row.key}`, row]),
   );
