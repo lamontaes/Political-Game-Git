@@ -227,7 +227,6 @@ function writeBudget(
       ]),
     ),
     ledgerId: tierId(stateKey),
-    source: `The state's share of its governments' ledger in the country tier (${tierId(stateKey)}): income, profit and general sales tax lines from the tier's last ${state.whatMoved.length} months of each under the law in force, spending from the budget the ledger adopted, both at the shares the published FY${shares.baseYear} lines set; every other line is an estimate held at its published FY${shares.baseYear} value (${opening.source})`,
   };
   putBudget(api, budget);
 }
@@ -302,7 +301,6 @@ function disasterAid(api: CoreAPI, event: Readonly<CoreEventInput>): void {
       ...row.spendingMinor,
       otherPrograms: (row.spendingMinor.otherPrograms ?? 0) + aid,
     },
-    source: `${row.source}; plus the federal aid for disaster ${event.facts?.disasterNumber ?? event.id} (${event.id})`,
   });
 }
 

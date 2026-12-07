@@ -17,7 +17,6 @@ import {
   ownedHomes,
   publishedRentValueOf,
   rentValueOf,
-  valueDateOf,
 } from "../../../src/core2/modules/housing";
 import { searchCorePlaces } from "../../../src/core2/place-lookup";
 import { coreAPI } from "../../../src/core2/state";
@@ -31,7 +30,6 @@ const areas = housingData.islandAreas.areas as Record<
     ownerShare: number;
     medianRentUsd: number;
     medianValueUsd: number;
-    valueDate: string;
   }
 >;
 const pick = <T>(list: readonly T[], salt: string): T =>
@@ -89,16 +87,11 @@ describe("an island area's housing starts from its own Census 2020 row", () => {
           Math.min(row.ownerShare, 1 - row.ownerShare) +
           0.01,
       );
-      // Rent and value come from the area's own row, and the value is dated
-      // at the census (April 2020), so the price index moves it from there to
-      // the start for every owner's home.
+      // Rent and value come from the area's own row.
       expect(publishedRentValueOf(`nation:${state.slice(3)}`), where).toEqual([
         row.medianRentUsd,
         row.medianValueUsd,
       ]);
-      expect(valueDateOf(`nation:${state.slice(3)}`), where).toBe(
-        row.valueDate,
-      );
       expect(
         dwellings.filter((d) => d[1] === "own").every((d) => d[2] > 0) &&
           dwellings.filter((d) => d[1] === "rent").every((d) => d[2] > 0),

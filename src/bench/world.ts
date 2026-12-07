@@ -404,7 +404,7 @@ type BuildOptions = {
    * (a woman drawn with a husband is not made a man beside him).
    */
   playerGender?: string;
-  /** A custom world (M6-04): what the player changed from real data. */
+  /** A custom world (M6-04): the settings the player changed. */
   settings?: WorldSettings;
   /**
    * Days the world is built before its start date and run forward to it (src/core2/player-warm-up.ts), so

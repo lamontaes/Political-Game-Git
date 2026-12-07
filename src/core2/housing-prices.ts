@@ -50,9 +50,6 @@ export function housingWorldOffset(
 /** A price level by date (the economy's simulated consumer prices), when the caller has one. */
 export type PriceLevel = (date: string) => number | undefined;
 
-/** ACS 2020-2024 five-year values are dated at the window's middle. */
-export const ACS_VALUE_DATE = "2022-07-01";
-
 export type P = (key: string) => number;
 
 /** The loan one dollar a month carries for 30 years at a yearly percentage rate. */
