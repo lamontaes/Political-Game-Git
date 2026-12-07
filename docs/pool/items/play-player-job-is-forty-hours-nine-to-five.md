@@ -5,10 +5,10 @@ area: play
 kind: bug
 priority: 1
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11563
 after:
 blocked-on:
 lead: jobs
@@ -18,6 +18,7 @@ root: rc9-place-facts-one-default
 source: "Owner's correction of Nov 24, about 8:50 p.m. Eastern, relayed by the CTO on #10377 (comment 7150014652): 'it should be 40 hours a week, 9 to 5. Like, what are we doing? Why is shit 36 hours?'"
 checked:
 claimed-at:
+merged-at: 2026-12-07T09:57:11.315Z
 ---
 
 **What.** The player takes a job and reads odd hours: a cook's opening shows 5.7 hours a day in one listing and 3.1 in another for the same role, and a weekly figure such as 36 or 22 comes from the role's own expected hours. The owner ruled the player's job is full time, forty hours a week, nine to five. Nothing the player reads should show anyone else's hours. Seen: Who, Jobs and school, in a new life, the open jobs list.
