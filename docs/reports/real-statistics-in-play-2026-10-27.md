@@ -11,7 +11,7 @@ Every world opens on the same real statistics in almost every table. The Preside
 
 - Owner, October 27, 2026, 5:40 PM Eastern: "THE 4.1% IS STILL HARDCODED. I SAID NO REAL DATA. EACH START SHOULD BE DIFFERENT BASED ON THE SIMULATION. REALISTIC NOT REAL." And: "IT GOES FOR EVERY STATISTIC UNLESS IT IS IN LAW."
 - Owner, October 27, 2026, earlier: "Real data is just used to calibrate; as soon as you press start, it's alternate history" (`docs/coordination/OWNER-DECISIONS.md`, the President's address).
-- `docs/codex/README.md`: starting values "start from real averages with a per-world spread."
+- `docs/codex/README.md` (removed): starting values "start from real averages with a per-world spread."
 - A statistic is copied when it enters every world as the same figure: the published one, or one fixed estimate. It is drawn when a seeded offset around the published number sets it. Calibration means the figure only checks totals and never sets a value. Law means a rate or rule set by statute, which the owner exempted.
 
 ## Counts

@@ -273,6 +273,14 @@ function stand(): { held: boolean; takesOffice: string | null } {
   );
   if (pick) visit = chooseAtCounter(w.core, visit, pick.key);
   const file = visit.visit.choices.find((row) => row.action.kind === "file");
+  // A window that is open, with every rule met, and a counter that offers no
+  // way to file is a world nobody can get on a ballot in: the check fails here
+  // rather than reading as one more lost race (E8, Dec 3: since about Nov 17
+  // the counter had no lines and no player could file).
+  if (!file)
+    throw new Error(
+      `The counter offered no filing choice for ${enterable.contest.title} on ${w.core.date}, with its window open and every rule met: the clerk's counter is silent.`,
+    );
   // The player files on a platform, as the counter asks: their own views on
   // the questions the office decides (the stances a world candidate of their
   // views would run on), so their doors, events and forums have something to

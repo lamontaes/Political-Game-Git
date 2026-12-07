@@ -2,8 +2,43 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7466,
+  "judged": 7502,
   "no": {
+    "01bhxax2hcx": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "08sncxstkhy": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-signatures-names-and-they",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "09t47s47t2r": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "0b3u48c242q": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "0cwksh8qxnu": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
@@ -18,6 +53,13 @@
       ],
       "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
+    "0ewzkvlvpss": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "0hj1vb18b54": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
@@ -25,12 +67,47 @@
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
     },
+    "0hj49xhwuto": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "0hvje30s728": {
+      "keys": [
+        "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "0iur8wyl14p": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "0m3v4xsj57q": {
       "keys": [
         "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
+    },
+    "0ngj5ksw4nz": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "0qw5523bhhf": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-signatures-names-and-they",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     },
     "0rrw8a9elcq": {
       "keys": [
@@ -46,6 +123,27 @@
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
     },
+    "10ayif06zfr": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "11re5gae6a7": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "12z7kaqspo8": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
@@ -60,12 +158,26 @@
       ],
       "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
     },
+    "1bht8oer8h9": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "1deste8kses": {
       "keys": [
         "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
+    },
+    "1ijwtec424a": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     },
     "1iw2p8ew08x": {
       "keys": [
@@ -81,6 +193,13 @@
       ],
       "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
     },
+    "1le2buq6wa6": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "1ngwjtl1knu": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
@@ -88,12 +207,47 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1stm2ec7uy2": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "1vn3hg3tyyo": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply does not answer who to thank first."
+    },
+    "20xvfp8ve2y": {
+      "keys": [
+        "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "2588jsqlfg2": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "270lc1u24q8": {
+      "keys": [
+        "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     },
     "28vfr5i79qf": {
       "keys": [
@@ -108,7 +262,21 @@
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
+    },
+    "2cp36ncku3q": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "2gopdndws6c": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-signatures-names-and-they",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     }
   },
-  "yesHash": "0jwnpu53mbm"
+  "yesHash": "2785xd8mqzd"
 }
