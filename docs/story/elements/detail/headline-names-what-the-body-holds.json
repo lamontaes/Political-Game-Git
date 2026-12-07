@@ -13,7 +13,7 @@
   "weights": {
     "headline": 1.0
   },
-  "usedBy": ["news-roll-call-headline", "news-address-headline"],
+  "usedBy": [],
   "turns": [
     {
       "name": "headline names the vote",

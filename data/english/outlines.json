@@ -826,103 +826,6 @@
         "note": "The loading story's sections hold 30 to 60 lines with one fact each and a few with two (the history facts); at the general floor of 6, a world with the history saw only its few two-fact lines and 127 of 360 lines never played (W7's draw count, Nov 24)."
       }
     },
-    "journal-evening": {
-      "surface": "journal",
-      "budgets": {
-        "*": 2,
-        "about": 1,
-        "theme-name": 1
-      },
-      "sections": [
-        {
-          "name": "evening",
-          "required": true,
-          "shapes": [
-            "watched-said-mine",
-            "said-then-mine",
-            "watched-theme-stance",
-            "watched-said"
-          ]
-        },
-        {
-          "name": "ahead",
-          "joins": true,
-          "shapes": ["looking-ahead"],
-          "optional": true,
-          "pull": [
-            "personality-v1:facet-ambitious",
-            "personality-v1:facet-work-centered",
-            "personality-v1:facet-persistent",
-            "personality-v1:facet-excitable"
-          ]
-        }
-      ],
-      "terse": [
-        "personality-v1:facet-guarded",
-        "personality-v1:facet-practical",
-        "personality-v1:facet-meticulous",
-        "personality-v1:facet-blunt",
-        "personality-v1:facet-skeptical"
-      ]
-    },
-    "news-address-headline": {
-      "surface": "dialogue",
-      "sections": [
-        {
-          "name": "headline",
-          "required": true,
-          "shapes": ["headline"]
-        }
-      ]
-    },
-    "news-address": {
-      "surface": "dialogue",
-      "budgets": {
-        "*": 2,
-        "name": 1
-      },
-      "sections": [
-        {
-          "name": "lede",
-          "required": true,
-          "shapes": ["lede"]
-        },
-        {
-          "name": "body",
-          "shapes": ["next-then-voice", "voice-alone"]
-        }
-      ]
-    },
-    "news-roll-call-headline": {
-      "surface": "dialogue",
-      "sections": [
-        {
-          "name": "headline",
-          "required": true,
-          "shapes": ["headline"]
-        }
-      ]
-    },
-    "news-roll-call": {
-      "surface": "dialogue",
-      "budgets": {
-        "*": 2,
-        "sponsor": 1,
-        "voted-against": 1
-      },
-      "sections": [
-        {
-          "name": "lede",
-          "required": true,
-          "shapes": ["lede"]
-        },
-        {
-          "name": "body",
-          "joins": true,
-          "shapes": ["margin-then-who-then-effect", "margin"]
-        }
-      ]
-    },
     "town-address": {
       "surface": "dialogue",
       "bridges": ["theme", "second", "third"],
@@ -1417,21 +1320,6 @@
         "value": 4,
         "about": "TUNABLE: the shortest stump speech the planner tells, at the low end of the planner of record's 4 to 10 sentences (src/director/data/speech-outlines.json `campaign-speech`; a stump speech is short and repeated at every stop, Wikipedia, Stump speech) until the writer's pre-grade sets it."
       }
-    },
-    "journal-chapter-open": {
-      "surface": "journal",
-      "sections": [
-        {
-          "name": "born",
-          "when": ["chapter-born"],
-          "shapes": ["chapter-open-born"]
-        },
-        {
-          "name": "moved",
-          "when": ["chapter-moved"],
-          "shapes": ["chapter-open-moved"]
-        }
-      ]
     }
   },
   "shapes": {
@@ -1642,59 +1530,6 @@
     "loading-now": {
       "moves": ["now"]
     },
-    "watched-said-mine": {
-      "moves": ["watched", "stance", "said?", "mine"],
-      "needs": ["about"],
-      "pull": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-devoted",
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-nurturing"
-      ]
-    },
-    "looking-ahead": {
-      "moves": ["ahead"]
-    },
-    "headline": {
-      "moves": ["headline"]
-    },
-    "lede": {
-      "moves": ["lede"]
-    },
-    "next-then-voice": {
-      "moves": ["next", "voice?"],
-      "needs": ["about"]
-    },
-    "voice-alone": {
-      "moves": ["voice"]
-    },
-    "margin": {
-      "moves": ["margin"]
-    },
-    "said-then-mine": {
-      "moves": ["stance", "said", "mine"],
-      "needs": ["about"],
-      "pull": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-studious",
-        "personality-v1:facet-skeptical",
-        "personality-v1:facet-blunt"
-      ]
-    },
-    "watched-said": {
-      "moves": ["watched", "stance?", "said?"],
-      "fallback": true
-    },
-    "watched-theme-stance": {
-      "moves": ["watched", "said", "stance", "mine"],
-      "needs": ["about"],
-      "pull": [
-        "personality-v1:facet-calm",
-        "personality-v1:facet-meticulous",
-        "personality-v1:facet-practical",
-        "personality-v1:facet-fair-minded"
-      ]
-    },
     "send-off-alone": {
       "moves": ["send-off"],
       "pull": [
@@ -1711,12 +1546,6 @@
     "loading-job": {
       "moves": ["job"]
     },
-    "chapter-open-born": {
-      "moves": ["born"]
-    },
-    "chapter-open-moved": {
-      "moves": ["moved"]
-    },
     "anchor-then-stand": {
       "moves": ["anchor", "stand?", "stand-reason?", "long-view?"]
     },
@@ -1731,9 +1560,6 @@
     },
     "disaster-placed": {
       "moves": ["disaster", "disaster-meaning?", "disaster-help?"]
-    },
-    "margin-then-who-then-effect": {
-      "moves": ["margin", "who?", "why?", "effect?"]
     },
     "history-told": {
       "moves": ["history", "history-meaning?"]
@@ -1789,25 +1615,6 @@
     "typhoon": "typhoon",
     "drought": "drought",
     "tropical storm": "tropical storm"
-  },
-  "journalEvening": {
-    "about": "Read by src/director/journal-evening.ts.",
-    "watchersNamed": {
-      "value": 2,
-      "tag": "TUNABLE",
-      "spread": "2 to 3",
-      "note": "Past this many housemates, the entry says the whole house watched instead of naming each one."
-    },
-    "self": {
-      "subject": "I",
-      "object": "me"
-    },
-    "letterDays": {
-      "value": 30,
-      "tag": "TUNABLE",
-      "spread": "14 to 45",
-      "note": "How many days back a relative's letter (family.contact) is still this evening's news for the entry."
-    }
   },
   "pointFacts": {
     "note": "The facts that belong to one point of a text (its stand): a section said on a further point (`point`) leaves the text's own out before its point's facts are laid over them, so a line gated on the first point's stance, law or question never plays on the second (Story Speeches, Dec 2: 2,035 of 34,339 second-point sentences played a line gated on the stance the second point does not hold).",
