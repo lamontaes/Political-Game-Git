@@ -695,7 +695,7 @@
     "newspaperPriceShareOfIncome": {
       "value": 0.0048,
       "tag": "TUNABLE",
-      "source": "What a paper charges a reader in a year, as a share of the yearly household income per adult where it sells: a paper prices to what its readers can pay, so its subscription follows the world's own incomes. Set so a world whose incomes match the game's middle opening (about $25,000 a year per adult) pays about $120 a year per reader, the circulation revenue per reader the game paid before (Pew Newspapers fact sheet 2022, circulation revenue over readers); BLS Consumer Expenditure Survey households spend a few tenths of a percent of income on reading.",
+      "source": "What a paper charges a reader in a year, as a share of the yearly household income per adult where it sells: a paper prices to what its readers can pay, so its subscription follows the world's own incomes. Fitted once, outside the game, so that at the game's middle opening income per adult a reader pays what newspapers' circulation revenue per reader was (Pew Newspapers fact sheet 2022); the published amount is not kept in the game. BLS Consumer Expenditure Survey households spend a few tenths of a percent of income on reading.",
       "spread": [0.003, 0.008],
       "role": "coefficient"
     },

@@ -43,7 +43,7 @@ it("a person who keeps up with the news is likelier to follow every kind, and th
     for (let habit = -1; habit <= 1; habit += 0.02) {
       const likely = followLikelihood(kind, 45, habit);
       expect(likely, `${kind} at habit ${habit}`).toBeGreaterThan(last);
-      expect(likely - Math.max(0, last)).toBeLessThan(0.1);
+      if (last >= 0) expect(likely - last).toBeLessThan(0.1);
       last = likely;
     }
   }

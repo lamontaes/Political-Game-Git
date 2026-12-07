@@ -393,6 +393,8 @@ interface TownFollowing {
   readonly date: string;
   /** Full and counted adults in town. */
   readonly adults: number;
+  /** Full and counted people in town, of every age. */
+  readonly people: number;
   /** The counted adults alone. */
   readonly countedAdults: number;
   /** For each kind, the adults (full and counted) likely to follow it. */
@@ -423,10 +425,12 @@ function townFollowing(api: CoreAPI): TownFollowing {
   const followers = new Map<OutletKind, number>();
   const counted = new Map<OutletKind, number>();
   let adults = 0,
-    countedAdults = 0;
+    countedAdults = 0,
+    people = 0;
   for (const id of core.peopleByPlace.get(town) ?? []) {
     const p = core.people.get(id);
     if (!p?.alive) continue;
+    people += 1;
     const age = ageOn(p, date);
     if (age < adultAge) continue;
     adults += 1;
@@ -439,6 +443,7 @@ function townFollowing(api: CoreAPI): TownFollowing {
   }
   for (const resident of countedResidentsOf(core, town)) {
     if (core.people.has(resident.id)) continue;
+    people += resident.weight;
     const age = ageOn(resident, date);
     if (age < adultAge) continue;
     adults += resident.weight;
@@ -456,11 +461,13 @@ function townFollowing(api: CoreAPI): TownFollowing {
   if (countedAdults === 0 && fullPeople > 0 && population > fullPeople) {
     const factor = population / fullPeople;
     adults *= factor;
+    people *= factor;
     for (const [kind, n] of followers) followers.set(kind, n * factor);
   }
   const reading: TownFollowing = {
     date,
     adults,
+    people,
     countedAdults,
     followers,
     countedFollowers: counted,
@@ -470,14 +477,13 @@ function townFollowing(api: CoreAPI): TownFollowing {
 }
 
 /**
- * The adults of the town's market: the world's own counted adults in every
- * place its residents live (the town and the county around it, as the world
- * grew them), never fewer than the town's own.
+ * The adults of the town's market: its people (`marketPeople`) at the town's
+ * own share of adults, never fewer than the town's own.
  */
 function marketAdults(api: CoreAPI): number {
-  let adults = 0;
-  for (const row of countsThisMonth(api)) adults += row.adults;
-  return Math.max(adults, townFollowing(api).adults);
+  const town = townFollowing(api);
+  const share = town.people > 0 ? town.adults / town.people : 0;
+  return Math.max(marketPeople(api) * share, town.adults);
 }
 
 /**
@@ -881,17 +887,24 @@ function openOfKind(api: CoreAPI, kind: string): number {
 }
 
 /**
- * The people in the town's market: the world's own counted people in every
- * place its residents live (the town and its county as the world grew them),
- * never fewer than the town's.
+ * The people in the town's market, its county: the world's own counted people
+ * in every place its residents live (the town and its county as the world
+ * grew them), or, in a world that counts none beyond the town, the county's
+ * recorded population (the population the world opened with), never fewer
+ * than the town's.
  */
 export function marketPeople(api: CoreAPI): number {
-  let people = 0;
-  for (const row of countsThisMonth(api)) people += row.people;
-  const town =
+  let counted = 0;
+  for (const row of countsThisMonth(api)) counted += row.people;
+  const town = Math.max(
     Number(api.state.placeMetadata.referencePopulation) ||
-    api.state.people.size;
-  return Math.max(people, town);
+      api.state.people.size,
+    townFollowing(api).people,
+  );
+  if (counted > town) return counted;
+  const county = lawChain(api).countyGeoids[0];
+  const recorded = county ? (BASES.countyPopulation2024[county] ?? 0) : 0;
+  return Math.max(recorded, counted, town);
 }
 
 /**
