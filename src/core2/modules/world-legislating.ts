@@ -45,7 +45,7 @@ import {
 import { revenueGivenUp } from "../budgets-treasury";
 import { townConcernShare } from "./meetings";
 import { sessionPlaceKeys, sessionYear } from "../state-session-calendar";
-import { stateActEffectiveDate } from "./laws";
+import { openingQuestionLaw, stateActEffectiveDate } from "./laws";
 import { lawRowById } from "./laws-reads";
 import { leaderOf, presidingOfficer } from "./leadership";
 import { officialOf, officialStance } from "./officials";
@@ -72,7 +72,7 @@ import {
 } from "../kernel/dates";
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
-import { centuryLaw, personStance } from "./elections";
+import { personStance } from "./elections";
 import { campaignParameter, PLATFORM_QUESTIONS } from "../campaign-data";
 import { fieldsOf } from "../module-fields";
 import {
@@ -553,12 +553,12 @@ export function neighborPull(
   let net = 0,
     counted = 0;
   for (const state of neighbors) {
-    const law = centuryLaw(api.state.seed, state, question);
+    const law = openingQuestionLaw(api.state.seed, state, question);
     if (law === undefined) continue;
     // stopgapId: SG-LAWS-neighbor-law-starting
     api.stopgap("SG-LAWS-neighbor-law-starting");
     counted += 1;
-    net += (law?.value === 1 ? 1 : -1) * direction;
+    net += (law === 1 ? 1 : -1) * direction;
   }
   return counted ? net / counted : 0;
 }

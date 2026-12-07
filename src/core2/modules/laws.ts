@@ -382,6 +382,24 @@ export function openLaws(core: CoreState): LawChain {
  */
 const FEDERAL_QUESTION_PREFIX = "us-federal-positions:";
 
+/**
+ * The law a state (or the nation, for a federal question) opens with on a
+ * policy question: 1 where a century session enacted it, 0 where none did,
+ * undefined where the state's legislature sat no century session. The same
+ * answer openLaws writes as the opening row, for an engine that needs another
+ * state's opening law or needs it before the laws table holds it (the town's
+ * lender opens with the town).
+ */
+export function openingQuestionLaw(
+  seed: string,
+  place: string,
+  question: string,
+): 0 | 1 | undefined {
+  const enacted = centuryLaw(seed, place, question);
+  if (enacted === undefined) return undefined;
+  return enacted?.value === 1 ? 1 : 0;
+}
+
 /** The day a question no century session enacted has stood unenacted since: the first session's year. */
 const CENTURY_LAW_START = "1926-01-01";
 

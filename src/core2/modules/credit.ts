@@ -56,11 +56,11 @@ import {
   LAWS_MODULE_ID,
   lawChain,
   lawInForce,
+  openingQuestionLaw,
   webReach,
   yesLevels,
 } from "./laws";
 import { lawApplied } from "../law-reach/applied";
-import { centuryLaw } from "./elections";
 import lawParameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
 
 const CREDIT_PULL = "credit:pull";
@@ -206,7 +206,7 @@ export function smallDollarTerms(
   stateKey: string | undefined,
 ): SmallDollarTerms | undefined {
   if (!stateKey) return undefined;
-  if (centuryLaw(seed, stateKey, smallDollarData.question)?.value === 1)
+  if (openingQuestionLaw(seed, stateKey, smallDollarData.question) === 1)
     return undefined;
   return {
     stateKey,

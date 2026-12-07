@@ -92,7 +92,6 @@ export type { OfficeInput, SeatInput };
 import stateOfficesResearch from "../../../data/research/offices/state-offices.json" with { type: "json" };
 import {
   centuryCongressSeat,
-  centuryLaw,
   centuryPresidency,
   centuryRace,
   centurySeatParty,
@@ -117,6 +116,7 @@ import { drawOfficialIdentity } from "../officials-identity";
 import { seededFineUnit, seededUnit } from "../seeded";
 import tenure from "../data/offices/tenure.json" with { type: "json" };
 import { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
+import { LAWS_MODULE_ID, stateLawInForce } from "./laws-reads";
 import reachA from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { isRealOfficeholderName } from "../officials-names";
 import { pressConflict } from "../press-conflict";
@@ -1806,15 +1806,18 @@ function pastTerms(
       termStartInYear(office, shiftYears(start, -k * years)) < created,
   });
   // A state that limits legislative terms caps the service before today: the
-  // office's own state, the town's for a local body, by the law the world's
-  // century left it.
+  // office's own state, the town's for a local body, by the law it opens with
+  // (what the world's own century left it; the laws engine opens first).
   const state = office.jurisdiction.startsWith("US-")
     ? office.jurisdiction
     : (table(api, "loaded").get("town") as { stateKey?: string })?.stateKey;
   if (
     LEGISLATIVE.test(office.kind) &&
     state &&
-    centuryLaw(worldSeed, state, TERM_LIMITS)?.value === 1
+    api.state.modules.has(LAWS_MODULE_ID) &&
+    stateLawInForce(api, state, TERM_LIMITS).levels.some(
+      (l) => l.level === "state" && !l.setAside && l.row?.value === 1,
+    )
   )
     prior = Math.max(
       0,
