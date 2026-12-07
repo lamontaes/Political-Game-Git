@@ -122,7 +122,6 @@ Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. 
 - scene-talk/scene-talk.close-thank.that-s-all-i-hoped-for-thank-you
 - scene-talk/scene-talk.follow-accept.alright-i-ll-be-here-when-you-re-ready-to-talk-about-office
 - scene-talk/scene-talk.follow-accept.fair-enough-i-ll-stop-troubling-you-before-vote-day
-- scene-talk/scene-talk.follow-accept.good-place-is-glad-it-s-you
 - scene-talk/scene-talk.follow-accept.kid-is-lucky-to-have-you
 - scene-talk/scene-talk.follow-accept.thank-you-first-that-s-all-i-wanted-to-hear
 - scene-talk/scene-talk.follow-accept.thank-you-for-telling-me-i-d-rather-know-than-wonder-what-happened-in
