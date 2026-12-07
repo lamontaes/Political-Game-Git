@@ -2,7 +2,7 @@
 
 The machine-readable form is `docs/design/scenes/scene-catalog.json` (one row per class, read by the scene and line accounting). The build order, owners and briefs are in the project's shared files (scene-buildout, plan and rulings-and-briefs).
 
-**Outcome check (owner, Nov 15 02:32Z):** D2 is folded into D1 as a shape of the door; D4 is folded into the morning-after scene; C4 and O4 are dropped; the colleague side of L4 is folded into its press side; C3, K4, O2 and K8 pass only as steps in an arc. Details in the build-out's rulings-and-briefs, section 2. K8's honest-count-only note and K9's convention note are superseded by his earlier rulings (prior-rulings/elections.md lines 105 to 114; DECISION-REGISTER.md line 394; OWNER-DECISIONS.md line 108).
+**Outcome check (owner, Nov 15 02:32Z):** D2 is folded into D1 as a shape of the door; D4 is folded into the morning-after scene; C4 and O4 are dropped; the colleague side of L4 is folded into its press side; C3, K4, O2 and K8 pass only as steps in an arc. Details in the build-out's rulings-and-briefs, section 2. K8's honest-count-only note and K9's convention note are superseded by his earlier rulings (OWNER-DECISIONS.md (earlier rulings: elections) lines 105 to 114; DECISION-REGISTER.md line 394; OWNER-DECISIONS.md line 108).
 
 Read against `origin/main` fa34439d, the Words lead's story queue (ordered Nov 15 02:00Z), the accepted plan for replies and scene shapes, the owner's rules 110 to 127 in the Words lead's owner-feedback file (project files), `docs/design/scene-inventory.md`, the 35 packets in `docs/design/scenes/from-life/`, 345 open PRs and the pool.
 
@@ -178,7 +178,7 @@ Every row below names what it unlocks. The mechanism is the director reading an 
 
 - **Cause, checked:** `speech-stages.json` already builds a speech in four stages (opener, two core parts, closer), four choices each. No party convention exists in any engine (I searched `src/core2`).
 - **Depth:** the number of stages comes from the occasion: a council comment two or three, a rally four to six, a nominating or party convention keynote 10 to 20. Each stage is one to two short sentences from the speaker's own record (their town, their work, a vote, a person they met at a door, a law that reached someone).
-- **Can do:** SMALL for the stage count by occasion (the speeches thread). The owner, Nov 15 02:39Z: the click rule goes with every speech, length varies (short as the Gettysburg Address; a president's 5 to 20), and speeches do not all follow one format. NEW for a party convention as an occasion: pool item `parties-hold-conventions-where-their-rules-do`, built only from a real producer (prior-rulings/elections.md lines 105 to 114).
+- **Can do:** SMALL for the stage count by occasion (the speeches thread). The owner, Nov 15 02:39Z: the click rule goes with every speech, length varies (short as the Gettysburg Address; a president's 5 to 20), and speeches do not all follow one format. NEW for a party convention as an occasion: pool item `parties-hold-conventions-where-their-rules-do`, built only from a real producer (OWNER-DECISIONS.md (earlier rulings: elections) lines 105 to 114).
 
 ### Sit-down meetings and offices
 

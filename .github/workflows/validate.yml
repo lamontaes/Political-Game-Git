@@ -72,8 +72,8 @@ jobs:
         # Owner rule (Oct 12, 2026): never run the full repository. Formatting,
         # lint and release declarations cover only the files
         # this pull request (or push) adds or edits; a change never fails on
-        # files it didn't touch. Whole-repo typecheck and data validations are
-        # not part of this check.
+        # files it didn't touch. The whole-repo typecheck is its own job
+        # (typecheck, below); data validations are not part of this check.
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_BEFORE: ${{ github.event.before }}
@@ -262,6 +262,41 @@ jobs:
           printf '  %s\n' "${files[@]}"
           npx vitest run "${files[@]}"
 
+  # The whole game typechecks before it merges (owner, Dec 7: "make PRs pass
+  # typecheck and the golden path before merging"). This replaces the Oct 12
+  # rule that kept the whole-repo typecheck out of the pull request check:
+  # since the trains stopped on Nov 28, a game pull request goes straight to
+  # main and was typechecked only after it landed, in Release. It checks the
+  # merged result (what main becomes), and the aggregate validate job below
+  # requires it, so a type error can't merge.
+  typecheck:
+    name: typecheck
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The full word pack takes typecheck beyond Node's default 4 GB heap
+      # (the same allowance as release-candidate.yml).
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Use Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Typecheck the whole game
+        run: npm run typecheck
+
   # The menu look (owner, Nov 23: "explicitly forbid it. Make it turn main red"): a browser
   # opens every menu at 1440x900 and fails a box in a box or a scroll with free space that
   # tests/guards/ui-look-baseline.json does not list. Runs on every pull request and on
@@ -344,6 +379,7 @@ jobs:
       - guards
       - scope
       - unit
+      - typecheck
       - ui-look
       - tests-load
     runs-on: ubuntu-latest
@@ -374,9 +410,12 @@ jobs:
             echo "A test file or golden-path command no longer loads (npm run tests:load)."
             exit 1
           fi
+          typecheck='${{ needs.typecheck.result }}'
+          echo "typecheck=$typecheck"
           docs_only='${{ needs.scope.outputs.docs_only }}'
           if [[ "$docs_only" == "true" && "$unit" == "skipped" ]]; then unit=success; fi
-          if [[ "$repository" != "success" || "$guards" != "success" || "$unit" != "success" ]]; then
+          if [[ "$docs_only" == "true" && "$typecheck" == "skipped" ]]; then typecheck=success; fi
+          if [[ "$repository" != "success" || "$guards" != "success" || "$unit" != "success" || "$typecheck" != "success" ]]; then
             echo "Aggregate validate succeeds only when every mandatory job succeeded."
             exit 1
           fi

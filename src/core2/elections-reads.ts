@@ -219,7 +219,7 @@ function sideRow(
 /**
  * The signatures one side's petition must hold: the place's read count; none
  * where its row says the law asks none (signatures "where the place requires
- * them", owner, Oct 6, prior-rulings/elections.md R5, restored by the Oct 28
+ * them", owner, Oct 6, OWNER-DECISIONS.md (earlier rulings: elections) R5, restored by the Oct 28
  * ruling that filing is a petition); where its row gives a formula, the
  * place's rule in `petition-rules.json`, computed for the race's own
  * electorate (owner, Nov 14: a race needs the number its own law sets).
@@ -257,8 +257,8 @@ function petitionRule(
   // Where the law's petition is only a way around a filing fee (Minnesota's
   // "petition in lieu of fee by ordinance"; Kansas, Michigan, Texas and
   // others), the fee files the candidate and no petition is required: the
-  // place asks signatures only of those who choose that route (prior-rulings
-  // elections R5, "where the place requires them";
+  // place asks signatures only of those who choose that route (OWNER-DECISIONS.md,
+  // earlier rulings: elections, R5, "where the place requires them";
   // elections-petition-larger-than-the-town).
   if (
     typeof read !== "number" &&
@@ -478,7 +478,12 @@ export function petitionOf(api: CoreAPI, filingId: string): PetitionRow | null {
   );
 }
 
-/** Whether a filing's petition is out and has not been checked yet. */
+/**
+ * Whether a filing's petition is out and has not been checked yet. A petition
+ * the law asks no signatures for (`needed` zero) has nothing out to sign: the
+ * clerk takes the filing at the counter, so no door, event or circle asks
+ * anyone for a name, an announced candidacy included.
+ */
 export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   const petition = petitionOf(api, filingId);
   const filing = table(api, "filings").get(filingId) as unknown as
@@ -486,6 +491,7 @@ export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   // An announced candidacy gathers signatures ahead of its filing.
   return Boolean(
     petition &&
+    petition.needed > 0 &&
     !petition.check &&
     (filing?.status === "petitioning" || filing?.status === "announced") &&
     api.state.date <= petition.due,

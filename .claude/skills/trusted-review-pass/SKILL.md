@@ -12,6 +12,8 @@ description: >
 
 # A review pass you can trust
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 1. **Chunks of about 150 rows.** A bigger chunk gets skimmed.
 2. **Plant calibration rows in every chunk:** a few rows known to be wrong and a few known to be right, with the verdicts the lead gave. Keep them in a separate file the reviewer does not see.
 3. **Judge the pass by the plants first.** If it passes a known-wrong row or fails a known-right one, throw out the whole chunk and rerun; do not fix by hand.
