@@ -3727,9 +3727,7 @@ export function signaturesToGather(api: CoreAPI, filingId: string): number {
 export function petitionAsksAtDoors(api: CoreAPI, filingId: string): boolean {
   if (!petitionCirculating(api, filingId)) return false;
   const petition = petitionOf(api, filingId);
-  return (
-    !petition?.needed || petition.signed < signaturesToGather(api, filingId)
-  );
+  return !!petition && petition.signed < signaturesToGather(api, filingId);
 }
 
 /**
