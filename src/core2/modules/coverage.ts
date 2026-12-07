@@ -63,6 +63,7 @@ import { outsideAccountOf } from "../budgets-treasury";
 import { ageOnDate, makeIsoDate } from "../kernel/dates";
 import { gameStartDate } from "../game-start";
 import { declareSnapshotCovered } from "../snapshot";
+import { stopgap } from "../stopgaps";
 import { registerJournalIdReader } from "../decision-detail";
 import { hasModuleState } from "../module-state";
 import { countedPayment } from "../counted-money";
@@ -102,6 +103,8 @@ export interface CoverageRow {
   readonly lastJournalId: string | null;
   /** What the policyholder's plan was decided from (planScores), for dev mode's trace. */
   readonly reasons?: PlanReasons;
+  /** Why this row ended, when `to` is set: unpaid premium, plan change, fill-in handoff, or ended eligibility. */
+  readonly endedReason?: "unpaid" | "changed" | "filled-in" | "ended";
   readonly source: Source;
 }
 
@@ -332,16 +335,76 @@ export function staffOf(api: CoreAPI): Map<string, number> {
   return staff;
 }
 
-/** Policyholders whose last premium went unpaid: they hold no policy this month. */
-function unpaidHolders(api: CoreAPI): Set<string | null> {
-  return new Set([
-    ...current(api)
-      .filter((row) => row.lastPaidMinor < row.lastDueMinor)
-      .map((row) => row.holderId),
-    ...countedRows(api)
-      .filter((row) => row.to === null && row.lastPaidMinor < row.lastDueMinor)
-      .map((row) => row.holderId),
-  ]);
+/** True when a holder (full or counted) started a job after a given date. */
+function holderJobStartedAfter(
+  core: CoreState,
+  holderId: string,
+  since: IsoDate,
+): boolean {
+  const person = core.people.get(holderId);
+  if (person) {
+    const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
+    return Boolean(job && job.startedAt > since);
+  }
+  const rt = residentsRuntime(core);
+  if (!rt) return false;
+  const m = rt.store.countedMember(holderId);
+  if (m === undefined) return false;
+  const home = rt.store.households[rt.store.household[m]!];
+  if (!home) return false;
+  for (const job of home.jobs) {
+    if (
+      job.endsAt === undefined &&
+      countedJob(core, job.id) &&
+      job.personId === holderId &&
+      job.startedAt > since
+    )
+      return true;
+  }
+  return false;
+}
+
+interface UnpaidLapseRow {
+  readonly id: string;
+  readonly lapsedAt: IsoDate;
+  readonly closed: boolean;
+}
+
+const lapsesTable = (api: CoreAPI) =>
+  api.moduleState(COVERAGE_MODULE_ID).table("lapses");
+
+/**
+ * Policyholders barred from holding an employer plan this month for an unpaid
+ * premium: anyone whose open row went unpaid, and anyone whose latest employer
+ * plan lapsed for an unpaid premium in this plan year with no new job since
+ * (annual open enrollment on January 1 or a new job after the lapse lets them
+ * return). Reads only the kept `lapses` table (never scans closed history),
+ * same rule for full and counted holders. Only the monthly review passes
+ * `prune`, which drops lapses that have run out; dev mode's summary reads the
+ * table without changing it.
+ */
+function unpaidHolders(api: CoreAPI, prune = false): Set<string | null> {
+  const core = api.state as CoreState;
+  const today = makeIsoDate(core.date);
+  stopgap("SG-HEALTH-coverage-calendar-plan-year");
+  const currentYear = today.slice(0, 4);
+  const lapses = lapsesTable(api);
+  const out = new Set<string | null>();
+  for (const row of lapses.rows() as unknown as UnpaidLapseRow[]) {
+    if (!row.closed) {
+      out.add(row.id);
+      continue;
+    }
+    if (
+      row.lapsedAt.slice(0, 4) === currentYear &&
+      !holderJobStartedAfter(core, row.id, row.lapsedAt)
+    ) {
+      out.add(row.id);
+    } else if (prune) {
+      lapses.remove(row.id);
+    }
+  }
+  return out;
 }
 
 /**
@@ -643,6 +706,8 @@ export interface CountedCoverageRow {
   readonly lastPaidMinor: number;
   /** What the policy was decided from (planScores), for dev mode's trace. */
   readonly reasons?: PlanReasons;
+  /** Why this row ended, when `to` is set: unpaid premium, plan change, fill-in handoff, or ended eligibility. */
+  readonly endedReason?: "unpaid" | "changed" | "filled-in" | "ended";
   readonly source: Source;
 }
 
@@ -714,7 +779,23 @@ function reviewCounted(
       next.premiumMonthlyMinor === old.premiumMonthlyMinor
     )
       continue;
-    countedTable(api).put({ ...old, to: today } as unknown as ModuleRow);
+    const endedReason =
+      old.lastPaidMinor < old.lastDueMinor
+        ? "unpaid"
+        : next
+          ? "changed"
+          : "ended";
+    countedTable(api).put({
+      ...old,
+      to: today,
+      endedReason,
+    } as unknown as ModuleRow);
+    if (endedReason === "unpaid")
+      lapsesTable(api).put({
+        id: old.holderId,
+        lapsedAt: today,
+        closed: true,
+      } as unknown as ModuleRow);
   }
   for (const [householdId, next] of wanted) {
     const old = have.get(householdId);
@@ -733,6 +814,7 @@ function reviewCounted(
       lastPaidMinor: 0,
       source: sourceFor(api),
     } as unknown as ModuleRow);
+    lapsesTable(api).remove(next.holderId);
   }
 }
 
@@ -741,6 +823,7 @@ function payCountedPremiums(api: CoreAPI): void {
   const outside = outsideAccountOf(api);
   if (!outside) return;
   const today = api.state.date;
+  const lapses = lapsesTable(api);
   for (const row of countedRows(api)) {
     if (row.to !== null || row.premiumMonthlyMinor <= 0) continue;
     const paid = countedPayment(api, {
@@ -758,6 +841,13 @@ function payCountedPremiums(api: CoreAPI): void {
       lastDueMinor: row.premiumMonthlyMinor,
       lastPaidMinor: paid,
     } as unknown as ModuleRow);
+    if (paid < row.premiumMonthlyMinor)
+      lapses.put({
+        id: row.holderId,
+        lapsedAt: makeIsoDate(today),
+        closed: false,
+      } as unknown as ModuleRow);
+    else if (lapses.get(row.holderId)) lapses.remove(row.holderId);
   }
 }
 
@@ -783,7 +873,23 @@ function putPlans(
       old.premiumMonthlyMinor === plan.premiumMonthlyMinor
     )
       continue;
-    if (old) table(api).put({ ...old, to: today } as unknown as ModuleRow);
+    if (old) {
+      const endedReason =
+        old.plan === "employer" && old.lastPaidMinor < old.lastDueMinor
+          ? "unpaid"
+          : "changed";
+      table(api).put({
+        ...old,
+        to: today,
+        endedReason,
+      } as unknown as ModuleRow);
+      if (endedReason === "unpaid" && old.holderId === old.personId)
+        lapsesTable(api).put({
+          id: old.holderId,
+          lapsedAt: today,
+          closed: true,
+        } as unknown as ModuleRow);
+    }
     table(api).put({
       id: `coverage:${personId}:${today}`,
       personId,
@@ -801,6 +907,12 @@ function putPlans(
         : {}),
       source: sourceFor(api),
     } as unknown as ModuleRow);
+    if (
+      plan.plan === "employer" &&
+      plan.holderId === personId &&
+      !carried.has(personId)
+    )
+      lapsesTable(api).remove(personId);
   }
 }
 
@@ -809,7 +921,12 @@ function review(api: CoreAPI): void {
   const today = makeIsoDate(api.state.date);
   const have = new Map(current(api).map((row) => [row.personId, row]));
   const rate = setRate(api);
-  const holders = holdersToday(api, staffOf(api), unpaidHolders(api), rate);
+  const holders = holdersToday(
+    api,
+    staffOf(api),
+    unpaidHolders(api, true),
+    rate,
+  );
   reviewCounted(api, holders.counted, rate, holders.reasons);
   putPlans(
     api,
@@ -826,7 +943,11 @@ function review(api: CoreAPI): void {
   );
   for (const row of have.values())
     if (!alive.has(row.personId))
-      table(api).put({ ...row, to: today } as unknown as ModuleRow);
+      table(api).put({
+        ...row,
+        to: today,
+        endedReason: "ended",
+      } as unknown as ModuleRow);
 }
 
 /**
@@ -844,6 +965,7 @@ function handOff(api: CoreAPI, householdId: string): void {
     countedTable(api).put({
       ...counted,
       to: makeIsoDate(api.state.date),
+      endedReason: "filled-in",
     } as unknown as ModuleRow);
   // Ages as of the last review, as the counted record and a full household's
   // plans were set then: someone who turned 65 since moves at the next review.
@@ -909,6 +1031,7 @@ function payPremiums(api: CoreAPI): void {
   if (!outside) return;
   const accounts = api.accounts();
   const today = api.state.date;
+  const lapses = lapsesTable(api);
   for (const row of current(api)) {
     if (row.plan !== "employer" || row.holderId !== row.personId) continue;
     if (row.premiumMonthlyMinor <= 0) continue;
@@ -930,6 +1053,13 @@ function payPremiums(api: CoreAPI): void {
           ? null
           : `journal:${today}:${receipt.journalSequence}`,
     } as unknown as ModuleRow);
+    if (receipt.paidMinor < row.premiumMonthlyMinor)
+      lapses.put({
+        id: row.personId,
+        lapsedAt: makeIsoDate(today),
+        closed: false,
+      } as unknown as ModuleRow);
+    else if (lapses.get(row.personId)) lapses.remove(row.personId);
   }
 }
 
@@ -957,6 +1087,8 @@ const COVERAGE_MODULE: CoreModule = {
       countedCoverage: {
         indexes: { byHousehold: { fields: ["householdId"] } },
       },
+      // Active unpaid-premium lapses by holderId, so monthly reviews never scan closed history.
+      lapses: {},
       // Each household's latest month of medical bills (medical-bills.ts).
       medicalBills: {},
       // One row: the year's rate and the twelve months of claims behind it.
