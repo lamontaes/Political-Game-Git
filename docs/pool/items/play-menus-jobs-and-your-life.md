@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:09:20.727Z
 
 **Rules.** Screen to mock: the screen follows the Nov 5 menu look and the shared kit parts (plate, timeline), never a one-off renderer. One engine per mechanic: the player's history comes from the same reader as everyone's card (`/api/known`), never a second history. No hand-written player text: every line comes from the English engine's person-history bank and every label from the controls words.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, Jobs and study shows the job plate (or no current job) and the player's work and school as a timeline, and Your life shows the player's history from birth as a timeline with an icon per record, both read from `/api/known` for the player, with nothing scrolling; the character browser check passes; screenshots land in `docs/play-first/shots/play-menus-jobs-and-your-life/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, Jobs and study shows the job plate (or no current job) and the player's work and school as a timeline, and Your life shows the player's history from birth as a timeline with an icon per record, both read from `/api/known` for the player, with nothing scrolling; the character browser check passes; screenshots land in `docs/play-first/shots/play-menus-jobs-and-your-life/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 

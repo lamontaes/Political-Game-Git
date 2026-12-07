@@ -20,7 +20,7 @@ import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
-import { pager, wholeRowsWithin } from "./ui/pager.mjs";
+import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
@@ -83,6 +83,7 @@ const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
 const leanWord = (label) =>
   controls.leanWords?.[label === "not-sure" ? "notSure" : label] ?? "";
 import { newsBoard } from "./ui/news-board.mjs";
+import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
 import { peopleScreen } from "./ui/people-screen.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
@@ -366,6 +367,24 @@ function plain(value) {
   });
   return unnamed ? null : named;
 }
+/**
+ * The rows of a section that grows with the world (the people a law reached) stand in a box inside
+ * the page that gives rows back until the sheet fits and ends on a whole row, never a page that
+ * scrolls the sheet (owner, Oct 29: "The main menu shouldn't really be scrolling. It should be
+ * things inside."; `fitPagers` fits it with the sheet's other lists).
+ */
+function boxedList(nodes) {
+  return pager({
+    items: nodes,
+    render: (node) => node,
+    rows: Math.max(200, viewHeight() - 288),
+    columns: 1,
+    rowHeight: 1,
+    gap: 0,
+    growRows: true,
+    className: "law-rows",
+  });
+}
 /** One labeled line; a value that can't be put in a reader's words hides the line. */
 function row(label, value) {
   return factRow(termLabel(label), plain(value));
@@ -548,9 +567,6 @@ $("talk").addEventListener(
  * That night's news at home, as a toast top right: it stays until the player opens
  * or closes it, and the story stays in News either way.
  */
-/** A story's headline as every news surface says it: its headline, else its lede, else the newscast's first line. */
-const storyHeadline = (story) =>
-  story.headline ?? story.lede ?? story.broadcast?.[0]?.text ?? "";
 /**
  * A story's photo: the painted place its own record is about (the room of the
  * body that acted, the business, the home), chosen on the server; none when
@@ -1708,6 +1724,9 @@ function atThePolls(scene) {
       scene = value;
       setBackdrop(scene.backdrop);
       drawHere(scene);
+      // A mark redraws the paper: it stays scrolled where the voter was.
+      const scrolled =
+        $("ballot").querySelector(".ballot-sheet")?.scrollTop ?? 0;
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
@@ -1743,6 +1762,8 @@ function atThePolls(scene) {
           },
         }),
       );
+      const sheet = $("ballot").querySelector(".ballot-sheet");
+      if (sheet) sheet.scrollTop = scrolled;
     };
     const finish = () => {
       show("ballot", false);
@@ -2728,8 +2749,11 @@ async function officeParts(...args) {
 /** The simulation's estimate beside a clicked section, every figure a record
  * the server read: the statute it amends with the values before and after,
  * the budget line and its amount, and the bill's own cost estimate. */
-function billEstimate(paper, section) {
+function billEstimate(paper, section, law = false) {
   const words = controls.bill ?? {};
+  // Law in force: the left cell is what stood before it, the right what stands now.
+  const todayLabel = (law ? words.before : words.today) ?? "";
+  const newLabel = (law ? words.afterLaw : words.proposed) ?? "";
   const est = section.estimate;
   const lines = [];
   if (est.statute) lines.push(`${words.amends ?? ""} ${est.statute}`);
@@ -2755,25 +2779,25 @@ function billEstimate(paper, section) {
             .replace("{home}", moneyWords(Number(minor)))
         : level;
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: est.charge.first
         ? feeToday(est.charge)
         : home(before, est.charge.beforePerHomeMonthMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: home(after, est.charge.newPerHomeMonthMinor),
     };
   } else if (before && after)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: before,
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: after,
     };
   else if (est.line && est.ofMinor != null && est.lineNewMinor != null)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: roundedMoney(est.ofMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: roundedMoney(est.lineNewMinor),
     };
   else if (after) lines.push(`${words.to ?? ""} ${after}`);
@@ -4304,6 +4328,15 @@ const sheets = {
           )
             .replace("{required}", cannotFile.required)
             .replace("{actual}", cannotFile.actual)
+            // The day an unmet minimum age is met, from the clerk's own check
+            // (`cannotFile.metOn`, always set when that rule fails); the other
+            // rules' lines have no slot for it.
+            .replace(
+              "{day}",
+              cannotFile.metOn
+                ? dateWords(cannotFile.metOn, { year: today() })
+                : "",
+            )
         : null;
       const fileButton = makeButton({ textContent: labels.fileForIt });
       fileButton.dataset.testid = "file-for-it";
@@ -5480,7 +5513,7 @@ const sheets = {
             .map((o) => row(o.name, roundedMoney(o.amountMinor))),
         ];
       });
-      return [stripSection(5, w.title, ...nodes)];
+      return [stripSection(5, w.title, boxedList(nodes))];
     };
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
@@ -5904,6 +5937,26 @@ function growIntoRoom(box) {
   if (next < box.scrollHeight - 1) {
     const whole = wholeRowsWithin(box, next);
     if (whole.height > 0) next = whole.height;
+  }
+  // The room above is an estimate, and it undercounts a roster screen: the race page stands beside a
+  // taller list of races, so the page can grow into the list's height without making the sheet taller,
+  // but only a split screen's slack was counted. Each further whole row is tried instead, and kept
+  // while the sheet still holds it with nothing scrolling (Dec 5: a race of four candidates stood at
+  // one on a 720-pixel window, with two that fit).
+  if (next < box.scrollHeight - 1) {
+    const part = box.closest(".split-side, .split-main, .roster-page");
+    const screen = box.closest(".split-screen");
+    const holds = () =>
+      sheet.getBoundingClientRect().height / uiScale() <= tallest + 0.5 &&
+      ![part, screen, $("sheet-body")].some(
+        (node) => node && node.scrollHeight > node.clientHeight + 1,
+      );
+    for (const edge of wholeRowEdges(box)) {
+      if (edge <= next + 0.5) continue;
+      box.style.maxHeight = `${Math.ceil(edge)}px`;
+      if (!holds()) break;
+      next = edge;
+    }
   }
   box.style.maxHeight = `${Math.ceil(next)}px`;
 }

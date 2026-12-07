@@ -13,6 +13,8 @@ description: >
 
 # Tests that draw their place
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 A test that builds a world draws its place from all 56 (`drawPlace` in `scripts/core2-year/place.ts`) and names the place and seed in every message. That rule (`AGENTS.md`, "One rule, all 56 places") has a trap: the place drawn may not hold the case the test needs. On Nov 10, 2026 three reds on main were this trap and none was a defect in the game.
 
 ## The three ways it goes wrong

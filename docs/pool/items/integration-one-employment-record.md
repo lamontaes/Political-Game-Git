@@ -29,4 +29,4 @@ claimed-at: 2026-10-27T19:39:30.000Z
 
 **Files.** src/bench/places.ts, src/bench/play.mjs, src/bench/data/controls.json, src/core2/modules/jobs.ts, src/bench/jobs.ts
 
-**Notes.** Related open items: play-stop-23-job-offer-ui-implementation, world-player-jobless-no-offers. Owner, Oct 27, 4 PM Eastern: "Systems are being made for individually instead of linking everything together... The UI needs to be linked to the systems as it works... Sessions should not be building their own shit." Read: OWNER-DECISIONS (Oct 27, afternoon), DECISION-REGISTER, prior-rulings/words.md, LAW; searched docs/ for the subject.
+**Notes.** Related open items: play-stop-23-job-offer-ui-implementation, world-player-jobless-no-offers. Owner, Oct 27, 4 PM Eastern: "Systems are being made for individually instead of linking everything together... The UI needs to be linked to the systems as it works... Sessions should not be building their own shit." Read: OWNER-DECISIONS (Oct 27, afternoon), DECISION-REGISTER, OWNER-DECISIONS.md (earlier rulings: words), LAW; searched docs/ for the subject.
