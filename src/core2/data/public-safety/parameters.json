@@ -736,5 +736,48 @@
         "ratio": 0.25
       }
     ]
+  },
+  "lowLevelArrests": {
+    "about": "The minor offenses police start themselves. A month's arrests in each category are its strength times the police hours the town's lines pay (the patrol engine's month row) times the town's minor-offending weight per resident (each age band's ratio in ageProfile.lowLevel, times the people in it): more police time and a younger town make more of these arrests. The strengths are arrests per patrol hour at a minor-offending weight of one per resident, a relationship, not a rate the game plays.",
+    "tag": "ESTIMATED",
+    "citation": "Fitted once to the FBI Crime Data Explorer's 2024 national arrests in each category (data/research/justice/low-level-arrests-2024.json, the United States row; drug possession the sum of the five possession series) at the police hours a department with the national staffing has (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each, 416 hours a month per 1,000 residents) and the national age makeup (Census 2024 estimates: a mean minor-offending weight of 0.755 per resident). The published rates are a check in tests (tests/src/core2/justice-low-level.test.ts), never a value the game reads.",
+    "spread": {
+      "low": 0.5,
+      "high": 2.0,
+      "unit": "times each strength",
+      "citation": "Half to double: the hours are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+    },
+    "categories": [
+      {
+        "key": "disorderlyConduct",
+        "label": "disorderly conduct",
+        "perPatrolHour": 0.0002045
+      },
+      {
+        "key": "drunkenness",
+        "label": "drunkenness",
+        "perPatrolHour": 4.829e-6
+      },
+      {
+        "key": "liquorLaw",
+        "label": "liquor law violations",
+        "perPatrolHour": 7.235e-5
+      },
+      {
+        "key": "loiteringCurfew",
+        "label": "curfew and loitering violations",
+        "perPatrolHour": 5.28e-6
+      },
+      {
+        "key": "vagrancy",
+        "label": "vagrancy",
+        "perPatrolHour": 1.823e-5
+      },
+      {
+        "key": "drugPossession",
+        "label": "drug possession",
+        "perPatrolHour": 0.0005592
+      }
+    ]
   }
 }

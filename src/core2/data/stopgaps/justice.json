@@ -34,5 +34,17 @@
     "addedAt": "2026-11-11",
     "replacement": "A reader of `justice.visiting-access` (relationship contact, conduct and release timing) in the engines that own them.",
     "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-police-hours-from-line-money",
+    "kind": "missing-engine",
+    "file": "src/core2/public-safety.ts",
+    "line": 737,
+    "whatItFakes": "The police time that clears reported crimes and makes minor arrests (and the officers per 1,000 the web reads) is what the police lines' wage money buys at the department's own pay an hour, not the hours of the people the department employs: the jobs engine staffs departments with far fewer people than their lines pay for (a played Washington, D.C. bench world had 1 person on a police line paying about $53.6 million a month), so a raise is felt at once rather than when officers are hired.",
+    "why": "Patrol hours from staff alone would make almost no arrests in large places until departments are staffed to their lines (Dec 7, 2026).",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Departments hire to the line's wage money through the jobs engine, so the patrol engine's paid hours are the capacity public safety reads, with no conversion from money.",
+    "status": "open"
   }
 ]

@@ -226,8 +226,8 @@ export interface CountedCaseRow {
   readonly noncitizens: number;
   /** The law ending cash bail, when in force at filing; empty otherwise. */
   readonly bailLawId: string;
-  /** The web month and police staffing a minor-offense arrest was read from. */
-  readonly webRecordId?: string;
+  /** The patrol month row and police staffing a minor-offense arrest was made from. */
+  readonly patrolRecordId?: string;
   readonly officersPer1000?: number;
   /** The crime engine's month record whose reported crimes the arrests followed. */
   readonly crimeRecordId?: string;

@@ -71,12 +71,9 @@ interface Tally {
   pay: number;
 }
 
-function run(api: CoreAPI): void {
+/** Each place's police today: the open jobs on the police line, both tiers, with their hours and pay for a month. */
+function tallies(api: CoreAPI): Map<string, Tally> {
   const c = core(api);
-  if (!c.modules.has(BUDGETS_MODULE_ID)) return;
-  const month = api.state.date.slice(0, "YYYY-MM".length);
-  // stopgapId: SG-WORLD-patrol-all-police-hours
-  api.stopgap("SG-WORLD-patrol-all-police-hours");
   const monthDays =
     treasuryParameter("daysPerYear") / treasuryParameter("monthsPerYear");
   const byPlace = new Map<string, Tally>();
@@ -117,37 +114,72 @@ function run(api: CoreAPI): void {
     tally.govs.set(gov.id, gov);
     byPlace.set(org.placeId, tally);
   }
+  return byPlace;
+}
+
+/** A place's month row from its police today and the police lines in force. */
+function rowOf(
+  api: CoreAPI,
+  placeId: string,
+  month: string,
+  tally: Tally,
+): PatrolMonth {
+  let lineWages: number | null = null;
+  for (const gov of tally.govs.values()) {
+    const budget = budgetInForce(api, gov.id);
+    if (!budget) continue;
+    lineWages =
+      (lineWages ?? 0) +
+      ((budget.spendingMinor[POLICE_LINE] ?? 0) *
+        lineWageShare(api, POLICE_LINE)) /
+        treasuryParameter("monthsPerYear");
+  }
+  const paid =
+    lineWages === null || tally.pay <= 0
+      ? 1
+      : Math.min(1, lineWages / tally.pay);
+  return {
+    id: `patrol:${placeId}:${month}`,
+    placeId,
+    month,
+    date: api.state.date,
+    governmentIds: [...tally.govs.keys()].sort(),
+    staff: tally.staff,
+    staffHours: tally.hours,
+    staffPayMinor: Math.round(tally.pay),
+    lineWagesMinor: lineWages === null ? null : Math.round(lineWages),
+    hours: tally.hours * paid,
+  };
+}
+
+/**
+ * A place's police as a month row would hold them today, without writing
+ * it: for a reader on a day no row stands yet, as when the world opens.
+ */
+export function patrolToday(
+  api: CoreAPI,
+  placeId: string,
+): PatrolMonth | undefined {
+  if (!core(api).modules.has(BUDGETS_MODULE_ID)) return undefined;
+  const tally = tallies(api).get(placeId);
+  return tally
+    ? rowOf(api, placeId, api.state.date.slice(0, "YYYY-MM".length), tally)
+    : undefined;
+}
+
+function run(api: CoreAPI): void {
+  const c = core(api);
+  if (!c.modules.has(BUDGETS_MODULE_ID)) return;
+  const month = api.state.date.slice(0, "YYYY-MM".length);
+  // stopgapId: SG-WORLD-patrol-all-police-hours
+  api.stopgap("SG-WORLD-patrol-all-police-hours");
+  const byPlace = tallies(api);
   for (const [placeId, tally] of [...byPlace].sort((a, b) =>
     a[0].localeCompare(b[0]),
   )) {
     const id = `patrol:${placeId}:${month}`;
     if (table(api).get(id)) continue;
-    let lineWages: number | null = null;
-    for (const gov of tally.govs.values()) {
-      const budget = budgetInForce(api, gov.id);
-      if (!budget) continue;
-      lineWages =
-        (lineWages ?? 0) +
-        ((budget.spendingMinor[POLICE_LINE] ?? 0) *
-          lineWageShare(api, POLICE_LINE)) /
-          treasuryParameter("monthsPerYear");
-    }
-    const paid =
-      lineWages === null || tally.pay <= 0
-        ? 1
-        : Math.min(1, lineWages / tally.pay);
-    const row: PatrolMonth = {
-      id,
-      placeId,
-      month,
-      date: api.state.date,
-      governmentIds: [...tally.govs.keys()].sort(),
-      staff: tally.staff,
-      staffHours: tally.hours,
-      staffPayMinor: Math.round(tally.pay),
-      lineWagesMinor: lineWages === null ? null : Math.round(lineWages),
-      hours: tally.hours * paid,
-    };
+    const row = rowOf(api, placeId, month, tally);
     table(api).put(row as unknown as ModuleRow);
     // The table keeps a year: the row a year back goes (no engine reads older).
     table(api).remove(`patrol:${placeId}:${monthsBefore(month, 12)}`);

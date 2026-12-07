@@ -1,10 +1,13 @@
 /**
  * The minor offenses (disorderly conduct, drunkenness, liquor law violations,
  * loitering, vagrancy and drug possession) in the justice case flow: each
- * category's real starting rate in all 56 places, the sized link from police
- * staffing to their arrests, the parameters the cases run on, and a played
- * world where a raised police line makes more of these arrests and a cut makes
- * fewer, drug possession among them, by record id.
+ * category's strength (arrests per police hour at a minor-offending weight of
+ * one per resident), fitted so a department with the national staffing and
+ * age makeup lands on the FBI's 2024 national rates (a calibration check,
+ * never a value the game reads); the sized link the outcome web keeps; the
+ * parameters the cases run on; and a played world where a cut police line
+ * pays fewer police hours and makes fewer of these arrests, drug possession
+ * among them, by record id.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -23,23 +26,12 @@ import {
   governments,
 } from "../../../src/core2/modules/budgets";
 import {
-  OUTCOME_WEB_MODULE_ID,
-  type WebMonth,
-} from "../../../src/core2/modules/outcome-web";
-import {
-  baseOf,
-  publishedBaseOf,
   linkCoverage,
   WEB_LINKS,
   COVERAGE_DATA,
 } from "../../../src/core2/outcome-web-model";
 import {
   LOW_LEVEL_CATEGORIES,
-  lowLevelRates,
-} from "../../../src/core2/low-level-offenses";
-import { placeStateKeys } from "../../../src/core2/places";
-import {
-  LOW_LEVEL_MEASURE,
   PUBLIC_SAFETY_MODULE_ID,
   type SafetyMonth,
 } from "../../../src/core2/public-safety";
@@ -53,104 +45,39 @@ import type { CoreAPI, CoreState } from "../../../src/core2/types";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const LINK = "police-to-low-level-arrests";
 
-describe("the minor offenses' starting rate, in all 56 places", () => {
-  const drug = LOW_LEVEL_CATEGORIES.find((c) => c.key === "drugPossession");
+/** Police hours a month per 1,000 residents at the national staffing (FBI Table 74, about 2.4 officers per 1,000, 2,080 paid hours a year each). */
+const NATIONAL_HOURS_PER_1000 = (2.4 * 2080) / 12;
+/** The national mean minor-offending weight per resident (each age band's ratio over the Census 2024 makeup). */
+const NATIONAL_WEIGHT = 0.755;
 
-  it("starts every place from a real rate, never zero: the FBI's own for each category where it reports, the national rate marked ESTIMATED where not", () => {
-    const keys = placeStateKeys();
-    expect(keys).toHaveLength(56);
-    const notReported = new Set(research.notReported.places);
-    for (const key of keys) {
-      const base = publishedBaseOf(LOW_LEVEL_MEASURE, key);
-      expect(base.value, key).toBeGreaterThan(0);
-      const missing = notReported.has(key.slice("US-".length));
-      // Drug possession is ESTIMATED everywhere, so the six together are too.
-      expect(base.source.tag, key).toBe("ESTIMATED");
-      if (missing) {
-        expect(base.value, key).toBe(research.national.per1000);
-        expect(base.source.estimatedFrom?.length ?? 0, key).toBeGreaterThan(40);
-      } else {
-        expect(base.source.citation, key).toContain("cde.ucr.cjis.gov");
-        expect(base.source.estimatedFrom, key).toContain("Drug possession");
-      }
-      // Each category has its own rate, tagged: the five before drug
-      // possession SOURCED where the state reports, drug possession
-      // ESTIMATED in every place, and the national rate ESTIMATED where the
-      // state has none.
-      const rates = lowLevelRates(key);
-      expect(
-        rates.map((r) => r.category.key),
-        key,
-      ).toEqual(LOW_LEVEL_CATEGORIES.map((c) => c.key));
-      for (const r of rates) {
-        expect(
-          r.ratePer1000,
-          `${key} ${r.category.key}`,
-        ).toBeGreaterThanOrEqual(0);
-        expect(r.fromNational, `${key} ${r.category.key}`).toBe(missing);
-        expect(r.tag, `${key} ${r.category.key}`).toBe(
-          missing ? "ESTIMATED" : r.category.tag,
-        );
-      }
-      // Drug possession is its own, nonzero rate in every place: the largest
-      // part of the class, and what the sixth category exists to carry.
-      const own = rates.find((r) => r.category.key === "drugPossession")!;
-      expect(own.tag, key).toBe("ESTIMATED");
-      expect(own.ratePer1000, `${key} drug possession`).toBeGreaterThan(0);
-    }
-    expect(drug?.tag).toBe("ESTIMATED");
-    expect(notReported.size).toBeLessThan(10);
-  });
-
-  it("agrees with the research file: each place's value is the sum of its six categories' 12 monthly rates, per 1,000, and drug possession is the sum of the FBI's five drug possession series", () => {
-    const labels = LOW_LEVEL_CATEGORIES.map((c) => c.label);
-    for (const [key, place] of Object.entries(research.places)) {
-      expect(Object.keys(place.byOffense), key).toEqual(labels);
-      if (!place.reported) continue;
-      const sum = Object.values(place.byOffense).reduce(
-        (n, o) => n + o.ratePer100k,
-        0,
-      );
-      // Each offense's rate is kept to two decimals and the place's to three.
-      expect(Math.abs(place.per1000 - sum / 100), key).toBeLessThanOrEqual(
-        0.0005 + 1e-9,
-      );
-      expect(publishedBaseOf(LOW_LEVEL_MEASURE, key).value, key).toBe(
-        place.per1000,
-      );
-      for (const offense of Object.values(place.byOffense))
-        expect(offense.months, key).toBe(12);
-      // The sixth category is five series added: its rate and its arrests.
-      const row = place.byOffense["Drug Possession"];
-      const codes = Object.values(row.codes);
-      expect(Object.keys(row.codes), key).toEqual(drug!.codes);
-      expect(
-        Math.abs(
-          row.ratePer100k - codes.reduce((n, c) => n + c.ratePer100k, 0),
-        ),
-        `${key} drug possession rate`,
-      ).toBeLessThanOrEqual(0.005 + 1e-9);
-      expect(row.arrests, `${key} drug possession arrests`).toBe(
-        codes.reduce((n, c) => n + c.arrests, 0),
-      );
-      // The case flow's rates add up to the web's start, to the file's rounding.
-      expect(
-        Math.abs(
-          lowLevelRates(key).reduce((n, r) => n + r.ratePer1000, 0) -
-            place.per1000,
-        ),
-        key,
-      ).toBeLessThanOrEqual(0.0005 + 1e-9);
-    }
-    // The national row the four places the source leaves out start from.
-    const national = research.national;
-    const natSum = Object.values(national.byOffense).reduce(
-      (n, o) => n + o.ratePer100k,
-      0,
+describe("the minor offenses' strengths", () => {
+  it("land a department with the national staffing and age makeup on the FBI's 2024 national rates, category by category", () => {
+    const labels: Record<string, string> = {
+      disorderlyConduct: "Disorderly Conduct",
+      drunkenness: "Drunkenness",
+      liquorLaw: "Liquor Law Violations",
+      loiteringCurfew: "Curfew and Loitering Law Violations",
+      vagrancy: "Vagrancy",
+      drugPossession: "Drug Possession",
+    };
+    expect(LOW_LEVEL_CATEGORIES.map((c) => c.key).sort()).toEqual(
+      Object.keys(labels).sort(),
     );
-    expect(Object.keys(national.byOffense)).toEqual(labels);
-    expect(Math.abs(national.per1000 - natSum / 100)).toBeLessThanOrEqual(
-      0.0005 + 1e-9,
+    const byOffense = research.national.byOffense as Record<
+      string,
+      { ratePer100k: number }
+    >;
+    for (const c of LOW_LEVEL_CATEGORIES) {
+      // Arrests a year per 1,000 residents the strength makes at the national hours.
+      const made =
+        c.perPatrolHour * NATIONAL_HOURS_PER_1000 * NATIONAL_WEIGHT * 12;
+      const published = byOffense[labels[c.key]!]!.ratePer100k / 100;
+      expect(made / published, c.key).toBeGreaterThan(0.95);
+      expect(made / published, c.key).toBeLessThan(1.05);
+    }
+    // The fit's age weight is the age profile's own mean over the national makeup.
+    expect(parameters.ageProfile.lowLevel.ratios).toHaveLength(
+      parameters.ageProfile.bands.length,
     );
   });
 });
@@ -177,7 +104,7 @@ describe("the sized police-to-low-level-arrests link", () => {
   it("is built, runs in the web, and moves the kept measure from the officers per 1,000 the police lines fund", () => {
     expect(link).toBeDefined();
     expect(link!.from).toBe("police.officers-per-1000");
-    expect(link!.to).toBe(LOW_LEVEL_MEASURE);
+    expect(link!.to).toBe("justice.low-level-arrests");
     expect(linkCoverage(link as never).wired).toBe(true);
     expect(COVERAGE_DATA.wired).toContain(LINK);
     expect(COVERAGE_DATA.waiting[LINK]).toBeUndefined();
@@ -252,12 +179,6 @@ const run = (core: CoreState, days: number) =>
 
 const safety = (api: CoreAPI) => api.moduleState(PUBLIC_SAFETY_MODULE_ID);
 
-/** The month before a "YYYY-MM" month. */
-function monthBefore(month: string): string {
-  const total = Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 2;
-  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
-}
-
 function monthRows(api: CoreAPI): SafetyMonth[] {
   return (safety(api).table("months").rows() as unknown as SafetyMonth[])
     .slice()
@@ -277,23 +198,13 @@ function policeLine(api: CoreAPI): { id: string; amount: number } {
 
 interface Phase {
   readonly month: SafetyMonth;
-  readonly web: WebMonth;
-  /**
-   * The web month before it: an outcome feeds the links that start from it
-   * the month after it moves, so this month's effect stands on that month's
-   * reading of the officers.
-   */
-  readonly earlier: WebMonth;
-  /** The safety month row whose officers per 1,000 that earlier web month read. */
-  readonly officersRow: SafetyMonth;
   readonly cases: CountedCaseRow[];
-  readonly expectedRate: number;
   /** The journal entry that paid the month's court costs, which the minor-offense cases are part of. */
   readonly court: { readonly id: string; readonly gross: number } | undefined;
 }
 
-describe(`a raised police line makes more minor arrests and a cut makes fewer (seed ${seed})`, () => {
-  it("follows one rate from the line to the officers, through the sized link, to the cases, by record id", () => {
+describe(`a cut police line pays fewer police hours and makes fewer minor arrests (seed ${seed})`, () => {
+  it("follows the arrests from the line to the patrol hours to the cases, by record id", () => {
     setBookkeeping(false);
     const tried: string[] = [];
     const courtPosts = new Map<string, { id: string; gross: number }>();
@@ -307,7 +218,6 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
         });
         const core = world.core;
         const api = coreAPI(core);
-        const stateKey = drawn.state;
         setJournalTrace((input) => {
           const id = input.sourceRef.id;
           if (!id.startsWith("public-safety:court:")) return;
@@ -320,10 +230,6 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             gross,
           });
         });
-        const base = baseOf(LOW_LEVEL_MEASURE, stateKey, core.seed).value;
-        const opening = safety(api)
-          .table("months")
-          .get("safety:opening") as unknown as SafetyMonth;
         const line = policeLine(api);
         if (line.amount <= 0) {
           tried.push(`${where}: no police line`);
@@ -334,60 +240,21 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             (m) => m.id !== "safety:opening",
           );
           const month = months.at(-1)!;
-          const web = api
-            .moduleState(OUTCOME_WEB_MODULE_ID)
-            .table("months")
-            .get(month.lowLevelWebId) as unknown as WebMonth;
-          expect(web, `${where}: web row ${month.lowLevelWebId}`).toBeDefined();
-          const earlier = api
-            .moduleState(OUTCOME_WEB_MODULE_ID)
-            .table("months")
-            .get(
-              `web:${web.placeId}:${monthBefore(web.month)}`,
-            ) as unknown as WebMonth;
-          expect(
-            earlier,
-            `${where}: the web month before ${web.id}`,
-          ).toBeDefined();
-          const sourceId = earlier.engineSources["police.officers-per-1000"]!;
-          const officersRow = safety(api)
-            .table("months")
-            .get(sourceId) as unknown as SafetyMonth;
           const cases = [
             ...countedCases(api, "charged"),
             ...countedCases(api, "decided"),
           ].filter((c) => c.id.startsWith(`case:${month.month}:lowlevel:`));
-          const size = WEB_LINKS.find((l) => l.key === LINK)!.size!;
-          const expectedRate =
-            base *
-            (1 +
-              (size * (officersRow.officersPer1000 - opening.officersPer1000)) /
-                opening.officersPer1000);
-          return {
-            month,
-            web,
-            earlier,
-            officersRow,
-            cases,
-            expectedRate,
-            court: courtPosts.get(month.date),
-          };
+          return { month, cases, court: courtPosts.get(month.date) };
         };
         // Phase one: the police lines as they began.
         run(core, 75);
         const began = read();
-        // Phase two: the line is raised by half.
-        amendBudget(api, {
-          governmentId: line.id,
-          line: "police",
-          deltaMinor: Math.max(1_000_000, Math.round(line.amount * 0.5)),
-          measureId: "test:police:raise-low-level",
-        });
-        // The officers are read into the web a month later, and the link's
-        // effect stands on that reading a month after that.
-        run(core, 120);
-        const raised = read();
-        // Phase three: the line is cut to well under where it began.
+        if (!(began.month.patrolHours > 0)) {
+          tried.push(`${where}: no police hours paid (${began.month.id})`);
+          continue;
+        }
+        // Phase two: the line is cut to well under where it began; the
+        // hours it no longer pays fall the next month, before anyone is let go.
         const now = policeLine(api).amount;
         amendBudget(api, {
           governmentId: line.id,
@@ -395,28 +262,21 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           deltaMinor: -Math.round(now - line.amount * 0.5),
           measureId: "test:police:cut-low-level",
         });
-        run(core, 120);
+        run(core, 60);
         const cut = read();
 
-        const phases = { began, raised, cut };
+        const phases = { began, cut };
+        const total = LOW_LEVEL_CATEGORIES.reduce(
+          (n, c) => n + c.perPatrolHour,
+          0,
+        );
         for (const [name, phase] of Object.entries(phases)) {
           const m = phase.month;
-          // The rate is the state's real rate times the web's factor, and the
-          // factor is the link's size times how far the funded officers sit
-          // from where they began: all of it read from named records.
-          expect(m.lowLevelRatePer1000, `${where}: ${name} rate`).toBeCloseTo(
-            phase.expectedRate,
-            9,
+          expect(m.patrolRecordId, `${where}: ${name}`).toBe(
+            `patrol:${m.placeId}:${m.month}`,
           );
-          expect(
-            phase.web.effects[LINK],
-            `${where}: ${name} web effect ${phase.web.id}`,
-          ).toBeDefined();
-          expect(m.lowLevelRatePer1000, `${where}: ${name}`).toBeCloseTo(
-            base * (1 + phase.web.effects[LINK]!),
-            9,
-          );
-          // The cases name the web row and the officers they were read at.
+          // The rate recorded is the arrests made, a year per 1,000 residents.
+          expect(m.lowLevelRatePer1000, `${where}: ${name}`).toBeGreaterThan(0);
           expect(phase.cases.length, `${where}: ${name} cases`).toBeGreaterThan(
             0,
           );
@@ -424,78 +284,57 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             phase.cases.reduce((n, c) => n + c.count, 0),
             `${where}: ${name} arrests`,
           ).toBeCloseTo(m.lowLevelArrests, 6);
+          // The cases name the patrol row and the officers they were made at.
           for (const c of phase.cases) {
-            expect(c.webRecordId, c.id).toBe(m.lowLevelWebId);
+            expect(c.patrolRecordId, c.id).toBe(m.patrolRecordId);
             expect(c.officersPer1000, c.id).toBe(m.officersPer1000);
           }
-          // The minor offenses are part of the month's arrests.
           expect(m.arrests, `${where}: ${name}`).toBeGreaterThanOrEqual(
             m.lowLevelArrests,
           );
-          // Each category's cases are its own real rate's share of the
-          // month's arrests: the state's rate for it over the six added up.
-          // Drug possession is one of them, read the same way.
-          const rates = lowLevelRates(stateKey);
-          const all = rates.reduce((n, r) => n + r.ratePer1000, 0);
-          for (const r of rates) {
-            const mine = phase.cases.filter(
-              (c) => c.category === r.category.key,
-            );
+          // Each category's cases are its strength's share of the month's
+          // arrests. Drug possession is one of them, made the same way.
+          for (const c of LOW_LEVEL_CATEGORIES) {
+            const mine = phase.cases.filter((x) => x.category === c.key);
             expect(
-              mine.reduce((n, c) => n + c.count, 0),
-              `${where}: ${name} ${r.category.key} arrests`,
-            ).toBeCloseTo(m.lowLevelArrests * (r.ratePer1000 / all), 6);
-            for (const c of mine) {
-              expect(c.offense, c.id).toBe("lowlevel");
-              expect(c.id, c.id).toContain(`:${r.category.key}:`);
+              mine.reduce((n, x) => n + x.count, 0),
+              `${where}: ${name} ${c.key} arrests`,
+            ).toBeCloseTo(m.lowLevelArrests * (c.perPatrolHour / total), 6);
+            for (const x of mine) {
+              expect(x.offense, x.id).toBe("lowlevel");
+              expect(x.id, x.id).toContain(`:${c.key}:`);
             }
           }
-          expect(
-            phase.cases.every((c) => c.category !== undefined),
-            `${where}: ${name} every minor case names its category`,
-          ).toBe(true);
           expect(
             phase.cases.some((c) => c.category === "drugPossession"),
             `${where}: ${name} drug possession cases (${phase.cases.map((c) => c.id).join(", ")})`,
           ).toBe(true);
         }
-        // The police line's funded officers moved, and the arrests followed.
-        // The town was chosen on its opening police line alone, so a reader
-        // that drops the raise or the cut fails here, in this town.
-        expect(
-          raised.officersRow.officersPer1000,
-          `${where}: officers after the raise (${raised.officersRow.id})`,
-        ).toBeGreaterThan(opening.officersPer1000);
-        expect(
-          cut.officersRow.officersPer1000,
-          `${where}: officers after the cut (${cut.officersRow.id})`,
-        ).toBeLessThan(opening.officersPer1000);
-        expect(raised.month.lowLevelRatePer1000, where).toBeGreaterThan(
-          began.month.lowLevelRatePer1000,
-        );
-        expect(cut.month.lowLevelRatePer1000, where).toBeLessThan(
-          began.month.lowLevelRatePer1000,
-        );
-        expect(raised.month.lowLevelArrests, where).toBeGreaterThan(
-          began.month.lowLevelArrests,
+        // The cut line paid fewer hours, and the arrests followed in
+        // proportion: the arrests a police hour stay where the town's people
+        // put them (two months move its ages very little).
+        expect(cut.month.patrolHours, where).toBeLessThan(
+          began.month.patrolHours,
         );
         expect(cut.month.lowLevelArrests, where).toBeLessThan(
           began.month.lowLevelArrests,
         );
-        // Drug possession moved with the line like the rest: more arrests
-        // when the police line was raised, fewer when it was cut.
+        const perHour = (p: Phase) =>
+          p.month.lowLevelArrests / p.month.patrolHours;
+        expect(perHour(cut) / perHour(began), where).toBeCloseTo(1, 1);
         const drugArrests = (phase: Phase) =>
           phase.cases
             .filter((c) => c.category === "drugPossession")
             .reduce((n, c) => n + c.count, 0);
-        expect(drugArrests(raised), where).toBeGreaterThan(drugArrests(began));
         expect(drugArrests(cut), where).toBeLessThan(drugArrests(began));
         console.log(
-          `justice-low-level in ${where}: court costs ${raised.court?.id}; state rate ${base}/1,000; began ${began.month.id} -> ${began.web.id} (${began.cases[0]!.id}) rate ${began.month.lowLevelRatePer1000.toFixed(4)}; raised ${raised.month.id} -> ${raised.web.id} (${raised.cases[0]!.id}) officers ${raised.officersRow.id} ${raised.officersRow.officersPer1000.toFixed(3)} (read into ${raised.earlier.id}) rate ${raised.month.lowLevelRatePer1000.toFixed(4)} arrests ${raised.month.lowLevelArrests.toFixed(3)}; cut ${cut.month.id} -> ${cut.web.id} (${cut.cases[0]!.id}) officers ${cut.officersRow.id} ${cut.officersRow.officersPer1000.toFixed(3)} (read into ${cut.earlier.id}) rate ${cut.month.lowLevelRatePer1000.toFixed(4)} arrests ${cut.month.lowLevelArrests.toFixed(3)}; drug possession ${raised.cases.find((c) => c.category === "drugPossession")!.id} ${drugArrests(raised).toFixed(3)} arrests raised, ${drugArrests(began).toFixed(3)} began, ${drugArrests(cut).toFixed(3)} cut`,
+          `justice-low-level in ${where}: court costs ${began.court?.id}; began ${began.month.id} (${began.month.patrolRecordId}, ${began.month.patrolHours.toFixed(0)} hours) rate ${began.month.lowLevelRatePer1000.toFixed(4)} arrests ${began.month.lowLevelArrests.toFixed(3)}; cut ${cut.month.id} (${cut.month.patrolRecordId}, ${cut.month.patrolHours.toFixed(0)} hours) rate ${cut.month.lowLevelRatePer1000.toFixed(4)} arrests ${cut.month.lowLevelArrests.toFixed(3)}; drug possession ${drugArrests(began).toFixed(3)} began, ${drugArrests(cut).toFixed(3)} cut`,
         );
         return;
       }
-      throw new Error(`no drawn place had a police line to move: ${tried}`);
+      throw new Error(
+        `no drawn place had a police line and hours to cut: ${tried}`,
+      );
     } finally {
       setJournalTrace(null);
       setBookkeeping(true);

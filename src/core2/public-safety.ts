@@ -21,12 +21,11 @@
  * Minor quality-of-life offenses (disorderly conduct, drunkenness, liquor law
  * violations, loitering, vagrancy and drug possession) are six more streams,
  * one per category: police start them, so no victimization stands behind
- * them. Their count is the state's real 2024 arrest rate for each category
- * times the outcome web's factor for the place, and that factor is the police
- * staffing the town's budget line funds, read through the sized
- * police-to-low-level-arrests link (`webReach`). A larger force makes more of
- * these arrests; a cut makes fewer. Every category takes the same ages and
- * case outcomes (see low-level-offenses.ts for the rates).
+ * them. Their count is each category's strength times the police hours the
+ * town's lines pay (the patrol engine's month row) times the town's own
+ * minor-offending weight per resident (its people by age): more police time
+ * makes more of these arrests, a cut fewer, and a younger town has more.
+ * Every category takes the same ages and case outcomes.
  *
  * Every application is recorded with `lawApplied` where the engine reads
  * the law. Nothing here is rolled: counts come from rates and the person's
@@ -45,7 +44,6 @@ import {
 } from "./firearm-ownership";
 import { transfer, transferSplit } from "./budgets-treasury";
 import { justiceParameter } from "./justice-law";
-import { lowLevelRates } from "./low-level-offenses";
 import { END_CASH_BAIL } from "./justice-pretrial";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
 import type { ModuleRow } from "./module-data";
@@ -60,14 +58,17 @@ import {
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
 import { baseOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
-import { webReach } from "./outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import {
   CRIME_TYPES,
   latestCrimeMonth,
   type CrimeMonth,
 } from "./modules/crime";
-import { patrolMonth } from "./modules/police-patrol";
+import {
+  patrolMonth,
+  patrolToday,
+  type PatrolMonth,
+} from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,
@@ -107,6 +108,8 @@ export function safetyParameter(key: string): number {
   return row.value;
 }
 const BANDS = parameters.ageProfile.bands;
+/** The minor-offense categories and each one's arrests per patrol hour at a minor-offending weight of one per resident. */
+export const LOW_LEVEL_CATEGORIES = parameters.lowLevelArrests.categories;
 /** Each age band's arrest ratio for the minor offenses, aligned with `BANDS`. */
 const LOW_LEVEL_RATIOS: readonly number[] =
   parameters.ageProfile.lowLevel.ratios;
@@ -131,10 +134,8 @@ const OFFENSES = [
 /**
  * The minor offenses police start themselves: disorderly conduct,
  * drunkenness, liquor law violations, loitering, vagrancy and drug possession.
- * The web keeps their arrests per 1,000 residents a year, from the state's
- * real rates added together, moved by the police staffing link.
+ * Public safety makes them from the police hours and the town's people.
  */
-export const LOW_LEVEL_MEASURE = "justice.low-level-arrests";
 const LOW_LEVEL = "lowlevel" as const;
 type OffenseKey = (typeof OFFENSES)[number]["key"] | typeof LOW_LEVEL;
 
@@ -545,21 +546,21 @@ export interface SafetyMonth {
   /** The town and day the month stands for (the outcome web reads engine rows by place). */
   readonly placeId: string;
   readonly date: string;
-  /** Sworn officers per 1,000 residents: the state's recorded rate times the town's police service. */
+  /** Officers per 1,000 residents: the people the town's police line employs (the patrol engine's row). */
   readonly officersPer1000: number;
   readonly arrests: number;
   /**
-   * The police hours the patrol engine's month row says the lines paid, its
-   * row id, and those hours per crime reported to police this month: what
-   * the clearance of each reported crime stands on.
+   * The police hours the town's police lines buy this month (the patrol
+   * engine's month row: the line's wage money at the department's own pay an
+   * hour), its row id, and those hours per crime reported to police this
+   * month: what the clearance of each reported crime stands on.
    */
   readonly patrolHours: number;
   readonly patrolRecordId: string;
   readonly hoursPerReport: number;
-  /** The minor-offense arrests among them, the rate they were made at and the web month row that rate stood on. */
+  /** The minor-offense arrests among them, and the rate they were made at (arrests per 1,000 residents a year). */
   readonly lowLevelArrests: number;
   readonly lowLevelRatePer1000: number;
-  readonly lowLevelWebId: string;
   readonly juvenileCases: number;
   readonly detained: number;
   readonly convicted: number;
@@ -610,11 +611,10 @@ interface Tally {
   patrolHours: number;
   patrolRecordId: string;
   hoursPerReport: number;
-  /** Of those, the minor offenses (the state's rate times the web's police factor). */
+  /** Of those, the minor offenses (each category's strength times the police hours and the town's minor-offending weight). */
   lowLevelArrests: number;
   /** The rate they were made at, arrests per 1,000 residents a year, and the web month it stood on. */
   lowLevelRatePer1000: number;
-  lowLevelWebId: string;
   juvenileCases: number;
   detained: number;
   convicted: number;
@@ -677,7 +677,6 @@ export function runSafetyMonth(api: CoreAPI): void {
     hoursPerReport: 0,
     lowLevelArrests: 0,
     lowLevelRatePer1000: 0,
-    lowLevelWebId: "",
     juvenileCases: 0,
     detained: 0,
     convicted: 0,
@@ -686,7 +685,7 @@ export function runSafetyMonth(api: CoreAPI): void {
     detainerHolds: 0,
   };
   resolveDue(api, month, tally);
-  arrest(api, census, month, police, tally);
+  arrest(api, census, month, tally);
   serveTerms(api, month, corrections, tally);
   firearms(api, census);
   oversight(api, census);
@@ -700,7 +699,12 @@ export function runSafetyMonth(api: CoreAPI): void {
     month,
     placeId: census.placeId,
     date: core.date,
-    officersPer1000: officersPer1000(census.stateKey, api.state.seed, police),
+    officersPer1000: officersPer1000(
+      api,
+      census.placeId,
+      census.residents,
+      month,
+    ),
     ...tally,
     policeService: police.ratio,
     correctionsService: corrections.ratio,
@@ -714,46 +718,70 @@ export function runSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/** The officers the town's police lines fund per 1,000 residents: the state's recorded rate, scaled by the lines against where they began the year. */
+/**
+ * The police a patrol month row says the town's lines buy: the line's wage
+ * money at the department's own pay an hour (its staff's pay over their
+ * hours), and the officers those hours are at its staff's own hours each.
+ * Where no budget is in force the staff's paid hours stand; a department with
+ * no one on it has no pay to read and buys nothing.
+ */
+function fundedPolice(
+  api: CoreAPI,
+  patrol: PatrolMonth | undefined,
+): {
+  hours: number;
+  officers: number;
+} {
+  if (!patrol || patrol.staff <= 0 || patrol.staffHours <= 0)
+    return { hours: 0, officers: 0 };
+  // stopgapId: SG-JUSTICE-police-hours-from-line-money
+  api.stopgap("SG-JUSTICE-police-hours-from-line-money");
+  const hoursEach = patrol.staffHours / patrol.staff;
+  if (patrol.lineWagesMinor === null || patrol.staffPayMinor <= 0)
+    return { hours: patrol.hours, officers: patrol.hours / hoursEach };
+  const hours =
+    patrol.lineWagesMinor / (patrol.staffPayMinor / patrol.staffHours);
+  return { hours, officers: hours / hoursEach };
+}
+
+/** The world's own officers per 1,000 residents: what the town's police lines buy (the patrol engine's month row, or today's police where none stands yet). */
 function officersPer1000(
-  stateKey: string,
-  seed: string,
-  police: Service,
+  api: CoreAPI,
+  placeId: string,
+  residents: number,
+  month: string,
 ): number {
-  return (
-    baseOf("police.officers-per-1000", stateKey, seed).value * police.ratio
-  );
+  if (residents <= 0) return 0;
+  const patrol = patrolMonth(api, placeId, month) ?? patrolToday(api, placeId);
+  return (fundedPolice(api, patrol).officers * 1000) / residents;
 }
 
 /**
- * The opening month's row: no line has changed yet, so the town's police
- * stand at the state's recorded rate. The outcome web reads this as the
- * level every later change is measured from.
+ * The opening month's row: the town's police stand at the officers its own
+ * police line employs, and no minor arrest has been made yet. The outcome web
+ * reads this as the level every later change is measured from.
  */
 export function openingSafetyMonth(api: CoreAPI): void {
   if (!api.state.modules.has(LAWS_MODULE_ID)) return;
   const chain = lawChain(api);
+  const census = takeCensus(api);
   table(api, "months").put({
     id: `safety:opening`,
     month: monthOf(api.state.date),
     placeId: chain.townPlaceId,
     date: api.state.date,
-    officersPer1000: baseOf(
-      "police.officers-per-1000",
-      chain.stateKey,
-      api.state.seed,
-    ).value,
+    officersPer1000: officersPer1000(
+      api,
+      chain.townPlaceId,
+      census.residents,
+      monthOf(api.state.date),
+    ),
     arrests: 0,
     patrolHours: 0,
     patrolRecordId: "",
     hoursPerReport: 0,
     lowLevelArrests: 0,
-    lowLevelRatePer1000: baseOf(
-      LOW_LEVEL_MEASURE,
-      chain.stateKey,
-      api.state.seed,
-    ).value,
-    lowLevelWebId: "",
+    lowLevelRatePer1000: 0,
     juvenileCases: 0,
     detained: 0,
     convicted: 0,
@@ -805,57 +833,55 @@ interface Stream {
   readonly ratios: readonly number[];
   readonly weight: number;
   /** What the count was read from, kept on each case (only the minor offenses read the web). */
-  readonly read?: { readonly webRecordId: string; readonly officers: number };
+  readonly read?: {
+    readonly patrolRecordId: string;
+    readonly officers: number;
+  };
   /** The crime engine's month record an offense with a victim followed. */
   readonly crimeRecordId?: string;
 }
 
 /**
  * The minor offenses this month, one stream per category. Police start these
- * arrests, so there is no victimization to clear: the count is the state's
- * real 2024 rate (a check on the total) times the web's factor for the place,
- * which the sized police-to-low-level-arrests link moves with the officers per
- * 1,000 the police lines fund. The web holds one rate for the six categories
- * together; each category gets its own share of it, its real rate in the state
- * over the six added up, so the streams add to the web's month exactly. The
- * case flow reads the factor and the web month row it stands on here, the
- * moment it records the month's arrests.
+ * arrests, so there is no victimization to clear: each category's count is
+ * its strength times the police hours the town's lines paid this month (the
+ * patrol engine's row) times the town's minor-offending weight per resident
+ * (each age band's ratio times the people in it, both tiers). A raised line
+ * that hires officers makes more of these arrests, a cut fewer, and a younger
+ * town has more; no published rate is read.
  */
 function lowLevelStreams(
   api: CoreAPI,
   census: Census,
-  police: Service,
+  month: string,
   tally: Tally,
 ): Stream[] {
-  const reach = webReach(api, census.placeId, LOW_LEVEL_MEASURE);
-  const rate =
-    baseOf(LOW_LEVEL_MEASURE, census.stateKey, api.state.seed).value *
-    reach.factor;
-  tally.lowLevelRatePer1000 = rate;
-  tally.lowLevelWebId = reach.recordId ?? "";
   const weight = LOW_LEVEL_RATIOS.reduce(
     (n, ratio, i) => n + ratio * census.bandTotals[i]!,
     0,
   );
-  const rates = lowLevelRates(census.stateKey);
-  const all = rates.reduce((n, r) => n + r.ratePer1000, 0);
-  if (weight <= 0 || all <= 0) return [];
+  if (weight <= 0 || census.residents <= 0 || tally.patrolHours <= 0) {
+    tally.lowLevelRatePer1000 = 0;
+    return [];
+  }
+  const perResident = weight / census.residents;
   const read = {
-    webRecordId: reach.recordId ?? "",
-    officers: officersPer1000(census.stateKey, api.state.seed, police),
+    patrolRecordId: tally.patrolRecordId,
+    officers: officersPer1000(api, census.placeId, census.residents, month),
   };
-  return rates.map((r) => ({
+  const streams = LOW_LEVEL_CATEGORIES.map((c) => ({
     key: LOW_LEVEL,
-    category: r.category.key,
+    category: c.key,
     violent: false,
-    expected:
-      (rate * (r.ratePer1000 / all) * census.residents) /
-      1000 /
-      safetyParameter("monthsPerYear"),
+    expected: c.perPatrolHour * tally.patrolHours * perResident,
     ratios: LOW_LEVEL_RATIOS,
     weight,
     read,
   }));
+  const all = streams.reduce((n, st) => n + st.expected, 0);
+  tally.lowLevelRatePer1000 =
+    (all * safetyParameter("monthsPerYear") * 1000) / census.residents;
+  return streams;
 }
 
 /** The crime engine's record of the town's month, when it has made one. */
@@ -873,7 +899,6 @@ function arrest(
   api: CoreAPI,
   census: Census,
   month: string,
-  police: Service,
   tally: Tally,
 ): void {
   const court = adultCourtAge(api);
@@ -909,7 +934,7 @@ function arrest(
   const reports = crimes
     ? CRIME_TYPES.reduce((n, type) => n + crimes.types[type].reported, 0)
     : 0;
-  tally.patrolHours = patrol?.hours ?? 0;
+  tally.patrolHours = fundedPolice(api, patrol).hours;
   tally.patrolRecordId = patrol?.id ?? "";
   tally.hoursPerReport = reports ? tally.patrolHours / reports : 0;
   if (crimes)
@@ -924,7 +949,7 @@ function arrest(
         weight: weightTotal,
         crimeRecordId: crimes.id,
       });
-  streams.push(...lowLevelStreams(api, census, police, tally));
+  streams.push(...lowLevelStreams(api, census, month, tally));
   for (const {
     key,
     category,
@@ -1247,7 +1272,7 @@ function batchCase(
     bailLawId: input.bailLaw ?? "",
     ...(input.read
       ? {
-          webRecordId: input.read.webRecordId,
+          patrolRecordId: input.read.patrolRecordId,
           officersPer1000: input.read.officers,
         }
       : {}),
