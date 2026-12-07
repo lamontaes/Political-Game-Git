@@ -5,10 +5,10 @@ area: laws
 kind: bug
 priority: 2
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #9745
 after:
 blocked-on:
 lead: laws
@@ -16,6 +16,7 @@ source: "owner, Nov 16, 2026, 01:58Z (effects session: laws that reach industrie
 model: opus
 effort: medium
 root: none
+merged-at: 2026-12-07T09:19:06.749Z
 ---
 
 **What.** A government's budget lines buy part of their work from private firms, and the contracts engine awards that work to a town firm when the line names the kinds it buys. Only six lines did. Police, fire, corrections, natural resources, higher education and other programs named none, so every dollar they spent on purchases left town. The health line named "enterprise:health-care" and "enterprise:health", which no town business has, so it never reached the town's clinic or care home, and administration named a "legal services" kind no business carries. A budget law raising those lines therefore never reached a town business. Seen: dev mode's reach of a budget bill raising the police or health line (who the law reached), which named no town business.
