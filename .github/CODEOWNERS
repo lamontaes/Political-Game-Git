@@ -895,6 +895,7 @@
 /tests/src/core2/fill-in-tenure.test.ts @lamontaes
 /tests/src/core2/firm-buffer.test.ts @lamontaes
 /tests/src/core2/jobless-gap-own-normal-rate.test.ts @lamontaes
+/tests/src/core2/jobs-player-week.test.ts @lamontaes
 /tests/src/core2/jobs.test.ts @lamontaes
 /tests/src/core2/macro-mortgage-history.test.ts @lamontaes
 /tests/src/core2/macro-world-past.test.ts @lamontaes

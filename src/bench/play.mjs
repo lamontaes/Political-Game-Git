@@ -3216,10 +3216,20 @@ const sheets = {
               labels.pay,
               `${moneyWords(job.wageDailyMinor)} ${labels.daily}`,
             ),
-            row(
-              labels.hours,
-              `${Number(job.hoursDaily.toFixed(1))} ${labels.daily}`,
-            ),
+            ...(job.week
+              ? [
+                  row(
+                    labels.hours,
+                    labels.weekHours
+                      .replace(
+                        "{hours}",
+                        String(Math.round(job.week.weeklyMinutes / 60)),
+                      )
+                      .replace("{from}", timeWords(job.week.startMinute))
+                      .replace("{to}", timeWords(job.week.endMinute)),
+                  ),
+                ]
+              : []),
             // Leaving is the holder's own press. A post held by office, or a
             // business you own, has its own way out and shows no button.
             ...(job.leave === null
@@ -3270,14 +3280,6 @@ const sheets = {
                           labels.pay,
                           `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
                         ),
-                        ...(o.hoursDaily !== null
-                          ? [
-                              row(
-                                labels.hours,
-                                `${Number(o.hoursDaily.toFixed(1))} ${labels.daily}`,
-                              ),
-                            ]
-                          : []),
                         (() => {
                           const apply = makeButton({
                             textContent: o.applied
