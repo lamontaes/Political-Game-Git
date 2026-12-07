@@ -207,6 +207,10 @@ function moveRecords(
   people: Iterable<PersonState> = (api.state as CoreState).people.values(),
   /** The first day of the world's window: the run is one person's own past. */
   worldFrom: IsoDate | undefined = undefined,
+  /** The rows before the once-only pass (`cameOnce`), for reading when another person would arrive. */
+  raw = false,
+  /** Where a person not yet opened would be written as born, for reading a co-parent's arrival before their past is written. */
+  birthplaceToWrite?: (person: PersonState) => string | undefined,
 ): Omit<HistoryRecord, "moduleId">[] {
   const core = api.state as CoreState;
   stopgap("SG-HIST-moves-life-stage-only");
@@ -314,7 +318,48 @@ function moveRecords(
       },
     });
   }
-  return cameOnce(core, rows);
+  if (raw) return rows;
+  // One person's own run reads a co-parent whose past is not written yet by
+  // the day the moves rule would bring them, the same day whenever they are
+  // opened (the records never depend on who was filled in first).
+  return cameOnce(
+    core,
+    rows,
+    worldFrom
+      ? (other) => {
+          const window2 = ownWindowOf(core, other);
+          if (!window2) return undefined;
+          // The person as opening them will leave them: with the birthplace
+          // their open writes, none of it written here.
+          const placeId = birthplaceToWrite?.(other);
+          const opened =
+            placeId === undefined
+              ? other
+              : {
+                  ...other,
+                  pastFacts: [
+                    ...(other.pastFacts ?? []),
+                    {
+                      id: `${other.id}:birthplace`,
+                      date: makeIsoDate(other.birthDate),
+                      kind: BIRTHPLACE,
+                      summary: "birthplace",
+                      source: {
+                        tag: "ESTIMATED" as const,
+                        asOf: core.date,
+                        citation:
+                          "Where the moves rule reads a relative's birthplace before their past is written (the one their open writes).",
+                        estimatedFrom: "src/core2/modules/people.ts bornWhere",
+                      },
+                      facts: { placeId },
+                    },
+                  ],
+                };
+          return moveRecords(api, window2, rate, [opened], worldFrom, true)[0]
+            ?.date;
+        }
+      : undefined,
+  );
 }
 
 /**
@@ -327,11 +372,23 @@ function moveRecords(
 function cameOnce(
   core: Readonly<CoreState>,
   rows: Omit<HistoryRecord, "moduleId">[],
+  /** A co-parent's arrival by the moves rule, when one person's own run reads someone whose past is not written (a relative elsewhere). */
+  arrivalOf?: (person: PersonState) => string | undefined,
 ): Omit<HistoryRecord, "moduleId">[] {
   const came = new Set<string>();
   const arrivedOn = new Map(
     rows.map((row) => [String(row.facts.personId), String(row.date)]),
   );
+  // When a parent came: this run's row, else their record, else (a relative
+  // elsewhere whose past is not written yet) the day the moves rule brings
+  // them, the same whether or not they have been opened.
+  const arrivalOn = (parent: PersonState): string | undefined =>
+    arrivedOn.get(parent.id) ??
+    preStartHistory(core as CoreState, {
+      kind: PERSON_MOVED_IN,
+      personId: parent.id,
+    })[0]?.date ??
+    (arrivalOf && parent.tier === "husk" ? arrivalOf(parent) : undefined);
   // A child whose other parent was already living here the day they were
   // born was born here: a later arrival of one parent does not bring them.
   const bornHere = (childId: string, moverId: string): boolean => {
@@ -343,15 +400,40 @@ function cameOnce(
       const parent = core.people.get(fact.facts?.otherPersonId as PersonId);
       if (!parent || parent.id === moverId || !parent.alive) return false;
       if (parent.placeId !== child.placeId) return false;
-      const on =
-        arrivedOn.get(parent.id) ??
-        preStartHistory(core as CoreState, {
-          kind: PERSON_MOVED_IN,
-          personId: parent.id,
-        })[0]?.date;
+      const on = arrivalOn(parent);
       // No arrival on record: they came before the run's window, or came as
       // a child, or were always here.
       return on === undefined || on < child.birthDate;
+    });
+  };
+  // A child comes with the parent whose arrival is earliest, ties by id: a
+  // co-parent's run reads the other's arrival (`arrivalOn`) and leaves the
+  // child out when that one brought them first, whichever was opened first.
+  const claimedEarlier = (
+    childId: string,
+    moverId: string,
+    moverDate: string,
+  ): boolean => {
+    if (!arrivalOf) return false;
+    const child = core.people.get(childId as PersonId);
+    if (!child) return false;
+    return (child.pastFacts ?? []).some((fact) => {
+      if (!["family:parent", "family:other-parent"].includes(fact.kind))
+        return false;
+      const parent = core.people.get(fact.facts?.otherPersonId as PersonId);
+      if (
+        !parent ||
+        parent.id === moverId ||
+        !parent.alive ||
+        parent.tier !== "husk" ||
+        parent.householdId !== child.householdId
+      )
+        return false;
+      const on = arrivalOn(parent);
+      if (on === undefined || child.birthDate >= on) return false;
+      if (on > moverDate || (on === moverDate && parent.id > moverId))
+        return false;
+      return !bornHere(childId, parent.id);
     });
   };
   const kept = new Set<Omit<HistoryRecord, "moduleId">>();
@@ -360,7 +442,10 @@ function cameOnce(
   )) {
     const [mover, ...withThem] = row.personIds ?? [];
     if (mover === undefined || came.has(mover)) continue;
-    const comes = (id: string) => !came.has(id) && !bornHere(id, mover);
+    const comes = (id: string) =>
+      !came.has(id) &&
+      !bornHere(id, mover) &&
+      !claimedEarlier(id, mover, String(row.date));
     const children = withThem.filter(comes);
     const childIds = String(row.facts?.childIds ?? "")
       .split(" ")
@@ -532,6 +617,8 @@ export function pastMovesFor(
   rate: DepartureRate,
   moduleId: string,
   within?: DepartureRate,
+  /** Where a person not yet opened would be written as born (a co-parent read before their own past is written). */
+  birthplaceToWrite?: (person: PersonState) => string | undefined,
 ): void {
   for (const person of people) {
     const window = ownWindowOf(core, person);
@@ -550,6 +637,8 @@ export function pastMovesFor(
           rate,
           [person],
           preStartWindowOf(core)!.from,
+          false,
+          birthplaceToWrite,
         );
     if (within) {
       const heldWithin = new Set(

@@ -1,6 +1,7 @@
 import type { SnapshotPart } from "./snapshot";
 import type { HistorySource } from "./past-history";
 import type { GroupQuartersType } from "./group-quarters-types";
+import type { HouseholdShape } from "./household-shape";
 import type { PurchaseTaxInput } from "./modules/purchase-tax";
 import type { MarketEntry } from "./modules/residents";
 import type { ResidentsInput } from "./residents";
@@ -232,6 +233,9 @@ export {
   type GroupQuartersType,
 } from "./group-quarters-types";
 
+/** The shapes a town's households are drawn in (the leaf file household-shape.ts names them). */
+export type { HouseholdShape } from "./household-shape";
+
 export interface HouseholdInput {
   id: string;
   placeId: PlaceId;
@@ -260,6 +264,13 @@ export interface HouseholdInput {
    * nursing-home room): its type. Absent for a household.
    */
   quarters?: GroupQuartersType;
+  /**
+   * The shape the town drew the household in (src/core2/household-mix.ts),
+   * kept so a screen can say why its members live together (a home of
+   * unrelated adults is "housemates"). Absent for a household the world did
+   * not draw (a relative's, a group-quarters room or one made in play).
+   */
+  shape?: HouseholdShape;
 }
 
 /** P15: why a closeness changed, the cause and the record behind it. */
@@ -1154,6 +1165,21 @@ export interface CoreModule {
     countedFollowers: number;
   } | null;
   /**
+   * What the world's tellers add to the President's address on the day it is
+   * given (the story director composes what was said): the facts the one
+   * `joint-address` record carries and the people who watched it with the
+   * player. The federal engine writes the record; a teller adds to it, so an
+   * address is one record whichever engine tells it (Reader R1b, Dec 2).
+   */
+  addressTelling?(
+    core: CoreState,
+    presidentId: string,
+    recordId: string,
+  ): {
+    readonly facts: Readonly<Record<string, string>>;
+    readonly witnessIds: readonly string[];
+  } | null;
+  /**
    * The engine's own opening records, run once by the world builder right
    * after it installs the engine into a world (the builder holds the list of
    * engines and the stage each opens in; an engine does not install itself).
@@ -1227,13 +1253,6 @@ export interface CoreModule {
   stanceListener?: (api: CoreAPI, personId: PersonId, topic: string) => void;
   /** The property tax terms of a place, as the budgets engine keeps them. */
   propertyTax?: (api: CoreAPI, placeId: string) => PropertyTaxTerms | undefined;
-  /** What the moves engine does when a household with returned members leaves a place. */
-  returnedMembersLeave?: (
-    api: CoreAPI,
-    people: readonly PersonState[],
-    fromPlace: string,
-    toUsps: string,
-  ) => void;
   /** What the welfare line pays one household a year (the Census counts public assistance in income). */
   assistanceReader?: (core: CoreState, householdId: string) => number;
   /** Run the moment a person hears a story (the price engine ties a price change to the law the story names). Method form: the engine's `Story` type fits `unknown`. */
@@ -1366,10 +1385,7 @@ export interface CoreModule {
    * Offices' five, proposed by Core from the signatures of the register
    * functions they replace, because Offices has not posted its own (Nov 27):
    * rename any of them until a registry moves onto it. Terms, seats and
-   * vacancies are the offices engine's own rows, so they are `unknown`. The
-   * level acts kit (`registerOfficeActs`) is a bundle of fields `CoreModule`
-   * already has (`onDay`, `offerProviders`, `effectHandlers`), so it is not a
-   * field here: Offices lists what is left of it.
+   * vacancies are the offices engine's own rows, so they are `unknown`.
    */
   /** Who succeeds an office kind's holder, by office kind: the person, their party and how they were reached, or null. */
   successorProviders?: Readonly<Record<string, SuccessorProviderOf>>;
@@ -1387,6 +1403,26 @@ export interface CoreModule {
   specialElections?(api: CoreAPI, race: unknown): boolean;
   /** The moments a level adds to what may stop the player. */
   stopKinds?: readonly { readonly kind: string; readonly byDefault: boolean }[];
+  /**
+   * What a level of the office day does on the first of each month, after the
+   * stipends. The office day runs it for every module that carries it, in
+   * install order.
+   */
+  onMonth?: (api: CoreAPI) => void;
+  /**
+   * A level's own step in the office day's day: the office day runs it for
+   * every module that carries it, after its payday work, inside its own day.
+   */
+  onOfficeDay?: (api: CoreAPI) => void;
+  /** A level's own step after the office day's day: run by the office day for every module that carries it. */
+  onOfficeAfterDay?: (api: CoreAPI) => void;
+  /**
+   * How much of the seat's scheduled work has come due for a holder, from
+   * nothing to one; null where the person holds no seat of this level. The
+   * "duty" need reads the largest across the modules that carry it, so the
+   * seat's work ranks beside the person's other needs from their own record.
+   */
+  duty?: (api: CoreAPI, personId: string) => number | null;
   /** Picks one of the candidates for a central bank board vacancy and gives its reasons; nothing when no one is confirmed. */
   boardAppointer?(
     api: CoreAPI,

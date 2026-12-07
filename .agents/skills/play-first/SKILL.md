@@ -11,9 +11,11 @@ description: >
 
 # Play first
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
 
-**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Scenes are graded against Wildermyth (`OWNER-DECISIONS.md`, Oct 26): the story moves through the scene and hands the player back with something changed. Before any owner question, do the full reading (`OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `prior-rulings/`, `LAW.md`, a `docs/` search) and end it with the reading line. Election day is the player's choice, discrimination is yes, Developer ID and licenses are not blockers: none of these is asked again.
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+
+**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Scenes are graded against Wildermyth (`OWNER-DECISIONS.md`, Oct 26): the story moves through the scene and hands the player back with something changed. Before any owner question, do the full reading (`OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `LAW.md`, a `docs/` search) and end it with the reading line. Election day is the player's choice, discrimination is yes, Developer ID and licenses are not blockers: none of these is asked again.
 
 **Current as of Nov 10 (owner's rulings of Nov 3 and Nov 10).** The lane's order is still `docs/play-first/ORDER.md`. How any agent takes, builds and hands off a pool item on any tool is `docs/pool/START-A-BUILDER.md`; where this skill and that page differ on claiming or handoff, the page wins. Three changes from the Oct 24 and Oct 25 rulings below:
 
@@ -49,6 +51,7 @@ The owner, on the installed Mac build, from **New game → Start a life** in a d
 - **Before the PR** (Lane 4, Nov 4: #7206, #7220 and #7227 were fixes to Lane 4's merged work): a release declaration's id must not already be in `docs/release/consumed-changes.json` (an old pool item's id may be); `PersonId` is imported from `src/core2/types.ts`; and read every changed `.ts` file's lines for type errors, since the release build's typecheck stops on any of them. Run only your own tests; the checker runs `npm run typecheck` and the gate (owner, Oct 29).
 - **A new import in `src/bench`** (Lane 4, Nov 4: #7231 and #7244 each turned main's guards red): run `npx vitest run tests/guards/families.test.ts tests/guards/kit-only-ui.test.ts` before the PR. Import another family through its entry file (`src/core2/places.ts`, not `place-lookup.ts`), and build markup only with a kit part from `src/bench/ui/`, never `document.createElement` in `play.mjs`.
 - **A state-file push to main** (Lane 4, Nov 4: a `git commit -am` on the state branch carried a half-built browser check onto main unreviewed): name the file, `git commit docs/lanes/state/lane-4.md -m ...`, and run `git status` first; work in progress stays on its own branch.
+- **A new player-text label in `src/bench/data/controls.json`** (Elections, Dec 1: #11153's "Vote for {n}" put the line-register guard one over): the register counts every capitalized two-word string in a data file, so one new label is +1 against `tests/guards/english/line-register-baseline.json`, and you may not raise the baseline without a CTO line. Reuse an existing control key where one fits (the ballot reuses `leaveBlank`), run `npx vitest run tests/guards/english/line-register.test.ts` before the PR, and post the words needed "for Story" instead of adding a stand-in.
 - `LAW.md` is not negotiable. If the item's text disagrees with it, follow `LAW.md` and say so in the PR body and the handoff line.
 - Never use dev mode to get past something. A stop you can't get past is a defect: file it.
 - No helpers unless your prompt says so (a helper works in a sparse copy: `helper-checkout`).
@@ -85,6 +88,8 @@ State is one of `started`, `pushed`, `PR opened #N`, `ready for recheck #N`, `bl
 
 Set `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` on every npm command; never ask the owner to confirm it. On the owner's Mac: no clone, no `git worktree add`, no `npm ci`.
 
+Gotchas (Dec 2, Elections): `npm run ui-look` needs the bench running; locally set `BENCH_BROWSER=/opt/pw-browsers/chromium`. It draws a random place per fresh life and CI prints the seed, so a red there is read by that seed, not by a pinned place. A generic `.pick-list` is capped at 46vh, so a long list in a sheet scrolls twice and the panel stays short; give the screen its own override beside patch-notes and bills in `play.css`.
+
 ## More in this folder
 
 Read each file here when its moment comes:
@@ -92,3 +97,5 @@ Read each file here when its moment comes:
 - `references/bench-and-browser.md`: when a browser check times out or fails, the bench shows old code, a claim did not take, or main refuses your handoff push.
 - `references/reaching-a-stranger.md`: when your proof needs a person the player has not met.
 - `references/prompt.md`: when you start an agent on the lane.
+
+Gotchas (Dec 2, Elections, again): (1) A drawn-place test that advances a world to a date must check the clock first: the opening can already be past it, and `advanceCore` throws "cannot move backward" (`at-large-standing.test.ts`; take the group whose date is still ahead, and name the ones passed over). (2) `src/core2/campaign-day.ts` may not import `modules/elections` (the `import-cycles` guard fails the PR); read an engine helper through `modules/campaigns` (`raceContestIds`). (3) A PR body whose OWNER DECISIONS NEEDED is not "none" must end that section with the `Read:` line from `.agents/rules/smart-and-look-first.md`, naming files you actually read (`OWNER-DECISIONS.md` (earlier rulings: elections) for election night, not a folder you did not open); the guard reads the body once per event, so edit it before the next push, which carries it. (4) A drawn-place test that fails on an outcome the world decides (nobody came to an event: `whoComes` reads warmth, agreement, party and standing, no dice) passes the place over by name; it never asserts the world's answer.

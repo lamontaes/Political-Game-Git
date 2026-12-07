@@ -26,10 +26,6 @@
       "path": "docs/coordination/DECISION-REGISTER.md"
     },
     {
-      "kind": "Earlier rulings, by subject",
-      "path": "docs/coordination/prior-rulings"
-    },
-    {
       "kind": "Who is running and what each owns",
       "path": "docs/coordination/CREW.md"
     },
@@ -339,7 +335,6 @@
   "records": [
     "docs/coordination/OWNER-DECISIONS.md",
     "docs/coordination/DECISION-REGISTER.md",
-    "docs/coordination/prior-rulings/",
     "docs/coordination/playtest/",
     "docs/coordination/LEADS-2026-10-24.md",
     "docs/play-first/PROGRESS.md",
@@ -2210,6 +2205,1560 @@
       "now": "src/core2/person-invented-age.ts",
       "when": "2026-11-27",
       "why": "How an invented person gets an age is the people engine's; the Lawmaking scope correction sends it there."
+    },
+    {
+      "old": "src/director/tooling/director-report.ts",
+      "now": "scripts/director/tooling/director-report.ts",
+      "when": "2026-11-27",
+      "why": "Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move."
+    },
+    {
+      "old": "src/director/tooling/director-year.ts",
+      "now": "scripts/director/tooling/director-year.ts",
+      "when": "2026-11-27",
+      "why": "Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move."
+    },
+    {
+      "old": "tests/src/core2/world-races-no-district.test.ts",
+      "now": "tests/src/core2/world-races.test.ts and world-races-fold.test.ts: they run the world races' count of every seat a town does not cover at the coarser level in every drawn world; no town in the states, D.C. or Puerto Rico sits in no district any more (the district files place every one)",
+      "when": "2026-11-28",
+      "why": "The test drew a town placed in no district of either chamber; none exists, so it could not stage its case (Green main, World's vote)."
+    },
+    {
+      "old": "src/director/yearly-address.ts",
+      "now": "src/director/opening-story.ts tellFederalAddress, written onto the federal engine's one joint-address record by src/core2/office-day-federal-president.ts deliverAddress through the module field addressTelling",
+      "when": "2026-12-02",
+      "why": "One address, one record: the calendar's President's address had two records on the same day, the director's and the federal engine's."
+    },
+    {
+      "old": "docs/ACCEPTANCE-TESTS.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/ARCHITECTURE-INTEGRITY-AUDIT.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/DRIVE-PUBLISHING.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/FIRST-BUILD-SPEC.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/LOCAL-REGISTRAR.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/SYSTEM-DEPENDENCIES.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/UX-FLOW.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/coordination",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/packages",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/reports",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/astra-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/codex-2026-10-31.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/overnight-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/play-first-2026-10-24.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/pool-reconcile-2026-10-16.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/reissue-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/trial-follow-the-federal-dollar-2026-10-16.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/2026-10-23/work-orders/words-and-director-2026-10-15.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60A-narrative-graphics-content-and-life-flow-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60B-full-visual-ui-and-graphics-coverage-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60C-full-dialogue-conversation-branching-and-copy-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/60D-our-civic-duty-engine-and-systems-field-guide.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/70A-dialogue-reachability-npc-autonomy-and-life-continuity-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/72A-human-play-conditional-fail-and-character-context-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/74-gemini-visual-generation-and-revision-one-stop-prompt-pack.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/76a-visual-reference-measurement-and-generation-spec.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/76b-post86-mass-visual-generation-command-center-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/77A-pr87-second-human-play-fail-presentation-repair-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/77A-unified-visual-authoring-engine-convergence-audit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/88A-post-pr87-player-presentation-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/92b-existing-visual-asset-ingestion-and-production-release-reconciliation-completion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/95-wave-a-morphology-and-recent-drive-ingestion.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/BROWSER-SUITE-CASE-LIST.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/BROWSER-SUITE-FLOOR.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/README.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/agent",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/codex",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/handoffs",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/archive/player-facing-text-findings-2026-09-22.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "The archive of replaced documents; git keeps history. Owner, Nov 14: \"If there's old shit... Delete it.\""
+    },
+    {
+      "old": "docs/audits",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/batches",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/02-every-state-governs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/03-dice.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/04-towns-from-census.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/05-town-work-and-money.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/06-speed.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/07-canned-content-out.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/08-art-into-the-game.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/09-playtest-fixes.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/10-ui-restyle.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/12-people-history.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/13-every-topic-has-laws.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/README.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/WAVE-1.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/assignments",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/audit-gaps-2026-10-01.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/audit-verified-2026-10-01.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/b-series-map.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/bedrock",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/brief-session22-campaign-scenes-2026-10-05.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/brief-session23-executive-track-2026-10-05.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/brief-session24-election-on-your-record-2026-10-05.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/brief-session25-dark-events-parties-2026-10-05.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/citizenship-producer-session13.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/claims.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/designs",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/effect-batches",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/effects-map.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/effects-mechanism-design.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/engine-rebuild-ownership.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/engine-rebuild-park.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/golden-path-log.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/handbacks",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/law-audit",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/law-pipeline.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/main-health.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/missing-law-capabilities.json",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/one-law-consequence-contract.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/refs",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/research-example-transportation.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/research-outline.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/research",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/roster.json",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session14-guide-underlines",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session23-budget-desk-proof",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session23-inbox-proof",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session23-veto-desk-proof",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session3-card-content-handoff",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/session8-paycheck-proof",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/00-SPEC-BRIEF.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b01-petition-signatures.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b02-campaign-money-and-helpers.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b03-election-night-scene.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b04-what-a-loss-carries-forward.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b05-council-meetings-what-plays.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b06-constituents-how-your-office-handles-them.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b07-what-people-think-of-you.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b08-vote-bargaining.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b09-poison-pills-riders-attack-ads.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b10-committees-chairs-leadership.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b11-capital-or-home-week.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b12-minority-party-tools.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b13-judge-play.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b14-corruption.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b15-investigations-oppo-research.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b17-executive-orders-regulations.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b18-citizen-actions.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b19-death-look-back.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b20-elder-statesman-and-movement-succession.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b21-family-partner-and-kids.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b22-economy-by-office-and-news-from-elsewhere.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b23-real-local-names.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b24-every-pose-every-view-place-library.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b25-optional-difficulty-settings.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/bank/b26-scandals-and-press-record.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/specs/session4-played-scenes-2026-10-06.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/state-legislature-queue-api.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/codex/status.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old Codex batches, specs and proof captures; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/connectivity",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/CTO-HANDOFF-2026-11-02.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "A handoff, brief or ledger a later one replaced; git keeps history. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/briefs",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "A handoff, brief or ledger a later one replaced; git keeps history. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/green-main",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "A handoff, brief or ledger a later one replaced; git keeps history. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/cto-findings",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/dehardwire",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/design/old-core-retirement-map.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "A handoff, brief or ledger a later one replaced; git keeps history. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/findings",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/integration",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/lanes/proof",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Proof logs and screenshots; proof images stay out of Git (AGENTS.md) and tests write their own. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/DATA-FIX.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-budgets-programs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-budgets-taxes.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-business.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-common.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-credit.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-drives-economy.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-history.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-housing.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-jobs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-laws.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-macro.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-officials.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-other-places.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-regional.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-renewal.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M1-views.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M2-campaigns.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M2-candidates-news.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M2-elections.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M2-filing.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M3-laws-and-executive.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M3-legislating.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M3-world-of-governing.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M4-words.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M5-careers.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/M6-screens.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-1-played-world-test.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-2-wire-all-modules.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-3-candidacy-and-votes.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-4-laws-reach-people.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-5-elections-and-terms.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-6-player-start.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-7-money-paths.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-8-births-and-counts.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/PW-common.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/README.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/packages/trace-all-places.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old work packages; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/plans",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Plans from the old engine and finished work; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/play-first/shots-27",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Proof logs and screenshots; proof images stay out of Git (AGENTS.md) and tests write their own. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/play-first/shots",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Proof logs and screenshots; proof images stay out of Git (AGENTS.md) and tests write their own. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/roadmap/PROGRESS.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "An old-engine page marked \"History. Don't follow it\"; nothing reads it. Owner, Dec 6: \"Delete stuff. There's no need to keep stuff when it's not needed.\""
+    },
+    {
+      "old": "docs/stopgaps",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Old audits, findings and notes about code that is gone; nothing reads them. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/adaptive-life-and-setup.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/beliefs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/career-path7.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/causal-economy-and-fiscal.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/causal-trace.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/census-capacity-production.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/census-voting-registration.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/characters.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/civic-service-coverage.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/constitutional-process.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/content-banks.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/crisis-severe-events.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/developer-review.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/district-identity.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/economic-context.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/edu-path7.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/elections.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/enacted-rule-changes.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/events.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/evidence-and-discovery.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/executive-governing-workflow-kernels.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/fiscal-authority-source.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/history.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/incident-response.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/incidents.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/institutions.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/judicial-gameplay-workflow-kernels.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/judicial-office-selection.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/judicial-office-work.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/jurisdiction-portability.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/legislation-policy-join.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/legislation.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/legislative-politics.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/legislative-recorded-sitting.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/legislative-rule-sources.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/life-paths2-validation.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/life-paths2.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/life-request-and-time.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/life.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/macro-economy.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/migration-and-waves.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/mind-and-decisions.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/municipal-election-rule-sources.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/national-elections.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/nationwide-chief-executives.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/nationwide-rule-coverage.json",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/nationwide-rule-coverage.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/player-presentation.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/policy-content-packs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/policy-vocabulary.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/political-maps.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/press-reporters-and-matters.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/pressure-layer.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/prose-corpus.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/public-information.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/public-personnel.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/public-service-conditions.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/qualification-campaign-compliance.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/quantitative-policy.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/recall.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/relationships.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/resources-and-housing.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/responsive-office-scene.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/routine-time.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/runtime-content-packs.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/scene-venues-and-travel.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/source-substrate.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/state-elective-office-identity-coverage.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/state-elective-office-identity.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/tax-policy-and-collection.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/time-work.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/time.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/transit-service.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/venue-reference-topology.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/vitality-and-capacity.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/world-state-and-observations.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/systems/world39-readers.md",
+      "now": "removed; nothing replaces it (restore from 8c6013c8)",
+      "when": "2026-12-06",
+      "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/prior-rulings",
+      "now": "moved word for word into the last section of docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-nov8.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-screens.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-legislation.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-laws-effects.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-devmode-tester-speed.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/mocks/2026-11-07-approved/RULINGS-nov5.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     }
   ]
 }

@@ -11,6 +11,8 @@ description: >
 
 # Current pointers
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Owner, Nov 11, 2026: "updates all documents so that nothing is pointing at
 anything old, and have somewhere as like a master updater or something, to
 where in the future old things aren't pointing at all different things at all
@@ -91,3 +93,6 @@ Deleting a test file empties the Files line of any pool item that was only about
 - Nov 27: a mover must not rewrite the ledger of its own moves or the records in `docs/current.json`. Cause: it turned the old paths in #10716's `move-workshop-moves.json` into the new ones, so a branch naming an old path would no longer be repointed.
 - Nov 27: never run #10716's script (`scripts/core/move-workshop.ts`) on a tree the test mover has already run on. Cause: the script drops every `tests/...` entry from `tests/guards/families.json` (762 lines went). On a newer head run the script first, then `scripts/move-tests`, then `scripts/move-tests --format-since <head>`.
 - Nov 27: `vitest list --json` prints nothing when any file throws while it collects, and the run took 64 minutes. Cause: one collection error (`trait-coverage.test.ts`) fails the whole list. Use vitest's `createVitest(...)` and `collect()` for per-file counts, and do not run it beside typecheck or a speed run: the cloud session's 15 GB limit kills them.
+- Nov 28: #10716's script and the test mover can run in either order only because the script keeps the `tests/src` entries in `tests/guards/families.json`. Cause: moving the director's two report tools, I ran the script on a tree the mover had already run on, and it dropped 1,515 lines of families; I found it by reading `git diff --stat` before committing. Read the diff stat of every scripted run, and when a guard's data file loses far more than the files you moved, discard the run and fix the script.
+- Nov 28: `git checkout .` after a script that used `git mv` restores from the index, not from HEAD, so the staged renames stay. Cause: the index already held them. To undo a scripted run, use `git reset --hard <head>`.
+- Nov 28: before you call a red yours, run the same guard on the head you started from (`families` and `engine-tables` "only shrinks" were already red on fold4). A guard that fails the same way on the base is named in the PR body, not fixed in the move.

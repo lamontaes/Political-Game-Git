@@ -12,20 +12,6 @@
     "status": "open"
   },
   {
-    "id": "SG-LEGISLATURE-cosponsors-player-bills",
-    "kind": "partial-model",
-    "file": "src/core2/modules/legislature.ts",
-    "line": 0,
-    "whatItFakes": "Cosponsors are recorded only for the bill the played official sponsors; other members' bills carry none.",
-    "why": "Reading every member's position on every drafted bill in a 435-member House each day would slow a country's year past the speed bar; a member's own bill is the one a player reads.",
-    "addedBy": "Legislation",
-    "addedAt": "2026-11-08",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Record cosponsors for every full person's bill from the same rule, once the position read is cheap enough, and fold the counted members' signatures as a count.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
     "id": "SG-LEGISLATURE-century-majority-files-little",
     "kind": "partial-model",
     "file": "src/core2/body-jurisdiction.test.ts",

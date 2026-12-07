@@ -53,6 +53,7 @@ import type { WorkPayrollJournalReceipt } from "../work-payroll-cash";
 import {
   countyGovernmentUnit,
   governmentUnitJurisdictionId,
+  islandMunicipalityResidents,
   type GovernmentUnitType,
 } from "../reference/government-units";
 import {
@@ -109,6 +110,7 @@ import { syncServiceCharges } from "../budgets-service-charges";
 export { chargedServicesOf } from "../budgets-service-charges";
 import { isFeeLevelSeries } from "../fee-levels";
 import { carriersOf, fieldsOf } from "../module-fields";
+import { lawRowById, storedLawRowsOfSeries } from "./laws-reads";
 
 export {
   budgetInForce,
@@ -561,8 +563,8 @@ const BUDGETS_MODULE: PreStartModule = {
  */
 function lawMeasureOf(api: CoreAPI, id: string): string | null {
   if (!id.startsWith("law:")) return id;
-  const laws = api.moduleState(LAWS_MODULE_ID).table("laws");
-  const row = (laws.get(id) ?? laws.get(id.split("#")[0]!)) as unknown as
+  const row = (lawRowById(api, id) ??
+    lawRowById(api, id.split("#")[0]!)) as unknown as
     { terms?: { enactedBy?: unknown } } | undefined;
   const measure = row?.terms?.enactedBy;
   return measure ? String(measure) : null;
@@ -845,7 +847,33 @@ const FEDERAL_ROW: BaseRow = {
 };
 /** Every government's base row for a place, by row name: the nation's and the place's own. */
 function baseRowsOf(stateKey: string): Partial<Record<BaseRowName, BaseRow>> {
-  return { federal: FEDERAL_ROW, ...bases.places[stateKey]?.governments };
+  const own = bases.places[stateKey]?.governments;
+  return { federal: FEDERAL_ROW, ...islandMunicipalityRow(own), ...own };
+}
+
+/**
+ * An island area's municipality (Guam's villages, the Northern Marianas'
+ * municipalities) has no published budget: the Census finance files cover the
+ * states, so the area's file holds a government row for the area alone. Its
+ * municipalities are funded by what the area's legislature appropriates to
+ * them, so the row is that appropriation, the area's own local aid a resident:
+ * the municipality's intergovernmental revenue, spent on its administration
+ * (council, mayor and departments).
+ * stopgapId: SG-GOV-island-municipality-budget
+ */
+function islandMunicipalityRow(
+  own: Partial<Record<BaseRowName, BaseRow>> | undefined,
+): Partial<Record<"city", BaseRow>> {
+  const aid = own?.state?.spending.localAid;
+  if (own?.city || !aid) return {};
+  return {
+    city: {
+      revenue: { intergovernmental: aid },
+      spending: { administration: aid },
+      stopgapId: "SG-GOV-island-municipality-budget",
+      source: own.state?.source,
+    },
+  };
 }
 
 /** A government's year at the published bases (calibration; play reads `budgetFor`). */
@@ -959,7 +987,12 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   // The town's own government: its city or village, or where the place has
   // none, the township that governs it.
   // (the same units the town's offices are seated for).
-  const local = placeLocalGovernmentUnits(corePlaceByKey(geoid));
+  // The town's own record names its units (a territory's key is not its Census
+  // code); a county-scope place stays looked up by the code its chain ends on.
+  const own = corePlaceByKey(chain.placeKey);
+  const local = placeLocalGovernmentUnits(
+    own?.scope === "locality" ? own : corePlaceByKey(geoid),
+  );
   const city = local.municipal[0] ?? local.townships[0];
   const county = chain.countyGeoids[0];
   const countyUnit = county ? countyGovernmentUnit(county) : null;
@@ -1024,7 +1057,9 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
             "municipal",
             townResidents,
           ),
-          residents: townResidents,
+          // An island municipality governs every village it covers; the town
+          // opened is one of them.
+          residents: islandMunicipalityResidents(city.id) ?? townResidents,
         },
         city.id,
         city.unitType,
@@ -2079,6 +2114,8 @@ function adoptYear(
           level: gov.level,
           line,
           deltaMinor: String(delta),
+          // The cut's share of the line it came from, which the director weighs the department head's visit by.
+          ...cutShareFact(budget.spendingMinor[line], delta),
           ...executiveFact(api, gov, delta),
           measureId: `budget:${gov.id}:${fy}`,
         },
@@ -2093,6 +2130,18 @@ function adoptYear(
     sourceRecordIds: [gov.id],
   });
   scheduleBudgetHearing(api, gov, fy + 1, api.state.date);
+}
+
+/** The share of a line a cut took, 0 to 1 (the line as adopted, after the cut, and the cut): none for a raise. */
+function cutShareFact(
+  adoptedMinor: number | undefined,
+  delta: number,
+): { share?: string } {
+  if (delta >= 0 || adoptedMinor === undefined) return {};
+  const cut = -delta;
+  const before = adoptedMinor + cut;
+  if (before <= 0) return {};
+  return { share: String(Math.min(1, cut / before)) };
 }
 
 /** The government account a law row's jurisdiction pays into. */
@@ -2153,10 +2202,7 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .query("bySeriesOnly", [series]) as unknown as readonly LawRowInput[];
+    const recorded = storedLawRowsOfSeries(api, series);
     const seen = new Set(recorded.map((r) => r.id));
     return resolveLawInForce({
       series,
@@ -2545,26 +2591,58 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   // Against the last paycheck of the same kind (a job's payroll, a stipend):
   // a stipend taxed on other lines than a job's pay is not a law's change.
   const kind = (r: WithholdingRecord) => r.payrollReceiptId.split(":")[0];
-  const earlier = withholdingOf(api, record.personId)
+  const earlierOnes = withholdingOf(api, record.personId)
     .filter(
       (r) =>
         r.id !== record.id && r.date < record.date && kind(r) === kind(record),
     )
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const rows = (r: WithholdingRecord) =>
-    new Map(r.lines.map((l) => [`${l.level}|${l.tax}`, l.lawId]));
-  const before = rows(earlier),
-    now = rows(record);
-  const changed = record.lines.find(
-    (l) => (before.get(`${l.level}|${l.tax}`) ?? "") !== l.lawId,
-  );
-  const dropped = earlier.lines.find((l) => !now.has(`${l.level}|${l.tax}`));
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.tax}`;
+  const now = new Set(record.lines.map(keyOf));
+  // A line comes and goes with the size of the pay: a short week under the
+  // withholding floor takes nothing at that level, and the next full week
+  // takes it again. That is no law's change. So a line is read against the
+  // last paycheck that carried it, and a line no earlier paycheck carried, or
+  // one that drops out, counts only when its law row began after the last
+  // paycheck or ended by this one (King William, Virginia, seed
+  // c201bbff-d974-43cf-8b16-058cbfc31d36: the federal income tax "landed" on
+  // the player 13 times in a year, each with a mood and stress impulse and a
+  // Journal line).
+  const lastWith = (key: string) => {
+    for (const r of earlierOnes) {
+      const line = r.lines.find((l) => keyOf(l) === key);
+      if (line) return { r, line };
+    }
+    return undefined;
+  };
+  const lawOf = (lawId: string) =>
+    lawRowById(api, lawId) ?? lawRowById(api, lawId.split("#")[0]!);
+  const began = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || row.effectiveDate > earlier.date;
+  };
+  const ended = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || (row.endDate !== null && row.endDate <= record.date);
+  };
+  let from: WithholdingRecord = earlier;
+  const changed = record.lines.find((l) => {
+    const last = lastWith(keyOf(l));
+    if (!last) return began(l.lawId);
+    if (last.line.lawId === l.lawId) return false;
+    from = last.r;
+    return true;
+  });
+  const dropped = changed
+    ? undefined
+    : earlier.lines.find((l) => !now.has(keyOf(l)) && ended(l.lawId));
   const cause = changed ?? dropped;
   if (!cause) return;
   const take = (r: WithholdingRecord) =>
     1 - r.lines.reduce((n, l) => n + l.minor, 0) / r.paidMinor;
-  const was = take(earlier);
+  const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
     (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
@@ -2577,7 +2655,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     // The law's own change: what its line took of pay then against now, never
     // a bigger or smaller take from the other lines (a graduated rate, a
     // different pay period).
-    share: (lineShare(earlier, cause) - lineShare(record, cause)) / was,
+    share: (lineShare(from, cause) - lineShare(record, cause)) / was,
   });
 }
 
@@ -2703,6 +2781,13 @@ export function amendBudget(
       line: input.line,
       deltaMinor: String(input.deltaMinor),
       ...(revenue ? {} : executiveFact(api, gov, input.deltaMinor)),
+      // The cut's share of the line it came from, which the director weighs the department head's visit by.
+      ...(revenue
+        ? {}
+        : cutShareFact(
+            (budget.spendingMinor[input.line] ?? 0) + input.deltaMinor,
+            input.deltaMinor,
+          )),
       measureId: input.measureId,
       carried: input.carry ? "yes" : "no",
       side: revenue ? "revenue" : "spending",

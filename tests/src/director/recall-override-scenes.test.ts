@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -24,10 +24,19 @@ it(`the press and the director read recall results and veto overrides (seed ${se
   let scenes = 0;
   for (let draw = 0; draw < 12 && !(stories && scenes); draw++) {
     const place = drawPlace(`${seed}:${draw}`, "recall-override-scenes");
-    const world = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-    });
+    let world: ReturnType<typeof buildBenchWorld>;
+    try {
+      world = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+    } catch (error) {
+      // A place where every adult lives in group quarters has no player: pass
+      // it over by name and draw the next (drawn-place-tests).
+      if (!(error instanceof NoPlayerHereError)) throw error;
+      seen.push(`${place.name}: no player can live here`);
+      continue;
+    }
     const { core, director } = world;
     const api = coreAPI(core);
     const events: CoreEventInput[] = [];

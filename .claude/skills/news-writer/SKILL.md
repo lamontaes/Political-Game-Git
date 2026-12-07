@@ -10,6 +10,8 @@ description: >
 
 # News writer
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, word for word:
 
 - Nov 23, 2026: "And look at these news stories. These aren't stories."
@@ -34,3 +36,4 @@ Read `story-writer` first, and your area's part of its `references/his-words.md`
 - Nov 24: three pre-grade readers missed plants on batch 9, and its 30 new lines were never read. If the pre-grade throws out your batch, ask for the reread; don't post it as passed.
 - Nov 24: the Coordinator asked whether the stories the writers add actually print. Before deepening a story kind, check that the press desk prints it (`press-desk-reach`).
 - Nov 19: the news bank was 695 one-sentence ledes. A lede with no body isn't a story.
+- Dec 2 (Story Speeches): a body piece with `after: ["lede"]` plays only if its section `joins` the lede's paragraph; `news-address` had no `joins`, so every address story printed one sentence in all six recorded worlds, with 31 body pieces unreachable. After adding a section's pieces, tell it with `tell()` and check the sentence count, not only the guards. A quote-first voice line (`“{quote},” {surname} said`) prints `rate.” Fleming said` when the quote ends in a period, so put the quote after a colon.

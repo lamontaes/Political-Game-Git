@@ -1,4 +1,6 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { searchCorePlaces } from "../../../src/core2/place-lookup";
@@ -99,35 +101,58 @@ describe("a job title says its employer's own kind of place", () => {
   }
 
   it(
-    "says a person works for a government, never at it (Ranchester WY, seed title-kind:1)",
+    "says a person works for a government, never at it (a drawn place)",
     { timeout: 300_000 },
     () => {
-      const place = searchCorePlaces("Ranchester", 3, {
-        stateJurisdictionKey: "US-WY",
-      })[0]!;
-      const world = buildBenchWorld("title-kind:1", "2026-10-12", {
-        twoLevel: true,
-        placeKey: place.key,
-      });
-      const people = [...world.core.people.values()];
-      const viewer = people[0]!;
-      const byJob = new Map(people.map((row) => [row.jobId, row]));
-      let checked = 0;
-      for (const job of world.core.jobs.values()) {
-        const employer = world.core.organizations.get(job.organizationId);
-        const person = byJob.get(job.id);
-        if (!employer || !person || person.id === viewer.id) continue;
-        if (checked >= 12) break;
-        if (!employerIsGovernment(employer)) continue;
-        const said = (
-          knownCard(world.core, viewer.id, person.id).summary ?? []
-        ).join(" ");
-        if (!/^Works as /.test(said)) continue;
-        expect(said, person.id).toMatch(/ for the /);
-        expect(said, person.id).not.toMatch(/ at the /);
-        checked += 1;
+      const seed =
+        process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+      const tried: string[] = [];
+      // A place where nobody a known card names works for a government is
+      // named and passed over for the next draw.
+      for (let draw = 0; draw < 5; draw += 1) {
+        const place = drawPlace(seed, `job-title-by-kind:${draw}`);
+        const where = `${place.name} (${place.key}), seed ${place.seed}`;
+        const world = buildBenchWorld(place.seed, "2026-10-12", {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+        const people = [...world.core.people.values()];
+        const viewer = people[0]!;
+        const byJob = new Map(people.map((row) => [row.jobId, row]));
+        let checked = 0;
+        for (const job of world.core.jobs.values()) {
+          const employer = world.core.organizations.get(job.organizationId);
+          const person = byJob.get(job.id);
+          if (!employer || !person || person.id === viewer.id) continue;
+          if (checked >= 12) break;
+          if (!employerIsGovernment(employer)) continue;
+          const said = (
+            knownCard(world.core, viewer.id, person.id).summary ?? []
+          ).join(" ");
+          // The card's work sentence ("Holds the job of a town clerk for the
+          // Town of Ranchester."; it began "Works as" before Story's card
+          // wording).
+          if (!/^(Works as|Holds the job of) /.test(said)) continue;
+          // "for the Town of Ranchester", "for Sheridan County": a county is
+          // named without the article in the card's wording.
+          expect(said, `${where}: ${person.id}`).toMatch(/ for /);
+          expect(said, `${where}: ${person.id}`).not.toMatch(/ at the /);
+          checked += 1;
+        }
+        if (!checked) {
+          tried.push(
+            `${where}: no card of a government worker says where they work`,
+          );
+          continue;
+        }
+        process.stdout.write(
+          `WORKS FOR ${where}: ${checked} cards; passed over: ${tried.join("; ") || "none"}\n`,
+        );
+        return;
       }
-      expect(checked).toBeGreaterThan(0);
+      throw new Error(
+        `no drawn place had a government worker's card (seed ${seed}): ${tried.join("; ")}`,
+      );
     },
   );
 

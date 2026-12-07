@@ -5940,13 +5940,13 @@
       "reason": "Configuration, authoring, type companion, test, or dynamic loader surface."
     },
     {
-      "file": "src/director/tooling/director-report.ts",
-      "name": "src/director/tooling/director-report.ts",
+      "file": "scripts/director/tooling/director-report.ts",
+      "name": "scripts/director/tooling/director-report.ts",
       "reason": "Configuration, authoring, type companion, test, or dynamic loader surface."
     },
     {
-      "file": "src/director/tooling/director-year.ts",
-      "name": "src/director/tooling/director-year.ts",
+      "file": "scripts/director/tooling/director-year.ts",
+      "name": "scripts/director/tooling/director-year.ts",
       "reason": "Configuration, authoring, type companion, test, or dynamic loader surface."
     },
     {
@@ -6747,7 +6747,7 @@
     {
       "file": "scripts/dev-tests/law-pass.ts",
       "name": "scripts/dev-tests/law-pass.ts",
-      "reason": "Named outside itself by docs/coordination/night-2026-11-08/rulings-devmode-tester-speed.md"
+      "reason": "Named outside itself by docs/coordination/OWNER-DECISIONS.md (Nov 8 night sweeps)"
     },
     {
       "file": "scripts/dev-tests/law-run.ts",

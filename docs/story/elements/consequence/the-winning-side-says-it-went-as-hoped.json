@@ -1,0 +1,34 @@
+{
+  "id": "the-winning-side-says-it-went-as-hoped",
+  "kind": "consequence",
+  "summary": "After {item} passes, the people who wanted it say it went the way they hoped, with their reason, and applaud in the room.",
+  "realLife": "When the Kansas City council passed the liquor-bottle restriction, the crowd applauded and the mayor and a councilmember who sponsored it said the targeted limits answered what the neighborhoods had asked for after a public safety task force.",
+  "sources": [
+    "https://www.kshb.com/news/local-news/kcmo-city-council-passes-ordinance-to-ban-sales-of-single-shot-liquor-bottles-in-certain-neighborhoods"
+  ],
+  "fits": ["news", "journal", "campaign", "home", "office"],
+  "slots": ["{item}", "{person}", "{reason-for}"],
+  "gates": ["The item has been decided in the direction the person wanted."],
+  "weights": [
+    "How long the person pressed for it",
+    "Whether the player took part",
+    "Whether the speaker gains or loses by the law"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A decided item (pass or fail), each person's stand and reason on record, and the day it was decided carry it; the person speaks after the outcome record is written.",
+  "turns": [
+    {
+      "turn": "glad-it-passed",
+      "what": "The person says they are glad it is done and gives the reason it was wanted.",
+      "pulledBy": "The outcome matches their stand.",
+      "writesBack": "A satisfied-with-outcome note on their life record."
+    },
+    {
+      "turn": "hoped-and-was-wrong",
+      "what": "The thing they hoped for did not happen and they say so flatly.",
+      "pulledBy": "The outcome went against their stand.",
+      "writesBack": "A disappointed-with-outcome note; they may bring it up at the next election."
+    }
+  ]
+}

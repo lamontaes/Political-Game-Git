@@ -19,7 +19,7 @@
  */
 import { ageInYears, addDaysText as addDays } from "../kernel/dates";
 import { coreAPI, fillInPerson, registerModule } from "../state";
-import { fundBalance } from "./health";
+import { fundBalance } from "../counted-money-reads";
 import { closenessBetween } from "../closeness";
 import { engagementOf } from "./campaigns";
 import type {
@@ -33,7 +33,7 @@ import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
 import { campaignParameter } from "../campaign-data";
 import { leanedYes } from "../trait-decisions";
-import { lawChain, lawInForce } from "./laws";
+import { lawChain, lawInForce } from "./laws-reads";
 import { raiseOne } from "../wage-floor";
 import type { TermRow } from "./offices";
 import { townSeats } from "../offices-reads";

@@ -45,8 +45,8 @@ import {
   personLean,
   popularity,
   STANCE_LOADINGS,
+  personStance,
 } from "../campaign-views";
-import { personStance } from "./elections";
 import { feelingBetween } from "../closeness";
 import drivesJson from "../data/drives.json" with { type: "json" };
 import type {
@@ -65,7 +65,7 @@ import {
 import { keepsWhy } from "../why-kept";
 import { stanceMoved } from "../stance-listeners";
 import { VIEWS_KEYS } from "../views-keys";
-import { PAST_WORK_SPELL } from "../past-work";
+import { PAST_WORK_SPELL } from "../past-reads";
 import { historyOf } from "../past-history";
 import {
   countedGroupStance,

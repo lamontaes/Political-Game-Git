@@ -1,0 +1,31 @@
+{
+  "id": "a-greeter-meets-newcomers-at-the-door-of-the-meeting",
+  "kind": "detail",
+  "summary": "Someone is assigned to meet first-timers at the door of a civic meeting, shake hands and introduce them around.",
+  "realLife": "League of Women Voters and nonprofit guides tell chapters to assign a greeter to welcome new members as they arrive and to pair them with a longtime member for the first meeting.",
+  "sources": [
+    "https://www.lwv.org/sites/default/files/2018-05/2017_may_-_welcoming_individuals_final.pdf",
+    "https://www.amnestyusa.org/wp-content/uploads/2023/01/Welcoming-New-Members.pdf"
+  ],
+  "fits": ["campaign", "work-community"],
+  "slots": ["{the greeter}", "{the group}"],
+  "gates": ["The player attends a local group's meeting for the first time."],
+  "weights": ["Group size", "Player's profile"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A party or club meeting record with a greeter among its members.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "No one meets the newcomer and they find a seat alone.",
+      "pulledBy": "A group with no greeter.",
+      "writesBack": "A cool first-meeting entry."
+    },
+    {
+      "turn": "another-way",
+      "what": "The greeter hands over a packet and a seat beside a regular.",
+      "pulledBy": "An organized group.",
+      "writesBack": "A newcomer tie to the regular."
+    }
+  ]
+}

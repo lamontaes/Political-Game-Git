@@ -50,17 +50,28 @@ export interface RelationFacts {
     helpedBefore: string[];
     /** The asked person's answer to the asker then was a refusal. */
     refusedBefore: string[];
+    /**
+     * What an earlier scene's last beat left (a condition, a worry, a
+     * suggestion...: purpose-arcs.json `beats.leaves`), by what it left and
+     * whether the asked took it up then: the reply records that say so.
+     */
+    left: Record<string, { taken: string[]; turnedDown: string[] }>;
   };
 }
 
 const PASSED = rulesFile.passedBetween;
+
+/** Whether a scene reply's move is a refusal (scene-talk-rules.json passedBetween.refused): the one list every reader of a no uses. */
+export function isRefusal(move: string | undefined): boolean {
+  return !!move && PASSED.refused.includes(move);
+}
 
 /**
  * What earlier scene replies between two people say: who came to whom and how
  * the one asked answered (a `scene.reply` names the player first; its `asked`
  * fact is there only where the player asked, and its `move` is the answerer's).
  */
-function passedBetween(
+export function passedBetween(
   core: Readonly<CoreState>,
   askerId: PersonId,
   askedId: PersonId,
@@ -69,6 +80,7 @@ function passedBetween(
     askedBefore: [],
     helpedBefore: [],
     refusedBefore: [],
+    left: {},
   };
   // The two people's earlier replies to each other, from their history.
   for (const reply of historyOf(
@@ -87,6 +99,14 @@ function passedBetween(
       (first === askedId && second === askerId)
     ))
       continue;
+    // What the last beat of a scene left is read from its record; a reply
+    // said inside a beat answers the beat, not the ask.
+    const leaves = event.facts?.leaves;
+    if (typeof leaves === "string") {
+      const row = (passed.left[leaves] ??= { taken: [], turnedDown: [] });
+      (event.facts?.beatTaken === "yes" ? row.taken : row.turnedDown).push(id);
+    }
+    if (event.facts?.inBeat !== undefined) continue;
     const playerAsked = event.facts?.asked !== undefined;
     const recordAsker = playerAsked ? first : second;
     if (recordAsker !== askerId) continue;
@@ -99,7 +119,7 @@ function passedBetween(
       event.facts?.keeps !== "promise" || event.facts?.settled === "help";
     if (move && PASSED.helped.includes(move) && kept)
       passed.helpedBefore.push(id);
-    if (move && PASSED.refused.includes(move)) passed.refusedBefore.push(id);
+    if (isRefusal(move)) passed.refusedBefore.push(id);
   }
   return passed;
 }

@@ -171,6 +171,13 @@ export interface PopulationOptions {
    */
   playerAge?: number;
   /**
+   * The gender the creator chose, when a woman or a man: the resident of the
+   * chosen age is searched for among that sex, so the household beside them is
+   * the place's own for it (a town with nobody of that age and sex draws more
+   * households until one holds them, the way it does for the age).
+   */
+  playerGender?: string;
+  /**
    * Households (by id) that get kin outside the home. Absent means
    * every household, as the opening has always built it; an empty list leaves
    * kin out, so the order of the opening can change (the entrant, the kept
@@ -839,8 +846,13 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     ? mix.shares.filter(([, share]) => share > p("zero"))
     : householdMixForJurisdiction(null).shares;
   const playerAge = options.playerAge;
+  const playerSex =
+    options.playerGender === "female" || options.playerGender === "male"
+      ? options.playerGender
+      : undefined;
   const ofPlayerAge = (person: CharacterHistoryContextPersonInput) =>
-    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge;
+    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge &&
+    (!playerSex || person.identity?.gender === playerSex);
   if (playerAge !== undefined && inputs.length && !inputs.some(ofPlayerAge)) {
     const total = everyShape.reduce((sum, [, share]) => sum + share, p("zero"));
     // Searched no further than as many households again as the town has, and
@@ -1214,7 +1226,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     placeId: town,
     memberIds: plan.ids,
     source,
-    ...(plan.quarters ? { quarters: plan.quarters } : {}),
+    ...(plan.quarters
+      ? { quarters: plan.quarters }
+      : { shape: plan.skeleton.shape }),
   }));
   const familyLinks: FamilyLink[] = [];
   const familyPast = new Map<

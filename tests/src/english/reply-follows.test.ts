@@ -61,6 +61,48 @@ const afterSetFact = (pair: ObservedPair) =>
 const tagged = (part: BankPart) =>
   part.uses.some((u) => u.requiresFacts?.some((n) => n.startsWith("asked_")));
 
+/**
+ * The replies that fit where a produced pair's reply was said, asked the way
+ * the director asked: the same purpose, move, line answered and, inside a beat,
+ * the same beat chain (a line with no beat is said only outside beats, and a
+ * beat's line only inside it, `beatFits`), and that follow the line answered
+ * under the verdicts. A reply written for another beat is no rival.
+ */
+function rivalsOf(
+  pair: ObservedPair,
+  bank: BankPart[],
+  table: ReplyFollowsTable,
+): BankPart[] {
+  const reply = parts.find((part) => part.key === pair.reply)!;
+  const use = reply.uses.find(
+    (u) => u.step === pair.step && u.move === pair.move,
+  )!;
+  const ask: SceneMove = {
+    step: pair.step as SceneMove["step"],
+    move: pair.move,
+    role: use.role,
+    // A variant says a piece of its family's only when none of its own is left to say.
+    ...(pair.ask.family &&
+    !reply.uses.some((u) => u.purpose === pair.ask.purpose)
+      ? { purpose: pair.ask.family }
+      : {
+          purpose: pair.ask.purpose,
+          ...(pair.ask.family ? { family: pair.ask.family } : {}),
+        }),
+    key: pair.ask.key,
+    after: pair.ask.afterMove,
+    afterPiece: pair.before,
+    ...(pair.ask.beat ? { beat: pair.ask.beat } : {}),
+  };
+  return fitting(
+    ask,
+    factsAt(pair),
+    (part) => tagged(part) === pair.ask.tagged,
+    bank,
+    NONE,
+  ).filter((part) => follows(part.key, pair.before, table));
+}
+
 /** The picker's question for a pair, read back from the pair and the reply's own use. */
 function askOf(pair: {
   before: string;
@@ -162,33 +204,7 @@ describe("a reply that does not follow is not offered after that line", () => {
       if (follows(pair.reply, pair.before, table)) continue;
       produced += 1;
       // It was produced, so nothing else fit: ask the picker again without the verdicts.
-      const reply = parts.find((part) => part.key === pair.reply)!;
-      const use = reply.uses.find(
-        (u) => u.step === pair.step && u.move === pair.move,
-      )!;
-      const ask: SceneMove = {
-        step: pair.step as SceneMove["step"],
-        move: pair.move,
-        role: use.role,
-        // A variant says a piece of its family's only when none of its own is left to say.
-        ...(pair.ask.family &&
-        !reply.uses.some((u) => u.purpose === pair.ask.purpose)
-          ? { purpose: pair.ask.family }
-          : {
-              purpose: pair.ask.purpose,
-              ...(pair.ask.family ? { family: pair.ask.family } : {}),
-            }),
-        key: pair.ask.key,
-        after: pair.ask.afterMove,
-        afterPiece: pair.before,
-      };
-      const rivals = fitting(
-        ask,
-        factsAt(pair),
-        (part) => tagged(part) === pair.ask.tagged,
-        parts,
-        NONE,
-      ).filter((part) => follows(part.key, pair.before, table));
+      const rivals = rivalsOf(pair, parts, table);
       alternatives += rivals.length;
       if (rivals.length)
         detail.push(
@@ -203,6 +219,60 @@ describe("a reply that does not follow is not offered after that line", () => {
     ).length;
     expect(produced).toBeLessThan(before);
   }, 600_000);
+
+  it("inside a beat only a reply written for that beat is a rival: a plain reply is none, a planted one still is", () => {
+    const observed = buildTalks().flatMap(observedPairs);
+    const inBeat = observed.filter((pair) => pair.ask.beat);
+    expect(inBeat.length, "no pair said inside a beat").toBeGreaterThan(0);
+    // The beat the fixture records is the beat the picker fits: asked with
+    // it and no verdicts, the picker offers the reply that was produced, for
+    // every pair said inside a beat, nested chains included.
+    const lost = inBeat.filter(
+      (pair) =>
+        !rivalsOf(pair, parts, NONE).some((part) => part.key === pair.reply),
+    );
+    expect(
+      lost.map((pair) => `${pair.scene} ${pair.ask.beat}: ${pair.reply}`),
+    ).toEqual([]);
+    expect(
+      inBeat.some((pair) => pair.ask.beat!.includes(">")),
+      "no pair said inside a chain of beats",
+    ).toBe(true);
+    let planted = 0;
+    let plainOnly = 0;
+    for (const pair of inBeat) {
+      const table = tableOf({ [pair.reply]: [pair.before] });
+      const own = rivalsOf(pair, parts, table);
+      // The beat's own other replies are rivals; where there are none, the
+      // check holds nothing against the picker serving the barred one.
+      if (own.length) continue;
+      // The same question asked as the old check asked it, with no beat:
+      // the plain replies, which the picker never offers inside the beat.
+      const outside = rivalsOf(
+        { ...pair, ask: { ...pair.ask, beat: undefined } },
+        parts,
+        table,
+      );
+      if (outside.length) plainOnly += 1;
+      // A reply written for this same beat, planted in the bank, is a rival.
+      const barred = parts.find((part) => part.key === pair.reply)!;
+      const rival: BankPart = {
+        ...barred,
+        key: `${barred.key}.planted`,
+      };
+      expect(
+        rivalsOf(pair, [...parts, rival], table).map((part) => part.key),
+        `${pair.scene} ${pair.before} then ${pair.reply}`,
+      ).toEqual([rival.key]);
+      planted += 1;
+      if (planted >= 10) break;
+    }
+    expect(planted, "no beat pair with a single reply").toBeGreaterThan(0);
+    expect(
+      plainOnly,
+      "no beat pair whose plain replies the beat excludes",
+    ).toBeGreaterThan(0);
+  }, 300_000);
 
   it("the lookup is a Map of Sets built once, and does not slow the picker", () => {
     expect(tableOf({ a: ["b"] }) instanceof Map).toBe(true);

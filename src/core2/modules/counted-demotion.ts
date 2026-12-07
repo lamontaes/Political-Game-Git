@@ -15,7 +15,7 @@ import { daysBetweenText as daysBetween, makeIsoDate } from "../kernel/dates";
 import { householdStatusRow } from "../housing-reads";
 import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
 import { countedPlaceOf, isDemoted, type Tenure } from "../counted-groups";
-import { workedToday } from "./jobs";
+import { workedToday } from "../job-lifecycle";
 import { addCountedJob } from "../residents-economy";
 import { MORTGAGE_PREFIX, countedMortgageFlowId } from "../housing-mortgages";
 import { stableHash } from "../kernel/ids";
@@ -24,8 +24,12 @@ import { endLivingPlan } from "./business";
 import { servingTerms } from "../offices-reads";
 import { allBusinessOwners } from "../business-reads";
 import { VIEWS_MODULE_ID } from "./views-constants";
-import { ELECTIONS_MODULE_ID, contestOf } from "../elections-reads";
-import { CANDIDACY_MODULE_ID, type CandidacyDecision } from "./candidacy";
+import {
+  ELECTIONS_MODULE_ID,
+  candidatesFor,
+  table as electionsTable,
+} from "../elections-reads";
+import { CANDIDACY_MODULE_ID } from "./candidacy-constants";
 import {
   countedFundOf,
   countedSpread,
@@ -36,7 +40,7 @@ import {
   returnCommuterPay,
   commuterPeriodPay,
 } from "./residents";
-import { returnClaimToCounts } from "./retirement-claims";
+import { returnClaimToCounts } from "../retirement-claims-runtime";
 import { isSchoolDistrict, type ResidentHouseholdRecord } from "../residents";
 import type { ModuleRow } from "../module-data";
 import type {
@@ -107,14 +111,12 @@ export function protectedPeople(api: CoreAPI): Set<PersonId> {
     core.modules.has(CANDIDACY_MODULE_ID) &&
     core.modules.has(ELECTIONS_MODULE_ID)
   ) {
-    for (const row of api
-      .moduleState(CANDIDACY_MODULE_ID)
-      .table("decisions")
-      .rows() as unknown as CandidacyDecision[]) {
-      if (!row.run) continue;
-      const contest = contestOf(api, row.contestId);
-      if (contest && contest.electionDate >= core.date) out.add(row.personId);
-    }
+    for (const contest of electionsTable(api, "contests").rows() as unknown as {
+      id: string;
+      electionDate: string;
+    }[])
+      if (contest.electionDate >= core.date)
+        for (const row of candidatesFor(api, contest.id)) out.add(row.personId);
   }
   return out;
 }
@@ -322,6 +324,7 @@ export function demoteHousehold(
       memberIds: [...members],
       source,
       ...(home.quarters ? { quarters: home.quarters } : {}),
+      ...(home.shape ? { shape: home.shape } : {}),
     },
     people: people.map((p) => asCounted(p, members, awardFacts)),
     jobs,

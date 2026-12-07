@@ -1,13 +1,17 @@
 /**
  * Households that move into the played town find a home (stopgap
- * SG-WORLD-housing-new-home-buyers retired, built with #9117). Pinned to
- * Bastrop, Louisiana (place 2204685, the seed home-price-paths draws from
- * "c3"), on the second of March of its first year, after February's arrivals
- * and before March's housing review: every newcomer to the town either buys
- * (by the renters' rule, with its share of its group's account and, when the
- * household it was drawn like owns, that home's value less its loan) or rents
- * a home like that household's, and every dollar balances.
+ * SG-WORLD-housing-new-home-buyers retired, built with #9117). Played in a
+ * place drawn from all 56 on a seed nobody chose (GOLDEN_PATH_SEED pins one;
+ * the pin was Bastrop, Louisiana), on the second of March of its first year,
+ * after February's arrivals and before March's housing review: every newcomer
+ * to the town either buys (by the renters' rule, with its share of its
+ * group's account and, when the household it was drawn like owns, that
+ * home's value less its loan) or rents a home like that household's, and
+ * every dollar balances. A place where February brought no newcomer, or none
+ * bought, none rented, or none brought a sold home's money has not staged the
+ * case and is named and passed over.
  */
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -20,11 +24,14 @@ import { weighCountedBuyers } from "../../../src/core2/modules/housing";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 
-const PLACE = "2204685";
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const DRAWS = 4;
 
-it("newcomers to the town buy or rent a home like the household they were drawn like, and the money balances", () => {
+/** One drawn place: null when its case was proved, else why it was passed over. */
+function playPlace(draw: number): string | null {
   setBookkeeping(false);
-  const drawn = drawPlace("c3", "home-price-paths");
+  const drawn = drawPlace(seed, `housing-counted-newcomers:${draw}`);
+  const PLACE = drawn.key;
   const { core } = buildBenchWorld(drawn.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: PLACE,
@@ -44,8 +51,8 @@ it("newcomers to the town buy or rent a home like the household they were drawn 
   const waiting = rt.newcomers
     .map((row) => ({ ...row, h: rt.store.liveHousehold(row.householdId) }))
     .filter((row) => row.h?.placeId === town && row.h.tenure === "other");
-  const detail = `Bastrop LA (${PLACE}), world ${core.seed}, ${core.date}: ${waiting.length} newcomers to the town`;
-  expect(waiting.length, detail).toBeGreaterThan(0);
+  const detail = `${drawn.name} (${PLACE}), world ${core.seed}, ${core.date}: ${waiting.length} newcomers to the town`;
+  if (!waiting.length) return `${detail}: none`;
   for (const row of waiting)
     expect(homes.get(`dwelling:${row.householdId}`), detail).toBeUndefined();
   const likeOwns = new Map(
@@ -137,13 +144,26 @@ it("newcomers to the town buy or rent a home like the household they were drawn 
     }
   }
   const boughtHere = waiting.filter((row) => purchases.has(row.householdId));
-  expect(boughtHere.length, `${detail}: bought`).toBeGreaterThan(0);
-  expect(rented, `${detail}: rented`).toBeGreaterThan(0);
+  if (!boughtHere.length) return `${detail}: none bought`;
+  if (!rented) return `${detail}: none rented`;
   // A newcomer drawn like an owner bought with what its old home sold for.
-  expect(
-    boughtHere.some(
+  if (
+    !boughtHere.some(
       (row) => (purchases.get(row.householdId)!.broughtMinor ?? 0) > 0,
-    ),
-    detail,
-  ).toBe(true);
+    )
+  )
+    return `${detail}: none brought a sold home's money`;
+  return null;
+}
+
+it(`newcomers to the town buy or rent a home like the household they were drawn like, and the money balances (seed ${seed})`, () => {
+  const tried: string[] = [];
+  for (let draw = 0; draw < DRAWS; draw += 1) {
+    const passed = playPlace(draw);
+    if (passed === null) return;
+    tried.push(passed);
+  }
+  throw new Error(
+    `no drawn place staged buyers, renters and a sold home's money (seed ${seed}): ${tried.join("; ")}`,
+  );
 }, 300_000);

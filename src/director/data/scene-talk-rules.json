@@ -71,6 +71,12 @@
       "spread": [0.25, 0.75],
       "checkedAgainst": "Where a candidate's own money in a lost race ranks against a relative who worked it (1): working it is the stronger claim to speak about the loss; money given is half."
     },
+    "homeStrength": {
+      "value": 0.1,
+      "tag": "TUNABLE",
+      "spread": [0.05, 0.25],
+      "checkedAgainst": "Where an adult who lives with a loser, and put in neither time nor money, ranks against one who worked the race (1) or gave to it (0.5): they are the family the loss is told to (CTO, Nov 28, on #10377), after anyone who worked or gave. Only the order matters."
+    },
     "behindMoves": ["thank", "accept", "comfort", "promise"],
     "doubtMoves": ["ask", "disagree", "plea", "press"],
     "answersNote": "Which of the relative's answer moves, to a candidate who says they will run again after a loss, mean they are behind the run and which mean they doubt it. Moves only; no sentence."

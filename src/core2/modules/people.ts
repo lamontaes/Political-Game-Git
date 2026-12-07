@@ -746,6 +746,7 @@ function writePast(core: CoreState, person: PersonState): void {
     departureRateFor,
     PEOPLE_MODULE_ID,
     withinCountyRateFor,
+    (other) => birthplaceToWrite(core, other),
   );
   schoolHistoryFor(core, [person]);
   pastWorkFor(core, [person], PEOPLE_MODULE_ID);
@@ -769,6 +770,33 @@ function writePast(core: CoreState, person: PersonState): void {
  * already says where they were born, so they keep it.
  */
 function bornWhere(core: CoreState, person: PersonState): void {
+  const placeId = birthplaceToWrite(core, person);
+  if (placeId === undefined) return;
+  // stopgapId: SG-PEOPLE-role-people-have-no-past (born in their state: the place they live stands for where)
+  if (placeId === person.placeId) stopgap("SG-PEOPLE-role-people-have-no-past");
+  person.pastFacts = [
+    ...(person.pastFacts ?? []),
+    {
+      id: `${person.id}:birthplace`,
+      date: makeIsoDate(person.birthDate),
+      kind: BIRTHPLACE_FACT,
+      summary: BIRTHPLACE_FACT,
+      source: birthplaceSource(core.date),
+      facts: { placeId },
+    },
+  ];
+}
+
+/**
+ * The place `bornWhere` would write as a person's birthplace, or undefined
+ * where they already have one: a pure read of the same seeded draw, so the
+ * moves rule can read a relative elsewhere whose past is not written yet as
+ * it will read them when they are opened.
+ */
+function birthplaceToWrite(
+  core: CoreState,
+  person: Readonly<PersonState>,
+): string | undefined {
   const facts = person.pastFacts ?? [];
   if (
     facts.some(
@@ -778,7 +806,7 @@ function bornWhere(core: CoreState, person: PersonState): void {
         row.kind === "identity:nativity",
     )
   )
-    return;
+    return undefined;
   const place = corePlaceByJurisdictionId(person.placeId as never);
   const stateKey = place?.stateJurisdictionKey;
   const outside = stateKey
@@ -791,20 +819,7 @@ function bornWhere(core: CoreState, person: PersonState): void {
         }),
       )
     : undefined;
-  // stopgapId: SG-PEOPLE-role-people-have-no-past (born in their state: the place they live stands for where)
-  if (!outside) stopgap("SG-PEOPLE-role-people-have-no-past");
-  const date = makeIsoDate(person.birthDate);
-  person.pastFacts = [
-    ...facts,
-    {
-      id: `${person.id}:birthplace`,
-      date,
-      kind: BIRTHPLACE_FACT,
-      summary: BIRTHPLACE_FACT,
-      source: birthplaceSource(core.date),
-      facts: { placeId: outside ?? person.placeId },
-    },
-  ];
+  return outside ?? person.placeId;
 }
 
 /**

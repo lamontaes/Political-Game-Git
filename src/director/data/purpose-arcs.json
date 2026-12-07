@@ -4105,6 +4105,122 @@
           "when": {}
         }
       ]
+    },
+    "invite-meeting": {
+      "state": "request",
+      "replies": ["ask", "agree", "decline"],
+      "follow": {
+        "ask": ["answer"],
+        "agree": ["thank"],
+        "decline": ["press", "accept"]
+      },
+      "again": {
+        "answer": ["agree", "decline"],
+        "press": ["agree", "decline"]
+      },
+      "endings": [
+        {
+          "id": "going",
+          "label": "You'll go to the meeting",
+          "keeps": "promise",
+          "when": {
+            "reply": ["agree"]
+          }
+        },
+        {
+          "id": "staying-home",
+          "label": "You stay home",
+          "keeps": "none",
+          "when": {
+            "reply": ["decline"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
+    }
+  },
+  "beats": {
+    "note": "The web inside a scene (owner, Dec 1: \"the 3-word answers and the nothing and the no, like the scenes aren't alive\"; \"it needs to be like a real game, like a web or like a tree with a ton of decisions\"). Where a reply settles the purpose (the asker's answer to it is a thanks or an acceptance, or the arc gives no reply after that answer), the asker opens a next beat instead of closing, while the scene's stakes allow one: after a yes, a condition, a worry, a suggestion or a story; after a no, their reason, a counter-offer, a suggestion or a story. A beat is said as a `continue` line (its move one of `after`'s, `after` the reply that settled the purpose, the most specific fitting piece winning); the player's replies to it are its `replies` row, answered through the shared `follow` table; and where the scene ends after it, the record keeps what the beat left (`leaves`) and whether the player took it up. A beat never repeats on one path, the purpose's named ending is read from the reply that settled it, and a beat no line can word is listed as a beat gap for the writers while the scene closes as before. A purpose may carry its own `beats` with `after` and `replies` rows, read before these.",
+    "after": {
+      "resolved": ["condition", "worry", "suggest", "story"],
+      "refused": ["reason", "counter", "suggest", "story"],
+      "open": ["worry", "suggest", "story"]
+    },
+    "replies": {
+      "condition": ["agree", "bargain", "ask", "decline"],
+      "worry": ["comfort", "promise", "tell", "disagree"],
+      "suggest": ["agree", "ask", "decline"],
+      "story": ["ask", "tell", "thank"],
+      "reason": ["ask", "disagree", "accept"],
+      "counter": ["agree", "bargain", "decline"]
+    },
+    "leaves": {
+      "note": "What a scene that ends after a beat keeps on its reply record (`leaves`, with `beatTaken` yes or no), read back by the one relation reader (relation-facts.ts) as `left-<leaves>` or `turned-down-<leaves>` for the next scene between the same two people.",
+      "condition": "condition",
+      "worry": "worry",
+      "suggest": "suggestion",
+      "story": "story",
+      "reason": "reason",
+      "counter": "counter-offer"
+    },
+    "stakes": {
+      "note": "How many beats a scene may open, by how much it matters (owner, Dec 1, Desk Q12: \"Other talks scale with how much they matter\"; interviews run their 8 to 15 exchanges through the sitting engine, sittings.json). A purpose not listed is `mid`.",
+      "levels": {
+        "low": {
+          "value": 1,
+          "tag": "TUNABLE",
+          "spread": [0, 2],
+          "checkedAgainst": "Everyday talk the owner hears often: one beat past the answer keeps it from ending on a bare yes or no without stretching small talk."
+        },
+        "mid": {
+          "value": 2,
+          "tag": "TUNABLE",
+          "spread": [1, 3],
+          "checkedAgainst": "Asks between people who know each other: the owner's Dec 1 sitting found every scene closing after one or two replies."
+        },
+        "high": {
+          "value": 3,
+          "tag": "TUNABLE",
+          "spread": [2, 5],
+          "checkedAgainst": "The road to office (being asked to run, the party, filing, the donor, the endorsement, election night): the owner's Dec 1 notes name these as needing many things to happen; three beats past the answer stays under the tree's node bound (scene-talk-rules.json tree.maxNodes) for a three-reply menu."
+        }
+      },
+      "default": "mid",
+      "purposes": {
+        "ask-to-run": "high",
+        "offer-to-run": "high",
+        "party-welcome": "high",
+        "mentor-advice": "high",
+        "filing-clerk": "high",
+        "filing-petition": "high",
+        "family-filing": "high",
+        "ask-endorsement": "high",
+        "ask-support": "high",
+        "donor-ask": "high",
+        "invite-debate": "high",
+        "invite-interview": "high",
+        "concession-call": "high",
+        "victory-night": "high",
+        "appointment-offer": "high",
+        "job-offer": "high",
+        "proposal-ask": "high",
+        "breakup-tell": "high",
+        "family-loss": "high",
+        "introduction": "low",
+        "talk": "low",
+        "rally-word": "low",
+        "rival-word": "low",
+        "homecoming": "low",
+        "housemate-arrives": "low",
+        "diploma-home": "low",
+        "celebration-ask": "low"
+      },
+      "invite-meeting": "low"
     }
   },
   "outcomes": {

@@ -303,6 +303,51 @@
       "what": "Given name by birth-year cohort (own stream)",
       "replace": "The world's seeded unit keyed by the record's id"
     },
+    "src/core2/modules/climate.ts#restOfWorldTrend": {
+      "made": "generation",
+      "what": "This world's steady yearly change in the rest of the world's fossil CO2, drawn once inside the span the scenarios cover",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/elections.ts#homeDistrict": {
+      "made": "ad-hoc-draw",
+      "what": "The player's home district for a local body, drawn from their household and the office (SG-GOV-home-local-district)",
+      "replace": "The district the home address falls in, from the district map"
+    },
+    "src/core2/modules/national-events.ts#generateFromLevels": {
+      "made": "generation",
+      "what": "How much of a disaster each state and hazard has already built up when the world opens, a seeded fraction (the generation of the world's start)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/offices.ts#half": {
+      "made": "generation",
+      "what": "An official's age at first term, the sum of two draws per seat past the minimum age",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/views-reads.ts#engagementFrom": {
+      "made": "ad-hoc-draw",
+      "what": "How engaged a person is, a hash",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/views-reads.ts#normal": {
+      "made": "generation",
+      "what": "Starting views and lean, a hash (lean allowed by the Oct 14 ruling)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/opening-kin.ts#gapYears": {
+      "made": "generation",
+      "what": "The years between siblings' births, a wait drawn per gap above the gestation (opening family)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/opening-tenure.ts#placed": {
+      "made": "generation",
+      "what": "Years in the home, from mover rates, one draw per household (opening tenure)",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/past-reads.ts#seededBetween": {
+      "made": "generation",
+      "what": "Dates and amounts in the opening past, even inside a band",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
     "src/core2/person-invented-age.ts#inventedPersonAge": {
       "made": "generation",
       "what": "Age of an invented person, even inside a typed band",
@@ -467,16 +512,6 @@
     "src/core2/modules/press.ts#draw": {
       "made": "world-offset",
       "what": "Press audience and outlets"
-    },
-    "src/core2/modules/views.ts#engagementFrom": {
-      "made": "ad-hoc-draw",
-      "what": "How engaged a person is, a hash",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/modules/views.ts#normal": {
-      "made": "generation",
-      "what": "Starting views and lean, a hash (lean allowed by the Oct 14 ruling)",
-      "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/modules/world-legislating.ts#sessionAgenda": {
       "made": "ad-hoc-draw",
@@ -715,11 +750,6 @@
       "what": "The margin a past law passed by",
       "replace": "Each member's vote from their own views"
     },
-    "src/core2/past-module.ts#seededBetween": {
-      "made": "generation",
-      "what": "Dates and amounts in the opening past, even inside a band",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
     "src/core2/past-moves.ts#lineOf": {
       "made": "generation",
       "what": "Past moves, a seeded line (opening past)",
@@ -893,6 +923,10 @@
       "made": "generation",
       "what": "A century candidate's campaign means against the typical race's, drawn once per person (their donors, own money and party backing), read by the race rule's spending reason",
       "replace": "Each nominee's own record (donors, wealth, party) once past candidates are filled in on open"
+    },
+    "src/english/outline-planner.ts#drawWeighted": {
+      "made": "generation",
+      "what": "Which wording piece an outline uses, weighted by the speaker's pull (presentation)"
     }
   }
 }

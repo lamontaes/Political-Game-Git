@@ -12,6 +12,7 @@ import filingOffice from "../../data/research/elections/filing-office.json" with
 import filingRequirementResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
 import federalQualifications from "./data/elections/federal-qualifications.json" with { type: "json" };
 import fallbackData from "./data/elections/filing-fallbacks.json" with { type: "json" };
+import oneOfficeRules from "./data/elections/one-office-per-ballot.json" with { type: "json" };
 import petitionRules from "./data/elections/petition-rules.json" with { type: "json" };
 import type { OfficeFamily } from "./elections-calendar";
 import { describesByRule, ruleOfficeBody } from "./filing-rule-office";
@@ -25,6 +26,19 @@ import type {
   PetitionRow,
 } from "./modules/elections";
 import type { CoreAPI } from "./types";
+import {
+  type CountedHousehold,
+  type CountedStore,
+  isDemoted,
+  ageOn,
+} from "./counted-groups";
+import type { CoreState } from "./types";
+import type { CountedVoter } from "./electorate";
+import { residentsRuntime } from "./residents-reads";
+import { bookkeeping } from "./bookkeeping";
+import type { TieRow, PartyRow, PartyMeetingRow } from "./modules/parties";
+import type { CandidacyDecision } from "./modules/candidacy";
+import { CANDIDACY_MODULE_ID } from "./modules/candidacy-constants";
 
 export const ELECTIONS_MODULE_ID = "core2-elections-v1";
 
@@ -77,6 +91,23 @@ export function readRequirements(
       places: Record<string, Record<string, ReadRequirements>>;
     }
   ).places[stateKey]?.[family];
+}
+
+/**
+ * The minimum age one office asks, where its own law sets one (a state's upper
+ * chamber beside its lower chamber's, a Northern Marianas Mayor beside its
+ * council's), else the family row's. The clerk reads it for a filing and the
+ * seating reads it for a holder: one age per office.
+ */
+export function minimumAgeForOffice(
+  stateKey: string,
+  family: OfficeFamily,
+  officeKind: string,
+): number {
+  return (
+    readRequirements(stateKey, family)?.minimumAgeByOffice?.[officeKind] ??
+    filingRequirements(stateKey, family).minimumAge
+  );
 }
 
 /** What one place requires to file for one family of offices. */
@@ -188,7 +219,7 @@ function sideRow(
 /**
  * The signatures one side's petition must hold: the place's read count; none
  * where its row says the law asks none (signatures "where the place requires
- * them", owner, Oct 6, prior-rulings/elections.md R5, restored by the Oct 28
+ * them", owner, Oct 6, OWNER-DECISIONS.md (earlier rulings: elections) R5, restored by the Oct 28
  * ruling that filing is a petition); where its row gives a formula, the
  * place's rule in `petition-rules.json`, computed for the race's own
  * electorate (owner, Nov 14: a race needs the number its own law sets).
@@ -226,8 +257,8 @@ function petitionRule(
   // Where the law's petition is only a way around a filing fee (Minnesota's
   // "petition in lieu of fee by ordinance"; Kansas, Michigan, Texas and
   // others), the fee files the candidate and no petition is required: the
-  // place asks signatures only of those who choose that route (prior-rulings
-  // elections R5, "where the place requires them";
+  // place asks signatures only of those who choose that route (OWNER-DECISIONS.md,
+  // earlier rulings: elections, R5, "where the place requires them";
   // elections-petition-larger-than-the-town).
   if (
     typeof read !== "number" &&
@@ -259,10 +290,10 @@ export function filingRulesFor(
       : undefined) ?? contest.family;
   const kind = contest.officeId.slice(contest.officeId.lastIndexOf(":") + 1);
   const familyRules = filingRequirements(town(api).stateKey, family, side);
-  const ownAge = readRequirements(town(api).stateKey, family)
-    ?.minimumAgeByOffice?.[kind];
-  const stateRules =
-    ownAge === undefined ? familyRules : { ...familyRules, minimumAge: ownAge };
+  const stateRules = {
+    ...familyRules,
+    minimumAge: minimumAgeForOffice(town(api).stateKey, family, kind),
+  };
   // A Senate or presidential candidate meets the Constitution's age, which a
   // state's age for its own statewide offices cannot lower.
   const federal = (
@@ -351,6 +382,32 @@ export function filingOfficeFor(
   return filingRulesFor(api, contest, side);
 }
 
+/** One place's law on one person standing for two offices at one election. */
+export interface OneOfficeRow {
+  readonly rule: "barred" | "allowed" | "barred-if-incompatible";
+  /** Office-kind pairs a barred place lets one person stand for together ("*" is any kind). */
+  readonly allowedTogether?: readonly (readonly [string, string])[];
+  /** The levels the bar covers (federal, state, county, municipal); every level where left out. */
+  readonly coversLevels?: readonly string[];
+  /** The bar is on two offices of one level only. */
+  readonly sameLevelOnly?: boolean;
+  readonly citation: string;
+  readonly tag: "SOURCED" | "ESTIMATED";
+}
+
+/**
+ * What the place's law says about one person standing for two offices on
+ * one ballot: the state's own row, else the fallback row (an ESTIMATED
+ * row from the read ones, `one-office-per-ballot.json`).
+ */
+export function oneOfficeRule(stateKey: string): OneOfficeRow {
+  const data = oneOfficeRules as unknown as {
+    states: Record<string, OneOfficeRow>;
+    fallback: OneOfficeRow;
+  };
+  return data.states[stateKey.slice(3)] ?? data.fallback;
+}
+
 /**
  * Whether a candidacy's campaign works today: it stands in its race
  * (`standing`), or it was announced and waits for its filing window.
@@ -433,4 +490,210 @@ export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
     (filing?.status === "petitioning" || filing?.status === "announced") &&
     api.state.date <= petition.due,
   );
+}
+
+const employerOf = (
+  employment: NonNullable<CountedHousehold["employment"]>,
+  id: string,
+) => {
+  const row = employment.find((work) => work.personId === id);
+  return row ? { employerId: row.employerId } : {};
+};
+
+/** A counted member's roles, read from their record (opening-roles.ts). */
+function rolesOf(store: CountedStore, m: number) {
+  const text = (key: string) => {
+    const at = store.roleIx[key]?.[m];
+    return at ? store.text(at) : undefined;
+  };
+  const party = text("partyActivity");
+  const owned = text("ownedEmployerId");
+  return {
+    ...(party ? { partyActivity: Number(party) } : {}),
+    ...(owned ? { ownedEmployerId: owned } : {}),
+  };
+}
+
+const cache = new WeakMap<CoreState, { date: string; rows: CountedVoter[] }>();
+
+/**
+ * Each member of a counted household who is still counted, with their
+ * household: read straight from the counted groups' columns, no record per
+ * person (one model, two tiers). A full person returned to the counts is
+ * counted again.
+ */
+export function eachCountedResident(
+  core: CoreState,
+  visit: (
+    store: CountedStore,
+    h: CountedHousehold,
+    m: number,
+    id: string,
+  ) => void,
+): void {
+  const store = residentsRuntime(core)?.store;
+  if (!store) return;
+  for (const h of store.liveHouseholds())
+    for (const m of store.countedMembers(h)) {
+      const id = store.ids[m]!;
+      const full = core.people.get(id);
+      if (full && !isDemoted(full)) continue;
+      visit(store, h, m, id);
+    }
+}
+
+/**
+ * Each counted store's members in id order (ties by household, then member,
+ * the order the walk visits them): sorted once, each later member placed by
+ * binary search, so a rebuild reads the order instead of sorting its rows.
+ * Kept beside the store, never on it, so it is never saved.
+ */
+const idOrder = new WeakMap<CountedStore, { order: number[]; count: number }>();
+
+function membersById(store: CountedStore): readonly number[] {
+  const ids = store.ids;
+  const household = store.household;
+  const cmp = (a: number, b: number) =>
+    ids[a]!.localeCompare(ids[b]!) || household[a]! - household[b]! || a - b;
+  let held = idOrder.get(store);
+  if (!held) {
+    const order = Array.from({ length: store.memberCount }, (_, m) => m);
+    held = { order: order.sort(cmp), count: store.memberCount };
+    idOrder.set(store, held);
+  }
+  // Members are only ever appended (`addMember`).
+  const order = held.order;
+  for (let m = held.count; m < store.memberCount; m++) {
+    let low = 0;
+    let high = order.length;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (cmp(order[mid]!, m) > 0) high = mid;
+      else low = mid + 1;
+    }
+    order.splice(low, 0, m);
+  }
+  held.count = store.memberCount;
+  return order;
+}
+
+/**
+ * A walk's rows in the store's id order: the same rows a stable sort by id
+ * gives, since the walk visits by household, then member. With bookkeeping
+ * on, that sort is run too and must agree.
+ */
+export function inIdOrder<Row extends { readonly id: string }>(
+  store: CountedStore | undefined,
+  walked: readonly Row[],
+  slot: Int32Array,
+): Row[] {
+  const rows: Row[] = [];
+  if (store)
+    for (const m of membersById(store)) {
+      const i = slot[m]!;
+      if (i >= 0) rows.push(walked[i]!);
+    }
+  if (bookkeeping()) {
+    const sorted = walked.slice().sort((a, b) => a.id.localeCompare(b.id));
+    if (sorted.length !== rows.length || sorted.some((r, i) => r !== rows[i]))
+      throw new Error("Counted residents left the store's id order.");
+  }
+  return rows;
+}
+
+/** Every counted resident still counted (not filled in), with their record's facts. */
+export function countedResidents(core: CoreState): readonly CountedVoter[] {
+  const hit = cache.get(core);
+  // Kept for the day, until someone is filled in or the people change.
+  const key = `${core.date}|${core.people.size}|${residentsRuntime(core)?.store.membersVersion ?? 0}`;
+  if (hit && hit.date === key) return hit.rows;
+  const counted = residentsRuntime(core)?.store;
+  const walked: CountedVoter[] = [];
+  // Each visited member's row in `walked`.
+  const slot = new Int32Array(counted?.memberCount ?? 0).fill(-1);
+  // Each household's scheduled work and best pay, worked out once for its members.
+  let at: CountedHousehold | undefined;
+  const minutes = new Map<string, number>();
+  const hourly = new Map<string, number>();
+  eachCountedResident(core, (store, h, m, id) => {
+    if (h !== at) {
+      at = h;
+      minutes.clear();
+      hourly.clear();
+      for (const c of h.workCommitments) {
+        if (c.endsAt !== undefined && c.endsAt <= core.date) continue;
+        minutes.set(
+          c.personId,
+          (minutes.get(c.personId) ?? 0) + c.expectedWeeklyMinutes,
+        );
+        hourly.set(
+          c.personId,
+          Math.max(hourly.get(c.personId) ?? 0, c.hourlyMinor),
+        );
+      }
+    }
+    walked.push({
+      id,
+      birthDate: store.born[m]!,
+      placeId: store.text(store.placeIx[m]!)!,
+      householdId: h.id,
+      traits: store.packedTraits(m),
+      weeklyMinutes: minutes.get(id) ?? 0,
+      hourlyMinor: hourly.get(id) ?? 0,
+      weight: store.weightOf(h),
+      ...(h.since ? { yearsInPlace: ageOn(h.since, core.date) } : {}),
+      ...(h.employment ? employerOf(h.employment, id) : {}),
+      ...(h.quarters ? { quarters: h.quarters } : {}),
+      ...rolesOf(store, m),
+    });
+    slot[m] = walked.length - 1;
+  });
+  const rows = inIdOrder(counted, walked, slot);
+  cache.set(core, { date: key, rows });
+  return rows;
+}
+
+export const PARTIES_MODULE_ID = "core2-parties-v1";
+
+export function partyTie(api: CoreAPI, personId: string): TieRow | null {
+  return (
+    (api
+      .moduleState(PARTIES_MODULE_ID)
+      .table("ties")
+      .get(personId) as unknown as TieRow | undefined) ?? null
+  );
+}
+
+export function partiesHere(api: CoreAPI): readonly PartyRow[] {
+  return api
+    .moduleState(PARTIES_MODULE_ID)
+    .table("parties")
+    .rows() as unknown as PartyRow[];
+}
+
+export function partyMeetings(
+  api: CoreAPI,
+  partyId: string,
+): readonly PartyMeetingRow[] {
+  return api
+    .moduleState(PARTIES_MODULE_ID)
+    .table("meetings")
+    .query("byParty", [partyId]) as unknown as PartyMeetingRow[];
+}
+
+/**
+ * Who decided to run in a contest, from the candidacy engine's recorded
+ * decisions (the ones whose choice was to run), oldest first as the index
+ * keeps them. A pure read of the decisions table, for readers outside the
+ * elections family; `modules/candidacy.ts` re-exports it and stays the one
+ * writer of decisions.
+ */
+export function candidatesFor(
+  api: CoreAPI,
+  contestId: string,
+): CandidacyDecision[] {
+  return api
+    .moduleState(CANDIDACY_MODULE_ID)
+    .table("decisions")
+    .query("byContestRun", [contestId, true]) as unknown as CandidacyDecision[];
 }

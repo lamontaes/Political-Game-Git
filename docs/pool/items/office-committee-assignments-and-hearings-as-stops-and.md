@@ -35,7 +35,7 @@ checked: fable 2026-11-10
 
 **Waits on.** words-hearing-chair-question (the hearing bank needs a question move and a reader in the story director).
 
-**Files.** src/core2/office-day-state.ts, src/core2/office-day-registry.ts, src/core2/legislature-committees.ts, src/core2/data/legislature/committees.json, tests/src/core2/office-day-state.test.ts
+**Files.** src/core2/office-day-state.ts, src/core2/office-day-acts.ts, src/core2/legislature-committees.ts, src/core2/data/legislature/committees.json, tests/src/core2/office-day-state.test.ts
 
 **Notes.** Checklist line from OFFICE-STATE.md; verify against main before starting.
 

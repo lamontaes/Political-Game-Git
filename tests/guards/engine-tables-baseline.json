@@ -18,7 +18,6 @@
     },
     "src/bench/dev-mode.ts": {
       "dynamic": 1,
-      "jobs-businesses": 2,
       "people": 2
     },
     "src/bench/dev-trace.ts": {
@@ -30,9 +29,6 @@
       "elections": 2,
       "offices": 1
     },
-    "src/bench/dev-views/voter-lean.ts": {
-      "elections": 1
-    },
     "src/bench/dev-why.ts": {
       "dynamic": 1,
       "jobs-businesses": 1
@@ -40,11 +36,8 @@
     "src/bench/election-night.ts": {
       "elections": 1
     },
-    "src/bench/government-bodies.ts": {
-      "elections": 1
-    },
     "src/bench/government.ts": {
-      "elections": 3
+      "elections": 1
     },
     "src/bench/law-did.ts": {
       "laws": 1
@@ -63,17 +56,11 @@
       "elections": 2,
       "news": 1
     },
-    "src/bench/results.ts": {
-      "elections": 1
-    },
     "src/bench/scene.ts": {
       "homes": 1
     },
     "src/core2/board-appointer.ts": {
       "offices": 1
-    },
-    "src/core2/budgets-treasury.ts": {
-      "laws": 1
     },
     "src/core2/campaign-day.ts": {
       "bodies": 1
@@ -118,18 +105,9 @@
     "src/core2/module-state.ts": {
       "dynamic": 1
     },
-    "src/core2/modules/budgets.ts": {
-      "laws": 2
-    },
     "src/core2/modules/campaigns.ts": {
       "bodies": 1,
       "news": 1
-    },
-    "src/core2/modules/counted-demotion.ts": {
-      "elections": 1
-    },
-    "src/core2/modules/credit.ts": {
-      "homes": 1
     },
     "src/core2/modules/crime.ts": {
       "homes": 1
@@ -164,18 +142,12 @@
       "dynamic": 2,
       "elections": 2
     },
-    "src/core2/modules/place-prices.ts": {
-      "laws": 1
-    },
     "src/core2/modules/press.ts": {
       "elections": 6,
       "jobs-businesses": 5,
-      "laws": 6,
+      "justice": 6,
       "offices": 4,
       "people": 2
-    },
-    "src/core2/modules/public-action.ts": {
-      "elections": 1
     },
     "src/core2/modules/recalls.ts": {
       "bodies": 2,
@@ -217,18 +189,11 @@
     "src/core2/person-life.ts": {
       "jobs-businesses": 1
     },
-    "src/core2/press-desk.ts": {
-      "bodies": 2
-    },
     "src/core2/press-money.ts": {
       "dynamic": 4
     },
     "src/core2/press-topics.ts": {
-      "bodies": 1,
       "offices": 2
-    },
-    "src/core2/question-wages.ts": {
-      "laws": 2
     },
     "src/core2/resting-stress.ts": {
       "dynamic": 1
@@ -269,12 +234,12 @@
       "bodies": 1,
       "homes": 1,
       "jobs-businesses": 1,
-      "laws": 1,
+      "justice": 1,
       "news": 1,
       "offices": 2
     },
     "src/director/custody-facts.ts": {
-      "laws": 2
+      "justice": 2
     },
     "src/director/door-facts.ts": {
       "elections": 1
@@ -362,15 +327,8 @@
     }
   },
   "rowEdits": {
-    "src/core2/finance-state.ts": {
-      "JobInput": 1,
-      "PersonState": 2
-    },
     "src/core2/free-block.ts": {
       "PersonState": 1
-    },
-    "src/core2/job-lifecycle.ts": {
-      "PersonState": 2
     },
     "src/core2/modules/residents.ts": {
       "OrganizationInput": 1
@@ -382,9 +340,6 @@
       "JobInput": 2,
       "PersonState": 28,
       "Relationship": 7
-    },
-    "src/core2/work-attendance.ts": {
-      "PersonState": 4
     }
   }
 }

@@ -19,7 +19,7 @@ import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { playerClockFrontierV1 } from "../../../src/core2/player-stops-v1";
 import type { PersonId } from "../../../src/core2/types";
-import { dateSaid } from "../../../src/english/day-words";
+import { dateSaid, dayLanding } from "../../../src/english/day-words";
 import { composeScene } from "../../../src/director/scene";
 
 const seed = process.env.GOLDEN_PATH_SEED || randomBytes(10).toString("hex");
@@ -71,8 +71,11 @@ it(`a scene opens on the player's day and says a record's year when it is anothe
         stops += 1;
         if (book.momentsById.get(entry.momentId)!.date < clock.date)
           nextMorning += 1;
+        // The opening's landing names its day with no ordinal (Words lead, Nov 14); every other scene opens on `dateSaid`.
         expect(first, `${where}: a stop on ${clock.date}`).toContain(
-          dateSaid(clock.date),
+          first.startsWith("It's ")
+            ? dayLanding(clock.date, at.minuteOfDay)
+            : dateSaid(clock.date),
         );
       }
     }

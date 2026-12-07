@@ -77,7 +77,6 @@ const CUT_PURPOSES = new Set<string>([
   "study-formed",
   "study-reported",
   "rival-word",
-  "budget-cut",
   "notice-home",
   "home-damaged",
   "swearing-in",

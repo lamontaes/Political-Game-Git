@@ -1,6 +1,7 @@
 [
   "scripts/dialogue-batch/batch-three.test.ts",
   "scripts/law-wiring/check-levels.test.ts",
+  "tests/levers-and-powers-catalog.test.ts",
   "tests/src/bench/campaign-team.test.ts",
   "tests/src/bench/dev-acceptance.test.ts",
   "tests/src/bench/dev-run-year.test.ts",
@@ -51,7 +52,6 @@
   "tests/src/core2/trait-coverage.test.ts",
   "tests/src/core2/two-level-elections.test.ts",
   "tests/src/core2/work-closeness.test.ts",
-  "tests/src/core2/world-races-no-district.test.ts",
   "tests/src/core2/world-settings.test.ts",
   "tests/src/director/bring-it-up-two-stories.test.ts",
   "tests/src/director/conversation-home-lines.test.ts",
@@ -68,6 +68,5 @@
   "tests/src/director/talk-silence-heard.test.ts",
   "tests/src/director/tie-history-scenes.test.ts",
   "tests/src/director/time-of-day.test.ts",
-  "tests/src/english/opening-speech-ties.test.ts",
-  "tests/levers-and-powers-catalog.test.ts"
+  "tests/src/english/opening-speech-ties.test.ts"
 ]

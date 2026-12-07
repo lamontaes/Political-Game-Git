@@ -25,13 +25,15 @@ import {
 } from "../../../src/core2/campaign-day";
 import { openLaws } from "../../../src/core2/modules/laws";
 import { openOffices } from "../../../src/core2/modules/offices";
-import { openRecord } from "../../../src/core2/modules/record";
 import {
   fileCandidacy,
+  ELECTIONS_MODULE_ID,
   openContests,
   openElections,
+  type ContestRow,
   type FilingRow,
 } from "../../../src/core2/modules/elections";
+import { contestPositions } from "../../../src/core2/contest-positions";
 import {
   CAMPAIGNS_MODULE_ID,
   latestMessageDates,
@@ -41,6 +43,7 @@ import { openParties } from "../../../src/core2/modules/parties";
 import { openPress } from "../../../src/core2/modules/press";
 import { viewsModule } from "../../../src/core2/modules/views";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
+import { openRecord } from "../../support/open-modules";
 
 const START = "2026-01-05";
 const runSeed =
@@ -95,6 +98,7 @@ function rivals(w: ReturnType<typeof world>) {
       Number(START.slice(0, 4)) - Number(p.birthDate.slice(0, 4)) >= 35,
   );
   const filed = new Set<string>();
+  const elections = api.moduleState(ELECTIONS_MODULE_ID);
   const file = (contestId: string, count: number) => {
     const filings: FilingRow[] = [];
     for (const adult of adults) {
@@ -103,7 +107,15 @@ function rivals(w: ReturnType<typeof world>) {
       const result = fileCandidacy(api, {
         personId: adult.id,
         contestId,
-        platform: [],
+        // A candidate with no views and no party has no platform of their own,
+        // so their doors have nothing to say and keep no message: each files
+        // on the seat's first two questions, one for and one against.
+        platform: contestPositions(
+          api,
+          elections.table("contests").get(contestId) as unknown as ContestRow,
+        )
+          .slice(0, 2)
+          .map((question, i) => `${question}=${i ? -0.6 : 0.6}`),
       });
       if (
         result.status === "refused" ||
