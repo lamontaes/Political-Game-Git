@@ -247,7 +247,7 @@ export function briberyRange(
       ...(read
         ? {}
         : {
-            estimatedFrom: `The mean of the places read (data/research/justice/sentencing-ranges-2026.json estimateAverages ${BRIBERY_OFFENSE}).`,
+            estimatedFrom: `The mean of the places read for ${BRIBERY_OFFENSE} (the estimateAverages of the sentencing ranges this citation names).`,
           }),
     },
   };
