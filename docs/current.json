@@ -3759,6 +3759,12 @@
       "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
       "when": "2026-12-07",
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "src/bench/ui/screen.mjs",
+      "now": "src/bench/ui/roster-screen.mjs: its one remaining screen, Continue as after a death, is a roster of the living with each person's card beside it; nothing else stands in its place",
+      "when": "2026-12-07",
+      "why": "Repo slimming, item 7 (owner, Dec 7): recordScreen had one caller left, so the renderer and its .record-* styles are deleted."
     }
   ]
 }
