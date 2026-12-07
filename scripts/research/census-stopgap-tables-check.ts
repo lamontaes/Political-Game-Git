@@ -19,7 +19,7 @@
  *
  * Prints one line per table and exits nonzero naming each failure.
  */
-import { readStopgapFolder } from "../../src/core2/stopgaps-folder";
+import { readStopgapFolder } from "../core2/stopgaps-folder";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

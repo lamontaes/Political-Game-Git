@@ -19,7 +19,7 @@ import {
   replyFollowsReport as replyFollowsReportOf,
   replyPairs,
   type ReplyFollowsReport,
-} from "../../src/english/reply-pairs";
+} from "../english/reply-pairs";
 import {
   REPLY_FOLLOWS,
   REPLY_RULE,
@@ -38,7 +38,7 @@ import {
   type NotesNotRulesFile,
   type ReadingReport,
   type RulingsReadFile,
-} from "../../src/english/rulings-read";
+} from "../english/rulings-read";
 import {
   awaitingAfter,
   judgesExchanges,
@@ -53,7 +53,7 @@ import {
   type PulledFile,
   type RulePiece,
   type RunResult,
-} from "../../src/english/line-rules";
+} from "../english/line-rules";
 
 export const RULES_FILE = "data/english/line-rules.json";
 export const PULLED_FILE = "data/english/pulled.json";

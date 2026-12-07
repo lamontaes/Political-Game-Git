@@ -4,7 +4,7 @@
   "areas": {
     "(top)": 2,
     "art": 1,
-    "data": 10,
+    "data": 9,
     "desktop": 7,
     "docs/agent": 2,
     "docs/appearance": 1,
@@ -23,14 +23,14 @@
     "docs/playtest": 60,
     "docs/pool": 285,
     "docs/release": 150,
-    "docs/reports": 191,
+    "docs/reports": 190,
     "docs/research": 56,
     "docs/systems": 1,
     "docs/ui": 11,
     "docs/work-orders": 18,
     "docs/writing": 5,
     "scripts": 10,
-    "src": 71,
+    "src": 69,
     "tests": 1
   }
 }

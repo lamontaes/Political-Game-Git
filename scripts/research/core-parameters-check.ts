@@ -14,7 +14,7 @@ import cps from "../../data/research/core/cps-asec-2023-mobility.json" with { ty
 import spring from "../../data/research/core/spring-2017-kin-proximity.json" with { type: "json" };
 import coppock from "../../data/research/core/coppock-2020-ad-persuasion.json" with { type: "json" };
 import corruption from "../../data/research/core/corruption-bands-2014.json" with { type: "json" };
-import timeUse from "../../src/core2/data/time-use-reference.json" with { type: "json" };
+import timeUse from "../../data/research/core/time-use-reference.json" with { type: "json" };
 import core from "../../src/core2/data/parameters.json" with { type: "json" };
 import past from "../../src/core2/data/past/parameters.json" with { type: "json" };
 import moves from "../../src/core2/data/moves/parameters.json" with { type: "json" };

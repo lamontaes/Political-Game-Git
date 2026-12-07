@@ -26,14 +26,14 @@ import {
   type LineRule,
   type LineRulesFile,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import {
   gradeNotesOf,
   readingOf,
   type GradeRow,
   type NotesNotRulesFile,
   type RulingsReadFile,
-} from "../../../src/english/rulings-read";
+} from "../../../scripts/english/rulings-read";
 
 const piece = (
   key: string,

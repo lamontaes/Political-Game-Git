@@ -12,13 +12,13 @@ import {
   usesWithTags,
   type LineRule,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import { useSpotId } from "../../../src/english/spot-id";
 import {
   spotTags,
   spotTagsOf,
   typesByPurpose,
-} from "../../../src/english/spot-tags";
+} from "../../../scripts/english/spot-tags";
 
 const NO_GRADES: PartGradeLedger = {
   schema: "english-part-grades/1",

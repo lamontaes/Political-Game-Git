@@ -17,7 +17,7 @@ import {
   type LinePair,
   type LineRule,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import {
   REPLY_STORE_TABLE,
   follows,

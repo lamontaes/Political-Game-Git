@@ -4521,7 +4521,7 @@
         }
       ],
       "sourceFiles": {
-        "src/core2/data/time-use-reference.json": "c60d48d0d9633883487a324255fd36f5cfb3a93d79216ab9a86e915d15754437"
+        "data/research/core/time-use-reference.json": "c60d48d0d9633883487a324255fd36f5cfb3a93d79216ab9a86e915d15754437"
       },
       "observations": [
         {
@@ -4534,7 +4534,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.8,
           "rawPublishedValue": "9.80",
@@ -4550,7 +4550,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.21,
           "rawPublishedValue": "1.21",
@@ -4566,7 +4566,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.99,
           "rawPublishedValue": "1.99",
@@ -4582,7 +4582,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.69,
           "rawPublishedValue": "0.69",
@@ -4598,7 +4598,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.49,
           "rawPublishedValue": "0.49",
@@ -4614,7 +4614,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.15,
           "rawPublishedValue": "0.15",
@@ -4630,7 +4630,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 3.32,
           "rawPublishedValue": "3.32",
@@ -4646,7 +4646,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.44,
           "rawPublishedValue": "0.44",
@@ -4662,7 +4662,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.28,
           "rawPublishedValue": "0.28",
@@ -4678,7 +4678,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 5.16,
           "rawPublishedValue": "5.16",
@@ -4694,7 +4694,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.19,
           "rawPublishedValue": "0.19",
@@ -4710,7 +4710,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.27,
           "rawPublishedValue": "0.27",
@@ -4726,7 +4726,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 10.93,
           "rawPublishedValue": "10.93",
@@ -4742,7 +4742,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.18,
           "rawPublishedValue": "1.18",
@@ -4758,7 +4758,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.71,
           "rawPublishedValue": "0.71",
@@ -4774,7 +4774,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.38,
           "rawPublishedValue": "0.38",
@@ -4790,7 +4790,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.07,
           "rawPublishedValue": "0.07",
@@ -4806,7 +4806,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.06,
           "rawPublishedValue": "0.06",
@@ -4822,7 +4822,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.71,
           "rawPublishedValue": "0.71",
@@ -4838,7 +4838,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 3.45,
           "rawPublishedValue": "3.45",
@@ -4854,7 +4854,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.51,
           "rawPublishedValue": "0.51",
@@ -4870,7 +4870,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 5.66,
           "rawPublishedValue": "5.66",
@@ -4886,7 +4886,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.18,
           "rawPublishedValue": "0.18",
@@ -4902,7 +4902,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.16,
           "rawPublishedValue": "0.16",
@@ -4918,7 +4918,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 10.44,
           "rawPublishedValue": "10.44",
@@ -4934,7 +4934,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.13,
           "rawPublishedValue": "1.13",
@@ -4950,7 +4950,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.37,
           "rawPublishedValue": "1.37",
@@ -4966,7 +4966,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.62,
           "rawPublishedValue": "0.62",
@@ -4982,7 +4982,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.41,
           "rawPublishedValue": "0.41",
@@ -4998,7 +4998,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.07,
           "rawPublishedValue": "0.07",
@@ -5014,7 +5014,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 3.85,
           "rawPublishedValue": "3.85",
@@ -5030,7 +5030,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.88,
           "rawPublishedValue": "0.88",
@@ -5046,7 +5046,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.19,
           "rawPublishedValue": "0.19",
@@ -5062,7 +5062,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.67,
           "rawPublishedValue": "4.67",
@@ -5078,7 +5078,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.17,
           "rawPublishedValue": "0.17",
@@ -5094,7 +5094,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.21,
           "rawPublishedValue": "0.21",
@@ -5110,7 +5110,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.82,
           "rawPublishedValue": "9.82",
@@ -5126,7 +5126,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.13,
           "rawPublishedValue": "1.13",
@@ -5142,7 +5142,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.58,
           "rawPublishedValue": "1.58",
@@ -5158,7 +5158,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.59,
           "rawPublishedValue": "0.59",
@@ -5174,7 +5174,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.79,
           "rawPublishedValue": "0.79",
@@ -5190,7 +5190,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.04,
           "rawPublishedValue": "0.04",
@@ -5206,7 +5206,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.58,
           "rawPublishedValue": "4.58",
@@ -5222,7 +5222,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.42,
           "rawPublishedValue": "0.42",
@@ -5238,7 +5238,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.13,
           "rawPublishedValue": "0.13",
@@ -5254,7 +5254,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.5,
           "rawPublishedValue": "4.50",
@@ -5270,7 +5270,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.11,
           "rawPublishedValue": "0.11",
@@ -5286,7 +5286,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.29,
           "rawPublishedValue": "0.29",
@@ -5302,7 +5302,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.4,
           "rawPublishedValue": "9.40",
@@ -5318,7 +5318,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.16,
           "rawPublishedValue": "1.16",
@@ -5334,7 +5334,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.98,
           "rawPublishedValue": "1.98",
@@ -5350,7 +5350,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.72,
           "rawPublishedValue": "0.72",
@@ -5366,7 +5366,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.23,
           "rawPublishedValue": "1.23",
@@ -5382,7 +5382,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.09,
           "rawPublishedValue": "0.09",
@@ -5398,7 +5398,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.83,
           "rawPublishedValue": "4.83",
@@ -5414,7 +5414,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.09,
           "rawPublishedValue": "0.09",
@@ -5430,7 +5430,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.17,
           "rawPublishedValue": "0.17",
@@ -5446,7 +5446,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 3.89,
           "rawPublishedValue": "3.89",
@@ -5462,7 +5462,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.12,
           "rawPublishedValue": "0.12",
@@ -5478,7 +5478,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.32,
           "rawPublishedValue": "0.32",
@@ -5494,7 +5494,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.49,
           "rawPublishedValue": "9.49",
@@ -5510,7 +5510,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.22,
           "rawPublishedValue": "1.22",
@@ -5526,7 +5526,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 2.18,
           "rawPublishedValue": "2.18",
@@ -5542,7 +5542,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.66,
           "rawPublishedValue": "0.66",
@@ -5558,7 +5558,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.51,
           "rawPublishedValue": "0.51",
@@ -5574,7 +5574,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.27,
           "rawPublishedValue": "0.27",
@@ -5590,7 +5590,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.7,
           "rawPublishedValue": "4.70",
@@ -5606,7 +5606,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.03,
           "rawPublishedValue": "0.03",
@@ -5622,7 +5622,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.25,
           "rawPublishedValue": "0.25",
@@ -5638,7 +5638,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 4.3,
           "rawPublishedValue": "4.30",
@@ -5654,7 +5654,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.17,
           "rawPublishedValue": "0.17",
@@ -5670,7 +5670,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.23,
           "rawPublishedValue": "0.23",
@@ -5686,7 +5686,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.67,
           "rawPublishedValue": "9.67",
@@ -5702,7 +5702,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.19,
           "rawPublishedValue": "1.19",
@@ -5718,7 +5718,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 2.18,
           "rawPublishedValue": "2.18",
@@ -5734,7 +5734,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.75,
           "rawPublishedValue": "0.75",
@@ -5750,7 +5750,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.16,
           "rawPublishedValue": "0.16",
@@ -5766,7 +5766,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.24,
           "rawPublishedValue": "0.24",
@@ -5782,7 +5782,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 3.83,
           "rawPublishedValue": "3.83",
@@ -5798,7 +5798,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.04,
           "rawPublishedValue": "0.04",
@@ -5814,7 +5814,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.28,
           "rawPublishedValue": "0.28",
@@ -5830,7 +5830,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 5.21,
           "rawPublishedValue": "5.21",
@@ -5846,7 +5846,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.19,
           "rawPublishedValue": "0.19",
@@ -5862,7 +5862,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.26,
           "rawPublishedValue": "0.26",
@@ -5878,7 +5878,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.63,
           "rawPublishedValue": "9.63",
@@ -5894,7 +5894,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.27,
           "rawPublishedValue": "1.27",
@@ -5910,7 +5910,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 2.74,
           "rawPublishedValue": "2.74",
@@ -5926,7 +5926,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.88,
           "rawPublishedValue": "0.88",
@@ -5942,7 +5942,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.13,
           "rawPublishedValue": "0.13",
@@ -5958,7 +5958,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.25,
           "rawPublishedValue": "0.25",
@@ -5974,7 +5974,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.14,
           "rawPublishedValue": "1.14",
@@ -5990,7 +5990,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.03,
           "rawPublishedValue": "0.03",
@@ -6006,7 +6006,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.46,
           "rawPublishedValue": "0.46",
@@ -6022,7 +6022,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 6.9,
           "rawPublishedValue": "6.90",
@@ -6038,7 +6038,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.31,
           "rawPublishedValue": "0.31",
@@ -6054,7 +6054,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.28,
           "rawPublishedValue": "0.28",
@@ -6070,7 +6070,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 9.87,
           "rawPublishedValue": "9.87",
@@ -6086,7 +6086,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 1.49,
           "rawPublishedValue": "1.49",
@@ -6102,7 +6102,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 2.73,
           "rawPublishedValue": "2.73",
@@ -6118,7 +6118,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.82,
           "rawPublishedValue": "0.82",
@@ -6134,7 +6134,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.09,
           "rawPublishedValue": "0.09",
@@ -6150,7 +6150,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.14,
           "rawPublishedValue": "0.14",
@@ -6166,7 +6166,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.26,
           "rawPublishedValue": "0.26",
@@ -6182,7 +6182,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.42,
           "rawPublishedValue": "0.42",
@@ -6198,7 +6198,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 7.39,
           "rawPublishedValue": "7.39",
@@ -6214,7 +6214,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.41,
           "rawPublishedValue": "0.41",
@@ -6230,7 +6230,7 @@
             "latest": "2025-12-31",
             "precision": "annual-diary-estimate"
           },
-          "sourceFile": "src/core2/data/time-use-reference.json",
+          "sourceFile": "data/research/core/time-use-reference.json",
           "sourceRefs": ["atus-age-2025"],
           "observedValue": 0.37,
           "rawPublishedValue": "0.37",
@@ -6836,7 +6836,7 @@
   },
   "empiricalSourceFiles": {
     "src/core2/data/resident-employment.json": "6b283dab0ed5d3c95a9b12c3227372992eee948333ffe0410048b81d7bd1f4c0",
-    "src/core2/data/time-use-reference.json": "c60d48d0d9633883487a324255fd36f5cfb3a93d79216ab9a86e915d15754437",
+    "data/research/core/time-use-reference.json": "c60d48d0d9633883487a324255fd36f5cfb3a93d79216ab9a86e915d15754437",
     "src/core2/data/parameters.json": "99e6713a1b79c4924f983609dfe161846f1255486d52ef78bd83432058a39d84",
     "data/research/money/public-programs-2026.json": "dc577439edac9cb16ae022156b0cec92cff96933d9f651f3836f131e841e8193",
     "data/research/money/federal-budget-fy2025.json": "a37720bb90b8050ac846542e30ff9e57a8e54cb3ee2f3ec35aa93f25c15927ac",

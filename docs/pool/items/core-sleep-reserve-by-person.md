@@ -21,11 +21,11 @@ claimed-at:
 branch: claude/pool-core-sleep-reserve-by-person
 ---
 
-**What.** Every person reserves the same 8.7 hours of sleep a day (workSleepReserveHours, the midpoint of employed adults in ATUS 2025 Table 8B, SG-P8-work-time-reserve), whether they work, are retired or have a child at home, and that reserve sets how many free hours src/core2/modules/work.ts and src/core2/free-block.ts give them. ATUS 2025 gives sleep by employment and a child at home (Tables 8B and 8C, 8.56 to 9.37 hours, data/research/core/atus-2025-sleep.json), and the age cohorts are in src/core2/data/time-use-reference.json. Read each person's reserve from their own group at the moment their free hours are computed, so a retiree's day and a working parent's day differ for a recorded reason.
+**What.** Every person reserves the same 8.7 hours of sleep a day (workSleepReserveHours, the midpoint of employed adults in ATUS 2025 Table 8B, SG-P8-work-time-reserve), whether they work, are retired or have a child at home, and that reserve sets how many free hours src/core2/modules/work.ts and src/core2/free-block.ts give them. ATUS 2025 gives sleep by employment and a child at home (Tables 8B and 8C, 8.56 to 9.37 hours, data/research/core/atus-2025-sleep.json), and the age cohorts are in data/research/core/time-use-reference.json. Read each person's reserve from their own group at the moment their free hours are computed, so a retiree's day and a working parent's day differ for a recorded reason.
 
 **Cause.** Found in code: src/core2/modules/work.ts line 269 reads `api.parameter(data.sleepReserveParameter)` (workSleepReserveHours, src/core2/data/parameters.json line 1323, 8.7 hours) for every person; row SG-P8-work-time-reserve is open in src/core2/data/stopgaps/p8.json.
 
-**Fix.** Read each person's reserve from their ATUS group at the moment free hours are computed (employment and child at home, data/research/core/atus-2025-sleep.json; age cohorts in src/core2/data/time-use-reference.json), counted groups with the same group figure times their count, and resolve the row.
+**Fix.** Read each person's reserve from their ATUS group at the moment free hours are computed (employment and child at home, data/research/core/atus-2025-sleep.json; age cohorts in data/research/core/time-use-reference.json), counted groups with the same group figure times their count, and resolve the row.
 
 **Time box.** 4 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 

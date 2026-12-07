@@ -6,8 +6,8 @@
  * and a test of one of four kinds: the line's own words (`phrases`,
  * `patterns`, `sentences`), the line's place in its scene (`place`), its
  * meaning and tone (`judged`), or whole composed texts (`composed`, read by
- * `./composed-checks.ts` over texts played in drawn worlds, never here). This file reads the first kind and runs it. A
- * `judged` rule reads its saved verdicts (`./judged.ts`): a line a reviewer
+ * `src/english/composed-checks.ts` over texts played in drawn worlds, never here). This file reads the first kind and runs it. A
+ * `judged` rule reads its saved verdicts (`src/english/judged.ts`): a line a reviewer
  * judged "no" is flagged, a line nobody has judged passes and is counted as
  * waiting for a verdict. A `place` rule's own reader runs outside the run.
  *
@@ -20,16 +20,19 @@
  *
  * Pure: no files, no world. `scripts/words/run-rules.ts` reads the banks.
  */
-import { heldByGrades, type PartGradeLedger } from "./english-grades";
+import {
+  heldByGrades,
+  type PartGradeLedger,
+} from "../../src/english/english-grades";
 import {
   verdictId,
   verdictOf,
   type JudgedStore,
   type JudgedStores,
-} from "./judged";
+} from "../../src/english/judged";
 import type { ReplyFollowsReport } from "./reply-pairs";
 import { spotTags } from "./spot-tags";
-import { useSpotId } from "./spot-id";
+import { useSpotId } from "../../src/english/spot-id";
 
 /**
  * `rewrite`: the lines the rule flags keep playing and go on the rewrite queue
@@ -61,7 +64,7 @@ type RuleTest =
   | {
       /**
        * Reads whole composed texts made in drawn worlds, not bank lines
-       * (`./composed-checks.ts`, `npm run words:composed`): the named checks
+       * (`src/english/composed-checks.ts`, `npm run words:composed`): the named checks
        * run over the texts of the listed kinds (all kinds when none).
        */
       readonly kind: "composed";

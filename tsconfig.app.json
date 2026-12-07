@@ -42,13 +42,17 @@
     "tests/support/world-with.ts",
     "tests/golden-path/path-check.ts",
     "tests/support/census-scale-closures-support.ts",
-    "tests/support/reply-set-check.ts"
+    "tests/support/reply-set-check.ts",
+    "tests/support/address-sentences.ts",
+    "tests/support/bill-tally.ts",
+    "scripts/dialogue-batch/reach.ts"
   ],
   "include": [
     "src",
     "scripts/core2/**/*.ts",
     "scripts/bench/**/*.ts",
-    "scripts/director/**/*.ts"
+    "scripts/director/**/*.ts",
+    "scripts/english/**/*.ts"
   ],
   "exclude": [
     "src/**/*.test.ts",
