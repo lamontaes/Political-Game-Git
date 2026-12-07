@@ -23,7 +23,7 @@ checked: fable 2026-11-10
 
 **Cause.** Design: docs/design/director-on-core2.md and the owner's ruling that the address is the model for every scene (LAW.md section 3). The list of what is left comes from part 1 (`director-opening-as-a-scene-part-1-find-what-is-left`, Notes): no situation-type row stages the opening today — the evening scene comes from `storyScene` beats plus `openingFrames` (`src/bench/opening.ts`, `src/bench/handler.ts` `sceneNow`), composed by `composeOpeningStory`/`recordOpeningStory`.
 
-**Fix.** Add one situation-type row in `src/director/data/situation-types.json` staging the opening, with the owner's sequence as its stages and the key people as its roles, cast by the director; keep `composeOpeningStory`/`recordOpeningStory` (the yearly address in `src/director/yearly-address.ts` reuses them), `openingFrames`, the montage beats, and every current opening test green (`opening-story.test.ts`, `opening-address*.test.ts`, `opening-news.test.ts`, `montage.test.ts`).
+**Fix.** Add one situation-type row in `src/director/data/situation-types.json` staging the opening, with the owner's sequence as its stages and the key people as its roles, cast by the director; keep `composeOpeningStory`/`recordOpeningStory` (the yearly address in `src/director/opening-story.ts` (`tellFederalAddress`) reuses them), `openingFrames`, the montage beats, and every current opening test green (`opening-story.test.ts`, `opening-address*.test.ts`, `opening-news.test.ts`, `montage.test.ts`).
 
 **Time box.** 6 hours for one Opus session.
 

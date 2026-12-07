@@ -117,7 +117,7 @@ import {
   settleObligation,
   type BillRow,
 } from "./legislature";
-import { promisesOf, recordAppeal, votesCast } from "./record";
+import { promisesOf, recordAppeal, votesCastCountOf } from "./record";
 import { withholdingOnPay } from "./budgets";
 import {
   areasAnswered,
@@ -133,6 +133,7 @@ import {
   REFUSING_MOVES,
   answerInterview,
   candidateAnswers,
+  newsroomHere,
   PRESS_MODULE_ID,
 } from "./press";
 import { newsKey } from "./news";
@@ -141,10 +142,13 @@ import type { GroupQuartersType } from "../group-quarters-types";
 import {
   atLargeGroup,
   ballot,
+  campaigning,
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   petitionOf,
   petitionSigners,
+  raceAhead,
+  setFilingPlatform,
   signOutside,
   signPetition,
   standing,
@@ -855,20 +859,23 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
     contestId: filing.contestId,
     candidateId: filing.personId,
     // A filing with no stated platform (a standing candidate, an official)
-    // campaigns on what the candidate and their party stand for.
+    // campaigns on what the candidate and their party stand for. The player's
+    // stands are the player's own to set (`setPlatformStand`): none filled in.
     platform: filing.platform.length
       ? parsePlatform(filing.platform)
-      : candidatePlatform(
-          api,
-          filing.personId,
-          filing.party ?? null,
-          contestPositions(
+      : filing.personId === (api.state as CoreState).playerId
+        ? []
+        : candidatePlatform(
             api,
-            elections(api, "contests").get(
-              filing.contestId,
-            ) as unknown as ContestRow,
+            filing.personId,
+            filing.party ?? null,
+            contestPositions(
+              api,
+              elections(api, "contests").get(
+                filing.contestId,
+              ) as unknown as ContestRow,
+            ),
           ),
-        ),
     organizationId,
     volunteerIds: [],
     staffIds: [],
@@ -887,6 +894,62 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
   };
   table(api, "campaigns").put(opened as unknown as ModuleRow);
   return opened;
+}
+
+/**
+ * The one door that sets or clears a stand on a candidate's platform (owner,
+ * Dec 1: "Announce stops filling in stands. A Platform page lets him set and
+ * change them"): `position` is for (1), against (-1) or none (0, the stand
+ * is taken off). The question must be one the seat can run on
+ * (`contestStands`). The campaign's stands and their shares and the filing's
+ * stands and their reasons change together, so every reader of either sees
+ * the same platform.
+ */
+export function setPlatformStand(
+  api: CoreAPI,
+  filingId: string,
+  question: string,
+  position: -1 | 0 | 1,
+): CampaignRow {
+  const filing = elections(api, "filings").get(filingId) as unknown as
+    FilingRow | undefined;
+  if (!filing || filing.status === "withdrawn")
+    throw new Error(`No filing ${filingId}`);
+  const contest = elections(api, "contests").get(
+    filing.contestId,
+  ) as unknown as ContestRow;
+  if (!contestPositions(api, contest).includes(question))
+    throw new Error(`The seat does not take up ${question}`);
+  const campaign = campaignFor(api, filingId);
+  const platform: Stance[] = [
+    ...campaign.platform.filter((stand) => stand.question !== question),
+    ...(position === 0 ? [] : [{ question, position }]),
+  ];
+  // Keep the order the seat's questions are listed in, then any other stand.
+  const order = contestPositions(api, contest);
+  platform.sort(
+    (a, b) =>
+      (order.indexOf(a.question) + 1 || order.length + 1) -
+        (order.indexOf(b.question) + 1 || order.length + 1) ||
+      a.question.localeCompare(b.question),
+  );
+  setFilingPlatform(
+    api,
+    filingId,
+    platform.map((stand) => `${stand.question}=${stand.position}`),
+  );
+  const next: CampaignRow = {
+    ...campaign,
+    platform,
+    platformShares: recordTilted(
+      api,
+      filingId,
+      platform,
+      platformShares(api, platform),
+    ),
+  };
+  save(api, next);
+  return next;
 }
 
 /**
@@ -2129,6 +2192,22 @@ function minutesAtWork(
 }
 
 /**
+ * The contests that make one race with `contestId`: the at-large seats up the same day are one race
+ * (`atLargeGroup`), any other contest is its own. The one read the campaign day's standing, the
+ * rival check and the ask lists share.
+ */
+export function raceContestIds(
+  api: CoreAPI,
+  contestId: string,
+): readonly string[] {
+  const contest = elections(api, "contests").get(contestId) as
+    ContestRow | undefined;
+  return contest
+    ? atLargeGroup(api, contest).map((row) => row.id)
+    : [contestId];
+}
+
+/**
  * A rival's own filing in a campaign's race: the person's filing standing in
  * the same contest, or another seat of the same at-large race (on its
  * ballot, or with its petition out) when they are
@@ -2146,12 +2225,7 @@ export function rivalFiling(
   if (personId === campaign.candidateId) return null;
   // The at-large seats up that day are one race (`atLargeGroup`): a filing
   // for any of its seats runs against every candidate in it.
-  const contest = elections(api, "contests").get(campaign.contestId) as
-    ContestRow | undefined;
-  const contestIds = contest
-    ? atLargeGroup(api, contest).map((row) => row.id)
-    : [campaign.contestId];
-  for (const contestId of contestIds) {
+  for (const contestId of raceContestIds(api, campaign.contestId)) {
     const own = ballot(api, contestId).find((f) => f.personId === personId);
     if (own) return own;
   }
@@ -4865,10 +4939,13 @@ export function reachablePeople(
   api: CoreAPI,
   campaign: CampaignRow,
 ): readonly string[] {
+  // The list closes with the race: once its election day is past nobody is asked for anything.
+  const filing = filingOf(api, campaign.filingId);
+  if (!filing || !raceAhead(api, filing)) return [];
   const ids = new Set<string>(campaign.volunteerIds);
   const candidate = api.state.people.get(campaign.candidateId);
   if (candidate) for (const id of circleOf(api, candidate)) ids.add(id);
-  const label = filingOf(api, campaign.filingId)?.party ?? null;
+  const label = filing.party ?? null;
   if (label && api.state.modules.has(PARTIES_MODULE_ID)) {
     const party = partiesHere(api).find(
       (p) => p.name.toLowerCase() === label.toLowerCase(),
@@ -4884,6 +4961,8 @@ export function reachablePeople(
     campaign.candidateId,
   ]) as unknown as ImpressionRow[])
     if (row.heardOf) ids.add(row.voterId);
+  // The people the candidate told they would run (`announceCandidacy`) know it, so they can be asked.
+  for (const id of filing.toldIds ?? []) ids.add(id);
   ids.delete(campaign.candidateId);
   // Someone standing in the same race campaigns for themselves
   // (`rivalFiling`), so no campaign's list reaches them, nor the people they
@@ -4896,7 +4975,11 @@ export function reachablePeople(
   for (const seat of contest
     ? atLargeGroup(api, contest)
     : [{ id: campaign.contestId }])
-    for (const f of ballot(api, seat.id)) {
+    for (const f of (
+      elections(api, "filings").query("byContest", [
+        seat.id,
+      ]) as unknown as FilingRow[]
+    ).filter(campaigning)) {
       if (f.personId === campaign.candidateId) continue;
       ids.delete(f.personId);
       const home = api.state.people.get(f.personId)?.householdId;
@@ -4904,6 +4987,8 @@ export function reachablePeople(
         for (const member of api.state.households.get(home)?.memberIds ?? [])
           ids.delete(member);
     }
+  // The people who write the town's news are not asked either.
+  for (const id of newsroomHere(api)) ids.delete(id);
   return [...ids].sort();
 }
 
@@ -6017,7 +6102,7 @@ function attackTarget(
   for (const row of raceCampaigns(api, campaign.contestId)) {
     if (row.candidateId === campaign.candidateId) continue;
     const items =
-      votesCast(api.state as CoreState, row.candidateId).length +
+      votesCastCountOf(api, row.candidateId) +
       promisesOf(api, row.candidateId).length;
     if (items > 0 && (!best || items > best.items)) best = { row, items };
   }
@@ -7565,6 +7650,7 @@ export function askForSupport(api: CoreAPI, filingId: string): void {
           (id) =>
             id !== candidate.id &&
             !asked.has(id) &&
+            reachable.includes(id) &&
             !!api.state.people.get(id)?.alive,
         )
         .map((id) => ({

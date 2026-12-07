@@ -1,7 +1,8 @@
 /* global process, console, document, getComputedStyle */
 // The creator in a real browser, on the bench (npm run bench): New game →
-// Start a life at 1440x900. Month, day and year share one top and bottom
-// edge, and every text field and menu shows its box at rest, empty or filled.
+// Start a life at 1440x900. The gender buttons share one top and bottom edge, the labels' locks
+// share one left edge, and every text field and button (the name fields, the birthday button, the
+// typed town) shows its box at rest, empty or filled.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -45,59 +46,70 @@ try {
   await page.mouse.move(1400, 880); // nothing hovered
   await page.waitForTimeout(500);
   const fields = await page.evaluate(() =>
-    ["cr-given", "cr-family", "cr-month", "cr-day", "cr-year"].map((id) => {
-      const node = document.getElementById(id);
-      const r = node.getBoundingClientRect();
-      const color = getComputedStyle(node).borderTopColor;
-      const alpha = Number(
-        (color.match(/rgba?\(([^)]+)\)/)?.[1].split(",")[3] ?? "1").trim(),
-      );
-      return { id, top: r.top, bottom: r.bottom, alpha, value: node.value };
+    ["#cr-given", "#cr-family", ".date-trigger", "#cr-town-search"].map(
+      (sel) => {
+        const node = document.querySelector(sel);
+        const color = getComputedStyle(node).borderTopColor;
+        const alpha = Number(
+          (color.match(/rgba?\(([^)]+)\)/)?.[1].split(",")[3] ?? "1").trim(),
+        );
+        return { sel, alpha, value: node.value || node.textContent.trim() };
+      },
+    ),
+  );
+  for (const f of fields) console.log(`${f.sel}: box ${f.alpha}, "${f.value}"`);
+  for (const f of fields)
+    assert.ok(f.alpha > 0, `${f.sel} shows no box at rest`);
+  // The three gender buttons are one row: one top and one bottom edge.
+  const genders = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-gender]")].map((b) => {
+      const r = b.getBoundingClientRect();
+      return { top: r.top.toFixed(1), bottom: r.bottom.toFixed(1) };
     }),
   );
-  for (const f of fields)
-    console.log(
-      `${f.id}: top ${f.top.toFixed(1)}, bottom ${f.bottom.toFixed(1)}, box ${f.alpha}, "${f.value}"`,
-    );
-  const date = fields.filter((f) => /month|day|year/.test(f.id));
   assert.equal(
-    new Set(date.map((f) => f.top.toFixed(1))).size,
+    new Set(genders.map((g) => g.top)).size,
     1,
-    "month, day and year do not share a top edge",
+    "the gender buttons do not share a top edge",
   );
   assert.equal(
-    new Set(date.map((f) => f.bottom.toFixed(1))).size,
+    new Set(genders.map((g) => g.bottom)).size,
     1,
-    "month, day and year do not share a bottom edge",
+    "the gender buttons do not share a bottom edge",
   );
-  for (const f of fields)
-    assert.ok(f.alpha > 0, `${f.id} shows no box at rest`);
   await checkHeader("creator", "#cr-character button, #cr-character input");
-  // One grid: the headings and labels share a left edge, and the name fields
-  // and the birthday fields share the field column's left edge.
+  // One grid: the locks and their labels share a left edge, the name fields share the gender
+  // buttons' left edge, and the birthday button and the town field share the labels' left edge.
   const edges = await page.evaluate(() => {
     const left = (sel) =>
       document.querySelector(sel).getBoundingClientRect().left;
     return {
-      labels: [
-        "#cr-gender-label, [data-testid=gender-choices] > legend",
-        "#cr-character .group:not(.row) > .label",
-        "#cr-birthday-label, [data-testid=creator-birthday] > legend",
-        "#cr-character .field",
+      labels: ["gender", "name", "birthday", "town"].map((row) =>
+        left(`[data-lock=${row}]`),
+      ),
+      fields: [
+        "#cr-given",
+        "#cr-family",
+        "[data-testid=gender-choices] .action",
       ].map(left),
-      fields: ["#cr-given", "#cr-family", "#cr-month"].map(left),
+      wide: [".date-trigger", "#cr-town-search"].map(left),
     };
   });
   console.log("label edges", edges.labels, "field edges", edges.fields);
   assert.equal(
     new Set(edges.labels.map((x) => x.toFixed(0))).size,
     1,
-    "headings and labels do not share one left edge",
+    "the row locks do not share one left edge",
   );
   assert.equal(
     new Set(edges.fields.map((x) => x.toFixed(0))).size,
     1,
-    "the name and birthday fields do not share one left edge",
+    "the name fields and the gender buttons do not share one left edge",
+  );
+  assert.equal(
+    new Set([...edges.wide, ...edges.labels].map((x) => x.toFixed(0))).size,
+    1,
+    "the birthday button and the town field do not line up with the labels",
   );
   // Picking a gender changes no button's size.
   const sizes = () =>
@@ -120,7 +132,7 @@ try {
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
   assert.deepEqual(errors, []);
   console.log(
-    "PASS the birthday fields line up and every creator field shows its box",
+    "PASS the creator's rows line up and every creator field shows its box",
   );
 } finally {
   await browser.close();

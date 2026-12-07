@@ -11,6 +11,8 @@ description: >
 
 # Coordinating a builder crew
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 First used Nov 16, 2026, on crew line #9747: six lanes and a watcher, 20 pull requests in the first 90 minutes. The coordinator builds nothing in the game. Its work is that every lane has work, every line reaches the session it is for, and the CTO gets one honest list.
 
 ## Opening the crew

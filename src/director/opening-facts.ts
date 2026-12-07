@@ -17,6 +17,15 @@ export const ADDRESS_FACT = {
   /** Whoever gave the address: the President, a governor or a mayor. */
   speaker: "address:speaker",
   kind: "address:kind",
+  /**
+   * The occasion the calendar gave the address (`jointAddress`,
+   * src/core2/office-day-federal-calendar.ts): "inaugural" at the oath,
+   * "joint-address" for a new term's first-year address to Congress, and
+   * "state-of-the-union" for the year's after it. Planner shape (`kind`)
+   * and occasion are two facts: a first-year address is told in the State
+   * of the Union's shape but is not one.
+   */
+  occasion: "address:occasion",
   /** The kind it took (crisis, combative, hopeful, victory, mourning, policy): what the world and the speaker gave it to say. */
   style: "address:style",
   /** The address as said: each sentence's bank pieces, the facts its slots said, each piece's tie and the records behind them (address-render.ts `saidFact`). */

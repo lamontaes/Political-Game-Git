@@ -11,7 +11,8 @@
  * them.
  */
 import { historyOf } from "../core2/past";
-import { SENTENCE_WORDS } from "../english/english-composition";
+import { joinPieces } from "../english/english-composition";
+import { articleMarked, saidArticles } from "../english/grounded-english";
 import {
   OPENING_SPEECH_BANK,
   type OpeningLevel,
@@ -67,31 +68,28 @@ const SLOT = /\{([\w-]+)\}/g;
 export function sentenceText(
   sentence: Pick<SaidSentence, "pieces" | "values" | "bare">,
 ): string {
-  let text = "";
-  for (const key of sentence.pieces) {
-    const template = TEXT_OF.get(key);
-    if (template === undefined) continue;
-    const filled = template.replace(
-      SLOT,
-      (slot, name: string, at: number, whole: string) =>
-        sentence.bare?.[name] !== undefined &&
-        /[,'’]/.test(whole.charAt(at + slot.length))
-          ? sentence.bare[name]!
-          : (sentence.values[name] ?? ""),
-    );
-    // A word that takes a capital only at a sentence's start is said lower
-    // case after a piece that ends on a comma ("Because I hold that ...,
-    // don't look for my name ..."; the Story lead's read of #9831, Alaska).
-    const first = /^[^\s,]+/.exec(filled)?.[P.zero] ?? "";
-    const piece =
-      !text || /[.!?]["”]?$/.test(text)
-        ? filled.charAt(P.zero).toUpperCase() + filled.slice(P.one)
-        : /,$/.test(text) && SENTENCE_WORDS.has(first)
-          ? filled.charAt(P.zero).toLowerCase() + filled.slice(P.one)
-          : filled;
-    text = text ? `${text} ${piece}` : piece;
-  }
-  return text.replace(/,+(?=[.!?;:)"”])/g, "");
+  return joinPieces(
+    sentence.pieces.flatMap((key) => {
+      const template = TEXT_OF.get(key);
+      if (template === undefined) return [];
+      return [
+        saidArticles(
+          template.replace(
+            SLOT,
+            (slot, name: string, at: number, whole: string) =>
+              articleMarked(
+                whole,
+                at,
+                sentence.bare?.[name] !== undefined &&
+                  /[,'’]/.test(whole.charAt(at + slot.length))
+                  ? sentence.bare[name]!
+                  : (sentence.values[name] ?? ""),
+              ),
+          ),
+        ),
+      ];
+    }),
+  );
 }
 
 /**

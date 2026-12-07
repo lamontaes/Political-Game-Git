@@ -42,14 +42,76 @@ try {
     `${earlierText} ${ending}`,
     "the pop-up shows the line alone",
   );
+  // The line that opens the pop-up is shown without the words that joined it to a line before it
+  // (S5, King William: it opened on "Because of that, I was told ...").
+  await page.unroute("**/api/journal*");
+  const joined = "Because of that, I was told a law was in effect.";
+  const bare = "I was told a law was in effect.";
+  const second = "I knew Robert Conway.";
+  await page.route("**/api/journal*", async (route) => {
+    const chapters = await (await route.fetch()).json();
+    const lines = chapters.at(-1).lines;
+    const earlier = {
+      ...lines.at(-1),
+      id: "pop-up-joined-lead",
+      text: joined,
+      plain: bare,
+      link: { by: "cause", earlierId: lines.at(-1).id, days: 3 },
+    };
+    lines.push(earlier, {
+      ...earlier,
+      id: "pop-up-joined-lead-next",
+      text: second,
+      plain: undefined,
+      link: { by: "time", earlierId: earlier.id, days: 7 },
+    });
+    await route.fulfill({ json: chapters });
+  });
+  await page.locator("#hour").click();
+  await page.waitForFunction(
+    (text) =>
+      document.getElementById("journal-line").textContent.endsWith(text),
+    second,
+  );
+  assert.equal(
+    await page.locator("#journal-line").innerText(),
+    `${bare} ${second}`,
+    "the pop-up opens on joining words",
+  );
+  // A newest line whose earlier line is not in the Journal stands alone, so it is shown without its joining words.
+  await page.unroute("**/api/journal*");
+  await page.route("**/api/journal*", async (route) => {
+    const chapters = await (await route.fetch()).json();
+    const lines = chapters.at(-1).lines;
+    lines.push({
+      ...lines.at(-1),
+      id: "pop-up-orphan",
+      text: joined,
+      plain: bare,
+      link: { by: "cause", earlierId: "no-such-line", days: 3 },
+    });
+    await route.fulfill({ json: chapters });
+  });
+  await page.locator("#hour").click();
+  await page.waitForFunction(
+    (text) =>
+      document.getElementById("journal-line").textContent.endsWith(text),
+    bare,
+  );
+  assert.equal(
+    await page.locator("#journal-line").innerText(),
+    bare,
+    "a line shown alone keeps its joining words",
+  );
   // A failed read of the Journal leaves the waiting pop-up in place (N16-24).
+  const waiting = await page.locator("#journal-line").innerText();
   await page.unroute("**/api/journal*");
   await page.route("**/api/journal*", (route) => route.abort());
   await page.locator("#hour").click();
   await page.waitForTimeout(1500);
   assert.equal(
     await page.locator("#journal-line").innerText(),
-    shown,
+    waiting,
     "a failed Journal read changed the pop-up",
   );
   console.log("ok: the pop-up carries the line it follows");

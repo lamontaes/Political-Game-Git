@@ -5,7 +5,7 @@ area: play
 kind: bug
 priority: 2
 size: S
-status: merged
+status: done
 standard: 2
 claimed-by:
 pr: #10395
@@ -17,6 +17,8 @@ effort: medium
 root: none
 source: added with npm run pool -- add
 merged-at: 2026-11-24T12:44:47.471Z
+seen-by: Screens
+seen-at: 2026-12-05T10:01:33.970Z
 ---
 
 **What.** The CTO, Nov 24 06:46Z, caught on Politics, Elections (Merizo) the caption Filing for this race has not opened yet under the Sim to Mar 8 button. A caption under a control breaks the Nov 8 no-subtext rule; the race dates and the Sim button already say it.
@@ -35,3 +37,5 @@ Seen: Politics, Elections, a race not yet open to file for, at 1440 by 900. Seen
 **Waits on.** Nothing
 
 **Files.** src/bench/play.mjs,tests/src/bench/elections-no-caption.browser.mjs (new)
+
+**Notes.** Seen in the game (2026-12-05, Screens): Ranchettes, Wyoming, seed 61bbd950-b18f-490a-b2a5-70e87d7c43f1, main cced0f544c6: Recorded by Reader from Screens (S23, comment 7435360571), 1440 by 900 in a new game: Elections, Commissioner (District 2) shows Filing opens March 20, 2028, the dates, Announce, a disabled File and Sim to Mar 20, 2028, with no caption under the buttons; its browser test passes at Minneapolis, Kansas, seed 8c57fb2c-b67b-4844-8bdd-cde777dc7441

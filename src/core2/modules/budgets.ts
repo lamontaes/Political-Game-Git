@@ -2591,26 +2591,58 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   // Against the last paycheck of the same kind (a job's payroll, a stipend):
   // a stipend taxed on other lines than a job's pay is not a law's change.
   const kind = (r: WithholdingRecord) => r.payrollReceiptId.split(":")[0];
-  const earlier = withholdingOf(api, record.personId)
+  const earlierOnes = withholdingOf(api, record.personId)
     .filter(
       (r) =>
         r.id !== record.id && r.date < record.date && kind(r) === kind(record),
     )
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const rows = (r: WithholdingRecord) =>
-    new Map(r.lines.map((l) => [`${l.level}|${l.tax}`, l.lawId]));
-  const before = rows(earlier),
-    now = rows(record);
-  const changed = record.lines.find(
-    (l) => (before.get(`${l.level}|${l.tax}`) ?? "") !== l.lawId,
-  );
-  const dropped = earlier.lines.find((l) => !now.has(`${l.level}|${l.tax}`));
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.tax}`;
+  const now = new Set(record.lines.map(keyOf));
+  // A line comes and goes with the size of the pay: a short week under the
+  // withholding floor takes nothing at that level, and the next full week
+  // takes it again. That is no law's change. So a line is read against the
+  // last paycheck that carried it, and a line no earlier paycheck carried, or
+  // one that drops out, counts only when its law row began after the last
+  // paycheck or ended by this one (King William, Virginia, seed
+  // c201bbff-d974-43cf-8b16-058cbfc31d36: the federal income tax "landed" on
+  // the player 13 times in a year, each with a mood and stress impulse and a
+  // Journal line).
+  const lastWith = (key: string) => {
+    for (const r of earlierOnes) {
+      const line = r.lines.find((l) => keyOf(l) === key);
+      if (line) return { r, line };
+    }
+    return undefined;
+  };
+  const lawOf = (lawId: string) =>
+    lawRowById(api, lawId) ?? lawRowById(api, lawId.split("#")[0]!);
+  const began = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || row.effectiveDate > earlier.date;
+  };
+  const ended = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || (row.endDate !== null && row.endDate <= record.date);
+  };
+  let from: WithholdingRecord = earlier;
+  const changed = record.lines.find((l) => {
+    const last = lastWith(keyOf(l));
+    if (!last) return began(l.lawId);
+    if (last.line.lawId === l.lawId) return false;
+    from = last.r;
+    return true;
+  });
+  const dropped = changed
+    ? undefined
+    : earlier.lines.find((l) => !now.has(keyOf(l)) && ended(l.lawId));
   const cause = changed ?? dropped;
   if (!cause) return;
   const take = (r: WithholdingRecord) =>
     1 - r.lines.reduce((n, l) => n + l.minor, 0) / r.paidMinor;
-  const was = take(earlier);
+  const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
     (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
@@ -2623,7 +2655,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     // The law's own change: what its line took of pay then against now, never
     // a bigger or smaller take from the other lines (a graduated rate, a
     // different pay period).
-    share: (lineShare(earlier, cause) - lineShare(record, cause)) / was,
+    share: (lineShare(from, cause) - lineShare(record, cause)) / was,
   });
 }
 

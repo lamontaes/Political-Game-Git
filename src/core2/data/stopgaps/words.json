@@ -748,6 +748,19 @@
     "area": "director"
   },
   {
+    "id": "SG-WORDS-address-occasion-unsaid",
+    "kind": "missing-hook",
+    "file": "src/director/opening-story.ts",
+    "line": 1,
+    "whatItFakes": "A President's address records the occasion the calendar gave it (address:occasion: the oath, a new term's first-year address to Congress, or a State of the Union), but the outline planner tells a first-year address in the State of the Union's shape and no bank line says the difference, so a first-year address reads as the year's address.",
+    "why": "The owner, Dec 2: \"I thought it was a presidential address, not a State of the Union.\" The occasion is fixed at its source on the record (the Reader session, R1); the words are the Story lead's alone to write (data/english/outlines.json, data/english/parts).",
+    "addedBy": "Reader, Dec 2",
+    "addedAt": "2026-12-02",
+    "replacement": "The outline planner gets a row for the first-year address to Congress (or its pieces select on address:occasion), and the news and the opening lines say the occasion the record carries.",
+    "status": "open",
+    "area": "director"
+  },
+  {
     "id": "SG-WORDS-chapter-opener-awaits-outline",
     "kind": "missing-hook",
     "file": "src/director/journal.ts",
