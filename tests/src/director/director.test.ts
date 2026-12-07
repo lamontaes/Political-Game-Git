@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { P, parameter } from "../../../src/core2/parameters";
@@ -248,6 +248,58 @@ function coreFingerprint(core: CoreState): string {
     )
     .digest("hex");
 }
+
+/**
+ * The fixture world's store closure ends the worker's job (`money:job-ended`),
+ * the one big moment these director tests read. A job happens in the
+ * background since the owner's Nov 24 ruling (CTO 7151024200 on #10377: no day
+ * stop for a household member's layoff), so the shipped data stages nothing
+ * from it. The tests below check the director's own mechanics (casting, the
+ * season cap, a second cause the same day, the player's clock), so this file
+ * gives `news-arrives` back the two job causes it had and the household scene
+ * list its entry, for this file only (vitest isolates each file's modules),
+ * and restores both after. `layoff-scene.test.ts` checks the shipped data.
+ */
+const FIXTURE_JOB_NEWS = [
+  {
+    match: { label: "money:job-ended", counterpart: "none" },
+    bind: { bearer: "subject", receiver: "household", about: "subject" },
+    opener: "bearer",
+    opening: "tell",
+  },
+  {
+    match: { label: "money:job-ended", counterpart: "some" },
+    bind: { bearer: "counterpart", receiver: "subject", about: "counterpart" },
+    opener: "bearer",
+    opening: "tell",
+  },
+];
+let shippedCauses: unknown;
+let shippedHousehold: readonly string[] = [];
+beforeAll(() => {
+  const news = SITUATION_LIBRARY.types.find(
+    (row) => row.key === "news-arrives",
+  )! as unknown as { causes: unknown[] };
+  shippedCauses = news.causes;
+  news.causes = [...news.causes, ...FIXTURE_JOB_NEWS];
+  const scheduling = SITUATION_LIBRARY.scheduling as unknown as {
+    householdScenes: readonly string[];
+  };
+  shippedHousehold = scheduling.householdScenes;
+  scheduling.householdScenes = ["money:job-ended", ...shippedHousehold];
+});
+afterAll(() => {
+  (
+    SITUATION_LIBRARY.types.find(
+      (row) => row.key === "news-arrives",
+    )! as unknown as { causes: unknown }
+  ).causes = shippedCauses;
+  (
+    SITUATION_LIBRARY.scheduling as unknown as {
+      householdScenes: readonly string[];
+    }
+  ).householdScenes = shippedHousehold;
+});
 
 describe("story director on the new core", () => {
   it("reads the core without changing it", () => {
@@ -600,53 +652,6 @@ describe("story director on the new core", () => {
     expect(knocked("first-meeting")).toBe(0);
   });
 
-  it("lets a sole earner's job loss take over the screen as news for the household, and stop a skip", () => {
-    const { director } = run("place:director-fixture", true);
-    const worker = director.ledger.people.get("person:worker")!;
-    const spouse = director.ledger.people.get("person:spouse")!;
-    const entry = worker.schedule.find((row) =>
-      row.momentId.endsWith("fixture-closed:2021-01-10"),
-    )!;
-    // 0.509 ends the household's only pay: at the owner's line of 0.50 it takes over.
-    expect(entry).toMatchObject({ outcome: "scene-now", rank: 1, pace: 4 });
-    const news = entry.bindings.find((row) => row.typeKey === "news-arrives")!;
-    expect(news.roles).toEqual([
-      { role: "bearer", personIds: ["person:worker"], bearing: "solemn" },
-      { role: "about", personIds: ["person:worker"] },
-      { role: "receiver", personIds: ["person:spouse"], bearing: "braced" },
-    ]);
-    expect(news.setting).toEqual({
-      kind: "home",
-      recordId: "household:worker",
-    });
-    const spouseEntry = spouse.schedule.find(
-      (row) => row.mode !== "before-opening",
-    )!;
-    // The spouse's share of the same loss, 0.431, is under the line, but a
-    // household member's lost job is a family scene at home whatever its size.
-    expect(spouseEntry.outcome).toBe("scene-now");
-    const heard = spouseEntry.bindings.find(
-      (row) => row.typeKey === "news-arrives",
-    )!;
-    expect(heard.roles.find((row) => row.role === "bearer")!.personIds).toEqual(
-      ["person:worker"],
-    );
-
-    const skipped = createDirector({ watch: ["person:worker"] });
-    const core = createLifeCore(town("place:director-fixture"), {
-      scheduledWork: false,
-      modules: [fixtureWorld("place:director-fixture"), skipped.module],
-    });
-    skipped.start(core);
-    skipped.setMode("skipping");
-    advanceCore(core, "2021-01-15");
-    expect(
-      skipped.ledger.people
-        .get("person:worker")!
-        .schedule.find((row) => row.mode !== "before-opening"),
-    ).toMatchObject({ outcome: "scene-now", stopsSkip: true });
-  });
-
   it("stages one scene for a cause: a type that yields to another bound for the same moment is dropped", () => {
     const { core, director } = run("place:director-fixture", true);
     const book = director.ledger.people.get("person:worker")!;
@@ -694,11 +699,6 @@ describe("story director on the new core", () => {
     });
     expect(one.bindings.map((row) => row.typeKey)).toEqual(["news-arrives"]);
     expect(one.outcome).toBe("scene-now");
-    // The shipped layoff type gives way to the household's news.
-    for (const key of ["layoff"])
-      expect(
-        SITUATION_LIBRARY.types.find((row) => row.key === key)!.yieldsTo,
-      ).toEqual(["news-arrives"]);
   });
 
   it("casts each person present once, with the role's reason on record", () => {
