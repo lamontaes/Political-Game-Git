@@ -143,7 +143,9 @@ import {
   atLargeGroup,
   ballot,
   campaigning,
+  centurySignedLean,
   ELECTIONS_MODULE_ID,
+  historyMode,
   petitionCirculating,
   petitionOf,
   petitionSigners,
@@ -750,21 +752,31 @@ export function openCampaigns(core: CoreState): void {
   );
   // stopgapId: SG-GOV-views-stand-in
   api.stopgap("SG-GOV-views-stand-in");
+  // A world whose day one is the century's stands where the century left the
+  // town's House district (else its state); only "Just like today" reads the
+  // real 2024 House vote.
+  const seed = api.state.seed;
+  const lean =
+    historyMode(seed) === "century"
+      ? (centurySignedLean(
+          seed,
+          town.stateKey,
+          district
+            ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
+            : undefined,
+        ) ??
+        centurySignedLean(seed, town.stateKey) ??
+        0)
+      : districtLean(
+          district?.geoid ?? null,
+          town.stateKey,
+          worldSwing(seed, town.stateKey.slice(3)),
+        );
   table(api, "town").put({
     id: "town",
     ...town,
     // A custom world's politics setting shifts where the town stands.
-    lean: Math.max(
-      -1,
-      Math.min(
-        1,
-        districtLean(
-          district?.geoid ?? null,
-          town.stateKey,
-          worldSwing(api.state.seed, town.stateKey.slice(3)),
-        ) + customPolitics(core).leanShift,
-      ),
-    ),
+    lean: Math.max(-1, Math.min(1, lean + customPolitics(core).leanShift)),
   });
   scheduleTurn(api);
 }

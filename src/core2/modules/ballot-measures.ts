@@ -33,6 +33,7 @@ import { viewOn } from "./views";
 import { enactLaw, lawChain } from "./laws";
 import { turnoutOn, VOTING_MODULE_ID } from "./voting";
 import { stateActEffectiveDate } from "./laws";
+import { historyMode } from "../electorate-century";
 import { BALLOT_MEASURES_MODULE_ID, table } from "./ballot-measures-reads";
 export {
   BALLOT_MEASURES_MODULE_ID,
@@ -84,14 +85,22 @@ export const BALLOT_MEASURES_MODULE: CoreModule = {
   onCalendarWork: (api, work) => countMeasure(api, work),
 };
 
-/** Register the module and put the state's real upcoming measures on its ballot. */
+/**
+ * Register the module. Under "Just like today", every state's real upcoming
+ * measures go on its ballot: the town's own state is counted with the town's
+ * people; another state is counted by its lean bands alone (the rest-of-the-state
+ * count below), as a result. A world whose day one is the century's reads no
+ * real measure; its ballot holds what its own government puts there.
+ */
 export function openBallotMeasures(core: CoreState): void {
   if (!core.modules.has(BALLOT_MEASURES_MODULE_ID))
     registerModule(core, BALLOT_MEASURES_MODULE);
   const api = coreAPI(core);
-  // Every state's real measures go on its ballot: the town's own state is
-  // counted with the town's people; another state is counted by its lean
-  // bands alone (the rest-of-the-state count below), as a result.
+  // stopgapId: SG-GOV-century-ballot-measures
+  if (historyMode(core.seed) !== "today") {
+    api.stopgap("SG-GOV-century-ballot-measures");
+    return;
+  }
   for (const m of realMeasures)
     if (m.electionDate > core.date && !table(api, "measures").get(m.id))
       putOnBallot(api, {

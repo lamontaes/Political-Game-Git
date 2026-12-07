@@ -46,9 +46,9 @@ import type { ModuleRow } from "../module-data";
 import { publicOffset } from "./campaigns";
 import { campaignParameter } from "../campaign-data";
 import {
-  centuryOf,
   centuryParties,
   centurySignedLean,
+  centuryStateShare,
   historyMode,
   publishedSenateSeats,
   worldRoster,
@@ -351,8 +351,11 @@ const source = (date: string): Source => ({
  * is the century's; otherwise its 2024 presidential two-party vote, as this world's swing moved it.
  */
 function stateLeanOf(stateKey: string, seed: string): number {
-  const century = centurySignedLean(seed, stateKey);
-  if (century !== undefined) return century;
+  // A century world reads only the century's count (a territory's is its last delegate race).
+  if (historyMode(seed) === "century") {
+    const century = centuryStateShare(seed, stateKey.slice(3));
+    return century === undefined ? 0 : 2 * century - 1;
+  }
   const share = stateShare.get(stateKey.slice(3));
   return share === null || share === undefined
     ? 0
@@ -403,7 +406,9 @@ function seatLean(
   const chamber = /^legislature-(upper|lower|unicameral)$/.exec(
     officeKind,
   )?.[1];
-  if (bodyKind === "legislature" && district !== null && chamber) {
+  // The 2024 district votes are "Just like today"'s alone.
+  const today = historyMode(seed) === "today";
+  if (today && bodyKind === "legislature" && district !== null && chamber) {
     const own = legislativeDistrictResult(
       stateKey.slice(3),
       chamber as "upper" | "lower" | "unicameral",
@@ -416,7 +421,7 @@ function seatLean(
         source: "2024 state legislative vote in the district (MEDSL)",
       };
   }
-  if (bodyKind === "us-house" && district !== null) {
+  if (today && bodyKind === "us-house" && district !== null) {
     const code = /^\d+$/.test(district) ? district.padStart(2, "0") : "00";
     const share = houseShare.get(`${stateKey.slice(3)}-${code}`);
     if (share !== null && share !== undefined)
@@ -437,17 +442,15 @@ function seatLean(
             2 * partySide(party) * campaignParameter("legislativeSeatMargin"),
         ),
       ),
-      source:
-        centurySignedLean(seed, stateKey) !== undefined
-          ? "the century's last count in the state and the typical seat margin"
-          : "state's 2024 presidential vote and the typical seat margin",
+      source: today
+        ? "state's 2024 presidential vote and the typical seat margin"
+        : "the century's last count in the state and the typical seat margin",
     };
   return {
     lean: state,
-    source:
-      centurySignedLean(seed, stateKey) !== undefined
-        ? "the century's last count in the state"
-        : "state's 2024 presidential vote",
+    source: today
+      ? "state's 2024 presidential vote"
+      : "the century's last count in the state",
   };
 }
 
@@ -547,11 +550,12 @@ function unrecordedParty(
       party: term.party,
       ...(term.partySource ? { partySource: term.partySource } : {}),
     };
-  const read = researchedHolderParty(
-    term.identity.homeState,
-    term.seatId,
-    term.reached,
-  );
+  // Today's researched holders are "Just like today"'s alone; a century world
+  // reads its own record below.
+  const century = historyMode(api.state.seed) === "century";
+  const read = century
+    ? undefined
+    : researchedHolderParty(term.identity.homeState, term.seatId, term.reached);
   if (read) return read;
   const governor = (
     api
@@ -579,15 +583,14 @@ function unrecordedParty(
   // stopgapId: SG-OFFICIALS-unrecorded-party
   api.stopgap("SG-OFFICIALS-unrecorded-party");
   // In a world whose day one is the century's, the side the century left the state leaning to.
-  if (historyMode(api.state.seed) === "century") {
-    const lean = centuryOf(api.state.seed, api.state.startedAt).leans[stateKey];
-    if (lean !== undefined)
-      return {
-        party: lean >= 0.5 ? "Republican" : "Democratic",
-        partySource:
-          "estimated: the side the century left the state leaning to",
-      };
-  }
+  if (century)
+    return {
+      party:
+        stateLeanOf(stateKey, api.state.seed) >= 0
+          ? "Republican"
+          : "Democratic",
+      partySource: "estimated: the side the century left the state leaning to",
+    };
   return {
     party:
       stateLeanOf(stateKey, api.state.seed) > 0 ? "Republican" : "Democratic",

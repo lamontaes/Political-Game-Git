@@ -145,6 +145,7 @@ export {
   centuryParties,
   centuryOf,
   centurySignedLean,
+  centuryStateShare,
   centuryPresidency,
   centuryRace,
   centuryRecordVotes,

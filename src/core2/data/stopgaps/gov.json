@@ -2187,5 +2187,17 @@
     "addedAt": "2026-12-02",
     "replacement": "A seat designation on each seat row of a district that files by designation, read by atLargeGroup to split the race into one contest per designation.",
     "status": "open"
+  },
+  {
+    "id": "SG-GOV-century-ballot-measures",
+    "kind": "missing-engine",
+    "file": "src/core2/modules/ballot-measures.ts",
+    "line": 99,
+    "whatItFakes": "A world whose day one is the century's opens with no ballot measure: the real upcoming measures are read only under \"Just like today\", and nothing in the world puts a measure on a ballot yet.",
+    "why": "Only the \"Just like today\" start may read real present-day tables (owner, Dec 6, 2026). The century run and the legislatures enact laws but refer nothing to the voters, and no group gathers signatures for an initiative.",
+    "addedBy": "claude/real-figures-2-today-guard",
+    "addedAt": "2026-12-07",
+    "replacement": "Legislatures that refer amendments and measures to the ballot, and groups that put initiatives on it, through the one bill and petition engines; the measures they make go on the ballot with putOnBallot.",
+    "status": "open"
   }
 ]

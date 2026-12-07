@@ -13,7 +13,10 @@ import { coreAPI } from "../../../src/core2/state";
 import { LAWS_MODULE_ID, openLaws } from "../../../src/core2/modules/laws";
 import { openCampaigns } from "../../../src/core2/modules/campaigns";
 import { openOffices } from "../../../src/core2/modules/offices";
-import { openElections } from "../../../src/core2/modules/elections";
+import {
+  openElections,
+  setHistoryMode,
+} from "../../../src/core2/modules/elections";
 import { openParties } from "../../../src/core2/modules/parties";
 import { openVoting } from "../../../src/core2/modules/voting";
 import {
@@ -51,6 +54,8 @@ describe("M3-10 ballot measures", () => {
       }),
     ].sort((a, b) => a.key.localeCompare(b.key));
     const key = pick(places, "place").key;
+    // Real measures are read only by a world started from today's record.
+    setHistoryMode(seed, "today");
     const core = createLifeCore(
       buildPopulation({
         seed,
