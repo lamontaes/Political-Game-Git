@@ -27,7 +27,6 @@ import { buildBenchWorld } from "../../../src/bench/world";
 
 const PINNED = { run: "8341-pin", purpose: "p6", key: "0164656" };
 const BODY = "office:US-AL:legislature-lower";
-const SALES_TAX = "law:US-AL:state:sales-tax:general:2025-01-01";
 const PARKS =
   "us-policy-positions:civil-family-community.dedicated-parks-funding";
 
@@ -41,6 +40,11 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
     placeKey: place.key,
   });
   const core = world.core;
+  // The state sales tax this world's own century left Alabama.
+  const SALES_TAX = lawInForce(coreAPI(core), "sales-tax").levels.find(
+    (l) => l.level === "state",
+  )?.row?.id;
+  expect(SALES_TAX, `${where}: no state sales tax in force`).toBeDefined();
   const dev = new DevMode(
     core,
     world.director,
@@ -95,7 +99,7 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
   expect(
     before.ended.map((row) => row.id),
     `${where}: the row the repeal ends`,
-  ).toEqual([SALES_TAX]);
+  ).toEqual([SALES_TAX!]);
   const pending = before.ended[0]!;
   expect(pending.inForce, where).toBe(true);
   expect(
@@ -107,7 +111,7 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
   // Run until it ends stops on the repeal's end day.
   const until = dev.runUntil({
     event: "law-takes-effect",
-    subject: SALES_TAX,
+    subject: SALES_TAX!,
     cap: 800,
   });
   expect(until.reason, `${where}: Run until did not stop on the end`).toBe(

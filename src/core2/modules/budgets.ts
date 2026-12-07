@@ -110,7 +110,11 @@ import { syncServiceCharges } from "../budgets-service-charges";
 export { chargedServicesOf } from "../budgets-service-charges";
 import { isFeeLevelSeries } from "../fee-levels";
 import { carriersOf, fieldsOf } from "../module-fields";
-import { lawRowById, storedLawRowsOfSeries } from "./laws-reads";
+import {
+  calibrationRows,
+  lawRowById,
+  storedLawRowsOfSeries,
+} from "./laws-reads";
 
 export {
   budgetInForce,
@@ -302,6 +306,7 @@ function holdWithholdingSlot(api: CoreAPI, row: WithholdingRecord): void {
 /** The accounts of outside governments a withholding pays: the tax owed them is the due record. */
 const OUTSIDE_GOVERNMENT_ACCOUNT = /^cash:organization:outside-government:/;
 const WITHHOLDING_DUE_KIND = "budgets:withholding-due";
+const SALES_TAX_RESYNC = "budgets:sales-tax-resync";
 function slotOf(row: WithholdingRecord): CashJournalSourceSlot {
   const outside = [
     ...new Set(
@@ -524,6 +529,7 @@ const BUDGETS_MODULE: PreStartModule = {
     closeMonth(api, work);
     if (work.kind === "outside-revenue" || work.kind === "budget-adoption")
       syncServiceCharges(api);
+    if (work.kind === SALES_TAX_RESYNC) syncSalesTax(api);
   },
   onWorkPayroll: withhold,
   eventKinds: ["law-took-effect", "budget-line-changed"],
@@ -1117,7 +1123,32 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   syncSalesTax(api);
   syncServiceCharges(api);
   scheduleOutsideRevenue(api, core.date);
+  scheduleLocalSalesTaxResync(api, core.date);
   return govs;
+}
+
+/**
+ * A local sales-tax average is a calibration row, not an enacted law, so no
+ * law-took-effect fires when its next year's row starts; sellers re-read the
+ * sales tax on each such date all the same.
+ */
+function scheduleLocalSalesTaxResync(api: CoreAPI, after: string): void {
+  const calendar = api.moduleCalendar(BUDGETS_MODULE_ID);
+  for (const row of calibrationRows(api, "local-sales-tax-average")) {
+    if (row.effectiveDate <= after) continue;
+    calendar.schedule({
+      key: `sales-tax-resync:${row.id}`,
+      date: row.effectiveDate,
+      kind: SALES_TAX_RESYNC,
+      source: {
+        tag: "ESTIMATED",
+        citation: row.id,
+        asOf: after,
+        estimatedFrom: "The local sales-tax average row taking effect.",
+      },
+      sourceRecordIds: [row.id],
+    });
+  }
 }
 
 function scheduleOutsideRevenue(api: CoreAPI, after: string): void {

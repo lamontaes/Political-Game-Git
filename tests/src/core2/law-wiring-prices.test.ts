@@ -600,29 +600,32 @@ function run(
   // A sales-tax rate change and its restoration: each is a new row the sellers are recorded under.
   {
     const old = lawInForce(api, SALES_TAX);
-    const level = old.levels.find((l) => l.row && l.level === "state")!;
-    // A state with no sales tax of its own has a state row at zero, which
-    // taxes no sale (syncSalesTax collects under positive rates only): the
-    // raise below then starts from zero, and the restore taxes nobody again.
-    const oldRate = level.row!.value ?? 0;
+    const level = old.levels.find((l) => l.row && l.level === "state");
+    // A state whose century left it no sales tax of its own has no state row
+    // (the town's local rate is what drew it) or one at zero, which taxes no
+    // sale (syncSalesTax collects under positive rates only): the raise below
+    // then starts from zero, and the restore taxes nobody again.
+    const oldRate = level?.row?.value ?? 0;
+    const oldId = level?.row?.id;
+    const jurisdiction = level?.jurisdiction ?? lawChain(api).stateKey;
     if (oldRate > 0) {
       // Sellers are recorded at their next sales (a new yearly rate row takes effect on January 1).
-      advanceUntilRecorded(core, level.row!.id, 0);
+      advanceUntilRecorded(core, oldId!, 0);
       const oldRows = open(applied(core, SALES_TAX));
       expect(
         oldRows.length,
-        `${where}: sellers recorded under the rate in force ${level.row!.id} on ${core.date}`,
+        `${where}: sellers recorded under the rate in force ${oldId} on ${core.date}`,
       ).toBeGreaterThan(0);
     } else
       expect(
-        open(applied(core, SALES_TAX)).filter((r) => r.lawId === level.row!.id),
-        `${where}: the state rate ${level.row!.id} is ${oldRate}, so it taxes no sale`,
+        open(applied(core, SALES_TAX)).filter((r) => r.lawId === oldId),
+        `${where}: the state rate ${oldId ?? "(none)"} is ${oldRate}, so it taxes no sale`,
       ).toHaveLength(0);
     enactLaw(api, {
-      jurisdiction: level.jurisdiction,
-      level: level.level,
+      jurisdiction,
+      level: "state",
       series: SALES_TAX,
-      value: (level.row!.value ?? 0) + 1,
+      value: oldRate + 1,
       effectiveDate: api.state.date,
       measureId: "test:sales-tax:raise",
       citation: "Controlled law case in a generated year.",
@@ -632,20 +635,20 @@ function run(
         .id;
     const raised = stateRow();
     advanceUntilRecorded(core, raised);
-    expect(raised, `${where}: raised row`).not.toBe(level.row!.id);
+    expect(raised, `${where}: raised row`).not.toBe(oldId);
     expect(
       open(applied(core, SALES_TAX)).some((r) => r.lawId === raised),
       `${where}: sellers recorded under the raised rate ${raised}`,
     ).toBe(true);
     expect(
-      open(applied(core, SALES_TAX)).some((r) => r.lawId === level.row!.id),
-      `${where}: the replaced rate ${level.row!.id} still open`,
+      open(applied(core, SALES_TAX)).some((r) => r.lawId === oldId),
+      `${where}: the replaced rate ${oldId} still open`,
     ).toBe(false);
     enactLaw(api, {
-      jurisdiction: level.jurisdiction,
-      level: level.level,
+      jurisdiction,
+      level: "state",
       series: SALES_TAX,
-      value: level.row!.value ?? 0,
+      value: oldRate,
       effectiveDate: api.state.date,
       measureId: "test:sales-tax:restore",
       citation: "Controlled law case in a generated year.",

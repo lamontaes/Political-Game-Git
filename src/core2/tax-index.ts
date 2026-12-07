@@ -1,8 +1,8 @@
 /**
  * How far the law's indexed tax amounts have moved since their dollar year
  * (pool item money-tax-brackets-and-benefits-not-indexed-to-prices). A law
- * row that says it is indexed (`terms.indexed`, written from
- * data/research/money/tax-indexing-2026.json) has its brackets, standard
+ * row that says it is indexed (`terms.indexed`: every income tax a world
+ * opens with, in its opening year's dollars) has its brackets, standard
  * deduction or wage base raised once a year, each January, by the rise in
  * prices or in average pay since January of its dollar year, as the statutes
  * do (26 U.S.C. 1(f), 42 U.S.C. 430). Read from the economy's own months

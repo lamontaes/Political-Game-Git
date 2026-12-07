@@ -205,6 +205,11 @@ export interface AmountSeries {
   readonly raiseIs: number;
   readonly scale: "hourly-earnings" | "none";
   readonly unit: string;
+  /** By level: the share a member with no stance on the question would set (none: nothing). */
+  readonly neutralShare?: Readonly<{
+    federal?: AmountParameter;
+    state?: AmountParameter;
+  }>;
   /** By level: how much a member's support for a raise falls per share of the scale already set. */
   readonly supportPerShare: Readonly<{
     federal?: AmountParameter;
@@ -230,7 +235,8 @@ export function amountSeries(federal: boolean): readonly AmountSeries[] {
 
 /**
  * The amount a member at a lean would set: where their support for raising it, which falls as
- * the amount grows (`supportPerShare`), reaches nothing. Below zero is no amount at all.
+ * the amount grows (`supportPerShare`), reaches nothing, counted from what a member with no
+ * stance would set (`neutralShare`). Below zero is no amount at all.
  */
 function idealShare(
   lean: number,
@@ -240,7 +246,11 @@ function idealShare(
 ): number {
   const per = federal ? row.supportPerShare.federal : row.supportPerShare.state;
   if (!per) throw new Error(`No support per share for ${row.series}`);
-  return (row.raiseIs * memberSupportAt(lean, question)) / per.value;
+  const neutral = federal ? row.neutralShare?.federal : row.neutralShare?.state;
+  return (
+    (neutral?.value ?? 0) +
+    (row.raiseIs * memberSupportAt(lean, question)) / per.value
+  );
 }
 
 /** The share the member at a given rank would set, counting from the most willing (`raise`) or the least. */

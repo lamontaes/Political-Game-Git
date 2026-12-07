@@ -18,12 +18,21 @@ import {
   stateLawInForce,
 } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
+import { openingAmountRows } from "../../../src/core2/laws-starting";
+import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
+import "../../../src/core2/electorate-century";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(replay, "other-state-income-tax-pull");
 const WAGES = 60_000;
-/** Big states with a wage income tax in the research, so a repeal has something to remove. */
-const CANDIDATES = ["CA", "NY", "NJ", "OR", "MN", "MA", "IL", "PA"];
+/** The states this world's century left an income tax in, so a repeal has something to remove. */
+const CANDIDATES = corePlaceStateIdentities()
+  .map((s) => s.jurisdictionKey)
+  .filter((key) =>
+    openingAmountRows(place.seed, key, gameStartDate()).some(
+      (r) => r.series === "income-tax" && (r.value ?? 0) > 0,
+    ),
+  );
 
 it(
   `an outside state's income tax repeal raises the pull toward it: ${place.name}, replay ${replay}`,
@@ -37,7 +46,8 @@ it(
       });
       const api = coreAPI(world.core);
       const home = lawChain(api).stateKey;
-      const other = CANDIDATES.map((u) => `US-${u}`).find((s) => s !== home)!;
+      const others = CANDIDATES.filter((s) => s !== home);
+      const other = others[parseInt(replay.slice(0, 8), 16) % others.length]!;
       const usps = other.slice("US-".length);
       const rt = runtimeOf(api)!;
       const before = stateLawInForce(api, other, "income-tax");

@@ -24,7 +24,10 @@ import {
   type LawAppliedRow,
 } from "../../../src/core2/law-reach/applied";
 import { advanceCore } from "../../../src/core2/life";
-import type { LawRowInput } from "../../../src/core2/laws-starting";
+import {
+  openingAmountRows,
+  type LawRowInput,
+} from "../../../src/core2/laws-starting";
 import {
   EMPLOYER_TAXES_MODULE_ID,
   profitTaxesOf,
@@ -77,6 +80,8 @@ import {
   townSeats,
 } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
+import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
+import "../../../src/core2/electorate-century";
 import type {
   CoreAPI,
   CoreState,
@@ -1025,12 +1030,12 @@ describe(`tax and public finance laws in a played world (seed ${seed})`, () => {
         citation: "Law-wiring test: a corporation's arrears and cash are set",
       };
       try {
-        // Pinned to Newport, Delaware: a small place with a federal and a state
-        // corporate rate and eight corporation locations, all open through July
-        // 1 (33 s to that day). Not used: Grace, Mississippi, whose one location
-        // closes on July 1; Bethel, Vermont, with no state corporate rate; and
+        // Pinned to Newport, Delaware: a small place with eight corporation
+        // locations, all open through July 1 (33 s to that day). Not used:
+        // Grace, Mississippi, whose one location closes on July 1; and
         // University at Buffalo, New York, a large town (about 130 s for the
-        // same three quarter days).
+        // same three quarter days). Whether its state taxes corporate income
+        // is the world's own history, read below.
         {
           const drawn = ARREARS_PLACE;
           const where = `${drawn.name} (${drawn.key}), seed ${seed}`;
@@ -1039,6 +1044,46 @@ describe(`tax and public finance laws in a played world (seed ${seed})`, () => {
             placeKey: drawn.key,
           }).core;
           const api = coreAPI(core);
+          // The state's corporate rate is the one this world's century left
+          // it. Where its law taxes no corporate income (Delaware at this
+          // seed), its legislature enacts one here, at the rate the first
+          // state of the same world that taxes corporate income opened with,
+          // so a state rate is owed, paid and then repealed.
+          const stateRate = lawInForce(api, "corporate-income-tax").levels.find(
+            (l) =>
+              l.level === "state" && !l.setAside && (l.row?.value ?? 0) > 0,
+          );
+          if (!stateRate) {
+            const other = corePlaceStateIdentities()
+              .map((s) => s.jurisdictionKey)
+              .flatMap((key) => openingAmountRows(drawn.seed, key, core.date))
+              .find(
+                (r) =>
+                  r.level === "state" &&
+                  r.series === "corporate-income-tax" &&
+                  (r.value ?? 0) > 0,
+              );
+            if (!other)
+              throw new Error(
+                `${where}: no state in this world taxes corporate income`,
+              );
+            enactLaw(api, {
+              jurisdiction: lawChain(api).stateKey,
+              level: "state",
+              series: "corporate-income-tax",
+              value: Number(other.value),
+              ...(other.unit ? { unit: other.unit } : {}),
+              terms: Object.fromEntries(
+                Object.entries(other.terms ?? {}).filter(
+                  ([k]) => k !== "centuryRecordIds",
+                ),
+              ),
+              effectiveDate: addDays(makeIsoDate(core.date), 1),
+              measureId: "test:corporate-income-tax:state-enact",
+              citation: `Test enactment at ${other.jurisdiction}'s opening rate`,
+            });
+            run(core, 1);
+          }
           // A federal and a state corporate rate, each paid to its own treasury.
           const levels = lawInForce(api, "corporate-income-tax").levels.filter(
             (l) => !l.setAside && l.row && (l.row.value ?? 0) > 0,
