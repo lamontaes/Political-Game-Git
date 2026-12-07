@@ -8,7 +8,9 @@ import {
   ballot,
   checkEligibility,
   contestOf,
+  filingDeadlineFor,
   filingOfficeFor,
+  filingSideFor,
   filingsOfPerson,
   openContests,
   playerContests,
@@ -211,7 +213,13 @@ export function openBenchFilingVisit(
       signatures: petitionAskedOf(api, row.id, filingParty) ?? undefined,
       id: row.id,
       title: raceTitle(row.title, row.district),
-      filingDeadline: row.filingDeadline,
+      // The day the player's own side files by: the party's, or the later one
+      // an independent has (the petition's due date is the same day).
+      filingDeadline: filingDeadlineFor(
+        api,
+        row,
+        filingSideFor(api, row, filingParty),
+      ),
       electionDate: row.electionDate,
       primaryDate: row.primaryDate,
       termYears: office?.termYears ?? null,
