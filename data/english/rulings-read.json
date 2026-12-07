@@ -1,6 +1,6 @@
 {
   "schema": "english-rulings-read/1",
-  "about": "The owner's rulings about words, lines, replies, scenes, narration, the journal, speeches and news text that live outside his grade notes: OWNER-DECISIONS.md, the playtest blocks, prior-rulings and play-first LAW.md. One row per ruling: the id, where it comes from, its date, his words copied exactly from the source file, and the rule it is attached to in line-rules.json (or, in notARule, why it is not a rule). Read by the run's report (npm run words:rules) and checked by src/english/line-rules.test.ts.",
+  "about": "The owner's rulings about words, lines, replies, scenes, narration, the journal, speeches and news text that live outside his grade notes: OWNER-DECISIONS.md (its earlier rulings by area included), the playtest blocks and play-first LAW.md. One row per ruling: the id, where it comes from, its date, his words copied exactly from the source file, and the rule it is attached to in line-rules.json (or, in notARule, why it is not a rule). Read by the run's report (npm run words:rules) and checked by src/english/line-rules.test.ts.",
   "pendingRules": {
     "four-replies-are-four-answers": "Another session is building this rule; these rulings are attached to its id by name and nothing is added to line-rules.json for it here."
   },
@@ -892,21 +892,21 @@
     },
     {
       "id": "rr-127",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 4",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 4",
       "date": "2026-10-06",
       "words": "journal lines in the first person as story chapters from the record, never 'You are at home.'",
       "rule": "no-x-is-home"
     },
     {
       "id": "rr-128",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 5",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 5",
       "date": "2026-09-29",
       "words": "People speak about those, from their own views, in real-speech style (council minutes).",
       "rule": "look-up-how-real-people-say-it"
     },
     {
       "id": "rr-129",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 7",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 7",
       "date": "2026-09-29",
       "words": "\"options come from context, 3 to 5 at a time.\"",
       "rule": "four-replies-are-four-answers",
@@ -915,56 +915,56 @@
     },
     {
       "id": "rr-130",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 8",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 8",
       "date": "2026-09-29",
       "words": "Remove every out-of-world disclaimer from player text... The player is in the world; never talk to them as a developer.",
       "rule": "no-out-of-world-words"
     },
     {
       "id": "rr-131",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 10",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 10",
       "date": "2026-09-29",
       "words": "Before the public meeting, say what it's about and what you can do there, from the agenda record.",
       "rule": "every-line-gives-its-context"
     },
     {
       "id": "rr-132",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 13",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 13",
       "date": "2026-09-29",
       "words": "Generated places get names that fit the town.",
       "notARule": "Place names come from place data (a fact about the town); not a bank line."
     },
     {
       "id": "rr-133",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 14",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 14",
       "date": "2026-09-29",
       "words": "Show each story once.",
       "notARule": "About which stories the paper prints (variety beyond politics, one story once); the press engine's selection, not wording."
     },
     {
       "id": "rr-134",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 17",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 17",
       "date": "2026-09-28",
       "words": "Regional speech is word choice only (pop or soda, y'all, you guys), with no spelled-out accents.",
       "rule": "regional-speech-is-word-choice-only"
     },
     {
       "id": "rr-135",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 17",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 17",
       "date": "2026-09-28",
       "words": "Swearing in private rooms follows personality: crude characters swear freely in private, others rarely or never.",
       "rule": "swearing-follows-personality"
     },
     {
       "id": "rr-136",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 18",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 18",
       "date": "2026-09-28",
       "words": "ship word-for-word text only from public-domain government sources; every other corpus is for patterns and counts only.",
       "notARule": "Superseded by the Oct 15, 2026 text rule (any source for patterns, no copyrighted text copied); sourcing, not a property of a line."
     },
     {
       "id": "rr-137",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 20",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 20",
       "date": "2026-09-28",
       "words": "contrasts and three-part lists are allowed only in public-address registers.",
       "rule": "speech-craft-is-earned",
@@ -972,63 +972,63 @@
     },
     {
       "id": "rr-138",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 21",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 21",
       "date": "2026-09-26",
       "words": "A character can bring up a public matter only if they read it (in News) or took part in it.",
       "rule": "brings-up-only-what-they-read-or-took-part-in"
     },
     {
       "id": "rr-139",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 29",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 29",
       "date": "2026-09-26",
       "words": "a feeling is never invented to make a sentence work.",
       "rule": "journal-names-no-feeling"
     },
     {
       "id": "rr-140",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 29",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 29",
       "date": "2026-09-26",
       "words": "Ordinary scene narration elsewhere remains second person ('you').",
       "rule": "narration-person"
     },
     {
       "id": "rr-141",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 33",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 33",
       "date": "2026-09-23",
       "words": "Lines name the actual event in plain words",
       "rule": "names-something-specific"
     },
     {
       "id": "rr-142",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 34",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 34",
       "date": "2026-09-23",
       "words": "Growing-up 'Remembered as' lines must not claim outcomes.",
       "rule": "childhood-lines-claim-no-outcomes"
     },
     {
       "id": "rr-143",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 35",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 35",
       "date": "2026-09-23",
       "words": "the round-3 finding that 16 childhoods share one script is a blocker for #564.",
       "rule": "vary-the-shape"
     },
     {
       "id": "rr-144",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 36",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 36",
       "date": "2026-09-23",
       "words": "No provenance or source wording on player screens.",
       "rule": "no-out-of-world-words"
     },
     {
       "id": "rr-145",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 39",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 39",
       "date": "2026-09-19",
       "words": "less source/debug boilerplate",
       "rule": "no-developer-words"
     },
     {
       "id": "rr-146",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "No literary phrasing, metaphor, epigrams, or visibly composed/generated texture.",
       "rule": "no-literary-phrasing",
@@ -1036,140 +1036,140 @@
     },
     {
       "id": "rr-147",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "Dialogue should sound spoken rather than authored.",
       "rule": "look-up-how-real-people-say-it"
     },
     {
       "id": "rr-148",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "Prefer ordinary political, civic, family, school, work and institutional words.",
       "rule": "no-insider-words"
     },
     {
       "id": "rr-149",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "Money is a concrete arrangement, not an abstract label.",
       "rule": "concrete-image-over-generic"
     },
     {
       "id": "rr-150",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "Do not out-determine facts or explain what a situation 'means.'",
       "rule": "no-explaining"
     },
     {
       "id": "rr-151",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 40",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 40",
       "date": "2026-09-07",
       "words": "Reach the pressure and hand control back; do not add a concluding lesson sentence.",
       "rule": "no-explaining"
     },
     {
       "id": "rr-152",
-      "source": "docs/coordination/prior-rulings/words.md :: Rulings, newest first, 3",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, words, Rulings, newest first, 3",
       "date": "2026-10-06",
       "words": "Dialogue lines are never hand-written. Every line comes from the English engine; grades refine the engine.",
       "notARule": "A standing rule enforced by the player-text guard (no hand-written player text); not a rule on a line."
     },
     {
       "id": "rr-153",
-      "source": "docs/coordination/prior-rulings/press.md :: Rulings, newest first, 8",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, press, Rulings, newest first, 8",
       "date": "2026-09-29",
       "words": "If nothing happened, the paper doesn't invent it.",
       "rule": "news-comes-from-a-record"
     },
     {
       "id": "rr-154",
-      "source": "docs/coordination/prior-rulings/press.md :: Rulings, newest first, 8",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, press, Rulings, newest first, 8",
       "date": "2026-09-29",
       "words": "something about fishing rights in shared waters is hardcoded into the news.",
       "rule": "news-comes-from-a-record"
     },
     {
       "id": "rr-155",
-      "source": "docs/coordination/prior-rulings/people.md :: 2. 2026-10-05, owner: names of places and businesses",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 2. 2026-10-05, owner: names of places and businesses",
       "date": "2026-10-05",
       "words": "private companies get GENERATED names from the town's own records (family names, streets); real names only for public bodies, hospitals, colleges and banks; no national chains.",
       "rule": "business-names-sound-real"
     },
     {
       "id": "rr-156",
-      "source": "docs/coordination/prior-rulings/people.md :: 4. 2026-10-02, locked UI decisions: the lie",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 4. 2026-10-02, locked UI decisions: the lie",
       "date": "2026-10-02",
       "words": "the word 'Lie' never appears.",
       "rule": "the-word-lie-never-appears"
     },
     {
       "id": "rr-157",
-      "source": "docs/coordination/prior-rulings/people.md :: 11. 2026-09-28, 8:35 p.m., owner: other answers that bind people",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 11. 2026-09-28, 8:35 p.m., owner: other answers that bind people",
       "date": "2026-09-28",
       "words": "Quoting real historical speeches (R2): yes. Public-domain lines only, always correctly attributed.",
       "notARule": "Sourcing of quoted historical speeches (public-domain, attributed); superseded for sourcing by the Oct 15 text rule, and no line detector fits it."
     },
     {
       "id": "rr-158",
-      "source": "docs/coordination/prior-rulings/people.md :: 24. 2026-09-06, owner-locked verdicts",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 24. 2026-09-06, owner-locked verdicts",
       "date": "2026-09-06",
       "words": "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings.",
       "rule": "journal-names-no-feeling"
     },
     {
       "id": "rr-159",
-      "source": "docs/coordination/prior-rulings/people.md :: 24. 2026-09-06, owner-locked verdicts",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 24. 2026-09-06, owner-locked verdicts",
       "date": "2026-09-06",
       "words": "Do not restate implications the scene already makes clear.",
       "rule": "no-explaining"
     },
     {
       "id": "rr-160",
-      "source": "docs/coordination/prior-rulings/people.md :: 24. 2026-09-06, owner-locked verdicts",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 24. 2026-09-06, owner-locked verdicts",
       "date": "2026-09-06",
       "words": "Interpersonal scenes should usually feel like actual communication, not task-card copy.",
       "rule": "look-up-how-real-people-say-it"
     },
     {
       "id": "rr-161",
-      "source": "docs/coordination/prior-rulings/people.md :: 23. 2026-09-22, owner: successor, greeting and invitations",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 23. 2026-09-22, owner: successor, greeting and invitations",
       "date": "2026-09-22",
       "words": "Do not invent a spouse, job or picnic proofreading scene for a successor whose facts do not support it.",
       "rule": "every-line-gives-its-context"
     },
     {
       "id": "rr-162",
-      "source": "docs/coordination/prior-rulings/people.md :: 7. 2026-09-29, playtest rulings relayed in Build 7's final hand-back",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, people, 7. 2026-09-29, playtest rulings relayed in Build 7's final hand-back",
       "date": "2026-09-29",
       "words": "Your great-grandmother Maria Hudson, your grandfather's mother, died in <year>.",
       "rule": "names-something-specific"
     },
     {
       "id": "rr-163",
-      "source": "docs/coordination/prior-rulings/opening.md :: 16. September 20, 2026. Decision Register, Calais playtest addition",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, opening, 16. September 20, 2026. Decision Register, Calais playtest addition",
       "date": "2026-09-20",
       "words": "Remove normal-play source/debug boilerplate, 'in this fictional world,' raw ISO dates",
       "rule": "no-out-of-world-words"
     },
     {
       "id": "rr-164",
-      "source": "docs/coordination/prior-rulings/screens.md :: Rulings, newest first, 15",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, screens, Rulings, newest first, 15",
       "date": "2026-09-27",
       "words": "Never developer or record language.",
       "rule": "no-developer-words"
     },
     {
       "id": "rr-165",
-      "source": "docs/coordination/prior-rulings/screens.md :: Rulings, newest first, 8",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, screens, Rulings, newest first, 8",
       "date": "2026-09-29",
       "words": "remove 'a skip always stops for these, not a preference'",
       "rule": "no-out-of-world-words"
     },
     {
       "id": "rr-166",
-      "source": "docs/coordination/prior-rulings/screens.md :: Rulings, newest first, 3",
+      "source": "docs/coordination/OWNER-DECISIONS.md :: Earlier rulings by area, screens, Rulings, newest first, 3",
       "date": "2026-10-07",
       "words": "Strip every authored sentence, helper line, explanation and developer word from the [screen]",
       "rule": "no-developer-words"

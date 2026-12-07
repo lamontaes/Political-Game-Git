@@ -19,7 +19,7 @@ claimed-at: 2026-10-29T23:37:23.361Z
 
 **Rules.** One rule, all 56 places: the level's word comes from the place's data row, never a named place in logic. No hand-written player text: the words live in the controls file or the place's data, worded by the screen.
 
-**Done when.** A browser check on Issues in a drawn territory (Puerto Rico, Guam, the Virgin Islands, American Samoa or the Northern Marianas, named with its seed) shows its own level words on every card and law page and no "State law"; and a drawn state still shows "State law"; screenshots in `docs/play-first/shots/play-territory-law-level-words/`.
+**Done when.** A browser check on Issues in a drawn territory (Puerto Rico, Guam, the Virgin Islands, American Samoa or the Northern Marianas, named with its seed) shows its own level words on every card and law page and no "State law"; and a drawn state still shows "State law"; screenshots in `docs/play-first/shots/play-territory-law-level-words/` (removed).
 
 **Time box.** 1 hour, Sonnet.
 
