@@ -2047,7 +2047,13 @@ export function coreAPI(core: CoreState): CoreAPI {
       makeIsoDate(source.asOf);
       if (source.asOf > core.date)
         throw new Error("A week change cannot cite a later source.");
-      reweekNamedJob(core, api, jobId, week, source);
+      reweekNamedJob(
+        core,
+        api,
+        jobId,
+        { ...week, anchorDate: makeIsoDate(week.anchorDate) },
+        source,
+      );
     },
     addOrganization(row) {
       if (
