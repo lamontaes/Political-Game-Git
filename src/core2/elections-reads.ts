@@ -219,7 +219,7 @@ function sideRow(
 /**
  * The signatures one side's petition must hold: the place's read count; none
  * where its row says the law asks none (signatures "where the place requires
- * them", owner, Oct 6, prior-rulings/elections.md R5, restored by the Oct 28
+ * them", owner, Oct 6, OWNER-DECISIONS.md (earlier rulings: elections) R5, restored by the Oct 28
  * ruling that filing is a petition); where its row gives a formula, the
  * place's rule in `petition-rules.json`, computed for the race's own
  * electorate (owner, Nov 14: a race needs the number its own law sets).
@@ -257,8 +257,8 @@ function petitionRule(
   // Where the law's petition is only a way around a filing fee (Minnesota's
   // "petition in lieu of fee by ordinance"; Kansas, Michigan, Texas and
   // others), the fee files the candidate and no petition is required: the
-  // place asks signatures only of those who choose that route (prior-rulings
-  // elections R5, "where the place requires them";
+  // place asks signatures only of those who choose that route (OWNER-DECISIONS.md,
+  // earlier rulings: elections, R5, "where the place requires them";
   // elections-petition-larger-than-the-town).
   if (
     typeof read !== "number" &&

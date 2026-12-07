@@ -1,6 +1,6 @@
 /**
  * The title screen follows the owner's standing rulings
- * (docs/coordination/prior-rulings/screens.md items 1 and 5): a full-window
+ * (docs/coordination/OWNER-DECISIONS.md (earlier rulings: screens) items 1 and 5): a full-window
  * national scene or event behind the Kit 13 menu, holding New game,
  * Continue, Options, Patch notes and Quit on the desktop. New game opens Start
  * a life, Custom world (the Oct 13 front's settings) and New world, then the

@@ -74,7 +74,7 @@ source: overnight order Session A; stopgap SG-GOV-REACH-A-cannabis
 
 **Rules.** The owner rulings and AGENTS.md rules that bind this item, by name (no dice; an effect is a read; one rule, all 56 places; the chain is the acceptance).
 
-**Done when.** What a second session sees in the running game, in a drawn place, by record where it can: which screen, which record id, which test or guard proves it. An item that asks the owner anything carries the reading line (`Read: OWNER-DECISIONS (...), DECISION-REGISTER, prior-rulings/..., LAW; searched: ...`).
+**Done when.** What a second session sees in the running game, in a drawn place, by record where it can: which screen, which record id, which test or guard proves it. An item that asks the owner anything carries the reading line (`Read: OWNER-DECISIONS (...), DECISION-REGISTER, LAW; searched: ...`).
 
 **Waits on.** `Nothing.`, or the items or rulings it waits for (the same as `after:` and `blocked-on:`, in words).
 
