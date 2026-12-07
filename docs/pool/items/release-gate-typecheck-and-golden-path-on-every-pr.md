@@ -5,7 +5,7 @@ area: release
 kind: bug
 priority: 1
 size: S
-status: in-pr
+status: merged
 standard: 2
 claimed-by: claude/project-thread-qmxzdx
 pr: #11558
@@ -16,6 +16,7 @@ model: opus
 effort: medium
 root: none
 source: "owner, Dec 7: make PRs pass typecheck and the golden path before merging, and fix the broken pool check"
+merged-at: 2026-12-07T06:47:20.445Z
 ---
 
 **What.** Since the trains stopped on Nov 28, game pull requests merge straight into main. The required checks are `validate` and `golden-path`, but `validate` runs no whole-game typecheck, and the `golden-path` job is skipped on every pull request whose branch is not a train branch; a skipped job satisfies a required check, so it reads as passed. The pool check also failed with 43 problems on main, and the pool guard checked only the items a change touched, so the Dec 6 docs deletion merged green while items pointed at deleted paths. Guards: every game pull request, before it reaches the player's build.
