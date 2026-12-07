@@ -48,7 +48,7 @@ import {
   type TermRow,
 } from "./offices";
 import { governments } from "./budgets";
-import { payOfficialPaycheck } from "./official-pay";
+import { officialPayOf, payOfficialPaycheck } from "./official-pay";
 export { SALARY_SERIES } from "./official-pay";
 export { LOCAL_SEAT_PAY_SERIES } from "../office-day-pay";
 import { startPublicJob } from "../public-payroll";
@@ -2005,9 +2005,39 @@ function payStipends(api: CoreAPI): void {
 
 /** The office jobs a person holds now. */
 export function officeJobsOf(api: CoreAPI, personId: string): OfficeJobRow[] {
-  return table(api, "officeJobs").query("byPerson", [
+  const local = table(api, "officeJobs").query("byPerson", [
     personId,
   ]) as unknown as OfficeJobRow[];
+  const pay = officialPayOf(api, personId);
+  if (!pay) return local;
+  const seen = new Set(local.map((row) => row.officeId));
+  const extra: OfficeJobRow[] = [];
+  const jobs = (api.state as CoreState).jobs;
+  const payJob = jobs.get(pay.jobId);
+  const fullTime = pay.jobId.startsWith("job:office:");
+  const weeklyHours = payJob ? Math.round(payJob.hoursDaily * 5) : 0;
+  for (const term of servingTermsOf(api, personId)) {
+    const office = officeById(api, term.officeId);
+    if (!office || seen.has(office.id)) continue;
+    if (office.level !== "state" && office.level !== "federal") continue;
+    seen.add(office.id);
+    extra.push({
+      id: term.id,
+      personId,
+      officeId: office.id,
+      seatId: term.seatId,
+      title: office.title,
+      annualMinor: pay.annualMinor,
+      weeklyHours,
+      fullTime,
+      payerId: pay.payerId,
+      jobId: pay.jobId,
+      paidFrom: pay.paidFrom,
+      endedOn: pay.endedOn,
+      citation: pay.citation,
+    });
+  }
+  return extra.length ? [...local, ...extra] : local;
 }
 
 // ---- What the player prepares for an act -------------------------------
