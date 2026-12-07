@@ -1,17 +1,18 @@
 /**
  * Membership organizations live on their members' dues. A labor union
- * local's members are the place's employed at its state's union membership
- * rate (BLS, 2025; the nation's where BLS has no row), each paying a share of the place's median wage monthly from the
- * wider population's pooled cash, so the local can pay its own staff.
+ * local's members are the place's employed at the membership rate the
+ * world's own law gives its state (`unionMembershipPct`: fewer where the
+ * century left a right-to-work law in force), each paying a share of the
+ * place's median wage monthly from the wider population's pooled cash, so
+ * the local can pay its own staff.
  */
 import businessParameters from "./data/business/parameters.json" with { type: "json" };
-import unionData from "./data/business/union-membership.json" with { type: "json" };
 import { makeIsoDate } from "./kernel/dates";
 import type { Parameter } from "./parameters";
 import type { ResidentFlowInput } from "./residents";
 import { stopgap } from "./stopgaps";
 import type { CoreInput, Source } from "./types";
-import { worldUnionRatePct } from "./union-rate";
+import { unionMembershipPct } from "./union-rate";
 
 const P = businessParameters as unknown as Readonly<Record<string, Parameter>>;
 const p = (key: string) => P[key]!.value;
@@ -19,7 +20,14 @@ const UNION = "membership:labor-union";
 const DAYS_PER_YEAR = 365,
   MONTHS_PER_YEAR = 12;
 
-export function withMembershipDues(input: CoreInput): CoreInput {
+/**
+ * Adds each union local's monthly dues. `rightToWorkAtOpening` is the laws engine's opening law on
+ * right-to-work in the place's state (`openingQuestionLaw`), which the caller reads.
+ */
+export function withMembershipDues(
+  input: CoreInput,
+  rightToWorkAtOpening: boolean,
+): CoreInput {
   const residents = input.residents;
   if (!residents) return input;
   const unions = input.organizations.filter(
@@ -42,6 +50,8 @@ export function withMembershipDues(input: CoreInput): CoreInput {
     pay.set(placeId, list);
   }
   stopgap("SG-WORLD-business-union-members");
+  // The membership rate the world's own law gives the state, read once for the opening.
+  const rate = unionMembershipPct(rightToWorkAtOpening);
   const flows: ResidentFlowInput[] = [];
   for (const union of unions) {
     const account = residents.accounts.find(
@@ -49,11 +59,6 @@ export function withMembershipDues(input: CoreInput): CoreInput {
     );
     const list = [...(pay.get(union.placeId) ?? [])].sort((a, b) => a - b);
     if (!account || !list.length) continue;
-    // This world's membership rate, drawn around the state's (BLS, 2025) or the nation's.
-    const rate = worldUnionRatePct(
-      input.seed,
-      input.placeMetadata?.housingState,
-    );
     const members = Math.round((list.length * rate) / 100);
     const medianMonthly =
       (list[Math.floor(list.length / 2)]! * DAYS_PER_YEAR) / MONTHS_PER_YEAR;
@@ -64,7 +69,7 @@ export function withMembershipDues(input: CoreInput): CoreInput {
     const source: Source = {
       tag: "ESTIMATED",
       asOf: input.startedAt,
-      citation: (unionData as { table: string }).table,
+      citation: P.businessUnionMembershipPct!.citation,
       estimatedFrom: `${members} members of ${list.length} employed in the place, each paying ${(p("businessUnionDuesShare") * 100).toFixed(1)}% of the median monthly wage.`,
     };
     const first = new Date(`${input.startedAt}T00:00:00.000Z`);

@@ -113,15 +113,12 @@ function month(fixture = input()) {
 }
 
 describe("new homes", () => {
-  it("apartment starts follow the permit rate of the state when no web factor is running", () => {
+  it("apartment starts follow the nation's permit rate per resident when no web factor is running", () => {
     const base = month();
     base.run();
     const carry = Number(base.tables.stock.get(`stock:${place}`)!.carryMulti);
-    // The state's permits as this world draws them: about 1,000 residents start a fraction of a building a month.
-    expect(carry).toBeCloseTo(
-      (permitRates("TX", base.core.seed).multiPerThousand * 1) / 12,
-      6,
-    );
+    // The nation's permits per resident: about 1,000 residents start a fraction of a building a month.
+    expect(carry).toBeCloseTo((permitRates().multiPerThousand * 1) / 12, 6);
   });
   it("the landlord pays for an apartment building month by month and its finish adds rental units", () => {
     const t = month();

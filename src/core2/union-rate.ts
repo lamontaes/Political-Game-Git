@@ -1,37 +1,32 @@
 /**
- * A state's union membership rate (BLS, 2025) in one world: the published
- * rate is the center and the world's own draw moves it (owner, Oct 27:
- * realistic, not real). Read by a union local's dues and by the
- * right-to-work law's reach; only the rate is a statistic, what a law does to
- * it is law.
+ * The union membership rate a place's unions open with, from the world's own law: the share of
+ * the employed who belong where no right-to-work law stands, less the points a right-to-work law
+ * takes off (Fortin, Lemieux and Lloyd, NBER 30098) where the world's century left one in force
+ * in the state. Real data sets only those two relationships, never a state's published rate
+ * (owner, Dec 7, 2026: "No real figures in my game"). Read by a union local's dues
+ * (membership-dues.ts) and by the right-to-work law's reach (right-to-work-dues.ts).
+ * stopgapId: SG-WORLD-business-union-base-rate — the base share is one national relationship;
+ * replaced by membership the world's own organizing history grows.
  */
-import unionData from "./data/business/union-membership.json" with { type: "json" };
-import { worldRate } from "./world-draw";
+import businessParameters from "./data/business/parameters.json" with { type: "json" };
+import { reachParameter } from "./law-reach/group-a-reads";
+import type { Parameter } from "./parameters";
+import { stopgap } from "./stopgaps";
 
-const UNION_RATES = (
-  unionData as { states: Record<string, { membersPct: number }> }
-).states;
-const UNION_NATION_PCT = (unionData as { nationMembersPct: number })
-  .nationMembersPct;
-const PERCENT = 100;
+const P = businessParameters as unknown as Readonly<Record<string, Parameter>>;
 
-/** The state's published union membership rate in percent (BLS, 2025), the nation's where BLS has no row: calibration for the world's draw and its checks. */
-export function publishedUnionRatePct(housingState: string | undefined) {
-  return UNION_RATES[housingState ?? ""]?.membersPct ?? UNION_NATION_PCT;
-}
+/** The policy question whose law in force ends the fees a union could require. */
+export const RIGHT_TO_WORK_QUESTION =
+  "us-policy-positions:labor-workforce.right-to-work";
 
-/** This world's union membership rate in percent: the published state rate moved by the world's own draw. */
-export function worldUnionRatePct(
-  seed: string,
-  housingState: string | undefined,
-): number {
-  return (
-    PERCENT *
-    worldRate(
-      publishedUnionRatePct(housingState) / PERCENT,
-      seed,
-      "business-world:union-rate",
-      "businessWorldUnionRateSpreadShare",
-    )
+/** The membership rate in percent, given whether a right-to-work law stood in the state at the opening. */
+export function unionMembershipPct(rightToWorkAtOpening: boolean): number {
+  stopgap("SG-WORLD-business-union-base-rate");
+  return Math.max(
+    0,
+    P.businessUnionMembershipPct!.value -
+      (rightToWorkAtOpening
+        ? reachParameter("rightToWorkMembershipPoints")
+        : 0),
   );
 }

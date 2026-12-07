@@ -6,14 +6,23 @@
  * the same economy and neither waits on the other.
  */
 import { historyMonths } from "./macro-model";
-import { MACRO_PARAMETERS } from "./macro-reads";
-import { parameter } from "./parameters";
+import { default as macroParameters } from "./data/macro/parameters.json";
+import { default as countryParameters } from "./data/country/parameters.json";
+import { parameter, type Parameter } from "./parameters";
+
+/** The macro tables' parameters, read here as `MACRO_PARAMETERS` (macro-reads.ts) reads them, so this file loads without the economy's front door. */
+const MACRO_PARAMETERS = {
+  ...macroParameters,
+  ...countryParameters,
+} as unknown as Readonly<Record<string, Parameter>>;
 
 export interface WorldOpeningScale {
   /** Average hourly earnings in the opening month, dollars. */
   readonly hourlyEarnings: number;
   /** The price index in the opening month. */
   readonly priceIndex: number;
+  /** The unemployment rate in the opening month, percent. */
+  readonly unemploymentPct: number;
 }
 
 const kept = new Map<string, WorldOpeningScale>();
@@ -33,8 +42,49 @@ export function worldOpeningScale(
     scale = {
       hourlyEarnings: opening.hourlyEarnings,
       priceIndex: opening.priceIndex,
+      unemploymentPct: opening.unemploymentPct,
     };
     kept.set(key, scale);
   }
   return scale;
+}
+
+/**
+ * Dollars in this world for a figure the game holds as hours of the nation's average pay: what a
+ * thing pays or costs against what an hour of work pays, the one relationship a published dollar
+ * figure is allowed to give (owner, Nov 16: "Stop pegging things to real numbers"; Dec 7: "Real
+ * data was only calibration for the math and relationships"). The level is this world's own pay on
+ * its first day, so every wage, rent, balance and book a town opens with comes from the same
+ * economy the century ran.
+ */
+export function dollarsOfPayHours(
+  hours: number,
+  seed: string,
+  startedAt: string,
+): number {
+  return hours * worldOpeningScale(seed, startedAt).hourlyEarnings;
+}
+
+/**
+ * Dollars in this world for a figure the game holds against the price index (a basket of goods
+ * measured as index points): the same relationship for things priced like goods, not like work.
+ */
+export function dollarsOfPriceUnits(
+  units: number,
+  seed: string,
+  startedAt: string,
+): number {
+  return units * worldOpeningScale(seed, startedAt).priceIndex;
+}
+
+/**
+ * How many more or fewer people of an age work in this world than in the calibration year: the
+ * share of the labor force this world employs on its first day against the share employed when the
+ * age pattern was measured. A band's employed share is the measured age pattern times this, so who
+ * works at the opening follows the world's own economy, not the published year.
+ */
+export function worldEmploymentFactor(seed: string, startedAt: string): number {
+  const measured = parameter("employmentCalibrationUnemploymentPct");
+  const opening = worldOpeningScale(seed, startedAt).unemploymentPct;
+  return (100 - opening) / (100 - measured);
 }

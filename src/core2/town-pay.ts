@@ -1,146 +1,48 @@
 /**
- * What a town job pays: the occupation's wage in its area from the BLS May
- * 2025 OEWS tables (the metro or nonmetro area the town's county is in, else
- * the state, else the nation), where a worker sits in that distribution by
- * tenure, the minimum-wage floor and the hours a role is paid for. The
- * opening's jobs read it to set their pay; the old world's paydays read it too
- * until they are ported.
+ * What a town job pays: where the occupation's pay sits against an hour of the nation's average
+ * pay (`TOWN_PAY_SHAPE`, a relationship calibrated on BLS OEWS), times this world's own average
+ * pay on its first day (`dollarsOfPayHours`), where a worker sits in that spread by tenure, the
+ * minimum-wage floor and the hours a role is paid for (owner, Dec 7, 2026: "no real figures in my
+ * game. Every number comes from the world's own simulation, run from 1925"). No area's published
+ * wage is read and no seed moves a published figure: worlds differ because their economies did.
+ * The opening's jobs read it to set their pay, and play moves it with the place's pay level.
  */
-import { corePlaceByJurisdictionId } from "./place-lookup";
-import { placeCounty } from "./place-map";
 import { TOWN_JOB_SOC } from "./reference/town-job-soc";
-import {
-  TOWN_PAY_COUNTY_AREAS,
-  TOWN_PAY_PERCENTILES,
-} from "./reference/town-pay.generated";
-
-import type { EntityId } from "./kernel/brands";
+import { TOWN_PAY_SHAPE } from "./reference/town-pay-shape";
 import { parameter as p } from "./parameters";
-import { worldLevel, worldOffsetShare } from "./world-draw";
+import { stopgap } from "./stopgaps";
+import { dollarsOfPayHours } from "./world-opening-scale";
 
 export const HOURS_PER_YEAR = 2_080;
 
 const PERCENTILE_POINTS = [10, 25, 50, 75, 90] as const;
 type Cells = readonly (number | null)[];
 
-let wagesBySoc: ReadonlyMap<string, ReadonlyMap<string, Cells>> | null = null;
-function wageTable(): ReadonlyMap<string, ReadonlyMap<string, Cells>> {
-  if (wagesBySoc) return wagesBySoc;
-  const parsed = new Map<string, Map<string, Cells>>();
-  for (const entry of TOWN_PAY_PERCENTILES.split(";")) {
-    const [soc, areas] = entry.split("=") as [string, string];
-    const byArea = new Map<string, Cells>();
-    for (const cell of areas.split(",")) {
-      const [area, values] = cell.split(":") as [string, string];
-      byArea.set(
-        area,
-        values.split("/").map((value) => (value === "" ? null : Number(value))),
-      );
-    }
-    parsed.set(soc, byArea);
-  }
-  return (wagesBySoc = parsed);
+/** The world a wage is paid in: its seed and the day it starts, which fix its own pay level. */
+export interface PayWorld {
+  readonly seed: string;
+  readonly startedAt: string;
 }
 
-let areaByCounty: ReadonlyMap<string, string> | null = null;
-function countyArea(countyFips: string): string | undefined {
-  if (!areaByCounty)
-    areaByCounty = new Map(
-      TOWN_PAY_COUNTY_AREAS.split(";").map(
-        (pair) => pair.split(":") as [string, string],
-      ),
-    );
-  return areaByCounty.get(countyFips);
-}
-
-const TERRITORY_FIPS: Readonly<Record<string, string>> = {
-  "US-AS": "60",
-  "US-GU": "66",
-  "US-MP": "69",
-  "US-PR": "72",
-  "US-VI": "78",
-};
-const NOT_IN_OEWS = new Set(["60", "69"]);
-
-/** The wage areas a job in this place is paid by, most local first. */
-export function townPayAreas(jurisdictionId: EntityId | null): string[] {
-  const place = jurisdictionId
-    ? corePlaceByJurisdictionId(jurisdictionId)
-    : null;
-  if (!place) return [];
-  const geoid =
-    place.sourceGeoid && /^\d{7}$/.test(place.sourceGeoid)
-      ? place.sourceGeoid
-      : null;
-  const countyGeoid =
-    place.scope === "county" &&
-    place.sourceGeoid &&
-    /^\d{5}$/.test(place.sourceGeoid)
-      ? place.sourceGeoid
-      : null;
-  const stateFips =
-    (geoid ?? countyGeoid)?.slice(0, 2) ??
-    TERRITORY_FIPS[place.stateJurisdictionKey ?? ""] ??
-    null;
-  // BLS publishes no wages for American Samoa or the Northern Mariana
-  // Islands: pay there is UNKNOWN, not the nation's.
-  if (!stateFips || NOT_IN_OEWS.has(stateFips)) return [];
-  const areas: string[] = [];
-  const county =
-    countyGeoid ??
-    (geoid ? placeCounty(place.key)?.id.slice("county:".length) : undefined);
-  const area = county ? countyArea(county) : undefined;
-  if (area) areas.push(area);
-  areas.push(`S${stateFips}`, "US");
-  return areas;
+/** The annual dollars of one year of this world's average pay. */
+function averageYear(world: PayWorld): number {
+  return dollarsOfPayHours(HOURS_PER_YEAR, world.seed, world.startedAt);
 }
 
 /**
- * GAME ASSUMPTION, labeled: where a worker sits in their occupation's wage
- * distribution. A new hire starts at the starting percentile and moves toward
- * the ending one over the tenure years at the employer. With a world's seed
- * (play), the two percentiles and the years are this world's own, drawn around
- * the assumed ones (owner, Oct 27: realistic, not real); without it, the
- * assumed rule (calibration). Recorded credentials select actual paid peers
- * for an observed hourly mean, never a fixed degree premium.
+ * GAME ASSUMPTION, labeled: where a worker sits in their occupation's wage distribution. A new
+ * hire starts at the starting percentile and moves toward the ending one over the tenure years at
+ * the employer. Recorded credentials select actual paid peers for an observed hourly mean, never a
+ * fixed degree premium.
  */
-export function townPayPercentile(tenureYears: number, seed?: string): number {
-  const at = (key: string, row: string) =>
-    seed === undefined
-      ? p(row)
-      : p(row) +
-        worldOffsetShare(
-          seed,
-          `pay-tenure:${key}`,
-          "jobsWorldTenurePercentileSpreadPoints",
-        );
-  const start = at("start", "townPayStartPercentile");
-  const end = at("end", "townPayEndPercentile");
-  const years =
-    seed === undefined
-      ? p("townPayTenureYears")
-      : worldLevel(
-          p("townPayTenureYears"),
-          seed,
-          "pay-tenure:years",
-          "jobsWorldTenureYearsSpreadShare",
-        );
+export function townPayPercentile(tenureYears: number): number {
+  const start = p("townPayStartPercentile");
+  const end = p("townPayEndPercentile");
+  const years = p("townPayTenureYears");
   return start + (end - start) * Math.min(1, Math.max(0, tenureYears) / years);
 }
 
-/** A published wage in an area, as this world pays it when a seed is given. */
-function worldWage(
-  annual: number,
-  seed: string | undefined,
-  soc: string,
-  area: string,
-): number {
-  return seed === undefined
-    ? annual
-    : worldLevel(annual, seed, `pay:${soc}:${area}`, "jobsWorldPaySpreadShare");
-}
-
-/** The annual wage at `percentile` in the cells, or null when BLS withheld it. */
+/** The share of a year of average pay at `percentile` in the cells, or null when BLS withheld it. */
 function interpolate(cells: Cells, percentile: number): number | null {
   for (let i = 0; i + 1 < PERCENTILE_POINTS.length; i += 1) {
     const low = PERCENTILE_POINTS[i]!;
@@ -156,48 +58,24 @@ function interpolate(cells: Cells, percentile: number): number | null {
 }
 
 /**
- * The median annual wage for `occupation` in the state or territory where
- * `jurisdictionId` is, from the same BLS tables; the nation's when the state's
- * is withheld; null where BLS publishes none.
- */
-export function stateMedianAnnualWage(
-  occupation: string,
-  jurisdictionId: EntityId | null,
-  seed?: string,
-): number | null {
-  const soc = TOWN_JOB_SOC[occupation];
-  const byArea = soc ? wageTable().get(soc) : undefined;
-  if (!byArea) return null;
-  for (const area of townPayAreas(jurisdictionId)) {
-    if (area !== "US" && !area.startsWith("S")) continue;
-    const median = byArea.get(area)?.[PERCENTILE_POINTS.indexOf(50)];
-    if (median !== null && median !== undefined)
-      return worldWage(median, seed, soc!, area);
-  }
-  return null;
-}
-
-/**
- * The national median annual wage for `occupation` (BLS OEWS, May 2025), or
- * null where BLS publishes none: the average an estimate starts from where a
- * place has no published wage.
+ * The median annual wage for `occupation` in this world: the occupation's place against average
+ * pay times the world's own average pay; null for an occupation the relationship has no row for.
  */
 export function nationalMedianAnnualWage(
   occupation: string,
-  seed?: string,
+  world: PayWorld,
 ): number | null {
   const soc = TOWN_JOB_SOC[occupation];
   const median = soc
-    ? wageTable().get(soc)?.get("US")?.[PERCENTILE_POINTS.indexOf(50)]
+    ? TOWN_PAY_SHAPE[soc]?.[PERCENTILE_POINTS.indexOf(50)]
     : undefined;
   return median === null || median === undefined
     ? null
-    : worldWage(median, seed, soc!, "US");
+    : median * averageYear(world);
 }
 
 export interface TownJobRate {
   readonly soc: string;
-  readonly area: string;
   readonly percentile: number;
   /** Cents an hour, after the minimum-wage floor. */
   readonly hourlyMinor: number;
@@ -205,35 +83,33 @@ export interface TownJobRate {
 }
 
 /**
- * What a job classified as `occupation` in `jurisdictionId` pays an hour for
- * a worker at `percentile`; null when no published wage covers it.
+ * What a job classified as `occupation` pays an hour in this world for a worker at `percentile`;
+ * null when the occupation has no row. Every place in a world opens on the nation's pay for the
+ * work (stopgap `SG-LABOR-pay-place-level-national`): a place's own level comes from its state's
+ * economy once the regional economy runs from 1925, and in play from the place's pay level.
  */
 export function townJobRate(
   occupation: string | null,
-  jurisdictionId: EntityId | null,
   percentile: number,
   /** The minimum wage where the job is, in dollars an hour: the law in force in play (`minimumHourlyAt`, wage-floor.ts), the starting law at an opening (`startingMinimumHourlyAt`, laws-in-force.ts). */
   minimum: number | null,
-  seed?: string,
+  world: PayWorld,
 ): TownJobRate | null {
   const soc = occupation ? TOWN_JOB_SOC[occupation] : undefined;
-  const byArea = soc ? wageTable().get(soc) : undefined;
-  if (!soc || !byArea) return null;
+  const cells = soc ? TOWN_PAY_SHAPE[soc] : undefined;
+  if (!soc || !cells) return null;
   if (minimum === null) return null;
-  for (const area of townPayAreas(jurisdictionId)) {
-    const cells = byArea.get(area);
-    const annual = cells ? interpolate(cells, percentile) : null;
-    if (annual === null) continue;
-    const hourly = worldWage(annual, seed, soc, area) / HOURS_PER_YEAR;
-    return {
-      soc,
-      area,
-      percentile,
-      hourlyMinor: Math.round(Math.max(hourly, minimum) * 100),
-      floored: hourly < minimum,
-    };
-  }
-  return null;
+  const share = interpolate(cells, percentile);
+  if (share === null) return null;
+  // stopgapId: SG-LABOR-pay-place-level-national
+  stopgap("SG-LABOR-pay-place-level-national");
+  const hourly = (share * averageYear(world)) / HOURS_PER_YEAR;
+  return {
+    soc,
+    percentile,
+    hourlyMinor: Math.round(Math.max(hourly, minimum) * 100),
+    floored: hourly < minimum,
+  };
 }
 
 /** The hours a week a town job is paid for. */

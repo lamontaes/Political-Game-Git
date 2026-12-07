@@ -1,5 +1,4 @@
 import {
-  DEFAULT_RESIDENT_EMPLOYMENT,
   openingEmploymentFromRecordedRoles,
   openingJobStart,
   openingTownJobs,
@@ -49,7 +48,6 @@ import {
 } from "./place-lookup";
 import {
   worldMonthlyHouseholdLivingCosts,
-  livingCostsRegionForState,
   LIVING_COSTS_SOURCE,
 } from "./reference/living-costs-data";
 import { openingOrganizationProfiles } from "./opening-org-profiles";
@@ -60,11 +58,11 @@ import {
   townPayPercentile,
   weeklyHoursOf,
 } from "./town-pay";
-import { TOWN_PAY_META } from "./reference/town-pay.generated";
+import { TOWN_PAY_SHAPE_SOURCE } from "./reference/town-pay-shape";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { startingMinimumHourlyAt } from "./laws-in-force";
-import { hudRentRowFor } from "./hud-rents";
+import { FAIR_RENT_SOURCE, hudRentRowFor } from "./hud-rents";
 import { householdDailyCostMinor } from "./household-cost";
-import { TOWN_RENT_META } from "./reference/town-rent.generated";
 import {
   TOWN_RESIDENTS_VERSION,
   townHouseholdPeople,
@@ -584,7 +582,11 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const town = place.context.jurisdiction.id;
   // The floor the opening's pay rests on is the minimum wage the starting law
   // gives on the start date (dollars an hour), not a later year's rate.
-  const startMinimumHourly = startingMinimumHourlyAt(options.seed, place.key, startedAt);
+  const startMinimumHourly = startingMinimumHourlyAt(
+    options.seed,
+    place.key,
+    startedAt,
+  );
   const counties = countyContexts(place);
   const jurisdictions = new Map([[town, place.context.jurisdiction]]);
   if (place.stateJurisdictionKey) {
@@ -604,7 +606,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const mix = householdMixForJurisdiction(town);
   const source = estimatedSource(
     startedAt,
-    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${TOWN_RENT_META.fairMarketRents}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
+    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
     `Generated opening cohort at ${startedAt}; ${mix.basis} household mix held from ACS 2020–2024, identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
   );
   stopgap("SG-P8-family-network-coverage");
@@ -1009,31 +1011,34 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     const hoursDaily = weeklyHoursOf(role) / p("daysPerWeek");
     const percentile = townPayPercentile(
       daysBetween(relationship.startedAt, startedAt) / p("daysPerMeanYear"),
-      options.seed,
     );
+    const payWorld = { seed: options.seed, startedAt: options.startedAt };
     const rate = townJobRate(
       role.occupationClassification,
-      role.locationJurisdictionId,
       percentile,
       startMinimumHourly,
-      options.seed,
+      payWorld,
     );
     const fallbackAnnual = role.occupationClassification
-      ? nationalMedianAnnualWage(role.occupationClassification, options.seed)
+      ? nationalMedianAnnualWage(role.occupationClassification, payWorld)
       : null;
+    // A role with no occupation the pay relationship knows is paid a year of the world's own
+    // median pay.
     const hourlyMinor =
       rate?.hourlyMinor ??
-      (fallbackAnnual === null
-        ? p("fallbackAnnualWageMinor") / p("annualWorkHours")
-        : (fallbackAnnual * p("minorPerDollar")) / p("annualWorkHours"));
+      ((fallbackAnnual ??
+        dollarsOfPayHours(
+          p("annualWorkHours") * p("medianPayShareOfAverage"),
+          options.seed,
+          options.startedAt,
+        )) *
+        p("minorPerDollar")) /
+        p("annualWorkHours");
     if (!rate)
       gaps.add(
         `Estimated pay fallback for ${role.occupationClassification ?? role.title}; retained recorded job, no measured local wage claimed.`,
       );
-    const wageCitation =
-      !rate && fallbackAnnual === null
-        ? PARAMETERS.fallbackAnnualWageMinor!.citation
-        : TOWN_PAY_META.wages;
+    const wageCitation = TOWN_PAY_SHAPE_SOURCE;
     const job: JobInput = {
       id: relationship.id,
       personId: relationship.personId,
@@ -1048,21 +1053,16 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       source: estimatedSource(
         startedAt,
         `${wageCitation} ${employmentSource.citation}`,
-        `${rate ? `SOC ${rate.soc}, area ${rate.area}, percentile ${rate.percentile}` : "National same-occupation median or registered missing-occupation fallback"}; weekly hours from the generated role; calendar-day average. Job tenure, wage and minimum floor are opening proxies, not historical contracts.`,
+        `${rate ? `SOC ${rate.soc}, percentile ${rate.percentile}, the nation's pay for the work` : "National same-occupation median or registered missing-occupation fallback"}; weekly hours from the generated role; calendar-day average. Job tenure, wage and minimum floor are opening proxies, not historical contracts.`,
       ),
     };
     jobs.push(job);
     jobByPerson.set(job.personId, job);
   }
   const countyGeoidByPerson = new Map<string, string>();
-  // A place with no county of its own (an island area's) reads its
-  // state-equivalent's row of the employment table, where the table has one.
-  const stateEquivalent = place.sourceGeoid?.slice(0, 2);
-  const stateEquivalentRow =
-    stateEquivalent &&
-    stateEquivalent in DEFAULT_RESIDENT_EMPLOYMENT.countyCounts
-      ? stateEquivalent
-      : undefined;
+  // A place with no county of its own (an island area's) groups its workers
+  // under its state-equivalent.
+  const stateEquivalentRow = place.sourceGeoid?.slice(0, 2) || undefined;
   for (const plan of plans) {
     const county = counties.find(
       (row) => row.place.context.jurisdiction.id === plan.countyId,
@@ -1273,7 +1273,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   };
   const living = new Map<string, number>();
   const cash = new Map<string, number>();
-  const rent = hudRentRowFor(town, options.seed);
+  const rent = hudRentRowFor(town, options.seed, startedAt);
   if (!rent)
     gaps.add(
       `No HUD shelter budget covers ${place.displayName}; only sourced nonhousing categories retained.`,
@@ -1386,18 +1386,18 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
             : plan.ids.length *
               worldMonthlyHouseholdLivingCosts(
                 options.seed,
-                livingCostsRegionForState(place.stateJurisdictionKey),
+                startedAt,
                 p("one"),
               ).monthlyMinor,
         }
       : worldMonthlyHouseholdLivingCosts(
           options.seed,
-          livingCostsRegionForState(place.stateJurisdictionKey),
+          startedAt,
           plan.ids.length,
         );
     const householdDailyCost = householdDailyCostMinor({
       seed: options.seed,
-      stateKey: place.stateJurisdictionKey,
+      startedAt,
       size: plan.ids.length,
       rent: plan.quarters ? undefined : rent,
       everydayMonthlyMinor: costs.monthlyMinor,
@@ -1416,7 +1416,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
             draw *
               medianTransactionBalance(
                 (dailyPay * p("daysPerMeanYear")) / p("minorPerDollar"),
-                options.seed,
+                { seed: options.seed, startedAt: options.startedAt },
                 // The head is the household's oldest adult.
                 Math.max(
                   ...adults.map((id) =>
@@ -1581,10 +1581,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       : undefined,
     stateKey: place.stateJurisdictionKey ?? undefined,
     // One worker's earnings at the town, as the county's sampled households read them.
-    earnings:
-      placeEarningsOf(place.key, options.seed) ??
-      nationalMedianAnnualWage("occupation:customer-service", options.seed) ??
-      p("zero"),
+    earnings: placeEarningsOf(place.key, options.seed, options.startedAt),
     placeKey: place.key,
     startedAt,
     plans: options.kinHouseholdIds
@@ -1652,7 +1649,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
         ? (placeReferencePopulation(place.sourceGeoid, options.seed)?.source ??
           "not-held")
         : "not-held",
-      livingCostSource: `${LIVING_COSTS_SOURCE}; ${TOWN_RENT_META.fairMarketRents}`,
+      livingCostSource: `${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}`,
       cashSource:
         "Federal Reserve SCF 2022 tables 1/6, families holding transaction accounts; src/core2/starting-cash.ts. No-job household reserve is an explicit expense-buffer estimate.",
       temporaryWorld:
@@ -1974,7 +1971,7 @@ function openingFamilies(input: OpeningFamilyInput): {
   // million a year of pay, no spending).
   // stopgapId: SG-P15-kin-living-cost-region: the region and shelter row are the town's, not the relative's own place's.
   stopgap("SG-P15-kin-living-cost-region");
-  const kinRent = hudRentRowFor(input.town, input.seed);
+  const kinRent = hudRentRowFor(input.town, input.seed, startedAt);
   const kinBirth = new Map(kin.people.map((row) => [row.id, row.birthDate]));
   const kinLiving = new Map<string, number>();
   // Its opening cash: the survey's median balance at one earner's pay, shared
@@ -1993,6 +1990,7 @@ function openingFamilies(input: OpeningFamilyInput): {
       p("zero"),
       adults.length,
       input.seed,
+      startedAt,
       householdBalanceDraw(input.seed, row.id),
       // The head is the household's oldest adult.
       Math.max(
@@ -2004,7 +2002,7 @@ function openingFamilies(input: OpeningFamilyInput): {
     adults.forEach((id, index) => kinCash.set(id, cash[index]!));
     const daily = householdDailyCostMinor({
       seed: input.seed,
-      stateKey: input.stateKey ?? "",
+      startedAt,
       size: row.memberIds.length,
       rent: kinRent,
       parameter: p,

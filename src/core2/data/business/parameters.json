@@ -420,5 +420,41 @@
       "unit": "share of other operating costs",
       "citation": "Vendor rate range per check against the other operating costs of a small online employer."
     }
+  },
+  "businessYearlyExitShare": {
+    "value": 0.0868,
+    "tag": "SOURCED",
+    "citation": "Census Business Dynamics Statistics 2023 release, the nation's establishment exit rate averaged over 2010-2019 and 2022-2023 (pandemic years left out): 8.68% of establishments close in a year (https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023.csv). One national relationship that sizes the year before day one's closures and the opening firms' ages, never a state's rate (owner, Dec 7, 2026: \"No real figures in my game\"); stopgap SG-WORLD-business-exit-share.",
+    "stopgapId": "SG-WORLD-business-exit-share",
+    "spread": {
+      "low": 0.075,
+      "high": 0.108,
+      "unit": "share of businesses closing in a year",
+      "citation": "The 10th to 90th percentile of the states' exit rates in the same release (Census BDS 2023), how far a place's rate runs from the nation's."
+    }
+  },
+  "businessOutsideOwnedJobShare": {
+    "value": 0.617,
+    "tag": "SOURCED",
+    "citation": "Census 2022 Economic Census EC2200SIZESUMU: 61.7% of paid employees work in establishments of multi-unit firms. One national relationship for the share of a town's jobs in firms based outside it, never a state's share (owner, Dec 7, 2026: \"No real figures in my game\"); stopgap SG-WORLD-business-outside-owned-share.",
+    "stopgapId": "SG-WORLD-business-outside-owned-share",
+    "spread": {
+      "low": 0.38,
+      "high": 0.69,
+      "unit": "share of jobs",
+      "citation": "The states' shares of employment in large firms scaled to the national multi-unit share (Census SUSB 2022), lowest to highest of the 50 states and D.C."
+    }
+  },
+  "businessUnionMembershipPct": {
+    "value": 10,
+    "tag": "SOURCED",
+    "citation": "BLS, Union Members 2025 (Current Population Survey): 10.0% of employed wage and salary workers are union members nationally. The membership rate where no right-to-work law stands; a law in force at the opening takes off rightToWorkMembershipPoints (Fortin, Lemieux and Lloyd, NBER 30098). One national relationship, never a state's rate (owner, Dec 7, 2026: \"No real figures in my game\"); stopgap SG-WORLD-business-union-base-rate.",
+    "stopgapId": "SG-WORLD-business-union-base-rate",
+    "spread": {
+      "low": 9.9,
+      "high": 10.8,
+      "unit": "percent of employed wage and salary workers",
+      "citation": "The national rate in the BLS Union Members releases for 2019 through 2025."
+    }
   }
 }

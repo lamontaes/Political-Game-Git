@@ -3783,6 +3783,120 @@
       "now": "src/core2/laws-starting.ts openingAmountRows: the minimum wage a world opens with is what its own century's sessions set (centuryAmount), as a share of the world's own pay",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
+    },
+    {
+      "old": "data/tables/town-deposits.json",
+      "now": "src/core2/modules/credit.ts townBankFor: the town bank's deposits are the banked share (creditDepositShareOfCash) of the cash the world's own households and businesses hold in its place",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The FDIC county deposit table is deleted."
+    },
+    {
+      "old": "scripts/research/compile-fdic-county-deposits.py",
+      "now": "nothing stands in its place: it wrote data/tables/town-deposits.json, deleted with it",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "tests/src/core2/territory-deposits.test.ts",
+      "now": "tests/src/core2/credit-territories.test.ts: the town bank opens on the world's own money in every place",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted FDIC county deposit table."
+    },
+    {
+      "old": "src/core2/data/credit/territories.json",
+      "now": "nothing stands in its place: no place reads a deposit table, so no island needs a fallback",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "src/core2/data/business/bds-rates.json",
+      "now": "src/core2/modules/business.ts yearlyExitShare: one national relationship (businessYearlyExitShare), stopgap SG-WORLD-business-exit-share",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The per-state Census BDS exit rates are deleted."
+    },
+    {
+      "old": "src/core2/data/business/ownership.json",
+      "now": "src/core2/modules/business.ts outsideOwnedShare: one national relationship (businessOutsideOwnedJobShare), stopgap SG-WORLD-business-outside-owned-share",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The per-state multi-unit employment shares are deleted."
+    },
+    {
+      "old": "src/core2/data/business/union-membership.json",
+      "now": "src/core2/union-rate.ts unionMembershipPct: the national base (businessUnionMembershipPct) less the right-to-work points where the world's century left that law in force",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The per-state BLS union membership rates are deleted."
+    },
+    {
+      "old": "src/core2/data/housing/county-neighbors.json",
+      "now": "src/core2/modules/housing.ts withHousingAt: a town's typical rent and home come from its own households' pay (typicalRentMinor, typicalHomeValueMinor), so no county needs its neighbors' published medians",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The ACS county rent, value and tenure tables are deleted."
+    },
+    {
+      "old": "src/core2/reference/town-rent.generated.ts",
+      "now": "src/core2/hud-rents.ts hudRentRowFor: fair rents and income limits are hours of the world's own pay (housingFairRent*PayHours), stopgap SG-WORLD-housing-fair-rent-national",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The HUD FY2025 fair rent and income limit table is deleted."
+    },
+    {
+      "old": "src/core2/reference/living-costs-category-data.ts",
+      "now": "src/core2/data/living-costs/basket.json read by src/core2/reference/living-costs-data.ts worldMonthlyHouseholdLivingCosts: each category is points of the world's own price index",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The regional CES dollar table is deleted."
+    },
+    {
+      "old": "scripts/core2/tooling/rent-sourced-table.ts",
+      "now": "nothing stands in its place: it wrote src/core2/reference/town-rent.generated.ts, deleted with it",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "tests/src/core2/housing-county-neighbors.test.ts",
+      "now": "tests/src/core2/housing-world.test.ts: rents and home values follow the town's own pay",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted county neighbor table."
+    },
+    {
+      "old": "tests/src/core2/housing-county-estimate.test.ts",
+      "now": "tests/src/core2/housing-world.test.ts: rents and home values follow the town's own pay",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted county estimate."
+    },
+    {
+      "old": "tests/src/core2/housing-island-areas.test.ts",
+      "now": "tests/src/core2/housing-opening.test.ts: owners come from a drawn place's own ages in every place, island areas included",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted island-area Census rows."
+    },
+    {
+      "old": "src/core2/reference/town-pay.generated.ts",
+      "now": "src/core2/reference/town-pay-shape.ts read by src/core2/town-pay.ts townJobRate: a job's pay is its occupation's pay shape (years of average pay) times the world's own average pay",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The BLS OEWS area wage table is deleted."
+    },
+    {
+      "old": "src/core2/data/place-earnings-2024.json",
+      "now": "src/core2/residents.ts placeEarningsOf: hours of the world's own average pay (placeEarningsPayHours), stopgap SG-LABOR-place-earnings-national",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The ACS county median earnings table is deleted."
+    },
+    {
+      "old": "src/core2/data/resident-employment-counties.json",
+      "now": "src/core2/opening-employment.ts residentEmploymentRate: the national age pattern of work at the world's own employment (worldEmploymentFactor), stopgap SG-P8-resident-employment-proxy",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The ACS county and island-area employment-by-age table is deleted."
+    },
+    {
+      "old": "tests/src/core2/resident-employment-counties.test.ts",
+      "now": "tests/src/core2/work.test.ts: employment by age follows the world's own employment",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted county employment table."
+    },
+    {
+      "old": "tests/src/core2/island-employment.test.ts",
+      "now": "tests/src/core2/work.test.ts: employment by age follows the world's own employment in every place, island areas included",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted island-area Census rows."
     }
   ]
 }

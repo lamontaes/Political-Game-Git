@@ -29,7 +29,7 @@ import {
 } from "../../../src/core2/past-module";
 import {
   businessesIn,
-  stateExitShare,
+  yearlyExitShare,
 } from "../../../src/core2/modules/business";
 import { publicKnowledgeOf } from "../../../src/core2/past-public";
 import { openThePast } from "../../../src/core2/past";
@@ -260,9 +260,9 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
           date: row.date as string,
         }));
         const expected = Math.round(
-          businessesIn(a, here.placeId).length * stateExitShare(a),
+          businessesIn(a, here.placeId).length * yearlyExitShare(a),
         );
-        // No more closures than the state's exit share of the town's firms.
+        // No more closures than the yearly exit share of the town's firms.
         expect(closures.length, where).toBeLessThanOrEqual(expected);
         for (const closure of closures) {
           expect(closure.date < opening, closure.id).toBe(true);

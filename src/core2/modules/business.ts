@@ -43,12 +43,8 @@ import type {
   PreStartModule,
   PreStartWindow,
 } from "../pre-start";
-import bdsRates from "../data/business/bds-rates.json" with { type: "json" };
-import ownership from "../data/business/ownership.json" with { type: "json" };
 import openingFinance from "../data/opening-finance.json" with { type: "json" };
-import regions from "../data/regional/regions.json" with { type: "json" };
-import { DEFAULT_BUSINESS_BOOKS_DATA, worldBookRatio } from "../business-books";
-import { worldRate } from "../world-draw";
+import { DEFAULT_BUSINESS_BOOKS_DATA, bookRatio } from "../business-books";
 import { businessName, businessNameContext } from "../business-names";
 import type { BusinessBooksState } from "../budgets-treasury";
 import {
@@ -238,28 +234,23 @@ function option(share: number, reasons: Record<string, number>): ActOffer {
 
 const OUTSIDE_FIRM = "outside-firm";
 
-/** The published share of the state's employment in multi-establishment firms (Census): calibration for the world's draw and its checks. */
-export function publishedOutsideOwnedShare(api: CoreAPI): number {
-  const usps = core(api).placeMetadata?.housingState ?? "";
-  return (
-    (ownership.byState as Record<string, number>)[usps] ?? ownership.national
-  );
-}
-
-/** This world's share of jobs in outside-owned firms: the published share moved by the world's own draw (owner, Oct 27: realistic, not real). */
+/**
+ * The share of a town's jobs in firms based outside it: one national relationship (the share of
+ * paid employees in establishments of multi-unit firms, Census 2022 Economic Census), the same in
+ * every world and place, never a state's published share (owner, Dec 7, 2026: "No real figures in
+ * my game").
+ * stopgapId: SG-WORLD-business-outside-owned-share — replaced by ownership from the world's own
+ * firms: which of them grew branches elsewhere and which a firm from another place bought.
+ */
 export function outsideOwnedShare(api: CoreAPI): number {
-  return worldRate(
-    publishedOutsideOwnedShare(api),
-    core(api).seed,
-    "business-world:outside-owned",
-    "businessWorldOutsideOwnedSpreadShare",
-  );
+  api.stopgap("SG-WORLD-business-outside-owned-share");
+  return api.parameter("businessOutsideOwnedJobShare");
 }
 
 /**
  * The opening's businesses that belong to firms based outside the town: the
  * largest by staff, in order, until their share of the town's jobs reaches
- * the state's share of employment in multi-establishment firms (Census).
+ * the share of jobs in firms based elsewhere (`outsideOwnedShare`).
  * Their parent is the place's outside account.
  */
 function outsideOwned(api: CoreAPI): Map<string, string> {
@@ -1885,8 +1876,7 @@ function annualOutflowsMinor(
   );
   return kind
     ? book.annualDemandMinor *
-        (api.parameter("one") -
-          worldBookRatio(core(api).seed, kind, "margin", api.parameter))
+        (api.parameter("one") - bookRatio(kind, "margin", api.parameter))
     : 0;
 }
 
@@ -1948,7 +1938,7 @@ function prospectMonthly(api: CoreAPI, market: Market): number {
   if (!kind) return 0;
   return (
     ((market.demandMinor / (market.incumbents.length + 1)) *
-      worldBookRatio(core(api).seed, kind, "margin", api.parameter)) /
+      bookRatio(kind, "margin", api.parameter)) /
     api.parameter("macroMonthsPerYear")
   );
 }
@@ -1961,7 +1951,7 @@ function startupCost(api: CoreAPI, market: Market): number {
   if (!kind) return 0;
   return (
     ((market.demandMinor / (market.incumbents.length + 1)) *
-      (1 - worldBookRatio(core(api).seed, kind, "margin", api.parameter)) *
+      (1 - bookRatio(kind, "margin", api.parameter)) *
       api.parameter("businessStartupMonthsOfCosts")) /
     api.parameter("macroMonthsPerYear")
   );
@@ -2510,11 +2500,10 @@ function found(
     (row) => row.id === kindId,
   )!;
   const annualPayrollMinor =
-    annualDemandMinor * worldBookRatio(c.seed, kind, "payrollShare", p);
+    annualDemandMinor * bookRatio(kind, "payrollShare", p);
   const annualOtherCostsMinor = Math.max(
     0,
-    annualDemandMinor * (1 - worldBookRatio(c.seed, kind, "margin", p)) -
-      annualPayrollMinor,
+    annualDemandMinor * (1 - bookRatio(kind, "margin", p)) - annualPayrollMinor,
   );
   api.addBusinessBooks({
     organizationId: id,
@@ -2579,7 +2568,7 @@ function found(
           founderId,
           equityMinor: funded,
           monthlyProfitMinor:
-            (annualDemandMinor * worldBookRatio(c.seed, kind, "margin", p)) /
+            (annualDemandMinor * bookRatio(kind, "margin", p)) /
             p("macroMonthsPerYear"),
         })
       : 0;
@@ -2701,39 +2690,17 @@ export function enrollBusinessOwner(
   });
 }
 
-const BDS = bdsRates as unknown as {
-  states: Record<string, { entryPct: number; exitPct: number }>;
-  nationExitPct: number;
-};
-const FIPS_OF_USPS = new Map(
-  (regions.regions as { stateFips: string; stateUsps: string }[]).map((row) => [
-    row.stateUsps,
-    row.stateFips,
-  ]),
-);
-
-/** The published share of the state's businesses that close in a year (BDS), the nation's where the state has none: calibration for the world's draw and its checks. */
-export function publishedStateExitShare(api: CoreAPI): number {
-  const usps = core(api).placeMetadata?.housingState ?? "";
-  return (
-    (BDS.states[FIPS_OF_USPS.get(usps) ?? ""]?.exitPct ?? BDS.nationExitPct) /
-    api.parameter("macroHundred")
-  );
-}
-
 /**
- * The share of this world's businesses that close in a year: the state's
- * published rate moved by the world's own draw (owner, Oct 27: realistic,
- * not real). A base rate that checks totals and sizes the past years'
- * closures; no one business's closing is rolled from it.
+ * The share of a town's businesses that close in a year, sizing the past year's closures and the
+ * opening firms' ages: one national relationship (Census Business Dynamics Statistics), the same in
+ * every world and place, never a state's published rate (owner, Dec 7, 2026: "No real figures in my
+ * game"). No one business's closing is rolled from it.
+ * stopgapId: SG-WORLD-business-exit-share — replaced by closures the world's own century made: each
+ * firm closing from its own books, cash and demand as the business engine closes one in play.
  */
-export function stateExitShare(api: CoreAPI): number {
-  return worldRate(
-    publishedStateExitShare(api),
-    core(api).seed,
-    "business-world:exit-rate",
-    "businessWorldExitRateSpreadShare",
-  );
+export function yearlyExitShare(api: CoreAPI): number {
+  api.stopgap("SG-WORLD-business-exit-share");
+  return api.parameter("businessYearlyExitShare");
 }
 
 /** A place's open businesses with their kind and headcount, for sizing the closures of the year before day one. */
@@ -2758,8 +2725,8 @@ export function businessesIn(
 
 /**
  * Businesses before the start (M1-14): every opening business gets a founding
- * date, so firms have ages. In a steady state where the state's businesses
- * exit at its BDS rate x a year, the share at least a years old is (1 - x)^a;
+ * date, so firms have ages. In a steady state where businesses exit at the
+ * yearly share x (`yearlyExitShare`), the share at least a years old is (1 - x)^a;
  * the largest businesses are the oldest. Foundings inside the window are
  * dated history; the businesses that closed are named by the past's one
  * closures writer (`buildPastClosures`, src/core2/past-business.ts).
@@ -2771,7 +2738,7 @@ function businessHistory(
 ): void {
   const c = core(api),
     p = (key: string) => api.parameter(key);
-  const exit = stateExitShare(api);
+  const exit = yearlyExitShare(api);
   const firms = [...c.finance.businesses.values()]
     .filter((book) => !book.closedAt)
     .map((book) => ({
@@ -2791,8 +2758,8 @@ function businessHistory(
   const source = {
     tag: "ESTIMATED" as const,
     asOf: c.date,
-    citation: (bdsRates as { source: { citation: string } }).source.citation,
-    estimatedFrom: `Ages from the state's establishment exit rate (${(exit * 100).toFixed(1)}% a year); the largest businesses are the oldest.`,
+    citation: BUSINESS_PARAMETERS.businessYearlyExitShare!.citation,
+    estimatedFrom: `Ages from the yearly share of businesses that close (${(exit * 100).toFixed(1)}% a year); the largest businesses are the oldest.`,
   };
   firms.forEach((firm, i) => {
     const q = (i + 0.5) / firms.length;

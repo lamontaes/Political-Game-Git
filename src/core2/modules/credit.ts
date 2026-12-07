@@ -7,19 +7,14 @@
  * conserving credit writer. Bank books are recorded monthly.
  */
 import { placeStateKey } from "../place-map";
-import countyRows from "../../../data/tables/local-business-counts.json" with { type: "json" };
-import depositRows from "../../../data/tables/town-deposits.json" with { type: "json" };
-import regions from "../data/regional/regions.json" with { type: "json" };
-import { placeCountyPopulationShares } from "../place-map";
-import { corePlaceByKey } from "../place-lookup";
 import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import creditData from "../data/credit/credit.json" with { type: "json" };
-import territoryData from "../data/credit/territories.json" with { type: "json" };
 import creditParameters from "../data/credit/parameters.json" with { type: "json" };
 import smallDollarData from "../data/credit/small-dollar.json" with { type: "json" };
 import type { Parameter } from "../parameters";
 import { stopgap } from "../stopgaps";
-import { worldLevel } from "../world-draw";
+import { RESIDENTS_KIND } from "../residents-constants";
+import { dollarsOfPayHours } from "../world-opening-scale";
 import type {
   Affect,
   CoreAPI,
@@ -71,110 +66,53 @@ export const CREDIT_PARAMETERS = creditParameters as unknown as Readonly<
 >;
 const p0 = (key: string) => CREDIT_PARAMETERS[key]!.value;
 
-function table(text: string): Map<string, string> {
-  return new Map(
-    text.split(";").map((row) => {
-      const at = row.indexOf(":");
-      return [row.slice(0, at), row.slice(at + 1)];
-    }),
-  );
-}
-const COUNTY_POPULATION = table(countyRows.COUNTY_BUSINESS_ROWS);
-const COUNTY_DEPOSITS = table(depositRows.FDIC_COUNTY_DEPOSITS);
-const TERRITORY_FIPS: ReadonlyMap<string, string> = new Map(
-  territoryData.territories.map((row) => [
-    row.stateJurisdictionKey,
-    row.stateFips,
-  ]),
-);
-const TERRITORY_PEOPLE = new Map(
-  (regions.regions as { stateFips: string; kind: string; population: number }[])
-    .filter((row) => row.kind === "territory")
-    .map((row) => [row.stateFips, row.population]),
-);
-/** Deposits a place's people hold where no county table covers it: its territory's FDIC deposits per resident, else the nation's. */
-function fallbackDeposits(usps: string | undefined): number | undefined {
-  const fips = usps ? TERRITORY_FIPS.get(usps) : undefined;
-  const sum = (filter: (county: string) => boolean) => {
-    let total = 0;
-    for (const [county, value] of COUNTY_DEPOSITS)
-      if (filter(county)) total += Number(value) || 0;
-    return total;
-  };
-  const people = fips ? TERRITORY_PEOPLE.get(fips) : undefined;
-  const own = fips ? sum((county) => county.startsWith(fips)) : 0;
-  if (own > 0 && people) return own / people;
-  let nationPeople = 0;
-  for (const [county, row] of COUNTY_POPULATION)
-    if (COUNTY_DEPOSITS.has(county))
-      nationPeople += Number(row.split(",")[0]) || 0;
-  return nationPeople > 0 ? sum(() => true) / nationPeople : undefined;
-}
-
 export interface TownBank {
   organizationId: string;
   placeId: string;
-  county: string;
   depositsMinor: number;
   openingEquityMinor: number;
 }
 
-/** The town's community bank: the town's population share of its county's FDIC deposits, holding its own equity as cash. */
+/**
+ * The cash the world's own households and businesses hold in a place on day one: its full
+ * people's, its counted households' pooled account (already the sum of the households it stands
+ * for) and its businesses'.
+ */
+function placeCashMinor(input: CoreInput, placeId: string): number {
+  const businesses = new Set(
+    (input.finance?.businesses ?? []).map((book) => book.organizationId),
+  );
+  let total = 0;
+  for (const person of input.people)
+    if (person.placeId === placeId) total += Math.max(0, person.liquidMinor);
+  for (const row of input.organizations)
+    if (
+      row.placeId === placeId &&
+      (row.kind === RESIDENTS_KIND || businesses.has(row.id))
+    )
+      total += Math.max(0, row.liquidMinor);
+  return total;
+}
+
+/**
+ * The town's community bank, in the place with the most organizations: its deposits are the share
+ * of the cash the world's own households and businesses hold there that sits in a bank
+ * (`creditDepositShareOfCash`), never a county's published deposits (owner, Dec 7, 2026: "No real
+ * figures in my game"), and it holds its own equity as cash.
+ */
 export function townBankFor(input: CoreInput): TownBank | undefined {
-  const key = input.placeMetadata?.placeKey;
-  const place = key ? corePlaceByKey(key) : null;
-  const geoid = place?.sourceGeoid ?? "";
-  const county =
-    geoid.length === "SSPPPPP".length
-      ? [...placeCountyPopulationShares(geoid)].sort(
-          (a, b) => (b[1] ?? 0) - (a[1] ?? 0),
-        )[0]?.[0]
-      : geoid;
-  let deposits = county ? Number(COUNTY_DEPOSITS.get(county)) : NaN;
-  let countyPeople = county
-    ? Number(COUNTY_POPULATION.get(county)?.split(",")[0])
-    : NaN;
-  // The town's recorded population, else the people the opening generated for it.
-  const recorded = Number(input.placeMetadata?.referencePopulation);
-  const townPeople =
-    recorded > 0
-      ? recorded
-      : input.people.length +
-        (input.residents?.households ?? []).reduce(
-          (n, row) => n + row.people.length,
-          0,
-        );
-  if (!(townPeople > 0)) return undefined;
-  if (!(deposits > 0) || !(countyPeople > 0)) {
-    // No county deposit row for this place (American Samoa has no FDIC branch): deposits per resident, estimated.
-    stopgap("SG-WORLD-credit-island-deposits");
-    const perPerson = fallbackDeposits(placeStateKey(key) ?? undefined);
-    if (!perPerson) return undefined;
-    deposits = perPerson * townPeople;
-    countyPeople = townPeople;
-  }
   const counts = new Map<string, number>();
   for (const row of input.organizations)
     counts.set(row.placeId, (counts.get(row.placeId) ?? 0) + 1);
   const placeId = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (!placeId) return undefined;
-  // The county's published deposits are the center; this world's banks hold a
-  // level drawn from its seed (realistic, not real; owner, Oct 27).
   const depositsMinor = Math.round(
-    worldLevel(
-      deposits,
-      input.seed,
-      "world-deposits-level",
-      "worldDepositsSpreadShare",
-    ) *
-      p0("creditDepositsInThousands") *
-      p0("creditMinorPerDollar") *
-      (Math.min(townPeople, countyPeople) / countyPeople),
+    placeCashMinor(input, placeId) * p0("creditDepositShareOfCash"),
   );
+  if (!(depositsMinor > 0)) return undefined;
   return {
     organizationId: `organization:bank:${placeId}`,
     placeId,
-    county: county ?? placeStateKey(placeId) ?? "",
     depositsMinor,
     openingEquityMinor: Math.round(
       depositsMinor * p0("creditBankEquityShareOfDeposits"),
@@ -225,7 +163,7 @@ export interface SmallDollarLender extends SmallDollarTerms {
   households: number;
   /** Households that borrow in a year, from the sourced share. */
   borrowers: number;
-  /** The year's loans written, drawn from the world's seed around the sourced volume. */
+  /** The year's loans written: borrowers times loans a year times each loan's hours of this world's pay. */
   annualVolumeMinor: number;
   /** The cash the lender lends from: the year's volume over the turns of its cash. */
   capitalMinor: number;
@@ -244,9 +182,9 @@ function townHouseholds(input: CoreInput, placeId: string): number {
  * The town's small-dollar lender, or nothing where its state's law ends them.
  * Its yearly volume is the households that borrow (the FDIC's share of
  * households using a payday loan in a year, scaled to where lenders operate
- * by Pew) times the loans and dollars a borrower takes (Pew), moved by a
- * level drawn from the world's seed so no two worlds open on the same figure
- * (owner, Oct 27). Its cash is that volume over the turns a year gives it.
+ * by Pew) times the loans a borrower takes and each loan's size, hours of
+ * this world's own opening pay (Pew's average loan over the nation's average
+ * hourly earnings). Its cash is that volume over the turns a year gives it.
  */
 export function smallDollarLenderFor(
   input: CoreInput,
@@ -261,15 +199,14 @@ export function smallDollarLenderFor(
     p0("smallDollarBorrowerHouseholdShare") *
     p0("smallDollarAllowedUseRatio");
   const annualVolumeMinor = Math.round(
-    worldLevel(
-      borrowers *
-        p0("smallDollarLoansPerBorrowerYear") *
-        p0("smallDollarLoanDollars") *
-        p0("creditMinorPerDollar"),
-      input.seed,
-      "world-small-dollar-volume",
-      "worldSmallDollarVolumeSpreadShare",
-    ),
+    borrowers *
+      p0("smallDollarLoansPerBorrowerYear") *
+      dollarsOfPayHours(
+        p0("smallDollarLoanPayHours"),
+        input.seed,
+        input.startedAt,
+      ) *
+      p0("creditMinorPerDollar"),
   );
   const capitalMinor = Math.round(
     annualVolumeMinor / p0("smallDollarCapitalTurnsPerYear"),
@@ -279,7 +216,12 @@ export function smallDollarLenderFor(
   // have no high-cost lender at all; they would borrow at the nearest place's.
   if (
     capitalMinor <
-    p0("smallDollarMinimumLoanDollars") * p0("creditMinorPerDollar")
+    dollarsOfPayHours(
+      p0("smallDollarMinimumLoanPayHours"),
+      input.seed,
+      input.startedAt,
+    ) *
+      p0("creditMinorPerDollar")
   ) {
     stopgap("SG-WORLD-small-dollar-no-storefront-town");
     return undefined;
@@ -304,7 +246,7 @@ export function withTownBank(input: CoreInput): CoreInput {
     tag: "ESTIMATED",
     asOf: input.startedAt,
     citation: creditData.source.citation,
-    estimatedFrom: `The town's population share of county ${bank.county}'s deposits, times the median small bank's equity share.`,
+    estimatedFrom: `${(p0("creditDepositShareOfCash") * 100).toFixed(0)} percent of the cash the place's households and businesses hold, banked, times the median small bank's equity share.`,
   };
   return {
     ...input,
@@ -337,7 +279,7 @@ export function withTownBank(input: CoreInput): CoreInput {
                 asOf: input.startedAt,
                 citation:
                   "FDIC 2023 National Survey of Unbanked and Underbanked Households (Table 5.2); Pew, Payday Lending in America (2012); CFPB, Payday Loans and Deposit Advance Products (2013).",
-                estimatedFrom: `${Math.round(lender.households)} households times the ${(p0("smallDollarBorrowerHouseholdShare") * 100).toFixed(1)} percent that borrow (FDIC) scaled by ${p0("smallDollarAllowedUseRatio")} where lenders operate (Pew), ${p0("smallDollarLoansPerBorrowerYear")} loans of $${p0("smallDollarLoanDollars")} each a year (Pew), moved by this world's level, over ${p0("smallDollarCapitalTurnsPerYear")} turns of its cash a year.`,
+                estimatedFrom: `${Math.round(lender.households)} households times the ${(p0("smallDollarBorrowerHouseholdShare") * 100).toFixed(1)} percent that borrow (FDIC) scaled by ${p0("smallDollarAllowedUseRatio")} where lenders operate (Pew), ${p0("smallDollarLoansPerBorrowerYear")} loans a year (Pew) of ${p0("smallDollarLoanPayHours")} hours of this world's average pay each, over ${p0("smallDollarCapitalTurnsPerYear")} turns of its cash a year.`,
               },
             },
           ]
@@ -1983,7 +1925,11 @@ function askStorefront(run: ApplicationRun, quote: ShortfallQuote): void {
         Math.min(ask * reach.factor, run.lenderRoom / household.weight),
       );
   const minimum =
-    p("smallDollarMinimumLoanDollars") * p("creditMinorPerDollar");
+    dollarsOfPayHours(
+      p("smallDollarMinimumLoanPayHours"),
+      c.seed,
+      c.startedAt,
+    ) * p("creditMinorPerDollar");
   const principal = offered >= minimum ? offered : 0;
   const loanId = `loan:small-dollar:${household.id}:${c.date}`;
   store(api)

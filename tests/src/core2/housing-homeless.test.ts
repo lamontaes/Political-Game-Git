@@ -5,13 +5,13 @@
  * foreclosure to the same statuses. Recorded fixtures for the edge cases;
  * the played year runs through `buildBenchWorld` in the tests below.
  */
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { searchCorePlaces } from "../../../src/core2/place-lookup";
 import foreclosureData from "../../../src/core2/data/housing/foreclosure.json" with { type: "json" };
 import shelterData from "../../../src/core2/data/housing/shelter-beds.json" with { type: "json" };
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
@@ -24,8 +24,6 @@ import {
   housingStatusOf,
   reviewHomeless,
   shelterBeds,
-  shelterRateFor,
-  publishedShelterRateFor,
   type HousingStatusRow,
 } from "../../../src/core2/housing-homeless";
 import type { CoreInput, PersonInput, Source } from "../../../src/core2/types";
@@ -197,11 +195,10 @@ describe("where an evicted household goes", () => {
     expect(run("tenant")).toBe(place);
   });
 
-  it("else to a shelter bed while the place has one (HUD's state rate times its people), else to the street", () => {
-    // The world's own year-round beds per 10,000 for New York (the published
-    // rate moved once by the fixture's seed): the smallest place whose people
-    // give one bed.
-    const rate = shelterRateFor("NY", "homeless-fixture");
+  it("else to a shelter bed while the place has one (the nation's rate times its people), else to the street", () => {
+    // The nation's year-round beds per 10,000 (a relationship, the same in
+    // every place): the smallest place whose people give one bed.
+    const rate = shelterData.nationalBedsPer10k;
     const filler = Math.ceil(10_000 / rate) - 2;
     const beds = Math.floor(((filler + 2) * rate) / 10_000);
     expect(beds).toBe(1);
@@ -427,78 +424,28 @@ describe("an owner who stops paying the mortgage", () => {
   });
 });
 
-describe("shelter beds per 10,000 by place", () => {
-  it("gives American Samoa and the Marianas the island-area median, not the nation's rate", () => {
-    const islands = ["GU", "PR", "VI"]
-      .map((k) => (shelterData.bedsPer10k as Record<string, number>)[k]!)
-      .sort((a, b) => a - b);
-    for (const usps of ["AS", "MP"]) {
-      expect(publishedShelterRateFor(usps), usps).toBe(islands[1]);
-      expect(publishedShelterRateFor(usps), usps).toBeLessThan(
-        shelterData.nationalBedsPer10k,
-      );
-    }
-    expect(publishedShelterRateFor("GU")).toBe(6.18);
-    expect(publishedShelterRateFor("NY")).toBe(shelterData.bedsPer10k.NY);
-  });
-});
-
-describe("shelter beds in a drawn island area", () => {
-  it("the beds the eviction path reads in American Samoa or the Marianas are the island-area median per 10,000", () => {
+describe("shelter beds in a drawn place", () => {
+  it("the beds the eviction path reads are the nation's rate per 10,000 times the place's own people", () => {
     const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-    const pool = ["US-AS", "US-MP"]
-      .flatMap((state) =>
-        searchCorePlaces("", Number.MAX_SAFE_INTEGER, {
-          stateJurisdictionKey: state,
-        }).map((p) => ({ key: p.key, usps: state.slice(3) })),
-      )
-      .sort((a, b) => a.key.localeCompare(b.key));
-    expect(pool.length).toBeGreaterThan(0);
-    // Redraw (bounded) until a place is big enough that the two rates give
-    // different beds: a village of fifty has none either way.
-    const tried: string[] = [];
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      const place =
-        pool[
-          parseInt(
-            createHash("sha256")
-              .update(`${seed}:shelter:${attempt}`)
-              .digest("hex")
-              .slice(0, 8),
-            16,
-          ) % pool.length
-        ]!;
-      setBookkeeping(false);
-      const { core } = buildBenchWorld(`${seed}:${attempt}`, gameStartDate(), {
-        twoLevel: true,
-        placeKey: place.key,
-      });
-      const api = coreAPI(core);
-      const town = lawChain(api).townPlaceId;
-      const counts = housingStatusCounts(api, town);
-      const people =
-        counts.housed +
-        counts["doubled-up"] +
-        counts.sheltered +
-        counts.unsheltered;
-      const median = (
-        shelterData.estimated as Record<string, { bedsPer10k: number }>
-      )[place.usps]!.bedsPer10k;
-      const beds = shelterBeds(api, town, place.usps);
-      const national = Math.floor(
-        (people * shelterData.nationalBedsPer10k) / 10_000,
-      );
-      expect(beds, place.key).toBe(Math.floor((people * median) / 10_000));
-      tried.push(`${place.key}: ${people} people, ${beds} beds`);
-      if (national <= beds) continue;
-      process.stdout.write(
-        `SHELTER ${place.key}, seed ${seed}:${attempt}: ${people} people, ${beds} beds at ${median} per 10,000 (the nation's rate would give ${national})\n`,
-      );
-      return;
-    }
-    throw new Error(
-      `no drawn island-area place large enough to tell the rates apart in 8 draws (seed ${seed}): ${tried.join("; ")}`,
+    const drawn = drawPlace(seed, "housing-homeless-shelter-beds");
+    setBookkeeping(false);
+    const { core } = buildBenchWorld(drawn.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: drawn.key,
+    });
+    const api = coreAPI(core);
+    const town = lawChain(api).townPlaceId;
+    const counts = housingStatusCounts(api, town);
+    const people =
+      counts.housed +
+      counts["doubled-up"] +
+      counts.sheltered +
+      counts.unsheltered;
+    const beds = shelterBeds(api, town);
+    const where = `${drawn.name} (${drawn.key}), seed ${drawn.seed}`;
+    expect(people, where).toBeGreaterThan(0);
+    expect(beds, where).toBe(
+      Math.floor((people * shelterData.nationalBedsPer10k) / 10_000),
     );
-    // An island-area opening built in under 30 seconds on a 4-core container; up to 8 of them.
   }, 300_000);
 });

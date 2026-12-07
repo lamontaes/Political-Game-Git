@@ -15,7 +15,7 @@ import {
   runScheduledWork,
 } from "../../../src/core2/modules/work";
 import {
-  publishedResidentEmploymentRate,
+  residentEmploymentRate,
   DEFAULT_RESIDENT_EMPLOYMENT,
 } from "../../../src/core2/opening-employment";
 import type {
@@ -135,33 +135,13 @@ function cashWorkSnapshot(core: CoreState) {
 
 describe("recorded opening work boundary", () => {
   it("uses actual age resident denominators below full employment and source labels", () => {
+    const world = { seed: "work-boundary", startedAt: "2026-01-01" };
     for (const row of DEFAULT_RESIDENT_EMPLOYMENT.nationalAgeRows) {
-      const result = publishedResidentEmploymentRate(
-        p(row.minimumAgeParameter),
-        undefined,
-      )!;
+      const result = residentEmploymentRate(p(row.minimumAgeParameter), world)!;
       expect(result.rate).toBeGreaterThan(p("zero"));
       expect(result.rate).toBeLessThan(p("one"));
-      expect(result.basis).toContain("tunable-missing-county");
+      expect(result.basis).toContain("world's own employment");
     }
-    const ageRow = DEFAULT_RESIDENT_EMPLOYMENT.countyAgeRows[p("zero")]!;
-    const local = publishedResidentEmploymentRate(
-      p(ageRow.minimumAgeParameter),
-      "fixture-geoid",
-      {
-        ...DEFAULT_RESIDENT_EMPLOYMENT,
-        countyCounts: {
-          "fixture-geoid": {
-            [ageRow.id]: {
-              civilianPopulation: String(p("percent")),
-              employed: String(p("percent") / p("two")),
-            },
-          },
-        },
-      },
-    )!;
-    expect(local.rate).toBe(p("one") / p("two"));
-    expect(local.basis).toBe("county-ACS-civilian-age");
   });
 
   it("counts periodic overnight date portions without calling them whole shifts", () => {

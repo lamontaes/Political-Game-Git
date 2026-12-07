@@ -28,15 +28,8 @@ import {
 } from "../../../src/core2/gov-rules/place-population";
 import { CREDIT_MODULE_ID } from "../../../src/core2/modules/credit";
 import { worldGoods } from "../../../src/core2/modules/place-prices";
-import goodsData from "../../../src/core2/data/prices/goods.json" with { type: "json" };
-import {
-  medianTransactionBalance,
-  publishedTransactionBalance,
-} from "../../../src/core2/starting-cash";
-import {
-  publishedMonthlyHouseholdLivingCosts,
-  worldMonthlyHouseholdLivingCosts,
-} from "../../../src/core2/reference/living-costs-data";
+import { medianTransactionBalance } from "../../../src/core2/starting-cash";
+import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
 import { worldBenefitMonthlyMinor } from "../../../src/core2/opening-income";
 import {
   privateShareOf,
@@ -70,12 +63,9 @@ import {
   conditionPrevalence,
 } from "../../../src/core2/condition-pack";
 import { coreAPI } from "../../../src/core2/state";
-import { seasonalStaffing } from "../../../src/core2/modules/jobs";
-import { residentsRuntime } from "../../../src/core2/modules/residents";
-import seasonal from "../../../src/core2/data/jobs/seasonal.json" with { type: "json" };
 import {
   DEFAULT_RESIDENT_EMPLOYMENT,
-  publishedResidentEmploymentRate,
+  residentEmploymentRate,
   type OpeningEmploymentAllocation,
 } from "../../../src/core2/opening-employment";
 import { parameter } from "../../../src/core2/parameters";
@@ -83,36 +73,19 @@ import {
   corePlaceByKey,
   searchCorePlaces,
 } from "../../../src/core2/place-lookup";
-import PLACE_EARNINGS from "../../../src/core2/data/place-earnings-2024.json" with { type: "json" };
-import {
-  placeEarningsOf,
-  publishedPlaceEarnings,
-} from "../../../src/core2/residents";
+import { placeEarningsOf } from "../../../src/core2/residents";
 import { TOWN_JOB_SOC } from "../../../src/core2/reference/town-job-soc";
-import {
-  publishedTownWorkplaceWeights,
-  townWorkplaceWeights,
-} from "../../../src/core2/town-employment-mix";
 import {
   nationalMedianAnnualWage,
   townJobRate,
-  townPayAreas,
   townPayPercentile,
 } from "../../../src/core2/town-pay";
+import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import {
-  publishedHudRentRowFor,
-  publishedHudStateRentRow,
-  hudRentRowFor,
-  hudStateRentRow,
-} from "../../../src/core2/hud-rents";
-import {
-  permitRates,
-  publishedPermitRates,
-} from "../../../src/core2/housing-construction";
-import {
-  publishedShelterRateFor,
-  shelterRateFor,
-} from "../../../src/core2/housing-homeless";
+  dollarsOfPayHours,
+  worldEmploymentFactor,
+} from "../../../src/core2/world-opening-scale";
+import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import { pastPriceRatio } from "../../../src/core2/housing-price-path";
 import { housingMacroParameter } from "../../../src/core2/modules/housing";
 import { publishedHomePriceRatio } from "../../../scripts/research/home-price-fit";
@@ -120,24 +93,8 @@ import {
   worldRateFactor,
   type BaseRateTable,
 } from "../../../src/core2/world-base-rates";
-import {
-  DEFAULT_BUSINESS_BOOKS_DATA,
-  publishedBookRatio,
-  worldBookRatio,
-  type BookRatio,
-} from "../../../src/core2/business-books";
 import unitPriceData from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
 import newsData from "../../../data/research/press/local-news-2026.json" with { type: "json" };
-import {
-  publishedUnionRatePct,
-  worldUnionRatePct,
-} from "../../../src/core2/union-rate";
-import {
-  outsideOwnedShare,
-  publishedOutsideOwnedShare,
-  publishedStateExitShare,
-  stateExitShare,
-} from "../../../src/core2/modules/business";
 import {
   CAMPAIGNS_MODULE_ID,
   publishedUnitPrice,
@@ -170,6 +127,9 @@ import type { CoreState } from "../../../src/core2/types";
 /** Audit rows still copied, by the pool item that fixes each. */
 export const NOT_YET: Readonly<Record<string, readonly number[]>> = {
   "world-disasters-from-conditions": [41],
+  // The town's sector mix (row 12) is its county's table read as shares,
+  // until the world's regional economy grows a place's industries.
+  "SG-LABOR-sector-mix-county-table": [12],
 };
 // Drawn, each with its own two-world test: row 6 in housing-world.test.ts,
 // rows 39 and 40 in outcome-bases-world.test.ts, row 50 in
@@ -438,183 +398,92 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     // Row 7, the old core's county median home value, is checked beside its
     // reader (the old engine's county-home-value-world.test.ts): nothing here
     // imports the old core.
-    // Row 8: HUD fair market rents and the very low income limit, the place's
-    // area (the state's average where HUD has none) at every bedroom count.
-    const rows = (
-      read: (s?: string) => ReturnType<typeof hudStateRentRow> | null,
-    ) => ({
-      mine: read(a.seed)!,
-      real: read()!,
-      other: read(b.seed)!,
-    });
-    const area = rows((s) =>
-      s === undefined
-        ? (publishedHudRentRowFor(jurisdiction) ??
-          publishedHudStateRentRow(place.state))
-        : (hudRentRowFor(jurisdiction, s) ?? hudStateRentRow(place.state, s)),
+    // Row 8: HUD fair market rents and the income limits are hours of this
+    // world's own pay on its first day (owner, Dec 7, 2026: "No real figures
+    // in my game"), so worlds on different pay open on different rows and no
+    // published row is read. Row 9's shelter beds and permits are now the
+    // nation's relationships per person (SG-WORLD-housing-shelter-beds-national,
+    // SG-WORLD-housing-permits-national), with no state table to copy.
+    const hud = (core: CoreState) =>
+      hudRentRowFor(jurisdiction, core.seed, core.startedAt);
+    const mine = hud(a);
+    expect(mine.rents[2], `${where} HUD two-bedroom rent: world pay`).toBe(
+      Math.round(
+        dollarsOfPayHours(
+          housingParameters.housingFairRentTwoBedroomPayHours.value,
+          a.seed,
+          a.startedAt,
+        ),
+      ),
     );
-    // One factor moves an area's whole row and each cell is rounded to the
-    // dollar, so two worlds with close factors can share a cell (Cataula,
-    // Georgia, seed 80e1c5b9f2b35bea: a $924 studio in both). Each cell is
-    // off the published one (the floor share guarantees it); the worlds'
-    // rows, income limits included, differ as a whole.
-    area.mine.rents.forEach((rent, bedrooms) =>
-      expect(
-        rent,
-        `${where} HUD rent, ${bedrooms} bedrooms (${area.mine.area}): published`,
-      ).not.toBe(area.real.rents[bedrooms]!),
-    );
-    const whole = (row: typeof area.mine) =>
+    const whole = (row: typeof mine) =>
       JSON.stringify([row.rents, row.veryLow4, row.low4]);
-    expect(
-      whole(area.mine),
-      `${where} HUD row (${area.mine.area}): other world`,
-    ).not.toBe(whole(area.other));
-    // Row 9: shelter beds and permits per the state's people.
-    differs(
-      `shelter beds per 10,000 in ${usps}`,
-      shelterRateFor(usps, a.seed),
-      publishedShelterRateFor(usps),
-      shelterRateFor(usps, b.seed),
+    expect(whole(mine), `${where} HUD row: other world`).not.toBe(
+      whole(hud(b)),
     );
-    for (const kind of ["singlePerThousand", "multiPerThousand"] as const)
-      differs(
-        `permits ${kind} in ${usps}`,
-        permitRates(usps, a.seed)[kind],
-        publishedPermitRates(usps)[kind],
-        permitRates(usps, b.seed)[kind],
-      );
   });
 
-  it("seasonal staffing, employment rates, pay, sector mix and place earnings (audit rows 4, 10, 11, 12, 13)", () => {
-    const differs = (
-      what: string,
-      mine: number,
-      real: number,
-      other: number,
-    ) => {
-      expect(mine, `${where} ${what}: published`).not.toBe(real);
-      expect(mine, `${where} ${what}: other world`).not.toBe(other);
-    };
-    // Row 4: each industry's season (the age bands' unemployment ratios are gone: the opening's jobless come from the people's own entry choice).
-    for (const kind of Object.keys(seasonal.kinds)) {
-      const at = (s?: string) =>
-        seasonalStaffing(kind, "2027-07-15", "2027-01-15", s);
-      differs(`season of ${kind}`, at(a.seed), at(), at(b.seed));
-    }
-    // Row 10: every age band's employed share, read from the opening's receipt.
-    const bands = (core: CoreState) =>
-      new Map(
-        (
-          JSON.parse(
-            core.placeMetadata!.openingEmploymentReceipt!,
-          ) as OpeningEmploymentAllocation["receipt"]
-        ).ageTargets.map((row) => [row.key, row]),
-      );
-    const rowsA = bands(a),
-      rowsB = bands(b);
-    expect(rowsA.size, where).toBeGreaterThan(0);
-    for (const [key, row] of rowsA) {
-      const [county, ageId] = key.split(":") as [string, string];
-      const def = [
-        ...DEFAULT_RESIDENT_EMPLOYMENT.countyAgeRows,
-        ...DEFAULT_RESIDENT_EMPLOYMENT.nationalAgeRows,
-      ].find((r) => r.id === ageId)!;
-      const real = publishedResidentEmploymentRate(
-        parameter(def.minimumAgeParameter),
-        county === "missing-county" ? undefined : county,
+  it("employment rates, pay and place earnings come from each world's own economy (audit rows 10, 11, 13)", () => {
+    // Row 4, each industry's season, is a relationship of one month to the
+    // next (the shape of its year), the same in every world; row 12, the
+    // town's sector mix, is still its county's table read as shares
+    // (SG-LABOR-sector-mix-county-table). Owner, Dec 7, 2026: "Real pay,
+    // jobs... come from the world".
+    const worldA = { seed: a.seed, startedAt: a.startedAt },
+      worldB = { seed: b.seed, startedAt: b.startedAt };
+    // Row 10: every age band's employed share, read from the opening's
+    // receipt, is the nation's age pattern at this world's own employment.
+    const receipt = JSON.parse(
+      a.placeMetadata!.openingEmploymentReceipt!,
+    ) as OpeningEmploymentAllocation["receipt"];
+    expect(receipt.ageTargets.length, where).toBeGreaterThan(0);
+    for (const row of receipt.ageTargets) {
+      const ageId = row.key.split(":").at(-1)!;
+      const def = DEFAULT_RESIDENT_EMPLOYMENT.nationalAgeRows.find(
+        (r) => r.id === ageId,
       )!;
-      differs(
-        `employed share ${key}`,
-        row.rate,
-        real.rate,
-        rowsB.get(key)?.rate ?? NaN,
+      const age = parameter(def.minimumAgeParameter);
+      expect(row.rate, `${where} employed share ${row.key}`).toBeCloseTo(
+        residentEmploymentRate(age, worldA)!.rate,
+        12,
       );
     }
-    // Row 11: pay for every occupation in the place, and the tenure rule.
-    const jurisdiction = corePlaceByKey(place.key)!.context.jurisdiction.id;
-    const localA: number[] = [],
-      localB: number[] = [];
+    expect(
+      worldEmploymentFactor(a.seed, a.startedAt),
+      `${where} employment: other world`,
+    ).not.toBe(worldEmploymentFactor(b.seed, b.startedAt));
+    // Row 11: pay for every occupation is its place against average pay
+    // times the world's own average pay, so two worlds pay differently.
+    const payA: number[] = [],
+      payB: number[] = [];
     for (const occupation of Object.keys(TOWN_JOB_SOC)) {
-      const national = nationalMedianAnnualWage(occupation);
-      if (national !== null)
-        differs(
-          `national pay ${occupation}`,
-          nationalMedianAnnualWage(occupation, a.seed)!,
-          national,
-          nationalMedianAnnualWage(occupation, b.seed)!,
+      const annual = nationalMedianAnnualWage(occupation, worldA);
+      if (annual === null) continue;
+      payA.push(annual);
+      payB.push(nationalMedianAnnualWage(occupation, worldB)!);
+      const hourly = townJobRate(occupation, 50, 0, worldA)?.hourlyMinor;
+      if (hourly !== undefined)
+        expect(hourly, `${where} pay ${occupation}`).toBe(
+          Math.round((annual / 2080) * 100),
         );
-      const local = (s?: string) =>
-        townJobRate(occupation, jurisdiction, 50, 0, s)?.hourlyMinor;
-      if (local() !== undefined) {
-        expect(
-          local(a.seed),
-          `${where} local pay ${occupation}: published`,
-        ).not.toBe(local());
-        localA.push(local(a.seed)!);
-        localB.push(local(b.seed)!);
-      }
     }
-    // An hourly rate rounds to the cent, so two worlds can share one
-    // occupation's rate (Southgate, Michigan, seed 724f31c69c6190c5: a hotel
-    // clerk at $17.18 in both); the worlds' local pay differs as a whole. A
-    // territory outside the BLS wage areas has no local rate for any
-    // occupation, so its row is empty in both worlds for a data reason and
-    // its jobs read the national pay checked above (Leusoali'i, American
-    // Samoa, seed 1564c1a4803378be).
-    if (localA.length === 0)
-      expect(
-        townPayAreas(jurisdiction),
-        `${where} local pay: empty with a wage area`,
-      ).toEqual([]);
-    else
-      expect(localA.join(), `${where} local pay: other world`).not.toBe(
-        localB.join(),
-      );
-    for (const years of [0, 5, 20])
-      differs(
-        `pay percentile at ${years} years`,
-        townPayPercentile(years, a.seed),
-        townPayPercentile(years),
-        townPayPercentile(years, b.seed),
-      );
-    // Row 12: the weight of every workplace kind the town's mix puts jobs in.
-    const real = publishedTownWorkplaceWeights(jurisdiction);
-    const wa = townWorkplaceWeights(jurisdiction, a.seed),
-      wb = townWorkplaceWeights(jurisdiction, b.seed);
-    for (const [kind, weight] of real)
-      if (weight > 0)
-        differs(
-          `workplace weight ${kind}`,
-          wa.get(kind)!,
-          weight,
-          wb.get(kind)!,
-        );
-    // Row 13: median earnings of every place with a published figure.
-    for (const key of Object.keys(PLACE_EARNINGS.byPlace))
-      differs(
-        `place earnings ${key}`,
-        placeEarningsOf(key, a.seed)!,
-        publishedPlaceEarnings(key)!,
-        placeEarningsOf(key, b.seed)!,
-      );
-    // The played world reads it: the counted workers the opening left unplaced
-    // are paid the place's median earnings as this world draws them. The
-    // residents engine re-spreads a flow's workers over the jobless records it
-    // finds (modules/residents.ts, unplacedPerWorker), so the pay a worker is
-    // checked against the published figure, not to the cent against the draw.
-    const earned = publishedPlaceEarnings(place.key);
-    const flows = [...(residentsRuntime(a)?.flows.values() ?? [])].filter(
-      (flow) =>
-        flow.id.startsWith("residents:unplaced-wages:") &&
-        (flow.unplacedWorkers ?? 0) > 0,
+    expect(payA.length, where).toBeGreaterThan(0);
+    expect(payA.join(), `${where} pay: other world`).not.toBe(payB.join());
+    expect(townPayPercentile(0), where).toBeLessThan(townPayPercentile(20));
+    // Row 13: a place's median earnings are hours of this world's own pay.
+    const earningsA = placeEarningsOf(place.key, a.seed, a.startedAt),
+      earningsB = placeEarningsOf(place.key, b.seed, b.startedAt);
+    expect(earningsA, `${where} place earnings`).toBeCloseTo(
+      dollarsOfPayHours(
+        parameter("placeEarningsPayHours"),
+        a.seed,
+        a.startedAt,
+      ),
+      6,
     );
-    if (earned !== undefined)
-      for (const flow of flows) {
-        const annual =
-          (flow.amountMinor * 365) / (14 * (flow.unplacedWorkers ?? 1)) / 100;
-        expect(annual, `${where} ${flow.id}`).not.toBeCloseTo(earned, 0);
-      }
+    expect(earningsA, `${where} place earnings: other world`).not.toBe(
+      earningsB,
+    );
   });
 
   it("each world's birth, moving, chronic-condition and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
@@ -662,7 +531,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       // counted-moves.ts reads no ACS mover table since Pins family 29: its
       // rates are the country tier's, its arrivals from abroad the tier's month.
       "modules/health.ts",
-      "modules/moves.ts",
+      // modules/moves.ts reads no world factor since F5 (Dec 7, 2026): a
+      // move's rate is its life stage's, the world draw retired.
       "school-outcomes.ts",
     ])
       expect(
@@ -680,24 +550,25 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       ).toContain("worldRateFactor(");
   });
   it("household money: opening cash, living costs and goods, Social Security, the town bank, private schools (audit rows 14 to 18)", () => {
+    // Row 14: a family's balance is the share a family at its standing
+    // against this world's own average pay keeps, so the same pay stands
+    // differently in two worlds.
     const pay = 60_000;
-    const cash = (core: CoreState) => medianTransactionBalance(pay, core.seed);
-    expect(cash(a), `${where} row 14`).not.toBe(
-      publishedTransactionBalance(pay),
-    );
+    const cash = (core: CoreState) =>
+      medianTransactionBalance(pay, {
+        seed: core.seed,
+        startedAt: core.startedAt,
+      });
     expect(cash(a), `${where} row 14`).not.toBe(cash(b));
-    const region = "national" as const;
+    // Row 15: living costs and goods are points of this world's own price
+    // index on its first day, so two worlds' baskets differ; no published
+    // dollar is read.
     const living = (core: CoreState) =>
-      worldMonthlyHouseholdLivingCosts(core.seed, region, 3).monthlyMinor;
-    expect(living(a), `${where} row 15`).not.toBe(
-      publishedMonthlyHouseholdLivingCosts(region, 3).monthlyMinor,
-    );
+      worldMonthlyHouseholdLivingCosts(core.seed, core.startedAt, 3)
+        .monthlyMinor;
     expect(living(a), `${where} row 15`).not.toBe(living(b));
     const fuel = (core: CoreState) =>
-      worldGoods(core.seed).goods.fuel.ceAnnualMinor;
-    expect(fuel(a), `${where} row 15 goods`).not.toBe(
-      goodsData.goods.fuel.ceAnnualMinor,
-    );
+      worldGoods(core.seed, core.startedAt).goods.fuel.ceAnnualMinor;
     expect(fuel(a), `${where} row 15 goods`).not.toBe(fuel(b));
     const benefit = (core: CoreState) =>
       worldBenefitMonthlyMinor(190_000, core.seed);
@@ -782,53 +653,9 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("business closures and outside ownership, union membership, IRS ratios, local news outlets and campaign prices (audit rows 21, 22, 24, 26, 27)", () => {
-    const differs = (
-      what: string,
-      mine: number,
-      real: number,
-      other: number,
-    ) => {
-      expect(mine, `${where} ${what}: published`).not.toBe(real);
-      expect(mine, `${where} ${what}: other world`).not.toBe(other);
-    };
+  it("local news outlets and campaign prices (audit rows 26, 27)", () => {
     const apiA = coreAPI(a),
       apiB = coreAPI(b);
-    // Row 21: the share of businesses that close in a year, and of jobs in outside-owned firms.
-    differs(
-      "exit share",
-      stateExitShare(apiA),
-      publishedStateExitShare(apiA),
-      stateExitShare(apiB),
-    );
-    differs(
-      "outside-owned share",
-      outsideOwnedShare(apiA),
-      publishedOutsideOwnedShare(apiA),
-      outsideOwnedShare(apiB),
-    );
-    // Row 22: the state's union membership rate.
-    const state = a.placeMetadata?.housingState;
-    differs(
-      "union rate",
-      worldUnionRatePct(a.seed, state),
-      publishedUnionRatePct(state),
-      worldUnionRatePct(b.seed, state),
-    );
-    // Row 24: margin, payroll share and sales-sensitive cost share of every kind of business.
-    const p = housingMacroParameter;
-    for (const kind of DEFAULT_BUSINESS_BOOKS_DATA.kinds)
-      for (const which of [
-        "margin",
-        "payrollShare",
-        "salesCostShare",
-      ] as BookRatio[])
-        differs(
-          `${kind.id} ${which}`,
-          worldBookRatio(a.seed, kind, which, p),
-          publishedBookRatio(kind, which, p),
-          worldBookRatio(b.seed, kind, which, p),
-        );
     // Row 26: outlets of each kind across the states' counts (a town that has the whole state's share).
     const places = Object.values(
       (newsData as unknown as { places: Record<string, PlaceNews> }).places,

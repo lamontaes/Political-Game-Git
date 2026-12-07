@@ -12,7 +12,7 @@
  * stopgapId: SG-GOV-REACH-A-union-dues
  */
 import { daysBetweenText as daysBetween } from "./kernel/dates";
-import { worldUnionRatePct } from "./union-rate";
+import { RIGHT_TO_WORK_QUESTION, unionMembershipPct } from "./union-rate";
 import type { CoreAPI, CoreState } from "./types";
 import { lawChain, lawInForce } from "./modules/laws-reads";
 import { residentsRuntime } from "./residents-reads";
@@ -21,7 +21,7 @@ import { lawApplied } from "./law-reach/applied";
 import { reachParameter } from "./law-reach/group-a-reads";
 import { REACH_A_MODULE_ID } from "./law-reach/group-a-records-constants";
 
-export const RTW_KEY = "us-policy-positions:labor-workforce.right-to-work";
+export const RTW_KEY = RIGHT_TO_WORK_QUESTION;
 
 export interface RtwRow {
   readonly id: string;
@@ -49,9 +49,9 @@ export function membershipPoints(row: RtwRow, date: string): number {
   return row.startPoints + (target - row.startPoints) * done;
 }
 
-function localRate(api: CoreAPI): number {
-  const core = api.state as CoreState;
-  return worldUnionRatePct(core.seed, core.placeMetadata?.housingState);
+/** The membership rate the local's dues were set from: the world's own, with the law that stood at the opening. */
+function localRate(row: RtwRow): number {
+  return unionMembershipPct(row.baseline === 1);
 }
 
 /** Whether a level of the town's chain has the right-to-work law in force today. */
@@ -69,8 +69,8 @@ function duesFlows(api: CoreAPI) {
   );
 }
 
-/** The town's working people who belong to a union, from the state's membership rate. */
-function duesPayers(api: CoreAPI): number {
+/** The town's working people who belong to a union, at the membership rate the dues were set from. */
+function duesPayers(api: CoreAPI, row: RtwRow): number {
   const core = api.state as CoreState;
   const town = lawChain(api).townPlaceId;
   const inTown = (organizationId: string) =>
@@ -86,7 +86,7 @@ function duesPayers(api: CoreAPI): number {
       inTown(job.organizationId)
     )
       employed += 1;
-  return Math.round((employed * localRate(api)) / 100);
+  return Math.round((employed * localRate(row)) / 100);
 }
 
 /** Set each local's dues to the membership the law has brought it to. */
@@ -94,12 +94,12 @@ export function setUnionDues(api: CoreAPI, row: RtwRow): RtwRow {
   const core = api.state as CoreState;
   const factor = Math.max(
     0,
-    1 + membershipPoints(row, core.date) / localRate(api),
+    1 + membershipPoints(row, core.date) / localRate(row),
   );
   const base: Record<string, number> = { ...row.baseMinor };
   const standing = rightToWorkStands(api);
   const flows = duesFlows(api);
-  const members = flows.length ? duesPayers(api) : 0;
+  const members = flows.length ? duesPayers(api, row) : 0;
   for (const flow of flows) {
     base[flow.id] ??= flow.amountMinor;
     const before = flow.amountMinor;

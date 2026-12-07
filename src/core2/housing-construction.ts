@@ -25,7 +25,8 @@ import { transferCash } from "./budgets-treasury";
 import { lawApplied } from "./law-reach/applied";
 import { townOutsideOf } from "./opening-outside-market";
 import type { CoreAPI, CoreState, Source } from "./types";
-import { housingWorldOffset } from "./housing-prices";
+import { stopgap } from "./stopgaps";
+import { dollarsOfPriceUnits } from "./world-opening-scale";
 import { CONSTRUCTION_LAW_KEYS } from "./housing-construction-constants";
 import { type ProjectRow, type StockRow } from "./housing-writes";
 export { takeNewHome } from "./housing-writes";
@@ -55,41 +56,18 @@ export function openingZoning(): Zoning {
   };
 }
 
-/** The state's building permits per thousand people in this world: the published rates (Census Building Permits Survey) moved once by the world's own offset (owner, Oct 27: realistic, not real). */
-export function permitRates(
-  usps: string,
-  seed: string,
-): {
+/**
+ * Building permits per thousand people a year: the nation's rate (Census
+ * Building Permits Survey 2024 over Vintage 2024 population), one relationship
+ * for every place until a town's own builders start from their own books.
+ */
+export function permitRates(): {
   singlePerThousand: number;
   multiPerThousand: number;
 } {
-  const published = publishedPermitRates(usps);
-  const share =
-    1 +
-    housingWorldOffset(
-      seed,
-      `permits:${usps}`,
-      "housingWorldPermitSpreadShare",
-    );
-  return {
-    singlePerThousand: published.singlePerThousand * share,
-    multiPerThousand: published.multiPerThousand * share,
-  };
-}
-
-/** The state's published permits per thousand people (calibration). */
-export function publishedPermitRates(usps: string): {
-  singlePerThousand: number;
-  multiPerThousand: number;
-} {
-  return (
-    (
-      construction.byState as Record<
-        string,
-        { singlePerThousand: number; multiPerThousand: number }
-      >
-    )[usps] ?? construction.national
-  );
+  // stopgapId: SG-WORLD-housing-permits-national
+  stopgap("SG-WORLD-housing-permits-national");
+  return construction.national;
 }
 
 /**
@@ -229,7 +207,7 @@ export function buildMonth(
   const z = row.zoning;
   const elasticity = p("housingSupplyElasticity"),
     landElasticity = p("housingLandStartsElasticity");
-  const rates = permitRates(input.usps, c.seed);
+  const rates = permitRates();
   const perMonth = residentsOf(c, input.placeId) / 1000 / MONTHS;
   const priceLevel = input.priceLevel / openingPriceLevel;
   // Houses: today's value against today's cost, relative to the opening's.
@@ -413,7 +391,15 @@ export function buildMonth(
     construction.single.constructionCostShare *
     (1 + (z.allElectric ? construction.single.allElectricCostChange : 0));
   const buildingUnits = Math.max(1, Math.round(p("housingUnitsPerBuilding")));
-  const unitCost = construction.multi.costPerUnitMinor * priceLevel;
+  // What an apartment costs to build on day one, from this world's own prices.
+  const unitCost =
+    dollarsOfPriceUnits(
+      construction.multi.costPerUnitPriceUnits,
+      c.seed,
+      c.startedAt,
+    ) *
+    100 *
+    priceLevel;
   if (input.backfill) {
     // The months before the opening, oldest first, at today's rates.
     // Where a town stands partway to its next building is seeded from the

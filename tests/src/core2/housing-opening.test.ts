@@ -3,8 +3,11 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
-import { withHousing } from "../../../src/core2/modules/housing";
-import housingData from "../../../src/core2/data/housing/housing.json" with { type: "json" };
+import { hudRentRowFor } from "../../../src/core2/hud-rents";
+import {
+  ownerShareAtAge,
+  withHousing,
+} from "../../../src/core2/modules/housing";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -145,45 +148,37 @@ describe(`opening homes in ${place.name} (seed ${seed})`, () => {
   });
 });
 
-describe(`a place whose survey reads all owners (seed ${seed})`, () => {
-  it("still has renters, the share pulled toward its county's by sample size", () => {
-    const geoids = new Set<string>(
-      Object.entries(housingData.placeTenure as Record<string, number[]>)
-        .filter(([, [homes, owned]]) => homes >= 100 && owned === homes)
-        .map(([geoid]) => geoid),
+describe(`a drawn place's owners come from its own households' ages (seed ${seed})`, () => {
+  it("opens the owners the nation's owning-by-age line gives its households, and still has renters", () => {
+    const drawn = drawPlace(seed, "core2-housing-owners-by-age");
+    const opening = input(drawn, 100);
+    const town = corePlaceByKey(drawn.key)!.context.jurisdiction.id;
+    const year = Number(start.slice(0, 4));
+    const expected = Math.round(
+      opening.people
+        .filter((person) => person.placeId === town)
+        .reduce(
+          (sum, person) =>
+            sum + ownerShareAtAge(year - Number(person.birthDate.slice(0, 4))),
+          0,
+        ),
     );
-    const tried: string[] = [];
-    for (let attempt = 0; attempt < 400; attempt++) {
-      const drawn = drawPlace(seed, `core2-housing-allowned-${attempt}`);
-      const geoid = corePlaceByKey(drawn.key)?.sourceGeoid;
-      if (!tried.includes(drawn.key)) tried.push(drawn.key);
-      if (!geoid || !geoids.has(geoid)) continue;
-      const dwellings = dwellingsOf(withHousing(input(drawn, 100)));
-      expect(
-        dwellings.some((row) => row[1] === "rent"),
-        `${drawn.name} (${drawn.key}) has no renters, seed ${seed}`,
-      ).toBe(true);
-      return;
-    }
-    throw new Error(
-      `no drawn place reads all owned in 400 draws; places tried: ${tried.join(", ")} (seed ${seed})`,
+    const dwellings = dwellingsOf(withHousing(opening));
+    const where = `${drawn.name} (${drawn.key}), seed ${seed}`;
+    expect(dwellings.filter((row) => row[1] === "own").length, where).toBe(
+      expected,
     );
+    expect(
+      dwellings.some((row) => row[1] === "rent"),
+      `${where} has no renters`,
+    ).toBe(true);
   });
 });
 
-describe(`the played bench world of a place whose survey reads all owned (seed ${seed})`, () => {
+describe(`the played bench world of a drawn place (seed ${seed})`, () => {
   it("has counted renters whose rent flows are settled in the first weeks", () => {
-    const geoids = new Set<string>(
-      Object.entries(housingData.placeTenure as Record<string, number[]>)
-        .filter(([, [homes, owned]]) => homes >= 100 && owned === homes)
-        .map(([geoid]) => geoid),
-    );
-    const tried: string[] = [];
-    for (let attempt = 0; attempt < 400; attempt++) {
-      const drawn = drawPlace(seed, `core2-housing-allowned-world-${attempt}`);
-      const geoid = corePlaceByKey(drawn.key)?.sourceGeoid;
-      if (!tried.includes(drawn.key)) tried.push(drawn.key);
-      if (!geoid || !geoids.has(geoid)) continue;
+    {
+      const drawn = drawPlace(seed, "core2-housing-counted-rent-world");
       const world = buildBenchWorld(drawn.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: drawn.key,
@@ -202,16 +197,12 @@ describe(`the played bench world of a place whose survey reads all owned (seed $
         paid.length,
         `counted rent flows settled in ${where}: first is ${rents[0]!.id}`,
       ).toBeGreaterThan(0);
-      return;
     }
-    throw new Error(
-      `no drawn place reads all owned in 400 draws; places tried: ${tried.join(", ")} (seed ${seed})`,
-    );
   }, 600_000);
 });
 
-describe(`opening renter leases have per-household rent and due-day spread across 3 drawn places (seed ${seed})`, () => {
-  it("gives zero-income opening renters distinct rents and distinct due days of the month", () => {
+describe(`opening renter leases take the world's rent and a due-day spread across 3 drawn places (seed ${seed})`, () => {
+  it("gives zero-income opening renters the world's own fair rent and distinct due days of the month", () => {
     const checked: string[] = [];
     const passedOver: string[] = [];
     for (let attempt = 0; attempt < 40 && checked.length < 3; attempt++) {
@@ -235,13 +226,21 @@ describe(`opening renter leases have per-household rent and due-day spread acros
         passedOver.push(`${label} (${leases.length} renters)`);
         continue;
       }
-      const distinctRents = new Set(leases.map((row) => row.amountMinor));
+      // With no recorded income in town, the typical rent is this world's own
+      // fair rent for a two-bedroom home, never a published rent.
+      const fairRentMinor =
+        hudRentRowFor(
+          corePlaceByKey(drawn.key)!.context.jurisdiction.id,
+          drawSeed,
+          start,
+        ).rents[2]! * 100;
       const dueDays = leases.map((row) => Number(row.dueAt.slice(8, 10)));
       const distinctDueDays = new Set(dueDays);
-      expect(
-        distinctRents.size,
-        `${label}: zero-income renters should not all share one rent (${leases.map((r) => r.amountMinor).join(", ")})`,
-      ).toBeGreaterThan(1);
+      for (const row of leases)
+        expect(
+          Math.abs(row.amountMinor - fairRentMinor),
+          `${label}: zero-income renter ${row.householdId} pays ${row.amountMinor}, the world's fair rent is ${fairRentMinor}`,
+        ).toBeLessThanOrEqual(1);
       expect(
         distinctDueDays.size,
         `${label}: opening leases should not all share one due day (${dueDays.join(", ")})`,
@@ -251,7 +250,7 @@ describe(`opening renter leases have per-household rent and due-day spread acros
         expect(day, `${label}: due day in 1..28`).toBeLessThanOrEqual(28);
       }
       checked.push(
-        `${label} (${leases.length} renters, ${distinctRents.size} distinct rents, ${distinctDueDays.size} distinct due days)`,
+        `${label} (${leases.length} renters at ${fairRentMinor} cents, ${distinctDueDays.size} distinct due days)`,
       );
     }
     expect(checked.length).toBe(3);

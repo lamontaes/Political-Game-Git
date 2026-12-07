@@ -42,8 +42,8 @@
       "by": "src/core2/gov-rules/place-population.ts worldPopulationOf: the published count moved by the world's offset (worldPopulationSpreadShare)"
     },
     "town.jobsMix": {
-      "made": "world-offset",
-      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: County Business Patterns mix moved by the world's offset (jobsWorldSectorMixSpreadShare)"
+      "made": "real-data",
+      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the county's County Business Patterns mix read as shares (stopgap SG-LABOR-sector-mix-county-table, until the world's regional economy sets it)"
     },
     "town.employersOfKind": {
       "made": "constant",
@@ -229,10 +229,6 @@
       "made": "generation",
       "what": "How a person looks"
     },
-    "src/core2/business-books.ts#worldBookRatio": {
-      "made": "world-offset",
-      "what": "A business's book ratios"
-    },
     "src/core2/campaign-views.ts#normalOf": {
       "made": "ad-hoc-draw",
       "what": "Voters' support in campaign views (stand-in, SG-GOV-views-stand-in)",
@@ -378,10 +374,6 @@
       "what": "When construction starts, a hash",
       "replace": "The builder's own record"
     },
-    "src/core2/housing-prices.ts#housingWorldOffset": {
-      "made": "world-offset",
-      "what": "Home prices and rents"
-    },
     "src/core2/jobs-elsewhere.ts#opening": {
       "made": "ad-hoc-draw",
       "what": "Layoff, quit, find and retire pulls for people living elsewhere",
@@ -404,14 +396,6 @@
       "made": "world-offset",
       "what": "Treasury cash on day one"
     },
-    "src/core2/modules/business.ts#outsideOwnedShare": {
-      "made": "world-offset",
-      "what": "Share of businesses owned outside town"
-    },
-    "src/core2/modules/business.ts#stateExitShare": {
-      "made": "world-offset",
-      "what": "Business closings in the state"
-    },
     "src/core2/modules/counted-demotion.ts#demotionDays": {
       "made": "ad-hoc-draw",
       "what": "When filled-in people fold back into the counts, a hash",
@@ -431,14 +415,6 @@
       "made": "generation",
       "what": "Names of filled-in movers",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/modules/credit.ts#smallDollarLenderFor": {
-      "made": "world-offset",
-      "what": "Small-dollar lender's terms"
-    },
-    "src/core2/modules/credit.ts#townBankFor": {
-      "made": "world-offset",
-      "what": "The town bank's terms"
     },
     "src/core2/modules/health.ts#lateConditions": {
       "made": "generation",
@@ -464,14 +440,6 @@
       "what": "Turnover pull: who quits or is let go (SG-LABOR-turnover-fixed-rate)",
       "replace": "Demand from the world's own records"
     },
-    "src/core2/modules/jobs.ts#seasonalStaffing": {
-      "made": "world-offset",
-      "what": "Seasonal staffing"
-    },
-    "src/core2/modules/jobs.ts#vacancyDays": {
-      "made": "world-offset",
-      "what": "Days a job stays open"
-    },
     "src/core2/modules/offices.ts#electionBehind": {
       "made": "generation",
       "what": "The share each official won by last time, where the research has no record of the race: the world's fine seeded unit inside the office kind's winner-share band",
@@ -496,14 +464,6 @@
       "made": "ad-hoc-draw",
       "what": "Couples meeting and parting, a seeded pull",
       "replace": "The pair's own time together and closeness"
-    },
-    "src/core2/modules/place-prices.ts#bounded": {
-      "made": "world-offset",
-      "what": "A place's prices"
-    },
-    "src/core2/modules/place-prices.ts#level": {
-      "made": "world-offset",
-      "what": "A place's prices"
     },
     "src/core2/modules/press.ts#draw": {
       "made": "world-offset",
@@ -589,10 +549,6 @@
       "made": "ad-hoc-draw",
       "what": "When a worker started their job, a hash",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/opening-employment.ts#residentEmploymentRate": {
-      "made": "world-offset",
-      "what": "Residents' employment rate"
     },
     "src/core2/opening-income-funding.ts#id": {
       "made": "id",
@@ -821,10 +777,6 @@
       "what": "A paper's masthead or a station's call sign",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/reference/living-costs-data.ts#worldMonthlyHouseholdLivingCosts": {
-      "made": "world-offset",
-      "what": "Living costs"
-    },
     "src/core2/regional-model.ts#own": {
       "made": "world-offset",
       "what": "The region's economy"
@@ -833,10 +785,6 @@
       "made": "generation",
       "what": "Which households are kept as the representative sample, a hash order",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/residents.ts#placeEarningsOf": {
-      "made": "world-offset",
-      "what": "Earnings in the place"
     },
     "src/core2/shared-history.ts#group": {
       "made": "ad-hoc-draw",
@@ -847,14 +795,6 @@
       "made": "generation",
       "what": "A sibling's given name, distinct from the others",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/starting-cash.ts#medianTransactionBalance": {
-      "made": "world-offset",
-      "what": "Opening cash levels"
-    },
-    "src/core2/town-employment-mix.ts#<anonymous>": {
-      "made": "world-offset",
-      "what": "The town's mix of industries"
     },
     "src/core2/town-households.ts#partnerIdentity": {
       "made": "ad-hoc-draw",
@@ -870,22 +810,6 @@
       "made": "ad-hoc-draw",
       "what": "Ages and children in a household: typed ranges (partner within 6 years, 1 to 3 children)",
       "replace": "ACS household size and age tables"
-    },
-    "src/core2/town-pay.ts#at": {
-      "made": "world-offset",
-      "what": "Pay levels"
-    },
-    "src/core2/town-pay.ts#townPayPercentile": {
-      "made": "world-offset",
-      "what": "Pay percentiles"
-    },
-    "src/core2/town-pay.ts#worldWage": {
-      "made": "world-offset",
-      "what": "Wages"
-    },
-    "src/core2/union-rate.ts#worldUnionRatePct": {
-      "made": "world-offset",
-      "what": "Union membership rate"
     },
     "src/core2/world-base-rates.ts#worldRateFactor": {
       "made": "world-offset",

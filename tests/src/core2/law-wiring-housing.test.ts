@@ -82,16 +82,14 @@ const DAYS = Number(process.env.HOUSING_DAYS ?? 420);
 const HELPED_DAYS = 45;
 
 /**
- * The apartments a place of this size would start in the days played, at its
- * state's permit rate. The zoning laws act on apartment buildings, so a place
- * that would start fewer than one building has none to follow.
+ * The apartments a place of this size would start in the days played, at the
+ * nation's permit rate. The zoning laws act on apartment buildings, so a
+ * place that would start fewer than one building has none to follow.
  */
-function apartmentsPermitted(usps: string, people: number): number {
-  const rates =
-    (construction.byState as Record<string, { multiPerThousand: number }>)[
-      usps
-    ] ?? construction.national;
-  return (rates.multiPerThousand * (people / 1000) * DAYS) / 365;
+function apartmentsPermitted(people: number): number {
+  return (
+    (construction.national.multiPerThousand * (people / 1000) * DAYS) / 365
+  );
 }
 const UNITS_PER_BUILDING = housingParameters.housingUnitsPerBuilding.value;
 
@@ -358,10 +356,7 @@ function play(
     !figures.rentMinor
   )
     return `no subject: ${figures.renters} renters, ${landlords} landlords, home value ${figures.homeValueMinor}, rent ${figures.rentMinor}`;
-  const apartments = apartmentsPermitted(
-    core.placeMetadata?.housingState ?? "",
-    people,
-  );
+  const apartments = apartmentsPermitted(people);
   if (apartments < UNITS_PER_BUILDING)
     return `no subject: about ${Math.round(apartments)} apartments permitted in ${DAYS} days (${people} people)`;
 

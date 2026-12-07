@@ -4,8 +4,8 @@
  * closed first, as records with a kind, a name, a former owner, the workers
  * and a date, for the news archive and for the people they touched.
  *
- * How many: the state's yearly exit share (BDS, the business engine's own
- * figure) of the town's businesses is the expected total, which only sizes the
+ * How many: the yearly share of businesses that close (`yearlyExitShare`, the
+ * business engine's own figure) of the town's businesses is the expected total, which only sizes the
  * year and is capped by the owners who could have retired. Which kinds: the
  * town's kinds in proportion to how many it has now (largest remainder, kinds
  * in id order). Who: the owner's age pull toward closing is the business
@@ -20,7 +20,7 @@ import {
   businessesIn,
   BUSINESS_MODULE_ID,
   ownerOf,
-  stateExitShare,
+  yearlyExitShare,
 } from "./modules/business";
 import businessData from "./data/business/business.json" with { type: "json" };
 import { businessName, businessNameContext } from "./modules/business";
@@ -84,7 +84,7 @@ export function buildPastClosures(
   if (!api.state.modules.has(BUSINESS_MODULE_ID)) return [];
   const firms = businessesIn(api, town.townPlaceId);
   if (!firms.length) return [];
-  const expected = Math.round(firms.length * stateExitShare(api));
+  const expected = Math.round(firms.length * yearlyExitShare(api));
   const retirement = api.parameter("jobsEarliestRetirementAge");
   const opening = makeIsoDate(town.opening);
   // Former owners: living residents past retirement age owning nothing now,

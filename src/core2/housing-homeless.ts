@@ -41,8 +41,6 @@ import {
   type CountedStore,
 } from "./counted-groups";
 import { pairKey } from "./kernel/ids";
-import { housingWorldOffset } from "./housing-prices";
-import { parameter } from "./parameters";
 import { endResidentFlow } from "./resident-flows";
 import { HOUSING_STATUS_EVENT } from "./housing-status-event";
 import type { ModuleRow } from "./module-data";
@@ -152,52 +150,21 @@ function leftForElsewhere(
   );
 }
 
-/** Year-round shelter beds per 10,000 people: the state's (HUD HIC 2025), an island area with no Continuum of Care at the island-area median, else the nation's. */
-export function publishedShelterRateFor(usps: string): number {
-  return (
-    (shelterData.bedsPer10k as Record<string, number>)[usps] ??
-    (
-      shelterData.estimated as Record<
-        string,
-        { bedsPer10k: number } | undefined
-      >
-    )[usps]?.bedsPer10k ??
-    shelterData.nationalBedsPer10k
-  );
-}
-
-/** The state's shelter beds per 10,000 people in this world: the published rate moved once by the world's own offset (owner, Oct 27: realistic, not real). */
-export function shelterRateFor(usps: string, seed: string): number {
-  return (
-    publishedShelterRateFor(usps) *
-    (parameter("one") +
-      housingWorldOffset(
-        seed,
-        `shelter-beds:${usps}`,
-        "housingWorldShelterBedsSpreadShare",
-      ))
-  );
-}
-
-/** The place's year-round shelter beds: the state's beds per 10,000 (HUD HIC 2025) times its people. */
-export function shelterBeds(
-  api: CoreAPI,
-  placeId: string,
-  usps: string,
-): number {
-  // stopgapId: SG-WORLD-housing-shelter-beds-state-rate
-  stopgap("SG-WORLD-housing-shelter-beds-state-rate");
-  const rate = shelterRateFor(usps, api.state.seed);
-  // stopgapId: SG-WORLD-housing-shelter-territory
-  if (!(usps in shelterData.bedsPer10k))
-    stopgap("SG-WORLD-housing-shelter-territory");
+/**
+ * The place's year-round shelter beds: the nation's beds per 10,000 people
+ * (HUD 2025 Housing Inventory Count), one relationship for every place, times
+ * the place's own people.
+ */
+export function shelterBeds(api: CoreAPI, placeId: string): number {
+  // stopgapId: SG-WORLD-housing-shelter-beds-national
+  stopgap("SG-WORLD-housing-shelter-beds-national");
   const counts = housingStatusCounts(api, placeId);
   const people =
     counts.housed +
     counts["doubled-up"] +
     counts.sheltered +
     counts.unsheltered;
-  return Math.floor((people * rate) / 10_000);
+  return Math.floor((people * shelterData.nationalBedsPer10k) / 10_000);
 }
 
 function setStatus(
@@ -571,7 +538,7 @@ export function placeRemovedHousehold(
         },
       });
   } else {
-    const beds = shelterBeds(api, placeId, input.usps);
+    const beds = shelterBeds(api, placeId);
     const used = housingStatusCounts(api, placeId).sheltered;
     row =
       used + memberIds.length <= beds
@@ -580,7 +547,7 @@ export function placeRemovedHousehold(
             status: "sheltered",
             shelterPlaceId: placeId,
             reasons: { bedsInPlace: beds, bedsTaken: used, cashMinor: cash },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           }
         : {
             ...base,
@@ -591,7 +558,7 @@ export function placeRemovedHousehold(
               noRelativeWithRoom: 1,
               cashMinor: cash,
             },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           };
   }
   setStatus(api, row, "housed");
