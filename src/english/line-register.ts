@@ -35,11 +35,9 @@ import outlineDiaryJson from "../../data/english/parts/outline-diary.json" with 
 import outlineTalkJson from "../../data/english/parts/outline-talk.json" with { type: "json" };
 import outlineNewsJson from "../../data/english/parts/outline-news.json" with { type: "json" };
 import outlineJournalJson from "../../data/english/parts/outline-journal.json" with { type: "json" };
-import openingSpeechJson from "../../data/english/parts/opening-speech.json" with { type: "json" };
 import personHistoryJson from "../../data/english/parts/person-history.json" with { type: "json" };
 import sceneTalkJson from "../../data/english/parts/scene-talk.json" with { type: "json" };
 import sceneWordsJson from "../../data/english/parts/scene-words.json" with { type: "json" };
-import speechStagesJson from "../../data/english/parts/speech-stages.json" with { type: "json" };
 
 const BANKS: Record<
   string,
@@ -133,10 +131,6 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  "opening-speech": openingSpeechJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
   "person-history": personHistoryJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
@@ -146,10 +140,6 @@ const BANKS: Record<
     slots?: Record<string, string>;
   },
   "scene-words": sceneWordsJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "speech-stages": speechStagesJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },

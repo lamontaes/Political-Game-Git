@@ -23,10 +23,6 @@ import { coreAPI } from "../core2/state";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { termLeft } from "./address-story";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import type {
-  OpeningLevel,
-  OpeningSpeechKind,
-} from "../english/english-opening-speech";
 import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
@@ -42,6 +38,7 @@ import {
   outlineOf,
   planSpeech,
   termOf,
+  type OpeningLevel,
   type OutlineSpeaker,
   type SpeechPlan,
 } from "./speech-outline";
@@ -84,15 +81,14 @@ function planFacts(plan: SpeechPlan): Facts {
   return all;
 }
 
-/** The kinds of address told through the outline planner: each has a row in data/english/outlines.json. */
-export type AddressTellingKind = Extract<
-  OpeningSpeechKind,
+/** The kinds of speech told through the outline planner: each has a row in data/english/outlines.json and one in src/director/data/speech-outlines.json. */
+export type AddressTellingKind =
   | "inaugural"
   | "state-of-the-union"
   | "state-of-the-state"
   | "town-address"
   | "campaign-speech"
->;
+  | "floor-speech";
 
 /**
  * The facts an address's pieces read, from the plan and the speaker's
