@@ -354,7 +354,27 @@ export function wordOwnResult(
         }
       : {}),
   };
-  const story = worded(core, record.id, "election", personId, facts);
+  // A win is told as the paper tells the same count (printed-words'
+  // election story): the votes to the runner-up, the seats of an at-large
+  // race and who took them, all read from the count's own record. The
+  // hand-built facts above (name, office, opponent) are what a loss keeps
+  // and what a count the paper cannot read falls back to.
+  const told = race.won
+    ? printedFacts(core, {
+        id: `own:${record.id}`,
+        kind: "press.printed",
+        date: core.date,
+        facts: {
+          sourceRecordId: record.id,
+          winnerId: personId,
+          subjectId: personId,
+        },
+      })
+    : null;
+  const story =
+    (told &&
+      worded(core, record.id, told.kind, personId, told.facts, told.turn)) ||
+    worded(core, record.id, "election", personId, facts);
   return (
     story && {
       id: record.id,

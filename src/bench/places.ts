@@ -270,9 +270,12 @@ export function townPlaces(
           // What the player can do there right now: the core's own offers.
           actions,
           reasons: listed,
-          presentNames: here.slice(0, PRESENT_NAMED).map((id) => {
+          present: here.slice(0, PRESENT_NAMED).map((id) => {
             const row = core.people.get(id)!;
-            return `${row.givenName} ${row.familyName}`;
+            return {
+              personId: id,
+              name: `${row.givenName} ${row.familyName}`,
+            };
           }),
           presentCount: here.length,
           presentation: { imageUrl: backdropFor(core, place, minute).url },

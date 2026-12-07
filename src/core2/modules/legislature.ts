@@ -141,7 +141,12 @@ import { decisionFromScores, scoreOffers } from "../choice";
 import { decisionKinds } from "../trait-decision-table";
 import { discretionaryHours } from "./work";
 import { COMMITTEES, committeeForSection } from "../legislature-committees";
-import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
+import {
+  addDays,
+  addDaysText,
+  daysBetweenText,
+  makeIsoDate,
+} from "../kernel/dates";
 import {
   bodyNumbering,
   designation,
@@ -1444,13 +1449,7 @@ function councilBudget(
         yes,
         no,
       });
-      const cloture =
-        chamber === FEDERAL_SENATE &&
-        yes <
-          Math.ceil(
-            members(api, chamber).length *
-              campaignParameter("senateClotureShare"),
-          );
+      const cloture = yes < clotureVotesNeeded(api, chamber);
       if (yes <= no || cloture)
         return { adopted: false, tallies, rows, against };
     }
@@ -1495,6 +1494,43 @@ function councilBudget(
   }
   if (!kept.length) result = { ...result, adopted: false };
   for (const row of result.rows) table(api, "votes").put(row);
+  // Each member's side of each budget line is on the record like any bill's
+  // (the page of the body that took the roll reads it there), with the
+  // outcome of the chamber's own roll: a majority short of cloture fails it.
+  const stances = billStances(api, { ...bill, provisions: kept } as BillRow);
+  for (const tally of result.tallies) {
+    const carried =
+      tally.yes > tally.no &&
+      tally.yes >= clotureVotesNeeded(api, tally.chamber);
+    recordRoll(
+      api,
+      (
+        result.rows as unknown as {
+          memberId: string;
+          chamber: string;
+          vote: string;
+        }[]
+      )
+        .filter(
+          (r) =>
+            r.chamber === tally.chamber &&
+            (r.vote === "yes" || r.vote === "no"),
+        )
+        .flatMap((r) =>
+          stances.map((stance) => ({
+            personId: r.memberId,
+            body: tally.chamber,
+            billId: bill.id,
+            measureId: bill.number,
+            stance: {
+              question: stance.question,
+              position: r.vote === "yes" ? stance.position : -stance.position,
+            },
+          })),
+        ),
+      carried,
+    );
+  }
   // Each chamber's roll call on the budget is public record the press reads,
   // like any bill's.
   for (const chamber of chambers.chambers) {
@@ -1867,7 +1903,15 @@ export function provisionStance(
         };
   const map = provision.series ? seriesQuestion[provision.series] : undefined;
   if (!map || !provision.series) return null;
-  const current = currentAmount(api, provision.series, level, jurisdiction);
+  // A township or county body may keep no row of its own for a rate the
+  // town is billed by (a property tax rate the county levies): the change is
+  // weighed against the rate the town's people live under, not against none.
+  const own = currentAmount(api, provision.series, level, jurisdiction);
+  const current =
+    own ??
+    (level === "city" && jurisdiction
+      ? currentAmount(api, provision.series, level)
+      : null);
   const direction = current === null ? 1 : Math.sign(provision.value - current);
   return direction === 0
     ? null
@@ -2059,6 +2103,21 @@ export function localPlaceOf(
             : governmentProperName(body.governmentName, body.jurisdiction),
       }
     : undefined;
+}
+
+/**
+ * The session a bill was numbered in: the period its body's numbering opened that run in, read
+ * from the same `bodyNumbering` that numbered it on the day it was introduced. A body restarts
+ * its numbers each session, so a number names a bill only within one.
+ */
+export function billSession(
+  api: CoreAPI,
+  bill: Pick<BillRow, "bodyOfficeId" | "introduced">,
+): number {
+  const body = bodyOf(api, bill.bodyOfficeId);
+  return body
+    ? bodyNumbering(body, bill.introduced, localPlaceOf(api, body)).periodOpened
+    : Number(bill.introduced.slice(0, 4));
 }
 
 /** The body's numbering for a bill drafted today, and the bill's form in it. */
@@ -2413,7 +2472,23 @@ export function billSections(
         : p.kind === "policy-question"
           ? p.question
           : undefined;
-    const inForce = billValueInForce(api, p, billJurisdiction(api, bill));
+    const jurisdiction = billJurisdiction(api, bill);
+    // A card read after the bill became law shows the law it replaced: while
+    // the row in force is this bill's own (each dated step of a phase-in is
+    // one), read the day before it took effect.
+    let inForce = billValueInForce(api, p, jurisdiction);
+    for (
+      let steps = 0;
+      inForce.row?.terms?.enactedByBill === bill.id &&
+      steps <= bill.provisions.length;
+      steps += 1
+    )
+      inForce = billValueInForce(
+        api,
+        p,
+        jurisdiction,
+        addDaysText(inForce.row.effectiveDate, -1),
+      );
     const row = inForce.row;
     const earlier = series ? madeBy.get(series) : undefined;
     const schedules = row?.terms?.schedules;
@@ -2664,30 +2739,46 @@ function requireSection(provisions: readonly Provision[]): void {
 }
 
 /**
- * Whom the sponsor asks to sign on: members of the body who know the sponsor (closeness on record),
- * the closest and most for the bill first, a few at most. Each answers in their own scene
- * (`askToSignOn`), from where they stand on the bill and their tie to the sponsor. Read for the
- * player's own bills only (SG-LEGISLATURE-cosponsors-player-bills): other members' bills carry none.
+ * Whom a sponsor turns to for names on a bill: members of the body who know the sponsor (closeness
+ * on record), the closest and most for the bill first, a few at most, each with where they stand on
+ * the bill. One rule for every sponsor: the player's colleagues answer in their own scene
+ * (`askToSignOn`); any other member's colleagues sign when they back the bill (`signedOn`).
  */
-function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
-  const player =
-    snapshotExplicitControlV1(api.state).personId ??
-    (api.state as CoreState).playerId;
-  if (!player || bill.sponsorId !== player) return [];
+function signOnCandidates(
+  api: CoreAPI,
+  bill: BillRow,
+): readonly { readonly key: string; readonly total: number }[] {
   return members(api, bill.bodyOfficeId)
     .map((member) => memberKey(member))
     .filter((key) => key !== bill.sponsorId && api.state.people.get(key)?.alive)
     .map((key) => ({
       key,
-      total: memberPosition(api, bill.id, key).total,
       close: closenessBetween(api.state as CoreState, key, bill.sponsorId),
     }))
     .filter((row) => row.close > 0)
+    .map((row) => ({
+      ...row,
+      total: memberPosition(api, bill.id, row.key).total,
+    }))
     .sort(
       (a, b) =>
         b.close - a.close || b.total - a.total || a.key.localeCompare(b.key),
     )
-    .slice(0, campaignParameter("cosponsorsMax"))
+    .slice(0, campaignParameter("cosponsorsMax"));
+}
+
+/**
+ * The colleagues who put their names on a bill its sponsor (not the player) filed: the ones who
+ * know them and back it. The played person is never signed on without being asked: their name goes
+ * on a bill only through the ask the sponsor makes of them.
+ */
+function signedOn(
+  api: CoreAPI,
+  bill: BillRow,
+  playerId: string | undefined,
+): readonly string[] {
+  return signOnCandidates(api, bill)
+    .filter((row) => row.total > 0 && row.key !== playerId)
     .map((row) => row.key);
 }
 
@@ -2698,7 +2789,7 @@ function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
  */
 function askToSignOn(api: CoreAPI, bill: BillRow): void {
   const section = bill.provisions[0];
-  for (const askedId of signOnCandidates(api, bill)) {
+  for (const { key: askedId } of signOnCandidates(api, bill)) {
     const id = `sign-on:${bill.id}:${askedId}`;
     if (api.state.durableLog.get(id)) continue;
     api.emit({
@@ -2802,10 +2893,16 @@ export function draftBill(
   };
   let titled = { ...bill, title: billTitle(bill) };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  // stopgapId: SG-LEGISLATURE-cosponsors-player-bills
-  titled = { ...titled, cosponsors: [] };
+  const playerId =
+    snapshotExplicitControlV1(api.state).personId ??
+    (api.state as CoreState).playerId;
+  const own = titled.sponsorId === playerId;
+  titled = {
+    ...titled,
+    cosponsors: own ? [] : signedOn(api, titled, playerId),
+  };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  askToSignOn(api, titled);
+  if (own) askToSignOn(api, titled);
   // A local body drafting under the state's grant of home rule is in that
   // law's reach; a screen's check of what a body may do records nothing.
   const level = bodyLevel(api, input.bodyOfficeId);
@@ -4771,6 +4868,21 @@ function isState(api: CoreAPI, bill: BillRow): boolean {
 }
 
 /**
+ * The yes votes a chamber's floor needs to end debate: three fifths of the
+ * Senate's sworn members (cloture), and nothing beyond a simple majority in a
+ * chamber without that rule (0). One reading for the floor roll, the budget
+ * roll, the stage view and the floor trade, so the trade seeks the bar the
+ * roll applies.
+ */
+export function clotureVotesNeeded(api: CoreAPI, chamber: string): number {
+  return chamber === FEDERAL_SENATE
+    ? Math.ceil(
+        members(api, chamber).length * campaignParameter("senateClotureShare"),
+      )
+    : 0;
+}
+
+/**
  * Whether a committee's chair holds a hearing on a bill: the chair's own
  * position on it (`position`) plus their temperament, at the decision's
  * calibrated weight, is not against it. A chair who is a name not filled in
@@ -5765,7 +5877,12 @@ function floorAmendmentsRun(
     (table(api, "bills").get(bill.id) as unknown as BillRow | undefined) ??
     bill;
   if (roll.length < 3) return start;
-  const need = Math.floor(roll.length / 2) + 1;
+  // The floor trade seeks the votes the floor's roll will ask for: a majority, and in the Senate the
+  // three fifths that end debate. (A committee's markup seeks its own majority.)
+  const need = Math.max(
+    Math.floor(roll.length / 2) + 1,
+    stage === "floor" ? clotureVotesNeeded(api, chamber) : 0,
+  );
   let current = start;
   const totals = new Map<string, number>();
   // A vote already cast is that member's vote: their own choice, a promise
@@ -6421,12 +6538,7 @@ function countVote(api: CoreAPI, billId: string, anyDay: boolean): BillRow {
       tieBreak: true,
     } as unknown as ModuleRow);
   // The Senate first needs three fifths of its sworn members to end debate.
-  const cloture =
-    chamber === FEDERAL_SENATE &&
-    tally.yes <
-      Math.ceil(
-        members(api, chamber).length * campaignParameter("senateClotureShare"),
-      );
+  const cloture = tally.yes < clotureVotesNeeded(api, chamber);
   // The roll is closed: its member rows go to the record with the outcome.
   recordRoll(api, counted.rows, !(tally.yes <= tally.no || cloture));
   if (tally.yes <= tally.no || cloture) {
@@ -8331,13 +8443,7 @@ export function billEnding(api: CoreAPI, billId: string): BillEnding {
   for (const chamber of [...chambersOf(api, bill)].reverse()) {
     const count = floorCountOf(api, bill.id, chamber);
     if (!count || count.carried) continue;
-    const needed =
-      chamber === FEDERAL_SENATE
-        ? Math.ceil(
-            members(api, chamber).length *
-              campaignParameter("senateClotureShare"),
-          )
-        : 0;
+    const needed = clotureVotesNeeded(api, chamber);
     return count.yes > count.no && count.yes < needed
       ? { how: "cloture-short", chamber, yes: count.yes, no: count.no, needed }
       : { how: "floor-lost", chamber, yes: count.yes, no: count.no };

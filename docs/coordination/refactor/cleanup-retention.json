@@ -6747,7 +6747,7 @@
     {
       "file": "scripts/dev-tests/law-pass.ts",
       "name": "scripts/dev-tests/law-pass.ts",
-      "reason": "Named outside itself by docs/coordination/night-2026-11-08/rulings-devmode-tester-speed.md"
+      "reason": "Named outside itself by docs/coordination/OWNER-DECISIONS.md (Nov 8 night sweeps)"
     },
     {
       "file": "scripts/dev-tests/law-run.ts",

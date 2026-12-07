@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T03:23:34.691Z
 
 **Rules.** No hand-written player text: every line comes from the person-history bank. Replace, never layer: the dated pieces and the old school de-duplication by stripping " in YYYY" are deleted in the same change. One engine per mechanic: the card's `tellHistory` stays the only reader of the bank.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, a person's card and Your life show history sentences without a year in them under each year, the card-history tests and browser check pass, and the bank holds only the timeline pieces; a screenshot lands in `docs/play-first/shots/play-timeline-yearless/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, a person's card and Your life show history sentences without a year in them under each year, the card-history tests and browser check pass, and the bank holds only the timeline pieces; a screenshot lands in `docs/play-first/shots/play-timeline-yearless/` (removed).
 
 **Time box.** 30 minutes, Opus (CTO).
 

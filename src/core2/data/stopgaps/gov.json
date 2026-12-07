@@ -2175,5 +2175,17 @@
     "addedAt": "2026-11-28",
     "replacement": "Each island municipality's own approved budget by function and its revenue by source, from the area's budget documents, as a city row in public-budget-bases.json.",
     "status": "open"
+  },
+  {
+    "id": "SG-GOV-seat-designation-block",
+    "kind": "missing-data",
+    "file": "src/core2/modules/voting.ts",
+    "line": 2676,
+    "whatItFakes": "A district that elects several members is one race for every voter and every party: the primary nominates as many per party as the district has seats, and the general election seats the top finishers, whatever the seat. Where a real state files by seat designation (Idaho's Seat A and B, Washington's Position 1 and 2), each designation should be its own contest.",
+    "why": "The seat rows carry no designation, so the engine cannot tell a designated seat from a block seat; the block count is exact for the places that elect a pair or more together (New Jersey's pairs, Maryland, Arizona, North Dakota, South Dakota, West Virginia, New Hampshire).",
+    "addedBy": "Elections",
+    "addedAt": "2026-12-02",
+    "replacement": "A seat designation on each seat row of a district that files by designation, read by atLargeGroup to split the race into one contest per designation.",
+    "status": "open"
   }
 ]
