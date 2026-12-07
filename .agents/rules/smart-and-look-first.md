@@ -18,13 +18,12 @@ An assignment missing any of the five is sent back to its writer, not worked. Th
 
 No session asks the owner, registers a stopgap of kind `owner-decision`, or writes **OWNER DECISIONS NEEDED** until it has read, in this order, and names what it read:
 
-1. `docs/coordination/OWNER-DECISIONS.md`, the whole file, newest first.
+1. `docs/coordination/OWNER-DECISIONS.md`, the whole file, newest first, with its last section's earlier rulings for its area.
 2. `docs/coordination/DECISION-REGISTER.md`.
-3. `docs/coordination/prior-rulings/` for its area.
-4. `docs/play-first/LAW.md` for anything the player sees.
-5. A search of `docs/` and `docs/pool/items/` for the subject's words.
+3. `docs/play-first/LAW.md` for anything the player sees.
+4. A search of `docs/` and `docs/pool/items/` for the subject's words.
 
-The question's text, in the PR body and in the stopgap's `why`, ends with `Read: OWNER-DECISIONS (<date of newest ruling read>), DECISION-REGISTER, prior-rulings/<file>, LAW; searched: <terms>`. A question without that line is a defect, and a merger sends the PR back for it. If a ruling exists, the session quotes it and builds it; it never asks again.
+The question's text, in the PR body and in the stopgap's `why`, ends with `Read: OWNER-DECISIONS (<date of newest ruling read>), DECISION-REGISTER, LAW; searched: <terms>`. A question without that line is a defect, and a merger sends the PR back for it. If a ruling exists, the session quotes it and builds it; it never asks again.
 
 ## Research is allowed and expected
 

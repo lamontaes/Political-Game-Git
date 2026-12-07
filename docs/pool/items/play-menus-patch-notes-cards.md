@@ -29,4 +29,4 @@ claimed-at: 2026-10-30T03:45:47.433Z
 
 **Files.** src/bench/patch-notes.ts, tests/src/bench/patch-notes.test.ts, src/bench/play.mjs, src/bench/play.css, src/bench/data/controls.json, tests/src/bench/title-patch-notes.browser.mjs
 
-**Notes.** Filed by the CTO, Oct 30 04:00, the tenth screen of the menu redesign (Options already sits on one plate with no text block and is left as it is). Read: prior-rulings/screens.md items 22 and conflict 11; OWNER-DECISIONS Oct 29 22:45 and the Oct 28 subtitle ruling; searched the pool: patch notes (play-stop-13, screens-title-continue-name-only and the release items are other subjects; no twin).
+**Notes.** Filed by the CTO, Oct 30 04:00, the tenth screen of the menu redesign (Options already sits on one plate with no text block and is left as it is). Read: OWNER-DECISIONS.md (earlier rulings: screens) items 22 and conflict 11; OWNER-DECISIONS Oct 29 22:45 and the Oct 28 subtitle ruling; searched the pool: patch notes (play-stop-13, screens-title-continue-name-only and the release items are other subjects; no twin).

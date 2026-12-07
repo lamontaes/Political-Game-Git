@@ -29,4 +29,4 @@ claimed-at: 2026-10-30T02:54:57.853Z
 
 **Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/person-card.mjs, src/bench/data/controls.json, tests/src/bench/guide-menu.browser.mjs, tests/src/bench/politics-people.browser.mjs
 
-**Notes.** Filed by the CTO, Oct 30 03:00, the ninth screen of the menu redesign. Read: prior-rulings/screens.md ("Glossary underlines with 'Mark as learned' MUST ship"); OWNER-DECISIONS Oct 29 22:45; searched the pool: guide screen, glossary (no twin).
+**Notes.** Filed by the CTO, Oct 30 03:00, the ninth screen of the menu redesign. Read: OWNER-DECISIONS.md (earlier rulings: screens) ("Glossary underlines with 'Mark as learned' MUST ship"); OWNER-DECISIONS Oct 29 22:45; searched the pool: guide screen, glossary (no twin).

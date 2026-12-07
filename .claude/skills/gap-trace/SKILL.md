@@ -19,7 +19,7 @@ The owner, Nov 12, 2026: "A, look at the code, see what, where, and why it's occ
 
 **B. GitHub and the pool.** Search the open pull requests for the engine and function names and two words of what was seen: `gh api -X GET search/issues -f q='repo:lamontaes/Political-Game-Git is:pr is:open <terms>'`. Then `rg -i <terms> docs/pool/items`. Note the state of every match (open, claimed, in-pr, merged, done). A match gets evidence added to its Notes; never file a twin.
 
-**C. The rulings.** Run the `look-first` search: `docs/coordination/OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `prior-rulings/`, `docs/play-first/LAW.md`, then `docs/` and the design file for the area. If a ruling or a standing rule in `AGENTS.md` answers how it should work, build that and cite it with its date. A ruling that the code does the opposite of is a defect, not a question.
+**C. The rulings.** Run the `look-first` search: `docs/coordination/OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `docs/play-first/LAW.md`, then `docs/` and the design file for the area. If a ruling or a standing rule in `AGENTS.md` answers how it should work, build that and cite it with its date. A ruling that the code does the opposite of is a defect, not a question.
 
 ## Then
 

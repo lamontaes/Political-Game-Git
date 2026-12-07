@@ -10,7 +10,7 @@ description: >
 
 # Scene producers: from an engine's record to a staged scene
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
 
 A producer is a read of an event an engine already records, never a new mechanic (AGENTS.md step 0; plan `docs/reports/words-director-plan-2026-10-28.md`, section 3). The director scores the event into a moment, a situation type's cause matches the moment, and the English engine words the scene. Each step below has a check; a step whose check fails stops the wiring.
 

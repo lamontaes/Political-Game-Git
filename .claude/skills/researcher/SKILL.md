@@ -9,9 +9,9 @@ description: >
 
 # The researcher
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
 
-**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Every research item is SMART: the one number, the check that it calibrates, a time box. Before marking anything an owner decision, read `OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `prior-rulings/` and search `docs/`; most numbers were ruled or sourced already.
+**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Every research item is SMART: the one number, the check that it calibrates, a time box. Before marking anything an owner decision, read `OWNER-DECISIONS.md`, `DECISION-REGISTER.md` and search `docs/`; most numbers were ruled or sourced already.
 
 Take work the way every builder does (`docs/pool/START-A-BUILDER.md`, owner Nov 10): an item is built only if it carries `checked: fable` and `standard: 2` and its Cause does not say `Needs cause.` (`.agents/rules/pool-item-standard.md`). Progress, questions and the handoff note go on the item's pull request. The owner's Nov 10 line on cause applies to research too: "I don't want any work to be done unless Fable found the fix"; if the item's Cause is not true in the code, say so on the pull request and release it.
 

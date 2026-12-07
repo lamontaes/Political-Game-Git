@@ -8,4 +8,4 @@ These are the CTO's working records from the menu redesign with the owner, Nov 5
 - `drive-and-sessions.md`: what he said about menus in Drive notes, past sessions and voice notes.
 - `../audit-nov7/AUDIT.md`: all 69 player-facing screens graded against the approved look on Nov 7, with the 10 worst in order. Its screenshots stay on the CTO's Mac. Retake them from the running game when you need them.
 
-Read them with `../MENU-LOOK.md` and `../RULINGS-nov5.md`. Where a record names `cto-notes/menus/...`, the approved part of that folder is this one (`menu-examples.html`, `img/`). The rest stays on the Mac. Where they disagree, the newest dated ruling in OWNER-DECISIONS wins.
+Read them with `../MENU-LOOK.md` and `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). Where a record names `cto-notes/menus/...`, the approved part of that folder is this one (`menu-examples.html`, `img/`). The rest stays on the Mac. Where they disagree, the newest dated ruling in OWNER-DECISIONS wins.
