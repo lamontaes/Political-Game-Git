@@ -22,6 +22,7 @@ import {
   openingLocalRows,
   openingPropertyTaxRows,
 } from "./laws-starting-local";
+import { openingBenefitRows } from "./laws-starting-benefits";
 
 export type LawLevelName = GovernmentLevelWithTownship;
 
@@ -326,6 +327,14 @@ export function openingAmountRows(
       ids,
       row,
     ),
+  );
+  out.push(
+    ...openingBenefitRows(seed, place, startedAt, scale.hourlyEarnings, {
+      shareOf,
+      since,
+      ids,
+      rowId: lawRowId,
+    }),
   );
   if (!federal) {
     const weekly = Math.round(

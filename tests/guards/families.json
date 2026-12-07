@@ -198,6 +198,7 @@
         "tests/src/core2/candidacy.test.ts",
         "tests/src/core2/carry-ask-played.test.ts",
         "tests/src/core2/century-amounts.test.ts",
+        "tests/src/core2/century-benefits.test.ts",
         "tests/src/core2/century-board-seats.test.ts",
         "tests/src/core2/civic-inputs.test.ts",
         "tests/src/core2/civic-joint-use.test.ts",
@@ -614,6 +615,7 @@
         "src/core2/law-reach/reach-parameters.ts",
         "src/core2/laws-resolve.ts",
         "src/core2/laws-starting.ts",
+        "src/core2/laws-starting-benefits.ts",
         "src/core2/law-reach/group-a-reads.ts",
         "src/rules/laws/**",
         "src/core2/social-security-law.ts"

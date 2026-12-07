@@ -204,6 +204,7 @@
 /tests/src/core2/candidacy.test.ts @lamontaes
 /tests/src/core2/carry-ask-played.test.ts @lamontaes
 /tests/src/core2/century-amounts.test.ts @lamontaes
+/tests/src/core2/century-benefits.test.ts @lamontaes
 /tests/src/core2/century-board-seats.test.ts @lamontaes
 /tests/src/core2/civic-inputs.test.ts @lamontaes
 /tests/src/core2/civic-joint-use.test.ts @lamontaes

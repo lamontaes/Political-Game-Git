@@ -326,6 +326,181 @@
         "citation": "The federal exclusion and most state exemptions are indexed to prices, so they keep pace (IRS Rev. Proc. 2025-32; Tax Foundation, 2026)."
       },
       "cutByLaw": true
+    },
+    "social-security-tax-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.065,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.04, 0.09],
+          "citation": "The Social Security tax rate on a worker's pay (the worker's half; the employer pays the same) a member with no stance either way would set. Checked against the rate across the century: 1% from 1937 to 1949, 3% in 1960, 4.8% in 1970, 6.2% since 1990 (Social Security Administration, 'Social Security and Medicare Tax Rates'); the program began with the 1935 act."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 50,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [25, 100],
+          "citation": "How much a member's support for moving pay and income toward working people moves the Social Security rate they would set, read on the federal minimum-wage question until the catalog has a payroll tax question (stopgap SG-HIST-century-payroll-benefit-question). Checked against the rate's swing between 1950 and 1990, from 1.5% to 6.2% (SSA, 'Social Security and Medicare Tax Rates').",
+          "stopgapId": "SG-HIST-century-payroll-benefit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "medicare-tax-rate": {
+      "questions": {
+        "federal": "us-federal-positions:health.medicare-drug-price-negotiation"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.016,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.008, 0.025],
+          "citation": "The Medicare hospital insurance tax rate on a worker's pay (the worker's half) a member with no stance either way would set. Checked against the rate since the program began: 0.35% in 1966, 1.0% in 1978, 1.45% since 1986 (SSA, 'Social Security and Medicare Tax Rates')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 200,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [100, 400],
+          "citation": "How much a member's support for Medicare doing more for its members (read on the drug price negotiation question until the catalog has a Medicare tax question, stopgap SG-HIST-century-payroll-benefit-question) moves the rate they would set. Checked against the rate's rise from 0.35% to 1.45% across twenty years (SSA).",
+          "stopgapId": "SG-HIST-century-payroll-benefit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "federal-unemployment-tax-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.062,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.03, 0.09],
+          "citation": "The federal unemployment tax's gross rate on an employer's taxable pay, before the credit for state unemployment tax paid, that a member with no stance either way would set. Checked against the gross rate across the century: 1% in 1936, 3% from 1938 to 1960, 3.4% in 1970, 6.2% from 1985 and 6.0% since July 2011 (26 U.S.C. 3301; U.S. Department of Labor, 'Comparison of State Unemployment Insurance Laws')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 50,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [25, 100],
+          "citation": "How much a member's support for moving pay and income toward working people moves the federal unemployment tax rate they would set, read on the federal minimum-wage question until the catalog has a payroll tax question (stopgap SG-HIST-century-payroll-benefit-question). Checked against the gross rate's rise from 3% to 6.2% between 1960 and 1985 (26 U.S.C. 3301).",
+          "stopgapId": "SG-HIST-century-payroll-benefit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "ssi-federal-benefit-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage"
+      },
+      "raiseIs": 1,
+      "scale": "hourly-earnings",
+      "unit": "USD/month",
+      "neutralShare": {
+        "federal": {
+          "value": 30,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [20, 40],
+          "citation": "The federal benefit rate for one aged person a month, in hours of average pay, that a member with no stance either way would set. Checked against the federal benefit rate in 2026, 26 hours of average pay ($994 over $37.81; Social Security Administration, 2026 cost-of-living adjustment, and BLS CES)."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 0.12,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.06, 0.24],
+          "citation": "How much a member's support for moving income toward people with little moves the monthly benefit they would set, per hour of average pay, read on the federal minimum-wage question until the catalog has a question on aid to the aged poor (stopgap SG-HIST-century-payroll-benefit-question). Checked against the federal benefit rate between 1974, when the program began, and 2026: 18 to 26 hours of average pay ($140 over $4.22 in 1974, BLS CES; $994 over $37.81 in 2026).",
+          "stopgapId": "SG-HIST-century-payroll-benefit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0.006,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0, 0.015],
+        "citation": "The federal benefit rate is raised each January by the rise in consumer prices (42 U.S.C. 1382f), so it falls behind pay only by pay's real growth: average hourly earnings grew 3.1% a year and consumer prices about 2.5% a year from 2006 to 2026 (BLS CES and CPI-U)."
+      },
+      "cutByLaw": true
+    },
+    "state-unemployment-tax-rate": {
+      "questions": {
+        "state": "us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "state": {
+          "value": 0.022,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.01, 0.04],
+          "citation": "The state unemployment tax rate on a new employer's taxable pay that a member with no stance either way would set, in a state whose law runs an unemployment program. Checked against the most common new-employer rate among the states, 2.7% (U.S. Department of Labor, 'Comparison of State Unemployment Insurance Laws 2025', chapter 2)."
+        }
+      },
+      "supportPerShare": {
+        "state": {
+          "value": 40,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [20, 80],
+          "citation": "How much a member's support for widening aid to people without work's pay moves the unemployment tax rate they would set, on the same question as the weekly maximum (stopgap SG-HIST-century-payroll-benefit-question). Checked against the spread of new-employer rates among the states, about 1% to 4% (U.S. Department of Labor, 2025).",
+          "stopgapId": "SG-HIST-century-payroll-benefit-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
     }
   },
   "incomeTaxSchedule": {
@@ -446,6 +621,177 @@
       "role": "coefficient",
       "spread": [0.3, 2.2],
       "citation": "Every level's tax on a home together, a percent of its value a year. U.S. Census Bureau, American Community Survey 2019-2023 5-year estimates (B25103 over B25077): county medians of taxes paid over home value centered near 1 percent, most between 0.3 and 2.2."
+    }
+  },
+  "payrollAndBenefitShapes": {
+    "about": "The shape of the payroll taxes and benefits a world opens with, around the rates and amounts the century's sessions set: wage bases in shares of the world's own annual pay (hourly earnings times 2,080 hours), the Medicare added rate, the federal unemployment tax's state credit, the SSI couple's rate, the Medicaid match from each state's own pay per resident against the nation's, and the SNAP maximum from the world's own food prices. Each is checked against the 2026 law over the 2026 pay it applied to; none is a published amount.",
+    "socialSecurityWageBaseAnnualPay": {
+      "value": 2.35,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [1.5, 3],
+      "citation": "The Social Security wage base as a share of annual pay: $184,500 over $78,645 in 2026 (SSA, 2026 contribution and benefit base; BLS CES). It is raised each year with pay (42 U.S.C. 430(b)).",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "medicareAddedRateShare": {
+      "value": 0.62,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.4, 0.8],
+      "citation": "The added Medicare rate on a single filer's pay above the threshold, as a share of the base rate: 0.9% over 1.45% (26 U.S.C. 3101(b)(2)).",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "medicareAddedOverAnnualPay": {
+      "value": 2.54,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [1.5, 3.5],
+      "citation": "Where the added Medicare rate begins for a single filer, as a share of annual pay: $200,000 over $78,645 in 2026 (26 U.S.C. 3101(b)(2); BLS CES).",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "unemploymentWageBaseAnnualPay": {
+      "value": 0.089,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.05, 0.5],
+      "citation": "The pay a year on which an employer owes the federal unemployment tax, and the least a state's own tax may reach, as a share of annual pay: $7,000 over $78,645 in 2026 (26 U.S.C. 3306(b)(1); BLS CES). In the game a state's tax reaches the same base.",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "federalUnemploymentStateCreditShare": {
+      "value": 0.9,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.8, 0.95],
+      "citation": "The credit against the federal unemployment tax for employers who pay a state's unemployment tax, as a share of the gross rate: 5.4% of 6.0% (26 U.S.C. 3302).",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "federalUnemploymentNotCovered": {
+      "places": ["US-AS", "US-GU", "US-MP"],
+      "citation": "Where the federal unemployment tax does not reach: it covers the 50 states, D.C., Puerto Rico and the Virgin Islands (26 U.S.C. 3306(j)), so Guam, American Samoa and the Northern Mariana Islands run no program under it."
+    },
+    "ssiCoupleShare": {
+      "value": 1.5,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [1.4, 1.6],
+      "citation": "An eligible couple's federal benefit rate as a share of one person's: $1,491 over $994 in 2026 (SSA).",
+      "stopgapId": "SG-LAWS-payroll-tax-shape"
+    },
+    "medicaidMatch": {
+      "about": "The regular federal share of Medicaid (42 U.S.C. 1396d(b)): one less a weight times the square of the state's income per resident over the nation's, held between a floor and a ceiling. In the game a state's income per resident is its regions' pay per resident at the opening (src/core2/regional-model.ts earnedPerResident), and every state and territory reads the same rule.",
+      "incomeWeight": {
+        "value": 0.45,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0.45, 0.45],
+        "citation": "42 U.S.C. 1396d(b): 'the Federal medical assistance percentage for any State shall be 100 per centum less the State percentage; and the State percentage shall be that percentage which bears the same ratio to 45 per centum as the square of the per capita income of such State bears to the square of the per capita income of the continental United States'.",
+        "stopgapId": "SG-LAWS-medicaid-match-formula"
+      },
+      "floor": {
+        "value": 0.5,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0.5, 0.5],
+        "citation": "42 U.S.C. 1396d(b): 'in no case shall the Federal medical assistance percentage be less than 50 per centum'.",
+        "stopgapId": "SG-LAWS-medicaid-match-formula"
+      },
+      "ceiling": {
+        "value": 0.83,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0.83, 0.83],
+        "citation": "42 U.S.C. 1396d(b): 'or more than 83 per centum'.",
+        "stopgapId": "SG-LAWS-medicaid-match-formula"
+      }
+    },
+    "snapMaximum": {
+      "about": "The SNAP maximum allotment (7 U.S.C. 2017(a)): the cost of a thrifty diet for a family of four, from this world's own food prices at the opening (the national basket's food for four, src/core2/reference/living-costs-data.ts), and each household size as a share of it.",
+      "fourPersonFoodShare": {
+        "value": 1.06,
+        "tag": "TUNABLE",
+        "role": "coefficient",
+        "spread": [0.9, 1.2],
+        "citation": "The thrifty food plan's cost for four as a share of what a four-person household spends on food: the maximum for four, $1,285 a month in fiscal 2026 (USDA FNS, 'SNAP Cost-of-Living Adjustment, FY2026'), over the four-person household's food spending, $1,212 a month (BLS Consumer Expenditure Survey 2024, Table 1400).",
+        "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+      },
+      "byHouseholdSize": {
+        "1": {
+          "value": 0.3,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.28, 0.32],
+          "citation": "One person's maximum over four's: $385 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "2": {
+          "value": 0.55,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.53, 0.57],
+          "citation": "$707 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "3": {
+          "value": 0.79,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.77, 0.81],
+          "citation": "$1,015 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "4": {
+          "value": 1,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1, 1],
+          "citation": "The family of four is the plan's own measure.",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "5": {
+          "value": 1.19,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.17, 1.21],
+          "citation": "$1,529 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "6": {
+          "value": 1.43,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.41, 1.45],
+          "citation": "$1,838 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "7": {
+          "value": 1.58,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.56, 1.6],
+          "citation": "$2,031 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        },
+        "8": {
+          "value": 1.8,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.78, 1.82],
+          "citation": "$2,314 over $1,285 (USDA FNS, FY2026).",
+          "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+        }
+      },
+      "addedPersonShare": {
+        "value": 0.22,
+        "tag": "TUNABLE",
+        "role": "coefficient",
+        "spread": [0.2, 0.24],
+        "citation": "Each person past eight: $282 over $1,285 (USDA FNS, FY2026).",
+        "stopgapId": "SG-LAWS-snap-maximum-food-plan"
+      },
+      "notCovered": {
+        "places": ["US-AS", "US-MP", "US-PR"],
+        "citation": "Where SNAP does not run: it covers the 50 states, D.C., Guam and the Virgin Islands (7 U.S.C. 2012(r)); Puerto Rico, American Samoa and the Northern Mariana Islands get a nutrition block grant instead (7 U.S.C. 2028)."
+      }
     }
   }
 }

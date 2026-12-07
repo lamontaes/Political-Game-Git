@@ -46,11 +46,9 @@ const research = {
   localWage: json(
     "data/research/laws/local-starting-law/local-minimum-wage.json",
   ),
-  snap: json("data/research/laws/local-starting-law/snap-maximums.json"),
-  medicaid: json("data/research/laws/local-starting-law/medicaid-match.json"),
 };
 
-/** A series' opening value at a level, as this world's century left it (null: none). */
+/** A series' opening value at a place, as this world's century and its first day left it (null: none). */
 function centuryValue(place: string, series: string): number | null {
   return (
     openingAmountRows(seed, place, START).find((r) => r.series === series)
@@ -85,17 +83,6 @@ function world(placeKey: string, startedAt = START) {
   return core;
 }
 
-const on = (
-  row: {
-    effectiveDate?: string;
-    operativeAt?: string;
-    endDateExclusive?: string | null;
-  },
-  date: string,
-) =>
-  (row.effectiveDate ?? row.operativeAt)! <= date &&
-  (row.endDateExclusive == null || date < row.endDateExclusive);
-
 /** What each level's source says (the century or a research file), read independently of the module. */
 function expectedFromResearch(placeKey: string) {
   const chain = lawChainForPlace(placeKey);
@@ -114,16 +101,6 @@ function expectedFromResearch(placeKey: string) {
     ["city", "township", "county"]
       .map((level) => atLevel(series, level))
       .find((row) => row !== null) ?? null;
-  const snapRows = (research.snap.places[state] ?? []) as {
-    effectiveDate: string;
-    endDateExclusive: string;
-    maximumByHouseholdSize: Record<string, number>;
-  }[];
-  const medicaidRows = (research.medicaid.places[state] ?? []) as {
-    effectiveDate: string;
-    endDateExclusive: string;
-    value: number;
-  }[];
   return {
     chain,
     stateIncomeTop: centuryValue(state, "income-tax"),
@@ -134,8 +111,9 @@ function expectedFromResearch(placeKey: string) {
     grantsLocalIncomeTax:
       atLevel("local-income-tax-authority", "state")?.value ?? null,
     property: startingCalibrationRows(chain, seed, START)[0]?.value,
-    snap: snapRows.find((r) => on(r, START))?.maximumByHouseholdSize["1"],
-    medicaid: medicaidRows.find((r) => on(r, START))?.value,
+    // The SNAP maximum and the Medicaid match apply there by the world's own food prices and pay.
+    snap: centuryValue(state, "snap-maximum") ?? undefined,
+    medicaid: centuryValue(state, "medicaid-match") ?? undefined,
   };
 }
 

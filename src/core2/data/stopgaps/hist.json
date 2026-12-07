@@ -417,5 +417,16 @@
     "addedAt": "2026-12-07",
     "replacement": "The catalog gains a question on letting places tax income, with its party stances, and the century's legislatures vote it.",
     "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-payroll-benefit-question",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's Congress sets the Social Security and federal unemployment tax rates and the SSI federal benefit rate by how its members stand on raising the federal minimum wage, and the Medicare tax rate by how they stand on Medicare negotiating drug prices; a state's legislature sets its unemployment tax rate by how its members stand on widening Medicaid, the question its unemployment benefit amounts are read on. The catalog has no question on any of them.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). The policy questions have none on payroll taxes or SSI.",
+    "replacement": "The catalog gains questions on Social Security, Medicare and unemployment taxes and on aid to the aged poor, each with its party stances, and the century's bodies vote the amounts on them.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
   }
 ]

@@ -221,5 +221,38 @@
     "addedAt": "2026-12-07",
     "replacement": "The century sits county and town sessions from 1925, which vote their own income, sales and property taxes, so each place opens with its own history's rates.",
     "status": "open"
+  },
+  {
+    "id": "SG-LAWS-payroll-tax-shape",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The payroll taxes and SSI a world opens with take the century's rates and benefit rate, but their other terms are fixed shapes over the world's own pay: the Social Security wage base, the Medicare added rate and where it begins, the unemployment wage base (one base for the federal tax and every state's), the federal unemployment tax's credit for state tax paid, and the couple's SSI rate. A state's unemployment tax is written only where its century left it an unemployment program, at one new-employer rate with no experience rating.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). The century's sessions vote only each tax's rate and the SSI benefit rate.",
+    "replacement": "The century's sessions vote the wage bases, the Medicare added rate and the SSI couple's rate as amounts of their own, and a state's unemployment tax rates by each employer's own layoffs.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-medicaid-match-formula",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The federal Medicaid match at every state and territory is worked out once at game start by the statute's rule (one less 0.45 times the square of income per resident over the nation's, between 50% and 83%), reading each state's regions' pay per resident on the world's first day as its income per resident, with no three-year average and no yearly recalculation. D.C. and the territories read the same rule as the states, with no match of their own set by a separate law.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). No real state's match is read; the world's own pay per resident stands for income per resident until the world keeps a state's personal income.",
+    "replacement": "The match is recalculated each federal fiscal year from each state's own personal income across the three years before, as the country tier keeps it, and Congress may set a place's match by act.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-snap-maximum-food-plan",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The SNAP maximum allotment is worked out once at game start from the world's national food spending for a four-person household on its first day, times a fixed share for a thrifty diet, with each household size a fixed share of the four-person amount; no place is raised for its own food prices, and no yearly cost-of-living row follows.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). No real allotment table is read; the world has no thrifty food plan of its own.",
+    "replacement": "The world prices a thrifty diet from its own food prices, by place, and the allotment is raised each October by that plan's cost, as 7 U.S.C. 2017(a) does.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
   }
 ]
