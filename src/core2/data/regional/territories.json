@@ -1,10 +1,9 @@
 {
-  "version": "territory-labor-v1",
+  "version": "territory-labor-v2",
   "source": {
     "tag": "ESTIMATED",
-    "asOf": "2026-10-12",
-    "citation": "CTO stand-in research (data/research/stand-in-figures-2026-10-12.json): Guam Dept. of Labor (3.4%, Mar 2026); VI Dept. of Labor (3.2-3.8%, 2024-2025); 2020 Island Areas Census, American Samoa (13.2%, April 2020); CNMI Dept. of Commerce labor force survey (10.5%, Q4 2017).",
-    "estimatedFrom": "The latest published rate for each island area, held flat until each area's own series is in the data; confidence low."
-  },
-  "unemploymentPct": { "60": 13.2, "66": 3.4, "69": 10.5, "78": 3.5 }
+    "asOf": "2026-12-07",
+    "citation": "No published island-area rate is kept (owner, Dec 7, 2026: no real figures in the game). Guam, American Samoa, the Northern Marianas and the Virgin Islands have no industry mix or income in the regional data, so each opens on its own world's national unemployment rate, hourly pay and price level (regional-model.ts, openingRegionMonths).",
+    "estimatedFrom": "The world's own century run from 1925 (macro-model.ts, centuryMonths); confidence low."
+  }
 }

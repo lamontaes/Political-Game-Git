@@ -1079,7 +1079,9 @@
     "addedBy": "Account lead T49",
     "addedAt": "2026-11-14",
     "replacement": "The world's own pay before 2006 (history-economy-past-is-this-worlds), read through economyMonthBefore.",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-07",
+    "resolvedBy": "F2 economy thread: the world's own century from 1925 (macro-model.ts, centuryMonths) carries pay in every month, so the price level reads the world's pay from January 1925."
   },
   {
     "id": "SG-WORLD-housing-price-before-economy",
@@ -1091,7 +1093,9 @@
     "addedBy": "Account lead T49",
     "addedAt": "2026-11-14",
     "replacement": "The economy's months reaching back to the oldest purchase (history-economy-past-is-this-worlds).",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-07",
+    "resolvedBy": "F2 economy thread: the economy's months now reach back to January 1925 (macro-model.ts, centuryMonths); before that no part of the world runs, and the first month's level holds."
   },
   {
     "id": "SG-WORLD-housing-price-town-without-pay",

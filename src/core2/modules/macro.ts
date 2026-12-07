@@ -26,12 +26,12 @@ import {
   type BoardMember,
 } from "../central-bank-board";
 import {
-  MACRO_HISTORY_SOURCE,
+  MACRO_CENTURY_SOURCE,
   historyMonths,
   monthKey,
   shiftMonth,
   countryMacroMonth,
-  worldPublishedMonth,
+  worldMonth,
   type MacroMonth,
   type NationFigures,
   type MacroParameter,
@@ -139,9 +139,10 @@ export interface LinkedLineRow {
 
 function recordSource(api: CoreAPI): Source {
   return {
-    tag: "SOURCED",
+    tag: "ESTIMATED",
     asOf: api.state.date,
-    citation: (MACRO_HISTORY_SOURCE as Source).citation,
+    citation: MACRO_CENTURY_SOURCE.citation,
+    estimatedFrom: MACRO_CENTURY_SOURCE.estimatedFrom,
   };
 }
 
@@ -149,7 +150,7 @@ function dated(api: CoreAPI, estimatedFrom: string): Source {
   return {
     tag: "ESTIMATED",
     asOf: api.state.date,
-    citation: (MACRO_HISTORY_SOURCE as Source).citation,
+    citation: MACRO_CENTURY_SOURCE.citation,
     estimatedFrom,
   };
 }
@@ -1161,8 +1162,8 @@ export const MACRO_MODULE: PreStartModule = {
   id: MACRO_MODULE_ID,
   // Every state's people and this month's movers, as the economy engine reads them (the movers' engine asks for it).
   countryFlows: countryFlowsNow,
-  // History before the start (M1-14): this world's months (the published
-  // months moved by its own offsets, the rule its opening month follows),
+  // History before the start (M1-14): this world's own months from its
+  // century (macro-model.ts, centuryMonths, the run its opening month ends),
   // and each change in the policy rate.
   preStart: {
     phase: "economy",
@@ -1172,7 +1173,7 @@ export const MACRO_MODULE: PreStartModule = {
       let previous: number | undefined;
       for (const date of coarseSteps(window)) {
         const month = date.slice(0, "YYYY-MM".length);
-        const row = worldPublishedMonth(month, startedAt, seed, p);
+        const row = worldMonth(month, startedAt, seed, p);
         if (!row) continue;
         const facts: Record<string, number> = {};
         for (const key of [
@@ -1184,13 +1185,12 @@ export const MACRO_MODULE: PreStartModule = {
           "treasury10Pct",
           "mortgage30Pct",
         ] as const)
-          if (row[key] !== undefined) facts[key] = row[key]!;
+          facts[key] = row[key];
         const source: Source = {
           tag: "ESTIMATED",
           asOf: api.state.date,
-          citation: MACRO_HISTORY_SOURCE.citation,
-          estimatedFrom:
-            "The published month moved by this world's own offsets (macroWorldOffsets), the rule the opening month follows.",
+          citation: MACRO_CENTURY_SOURCE.citation,
+          estimatedFrom: MACRO_CENTURY_SOURCE.estimatedFrom,
         };
         history.record({
           id: `economy.conditions:${month}`,
@@ -1200,11 +1200,7 @@ export const MACRO_MODULE: PreStartModule = {
           publicRecord: true,
           source,
         });
-        if (
-          row.policyRatePct !== undefined &&
-          previous !== undefined &&
-          row.policyRatePct !== previous
-        )
+        if (previous !== undefined && row.policyRatePct !== previous)
           history.record({
             id: `economy.rate-decision:${month}`,
             date,
@@ -1213,7 +1209,7 @@ export const MACRO_MODULE: PreStartModule = {
             publicRecord: true,
             source,
           });
-        if (row.policyRatePct !== undefined) previous = row.policyRatePct;
+        previous = row.policyRatePct;
       }
     },
   },

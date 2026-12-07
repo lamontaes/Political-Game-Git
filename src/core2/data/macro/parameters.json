@@ -24,37 +24,15 @@
     "tag": "SOURCED",
     "citation": "Calendar months per quarter."
   },
-  "macroHistoryFirstYear": {
-    "value": 2021,
-    "tag": "SOURCED",
-    "citation": "M1-history (owner, Oct 10): the years from the latest full-data year, 2021, to the start date are the coarse run."
-  },
   "macroHistoryMonths": {
     "value": 13,
     "tag": "SOURCED",
-    "citation": "The opening month plus the twelve before it, so every first-year 12-month change has its real base."
+    "citation": "The opening month plus the twelve before it, so every first-year 12-month change has its own base in the world's century."
   },
   "macroNaturalUnemploymentPct": {
     "value": 4.5,
     "tag": "TUNABLE",
-    "citation": "CBO's noncyclical rate of unemployment, about 4.4 to 4.6 percent in its 2016-2026 Budget and Economic Outlook editions; the 1990-2019 mean unemployment rate, 5.84 percent (BLS LNS14000000, CUSR0000SA0, CES0000000001, CES0500000003; Fed H.15; BEA NIPA A191RX; data/research/macro/series/receipts.json), bounds it from above.",
-    "spread": {
-      "low": 4.0,
-      "high": 5.84,
-      "unit": "percent",
-      "citation": "CBO's noncyclical rate of unemployment, about 4.4 to 4.6 percent in its 2016-2026 Budget and Economic Outlook editions; the 1990-2019 mean unemployment rate, 5.84 percent (BLS LNS14000000, CUSR0000SA0, CES0000000001, CES0500000003; Fed H.15; BEA NIPA A191RX; data/research/macro/series/receipts.json), bounds it from above."
-    }
-  },
-  "macroInflationAnchorPct": {
-    "value": 2.451,
-    "tag": "SOURCED",
-    "citation": "Mean 12-month CPI-U inflation 1990-2019 (BLS LNS14000000, CUSR0000SA0, CES0000000001, CES0500000003; Fed H.15; BEA NIPA A191RX; data/research/macro/series/receipts.json).",
-    "spread": {
-      "low": 2.0,
-      "high": 2.9,
-      "unit": "percent",
-      "citation": "Mean 12-month CPI-U inflation 1990-2019 (BLS LNS14000000, CUSR0000SA0, CES0000000001, CES0500000003; Fed H.15; BEA NIPA A191RX; data/research/macro/series/receipts.json)."
-    }
+    "citation": "The unemployment rate people treat as normal in a world's first month, January 1925; from then it follows the rate they live at (macroNaturalHysteresisMonths), so it has no resting point. Calibrated against CBO's noncyclical rate of unemployment, about 4.4 to 4.6 percent in its 2016-2026 Budget and Economic Outlook editions."
   },
   "macroOkunOutputPerUnemploymentPoint": {
     "value": 1.152,
@@ -133,11 +111,6 @@
       "citation": "Same mortgage regression, policy-rate coefficient, SE 0.007. The unconditional 12-month pass-through is 1.00 (HAC SE 0.39)."
     }
   },
-  "macroMortgageSpreadOverTreasuryPct": {
-    "value": 2.22,
-    "tag": "SOURCED",
-    "citation": "Freddie Mac PMMS 30-year fixed less the 10-year Treasury, monthly May 2019 to September 2026: mean 2.22 points (min 1.34, max 2.96; 2025 mean 2.31). The CTO's stand-in research (data/research/stand-in-figures-2026-10-12.json)."
-  },
   "macroPrimeSpreadPct": {
     "value": 3.08,
     "tag": "SOURCED",
@@ -178,7 +151,7 @@
   "macroNeutralRealRatePct": {
     "value": 0.5,
     "tag": "TUNABLE",
-    "citation": "Laubach-Williams and Holston-Laubach-Williams estimates of the neutral real rate, 2016-2024, Federal Reserve Bank of New York.",
+    "citation": "The real rate people treat as neutral in a world's first month, January 1925; from then it follows the real long rate lived with (macroNeutralRateMonths). Laubach-Williams and Holston-Laubach-Williams estimates of the neutral real rate, 2016-2024, Federal Reserve Bank of New York.",
     "spread": {
       "low": -0.5,
       "high": 1.5,
@@ -332,11 +305,6 @@
       "citation": "CBO, 'Estimated Impact of the American Recovery and Reinvestment Act', 2015: 0.4 to 2.5 by type of outlay; government purchases about 1.2 at one year (Monacelli, Perotti and Trigari 2010, Journal of Monetary Economics 57(5))."
     }
   },
-  "macroNominalOutputDollars": {
-    "value": 29184900000000,
-    "tag": "SOURCED",
-    "citation": "U.S. gross domestic product, 2024, current dollars: $29,184.9 billion (BEA, National Income and Product Accounts, Table 1.1.5, annual 2024). The scale a change in federal outlays is measured against."
-  },
   "macroTownGrowthMinMonths": {
     "value": 3,
     "tag": "TUNABLE",
@@ -347,107 +315,6 @@
       "unit": "months",
       "citation": "One month reads paydays as growth; six leaves the town out of the national step for most of its first year and a half."
     }
-  },
-  "macroWorldUnemploymentSpreadPoints": {
-    "value": 0.8,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's unemployment rate sits from the published series: about the median size of a year's move in the rate (BLS LNS14000000; the 12-month change band is -1.3 to +2.6 points).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.4,
-      "high": 1.3,
-      "unit": "percentage points",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldInflationSpreadPoints": {
-    "value": 1.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's 12-month inflation sits from the published series (BLS CUSR0000SA0; the 12-month change band is 0.3% to 5.7%).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.6,
-      "high": 2.0,
-      "unit": "percentage points of 12-month CPI change",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldJobsGrowthSpreadPoints": {
-    "value": 0.8,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's payroll-job growth runs from the published series (BLS CES0000000001; the 12-month change band is -3.6% to +3.4%).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.4,
-      "high": 1.5,
-      "unit": "percentage points of annual payroll growth",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldWageGrowthSpreadPoints": {
-    "value": 0.8,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's hourly-earnings growth runs from the published series (BLS CES0500000003; 12-month growth 2006-2026 ranged about 1.5% to 8%).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.4,
-      "high": 1.5,
-      "unit": "percentage points of annual hourly-earnings growth",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldOutputGrowthSpreadPoints": {
-    "value": 1.0,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's real output growth runs from the published series (BEA NIPA A191RX; the annualized quarterly growth band is -1.7% to +6.7%).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.5,
-      "high": 2.0,
-      "unit": "percentage points of annual real output growth",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldPolicyRateSpreadPoints": {
-    "value": 0.75,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's policy rate sits from the published effective rate (Fed H.15): three of the board's quarter-point steps, about a year of normal moves.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.25,
-      "high": 1.25,
-      "unit": "percentage points",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldLongRateSpreadPoints": {
-    "value": 0.6,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's 10-year Treasury and 30-year mortgage rates sit from the published series (Fed H.15, FHFA MIRS); the 10-year's 12-month change has a median size of about 0.6 points since 1990.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.3,
-      "high": 1.0,
-      "unit": "percentage points",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldLevelSpreadShare": {
-    "value": 0.03,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's price, payroll, earnings and output levels sit from the published levels at the opening month, besides their growth: about one to two years of trend growth in each.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published series is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published month.",
-    "spread": {
-      "low": 0.015,
-      "high": 0.05,
-      "unit": "share of the published level",
-      "citation": "src/core2/data/macro/history.json bands (5th to 95th percentile of each measure's 12-month change, 1990 to 2026; data/research/macro/series/bands.json)"
-    }
-  },
-  "macroWorldUnemploymentLowestPct": {
-    "value": 2.5,
-    "tag": "SOURCED",
-    "citation": "The lowest published monthly U.S. unemployment rate, 2.5% (May and June 1953; BLS LNS14000000): no world's offset takes the rate below it."
   },
   "macroNaturalHysteresisMonths": {
     "value": 120,
@@ -486,5 +353,101 @@
       "unit": "months",
       "citation": "Checked against the 1990-2026 12-month bands and recession statistics (scripts/money/band-exits.ts, macro-cycle.ts)."
     }
+  },
+  "macroThousand": {
+    "value": 1000,
+    "tag": "SOURCED",
+    "citation": "Thousands scale."
+  },
+  "macroCenturyFirstYear": {
+    "value": 1925,
+    "tag": "SOURCED",
+    "citation": "Owner, Nov 16, 2026: the past is simulated from 1925 during the loading screen (\"Oh, 1925? Okay... Absolutely.\"); Dec 7: \"Every number comes from the world's own simulation, run from 1925.\""
+  },
+  "macroHistoryKeptYears": {
+    "value": 5,
+    "tag": "TUNABLE",
+    "citation": "How many years of the century before the opening year play keeps as its own months (speeches, work histories and readers look back this far); the rest stays in the century run. Replaces the old first-year-of-full-data rule (2021)."
+  },
+  "macroCreditCycleYears": {
+    "value": 9.5,
+    "tag": "ESTIMATED",
+    "citation": "How long a world's credit swing runs from one turn to the next, years. The medium-term (Juglar) credit and investment cycle runs about 7 to 11 years; NBER business-cycle reference dates 1945-2020 give a mean peak-to-peak span of 69 months with long expansions reaching 10 to 11 years; Drehmann, Borio and Tsatsaronis (2012), BIS WP 380, find financial cycles longer than business cycles.",
+    "estimatedFrom": "Midpoint of the 7 to 11 year span."
+  },
+  "macroCreditCycleSpreadYears": {
+    "value": 2.5,
+    "tag": "ESTIMATED",
+    "citation": "How far one world's credit swing length sits from the usual, years, either way: half the 7 to 11 year span (same sources as macroCreditCycleYears). Seeded generation of what kind of economy a world has, never a monthly chance.",
+    "estimatedFrom": "Half the span."
+  },
+  "macroStockCycleYears": {
+    "value": 4.0,
+    "tag": "ESTIMATED",
+    "citation": "How long a world's inventory (stock) swing runs, years: Kitchin (1923), Cycles and trends in economic factors, Review of Economic Statistics 5(1), about 40 months; later work on inventory cycles finds 3 to 5 years.",
+    "estimatedFrom": "Midpoint of 3 to 5 years."
+  },
+  "macroStockCycleSpreadYears": {
+    "value": 1.0,
+    "tag": "ESTIMATED",
+    "citation": "How far one world's inventory swing length sits from the usual, years, either way: half the 3 to 5 year span (Kitchin 1923).",
+    "estimatedFrom": "Half the span."
+  },
+  "macroCreditCycleSelfExcitation": {
+    "value": 1.2,
+    "tag": "TUNABLE",
+    "citation": "How strongly a small credit swing feeds on itself (lending begets spending begets lending) before it tires as it grows: the van der Pol damping term, so the swing neither dies away nor grows without end (Goodwin 1951, The nonlinear accelerator and the persistence of business cycles, Econometrica 19(1); Minsky's financial instability). Set so a world's century shows recessions of the usual depth."
+  },
+  "macroStockCycleSelfExcitation": {
+    "value": 0.6,
+    "tag": "TUNABLE",
+    "citation": "How strongly a small inventory swing feeds on itself before it tires (the same nonlinear accelerator form, Goodwin 1951; Metzler 1941, The nature and stability of inventory cycles, REStat 23(3)); weaker than credit's."
+  },
+  "macroCreditCycleSwingPct": {
+    "value": 4.0,
+    "tag": "TUNABLE",
+    "citation": "The size, in points of output, at which a credit swing stops feeding on itself and starts to tire. With the demand weight it sets how deep a credit downturn runs: postwar U.S. recessions opened output gaps of about 2 to 6 percent (CBO potential output, 1949-2020)."
+  },
+  "macroStockCycleSwingPct": {
+    "value": 1.5,
+    "tag": "TUNABLE",
+    "citation": "The size, in points of output, at which an inventory swing tires: inventory swings account for a large share of the fall in output in mild recessions but are smaller than credit swings (Blinder and Maccini 1991, Taking stock, Journal of Economic Perspectives 5(1))."
+  },
+  "macroCreditCycleDemandWeight": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "citation": "How much of the pace at which credit is growing or shrinking reaches spending, per point of output a year: demand follows the change in credit (Biggs, Mayer and Pick 2010, Credit and economic recovery, the credit impulse)."
+  },
+  "macroStockCycleDemandWeight": {
+    "value": 0.6,
+    "tag": "TUNABLE",
+    "citation": "How much of the pace at which firms build or run down stock reaches output: inventory investment is the change in the stock (Blinder and Maccini 1991)."
+  },
+  "macroCreditRealRatePull": {
+    "value": 0.6,
+    "tag": "TUNABLE",
+    "citation": "How hard a real policy rate above neutral pulls the credit swing down, per point a year (the bank lending channel; Bernanke and Gertler 1995, Inside the black box, Journal of Economic Perspectives 9(4))."
+  },
+  "macroCycleOutputFeedback": {
+    "value": 0.25,
+    "tag": "TUNABLE",
+    "citation": "How much a busy or slack economy feeds both swings, per point of output gap: the accelerator (investment and stock follow sales; Samuelson 1939, Interactions between the multiplier analysis and the principle of acceleration, REStat 21(2))."
+  },
+  "macroOutputGapPersistenceMonths": {
+    "value": 6,
+    "tag": "ESTIMATED",
+    "citation": "How many months spending takes to follow a change in demand: estimated IS curves give the output gap a quarterly persistence of about 0.6 to 0.8 (Rudebusch and Svensson 1999), about six months as a monthly lag.",
+    "estimatedFrom": "Quarterly persistence 0.6 is about exp(-3/6)."
+  },
+  "macroRealRateDemandResponse": {
+    "value": 1.5,
+    "tag": "ESTIMATED",
+    "citation": "How far output falls below potential per point of real policy rate above neutral, in the long run: estimated IS-curve real-rate coefficients, about 0.1 a quarter with a persistence near 0.9 (Rudebusch and Svensson 1999, Policy rules for inflation targeting), give about 1 to 2 points.",
+    "estimatedFrom": "Quarterly real-rate coefficient over one less the persistence."
+  },
+  "macroCenturyFirstHourlyEarnings": {
+    "value": 0.55,
+    "tag": "TUNABLE",
+    "citation": "What an hour of work paid in a world's first month, January 1925, in that world's dollars: the unit a world's dollar starts from, and the only level the century does not make for itself (every later wage, price and law amount follows from it). Calibrated against average hourly earnings in manufacturing, about $0.55 in 1925 (Historical Statistics of the United States, Millennial Edition, series Ba4361); a CTO call whether a world's dollar should start from a figure at all."
   }
 }

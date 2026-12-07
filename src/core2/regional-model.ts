@@ -1,12 +1,7 @@
-/** State and metro figures: the opening from the published series moved by the world's draw; each month since from the region's state in the country tier. */
+/** State and metro figures: the opening made from the world's own national month and each region's makeup; each month since from the region's state in the country tier. */
 import regions from "./data/regional/regions.json" with { type: "json" };
 import type { MacroMonth, MacroParameter } from "./macro-model";
-import { publishedMonths } from "./macro-model";
-import { worldOffsetUnit } from "./world-draw";
 import { stopgap } from "./stopgaps";
-import territoryData from "./data/regional/territories.json" with { type: "json" };
-
-const TERRITORY = territoryData;
 
 export interface RegionRow {
   id: string;
@@ -18,7 +13,6 @@ export interface RegionRow {
   counties: string[];
   population: number;
   mix: Record<string, number>;
-  rppPct: Record<string, number>;
   perCapitaIncome: number | null;
   lausMetroCode: string | null;
 }
@@ -31,7 +25,7 @@ export interface RegionMonth {
   unemploymentPct: number;
   jobsThousands: number;
   hourlyEarnings: number;
-  /** BEA regional price parity, nation = 100. */
+  /** The region's price level, nation = 100. */
   priceLevelPct: number;
   /** Unemployment less the nation's at the opening; wages answer its change. */
   openingGapPct: number;
@@ -39,26 +33,18 @@ export interface RegionMonth {
   population: number;
 }
 
-type Series = Record<string, Record<string, number>>;
 const DATA = regions as unknown as {
   regions: RegionRow[];
   states: Record<
     string,
     {
       usps: string;
-      rppPct: Record<string, number>;
       perCapitaIncome: number | null;
       population: number;
     }
   >;
   countyRegion: Record<string, string>;
   nation: { perCapitaIncome: number; population: number };
-  series: {
-    stateUnemploymentPct: Series;
-    stateJobsThousands: Series;
-    stateHourlyEarnings: Series;
-    metroUnemploymentPct: Series;
-  };
   source: { citation: string };
 };
 export const REGIONS = DATA.regions;
@@ -67,146 +53,89 @@ export const REGION_STATES = DATA.states;
 export const REGION_SOURCE = DATA.source;
 export const COUNTY_REGION = DATA.countyRegion;
 
-function latest(series: Record<string, number> | undefined, month: string) {
-  if (!series) return undefined;
-  let found: number | undefined;
-  for (const [at, value] of Object.entries(series))
-    if (at <= month) found = value;
-  return found;
+/** The parameter row for a sector's unemployment weight: "mining-logging" reads regionalSectorUnemploymentWeightMiningLogging. */
+function sectorWeightKey(sector: string): string {
+  return `regionalSectorUnemploymentWeight${sector
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("")}`;
 }
 
-function rppAt(
-  table: Record<string, number>,
-  year: number,
-): number | undefined {
-  const years = Object.keys(table).map(Number).sort();
-  const at = years.filter((y) => y <= year).at(-1) ?? years[0];
-  return at === undefined ? undefined : table[String(at)];
-}
-
-/**
- * Each region's month from LAUS, CES, BEA and the CBP mix as published; a gap
- * in coverage takes the nearest published level. Calibration only: play reads
- * `openingRegionMonths`, this world's months.
- */
-export function publishedRegionMonths(
-  national: Readonly<MacroMonth>,
-  p: MacroParameter,
-): RegionMonth[] {
-  const month = national.month,
-    year = Number(month.slice(0, 4));
-  const out: RegionMonth[] = [];
-  const s = DATA.series;
-  for (const [fips, state] of Object.entries(DATA.states)) {
-    const rows = REGIONS.filter((row) => row.stateFips === fips);
-    // Island areas have no BLS state series: their own latest published rate, else the nation's.
-    const stateU =
-      latest(s.stateUnemploymentPct[fips], month) ??
-      (TERRITORY.unemploymentPct as Record<string, number>)[fips] ??
-      national.unemploymentPct;
-    const stateJobs = latest(s.stateJobsThousands[fips], month);
-    const nationalIncome = DATA.nation.perCapitaIncome;
-    const stateIncomeRatio =
-      state.perCapitaIncome && nationalIncome
-        ? state.perCapitaIncome / nationalIncome
-        : p("one");
-    const statePay =
-      latest(s.stateHourlyEarnings[fips], month) ??
-      national.hourlyEarnings * stateIncomeRatio;
-    const stateRpp = rppAt(state.rppPct, year) ?? p("macroHundred");
-    if (stateJobs === undefined)
-      // Territories without BLS state series: the nation's figures, scaled by population when known.
-      stopgap("SG-WORLD-regional-territory-estimate");
-    const metros = rows.filter((row) => row.kind === "metro");
-    const metroU = new Map(
-      metros.map((row) => [
-        row.id,
-        latest(s.metroUnemploymentPct[row.lausMetroCode ?? ""], month) ??
-          stateU,
-      ]),
-    );
-    const metroPop = metros.reduce((sum, row) => sum + row.population, 0);
-    const rest = rows.find((row) => row.kind !== "metro");
-    const restPop = rest?.population ?? 0;
-    // The rest of the state is what the state's figure leaves after its metros, by population.
-    const solve = (
-      stateValue: number,
-      metroValue: (row: RegionRow) => number,
-    ) =>
-      restPop > 0
-        ? (stateValue * (metroPop + restPop) -
-            metros.reduce(
-              (sum, row) => sum + metroValue(row) * row.population,
-              0,
-            )) /
-          restPop
-        : stateValue;
-    const metroRpp = (row: RegionRow) => rppAt(row.rppPct, year) ?? stateRpp;
-    const restU = solve(stateU, (metro) => metroU.get(metro.id)!);
-    // A metro's LAUS rate covers its whole area, which can cross state lines.
-    // Where the metros leave the rest of the state no positive rate, or the
-    // state is all metro, every region's rate is scaled by one factor so the
-    // state's people-weighted rate is its published one.
-    const unemploymentScale =
-      restPop > 0 && restU > p("zero")
-        ? p("one")
-        : (stateU * (metroPop + restPop)) /
-          (metros.reduce(
-            (sum, row) => sum + metroU.get(row.id)! * row.population,
-            0,
-          ) +
-            stateU * restPop);
-    // Each region's pay is the state's moved by its income against the
-    // state's. A metro's income covers its whole area, which can cross state
-    // lines, so the ratios are scaled to average one over the state's people:
-    // the state's people-weighted pay is its published pay.
-    const ratioOf = (row: RegionRow) =>
-      row.perCapitaIncome && state.perCapitaIncome
-        ? row.perCapitaIncome / state.perCapitaIncome
-        : p("one");
-    const people = rows.reduce((sum, row) => sum + row.population, 0);
-    const meanRatio =
-      people > 0
-        ? rows.reduce((sum, row) => sum + ratioOf(row) * row.population, 0) /
-          people
-        : p("one");
-    for (const row of rows) {
-      const share = state.population ? row.population / state.population : 1;
-      const incomeRatio = ratioOf(row) / meanRatio;
-      const unemploymentPct =
-        row.kind === "metro"
-          ? metroU.get(row.id)! * unemploymentScale
-          : restPop > 0 && restU > p("zero")
-            ? restU
-            : stateU * unemploymentScale;
-      const restRpp = solve(stateRpp, metroRpp);
-      out.push({
-        id: `${row.id}:${month}`,
-        regionId: row.id,
-        stateFips: fips,
-        month,
-        unemploymentPct,
-        jobsThousands:
-          stateJobs !== undefined
-            ? stateJobs * share
-            : (national.payrollJobsThousands * row.population) /
-              DATA.nation.population,
-        hourlyEarnings: statePay * incomeRatio,
-        priceLevelPct: row.kind === "metro" ? metroRpp(row) : restRpp,
-        openingGapPct: unemploymentPct - national.unemploymentPct,
-        population: row.population,
-      });
-    }
+/** A region's industry-mix weight: its sectors' unemployment weights by their shares; undefined with no mix. */
+function mixWeight(row: RegionRow, p: MacroParameter): number | undefined {
+  let share = p("zero"),
+    weighted = p("zero");
+  for (const [sector, part] of Object.entries(row.mix)) {
+    share += part;
+    weighted += part * p(sectorWeightKey(sector));
   }
-  return out;
+  return share > p("zero") ? weighted / share : undefined;
+}
+
+/** A region's per-capita income against the nation's; one when the data has no income for it. */
+function incomeRatio(row: RegionRow, p: MacroParameter): number {
+  return row.perCapitaIncome && DATA.nation.perCapitaIncome
+    ? row.perCapitaIncome / DATA.nation.perCapitaIncome
+    : p("one");
+}
+
+/** What every opening reads from the regions' makeup alone. */
+interface Makeup {
+  /** Each region's unemployment against the nation's: its mix weight over the people-weighted national one. */
+  unemploymentRatio: number[];
+  /** Each region's price level, nation = 100 (people-weighted mean over the regions). */
+  priceLevelPct: number[];
+  /** Each region's hourly pay against the nation's. */
+  payRatio: number[];
+  /** Each region's share of the people. */
+  peopleShare: number[];
+}
+
+function makeupOf(p: MacroParameter): Makeup {
+  const people = REGIONS.reduce((sum, row) => sum + row.population, 0);
+  const weights = REGIONS.map((row) => mixWeight(row, p));
+  // The nation's mix weight: the regions with a mix, weighted by their people.
+  let mixedPeople = p("zero"),
+    mixedWeight = p("zero");
+  for (const [i, row] of REGIONS.entries()) {
+    const weight = weights[i];
+    if (weight === undefined) continue;
+    mixedPeople += row.population;
+    mixedWeight += weight * row.population;
+  }
+  const nationWeight =
+    mixedPeople > p("zero") ? mixedWeight / mixedPeople : p("one");
+  // A region with no mix (the island areas, and any region the business
+  // patterns leave out) reads the nation's rate.
+  const unemploymentRatio = weights.map((weight) =>
+    weight === undefined ? p("one") : weight / nationWeight,
+  );
+  const raw = REGIONS.map(
+    (row) => incomeRatio(row, p) ** p("regionalPriceIncomeElasticity"),
+  );
+  const rawMean =
+    people > p("zero")
+      ? REGIONS.reduce((sum, row, i) => sum + raw[i]! * row.population, 0) /
+        people
+      : p("one");
+  return {
+    unemploymentRatio,
+    priceLevelPct: raw.map((value) => (p("macroHundred") * value) / rawMean),
+    payRatio: REGIONS.map((row) => incomeRatio(row, p)),
+    peopleShare: REGIONS.map((row) =>
+      people > p("zero") ? row.population / people : p("zero"),
+    ),
+  };
 }
 
 /**
- * Each region's month before the start in this world: the published months
- * moved by the world's national offset from the published national month
- * and by each state's own offsets, drawn once from the world's seed (owner,
- * Oct 27: realistic, not real; the published figures calibrate). A state's
- * offsets move its metros and the rest of it alike.
+ * Each region's month in this world, from the world's own national month (its
+ * century run from 1925) and the region's makeup (owner, Dec 7, 2026: no real
+ * figures; real data only calibrates the relationships). Unemployment is the
+ * nation's moved by the region's industry mix, the price level and pay follow
+ * the region's income against the nation's, and jobs are the nation's by the
+ * region's share of the people. Two worlds differ because their national
+ * months differ; `startedAt` and `seed` are the world's, kept for callers.
  */
 export function openingRegionMonths(
   national: Readonly<MacroMonth>,
@@ -214,39 +143,25 @@ export function openingRegionMonths(
   seed: string,
   p: MacroParameter,
 ): RegionMonth[] {
-  const published =
-    publishedMonths(startedAt, p).find((row) => row.month === national.month) ??
-    national;
-  const nationalShiftPts = national.unemploymentPct - published.unemploymentPct;
-  const jobsRatio =
-    national.payrollJobsThousands / published.payrollJobsThousands;
-  const payRatio = national.hourlyEarnings / published.hourlyEarnings;
-  // The published regions are figured from the published national month, so a
-  // state with no series of its own starts from the published nation too.
-  return publishedRegionMonths(published, p).map((row) => {
-    const own = (key: string, spread: string) =>
-      worldOffsetUnit(seed, `region-world:${row.stateFips}:${key}`) * p(spread);
-    const unemploymentPct = Math.max(
-      p("zero"),
-      row.unemploymentPct +
-        nationalShiftPts +
-        own("unemployment", "regionalWorldUnemploymentSpreadPoints"),
-    );
+  const month = national.month;
+  const makeup = makeupOf(p);
+  return REGIONS.map((row, i) => {
+    // Island areas have no industry mix or income in the data: the nation's figures.
+    if (row.kind === "territory")
+      stopgap("SG-WORLD-regional-territory-estimate");
+    const unemploymentPct =
+      national.unemploymentPct * makeup.unemploymentRatio[i]!;
     return {
-      ...row,
+      id: `${row.id}:${month}`,
+      regionId: row.id,
+      stateFips: row.stateFips,
+      month,
       unemploymentPct,
-      jobsThousands:
-        row.jobsThousands *
-        jobsRatio *
-        (p("one") + own("jobs", "regionalWorldLevelSpreadShare")),
-      hourlyEarnings:
-        row.hourlyEarnings *
-        payRatio *
-        (p("one") + own("pay", "regionalWorldLevelSpreadShare")),
-      priceLevelPct:
-        row.priceLevelPct +
-        own("prices", "regionalWorldPriceLevelSpreadPoints"),
+      jobsThousands: national.payrollJobsThousands * makeup.peopleShare[i]!,
+      hourlyEarnings: national.hourlyEarnings * makeup.payRatio[i]!,
+      priceLevelPct: makeup.priceLevelPct[i]!,
       openingGapPct: unemploymentPct - national.unemploymentPct,
+      population: row.population,
     };
   });
 }

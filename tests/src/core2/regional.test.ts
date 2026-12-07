@@ -2,9 +2,10 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import regionsData from "../../../src/core2/data/regional/regions.json" with { type: "json" };
+import territoryData from "../../../src/core2/data/regional/territories.json" with { type: "json" };
 import stats from "../../../data/research/regional/series/stats.json" with { type: "json" };
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
-import { historyMonths, publishedMonths } from "../../../src/core2/macro-model";
+import { historyMonths } from "../../../src/core2/macro-model";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI, createCore } from "../../../src/core2/state";
 import {
@@ -23,7 +24,6 @@ import { parameter } from "../../../src/core2/parameters";
 import {
   REGIONS,
   openingRegionMonths,
-  publishedRegionMonths,
   regionMonthFromState,
   stateFigures,
   type RegionMonth,
@@ -103,10 +103,6 @@ const tierJobs = (api: CoreAPI, usps: string) =>
     .find((row) => row.usps === usps)!
     .sectors.reduce((sum, sector) => sum + sector.jobs, 0);
 
-/** The regions on their published figures for the month before a start. */
-const publishedOpening = (start: string) =>
-  publishedRegionMonths(publishedMonths(start, p).at(-1)!, p);
-
 const years = new Map<string, ReturnType<typeof runYear>>();
 /** A world run twelve months: its regions at the opening and now, and how a state's jobs and pay changed. */
 function runYear(start: string, seed = "regional-year") {
@@ -140,66 +136,6 @@ describe("state and metro economies", () => {
         REGIONS.filter((row) => row.stateFips === fips && row.kind === "metro")
           .length,
       ).toBeLessThanOrEqual(2);
-  });
-  it("starts each state on its LAUS unemployment rate for the opening month", () => {
-    const opening = publishedOpening("2021-01-01");
-    const series = regionsData.series.stateUnemploymentPct as Record<
-      string,
-      Record<string, number>
-    >;
-    for (const fips of ["06", "48", "72"]) {
-      const state = stateFigures(opening, fips);
-      expect(state.unemploymentPct).toBeCloseTo(series[fips]!["2020-12"]!, 1);
-    }
-  });
-  it("opens every state with a LAUS series on its published rate, an all-metro state included", () => {
-    const opening = publishedOpening("2021-01-01");
-    const series = regionsData.series.stateUnemploymentPct as Record<
-      string,
-      Record<string, number>
-    >;
-    const states = [...new Set(REGIONS.map((row) => row.stateFips))].filter(
-      (fips) => series[fips]?.["2020-12"] !== undefined,
-    );
-    // An all-metro state (no rest region) is the case a metro's cross-state
-    // area rate once set on its own.
-    expect(
-      states.some(
-        (fips) =>
-          !REGIONS.some(
-            (row) => row.stateFips === fips && row.kind !== "metro",
-          ),
-      ),
-    ).toBe(true);
-    for (const fips of states)
-      expect(
-        stateFigures(opening, fips).unemploymentPct,
-        `state ${fips}`,
-      ).toBeCloseTo(series[fips]!["2020-12"]!, 6);
-  });
-  it("opens every state with a CES pay series on its published hourly pay, its regions' incomes kept apart", () => {
-    const opening = publishedOpening("2021-01-01");
-    const series = regionsData.series.stateHourlyEarnings as Record<
-      string,
-      Record<string, number>
-    >;
-    const states = [...new Set(REGIONS.map((row) => row.stateFips))].filter(
-      (fips) => series[fips]?.["2020-12"] !== undefined,
-    );
-    expect(states.length).toBeGreaterThan(40);
-    for (const fips of states) {
-      expect(
-        stateFigures(opening, fips).hourlyEarnings,
-        `state ${fips}`,
-      ).toBeCloseTo(series[fips]!["2020-12"]!, 6);
-      // Regions whose incomes differ still differ in pay.
-      const regions = REGIONS.filter((row) => row.stateFips === fips);
-      const pays = opening
-        .filter((row) => row.stateFips === fips)
-        .map((row) => row.hourlyEarnings);
-      if (new Set(regions.map((row) => row.perCapitaIncome)).size > 1)
-        expect(new Set(pays).size, `state ${fips}`).toBeGreaterThan(1);
-    }
   });
   it("two randomly drawn states diverge in a year, inside the 2000-2025 spread of one-year state changes", () => {
     const seed = createHash("sha256")
@@ -339,31 +275,148 @@ describe("a region reads its state's month in the country tier", () => {
   });
 });
 
-describe("each world's own states and metros (owner, Oct 27: realistic, not real)", () => {
+describe("each world's own states and metros (owner, Dec 7: no real figures; the world's century and each region's makeup)", () => {
   const start = "2025-01-20";
+  const nationAt = (seed: string) => historyMonths(start, seed, p).at(-1)!;
   const at = (seed: string) =>
-    openingRegionMonths(historyMonths(start, seed, p).at(-1)!, start, seed, p);
-  it("opens every region of every place on figures that differ between two worlds and from the published ones", () => {
-    const published = publishedRegionMonths(
-      publishedMonths(start, p).at(-1)!,
-      p,
+    openingRegionMonths(nationAt(seed), start, seed, p);
+  /** Two seeds nobody chose, named in each failure. */
+  const seeds = [0, 1].map(
+    (i) => `regional-${i}-${Math.random().toString(36).slice(2, 10)}`,
+  );
+  const where = `start ${start} seeds ${seeds.join(", ")}`;
+  const people = REGIONS.reduce((sum, row) => sum + row.population, 0);
+  /** A region's industry-mix weight from the parameter table; undefined with no mix. */
+  const mixWeight = (row: (typeof REGIONS)[number]) => {
+    const parts = Object.entries(row.mix);
+    const share = parts.reduce((sum, [, part]) => sum + part, 0);
+    if (share <= 0) return undefined;
+    return (
+      parts.reduce(
+        (sum, [sector, part]) =>
+          sum +
+          part *
+            p(
+              `regionalSectorUnemploymentWeight${sector
+                .split("-")
+                .map((word) => word[0]!.toUpperCase() + word.slice(1))
+                .join("")}`,
+            ),
+        0,
+      ) / share
     );
-    const a = at("world-a"),
-      b = at("world-b");
-    expect(a.map((row) => row.id)).toEqual(published.map((row) => row.id));
+  };
+
+  it("keeps no published regional series or price parity in the data", () => {
+    const text = JSON.stringify(regionsData);
+    expect(text).not.toContain('"series"');
+    expect(text).not.toContain('"rppPct"');
+    expect(Object.keys(territoryData as Record<string, unknown>)).not.toContain(
+      "unemploymentPct",
+    );
+  });
+  it("opens a region whose mix leans to high-unemployment sectors above the nation's rate, and one that leans away below it", () => {
+    const [seed] = seeds;
+    const nation = nationAt(seed!);
+    const rows = at(seed!);
+    const mixed = REGIONS.map((row, i) => ({ row, i, w: mixWeight(row) }))
+      .filter((entry) => entry.w !== undefined)
+      .sort((x, y) => x.w! - y.w!);
+    expect(mixed.length, where).toBeGreaterThan(REGIONS.length / 2);
+    const low = mixed[0]!,
+      high = mixed.at(-1)!;
+    expect(
+      rows[high.i]!.unemploymentPct,
+      `${where} ${high.row.id}`,
+    ).toBeGreaterThan(nation.unemploymentPct);
+    expect(rows[low.i]!.unemploymentPct, `${where} ${low.row.id}`).toBeLessThan(
+      nation.unemploymentPct,
+    );
+    // Every region with a mix sits on the side of the nation its mix says:
+    // above when its weight is above the people-weighted national weight.
+    const mixedPeople = mixed.reduce((sum, { row }) => sum + row.population, 0);
+    const nationWeight =
+      mixed.reduce((sum, { row, w }) => sum + w! * row.population, 0) /
+      mixedPeople;
+    for (const { row, i, w } of mixed)
+      expect(
+        Math.sign(rows[i]!.unemploymentPct - nation.unemploymentPct),
+        `${where} ${row.id}`,
+      ).toBe(Math.sign(w! - nationWeight));
+    // The regions' people-weighted rate is the nation's.
+    expect(
+      rows.reduce((sum, row) => sum + row.unemploymentPct * row.population, 0) /
+        people,
+      where,
+    ).toBeCloseTo(nation.unemploymentPct, 9);
+    // A region with no mix reads the nation's rate.
+    for (const [i, row] of REGIONS.entries())
+      if (mixWeight(row) === undefined)
+        expect(rows[i]!.unemploymentPct, `${where} ${row.id}`).toBe(
+          nation.unemploymentPct,
+        );
+  });
+  it("opens the regions' price levels with a people-weighted mean of 100, richer regions dearer", () => {
+    const rows = at(seeds[0]!);
+    expect(
+      rows.reduce((sum, row) => sum + row.priceLevelPct * row.population, 0) /
+        people,
+      where,
+    ).toBeCloseTo(100, 9);
+    const incomes = REGIONS.map((row, i) => ({ row, i })).filter(
+      ({ row }) => row.perCapitaIncome,
+    );
+    const richest = incomes.reduce((x, y) =>
+        y.row.perCapitaIncome! > x.row.perCapitaIncome! ? y : x,
+      ),
+      poorest = incomes.reduce((x, y) =>
+        y.row.perCapitaIncome! < x.row.perCapitaIncome! ? y : x,
+      );
+    expect(
+      rows[richest.i]!.priceLevelPct,
+      `${where} ${richest.row.id} against ${poorest.row.id}`,
+    ).toBeGreaterThan(rows[poorest.i]!.priceLevelPct);
+  });
+  it("opens the regions' jobs adding to the nation's and their pay following their income", () => {
+    const [seed] = seeds;
+    const nation = nationAt(seed!);
+    const rows = at(seed!);
+    expect(
+      rows.reduce((sum, row) => sum + row.jobsThousands, 0),
+      where,
+    ).toBeCloseTo(nation.payrollJobsThousands, 6);
+    for (const fips of new Set(REGIONS.map((row) => row.stateFips))) {
+      const regions = REGIONS.filter((row) => row.stateFips === fips);
+      const pays = rows
+        .filter((row) => row.stateFips === fips)
+        .map((row) => row.hourlyEarnings);
+      if (new Set(regions.map((row) => row.perCapitaIncome)).size > 1)
+        expect(new Set(pays).size, `${where} state ${fips}`).toBeGreaterThan(1);
+    }
+  });
+  it("opens every region of every place on figures that differ between two worlds, because their national months differ", () => {
+    const [a, b] = seeds.map(at) as [RegionMonth[], RegionMonth[]];
+    const [na, nb] = seeds.map(nationAt);
+    expect(na!.unemploymentPct, where).not.toBe(nb!.unemploymentPct);
+    expect(a.map((row) => row.id)).toEqual(b.map((row) => row.id));
     expect(new Set(a.map((row) => row.stateFips)).size).toBe(56);
-    for (const [i, real] of published.entries())
+    for (const [i, row] of a.entries()) {
       for (const key of [
         "unemploymentPct",
         "jobsThousands",
         "hourlyEarnings",
-        "priceLevelPct",
-      ] as const) {
-        expect(a[i]![key], `${real.id} ${key}`).not.toBe(real[key]);
-        expect(a[i]![key], `${real.id} ${key}`).not.toBe(b[i]![key]);
-      }
+      ] as const)
+        expect(row[key], `${where} ${row.regionId} ${key}`).not.toBe(
+          b[i]![key],
+        );
+      // The region's place against its nation is its makeup's, in both worlds.
+      expect(
+        row.unemploymentPct / na!.unemploymentPct,
+        `${where} ${row.regionId}`,
+      ).toBeCloseTo(b[i]!.unemploymentPct / nb!.unemploymentPct, 9);
+    }
   });
   it("draws the same regions again from the same seed", () => {
-    expect(at("world-a")).toEqual(at("world-a"));
+    expect(at(seeds[0]!), where).toEqual(at(seeds[0]!));
   });
 });
