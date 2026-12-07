@@ -21,7 +21,7 @@ checked: fable 2026-11-10
 
 **What.** After a filing, a relative whose household savings fall short of the race's length (`src/director/family-stake.ts`) talks to the player at home, and one of the player's four replies bounds the cost ("There's a line I won't cross with our savings"). Today that reply is recorded as said and as time together, and nothing reads the limit (stopgap `SG-WORDS-family-limit-unread`). The campaign engine should keep the limit as a record of what the candidate agreed to with that relative, and read it when the candidate gives their own money.
 
-**Cause.** Found in code: src/core2/modules/campaigns.ts `contributeOwnMoney` (line 3447) reads no household limit. The comfort reply in the filing talk (src/director/family-stake.ts, src/director/purpose-scene.ts) is recorded as said and as time together, and nothing reads it (stopgap SG-WORDS-family-limit-unread, src/director/data/stopgaps.json line 412).
+**Cause.** Found in code: src/core2/modules/campaigns.ts `contributeOwnMoney` (line 3447) reads no household limit. The comfort reply in the filing talk (src/director/family-stake.ts, src/director/purpose-scene.ts) is recorded as said and as time together, and nothing reads it (stopgap SG-WORDS-family-limit-unread, src/core2/data/stopgaps/words.json line 412).
 
 **Fix.** Keep the limit as a record of what the candidate agreed with that relative. When `contributeOwnMoney` goes past it, write a breach record and lower the tie with the relative. Close the stopgap in the same change.
 
@@ -33,6 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/campaigns.ts, src/director/purpose-scene.ts, src/director/family-stake.ts, src/director/data/stopgaps.json
+**Files.** src/core2/modules/campaigns.ts, src/director/purpose-scene.ts, src/director/family-stake.ts, src/core2/data/stopgaps/words.json
 
 **Notes.** Filed by scene builder A on Oct 27 as an engine item for the effects lead; the words line does not build it.

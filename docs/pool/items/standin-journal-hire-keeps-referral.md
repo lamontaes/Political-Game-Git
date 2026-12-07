@@ -22,7 +22,7 @@ root: design-life-record
 
 **Cause.** Found in code: src/core2/modules/jobs.ts recordReferral (line 3441) and referralStanding (line 3468) keep the referral and employers read it when they choose among applicants, but the hire and the spell row (the spells table, line 474 onward) keep no referral id, and src/director/journal.ts reads none.
 
-**Fix.** When the jobs engine hires a seeker who held a live referral, keep the referral id and the official on the spell row it writes. Add a journal follow field (as the work stories of src/director/data/journal-rows.json already use) that names the official only when the spell row cites a referral. Resolve the stand-in in src/director/data/stopgaps.json. Cost: one lookup on the hire day.
+**Fix.** When the jobs engine hires a seeker who held a live referral, keep the referral id and the official on the spell row it writes. Add a journal follow field (as the work stories of src/director/data/journal-rows.json already use) that names the official only when the spell row cites a referral. Resolve the stand-in in src/core2/data/stopgaps/words.json. Cost: one lookup on the hire day.
 
 **Time box.** 3 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
@@ -32,4 +32,4 @@ root: design-life-record
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/jobs.ts, src/director/journal.ts, src/director/data/journal-rows.json, src/director/data/stopgaps.json
+**Files.** src/core2/modules/jobs.ts, src/director/journal.ts, src/director/data/journal-rows.json, src/core2/data/stopgaps/words.json
