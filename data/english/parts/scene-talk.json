@@ -87082,10 +87082,10 @@
       "elements": ["mayor-wins-by-dozens-and-the-recount-grows-it"]
     },
     {
-      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-place-by-place",
+      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-ballot-by-ballot",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The count for {office} begins, place by place.",
+      "text": "The count for {office} begins, ballot by ballot.",
       "uses": [
         {
           "subject": "scene",
@@ -100417,7 +100417,7 @@
       "key": "scene-talk.narrate-returns-open.the-polls-are-closed-and-the-clerks-have-started-counting-the-race-for-office-th",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The polls are closed, and the clerks have started counting the race for {office}. The first places report soon.",
+      "text": "The polls are closed, and the clerks have started counting the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100428,35 +100428,6 @@
           "role": "narrator",
           "requiresFacts": ["office"],
           "excludesFacts": ["daytime"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-open.the-race-for-office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-a",
-      "move": "narrate-returns-open",
-      "kind": "spoken",
-      "text": "The race for {office} is on the screen now, and each place reports as its ballots are counted.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-open",
-          "role": "narrator",
-          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
