@@ -116,15 +116,30 @@ it("pays the state's share of town private tuition while the law stands, and sto
           opened.length,
       );
       expect(monthly, where).toBeLessThanOrEqual(tuitionBefore * 2);
-      let paid = 0;
       for (const row of opened) {
         expect(row.governmentId, where).toBe(state);
         expect(row.line, where).toBe("schools");
         const obligation = api.accounts().obligation(row.obligationId)!;
         expect(obligation.endedAt, where).toBeUndefined();
-        expect(obligation.paidMinor, where).toBeGreaterThan(0);
-        paid += obligation.paidMinor;
+        // A payment whose amount changed at the monthly review reopens on
+        // the old one's next due day (reconcileObligations), so it has been
+        // paid once that day has come.
+        if (obligation.firstDueAt <= core.date)
+          expect(obligation.paidMinor, where).toBeGreaterThan(0);
       }
+      // The state has paid vouchers: the standing payments, and the ones a
+      // review replaced with a new amount.
+      const paid = rowsOf<{ key: string; obligationId: string }>(api, "taken")
+        .filter(
+          (row) =>
+            row.key === `voucher|${question}` ||
+            row.key === `ended|${question}`,
+        )
+        .reduce(
+          (n, row) =>
+            n + (api.accounts().obligation(row.obligationId)?.paidMinor ?? 0),
+          0,
+        );
       expect(paid, where).toBeGreaterThan(0);
       // A counted group's applied record counts the people the group stands for (its size), never
       // the group's dollar weight in the tuition flow.

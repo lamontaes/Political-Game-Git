@@ -40,7 +40,12 @@ import {
   LAWS_MODULE_ID,
   reachOn,
 } from "../core2/modules/laws";
-import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
+import {
+  inForceOn,
+  inTownChain,
+  LAW_SERIES,
+  lawRowIsLater,
+} from "../core2/laws-in-force";
 import type { LawRowInput } from "../core2/laws-in-force";
 import { POLICY_QUESTIONS } from "../core2/modules/laws";
 import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
@@ -729,7 +734,7 @@ export class DevMode {
   private replacedBy(row: LawRowInput): LawRowInput[] {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
-    return (
+    const inForce = (
       storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
@@ -737,6 +742,19 @@ export class DevMode {
         other.jurisdiction === row.jurisdiction &&
         other.level === row.level &&
         inForceOn(other, before),
+    );
+    // A later act replaces an older one without ending it, so only the row
+    // each tier actually read the day before is the one this row took over.
+    const tierOf = (other: LawRowInput): string =>
+      `${other.tier ?? ""}|${JSON.stringify(other.terms?.counties ?? null)}`;
+    return inForce.filter(
+      (other) =>
+        !inForce.some(
+          (later) =>
+            later !== other &&
+            tierOf(later) === tierOf(other) &&
+            lawRowIsLater(later, other),
+        ),
     );
   }
 

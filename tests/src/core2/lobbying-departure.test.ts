@@ -9,21 +9,23 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { appliedOn } from "../../../src/core2/law-reach/applied";
 import { lobbyingBarredUntil } from "../../../src/core2/law-reach/group-a-voting";
 import { LOBBYING_BAN } from "../../../src/core2/law-reach/voting-keys";
-import { yesLevels } from "../../../src/core2/modules/laws";
+import { enactLaw, lawChain, yesLevels } from "../../../src/core2/modules/laws";
 import {
   OFFICES_MODULE_ID,
   townSeats,
   type TermRow,
 } from "../../../src/core2/modules/offices";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
 
 /**
  * What one full bench world costs to build (43 seconds at the hosted run's
  * first eligible draw, Johnson City): the term reader reads the offices, laws
- * and people tables a bench world fills, and a draw that has no researched
- * numeric ban or no resident officeholder is passed over before the next
- * is built, so the case is allowed a few worlds, not the default 30 seconds.
+ * and people tables a bench world fills, and a draw that has no resident
+ * officeholder is passed over before the next is built, so the case is
+ * allowed a few worlds, not the default 30 seconds. The ban is the world's
+ * own: its state passes one with a period in years (a controlled enactment
+ * through the laws engine), and any other ban in force is repealed, so the
+ * period the reader uses is the one this law names.
  */
 const FULL_BENCH_WORLD_MS = 60_000;
 
@@ -36,14 +38,6 @@ it(
     const passed: string[] = [];
     for (let draw = 0; draw < 30; draw++) {
       const place = drawPlace(`${replay}:${draw}`, "lobbying-departure");
-      const answer = POLICY_QUESTIONS[LOBBYING_BAN]!.answers[place.state];
-      const period = answer?.lawTerms?.find(
-        (t) => t.key === "period" && t.unit === "years",
-      );
-      if (answer?.answer !== "yes" || !period) {
-        passed.push(`${place.name}: no researched numeric ban`);
-        continue;
-      }
       const world = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: place.key,
@@ -62,9 +56,38 @@ it(
       const original = resident.holder;
       const personId = original.personId!;
       expect(core.people.get(personId)?.placeId).toBe(world.placeId);
+      // The state passes a ban with a period of its own; any other level's
+      // ban in force is repealed, so this law alone decides the period.
+      const period = {
+        questionKey: LOBBYING_BAN,
+        key: "period",
+        value: 2,
+        unit: "years",
+      };
+      for (const level of lawChain(api).levels) {
+        const state = level.level === "state";
+        const standing = yesLevels(api, LOBBYING_BAN).some(
+          (l) => l.jurisdiction === level.jurisdiction,
+        );
+        if (!state && !standing) continue;
+        enactLaw(api, {
+          jurisdiction: level.jurisdiction,
+          level: level.level,
+          series: LOBBYING_BAN,
+          value: state ? 1 : 0,
+          effectiveDate: core.date,
+          measureId: "test:lobbying-departure",
+          citation: "Controlled law case in a generated opening.",
+          ...(state ? { terms: { lawTerms: [period] } } : {}),
+        });
+      }
       const law = yesLevels(api, LOBBYING_BAN).find(
         (l) => l.jurisdiction === place.state,
       );
+      expect(
+        yesLevels(api, LOBBYING_BAN),
+        `${place.name}: one ban`,
+      ).toHaveLength(1);
       expect(law, `${place.name}: standing law`).toBeDefined();
       expect(law!.row.terms?.lawTerms).toBeDefined();
       expect(law!.row.terms!.lawTerms).toContainEqual(period);
@@ -102,7 +125,7 @@ it(
       ).toBeNull();
 
       // This date is in January, so adding even the six-month law has no
-      // month-end ambiguity. Expected duration comes from the research row.
+      // month-end ambiguity. Expected duration comes from the enacted row.
       const expected = new Date(`${oldEnd}T00:00:00Z`);
       expected.setUTCMonth(expected.getUTCMonth() + period.value * 12);
       const until = expected.toISOString().slice(0, 10);
@@ -138,7 +161,7 @@ it(
       );
       return;
     }
-    throw new Error(`No resident under a researched ban: ${passed.join("; ")}`);
+    throw new Error(`No resident officeholder: ${passed.join("; ")}`);
   },
-  FULL_BENCH_WORLD_MS * 4,
+  FULL_BENCH_WORLD_MS * 8,
 ); // each draw builds a full bench world

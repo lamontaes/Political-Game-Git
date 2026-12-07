@@ -5,7 +5,9 @@
  * the opening, `lawHere` returns each policy question the state or the nation
  * answers, at its level, by the starting row's record id and citation, and
  * the Issues screen's records (`governmentView`) carry the same rows. Then the
- * world plays until a law passed in play replaces a starting row, at its own
+ * test passes one law through the game's enacting call on a question a
+ * starting row answers, and the world plays until a law passed in play
+ * replaces a starting row, at its own
  * level of the town's chain or as the town's law in force: from that day the
  * reader and Issues return the new row, and the day before they returned the
  * starting row. Every law passed on a question that takes effect on the way
@@ -22,6 +24,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import { advanceCore } from "../../../src/core2/life";
 import {
+  enactLaw,
   LAWS_MODULE_ID,
   lawChain,
   lawHere,
@@ -105,6 +108,32 @@ it("every policy question's law in force is read at each level by record id, by 
   // checking every law passed on a question that takes effect on the way.
   const chained = new Set(chain.levels.map((l) => l.jurisdiction));
   const start = today();
+  // The world's own century leaves which questions its bodies change in the
+  // first year to the world, so the test passes one law itself, through the
+  // game's enacting call, on a question a starting row answers at its level:
+  // the opposite answer, taking effect two weeks in. Laws the world's bodies
+  // pass on the way are checked the same way.
+  const opening = [...here.values()]
+    .flatMap((answer) => answer.levels.map((l) => l.row))
+    .find(
+      (row): row is LawRowInput =>
+        row != null &&
+        row.id.endsWith(":starting") &&
+        chained.has(row.jurisdiction) &&
+        issues.get(row.series)?.yesNo === true,
+    );
+  expect(opening, `${where}: a starting row to replace`).toBeDefined();
+  const measureId = "test:laws-in-force-every-question";
+  enactLaw(api, {
+    jurisdiction: opening!.jurisdiction,
+    level: opening!.level,
+    series: opening!.series,
+    value: opening!.value === 1 ? 0 : 1,
+    effectiveDate: addDays(start, 14),
+    measureId,
+    citation: "Controlled law case in a generated opening.",
+    terms: { enactedBy: measureId },
+  });
   const checked: string[] = [];
   const passed = (): LawRowInput[] =>
     ([...laws.rows()] as unknown as LawRowInput[])

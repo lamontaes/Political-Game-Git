@@ -19,7 +19,7 @@ import {
   memberKey,
   members,
 } from "../../../src/core2/modules/legislature";
-import { lawInForce } from "../../../src/core2/modules/laws";
+import { enactLaw, lawInForce } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 import { withholdingFor } from "../../../src/core2/tax-withholding";
 
@@ -43,6 +43,24 @@ it(`Congress repeals and restores its income tax: ${place.name}, replay ${replay
       twoLevel: true,
     });
     const api = coreAPI(world.core);
+    // The world's own history decides whether Congress's adoption statute is
+    // on the books. Where the century left no row for it, the test enacts
+    // the yes through the game's own law writer (a fixture, not a real law),
+    // so there is an adoption for Congress to repeal and restore.
+    const adoption = () =>
+      lawInForce(api, question).levels.find((l) => l.level === "federal")?.row;
+    if (adoption()?.value !== 1) {
+      enactLaw(api, {
+        jurisdiction: "US",
+        level: "federal",
+        series: question,
+        value: 1,
+        effectiveDate: addDays(makeIsoDate(api.state.date), 1),
+        measureId: "fixture-income-tax-adoption",
+        citation: "Test setup: Congress's income tax adoption statute",
+      });
+      advanceCore(world.core, addDays(makeIsoDate(api.state.date), 2));
+    }
     const currentLevel = () =>
       lawInForce(api, "income-tax").levels.find((l) => l.level === "federal")!;
     const current = () => currentLevel().row!;
@@ -50,10 +68,7 @@ it(`Congress repeals and restores its income tax: ${place.name}, replay ${replay
     expect(original.value).toBeGreaterThan(0);
     expect(original.terms?.schedules).toBeDefined();
     const excluded = !!currentLevel().setAside;
-    expect(
-      lawInForce(api, question).levels.find((l) => l.level === "federal")?.row
-        ?.value,
-    ).toBe(1);
+    expect(adoption()?.value).toBe(1);
     const sponsor = members(api, FEDERAL_HOUSE)[0]!;
     expect(sponsor).toBeDefined();
     const withholding = () =>

@@ -9,8 +9,9 @@
  * restingStress multiplies a 13- to 17-year-old's youth gap by the web's
  * factor on that share at the moment it decides: the resting-stress module for
  * a full teen (monthly), initialPersonState for a counted one (when a group
- * decides), one rule for both tiers. A second case draws a place that began
- * with the law in force, where the twin repeals it and so sits off zero.
+ * decides), one rule for both tiers. A second case has a place begin with the
+ * law in force (its own history's, or set at calibration when its history had
+ * none), where the twin repeals it and so sits off zero.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -34,7 +35,6 @@ import { CALIBRATED_AT, WEB_LINKS } from "../../../src/core2/outcome-web-model";
 import { webReach } from "../../../src/core2/outcome-web-reach";
 import { initialPersonState } from "../../../src/core2/person-state";
 import { parameterValues } from "../../../src/core2/parameters";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { restingStress } from "../../../src/core2/resting-stress";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonInput } from "../../../src/core2/types";
@@ -49,8 +49,8 @@ const NO_WEB_PLACE = "place:none-for-the-neutral-read";
 /** Five and a half months: past the link's three-month lag with two steady web months before the last one. */
 const DAYS = 170;
 const TRIES = 4;
-/** Draws looked through for a place that began with the law in force. */
-const DRAWS = 600;
+/** Draws looked through for a place that begins with the law in force and shows a teen. */
+const DRAWS = 12;
 
 const ageOf = (core: CoreState, birthDate: string) =>
   Number(core.date.slice(0, 4)) - Number(birthDate.slice(0, 4));
@@ -110,13 +110,31 @@ function prove(
       twoLevel: true,
       placeKey: drawn.key,
     }).core;
-  const worlds = { law: build(), twin: build() };
-  const openedWithLaw = Boolean(
-    lawValue(coreAPI(worlds.law), QUESTION, CALIBRATED_AT, true),
+  const lawWorld = build();
+  const historyHadLaw = Boolean(
+    lawValue(coreAPI(lawWorld), QUESTION, CALIBRATED_AT, true),
   );
-  if (requireLawAtCalibration) {
-    expect(openedWithLaw, `${where}: law in force at calibration`).toBe(true);
-  }
+  const worlds = { law: lawWorld, twin: build() };
+  // The world's own history decides whether a place began with the law. Where
+  // it did not, the case sets its own premise: the law in force at every level
+  // from the web's calibration date, in both worlds, before play.
+  if (requireLawAtCalibration && !historyHadLaw)
+    for (const name of ["law", "twin"] as const) {
+      const api = coreAPI(worlds[name]);
+      for (const level of lawChain(api).levels)
+        enactLaw(api, {
+          jurisdiction: level.jurisdiction,
+          level: level.level,
+          series: QUESTION,
+          value: 1,
+          effectiveDate: CALIBRATED_AT,
+          measureId: `test:age-check:opened:${name}`,
+          citation: "Controlled law case: in force at calibration.",
+        });
+    }
+  const openedWithLaw =
+    requireLawAtCalibration ||
+    Boolean(lawValue(coreAPI(lawWorld), QUESTION, CALIBRATED_AT, true));
   const enactedOn = worlds.law.date;
   for (const [name, value] of [
     ["law", 1],
@@ -324,20 +342,10 @@ describe("the social media age check reaches teens' resting stress", () => {
       const bookkeeping = setBookkeeping(false);
       const passed: string[] = [];
       try {
-        // Places drawn from all 56 by the same seed, kept when the researched
-        // starting answer to the question is yes (read from the data, so no
-        // place is named here).
+        // Places drawn from all 56 by the same seed; each begins with the law
+        // in force at calibration, from its history or set by the case.
         const opened = Array.from({ length: DRAWS }, (_, n) =>
           drawPlace(seed, `law-wiring-age-check-open:${n}`),
-        )
-          .filter(
-            (drawn) =>
-              POLICY_QUESTIONS[QUESTION]?.answers[drawn.state]?.answer ===
-              "yes",
-          )
-          .slice(0, TRIES);
-        expect(opened.length, "draws that began with the law").toBeGreaterThan(
-          0,
         );
         for (const drawn of opened) {
           const line = prove(drawn, passed, true);

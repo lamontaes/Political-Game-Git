@@ -32,6 +32,35 @@ it(`the law reader applies federal enactment and restores the lower law after re
       twoLevel: true,
     });
     const api = coreAPI(world.core);
+    // The test sets up its own premise through the game's own law writer
+    // (fixtures, not real laws): the state's own answer in force, a later
+    // federal phase already on the books, SNAP's federal work condition and a
+    // lower row on rent stabilization, each where the world's own history
+    // left none.
+    const stateKey = lawChain(api).stateKey;
+    const governingState = (series: string) =>
+      lawInForce(api, series).governing?.level === "state";
+    const stateAnswer = (series: string, tag: string) =>
+      enactLaw(api, {
+        jurisdiction: stateKey,
+        level: "state",
+        series,
+        value: 0,
+        effectiveDate: opening,
+        measureId: `reader-proof-state-${tag}`,
+        citation: "Reader test: the state's own answer in force",
+      });
+    if (!governingState(question)) stateAnswer(question, "medicaid");
+    enactLaw(api, {
+      jurisdiction: "US",
+      level: "federal",
+      series: question,
+      value: 1,
+      effectiveDate: addDays(opening, 400),
+      measureId: "reader-proof-later-phase",
+      citation:
+        "Reader test: a later federal phase of the community-engagement requirement",
+    });
     const before = lawInForce(api, question);
     expect(before.governing).not.toBeNull();
     expect(before.governing!.level).toBe("state");
@@ -127,6 +156,20 @@ it(`the law reader applies federal enactment and restores the lower law after re
       citation: "Reader test: state removes its own work condition",
     });
     const snapDate = "2025-11-01" > enactedDate ? "2025-11-01" : enactedDate;
+    if (
+      lawInForce(api, assistance, snapDate).levels.find(
+        (l) => l.level === "federal",
+      )?.row?.value !== 1
+    )
+      enactLaw(api, {
+        jurisdiction: "US",
+        level: "federal",
+        series: assistance,
+        value: 1,
+        effectiveDate: enactedDate,
+        measureId: "reader-proof-snap-condition",
+        citation: "Reader test: Congress's work condition for SNAP",
+      });
     const snap = lawInForce(api, assistance, snapDate);
     const excluded = snapRule.excludedStateKeys.includes(
       lawChain(api).stateKey,
@@ -168,6 +211,8 @@ it(`the law reader applies federal enactment and restores the lower law after re
     // Negative fixture: an arbitrary federal row and old marker are not a
     // source of preemption. No such bill is claimed to have passed in play.
     const unrelated = "us-policy-positions:housing-land-use.rent-stabilization";
+    if (!lawInForce(api, unrelated).governing)
+      stateAnswer(unrelated, "rent-stabilization");
     const lower = lawInForce(api, unrelated).governing;
     expect(lower).not.toBeNull();
     const fixture: LawRowInput = {

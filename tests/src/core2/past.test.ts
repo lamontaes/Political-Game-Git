@@ -35,7 +35,7 @@ import { publicKnowledgeOf } from "../../../src/core2/past-public";
 import { openThePast } from "../../../src/core2/past";
 import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
-import { centuryLaw } from "../../../src/core2/electorate-century";
+import { centuryLaw, centuryRace } from "../../../src/core2/electorate-century";
 
 // The world has a past (owner, Oct 14, 2026), in the world the owner plays:
 // the bench world on a seed nobody chose, every module installed. Every
@@ -136,8 +136,36 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     for (const term of elected) {
       expect(term.elected!.date < opening, term.id).toBe(true);
       expect(term.elected!.date <= term.startDate, term.id).toBe(true);
-      expect(term.elected!.share, term.id).toBeGreaterThan(0.5);
       expect(term.elected!.share, term.id).toBeLessThan(1);
+      const year = Number(term.elected!.date.slice(0, 4));
+      const presidency = [
+        "seat:US:president",
+        "seat:US:vice-president",
+      ].includes(term.seatId)
+        ? centuryRace(seed, opening, year)
+        : undefined;
+      if (!presidency) {
+        expect(term.elected!.share, term.id).toBeGreaterThan(0.5);
+        continue;
+      }
+      // The President and Vice President, one ticket, are chosen by the
+      // electors, not the popular vote: the
+      // share is the century race's own, and the winner's side holds more
+      // electors (or, with no majority, the sitting side kept the office).
+      expect(term.elected!.share, term.id).toBeCloseTo(
+        presidency.winnerShare,
+        12,
+      );
+      expect(term.elected!.share, term.id).toBeGreaterThan(0);
+      if (!presidency.noMajority) {
+        const { republican, democratic } = presidency.electoral;
+        expect(
+          presidency.winnerSide > 0
+            ? republican > democratic
+            : democratic > republican,
+          `${term.id}: electors ${republican} to ${democratic}`,
+        ).toBe(true);
+      }
     }
     // The paper prints those same races: the winner's votes are the share
     // the offices engine recorded, in whole votes, and add up to a win.
@@ -147,9 +175,20 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     for (const facts of printed) {
       const winner = Number(facts.winnerVotes);
       const total = Number(facts.totalVotes);
-      expect(winner * 2, facts.contestId).toBeGreaterThan(total);
       expect(winner, facts.contestId).toBeLessThanOrEqual(total);
       const date = facts.contestId!.slice(-10);
+      // A presidency the century counted prints its own popular vote: the
+      // winner carried the electors and may hold less than half of it.
+      if (
+        ["seat:US:president", "seat:US:vice-president"].includes(facts.seatId!)
+      ) {
+        const presidency = centuryRace(seed, opening, Number(date.slice(0, 4)));
+        expect(winner, facts.contestId).toBe(
+          Math.round(total * presidency.winnerShare),
+        );
+        continue;
+      }
+      expect(winner * 2, facts.contestId).toBeGreaterThan(total);
       const race = pastElections(api, facts.seatId!).find(
         (e) => e.date === date,
       );

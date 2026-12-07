@@ -52,14 +52,16 @@ describe(`the loan cap through dev mode (seed ${seed})`, () => {
           continue;
         }
         const where = `${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed})`;
+        // The world's own history may have capped loans before day one.
+        if (lawInForce(api, CAP).value !== 0) {
+          tried.push(`${drawn.name}: the world's history already capped loans`);
+          continue;
+        }
         const dev = new DevMode(
           world.core,
           world.director,
           new BenchPlayer(world.core, world.director),
           world.placeId,
-        );
-        expect(lawInForce(api, CAP).value, `${where} begins without it`).toBe(
-          0,
         );
         // The state's legislature: a member introduces the cap and every member votes yes.
         const body = dev
