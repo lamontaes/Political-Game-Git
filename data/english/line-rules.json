@@ -1,6 +1,6 @@
 {
   "schema": "english-line-rules/1",
-  "about": "Each rule is one of the owner's notes on the words, made testable: his words, one plain sentence of what it forbids or requires, how a program tests it, and lines it must and must not flag. `npm run words:rules` runs every rule over every bank line and writes data/english/pulled.json, the lines the game does not play.",
+  "about": "Each rule is one of the owner's notes on the words, made testable: his words, one plain sentence of what it forbids or requires, how a program tests it, and lines it must and must not flag. `npm run words:rules` runs every rule over every bank line and fails while a line breaks an enforced rule: that line is deleted from its bank or changed, never filtered in play (owner, Dec 2: \"No, don't block. Remove. Change.\").",
   "rules": [
     {
       "id": "no-x-is-home",

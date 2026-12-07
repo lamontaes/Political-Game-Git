@@ -104,7 +104,6 @@ const view: DevView = {
     tie: "Tied to",
     needs: "Needs",
     reach: "Reached by an engine",
-    heldByRule: "Held back by the grades or a rule",
     ties: {
       declared: "the tie its use declares",
       binding: "a record kind and field its composer places it from",
@@ -232,7 +231,6 @@ const view: DevView = {
         tie: line.tie,
         requires: line.requires,
         reach: line.reach,
-        held: line.held,
       }));
     },
     "GET scene-trace/line": ({ q }) => lineByKey(q("key")) ?? null,

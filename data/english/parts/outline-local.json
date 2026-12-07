@@ -3336,43 +3336,6 @@
       "issues": ["budget:welfareAndMedicaid"]
     },
     {
-      "key": "outline-local.stand.the-land-and-water-of-are-worth-protecting-i-d-spend-more-to-look-afte",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "The land and water of {realm-name} are worth protecting. I'd spend more to look after them.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["stump-platform-as-a-topic-by-topic-list"],
-      "issues": ["budget:naturalResources"]
-    },
-    {
       "key": "outline-local.stand.every-family-in-should-have-a-park-within-walking-distance-i-d-spend-m",
       "move": "stand",
       "kind": "spoken",
@@ -3947,43 +3910,6 @@
       "date": "2026-11-24",
       "elements": ["stump-platform-as-a-topic-by-topic-list"],
       "issues": ["budget:corrections"]
-    },
-    {
-      "key": "outline-local.stand.i-m-against-spending-more-to-protect-land-in-that-its-owners-already-l",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm against spending more to protect land in {realm-name} that its owners already look after.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["stump-platform-as-a-topic-by-topic-list"],
-      "issues": ["budget:naturalResources"]
     },
     {
       "key": "outline-local.stand.when-an-officer-in-is-accused-of-misconduct-someone-outside-the-depart",

@@ -1339,32 +1339,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-answer.we-re-close-but-not-there-yet-we-need-needed",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "We're close, but not there yet. We need {needed}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-ask.where-are-we-now",
-          "requiresFacts": ["votes", "needed", "votes-short"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.follow-answer.we-have-votes-that-s-enough-to-pass-if-nobody-moves",
       "move": "follow-answer",
       "kind": "spoken",
@@ -4372,56 +4346,6 @@
       }
     },
     {
-      "key": "scene-talk.state-ask.you-decided-and-i-m-the-one-finding-out-who-has-child-on-those-nights",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "You decided, and I'm the one finding out who has {child} on those nights.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-time"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Scene builder A",
-      "date": "2026-10-27",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
-      }
-    },
-    {
-      "key": "scene-talk.state-ask.you-filed-fine-tell-me-who-has-child-the-nights-you-re-out",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "You filed. Fine. Tell me who has {child} the nights you're out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-time"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Scene builder A",
-      "date": "2026-10-27",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
-      }
-    },
-    {
       "key": "scene-talk.state-ask.i-want-this-for-you-i-need-to-know-who-has-child-when-you-re-not-home",
       "move": "state-ask",
       "kind": "spoken",
@@ -5829,31 +5753,6 @@
       "tag": {
         "move": "promise",
         "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.state-ask.our-savings-cover-cushion-of-what-the-paychecks-don-t-and-the-race-runs-remainin",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "Our savings cover {cushion} of what the paychecks don't, and the race runs {remaining}. How do we pay for the rest?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-money"]
-        }
-      ],
-      "bearing": "anxious",
-      "origin": "authored",
-      "author": "Words and director session",
-      "date": "2026-10-28",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
       }
     },
     {
@@ -11967,31 +11866,6 @@
       "date": "2026-11-15",
       "tag": {
         "move": "answer",
-        "key": "colleague-word"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.all-right-i-ll-go-with-the-committee",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right. I'll go with the committee.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "after": "press"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Claude Sonnet (carry #9328, Words lead ruling-2 fault 5)",
-      "date": "2026-11-15",
-      "tag": {
-        "move": "agree",
         "key": "colleague-word"
       }
     },
@@ -31210,31 +31084,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-accept.all-right",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "All right.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "requiresFacts": ["asker-back"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      }
-    },
-    {
       "key": "scene-talk.follow-accept.take-the-days-you-need-i-ve-waited-away-already",
       "move": "follow-accept",
       "kind": "spoken",
@@ -46051,32 +45900,6 @@
       "elements": ["pattern-a05-the-party-asks-you-to-run"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-if-the-party-in-place-is-behind-me-i-ll-run",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right. If the party in {place} is behind me, I'll run.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-to-run",
-          "key": "run-asked",
-          "after": "answer"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the home writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "run-asked"
-      },
-      "elements": ["pattern-a05-the-party-asks-you-to-run"]
-    },
-    {
       "key": "scene-talk.reply-decline.that-s-kind-but-i-still-can-t-name",
       "move": "reply-decline",
       "kind": "spoken",
@@ -57909,30 +57732,6 @@
       "date": "2026-11-18",
       "tag": {
         "move": "thank",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.close-accept.all-right-i-won-t-call-about-position-again",
-      "move": "close-accept",
-      "kind": "spoken",
-      "text": "All right. I won't call about {position} again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "accept",
         "key": "favor-asked"
       }
     },
@@ -89948,32 +89747,6 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-deliver-news.that-s-percent-percent-of-line-gone-i-run-it-and-i-don-t-see-how-it-keeps-going",
-      "move": "state-deliver-news",
-      "kind": "spoken",
-      "text": "That's {percent} percent of {line} gone. I run it, and I don't see how it keeps going.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "state",
-          "move": "deliver-news",
-          "role": "asker",
-          "requiresFacts": ["percent", "line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "deliver-news",
-        "key": "cut-heard"
-      },
-      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
-      "bearing": "braced"
-    },
-    {
       "key": "scene-talk.state-deliver-news.i-ve-held-this-post-years-years-and-i-want-to-talk-about-the-cut-you-took-from-line",
       "move": "state-deliver-news",
       "kind": "spoken",
@@ -90030,31 +89803,6 @@
       "move": "reply-agree",
       "kind": "spoken",
       "text": "Understood. I'll bring an amendment on {line} to the council.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "after": "deliver-news",
-          "requiresFacts": ["line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "agree",
-        "key": "cut-heard"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.i-hear-you-i-ll-take-the-cut-to-line-back-to-the-council",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I hear you. I'll take the cut to {line} back to the council.",
       "uses": [
         {
           "subject": "scene",
@@ -90492,32 +90240,6 @@
       "elements": ["a-department-head-says-the-cut-leaves-a-line-short"]
     },
     {
-      "key": "scene-talk.follow-answer.with-percent-percent-gone-from-line-the-work-that-waits-is-maintenance-and-it-adds-up",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "With {percent} percent gone from {line}, the work that waits is maintenance, and it adds up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "after": "ask",
-          "requiresFacts": ["percent", "line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "answer",
-        "key": "cut-heard"
-      },
-      "elements": ["budget-hearing-story"]
-    },
-    {
       "key": "scene-talk.follow-answer.it-stops-us-doing-the-work-line-pays-for-we-d-cover-emergencies-and-drop-the-rest",
       "move": "follow-answer",
       "kind": "spoken",
@@ -90593,32 +90315,6 @@
         "move": "agree",
         "key": "cut-heard"
       }
-    },
-    {
-      "key": "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "I hear you, but the cut of {cut} stands.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "after": "answer",
-          "requiresFacts": ["cut"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "refuse",
-        "key": "cut-heard"
-      },
-      "bearing": "firm"
     },
     {
       "key": "scene-talk.reply-bargain.then-we-ll-put-part-of-line-back-and-look-again-in-the-spring",
@@ -106398,93 +106094,6 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-i-ll-come-on-day-and-i-ll-see-for-myself",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right, I'll come on {day}, and I'll see for myself.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "favor-asked"
-      },
-      "bearing": "firm",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
       "key": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining",
       "move": "reply-decline",
       "kind": "spoken",
@@ -106569,93 +106178,6 @@
         "key": "favor-asked"
       },
       "bearing": "guarded",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I'd still rather not come on {day}. I hope that's all right.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-03",
-      "tag": {
-        "move": "decline",
-        "key": "favor-asked"
-      },
-      "bearing": "steady",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
@@ -106857,73 +106379,6 @@
         "key": "favor-asked"
       },
       "bearing": "calm",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-s-all-right-the-party-party-won-t-push-you-on-it",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's all right. The {party} Party won't push you on it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
