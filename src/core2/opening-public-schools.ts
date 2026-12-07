@@ -124,6 +124,7 @@ export function withPublicSchoolDistrict(input: CoreInput): {
     : NaN;
   const employed = new Set(input.jobs.map((job) => job.personId)).size;
   const unplaced = Number.isFinite(target) ? Math.max(0, target - employed) : 0;
+  // stopgapId: SG-SCHOOL-teachers-from-real-ratio
   const wanted = Math.round(
     (children * p("openingPublicSchoolShare")) / p("openingPupilTeacherRatio"),
   );

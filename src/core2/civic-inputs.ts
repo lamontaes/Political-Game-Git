@@ -77,6 +77,7 @@ const REGION_STATES = new Set(censusRegionStates());
  * the way the world's other institutions are generated: a fact about what
  * exists, never a choice in play. Territories take the national share.
  */
+// stopgapId: SG-SCHOOL-joint-use-regional-share
 export function districtHasJointUse(
   seed: string,
   districtId: string,

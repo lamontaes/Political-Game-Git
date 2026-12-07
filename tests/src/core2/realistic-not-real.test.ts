@@ -127,7 +127,6 @@ import {
   type BookRatio,
 } from "../../../src/core2/business-books";
 import unitPriceData from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
-import newsData from "../../../data/research/press/local-news-2026.json" with { type: "json" };
 import {
   publishedUnionRatePct,
   worldUnionRatePct,
@@ -143,11 +142,6 @@ import {
   publishedUnitPrice,
   unitPrice,
 } from "../../../src/core2/modules/campaigns";
-import {
-  publishedOutletLevels,
-  worldOutletCounts,
-  type PlaceNews,
-} from "../../../src/core2/modules/press";
 import { schoolsAttended } from "../../../src/core2/past";
 import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
 import {
@@ -829,34 +823,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
           publishedBookRatio(kind, which, p),
           worldBookRatio(b.seed, kind, which, p),
         );
-    // Row 26: outlets of each kind across the states' counts (a town that has the whole state's share).
-    const places = Object.values(
-      (newsData as unknown as { places: Record<string, PlaceNews> }).places,
-    );
-    expect(places.length, where).toBeGreaterThan(0);
-    // A state's count is whole and most states hold a few stations, so two
-    // worlds' totals can coincide (Aunu'u, American Samoa, seed
-    // 0099ec5284330be1: 325 television stations in both); each kind's total
-    // differs from the published one, and the states' counts differ between
-    // worlds as a row.
-    for (const kind of ["newspaper", "television", "radio"] as const) {
-      const total = (read: (counts: PlaceNews) => number) =>
-        places.reduce((sum, counts) => sum + read(counts), 0);
-      expect(
-        total((c) => worldOutletCounts(a.seed, c, 1)[kind]),
-        `${where} ${kind} outlets across states: published`,
-      ).not.toBe(total((c) => Math.round(publishedOutletLevels(c, 1)[kind])));
-    }
-    const outletRow = (seed: string) =>
-      places
-        .map((c) => {
-          const n = worldOutletCounts(seed, c, 1);
-          return `${n.newspaper}/${n.television}/${n.radio}`;
-        })
-        .join();
-    expect(outletRow(a.seed), `${where} outlets: other world`).not.toBe(
-      outletRow(b.seed),
-    );
+    // Row 26 (outlets per state) is gone: a town's outlets are made by its
+    // own market (press worldOutletCounts), with no published count to differ from.
     // Row 27: every price the market sets; what the Postal Service or a law sets stays as published.
     const marketA: number[] = [],
       marketB: number[] = [];

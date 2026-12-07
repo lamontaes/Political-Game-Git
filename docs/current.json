@@ -3783,6 +3783,12 @@
       "now": "src/core2/laws-starting.ts openingAmountRows: the minimum wage a world opens with is what its own century's sessions set (centuryAmount), as a share of the world's own pay",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
+    },
+    {
+      "old": "data/research/press/local-news-2026.json",
+      "now": "src/core2/modules/press.ts worldOutletCounts and followLikelihood: how many outlets a town has and who follows them are made by the world from its own people, incomes and businesses, through the follow and money strengths in src/core2/data/press/parameters.json",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. The per-state outlet counts (Medill, FCC) and the audience shares by age (Pew 2024) are deleted."
     }
   ]
 }
