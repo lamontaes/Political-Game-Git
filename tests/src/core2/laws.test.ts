@@ -63,7 +63,6 @@ const research = {
   territoryIncome: json(
     "data/research/laws/local-starting-law/territory-income-tax-2026.json",
   ),
-  starting: json("data/research/laws/starting-law-2026/labor-workforce.json"),
 };
 
 function localities(stateKey: string) {
@@ -330,12 +329,8 @@ describe("M1-01 laws in force, every level", () => {
   });
 
   it("a state that preempts local minimum wages sets a city's ordinance aside; one that allows them lets it govern", () => {
-    const authority =
-      research.starting.questions[
-        "us-policy-positions:labor-workforce.local-minimum-wage-authority"
-      ].answers;
-    const preempting = allStates.filter((s) => authority[s]?.preempts === true);
-    const place = draw(preempting, "preempting");
+    // Any of the 56 places; the test sets the state's bar itself below.
+    const place = draw(allStates, "preempting");
     const core = world(place.key);
     const api = coreAPI(core);
     const chain = lawChain(api);
@@ -359,17 +354,35 @@ describe("M1-01 laws in force, every level", () => {
       retrieved: START,
       estimate: false,
     };
+    // The premise: the state's own statute bars local wages (a "no" that preempts).
+    const bar: LawRowInput = {
+      id: "fixture-bar",
+      jurisdiction: chain.stateKey,
+      level: "state",
+      series: "local-minimum-wage-authority",
+      tier: "general",
+      value: 0,
+      effectiveDate: "2020-01-01",
+      endDate: null,
+      source: "fixture",
+      retrieved: START,
+      estimate: false,
+      terms: { preempts: true },
+    };
+    const otherStates = (
+      api
+        .moduleState(LAWS_MODULE_ID)
+        .table("laws")
+        .query("bySeriesOnly", [
+          "local-minimum-wage-authority",
+        ]) as unknown as LawRowInput[]
+    ).filter((r) => r.jurisdiction !== chain.stateKey);
     const answer = resolveLawInForce({
       series: "minimum-wage",
       chain,
       date: START,
       rows: [...rows, ordinance],
-      authorityRows: api
-        .moduleState(LAWS_MODULE_ID)
-        .table("laws")
-        .query("bySeriesOnly", [
-          "local-minimum-wage-authority",
-        ]) as unknown as LawRowInput[],
+      authorityRows: [...otherStates, bar],
     });
     expect(answer.levels.find((l) => l.level === "city")?.setAside).toMatch(
       /preempts/,
@@ -377,12 +390,6 @@ describe("M1-01 laws in force, every level", () => {
     expect(answer.value).toBeLessThan(2500);
     // Once the state grants its cities their own wage, the same ordinance governs above the
     // state's floor: a later state row on the authority, as a session's enactment writes it.
-    const authorityRows = api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .query("bySeriesOnly", [
-        "local-minimum-wage-authority",
-      ]) as unknown as LawRowInput[];
     const grant: LawRowInput = {
       id: "fixture-grant",
       jurisdiction: chain.stateKey,
@@ -401,10 +408,7 @@ describe("M1-01 laws in force, every level", () => {
       chain,
       date: START,
       rows: [...rows, ordinance],
-      authorityRows: [
-        ...authorityRows.filter((r) => r.jurisdiction !== chain.stateKey),
-        grant,
-      ],
+      authorityRows: [...otherStates, grant],
     });
     govReport(
       "laws",

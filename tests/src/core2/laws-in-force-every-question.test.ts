@@ -58,33 +58,35 @@ it("every policy question's law in force is read at each level by record id, by 
     governmentView(core, personId).law.map((law) => [law.series, law]),
   );
   let answered = 0;
-  for (const [question, entry] of Object.entries(POLICY_QUESTIONS)) {
+  for (const question of Object.keys(POLICY_QUESTIONS)) {
     const federal = question.startsWith(FEDERAL_QUESTIONS);
     const level = federal ? "federal" : "state";
     const jurisdiction = chain.levels.find(
       (l) => l.level === level,
     )?.jurisdiction;
-    // The answer the world opened with: the century's law where its bodies decide the
-    // question (CTO line 6935086070 on #9747), else the research's until the century enacts every question.
+    // The answer the world opened with: the law its own century left the place, or
+    // none where the century does not decide the question there.
     const century = jurisdiction
       ? centuryLaw(place.seed, jurisdiction, question)
       : undefined;
-    const answer =
-      century !== undefined
-        ? century?.value === 1
-          ? "yes"
-          : "no"
-        : jurisdiction
-          ? entry.answers[jurisdiction]?.answer
-          : undefined;
-    if (answer !== "yes" && answer !== "no") continue;
+    if (century === undefined) continue;
+    const answer = century?.value === 1 ? "yes" : "no";
     answered += 1;
     const row = here.get(question)?.levels.find((l) => l.level === level)?.row;
-    expect(row?.id, `${where}: ${question}`).toBe(
-      `law:${jurisdiction}:${level}:${question}:general:starting`,
+    const startingId = `law:${jurisdiction}:${level}:${question}:general:starting`;
+    const starting = laws.get(startingId) as LawRowInput | undefined;
+    expect(starting, `${where}: ${startingId}`).toBeDefined();
+    expect(starting!.value, `${where}: ${question}`).toBe(
+      answer === "yes" ? 1 : 0,
     );
     expect(laws.get(row!.id), `${where}: ${row!.id}`).toBeDefined();
-    expect(row!.value, `${where}: ${question}`).toBe(answer === "yes" ? 1 : 0);
+    // The law in force is the century's starting row, unless the played state's
+    // last sitting before day one passed a law on the question in its place.
+    if (row!.id !== startingId) {
+      expect(jurisdiction, `${where}: ${row!.id}`).toBe(chain.stateKey);
+      expect(row!.terms?.enactedBy, `${where}: ${row!.id}`).toBeDefined();
+      expect(row!.effectiveDate <= today(), `${where}: ${row!.id}`).toBe(true);
+    }
     expect(String(row!.source).length, `${where}: ${row!.id}`).toBeGreaterThan(
       0,
     );

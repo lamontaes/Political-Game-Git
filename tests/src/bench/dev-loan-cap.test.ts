@@ -35,7 +35,7 @@ describe(`the loan cap through dev mode (seed ${seed})`, () => {
       const tried: string[] = [];
       for (let i = 0; i < 40; i += 1) {
         const drawn = drawPlace(seed, `dev-loan-cap:${i}`);
-        if (!smallDollarTerms(drawn.state)) {
+        if (!smallDollarTerms(drawn.seed, drawn.state)) {
           tried.push(`${drawn.name}: state ends payday lending`);
           continue;
         }

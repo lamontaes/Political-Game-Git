@@ -33,7 +33,6 @@ import {
 } from "../../../src/core2/modules/business";
 import { publicKnowledgeOf } from "../../../src/core2/past-public";
 import { openThePast } from "../../../src/core2/past";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
 import { centuryLaw, centuryRace } from "../../../src/core2/electorate-century";
 
@@ -54,18 +53,16 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     const laws = api.moduleState(LAWS_MODULE_ID).table("laws").rows();
     expect(laws.length).toBeGreaterThan(0);
     const histories = rows<{ id: string; lawIds: string[] }>("laws");
-    // The recorded answer behind a starting law row, read from the research
-    // file by the state and question in the row's id, not from the engine's
-    // own idea of which rows are absent.
+    // The recorded answer behind a starting law row: the law the world's own
+    // century left the state or nation in the row's id, not the engine's own
+    // idea of which rows are absent.
     const recorded = (id: string) => {
       const match =
         /^law:([^:]+):(?:federal|state):(.+):general:starting$/.exec(id);
       if (!match) return undefined;
-      // In a world whose day one is the century's, the answer is the century's law (CTO line
-      // 6935086070 on #9747); otherwise the research's until the century enacts every question.
       const century = centuryLaw(seed, match[1]!, match[2]!);
-      if (century !== undefined) return century?.value === 1 ? "yes" : "no";
-      return POLICY_QUESTIONS[match[2]!]?.answers[match[1]!]?.answer;
+      if (century === undefined) return undefined;
+      return century?.value === 1 ? "yes" : "no";
     };
     const noAnswers: string[] = [];
     let yesAnswers = 0;

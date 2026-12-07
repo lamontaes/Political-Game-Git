@@ -19,6 +19,7 @@ import {
   lawChain,
   lawInForce,
   LAWS_MODULE_ID,
+  localPowerBarred,
   openLaws,
 } from "../../../src/core2/modules/laws";
 import { openOffices, townSeats } from "../../../src/core2/modules/offices";
@@ -28,7 +29,6 @@ import {
   authorityFor,
   openLegislature,
 } from "../../../src/core2/modules/legislature";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import powerCatalog from "../../../data/research/powers-catalog/catalog.json" with { type: "json" };
 import powerMapping from "../../../data/research/powers-catalog/question-powers.json" with { type: "json" };
 import {
@@ -199,8 +199,7 @@ function levelFor(key: string): string {
   )
     return "state";
   // Where the state bars its places from the rule, only the state can make it.
-  if (POLICY_QUESTIONS[key]?.answers[lawChain(api).stateKey]?.preempts)
-    return "state";
+  if (localPowerBarred(api, key)) return "state";
   // A policy whose effect is data-limited to certain levels (a state license
   // regime) is heard only when one of those levels changes: a city's yes
   // there is not a law that issues the license (Arkansas, place 0573940, where
@@ -562,7 +561,6 @@ describe("audit 13, law breadth group A: every policy reaches people", () => {
   it("broader local authority: the council's authority check reads the state's home-rule law, and a repeal takes it back", () => {
     const homeRule =
       "us-policy-positions:government-operations.broaden-local-authority";
-    const state = lawChain(api).stateKey;
     const questions = powerMapping.questions as Record<
       string,
       { dial: string; levels: string[]; gate?: unknown }
@@ -572,7 +570,7 @@ describe("audit 13, law breadth group A: every policy reaches people", () => {
       ([key, row]) =>
         row.levels.includes("city") &&
         !row.gate &&
-        !POLICY_QUESTIONS[key]?.answers[state]?.preempts &&
+        !localPowerBarred(api, key) &&
         powerCatalog.dials.some(
           (d) => d.id === row.dial && d.levels.city.may === "UNKNOWN",
         ),
