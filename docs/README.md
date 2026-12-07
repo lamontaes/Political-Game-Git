@@ -2,22 +2,25 @@
 
 Two months of work left more than 5,000 files here. Most are history. This page says what to read.
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 ## Current
 
-| Read                                                                                                 | For                                                                                                                                     |
-| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `AGENTS.md` (root)                                                                                   | The rules.                                                                                                                              |
-| `ARCHITECTURE.md` (root)                                                                             | The engine as built.                                                                                                                    |
-| `pool/README.md`, `pool/INDEX.md`                                                                    | All the work, and how to take it.                                                                                                       |
-| `coordination/OWNER-DECISIONS.md`, then `coordination/DECISION-REGISTER.md`                          | Rulings; read them before asking anything. `coordination/prior-rulings/` holds older digests by area.                                   |
-| `coordination/words.md`                                                                              | The Words line's status.                                                                                                                |
-| `ROADMAP.md`, `roadmap/political-process-baseline.md`, `roadmap/features.json`                       | Scope and the golden path (the golden-path suite reads `features.json`).                                                                |
-| `design/core2-porting-plan.md`, `design/old-core-retirement-map.md`, `design/one-model-two-tiers.md` | What has moved to the new core and what is left.                                                                                        |
-| `reports/`                                                                                           | Dated reports; the newest on a subject wins. Wiring matrices: `reports/law-wiring-*`, `reports/effect-web-*`, `reports/trait-wiring-*`. |
-| `release/README.md`, `release/changes/`                                                              | Release declarations.                                                                                                                   |
-| `grading/`                                                                                           | English-engine grading batches.                                                                                                         |
-| `ui/kit13/`                                                                                          | The approved look.                                                                                                                      |
-| `packages/M6-screens.md`, `packages/M7-early-access.md`                                              | Screen order and the early-access checklist.                                                                                            |
+| Read                                                                           | For                                                                                                                                     |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md` (root)                                                             | The rules.                                                                                                                              |
+| `ARCHITECTURE.md` (root)                                                       | The engine as built.                                                                                                                    |
+| `pool/README.md`, `pool/INDEX.md`                                              | All the work, and how to take it.                                                                                                       |
+| `coordination/OWNER-DECISIONS.md`, then `coordination/DECISION-REGISTER.md`    | Rulings; read them before asking anything. The log's last section holds older digests by area.                                          |
+| `coordination/wave-dec1/check-in.md`, `coordination/wave-dec1/queue.md`        | Who is running and what each owns ("Who's who"), and each session's standing goal. The crew thread is #10703.                           |
+| `coordination/words.md`                                                        | The Words line's status.                                                                                                                |
+| `ROADMAP.md`, `roadmap/political-process-baseline.md`, `roadmap/features.json` | Scope and the golden path (the golden-path suite reads `features.json`).                                                                |
+| `design/core2-porting-plan.md`, `design/one-model-two-tiers.md`                | What has moved to the new core and what is left.                                                                                        |
+| `reports/`                                                                     | Dated reports; the newest on a subject wins. Wiring matrices: `reports/law-wiring-*`, `reports/effect-web-*`, `reports/trait-wiring-*`. |
+| `release/README.md`, `release/changes/`                                        | Release declarations.                                                                                                                   |
+| `grading/`                                                                     | English-engine grading batches.                                                                                                         |
+| `ui/kit13/`                                                                    | The approved look.                                                                                                                      |
+| `packages/M7-early-access.md`                                                  | The early-access checklist.                                                                                                             |
 
 ## Reference
 

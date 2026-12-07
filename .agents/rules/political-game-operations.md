@@ -5,16 +5,17 @@
 - Prefer small persistent mechanisms (a skill, a check, a pool item) over larger prompts.
 - After a substantial task, encode any recurring lesson in the smallest durable place: a skill line, a test or a pool item.
 
-## Task and model routing (Cursor and similar)
+## Task and model routing
 
-Practical guidance for choosing effort, not automatic model switching. The owner picks models for Claude and Codex sessions per job (`AGENTS.md`, "Models, effort and helpers").
+The owner's rule (Nov 9): follow Anthropic's model guide ("Which Claude model should you build with?"), as `AGENTS.md`, "Models, effort and helpers", sets out. On any tool, pick by the work, not the product:
 
-| Work kind                                                                     | Default worker                                 | When to use                                                                        |
-| ----------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Mechanical scoped change (format, link fix, single-file repair, focused test) | Composer 2.5 Standard                          | The task has a named file surface and a bounded proof path                         |
-| Difficult multi-file implementation                                           | Cursor Grok 4.6 at an explicitly chosen effort | A demonstrated nonmechanical issue after focused iteration                         |
-| Consequential design, identity, or acceptance decision                        | The owner, through the CTO                     | Needs an independent check; never self-approved                                    |
-| Helper delegation                                                             | One bounded deliverable                        | Read-only by default; the parent integrates; Codex caps helpers at two per session |
+| Work kind                                                                                | Model                                                                     | When                                                                               |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Design, hard judgment, hard code, reviewing helpers' output                              | Top model (Fable 5.2 or Opus 5.5), effort medium, high for long hard runs | A demonstrated nonmechanical issue or a design call                                |
+| Well-scoped coding against a spec with its test, review passes, research, pool bug fixes | Sonnet 5.5                                                                | The task has a named file surface and a bounded proof path                         |
+| Finding files, reading logs and test output, summaries, routing                          | Haiku 5.5                                                                 | A lookup with no judgment in it                                                    |
+| Consequential design, identity or acceptance decision                                    | The owner, through the CTO                                                | Needs an independent check; never self-approved                                    |
+| Helper delegation                                                                        | One bounded deliverable, its model set                                    | Read-only by default; the parent integrates; Codex caps helpers at two per session |
 
 ## Test cadence
 

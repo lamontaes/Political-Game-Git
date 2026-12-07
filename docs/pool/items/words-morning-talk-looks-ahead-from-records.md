@@ -37,3 +37,5 @@ checked: fable 2026-11-12
 **Files.** src/director/conversation.ts, data/english/parts/conversation.json (Story writes the lines), tests/src/director/home-talk-fortnight.test.ts
 
 **You will see.** On a work morning a housemate says something about your shift or theirs ("You're on at nine today?") instead of nothing.
+
+Dec 4 (Reader): `tests/src/director/home-talk-fortnight.test.ts` was red on clean main at drawn seed `c62271ee8bf0f81b25ff` (Lanham, Maryland) when I cut #11449: the household "opened on the wording `quiet-raise-day.day-s-done` twice today". I did not trace why. Reported in overnight row 5 for the CTO.

@@ -5,7 +5,9 @@ description: Checks every string a player of Our Civic Duty can see for develope
 
 # Player screen text
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
 
 `docs/play-first/LAW.md` (lines 91 and 94): nothing ships in developer speak; player screens get no developer text. On Oct 26 the owner still met every item below in one sitting. The checks that exist are the English guards (`tests/guards/english/player-text.test.ts`, `vocabulary.test.ts`, `sitting-bans.test.ts`, `spelling-dates-units.test.ts`) and the line rules (`npm run words:rules`); they catch banned words and some patterns, not every string. The runtime-text guard (`scripts/runtime-text/guard.ts`, tested in `tests/runtime-text-guard.test.ts`) compares one fixed life's screen text with `data/runtime-text/baseline.json`: no new fixed text on the golden path, and every untraced string has a cause; it reads one life, not every screen. So every builder and checker also reads the screens by hand, and a merger checks the diff and the after screenshot.
 

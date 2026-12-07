@@ -13,6 +13,8 @@ description: >
 
 # Pool notes: one bundle an hour
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Owner, Nov 11, 2026, on pull requests that only change the work list: "I feel like it's only worth merging things in the game, right? ... It's causing a lot of unnecessary problems, aren't they?" In three hours that night, 77 of 184 new pull requests touched only docs, the pool or skills. The CTO proposed one bundle an hour and a cap on new work; his answer: "Yes, and update everything that needs to be updated."
 
 The pool stays on main, because sessions on both accounts read it there. What changes is how a note gets there.

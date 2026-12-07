@@ -33,6 +33,6 @@ Seen: the owner's sitting on v0.113.0, Nov 17.
 
 **Waits on.** Nothing: the three cut pull requests (#9999, #10023, #10011) rewrite the same banks, and whichever lands second merges by key, the deletion standing.
 
-**Files.** data/english/parts, data/english/judged, data/english/pulled.json, tests/guards/english/line-inserts-baseline.json, tests/guards/english/line-register-baseline.json, src/english/line-register.ts, src/director/data/stopgaps.json, docs/current.json
+**Files.** data/english/parts, data/english/judged, data/english/pulled.json, tests/guards/english/line-inserts-baseline.json, tests/guards/english/line-register-baseline.json, src/english/line-register.ts, src/core2/data/stopgaps/words.json, docs/current.json
 
 **Notes.**

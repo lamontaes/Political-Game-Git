@@ -96,6 +96,7 @@ import {
   centuryRace,
   centurySeatParty,
   centurySeatRace,
+  minimumAgeForOffice,
   senateClassNext,
   townBodyParties,
   townRightShare,
@@ -1120,7 +1121,9 @@ function seatNamedOfficial(
               ? 30
               : office.kind.startsWith("us-house")
                 ? 25
-                : 21,
+                : // A state chamber's own age (an upper chamber's beside a
+                  // lower's), the table's minimum for any other body.
+                  firstTermMinimumAge(office),
         }
       : {}),
   });
@@ -1612,13 +1615,36 @@ export function careerKept(input: {
  * mean is the table's years past the minimum), seeded per seat. Real figures
  * give only how far past the minimum people tend to be; nothing pins a count.
  */
-export function firstTermAge(worldSeed: string, seatId: string): number {
+export function firstTermAge(
+  worldSeed: string,
+  seatId: string,
+  minimumAge: number = tenureYears("minimumAgeAtFirstTerm"),
+): number {
   const mean = tenureYears("yearsPastMinimumAtFirstTerm");
   const half = (label: string) =>
     -Math.log(1 - seededUnit(worldSeed, `${seatId}:firstAge:${label}`));
-  return (
-    tenureYears("minimumAgeAtFirstTerm") + (mean / 2) * (half("a") + half("b"))
-  );
+  return minimumAge + (mean / 2) * (half("a") + half("b"));
+}
+
+/**
+ * The youngest anyone first serves a seat: the table's minimum, raised to the
+ * age the clerk reads for a state legislature's chamber (an upper chamber that
+ * asks more than the lower), so a past term never begins under the age the
+ * filing would refuse.
+ */
+function firstTermMinimumAge(office: OfficeInput): number {
+  const generic = tenureYears("minimumAgeAtFirstTerm");
+  return office.jurisdiction.startsWith("US-") &&
+    office.kind.startsWith("legislature-")
+    ? Math.max(
+        generic,
+        minimumAgeForOffice(
+          office.jurisdiction,
+          "stateLegislative",
+          office.kind,
+        ),
+      )
+    : generic;
 }
 const shiftYears = (date: string, years: number) =>
   `${Number(date.slice(0, 4)) + years}${date.slice(4)}`;
@@ -1731,7 +1757,7 @@ function pastTerms(
   const born = Number(term.identity.birthDate.slice(0, 4));
   if (
     start > opening ||
-    Number(start.slice(0, 4)) - born < tenureYears("minimumAgeAtFirstTerm")
+    Number(start.slice(0, 4)) - born < firstTermMinimumAge(office)
   ) {
     table(api, "terms").put({
       ...term,
@@ -1773,8 +1799,9 @@ function pastTerms(
     startYear: Number(start.slice(0, 4)),
     born,
     years,
-    minimumAge: tenureYears("minimumAgeAtFirstTerm"),
-    firstAge: () => firstTermAge(worldSeed, seat.id),
+    minimumAge: firstTermMinimumAge(office),
+    firstAge: () =>
+      firstTermAge(worldSeed, seat.id, firstTermMinimumAge(office)),
     beforeCreated: (k) =>
       created !== undefined &&
       termStartInYear(office, shiftYears(start, -k * years)) < created,
@@ -1818,7 +1845,7 @@ function pastTerms(
   // partway through, on the day they reached the minimum age (a February 29
   // birthday counts on March 1), filling the seat rather than winning it.
   const birth = term.identity.birthDate;
-  const ageYear = born + tenureYears("minimumAgeAtFirstTerm");
+  const ageYear = born + firstTermMinimumAge(office);
   const leap =
     (ageYear % 4 === 0 && ageYear % 100 !== 0) || ageYear % 400 === 0;
   const ofAge = `${ageYear}-${birth.slice(5) === "02-29" && !leap ? "03-01" : birth.slice(5)}`;
