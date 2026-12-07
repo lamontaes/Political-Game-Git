@@ -38,7 +38,7 @@ A new life starts at 18 only; a walk never starts one at another age (Account le
 
 One bench and one walk at a time. A walk takes two to five minutes, most of it the world being built.
 
-Pictures and `lines.md` files copied into `docs/seen/` for a pull request go through prettier before the commit (`npx prettier --write docs/seen/<folder>/`): the walk writes `lines.md` unformatted, and CI's `repository` check runs prettier on every changed file (Nov 13: #8987 and #8957 failed on six and three `lines.md` files).
+A walk's pictures and `lines.md` stay out of Git: keep them under the ignored `test-results/proof/<item>/` and attach them to the pull request body or a comment, or link the PR's CI artifact (`AGENTS.md`, first line).
 
 ## What to read for
 

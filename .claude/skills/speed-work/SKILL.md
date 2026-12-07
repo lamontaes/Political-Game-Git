@@ -14,6 +14,8 @@ description: >
 
 # Speed work
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **The bar** (`OWNER-DECISIONS.md`, Oct 30 01:55 and 03:20; `AGENTS.md`, "Speed"): on `npm run speed:year` in a place drawn from all 56, one process at a time, each year of a country's year runs under 120 seconds, and no change makes a year more than 20% slower than its base. Over one save, years 97 to 100 average at most 1.2 times years 1 to 4, for time, heap after a collection and records kept. A speed change never changes what the simulation decides.
 
 **The clock has two speeds (owner, Nov 8 and 10; `docs/design/country-tier.md`).** Watched time runs in days; unwatched time runs in months, with results first, and every state is people and firms kept as counts with a treasury, stepped monthly. A skip's cost is in the town's own monthly engines, so each is measured with `npm run speed:year` before and after. A skill line or item that says the world outside the town is tables or equations, or that every day is played in full, is out of date.

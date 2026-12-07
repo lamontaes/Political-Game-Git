@@ -12,6 +12,8 @@ description: >
 
 # How done is proven
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The CTO's rules of Nov 16, posted on the crew's thread (issue #9747). They come from the Claude Code team's verification practice and the owner's standing rule, "fix the cause, don't loosen the check". They apply to every lane. Go through them before you open a pull request or mark one ready.
 
 ## 1. Never edit the checks that judge you

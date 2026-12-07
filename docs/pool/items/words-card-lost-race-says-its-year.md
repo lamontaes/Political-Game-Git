@@ -35,3 +35,5 @@ source: "Account lead, Nov 14: carry of #8616 (engine only; its three line chang
 **Files.** data/english/parts/person-history.json, src/bench/card.ts
 
 **Notes.** Waits on #9172 (the engine that puts a lost past race on the loser's record). Source: #8616.
+
+**Notes (Reader, R41, Dec 5).** Evidence from Elections' E41 (#10703 comment 7436877137): at Cerro Gordo, Illinois (seed e41-c, main `e271bd7e5d`, the running game), the card of Veronica Richardson (`person_1ade0f574de4c592`) tells a loss before the start as "She was admitted to the hospital in her forties. She was beaten in the race for county clerk. She purchased a home." with no year on the lost-race sentence; the data dates the folded line February 20, 2020 (kind health) while the race was in 2022 (`prior-election:seat:gus2025:102553:clerk:0:2022-10-08`). Other lines do say a year: the part's test at Laporte, Colorado reads "During 2022, he was beaten in the race for". It was a county race, and Elections reached no town-race loser's card on screen. This item stays open.
