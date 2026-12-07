@@ -245,16 +245,13 @@ export const GUARDS: readonly Guard[] = [
   },
   {
     id: "pool",
-    rule: "The pool is the backlog: the index is current, every item is well formed, and the items a change touches are SMART.",
+    rule: "The pool is the backlog: the index is current, and every item is well formed and SMART, with every path it names still in the repository.",
     readMore: "docs/pool/README.md; .agents/rules/smart-and-look-first.md",
-    command: [
-      "node",
-      "--import",
-      "tsx",
-      "scripts/pool/index.ts",
-      "--check",
-      "--changed",
-    ],
+    // The whole pool, not only the items a change touches (Dec 7): a change
+    // that deletes or moves a file answers for every item that names it.
+    // Narrowed to the changed items, the Dec 6 docs deletion merged green
+    // while 43 items pointed at missing paths.
+    command: ["node", "--import", "tsx", "scripts/pool/index.ts", "--check"],
   },
   {
     id: "reading-line",
