@@ -263,7 +263,7 @@ const adultsAtEnd = [...core.people.values()].filter(
   (p) => inTown(p) && isAdult(p, core.date),
 ).length;
 console.log(
-  `\nbribes: band ${corruption.bribeRate.shareOfAdultsPaying} of adults paying one in a year (GCB 2013); bribeShareOfStake research ${corruption.bribeShareOfDeal.shareOfTransactionValue} of the deal:`,
+  `\nbribes: band ${corruption.bribeRate.shareOfAdultsPaying} of adults paying one in a year (GCB 2013); bribe size band ${corruption.bribeShareOfDeal.shareOfTransactionValue} of the deal:`,
 );
 console.log(
   `  ${crimes.filter((row) => row.offered).length} offered by ${offerers.size} people (${pct(offerers.size, adultsAtEnd)} of ${adultsAtEnd} adults), ${crimes.filter((row) => row.taken).length} taken${crimes[0] ? ` (e.g. ${crimes[0].id})` : ""}`,

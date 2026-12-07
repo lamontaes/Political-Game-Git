@@ -18,7 +18,6 @@ import timeUse from "../../src/core2/data/time-use-reference.json" with { type: 
 import core from "../../src/core2/data/parameters.json" with { type: "json" };
 import past from "../../src/core2/data/past/parameters.json" with { type: "json" };
 import moves from "../../src/core2/data/moves/parameters.json" with { type: "json" };
-import corruptionRows from "../../src/core2/data/corruption/parameters.json" with { type: "json" };
 
 interface Row {
   value: number;
@@ -211,9 +210,8 @@ const band = coppock.band.stanceChangePerMessage;
 console.log(
   `     speech band: ${band.mean} (${band.low} to ${band.high}) ${band.unit}; Coppock et al. 2020 favorability ${coppock.favorabilityEffect.scalePoints} points on a 1 to 5 scale.`,
 );
-const stake = (corruptionRows as Record<string, Row>).bribeShareOfStake;
 console.log(
-  `     bribeShareOfStake: the research gives ${corruption.bribeShareOfDeal.shareOfTransactionValue} of a deal's value (${corruption.bribeShareOfDeal.shareOfProfits} of its profit); the row holds ${stake?.value} ${stake?.tag}. Bribe band: ${corruption.bribeRate.shareOfAdultsPaying} of adults paid one in a year.`,
+  `     bribe amount: made by the two people's records (bribeAmount); the research gives ${corruption.bribeShareOfDeal.shareOfTransactionValue} of a deal's value as a band. Bribe band: ${corruption.bribeRate.shareOfAdultsPaying} of adults paid one in a year.`,
 );
 
 if (failures.length) {

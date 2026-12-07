@@ -94,17 +94,5 @@
     "addedAt": "2026-12-07",
     "replacement": "Federal admissions from the world's own federal prosecutions (the national crime the world's people commit, the federal law in force and federal judges' records), the stock from the history run since 1925, with the Commission and Bureau figures as checks in tests and the mandatory-minimum effect kept as a strength.",
     "status": "open"
-  },
-  {
-    "id": "SG-JUSTICE-bribe-share-of-stake",
-    "kind": "estimated-data",
-    "file": "src/core2/modules/corruption.ts",
-    "line": 259,
-    "whatItFakes": "A bribe is a fixed share of what the favor is worth to the person offering it (bribeShareOfStake in src/core2/data/corruption/parameters.json, the OECD Foreign Bribery Report's 10.9 percent mean): the offerer's own cash, how badly they want the favor, and what the official is known to take do not set the amount.",
-    "why": "Not reached in the Dec 7, 2026 real-figures pass.",
-    "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "The amount as the offerer's decision in the one chooser: what the favor is worth to them, the cash they hold, the official's known price and the penalty in force, with the OECD share as a check in tests.",
-    "status": "open"
   }
 ]
