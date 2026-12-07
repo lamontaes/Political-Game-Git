@@ -90,6 +90,8 @@ export interface FilingCheck {
   required: string;
   actual: string;
   source: string;
+  /** Which side of the filing window today is on, where the rule is the window (GOV's check). */
+  window?: "before-open" | "after-close";
 }
 
 export type FilingAction =
@@ -347,6 +349,9 @@ export function pickContest(
     const line = visitLine(core, visit, "clerk", `rule-${check.rule}`, {
       ...facts,
       required: { text: required, sourceRecordIds: ids },
+      ...(check.window
+        ? { [check.window]: { text: "yes", sourceRecordIds: ids } }
+        : {}),
       // Where the records put them is never said as a place: the player never
       // lives in another town (nothing moves them), so the clerk says "somewhere else".
       ...(check.rule === "residency"

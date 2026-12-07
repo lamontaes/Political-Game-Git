@@ -84,7 +84,7 @@ import {
   vacateSeat,
   vacateUnheldSeat,
 } from "./offices";
-import { filingRequirements } from "./elections";
+import { filingRequirements, minimumAgeForOffice } from "./elections";
 import { VIEWS_DATA, stanceOn } from "./views";
 
 export const OFFICIALS_MODULE_ID = "core2-officials-v1";
@@ -753,7 +753,11 @@ function stateAge(
 ): number {
   if (!spec.stateKey.startsWith("US-")) return 0;
   if (spec.bodyKind === "legislature")
-    return filingRequirements(spec.stateKey, "stateLegislative").minimumAge;
+    return minimumAgeForOffice(
+      spec.stateKey,
+      "stateLegislative",
+      spec.officeKind,
+    );
   return [
     "governor",
     "lieutenant-governor",
@@ -1406,7 +1410,20 @@ function officialSpec(api: CoreAPI, input: SeatInput): Spec {
       ? {}
       : {
           legalMinimumAge:
-            bodyKind === "us-senate" ? 30 : bodyKind === "us-house" ? 25 : 21,
+            bodyKind === "us-senate"
+              ? 30
+              : bodyKind === "us-house"
+                ? 25
+                : // A state chamber's own age (the clerk's), the tenure table's
+                  // minimum age at a first term else.
+                  Math.max(
+                    TENURE["minimumAgeAtFirstTerm"]!.value,
+                    stateAge({
+                      bodyKind,
+                      officeKind: input.officeKind,
+                      stateKey: input.stateKey,
+                    }),
+                  ),
         }),
   };
 }

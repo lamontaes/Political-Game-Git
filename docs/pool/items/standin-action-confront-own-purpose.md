@@ -32,4 +32,4 @@ root: rc4-hand-written-words
 
 **Waits on.** Nothing.
 
-**Files.** src/director/purpose-scene.ts, src/director/data/purpose-arcs.json, src/core2/modules/public-action.ts, src/director/data/stopgaps.json
+**Files.** src/director/purpose-scene.ts, src/director/data/purpose-arcs.json, src/core2/modules/public-action.ts, src/core2/data/stopgaps/words.json

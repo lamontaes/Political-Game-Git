@@ -1,4 +1,6 @@
+import { randomBytes } from "node:crypto";
 import { beforeAll, describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { stableHash } from "../../../src/core2/kernel/ids";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
@@ -249,4 +251,195 @@ describe("kin structure from one household", () => {
         person.countyId ?? person.placeId,
       );
   });
+
+  it("never places a minor relative in a household without an adult across drawn places, exercising all three branches", () => {
+    const baseSeed =
+      process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    const adultAge = p("votingAge");
+    const R = OPENING_KIN.relations;
+    const checkedPlaces: string[] = [];
+    const passedOver: string[] = [];
+    let teenHit: string | undefined;
+    let auntHit: string | undefined;
+    let twoAdultHit: string | undefined;
+
+    for (
+      let draw = 0;
+      draw < 40 &&
+      (checkedPlaces.length < 3 || !teenHit || !auntHit || !twoAdultHit);
+      draw += 1
+    ) {
+      const drawSeed = draw === 0 ? baseSeed : `${baseSeed}:${draw}`;
+      const drawn = drawPlace(drawSeed, "opening-kin-minor-household");
+      const label = `${drawn.name} (${drawn.key}, seed ${drawSeed})`;
+      const pop = buildPopulation({
+        seed: drawSeed,
+        startedAt,
+        placeKey: drawn.key,
+        minimumPeople: p("targetPopulation"),
+        openingEmployment: false,
+        scheduledWork: false,
+      });
+      const byId = new Map(pop.people.map((person) => [person.id, person]));
+      const hhById = new Map(pop.households.map((h) => [h.id, h]));
+
+      const minorOnly = pop.households.filter((household) => {
+        const members = household.memberIds
+          .map((id) => byId.get(id))
+          .filter((m): m is NonNullable<typeof m> => Boolean(m));
+        return (
+          members.length > 0 &&
+          members.every((m) => m.tier === OPENING_KIN.kinTier) &&
+          members.every((m) => age(m.birthDate) < adultAge)
+        );
+      });
+      expect(
+        minorOnly.map((h) => h.id),
+        label,
+      ).toEqual([]);
+
+      const otherParents = new Set<string>();
+      for (const person of pop.people) {
+        for (const fact of person.pastFacts ?? []) {
+          if (
+            fact.kind === `family:${R.otherParent}` &&
+            typeof fact.facts?.otherPersonId === "string"
+          )
+            otherParents.add(fact.facts.otherPersonId);
+        }
+      }
+
+      let hitNewBranch = false;
+
+      // Branch 1: teen co-parent keeps their drawn age and lives with their own adult parent.
+      for (const person of pop.people) {
+        if (
+          person.tier !== OPENING_KIN.kinTier ||
+          age(person.birthDate) >= adultAge ||
+          !otherParents.has(person.id)
+        )
+          continue;
+        const parents = (person.pastFacts ?? [])
+          .filter((f) => f.kind === `family:${R.parent}`)
+          .map((f) =>
+            typeof f.facts?.otherPersonId === "string"
+              ? byId.get(f.facts.otherPersonId)
+              : undefined,
+          )
+          .filter((m): m is NonNullable<typeof m> => Boolean(m));
+        const liveParent = parents.find(
+          (parent) =>
+            parent.householdId === person.householdId &&
+            age(parent.birthDate) >= adultAge,
+        );
+        expect(
+          liveParent,
+          `${label}: teen co-parent ${person.id} lives with their own adult parent`,
+        ).toBeDefined();
+        if (!teenHit && liveParent) {
+          teenHit = `${label} (teen ${person.id}, parent ${liveParent.id})`;
+          hitNewBranch = true;
+        }
+      }
+
+      // Branch 2: orphaned minor sibling lives with a directly related adult aunt/uncle.
+      for (const person of pop.people) {
+        if (
+          person.tier !== OPENING_KIN.kinTier ||
+          age(person.birthDate) >= adultAge
+        )
+          continue;
+        const facts = person.pastFacts ?? [];
+        const hasParent = facts.some((f) => f.kind === `family:${R.parent}`);
+        if (hasParent) continue;
+        const hh = person.householdId
+          ? hhById.get(person.householdId)
+          : undefined;
+        const guardian = hh?.memberIds
+          .map((id) => byId.get(id))
+          .find(
+            (other) =>
+              other &&
+              age(other.birthDate) >= adultAge &&
+              facts.some(
+                (f) =>
+                  f.kind === `family:${R.auntUncle}` &&
+                  f.facts?.otherPersonId === other.id,
+              ) &&
+              (other.pastFacts ?? []).some(
+                (f) =>
+                  f.kind === `family:${R.nieceNephew}` &&
+                  f.facts?.otherPersonId === person.id,
+              ),
+          );
+        if (!auntHit && guardian) {
+          auntHit = `${label} (minor ${person.id}, aunt/uncle ${guardian.id})`;
+          hitNewBranch = true;
+        }
+      }
+
+      // Branch 3: two-adult town household whose two adults have distinct outside-town kin homes.
+      if (!twoAdultHit) {
+        for (const hh of pop.households) {
+          const members = hh.memberIds
+            .map((id) => byId.get(id))
+            .filter((m): m is NonNullable<typeof m> => Boolean(m));
+          const adults = members.filter(
+            (m) =>
+              m.tier !== OPENING_KIN.kinTier && age(m.birthDate) >= adultAge,
+          );
+          if (adults.length < 2) continue;
+          const kinHomesOf = (adult: (typeof adults)[number]) =>
+            new Set(
+              (adult.pastFacts ?? [])
+                .filter(
+                  (f) =>
+                    f.kind === `family:${R.parent}` ||
+                    f.kind === `family:${R.sibling}`,
+                )
+                .map((f) =>
+                  typeof f.facts?.otherPersonId === "string"
+                    ? byId.get(f.facts.otherPersonId)?.householdId
+                    : undefined,
+                )
+                .filter((id): id is string => Boolean(id) && id !== hh.id),
+            );
+          const first = kinHomesOf(adults[0]!);
+          const second = kinHomesOf(adults[1]!);
+          if (
+            first.size > 0 &&
+            second.size > 0 &&
+            ![...first].some((id) => second.has(id))
+          ) {
+            twoAdultHit = `${label} (household ${hh.id}, adults ${adults[0]!.id} & ${adults[1]!.id})`;
+            hitNewBranch = true;
+            break;
+          }
+        }
+      }
+
+      if (checkedPlaces.length < 3 || hitNewBranch) {
+        checkedPlaces.push(label);
+      } else {
+        passedOver.push(label);
+      }
+    }
+
+    expect(checkedPlaces.length).toBeGreaterThanOrEqual(3);
+    expect(
+      teenHit,
+      "drawn place with teen co-parent living with own adult parent",
+    ).toBeDefined();
+    expect(
+      auntHit,
+      "drawn place with orphaned minor living with related aunt/uncle",
+    ).toBeDefined();
+    expect(
+      twoAdultHit,
+      "drawn place with two-adult household having distinct kin homes",
+    ).toBeDefined();
+    process.stdout.write(
+      `opening-kin minor-household check passed. Drawn: ${checkedPlaces.join("; ")}. Passed over: ${passedOver.length ? passedOver.join("; ") : "none"}. Branches: teen co-parent=${teenHit}; aunt/uncle=${auntHit}; two-adult kin homes=${twoAdultHit}\n`,
+    );
+  }, 300_000);
 });
