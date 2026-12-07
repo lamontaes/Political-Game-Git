@@ -1802,6 +1802,25 @@ export function countedCustodyServing(
 }
 
 /**
+ * Counted people the courts sent to prison, by the town's custody rows: those
+ * serving now and those released (a felony on their record either way).
+ */
+export function countedPrisonTerms(api: CoreAPI): {
+  serving: number;
+  released: number;
+} {
+  const out = { serving: 0, released: 0 };
+  if (!api.state.modules.has(JUSTICE_MODULE_ID)) return out;
+  for (const status of ["serving", "released"] as const)
+    for (const row of table(api, "custody").query("byKindStatus", [
+      "counted",
+      status,
+    ]) as unknown as CountedCustodyRow[])
+      if (row.facility === "prison") out[status] += row.count;
+  return out;
+}
+
+/**
  * The court decides a counted case: the convicted, and how many of them
  * serve each term, from today for its days. Writes the sentence, a custody
  * row per place with its release on the engine's calendar, and closes the

@@ -148,6 +148,37 @@ export function pastArrestOf(
   return { arrested, convicted, term: { from: convicted, to: released } };
 }
 
+/**
+ * The likelihood that a person born on `birthDate`, in a household of this
+ * income fifth and with these traits, holds a felony conviction from before
+ * `on` by the past's own rule: their arrests come one after another at the
+ * pull their offending weight builds, and each adds the conviction strength to
+ * their record. For readers that count people who have no written past (the
+ * counted tiers), as many times as they stand for.
+ */
+export function pastFelonyLikelihood(
+  core: Readonly<CoreState>,
+  birthDate: string,
+  fifth: number,
+  traits: Readonly<Record<string, number>>,
+  on: string = core.date,
+): number {
+  const last = ageOnDate(makeIsoDate(birthDate), makeIsoDate(on));
+  let weight = 0;
+  for (let age = FIRST_AGE; age < last; age += 1)
+    weight += offendingWeight(age, fifth);
+  const arrests =
+    weight *
+    past("pastArrestStrength") *
+    Math.exp(
+      -past("pastArrestLogPerReliabilityLevel") *
+        (traits[RELIABILITY_TRAIT] ?? 0),
+    );
+  return (
+    1 - Math.exp(-arrests * (1 - Math.exp(-past("pastConvictionPerArrest"))))
+  );
+}
+
 /** A person's arrest before the start, written once into their own past. */
 export function pastJusticeFor(
   core: CoreState,

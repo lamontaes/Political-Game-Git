@@ -6,10 +6,7 @@
       "offendingStrengthPer1000Units": 4.395,
       "reportStrength": 0.458,
       "clearedAs": "burglary",
-      "webMeasures": [
-        "crime.burglary",
-        "crime.property"
-      ],
+      "webMeasures": ["crime.burglary", "crime.property"],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -29,9 +26,7 @@
       "offendingStrengthPer1000Units": 47.92,
       "reportStrength": 0.2959,
       "clearedAs": "property",
-      "webMeasures": [
-        "crime.property"
-      ],
+      "webMeasures": ["crime.property"],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -50,9 +45,7 @@
       "offendingStrengthPer1000Units": 4.309,
       "reportStrength": null,
       "clearedAs": null,
-      "webMeasures": [
-        "crime.vandalism"
-      ],
+      "webMeasures": ["crime.vandalism"],
       "exposure": "household",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -72,10 +65,7 @@
       "offendingStrengthPer1000Units": 2.498,
       "reportStrength": 1.0148,
       "clearedAs": "robbery",
-      "webMeasures": [
-        "crime.robbery",
-        "crime.violent"
-      ],
+      "webMeasures": ["crime.robbery", "crime.violent"],
       "exposure": "person",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -94,10 +84,7 @@
       "offendingStrengthPer1000Units": 21.69,
       "reportStrength": 0.4219,
       "clearedAs": "assault",
-      "webMeasures": [
-        "crime.assault",
-        "crime.violent"
-      ],
+      "webMeasures": ["crime.assault", "crime.violent"],
       "exposure": "person",
       "strengthSource": {
         "tag": "ESTIMATED",
@@ -119,13 +106,7 @@
   },
   "householdExposure": {
     "about": "Relative burglary risk of a household, each factor against its national mean (1 is average). Household income fifths and the BJS tables are marginal, so a poor renter's product overstates the gap; the weights only rank households, and the place's expected count does not depend on them.",
-    "incomeFifth": [
-      1.556,
-      1.093,
-      0.949,
-      0.736,
-      0.666
-    ],
+    "incomeFifth": [1.556, 1.093, 0.949, 0.736, 0.666],
     "tenure": {
       "own": 0.795,
       "rent": 1.471
@@ -178,13 +159,7 @@
         "rate": 7.5
       }
     ],
-    "incomeFifth": [
-      1.359,
-      0.983,
-      1.009,
-      0.779,
-      0.87
-    ],
+    "incomeFifth": [1.359, 0.983, 1.009, 0.779, 0.87],
     "source": {
       "tag": "ESTIMATED",
       "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 3 (rate of total violent crime per 1,000 persons age 12 or older by age and household income, 2024) and appendix table 19 (person populations).",
@@ -194,13 +169,7 @@
   },
   "offending": {
     "about": "Who offends in a place: every person 12 or older, weighted by their age band's arrest strength (the age profile in src/core2/data/public-safety/parameters.json `ageProfile.bands`, one table for both engines) times their household's hardship strength by income fifth (poorest first). The weights are relationship strengths: how strongly age and money move offending, not a level.",
-    "hardshipByIncomeFifth": [
-      1.359,
-      0.983,
-      1.009,
-      0.779,
-      0.87
-    ],
+    "hardshipByIncomeFifth": [1.359, 0.983, 1.009, 0.779, 0.87],
     "hardshipSource": {
       "tag": "ESTIMATED",
       "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 3 (violent victimization by household income), cut into national fifths of persons (see personExposure below): the gradient of violent victimization by income, used for offending because offenders and victims are mostly the same neighbors.",

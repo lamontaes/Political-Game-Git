@@ -456,11 +456,11 @@
     "kind": "missing-record",
     "file": "src/core2/data/laws/reach-group-a.json",
     "line": 447,
-    "whatItFakes": "Felony disenfranchisement takes each state's share of the voting-eligible population (The Sentencing Project, Locked Out 2024; the national share for D.C. and the territories the report omits) and half of it back where a restoration law is in force, instead of people's own records.",
+    "whatItFakes": "The restoration law's estimated reach (restoredVoterShare in src/core2/data/laws/reach-group-a-parameters.json) is half The Sentencing Project's national barred share, not the people the world's own records return to the rolls. Who is barred itself is read from the world's records (felonyDisenfranchisedShare, Dec 7, 2026).",
     "why": "People have no conviction or sentence records.",
     "addedBy": "OPUS-GOV (sub-agent A)",
     "addedAt": "2026-10-12",
-    "replacement": "GOV and PEOPLE: conviction and sentence records on people and counted residents; voting eligibility then reads each record.",
+    "replacement": "The restoration law's reach row counts the people its change returns from felonyDisenfranchisedShare's records (counted past convictions and released prison terms) instead of a share.",
     "status": "open"
   },
   {
@@ -2210,18 +2210,6 @@
     "addedBy": "claude/real-figures-2-today-guard",
     "addedAt": "2026-12-07",
     "replacement": "Legislatures that refer amendments and measures to the ballot, and groups that put initiatives on it, through the one bill and petition engines; the measures they make go on the ballot with putOnBallot.",
-    "status": "open"
-  },
-  {
-    "id": "SG-GOV-REACH-A-disenfranchised-published",
-    "kind": "estimated-data",
-    "file": "src/core2/law-reach/group-a-voting.ts",
-    "line": 541,
-    "whatItFakes": "The share of the voting-eligible population barred for a felony is each state's published share (The Sentencing Project, Locked Out 2024, data/elections/felony-disenfranchisement.json), and its prison part the published correctional counts, not the people the world's own courts convicted and its prisons hold.",
-    "why": "Not reached in the Dec 7, 2026 real-figures pass; past convictions are written per person (past-justice.ts) but no reader counts them by place.",
-    "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "Count the place's own people with a felony conviction (past-justice records and the justice engine's decided cases) and those serving terms (countedCustodyServing), less those a restoration law in force returns; the published shares become checks in tests.",
     "status": "open"
   }
 ]

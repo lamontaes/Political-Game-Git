@@ -689,15 +689,7 @@
       "tag": "ESTIMATED",
       "source": "FBI, Crime in the United States 2019, Table 38 (arrests by age; copy read at https://learninglink.oup.com/protected/files/content/file/1621790390873-1--Arrests-by-Age-2019.pdf): each band's share of arrests for disorderly conduct, drunkenness, liquor laws, vagrancy and curfew and loitering violations, over its share of arrests for violent and property crime, times the band's ratio in bands below. Drug possession takes the same ratios: the table's only drug row, 'Drug abuse violations' (1,067,764 arrests), counts sale and possession together and gives possession no row of its own. Age 12 is taken as a third of the table's 10 to 12 group.",
       "spread": "plus or minus 30 percent per band",
-      "ratios": [
-        0.98,
-        2.92,
-        3.37,
-        2.15,
-        1.25,
-        0.76,
-        0.36
-      ]
+      "ratios": [0.98, 2.92, 3.37, 2.15, 1.25, 0.76, 0.36]
     },
     "tag": "ESTIMATED",
     "source": "FBI, Crime in the United States 2019, Table 38 (arrests by age) against Census population by age: each age band's arrest share over its population share, for violent and property offenses together.",
@@ -759,22 +751,22 @@
       {
         "key": "drunkenness",
         "label": "drunkenness",
-        "perPatrolHour": 4.829e-06
+        "perPatrolHour": 4.829e-6
       },
       {
         "key": "liquorLaw",
         "label": "liquor law violations",
-        "perPatrolHour": 7.235e-05
+        "perPatrolHour": 7.235e-5
       },
       {
         "key": "loiteringCurfew",
         "label": "curfew and loitering violations",
-        "perPatrolHour": 5.28e-06
+        "perPatrolHour": 5.28e-6
       },
       {
         "key": "vagrancy",
         "label": "vagrancy",
-        "perPatrolHour": 1.823e-05
+        "perPatrolHour": 1.823e-5
       },
       {
         "key": "drugPossession",
