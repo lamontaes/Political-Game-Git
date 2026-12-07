@@ -254,40 +254,28 @@
       "citation": "Hazard ratios of 1.2 to 1.6 per standard deviation in the same studies."
     }
   },
-  "pastArrestShareBy18": {
-    "value": 0.159,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Brame, Turner, Paternoster and Bushway (2012), Cumulative prevalence of arrest from ages 8 to 23 in a national sample, Pediatrics 129(1):21-27 (NLSY97; abstract fetched Nov 12, 2026 from PubMed 22184650): \"By age 18, the in-sample cumulative arrest prevalence rate lies between 15.9% and 26.8%\". Arrests exclude minor traffic violations. The lower bound is taken.",
+  "pastArrestStrength": {
+    "value": 0.0208,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly a person's offending weight (their age band's arrest strength times their household's hardship, the live crime engine's own weights) builds their pull toward an arrest: arrests a year per unit of weight. Fitted once so a person at the national middle (hardship 1, reliability 0) is arrested by 23 at the lower bound Brame, Turner, Paternoster and Bushway (2012, Pediatrics 129(1):21-27, NLSY97) give, 30.2 percent; that share and their 15.9 percent by 18 are checks in tests (tests/src/core2/past-justice.test.ts), never values the game reads. The arrest age profile is the FBI's for all arrests, so first arrests come later in this world than in the study: about 11 percent by 18.",
     "spread": {
-      "low": 0.159,
-      "high": 0.268,
-      "unit": "share",
-      "citation": "The study's bounds at age 18."
+      "low": 0.0208,
+      "high": 0.0305,
+      "unit": "arrests a year per unit of offending weight",
+      "citation": "The study's bounds at age 23, 30.2 to 41.4 percent."
     }
   },
-  "pastArrestShareBy23": {
-    "value": 0.302,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Brame et al. (2012), same abstract: \"the in-sample age-23 prevalence rate must lie between 30.2% and 41.4%\" (if those with missing data are at least as likely to have been arrested as the observed cases). The lower bound is taken.",
-    "spread": {
-      "low": 0.302,
-      "high": 0.414,
-      "unit": "share",
-      "citation": "The study's bounds at age 23."
-    }
-  },
-  "pastFelonyConvictionShare": {
-    "value": 0.08,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Shannon, Uggen, Schnittker, Thompson, Wakefield and Massoglia (2017), The Growth, Scope, and Spatial Distribution of People With Felony Records in the United States, 1948-2010, Demography 54(5) (abstract fetched Nov 12, 2026 from PubMed 28895078): \"people with felony convictions account for 8 % of all adults\". Read here as the share of those arrested by 23 who are convicted, 0.08 over pastArrestShareBy23.",
+  "pastConvictionPerArrest": {
+    "value": 0.0986,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much each arrest on a person's record adds to the pull toward a felony conviction (a court weighs the record, and a longer record is charged and sentenced harder). Fitted once so that, at the arrest strength over adult lives from 18 to 80, the share of adults with a felony conviction lands near Shannon, Uggen, Schnittker, Thompson, Wakefield and Massoglia (2017, Demography 54(5)): 8 percent of adults; that share is a check in tests, never a value the game reads.",
     "spread": {
       "low": 0.06,
-      "high": 0.1,
-      "unit": "share of all adults",
-      "citation": "A quarter either side; the study's estimate is for 2010."
+      "high": 0.15,
+      "unit": "pull per arrest on record",
+      "citation": "Shannon et al. 2017's range across states and years."
     }
   },
   "pastConvictionLagYears": {
@@ -302,16 +290,16 @@
       "citation": "A quarter year to two years."
     }
   },
-  "pastPrisonShare": {
-    "value": 0.03,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Shannon et al. (2017), The Growth, Scope, and Spatial Distribution of People With Felony Records in the United States, 1948-2010, Demography 54(5) (abstract fetched Nov 12, 2026 from PubMed 28895078): \"We estimate that 3 % of the total U.S. adult population ... has ever been to prison\". Read here as the share of the convicted who went to prison, 0.03 over pastFelonyConvictionShare.",
+  "pastPrisonPerArrest": {
+    "value": 0.345,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much each arrest a convicted person had adds to the pull toward a prison term rather than probation or jail. Fitted once so that, with the arrest and conviction strengths, the share of adults ever in prison lands near Shannon et al. (2017, Demography 54(5)): 3 percent; that share is a check in tests, never a value the game reads.",
     "spread": {
-      "low": 0.02,
-      "high": 0.04,
-      "unit": "share of all adults",
-      "citation": "A third either side; the study's estimate is for 2010."
+      "low": 0.2,
+      "high": 0.6,
+      "unit": "pull per arrest on record",
+      "citation": "Shannon et al. 2017's range across states and years."
     }
   },
   "pastPrisonTermYears": {
