@@ -1349,6 +1349,8 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
       const heldShare = c.count > 0 ? c.detained / c.count : 0;
       const moneyShare =
         c.count > 0 ? (c.heldOnMoney ?? c.detained) / c.count : 0;
+      // stopgapId: SG-JUSTICE-case-outcome-shares
+      api.stopgap("SG-JUSTICE-case-outcome-shares");
       const base = safetyParameter(`convictedShare.${offense}`);
       const detention = sizeIn(DETENTION_LINK, lawChain(api).stateKey);
       const released = base / (1 + detention * moneyShare);
@@ -1663,6 +1665,8 @@ function firearms(api: CoreAPI, census: Census): void {
   // Permit to carry: adults in gun homes apply, pay the state fee and the class.
   const permit = lawIdOf(api, CARRY_PERMIT);
   if (permit && state) {
+    // stopgapId: SG-JUSTICE-firearm-behavior-rates
+    api.stopgap("SG-JUSTICE-firearm-behavior-rates");
     const target = safetyParameter("permitHolderShare");
     const ramp = safetyParameter("permitRampShare");
     const renewal = 1 / safetyParameter("permitTermMonths");
@@ -1885,6 +1889,8 @@ function oversight(api: CoreAPI, census: Census): void {
 
 /** Structure fires: more loss where the fire line has been cut. */
 function fireService(api: CoreAPI, census: Census, fire: Service): number {
+  // stopgapId: SG-JUSTICE-structure-fire-rates
+  api.stopgap("SG-JUSTICE-structure-fire-rates");
   const outside = outsideOf(api);
   const months = safetyParameter("monthsPerYear");
   const incidents =

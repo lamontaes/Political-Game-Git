@@ -46,5 +46,65 @@
     "addedAt": "2026-12-07",
     "replacement": "Departments hire to the line's wage money through the jobs engine, so the patrol engine's paid hours are the capacity public safety reads, with no conversion from money.",
     "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-case-outcome-shares",
+    "kind": "estimated-data",
+    "file": "src/core2/public-safety.ts",
+    "line": 1352,
+    "whatItFakes": "An ordinary case's outcome is a published share, the same in every world and place: the shares convicted, incarcerated and sent to prison by offense, the months to disposition, the jail and prison days, the juvenile adjudication and placement shares and days, the danger-detention share (read from Illinois's first Pretrial Fairness Act year), and the self-defense claim and duty-to-retreat shares (src/core2/data/public-safety/parameters.json). No judge's, prosecutor's or defendant's record decides a counted case; only the bail law, the juvenile age and the pretrial-detention link move them.",
+    "why": "The counted case flow has no judge or prosecutor of its own; deciding counted cases from the people who hear them needs the one justice path that corruption cases already use (one crime system, owner Nov 2026). Not reached in the Dec 7, 2026 real-figures pass.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Counted cases decided through the justice engine's person-case path: the sitting judge's and the elected prosecutor's own records (their traits, caseload and the law in force) and the defendant's money and record decide conviction, sentence and its length, with plea, cooperation and mandatory-minimum effects as the kept strengths; the BJS Felony Sentences and court-statistics shares become checks in tests.",
+    "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-firearm-behavior-rates",
+    "kind": "estimated-data",
+    "file": "src/core2/public-safety.ts",
+    "line": 1668,
+    "whatItFakes": "Who keeps a gun is each state's survey rate (src/core2/data/people/firearm-ownership.json, read by firearm-ownership.ts), the share of adults in gun homes who carry a permit is a national 2023 count (permitHolderShare, Crime Prevention Research Center), and young adults in gun homes buy handguns at a fixed yearly rate (handgunPurchaseRate): no household's own place, money, fears or the crime it has met decide.",
+    "why": "No engine decides gun ownership or purchase from a household's own record yet; not reached in the Dec 7, 2026 real-figures pass.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Households decide to keep, carry and buy a gun from their own record (rural or urban place, the crime they and their neighbors met, money, traits and the law in force), with the survey and permit counts as checks in tests.",
+    "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-structure-fire-rates",
+    "kind": "estimated-data",
+    "file": "src/core2/public-safety.ts",
+    "line": 1892,
+    "whatItFakes": "Structure fires happen to every household at the NFPA 2022 national rate (fireStructureRatePer1000), each costing the NFPA's mean loss (fireLossMinor) at a fixed uninsured share: no home's age, condition, heating or wiring, and no household's insurance record, decides.",
+    "why": "Homes keep no condition or hazard record the fire service could read; not reached in the Dec 7, 2026 real-figures pass.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Fires from each dwelling's own hazard record (its age and condition from the housing engine, heating and smoking in the household), with the loss from the home's own value and the uninsured part from its insurance record; the NFPA rate and loss become checks in tests.",
+    "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-federal-prison-flows",
+    "kind": "estimated-data",
+    "file": "src/core2/modules/federal-courts.ts",
+    "line": 130,
+    "whatItFakes": "Federal prison admissions and mean months are the Sentencing Commission's published table, the opening stock is the Bureau of Prisons' published count by offense, and the share of each year's stock that stays (federalStayShare* in src/core2/data/parameters.json) is derived from both: the nation's federal prisons hold the real population, not what the world's own federal cases and judges produced since 1925.",
+    "why": "The federal courts run as results for the nation (skill nation), with no federal case flow of their own; not reached in the Dec 7, 2026 real-figures pass.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Federal admissions from the world's own federal prosecutions (the national crime the world's people commit, the federal law in force and federal judges' records), the stock from the history run since 1925, with the Commission and Bureau figures as checks in tests and the mandatory-minimum effect kept as a strength.",
+    "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-bribe-share-of-stake",
+    "kind": "estimated-data",
+    "file": "src/core2/modules/corruption.ts",
+    "line": 259,
+    "whatItFakes": "A bribe is a fixed share of what the favor is worth to the person offering it (bribeShareOfStake in src/core2/data/corruption/parameters.json, the OECD Foreign Bribery Report's 10.9 percent mean): the offerer's own cash, how badly they want the favor, and what the official is known to take do not set the amount.",
+    "why": "Not reached in the Dec 7, 2026 real-figures pass.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "The amount as the offerer's decision in the one chooser: what the favor is worth to them, the cash they hold, the official's known price and the penalty in force, with the OECD share as a check in tests.",
+    "status": "open"
   }
 ]

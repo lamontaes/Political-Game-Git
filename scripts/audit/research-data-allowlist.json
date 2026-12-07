@@ -112,6 +112,10 @@
     {
       "file": "data/research/stopgaps-oct19/C-government-law.json",
       "reason": "Raw research result for the open stopgap rows (value, spread, sources, one-line builder note each); builders apply a row into the game's own data and resolve its stopgap (pool item research-stopgaps-oct19-apply), the game never reads the file."
+    },
+    {
+      "file": "data/research/justice/low-level-arrests-2024.json",
+      "reason": "Calibration source: the FBI's 2024 minor-offense arrests the public-safety strengths (src/core2/data/public-safety/parameters.json lowLevelArrests) were fitted to, and the check tests/src/core2/justice-low-level.test.ts holds them against; the game reads no published arrest rate (owner, Dec 7, 2026)."
     }
   ],
   "awaitingReader": [

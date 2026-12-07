@@ -67,11 +67,11 @@
     "id": "SG-HIST-past-arrest-age-only",
     "kind": "partial-model",
     "file": "src/core2/past-justice.ts",
-    "whatItFakes": "An arrest before the start comes from age alone, from 13 to 23, at the national share: the person's sex, traits, place, schooling and household do not weigh, no arrest after 23 is written, every conviction is a felony a year after the arrest, and every prison term is two years.",
+    "whatItFakes": "An arrest before the start comes from age alone, from 13 to 23, at the national share: the person's sex, traits, place, schooling and household do not weigh, no arrest after 23 is written, every conviction is a felony a year after the arrest, and every prison term is two years. The shares are the published national ones (Brame et al. 2012 arrest by 18 and 23; Shannon et al. 2017 felony conviction and prison) read against each person's seeded lines, moved only by their reliability trait: the world's own past (its policing, its poverty, the law in force in each year since 1925) does not make them.",
     "why": "Gap sheet, Nov 12, row 4: a past never held an arrest. The national cumulative shares (Brame et al. 2012; Shannon et al. 2017) were the published figures read.",
     "addedBy": "opus-lr (Life records builder)",
     "addedAt": "2026-11-12",
-    "replacement": "Arrest by sex and race-blind household income from Brame et al. (2014, Crime & Delinquency 60(3)), weighed by the person's traits through the shared trait table, with misdemeanor convictions and sentence lengths from BJS Felony Sentences in State Courts.",
+    "replacement": "Arrest by sex and race-blind household income from Brame et al. (2014, Crime & Delinquency 60(3)), weighed by the person's traits through the shared trait table, with misdemeanor convictions and sentence lengths from BJS Felony Sentences in State Courts. Past arrests made from the person's own childhood household (its income fifth in the history run), place and traits at the offending strengths the crime engine uses, so the published shares are checks in tests, not lines the past reads.",
     "status": "open"
   },
   {

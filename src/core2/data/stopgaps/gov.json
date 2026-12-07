@@ -2198,9 +2198,9 @@
     "addedBy": "Offices (Neon)",
     "addedAt": "2026-12-04",
     "replacement": "state-offices.json carries per-seat cycle classes where staggered boards have unequal classes, and executiveOffice reads them in place of the index rotation.",
-      "status": "open"
-    },
-    {
+    "status": "open"
+  },
+  {
     "id": "SG-GOV-century-ballot-measures",
     "kind": "missing-engine",
     "file": "src/core2/modules/ballot-measures.ts",
@@ -2210,6 +2210,18 @@
     "addedBy": "claude/real-figures-2-today-guard",
     "addedAt": "2026-12-07",
     "replacement": "Legislatures that refer amendments and measures to the ballot, and groups that put initiatives on it, through the one bill and petition engines; the measures they make go on the ballot with putOnBallot.",
+    "status": "open"
+  },
+  {
+    "id": "SG-GOV-REACH-A-disenfranchised-published",
+    "kind": "estimated-data",
+    "file": "src/core2/law-reach/group-a-voting.ts",
+    "line": 541,
+    "whatItFakes": "The share of the voting-eligible population barred for a felony is each state's published share (The Sentencing Project, Locked Out 2024, data/elections/felony-disenfranchisement.json), and its prison part the published correctional counts, not the people the world's own courts convicted and its prisons hold.",
+    "why": "Not reached in the Dec 7, 2026 real-figures pass; past convictions are written per person (past-justice.ts) but no reader counts them by place.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-07",
+    "replacement": "Count the place's own people with a felony conviction (past-justice records and the justice engine's decided cases) and those serving terms (countedCustodyServing), less those a restoration law in force returns; the published shares become checks in tests.",
     "status": "open"
   }
 ]
