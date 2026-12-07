@@ -23,7 +23,7 @@ checked: story builder 2026-11-16
 **What.** The Journal decides a race was close or wide with a margin of its own, two tuned parameters, instead of the race read the concession call already uses. "It was very close." should play only when a recount is automatic, "It was close." only when a recount is offered, and "It wasn't close." goes with the wide margin. Built by the election results thread, which owns the race read.
 Seen: a Journal entry after the player's race says close only where the race read offers or forces a recount.
 
-**Cause.** Found in code: `raceMargin` in src/director/race-margin.ts (lines 37 to 41) computes the winner's lead over the second place from the result's totals and compares it with journalRaceCloseMargin and journalRaceWideMargin in src/director/data/director.json (stopgaps SG-WORDS-param-journalRaceCloseMargin and SG-WORDS-param-journalRaceWideMargin in src/director/data/stopgaps.json), while the concession call reads the race through raceReadFacts (src/director/race-turnout-facts.ts, from the election results thread's concession work).
+**Cause.** Found in code: `raceMargin` in src/director/race-margin.ts (lines 37 to 41) computes the winner's lead over the second place from the result's totals and compares it with journalRaceCloseMargin and journalRaceWideMargin in src/director/data/director.json (stopgaps SG-WORDS-param-journalRaceCloseMargin and SG-WORDS-param-journalRaceWideMargin in src/core2/data/stopgaps/words.json), while the concession call reads the race through raceReadFacts (src/director/race-turnout-facts.ts, from the election results thread's concession work).
 
 **Fix.** Have the Journal read raceReadFacts for the player's own race: journal.election-line-own-result.it-was-very-close plays only on recount-automatic and journal.election-line-own-result.it-was-close only on recount-offered. Delete journal.election-line-own-result.it-wasnt-close, both margin parameters, their two stopgap rows, `raceMargin` if nothing else reads it, and the wide-margin claims in tests/src/director/journal-race-margin.test.ts.
 
@@ -35,7 +35,7 @@ Seen: a Journal entry after the player's race says close only where the race rea
 
 **Waits on.** The election results thread's race read (raceReadFacts) on the Train.
 
-**Files.** src/director/race-margin.ts, src/director/data/director.json, src/director/data/stopgaps.json, tests/src/director/journal-race-margin.test.ts, data/english/parts/journal.json
+**Files.** src/director/race-margin.ts, src/director/data/director.json, src/core2/data/stopgaps/words.json, tests/src/director/journal-race-margin.test.ts, data/english/parts/journal.json
 
 **Notes.**
 

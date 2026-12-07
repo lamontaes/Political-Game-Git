@@ -67,6 +67,7 @@ import openingData from "./data/opening-story.json" with { type: "json" };
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionSaid,
   questionFamily,
   questionFigures,
   questionNumber,
@@ -838,11 +839,27 @@ export function standFacts(
   const sideWords = questionSide(stand.question, side);
   return {
     about: fact(questionAbout(stand.question)!, ...asked),
+    // The subject as people say it, taking no side ("foreign aid", where
+    // `about` is "more foreign aid"): for a line that names the question
+    // without arguing it (the owner, Dec 2, on an inaugural against foreign
+    // aid whose hope said "On more foreign aid, there is more going right").
+    ...(questionSaid(stand.question)
+      ? { said: fact(questionSaid(stand.question)!, ...asked) }
+      : {}),
     to: fact(questionTo(stand.question)!, ...asked),
     ...(questionLaw(stand.question)
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
       : {}),
     ...(sideWords ? { side: fact(sideWords, ...asked) } : {}),
+    // The other side's own words, for the stand that says what it wants done.
+    ...(questionSide(stand.question, side === "for" ? "against" : "for")
+      ? {
+          "other-words": fact(
+            questionSide(stand.question, side === "for" ? "against" : "for")!,
+            ...asked,
+          ),
+        }
+      : {}),
     [stand.stance > P.zero ? "stance-for" : "stance-against"]: fact(
       "yes",
       ...asked,
@@ -1474,6 +1491,28 @@ export function themeOf(
   least: number,
   person?: PersonState,
 ): string | null {
+  return (
+    themesOnRecord(official, stands, country, national, least, person)[
+      P.zero
+    ] ?? null
+  );
+}
+
+/**
+ * Every theme with enough for this speaker to make their least number of
+ * points, best first, by the same score `themeOf` takes the first of: where
+ * the one theme makes too few points, the next on the record gives the next
+ * (the CTO, Dec 2: "When a theme makes only one point, the second point comes
+ * from the next theme on the record").
+ */
+export function themesOnRecord(
+  official: OfficialRow | undefined,
+  stands: readonly Stand[],
+  country: Country,
+  national: boolean,
+  least: number,
+  person?: PersonState,
+): string[] {
   const w = OUTLINES.theme;
   // How hard the speaker's recorded traits pull toward a theme: the
   // strongest pull of its subjects (speech-outlines.json `subjectPull`),
@@ -1525,7 +1564,7 @@ export function themeOf(
   })
     .filter((row) => row.enough && row.score > P.zero)
     .sort((a, b) => b.score - a.score || a.theme.localeCompare(b.theme));
-  return scored[P.zero]?.theme ?? null;
+  return scored.map((row) => row.theme);
 }
 
 /**
@@ -2052,14 +2091,34 @@ export function planSpeech(
     row.leastPoints,
     person,
   );
-  const themePoints = theme
+  const ownPoints = theme
     ? themeStands(official, stands, theme, person).slice(P.zero, row.points)
     : [];
+  // A theme that makes only one point takes its second from the next theme
+  // on the record, that theme's first stand (the CTO, Dec 2, on Desk Q4: an
+  // address makes 2 or 3 points; points follow the record).
+  const next =
+    theme && ownPoints.length === P.one && row.points > P.one
+      ? themesOnRecord(
+          official,
+          stands,
+          country,
+          federal,
+          row.leastPoints,
+          person,
+        )
+          .filter((other) => other !== theme)
+          .map((other) => themeStands(official, stands, other, person)[P.zero])
+          .find((stand) => stand !== undefined)
+      : undefined;
+  const themePoints = next ? [...ownPoints, next] : ownPoints;
   // The kind of address (owner, Nov 8), from the world and the speaker.
   const situation = addressSituation(core, {
     macroSlide: country.macroSlide,
     areas: country.areas,
-    priorities: themePoints.length,
+    // The kind is read from the theme's own points: one borrowed from the
+    // next theme changes nothing outside the points (the CTO's (b), Dec 2).
+    priorities: ownPoints.length,
     prioritiesMax: Math.max(P.one, row.asks),
   });
   const firstYear =
@@ -2132,7 +2191,7 @@ export function planSpeech(
     ? pointStands.filter((stand) => !answersCondition(stand.question, crisis))
     : [];
   const themeLead = crisis
-    ? (themePoints.find((stand) => !answersCondition(stand.question, crisis)) ??
+    ? (ownPoints.find((stand) => !answersCondition(stand.question, crisis)) ??
       null)
     : null;
   const themeName = theme ? (OUTLINES.themeNames[theme] ?? null) : null;
@@ -3024,17 +3083,25 @@ function spanAgrees(topic: string, facts: Facts): boolean {
   return true;
 }
 
-/** The speaker's serving term by its id, with its end, from the offices engine. */
+/** The speaker's serving term by its id, with its start and end, from the offices engine. */
 export function termOf(
   core: CoreState,
   termId: string | null,
-): { term?: { id: string; endDate: string } } {
+): { term?: { id: string; endDate: string; startDate?: string } } {
   if (!termId || !core.modules.has(OFFICES_MODULE_ID)) return {};
   const row = coreAPI(core)
     .moduleState(OFFICES_MODULE_ID)
     .table("terms")
-    .get(termId) as { endDate?: string } | undefined;
-  return row?.endDate ? { term: { id: termId, endDate: row.endDate } } : {};
+    .get(termId) as { endDate?: string; startDate?: string } | undefined;
+  return row?.endDate
+    ? {
+        term: {
+          id: termId,
+          endDate: row.endDate,
+          ...(row.startDate ? { startDate: row.startDate } : {}),
+        },
+      }
+    : {};
 }
 
 /** An office row's kind, from the offices engine. */

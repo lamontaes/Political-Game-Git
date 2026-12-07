@@ -32,6 +32,6 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/disasters.ts, src/core2/modules/credit.ts, src/core2/modules/housing.ts, src/director/purpose-scene.ts, src/director/data/situation-types.json, src/director/data/stopgaps.json
+**Files.** src/core2/modules/disasters.ts, src/core2/modules/credit.ts, src/core2/modules/housing.ts, src/director/purpose-scene.ts, src/director/data/situation-types.json, src/core2/data/stopgaps/story.json
 
 **Notes.** Stand-in triage Nov 10 (chunk 2). Insurance paid over months is its own item, world-disasters-from-conditions-part-2-repairs-and-insurance-over-months; this one only names the party.

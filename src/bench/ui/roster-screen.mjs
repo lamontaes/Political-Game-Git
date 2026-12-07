@@ -1,3 +1,4 @@
+/* global CustomEvent */
 // The roster screen: a titled list at the left, grouped under small headings, and the chosen
 // entry's page at the right (the People, Guide and Elections look of the Nov 8 play mocks).
 // A screen hands it the groups and a `render(entry, show, shows)` that returns the page's nodes; the
@@ -69,6 +70,8 @@ export function rosterScreen({
       if (mine !== request) return;
       page.dataset.key = entry.key;
       page.replaceChildren(...nodes);
+      // The sheet fits its lists again to the page now shown.
+      page.dispatchEvent(new CustomEvent("roster-page", { bubbles: true }));
     };
     // A page that moves on to another subject (a name on a person's card)
     // says whose page it now is: that row is marked, or none when the subject

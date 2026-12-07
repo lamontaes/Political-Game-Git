@@ -10,6 +10,8 @@ description: >
 
 # Press desk reach
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 Learned on the layoff story (PR 9304, Nov 14, 2026).
 
 - **The desk weighs a record by the people it reaches.** In `involved` (press-desk.ts) a kind's reach is a count of followers: named followers reached plus counted followers. Laws and races reach the whole town; a layoff reaches the workers of one business. A new kind gets its reach from its own record's facts, never a weight of its own. A record that only names its owner (one person) loses to every law in a busy week.
