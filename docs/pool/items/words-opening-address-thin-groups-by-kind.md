@@ -39,6 +39,8 @@ branch:
 
 **Waits on.** #8838 (the policy kind, and the test's list of thin groups it passes over).
 
-**Files.** data/english/parts/opening-speech.json
+**Files.** data/english/parts/outline.json
 
 **Notes.** Fable B, Nov 11, 16:01Z: the policy kind now, because it is the address every new life opens on, and "do not write the other ~360 this week". The count here is by topic as well, which is why it comes to about 520.
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.
