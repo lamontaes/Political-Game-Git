@@ -7801,18 +7801,6 @@
       "citation": "Estimate: the year-to-year swing of industry aggregate margins and pay shares runs from a few percent of the ratio in steady industries to a quarter in volatile ones; not measured here."
     }
   },
-  "pressWorldOutletSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's count of newspapers, television stations and news radio stations in a state sits from the published figure, as a share of the count (Medill, The State of Local News 2024: about 5,600 newspapers; FCC Public Notice DA 26-49: 1,777 full-power TV stations). The per-state counts here are estimated allocations of those totals (data/research/press/local-news-2026.json), so the allocation's own error dominates.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.35,
-      "unit": "share of the outlet count",
-      "citation": "From a year's loss of papers (a few percent of the total, Medill 2024) up to the error of splitting a national total across states by estimate (data/research/press/local-news-2026.json meta note)."
-    }
-  },
   "campaignWorldUnitPriceSpreadShare": {
     "value": 0.3,
     "tag": "ESTIMATED",
