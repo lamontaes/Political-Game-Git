@@ -79,9 +79,9 @@ function incomeRatio(row: RegionRow, p: MacroParameter): number {
     : p("one");
 }
 
-/** What every opening reads from the regions' makeup alone. */
+/** What an opening reads from the regions' makeup and the nation's month. */
 interface Makeup {
-  /** Each region's unemployment against the nation's: its mix weight over the people-weighted national one. */
+  /** Each region's unemployment against the nation's (people-weighted mean 1 over the regions with a mix). */
   unemploymentRatio: number[];
   /** Each region's price level, nation = 100 (people-weighted mean over the regions). */
   priceLevelPct: number[];
@@ -91,39 +91,62 @@ interface Makeup {
   peopleShare: number[];
 }
 
-function makeupOf(p: MacroParameter): Makeup {
-  const people = REGIONS.reduce((sum, row) => sum + row.population, 0);
+/**
+ * Each region's unemployment and prices against the nation's, from three
+ * causes: its industry mix (a mix leaning to sectors whose workers are more
+ * often out of work runs higher, and further apart when the economy is slack,
+ * since those sectors are also the ones a downturn hits), its income (poorer
+ * places run higher, the wage curve read the other way), and, for prices, its
+ * income and its slack. Every ratio is scaled so the regions' people-weighted
+ * mean is the nation's.
+ */
+function makeupOf(p: MacroParameter, gapPct: number): Makeup {
+  const one = p("one"),
+    zero = p("zero");
+  const people = REGIONS.reduce((sum, row) => sum + row.population, zero);
   const weights = REGIONS.map((row) => mixWeight(row, p));
-  // The nation's mix weight: the regions with a mix, weighted by their people.
-  let mixedPeople = p("zero"),
-    mixedWeight = p("zero");
-  for (const [i, row] of REGIONS.entries()) {
+  // How far a downturn spreads the sectors apart: the exponent on the mix weight grows as output falls below normal.
+  const spread = Math.exp(-gapPct * p("regionalMixCycleResponse"));
+  const raw = REGIONS.map((row, i) => {
     const weight = weights[i];
-    if (weight === undefined) continue;
+    return weight === undefined
+      ? undefined
+      : weight ** spread *
+          incomeRatio(row, p) ** -p("regionalUnemploymentIncomeElasticity");
+  });
+  // A region with no mix (the island areas, and any region the business patterns leave out) reads the nation's rate.
+  let mixedPeople = zero,
+    mixedRaw = zero;
+  for (const [i, row] of REGIONS.entries()) {
+    const value = raw[i];
+    if (value === undefined) continue;
     mixedPeople += row.population;
-    mixedWeight += weight * row.population;
+    mixedRaw += value * row.population;
   }
-  const nationWeight =
-    mixedPeople > p("zero") ? mixedWeight / mixedPeople : p("one");
-  // A region with no mix (the island areas, and any region the business
-  // patterns leave out) reads the nation's rate.
-  const unemploymentRatio = weights.map((weight) =>
-    weight === undefined ? p("one") : weight / nationWeight,
+  const nationRaw = mixedPeople > zero ? mixedRaw / mixedPeople : one;
+  const unemploymentRatio = raw.map((value) =>
+    value === undefined ? one : value / nationRaw,
   );
-  const raw = REGIONS.map(
-    (row) => incomeRatio(row, p) ** p("regionalPriceIncomeElasticity"),
+  const prices = REGIONS.map(
+    (row, i) =>
+      incomeRatio(row, p) ** p("regionalPriceIncomeElasticity") *
+      unemploymentRatio[i]! ** -p("regionalPriceSlackElasticity"),
   );
-  const rawMean =
-    people > p("zero")
-      ? REGIONS.reduce((sum, row, i) => sum + raw[i]! * row.population, 0) /
-        people
-      : p("one");
+  const pricesMean =
+    people > zero
+      ? REGIONS.reduce(
+          (sum, row, i) => sum + prices[i]! * row.population,
+          zero,
+        ) / people
+      : one;
   return {
     unemploymentRatio,
-    priceLevelPct: raw.map((value) => (p("macroHundred") * value) / rawMean),
+    priceLevelPct: prices.map(
+      (value) => (p("macroHundred") * value) / pricesMean,
+    ),
     payRatio: REGIONS.map((row) => incomeRatio(row, p)),
     peopleShare: REGIONS.map((row) =>
-      people > p("zero") ? row.population / people : p("zero"),
+      people > zero ? row.population / people : zero,
     ),
   };
 }
@@ -132,10 +155,11 @@ function makeupOf(p: MacroParameter): Makeup {
  * Each region's month in this world, from the world's own national month (its
  * century run from 1925) and the region's makeup (owner, Dec 7, 2026: no real
  * figures; real data only calibrates the relationships). Unemployment is the
- * nation's moved by the region's industry mix, the price level and pay follow
- * the region's income against the nation's, and jobs are the nation's by the
- * region's share of the people. Two worlds differ because their national
- * months differ; `startedAt` and `seed` are the world's, kept for callers.
+ * nation's moved by the region's industry mix and income (`makeupOf`), the
+ * price level follows the region's income and slack, pay its income against
+ * the nation's, and jobs are the nation's by the region's share of the people.
+ * Two worlds differ because their national months differ; `startedAt` and
+ * `seed` are the world's, kept for callers.
  */
 export function openingRegionMonths(
   national: Readonly<MacroMonth>,
@@ -144,7 +168,7 @@ export function openingRegionMonths(
   p: MacroParameter,
 ): RegionMonth[] {
   const month = national.month;
-  const makeup = makeupOf(p);
+  const makeup = makeupOf(p, national.outputGapPct);
   return REGIONS.map((row, i) => {
     // Island areas have no industry mix or income in the data: the nation's figures.
     if (row.kind === "territory")

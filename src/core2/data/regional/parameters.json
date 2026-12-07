@@ -154,5 +154,42 @@
       "unit": "log price level per log relative income",
       "citation": "An estimated range for the cross-area slope; not yet refit year by year against BEA's 2008-2023 parities."
     }
+  },
+  "regionalUnemploymentIncomeElasticity": {
+    "value": 1.0,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an area's unemployment runs above the nation's as its income runs below: the wage curve (Blanchflower and Oswald 1994, The Wage Curve, MIT Press; elasticity of local pay to local unemployment about -0.1) read the other way, with the cross-state spread of unemployment against per-capita income (BLS LAUS against BEA per-capita personal income, 2000-2019) as the check. A relationship strength only: no published rate is played.",
+    "estimatedFrom": "Set so the states' unemployment against the nation's spans about 0.6 to 1.35 times, with the middle half within about 0.94 to 1.12, near the cross-state spread in calm years (BLS LAUS, 2015-2019); the wage curve alone, inverted, would give a far larger slope, since it holds the place fixed.",
+    "spread": {
+      "low": 0.6,
+      "high": 1.4,
+      "unit": "log unemployment per log relative income",
+      "citation": "Estimated range; refit against the cross-state spread when the regional lives run their own century."
+    }
+  },
+  "regionalMixCycleResponse": {
+    "value": 0.1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How much further apart the sectors' unemployment runs per point of national output below normal: the sectors whose workers are most often out of work (construction, leisure and hospitality, mining) are also the ones a downturn hits hardest (Hoynes, Miller and Schaller 2012, Who suffers during recessions?, Journal of Economic Perspectives 26(3)).",
+    "spread": {
+      "low": 0.05,
+      "high": 0.2,
+      "unit": "log exponent per point of output gap",
+      "citation": "Chosen so a 3-point downturn widens the sector spread by about a third (Hoynes, Miller and Schaller 2012, the 2007-09 recession)."
+    }
+  },
+  "regionalPriceSlackElasticity": {
+    "value": 0.1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How much lower an area's prices run when its unemployment runs above the nation's, per log unit: the regional Phillips curve (Hazell, Herreno, Nakamura and Steinsson 2022, The slope of the Phillips curve: evidence from U.S. states, QJE 137(3)) finds prices of local goods, mostly housing, respond to local slack.",
+    "spread": {
+      "low": 0.05,
+      "high": 0.2,
+      "unit": "log price level per log relative unemployment",
+      "citation": "Estimated range from the state-level slope, cumulated over a few years; not refit."
+    }
   }
 }

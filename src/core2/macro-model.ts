@@ -191,7 +191,8 @@ function runCentury(
     working += share * p(`countryParticipation${band}`);
     added +=
       share *
-      (p(`countryBirthsPerAdultYear${band}`) - p(`countryDeathsPerYear${band}`));
+      (p(`countryBirthsPerAdultYear${band}`) -
+        p(`countryDeathsPerYear${band}`));
   }
   const laborGrowth = adults > zero ? added / adults : zero;
   const productivity = p("countryProductivityGrowthYear");
@@ -202,7 +203,7 @@ function runCentury(
     number,
   ];
   const count = (openingYear - firstYear) * perYear + openingPart;
-  const openingYears = (count - one) / perYear;
+  const spanYears = (count - one) / perYear;
   // Payroll jobs: the country's people times the share at work, grown back from the opening by the labor force.
   const peopleThousands = regions.nation.population / p("macroThousand");
   const persistence = Math.exp(-one / p("macroOutputGapPersistenceMonths"));
@@ -275,15 +276,12 @@ function runCentury(
       payrollJobsThousands:
         peopleThousands *
         working *
-        Math.exp(laborGrowth * (years - openingYears)) *
+        Math.exp(laborGrowth * (years - spanYears)) *
         (one - unemployment / hundred),
       hourlyEarnings:
         p("macroCenturyFirstHourlyEarnings") * (price / hundred) * grown,
       realOutput:
-        hundred *
-        grown *
-        Math.exp(laborGrowth * years) *
-        (one + gap / hundred),
+        hundred * grown * Math.exp(laborGrowth * years) * (one + gap / hundred),
       outputGapPct: gap,
       naturalUnemploymentPct: normal,
       neutralRealRatePct: neutral,
@@ -294,7 +292,11 @@ function runCentury(
       mortgage30Pct: mortgage,
     });
     // What people treat as normal follows what they lived; the bank sets next month's rate by its rule.
-    normal = driftNormal(normal, unemployment, p("macroNaturalHysteresisMonths"));
+    normal = driftNormal(
+      normal,
+      unemployment,
+      p("macroNaturalHysteresisMonths"),
+    );
     expected = drift(expected, inflation, p("macroInflationExpectationMonths"));
     neutral = drift(neutral, treasury - inflation, p("macroNeutralRateMonths"));
     const rule =
@@ -330,7 +332,9 @@ export function historyMonths(
   const openingYear = Number(months.at(-p("one"))!.month.slice(0, 4));
   const from = `${openingYear - p("macroHistoryKeptYears")}-01`;
   const since = months.length - months.findIndex((row) => row.month >= from);
-  return months.slice(-Math.min(months.length, Math.max(since, p("macroHistoryMonths"))));
+  return months.slice(
+    -Math.min(months.length, Math.max(since, p("macroHistoryMonths"))),
+  );
 }
 
 /** A past month of this world's century, or undefined for a month before its first or after its opening. */
@@ -356,18 +360,21 @@ export function worldYearPriceIndex(
   seed: string,
   p: MacroParameter,
 ): number | undefined {
+  return yearPriceIndex(centuryMonths(startedAt, seed, p), year, p);
+}
+
+/** A year's price index in a run of months that starts in January of the century's first year, or undefined for a year it did not run whole. */
+export function yearPriceIndex(
+  months: readonly MacroMonth[],
+  year: number,
+  p: MacroParameter,
+): number | undefined {
   const perYear = p("macroMonthsPerYear");
-  const first = worldMonth(`${year}-01`, startedAt, seed, p);
-  const last = worldMonth(`${year}-12`, startedAt, seed, p);
-  if (!first || !last) return undefined;
+  const first = (year - p("macroCenturyFirstYear")) * perYear;
+  if (first < p("zero") || first + perYear > months.length) return undefined;
   let sum = p("zero");
-  for (let part = p("one"); part <= perYear; part++)
-    sum += worldMonth(
-      `${year}-${String(part).padStart("MM".length, "0")}`,
-      startedAt,
-      seed,
-      p,
-    )!.priceIndex;
+  for (let part = p("zero"); part < perYear; part++)
+    sum += months[first + part]!.priceIndex;
   return sum / perYear;
 }
 

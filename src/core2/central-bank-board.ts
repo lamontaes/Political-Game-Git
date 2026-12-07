@@ -4,7 +4,8 @@ import { getNameCorpus } from "./gov-rules/names-data";
 import { SeededRng } from "./kernel/rng";
 import { medianTransactionBalance } from "./starting-cash";
 import {
-  worldYearPriceIndex,
+  centuryMonths,
+  yearPriceIndex,
   type MacroMonth,
   type MacroParameter,
 } from "./macro-model";
@@ -41,7 +42,6 @@ export interface BoardOpening {
   members: BoardMember[];
 }
 
-
 function isoDate(year: number, month: number, day: number): string {
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
@@ -64,8 +64,8 @@ export function experiencedInflationPct(
   world: Pick<CoreInput, "seed" | "startedAt">,
   p: MacroParameter,
 ): number {
-  const price = (at: number) =>
-    worldYearPriceIndex(at, world.startedAt, world.seed, p);
+  const months = centuryMonths(world.startedAt, world.seed, p);
+  const price = (at: number) => yearPriceIndex(months, at, p);
   const age = year - birthYear;
   let weighted = p("zero"),
     total = p("zero");
@@ -351,7 +351,12 @@ export function boardCandidates(
         source,
       },
       career: rng.pick(board.careers),
-      experiencedInflationPct: experiencedInflationPct(birthYear, year, world, p),
+      experiencedInflationPct: experiencedInflationPct(
+        birthYear,
+        year,
+        world,
+        p,
+      ),
     };
   });
 }

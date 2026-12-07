@@ -357,97 +357,115 @@
   "macroThousand": {
     "value": 1000,
     "tag": "SOURCED",
+    "role": "coefficient",
     "citation": "Thousands scale."
   },
   "macroCenturyFirstYear": {
     "value": 1925,
     "tag": "SOURCED",
+    "role": "level",
     "citation": "Owner, Nov 16, 2026: the past is simulated from 1925 during the loading screen (\"Oh, 1925? Okay... Absolutely.\"); Dec 7: \"Every number comes from the world's own simulation, run from 1925.\""
   },
   "macroHistoryKeptYears": {
     "value": 5,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How many years of the century before the opening year play keeps as its own months (speeches, work histories and readers look back this far); the rest stays in the century run. Replaces the old first-year-of-full-data rule (2021)."
   },
   "macroCreditCycleYears": {
     "value": 9.5,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How long a world's credit swing runs from one turn to the next, years. The medium-term (Juglar) credit and investment cycle runs about 7 to 11 years; NBER business-cycle reference dates 1945-2020 give a mean peak-to-peak span of 69 months with long expansions reaching 10 to 11 years; Drehmann, Borio and Tsatsaronis (2012), BIS WP 380, find financial cycles longer than business cycles.",
     "estimatedFrom": "Midpoint of the 7 to 11 year span."
   },
   "macroCreditCycleSpreadYears": {
     "value": 2.5,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How far one world's credit swing length sits from the usual, years, either way: half the 7 to 11 year span (same sources as macroCreditCycleYears). Seeded generation of what kind of economy a world has, never a monthly chance.",
     "estimatedFrom": "Half the span."
   },
   "macroStockCycleYears": {
     "value": 4.0,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How long a world's inventory (stock) swing runs, years: Kitchin (1923), Cycles and trends in economic factors, Review of Economic Statistics 5(1), about 40 months; later work on inventory cycles finds 3 to 5 years.",
     "estimatedFrom": "Midpoint of 3 to 5 years."
   },
   "macroStockCycleSpreadYears": {
     "value": 1.0,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How far one world's inventory swing length sits from the usual, years, either way: half the 3 to 5 year span (Kitchin 1923).",
     "estimatedFrom": "Half the span."
   },
   "macroCreditCycleSelfExcitation": {
     "value": 1.2,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How strongly a small credit swing feeds on itself (lending begets spending begets lending) before it tires as it grows: the van der Pol damping term, so the swing neither dies away nor grows without end (Goodwin 1951, The nonlinear accelerator and the persistence of business cycles, Econometrica 19(1); Minsky's financial instability). Set so a world's century shows recessions of the usual depth."
   },
   "macroStockCycleSelfExcitation": {
     "value": 0.6,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How strongly a small inventory swing feeds on itself before it tires (the same nonlinear accelerator form, Goodwin 1951; Metzler 1941, The nature and stability of inventory cycles, REStat 23(3)); weaker than credit's."
   },
   "macroCreditCycleSwingPct": {
     "value": 4.0,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "The size, in points of output, at which a credit swing stops feeding on itself and starts to tire. With the demand weight it sets how deep a credit downturn runs: postwar U.S. recessions opened output gaps of about 2 to 6 percent (CBO potential output, 1949-2020)."
   },
   "macroStockCycleSwingPct": {
     "value": 1.5,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "The size, in points of output, at which an inventory swing tires: inventory swings account for a large share of the fall in output in mild recessions but are smaller than credit swings (Blinder and Maccini 1991, Taking stock, Journal of Economic Perspectives 5(1))."
   },
   "macroCreditCycleDemandWeight": {
     "value": 0.5,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How much of the pace at which credit is growing or shrinking reaches spending, per point of output a year: demand follows the change in credit (Biggs, Mayer and Pick 2010, Credit and economic recovery, the credit impulse)."
   },
   "macroStockCycleDemandWeight": {
     "value": 0.6,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How much of the pace at which firms build or run down stock reaches output: inventory investment is the change in the stock (Blinder and Maccini 1991)."
   },
   "macroCreditRealRatePull": {
     "value": 0.6,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How hard a real policy rate above neutral pulls the credit swing down, per point a year (the bank lending channel; Bernanke and Gertler 1995, Inside the black box, Journal of Economic Perspectives 9(4))."
   },
   "macroCycleOutputFeedback": {
     "value": 0.25,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How much a busy or slack economy feeds both swings, per point of output gap: the accelerator (investment and stock follow sales; Samuelson 1939, Interactions between the multiplier analysis and the principle of acceleration, REStat 21(2))."
   },
   "macroOutputGapPersistenceMonths": {
     "value": 6,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How many months spending takes to follow a change in demand: estimated IS curves give the output gap a quarterly persistence of about 0.6 to 0.8 (Rudebusch and Svensson 1999), about six months as a monthly lag.",
     "estimatedFrom": "Quarterly persistence 0.6 is about exp(-3/6)."
   },
   "macroRealRateDemandResponse": {
     "value": 1.5,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How far output falls below potential per point of real policy rate above neutral, in the long run: estimated IS-curve real-rate coefficients, about 0.1 a quarter with a persistence near 0.9 (Rudebusch and Svensson 1999, Policy rules for inflation targeting), give about 1 to 2 points.",
     "estimatedFrom": "Quarterly real-rate coefficient over one less the persistence."
   },
   "macroCenturyFirstHourlyEarnings": {
-    "value": 0.55,
+    "value": 0.99,
     "tag": "TUNABLE",
-    "citation": "What an hour of work paid in a world's first month, January 1925, in that world's dollars: the unit a world's dollar starts from, and the only level the century does not make for itself (every later wage, price and law amount follows from it). Calibrated against average hourly earnings in manufacturing, about $0.55 in 1925 (Historical Statistics of the United States, Millennial Edition, series Ba4361); a CTO call whether a world's dollar should start from a figure at all."
+    "role": "opening",
+    "citation": "What an hour of work paid in a world's first month, January 1925, in that world's dollars: the unit a world's dollar starts from, and the only level the century does not make for itself (every later wage, price and law amount follows from it). Calibrated so that, over 40 drawn worlds opening in January 2025, the mean opening pay (about $35.6, each world from about $34 to $37) sits near the published average hourly earnings of December 2024, $35.69 (BLS CES0500000003; data/research/macro/series/monthly.json), the check, so a world's dollars buy about what the rest of the game's dollars buy. A world's own century then makes the wage: its prices rise about elevenfold from 1925 rather than the published seventeen, so its 1925 hour pays more than the published $0.55 in manufacturing (Historical Statistics of the United States, series Ba4361). A CTO call whether a world's dollar should start from a calibrated unit."
   }
 }

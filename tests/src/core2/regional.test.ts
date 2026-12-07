@@ -2,7 +2,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import regionsData from "../../../src/core2/data/regional/regions.json" with { type: "json" };
-import territoryData from "../../../src/core2/data/regional/territories.json" with { type: "json" };
 import stats from "../../../data/research/regional/series/stats.json" with { type: "json" };
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { historyMonths } from "../../../src/core2/macro-model";
@@ -311,17 +310,30 @@ describe("each world's own states and metros (owner, Dec 7: no real figures; the
     const text = JSON.stringify(regionsData);
     expect(text).not.toContain('"series"');
     expect(text).not.toContain('"rppPct"');
-    expect(Object.keys(territoryData as Record<string, unknown>)).not.toContain(
-      "unemploymentPct",
-    );
   });
-  it("opens a region whose mix leans to high-unemployment sectors above the nation's rate, and one that leans away below it", () => {
+  /** A region's unemployment cause before it is set against the nation: its mix weight, spread by the downturn, and its income. */
+  const cause = (row: (typeof REGIONS)[number], gapPct: number) => {
+    const w = mixWeight(row);
+    if (w === undefined) return undefined;
+    const income = row.perCapitaIncome
+      ? row.perCapitaIncome / regionsData.nation.perCapitaIncome
+      : 1;
+    return (
+      w ** Math.exp(-gapPct * p("regionalMixCycleResponse")) *
+      income ** -p("regionalUnemploymentIncomeElasticity")
+    );
+  };
+  it("opens a region whose industry mix and income point to more unemployment above the nation's rate, and one that points the other way below it", () => {
     const [seed] = seeds;
     const nation = nationAt(seed!);
     const rows = at(seed!);
-    const mixed = REGIONS.map((row, i) => ({ row, i, w: mixWeight(row) }))
-      .filter((entry) => entry.w !== undefined)
-      .sort((x, y) => x.w! - y.w!);
+    const mixed = REGIONS.map((row, i) => ({
+      row,
+      i,
+      c: cause(row, nation.outputGapPct),
+    }))
+      .filter((entry) => entry.c !== undefined)
+      .sort((x, y) => x.c! - y.c!);
     expect(mixed.length, where).toBeGreaterThan(REGIONS.length / 2);
     const low = mixed[0]!,
       high = mixed.at(-1)!;
@@ -332,17 +344,17 @@ describe("each world's own states and metros (owner, Dec 7: no real figures; the
     expect(rows[low.i]!.unemploymentPct, `${where} ${low.row.id}`).toBeLessThan(
       nation.unemploymentPct,
     );
-    // Every region with a mix sits on the side of the nation its mix says:
-    // above when its weight is above the people-weighted national weight.
+    // Every region with a mix sits on the side of the nation its causes say:
+    // above when its cause is above the people-weighted national cause.
     const mixedPeople = mixed.reduce((sum, { row }) => sum + row.population, 0);
-    const nationWeight =
-      mixed.reduce((sum, { row, w }) => sum + w! * row.population, 0) /
+    const nationCause =
+      mixed.reduce((sum, { row, c }) => sum + c! * row.population, 0) /
       mixedPeople;
-    for (const { row, i, w } of mixed)
+    for (const { row, i, c } of mixed)
       expect(
         Math.sign(rows[i]!.unemploymentPct - nation.unemploymentPct),
         `${where} ${row.id}`,
-      ).toBe(Math.sign(w! - nationWeight));
+      ).toBe(Math.sign(c! - nationCause));
     // The regions' people-weighted rate is the nation's.
     expect(
       rows.reduce((sum, row) => sum + row.unemploymentPct * row.population, 0) /
@@ -355,6 +367,28 @@ describe("each world's own states and metros (owner, Dec 7: no real figures; the
         expect(rows[i]!.unemploymentPct, `${where} ${row.id}`).toBe(
           nation.unemploymentPct,
         );
+  });
+  it("spreads the regions further apart in a downturn than in a boom", () => {
+    const nation = nationAt(seeds[0]!);
+    /** The people-weighted spread of the regions' unemployment against the nation's, at a given output gap. */
+    const spreadAt = (gapPct: number) => {
+      const rows = openingRegionMonths(
+        { ...nation, outputGapPct: gapPct },
+        start,
+        seeds[0]!,
+        p,
+      );
+      return Math.sqrt(
+        rows.reduce(
+          (sum, row) =>
+            sum +
+            row.population *
+              (row.unemploymentPct / nation.unemploymentPct - 1) ** 2,
+          0,
+        ) / people,
+      );
+    };
+    expect(spreadAt(-4), where).toBeGreaterThan(spreadAt(2));
   });
   it("opens the regions' price levels with a people-weighted mean of 100, richer regions dearer", () => {
     const rows = at(seeds[0]!);
@@ -409,11 +443,6 @@ describe("each world's own states and metros (owner, Dec 7: no real figures; the
         expect(row[key], `${where} ${row.regionId} ${key}`).not.toBe(
           b[i]![key],
         );
-      // The region's place against its nation is its makeup's, in both worlds.
-      expect(
-        row.unemploymentPct / na!.unemploymentPct,
-        `${where} ${row.regionId}`,
-      ).toBeCloseTo(b[i]!.unemploymentPct / nb!.unemploymentPct, 9);
     }
   });
   it("draws the same regions again from the same seed", () => {
