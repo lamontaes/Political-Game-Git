@@ -21,7 +21,7 @@ branch: claude/pool-words-meeting-minutes-from-the-record
 
 **What.** Four lines of minutes the owner graded good sit in data/english/parts/minutes.json under stopgap SG-WORDS-minutes-no-reader: "Participants discussed {topic}.", "The staff provided an update on {topic}.", "The manager turned next to {topic}." and "Voting against this action: {members}.". No engine words the minutes of a meeting. Word the minutes of a recorded council or board meeting from its agenda and roll call records, using these pieces, and show them where the meeting's record is read.
 
-**Cause.** Found in code: data/english/parts/minutes.json holds four owner-graded lines under stopgap SG-WORDS-minutes-no-reader (src/director/data/stopgaps.json, line 640), and no engine words the minutes of a meeting.
+**Cause.** Found in code: data/english/parts/minutes.json holds four owner-graded lines under stopgap SG-WORDS-minutes-no-reader (src/core2/data/stopgaps/words.json, line 305), and no engine words the minutes of a meeting.
 
 **Fix.** Word a recorded meeting's minutes from its agenda items and roll calls with these four pieces, in a function in src/english beside the bill paper's words. Show them as the detail of a past meeting on the body's page in Politics, drawn with the one list-beside-detail renderer (`rosterScreen` in src/bench/ui/roster-screen.mjs); no screen shows a past meeting today (src/bench/office.ts has only the live meeting, `meetingSceneView`). Read the Politics mocks in docs/mocks/2026-11-08-play/ and the screen-to-mock skill first, and add no new kind of screen. Then delete the stopgap.
 
@@ -33,7 +33,7 @@ branch: claude/pool-words-meeting-minutes-from-the-record
 
 **Waits on.** Nothing.
 
-**Files.** src/director/data/situation-types.json, src/english/screen-words.ts, tests/src/english/bill-paper-words.test.ts, src/director/data/stopgaps.json
+**Files.** src/director/data/situation-types.json, src/english/screen-words.ts, tests/src/english/bill-paper-words.test.ts, src/core2/data/stopgaps/words.json
 
 **Notes.** Added Nov 8 by the Story session with the restore of the owner's liked lines (`scripts/dialogue-batch/liked-lines-kept.test.ts`). The graded keys stay in a bank until a scene reads them.
 
@@ -61,4 +61,4 @@ Claimed by next for sonnet-95c2 (Claude Sonnet 5.5 in Claude Code (cloud session
 
 Released (2026-11-11): Not built: released by four sessions before me for the same reason. It needs a new past-meeting detail screen on a body's page in Politics (no screen shows a past meeting; office.ts has only the live meeting) built to the mocks, and the Files list includes data/english/parts/minutes.json, which only Story edits. The four pieces exist; wording them from agenda and roll-call records is buildable, but the screen needs a design decision (which meetings are listed, what the list and detail hold) from the lane or Fable. Continue on branch claude/pool-words-meeting-minutes-from-the-record.
 
-Dropped Nov 14, 2026 by the owner's Nov 10 ruling: src/director/data/stopgaps.json row SG-WORDS-minutes-no-reader reads "Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer." No screen shows a past meeting's minutes and nothing calls the old PR's `minutesOf` but its own test, so #8671 and its carry (#9165, closed) are not built.
+Dropped Nov 14, 2026 by the owner's Nov 10 ruling: src/core2/data/stopgaps/words.json row SG-WORDS-minutes-no-reader reads "Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer." No screen shows a past meeting's minutes and nothing calls the old PR's `minutesOf` but its own test, so #8671 and its carry (#9165, closed) are not built.
