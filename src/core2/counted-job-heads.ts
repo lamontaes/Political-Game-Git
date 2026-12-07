@@ -62,7 +62,9 @@ function fullJobsOf(core: CoreState, organizationId: string): number {
  * employer.
  */
 export function headcountOf(core: CoreState, organizationId: string): number {
-  return fullJobsOf(core, organizationId) + countedHeadcountOf(core, organizationId);
+  return (
+    fullJobsOf(core, organizationId) + countedHeadcountOf(core, organizationId)
+  );
 }
 
 /**

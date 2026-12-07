@@ -250,8 +250,7 @@ export function industryBusiness(
     name: c.organizations.get(organizationId)?.name ?? "",
     kindId: book.kindId,
     ...(placeId ? { placeId } : {}),
-    staff:
-      book.closedAt || !placeId ? 0 : headcountOf(c, organizationId),
+    staff: book.closedAt || !placeId ? 0 : headcountOf(c, organizationId),
     ...(book.closedAt ? { closedAt: book.closedAt } : {}),
     months,
     recordIds,

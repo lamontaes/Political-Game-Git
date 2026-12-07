@@ -550,7 +550,8 @@ export function employerPlansToday(api: CoreAPI): EmployerPlansSummary | null {
   if (!api.state.modules.has(COVERAGE_MODULE_ID)) return null;
   const rate = planRateOf(api);
   if (!rate) return null;
-  return holdersToday(api, staffByEmployer(api), unpaidHolders(api), rate).summary;
+  return holdersToday(api, staffByEmployer(api), unpaidHolders(api), rate)
+    .summary;
 }
 
 /** The day of the last review: the 1st, or the opening day in the opening month. */
@@ -806,7 +807,12 @@ function review(api: CoreAPI): void {
   const today = makeIsoDate(api.state.date);
   const have = new Map(current(api).map((row) => [row.personId, row]));
   const rate = setRate(api);
-  const holders = holdersToday(api, staffByEmployer(api), unpaidHolders(api), rate);
+  const holders = holdersToday(
+    api,
+    staffByEmployer(api),
+    unpaidHolders(api),
+    rate,
+  );
   reviewCounted(api, holders.counted, rate, holders.reasons);
   putPlans(
     api,

@@ -3626,6 +3626,7 @@ const tieRules = (
  * (`data/research/elections/tie-rules-2026.json`). Null where no one does.
  */
 function tieBreaker(api: CoreAPI, chamber: string): string | null {
+  const offices = api.moduleState(OFFICES_MODULE_ID);
   const serving = (seatId: string) => {
     const term = termOnSeat(api, seatId);
     return term ? holderOf(api, term) : undefined;
@@ -6591,9 +6592,7 @@ export function executiveOf(
       elected: boolean;
     }[]
   ).find((o) => o.elected && headsExecutive(o.kind));
-  const seated = office
-    ? servingTermsOfOffice(api, office.id)[0]
-    : undefined;
+  const seated = office ? servingTermsOfOffice(api, office.id)[0] : undefined;
   return {
     office,
     term: seated && held ? holderOf(api, seated) : seated,
