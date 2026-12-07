@@ -32,6 +32,6 @@ source: Owner, Nov 16, 2026 ("the timing is completely messed up"), crew line #9
 
 **Waits on.** Nothing.
 
-**Files.** src/bench/handler.ts, src/bench/opening-landing.browser.mjs
+**Files.** src/bench/handler.ts
 
 **Notes.** #9256 carries a similar fix inside a 69-file change; this takes only the clock.

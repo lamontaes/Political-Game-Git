@@ -33,6 +33,6 @@ checked:
 
 **Waits on.** Nothing.
 
-**Files.** src/director/yearly-address.ts, src/core2/office-day-federal-president.ts, src/core2/press-desk.ts
+**Files.** src/core2/office-day-federal-president.ts, src/core2/press-desk.ts
 
 **Notes.** Found by Reader on queue item R1 (the occasion of each address is now `address:occasion` on the director's record). R1 does not remove the double record.
