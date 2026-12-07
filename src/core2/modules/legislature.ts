@@ -90,7 +90,13 @@ import {
   type EnactedAuthority,
 } from "../laws-in-force";
 import type { LawRowInput } from "../laws-in-force";
-import { awaitingVacancy, OFFICES_MODULE_ID, type TermRow } from "./offices";
+import {
+  awaitingVacancy,
+  OFFICES_MODULE_ID,
+  servingTermsOfOffice,
+  termOnSeat,
+  type TermRow,
+} from "./offices";
 import { lastVoteOn, recordVote, type VoteRecordRow } from "./record";
 import { viewOn } from "./views";
 import { carriesRevenue, revenueGivenUp } from "../budgets-treasury";
@@ -1720,18 +1726,9 @@ function executivePriorities(
       (o.level !== "state" || o.jurisdiction === gov.id),
   );
   if (!office) return null;
-  const holder = (
-    offices.table("seats").query("byOffice", [office.id]) as unknown as {
-      id: string;
-    }[]
-  )
-    .flatMap(
-      (seat) =>
-        offices
-          .table("terms")
-          .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[],
-    )
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  const holder = [...servingTermsOfOffice(api, office.id)].sort((a, b) =>
+    a.id.localeCompare(b.id),
+  )[0];
   const base = budgetCarry(api, gov, fy);
   if (!holder || !base) return null;
   const key = memberKey(holder);
@@ -3304,11 +3301,7 @@ export function servingTerms(
       }[]
     ).map((seat, index) => [seat.id, index] as const),
   );
-  return (
-    offices
-      .table("terms")
-      .query("byOfficeStatus", [officeId, "serving"]) as unknown as TermRow[]
-  )
+  return servingTermsOfOffice(api, officeId)
     .filter((term) => order.has(term.seatId))
     .sort((a, b) => order.get(a.seatId)! - order.get(b.seatId)!);
 }
@@ -3472,7 +3465,6 @@ function worldSeatParty(
 function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
   // Who holds each seat of Congress in this world (realistic, not real).
   const congress = worldRoster(api.state.seed).congress;
-  const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
   const row = chamberRow(chamber)!;
   const out: TermRow[] = [];
   for (const [state, seats] of Object.entries(congress))
@@ -3488,15 +3480,7 @@ function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
         const seatId = `seat:${state}:${row.kindPrefix}:${senate ? index : seat.padStart(2, "0")}`;
         // The offices engine files a state's single House seat as "at-large".
         const real = [seatId, atLarge(seatId)]
-          .map(
-            (id) =>
-              (
-                terms.query("bySeatStatus", [
-                  id,
-                  "serving",
-                ]) as unknown as TermRow[]
-              )[0],
-          )
+          .map((id) => termOnSeat(api, id))
           .find(Boolean);
         if (real) {
           out.push(holderOf(api, real));
@@ -3642,13 +3626,8 @@ const tieRules = (
  * (`data/research/elections/tie-rules-2026.json`). Null where no one does.
  */
 function tieBreaker(api: CoreAPI, chamber: string): string | null {
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const serving = (seatId: string) => {
-    const term = (
-      offices
-        .table("terms")
-        .query("bySeatStatus", [seatId, "serving"]) as unknown as TermRow[]
-    )[0];
+    const term = termOnSeat(api, seatId);
     return term ? holderOf(api, term) : undefined;
   };
   if (chamber === FEDERAL_SENATE) {
@@ -6613,19 +6592,7 @@ export function executiveOf(
     }[]
   ).find((o) => o.elected && headsExecutive(o.kind));
   const seated = office
-    ? (
-        offices.table("seats").query("byOffice", [office.id]) as unknown as {
-          id: string;
-        }[]
-      ).flatMap(
-        (seat) =>
-          offices
-            .table("terms")
-            .query("bySeatStatus", [
-              seat.id,
-              "serving",
-            ]) as unknown as TermRow[],
-      )[0]
+    ? servingTermsOfOffice(api, office.id)[0]
     : undefined;
   return {
     office,

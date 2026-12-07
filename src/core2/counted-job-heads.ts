@@ -48,6 +48,23 @@ export function countedHeadcountOf(
   return heads;
 }
 
+/** An employer's full people with an open job there. */
+function fullJobsOf(core: CoreState, organizationId: string): number {
+  let full = 0;
+  for (const jobId of core.finance.jobsByOrganization.get(organizationId) ?? [])
+    if (core.jobs.get(jobId)?.endsAt === undefined) full += 1;
+  return full;
+}
+
+/**
+ * An employer's staff in heads today: its full people with an open job plus
+ * what its counted jobs stand for. The one reader of how many work for an
+ * employer.
+ */
+export function headcountOf(core: CoreState, organizationId: string): number {
+  return fullJobsOf(core, organizationId) + countedHeadcountOf(core, organizationId);
+}
+
 /**
  * How many businesses one business record stands for: its staff in heads
  * over its job records, a counted worker's record standing for its
@@ -58,12 +75,10 @@ export function businessScaleOf(
   core: CoreState,
   organizationId: string,
 ): number {
-  let rows = 0;
-  for (const jobId of core.finance.jobsByOrganization.get(organizationId) ?? [])
-    if (core.jobs.get(jobId)?.endsAt === undefined) rows += 1;
-  const full = rows;
-  rows += countedJobsOf(core, organizationId).length;
-  return rows ? (full + countedHeadcountOf(core, organizationId)) / rows : 1;
+  const rows =
+    fullJobsOf(core, organizationId) +
+    countedJobsOf(core, organizationId).length;
+  return rows ? headcountOf(core, organizationId) / rows : 1;
 }
 
 /**

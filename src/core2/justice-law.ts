@@ -10,8 +10,11 @@ import disposition from "../../data/research/justice/time-to-disposition-2026.js
 import type { CoreAPI, PersonId, Source } from "./types";
 import { lawChain } from "./modules/laws-reads";
 import { appointmentsIn, EXECUTIVE_MODULE_ID } from "./modules/executive";
-import type { TermRow } from "./modules/offices";
-import { OFFICES_MODULE_ID, servingTermsOf } from "./offices-reads";
+import {
+  OFFICES_MODULE_ID,
+  servingTermsOf,
+  servingTermsOfOffice,
+} from "./offices-reads";
 import type { OfficeInput } from "./modules/offices";
 import { justiceParameter } from "./justice-parameters";
 export { incarceratedMayVote, justiceParameter } from "./justice-parameters";
@@ -28,23 +31,6 @@ export interface ProsecutorOffice {
 
 const offices = (api: CoreAPI) =>
   api.moduleState(OFFICES_MODULE_ID).table("offices");
-const terms = (api: CoreAPI) =>
-  api.moduleState(OFFICES_MODULE_ID).table("terms");
-
-/** The term serving in the office's seat, read by the seat's own index. */
-function servingTerm(api: CoreAPI, officeId: string): TermRow | undefined {
-  for (const seat of api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("seats")
-    .query("byOffice", [officeId])) {
-    const [term] = terms(api).query("bySeatStatus", [
-      seat.id,
-      "serving",
-    ]) as unknown as TermRow[];
-    if (term) return term;
-  }
-  return undefined;
-}
 
 /** The cabinet post that prosecutes where no county prosecutor or elected attorney general does. */
 const APPOINTED_PROSECUTOR_POST = "attorney-general";
@@ -73,7 +59,7 @@ export function prosecutorFor(api: CoreAPI): ProsecutorOffice {
     : undefined;
   const office = county ?? general;
   if (office) {
-    const term = servingTerm(api, office.id);
+    const [term] = servingTermsOfOffice(api, office.id);
     return {
       officeId: office.id,
       level: office === county ? "county" : "state",
