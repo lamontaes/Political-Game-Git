@@ -83,26 +83,25 @@ export function benchProgress(
 ) {
   const reached = playerId ? reachedSteps(core, playerId) : [];
   const ids = [...(core.peopleByPlace.get(placeId) ?? [])].sort();
+  const ageOf = (person: { birthDate: string }) =>
+    ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date));
+  // Step 1 is a life at the entry age. A new game starts a player as an adult,
+  // 18 or the age they pick (owner, Nov 16), so a town whose opening holds
+  // nobody aged 17 or 18 still has the life: the youngest adults stand in.
+  // An actual upcoming birthday remains reachable through the calendar.
   const entrants = ids
     .map((id) => core.people.get(id)!)
-    .filter(
-      (person) =>
-        person.alive &&
-        [ENTRY_AGE - 1, ENTRY_AGE].includes(
-          ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date)),
-        ),
-    );
-  // The core-only opening has 17-year-olds and adults starting at 19.
-  // An actual upcoming birthday remains reachable through the calendar.
-  entrants.sort(
-    (a, b) =>
-      ageOnDate(makeIsoDate(b.birthDate), makeIsoDate(core.date)) -
-      ageOnDate(makeIsoDate(a.birthDate), makeIsoDate(core.date)),
-  );
+    .filter((person) => person.alive && ageOf(person) >= ENTRY_AGE - 1);
+  // 18 first, then 17, then 19 and up from the youngest; ties by id.
+  const rank = (person: { birthDate: string }) => {
+    const age = ageOf(person);
+    return age === ENTRY_AGE ? 0 : age < ENTRY_AGE ? 0.5 : age - ENTRY_AGE;
+  };
+  entrants.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
   // A played life enters as its player, at the age the opening gave them
   // (owner, Nov 16: "18, unless you pick another age"; in a town with nobody
   // that age the nearest stands in, world.ts `entrantChoice`). Without a
-  // player, the town's own 17- and 18-year-olds are searched.
+  // player, the town's own youngest adults are searched.
   const player = playerId ? core.people.get(playerId) : undefined;
   if (player?.alive) {
     entrants.splice(0, entrants.length, player);

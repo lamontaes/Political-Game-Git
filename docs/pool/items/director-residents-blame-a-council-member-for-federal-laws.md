@@ -35,3 +35,5 @@ claimed-at:
 **Waits on.** Nothing.
 
 **Files.** src/director/data/situation-types.json, src/director/purpose-scene.ts
+
+**Notes.** Dec 4, Reader (circumstance test at a fresh drawn seed, two sitting members, Blairsville, Georgia and Kerrick, Minnesota). Seven law scenes were scheduled for them and the director skipped every one for want of a narration for this purpose ("no narration for law-reaches can be worded from the records given"). Four of the seven were street stops about a federal law (the food assistance maximum and the estate tax) put to a council member, which this item says must not be staged; two were votes the member's own council took, and one was a payroll withholding law. So the skip hides this item's defect for the federal four today. A bank line for this purpose, written before this item's fix lands, would make the defect play. The circumstance test's family "a law passed or in force" asserts a member sees one of these, and this item's done-when says only the member's own body's laws should reach them: the family's expectation and this item need one decision before either is built.

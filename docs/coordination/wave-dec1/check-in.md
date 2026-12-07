@@ -25,6 +25,7 @@ The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:2
   - Never end a turn waiting on a CTO? answer: start the work of the answer you expect.
   - **But never loop.** If everything you have left waits only on another session's work (its lines, its PR), post that once with what you're waiting on, then end your turn. Your wake brings you back. A turn that says "nothing has changed" twice is a loop: stop it (CTO, Dec 2, after Elections looped nine times on one PR waiting for Story's line).
   - **A done-when never names a merge.** "The PR is up, ready, with its proof" is done; merging is the CTO's job. A goal that ends in "merged" can't be met while CI is down, and the stop hook then loops the session (CTO, Dec 2: Elections and Reader in the GitHub Actions outage).
+- **At the end of every turn, every session** (CTO, #10703, Dec. 4, 6:09 a.m. ET, after wakes died for the deputy, Reader, Elections and Speed: "each turn checks `CronList` and sets the wake again if it's gone, plus a backup one-shot about 15 minutes later"): check `CronList`, set your recurring wake again if it's gone, and set a one-shot backup wake about 15 minutes later with the same prompt.
 
 ## Start (once)
 

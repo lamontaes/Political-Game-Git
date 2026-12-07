@@ -5766,26 +5766,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-im-hopeful-about-realmname-and-id-like-to-say-why",
-      "move": "report",
-      "kind": "spoken",
-      "text": "I'm hopeful about {realm-name}, and I'd like to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "kind-hopeful"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-call.report.state-of-the-state-hope-is-an-easy-thing-to-ask-for-in-realmname",
       "move": "report",
       "kind": "spoken",
@@ -6851,26 +6831,6 @@
       "elements": ["point-opens-calling-back"]
     },
     {
-      "key": "outline-call.bridge.people-in-nation-have-had-runspan-of-things-going-their",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "People in {nation} have had {run-span} of things going their way, and I want to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-span", "nation"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["report", "charge"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
       "key": "outline-call.bridge.look-at-what-nation-did-over-runspan-and-you-will",
       "move": "bridge",
       "kind": "spoken",
@@ -7271,26 +7231,6 @@
       "elements": ["point-opens-calling-back"]
     },
     {
-      "key": "outline-call.bridge.people-in-realmname-had-more-to-work-with-this-year",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "People in {realm-name} had more to work with this year, and I want to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["pay-better", "realm-name"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["report", "charge"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
       "key": "outline-call.bridge.money-went-further-for-people-in-realmname-this-year-and",
       "move": "bridge",
       "kind": "spoken",
@@ -7586,39 +7526,6 @@
       "move": "bridge",
       "kind": "spoken",
       "text": "Nothing about {theme-short} got easier this year, and I'd rather say so.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        }
-      ],
-      "after": [
-        "run",
-        "run-meaning",
-        "disaster",
-        "disaster-meaning",
-        "disaster-help"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
-      "key": "outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "What worries me most is {theme-short}, and I'll tell you why.",
       "uses": [
         {
           "subject": "state-of-the-union",

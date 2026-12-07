@@ -33,6 +33,15 @@ export interface GroundedEnglishFact {
     readonly after: readonly string[];
     readonly say: string;
   }[];
+  /**
+   * The phrases a slot said again is said by wherever they stand
+   * (said-as.json `slotAgain.phrases`: "the {slot} Party" is "the party"),
+   * the first letter kept as the line has it.
+   */
+  readonly phrases?: readonly {
+    readonly for: readonly string[];
+    readonly say: string;
+  }[];
 }
 
 interface GroundedEnglishPerson {
@@ -187,6 +196,22 @@ function withoutTails(
         ),
         tail.say ? ` ${tail.say}` : "",
       );
+  for (const [key, fact] of Object.entries(facts))
+    for (const phrase of fact?.phrases ?? [])
+      for (const words of phrase.for)
+        out = out.replace(
+          new RegExp(
+            `(?<![A-Za-z])${words
+              .split("{slot}")
+              .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join(`\\{\\{${key}\\}\\}`)}(?![A-Za-z])`,
+            "gi",
+          ),
+          (found) =>
+            /^[A-Z]/.test(found)
+              ? phrase.say.charAt(0).toUpperCase() + phrase.say.slice(1)
+              : phrase.say,
+        );
   return out;
 }
 

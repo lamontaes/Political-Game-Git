@@ -141,7 +141,12 @@ import { decisionFromScores, scoreOffers } from "../choice";
 import { decisionKinds } from "../trait-decision-table";
 import { discretionaryHours } from "./work";
 import { COMMITTEES, committeeForSection } from "../legislature-committees";
-import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
+import {
+  addDays,
+  addDaysText,
+  daysBetweenText,
+  makeIsoDate,
+} from "../kernel/dates";
 import {
   bodyNumbering,
   designation,
@@ -1898,7 +1903,15 @@ export function provisionStance(
         };
   const map = provision.series ? seriesQuestion[provision.series] : undefined;
   if (!map || !provision.series) return null;
-  const current = currentAmount(api, provision.series, level, jurisdiction);
+  // A township or county body may keep no row of its own for a rate the
+  // town is billed by (a property tax rate the county levies): the change is
+  // weighed against the rate the town's people live under, not against none.
+  const own = currentAmount(api, provision.series, level, jurisdiction);
+  const current =
+    own ??
+    (level === "city" && jurisdiction
+      ? currentAmount(api, provision.series, level)
+      : null);
   const direction = current === null ? 1 : Math.sign(provision.value - current);
   return direction === 0
     ? null
@@ -2459,7 +2472,23 @@ export function billSections(
         : p.kind === "policy-question"
           ? p.question
           : undefined;
-    const inForce = billValueInForce(api, p, billJurisdiction(api, bill));
+    const jurisdiction = billJurisdiction(api, bill);
+    // A card read after the bill became law shows the law it replaced: while
+    // the row in force is this bill's own (each dated step of a phase-in is
+    // one), read the day before it took effect.
+    let inForce = billValueInForce(api, p, jurisdiction);
+    for (
+      let steps = 0;
+      inForce.row?.terms?.enactedByBill === bill.id &&
+      steps <= bill.provisions.length;
+      steps += 1
+    )
+      inForce = billValueInForce(
+        api,
+        p,
+        jurisdiction,
+        addDaysText(inForce.row.effectiveDate, -1),
+      );
     const row = inForce.row;
     const earlier = series ? madeBy.get(series) : undefined;
     const schedules = row?.terms?.schedules;
