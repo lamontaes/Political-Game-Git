@@ -1778,7 +1778,19 @@ function pastTerms(
   const mean = Math.max(0, tenureYears(tenureKey) / years - 0.5);
   const q = mean / (1 + mean);
   // A seat the century ran: its holder's terms are the century's (electorate-century.ts).
-  const member = centuryCongressSeat(worldSeed, opening, office, seat);
+  // Multi-seat statewide boards are not yet keyed per seat in the century run, so each
+  // seat draws its own career length from its own seat id.
+  const multiSeatStateBoard =
+    office.level === "state" &&
+    !office.kind.startsWith("legislature-") &&
+    office.seats > 1;
+  if (multiSeatStateBoard) {
+    // stopgapId: SG-GOV-statewide-board-century-and-stagger
+    api.stopgap("SG-GOV-statewide-board-century-and-stagger");
+  }
+  const member = multiSeatStateBoard
+    ? undefined
+    : centuryCongressSeat(worldSeed, opening, office, seat);
   let prior = member
     ? member.termsWon - 1
     : q > 0
@@ -1934,12 +1946,21 @@ function electionBehind(
           .toISOString()
           .slice(0, 10);
   // The century's race for the seat where the century ran it (electorate-century.ts).
-  const century = centurySeatRace(
-    worldSeed,
-    office,
-    { id: seatId, district: seatDistrict(seatId) },
-    Number(date.slice(0, 4)),
-  );
+  // Multi-seat statewide boards are not yet keyed per seat in the century run, so each
+  // seat derives its own prior winner share from its own seat id.
+  // stopgapId: SG-GOV-statewide-board-century-and-stagger
+  const multiSeatStateBoard =
+    office.level === "state" &&
+    !office.kind.startsWith("legislature-") &&
+    office.seats > 1;
+  const century = multiSeatStateBoard
+    ? undefined
+    : centurySeatRace(
+        worldSeed,
+        office,
+        { id: seatId, district: seatDistrict(seatId) },
+        Number(date.slice(0, 4)),
+      );
   if (century) return { date, share: century.winnerShare };
   // The race's real result where the research has it (the 2024 House, the
   // Senate class last elected, the presidency), as this world drifts it.

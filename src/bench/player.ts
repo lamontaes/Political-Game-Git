@@ -357,29 +357,35 @@ export class BenchPlayer {
         // stages the polls at the eve's close for a voter the count counts,
         // so election morning, with the choice to go vote, comes before the
         // core enters it. The clock's midnight is the start of the core's
-        // next day.
-        const polls = stagedPollingVisit(
-          this.core,
-          this.director.ledger,
-          this.personId!,
-          addDays(makeIsoDate(this.core.date), 1),
-        );
-        if (polls) {
-          this.pollingPlace = polls;
-          break;
-        }
+        // next day. Only at that midnight has the eve closed and the polls
+        // been staged: a run that begins inside the eve (its 7 a.m., the
+        // core's date still the eve) has nothing staged yet, and reading it
+        // as "no visit" made a candidate's morning with no ballot one day
+        // early (E17: a candidate who could vote was offered only Continue).
         const tomorrow = addDays(makeIsoDate(this.core.date), 1);
-        if (
-          !this.candidateMornings.has(tomorrow) &&
-          // A visit kept for the day (voted, or stayed home) was its morning.
-          !this.director.ledger.pollingVisits.has(
-            `${this.personId}:${tomorrow}`,
-          ) &&
-          onBallotOn(this.core, this.personId!, tomorrow)
-        ) {
-          this.candidateMornings.add(tomorrow);
-          this.candidateMorning = tomorrow;
-          break;
+        if (from.date === tomorrow) {
+          const polls = stagedPollingVisit(
+            this.core,
+            this.director.ledger,
+            this.personId!,
+            tomorrow,
+          );
+          if (polls) {
+            this.pollingPlace = polls;
+            break;
+          }
+          if (
+            !this.candidateMornings.has(tomorrow) &&
+            // A visit kept for the day (voted, or stayed home) was its morning.
+            !this.director.ledger.pollingVisits.has(
+              `${this.personId}:${tomorrow}`,
+            ) &&
+            onBallotOn(this.core, this.personId!, tomorrow)
+          ) {
+            this.candidateMornings.add(tomorrow);
+            this.candidateMorning = tomorrow;
+            break;
+          }
         }
         packet = advancePlayerV1(this.core, {
           controlledPersonId: this.personId!,
