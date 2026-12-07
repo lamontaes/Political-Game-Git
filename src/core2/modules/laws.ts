@@ -306,8 +306,11 @@ export function openLaws(core: CoreState): LawChain {
         sourceRecordIds: [row.id],
       });
   }
-  for (const row of startingCalibrationRows(chain))
+  for (const row of startingCalibrationRows(chain, api.state.seed))
     state.table("calibrations").put(row as unknown as ModuleRow);
+  // The opening property and local sales taxes are the world's, set at game start.
+  api.stopgap("SG-GOV-world-property-tax-rate");
+  api.stopgap("SG-GOV-world-local-sales-tax");
   // The minimum wage's dated changes since 2000, before the starting rows
   // (owner's history ruling; OPUS-WEB reads the law at past dates).
   for (const row of minimumWageHistoryRows(chain.stateKey, [

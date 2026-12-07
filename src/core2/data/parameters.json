@@ -8786,5 +8786,53 @@
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
     }
+  },
+  "propertyTaxEffectiveShare": {
+    "value": 0.009,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "The model's typical property tax on a home, as a yearly share of its value, set at game start for every world; a world moves each place's rate from it once (propertyTaxPlaceSpreadShare). Calibrated so homes pay about what the American Community Survey's national tax-to-value ratio shows (about 0.9%); no real place's rate is read. Replaced when each county's levy comes from its own simulated budget (stopgap SG-GOV-world-property-tax-rate).",
+    "spread": {
+      "low": 0.005,
+      "high": 0.014,
+      "unit": "share of home value a year",
+      "citation": "The middle of the national range of effective rates; the check only, never a place's value."
+    }
+  },
+  "propertyTaxPlaceSpreadShare": {
+    "value": 0.6,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How far a world moves one place's property-tax rate from the model's typical rate, as a share of it, drawn once from the world's seed at game start (world-draw.ts). Sized so places in one world differ about as much as places do in life, from roughly half the typical rate to one and a half times it.",
+    "spread": {
+      "low": 0.3,
+      "high": 0.9,
+      "unit": "share of the typical rate",
+      "citation": "Calibration of how widely effective rates differ between places; no place's figure is read."
+    }
+  },
+  "localSalesTaxAveragePercent": {
+    "value": 1.5,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "The model's typical local sales tax a state's places add on, in percent, set at game start; a world moves each state's from it once (localSalesTaxStateSpreadShare). Calibrated to the size of local add-ons where places levy one; no real state's rate is read. Replaced when the century's sessions set local taxes (stopgap SG-GOV-world-local-sales-tax).",
+    "spread": {
+      "low": 0.5,
+      "high": 3,
+      "unit": "percent",
+      "citation": "The range of local add-ons where places levy one; the check only."
+    }
+  },
+  "localSalesTaxStateSpreadShare": {
+    "value": 0.8,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How far a world moves one state's local sales tax from the model's typical one, as a share of it, drawn once from the world's seed at game start.",
+    "spread": {
+      "low": 0.4,
+      "high": 1,
+      "unit": "share of the typical rate",
+      "citation": "Calibration of how widely local add-ons differ; no state's figure is read."
+    }
   }
 }

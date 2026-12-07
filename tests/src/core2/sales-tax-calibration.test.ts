@@ -1,14 +1,11 @@
 // @vitest-environment node
-/** Calibration classification and reader regression; direct writer call is not a vote. */
+/** The world's own local sales tax is an estimate, not an enacted law; direct writer call is not a vote. */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import sales2025 from "../../../data/research/laws/taxfoundation-2025-sales-tax.json";
-import salesLater from "../../../data/research/laws/local-starting-law/sales-tax.json";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { provisionFor } from "../../../src/core2/bill-catalog";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import startingData from "../../../src/core2/data/laws/starting-law.json";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   authorityFor,
@@ -50,36 +47,16 @@ it(`a statistical rate is not an enacted law: ${place.name}, replay ${replay}`, 
       .moduleState(LAWS_MODULE_ID)
       .table("calibrations")
       .query("bySeriesOnly", [series]) as unknown as LawRowInput[];
-    const research = (
-      salesLater.places as Record<
-        string,
-        { localAllowed?: boolean; avgLocalRate?: number | null }
-      >
-    )[state];
-    const present =
-      research?.localAllowed === true && research.avgLocalRate != null;
-    expect(records.length > 0).toBe(present);
+    // Every state's places open with the world's own local add-on (stopgap
+    // SG-GOV-world-local-sales-tax), never a real state's average.
+    const present = true;
+    expect(records).toHaveLength(1);
     for (const row of records) {
       expect(row.jurisdiction).toBe(state);
       expect(row.estimate).toBe(true);
       expect(row.id.startsWith("estimate:")).toBe(true);
       expect(
         api.moduleCalendar(LAWS_MODULE_ID).get(`effect:${row.id}`),
-      ).toBeUndefined();
-    }
-    const source = startingData as unknown as {
-      jurisdictions: Record<string, LawRowInput[]>;
-      calibrations?: Record<string, LawRowInput[]>;
-    };
-    for (const row of (source.calibrations ?? source.jurisdictions)[state] ??
-      []) {
-      if (row.series !== series) continue;
-      expect(
-        api
-          .moduleCalendar(LAWS_MODULE_ID)
-          .get(
-            `effect:law:${state}:${row.level}:${series}:${row.tier}:${row.effectiveDate}`,
-          ),
       ).toBeUndefined();
     }
     const initial = lawInForce(api, "sales-tax");
@@ -89,10 +66,8 @@ it(`a statistical rate is not an enacted law: ${place.name}, replay ${replay}`, 
     const hasLocalLaw = local.some((l) => l.row?.series === "sales-tax");
     const fallback = local.find((l) => l.row?.series === series)?.row;
     if (present && !hasLocalLaw) {
-      const old = (
-        sales2025.places as Record<string, { avgLocalRate: number }>
-      )[state];
-      expect(fallback?.value).toBe(old?.avgLocalRate ?? research!.avgLocalRate);
+      expect(fallback?.value).toBe(records[0]!.value);
+      expect(fallback?.value).toBeGreaterThan(0);
       expect(fallback?.jurisdiction).toBe(state);
       expect(fallback?.source).toBeTruthy();
     } else expect(fallback).toBeUndefined();
@@ -104,7 +79,7 @@ it(`a statistical rate is not an enacted law: ${place.name}, replay ${replay}`, 
       "2026-01-02",
     ).levels.find((level) => level.row?.series === series)?.row;
     if (futureFallback) {
-      expect(futureFallback.value).toBe(research!.avgLocalRate);
+      expect(futureFallback.value).toBe(records[0]!.value);
       expect(futureFallback.estimate).toBe(true);
     }
     const provision = provisionFor({

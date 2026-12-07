@@ -2187,5 +2187,29 @@
     "addedAt": "2026-12-02",
     "replacement": "A seat designation on each seat row of a district that files by designation, read by atLargeGroup to split the race into one contest per designation.",
     "status": "open"
+  },
+  {
+    "id": "SG-GOV-world-property-tax-rate",
+    "kind": "assumed-data",
+    "file": "src/core2/laws-starting.ts",
+    "line": 131,
+    "whatItFakes": "A place's property tax on homes opens at the model's typical rate moved once by the world's seed, not at what the place's own governments levy to pay for their budgets.",
+    "why": "Owner, Dec 7: no real figures in the game; the per-county and per-state survey rates are deleted, and the levies that set a rate are not yet simulated through the century.",
+    "addedBy": "Real figures",
+    "addedAt": "2026-12-07",
+    "replacement": "Each county's, city's and school district's levy set by its own simulated budget over its own simulated home values, through the century's sessions.",
+    "status": "open"
+  },
+  {
+    "id": "SG-GOV-world-local-sales-tax",
+    "kind": "assumed-data",
+    "file": "src/core2/laws-starting.ts",
+    "line": 153,
+    "whatItFakes": "Every state's places open with a local sales tax at the model's typical add-on moved once by the world's seed, and every state lets its places levy one.",
+    "why": "Owner, Dec 7: no real figures in the game; the per-state local sales tax averages are deleted, and the century's sessions do not yet decide local tax authority or rates.",
+    "addedBy": "Real figures",
+    "addedAt": "2026-12-07",
+    "replacement": "The century's state sessions grant or bar local sales taxes and its councils set them, read as the law in force.",
+    "status": "open"
   }
 ]

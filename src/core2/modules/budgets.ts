@@ -67,10 +67,7 @@ import { worldOffsetUnit } from "../world-draw";
 import lawParameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import salesTaxBase from "../data/laws/sales-tax-base.json" with { type: "json" };
 import propertyTaxCaps from "../data/laws/property-tax-caps.json" with { type: "json" };
-import {
-  PROPERTY_TAX_AVERAGE_SOURCE,
-  stateEffectiveRate,
-} from "../housing-property-tax";
+import { stateEffectiveRate } from "../housing-property-tax";
 import { placeStateKey } from "../place-map";
 import {
   lawChainForPlace,
@@ -1343,12 +1340,13 @@ export function propertyTaxTerms(api: CoreAPI, placeId?: string) {
 function otherPlacePropertyTax(api: CoreAPI, placeId: string) {
   const usps = placeStateKey(placeId)?.slice(3) ?? "";
   return {
-    rate: stateEffectiveRate(usps),
+    rate: stateEffectiveRate(api.state.seed, usps),
     source: {
       tag: "ESTIMATED" as const,
-      citation: PROPERTY_TAX_AVERAGE_SOURCE.citation,
+      citation:
+        "The world's property tax for the place's state, set at game start",
       asOf: api.state.date,
-      estimatedFrom: `${usps || "national"} average effective property tax rate; no law row is kept for this place`,
+      estimatedFrom: `${usps || "the nation"}: no law row is kept for this place`,
     },
   };
 }

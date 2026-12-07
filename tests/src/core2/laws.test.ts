@@ -25,6 +25,8 @@ import { resolveLawInForce } from "../../../src/core2/laws-in-force";
 import {
   lawChainForPlace,
   type LawRowInput,
+  worldLocalSalesTaxPercent,
+  worldPropertyTaxPercent,
 } from "../../../src/core2/laws-starting";
 import {
   searchCorePlaces,
@@ -53,9 +55,6 @@ const research = {
   ),
   federalIncome: json("data/research/money/federal-income-tax-schedules.json"),
   sales: json("data/research/laws/local-starting-law/sales-tax.json"),
-  property: json(
-    "data/research/laws/local-starting-law/property-tax-effective.json",
-  ),
   snap: json("data/research/laws/local-starting-law/snap-maximums.json"),
   ui: json(
     "data/research/laws/local-starting-law/unemployment-weekly-bounds.json",
@@ -177,13 +176,7 @@ function expectedFromResearch(placeKey: string) {
     salesState: sales.stateRate,
     salesLocal: sample
       ? Math.round((sample.combinedRate - sales.stateRate) * 10000) / 10000
-      : sales.localAllowed
-        ? sales.avgLocalRate
-        : undefined,
-    property:
-      county && research.property.counties[county] !== undefined
-        ? research.property.counties[county]
-        : research.property.states[state]?.rate,
+      : undefined,
     snap: snapRows.find((r) => on(r, START))?.maximumByHouseholdSize["1"],
     ui: latest(uiRows, START)?.maximumPublished[0],
     medicaid: medicaidRows.find((r) => on(r, START))?.value,
@@ -231,11 +224,19 @@ function checkPlace(placeKey: string) {
   }
   // Sales tax: the state rate and the place's local rate (sampled or the state average).
   expect(level("sales-tax", "state")).toBe(want.salesState);
-  if (want.salesLocal !== undefined)
-    expect(level("sales-tax", "city")).toBe(want.salesLocal);
-  // Property tax: the county's effective rate, or the state's.
-  if (want.property !== undefined)
-    expect(lawInForce(api, "property-tax").value).toBe(want.property);
+  // Without a sampled local rate, the place reads the world's own state average.
+  expect(level("sales-tax", "city")).toBe(
+    want.salesLocal ??
+      worldLocalSalesTaxPercent(api.state.seed, want.chain.stateKey),
+  );
+  // Property tax: the world's own rate at the county, or the state.
+  const county = want.chain.countyGeoids[0];
+  expect(lawInForce(api, "property-tax").value).toBe(
+    worldPropertyTaxPercent(
+      api.state.seed,
+      county ? `county:${county}` : want.chain.stateKey,
+    ),
+  );
   // Benefits.
   if (want.snap !== undefined)
     expect(level("snap-maximum", "federal")).toBe(want.snap);

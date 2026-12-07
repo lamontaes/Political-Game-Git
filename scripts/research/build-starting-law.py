@@ -642,26 +642,6 @@ def basis_quarters(text):
     return None
 
 
-def property_taxes():
-    data = load(LOCAL / "property-tax-effective.json")
-    states = {k: {"rate": v["rate"], "spreadLow": v["spreadLow"], "spreadHigh": v["spreadHigh"]}
-              for k, v in data["states"].items()}
-    for item in (optional("territory-property-tax.json") or {}).get("rows", []):
-        states[item["stateKey"]] = {"rate": item["rate"], "spreadLow": item.get("spreadLow", item["rate"]),
-                                    "spreadHigh": item.get("spreadHigh", item["rate"]),
-                                    "source": item["source"], "basis": item.get("basis")}
-    return {
-        "series": "property-tax",
-        "unit": "percent of home value per year",
-        "source": data["sources"],
-        "method": data["method"],
-        "retrieved": data["retrieved"],
-        "estimate": True,
-        "states": states,
-        "counties": data["counties"],
-    }
-
-
 def main():
     rows = []
     minimum_wages(rows)
@@ -682,18 +662,17 @@ def main():
     start_phases(rows)
     rows = dated(rows)
     by_jurisdiction = {}
-    calibrations = {}
     for item in rows:
         key = item.pop("jurisdiction")
-        target = calibrations if item.pop("calibration", False) else by_jurisdiction
-        target.setdefault(key, []).append(item)
+        # A survey average is calibration for the model, never a world's value.
+        if item.pop("calibration", False):
+            continue
+        by_jurisdiction.setdefault(key, []).append(item)
     document = {
         "id": "starting-law-in-force-2026",
         "about": "Law in force at every level for each place, from the sourced research files. Built by scripts/research/build-starting-law.py; edit the research, not this file.",
         "built": RETRIEVED,
         "jurisdictions": dict(sorted(by_jurisdiction.items())),
-        "calibrations": dict(sorted(calibrations.items())),
-        "propertyTax": property_taxes(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(document, separators=(",", ":")) + "\n")
