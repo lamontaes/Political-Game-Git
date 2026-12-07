@@ -1,7 +1,7 @@
 /**
  * What the words machine has read besides the rules' own words: the owner's
- * rulings about words from his rulings log, the playtest blocks, the prior
- * rulings and the play-first law (`data/english/rulings-read.json`), and his
+ * rulings about words from his rulings log, the playtest blocks and the
+ * play-first law (`data/english/rulings-read.json`), and his
  * grade notes, with the reason each note that no rule cites is not a rule
  * (`data/english/notes-not-rules.json`). Both files are read by the report of
  * `npm run words:rules`; `line-rules.test.ts` checks them.
@@ -158,7 +158,6 @@ export interface ReadingReport {
 const PLACES: readonly [string, (source: string) => boolean][] = [
   ["OWNER-DECISIONS.md", (s) => s.includes("coordination/OWNER-DECISIONS.md")],
   ["playtest blocks", (s) => s.includes("coordination/playtest/")],
-  ["prior-rulings", (s) => s.includes("coordination/prior-rulings/")],
   ["play-first LAW.md", (s) => s.includes("play-first/LAW.md")],
 ];
 

@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:25:56.025Z
 
 **Rules.** Screen to mock: the cards and the race page use the shared kit parts (plate, pager, member card, date list, split screen, tray), never a one-off renderer. No hand-written player text: every label comes from the controls words and every date is worded, never an ISO date. Replace, never layer: the folded heading list is deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, the campaigns-ballot browser check finds one card per race on the ballot across every page, each a control with its contest record, opens a race and finds one face card per candidate and File for it exactly when the race's filing is open, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-campaigns-race-cards/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, the campaigns-ballot browser check finds one card per race on the ballot across every page, each a control with its contest record, opens a race and finds one face card per candidate and File for it exactly when the race's filing is open, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-campaigns-race-cards/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 
