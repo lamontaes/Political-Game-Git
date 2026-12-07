@@ -18,8 +18,8 @@ import {
 } from "../../../src/core2/modules/elections";
 import {
   OFFICES_MODULE_ID,
-  type OfficeRow,
-  type SeatRow,
+  type OfficeInput as OfficeRow,
+  type SeatInput as SeatRow,
   type TermRow,
 } from "../../../src/core2/modules/offices";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
