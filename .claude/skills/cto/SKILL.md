@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 **Look first (owner, Oct 27):** run `look-first` before building, fixing, filing or asking; a found ruling is built and cited, never asked again.
 
-**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** The CTO sizes every assignment it writes or relays as SMART and sends back any that is not. The crew of Oct 26 is in that file; who is running now is `docs/coordination/CREW.md`. Before ruling in the owner's place, read `OWNER-DECISIONS.md` whole, `DECISION-REGISTER.md`, `docs/coordination/prior-rulings/`, `LAW.md` and search `docs/`; the ruling names what was read.
+**SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** The CTO sizes every assignment it writes or relays as SMART and sends back any that is not. The crew of Oct 26 is in that file; who is running now is `docs/coordination/CREW.md`. Before ruling in the owner's place, read `OWNER-DECISIONS.md` whole, `DECISION-REGISTER.md`, `LAW.md` and search `docs/`; the ruling names what was read.
 
 Current as of 2026-11-10 (owner, Oct 24: "play first", "simulate it, don't ask"; sessions may message each other since Oct 29; the Nov 10 rulings below).
 

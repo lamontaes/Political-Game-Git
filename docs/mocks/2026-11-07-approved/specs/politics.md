@@ -189,7 +189,7 @@ None open for Government alone. Closed: `play-first-12-politics-screen-to-mock-a
 - **Oct 14:** "Statewide races draw statewide candidates." (LAW §11)
 - **Oct 14:** "Election day is a scene... the vote is cast in the scene, never in a menu." Oct 26: going to vote "should just be a choice." (LAW §4; OD, "Oct 26: rulings")
 - **Oct 26, election night:** it "needs to be its own pop-up menu kind of thing" and "What do you mean turnout? Exit poll? This election night needs a lot of work." (OD, "Oct 26, evening"; PT-1026, line 113)
-- **Sept 22:** "election night has a few skippable updates using aggregate reports"; results are unofficial until canvass and certification. (`docs/coordination/prior-rulings/elections.md`, R26)
+- **Sept 22:** "election night has a few skippable updates using aggregate reports"; results are unofficial until canvass and certification. (`docs/coordination/OWNER-DECISIONS.md` (earlier rulings: elections), R26)
 - **Nov 5, generate on demand:** races in other places keep only the result, the vote count. Any detail is built when opened. (OD, "Nov 5, 12:49 p.m.")
 
 ### Superseded

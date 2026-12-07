@@ -26,10 +26,6 @@
       "path": "docs/coordination/DECISION-REGISTER.md"
     },
     {
-      "kind": "Earlier rulings, by subject",
-      "path": "docs/coordination/prior-rulings"
-    },
-    {
       "kind": "Who is running and what each owns",
       "path": "docs/coordination/CREW.md"
     },
@@ -339,7 +335,6 @@
   "records": [
     "docs/coordination/OWNER-DECISIONS.md",
     "docs/coordination/DECISION-REGISTER.md",
-    "docs/coordination/prior-rulings/",
     "docs/coordination/playtest/",
     "docs/coordination/LEADS-2026-10-24.md",
     "docs/play-first/PROGRESS.md",
@@ -3722,6 +3717,48 @@
       "now": "removed; nothing replaces it (restore from 8c6013c8)",
       "when": "2026-12-06",
       "why": "Specs of the old engine (src/simulation, deleted Oct 28); their code paths are gone. Owner, Dec 6: delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/prior-rulings",
+      "now": "moved word for word into the last section of docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-nov8.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-screens.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-legislation.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-laws-effects.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/coordination/night-2026-11-08/rulings-devmode-tester-speed.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "docs/mocks/2026-11-07-approved/RULINGS-nov5.md",
+      "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
+      "when": "2026-12-07",
+      "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     }
   ]
 }

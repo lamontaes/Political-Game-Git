@@ -1,6 +1,6 @@
 # Every screen in the game, graded (Nov 7, 2026)
 
-His ask, 8:50 p.m. (RULINGS-nov5.md item 57): "first, i want you to look through the game and look at things that dont have menus first. i know for sure legislation is one of them. i have descibed things multiple times. i want you to find all of the shitty ui and let's get everything up to speed first."
+His ask, 8:50 p.m. (docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings) item 57): "first, i want you to look through the game and look at things that dont have menus first. i know for sure legislation is one of them. i have descibed things multiple times. i want you to find all of the shitty ui and let's get everything up to speed first."
 
 ## What it comes to
 
