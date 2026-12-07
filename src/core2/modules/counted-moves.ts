@@ -1509,7 +1509,18 @@ function arrivals(
           (band < 0 || byBand[b]! > byBand[band]!)
         )
           band = b;
-      const shapes = band < 0 ? here.all : here.byBand[band]!;
+      const allShapes = band < 0 ? here.all : here.byBand[band]!;
+      // Prefer a household whose members are all in age bands still due, so
+      // an arrival does not deepen an already over-drawn age band.
+      const fitting = allShapes.filter((h) =>
+        store
+          .countedMembers(h)
+          .every(
+            (m) =>
+              byBand[coarseIndex(ageOn(store.born[m]!, date), adultAge)]! > 0,
+          ),
+      );
+      const shapes = fitting.length ? fitting : allShapes;
       // The origin most due at that age, else at any age.
       let origin: string | undefined;
       let most = 0;
@@ -1602,11 +1613,12 @@ function arrivals(
 }
 
 /**
- * Each counted place's working-age people without an open job, as a share in
- * points, against the counted places' together (working-age people
- * weighted): above zero where work is scarcer than in the places around it.
+ * Each counted place's working-age people without work (neither an open job
+ * row nor a share of the household's unplaced workers), as a share in points,
+ * against the counted places' together (working-age people weighted): above
+ * zero where work is scarcer than in the places around it.
  */
-function withoutWorkPoints(
+export function withoutWorkPoints(
   residents: ResidentsRuntime,
   date: string,
 ): Map<PlaceId, number> {
@@ -1618,16 +1630,24 @@ function withoutWorkPoints(
   for (const h of store.liveHouseholds()) {
     if (h.quarters) continue;
     const weight = store.weightOf(h);
+    const held = new Set(
+      h.jobs.filter((j) => j.endsAt === undefined).map((j) => j.personId),
+    );
     let n = 0;
+    let free = 0;
     for (const m of store.countedMembers(h)) {
       const a = ageOn(store.born[m]!, date);
-      if (a >= from && a < below) n++;
+      if (a >= from && a < below) {
+        n++;
+        if (!held.has(store.ids[m]!)) free++;
+      }
     }
     if (!n) continue;
+    const withoutWork = free - (h.unplacedWorkers ?? 0);
     working.set(h.placeId, (working.get(h.placeId) ?? 0) + n * weight);
     without.set(
       h.placeId,
-      (without.get(h.placeId) ?? 0) + openWorkers(residents, h, date) * weight,
+      (without.get(h.placeId) ?? 0) + withoutWork * weight,
     );
   }
   let all = 0,

@@ -2600,7 +2600,8 @@ body:not(.dev) .dev-only {
    figure on a plate of its own at the left; at the right the name and what they are to
    you, small fact plates, how close you are, then a tab rail over one plate that holds
    their life told in sentences, their record or who they know. The card is as tall as
-   what it holds and never scrolls; a long history pages by chapter. */
+   what it holds, up to its panel; a story longer than its section scrolls inside that section,
+   never as a page and never with arrows (owner, Oct 29 and Nov 8). */
 .dossier {
   left: 50%;
   top: 50%;
@@ -2684,6 +2685,21 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+/* The card is bounded by its panel, as the People card is (owner on People, Nov 16): a long story
+   scrolls inside its own column and the name and bust stay put. The menu itself never scrolls
+   as a page (owner, Oct 29 and Nov 8). */
+#person-facts {
+  overflow: hidden;
+}
+#person .mx3left > .mxbust {
+  flex-shrink: 0;
+}
+#person-facts > .strip-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
 }
 #person-facts .screen-lede {
   margin: 0;
@@ -4817,7 +4833,8 @@ details.entry[open] {
 
 /* The person card as a strip screen: no side figure, the screen carries its own bust and name. */
 #person.dossier {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: auto;
   max-height: calc(var(--vh) - 2 * var(--gutter));
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));

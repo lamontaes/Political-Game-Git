@@ -120,8 +120,7 @@ describe("a town hall is held on a cadence", () => {
         expect(offered(), "the interval has passed").toBeGreaterThan(0);
         expect(
           officeActsOf(api, member).filter(
-            (row) =>
-              row.kind === "town-hall" && row.detail !== "before the start",
+            (row) => row.kind === "town-hall" && row.detail !== "before-start",
           ),
         ).toHaveLength(1);
       }
