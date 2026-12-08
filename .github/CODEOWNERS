@@ -821,6 +821,8 @@
 /tests/src/core2/opening-employment.ts @lamontaes
 /src/core2/opening-town-jobs.ts @lamontaes
 /tests/src/core2/opening-town-jobs.ts @lamontaes
+/src/core2/opening-job-tenure.ts @lamontaes
+/tests/src/core2/opening-job-tenure.ts @lamontaes
 /src/core2/opening-staffing.ts @lamontaes
 /tests/src/core2/opening-staffing.ts @lamontaes
 /src/core2/opening-payroll-calendar.ts @lamontaes

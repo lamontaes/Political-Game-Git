@@ -2,45 +2,47 @@
   "source": {
     "tag": "SOURCED",
     "asOf": "2026-10-12",
-    "citation": "BLS Consumer Expenditure Survey 2024 (Table 2500); FHWA NHTS 2022 and VM-1 2023; EIA state and federal fuel taxes Jan 2026; NTD 2023 fares and trips; ACS 2024 B28002; Container Recycling Institute; TRIP via ASCE 2025 Report Card; FHWA 2018 road condition. Gathered in data/research/prices/household-prices-2026.json. Every amount of money here is a relationship, never a price: household income in hours of the nation's average hourly pay (CES 2024 mean income $104,207 over $35.08, July 2024), and spending, fares and prices in points of the CPI-U (CES 2024, ACS 2024 and TRIP amounts over 313.569, July 2024; NTD 2023 fares over 305.691, July 2023). A world's amount is these times its own pay or price index on its first day (src/core2/modules/place-prices.ts `worldGoods`). The quantities and shares (trips, miles, miles per gallon, subscriptions, containers, vehicles, roads in poor condition) are the nation's, the same in every world until their own causes drive them (SG-WORLD-prices-goods-use-national)."
+    "citation": "BLS Consumer Expenditure Survey 2024 (Table 2500); FHWA NHTS 2022 and VM-1 2023; EIA state and federal fuel taxes Jan 2026; NTD 2023 fares and trips; ACS 2024 B28002; Container Recycling Institute; TRIP via ASCE 2025 Report Card; FHWA 2018 road condition. Gathered in data/research/prices/household-prices-2026.json. Every amount here is a relationship, never a price or a count (owner, Dec 7, 2026: \"No real figures in my game\"). What a household spends on a good is hours of the nation's average hourly pay ($35.08, July 2024): household income, electricity and fuel, the fares its transit riding costs, its driving, its broadband and its drinks. What one unit costs is points of the CPI-U (313.569, July 2024; NTD 2023 fares over 305.691, July 2023). A world's use of each good is what its own pay buys at its own prices on its first day (src/core2/modules/place-prices.ts `worldGoods`): trips, miles, the share subscribing, containers and vehicles come from its households' income and its prices, so a world where pay outran prices drives and rides more. Miles per gallon and miles per vehicle are how a mile turns into gallons and vehicles; the fuel tax per gallon is the law's; roads in poor condition are the reference roads' share until the road budget sets them (SG-WORLD-prices-goods-use-from-spending)."
   },
   "ceIncomeBeforeTaxesPayHours": 2970.6,
   "goods": {
     "electricity": {
-      "ceAnnualPriceUnits": 5.8453,
-      "elasticityParameter": "pricesElasticityElectricity"
+      "elasticityParameter": "pricesElasticityElectricity",
+      "ceAnnualPayHours": 52.249
     },
     "fuel": {
-      "ceAnnualPriceUnits": 10.4058,
-      "elasticityParameter": "pricesElasticityFuel"
+      "elasticityParameter": "pricesElasticityFuel",
+      "ceAnnualPayHours": 93.014
     },
     "transit-fare": {
-      "tripsPerHouseholdYear": 52,
       "farePerTripPriceUnits": 0.004874,
-      "elasticityParameter": "pricesElasticityTransit"
+      "elasticityParameter": "pricesElasticityTransit",
+      "farePayHoursPerHouseholdYear": 2.2655
     },
     "vehicle-miles": {
-      "milesPerHouseholdYear": 20833,
-      "milesNote": "FHWA's light-duty miles per household (NHTS captures 71% of them), so fuel-tax money matches what's collected.",
       "milesPerGallon": 22.6,
       "fuelTaxCentsPerGallon": 51.7,
-      "elasticityParameter": "pricesElasticityFuel"
+      "elasticityParameter": "pricesElasticityFuel",
+      "drivingPayHoursPerHouseholdYear": 75.401,
+      "costPerMilePriceUnits": 0.000404903,
+      "milesNote": "A mile's cost is CES 2024 'gasoline and other fuels' ($2,645.06 per household) over FHWA's light-duty miles per household (20,833; NHTS captures 71% of them), so fuel-tax money matches what's collected; a world's miles are what its households' driving budget buys at its own price of a mile."
     },
     "broadband": {
-      "subscriptionShare": 0.932,
       "monthlyPricePriceUnits": 0.23918,
-      "elasticityParameter": "pricesElasticityBroadband"
+      "elasticityParameter": "pricesElasticityBroadband",
+      "spendPayHoursPerMonth": 1.9926
     },
     "beverage-container": {
-      "perPersonYear": 899,
-      "elasticityParameter": "pricesElasticityBeverages"
+      "elasticityParameter": "pricesElasticityBeverages",
+      "beveragePayHoursPerPersonYear": 8.4795,
+      "containerPriceUnits": 0.00105521
     },
     "vehicle-repair": {
-      "vehiclesPerHousehold": 1.9,
       "poorShareBase": 0.226,
       "poorShareOfReferenceRoads": 0.226,
       "extraCostPerVehiclePoorRoadsPriceUnits": 2.3121,
-      "elasticityParameter": "pricesElasticityVehicles"
+      "elasticityParameter": "pricesElasticityVehicles",
+      "milesPerVehicle": 10964.7
     },
     "cannabis": {
       "elasticityParameter": "pricesElasticityCannabis"

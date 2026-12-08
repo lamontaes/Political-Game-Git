@@ -6657,8 +6657,6 @@
     "data/research/group-quarters/README.md",
     "data/research/group-quarters/census-2020-group-quarters.d.json.ts",
     "data/research/health/bereavement-trajectories-bonanno-2002.json",
-    "data/research/housing/acs-2024-owner-mortgage-age.json",
-    "data/research/housing/acs-2024-owner-moved-in.json",
     "data/research/housing/acs-2024-units-in-structure.json",
     "data/research/housing/build_construction.py",
     "data/research/housing/build_core_data.py",

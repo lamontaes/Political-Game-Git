@@ -101,7 +101,7 @@ engine can look it up and obey it.
   spread or an `unmeasured` reason. Keep `stopgapId` on an ESTIMATED row and
   leave its `estimated-parameter` stopgap open until the figure is SOURCED.
 - **The research file.** `data/research/<area>/<source>-<year>.json` in the
-  repo's shape (see `data/research/housing/acs-2024-owner-moved-in.json`):
+  repo's shape (see `data/research/housing/eviction-filings-2026.json`):
   `id`, `publisher`, `vintage`, `table`, `title`, `universe`, `geography`,
   `sourceUrl`, `retrievedOn`, `limits`, then the rows. A file must have a
   reader or `tests/guards/research-data-has-reader.test.ts` fails: the engine
