@@ -147,7 +147,7 @@ describe(`opening homes in ${place.name} (seed ${seed})`, () => {
 });
 
 describe(`a drawn place's owners come from its own households' money (seed ${seed})`, () => {
-  it("opens a renter as an owner once it holds the down payment, and an owner with no cash and no adult years as a renter", () => {
+  it("opens a household as an owner once its own pay over its adult years saved the down payment, and one just come of age as a renter however much cash it holds", () => {
     const drawn = drawPlace(seed, "core2-housing-owners-by-money");
     const opening = input(drawn, 100);
     const town = corePlaceByKey(drawn.key)!.context.jurisdiction.id;
@@ -155,29 +155,41 @@ describe(`a drawn place's owners come from its own households' money (seed ${see
     const tenure = (housed: CoreInput) =>
       new Map(dwellingsOf(housed).map((row) => [row[0], row[1]]));
     const before = tenure(withHousing(opening));
-    const renter = [...before].find(([, t]) => t === "rent")?.[0];
+    const renters = [...before]
+      .filter(([, t]) => t === "rent")
+      .map(([id]) => id);
     const owner = [...before].find(([, t]) => t === "own")?.[0];
-    expect(renter, `${where} has no renters`).toBeDefined();
+    expect(renters.length, `${where} has no renters`).toBeGreaterThan(0);
     expect(owner, `${where} has no owners`).toBeDefined();
-    // The same town with the renter rich and the owner just come of age, broke.
+    // The same town with every renter household's members long into adult
+    // life, and the owner's just come of age and rich in cash: today's cash
+    // buys the next home, not the one held on the first day.
     const year = Number(start.slice(0, 4));
+    const old = new Set(renters);
     const changed: CoreInput = {
       ...opening,
       people: opening.people.map((person) =>
-        person.householdId === renter
-          ? { ...person, liquidMinor: 1_000_000_000_000 }
+        person.householdId && old.has(person.householdId)
+          ? { ...person, birthDate: `${year - 90}-01-01` }
           : person.householdId === owner
-            ? { ...person, liquidMinor: 0, birthDate: `${year - 18}-01-01` }
+            ? {
+                ...person,
+                liquidMinor: 1_000_000_000_000,
+                birthDate: `${year - 18}-01-01`,
+              }
             : person,
       ),
     };
     expect(
       opening.people.some(
-        (person) => person.householdId === renter && person.placeId === town,
+        (person) => person.householdId === owner && person.placeId === town,
       ),
     ).toBe(true);
     const after = tenure(withHousing(changed));
-    expect(after.get(renter!), where).toBe("own");
+    expect(
+      renters.some((id) => after.get(id) === "own"),
+      `${where}: no renter with a long adult life owns`,
+    ).toBe(true);
     expect(after.get(owner!), where).toBe("rent");
   });
 });

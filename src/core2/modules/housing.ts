@@ -420,20 +420,21 @@ function awardsDailyByHousehold(
 }
 
 /**
- * Whether a household owns on day one, from its own money: what it could put
- * down (its cash and what its own pay set aside over its years as an adult)
- * covers the down payment a first-time buyer puts on the home its income
- * stands for (the town's typical home, scaled by the household's income as
- * every opening home is). The pace of setting aside is the buying engine's
- * own relationship: a household on the town's median pay with no cash covers
- * the down payment at the first-time buyer's median age. The home's price,
- * the pay and the cash are all the world's own, so no published
- * homeownership rate sets how many own (owner, Dec 7, 2026: "No real figures
- * in my game").
+ * Whether a household owns on day one, from its own money: what its own pay
+ * set aside over its years as an adult covers the down payment a first-time
+ * buyer puts on the home its income stands for (the town's typical home,
+ * scaled by the household's income as every opening home is). The pace of
+ * setting aside is the buying engine's own relationship: a household on the
+ * town's median pay covers the down payment at the first-time buyer's median
+ * age. What it saved bought its home in the past; the cash it holds today is
+ * what it has now, so a renter holding enough to buy weighs buying like any
+ * other (housing-buy.ts) rather than owning from day one. The home's price
+ * and the pay are the world's own, so no published homeownership rate sets
+ * how many own (owner, Dec 7, 2026: "No real figures in my game").
  */
 function ownsAtOpening(
   valueMinor: number,
-  household: { income: number; liquidMinor: number; adultYears: number },
+  household: { income: number; adultYears: number },
 ): boolean {
   const down = housingData.mortgage.downPayment.firstTime;
   const pace =
@@ -441,9 +442,7 @@ function ownsAtOpening(
     (pv("housingFirstTimeBuyerMedianAge") - pv("housingOwnerMinimumAge"));
   const setAside =
     household.income * DAYS_PER_YEAR * pace * Math.max(0, household.adultYears);
-  return (
-    valueMinor > 0 && household.liquidMinor + setAside >= valueMinor * down
-  );
+  return valueMinor > 0 && setAside >= valueMinor * down;
 }
 
 /**
@@ -596,14 +595,13 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       ? ((income + offset) / (medianIncome + offset)) **
         pv("housingRentIncomeElasticity")
       : 1;
-  // Who owns: each household holding the down payment on its own home. They
+  // Who owns: each household whose own saving bought the home its pay stands for. They
   // rank first, so the first `owners` in the rank are exactly those households.
   const holds = new Set(
     households
       .filter((row) =>
         ownsAtOpening(Math.round(medianValueMinor * incomeScale(row.income)), {
           income: row.income,
-          liquidMinor: row.liquidMinor,
           adultYears:
             Number(input.startedAt.slice(0, 4)) -
             row.oldest -
@@ -635,7 +633,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     tag: "ESTIMATED",
     asOf: input.startedAt,
     citation: housingData.source.citation,
-    estimatedFrom: `The town's own households: ${owners} of ${households.length} hold the down payment on their own home and own it, renters' median rent ${medianRentMinor} cents a month and the typical home ${medianValueMinor} cents from the town's median pay, each scaled by the household's income.`,
+    estimatedFrom: `The town's own households: ${owners} of ${households.length} saved the down payment on their own home over their years as adults and own it, renters' median rent ${medianRentMinor} cents a month and the typical home ${medianValueMinor} cents from the town's median pay, each scaled by the household's income.`,
   };
   const dueAt =
     addDays(
