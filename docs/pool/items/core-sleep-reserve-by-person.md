@@ -35,8 +35,10 @@ branch: claude/pool-core-sleep-reserve-by-person
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/work.ts, src/core2/free-block.ts, src/core2/data/parameters.json, src/core2/data/stopgaps/p8.json, data/research/core/atus-2025-sleep.json, scripts/core2-year/time-use.ts
+**Files.** src/core2/modules/work.ts, src/core2/free-block.ts, src/core2/data/parameters.json, src/core2/data/stopgaps/p8.json, scripts/core2-year/time-use.ts
 
 **Notes.** TODO
 
 Released (2026-11-11): Read and scoped, not built: the single reserve is read by guarded reads in work.ts, work-cash.ts, work-attendance.ts and free-block.ts (whose age-group reserve rows are cached per world from it) and by saved-trace and payroll tests that compute hours from it; a per-person reserve needs the readers and those replay tests moved together. Suggested first part: discretionaryHours in work.ts only, with the work-attendance reads left on the shared value and registered as the remaining stopgap. Continue on branch claude/pool-core-sleep-reserve-by-person.
+
+Dec 8 (F7, #11597, claude/project-thread-qg20a4): the owner's Dec 7 ruling (no real figures in play) rules out reading the ATUS group figures this item's fix names. Each person's sleep and day now come from their own causes (src/core2/day-hours.ts, src/core2/closeness.ts), and data/research/core/atus-2025-sleep.json is deleted; ATUS survives only as a check in tests/src/core2/day-hours.test.ts. A second session checks whether that meets this item's done-when.
