@@ -185,7 +185,9 @@ describe(`government operations laws are applied by their engines (seed ${seed})
             : wardPlace(attempt);
         // Wards are the only lines a commission draws in play: a place whose
         // council elects no seat by ward is redrawn without being built.
-        if (!localOfficesForPlace(drawn.key).some((o) => o.wardSeats)) {
+        if (
+          !localOfficesForPlace(drawn.key, drawn.seed).some((o) => o.wardSeats)
+        ) {
           tried.push(`${drawn.name} (${drawn.key}): council elects at large`);
           continue;
         }

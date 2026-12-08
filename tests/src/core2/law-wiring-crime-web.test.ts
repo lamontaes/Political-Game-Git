@@ -51,7 +51,7 @@ import {
 import { WORLD_METRICS_MODULE_ID } from "../../../src/core2/modules/world-metrics";
 import { WEB_LINKS } from "../../../src/core2/outcome-web-model";
 import { CASH_BAIL, safetyParameter } from "../../../src/core2/public-safety";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
@@ -353,8 +353,9 @@ describe("unemployment-to-vandalism and crime-level-to-vandalism reach the house
             seed,
             `law-wiring-crime-web:vandalism:${attempt}`,
           );
-          const people = publishedPlaceReferencePopulation(
+          const people = placeReferencePopulation(
             corePlaceByKey(place.key)?.sourceGeoid ?? place.key,
+            place.seed,
           )?.value;
           if (people !== undefined && people < MIN_VANDALISM_PEOPLE) {
             passed.push(`${place.name}, ${place.state}: ${people} people`);

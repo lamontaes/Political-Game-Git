@@ -25,10 +25,7 @@ import {
   POPULATION_VERSION,
 } from "../../../src/core2/population";
 import { realLocalities } from "../../../src/core2/places";
-import {
-  placeReferencePopulation,
-  publishedPlaceReferencePopulation,
-} from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { stableHash } from "../../../src/core2/kernel/ids";
 import { recordedTraitSource } from "../../../src/core2/trait-source";
 import type { CoreInput } from "../../../src/core2/types";
@@ -435,34 +432,34 @@ describe("real-place one-time population import", () => {
     ).toBe(cohort.people.length);
   }, 120_000);
 
-  it("opens a town smaller than the target at its real size", () => {
-    // A town of a few hundred to a few thousand people, drawn from all 56.
+  it("opens a town smaller than the target at its own size", () => {
+    // A town of a few hundred to a few thousand people in this world, drawn
+    // from all 56: its count is its own town century's (seeded).
+    const worldSeed = `${seed}:small`;
+    const ownOf = (place: { readonly sourceGeoid?: string | null }) =>
+      place.sourceGeoid
+        ? placeReferencePopulation(place.sourceGeoid, worldSeed)?.value
+        : undefined;
     const small = realLocalities()
       .filter((place) => {
-        const real = place.sourceGeoid
-          ? publishedPlaceReferencePopulation(place.sourceGeoid)?.value
-          : undefined;
-        return real !== undefined && real >= 300 && real < 3000;
+        const own = ownOf(place);
+        return own !== undefined && own >= 300 && own < 3000;
       })
       .sort((a, b) =>
         stableHash(`${seed}:small:${a.key}`).localeCompare(
           stableHash(`${seed}:small:${b.key}`),
         ),
       )[0]!;
-    // The world's own count of the town, drawn around the published one.
-    const real = placeReferencePopulation(
-      small.sourceGeoid!,
-      `${seed}:small`,
-    )!.value;
+    const own = ownOf(small)!;
     const cohort = buildPopulation({
-      seed: `${seed}:small`,
+      seed: worldSeed,
       startedAt,
       placeKey: small.key,
     });
     const people = residentsOf(cohort).length;
     // Whole households: the last one drawn may carry it a few past.
-    expect(people, small.key).toBeGreaterThanOrEqual(real);
-    expect(people - real, small.key).toBeLessThan(10);
+    expect(people, small.key).toBeGreaterThanOrEqual(own);
+    expect(people - own, small.key).toBeLessThan(10);
   });
 
   it("rejects invalid cohort sizes and nonlocality inputs before generation", () => {

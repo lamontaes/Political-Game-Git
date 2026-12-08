@@ -1,10 +1,11 @@
 /**
- * Group quarters (CTO, Nov 1: the population by place and type comes from
- * the Census and stays out of the rental market). In the played world
+ * Group quarters (CTO, Nov 1: they stay out of the rental market; the count
+ * by place and type is this world's own town century, since Dec 7). In the
+ * played world
  * (`buildBenchWorld`, two-level, every module installed), for a year:
  *
  * - each type's residents, counted rooms times their weight plus full people
- *   in rooms, are this world's share of the place's 2020 Census count;
+ *   in rooms, are the place's count in this world's town century;
  * - no room record ever holds a lease, a rent flow, rent arrears, an
  *   eviction case or a move, and each keeps its `group` dwelling;
  * - residents of institutions and military quarters hold no civilian job
@@ -45,7 +46,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import {
   outsideLaborForce,
   placeGroupQuarters,
-  publishedPlaceReferencePopulation,
+  placeReferencePopulation,
 } from "../../../src/core2/gov-rules/place-population";
 import { CountedStore, type GroupKey } from "../../../src/core2/counted-groups";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -68,17 +69,13 @@ import {
 } from "../../../src/core2/types";
 
 const INSTITUTIONS = ["adultCorrectional", "juvenile", "military"] as const;
-/** A place's published population, where it has one. */
-const publishedOf = (key: string) => {
+/** A place's people in this world (its town century), where it is a town. */
+const peopleOf = (key: string, seed: string) => {
   const sourceGeoid = corePlaceByKey(key)?.sourceGeoid;
   return sourceGeoid
-    ? publishedPlaceReferencePopulation(sourceGeoid)?.value
+    ? placeReferencePopulation(sourceGeoid, seed)?.value
     : undefined;
 };
-// A prison, juvenile facility or base big enough for the sample to hold at
-// least one of its residents: its share of the published population times
-// the sample (the target, or a tenth under the published count where that is
-// smaller, for this world's offset) is one person or more.
 const band = housingParameters.housingEvictionFilingRate.spread;
 /** A state's 2018 filing rate from the research file, by postal code. */
 const stateFilingRate = (usps: string | undefined) => {
@@ -142,7 +139,7 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
     },
   ];
   const title =
-    "place $key, world seed $worldSeed: each type's residents are its Census share, and no room rents, owes, is evicted, moves, works outside the labor force and an arrival is housed in a room only by the institution's waiting list";
+    "place $key, world seed $worldSeed: each type's residents are this world's own count, and no room rents, owes, is evicted, moves, works outside the labor force and an arrival is housed in a room only by the institution's waiting list";
   const run = ({
     key,
     worldSeed,
@@ -202,9 +199,9 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       ]);
     }
 
-    // Each type against this world's share of the Census count.
-    const census = placeGroupQuarters(key);
-    const published = publishedOf(key);
+    // Each type against this world's own count (its town century).
+    const census = placeGroupQuarters(key, worldSeed);
+    const published = peopleOf(key, worldSeed);
     const world = Number(core.placeMetadata?.referencePopulation);
     // The sample the opening drew (the target, or the whole town where it
     // is smaller) against the one the weight implies: whole households
@@ -239,8 +236,17 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
     }
     expect(opening.size, key).toBeGreaterThan(0);
     // The institution draw holds a prison's, a juvenile facility's or a
-    // base's residents, so the labor-force skips below are exercised.
-    if (institutions)
+    // base's residents, so the labor-force skips below are exercised, where
+    // this world's century put one there big enough for the sample to hold
+    // at least one of its residents (its share of the town times the sample
+    // is one person or more).
+    const holdsInstitution = INSTITUTIONS.some(
+      (type) => (census!.byType[type] * sampleSize) / world >= 1,
+    );
+    console.log(
+      `group-quarters: ${key} institutions this world's sample can hold: ${holdsInstitution}`,
+    );
+    if (institutions && holdsInstitution)
       expect(
         [...opening.values()].some((type) =>
           (INSTITUTIONS as readonly string[]).includes(type),
