@@ -464,7 +464,11 @@ function run(
     ).toBe(true);
     for (const l of city) {
       if (!l.row || l.setAside || l.level === "federal") continue;
-      const rows = current(applied(core, l.row.series), enactedOn).filter(
+      // Every row recorded under this level's law, whenever it started: a
+      // level already in force before the laws above took effect records its
+      // sellers at the first settlement after the world opens, before
+      // enactedOn, and keeps them open while the law stays in force.
+      const rows = applied(core, l.row.series).filter(
         (r) => r.lawId === l.row!.id,
       );
       // A row at a rate of zero or less taxes no sale (syncSalesTax collects
