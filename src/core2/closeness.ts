@@ -666,8 +666,12 @@ export function openingClosenessHours(
     "householdId" in other && core.households.has(other.householdId)
       ? tripHours(core as CoreState, actor.householdId, other.householdId)
       : p("zero");
+  // A person whose own week leaves no hours for a visit makes none (no
+  // visit and no trip: nothing to divide).
   const contactHours = near
-    ? (visit * visit) / (visit + p("two") * trip)
+    ? visit > p("zero")
+      ? (visit * visit) / (visit + p("two") * trip)
+      : p("zero")
     : p("kinContactHours");
   const contactRate = (hours: number) =>
     (p("kinContactsPerYearAtFull") * levelFromHours(p, hours) * contactHours) /
