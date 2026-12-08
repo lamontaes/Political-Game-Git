@@ -24,18 +24,19 @@ interface MonthRow {
   readonly hourlyEarnings?: number;
 }
 
-/** The economy's index reader for the law in force today, or none where the world keeps no economy. */
+/** The economy's index reader for the law in force today, or none where the world keeps no economy. `monthOf` reads a month the economy has made; the outlook passes its own months, still unlived. */
 export function taxIndexOf(
   api: CoreAPI,
   date: string = api.state.date,
+  monthOf: (month: string) => MonthRow | undefined = (month) =>
+    macroMonthAt(api, month),
 ): TaxIndex | undefined {
   if (!(api.state as CoreState).modules.has("macro")) return undefined;
   const year = Number(date.slice(0, 4));
   return (by, dollarYear) => {
     if (!(year > dollarYear)) return 1;
     // stopgapId: SG-WORLD-tax-index-january
-    const at = (y: number) =>
-      macroMonthAt(api, `${y}-01`) as MonthRow | undefined;
+    const at = (y: number) => monthOf(`${y}-01`);
     const field = by === "prices" ? "priceIndex" : "hourlyEarnings";
     const now = at(year)?.[field];
     const then = at(dollarYear)?.[field];

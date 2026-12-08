@@ -1,10 +1,14 @@
 /** The central bank's board: fictional people, real seats and terms, and each member's view of a rate decision. */
 import board from "./data/macro/board.json" with { type: "json" };
-import history from "./data/macro/history.json" with { type: "json" };
 import { getNameCorpus } from "./gov-rules/names-data";
 import { SeededRng } from "./kernel/rng";
 import { medianTransactionBalance } from "./starting-cash";
-import type { MacroMonth, MacroParameter } from "./macro-model";
+import {
+  centuryMonths,
+  yearPriceIndex,
+  type MacroMonth,
+  type MacroParameter,
+} from "./macro-model";
 import type {
   ActOffer,
   ActionDefinition,
@@ -38,8 +42,6 @@ export interface BoardOpening {
   members: BoardMember[];
 }
 
-const CPI = new Map(history.annualCpi.map((row) => [row.year, row.index]));
-
 function isoDate(year: number, month: number, day: number): string {
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
@@ -52,20 +54,24 @@ function dayBefore(date: string): string {
 
 /**
  * Learning-from-experience weighted mean of the annual inflation a person
- * lived through before `year` (Malmendier and Nagel 2016): recent years count
- * more, by the recorded weighting exponent.
+ * lived through before `year` (Malmendier and Nagel 2016), in this world's own
+ * century of prices: recent years count more, by the recorded weighting
+ * exponent. Years before the century or after its opening are not counted.
  */
 export function experiencedInflationPct(
   birthYear: number,
   year: number,
+  world: Pick<CoreInput, "seed" | "startedAt">,
   p: MacroParameter,
 ): number {
+  const months = centuryMonths(world.startedAt, world.seed, p);
+  const price = (at: number) => yearPriceIndex(months, at, p);
   const age = year - birthYear;
   let weighted = p("zero"),
     total = p("zero");
   for (let back = p("one"); back < age; back++) {
-    const now = CPI.get(year - back),
-      before = CPI.get(year - back - p("one"));
+    const now = price(year - back),
+      before = price(year - back - p("one"));
     if (now === undefined || before === undefined) continue;
     const weight = ((age - back) / age) ** p("macroExperienceWeightShape");
     weighted += weight * (now / before - p("one")) * p("macroHundred");
@@ -208,7 +214,12 @@ export function generateBoard(
       id: `member:${seat.seatId}`,
       personId,
       career,
-      experiencedInflationPct: experiencedInflationPct(birthYear, startYear, p),
+      experiencedInflationPct: experiencedInflationPct(
+        birthYear,
+        startYear,
+        input,
+        p,
+      ),
       source,
     });
   }
@@ -301,10 +312,11 @@ export function nextTerm(
 
 /** Seeded generation of who could fill a seat; who is chosen is the appointer's decision. */
 export function boardCandidates(
-  seed: string,
+  world: Pick<CoreInput, "seed" | "startedAt">,
   vacancy: BoardVacancy,
   p: MacroParameter,
 ): BoardCandidate[] {
+  const seed = world.seed;
   const corpus = getNameCorpus();
   const year = Number(vacancy.termStartsAt.slice(0, 4));
   const source: Source = {
@@ -339,7 +351,12 @@ export function boardCandidates(
         source,
       },
       career: rng.pick(board.careers),
-      experiencedInflationPct: experiencedInflationPct(birthYear, year, p),
+      experiencedInflationPct: experiencedInflationPct(
+        birthYear,
+        year,
+        world,
+        p,
+      ),
     };
   });
 }

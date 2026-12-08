@@ -1,38 +1,195 @@
 {
-  "regionalWorldUnemploymentSpreadPoints": {
-    "value": 0.5,
+  "regionalSectorUnemploymentWeightConstruction": {
+    "value": 1.6,
+    "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "How far a state's unemployment rate sits from its published LAUS rate beyond the nation's move: about the typical 12-month change in a state's rate relative to the nation's (BLS LAUS state series, 2010-2024).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published state series is the center; a state's offset is drawn once from the world's seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, on top of the world's national offset.",
+    "citation": "How much more or less likely a worker whose last job was in construction is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
     "spread": {
-      "low": 0.25,
-      "high": 1.0,
-      "unit": "percentage points",
-      "citation": "BLS LAUS state unemployment rates; src/core2/data/regional/regions.json series."
+      "low": 1.3,
+      "high": 2.0,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
     }
   },
-  "regionalWorldLevelSpreadShare": {
-    "value": 0.02,
+  "regionalSectorUnemploymentWeightMiningLogging": {
+    "value": 1.2,
+    "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "How far a state's payroll jobs and hourly pay sit from their published CES levels beyond the nation's move: about a year of a state's growth relative to the nation's (BLS CES state series).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published state series is the center; a state's offset is drawn once from the world's seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, on top of the world's national offset.",
+    "citation": "How much more or less likely a worker whose last job was in mining and logging is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
     "spread": {
-      "low": 0.01,
-      "high": 0.04,
-      "unit": "share of the published level",
-      "citation": "BLS CES state jobs and average hourly earnings; src/core2/data/regional/regions.json series."
+      "low": 0.8,
+      "high": 1.6,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
     }
   },
-  "regionalWorldPriceLevelSpreadPoints": {
+  "regionalSectorUnemploymentWeightManufacturing": {
+    "value": 0.95,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in manufacturing is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.8,
+      "high": 1.2,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightTradeTransportUtilities": {
     "value": 1.0,
+    "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "How far a state's or metro's regional price parity sits from BEA's published one: about BEA's year-to-year revision and change in a state's RPP (BEA Regional Price Parities, 2008-2023).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published state series is the center; a state's offset is drawn once from the world's seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, on top of the world's national offset.",
+    "citation": "How much more or less likely a worker whose last job was in trade, transportation and utilities is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.9,
+      "high": 1.1,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightInformation": {
+    "value": 0.85,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in information is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.7,
+      "high": 1.0,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightFinancial": {
+    "value": 0.6,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in financial activities is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
     "spread": {
       "low": 0.5,
-      "high": 2.0,
-      "unit": "RPP points (nation = 100)",
-      "citation": "BEA Regional Price Parities by state and metro."
+      "high": 0.75,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightProfessionalBusiness": {
+    "value": 1.05,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in professional and business services is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.9,
+      "high": 1.2,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightEducationHealth": {
+    "value": 0.7,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in education and health services is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.6,
+      "high": 0.8,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightLeisureHospitality": {
+    "value": 1.45,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in leisure and hospitality is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 1.25,
+      "high": 1.7,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightOtherServices": {
+    "value": 1.0,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in other services is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.85,
+      "high": 1.15,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalSectorUnemploymentWeightGovernment": {
+    "value": 0.55,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much more or less likely a worker whose last job was in government is to be out of work than the average worker: the sector's unemployment rate over the all-industry rate, BLS Current Population Survey, unemployment rate by industry of last job (wage and salary workers), annual averages 2000-2019. A relationship strength, not a value the game shows: a region's opening rate is its own world's national rate times its industry mix's weight over the nation's.",
+    "estimatedFrom": "The ratio of the sector's CPS rate to the all-industry rate, averaged over 2000-2019 and rounded to the nearest 0.05.",
+    "spread": {
+      "low": 0.45,
+      "high": 0.65,
+      "unit": "times the all-industry unemployment rate",
+      "citation": "An estimated band for how far the sector's ratio moves from year to year around its 2000-2019 average; not yet checked year by year against the CPS tables."
+    }
+  },
+  "regionalPriceIncomeElasticity": {
+    "value": 0.4,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an area's price level follows its income: across U.S. states and metro areas, the log of BEA's regional price parity rises about 0.3 to 0.5 for each log unit of per-capita personal income relative to the nation (BEA Regional Price Parities against BEA per-capita personal income, 2008-2023). Calibration of the relationship only: a region's opening price level is its income against the nation's to this power, scaled so the nation's people-weighted level is 100; no published price parity is played.",
+    "estimatedFrom": "The slope of log price parity on log relative income across areas, taken near the middle of the published range.",
+    "spread": {
+      "low": 0.3,
+      "high": 0.5,
+      "unit": "log price level per log relative income",
+      "citation": "An estimated range for the cross-area slope; not yet refit year by year against BEA's 2008-2023 parities."
+    }
+  },
+  "regionalUnemploymentIncomeElasticity": {
+    "value": 1.0,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an area's unemployment runs above the nation's as its income runs below: the wage curve (Blanchflower and Oswald 1994, The Wage Curve, MIT Press; elasticity of local pay to local unemployment about -0.1) read the other way, with the cross-state spread of unemployment against per-capita income (BLS LAUS against BEA per-capita personal income, 2000-2019) as the check. A relationship strength only: no published rate is played.",
+    "estimatedFrom": "Set so the states' unemployment against the nation's spans about 0.6 to 1.35 times, with the middle half within about 0.94 to 1.12, near the cross-state spread in calm years (BLS LAUS, 2015-2019); the wage curve alone, inverted, would give a far larger slope, since it holds the place fixed.",
+    "spread": {
+      "low": 0.6,
+      "high": 1.4,
+      "unit": "log unemployment per log relative income",
+      "citation": "Estimated range; refit against the cross-state spread when the regional lives run their own century."
+    }
+  },
+  "regionalMixCycleResponse": {
+    "value": 0.1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How much further apart the sectors' unemployment runs per point of national output below normal: the sectors whose workers are most often out of work (construction, leisure and hospitality, mining) are also the ones a downturn hits hardest (Hoynes, Miller and Schaller 2012, Who suffers during recessions?, Journal of Economic Perspectives 26(3)).",
+    "spread": {
+      "low": 0.05,
+      "high": 0.2,
+      "unit": "log exponent per point of output gap",
+      "citation": "Chosen so a 3-point downturn widens the sector spread by about a third (Hoynes, Miller and Schaller 2012, the 2007-09 recession)."
+    }
+  },
+  "regionalPriceSlackElasticity": {
+    "value": 0.1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How much lower an area's prices run when its unemployment runs above the nation's, per log unit: the regional Phillips curve (Hazell, Herreno, Nakamura and Steinsson 2022, The slope of the Phillips curve: evidence from U.S. states, QJE 137(3)) finds prices of local goods, mostly housing, respond to local slack.",
+    "spread": {
+      "low": 0.05,
+      "high": 0.2,
+      "unit": "log price level per log relative unemployment",
+      "citation": "Estimated range from the state-level slope, cumulated over a few years; not refit."
     }
   }
 }

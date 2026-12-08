@@ -3785,6 +3785,18 @@
       "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
     },
     {
+      "old": "src/core2/data/macro/history.json",
+      "now": "src/core2/macro-model.ts centuryMonths: each world's own economy, run a month at a step from January 1925; the published series stay as calibration only in data/research/macro/series/, and the 1990-2026 band check is scripts/core2/tooling/macro-bands.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every number comes from the world's own simulation run from 1925."
+    },
+    {
+      "old": "src/core2/data/regional/territories.json",
+      "now": "src/core2/regional-model.ts openingRegionMonths: the island areas open on their own world's national rate, pay and price level from the century run",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; the published island-area rates are deleted."
+    },
+    {
       "old": "data/research/outcome-web/placeholder-ledger.json",
       "now": "nothing stands in its place: each kept outcome's opening level is made by the world (src/core2/modules/outcome-web.ts openingLevel), so no state needs a stand-in published level",
       "when": "2026-12-07",
