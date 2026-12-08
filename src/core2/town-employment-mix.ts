@@ -20,8 +20,11 @@
 
 import { placeCountyGeoids } from "./place-map";
 import { corePlaceByJurisdictionId } from "./place-lookup";
-import { centuryMonths, type MacroParameter } from "./macro-model";
-import { MACRO_PARAMETERS } from "./macro-reads";
+import {
+  centuryMonths,
+  MACRO_PARAMETERS,
+  type MacroParameter,
+} from "./macro-model";
 import { parameter } from "./parameters";
 import { seededUnit } from "./seeded";
 import growth from "./data/jobs/industry-growth.json" with { type: "json" };
