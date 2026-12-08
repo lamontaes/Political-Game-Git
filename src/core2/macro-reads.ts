@@ -2,10 +2,11 @@
 import type { CountryState } from "./country-model";
 import type { MacroMonth } from "./macro-model";
 import type { CoreAPI, CoreState } from "./types";
-import { default as macroParameters } from "./data/macro/parameters.json";
-import { default as countryParameters } from "./data/country/parameters.json";
-import type { Parameter } from "./parameters";
-import { type NationFigures, type MacroParameter } from "./macro-model";
+import {
+  MACRO_PARAMETERS,
+  type NationFigures,
+  type MacroParameter,
+} from "./macro-model";
 
 /** The module's id, written here (the engine's own file names the same string) so a door reads the table without loading the engine. A door that named the wrong table fails `economy-reads.test.ts`, which reads each door in a played world. */
 const MACRO_MODULE_ID = "macro";
@@ -100,11 +101,7 @@ export function rateMeetingOf(
     { fromRatePct: number; toRatePct: number } | undefined;
 }
 
-/** The national economy's numbers: the central bank's and the published past's, and the country tier's (data/country). */
-export const MACRO_PARAMETERS = {
-  ...macroParameters,
-  ...countryParameters,
-} as unknown as Readonly<Record<string, Parameter>>;
+export { MACRO_PARAMETERS };
 
 export const STATE_ID = "macro:state";
 

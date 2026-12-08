@@ -51,7 +51,6 @@ import {
   LIVING_COSTS_SOURCE,
 } from "./reference/living-costs-data";
 import { openingOrganizationProfiles } from "./opening-org-profiles";
-import { TOWN_EMPLOYMENT_META } from "./reference/town-employment.generated";
 import {
   nationalMedianAnnualWage,
   townJobRate,
@@ -977,7 +976,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   );
   const employmentSource = estimatedSource(
     startedAt,
-    `${TOWN_EMPLOYMENT_META.countyBusinessPatterns.source} ${TOWN_EMPLOYMENT_META.publicEmployment.source} src/core2/opening-town-jobs.ts`,
+    "src/core2/data/jobs/industry-growth.json src/core2/opening-town-jobs.ts",
     "Existing deterministic matcher and authored workplace/role mix, interpreted as an opening estimate; employment vintages are not observed opening-day jobs.",
   );
   const roles = new Map(

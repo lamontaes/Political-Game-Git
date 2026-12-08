@@ -85,7 +85,7 @@ it("opens a town with the county's kinds of work and openings a player can be of
         );
       if (staffed) kinds.add(kind);
     }
-    const county = townWorkplaceWeights(town as EntityId);
+    const county = townWorkplaceWeights(town as EntityId, core);
     const countyHealth = [...HEALTH].some((key) => (county.get(key) ?? 0) > 0);
     expect(
       kinds.size,
