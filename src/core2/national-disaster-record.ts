@@ -3,8 +3,9 @@
  * is sized by (src/core2/data/disasters/damage.json). Shared by the town's
  * disasters engine (modules/disasters.ts) and the rest of the country's
  * (modules/national-events.ts), so both size a disaster by the same rule: the
- * hazard's homes damaged per resident of the places it reached, moved by the
- * warming; a damaged home's repairs a share of its value; household aid and
+ * hazard's homes damaged per resident of the places it reached, times how
+ * hard it hit each (the county's hazard record for the season and against the
+ * other counties', climate.ts `hazardIntensity`), moved by the warming; a damaged home's repairs a share of its value; household aid and
  * the public repair cost per dollar of home damage; and the federal share of
  * that public cost from the law in force. Every amount comes from the world's
  * own residents, homes and laws (owner, Dec 7, 2026: no real figures).
@@ -108,7 +109,7 @@ export interface NationalEventRow {
   readonly struckPopulation: number;
   /** The people living in the state, from the world's regions. */
   readonly statePopulation: number;
-  /** Homes it damaged: the struck residents times the hazard's damage per resident, moved by the warming. */
+  /** Homes it damaged: each struck county's residents times the hazard's damage per resident and how hard it hit there (its hazard record), moved by the warming. */
   readonly damagedHomes: number;
   /** What a damaged home was worth in the world the day it began (set that day). */
   readonly homeValueMinor?: number;

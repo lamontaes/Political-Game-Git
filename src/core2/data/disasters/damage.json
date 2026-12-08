@@ -145,5 +145,22 @@
     "tag": "TUNABLE",
     "citation": "How much of a whole disaster a county's own exposure must hold for a disaster that begins in another county of its state to reach it too: a county nearer to its next disaster than to its last is struck with its neighbors. Half is the rounding point, so over the years each county is struck as often as its own exposure says.",
     "estimatedFrom": "The rounding point; no source sizes it."
+  },
+  "intensity": {
+    "about": "How hard one disaster hits, against its hazard's mean damage per resident (src/core2/modules/climate.ts hazardIntensity, read by the town's disasters and the rest of the country's). It comes from the struck county's own hazard record: a disaster in the season its county's record says the hazard strikes most, and in a county the hazard strikes more often than the country's other counties, is a stronger one. Each is a sliding power of the record's own share (no step), and the two together are divided by their mean over every disaster the record makes, so the hazard's damage over the years keeps its mean. The two strengths are the powers.",
+    "seasonConcentration": {
+      "role": "coefficient",
+      "value": 1.5,
+      "tag": "ESTIMATED",
+      "citation": "NOAA Hurricane Research Division, Tropical Cyclone FAQ: the Atlantic hurricane season's activity is concentrated from mid-August to late October, the months that bring most of its major hurricanes; Roth Tran and Wilson 2023 (FRBSF Working Paper 2020-34), p. 7 and p. 24 to 26, for the damage percentiles the power is fitted to (src/core2/data/disasters/severity.json, regional-shock.json).",
+      "estimatedFrom": "Fitted with countyProneness so the disasters the hazard record makes, weighted by how often each county's record makes them in each season, put about 8 percent above the severity ramp's low end (FEMA's 90th percentile of homes damaged per resident), about 4.5 percent above its high end (the 95th percentile), and their 99th percentile at about 0.33 homes damaged per resident (regional-shock.json worstDamagedHomesPerResident, the 99th percentile). Real figures only check the fit; the power is the strength of the season's share on the damage."
+    },
+    "countyProneness": {
+      "role": "coefficient",
+      "value": 3.5,
+      "tag": "ESTIMATED",
+      "citation": "Roth Tran and Wilson 2023 (FRBSF Working Paper 2020-34), p. 7 and p. 24 to 26: damages per capita are heavily skewed, the 95th and 99th percentiles far above the 90th; the power is fitted to those percentiles as measured on FEMA's household figures (src/core2/data/disasters/severity.json, regional-shock.json).",
+      "estimatedFrom": "Fitted with seasonConcentration (see its estimatedFrom) over the hazard record (src/core2/data/climate/hazard-history.json): the county's disasters of the hazard over the mean of the counties the hazard has struck, to this power."
+    }
   }
 }

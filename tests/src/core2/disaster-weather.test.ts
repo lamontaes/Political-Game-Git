@@ -17,7 +17,10 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { hazardFactor } from "../../../src/core2/modules/climate";
+import {
+  hazardFactor,
+  hazardIntensity,
+} from "../../../src/core2/modules/climate";
 import {
   damagedHomesOf,
   disasterAssistancePaid,
@@ -69,10 +72,20 @@ describe(`the town's disasters from the world (seed ${seed})`, () => {
     advanceCore(core, makeIsoDate(disaster.begins));
     const begun = townDisasters(api).find((row) => row.id === disaster.id)!;
     expect(begun.residents ?? 0, where).toBeGreaterThan(0);
+    // How hard it hits comes from the county's hazard record for the month
+    // its exposure crossed, and sizes the damage per resident.
+    expect(begun.intensity, where).toBe(
+      hazardIntensity(
+        disaster.county,
+        disaster.hazard,
+        Number(disaster.begins.slice(5, 7)),
+      ),
+    );
     expect(begun.damagedHomes, where).toBe(
       Math.round(
         begun.residents! *
           damage.damagedHomesPerResident.value *
+          begun.intensity! *
           hazardFactor(api, disaster.hazard),
       ),
     );

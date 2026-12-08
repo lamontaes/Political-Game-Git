@@ -12,7 +12,9 @@
  *
  * What it does: on the day it begins it is a public, newsworthy event in
  * town. The homes it damaged are the town's residents times the hazard's
- * homes damaged per resident, moved by the warming; the owners' homes marked
+ * homes damaged per resident, times how hard it hits (`hazardIntensity`: the
+ * county's hazard record for the season it began in and against the other
+ * counties'), moved by the warming; the owners' homes marked
  * damaged are the weakest kinds and then the cheapest. Each damaged home's
  * repairs are a share of the home's own value, its household's aid a share of
  * the repairs, and the public repair cost a share of the town's home damage
@@ -39,7 +41,12 @@ import type {
 import { OFFICES_MODULE_ID, townSeats } from "../offices-reads";
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { seededUnit } from "../seeded";
-import { hazardFactor, hazardRate, type Hazard } from "./climate";
+import {
+  hazardFactor,
+  hazardIntensity,
+  hazardRate,
+  type Hazard,
+} from "./climate";
 import type { ModuleRow } from "../module-data";
 import { dwellingKind, ownedHomes } from "../housing-reads";
 import {
@@ -83,6 +90,8 @@ export interface Disaster {
   /** Whether it reached the whole state (the town's own disasters are the county's). */
   readonly statewide: boolean;
   readonly county: string;
+  /** How hard it hits against its hazard's mean damage per resident (1 = the mean), from the county's hazard record for the month its exposure crossed. */
+  readonly intensity?: number;
   /** Filled on the day it begins: the town's residents, the homes it damaged, their damage and the public repair cost, cents. */
   readonly residents?: number;
   readonly damagedHomes?: number;
@@ -109,8 +118,19 @@ const runtimes = new WeakMap<CoreState, Runtime>();
 
 /** The town's county code, from its recorded county name and state. */
 export function countyCode(core: CoreState): string | undefined {
-  const state = placeStateKey(core.placeMetadata.placeKey ?? "");
-  const named = core.placeMetadata.countyNames?.split(", ")[0]?.toLowerCase();
+  return countyCodeOf(
+    core.placeMetadata.placeKey ?? "",
+    core.placeMetadata.countyNames,
+  );
+}
+
+/** A place's county code, from its place key and recorded county names (the first county named). */
+export function countyCodeOf(
+  placeKey: string,
+  countyNames: string | undefined,
+): string | undefined {
+  const state = placeStateKey(placeKey);
+  const named = countyNames?.split(", ")[0]?.toLowerCase();
   if (!state || !named) return undefined;
   const usps = state.replace(/^US-/, "");
   for (const [geoid, name, rowState] of lookup.counties.rows as [
@@ -244,6 +264,7 @@ function makeWeather(api: CoreAPI, rt: Runtime): void {
         ),
         statewide: false,
         county: rt.county,
+        intensity: hazardIntensity(rt.county, hazard, monthNumber),
       };
       moduleTable(api, "disasters").put(disaster as unknown as ModuleRow);
     }
@@ -410,7 +431,8 @@ function executivesOf(api: CoreAPI): readonly PersonId[] {
 
 /**
  * The day a disaster begins: its damage is sized from the town (its residents
- * times the hazard's homes damaged per resident, moved by the warming; the
+ * times the hazard's homes damaged per resident, times how hard it hits from
+ * the county's hazard record, moved by the warming; the
  * town's home values; the public cost per dollar of home damage; the federal
  * share under the law in force), kept on its record, and the event goes out.
  */
@@ -422,9 +444,17 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   api.stopgap(INTENSITY_STOPGAP);
   const damage = hazardDamage(disaster.hazard);
   const residents = Math.round(townResidents(core, town));
+  const intensity =
+    disaster.intensity ??
+    hazardIntensity(
+      disaster.county,
+      disaster.hazard,
+      Number(disaster.begins.slice(5, 7)),
+    );
   const homes = Math.round(
     residents *
       (damage?.damagedHomesPerResident.value ?? 0) *
+      intensity *
       hazardFactor(api, disaster.hazard),
   );
   const owned = ownedHomes(api, town);
@@ -442,6 +472,7 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   const filled: Disaster = {
     ...disaster,
     residents,
+    intensity,
     damagedHomes: homes,
     homeDamageMinor,
     publicCostMinor: Math.round(
@@ -471,7 +502,7 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
     },
     source: source(
       api,
-      `Disaster ${disaster.number} (${disaster.type}) in county ${disaster.county}, beginning ${disaster.begins}, declared ${disaster.declared}: ${homes} homes damaged of ${residents} residents.`,
+      `Disaster ${disaster.number} (${disaster.type}) in county ${disaster.county}, beginning ${disaster.begins}, declared ${disaster.declared}: ${homes} homes damaged of ${residents} residents, at ${intensity.toFixed(3)} times the hazard's mean from the county's hazard record.`,
     ),
   });
   markDamaged(api, filled, town, homes);

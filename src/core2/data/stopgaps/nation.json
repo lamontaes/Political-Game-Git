@@ -241,13 +241,13 @@
   {
     "id": "SG-NATION-disaster-intensity",
     "kind": "missing-mechanic",
-    "file": "src/core2/national-disaster-record.ts",
+    "file": "src/core2/modules/climate.ts",
     "line": 1,
-    "whatItFakes": "Every disaster of a hazard damages the hazard's mean share of homes per resident of the places it reaches (src/core2/data/disasters/damage.json), moved only by the warming. One storm's, flood's or fire's own strength is not simulated, so no disaster stands out from its hazard's mean: the severe tail (the 90th to 99th percentile of damage that the town's severity ramp and the regional jobs loss answer most to) does not happen.",
-    "why": "No dice: one disaster's strength needs a cause the world keeps (a simulated weather record of wind, rain and fuel), and none is built.",
+    "whatItFakes": "How hard one disaster hits comes from its county's hazard record alone (climate.ts hazardIntensity): the season's share of the county's record and the county's record against the other counties', each a sliding power fitted so the record's disasters spread like FEMA's damage per resident (src/core2/data/disasters/damage.json intensity). Two disasters of a hazard that begin in the same county and season hit equally hard; one storm's, flood's or fire's own wind, rain or fuel is not simulated, and no town's preparedness or building codes move it.",
+    "why": "No dice: one disaster's own strength needs a cause the world keeps, and the world keeps no weather record of each storm, flood or fire, nor a town's preparedness spending.",
     "addedBy": "Job 6 (no real figures)",
     "addedAt": "2026-12-07",
-    "replacement": "A weather record per hazard event (wind speed, rainfall, fire weather) from the climate engine, sizing each disaster's damage per resident.",
+    "replacement": "A weather record per hazard event (wind speed, rainfall, fire weather) from the climate engine, and the town's preparedness and building codes in force, sizing each disaster's damage per resident.",
     "status": "open"
   },
   {

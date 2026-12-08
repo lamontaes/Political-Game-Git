@@ -269,6 +269,19 @@ function countyContexts(place: CorePlace): readonly CountyContext[] {
   return rows;
 }
 
+/**
+ * The counties a place lies in, by their names, as the world records them on
+ * its metadata (`countyNames`); empty where the place has none or is unknown.
+ */
+export function placeCountyNames(placeKey: string): string {
+  const place = corePlaceByKey(placeKey);
+  return place
+    ? countyContexts(place)
+        .map((county) => county.place.displayName)
+        .join("; ")
+    : "";
+}
+
 /** The minimum wage in force on a date at a place, from the starting law, in dollars an hour; null where none is recorded. */
 
 /** An initialization identity choice among real records, never a behavioral roll. */
@@ -1632,9 +1645,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       }),
       placeKey: place.key,
       placeName: place.displayName,
-      countyNames: counties
-        .map((county) => county.place.displayName)
-        .join("; "),
+      countyNames: placeCountyNames(place.key),
       countyBasis: counties.length
         ? "recorded-geography-or-declared-county-equivalent"
         : "not-established",

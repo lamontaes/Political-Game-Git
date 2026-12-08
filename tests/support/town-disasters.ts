@@ -12,18 +12,21 @@
 import { drawPlace } from "../../scripts/core2-year/place";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
-import { advanceCore, createLifeCore } from "../../src/core2/life";
+import { advanceCore } from "../../src/core2/life";
 import {
   recordedHazardRate,
   type Hazard,
 } from "../../src/core2/modules/climate";
 import {
-  countyCode,
+  countyCodeOf,
   townDisasters,
   type Disaster,
 } from "../../src/core2/modules/disasters";
-import { DISASTER_HAZARDS } from "../../src/core2/national-disaster-record";
-import { buildPopulation } from "../../src/core2/population";
+import {
+  crossingDay,
+  DISASTER_HAZARDS,
+} from "../../src/core2/national-disaster-record";
+import { placeCountyNames } from "../../src/core2/population";
 import { seededUnit } from "../../src/core2/seeded";
 import { coreAPI } from "../../src/core2/state";
 import type { CoreState } from "../../src/core2/types";
@@ -32,11 +35,23 @@ import type { CoreState } from "../../src/core2/types";
 const nextMonth = (month: string) =>
   addDays(makeIsoDate(`${month}-01`), 32).slice(0, "YYYY-MM".length);
 
+/** Which of the disasters a county's exposure builds a test can use: its county, hazard, the month it builds up in and the day it begins. */
+export type AcceptDisaster = (
+  county: string,
+  hazard: Hazard,
+  month: string,
+  begins: string,
+) => boolean;
+
+/** The last day of a month ("YYYY-MM"). */
+const lastDayOf = (month: string) =>
+  Number(addDays(makeIsoDate(`${nextMonth(month)}-01`), -1).slice(8, 10));
+
 /**
  * The first month, from `from` and up to `months` months on, in which the
- * county's exposure to one of `hazards` builds a whole disaster, as the
- * disasters engine builds it from the world's seed (at the hazard record's
- * own level). Null when none does in the horizon.
+ * county's exposure to one of `hazards` builds a whole disaster that `accept`
+ * takes, as the disasters engine builds it from the world's seed (at the
+ * hazard record's own level). Null when none does in the horizon.
  */
 export function predictTownDisaster(
   seed: string,
@@ -44,10 +59,13 @@ export function predictTownDisaster(
   from: string,
   months: number,
   hazards: readonly Hazard[] = DISASTER_HAZARDS,
+  accept: AcceptDisaster = () => true,
 ): { hazard: Hazard; month: string } | null {
+  const opened = gameStartDate();
   let best: { hazard: Hazard; month: string } | null = null;
   for (const hazard of hazards) {
     let expected: number | undefined;
+    let fired = 0;
     let month = from;
     for (let i = 0; i < months; i++, month = nextMonth(month)) {
       const rate = recordedHazardRate(county, hazard, Number(month.slice(5)));
@@ -55,11 +73,22 @@ export function predictTownDisaster(
         if (rate <= 0) continue;
         expected = seededUnit(seed, `town-exposure-start:${county}:${hazard}`);
       }
+      const before = expected;
       expected += rate;
-      if (expected >= 1) {
-        if (!best || month < best.month) best = { hazard, month };
-        break;
+      let found = false;
+      // Each whole disaster it crosses this month, on the day the engine
+      // gives it (one that would begin before the world opened begins the
+      // day after).
+      for (; fired + 1 <= expected && !found; fired += 1) {
+        const day = crossingDay(before, rate, fired + 1, lastDayOf(month));
+        const onDay = `${month}-${String(day).padStart(2, "0")}`;
+        const begins = onDay > opened ? onDay : addDays(makeIsoDate(opened), 1);
+        if (accept(county, hazard, month, begins)) {
+          if (!best || month < best.month) best = { hazard, month };
+          found = true;
+        }
       }
+      if (found) break;
     }
   }
   return best;
@@ -76,9 +105,10 @@ export interface DrawnTown {
 
 /**
  * Draws places from all 56 under `drawSeed` until one whose county the world
- * strikes within `months` months of the game's start (with one of `hazards`),
- * read from a small probe of the place; the `skip` draws before are passed
- * over, so a test can look past a town it could not use.
+ * strikes within `months` months of the game's start (with one of `hazards`,
+ * and a disaster `accept` takes), read from the place's recorded counties; the
+ * `skip` draws before are passed over, so a test can look past a town it
+ * could not use.
  */
 export function drawStruckTown(
   drawSeed: string,
@@ -88,27 +118,23 @@ export function drawStruckTown(
     maxDraws: number;
     hazards?: readonly Hazard[];
     skip?: number;
+    accept?: AcceptDisaster;
   },
 ): DrawnTown {
   const from = gameStartDate().slice(0, "YYYY-MM".length);
   for (let draw = options.skip ?? 0; draw < options.maxDraws; draw++) {
     const place = drawPlace(`${drawSeed}:${draw}`, salt);
-    const probe = createLifeCore(
-      buildPopulation({
-        seed: place.seed,
-        placeKey: place.key,
-        startedAt: gameStartDate(),
-        minimumPeople: 30,
-      }),
-    );
-    const county = countyCode(probe);
+    // The county the world records for the place, and the seed it opens on
+    // (the place's own), read without building its people.
+    const county = countyCodeOf(place.key, placeCountyNames(place.key));
     if (!county) continue;
     const next = predictTownDisaster(
-      probe.seed,
+      place.seed,
       county,
       from,
       options.months,
       options.hazards,
+      options.accept,
     );
     if (!next) continue;
     return {

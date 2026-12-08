@@ -14,8 +14,9 @@
  * county it reaches has had one more. Nothing is drawn and nothing is typed;
  * the same laws give the same disasters, and a world with other laws differs
  * by its exposures. The homes it damaged are the struck counties' people (the
- * world's regions) times the hazard's homes damaged per resident, moved by the
- * warming (src/core2/data/disasters/damage.json). Each disaster is one result
+ * world's regions) times the hazard's homes damaged per resident, each county's
+ * times how hard it hits there (`hazardIntensity`, its hazard record for the
+ * month), moved by the warming (src/core2/data/disasters/damage.json). Each disaster is one result
  * row on its day and a public `national.disaster` record for
  * national:<state>. The town's own disaster stays the disasters engine's
  * (`hazard.disaster`). Its aid is built on open from the world's own homes and
@@ -27,6 +28,7 @@ import { seededUnit } from "../seeded";
 import {
   countiesWithHazards,
   hazardFactor,
+  hazardIntensity,
   recordedHazardRate,
 } from "./climate";
 import { lawInForce, LAWS_MODULE_ID } from "./laws-reads";
@@ -318,10 +320,22 @@ function putDisaster(
     (n, county) => n + countyPeople(county),
     0,
   );
+  // Each county it reached takes the hazard's damage per resident times how
+  // hard it hits there (its own hazard record for the month), by the warming.
   const perResident =
     (hazardDamage(at.hazard)?.damagedHomesPerResident.value ?? 0) *
     hazardFactor(api, at.hazard);
-  const damagedHomes = Math.round(struckPopulation * perResident);
+  const monthNumber = Number(at.month.slice(5, 7));
+  const damagedHomes = Math.round(
+    at.reached.reduce(
+      (n, county) =>
+        n +
+        countyPeople(county) *
+          perResident *
+          hazardIntensity(county, at.hazard, monthNumber),
+      0,
+    ),
+  );
   const disasterNumber = nextNumber(api);
   putEvent(
     api,

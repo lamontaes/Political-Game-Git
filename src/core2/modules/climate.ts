@@ -26,6 +26,7 @@
  */
 import emissions from "../data/climate/emissions.json" with { type: "json" };
 import history from "../data/climate/hazard-history.json" with { type: "json" };
+import damageData from "../data/disasters/damage.json" with { type: "json" };
 import lookup from "../data/places/place-lookup.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
 import type { ModuleRow } from "../module-data";
@@ -266,6 +267,92 @@ export function hazardRate(
 ): number {
   return (
     recordedHazardRate(countyGeoid, hazard, month) * hazardFactor(api, hazard)
+  );
+}
+
+/** A county's disasters of a hazard over the record's years, summed over the seasons. */
+const recordTotal = (cell: readonly number[] | undefined) =>
+  cell ? cell.reduce((n, count) => n + count, 0) : 0;
+
+/**
+ * How hard a disaster of a hazard hits in a county in a calendar month, before
+ * it is divided by its mean: the season's share of the county's record for the
+ * hazard (its season count over an even quarter) to the season power, times
+ * the county's record over the mean of the counties the hazard has struck to
+ * the proneness power (damage.json intensity). Zero where the record has none.
+ */
+function rawIntensity(
+  cell: readonly number[] | undefined,
+  season: number,
+  countyMean: number,
+): number {
+  const total = recordTotal(cell);
+  if (!cell || total <= 0 || countyMean <= 0) return 0;
+  const { seasonConcentration, countyProneness } = damageData.intensity;
+  return (
+    (cell[season]! / (total / 4)) ** seasonConcentration.value *
+    (total / countyMean) ** countyProneness.value
+  );
+}
+
+let intensityMeans:
+  Map<string, { countyMean: number; mean: number }> | undefined;
+/**
+ * Per hazard, the mean of the counties' records over the counties it has
+ * struck, and the mean of the raw intensity over every disaster the record
+ * makes (each county and season weighted by its count), built once from the
+ * hazard record.
+ */
+function intensityMeansOf(hazard: Hazard) {
+  if (!intensityMeans) {
+    intensityMeans = new Map();
+    (history.hazards as readonly string[]).forEach((name, at) => {
+      const cells = Object.values(COUNTY_CELLS)
+        .map((cells) => cells[at])
+        .filter((cell): cell is number[] => recordTotal(cell) > 0);
+      const countyMean =
+        cells.reduce((n, cell) => n + recordTotal(cell), 0) /
+        Math.max(1, cells.length);
+      let weighted = 0,
+        disasters = 0;
+      for (const cell of cells)
+        for (let season = 0; season < 4; season++) {
+          weighted += cell[season]! * rawIntensity(cell, season, countyMean);
+          disasters += cell[season]!;
+        }
+      intensityMeans!.set(name, {
+        countyMean,
+        mean: disasters > 0 ? weighted / disasters : 0,
+      });
+    });
+  }
+  return intensityMeans.get(hazard);
+}
+
+/**
+ * How hard a disaster of a hazard that begins in a county in a calendar month
+ * hits, against the hazard's mean damage per resident (1 = the mean): from the
+ * county's own hazard record, the season's share of it and the county's record
+ * against the other counties', each a sliding power (damage.json intensity),
+ * divided by their mean over every disaster the record makes so the hazard's
+ * damage over the years keeps its mean. Zero where the record gives the
+ * hazard no disaster in that county and season. Nothing is drawn. One
+ * disaster's own weather is not simulated. stopgapId: SG-NATION-disaster-intensity
+ */
+export function hazardIntensity(
+  countyGeoid: string,
+  hazard: Hazard,
+  month: number,
+): number {
+  const at = (history.hazards as readonly string[]).indexOf(hazard);
+  const means = intensityMeansOf(hazard);
+  if (at < 0 || !means || means.mean <= 0) return 0;
+  return (
+    rawIntensity(
+      COUNTY_CELLS[countyGeoid]?.[at],
+      seasonOf(month),
+      means.countyMean,
+    ) / means.mean
   );
 }
 

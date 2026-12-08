@@ -3,8 +3,9 @@
  *
  * A place is drawn from all 56 on a seed nobody chose (DISASTERS_WEB_SEED
  * names one). Places whose county's exposure builds no disaster in the played
- * window, or builds one whose damage per resident would not read as severe,
- * are passed over, named, and drawing goes on. At the first place with one,
+ * window whose damage per resident would read as severe (the hazard's mean
+ * times how hard it hits there, from the county's hazard record) are passed
+ * over, and drawing goes on. At the first place with one,
  * the bench world is built twice from the same seed: the treated world makes
  * the disaster as the game does; the control world is the same world with
  * the disasters engine switched off. Both run to 75 days after it began.
@@ -37,6 +38,10 @@ import {
 } from "../../../src/core2/modules/disasters";
 import { hazardDamage } from "../../../src/core2/national-disaster-record";
 import { drawStruckTown, type DrawnTown } from "../../support/town-disasters";
+import {
+  hazardIntensity,
+  type Hazard,
+} from "../../../src/core2/modules/climate";
 import { ownedHomes } from "../../../src/core2/modules/housing";
 import { MOVES_MODULE_ID } from "../../../src/core2/modules/moves";
 import {
@@ -67,14 +72,21 @@ interface Candidate {
 }
 
 /**
- * From the world's own figures alone, the severity the drawn town's first
- * disaster would read at the hazard record's level: the hazard's damaged
- * homes per resident on the severity ramp.
+ * From the world's own figures alone, the severity a disaster of a hazard
+ * that builds up in a county in a month would read at the hazard record's
+ * level: the hazard's damaged homes per resident times how hard it hits there
+ * (the county's hazard record for the season and against the other
+ * counties'), on the severity ramp. The warming only makes it more severe.
  */
+function severityAt(county: string, hazard: Hazard, month: string): number {
+  return severityOf(
+    (hazardDamage(hazard)?.damagedHomesPerResident.value ?? 0) *
+      hazardIntensity(county, hazard, Number(month.slice(5, 7))),
+  );
+}
+
 function screen(town: DrawnTown): Candidate | undefined {
-  const perResident =
-    hazardDamage(town.hazard)?.damagedHomesPerResident.value ?? 0;
-  const severity = severityOf(perResident);
+  const severity = severityAt(town.county, town.hazard, town.month);
   return severity >= MIN_SEVERITY ? { month: town.month, severity } : undefined;
 }
 
@@ -229,6 +241,8 @@ describe("a severe disaster reaches home values and moving through the outcome w
             months: LATEST_BEGIN_MONTHS,
             maxDraws: 8000,
             skip,
+            accept: (county, hazard, month) =>
+              severityAt(county, hazard, month) >= MIN_SEVERITY,
           });
           skip = town.draw + 1;
           const drawn = town.place;
