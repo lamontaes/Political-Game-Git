@@ -21,7 +21,6 @@ import {
   startingLawRows,
 } from "./laws-starting";
 import { parameter as p } from "./parameters";
-import { placeRow } from "./place-map";
 
 // Federal authority alone does not establish preemption. Each conflicting
 // value and its statutory basis are explicit in the shared question data.
@@ -29,7 +28,6 @@ const QUESTION_POWERS = questionPowers.questions as Readonly<
   Record<
     string,
     {
-      levels?: readonly string[];
       federalPreemption?: {
         whenValue: number;
         source: string;
@@ -472,24 +470,6 @@ export function resolveLawInForce(input: {
           levels[index] = {
             ...l,
             setAside: "federal law requires this in every state",
-          };
-    // A level not listed for a question has no power to answer it
-    // (question-powers.json): a county's or town's row on a question only
-    // states answer is set aside. The District's council holds its city and
-    // county powers, so there a local row answers what the state level does.
-    const answering = QUESTION_POWERS[series]?.levels;
-    if (answering && placeRow(chain.stateKey)?.form !== "district")
-      for (const [index, l] of levels.entries())
-        if (
-          l.row &&
-          !l.setAside &&
-          l.level !== "federal" &&
-          l.level !== "state" &&
-          !answering.includes(l.level === "township" ? "city" : l.level)
-        )
-          levels[index] = {
-            ...l,
-            setAside: "no city or county may make this rule",
           };
     if (input.statePreempts === true)
       for (const [index, l] of levels.entries())
