@@ -2,11 +2,7 @@
   "source": {
     "tag": "SOURCED",
     "asOf": "2026-10-12",
-    "citation": "Census Building Permits Survey 2024, the nation (st2024a) over Vintage 2024 population; Census Survey of Construction 2024 (time to complete, new home prices); NAHB 2024 cost shares; CBRE Q4 2024 cap rates; Census HVS 2024 vacancy; Lincoln Institute inclusionary programs; New Buildings Institute 2022; National Zoning Atlas and NYT 2019. Gathered in data/research/housing/construction-2026.json. The apartment cost per unit is a relationship: $250,000 a unit in 2024 over the CPI-U for July 2024 (313.569), in price-index points, times this world's own price index."
-  },
-  "national": {
-    "singlePerThousand": 2.869,
-    "multiPerThousand": 1.447
+    "citation": "Census Survey of Construction 2024 (time to complete, new home prices); NAHB 2024 cost shares; CBRE Q4 2024 cap rates; Census HVS 2024 vacancy; Lincoln Institute inclusionary programs; New Buildings Institute 2022; National Zoning Atlas and NYT 2019. Gathered in data/research/housing/construction-2026.json. The apartment cost per unit is a relationship: $250,000 a unit in 2024 over the CPI-U for July 2024 (313.569), in price-index points, times this world's own price index."
   },
   "single": {
     "constructionCostShare": 0.644,

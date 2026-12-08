@@ -3,15 +3,14 @@
  * "No real figures in my game"): the typical rent is the renter burden share
  * of the town's own renters' pay, the typical home a multiple of the town's
  * own pay, the fair rents a number of hours of the world's own pay, and who
- * owns follows the town's ages. Real data sets only those relationships.
+ * owns follows each household's own money. Real data sets only those
+ * relationships.
  */
 import { describe, expect, it } from "vitest";
-import ownerShareByAge from "../../../src/core2/data/housing/owner-share-by-age.json" with { type: "json" };
 import parameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import { DAYS_PER_YEAR } from "../../../src/core2/household-income";
 import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import {
-  ownerShareAtAge,
   typicalHomeValueMinor,
   typicalRentMinor,
 } from "../../../src/core2/modules/housing";
@@ -72,19 +71,5 @@ describe("each world's rents and home values", () => {
     }
     // The same seed opens on the same row again.
     expect(hudRentRowFor("anywhere" as never, a, STARTED_AT)).toEqual(rowA);
-  });
-
-  it("reads owning by age from the nation's relationship, rising with age", () => {
-    const points = ownerShareByAge.points as { age: number; share: number }[];
-    for (const point of points)
-      expect(ownerShareAtAge(point.age)).toBeCloseTo(point.share, 9);
-    const first = points[0]!;
-    const last = points.at(-1)!;
-    expect(ownerShareAtAge(first.age - 10)).toBeCloseTo(first.share, 9);
-    expect(ownerShareAtAge(last.age + 10)).toBeCloseTo(last.share, 9);
-    for (let age = 18; age < 95; age += 1)
-      expect(ownerShareAtAge(age + 1)).toBeGreaterThanOrEqual(
-        ownerShareAtAge(age),
-      );
   });
 });

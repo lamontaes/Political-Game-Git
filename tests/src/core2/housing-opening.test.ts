@@ -4,10 +4,7 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { hudRentRowFor } from "../../../src/core2/hud-rents";
-import {
-  ownerShareAtAge,
-  withHousing,
-} from "../../../src/core2/modules/housing";
+import { withHousing } from "../../../src/core2/modules/housing";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -45,7 +42,8 @@ function input(place: DrawnPlace, townHomes = 12): CoreInput {
       id: `person:${i}`,
       givenName: `P${i}`,
       familyName: "Fixture",
-      birthDate: `${1950 + i}-01-01`,
+      // Ages from 21 to 76, so the young have had few years to set money aside.
+      birthDate: `${1950 + ((i * 5) % 56)}-01-01`,
       placeId,
       householdId: `household:${i}`,
       tier: "monthly",
@@ -148,30 +146,39 @@ describe(`opening homes in ${place.name} (seed ${seed})`, () => {
   });
 });
 
-describe(`a drawn place's owners come from its own households' ages (seed ${seed})`, () => {
-  it("opens the owners the nation's owning-by-age line gives its households, and still has renters", () => {
-    const drawn = drawPlace(seed, "core2-housing-owners-by-age");
+describe(`a drawn place's owners come from its own households' money (seed ${seed})`, () => {
+  it("opens a renter as an owner once it holds the down payment, and an owner with no cash and no adult years as a renter", () => {
+    const drawn = drawPlace(seed, "core2-housing-owners-by-money");
     const opening = input(drawn, 100);
     const town = corePlaceByKey(drawn.key)!.context.jurisdiction.id;
-    const year = Number(start.slice(0, 4));
-    const expected = Math.round(
-      opening.people
-        .filter((person) => person.placeId === town)
-        .reduce(
-          (sum, person) =>
-            sum + ownerShareAtAge(year - Number(person.birthDate.slice(0, 4))),
-          0,
-        ),
-    );
-    const dwellings = dwellingsOf(withHousing(opening));
     const where = `${drawn.name} (${drawn.key}), seed ${seed}`;
-    expect(dwellings.filter((row) => row[1] === "own").length, where).toBe(
-      expected,
-    );
+    const tenure = (housed: CoreInput) =>
+      new Map(dwellingsOf(housed).map((row) => [row[0], row[1]]));
+    const before = tenure(withHousing(opening));
+    const renter = [...before].find(([, t]) => t === "rent")?.[0];
+    const owner = [...before].find(([, t]) => t === "own")?.[0];
+    expect(renter, `${where} has no renters`).toBeDefined();
+    expect(owner, `${where} has no owners`).toBeDefined();
+    // The same town with the renter rich and the owner just come of age, broke.
+    const year = Number(start.slice(0, 4));
+    const changed: CoreInput = {
+      ...opening,
+      people: opening.people.map((person) =>
+        person.householdId === renter
+          ? { ...person, liquidMinor: 1_000_000_000_000 }
+          : person.householdId === owner
+            ? { ...person, liquidMinor: 0, birthDate: `${year - 18}-01-01` }
+            : person,
+      ),
+    };
     expect(
-      dwellings.some((row) => row[1] === "rent"),
-      `${where} has no renters`,
+      opening.people.some(
+        (person) => person.householdId === renter && person.placeId === town,
+      ),
     ).toBe(true);
+    const after = tenure(withHousing(changed));
+    expect(after.get(renter!), where).toBe("own");
+    expect(after.get(owner!), where).toBe("rent");
   });
 });
 

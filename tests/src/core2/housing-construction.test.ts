@@ -1,4 +1,4 @@
-/** New homes: builders start what pays at the state's permit rate, zoning moves it, and a finished building adds rental units. */
+/** New homes: builders replace what the town's homes wear out and start what pays, zoning moves it, and a finished building adds rental units. */
 import { describe, expect, it } from "vitest";
 import {
   houseUnassignedHouseholds,
@@ -10,7 +10,7 @@ import { fillInPerson } from "../../../src/core2/state";
 import {
   buildMonth,
   openStock,
-  permitRates,
+  yearlyStarts,
 } from "../../../src/core2/housing-construction";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { HOUSING_MODULE } from "../../../src/core2/modules/housing";
@@ -113,12 +113,20 @@ function month(fixture = input()) {
 }
 
 describe("new homes", () => {
-  it("apartment starts follow the nation's permit rate per resident when no web factor is running", () => {
+  it("apartment starts replace what the town's own rental units wear out when no web factor is running", () => {
     const base = month();
     base.run();
     const carry = Number(base.tables.stock.get(`stock:${place}`)!.carryMulti);
-    // The nation's permits per resident: about 1,000 residents start a fraction of a building a month.
-    expect(carry).toBeCloseTo((permitRates().multiPerThousand * 1) / 12, 6);
+    const units = Number(base.tables.stock.get(`stock:${place}`)!.rentalUnits);
+    // The town's own rental units at the apartment depreciation share, a month's worth.
+    expect(carry).toBeCloseTo(
+      yearlyStarts(base.api, place, units).multi / 12,
+      6,
+    );
+    expect(carry).toBeCloseTo(
+      (units * base.api.parameter("housingApartmentDepreciationShare")) / 12,
+      6,
+    );
   });
   it("the landlord pays for an apartment building month by month and its finish adds rental units", () => {
     const t = month();

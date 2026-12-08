@@ -4,9 +4,10 @@
  * closed first, as records with a kind, a name, a former owner, the workers
  * and a date, for the news archive and for the people they touched.
  *
- * How many: the yearly share of businesses that close (`yearlyExitShare`, the
- * business engine's own figure) of the town's businesses is the expected total, which only sizes the
- * year and is capped by the owners who could have retired. Which kinds: the
+ * How many: as many as the town's businesses founded in the year
+ * (`openingFoundings`, from the world's own workers), as a town that holds its
+ * number of businesses closes about as many as open; this only sizes the year
+ * and is capped by the owners who could have retired. Which kinds: the
  * town's kinds in proportion to how many it has now (largest remainder, kinds
  * in id order). Who: the owner's age pull toward closing is the business
  * engine's (`businessCloseAgeWeight` past `jobsEarliestRetirementAge`), so
@@ -19,8 +20,8 @@ import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import {
   businessesIn,
   BUSINESS_MODULE_ID,
+  openingFoundings,
   ownerOf,
-  yearlyExitShare,
 } from "./modules/business";
 import businessData from "./data/business/business.json" with { type: "json" };
 import { businessName, businessNameContext } from "./modules/business";
@@ -84,9 +85,15 @@ export function buildPastClosures(
   if (!api.state.modules.has(BUSINESS_MODULE_ID)) return [];
   const firms = businessesIn(api, town.townPlaceId);
   if (!firms.length) return [];
-  const expected = Math.round(firms.length * yearlyExitShare(api));
   const retirement = api.parameter("jobsEarliestRetirementAge");
   const opening = makeIsoDate(town.opening);
+  const days = pastParameter(api, "pastArchiveDays");
+  const yearStart = shiftDays(opening, -days);
+  const founded = openingFoundings(api);
+  const expected = firms.filter((f) => {
+    const date = founded.get(f.id);
+    return !!date && date >= yearStart && date < opening;
+  }).length;
   // Former owners: living residents past retirement age owning nothing now,
   // furthest past it first (the engine's age pull is the same ordering).
   const former = [...(api.state.peopleByPlace.get(town.townPlaceId) ?? [])]
@@ -103,7 +110,6 @@ export function buildPastClosures(
         a.birthDate.localeCompare(b.birthDate) || a.id.localeCompare(b.id),
     );
   const plan = closuresByKind(firms, expected).slice(0, former.length);
-  const days = pastParameter(api, "pastArchiveDays");
   const taken = new Set<string>(
     [...api.state.organizations.values()]
       .filter((row) => row.placeId === town.townPlaceId)

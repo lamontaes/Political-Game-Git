@@ -29,11 +29,12 @@ import {
 } from "../../../src/core2/past-module";
 import {
   businessesIn,
-  yearlyExitShare,
+  openingFoundings,
 } from "../../../src/core2/modules/business";
 import { publicKnowledgeOf } from "../../../src/core2/past-public";
 import { openThePast } from "../../../src/core2/past";
 import { coreAPI } from "../../../src/core2/state";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { centuryLaw, centuryRace } from "../../../src/core2/electorate-century";
 
 // The world has a past (owner, Oct 14, 2026), in the world the owner plays:
@@ -259,10 +260,14 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
           ownerId: (row.facts as Record<string, string>).ownerId!,
           date: row.date as string,
         }));
-        const expected = Math.round(
-          businessesIn(a, here.placeId).length * yearlyExitShare(a),
-        );
-        // No more closures than the yearly exit share of the town's firms.
+        // As many as the town's businesses founded in the year before it, at most.
+        const founded = openingFoundings(a);
+        const yearAgo = makeIsoDate(addDays(makeIsoDate(opening), -365));
+        const expected = businessesIn(a, here.placeId).filter((f) => {
+          const date = founded.get(f.id);
+          return !!date && date >= yearAgo && date < opening;
+        }).length;
+        // No more closures than the town's foundings in the year.
         expect(closures.length, where).toBeLessThanOrEqual(expected);
         for (const closure of closures) {
           expect(closure.date < opening, closure.id).toBe(true);

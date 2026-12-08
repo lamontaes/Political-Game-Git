@@ -510,5 +510,31 @@
     "citation": "A relationship, not a value: the nation's median owner home value over its median household income, $303,400 over $78,538 (Census ACS 2019-2023 5-year, https://census.gov/newsroom/press-releases/2024/acs-5-year-homeowners-renters.html). A town's typical home on day one is its own households' median income times this ratio (src/core2/modules/housing.ts).",
     "estimatedFrom": "The two medians are of different households (owners' homes, all households' incomes), so the ratio is applied to the town's median over all its households, the same measure.",
     "role": "coefficient"
+  },
+  "housingHouseDepreciationShare": {
+    "value": 0.0114,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Fraumeni, 'The Measurement of Depreciation in the U.S. National Income and Product Accounts', Survey of Current Business, July 1997, Table 3 (BEA's rates, still in use): new 1-to-4-unit residential structures depreciate 1.14 percent a year, 5-or-more-unit structures 1.40 percent.",
+    "estimatedFrom": "How fast a house wears out, a relationship: the share of a town's owned homes its builders replace in a year before prices move their starts (src/core2/housing-construction.ts `yearlyStarts`).",
+    "spread": {
+      "low": 0.008,
+      "high": 0.015,
+      "unit": "share of owned homes a year",
+      "citation": "Around BEA's 1-to-4-unit rate; older and newer studies of single-family depreciation run about 0.8 to 1.5 percent a year."
+    }
+  },
+  "housingApartmentDepreciationShare": {
+    "value": 0.014,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Fraumeni, 'The Measurement of Depreciation in the U.S. National Income and Product Accounts', Survey of Current Business, July 1997, Table 3 (BEA's rates, still in use): new 1-to-4-unit residential structures depreciate 1.14 percent a year, 5-or-more-unit structures 1.40 percent.",
+    "estimatedFrom": "How fast an apartment building wears out, a relationship: the share of a town's rental units its builders replace in a year before prices move their starts (src/core2/housing-construction.ts `yearlyStarts`).",
+    "spread": {
+      "low": 0.01,
+      "high": 0.02,
+      "unit": "share of rental units a year",
+      "citation": "Around BEA's 5-or-more-unit rate."
+    }
   }
 }

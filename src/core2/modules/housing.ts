@@ -30,7 +30,6 @@ import {
   makeIsoDate,
 } from "../kernel/dates";
 import { stableHash } from "../kernel/ids";
-import ownerShareByAge from "../data/housing/owner-share-by-age.json" with { type: "json" };
 import { decisionLean } from "../trait-decisions";
 import evictionSteps from "../../../data/research/housing/eviction-steps-2026.json" with { type: "json" };
 import housingData from "../data/housing/housing.json" with { type: "json" };
@@ -192,31 +191,6 @@ export const EVICTION_STEPS: Readonly<Record<string, Steps>> =
   );
 const LEASE_KIND = "household-purchase";
 const NATION = "nation";
-const OWNER_SHARE_POINTS = ownerShareByAge.points as readonly {
-  readonly age: number;
-  readonly share: number;
-}[];
-
-/**
- * The share of households that own their home at a householder's age: the
- * nation's relationship (data/housing/owner-share-by-age.json), read as a
- * smooth line between its bands and level past the youngest and oldest, so no
- * age flips a household's chance. A relationship, never a place's share.
- */
-export function ownerShareAtAge(age: number): number {
-  const points = OWNER_SHARE_POINTS;
-  if (age <= points[0]!.age) return points[0]!.share;
-  for (let i = 1; i < points.length; i += 1) {
-    const low = points[i - 1]!,
-      high = points[i]!;
-    if (age <= high.age)
-      return (
-        low.share +
-        ((high.share - low.share) * (age - low.age)) / (high.age - low.age)
-      );
-  }
-  return points.at(-1)!.share;
-}
 
 /** The year each owner bought its home (the opening's draw from ACS B25038), read by the housing history. */
 const HOME_BOUGHT_KEY = "housingHomeBought";
@@ -446,24 +420,29 @@ function awardsDailyByHousehold(
 }
 
 /**
- * How many of a town's households own on day one: each household's chance of
- * owning at its oldest member's age (the nation's relationship by age,
- * `ownerShareAtAge`), summed over the town's own households, so a town of
- * older households opens with more owners. Who owns is then the oldest and
- * best paid (owning rises with age and income in the ACS).
+ * Whether a household owns on day one, from its own money: what it could put
+ * down (its cash and what its own pay set aside over its years as an adult)
+ * covers the down payment a first-time buyer puts on the home its income
+ * stands for (the town's typical home, scaled by the household's income as
+ * every opening home is). The pace of setting aside is the buying engine's
+ * own relationship: a household on the town's median pay with no cash covers
+ * the down payment at the first-time buyer's median age. The home's price,
+ * the pay and the cash are all the world's own, so no published
+ * homeownership rate sets how many own (owner, Dec 7, 2026: "No real figures
+ * in my game").
  */
-function ownersAtOpening(
-  oldestBirthYears: readonly number[],
-  startedAt: string,
-): number {
-  // stopgapId: SG-WORLD-housing-owner-share-by-age
-  stopgap("SG-WORLD-housing-owner-share-by-age");
-  const year = Number(startedAt.slice(0, 4));
-  return Math.round(
-    oldestBirthYears.reduce(
-      (sum, born) => sum + ownerShareAtAge(year - born),
-      0,
-    ),
+function ownsAtOpening(
+  valueMinor: number,
+  household: { income: number; liquidMinor: number; adultYears: number },
+): boolean {
+  const down = housingData.mortgage.downPayment.firstTime;
+  const pace =
+    (down * pv("housingHomeValuePerIncome")) /
+    (pv("housingFirstTimeBuyerMedianAge") - pv("housingOwnerMinimumAge"));
+  const setAside =
+    household.income * DAYS_PER_YEAR * pace * Math.max(0, household.adultYears);
+  return (
+    valueMinor > 0 && household.liquidMinor + setAside >= valueMinor * down
   );
 }
 
@@ -505,29 +484,21 @@ export function typicalHomeValueMinor(medianDailyMinor: number): number {
 }
 
 /**
- * The renter households the place's housing records expect among `homes`
- * (household ids of the town's dwellings): the homes less the owners their
- * own ages give them on day one, as `withHousing` seeds them. A
- * group-quarters room is neither owned nor rented.
+ * The renter households the place's housing records opened among `homes`
+ * (household ids of the town's dwellings): those the opening housed as
+ * renters, as `withHousing` seeds them. A group-quarters room is neither
+ * owned nor rented.
  */
 export function expectedRenterHouseholds(
   c: CoreState,
   homes: readonly string[],
 ): number {
-  const store = residentsRuntime(c)?.store;
-  const years: number[] = [];
-  for (const id of homes) {
-    const full = c.households.get(id);
-    const counted = full ? undefined : countedHousehold(c, id);
-    if (full?.quarters || counted?.quarters) continue;
-    const births = full
-      ? full.memberIds.map((pid) => c.people.get(pid)?.birthDate)
-      : (counted?.members.map((m) => store?.born[m]) ?? []);
-    const known = births.filter((date): date is string => Boolean(date));
-    if (!known.length) continue;
-    years.push(Math.min(...known.map((date) => Number(date.slice(0, 4)))));
-  }
-  return years.length - ownersAtOpening(years, c.startedAt);
+  const opened = new Map(
+    (
+      JSON.parse(c.placeMetadata?.[DWELLINGS_KEY] ?? "[]") as [string, string][]
+    ).map(([id, tenure]) => [id, tenure]),
+  );
+  return homes.filter((id) => opened.get(id) === "rent").length;
 }
 
 export function withHousing(input: CoreInput): CoreInput {
@@ -601,10 +572,6 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         ),
       })),
   ];
-  const owners = ownersAtOpening(
-    households.map((row) => row.oldest),
-    input.startedAt,
-  );
   // The median among households with recorded income; the others pay no modeled rent.
   const medianOf = (rows: readonly { income: number }[]) => {
     const incomes = rows
@@ -621,10 +588,36 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       hudRentRowFor(town.placeId as EntityId, input.seed, input.startedAt)
         .rents[2]! * 100,
     );
+  const medianValueMinor = typicalHomeValueMinor(medianIncome);
+  const offset = medianIncome * pv("housingIncomeOffsetShare");
+  // A home's value and rent scale with its household's income; with no recorded income in town, the median.
+  const incomeScale = (income: number) =>
+    medianIncome > 0
+      ? ((income + offset) / (medianIncome + offset)) **
+        pv("housingRentIncomeElasticity")
+      : 1;
+  // Who owns: each household holding the down payment on its own home. They
+  // rank first, so the first `owners` in the rank are exactly those households.
+  const holds = new Set(
+    households
+      .filter((row) =>
+        ownsAtOpening(Math.round(medianValueMinor * incomeScale(row.income)), {
+          income: row.income,
+          liquidMinor: row.liquidMinor,
+          adultYears:
+            Number(input.startedAt.slice(0, 4)) -
+            row.oldest -
+            pv("housingOwnerMinimumAge"),
+        }),
+      )
+      .map((row) => row.id),
+  );
+  const owners = holds.size;
   const rank = new Map(
     [...households]
       .sort(
         (a, b) =>
+          Number(holds.has(b.id)) - Number(holds.has(a.id)) ||
           a.oldest - b.oldest ||
           b.income - a.income ||
           a.id.localeCompare(b.id),
@@ -635,7 +628,6 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     medianOf(households.filter((row) => rank.get(row.id)! >= owners)) ||
       medianIncome,
   );
-  const medianValueMinor = typicalHomeValueMinor(medianIncome);
   // A landlord until businesses growing (M1-08) gives rentals real owners.
   stopgap("SG-WORLD-housing-landlord");
   const landlordId = `organization:landlord:${town.placeId}`;
@@ -643,15 +635,8 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     tag: "ESTIMATED",
     asOf: input.startedAt,
     citation: housingData.source.citation,
-    estimatedFrom: `The town's own households: ${owners} of ${households.length} own by their ages, renters' median rent ${medianRentMinor} cents a month and the typical home ${medianValueMinor} cents from the town's median pay, each scaled by the household's income.`,
+    estimatedFrom: `The town's own households: ${owners} of ${households.length} hold the down payment on their own home and own it, renters' median rent ${medianRentMinor} cents a month and the typical home ${medianValueMinor} cents from the town's median pay, each scaled by the household's income.`,
   };
-  const offset = medianIncome * pv("housingIncomeOffsetShare");
-  // A home's value and rent scale with its household's income; with no recorded income in town, the median.
-  const incomeScale = (income: number) =>
-    medianIncome > 0
-      ? ((income + offset) / (medianIncome + offset)) **
-        pv("housingRentIncomeElasticity")
-      : 1;
   const dueAt =
     addDays(
       makeIsoDate(`${input.startedAt.slice(0, "YYYY-MM".length)}-01`),

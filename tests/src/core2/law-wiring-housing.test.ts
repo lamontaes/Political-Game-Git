@@ -12,8 +12,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import type { drawPlace } from "../../golden-path/place";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
-import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { townFigures } from "../../../src/core2/modules/housing";
 import { tenants, type Tenant } from "../../../src/core2/housing-occupancy";
 import { advanceCore } from "../../../src/core2/life";
@@ -51,7 +49,7 @@ import { LAW_REACH_HOST_ID } from "../../../src/core2/law-reach/host";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import parameters from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
-import construction from "../../../src/core2/data/housing/construction.json" with { type: "json" };
+import { yearlyStarts } from "../../../src/core2/housing-construction";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 
 const P = "us-policy-positions:";
@@ -82,13 +80,16 @@ const DAYS = Number(process.env.HOUSING_DAYS ?? 420);
 const HELPED_DAYS = 45;
 
 /**
- * The apartments a place of this size would start in the days played, at the
- * nation's permit rate. The zoning laws act on apartment buildings, so a
- * place that would start fewer than one building has none to follow.
+ * The apartments the town's builders would start in the days played to
+ * replace what its own rental units wear out (`yearlyStarts`). The zoning
+ * laws act on apartment buildings, so a place that would start fewer than one
+ * building has none to follow.
  */
-function apartmentsPermitted(people: number): number {
+function apartmentsPermitted(api: CoreAPI, town: string): number {
+  const stock = api.moduleState("housing").table("stock").get(`stock:${town}`);
   return (
-    (construction.national.multiPerThousand * (people / 1000) * DAYS) / 365
+    (yearlyStarts(api, town, Number(stock?.rentalUnits ?? 0)).multi * DAYS) /
+    365
   );
 }
 const UNITS_PER_BUILDING = housingParameters.housingUnitsPerBuilding.value;
@@ -325,7 +326,6 @@ function stageApartments(
 /** The drawn place's year, played once; a message when the place has no subject for these laws. */
 function play(
   place: ReturnType<typeof drawPlace>,
-  people: number,
   mode: "family" | "staged" = "family",
 ): Played | string {
   const failures = new Map<string, string[]>();
@@ -356,9 +356,9 @@ function play(
     !figures.rentMinor
   )
     return `no subject: ${figures.renters} renters, ${landlords} landlords, home value ${figures.homeValueMinor}, rent ${figures.rentMinor}`;
-  const apartments = apartmentsPermitted(people);
+  const apartments = apartmentsPermitted(api, town);
   if (apartments < UNITS_PER_BUILDING)
-    return `no subject: about ${Math.round(apartments)} apartments permitted in ${DAYS} days (${people} people)`;
+    return `no subject: about ${Math.round(apartments)} apartments started in ${DAYS} days (${figures.renters} renters)`;
 
   // The journal posts these cases cite, by the id of the payment that made them; for a lease, the latest settlement.
   const posts: Post[] = [];
@@ -1134,14 +1134,10 @@ for (const pin of PINS) {
       const build = (mode: "family" | "staged") => {
         const bookkeepingBefore = setBookkeeping(false);
         try {
-          const people = publishedPlaceReferencePopulation(
-            corePlaceByKey(pin.key)?.sourceGeoid ?? pin.key,
-          )?.value;
           let result: Played | string;
           try {
             result = play(
               { ...pin, seed: WORLD_SEED } as ReturnType<typeof drawPlace>,
-              people ?? 0,
               mode,
             );
           } catch (error) {

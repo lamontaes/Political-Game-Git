@@ -28,9 +28,6 @@ export { townMetrics } from "./world-metrics";
 export { DISASTERS_MODULE_ID, townDisasters } from "./disasters";
 import { PLACE_PRICES_MODULE, PRICES_PARAMETERS } from "./place-prices";
 import { withMembershipDues } from "./campaigns";
-import { openingQuestionLaw } from "./laws";
-import { placeStateKey } from "../place-map";
-import { RIGHT_TO_WORK_QUESTION } from "../union-rate";
 export {
   advancePlayerV1,
   earliestPlayerStopV1,
@@ -51,14 +48,7 @@ export const WORLD_MODULES = [
 ] as const;
 
 export function withWorldEconomy(input: CoreInput): CoreInput {
-  // The union locals' members read the right-to-work law the world's century left the state.
-  const stateKey = placeStateKey(input.placeMetadata?.placeKey);
-  const economy = withMembershipDues(
-    withHousing(withTownBank(withCentralBank(input))),
-    !!stateKey &&
-      openingQuestionLaw(input.seed, stateKey, RIGHT_TO_WORK_QUESTION) === 1,
-  );
-  return economy;
+  return withMembershipDues(withHousing(withTownBank(withCentralBank(input))));
 }
 
 export function worldCoreData(base: CoreData = DEFAULT_DATA): CoreData {
