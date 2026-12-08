@@ -247,8 +247,9 @@ describe("the parameters the minor-offense cases run on", () => {
   });
 });
 
-/** The days the three phases run (75, 120 and 120), and the month the last one's reading needs. */
-const PHASE_DAYS = 75 + 120 + 120 + 31;
+/** The day the raise is made, and the day the last phase is read (75, then 120 and 120). */
+const RAISE_DAY = 75;
+const LAST_READ_DAY = RAISE_DAY + 120 + 120;
 
 const run = (core: CoreState, days: number) =>
   advanceCore(core, addDays(makeIsoDate(core.date), days));
@@ -327,9 +328,10 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
         const opening = safety(api)
           .table("months")
           .get("safety:opening") as unknown as SafetyMonth;
-        // The three phases run inside one fiscal year: the raise and the cut amend that year's
-        // budget, and a new year's budget starts again from the lines the body enacted. Where
-        // the government's year turns before the phases end, they start the day after it turns.
+        // The raise and the cut run inside one fiscal year: they amend that year's budget, and
+        // a new year's budget starts again from the lines the body enacted. Where the
+        // government's year turns between the raise and the last reading, the world plays on
+        // until the turn falls fifteen days before the raise, inside the first phase.
         const first = policeLine(api);
         const fiscalStart = governments(api).find(
           (g) => g.id === first.id,
@@ -342,7 +344,8 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             (Date.parse(`${turn}T00:00:00Z`) -
               Date.parse(`${core.date.slice(0, 10)}T00:00:00Z`)) /
             86_400_000;
-          if (daysToTurn <= PHASE_DAYS) run(core, daysToTurn + 1);
+          if (daysToTurn > RAISE_DAY - 15 && daysToTurn <= LAST_READ_DAY + 5)
+            run(core, daysToTurn - (RAISE_DAY - 15));
         }
         const line = policeLine(api);
         if (line.amount <= 0) {
