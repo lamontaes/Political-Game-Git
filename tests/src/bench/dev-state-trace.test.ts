@@ -13,6 +13,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { placeLocalities, placeStateKeys } from "../../../src/core2/places";
 import {
   LAWS_MODULE_ID,
+  stateLawInForce,
   stateOpeningLawRows,
 } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
@@ -58,21 +59,36 @@ function traced(endTheTax: boolean) {
     new BenchPlayer(core, world.director),
     world.placeId,
   );
-  const ended = endTheTax
-    ? dev.setLaw({ level: "state", series: "income-tax", repeal: true }).law.id
+  const repealed = endTheTax
+    ? dev.setLaw({ level: "state", series: "income-tax", repeal: true }).law
     : undefined;
+  const ended = repealed?.id;
   dev.advance(
     new Date(Date.parse(`${core.date}T00:00:00Z`) + DAYS * 864e5)
       .toISOString()
       .slice(0, 10),
   );
+  // The state's own legislature, in play, may pass an income tax of its own
+  // after the repeal: that later row is then the law the state withholds under.
+  const stateRow = stateLawInForce(
+    coreAPI(core),
+    place.state,
+    "income-tax",
+  ).levels.find((row) => row.level === "state")?.row;
+  const replacedBy =
+    repealed &&
+    stateRow &&
+    stateRow.id !== repealed.id &&
+    stateRow.effectiveDate > repealed.effectiveDate
+      ? stateRow.id
+      : undefined;
   const state = allCountryStates(coreAPI(core)).find(
     (row) => row.key === place.state,
   );
   if (!state)
     throw new Error(`${where}: no country tier row for ${place.state}`);
   const node = traceNode(core, world.director, state.id);
-  return { core, ended, node, panels: node.why };
+  return { core, ended, replacedBy, node, panels: node.why };
 }
 
 const panel = (panels: readonly WhyPanel[], starts: string) => {
@@ -101,16 +117,21 @@ describe("Trace on a state's record", () => {
 
     const endedTaxes = panel(ended.panels, "Taxes withheld").rows;
     const leftTaxes = panel(left.panels, "Taxes withheld").rows;
-    // The row that ended the tax is the law read, at nothing withheld; the world left alone never read it.
-    const repeal = endedTaxes.find((row) => row.id === ended.ended);
+    // The row that ended the tax is the law read, at nothing withheld, unless the state's own
+    // legislature passed a tax of its own after it: then that later row is the one read. The
+    // world left alone never read either.
+    const named = ended.replacedBy ?? ended.ended;
+    const repeal = endedTaxes.find((row) => row.id === named);
     expect(
       repeal,
-      `${where}: the repeal row ${ended.ended} is not named`,
+      ended.replacedBy
+        ? `${where}: the state's own law ${named}, passed after the repeal ${ended.ended}, is not named`
+        : `${where}: the repeal row ${named} is not named`,
     ).toBeDefined();
-    expect(repeal!.value, where).toBe("$0.00");
+    if (!ended.replacedBy) expect(repeal!.value, where).toBe("$0.00");
     expect(
-      leftTaxes.some((row) => row.id === ended.ended),
-      `${where}: the world left alone names the repeal row`,
+      leftTaxes.some((row) => row.id === named),
+      `${where}: the world left alone names ${named}`,
     ).toBe(false);
     // The world left alone withholds under its own state row, and that row opens in the trace.
     const own = leftTaxes.filter(
