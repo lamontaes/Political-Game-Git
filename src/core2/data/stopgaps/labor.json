@@ -2,7 +2,7 @@
   {
     "id": "SG-LABOR-counted-partner-proxy",
     "kind": "estimated-behavior",
-    "file": "src/core2/jobs-web.ts",
+    "file": "src/core2/labor-facts.ts",
     "line": 1,
     "whatItFakes": "A counted member's marital status and which relative is their child: a woman is married when an adult relative within the minimum parent age of her age lives in her household, and a mother when a relative under 5 is at least that much younger.",
     "why": "The counts keep family pairs without their kind and carry no marital status, so the web's mothers and married-women outcomes cannot read a counted woman's own record.",

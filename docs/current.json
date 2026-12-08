@@ -3797,6 +3797,12 @@
       "why": "Owner, Dec 7: no real figures in the game; the published island-area rates are deleted."
     },
     {
+      "old": "data/research/outcome-web/placeholder-ledger.json",
+      "now": "nothing stands in its place: each kept outcome's opening level is made by the world (src/core2/modules/outcome-web.ts openingLevel), so no state needs a stand-in published level",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; real tables are deleted, not gated."
+    },
+    {
       "old": "src/core2/data/elections/ballot-measures.json",
       "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
       "when": "2026-12-07",

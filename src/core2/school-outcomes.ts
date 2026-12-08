@@ -42,7 +42,7 @@ import { BUDGETS_MODULE_ID, budgetsOf, governments } from "./modules/budgets";
 import type { MoveRecord } from "./modules/counted-moves";
 import { COUNTED_MOVES_MODULE_ID, countedMoves } from "./counted-moves-reads";
 import { placeOutcome } from "./modules/outcome-web-reads";
-import { baseOf, carriedLink } from "./outcome-web-model";
+import { awaitedRateOf, carriedLink } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { putOutputNumber } from "./output-numbers";
 import { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "./school-measures";
@@ -306,7 +306,7 @@ function gradientOf(kind: SchoolKind, fifth: number): number {
   return share * rows.eligible + (1 - share) * rows.notEligible;
 }
 
-/** A place's base for a measure: the latest web month's own base (its state's 2024 level), else the median of the places the research reports. */
+/** A place's base for a measure: the latest web month's own base, else the rate the engine starts from (SG-WEB-absolute-rates-await-engines). */
 function baseFor(
   api: CoreAPI,
   placeId: string,
@@ -315,7 +315,7 @@ function baseFor(
   const record = placeOutcome(api, placeId, measure);
   return record?.base !== undefined
     ? { base: record.base, recordId: record.recordId }
-    : { base: baseOf(measure, "", api.state.seed).value, recordId: null };
+    : { base: awaitedRateOf(measure, "").value, recordId: null };
 }
 
 /** The standard normal density at x. */
