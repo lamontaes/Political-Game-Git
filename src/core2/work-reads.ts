@@ -310,13 +310,15 @@ export function sleepHoursFor(
   parameters: CoreState["data"]["parameters"],
   weeklyWorkMinutes: number,
 ): number {
-  const p = (key: string) => parameter(key, parameters);
   const workHoursPerDay =
-    weeklyWorkMinutes / p("daysPerWeek") / p("minutesPerHour");
+    weeklyWorkMinutes /
+    parameter("daysPerWeek", parameters) /
+    parameter("minutesPerHour", parameters);
   return Math.max(
-    p("zero"),
-    p("sleepDayShare") *
-      (p("hoursPerDay") - p("sleepWorkCrowding") * workHoursPerDay),
+    parameter("zero", parameters),
+    parameter("sleepDayShare", parameters) *
+      (parameter("hoursPerDay", parameters) -
+        parameter("sleepWorkCrowding", parameters) * workHoursPerDay),
   );
 }
 
