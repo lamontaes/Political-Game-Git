@@ -173,13 +173,10 @@ for (const counter of core.actCounters.values())
     restActs += counter.count;
 const days = [...personDays.values()].reduce((a, b) => a + b, 0);
 console.log(
-  `\nworkSleepReserveHours ${parameter("workSleepReserveHours")} (band 8.56 to 8.83, ATUS 2025 Table 8B) and restDayHours ${parameter("restDayHours")} (band 3.89 to 7.39 by age, ATUS 2025 Table 3):`,
+  `\nsleep and the day's leisure come from each person's own week and open day (work-reads.ts sleepHoursFor, day-hours.ts; bands in tests/src/core2/day-hours.test.ts):`,
 );
 console.log(
-  `  the reserve is subtracted from every person's 24 hours, leaving ${fixed(24 - parameter("workSleepReserveHours"))} h before work; it is a read, not an outcome to count.`,
-);
-console.log(
-  `  ${everIn.size} people 15+ in town, ${days} person-days by tier ${JSON.stringify(Object.fromEntries(personDays))}: ${restActs} rest acts, leisure ${fixed((restActs * parameter("restDayHours")) / Math.max(days, 1))} h a day (ATUS 5.16 for everyone 15 and over)`,
+  `  ${everIn.size} people 15+ in town, ${days} person-days by tier ${JSON.stringify(Object.fromEntries(personDays))}: ${restActs} rest acts, ${fixed(restActs / Math.max(days, 1))} a person-day`,
 );
 
 // 3. Undated laws' ages at day one (past-laws.ts).

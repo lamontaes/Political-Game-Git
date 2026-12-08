@@ -21,7 +21,7 @@ import {
   hoursLost,
 } from "./closeness";
 import { parameter } from "./parameters";
-import { plannedWorkMinutesOnDate } from "./work-reads";
+import { plannedWorkMinutesOnDate, sleepHoursOf } from "./work-reads";
 import { careNeedOf } from "./modules/health";
 import freeBlockJson from "./data/free-block.json" with { type: "json" };
 import { resolveOperation } from "./state";
@@ -103,7 +103,7 @@ function freeHours(
   return Math.max(
     api.parameter("zero"),
     api.parameter("hoursPerDay") -
-      api.parameter(data.sleepReserveParameter) -
+      sleepHoursOf(api.state, actor.id) -
       minutes / api.parameter("minutesPerHour"),
   );
 }
@@ -118,7 +118,7 @@ function freeHours(
  * mode's trace.
  */
 export function ownUpkeep(
-  api: CoreAPI,
+  api: Pick<CoreAPI, "state" | "parameter">,
   actor: Readonly<PersonState>,
 ): { base: number; age: number; careNeed: number; hours: number } {
   const p = (key: string) => api.parameter(key);
@@ -145,7 +145,7 @@ export function ownUpkeep(
  * acts or commitments of their own, so they are not reserved here.
  */
 export function reserveHours(
-  api: CoreAPI,
+  api: Pick<CoreAPI, "state" | "parameter">,
   actor: Readonly<PersonState>,
 ): number {
   const own = ownUpkeep(api, actor).hours;

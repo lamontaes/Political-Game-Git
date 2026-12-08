@@ -1,0 +1,132 @@
+import { randomBytes } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { coreAPI } from "../../../src/core2/state";
+import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { actHours, openDayHours } from "../../../src/core2/day-hours";
+import {
+  currentWeeklyWorkMinutes,
+  sleepHoursFor,
+  sleepHoursOf,
+} from "../../../src/core2/work-reads";
+import { dependentNeed } from "../../../src/core2/modules/people";
+import { parameter } from "../../../src/core2/parameters";
+import type { PersonState } from "../../../src/core2/types";
+
+// Each person's day comes from their own causes (owner, Dec 7: "Every number
+// comes from the world's own simulation"): sleep from the work their week
+// holds, every act's length from the day their job and home leave open and
+// their temperament, care from the need of the one cared for. The American
+// Time Use Survey's hours appear only here, as the bands a drawn world's
+// people land in once the strengths are fitted.
+const ATUS_2025 = {
+  // Tables 8B and 8C: sleeping, employed and not-employed adults.
+  sleepEmployed: { low: 8.56, high: 8.83 },
+  sleepNotEmployed: { low: 9.31, high: 9.37 },
+  // Table 3: leisure and sports for people 15 and over, by age group.
+  leisure: { low: 3.89, high: 7.39 },
+  // Table 1, per participant-day: socializing, volunteering, household care.
+  socializing: 1.92,
+  volunteering: 2.18,
+  care: 2.23,
+  // Table A-1: using government services, per participant-day.
+  governmentServices: 0.91,
+};
+
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const place = drawPlace(seed, "day-hours");
+const where = `${place.name} (${place.key}), seed ${seed}`;
+
+setBookkeeping(false);
+const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+  twoLevel: true,
+  placeKey: place.key,
+});
+const api = coreAPI(core);
+const p = (key: string) => parameter(key, core.data.parameters);
+const act = (key: string) =>
+  core.data.actions.find((row) => row.effortParameter === key)!;
+const mean = (rows: number[]) =>
+  rows.reduce((sum, value) => sum + value, 0) / rows.length;
+
+const adults = [...core.people.values()].filter(
+  (person) =>
+    person.alive &&
+    person.tier !== "husk" &&
+    ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date)) >= 15,
+);
+
+describe(`each person's day from their own causes (${where})`, () => {
+  it("sleep follows the work a person's week holds, and lands in the survey's bands", () => {
+    const noJob = sleepHoursFor(core.data.parameters, 0);
+    expect(noJob).toBeGreaterThanOrEqual(ATUS_2025.sleepNotEmployed.low);
+    expect(noJob).toBeLessThanOrEqual(ATUS_2025.sleepNotEmployed.high);
+    // A full-time week (40 hours) sleeps less than no job, and more work less still.
+    const fullTime = sleepHoursFor(core.data.parameters, 40 * 60);
+    expect(fullTime).toBeLessThan(noJob);
+    expect(sleepHoursFor(core.data.parameters, 60 * 60)).toBeLessThan(fullTime);
+    const employed = adults
+      .filter((person) => currentWeeklyWorkMinutes(core, person.id) > 0)
+      .map((person) => sleepHoursOf(core, person.id));
+    if (employed.length) {
+      // The world's own work weeks set the employed mean; a band around the survey's.
+      expect(mean(employed), where).toBeGreaterThan(
+        ATUS_2025.sleepEmployed.low - 0.3,
+      );
+      expect(mean(employed), where).toBeLessThan(
+        ATUS_2025.sleepEmployed.high + 0.3,
+      );
+    }
+  });
+
+  it("the played world's act lengths land near the survey's hours", () => {
+    const lengths = (key: string) =>
+      mean(adults.map((person) => actHours(api, person, act(key))));
+    const rest = lengths("restHours");
+    expect(rest, where).toBeGreaterThan(ATUS_2025.leisure.low);
+    expect(rest, where).toBeLessThan(ATUS_2025.leisure.high);
+    for (const [key, survey] of [
+      ["socialHours", ATUS_2025.socializing],
+      ["civicHours", ATUS_2025.volunteering],
+      ["lookupHours", ATUS_2025.governmentServices],
+    ] as const) {
+      const hours = lengths(key);
+      expect(hours, `${key} ${where}`).toBeGreaterThan(survey * 0.7);
+      expect(hours, `${key} ${where}`).toBeLessThan(survey * 1.3);
+    }
+    const care: number[] = [];
+    for (const person of adults)
+      for (const id of person.familyIds)
+        if (dependentNeed(api, person, id) > 0)
+          care.push(actHours(api, person, act("careHours"), id));
+    if (care.length >= 20) {
+      expect(mean(care), where).toBeGreaterThan(ATUS_2025.care * 0.6);
+      expect(mean(care), where).toBeLessThan(ATUS_2025.care * 1.4);
+    }
+  });
+
+  it("a longer work week leaves a shorter rest; a warmer temperament a longer visit", () => {
+    const person = adults[0]!;
+    const open = openDayHours(api, person);
+    const rest = act("restHours");
+    expect(actHours(api, person, rest, undefined, open / 2)).toBeLessThan(
+      actHours(api, person, rest, undefined, open),
+    );
+    const visit = act("socialHours");
+    const warm: PersonState = {
+      ...person,
+      traits: { ...person.traits, "people-mind-v1:sociability": 2 },
+    };
+    const cool: PersonState = {
+      ...person,
+      traits: { ...person.traits, "people-mind-v1:sociability": -2 },
+    };
+    expect(actHours(api, warm, visit, undefined, open)).toBeGreaterThan(
+      actHours(api, cool, visit, undefined, open),
+    );
+    expect(p("actLengthTraitWeight")).toBeGreaterThan(0);
+  });
+});

@@ -730,7 +730,8 @@
     "yearsPerDecade": {
       "value": 10,
       "tag": "SOURCED",
-      "source": "Years in a decade: the unit the age strengths (followAgeLogOddsPerDecade) are given in."
+      "source": "Years in a decade: the unit the age strengths (followAgeLogOddsPerDecade) are given in.",
+      "role": "coefficient"
     },
     "televisionSignalMiles": {
       "value": 60,
@@ -742,7 +743,8 @@
     "earthRadiusMiles": {
       "value": 3958.8,
       "tag": "SOURCED",
-      "source": "The earth's mean radius in miles (IUGG mean radius 6,371.0 km), for miles between two points on the map."
+      "source": "The earth's mean radius in miles (IUGG mean radius 6,371.0 km), for miles between two points on the map.",
+      "role": "coefficient"
     }
   }
 }

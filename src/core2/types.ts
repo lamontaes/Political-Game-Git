@@ -785,10 +785,8 @@ export interface WorkData {
   classificationPatterns: readonly { prefix: string; patternId: string }[];
   attendanceAction: ActionDefinition;
   absenceAction: ActionDefinition;
-  sleepReserveParameter: string;
   commitmentUrgencyParameter: string;
   routineRetentionWeeksParameter: string;
-  discretionaryDurationParameters?: Readonly<Record<string, string>>;
   activityAgeRows: readonly {
     id: string;
     minimumAgeParameter: string;

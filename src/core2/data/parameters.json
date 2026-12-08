@@ -245,28 +245,6 @@
     "tag": "SOURCED",
     "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
   },
-  "restHours": {
-    "value": 9.03,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
-  },
-  "socialHours": {
-    "value": 1.92,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
-  },
-  "careHours": {
-    "value": 2.23,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population engaging in each activity, averages per day' (released 2026-06-25), https://www.bls.gov/news.release/atus.t01.htm: caring for and helping household members, 2.23 hours per participant-day (22.0% of people on an average day); nonhousehold members 1.97 hours.",
-    "estimatedFrom": "One completed care act is one participant-day of household care; the 22.0% participation share is the outcome check, not a bound."
-  },
-  "civicHours": {
-    "value": 2.18,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population engaging in each activity, averages per day' (released 2026-06-25), https://www.bls.gov/news.release/atus.t01.htm: volunteering (organizational and civic activities), 2.18 hours per participant-day (5.3% of people on an average day); religious and spiritual 1.41 hours.",
-    "estimatedFrom": "One civic act (join, organize, approach) is one participant-day of volunteering; the 5.3% participation share is the outcome check."
-  },
   "causeGroupMonthlySpendShare": {
     "value": 0.75,
     "tag": "ESTIMATED",
@@ -912,19 +890,6 @@
       "citation": "From two weeks, about the gap between a weekly group's meetings missed twice, to a season; checked against the year-three speed band (speed:year)."
     }
   },
-  "extendedKinVisitShare": {
-    "value": 0.25,
-    "tag": "TUNABLE",
-    "citation": "Visits to one grandparent, grandchild, aunt, uncle, niece, nephew or a child's other parent, as a share of the GSS frequency of a social evening with any relative.",
-    "stopgapId": "SG-P15-params-uncalibrated",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "The GSS asks about relatives as a group; no source gives visits per extended relative."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
-  },
   "tieMissingWeightPerHour": {
     "value": 0.1,
     "tag": "TUNABLE",
@@ -1015,18 +980,6 @@
     "value": 12,
     "tag": "SOURCED",
     "citation": "Owner result-only records ruling; per-person monthly receipts retain the current measured year, aggregate totals remain."
-  },
-  "lookupHours": {
-    "value": 0.91,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table A-1 (https://www.bls.gov/tus/tables/a1-2025.pdf): Government services, 0.91 hours per day for the people who did it that day (0.3 percent of people 15 and over a day). Recorded with the 2018 to 2024 tables in data/research/core/bls-atus-table-a1-2025.json; scripts/research/content-year.ts checks this row against that file.",
-    "estimatedFrom": "ATUS has no activity for looking up which local office handles something. The nearest measured activity is Using Government Services (ATUS 2018 lexicon, category 10 01: police and fire services, social services, obtaining licenses and paying fines, fees and taxes), so its 2025 duration for the people who did it stands in for one look-up act. It is a duration, not a share: who looks something up still follows the person's own drive and choice score.",
-    "spread": {
-      "low": 0.72,
-      "high": 1.06,
-      "unit": "hours per look-up act (ATUS hours per day for people who did the activity)",
-      "citation": "BLS ATUS Table A-1, Government services, hours per day for people who did it, every year the figure is published: 0.72 (2018), 0.87 (2019), 1.06 (2021), 0.72 (2024), 0.91 (2025); suppressed in 2022 and 2023."
-    }
   },
   "openingPeerGroupSize": {
     "value": 20,
@@ -1302,19 +1255,6 @@
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE"
     }
   },
-  "workSleepReserveHours": {
-    "value": 8.7,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table 8B (https://www.bls.gov/news.release/atus.t08b.htm), employed adults 18 and over, annual averages: sleeping 8.83 hours per diary day with no household child under 18, 8.56 with one. Not-employed adults sleep more (Table 8C: 9.37 and 9.31); all adults average 9.03 (Table 1, https://www.bls.gov/news.release/atus.t01.htm). Recorded in data/research/core/atus-2025-sleep.json, checked by scripts/research/core-parameters-check.ts.",
-    "spread": {
-      "low": 8.56,
-      "high": 8.83,
-      "unit": "hours per diary day",
-      "citation": "BLS ATUS 2025 Table 8B, employed adults: with a household child under 18 (8.56) to with none (8.83)."
-    },
-    "stopgapId": "SG-P8-work-time-reserve",
-    "estimatedFrom": "The midpoint of the two employed-adult figures in Table 8B, because the table gives no total for employed adults and the share of employed adults with a child at home is not read here. It replaces the all-adults mean of 9.03, which includes people who do not work. One reserve serves every person and every day; the figure that would make it SOURCED is each person's own ATUS group (age, employed or not, a child at home), read per person."
-  },
   "workRoutineRetentionWeeks": {
     "value": 4,
     "tag": "TUNABLE",
@@ -1417,19 +1357,6 @@
     "stopgapId": "SG-P8-work-schedule-data",
     "checkRange": {
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE"
-    }
-  },
-  "restDayHours": {
-    "value": 5.16,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table 3: leisure and sports, 5.16 hours per day for people 15 and over (src/core2/data/time-use-reference.json).",
-    "estimatedFrom": "The rest act stands for the day's leisure: the free-time planner (free-block.ts) takes at most one act per need per day, so one rest act is the whole day's leisure and takes the ATUS daily leisure and sports time, averaged over everyone 15 and over (CTO, October 10, 2026: rest gets a real leisure length so it competes for the evening). Measured Oct 19: shortening it to one sitting cuts the leisure hours per day almost in proportion, because a person still rests once a day (docs/pool/items/core-recovery-hours-per-offer.md). ATUS leisure ranges from 3.89 hours (35 to 44) to 7.39 (75 and over); one value serves every age here.",
-    "stopgapId": "SG-P8-work-time-reserve",
-    "spread": {
-      "low": 3.89,
-      "high": 7.39,
-      "unit": "hours of leisure and sports per diary day",
-      "citation": "BLS ATUS 2025 Table 3 (https://www.bls.gov/news.release/atus.t03.htm), leisure and sports by age: 3.89 hours (35 to 44) to 7.39 (75 and over), held in src/core2/data/time-use-reference.json and checked by scripts/research/core-parameters-check.ts."
     }
   },
   "employmentCountyAge22": {
@@ -8534,7 +8461,7 @@
     "value": 0.375,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "The share of the waking time two family members are both home that they spend in each other's company (closeness.ts homeTogether). Fitted once: ATUS 2019 reports 243 minutes a day with household family (Kannan and Veazie 2022, SSM Population Health 21:101331); with a 15.3-hour waking day (24 less workSleepReserveHours 8.7) and the more-working of a typical pair at about 4.5 hours of work a day (ATUS 2025 Table 3: 3.32 hours for all persons 15 and over, employed adults about 7.9 on days worked), both are home about 648 minutes, and 243 / 648 = 0.375. After the fit a pair's minutes follow their own schedules.",
+    "citation": "The share of the waking time two family members are both home that they spend in each other's company (closeness.ts homeTogether). Fitted once: ATUS 2019 reports 243 minutes a day with household family (Kannan and Veazie 2022, SSM Population Health 21:101331); with a 15.3-hour waking day (24 less about 8.7 hours of sleep for an employed adult, as work-reads.ts sleepHoursFor now gives it) and the more-working of a typical pair at about 4.5 hours of work a day (ATUS 2025 Table 3: 3.32 hours for all persons 15 and over, employed adults about 7.9 on days worked), both are home about 648 minutes, and 243 / 648 = 0.375. After the fit a pair's minutes follow their own schedules.",
     "estimatedFrom": "Kannan and Veazie (2022) ATUS 2019; BLS ATUS 2025 Table 3.",
     "spread": {
       "low": 0.3,
@@ -8598,7 +8525,7 @@
     "value": 2.05,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "A grown person's own upkeep a day at adulthood in good health: personal care beyond the sleep the work schedule reserves (workSleepReserveHours 8.7), and meals (free-block.ts ownUpkeep). Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. After the fit, a person's upkeep moves with their own age and health.",
+    "citation": "A grown person's own upkeep a day at adulthood in good health: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep). Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. After the fit, a person's upkeep moves with their own age and health.",
     "estimatedFrom": "BLS ATUS 2025 Table 3 by age (src/core2/data/time-use-reference.json).",
     "spread": {
       "low": 1.8,
@@ -8690,5 +8617,57 @@
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
     }
+  },
+  "sleepDayShare": {
+    "value": 0.389,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly the length of the day carries into a person's sleep (work-reads.ts sleepHoursFor): sleep is this share of the day less the work the person's week crowds in. Fitted once with sleepWorkCrowding so a person with no job sleeps what the BLS American Time Use Survey 2025 (Table 8C) finds for adults not employed, and the played world's employed adults what Table 8B finds for the employed; the survey's hours are the band in tests/src/core2/day-hours.test.ts, never a value the game reads. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "sleepWorkCrowding": {
+    "value": 0.3,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of each hour of work, averaged over the person's week, comes out of their sleep (work-reads.ts sleepHoursFor). Fitted once with sleepDayShare on a played world's employed adults to the gap the BLS American Time Use Survey 2025 shows between employed and not-employed adults' sleep (Tables 8B and 8C); the survey's hours are the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "restOpenDayShare": {
+    "value": 0.545,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day (day-hours.ts openDayHours: the day less their sleep, their job's hours over its week and their own and their home's upkeep) a rest takes. Fitted once so a played world's people average near the leisure the BLS American Time Use Survey 2025 Table 3 reports for everyone 15 and over; that figure is the band in tests/src/core2/day-hours.test.ts. After the fit a person with a long work week or a big household rests less. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "socialOpenDayShare": {
+    "value": 0.186,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day a visit with someone they know takes (day-hours.ts). Fitted once so a played world's adults average near the socializing time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "civicOpenDayShare": {
+    "value": 0.2,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day joining a group, organizing a meeting or approaching an office takes (day-hours.ts). Fitted once so a played world's adults average near the volunteering time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "lookupOpenDayShare": {
+    "value": 0.081,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day looking up which local office handles something takes (day-hours.ts). Fitted once so a played world's adults average near the government-services time per participant-day of the BLS American Time Use Survey 2025 Table A-1 (the nearest measured activity); that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "careHoursAtFullNeed": {
+    "value": 5.7,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The hours a day of care a relative at home asks when their need is whole (a newborn, a relative in a serious illness), scaled by their own need (people.ts dependentNeed: a child's falls with age, a grown relative's follows their health and closeness). Fitted once so a played world's care acts average near the household caregiving time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "actLengthTraitWeight": {
+    "value": 0.3,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How strongly a person's temperament stretches or shortens their own act (day-hours.ts): the act's length times the exponential of this weight times their lean toward the act's own kinds over its opposite kinds (-1 to 1). Set by hand at a modest size, so the strongest lean moves an act's length by about a third either way; registered as SG-TRAITS-act-length-weight until a study sizes it.",
+    "checkRange": {
+      "ref": "P9-OUTCOME-WHOLE-LIFE"
+    },
+    "stopgapId": "SG-TRAITS-act-length-weight"
   }
 }

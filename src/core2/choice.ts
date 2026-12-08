@@ -5,6 +5,7 @@ import { countedPersonOf } from "./counted-actor";
 import { parameter } from "./parameters";
 import { isExplicitlyControlledPersonV1 } from "./player-control-state-v1";
 import { coreAPI, retainLog } from "./state";
+import { actHours } from "./day-hours";
 import { traitProbe } from "./trait-probe";
 import { traitLean } from "./trait-lean";
 export {
@@ -132,7 +133,13 @@ export function scoreOffers(
     const offerIndex = nextOfferIndex++;
     const action = offer.definition;
     const effortHours =
-      offer.effortHours ?? parameter(action.effortParameter, table);
+      offer.effortHours ??
+      actHours(
+        coreAPI(core),
+        core.people.get(personId),
+        action,
+        offer.targetId,
+      );
     if (!Number.isFinite(offer.availableHours) || !Number.isFinite(effortHours))
       throw new Error("Non-finite choice utility.");
     if (offer.availableHours < zero || effortHours < zero)

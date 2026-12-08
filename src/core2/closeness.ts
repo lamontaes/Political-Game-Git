@@ -10,6 +10,9 @@
  */
 import data from "./data/closeness.json" with { type: "json" };
 import { daysBetweenText } from "./kernel/dates";
+import { currentWeeklyWorkMinutes, sleepHoursFor } from "./work-reads";
+import { actHours } from "./day-hours";
+import { tripHours } from "./home-distance";
 import { parameter } from "./parameters";
 import { stopgap } from "./stopgaps";
 import { decisionLean, decisionTraitWeight } from "./trait-decisions";
@@ -26,7 +29,7 @@ import type {
 export const CLOSENESS = data;
 
 type Lookup = (key: string) => number;
-type TieRow = { row: string; extended: boolean; sharedChildhood?: string };
+type TieRow = { extended: boolean; sharedChildhood?: string };
 
 const lookup =
   (core: Pick<CoreState, "data">): Lookup =>
@@ -515,17 +518,6 @@ function towardSteady(
   );
 }
 
-function meanVisitsPerYear(p: Lookup, row: readonly number[]): number {
-  const weights = data.visitsPerYearByCategory.values;
-  let visits = p("zero"),
-    share = p("zero");
-  row.forEach((percent, index) => {
-    visits += percent * weights[index]!;
-    share += percent;
-  });
-  return share > p("zero") ? visits / share : p("zero");
-}
-
 /**
  * A household's upkeep: its housework and shopping, which grow with the
  * people it keeps (`homeUpkeepHoursPerMember` a day for each) and are shared
@@ -559,42 +551,20 @@ export function homeUpkeep(
 }
 
 /**
- * The work commitments that keep a person from home today: their current
- * job's, in force on this date. Their ids are what a home-time row cites.
- */
-export function homeWorkIds(
-  core: Pick<CoreState, "date" | "people" | "work">,
-  personId: PersonId,
-): string[] {
-  const person = core.people.get(personId);
-  const ids: string[] = [];
-  for (const id of core.work.commitmentsByPerson.get(personId) ?? []) {
-    const row = core.work.commitments.get(id);
-    if (!row || row.jobId !== person?.jobId) continue;
-    if (row.startsAt > core.date || (row.endsAt && row.endsAt < core.date))
-      continue;
-    ids.push(id);
-  }
-  return ids;
-}
-
-/**
- * The minutes a day one person is home and awake: the waking day less the
- * work their current job schedules, averaged over its week
- * (`expectedWeeklyMinutes` on each running commitment of that job). Someone
- * with no job is home the whole waking day.
+ * The minutes a day one person is home and awake: the day less the sleep
+ * their own week allows (`sleepHoursOf`) and the work their current job
+ * schedules, averaged over its week. Someone with no job is home the whole
+ * waking day.
  */
 export function homeMinutesPerDay(
   core: Pick<CoreState, "data" | "date" | "people" | "work">,
   personId: PersonId,
 ): number {
   const p = lookup(core);
+  const weekly = currentWeeklyWorkMinutes(core, personId);
   const sleep = core.data.work
-    ? p(core.data.work.sleepReserveParameter)
+    ? sleepHoursFor(core.data.parameters, weekly)
     : p("zero");
-  let weekly = p("zero");
-  for (const id of homeWorkIds(core, personId))
-    weekly += core.work.commitments.get(id)!.expectedWeeklyMinutes;
   return Math.max(
     p("zero"),
     (p("hoursPerDay") - sleep) * p("minutesPerHour") -
@@ -631,11 +601,24 @@ export function homeTogether(
 
 /**
  * Opening closeness, in hours of time together, between two people at the
- * start of the world: the steady state of how often their kind of tie meets,
- * plus the childhood they shared at home, faded since one of them left.
+ * start of the world, from the family history the world made: housemates at
+ * the steady state of their shared home time; relatives apart from the
+ * childhood they shared at home, then each year since one of them left at
+ * the kin contact pace their closeness that year keeps (a visit near, a
+ * letter or call far).
  */
 export function openingClosenessHours(
-  core: Pick<CoreState, "data" | "date" | "people" | "husks" | "work">,
+  core: Pick<
+    CoreState,
+    | "data"
+    | "date"
+    | "people"
+    | "husks"
+    | "work"
+    | "households"
+    | "seed"
+    | "placeMetadata"
+  >,
   actorId: PersonId,
   otherId: PersonId,
 ): number {
@@ -664,17 +647,31 @@ export function openingClosenessHours(
     : undefined;
   if (!family || !tie) return p("zero");
 
+  // Living apart, the two meet at the kin contact pace: contacts a year at
+  // full closeness (`kinContactsPerYearAtFull`) times how close they still
+  // are, the monthly rule of word from relatives (kin-contact.ts). Near, a
+  // contact is a visit as long as the person's own (`actHours`), less the
+  // share of the outing a trip across town takes; far, a letter or a call
+  // (`kinContactHours`).
   const near =
     other.placeId === actor.placeId ||
     (other.countyId !== undefined && other.countyId === actor.countyId);
-  const visits =
-    meanVisitsPerYear(
-      p,
-      (data.gss.rows as Record<string, number[]>)[tie.row]!,
-    ) *
-    (tie.extended ? p("extendedKinVisitShare") : p("one")) *
-    (near ? p("one") : p("farKinContactShare"));
-  const rate = (visits * p("socialHours")) / p("daysPerMeanYear");
+  const visitAct = core.data.actions.find(
+    (row) => row.effect === data.visitEffect,
+  );
+  const visit = visitAct
+    ? actHours({ state: core as CoreState, parameter: p }, actor, visitAct)
+    : p("kinContactHours");
+  const trip =
+    "householdId" in other && core.households.has(other.householdId)
+      ? tripHours(core as CoreState, actor.householdId, other.householdId)
+      : p("zero");
+  const contactHours = near
+    ? (visit * visit) / (visit + p("two") * trip)
+    : p("kinContactHours");
+  const contactRate = (hours: number) =>
+    (p("kinContactsPerYearAtFull") * levelFromHours(p, hours) * contactHours) /
+    p("daysPerMeanYear");
 
   // Childhood at home together, then the years apart since the elder left.
   const adultDays = p("votingAge") * p("daysPerMeanYear");
@@ -714,10 +711,26 @@ export function openingClosenessHours(
     ) *
       p("homePresenceFamilyShare")) /
     p("minutesPerHour");
-  const atParting = towardSteady(p, p("zero"), childhoodRate, together, kind);
-  return together > p("zero")
-    ? towardSteady(p, atParting, rate, apart, kind)
-    : steadyHours(p, rate, kind);
+  if (!(together > p("zero")))
+    // No childhood together on record (a grandparent, an aunt): the tie
+    // stands where the contact pace holds it, the fixed point of
+    // rate(hours) = hours x ln 2 / half-life, or nothing where the pace
+    // cannot hold one.
+    return Math.max(
+      p("zero"),
+      (p("kinContactsPerYearAtFull") * contactHours * halfLifeDays(p, kind)) /
+        (p("daysPerMeanYear") * Math.LN2) -
+        p("closenessHoursAtHalf"),
+    );
+  // The years apart since parting, a year at a step, each at the pace the
+  // tie's closeness that year keeps.
+  let hours = towardSteady(p, p("zero"), childhoodRate, together, kind);
+  const year = p("daysPerMeanYear");
+  for (let left = apart; left > p("zero"); left -= year) {
+    const days = Math.min(year, left);
+    hours = towardSteady(p, hours, contactRate(hours), days, kind);
+  }
+  return hours;
 }
 
 /** A relative as a person's own records name them: the relation and the fact that records it. */
