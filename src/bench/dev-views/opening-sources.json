@@ -257,11 +257,6 @@
       "what": "Whether a new person is a citizen, a roll against a share",
       "replace": "From the parents' records; arrivals from origin data"
     },
-    "src/core2/civic-inputs.ts#districtHasJointUse": {
-      "made": "ad-hoc-draw",
-      "what": "Whether a school district shares its buildings, a roll against a share",
-      "replace": "Real data where the district reports it, else a world offset"
-    },
     "src/core2/coarse-place.ts#metResident": {
       "made": "generation",
       "what": "A person met in another place, from its Census rows",
