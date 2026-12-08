@@ -239,10 +239,11 @@ function stateIncomeTax(
   // A world without the laws module reads the law it opened with by the
   // same rule, on today's date (never a table of its own).
   else
-    answer = startingLawReader(core.seed, core.date, core.startedAt)(
-      `US-${usps}`,
-      "income-tax",
-    );
+    answer = startingLawReader(
+      core.seed,
+      core.date,
+      core.startedAt,
+    )(`US-${usps}`, "income-tax");
   const lines = withholdingFor({
     paidMinor: Math.round(wages * 100),
     periodDays: 365,
