@@ -21,17 +21,16 @@ import type { PersonState } from "../../../src/core2/types";
 // holds, every act's length from the day their job and home leave open and
 // their temperament, care from the need of the one cared for. The American
 // Time Use Survey's hours appear only here, as the bands a drawn world's
-// people land in once the strengths are fitted.
+// people land in once the strengths are fitted; care is checked against need.
 const ATUS_2025 = {
   // Tables 8B and 8C: sleeping, employed and not-employed adults.
   sleepEmployed: { low: 8.56, high: 8.83 },
   sleepNotEmployed: { low: 9.31, high: 9.37 },
   // Table 3: leisure and sports for people 15 and over, by age group.
   leisure: { low: 3.89, high: 7.39 },
-  // Table 1, per participant-day: socializing, volunteering, household care.
+  // Table 1, per participant-day: socializing and volunteering.
   socializing: 1.92,
   volunteering: 2.18,
-  care: 2.23,
   // Table A-1: using government services, per participant-day.
   governmentServices: 0.91,
 };
@@ -97,15 +96,33 @@ describe(`each person's day from their own causes (${where})`, () => {
       expect(hours, `${key} ${where}`).toBeGreaterThan(survey * 0.7);
       expect(hours, `${key} ${where}`).toBeLessThan(survey * 1.3);
     }
-    const care: number[] = [];
-    for (const person of adults)
-      for (const id of person.familyIds)
-        if (dependentNeed(api, person, id) > 0)
-          care.push(actHours(api, person, act("careHours"), id));
-    if (care.length >= 20) {
-      expect(mean(care), where).toBeGreaterThan(ATUS_2025.care * 0.6);
-      expect(mean(care), where).toBeLessThan(ATUS_2025.care * 1.4);
-    }
+  });
+
+  it("care follows the need of the one cared for", () => {
+    // Owner, Dec 8 ("Yes, change it"): care is checked against need, not a
+    // survey band, because a town of older children needs less care.
+    // Someone whose day holds no open hour gives no care, whatever the need.
+    const pairs: { need: number; hours: number }[] = [];
+    for (const person of adults.filter((one) => openDayHours(api, one) > 0))
+      for (const id of person.familyIds) {
+        const need = dependentNeed(api, person, id);
+        if (need > 0)
+          pairs.push({
+            need,
+            hours: actHours(api, person, act("careHours"), id),
+          });
+      }
+    for (const pair of pairs) expect(pair.hours, where).toBeGreaterThan(0);
+    if (pairs.length < 20) return;
+    pairs.sort((a, b) => a.need - b.need);
+    const half = Math.floor(pairs.length / 2);
+    const less = pairs.slice(0, half);
+    const more = pairs.slice(pairs.length - half);
+    // Those caring for the neediest half give more hours than those caring
+    // for the least needy half.
+    expect(mean(more.map((pair) => pair.hours)), where).toBeGreaterThan(
+      mean(less.map((pair) => pair.hours)),
+    );
   });
 
   it("a longer work week leaves a shorter rest; a warmer temperament a longer visit", () => {
