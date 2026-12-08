@@ -43,7 +43,15 @@ import {
   firearmOwnershipRate,
 } from "./firearm-ownership";
 import { transfer, transferSplit } from "./budgets-treasury";
-import { justiceParameter } from "./justice-law";
+import { dispositionDays, justiceParameter } from "./justice-law";
+import {
+  countedEvidence,
+  countedSentence,
+  countedVerdict,
+  dangerHeldShare,
+  priorArrests,
+  type CountedSentence,
+} from "./justice-counted";
 import { END_CASH_BAIL } from "./justice-pretrial";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
 import type { ModuleRow } from "./module-data";
@@ -64,11 +72,7 @@ import {
   latestCrimeMonth,
   type CrimeMonth,
 } from "./modules/crime";
-import {
-  patrolMonth,
-  patrolToday,
-  type PatrolMonth,
-} from "./modules/police-patrol";
+import { patrolMonth, patrolToday } from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,
@@ -982,6 +986,7 @@ function arrest(
           syg,
           bailLaw,
           juvenileLaw: court.lawId,
+          evidence: countedEvidence(key, tally.hoursPerReport),
         }),
       );
     }
@@ -999,14 +1004,70 @@ function arrest(
   courtCosts(api, cases);
 }
 
-/** Days a jail term runs for an offense: the minor offenses are misdemeanors, with shorter terms than a felony's. */
-const jailDays = (offense: OffenseKey) =>
-  safetyParameter(
-    offense === LOW_LEVEL ? "jailSentenceDays.lowlevel" : "jailSentenceDays",
+/** Months from filing to disposition: the state's time to disposition, the one the person path reads. */
+const dueMonths = (api: CoreAPI) =>
+  Math.max(
+    1,
+    Math.round(
+      dispositionDays(api, lawChain(api).stateKey).days /
+        safetyParameter("daysPerMonth"),
+    ),
   );
 
-const dueMonths = (offense: OffenseKey) =>
-  Math.max(1, Math.round(safetyParameter(`dispositionMonths.${offense}`)));
+/** The middle age of a band, for reading a record by age. */
+const bandAge = (band: number) =>
+  (BANDS[band]!.from + Math.min(BANDS[band]!.below, BANDS[band]!.from + 30)) /
+  2;
+
+/**
+ * What one case costs the treasuries: the court's own cost per case, and the
+ * jail, prison or placement days its convictions serve, by the case's own
+ * evidence, the defendants' money and record and the state's range.
+ */
+function caseCost(
+  api: CoreAPI,
+  offense: OffenseKey,
+  court: "adult" | "juvenile",
+  evidence: number,
+  cash: number,
+  band: number,
+): number {
+  const verdict = countedVerdict(api, evidence, cash);
+  const sentence = countedSentence(
+    api,
+    lawChain(api).stateKey,
+    offense,
+    priorArrests(api.state, bandAge(band)),
+    verdict.share,
+  );
+  const marginal = safetyParameter("marginalCostShare");
+  if (court === "juvenile")
+    return (
+      safetyParameter("juvenileCourtCostPerCaseMinor") +
+      verdict.share *
+        sentence.incarcerated *
+        placementDays(sentence) *
+        safetyParameter("juvenilePerDiemMinor") *
+        marginal
+    );
+  return (
+    safetyParameter("courtCostPerCaseMinor") +
+    verdict.share *
+      sentence.incarcerated *
+      ((1 - sentence.prison) *
+        sentence.jailDays *
+        safetyParameter("jailPerDiemMinor") +
+        sentence.prison *
+          sentence.prisonDays *
+          safetyParameter("prisonPerDiemMinor")) *
+      marginal
+  );
+}
+
+/** A juvenile placement's days: the term the court would set, wherever an adult would serve it. */
+const placementDays = (sentence: CountedSentence) =>
+  (1 - sentence.prison) * sentence.jailDays +
+  sentence.prison * sentence.prisonDays;
 
 /** The share of a group's defendants who cannot post bail: a sliding scale on what its people hold against the bail. */
 function unableToPost(api: CoreAPI, group: GroupCensus): number {
@@ -1107,6 +1168,7 @@ function batchCase(
     syg: string | null;
     bailLaw: string | null;
     juvenileLaw: string | null;
+    evidence: number;
   },
 ): CaseRow {
   const id = `case:${input.month}:${input.offense}${input.category ? `:${input.category}` : ""}:${input.court}:${input.band}`;
@@ -1115,9 +1177,19 @@ function batchCase(
   // base conviction share stands at (see resolveDue).
   let heldOnMoney = 0;
   const byId = new Map(census.groups.map((g) => [g.id, g]));
+  // What the defendants hold each: their groups' cash per person.
+  const cashPerDefendant =
+    input.count > 0
+      ? Object.entries(input.groups).reduce((n, [gid, k]) => {
+          const g = byId.get(gid);
+          return n + (g && g.people > 0 ? (k * g.cash) / g.people : 0);
+        }, 0) / input.count
+      : 0;
   if (input.court === "adult") {
+    // Where money bail has ended, a court holds a violent defendant for
+    // danger by their record: the band's share with a felony on it.
     const dangerous = input.violent
-      ? safetyParameter("dangerDetentionShare")
+      ? dangerHeldShare(api.state, bandAge(input.band))
       : 0;
     let avoided = 0;
     for (const [gid, n] of Object.entries(input.groups)) {
@@ -1128,7 +1200,7 @@ function batchCase(
       avoided += n * Math.max(0, cash - (input.bailLaw ? dangerous : cash));
     }
     if (input.bailLaw && avoided > 0) {
-      const days = dueMonths(input.offense) * safetyParameter("daysPerMonth");
+      const days = dueMonths(api) * safetyParameter("daysPerMonth");
       const perDiem =
         safetyParameter("jailPerDiemMinor") *
         safetyParameter("marginalCostShare");
@@ -1170,7 +1242,24 @@ function batchCase(
     for (const [gid, n] of Object.entries(input.groups)) {
       if (BANDS[input.band]!.from < safetyParameter("juvenileAgeDefault"))
         break;
-      const amountMinor = n * juvenileMinusAdultCost(input.offense);
+      const amountMinor =
+        n *
+        (caseCost(
+          api,
+          input.offense,
+          "juvenile",
+          input.evidence,
+          cashPerDefendant,
+          input.band,
+        ) -
+          caseCost(
+            api,
+            input.offense,
+            "adult",
+            input.evidence,
+            cashPerDefendant,
+            input.band,
+          ));
       added += amountMinor;
       lawApplied(api, {
         key: JUVENILE_AGE,
@@ -1196,6 +1285,7 @@ function batchCase(
   // to retreat, and the ones with no safe retreat where there is one.
   let count = input.count;
   if (input.court === "adult" && input.offense === "assault") {
+    api.stopgap("SG-JUSTICE-self-defense-shares");
     const claims = input.count * safetyParameter("forceClaimShare");
     const retreat = safetyParameter("retreatPossibleShare");
     const dismissed = claims * (input.syg ? 1 : 1 - retreat);
@@ -1207,7 +1297,15 @@ function batchCase(
       let spared = 0;
       for (const [gid, n] of Object.entries(input.groups)) {
         const amountMinor =
-          -(saved * (n / input.count)) * adultCaseCost(input.offense);
+          -(saved * (n / input.count)) *
+          caseCost(
+            api,
+            input.offense,
+            "adult",
+            input.evidence,
+            cashPerDefendant,
+            input.band,
+          );
         spared += amountMinor;
         lawApplied(api, {
           key: STAND_GROUND,
@@ -1247,27 +1345,10 @@ function batchCase(
         }
       : {}),
     ...(input.crimeRecordId ? { crimeRecordId: input.crimeRecordId } : {}),
-    dueMonth: addMonths(input.month, dueMonths(input.offense)),
+    evidence: input.evidence,
+    cashPerDefendant,
+    dueMonth: addMonths(input.month, dueMonths(api)),
   };
-}
-
-/** What one juvenile case costs the treasuries beyond what the same adult case would. */
-function juvenileMinusAdultCost(offense: OffenseKey): number {
-  const adult =
-    safetyParameter("courtCostPerCaseMinor") +
-    safetyParameter(`convictedShare.${offense}`) *
-      safetyParameter(`incarceratedShare.${offense}`) *
-      jailDays(offense) *
-      safetyParameter("jailPerDiemMinor") *
-      safetyParameter("marginalCostShare");
-  const juvenile =
-    safetyParameter("juvenileCourtCostPerCaseMinor") +
-    safetyParameter("juvenileAdjudicatedShare") *
-      safetyParameter("juvenilePlacedShare") *
-      safetyParameter("juvenilePlacementDays") *
-      safetyParameter("juvenilePerDiemMinor") *
-      safetyParameter("marginalCostShare");
-  return juvenile - adult;
 }
 
 /** The county pays the added defense and prosecution cost of each case it files. */
@@ -1310,52 +1391,67 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
       [];
     let convicted: number;
     let reasons: Record<string, number | string> | undefined;
+    // The case's own records decide it (src/core2/justice-counted.ts): the
+    // evidence the police time built, what the defendants hold, their prior
+    // record and the state's range for the offense.
+    const evidence = c.evidence ?? countedEvidence(offense, 0);
+    const verdict = countedVerdict(api, evidence, c.cashPerDefendant ?? 0);
+    const priors = priorArrests(api.state, bandAge(c.band));
     if (c.court === "adult") {
       // pretrial-detention-to-conviction: a defendant held until the case is
       // decided is convicted at the released defendant's rate times one plus
-      // the link's size. The offense's base share was measured with the
-      // detention money bail brings, so the case is convicted at the base
-      // where it holds that many, and at fewer where the law held fewer.
+      // the link's size.
       const heldShare = c.count > 0 ? c.detained / c.count : 0;
-      const moneyShare =
-        c.count > 0 ? (c.heldOnMoney ?? c.detained) / c.count : 0;
-      // stopgapId: SG-JUSTICE-case-outcome-shares
-      api.stopgap("SG-JUSTICE-case-outcome-shares");
-      const base = safetyParameter(`convictedShare.${offense}`);
       const detention = sizeIn(DETENTION_LINK, lawChain(api).stateKey);
-      const released = base / (1 + detention * moneyShare);
-      convicted = count * released * (1 + detention * heldShare);
+      convicted = Math.min(
+        count,
+        count * verdict.share * (1 + detention * heldShare),
+      );
+      const sentence = countedSentence(
+        api,
+        lawChain(api).stateKey,
+        offense,
+        priors,
+        verdict.share,
+      );
       reasons = {
         link: DETENTION_LINK.key,
-        baseShare: base,
+        ...verdict.reasons,
+        releasedShare: verdict.share,
         heldShare,
-        heldOnMoneyShare: moneyShare,
         detentionSize: detention,
-        releasedShare: released,
+        ...sentence.reasons,
       };
-      const incarcerated =
-        convicted * safetyParameter(`incarceratedShare.${offense}`);
-      const prison = incarcerated * safetyParameter(`prisonShare.${offense}`);
+      const incarcerated = convicted * sentence.incarcerated;
+      const prison = incarcerated * sentence.prison;
       terms.push(
         {
           facility: "jail",
           count: incarcerated - prison,
-          days: jailDays(offense),
+          days: sentence.jailDays,
         },
         {
           facility: "prison",
           count: prison,
-          days: safetyParameter("prisonSentenceDays"),
+          days: sentence.prisonDays,
         },
       );
       tally.convicted += convicted;
       tally.incarcerated += incarcerated;
     } else {
-      convicted = count * safetyParameter("juvenileAdjudicatedShare");
+      convicted = count * verdict.share;
+      const sentence = countedSentence(
+        api,
+        lawChain(api).stateKey,
+        offense,
+        priors,
+        verdict.share,
+      );
+      reasons = { ...verdict.reasons, ...sentence.reasons };
       terms.push({
         facility: "juvenile",
-        count: convicted * safetyParameter("juvenilePlacedShare"),
-        days: safetyParameter("juvenilePlacementDays"),
+        count: convicted * sentence.incarcerated,
+        days: placementDays(sentence),
       });
     }
     decideCountedCase(api, c.id, {
@@ -1366,14 +1462,6 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
     returnCountedBail(api, c);
   }
 }
-
-const adultCaseCost = (offense: OffenseKey) =>
-  safetyParameter("courtCostPerCaseMinor") +
-  safetyParameter(`convictedShare.${offense}`) *
-    safetyParameter(`incarceratedShare.${offense}`) *
-    jailDays(offense) *
-    safetyParameter("jailPerDiemMinor") *
-    safetyParameter("marginalCostShare");
 
 /** Jail and prison days the treasuries pay for this month, scaled to what the corrections line can house. */
 function serveTerms(

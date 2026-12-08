@@ -133,36 +133,24 @@ describe("the sized police-to-low-level-arrests link", () => {
 });
 
 describe("the parameters the minor-offense cases run on", () => {
-  const rows = Object.entries(
-    parameters.parameters as unknown as Record<
-      string,
-      {
-        value: number;
-        tag: string;
-        citation: string;
-        spread?: { low: number; high: number; citation: string };
-      }
-    >,
-  ).filter(([key]) => key.endsWith(".lowlevel"));
-
-  it("are all there, each tagged, cited, and inside its spread", () => {
-    expect(rows.map(([key]) => key).sort()).toEqual([
-      "convictedShare.lowlevel",
-      "dispositionMonths.lowlevel",
-      "incarceratedShare.lowlevel",
-      "jailSentenceDays.lowlevel",
-      "prisonShare.lowlevel",
-    ]);
-    for (const [key, row] of rows) {
-      expect(["SOURCED", "ESTIMATED", "TUNABLE"], key).toContain(row.tag);
-      expect(row.citation.length, key).toBeGreaterThan(60);
-      if (row.tag === "SOURCED") continue;
-      expect(row.spread, key).toBeDefined();
+  it("hold no published case outcome: the case's own records decide it (src/core2/justice-counted.ts)", () => {
+    const keys = Object.keys(parameters.parameters);
+    for (const dead of [
+      "convictedShare",
+      "dispositionMonths",
+      "incarceratedShare",
+      "prisonShare",
+      "jailSentenceDays",
+      "prisonSentenceDays",
+      "juvenileAdjudicatedShare",
+      "juvenilePlacedShare",
+      "juvenilePlacementDays",
+      "dangerDetentionShare",
+    ])
       expect(
-        row.spread!.low <= row.value && row.value <= row.spread!.high,
-        key,
-      ).toBe(true);
-    }
+        keys.filter((key) => key === dead || key.startsWith(`${dead}.`)),
+        dead,
+      ).toEqual([]);
   });
 
   it("give an age profile for every band, from the same table as the generic one", () => {

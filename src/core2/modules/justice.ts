@@ -231,6 +231,9 @@ export interface CountedCaseRow {
   readonly officersPer1000?: number;
   /** The crime engine's month record whose reported crimes the arrests followed. */
   readonly crimeRecordId?: string;
+  /** The evidence behind the arrests, 0 to 1 (the police time each cleared case got), and what the defendants hold each, in minor units. */
+  readonly evidence?: number;
+  readonly cashPerDefendant?: number;
   /** Bail each counted group posted, held in the court's escrow until the case is decided. */
   readonly bailHeld?: Readonly<Record<string, number>>;
   readonly bailTreasuryId?: string;

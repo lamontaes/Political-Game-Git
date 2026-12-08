@@ -163,21 +163,41 @@ export function pastFelonyLikelihood(
   traits: Readonly<Record<string, number>>,
   on: string = core.date,
 ): number {
+  const arrests = pastArrestsExpected(core, birthDate, fifth, traits, on);
+  return (
+    1 - Math.exp(-arrests * (1 - Math.exp(-past("pastConvictionPerArrest"))))
+  );
+}
+
+/**
+ * The arrests a person of this age, household and reliability has on record
+ * by `on`, as the past's rule makes them: their offending weight from 12, a
+ * year at a time, at the arrest strength. For readers that weigh a record
+ * for people with no written past (a counted defendant's priors).
+ */
+export function pastArrestsExpected(
+  core: Readonly<CoreState>,
+  birthDate: string,
+  fifth: number,
+  traits: Readonly<Record<string, number>>,
+  on: string = core.date,
+): number {
   const last = ageOnDate(makeIsoDate(birthDate), makeIsoDate(on));
   let weight = 0;
   for (let age = FIRST_AGE; age < last; age += 1)
     weight += offendingWeight(age, fifth);
-  const arrests =
+  return (
     weight *
     past("pastArrestStrength") *
     Math.exp(
       -past("pastArrestLogPerReliabilityLevel") *
         (traits[RELIABILITY_TRAIT] ?? 0),
-    );
-  return (
-    1 - Math.exp(-arrests * (1 - Math.exp(-past("pastConvictionPerArrest"))))
+    )
   );
 }
+
+/** The middle income fifth, for a reader with no household to read. */
+export const PAST_MIDDLE_FIFTH = MIDDLE_FIFTH;
 
 /** A person's arrest before the start, written once into their own past. */
 export function pastJusticeFor(

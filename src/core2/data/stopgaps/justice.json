@@ -48,15 +48,15 @@
     "status": "open"
   },
   {
-    "id": "SG-JUSTICE-case-outcome-shares",
+    "id": "SG-JUSTICE-self-defense-shares",
     "kind": "estimated-data",
     "file": "src/core2/public-safety.ts",
-    "line": 1352,
-    "whatItFakes": "An ordinary case's outcome is a published share, the same in every world and place: the shares convicted, incarcerated and sent to prison by offense, the months to disposition, the jail and prison days, the juvenile adjudication and placement shares and days, the danger-detention share (read from Illinois's first Pretrial Fairness Act year), and the self-defense claim and duty-to-retreat shares (src/core2/data/public-safety/parameters.json). No judge's, prosecutor's or defendant's record decides a counted case; only the bail law, the juvenile age and the pretrial-detention link move them.",
-    "why": "The counted case flow has no judge or prosecutor of its own; deciding counted cases from the people who hear them needs the one justice path that corruption cases already use (one crime system, owner Nov 2026). Not reached in the Dec 7, 2026 real-figures pass.",
+    "line": 1292,
+    "whatItFakes": "Of the counted assault arrests, a published share claim self-defense (forceClaimShare) and half of those claims had a safe retreat (retreatPossibleShare), in src/core2/data/public-safety/parameters.json: no record says who started an encounter or whether a retreat was open, so a stand-your-ground or duty-to-retreat law dismisses a fixed share of the counted assault cases. Every other part of a counted case (evidence, verdict, detention, sentence) is decided from the world's records in src/core2/justice-counted.ts.",
+    "why": "The crime engine records an assault as a count of victimizations, with no encounter record of who struck first or where it happened; the Dec 8, 2026 case-outcome pass replaced the conviction, incarceration, sentence and juvenile shares but could not replace these two.",
     "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "Counted cases decided through the justice engine's person-case path: the sitting judge's and the elected prosecutor's own records (their traits, caseload and the law in force) and the defendant's money and record decide conviction, sentence and its length, with plea, cooperation and mandatory-minimum effects as the kept strengths; the BJS Felony Sentences and court-statistics shares become checks in tests.",
+    "addedAt": "2026-12-08",
+    "replacement": "An assault carries an encounter record (who started it, where, and whether the place left a way out) written by the crime engine from the people and places involved, and the charging decision reads it; the state studies' claim share becomes a check in tests.",
     "status": "open"
   },
   {

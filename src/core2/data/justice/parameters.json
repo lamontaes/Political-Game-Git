@@ -348,5 +348,43 @@
       "unit": "minor-currency",
       "citation": "BJS reports medians from about $5,000 (assault, drug) to $25,000 (murder)."
     }
+  },
+  "countedCaseSpread": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "citation": "How widely the strength of the cases in one month's counted batch spreads around its margin (evidence net of the defense against the standard of proof): the share convicted is the normal distribution at the margin over this spread, so it slides with the evidence and the defendants' money and never flips. Set so a batch at a department's national hours a report (about 198, FBI and BJS) convicts about three in five, near the two in three of felony defendants in large urban counties (BJS, Felony Defendants in Large Urban Counties 2009), which is a check in tests, never a value read.",
+    "spread": {
+      "low": 0.3,
+      "high": 0.8,
+      "unit": "case strength",
+      "citation": "Half again to nearly double: chosen so the convicted share stays between about two in five and four in five across the departments the world makes."
+    }
+  },
+  "sentenceRecordStrength": {
+    "value": 1,
+    "tag": "TUNABLE",
+    "citation": "How far each prior arrest on a defendant's record moves the sentence up the state's statutory range: the place in the range is 1 - exp(-strength x priors). Criminal history is the second axis of every sentencing guideline grid (U.S. Sentencing Guidelines chapter 4; Minnesota Sentencing Guidelines grid), and a first offender sits at the bottom of the range.",
+    "spread": {
+      "low": 0.5,
+      "high": 2,
+      "unit": "per prior arrest",
+      "citation": "A first prior moving the sentence a third to most of the way up the range."
+    }
+  },
+  "countedSentenceSpread": {
+    "value": 1,
+    "tag": "TUNABLE",
+    "citation": "How widely sentences for one offense spread around the court's term on the log scale (lognormal): the same offense draws terms from probation to years by its facts. Felony sentence lengths for one offense run across about an order of magnitude (BJS, Felony Sentences in State Courts 2006, mean against median by offense).",
+    "spread": {
+      "low": 0.6,
+      "high": 1.5,
+      "unit": "log months",
+      "citation": "Mean-to-median ratios of felony sentences by offense in BJS Felony Sentences in State Courts 2006."
+    }
+  },
+  "prisonTermOverMonths": {
+    "value": 12,
+    "tag": "SOURCED",
+    "citation": "A term longer than a year is served in a state prison and a shorter one in the county jail: the line between a felony's and a misdemeanor's incarceration in most state codes (for example Cal. Penal Code 17 and 18; N.Y. Penal Law 70.00 and 70.15)."
   }
 }
