@@ -363,8 +363,16 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     for (const key of MACRO_FIGURES) {
       if (real[key] !== undefined)
         expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(real[key]);
-      expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(mb[key]);
+      if (key !== "policyRatePct")
+        expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(mb[key]);
     }
+    // The central bank moves its rate in quarter-point steps, so two worlds can
+    // stand on the same step in one month; their rate paths still differ.
+    const path = (core: CoreState) =>
+      historyMonths(core.startedAt, core.seed, p).map(
+        (row) => row.policyRatePct,
+      );
+    expect(path(a), `${where} policyRatePct path`).not.toEqual(path(b));
   });
 
   it("every state's and metro's opening month (audit row 3)", () => {
