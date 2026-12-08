@@ -195,11 +195,12 @@ function townLineWages(api: CoreAPI, gov: GovernmentRow): number | null {
  * (evenly where none is paid yet); a department's share over its pay per
  * head is the staff it can pay. The gap to that, less the openings it has, is
  * closed at the jobs engine's pace a month, in openings that each stand for
- * as many jobs as a counted record of the department (or of the place) does,
- * the part of an opening left over carried to the next month on the
- * department's hiring row, so a small gap is still posted in time. Where the line pays for less than the staff and openings
- * held, the openings no measure funded are withdrawn, newest first. A
- * department with no one on it has no pay or job to copy and posts nothing.
+ * as many jobs as a counted record of the department (or of the place) does
+ * and never for more than the room; the part of an opening left over is
+ * carried to the next month on the department's hiring row, so a small gap is
+ * still posted in time. Where the line pays for less than the staff and
+ * openings held, the openings no measure funded are withdrawn, newest first.
+ * A department with no one on it has no pay or job to copy and posts nothing.
  */
 function hireToLines(api: CoreAPI, placeId: string, tally: Tally): void {
   const pace = api.parameter("jobsStaffGapActedPerMonth");
