@@ -7049,6 +7049,19 @@
       "citation": "From secondary conscientiousness over attendance and class grades (.21/.44 = 0.48) or GPA (.21/.41 = 0.51), to primary over class grades (.28/.44 = 0.64)."
     }
   },
+  "schoolHonorDivisionOneStrength": {
+    "value": 0.0039,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "The strength of a senior's pull toward signing to play at an NCAA Division I school (school-honors.ts): the pull is this strength times the exponential of the senior's honor score (the school standing plus the competitive, persistent and voluntary-effort traits at the standing's trait weight), and a full senior signs when the pull reaches their own seeded line; a counted senior's household weight signs at the share 1 - exp(-pull). Fitted Dec 8, 2026 over the seniors of drawn places (all 56 eligible), so that the world's signings a year over its seniors land near the NCAA's entering Division I class over public school seniors (NCAA, Estimated Probability of Competing in College Athletics, 2022-23, https://ncaaorg.s3.amazonaws.com/research/pro_beyond/2023RES_ProbabilityBeyondHSFiguresMethod.pdf; NCES Digest Table 203.10). That level is checked only in tests/src/core2/school-honors.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "Fitted in play: 14 drawn worlds (seeds d1play-0 to d1play-13, all 56 places eligible) run from the opening to the first signing day (December 3, 2025), reading every place's seniors and their integrated shares at a trial strength of 0.00576; the places' signing shares, each place counting once, averaged 0.0158 a senior (0.0066 to 0.0318 from place to place, by their seniors' attendance and traits), so the strength that puts the average at the NCAA's entering class over public school seniors is 0.00576 x 0.01058 / 0.0158 = 0.0039 (the share is close to proportional to the strength at these sizes). The trial at the opening's attendance (every senior at full attendance, 25 drawn places) had given 0.00576.",
+    "spread": {
+      "low": 0.0034,
+      "high": 0.0041,
+      "unit": "pull per unit of exp(honor score)",
+      "citation": "The strengths that put the drawn places' signings at the NCAA's own low (a 4.5-year cohort) and high (its 2024-25 percentages) readings of the entering class."
+    }
+  },
   "budgetWorldLineSpreadShare": {
     "value": 0.06,
     "tag": "ESTIMATED",
