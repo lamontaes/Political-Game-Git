@@ -230,7 +230,7 @@ function hireToLines(api: CoreAPI, placeId: string, tally: Tally): void {
           withdrawOpening(api, position);
           over -= position.heads ?? 1;
         }
-        hiring.remove(d.organizationId);
+        hiring.put({ id: d.organizationId, carry: 0 } as unknown as ModuleRow);
         continue;
       }
       // An opening stands for as many jobs as the department's counted
@@ -241,7 +241,12 @@ function hireToLines(api: CoreAPI, placeId: string, tally: Tally): void {
         1,
         d.countedRecords > 0 ? d.countedHeads / d.countedRecords : placeWeight,
       );
-      const carry = (held?.carry ?? 0) + pace * room;
+      // A department the engine meets for the first time has hired toward its
+      // line through the years before the game opened, and at this pace a
+      // gap is all but closed within a few years ((1 - pace) to the months
+      // run): the room it opens with is opening stock still to fill, posted
+      // at once. After that the gap closes at the pace.
+      const carry = held ? (held.carry ?? 0) + pace * room : room;
       // Never more openings than the line has room for: where the room is
       // smaller than a counted record, the opening stands for the room.
       const size = Math.min(heads, Math.max(1, room));
