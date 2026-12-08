@@ -45,7 +45,7 @@
     "src/core2/data/officials/officials.json": 24,
     "src/core2/data/outcome-web/outcome-web.json": 1,
     "src/core2/data/outside-market.json": 18,
-    "src/core2/data/parameters.json": 855,
+    "src/core2/data/parameters.json": 853,
     "src/core2/data/past/parameters.json": 26,
     "src/core2/data/past/public-traits.json": 2,
     "src/core2/data/press/parameters.json": 94,
@@ -56,7 +56,7 @@
     "src/core2/data/public-safety/parameters.json": 37,
     "src/core2/data/regional/parameters.json": 3,
     "src/core2/data/renewal/parameters.json": 32,
-    "src/core2/data/school/outcomes.json": 3,
+    "src/core2/data/school/outcomes.json": 1,
     "src/core2/data/speech/parameters.json": 6,
     "src/core2/data/term-read/areas.json": 3,
     "src/core2/data/views/views.json": 22

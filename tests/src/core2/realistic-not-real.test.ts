@@ -603,12 +603,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       }
   });
 
-  it("each world's moving and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
-    const tables: BaseRateTable[] = [
-      "movers",
-      "collegeEnrollment",
-      "collegeCompletion",
-    ];
+  it("each world's moving table differs from the published one and from the other world (audit rows 32 to 36; college going comes from each graduate's own pull, college-from-causes.test.ts)", () => {
+    const tables: BaseRateTable[] = ["movers"];
     for (const table of tables) {
       const fa = worldRateFactor(coreAPI(a).state.seed, table);
       const fb = worldRateFactor(coreAPI(b).state.seed, table);
@@ -622,7 +618,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       // counted-moves.ts reads no ACS mover table since Pins family 29: its
       // rates are the country tier's, its arrivals from abroad the tier's month.
       "modules/moves.ts",
-      "school-outcomes.ts",
     ])
       expect(
         readFileSync(

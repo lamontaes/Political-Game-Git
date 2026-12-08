@@ -7596,28 +7596,78 @@
       "citation": "data/research/migration/mover-rates-acs-2024.json."
     }
   },
-  "worldBaseRateCollegeEnrollmentSpreadShare": {
-    "value": 0.06,
+  "collegeEnrollmentPull": {
+    "value": 0.21,
+    "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "How far a world's immediate college enrollment share sits from the NCES figure, as a share: about the swing in the national rate across the years NCES publishes it. NCES Digest of Education Statistics 2023, Table 302.10 (https://nces.ed.gov/programs/digest/d23/tables/dt23_302.10.asp), percent of recent high school completers enrolled in college, 2010 to 2022: 68.1, 68.2, 66.2, 65.9, 68.4, 69.2, 69.8, 66.7, 69.1, 66.2, 62.7, 61.8, 62.0 (mean 66.5, range 61.8 to 69.8, 7 percent below to 5 percent above the mean).",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use, college enrollment, college completion) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
+    "citation": "A high school graduate's pull toward enrolling in college the fall after graduation, for a graduate of standing zero (school.ts standing: attendance share at weight 1 plus the study traits) in the lowest income fifth; their own standing and income fifth move it on the log scale, and they enroll when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 38 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
     "spread": {
-      "low": 0.03,
-      "high": 0.1,
-      "unit": "share of the published rate",
-      "citation": "The same Digest table: the lowest and highest years sit 7.1 percent below and 5.0 percent above the thirteen-year mean."
+      "low": 0.18,
+      "high": 0.24,
+      "unit": "pull (one less e to the minus pull is the share)",
+      "citation": "The fitted value across the per-place and pooled fits (0.209 equal-weighted by place), widened by the fit's spread over the drawn places."
     }
   },
-  "worldBaseRateCollegeCompletionSpreadShare": {
-    "value": 0.05,
+  "collegeEnrollmentLogPerStanding": {
+    "value": 1.2,
+    "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "How far a world's six-year bachelor's completion share sits from the NCES figure, as a share: about the change between entering cohorts. NCES Condition of Education 2022, Undergraduate Retention and Graduation Rates (https://nces.ed.gov/programs/coe/indicator/ctr/undergrad-retention-graduation): \"This 6-year graduation rate increased from 58 percent (for students who began their studies in 2004) to 64 percent (for students who began their studies in 2014).\"",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use, college enrollment, college completion) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
+    "citation": "How strongly a graduate's own standing moves their pull to enroll: the log of the pull per unit of standing. Standing is ordered by attendance (correlation with grades .41 to .44, Credé, Roch and Kieszczynka 2010, Review of Educational Research 80(2)) and conscientiousness (.21 in secondary school, Poropat 2009, Psychological Bulletin 135(2)); taking that correlation (about .44) as the link from a graduate's standing to their readiness to enroll gives a probit slope of .44 over the square root of one less .44 squared, about .49 per standard deviation, which near the middle of the curve is about .49 on the log-pull scale; the drawn seniors' standing has a standard deviation of about 0.40, so about 1.2 per unit.",
+    "estimatedFrom": "A conversion of published correlations with grades, not a fitted enrollment model; the sign and order of size only.",
     "spread": {
-      "low": 0.03,
-      "high": 0.08,
-      "unit": "share of the published rate",
-      "citation": "The same page: 58 and 64 percent sit 5 percent below and above their midpoint, 61."
+      "low": 0.8,
+      "high": 1.6,
+      "unit": "log pull per unit of standing",
+      "citation": "The correlations' range (.21 to .44) taken through the same conversion."
+    }
+  },
+  "collegeEnrollmentLogPerIncomeFifth": {
+    "value": 0.18,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly a graduate's household income fifth (0 lowest to 4 highest, incomeBandOn) moves their pull to enroll: the log of the pull per fifth. Fitted Dec 8, 2026 as the least-squares slope, on the log-pull scale, of the enrollment of recent high school completers by family income (NCES Digest of Education Statistics 2017, Table 302.30, 2010 to 2016 means: low income 56.1, middle 64.6, high 81.9 percent), the middle income read at the middle fifth. Only the slope is kept; the levels are not stored or read in play.",
+    "spread": {
+      "low": 0.12,
+      "high": 0.25,
+      "unit": "log pull per income fifth",
+      "citation": "The same table's year-to-year range of the low-income figure (45.5 to 69.2 percent) taken through the same slope."
+    }
+  },
+  "collegeCompletionPull": {
+    "value": 0.21,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "An enrolled graduate's pull toward completing a bachelor's degree by normal time, for a graduate of standing zero in the lowest income fifth before the outcome web's factor for school.college-completion-pct; their own standing and income fifth move it on the log scale, the web's factor multiplies it, and they complete when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 38 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.18,
+      "high": 0.25,
+      "unit": "pull (one less e to the minus pull is the share)",
+      "citation": "The fitted value across the per-place and pooled fits, widened by the fit's spread over the drawn places."
+    }
+  },
+  "collegeCompletionLogPerStanding": {
+    "value": 1.2,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an enrolled graduate's own standing moves their pull to complete: the log of the pull per unit of standing, taken equal to collegeEnrollmentLogPerStanding by the same conversion of the attendance and conscientiousness correlations with grades (Credé, Roch and Kieszczynka 2010; Poropat 2009), grades in college standing for the record that carries a student to a degree.",
+    "estimatedFrom": "The enrollment strength's conversion, applied to completion; the sign and order of size only.",
+    "spread": {
+      "low": 0.8,
+      "high": 1.6,
+      "unit": "log pull per unit of standing",
+      "citation": "As collegeEnrollmentLogPerStanding."
+    }
+  },
+  "collegeCompletionLogPerIncomeFifth": {
+    "value": 0.14,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an enrolled graduate's household income fifth moves their pull to complete: the log of the pull per fifth. Fitted Dec 8, 2026 from the six-year completion gap between Pell recipients and others (The Education Trust, The Pell Partnership, Nichols 2015: about 50 against 65 percent), the two lowest fifths read as eligible and the two highest as not (school outcomes data, gradient.eligibleShareByIncomeFifth): the gap on the log-pull scale over the three fifths between them. Only the slope is kept; the levels are not stored or read in play.",
+    "spread": {
+      "low": 0.08,
+      "high": 0.15,
+      "unit": "log pull per income fifth",
+      "citation": "Kelchen's narrower gap (51.4 against 59.2 percent, 2010 entrants) through the same slope, to the Education Trust gap."
     }
   },
   "worldPopulationSpreadShare": {
