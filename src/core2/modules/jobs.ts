@@ -5547,7 +5547,12 @@ export function postFundedOpenings(
 }
 
 /** What an opening a line in force pays for is posted under: `line-in-force:<line>` (no measure changed the line). */
-export const LINE_IN_FORCE_PREFIX = "line-in-force:";
+const LINE_IN_FORCE_PREFIX = "line-in-force:";
+
+/** The key openings a line in force pays for are posted under (read at the call, so a module that imports this file in a cycle reads it set). */
+export function lineInForceKey(line: string): string {
+  return `${LINE_IN_FORCE_PREFIX}${line}`;
+}
 
 /**
  * Whether a job was taken on an opening the line in force paid for (posted
