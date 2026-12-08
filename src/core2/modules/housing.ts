@@ -257,8 +257,8 @@ function housingTownOf(input: CoreInput): Town | undefined {
   };
 }
 
-/** Each kind's log odds against a house, before and per log step of the town's size, by tenure. */
-const KIND_ODDS = {
+/** The parameters that set how a town's size moves each kind against a house, by tenure: a base and a pull per log step of its household count. */
+const KIND_SIZE_COEFFICIENTS = {
   own: [
     ["housingKindOwnRowhouseBase", "housingKindOwnRowhousePerLogHouseholds"],
     ["housingKindOwnApartmentBase", "housingKindOwnApartmentPerLogHouseholds"],
@@ -293,7 +293,7 @@ export function homeKindShares(
 ): [house: number, rowhouse: number, apartment: number, mobile: number] {
   stopgap("SG-WORLD-housing-kinds-by-size");
   const size = Math.log(Math.max(townHouseholds, 1));
-  const [row, apartment, mobile] = KIND_ODDS[tenure].map(([base, perLog]) =>
+  const [row, apartment, mobile] = KIND_SIZE_COEFFICIENTS[tenure].map(([base, perLog]) =>
     Math.exp(pv(base) + pv(perLog) * size),
   ) as [number, number, number];
   const total = 1 + row + apartment + mobile;
