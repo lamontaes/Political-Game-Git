@@ -48,7 +48,7 @@ import {
   type TermRow,
 } from "../modules/offices";
 import { ELECTIONS_MODULE_ID, eachCountedResident } from "../elections-reads";
-import { lawChain } from "../modules/laws";
+import { LAWS_MODULE_ID, lawChain } from "../modules/laws";
 import {
   convictionsOf,
   countedPrisonTerms,
@@ -550,13 +550,16 @@ function countedBarred(api: CoreAPI): { prison: number; barred: number } {
   const value = { prison: 0, barred: 0 };
   const stateKey = placeStateKey(String(core.placeMetadata.placeKey ?? ""));
   if (!incarceratedMayVote(api, stateKey ?? "").may) {
-    const town = lawChain(api).townPlaceId;
+    // The town's own adults; a world with no laws open counts everyone it holds.
+    const town = core.modules.has(LAWS_MODULE_ID)
+      ? lawChain(api).townPlaceId
+      : undefined;
     const adultAge = api.parameter("votingAge");
     let adults = 0,
       prison = 0,
       past = 0;
     eachCountedResident(core, (store, h, m) => {
-      if (store.text(store.placeIx[m]!) !== town) return;
+      if (town !== undefined && store.text(store.placeIx[m]!) !== town) return;
       const born = store.born[m]!;
       if (ageInYears(born, core.date) < adultAge) return;
       const weight = store.weightOf(h);
