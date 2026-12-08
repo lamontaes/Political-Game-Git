@@ -9,7 +9,7 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { advanceCore, createLifeCore } from "../../../src/core2/life";
+import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   damagedHomesOf,
@@ -19,7 +19,6 @@ import {
 } from "../../../src/core2/modules/disasters";
 import { OUTSIDE_MARKET_KIND } from "../../../src/core2/opening-outside-market";
 import { coreAPI } from "../../../src/core2/state";
-import { generatedOpening } from "../../../src/core2/generated-world";
 import type { CoreState } from "../../../src/core2/types";
 import {
   drawStruckTown,
@@ -45,12 +44,12 @@ describe(`the world's disasters in the town (seed ${seed})`, () => {
       months: MONTHS,
       maxDraws: 400,
     });
-    const core = createLifeCore(
-      generatedOpening(town.place, {
-        twoLevel: true,
-        settings: { population: 1500 },
-      }),
-    );
+    // The player's own world: every module the bench installs, its homes
+    // among them (a disaster damages the town's owned homes).
+    const { core } = buildBenchWorld(town.place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: town.place.key,
+    });
     const api = coreAPI(core);
     const opened = core.date;
     const start = total(core);
@@ -83,6 +82,12 @@ describe(`the world's disasters in the town (seed ${seed})`, () => {
         0,
       );
       const cents = paid.reduce((n, one) => n + one.cents, 0);
+      // A disaster that damaged owners' homes paid their households' aid.
+      if (households > 0)
+        expect(
+          cents,
+          `${where}: disaster ${row.number}`,
+        ).toBeGreaterThanOrEqual(households);
       expect(cents, `${where}: disaster ${row.number}`).toBeLessThanOrEqual(
         households +
           Math.round((row.publicCostMinor ?? 0) * (row.federalShare ?? 0)) +

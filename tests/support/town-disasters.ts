@@ -127,9 +127,9 @@ export function drawStruckTown(
 /**
  * Plays the world a month at a time, from its own date, until the disasters
  * engine has made a disaster in the town that begins after the world opened
- * (the engine makes a month's disasters on the month's first day, each
- * beginning after the day it is made), and returns the first such one, its
- * begin and declaration still ahead. Throws when none is made in `months`
+ * (the engine makes a month's disasters on the month's first played day,
+ * each beginning after the day it is made), and returns the first such one,
+ * its begin and declaration still ahead. Throws when none is made in `months`
  * months: the place was drawn because its county's exposure builds a whole
  * disaster in that time, so none is a failure, never a pass.
  */
@@ -145,11 +145,11 @@ export function playToTownDisaster(
     townDisasters(api)
       .filter((row) => row.begins > opened && hazards.includes(row.hazard))
       .sort((a, b) => a.begins.localeCompare(b.begins))[0];
-  let month = core.date.slice(0, "YYYY-MM".length);
-  for (let i = 0; i <= months && !first(); i++, month = nextMonth(month)) {
-    const day = makeIsoDate(`${month}-01`);
-    if (day > core.date) advanceCore(core, day);
-  }
+  // The opening month's weather is made on the world's first played day.
+  if (!first()) advanceCore(core, addDays(makeIsoDate(core.date), 1));
+  let month = nextMonth(core.date.slice(0, "YYYY-MM".length));
+  for (let i = 0; i < months && !first(); i++, month = nextMonth(month))
+    advanceCore(core, makeIsoDate(`${month}-01`));
   const found = first();
   if (!found)
     throw new Error(`${where}: no town disaster made by ${core.date}`);

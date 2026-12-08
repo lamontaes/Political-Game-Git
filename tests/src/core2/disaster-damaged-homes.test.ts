@@ -114,7 +114,7 @@ function run(short: boolean): void {
       const moved = homes.filter((home) => home.moved);
       const sample = named[0] ?? homes[0]!;
       process.stdout.write(
-        `damaged homes: ${where}; disaster ${disaster.number}; ${homes.length} homes, ${named.length} named; household ${sample.householdId} (${sample.kind}) aid ${sample.aidMinor} cents, repairs ${sample.repairsPaidMinor} of ${sample.repairsOwedMinor}; ${moved.length} moved away${moved[0] ? ` (${moved[0].householdId})` : ""}; draw ${town.draw}\n`,
+        `damaged homes: ${where}; ${homes.length} homes, ${named.length} named; household ${sample.householdId} (${sample.kind}) aid ${sample.aidMinor} cents, repairs ${sample.repairsPaidMinor} of ${sample.repairsOwedMinor}; ${moved.length} moved away${moved[0] ? ` (${moved[0].householdId})` : ""}; draw ${town.draw}\n`,
       );
       return;
     }

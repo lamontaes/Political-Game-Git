@@ -54,15 +54,14 @@ it("moves the state's budget line by the declaration's share of the non-federal 
     tried.push(town.where);
     const core = world.core;
     const api = coreAPI(core);
-    const governor = townSeats(api).find(
-      (s) => s.office.kind === "governor",
-    )?.holder;
-    if (!governor || !emergencyPower(api)) continue;
+    const sittingGovernor = () =>
+      townSeats(api).find((s) => s.office.kind === "governor")?.holder;
+    if (!sittingGovernor() || !emergencyPower(api)) continue;
     const ahead = playToTownDisaster(core, MONTHS + 3, town.where);
     const where = town.where;
     // The governor is not the player here: the engine answers the disaster
     // the day it is recorded (world-governor-declares-emergency-in-play).
-    expect(memberKey(governor), where).not.toBe(core.playerId);
+    expect(memberKey(sittingGovernor()!), where).not.toBe(core.playerId);
     const state = governments(api).find((g) => g.level === "state")!;
     const spending = (): number =>
       (
@@ -86,6 +85,9 @@ it("moves the state's budget line by the declaration's share of the non-federal 
       tried.push(`${where}: disaster ${ahead.number} damaged no owned home`);
       continue;
     }
+    // Whoever holds the office on the day it begins (an election may have
+    // seated another since the world opened).
+    const governor = sittingGovernor()!;
     const hazard = [...core.durableLog.values()].find(
       (row) =>
         row.kind === "hazard.disaster" &&
