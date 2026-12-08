@@ -597,14 +597,26 @@ function centuryVoters(
 ): readonly SampleVoter[] {
   const size = Math.max(1, Math.round(count));
   const readiness = readinessOf({ duty: 0, reach: 0, habit: 0, cost: 0 });
-  return Array.from({ length: size }, (_, i) => ({
-    id: `century:voter:${i}`,
-    rank: (i + 0.5) / size,
-    readiness,
-    incumbentLean: 0,
-    weight: 1,
-  }));
+  // One line of voters for every pass that counts with it, so where a place's share puts them
+  // on the order is worked out once (`coarseSample`), not again for each state's pass.
+  const key = `${size}|${readiness}`;
+  const known = centuryVoterLines.get(key);
+  if (known) return known;
+  const line = Object.freeze(
+    Array.from({ length: size }, (_, i) =>
+      Object.freeze({
+        id: `century:voter:${i}`,
+        rank: (i + 0.5) / size,
+        readiness,
+        incumbentLean: 0,
+        weight: 1,
+      }),
+    ),
+  );
+  centuryVoterLines.set(key, line);
+  return line;
 }
+const centuryVoterLines = new Map<string, readonly SampleVoter[]>();
 
 const eligibles = new Map<string, number>();
 /** Each state's eligible voters: the people who live there now (stopgap SG-HIST-century-apportionment). */
@@ -1747,6 +1759,7 @@ function countChamberGroup(
  * the spread is `centuryDistrictSizeSpread` (stopgap SG-HIST-century-district-sizes).
  */
 // stopgapId: SG-HIST-century-district-sizes
+const districtSizeUnits = new WeakMap<CenturySeat, number>();
 function districtEligible(
   seed: string,
   seats: ReadonlyMap<string, CenturySeat>,
@@ -1754,7 +1767,12 @@ function districtEligible(
   stateEligible: number,
 ): number {
   const spread = centuryParameter("centuryDistrictSizeSpread");
-  const u = seededUnit(seed, `century:size:${seat.key}`);
+  // The district's seeded size is the seat's for good: drawn once, not at every election.
+  let u = districtSizeUnits.get(seat);
+  if (u === undefined) {
+    u = seededUnit(seed, `century:size:${seat.key}`);
+    districtSizeUnits.set(seat, u);
+  }
   return (
     (stateEligible / Math.max(1, districtCount(seats, seat))) *
     (1 + spread * (2 * u - 1))
@@ -2128,6 +2146,9 @@ function* legislaturePass(
   const pastSitting = townState ? townSittings.get(seed) : undefined;
   let pastRoster: LegislaturePass["pastRoster"];
   const hiddenVoters = centuryVoters(centuryParameter("centuryHiddenVoters"));
+  // Each question's support line, read once for the pass's sessions.
+  const support = new Map<string, { f0: number; slope: number }>();
+  let plan: ChamberPlan | undefined;
   for (const [at, year] of years.entries()) {
     const results = new YearResults();
     // The President sitting that November: the last one elected before it.
@@ -2149,7 +2170,10 @@ function* legislaturePass(
     results.carry(districtLeans);
     // Each state's legislature and governor sit after each even November.
     if (year % 2 === 0)
-      for (const [stateKey, chambers] of stateChambers(seats, districtLeans)) {
+      for (const [stateKey, chambers] of stateChambers(
+        (plan ??= chamberPlan(seats)),
+        districtLeans,
+      )) {
         if (pastSitting && stateKey === townState) {
           // Who sat for the sitting: the seats after the last even November before it.
           if (year < pastSitting.year) {
@@ -2180,6 +2204,7 @@ function* legislaturePass(
           sessionQuestions(false),
           stateLaws,
           positions,
+          support,
         );
         amountSession(
           stateKey,
@@ -2279,35 +2304,58 @@ function congressChambers(
   ];
 }
 
-/** Each state's legislative chambers at a session, by state key. */
-function stateChambers(
-  seats: ReadonlyMap<string, CenturySeat>,
-  districtLeans: Readonly<Record<string, number>>,
-): Map<string, SessionChamber[]> {
+/**
+ * Each state's legislative chambers as a pass holds them: their seats, by chamber in the chambers'
+ * order. The pass seats every legislature before its first year and none after, so the plan is
+ * read once a pass; who holds each seat, and where its district stands, are read each session.
+ */
+type ChamberPlan = readonly {
+  readonly stateKey: string;
+  readonly chamber: string;
+  readonly seats: readonly CenturySeat[];
+}[];
+
+function chamberPlan(seats: ReadonlyMap<string, CenturySeat>): ChamberPlan {
   const byOffice = new Map<
     string,
-    { stateKey: string; members: { side: number; lean: number }[] }
+    { stateKey: string; seats: CenturySeat[] }
   >();
   for (const seat of seats.values()) {
     if (seat.chamber !== "legislature") continue;
     const office = seat.officeId ?? `${seat.stateKey}:${seat.rosterChamber}`;
     const row = byOffice.get(office) ?? {
       stateKey: seat.stateKey,
-      members: [],
+      seats: [],
     };
-    row.members.push({
-      side: seat.side,
-      lean: 2 * (districtLeans[seat.key] ?? 0.5) - 1,
-    });
+    row.seats.push(seat);
     byOffice.set(office, row);
   }
+  return [...byOffice]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([office, row]) => ({
+      stateKey: row.stateKey,
+      chamber: office,
+      seats: row.seats,
+    }));
+}
+
+/** Each state's legislative chambers at a session, by state key. */
+function stateChambers(
+  plan: ChamberPlan,
+  districtLeans: Readonly<Record<string, number>>,
+): Map<string, SessionChamber[]> {
   const out = new Map<string, SessionChamber[]>();
-  for (const [office, row] of [...byOffice].sort((a, b) =>
-    a[0].localeCompare(b[0]),
-  ))
+  for (const row of plan)
     out.set(row.stateKey, [
       ...(out.get(row.stateKey) ?? []),
-      { chamber: office, body: "legislature", members: row.members },
+      {
+        chamber: row.chamber,
+        body: "legislature",
+        members: row.seats.map((seat) => ({
+          side: seat.side,
+          lean: 2 * (districtLeans[seat.key] ?? 0.5) - 1,
+        })),
+      },
     ]);
   return out;
 }
