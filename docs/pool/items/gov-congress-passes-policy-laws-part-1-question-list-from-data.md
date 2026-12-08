@@ -43,7 +43,7 @@ branch: claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-da
 
 **Files.** src/core2/modules/world-legislating.ts, src/core2/campaign-views.ts, src/core2/data/legislature/federal-axes.json (new), data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating-federal.test.ts (new)
 
-**Notes.** Claimed by next for opus-5234 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 00:25 UTC) on branch claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-data.
+**Notes.** Claimed by next for opus-5234 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 00:25 UTC) on branch claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-data. Dec 8 (CTO): `federal-answers.json` was deleted by the real-figures branches (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; the nation's opening answer on each federal question is now what the century's Congress enacted (src/core2/modules/laws.ts openLaws), so step 3's answers come from there, not from a cited statute.
 
 Released (2026-11-11): The Fix's admission rule admits one question (only medicaid-work-requirement has an axis among those with a key reader) and filings get one sponsor in one chamber, so both chambers cannot file on the list; findings on PR 8380. Continue on branch claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-data and pull request #8380.
 

@@ -131,12 +131,21 @@ it(`a bill drafted from the seat phases in a minimum wage by two dated steps, an
       // Two steps over the law in force: one and two dollars over the
       // highest floor already on record for either date (a rise a higher
       // level has scheduled included), three and five months on: after any
-      // meeting, signature and ordinance delay.
+      // meeting, signature and ordinance delay. A world's own history may
+      // leave no floor, or one under what every employer already pays, so the
+      // steps start from the floor or the least an employer pays, whichever
+      // is higher: the bill raises someone's pay at each step.
       const today = makeIsoDate(core.date);
       const dates = [addDays(today, 90), addDays(today, 150)] as const;
-      const base = Math.max(
+      const floor = Math.max(
         ...[today, ...dates].map((d) => lawInForce(api, SERIES, d).value ?? 0),
       );
+      const leastPaid = Math.min(
+        ...[...core.work.commitments.values()]
+          .filter((c) => c.endsAt === undefined && c.hourlyMinor > 0)
+          .map((c) => c.hourlyMinor),
+      );
+      const base = Math.max(floor, leastPaid);
       const steps = [
         { value: base + 100, effectiveDate: dates[0] },
         { value: base + 200, effectiveDate: dates[1] },

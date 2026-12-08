@@ -37,7 +37,7 @@ branch: claude/pool-gov-congress-passes-policy-laws
 
 **Files.** src/core2/modules/world-legislating.ts, src/core2/modules/legislature.ts, src/core2/data/legislature/congress-sessions.json, data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating.test.ts
 
-**Notes.** Filed by the CTO, Oct 29, from the owner's voice note on the governing brief (OWNER-DECISIONS, Oct 29 21:40 UTC). Read: OWNER-DECISIONS, DECISION-REGISTER, the governing brief's four research notes; searched the pool for twins.
+**Notes.** Filed by the CTO, Oct 29, from the owner's voice note on the governing brief (OWNER-DECISIONS, Oct 29 21:40 UTC). Read: OWNER-DECISIONS, DECISION-REGISTER, the governing brief's four research notes; searched the pool for twins. Dec 8 (CTO): `federal-answers.json` was deleted by the real-figures branches (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; the nation's answers are now what the century's Congress enacted (src/core2/modules/laws.ts openLaws).
 
 Oct 29 (laws lead): mapped read-only; the plan is docs/reports/world-governing-plan-2026-10-29.md (units C1, C2, C3; about 8-13 builder hours). No admitted federal question yet has a reader in the town and a real path through 60 Senate votes; the C2 research (Oct 29) finds one. gov-federal-questions-admitted has the same test file, stopgap and done-when and should fold into this item.
 
