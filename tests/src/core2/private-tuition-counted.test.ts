@@ -166,14 +166,16 @@ it(`counted families are ranked with full ones each August, pay the school as a 
         .sort((a, b) => a.gap - b.gap)[0];
     const inPair = nearest(true),
       outPair = nearest(false);
-    expect(
-      inPair,
-      `${where}: a full and a counted household enrolled together`,
-    ).toBeDefined();
-    expect(
-      outPair,
-      `${where}: a full and a counted household stayed out together`,
-    ).toBeDefined();
+    // How many enroll is each family's own choice now, not a share filled
+    // from a list, so a small town can have no full family enrolled beside a
+    // counted one (East Bernstadt, Kentucky, seed 0b8c902fe118781b). Such a
+    // town is passed over and named, as one with no exact pair is; the draw
+    // goes on until a town shows both.
+    if (!inPair || !outPair) {
+      tried[tried.length - 1] +=
+        ` (no full and counted household ${inPair ? "stayed out" : "enrolled"} together)`;
+      continue;
+    }
     process.stdout.write(
       `${where}: exact pair full ${exact.fullId} and counted ${exact.countedId} with the same cash per child ${plans.has(exact.countedId) ? "enrolled" : "stayed out"} together\n`,
     );
