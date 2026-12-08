@@ -49,6 +49,7 @@ import { LAW_REACH_HOST_ID } from "../../../src/core2/law-reach/host";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import parameters from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
+import construction from "../../../src/core2/data/housing/construction.json" with { type: "json" };
 import { yearlyStarts } from "../../../src/core2/housing-construction";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 
