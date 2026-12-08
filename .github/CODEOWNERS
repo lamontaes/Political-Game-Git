@@ -21,6 +21,8 @@
 /tests/src/core2/condition-pack.ts @lamontaes
 /src/core2/gov-rules/place-population.ts @lamontaes
 /tests/src/core2/gov-rules/place-population.ts @lamontaes
+/src/core2/town-century.ts @lamontaes
+/tests/src/core2/town-century.ts @lamontaes
 /src/core2/group-quarters-types.ts @lamontaes
 /tests/src/core2/group-quarters-types.ts @lamontaes
 /src/core2/household-shape.ts @lamontaes

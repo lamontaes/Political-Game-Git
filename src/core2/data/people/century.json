@@ -4,472 +4,566 @@
     "squareMetersPerSquareKilometer": {
       "value": 1000000.0,
       "tag": "SOURCED",
-      "citation": "Unit conversion: a square kilometer is a million square meters."
+      "citation": "Unit conversion: a square kilometer is a million square meters.",
+      "role": "coefficient"
     },
     "oldestBandLastAge": {
       "value": 94,
       "tag": "ESTIMATED",
-      "citation": "The oldest age the 85-and-over band's death chance is averaged to; most people in that band are under 95 (the band's age mix in the life table falls off sharply past 90)."
+      "citation": "The oldest age the 85-and-over band's death chance is averaged to; most people in that band are under 95 (the band's age mix in the life table falls off sharply past 90).",
+      "role": "coefficient"
     },
     "prosperityFloor": {
       "value": 0.05,
       "tag": "TUNABLE",
-      "citation": "The least real pay a year can count against the opening year's when it sets deaths and births, so a world whose early pay runs very low does not die out."
+      "citation": "The least real pay a year can count against the opening year's when it sets deaths and births, so a world whose early pay runs very low does not die out.",
+      "role": "coefficient"
     },
     "mortalityPerProsperity": {
       "value": 0.55,
       "tag": "ESTIMATED",
-      "citation": "How strongly real pay moves the chance of dying at each age: deaths scale with real pay against the opening year's to minus this power. Calibrated so a world whose 1925 real pay is about a sixth of its opening year's dies at about two and a half times the opening's rate at each age, as the 1925 period life table stands against SSA's 2023 table (Bell and Miller, SSA Actuarial Study 120, cohort and period tables; Preston, 1975, the curve of life expectancy on income)."
+      "citation": "How strongly real pay moves the chance of dying at each age: deaths scale with real pay against the opening year's to minus this power. Calibrated so a world whose 1925 real pay is about a sixth of its opening year's dies at about two and a half times the opening's rate at each age, as the 1925 period life table stands against SSA's 2023 table (Bell and Miller, SSA Actuarial Study 120, cohort and period tables; Preston, 1975, the curve of life expectancy on income).",
+      "role": "coefficient"
     },
     "birthsPerWomanYearAtOpening": {
       "value": 0.055,
       "tag": "ESTIMATED",
-      "citation": "Births a year per woman of mothering age (15 to 44) at the opening year's real pay and an ordinary jobless rate: calibrated against NCHS's general fertility rate, about 54 to 56 per 1,000 women aged 15 to 44 in 2022-2024 (National Vital Statistics Reports, Births: Final Data)."
+      "citation": "Births a year per woman of mothering age (15 to 44) at the opening year's real pay and an ordinary jobless rate: calibrated against NCHS's general fertility rate, about 54 to 56 per 1,000 women aged 15 to 44 in 2022-2024 (National Vital Statistics Reports, Births: Final Data).",
+      "role": "opening"
     },
     "birthsPerProsperity": {
       "value": 0.35,
       "tag": "ESTIMATED",
-      "citation": "How strongly real pay moves births: births scale with real pay against the opening year's to minus this power, so a poorer century has more children. Calibrated so 1925's rate, about 110 per 1,000 women 15 to 44 (NCHS, Vital Statistics of the United States, 1925), comes from a real pay about a sixth of the opening's."
+      "citation": "How strongly real pay moves births: births scale with real pay against the opening year's to minus this power, so a poorer century has more children. Calibrated so 1925's rate, about 110 per 1,000 women 15 to 44 (NCHS, Vital Statistics of the United States, 1925), comes from a real pay about a sixth of the opening's.",
+      "role": "coefficient"
     },
     "birthsPerJoblessShare": {
       "value": 1.4,
       "tag": "ESTIMATED",
-      "citation": "How much a jobless year holds births back: births fall by this many times the jobless rate's rise over the century's mean, as a share. Calibrated against the fall in births per point of unemployment in U.S. state panels (Currie and Schwandt, PNAS 2014: about 1.4 percent fewer conceptions per point)."
+      "citation": "How much a jobless year holds births back: births fall by this many times the jobless rate's rise over the century's mean, as a share. Calibrated against the fall in births per point of unemployment in U.S. state panels (Currie and Schwandt, PNAS 2014: about 1.4 percent fewer conceptions per point).",
+      "role": "coefficient"
     },
     "arrivalsPerJoblessShare": {
       "value": 3,
       "tag": "ESTIMATED",
-      "citation": "How much a jobless year holds arrivals from abroad back: arrivals fall by this many times the jobless rate's rise over the century's mean. Calibrated against the fall in new arrivals in the 1930s and after 2008 against the jobless rate (Census Bureau, ACS year of entry; Hanson, 'The Economics and Policy of Illegal Immigration', Migration Policy Institute 2009)."
+      "citation": "How much a jobless year holds arrivals from abroad back: arrivals fall by this many times the jobless rate's rise over the century's mean. Calibrated against the fall in new arrivals in the 1930s and after 2008 against the jobless rate (Census Bureau, ACS year of entry; Hanson, 'The Economics and Policy of Illegal Immigration', Migration Policy Institute 2009).",
+      "role": "coefficient"
     },
     "movesPerJoblessShare": {
       "value": 2,
       "tag": "ESTIMATED",
-      "citation": "How much a jobless year holds moves between towns back: moves fall by this many times the jobless rate's rise over the century's mean (Molloy, Smith and Wozniak, 'Internal Migration in the United States', JEP 2011: migration falls in downturns)."
+      "citation": "How much a jobless year holds moves between towns back: moves fall by this many times the jobless rate's rise over the century's mean (Molloy, Smith and Wozniak, 'Internal Migration in the United States', JEP 2011: migration falls in downturns).",
+      "role": "coefficient"
     },
     "worldsKept": {
       "value": 4,
       "tag": "TUNABLE",
-      "citation": "How many worlds' country years are kept at once."
+      "citation": "How many worlds' country years are kept at once.",
+      "role": "coefficient"
     },
     "townsKept": {
       "value": 60000,
       "tag": "TUNABLE",
-      "citation": "How many towns' centuries are kept at once (more than the map's towns, so a world's are worked out once)."
+      "citation": "How many towns' centuries are kept at once (more than the map's towns, so a world's are worked out once).",
+      "role": "coefficient"
     },
     "childBands": {
       "value": 4,
       "tag": "SOURCED",
-      "citation": "The age bands that hold children: 0-4, 5-9, 10-14 and 15-19, the last partly adult."
+      "citation": "The age bands that hold children: 0-4, 5-9, 10-14 and 15-19, the last partly adult.",
+      "role": "coefficient"
     },
     "adultShareOfBand15To19": {
       "value": 0.4,
       "tag": "SOURCED",
-      "citation": "The part of the 15-19 band that is 18 or 19: two of its five years."
+      "citation": "The part of the 15-19 band that is 18 or 19: two of its five years.",
+      "role": "coefficient"
     },
     "moverPeakAge": {
       "value": 26,
       "tag": "ESTIMATED",
-      "citation": "The age at which people move between towns most: calibrated against the CPS ASEC mover rate by age, which peaks in the mid-20s (Census Bureau, Geographic Mobility tables)."
+      "citation": "The age at which people move between towns most: calibrated against the CPS ASEC mover rate by age, which peaks in the mid-20s (Census Bureau, Geographic Mobility tables).",
+      "role": "coefficient"
     },
     "moverAgeWidth": {
       "value": 13,
       "tag": "ESTIMATED",
-      "citation": "How fast moving falls off either side of the peak age, years: calibrated against the same CPS ASEC mover rates by age."
+      "citation": "How fast moving falls off either side of the peak age, years: calibrated against the same CPS ASEC mover rates by age.",
+      "role": "coefficient"
     },
     "moverChildWeight": {
       "value": 0.6,
       "tag": "ESTIMATED",
-      "citation": "How much children move compared with adults their parents' age: they move with them (CPS ASEC mover rates for ages 1 to 17)."
+      "citation": "How much children move compared with adults their parents' age: they move with them (CPS ASEC mover rates for ages 1 to 17).",
+      "role": "coefficient"
     },
     "motherFirstBand": {
       "value": 3,
       "tag": "SOURCED",
-      "citation": "The first age band of mothering age: 15-19."
+      "citation": "The first age band of mothering age: 15-19.",
+      "role": "coefficient"
     },
     "motherLastBand": {
       "value": 8,
       "tag": "SOURCED",
-      "citation": "The last age band of mothering age: 40-44."
+      "citation": "The last age band of mothering age: 40-44.",
+      "role": "coefficient"
     },
     "ageShape1925BandRatio": {
       "value": 0.87,
       "tag": "ESTIMATED",
-      "citation": "How each five-year band in 1925 compares with the band below: a young, growing country. Calibrated against the 1920 and 1930 Census age distributions (about a tenth of people under five, about a twentieth over 65)."
+      "citation": "How each five-year band in 1925 compares with the band below: a young, growing country. Calibrated against the 1920 and 1930 Census age distributions (about a tenth of people under five, about a twentieth over 65).",
+      "role": "opening"
     },
     "originShare1925_white": {
       "value": 0.88,
       "tag": "ESTIMATED",
-      "citation": "The country's white share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002)."
+      "citation": "The country's white share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002).",
+      "role": "opening"
     },
     "originSpread1925_white": {
       "value": 0.12,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 white share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables)."
+      "citation": "How far a town's 1925 white share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
+      "role": "opening"
     },
     "originShare1925_hispanic": {
       "value": 0.012,
       "tag": "ESTIMATED",
-      "citation": "The country's hispanic share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002)."
+      "citation": "The country's hispanic share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002).",
+      "role": "opening"
     },
     "originSpread1925_hispanic": {
       "value": 1.6,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 hispanic share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables)."
+      "citation": "How far a town's 1925 hispanic share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
+      "role": "opening"
     },
     "originShare1925_black": {
       "value": 0.095,
       "tag": "ESTIMATED",
-      "citation": "The country's black share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002)."
+      "citation": "The country's black share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002).",
+      "role": "opening"
     },
     "originSpread1925_black": {
       "value": 1.4,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 black share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables)."
+      "citation": "How far a town's 1925 black share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
+      "role": "opening"
     },
     "originShare1925_asian": {
       "value": 0.002,
       "tag": "ESTIMATED",
-      "citation": "The country's asian share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002)."
+      "citation": "The country's asian share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002).",
+      "role": "opening"
     },
     "originSpread1925_asian": {
       "value": 1.6,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 asian share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables)."
+      "citation": "How far a town's 1925 asian share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
+      "role": "opening"
     },
     "originShare1925_other": {
       "value": 0.011,
       "tag": "ESTIMATED",
-      "citation": "The country's other share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002)."
+      "citation": "The country's other share of people in 1925, the center each town's 1925 share is drawn around: calibrated against the 1920 and 1930 Census counts by race and the Hispanic-origin estimates for them (Gibson and Jung, Census Bureau Population Division Working Paper 56, 2002).",
+      "role": "opening"
     },
     "originSpread1925_other": {
       "value": 1.5,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 other share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables)."
+      "citation": "How far a town's 1925 other share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
+      "role": "opening"
     },
     "foreignBornShare1925": {
       "value": 0.13,
       "tag": "ESTIMATED",
-      "citation": "The country's share of people born abroad in 1925: calibrated against 13.2 percent in the 1920 Census and 11.6 percent in 1930 (Gibson and Jung, Census Bureau Population Division Working Paper 29, 1999)."
+      "citation": "The country's share of people born abroad in 1925: calibrated against 13.2 percent in the 1920 Census and 11.6 percent in 1930 (Gibson and Jung, Census Bureau Population Division Working Paper 29, 1999).",
+      "role": "opening"
     },
     "foreignBornSpread1925": {
       "value": 0.8,
       "tag": "ESTIMATED",
-      "citation": "How far a town's 1925 share born abroad sits from the country's, as a spread of its logarithm (the same 1920 and 1930 county tables)."
+      "citation": "How far a town's 1925 share born abroad sits from the country's, as a spread of its logarithm (the same 1920 and 1930 county tables).",
+      "role": "opening"
     },
     "mostForeignBornShare": {
       "value": 0.7,
       "tag": "TUNABLE",
-      "citation": "The most of a town's people who can have been born abroad in 1925."
+      "citation": "The most of a town's people who can have been born abroad in 1925.",
+      "role": "coefficient"
     },
     "noncitizenShareOfForeignBorn1925": {
       "value": 0.5,
       "tag": "ESTIMATED",
-      "citation": "The share of 1925's people born abroad who were not yet citizens: calibrated against about half naturalized in the 1920 Census (Gibson and Jung, 1999)."
+      "citation": "The share of 1925's people born abroad who were not yet citizens: calibrated against about half naturalized in the 1920 Census (Gibson and Jung, 1999).",
+      "role": "opening"
     },
     "townPullSpread": {
       "value": 1,
       "tag": "SOURCED",
-      "citation": "A town's pull is drawn as a standard normal number; its strength on moves and arrivals is in moveRateAtPull and arrivalsPerPull."
+      "citation": "A town's pull is drawn as a standard normal number; its strength on moves and arrivals is in moveRateAtPull and arrivalsPerPull.",
+      "role": "coefficient"
     },
     "moveRateAtPull": {
       "value": 0.006,
       "tag": "ESTIMATED",
-      "citation": "Net moves into a town a year, as a share of its people, for a town one spread above the middle in pull: calibrated so a century spreads towns of the same 1925 size as widely as county growth rates spread from 1920 to 2020 (Census county population, 1920-2020)."
+      "citation": "Net moves into a town a year, as a share of its people, for a town one spread above the middle in pull: calibrated so a century spreads towns of the same 1925 size as widely as county growth rates spread from 1920 to 2020 (Census county population, 1920-2020).",
+      "role": "coefficient"
     },
     "referenceTownPeople": {
       "value": 30000,
       "tag": "TUNABLE",
-      "citation": "The town size at which size neither draws nor drives off movers."
+      "citation": "The town size at which size neither draws nor drives off movers.",
+      "role": "coefficient"
     },
     "agglomerationScale": {
       "value": 3,
       "tag": "TUNABLE",
-      "citation": "How many natural-log steps of size it takes for size's draw on movers to near its whole (a tanh's width)."
+      "citation": "How many natural-log steps of size it takes for size's draw on movers to near its whole (a tanh's width).",
+      "role": "coefficient"
     },
     "agglomerationMoveRate": {
       "value": 0.002,
       "tag": "ESTIMATED",
-      "citation": "Net moves into a town a year, as a share of its people, at the whole of size's draw: bigger places grew faster through most of the century (Gibrat's law fails upward for U.S. metros; Glaeser and Gottlieb, JEL 2009)."
+      "citation": "Net moves into a town a year, as a share of its people, at the whole of size's draw: bigger places grew faster through most of the century (Gibrat's law fails upward for U.S. metros; Glaeser and Gottlieb, JEL 2009).",
+      "role": "coefficient"
     },
     "mostLeaveShare": {
       "value": 0.1,
       "tag": "TUNABLE",
-      "citation": "The most of a town's people who can move away in one year."
+      "citation": "The most of a town's people who can move away in one year.",
+      "role": "coefficient"
     },
     "arrivalRate": {
       "value": 0.0014,
       "tag": "ESTIMATED",
-      "citation": "Arrivals from abroad a year per person already living in a town of middling pull and size in an ordinary year: calibrated so the century's people born abroad come to about the share ACS finds in 2020-2024 (about 14 percent), with about a million arrivals a year near the opening (DHS Yearbook of Immigration Statistics)."
+      "citation": "Arrivals from abroad a year per person already living in a town of middling pull and size in an ordinary year: calibrated so the century's people born abroad come to about the share ACS finds in 2020-2024 (about 14 percent), with about a million arrivals a year near the opening (DHS Yearbook of Immigration Statistics).",
+      "role": "coefficient"
     },
     "arrivalsPerPull": {
       "value": 0.5,
       "tag": "ESTIMATED",
-      "citation": "How strongly a town's pull draws arrivals from abroad, as a power of e per spread of pull (the arrivals' lean toward gateway metros; Singer, Brookings 2004)."
+      "citation": "How strongly a town's pull draws arrivals from abroad, as a power of e per spread of pull (the arrivals' lean toward gateway metros; Singer, Brookings 2004).",
+      "role": "coefficient"
     },
     "arrivalsPerSize": {
       "value": 0.5,
       "tag": "ESTIMATED",
-      "citation": "How much more arrivals from abroad a big town draws, at the whole of size's draw, as a power of e (the arrivals' strong lean toward large gateway metros; Singer, Brookings 2004)."
+      "citation": "How much more arrivals from abroad a big town draws, at the whole of size's draw, as a power of e (the arrivals' strong lean toward large gateway metros; Singer, Brookings 2004).",
+      "role": "coefficient"
     },
     "arrivalsPerForeignBornShare": {
       "value": 1,
       "tag": "ESTIMATED",
-      "citation": "How much the people born abroad who already live in a town draw more arrivals: arrivals rise by e to this many times their share (networks; Munshi, QJE 2003; Bartel, JOLE 1989)."
+      "citation": "How much the people born abroad who already live in a town draw more arrivals: arrivals rise by e to this many times their share (networks; Munshi, QJE 2003; Bartel, JOLE 1989).",
+      "role": "coefficient"
     },
     "arrivalShare_white": {
       "value": 0.14,
       "tag": "ESTIMATED",
-      "citation": "The white share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook)."
+      "citation": "The white share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook).",
+      "role": "coefficient"
     },
     "arrivalShare_hispanic": {
       "value": 0.44,
       "tag": "ESTIMATED",
-      "citation": "The hispanic share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook)."
+      "citation": "The hispanic share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook).",
+      "role": "coefficient"
     },
     "arrivalShare_black": {
       "value": 0.09,
       "tag": "ESTIMATED",
-      "citation": "The black share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook)."
+      "citation": "The black share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook).",
+      "role": "coefficient"
     },
     "arrivalShare_asian": {
       "value": 0.29,
       "tag": "ESTIMATED",
-      "citation": "The asian share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook)."
+      "citation": "The asian share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook).",
+      "role": "coefficient"
     },
     "arrivalShare_other": {
       "value": 0.04,
       "tag": "ESTIMATED",
-      "citation": "The other share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook)."
+      "citation": "The other share of people arriving from abroad: calibrated against the origins of people who arrived 1990-2020 (ACS year of entry by race and Hispanic origin; DHS Yearbook).",
+      "role": "coefficient"
     },
     "birthsRelative_white": {
       "value": 1.0,
       "tag": "ESTIMATED",
-      "citation": "Births per white woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports)."
+      "citation": "Births per white woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports).",
+      "role": "coefficient"
     },
     "birthsRelative_hispanic": {
       "value": 1.3,
       "tag": "ESTIMATED",
-      "citation": "Births per hispanic woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports)."
+      "citation": "Births per hispanic woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports).",
+      "role": "coefficient"
     },
     "birthsRelative_black": {
       "value": 1.1,
       "tag": "ESTIMATED",
-      "citation": "Births per black woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports)."
+      "citation": "Births per black woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports).",
+      "role": "coefficient"
     },
     "birthsRelative_asian": {
       "value": 0.9,
       "tag": "ESTIMATED",
-      "citation": "Births per asian woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports)."
+      "citation": "Births per asian woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports).",
+      "role": "coefficient"
     },
     "birthsRelative_other": {
       "value": 1.1,
       "tag": "ESTIMATED",
-      "citation": "Births per other woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports)."
+      "citation": "Births per other woman against white women's: calibrated against NCHS total fertility by race and Hispanic origin, 2000-2023 (National Vital Statistics Reports).",
+      "role": "coefficient"
     },
     "naturalizedPerYear": {
       "value": 0.03,
       "tag": "ESTIMATED",
-      "citation": "The share of noncitizens born abroad who naturalize a year: calibrated against DHS naturalizations, about 700,000 to 900,000 a year against about 22 million noncitizens (DHS Yearbook; ACS B05001)."
+      "citation": "The share of noncitizens born abroad who naturalize a year: calibrated against DHS naturalizations, about 700,000 to 900,000 a year against about 22 million noncitizens (DHS Yearbook; ACS B05001).",
+      "role": "coefficient"
     },
     "noncitizenShareOfArrivals": {
       "value": 0.95,
       "tag": "ESTIMATED",
-      "citation": "The share of arrivals from abroad who are not citizens when they arrive (the rest are citizens' children born abroad): ACS B05001 by year of entry."
+      "citation": "The share of arrivals from abroad who are not citizens when they arrive (the rest are citizens' children born abroad): ACS B05001 by year of entry.",
+      "role": "coefficient"
     },
     "youngAdultLastBand": {
       "value": 6,
       "tag": "SOURCED",
-      "citation": "The last young-adult band: 30-34."
+      "citation": "The last young-adult band: 30-34.",
+      "role": "coefficient"
     },
     "oldFirstBand": {
       "value": 13,
       "tag": "SOURCED",
-      "citation": "The first old band: 65-69."
+      "citation": "The first old band: 65-69.",
+      "role": "coefficient"
     },
     "recentYearsForFamilies": {
       "value": 10,
       "tag": "TUNABLE",
-      "citation": "How many of the century's last years set how many families have one parent."
+      "citation": "How many of the century's last years set how many families have one parent.",
+      "role": "coefficient"
     },
     "singleParentShareOfFamilies": {
       "value": 0.33,
       "tag": "ESTIMATED",
-      "citation": "The share of families with children that have one parent, in an ordinary decade: calibrated against ACS B11003 (about three in ten). Hard years raise it (Ananat and others; Autor, Dorn and Hanson, AER Insights 2019)."
+      "citation": "The share of families with children that have one parent, in an ordinary decade: calibrated against ACS B11003 (about three in ten). Hard years raise it (Ananat and others; Autor, Dorn and Hanson, AER Insights 2019).",
+      "role": "coefficient"
     },
     "mostSingleParentShare": {
       "value": 0.6,
       "tag": "TUNABLE",
-      "citation": "The most of a town's families with children that can have one parent."
+      "citation": "The most of a town's families with children that can have one parent.",
+      "role": "coefficient"
     },
     "childrenPerFamily": {
       "value": 1.85,
       "tag": "ESTIMATED",
-      "citation": "Children under 18 per family that has any: calibrated against ACS (about 1.8 to 1.9)."
+      "citation": "Children under 18 per family that has any: calibrated against ACS (about 1.8 to 1.9).",
+      "role": "coefficient"
     },
     "mostParentShare": {
       "value": 0.9,
       "tag": "TUNABLE",
-      "citation": "The most of a town's young and middle-aged adults who can be parents of its children."
+      "citation": "The most of a town's young and middle-aged adults who can be parents of its children.",
+      "role": "coefficient"
     },
     "aloneShareYoung": {
       "value": 0.12,
       "tag": "ESTIMATED",
-      "citation": "The share of adults under 35 without children at home who live alone: calibrated against ACS B09021 living arrangements by age."
+      "citation": "The share of adults under 35 without children at home who live alone: calibrated against ACS B09021 living arrangements by age.",
+      "role": "coefficient"
     },
     "aloneShareMiddle": {
       "value": 0.22,
       "tag": "ESTIMATED",
-      "citation": "The share of adults 35 to 64 without children at home who live alone (ACS B09021)."
+      "citation": "The share of adults 35 to 64 without children at home who live alone (ACS B09021).",
+      "role": "coefficient"
     },
     "aloneShareOld": {
       "value": 0.28,
       "tag": "ESTIMATED",
-      "citation": "The share of adults 65 and over who live alone (ACS B09021, about 28 percent)."
+      "citation": "The share of adults 65 and over who live alone (ACS B09021, about 28 percent).",
+      "role": "coefficient"
     },
     "housemateShareYoung": {
       "value": 0.45,
       "tag": "ESTIMATED",
-      "citation": "The share of adults under 35 without children at home who do not live alone and live with housemates or other family rather than a partner (ACS B09021)."
+      "citation": "The share of adults under 35 without children at home who do not live alone and live with housemates or other family rather than a partner (ACS B09021).",
+      "role": "coefficient"
     },
     "medianLandKm2Municipality": {
       "value": 4.57,
       "tag": "SOURCED",
-      "citation": "The middle land area of a municipality on the map, square kilometers (the Census place-in-county files the map holds), for a town the files give no land."
+      "citation": "The middle land area of a municipality on the map, square kilometers (the Census place-in-county files the map holds), for a town the files give no land.",
+      "role": "coefficient"
     },
     "medianLandKm2Place": {
       "value": 5.35,
       "tag": "SOURCED",
-      "citation": "The middle land area of a census-designated place on the map, square kilometers, for a place the files give no land."
+      "citation": "The middle land area of a census-designated place on the map, square kilometers, for a place the files give no land.",
+      "role": "coefficient"
     },
     "peoplePerLandElasticityMunicipality": {
       "value": 1.0,
       "tag": "ESTIMATED",
-      "citation": "How strongly a municipality's land sets how many people it held in 1925: people scale with land to this power. Calibrated against the fit of people on land across municipalities in the 2020 Census (slope 1.04)."
+      "citation": "How strongly a municipality's land sets how many people it held in 1925: people scale with land to this power. Calibrated against the fit of people on land across municipalities in the 2020 Census (slope 1.04).",
+      "role": "coefficient"
     },
     "peoplePerLandElasticityPlace": {
       "value": 0.62,
       "tag": "ESTIMATED",
-      "citation": "The same power for a census-designated place (the 2020 Census fit's slope, 0.62)."
+      "citation": "The same power for a census-designated place (the 2020 Census fit's slope, 0.62).",
+      "role": "coefficient"
     },
     "logPeople1925AtOneKm2Municipality": {
       "value": 5.25,
       "tag": "ESTIMATED",
-      "citation": "The natural log of the people a municipality of one square kilometer held in 1925, before its own spread: below the 2020 fit's intercept (5.65) by the century's typical growth, and set so this world's century brings the map's towns to about the 250 million people the 2020 Census counts in places (a check on the total, not a town's figure)."
+      "citation": "The natural log of the people a municipality of one square kilometer held in 1925, before its own spread: below the 2020 fit's intercept (5.65) by the century's typical growth, and set so this world's century brings the map's towns to about the 250 million people the 2020 Census counts in places (a check on the total, not a town's figure).",
+      "role": "opening"
     },
     "logPeople1925AtOneKm2Place": {
       "value": 4.9,
       "tag": "ESTIMATED",
-      "citation": "The same for a census-designated place, below the 2020 fit's intercept (5.55); places outside a municipality grew faster."
+      "citation": "The same for a census-designated place, below the 2020 fit's intercept (5.55); places outside a municipality grew faster.",
+      "role": "opening"
     },
     "logPeopleSpreadMunicipality": {
       "value": 0.9,
       "tag": "ESTIMATED",
-      "citation": "How far a municipality's 1925 size sits from what its land would say, as a spread of its logarithm: with the century's own spread from pull, calibrated to the 2020 fit's residual spread (1.15)."
+      "citation": "How far a municipality's 1925 size sits from what its land would say, as a spread of its logarithm: with the century's own spread from pull, calibrated to the 2020 fit's residual spread (1.15).",
+      "role": "coefficient"
     },
     "logPeopleSpreadPlace": {
       "value": 1.3,
       "tag": "ESTIMATED",
-      "citation": "The same for a census-designated place (the 2020 fit's residual spread, 1.60)."
+      "citation": "The same for a census-designated place (the 2020 fit's residual spread, 1.60).",
+      "role": "coefficient"
     },
     "fewestPeople1925": {
       "value": 5,
       "tag": "TUNABLE",
-      "citation": "The fewest people a town on the map held in 1925."
+      "citation": "The fewest people a town on the map held in 1925.",
+      "role": "opening"
     },
     "groupQuartersShare_adultCorrectional": {
       "value": 0.0059,
       "tag": "ESTIMATED",
-      "citation": "People living in adultCorrectional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,967,297 of 331.4 million)."
+      "citation": "People living in adultCorrectional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,967,297 of 331.4 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_adultCorrectional": {
       "value": 2.0,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host adultCorrectional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host adultCorrectional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_juvenile": {
       "value": 0.00027,
       "tag": "ESTIMATED",
-      "citation": "People living in juvenile group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 88,115 of 331.4 million)."
+      "citation": "People living in juvenile group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 88,115 of 331.4 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_juvenile": {
       "value": 1.5,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host juvenile group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host juvenile group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_nursing": {
       "value": 0.125,
       "tag": "ESTIMATED",
-      "citation": "People living in nursing group quarters per one of the people 80 and over it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,627,046 of about 13 million)."
+      "citation": "People living in nursing group quarters per one of the people 80 and over it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,627,046 of about 13 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_nursing": {
       "value": 0.5,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host nursing group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host nursing group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_otherInstitutional": {
       "value": 0.00021,
       "tag": "ESTIMATED",
-      "citation": "People living in otherInstitutional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 70,943 of 331.4 million)."
+      "citation": "People living in otherInstitutional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 70,943 of 331.4 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_otherInstitutional": {
       "value": 1.5,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host otherInstitutional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host otherInstitutional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_college": {
       "value": 0.031,
       "tag": "ESTIMATED",
-      "citation": "People living in college group quarters per one of the people 15 to 34 it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 2,792,097 of about 89 million)."
+      "citation": "People living in college group quarters per one of the people 15 to 34 it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 2,792,097 of about 89 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_college": {
       "value": 2.0,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host college group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host college group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_military": {
       "value": 0.0037,
       "tag": "ESTIMATED",
-      "citation": "People living in military group quarters per one of the people 15 to 34 it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 328,372 of about 89 million)."
+      "citation": "People living in military group quarters per one of the people 15 to 34 it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 328,372 of about 89 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_military": {
       "value": 2.5,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host military group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host military group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "groupQuartersShare_otherNoninstitutional": {
       "value": 0.0041,
       "tag": "ESTIMATED",
-      "citation": "People living in otherNoninstitutional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,365,146 of 331.4 million)."
+      "citation": "People living in otherNoninstitutional group quarters per one of the people it serves, in a town that hosts an ordinary amount: calibrated against the 2020 Census (P5; 1,365,146 of 331.4 million).",
+      "role": "coefficient"
     },
     "groupQuartersHostSpread_otherNoninstitutional": {
       "value": 0.8,
       "tag": "ESTIMATED",
-      "citation": "How unevenly towns host otherNoninstitutional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places."
+      "citation": "How unevenly towns host otherNoninstitutional group quarters, as a spread of the logarithm of how much each hosts (mean one): calibrated against how unevenly the 2020 Census P5 counts fall across places.",
+      "role": "coefficient"
     },
     "mostArrivalShare": {
       "value": 0.03,
       "tag": "TUNABLE",
-      "citation": "The most arrivals from abroad a town can take in a year, as a share of its people: about the most any U.S. gateway county drew in its peak decade (ACS year of entry, 2000s)."
+      "citation": "The most arrivals from abroad a town can take in a year, as a share of its people: about the most any U.S. gateway county drew in its peak decade (ACS year of entry, 2000s).",
+      "role": "coefficient"
     },
     "landSaturationKm2": {
       "value": 400,
       "tag": "ESTIMATED",
-      "citation": "Past about this much land, square kilometers, more land adds few people: the map's largest places are consolidated city-counties and boroughs whose land is mostly empty (the 2020 Census fit of people on land bends flat past a few hundred square kilometers)."
+      "citation": "Past about this much land, square kilometers, more land adds few people: the map's largest places are consolidated city-counties and boroughs whose land is mostly empty (the 2020 Census fit of people on land bends flat past a few hundred square kilometers).",
+      "role": "coefficient"
     },
     "housemateShareMiddle": {
       "value": 0.25,
       "tag": "ESTIMATED",
-      "citation": "The share of adults 35 to 64 without children at home, who do not live alone, that live with housemates or other family (siblings, a grown child, a parent) rather than a partner (ACS B09021, B11001 other family households)."
+      "citation": "The share of adults 35 to 64 without children at home, who do not live alone, that live with housemates or other family (siblings, a grown child, a parent) rather than a partner (ACS B09021, B11001 other family households).",
+      "role": "coefficient"
     },
     "housemateShareOld": {
       "value": 0.15,
       "tag": "ESTIMATED",
-      "citation": "The same share for adults 65 and over (ACS B09021)."
+      "citation": "The same share for adults 65 and over (ACS B09021).",
+      "role": "coefficient"
     },
     "statesAndTerritoriesKept": {
       "value": 56,
       "tag": "SOURCED",
-      "citation": "The fifty states, D.C. and the five inhabited territories."
+      "citation": "The fifty states, D.C. and the five inhabited territories.",
+      "role": "coefficient"
     }
   }
 }
