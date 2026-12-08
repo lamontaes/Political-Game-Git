@@ -140,7 +140,7 @@ describe("recorded opening work boundary", () => {
       const result = residentEmploymentRate(p(row.minimumAgeParameter), world)!;
       expect(result.rate).toBeGreaterThan(p("zero"));
       expect(result.rate).toBeLessThan(p("one"));
-      expect(result.basis).toContain("world's own employment");
+      expect(result.basis).toContain("world's-own-employment");
     }
   });
 

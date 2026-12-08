@@ -197,7 +197,11 @@ describe("where an evicted household goes", () => {
 
   it("else to a shelter bed while the place has one (the nation's rate times its people), else to the street", () => {
     // The nation's year-round beds per 10,000 (a relationship, the same in
-    // every place): the smallest place whose people give one bed.
+    // every place) times the place's people. The nation's own rate needs a
+    // place of about 700 people for one bed, too slow to play here, so the
+    // test reads the same rule at 100 beds per 10,000: 100 people, one bed.
+    const national = shelterData.nationalBedsPer10k;
+    shelterData.nationalBedsPer10k = 100;
     const rate = shelterData.nationalBedsPer10k;
     const filler = Math.ceil(10_000 / rate) - 2;
     const beds = Math.floor(((filler + 2) * rate) / 10_000);
@@ -207,7 +211,11 @@ describe("where an evicted household goes", () => {
       { data: worldCoreData(), modules: [HOUSING_MODULE] },
     );
     const api = coreAPI(core);
-    advanceCore(core, "2021-09-30");
+    try {
+      advanceCore(core, "2021-09-30");
+    } finally {
+      shelterData.nationalBedsPer10k = national;
+    }
     const byId = new Map(statuses(api).map((row) => [row.id, row]));
     expect(
       [

@@ -13,7 +13,7 @@ import creditParameters from "../data/credit/parameters.json" with { type: "json
 import smallDollarData from "../data/credit/small-dollar.json" with { type: "json" };
 import type { Parameter } from "../parameters";
 import { stopgap } from "../stopgaps";
-import { RESIDENTS_KIND } from "../residents-constants";
+import { RESIDENTS_KIND } from "../residents";
 import { dollarsOfPayHours } from "../world-opening-scale";
 import type {
   Affect,

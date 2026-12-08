@@ -7413,7 +7413,8 @@
       "high": 1450,
       "unit": "hours of average hourly earnings a year",
       "citation": "ACS B20002 place medians run from about four fifths to six fifths of the national median across most places."
-    }
+    },
+    "role": "coefficient"
   },
   "officialSavingsSpreadSigma": {
     "value": 2,
@@ -8547,16 +8548,19 @@
   "employmentCalibrationUnemploymentPct": {
     "value": 3.7,
     "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day."
+    "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
+    "role": "coefficient"
   },
   "scfCalibrationAverageHourlyEarnings": {
     "value": 32.34,
     "tag": "SOURCED",
-    "citation": "BLS CES average hourly earnings of all private employees, July 2022 ($32.34, series CES0500000003): a year of the nation's average pay in the dollars the Survey of Consumer Finances 2022 reports incomes in. Calibration only: it turns the survey's income groups into years of average pay, so a family's balance reads against this world's own pay."
+    "citation": "BLS CES average hourly earnings of all private employees, July 2022 ($32.34, series CES0500000003): a year of the nation's average pay in the dollars the Survey of Consumer Finances 2022 reports incomes in. Calibration only: it turns the survey's income groups into years of average pay, so a family's balance reads against this world's own pay.",
+    "role": "coefficient"
   },
   "medianPayShareOfAverage": {
     "value": 0.723,
     "tag": "SOURCED",
-    "citation": "BLS OEWS national all-occupations median hourly wage, May 2021 ($22.00, https://www.bls.gov/oes/2021/may/oes_nat.htm), over BLS CES average hourly earnings of all private employees, May 2021 ($30.41): the median worker earns about 0.72 of the average hour. Calibration only: a job no occupation row covers is paid this share of the world's own average pay."
+    "citation": "BLS OEWS national all-occupations median hourly wage, May 2021 ($22.00, https://www.bls.gov/oes/2021/may/oes_nat.htm), over BLS CES average hourly earnings of all private employees, May 2021 ($30.41): the median worker earns about 0.72 of the average hour. Calibration only: a job no occupation row covers is paid this share of the world's own average pay.",
+    "role": "coefficient"
   }
 }

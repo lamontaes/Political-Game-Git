@@ -453,53 +453,62 @@
     "value": 35.328,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a rent: what an efficiency fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,281.71 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
   },
   "housingFairRentOneBedroomPayHours": {
     "value": 38.26,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a rent: what a one-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,388.06 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
   },
   "housingFairRentTwoBedroomPayHours": {
     "value": 45.882,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a rent: what a two-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,664.59 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
   },
   "housingFairRentThreeBedroomPayHours": {
     "value": 59.363,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a rent: what a three-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $2,153.69 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
   },
   "housingFairRentFourBedroomPayHours": {
     "value": 68.459,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a rent: what a four-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $2,483.68 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
   },
   "housingVeryLowIncomeLimitPayHours": {
     "value": 1554.7,
     "tag": "ESTIMATED",
     "citation": "A relationship, not an income: HUD's very low (50 percent) income limit for a family of four in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $56,406 a year, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's limit is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026)."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026).",
+    "role": "coefficient"
   },
   "housingLowIncomeLimitPayHours": {
     "value": 2458.5,
     "tag": "ESTIMATED",
     "citation": "A relationship, not an income: HUD's low (80 percent) income limit for a family of four in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $89,194 a year, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's limit is these hours times its own opening pay (src/core2/hud-rents.ts).",
-    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026)."
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026).",
+    "role": "coefficient"
   },
   "housingRenterRentShareOfIncome": {
     "value": 0.31,
     "tag": "SOURCED",
-    "citation": "A relationship, not a rent: the nation's median gross rent as a share of renter household income, 31.0 percent in 2023 (Census ACS 1-year table B25071; Census Bureau, \"Cost of Rent and Utilities Rose Faster Than Home Values in 2023\", Sept 2024, https://www.census.gov/library/stories/2024/09/acs-rent-burden.html). A town's typical rent on day one is its own renters' median income times this share (src/core2/modules/housing.ts)."
+    "citation": "A relationship, not a rent: the nation's median gross rent as a share of renter household income, 31.0 percent in 2023 (Census ACS 1-year table B25071; Census Bureau, \"Cost of Rent and Utilities Rose Faster Than Home Values in 2023\", Sept 2024, https://www.census.gov/library/stories/2024/09/acs-rent-burden.html). A town's typical rent on day one is its own renters' median income times this share (src/core2/modules/housing.ts).",
+    "role": "coefficient"
   },
   "housingHomeValuePerIncome": {
     "value": 3.863,
     "tag": "ESTIMATED",
     "citation": "A relationship, not a value: the nation's median owner home value over its median household income, $303,400 over $78,538 (Census ACS 2019-2023 5-year, https://census.gov/newsroom/press-releases/2024/acs-5-year-homeowners-renters.html). A town's typical home on day one is its own households' median income times this ratio (src/core2/modules/housing.ts).",
-    "estimatedFrom": "The two medians are of different households (owners' homes, all households' incomes), so the ratio is applied to the town's median over all its households, the same measure."
+    "estimatedFrom": "The two medians are of different households (owners' homes, all households' incomes), so the ratio is applied to the town's median over all its households, the same measure.",
+    "role": "coefficient"
   }
 }

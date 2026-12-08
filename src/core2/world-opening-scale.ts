@@ -85,6 +85,6 @@ export function dollarsOfPriceUnits(
  */
 export function worldEmploymentFactor(seed: string, startedAt: string): number {
   const measured = parameter("employmentCalibrationUnemploymentPct");
-  const opening = worldOpeningScale(seed, startedAt).unemploymentPct;
-  return (100 - opening) / (100 - measured);
+  const worldUnemployment = worldOpeningScale(seed, startedAt).unemploymentPct;
+  return (100 - worldUnemployment) / (100 - measured);
 }

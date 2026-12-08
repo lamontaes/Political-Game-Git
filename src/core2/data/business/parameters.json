@@ -431,7 +431,8 @@
       "high": 0.108,
       "unit": "share of businesses closing in a year",
       "citation": "The 10th to 90th percentile of the states' exit rates in the same release (Census BDS 2023), how far a place's rate runs from the nation's."
-    }
+    },
+    "role": "opening"
   },
   "businessOutsideOwnedJobShare": {
     "value": 0.617,
@@ -443,7 +444,8 @@
       "high": 0.69,
       "unit": "share of jobs",
       "citation": "The states' shares of employment in large firms scaled to the national multi-unit share (Census SUSB 2022), lowest to highest of the 50 states and D.C."
-    }
+    },
+    "role": "opening"
   },
   "businessUnionMembershipPct": {
     "value": 10,
@@ -455,6 +457,7 @@
       "high": 10.8,
       "unit": "percent of employed wage and salary workers",
       "citation": "The national rate in the BLS Union Members releases for 2019 through 2025."
-    }
+    },
+    "role": "level"
   }
 }
