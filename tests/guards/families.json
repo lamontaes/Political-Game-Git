@@ -696,7 +696,6 @@
         "tests/src/core2/income-tax-schedule.test.ts",
         "tests/src/core2/law-amendment-terms.test.ts",
         "tests/src/core2/law-carried-back-everywhere.test.ts",
-        "tests/src/core2/law-cites-no-build-notes.test.ts",
         "tests/src/core2/law-enacted-over-scheduled.test.ts",
         "tests/src/core2/law-reach-aging.test.ts",
         "tests/src/core2/law-reach-balance.test.ts",

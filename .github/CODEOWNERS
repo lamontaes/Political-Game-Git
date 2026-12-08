@@ -676,7 +676,6 @@
 /tests/src/core2/income-tax-schedule.test.ts @lamontaes
 /tests/src/core2/law-amendment-terms.test.ts @lamontaes
 /tests/src/core2/law-carried-back-everywhere.test.ts @lamontaes
-/tests/src/core2/law-cites-no-build-notes.test.ts @lamontaes
 /tests/src/core2/law-enacted-over-scheduled.test.ts @lamontaes
 /tests/src/core2/law-reach-aging.test.ts @lamontaes
 /tests/src/core2/law-reach-balance.test.ts @lamontaes
