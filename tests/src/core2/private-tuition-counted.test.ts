@@ -13,6 +13,7 @@ import {
   countedTuitionPlans,
   residentsRuntime,
 } from "../../../src/core2/modules/residents";
+import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
 import { parameter as p } from "../../../src/core2/parameters";
 import {
   lastTuitionRanking,
@@ -180,9 +181,9 @@ it(`counted families are ranked with full ones each August, pay the school as a 
     process.stdout.write(
       `${where}: full ${inPair!.fullId} and counted ${inPair!.countedId} enrolled together (gap ${inPair!.gap.toFixed(2)} minor per child); full ${outPair!.fullId} and counted ${outPair!.countedId} stayed out together (gap ${outPair!.gap.toFixed(2)})\n`,
     );
-    // Each pays a child's tuition times its children, as a part of the school's flow.
+    // Each pays a child's tuition (the world's own) times its children, as a part of the school's flow.
     const perChild = Math.round(
-      (p("openingPrivateTuitionAnnualUsd") * p("minorPerDollar")) /
+      (worldPrivateTuitionAnnualUsd(core.seed) * p("minorPerDollar")) /
         p("monthsPerYear"),
     );
     for (const family of enrolled)
