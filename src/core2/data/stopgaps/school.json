@@ -177,13 +177,25 @@
     "resolvedBy": "stand-in triage"
   },
   {
+    "id": "SG-SCHOOL-honors-region-is-county",
+    "kind": "assumed-behavior",
+    "file": "src/core2/school-honors.ts",
+    "line": 1,
+    "whatItFakes": "A regional spelling bee draws the local champions of every place in one county, as the place map seats the places the world counts; a real regional bee covers whatever area its sponsor (often a newspaper) takes on, from part of a county to several.",
+    "why": "The world records no bee sponsor and no regional bee's area; the county is the smallest area above the place that every place sits under on the one place map.",
+    "addedBy": "claude/f7-press-2",
+    "addedAt": "2026-12-08",
+    "replacement": "A regional bee held by a sponsor the world makes (a paper of the press module, by its market), whose field is the local champions of the places in that market.",
+    "status": "open"
+  },
+  {
     "id": "SG-SCHOOL-honors-national-rates",
     "kind": "assumed-data",
     "file": "src/core2/school-honors.ts",
     "line": 133,
-    "whatItFakes": "A rate honor (src/core2/data/school/honors.json) is owed to a place at the published national winners a year over the published students nationally (spelling bee, NCAA 2022-23), times the place's students; who wins is decided by the students' own standing, but how many win is a real rate.",
-    "why": "Owner, Dec 7: no real figures in the game. How many of a town's students reach a national honor should come from their own standing against a field the world makes, and the national field is not simulated.",
-    "replacement": "A national field of competitors the world makes (other places' students at the coarse level, by the same standing rule), and a place's winners those of its students who beat it; then delete winnersPerYear and studentsNationally from honors.json.",
+    "whatItFakes": "The Division I signing (src/core2/data/school/honors.json) is owed to a place at the NCAA's published entering class a year over the published public school seniors nationally (2022-23), times the place's seniors; who signs is decided by the seniors' own standing and traits, but how many sign is a real rate. (The regional spelling bee no longer reads a rate: its winners come from the county's local champions competing, Dec 8, 2026.)",
+    "why": "Owner, Dec 7: no real figures in the game. How many seniors sign should come from the colleges that recruit them, and the world records no college, team or roster: the college step (decideCollege in src/core2/school-outcomes.ts) enrolls a graduate in no named institution, so there is no roster for a senior to win a place on and no field of other recruits to beat.",
+    "replacement": "Colleges as world records with athletic programs whose rosters turn over each year (the places on them are what the world's colleges field), recruiting from the seniors of the places the world counts by the same standing and traits; then delete the rate block from the Division I row of honors.json, honorRate, clearHonor and the carry table.",
     "addedBy": "claude/f7-press-helper",
     "addedAt": "2026-12-07",
     "status": "open"
