@@ -34,10 +34,6 @@
       "reason": "Raw research evidence on the measured effects of ban the box (26 sourced findings); the outcome-web link for the question will cite it. The game does not read the file."
     },
     {
-      "file": "data/research/housing/acs-2024-owner-mortgage-age.json",
-      "reason": "Raw source the game does not read directly: input to data/research/housing/build_core_data.py, which writes data the game reads. Its only direct reader was the old engine, deleted Oct 28, 2026."
-    },
-    {
       "file": "data/research/housing/nar-2025-down-payments.json",
       "reason": "Raw source the game does not read directly: input to data/research/housing/build_core_data.py, which writes data the game reads; source cited by src/core2/data/housing/parameters.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },

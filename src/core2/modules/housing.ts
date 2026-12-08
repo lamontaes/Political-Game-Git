@@ -59,6 +59,7 @@ import {
 import { CREDIT_PARAMETERS } from "./business";
 import { DEFAULT_DATA } from "../data";
 import {
+  downPaymentSavedPerYear,
   MORTGAGE_PREFIX,
   MORTGAGE_TERMS_KEY,
   openingMortgages,
@@ -192,7 +193,7 @@ export const EVICTION_STEPS: Readonly<Record<string, Steps>> =
 const LEASE_KIND = "household-purchase";
 const NATION = "nation";
 
-/** The year each owner bought its home (the opening's draw from ACS B25038), read by the housing history. */
+/** The year each owner bought its home (from its own pay, housing-mortgages.ts), read by the housing history. */
 const HOME_BOUGHT_KEY = "housingHomeBought";
 /** Housing's numbers with the economy's and credit's beside them (the price path and the mortgages read both). */
 export const housingMacroParameter = (key: string): number => {
@@ -470,13 +471,13 @@ function ownsAtOpening(
   valueMinor: number,
   household: { income: number; adultYears: number },
 ): boolean {
-  const down = housingData.mortgage.downPayment.firstTime;
-  const pace =
-    (down * pv("housingHomeValuePerIncome")) /
-    (pv("housingFirstTimeBuyerMedianAge") - pv("housingOwnerMinimumAge"));
   const setAside =
-    household.income * DAYS_PER_YEAR * pace * Math.max(0, household.adultYears);
-  return valueMinor > 0 && setAside >= valueMinor * down;
+    downPaymentSavedPerYear(household.income, housingMacroParameter) *
+    Math.max(0, household.adultYears);
+  return (
+    valueMinor > 0 &&
+    setAside >= valueMinor * housingData.mortgage.downPayment.firstTime
+  );
 }
 
 /**
@@ -706,6 +707,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     payerIds: row.memberIds.filter((id) => people.has(id)),
     oldest: row.oldest,
     liquidMinor: row.liquidMinor,
+    incomeMinor: row.income,
     valueMinor: Math.round(
       // The town's typical home on day one; this world's price level walks
       // the past back from it.
@@ -721,8 +723,6 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
           dueAt: makeIsoDate(dueAt),
           bankId: bank.id,
           usps: town.usps,
-          // The county's own ACS shares (a whole-state or island row reads its state's, else the nation's).
-          ...(/^\d{5}$/.test(town.county) ? { county: town.county } : {}),
           seed: input.seed,
           // Loans the bank's capital carries, of the residential-mortgage share of community bank loans.
           bankRoomMinor:

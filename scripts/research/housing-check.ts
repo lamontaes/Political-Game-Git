@@ -20,9 +20,9 @@
  *   rate its file records, and its city rows sum to its total
  *   (data/research/world/hud-hic-2025-beds-by-city.json).
  * - mortgages: the county rows of ACS B25038 and B25027 sum to their
- *   state, the states to the nation, and the nation's shares are the ones
- *   housing.json's mortgage section reads
- *   (data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json).
+ *   state and the states to the nation
+ *   (data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json,
+ *   calibration only: the game reads no ACS mortgage share).
  * - eviction filings: housingEvictionFilingRate's value is the Eviction
  *   Lab's 2018 national filing rate and its spread the lowest to the
  *   highest state rate (data/research/housing/eviction-filings-2026.json),
@@ -254,28 +254,8 @@ function checkMortgages(): void {
   );
   if (covered.join() !== nation.join())
     fail("mortgages: the states do not sum to the nation");
-  const owners = nation[0]!;
-  const moved = housing.mortgage.movedIn
-    .slice()
-    .sort((a, b) => b.fromYear - a.fromYear);
-  moved.forEach((period, i) => {
-    const share = Math.round((nation[1 + i]! / owners) * 10_000) / 10_000;
-    if (share !== period.share)
-      fail(
-        `mortgages: moved-in ${period.fromYear} share ${period.share}, ACS ${share}`,
-      );
-  });
-  housing.mortgage.ageBands.forEach((band, i) => {
-    const m = nation[7 + i]!,
-      f = nation[14 + i]!;
-    const share = Math.round((m / (m + f)) * 10_000) / 10_000;
-    if (share !== band.mortgagedShare)
-      fail(
-        `mortgages: age ${band.minAge} share ${band.mortgagedShare}, ACS ${share}`,
-      );
-  });
   console.log(
-    `mortgages: ${Object.keys(acs.counties).length} counties sum to ${Object.keys(states).length} states and the nation; the national shares housing.json reads match.`,
+    `mortgages: ${Object.keys(acs.counties).length} counties sum to ${Object.keys(states).length} states and the nation (calibration only: the game reads no ACS mortgage share).`,
   );
 }
 
