@@ -80,7 +80,7 @@ type Change = (
   series: string,
   answer: LawInForceAnswer,
 ) => LawInForceAnswer;
-const read = startingLawReader(start);
+const read = startingLawReader(seed, start);
 /** The federal budget in force: the FY 2025 outlays, in dollars, with any line changed by a share. */
 const federalOf = (raised: Readonly<Record<string, number>> = {}) =>
   federalSpendingReader(

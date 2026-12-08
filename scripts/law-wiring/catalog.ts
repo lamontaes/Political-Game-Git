@@ -12,8 +12,6 @@ import reachA from "../../src/core2/data/laws/reach-group-a.json" with { type: "
 import reachB from "../../src/core2/data/laws/reach-group-b.json" with { type: "json" };
 import webLinks from "../../data/research/outcome-web/links.json" with { type: "json" };
 import webCoverage from "../../src/core2/data/outcome-web/coverage.json" with { type: "json" };
-import federalAnswers from "../../src/core2/data/legislature/federal-answers.json" with { type: "json" };
-import { POLICY_QUESTIONS } from "../../src/core2/policy-answers";
 import { policyHandlerKeys } from "../../src/core2/law-reach/host";
 import { registerLawReach } from "../../src/core2/law-reach/index";
 
@@ -122,10 +120,6 @@ export function allLaws(): readonly LawEntry[] {
   return out;
 }
 
-const FEDERAL_ANSWERS = (
-  federalAnswers as unknown as { questions: Record<string, unknown> }
-).questions;
-
 /**
  * Series a place lacks a row for because its law has none of it, from a
  * survey of every place: the absence is the real starting value (zero).
@@ -155,38 +149,15 @@ export function existsInData(law: LawEntry): {
   evidence: string;
 } {
   if (law.kind === "question") {
-    const q = POLICY_QUESTIONS[law.key];
-    const answers = q?.answers ?? {};
-    // A federal answer (the research's "US" row, or Congress's own standing
-    // answer) is law in every place.
-    const federal =
-      answers.US?.answer === "yes" ||
-      answers.US?.answer === "no" ||
-      FEDERAL_ANSWERS[law.key] !== undefined;
-    if (federal)
-      return {
-        places: 56,
-        missing: [],
-        estimated: 0,
-        levels: { federal: 1 },
-        evidence: answers.US
-          ? "src/core2/policy-answers.ts (federal answer)"
-          : "src/core2/data/legislature/federal-answers.json",
-      };
-    const have = PLACE_KEYS.filter((k) => {
-      const a = answers[k]?.answer;
-      return a === "yes" || a === "no";
-    });
-    const estimated = have.filter(
-      (k) => (answers[k] as { estimate?: boolean } | undefined)?.estimate,
-    ).length;
+    // Every place's law on a question is what the world's century left it
+    // (owner, Dec 7, 2026: "It's all simulated by the game").
+    const federal = law.key.startsWith("us-federal-positions:");
     return {
-      places: have.length,
-      missing: PLACE_KEYS.filter((k) => !have.includes(k)),
-      estimated,
-      levels: { state: have.length },
-      evidence:
-        "src/core2/policy-answers.ts (data/research/laws/starting-law-2026)",
+      places: 56,
+      missing: [],
+      estimated: 0,
+      levels: federal ? { federal: 1 } : { state: 56 },
+      evidence: "src/core2/electorate-century.ts (centuryLaw)",
     };
   }
   if (law.kind === "budget-line")

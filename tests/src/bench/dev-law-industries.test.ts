@@ -28,7 +28,6 @@ const placeKey = "3014650";
 const seed = "law-links-choteau";
 const world = buildBenchWorld(seed, gameStartDate(), {
   twoLevel: true,
-  settings: { history: "today" },
   placeKey,
 });
 const core = world.core;
@@ -55,7 +54,7 @@ const LIMIT_MS = 530_000;
 
 describe(`dev mode's Industries check: ${where}`, () => {
   it(
-    "an untouched world equals its twin; before a passed raise starts only dues to fight it move; a raise in force moves restaurant pay and prices; an opening law shows against its absence (just like today: needs the state's real minimum wage law)",
+    "an untouched world equals its twin; before a passed raise starts only dues to fight it move; a raise in force moves restaurant pay and prices; an opening law shows against its absence",
     () => {
       dev.advance(days(20));
       const same = check();

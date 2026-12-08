@@ -52,6 +52,8 @@ function missingAtStart(
   return out;
 }
 
+const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+
 describe("a law recorded from a later date is in force from the first day, in every state", () => {
   it("holds all 56 jurisdictions", () => {
     expect(STATES).toHaveLength(56);
@@ -59,18 +61,19 @@ describe("a law recorded from a later date is in force from the first day, in ev
 
   it("in the starting law a world without the laws engine reads", () => {
     const missing = missingAtStart(
-      startingLawReader(start, start),
-      startingLawReader(later, start),
+      startingLawReader(replay, start, start),
+      startingLawReader(replay, later, start),
     );
     expect(missing, `${missing.length} missing on ${start}`).toEqual([]);
     // The rule is what closes the gap: without the first day given, the gap is there.
     expect(
-      missingAtStart(startingLawReader(start, later), startingLawReader(later))
-        .length,
-    ).toBeGreaterThan(100);
+      missingAtStart(
+        startingLawReader(replay, start, later),
+        startingLawReader(replay, later),
+      ).length,
+    ).toBeGreaterThan(0);
   });
 
-  const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
   const place = drawPlace(replay, "law-carried-back-everywhere");
   it(
     `in a played world, for the states that are not the town's own: ${place.name}, replay ${replay}`,

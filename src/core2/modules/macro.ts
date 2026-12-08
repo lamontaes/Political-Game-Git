@@ -309,7 +309,7 @@ function lawNow(api: CoreAPI, date: string = api.state.date) {
   const read = (api.state as CoreState).modules.has(LAWS_MODULE_ID)
     ? (stateKey: string, series: string) =>
         stateLawInForce(api, stateKey, series, date)
-    : startingLawReader(date, api.state.startedAt);
+    : startingLawReader(api.state.seed, date, api.state.startedAt);
   return countryLaw(
     read,
     params(api),
@@ -349,7 +349,7 @@ function federalOn(api: CoreAPI, date: string) {
 function lawAtTheStart(api: CoreAPI) {
   const start = api.state.startedAt;
   return countryLaw(
-    startingLawReader(start, start),
+    startingLawReader(api.state.seed, start, start),
     params(api),
     start,
     undefined,

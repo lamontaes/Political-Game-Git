@@ -508,6 +508,7 @@ function round(value: number): number {
  * in force (`minimumHourlyAt`, wage-floor.ts).
  */
 export function startingMinimumHourlyAt(
+  seed: string,
   placeKey: string,
   date: string,
 ): number | null {
@@ -516,7 +517,7 @@ export function startingMinimumHourlyAt(
     series: "minimum-wage",
     chain,
     date,
-    rows: startingLawRows(chain).filter(
+    rows: startingLawRows(chain, seed, date).filter(
       (row) =>
         row.series === "minimum-wage" &&
         (row.level === "federal" || row.level === "state"),

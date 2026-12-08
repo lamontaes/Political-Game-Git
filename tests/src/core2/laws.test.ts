@@ -15,12 +15,12 @@ import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import {
   LAWS_MODULE_ID,
+  enactLaw,
   lawChain,
   lawHere,
   lawInForce,
   openLaws,
 } from "../../../src/core2/modules/laws";
-import { setHistoryMode } from "../../../src/core2/electorate-century";
 import { resolveLawInForce } from "../../../src/core2/laws-in-force";
 import {
   lawChainForPlace,
@@ -37,10 +37,6 @@ const seed =
   createHash("sha256").update(`laws:${Date.now()}`).digest("hex");
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const research = {
-  matrix: json("data/research/money/minimum-wage-dated-matrix-2026.json"),
-  regions: json(
-    "data/research/laws/local-starting-law/minimum-wage-regions.json",
-  ),
   localWage: json(
     "data/research/laws/local-starting-law/local-minimum-wage.json",
   ),
@@ -57,14 +53,10 @@ const research = {
     "data/research/laws/local-starting-law/property-tax-effective.json",
   ),
   snap: json("data/research/laws/local-starting-law/snap-maximums.json"),
-  ui: json(
-    "data/research/laws/local-starting-law/unemployment-weekly-bounds.json",
-  ),
   medicaid: json("data/research/laws/local-starting-law/medicaid-match.json"),
   territoryIncome: json(
     "data/research/laws/local-starting-law/territory-income-tax-2026.json",
   ),
-  starting: json("data/research/laws/starting-law-2026/labor-workforce.json"),
 };
 
 function localities(stateKey: string) {
@@ -104,18 +96,6 @@ const on = (
 ) =>
   (row.effectiveDate ?? row.operativeAt)! <= date &&
   (row.endDateExclusive == null || date < row.endDateExclusive);
-const latest = <T extends { effectiveDate?: string; operativeAt?: string }>(
-  rows: readonly T[],
-  date: string,
-): T | undefined =>
-  rows
-    .filter((r) => (r.effectiveDate ?? r.operativeAt)! <= date)
-    .sort((a, b) =>
-      (a.effectiveDate ?? a.operativeAt)!.localeCompare(
-        (b.effectiveDate ?? b.operativeAt)!,
-      ),
-    )
-    .at(-1);
 
 /** What the research files say for each level, read independently of the module. */
 function expectedFromResearch(placeKey: string) {
@@ -123,27 +103,6 @@ function expectedFromResearch(placeKey: string) {
   const state = chain.stateKey;
   const county = chain.countyGeoids[0];
   const geoid = chain.levels.at(-1)!.jurisdiction.slice("place:".length);
-  const stateWageRows = research.matrix.places[state].rows as {
-    tier: string;
-    level: string;
-    value: number;
-    operativeAt: string;
-  }[];
-  const regions = research.regions.regions[state] as
-    Record<string, string[]> | undefined;
-  const tier = regions
-    ? (Object.entries(regions).find(([, c]) => county && c.includes(county)) ??
-        Object.entries(regions).find(([, c]) => c.length === 0))![0]
-    : undefined;
-  const stateWage = latest(
-    stateWageRows.filter((r) =>
-      tier
-        ? r.tier === tier
-        : r.level !== "federal" &&
-          r.tier === stateWageRows.find((x) => x.level !== "federal")?.tier,
-    ),
-    START,
-  );
   const sales = research.sales.places[state];
   const sample = sales.samples.find(
     (s: { censusPlaceGeoid?: string }) => s.censusPlaceGeoid === geoid,
@@ -154,10 +113,6 @@ function expectedFromResearch(placeKey: string) {
     endDateExclusive: string;
     maximumByHouseholdSize: Record<string, number>;
   }[];
-  const uiRows = (research.ui.places[state] ?? []) as {
-    effectiveDate: string;
-    maximumPublished: number[];
-  }[];
   const medicaidRows = (research.medicaid.places[state] ?? []) as {
     effectiveDate: string;
     endDateExclusive: string;
@@ -165,8 +120,6 @@ function expectedFromResearch(placeKey: string) {
   }[];
   return {
     chain,
-    tier,
-    stateWage: stateWage?.value,
     stateIncomeTop: stateIncome
       ? (stateIncome.brackets.at(-1)?.ratePercent ?? 0)
       : research.territoryIncome.places[state]?.bracketsSingle.at(-1)
@@ -185,7 +138,6 @@ function expectedFromResearch(placeKey: string) {
         ? research.property.counties[county]
         : research.property.states[state]?.rate,
     snap: snapRows.find((r) => on(r, START))?.maximumByHouseholdSize["1"],
-    ui: latest(uiRows, START)?.maximumPublished[0],
     medicaid: medicaidRows.find((r) => on(r, START))?.value,
   };
 }
@@ -202,20 +154,16 @@ function checkPlace(placeKey: string) {
     seed,
     levels: want.chain.levels.map((l) => l.jurisdiction),
   };
-  // Minimum wage: the state's own rate (or region) and the governing floor.
-  if (want.stateWage !== undefined)
-    expect(level("minimum-wage", "state")).toBe(want.stateWage);
+  // Minimum wage: the governing floor is the highest of the levels' own (each the century's).
+  // A world whose century set no wage at either level has none of theirs to hold.
   const wage = lawInForce(api, "minimum-wage");
-  expect(wage.value).toBeGreaterThanOrEqual(
-    Math.max(
-      ...wage.levels
-        .filter(
-          (l) =>
-            l.row && !l.setAside && l.level !== "city" && l.level !== "county",
-        )
-        .map((l) => l.row!.value ?? 0),
-    ),
-  );
+  const wageFloors = wage.levels
+    .filter(
+      (l) => l.row && !l.setAside && l.level !== "city" && l.level !== "county",
+    )
+    .map((l) => l.row!.value ?? 0);
+  if (wageFloors.length)
+    expect(wage.value).toBeGreaterThanOrEqual(Math.max(...wageFloors));
   // Income tax: federal and state schedules.
   expect(level("income-tax", "federal")).toBe(want.federalIncomeTop);
   if (want.stateIncomeTop !== undefined)
@@ -239,8 +187,6 @@ function checkPlace(placeKey: string) {
   // Benefits.
   if (want.snap !== undefined)
     expect(level("snap-maximum", "federal")).toBe(want.snap);
-  if (want.ui !== undefined)
-    expect(level("unemployment-weekly-maximum", "state")).toBe(want.ui);
   if (want.medicaid !== undefined)
     expect(level("medicaid-match", "federal")).toBe(want.medicaid);
   for (const answer of lawHere(api))
@@ -331,12 +277,8 @@ describe("M1-01 laws in force, every level", () => {
   });
 
   it("a state that preempts local minimum wages sets a city's ordinance aside; one that allows them lets it govern", () => {
-    const authority =
-      research.starting.questions[
-        "us-policy-positions:labor-workforce.local-minimum-wage-authority"
-      ].answers;
-    const preempting = allStates.filter((s) => authority[s]?.preempts === true);
-    const place = draw(preempting, "preempting");
+    // Any of the 56 places; the test sets the state's bar itself below.
+    const place = draw(allStates, "preempting");
     const core = world(place.key);
     const api = coreAPI(core);
     const chain = lawChain(api);
@@ -344,15 +286,17 @@ describe("M1-01 laws in force, every level", () => {
       .moduleState(LAWS_MODULE_ID)
       .table("laws")
       .query("bySeriesOnly", ["minimum-wage"]) as unknown as LawRowInput[];
-    // Edge-case fixture: a city ordinance above every floor, as some preempted
+    // Edge-case fixture: a city ordinance above every floor the world's century set
+    // (or a floor of its own where the century set none), as some preempted
     // cities passed before their state voided them.
+    const above = Math.max(0, ...rows.map((r) => r.value ?? 0)) + 100;
     const ordinance: LawRowInput = {
       id: "fixture-ordinance",
       jurisdiction: chain.levels.at(-1)!.jurisdiction,
       level: "city",
       series: "minimum-wage",
       tier: "general",
-      value: 2500,
+      value: above,
       unit: "minor/hour",
       effectiveDate: "2025-01-01",
       endDate: null,
@@ -360,104 +304,81 @@ describe("M1-01 laws in force, every level", () => {
       retrieved: START,
       estimate: false,
     };
+    // The premise: the state's own statute bars local wages (a "no" that preempts).
+    const bar: LawRowInput = {
+      id: "fixture-bar",
+      jurisdiction: chain.stateKey,
+      level: "state",
+      series: "local-minimum-wage-authority",
+      tier: "general",
+      value: 0,
+      effectiveDate: "2020-01-01",
+      endDate: null,
+      source: "fixture",
+      retrieved: START,
+      estimate: false,
+      terms: { preempts: true },
+    };
+    const otherStates = (
+      api
+        .moduleState(LAWS_MODULE_ID)
+        .table("laws")
+        .query("bySeriesOnly", [
+          "local-minimum-wage-authority",
+        ]) as unknown as LawRowInput[]
+    ).filter((r) => r.jurisdiction !== chain.stateKey);
     const answer = resolveLawInForce({
       series: "minimum-wage",
       chain,
       date: START,
       rows: [...rows, ordinance],
-      authorityRows: api
-        .moduleState(LAWS_MODULE_ID)
-        .table("laws")
-        .query("bySeriesOnly", [
-          "local-minimum-wage-authority",
-        ]) as unknown as LawRowInput[],
+      authorityRows: [...otherStates, bar],
     });
     expect(answer.levels.find((l) => l.level === "city")?.setAside).toMatch(
       /preempts/,
     );
-    expect(answer.value).toBeLessThan(2500);
-    // A real local ordinance where the state allows it governs above the state floor.
-    const local = (
-      research.localWage.rows as {
-        kind: string;
-        stateKey: string;
-        censusGeoid: string;
-        rate: number;
-        effectiveDate: string;
-        endDateExclusive: string | null;
-      }[]
-    ).filter(
-      (r) =>
-        r.kind === "city" &&
-        authority[r.stateKey]?.answer === "yes" &&
-        on(r, START),
-    );
-    const hash = parseInt(
-      createHash("sha256").update(`${seed}:local`).digest("hex").slice(0, 8),
-      16,
-    );
-    const city = local[hash % local.length]!;
-    // The research says this state allows a city its own wage, which is the
-    // law in a world opened "just like today"; a century world's grant is
-    // whatever its sessions left (CTO line 6993623183 on #9747).
-    setHistoryMode(seed, "today", START);
-    let cityCore: ReturnType<typeof world>;
-    try {
-      cityCore = world(city.censusGeoid);
-    } finally {
-      setHistoryMode(seed, "century");
-    }
-    const cityWage = lawInForce(coreAPI(cityCore), "minimum-wage");
+    expect(answer.value ?? 0).toBeLessThan(above);
+    // Once the state grants its cities their own wage, the same ordinance governs above the
+    // state's floor: a later state row on the authority, as a session's enactment writes it.
+    const grant: LawRowInput = {
+      id: "fixture-grant",
+      jurisdiction: chain.stateKey,
+      level: "state",
+      series: "local-minimum-wage-authority",
+      tier: "general",
+      value: 1,
+      effectiveDate: "2025-06-01",
+      endDate: null,
+      source: "fixture",
+      retrieved: START,
+      estimate: false,
+    };
+    const granted = resolveLawInForce({
+      series: "minimum-wage",
+      chain,
+      date: START,
+      rows: [...rows, ordinance],
+      authorityRows: [...otherStates, grant],
+    });
     govReport(
       "laws",
       JSON.stringify({
         preemptingPlace: place.displayName,
-        localOrdinance: lawChain(coreAPI(cityCore)).placeName,
-        governing: cityWage.governing?.level,
-        value: cityWage.value,
+        governing: granted.governing?.level,
+        value: granted.value,
       }),
     );
-    expect(cityWage.value).toBe(
-      Math.max(
-        Math.round(city.rate * 100),
-        cityWage.levels.find((l) => l.level === "state")?.row?.value ?? 0,
-      ),
-    );
+    expect(granted.governing?.level).toBe("city");
+    expect(granted.value).toBe(above);
   });
 
   it("a phase not yet in effect doesn't apply until its date, then takes effect and raises a named worker", () => {
-    // States whose minimum wage rises after the start, with the phase's date.
-    const later = new Map<string, string>();
-    for (const [state, place] of Object.entries(research.matrix.places) as [
-      string,
-      { rows: { operativeAt: string; value: number; tier: string }[] },
-    ][]) {
-      const rises = place.rows.filter(
-        (r) =>
-          r.operativeAt > START &&
-          r.operativeAt < "2027-01-01" &&
-          place.rows.some(
-            (p) =>
-              p.tier === r.tier && p.operativeAt <= START && p.value < r.value,
-          ),
-      );
-      if (rises.length && state !== "US-OR")
-        later.set(state, rises[0]!.operativeAt);
-    }
-    const states = [...later.keys()].sort();
-    const place = draw(states, "raise");
-    const date = later.get(place.stateJurisdictionKey!)!;
-    const dayBefore = new Date(Date.parse(date) - 3 * 86_400_000)
-      .toISOString()
-      .slice(0, 10);
-    const core = world(place.key, dayBefore);
+    // A world's wages are its own century's (owner, Dec 7, 2026: "No real figures in my game"),
+    // so the phase is one the drawn state enacts in play, ten days out, a tenth above the pay of
+    // a worker it will reach.
+    const place = draw(allStates, "raise");
+    const core = world(place.key);
     const api = coreAPI(core);
-    const before = lawInForce(api, "minimum-wage");
-    expect(before.pending.some((r) => r.effectiveDate === date)).toBe(true);
-    const after = lawInForce(api, "minimum-wage", date);
-    expect(after.value!).toBeGreaterThan(before.value!);
-    // Stand-in for the opening paying January's law (OPUS-CORE's opening pay
-    // reads a later table): one generated worker starts at the floor in force.
     const commitment = [...core.work.commitments.values()].find(
       (c) =>
         c.endsAt === undefined &&
@@ -465,9 +386,28 @@ describe("M1-01 laws in force, every level", () => {
           core.organizations.get(c.organizationId)!.placeId,
         ),
     )!;
+    const date = new Date(Date.parse(START) + 10 * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    const floor = lawInForce(api, "minimum-wage").value ?? 0;
+    const pay = Math.max(floor, commitment.hourlyMinor);
+    enactLaw(api, {
+      jurisdiction: lawChain(api).stateKey,
+      level: "state",
+      series: "minimum-wage",
+      value: pay + Math.round(pay / 10),
+      unit: "minor/hour",
+      effectiveDate: date,
+      measureId: "phase-test",
+      citation: "a state wage phase enacted in play",
+    });
+    const before = lawInForce(api, "minimum-wage");
+    expect(before.pending.some((r) => r.effectiveDate === date)).toBe(true);
+    const after = lawInForce(api, "minimum-wage", date);
+    expect(after.value!).toBeGreaterThan(before.value ?? 0);
     core.work.commitments.set(commitment.id, {
       ...commitment,
-      hourlyMinor: before.value!,
+      hourlyMinor: pay,
     });
     const person = core.people.get(commitment.personId)!;
     advanceCore(
@@ -484,7 +424,7 @@ describe("M1-01 laws in force, every level", () => {
     expect(raise).toHaveLength(1);
     expect(raise[0]).toMatchObject({
       date,
-      fromMinor: before.value,
+      fromMinor: pay,
       toMinor: after.value,
     });
     govReport(
@@ -494,7 +434,7 @@ describe("M1-01 laws in force, every level", () => {
         seed,
         worker: `${person.givenName} ${person.familyName}`,
         date,
-        from: before.value,
+        from: pay,
         to: after.value,
       }),
     );

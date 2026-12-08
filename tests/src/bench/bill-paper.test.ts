@@ -131,11 +131,18 @@ describe(`a bill on paper (${place.name}, seed ${seed})`, () => {
     expect(paper.whip.length, bill.id).toBeGreaterThan(0);
     // The estimate names the law record the section amends, with the values
     // the record gives before and after.
+    // Where the world's century left no floor at any level, the bill amends no law and says so.
     const estimate = paper.sections[0]!.estimate;
-    expect(
-      estimate.statute ?? estimate.lawId,
-      `${bill.id} names the law it changes`,
-    ).toBeTruthy();
+    if (wageNow > 0)
+      expect(
+        estimate.statute ?? estimate.lawId,
+        `${bill.id} names the law it changes`,
+      ).toBeTruthy();
+    else
+      expect(
+        estimate.statute ?? estimate.lawId ?? null,
+        `${bill.id} names no law where none was in force`,
+      ).toBeNull();
     expect(estimate.afterValue, bill.id).toBe(wageNow + 200);
     // The fiscal note at drafting (DECISION-REGISTER, "How laws reach
     // people", Sept 26: every bill gets a fiscal note when drafted). The

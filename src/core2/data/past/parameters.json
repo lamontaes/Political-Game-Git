@@ -31,7 +31,7 @@
     "value": 365,
     "tag": "ESTIMATED",
     "citation": "Longest usual gap between a law's passage and its effective date: a spring session's law effective the next January or July, or a phased schedule's first step.",
-    "estimatedFrom": "National Conference of State Legislatures, 'Effective Dates of Legislation'; minimum wage schedules in data/research/laws/minimum-wage-history-2000-2026.json are typically enacted months before their first step."
+    "estimatedFrom": "National Conference of State Legislatures, 'Effective Dates of Legislation'; state minimum wage schedules are typically enacted months before their first step (U.S. Department of Labor, 'Changes in Basic Minimum Wages in Non-Farm Employment Under State Law')."
   },
   "pastUndatedLawAgeYearsLow": {
     "value": 1,
@@ -68,17 +68,6 @@
       "high": 0.15,
       "unit": "share of the vote",
       "citation": "Ballotpedia state legislative competitiveness reports: most incumbents win by 10 to 40 points."
-    }
-  },
-  "pastRealShareDrift": {
-    "value": 0.02,
-    "tag": "TUNABLE",
-    "citation": "Half-width of a world's drift from a seat's real 2024 two-party share (owner: recognizable with drift). Spread 0 to 0.05.",
-    "spread": {
-      "low": 0,
-      "high": 0.05,
-      "unit": "share of the vote",
-      "citation": "Register OCD-SIM-003: normal starts stay close to the reference world or differ modestly."
     }
   },
   "pastGroupSplitSlope": {
