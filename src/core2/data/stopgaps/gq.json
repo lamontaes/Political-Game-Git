@@ -28,20 +28,6 @@
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
-    "id": "SG-GQ-census-day-2020",
-    "kind": "assumed-data",
-    "file": "src/core2/gov-rules/place-population.ts",
-    "line": 179,
-    "whatItFakes": "Each place's group-quarters count by type is the 2020 Census's, on April 1, 2020 (during the pandemic, college students counted at their campus housing), applied to a world that opens years later and scaled only by the world's population against the published one.",
-    "why": "The Census publishes group-quarters counts by type for every place only in the decennial redistricting tables; the ACS's B26001 is the total only (Storrs, Connecticut: ACS 2020-2024 10,929 plus or minus 249, 0.954 of the 2020 count).",
-    "addedBy": "claude/speed-group-quarters-population",
-    "addedAt": "2026-11-01",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A later vintage of P5 when one is published, or the ACS group-quarters tables by type for places when published, read in place of the 2020 row.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
     "id": "SG-GQ-institution-costs",
     "kind": "faked-mechanic",
     "file": "src/core2/population.ts",

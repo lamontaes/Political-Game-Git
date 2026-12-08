@@ -739,8 +739,23 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     partnerAgedHousehold({
       seed: options.seed,
       geo: partnershipGeo(corePlaceByJurisdictionId(town)?.sourceGeoid),
-      skeleton: townHouseholdSkeleton(seedWorld.seed, town, index, shape),
-      people: townHouseholdPeople(seedWorld, town, index, shape),
+      skeleton: townHouseholdSkeleton(
+        seedWorld.seed,
+        town,
+        index,
+        shape,
+        options.seed,
+      ),
+      people: townHouseholdPeople(
+        {
+          seed: seedWorld.seed,
+          startedAt: seedWorld.startedAt,
+          worldSeed: options.seed,
+        },
+        town,
+        index,
+        shape,
+      ),
       rebirth: (person, age, sex) => {
         const birthDate = inventedPersonBirthDate(
           new SeededRng(seedWorld.seed).fork(`${person.stableKey}:p15-birth`),

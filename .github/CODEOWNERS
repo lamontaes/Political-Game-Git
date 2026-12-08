@@ -1385,8 +1385,6 @@
 /tests/src/core2/player-*.ts @lamontaes
 /src/core2/opening-*.ts @lamontaes
 /tests/src/core2/opening-*.ts @lamontaes
-/src/core2/place-race-origin.generated.ts @lamontaes
-/tests/src/core2/place-race-origin.generated.ts @lamontaes
 /src/core2/modules/national-events.ts @lamontaes
 /tests/src/core2/modules/national-events.ts @lamontaes
 /src/core2/national-disaster-event.ts @lamontaes

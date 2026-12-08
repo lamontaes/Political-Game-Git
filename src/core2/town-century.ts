@@ -28,6 +28,7 @@ import { centuryMonths } from "./macro-model";
 import { parameter, type Parameter } from "./parameters";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
 import { allPlaces, placeRow, placeStateKey } from "./place-map";
+import { corePlaceByKey } from "./place-lookup";
 import { seededUnit } from "./seeded";
 import { gameStartDate } from "./game-start";
 import { PLACE_COUNTY_RELATIONS_ROWS } from "./reference/place-county-relations.generated";
@@ -268,8 +269,22 @@ const moverWeights = (() => {
 
 const towns = new Map<string, TownCentury>();
 
+let formsById: ReadonlyMap<string, string> | null = null;
+
+/** A town's form, by its Census id; an island town the map keys by name is found by its id. */
 function placeForm(geoid: string): string {
-  return placeRow(geoid)?.form ?? "none";
+  const own = placeRow(geoid)?.form;
+  if (own) return own;
+  if (!formsById) {
+    const forms = new Map<string, string>();
+    for (const row of allPlaces())
+      if (row.level === "town" && !/^\d+$/.test(row.id)) {
+        const id = corePlaceByKey(row.id)?.sourceGeoid;
+        if (id) forms.set(id, row.form);
+      }
+    formsById = forms;
+  }
+  return formsById.get(geoid) ?? "none";
 }
 
 function startingSize(geoid: string, seed: string): number {
@@ -286,9 +301,13 @@ function startingSize(geoid: string, seed: string): number {
 
 /**
  * The town's century, run once per world and place. Every town on the map has
- * one (never unknown); `geoid` is the place's Census id as the map holds it.
+ * one (never unknown); `place` is the place's Census id or its key.
  */
-export function townCentury(geoid: string, seed: string): TownCentury {
+export function townCentury(place: string, seed: string): TownCentury {
+  // A place's key and its Census id name one town, so both run one century.
+  const geoid = /^\d+$/.test(place)
+    ? place
+    : (corePlaceByKey(place)?.sourceGeoid ?? place);
   const key = `${seed}|${geoid}`;
   const known = towns.get(key);
   if (known) return known;

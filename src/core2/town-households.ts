@@ -34,6 +34,9 @@ export const TOWN_RESIDENTS_VERSION = "town-residents-v1";
 export interface TownWorld {
   readonly seed: string;
   readonly startedAt: IsoDate | string;
+  /** The world whose century the town's households are drawn from, where it
+   * differs from the seed of the draws themselves (core2/population.ts). */
+  readonly worldSeed?: string;
 }
 
 /** A resident as the town writes them out: a name, an identity, a birthday and a home. */
@@ -95,19 +98,22 @@ function pickShape(
  * Household `index` of the town: its shape and its members' ages. Cheap.
  * `shape` sets the household's shape instead of drawing it from the town's
  * mix (the opening's household for the player's cohort, core2/population.ts).
+ * `worldSeed` names the world whose century the shape and ages come from,
+ * where the draws use a seed of their own.
  */
 export function townHouseholdSkeleton(
   seed: string,
   town: EntityId,
   index: number,
   shape?: HouseholdShape,
+  worldSeed: string = seed,
 ): TownHouseholdSkeleton {
   const rng = townHouseholdRng(seed, town, index);
-  shape ??= pickShape(rng.fork("shape"), town, seed);
+  shape ??= pickShape(rng.fork("shape"), town, worldSeed);
   // Ages are drawn from the town's own people as its century left them,
   // inside each role's window (generation of who exists).
   const geoid = corePlaceByJurisdictionId(town)?.sourceGeoid;
-  const century = geoid ? townCentury(geoid, seed) : null;
+  const century = geoid ? townCentury(geoid, worldSeed) : null;
   const ageIn = (draw: SeededRng, youngest: number, oldest: number) =>
     century
       ? townAgeDraw(century, draw.next(), draw.next(), youngest, oldest)
@@ -188,7 +194,7 @@ export function townHouseholdPeople(
   return namedMembers(
     world,
     town,
-    townHouseholdSkeleton(world.seed, town, index, shape),
+    townHouseholdSkeleton(world.seed, town, index, shape, world.worldSeed),
     corpusVersion,
   );
 }

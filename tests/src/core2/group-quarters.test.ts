@@ -135,7 +135,6 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
         "a4c19fc64e5227305fec46c6dbde9b82c542f0de603825ab6e966a3140d4a8c9",
       filingCheck: false,
       institutions: true,
-      fails: "tests-group-quarters-met-room-returns-without-group-tenure",
     },
   ];
   const title =

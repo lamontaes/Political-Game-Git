@@ -5633,17 +5633,6 @@
       "citation": "States differ: Pew's same report puts 42% of unauthorized immigrants in California and Texas, where the share of noncitizens is higher than in states whose noncitizens are mostly lawful permanent residents; Pew's August 2025 revision of the 2022 total moves the national share by a few points."
     }
   },
-  "citizenShareStatePriorAdults": {
-    "value": 200,
-    "tag": "TUNABLE",
-    "citation": "How many adults' worth of the state's CPS citizen share a place's ACS share is blended with, so a small place's noisy sample (ACS 5-year margins) leans on its state.",
-    "spread": {
-      "low": 50,
-      "high": 1000,
-      "unit": "adults",
-      "citation": "From trusting a place of a few hundred adults nearly fully to leaning on the state until a place has thousands of adults."
-    }
-  },
   "budgetNewGameLoadSeconds": {
     "value": 120,
     "tag": "TUNABLE",
@@ -7576,18 +7565,6 @@
       "citation": "The same page: 58 and 64 percent sit 5 percent below and above their midpoint, 61."
     }
   },
-  "worldPopulationSpreadShare": {
-    "value": 0.03,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's town population sits from the Census Bureau's published reference figure, as a share of it. A place's count moves by a few percent between the estimate and the next census or survey (Census Vintage 2025 estimates against the 2020 Census and ACS 2020-2024 five-year counts).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.01,
-      "high": 0.06,
-      "unit": "share of the published population",
-      "citation": "Census Vintage estimates against the decennial census, median absolute difference for incorporated places (approximate; a researcher should confirm the figures)"
-    }
-  },
   "pressWorldOutletSpreadShare": {
     "value": 0.2,
     "tag": "ESTIMATED",
@@ -7878,18 +7855,6 @@
       "high": 0.08,
       "unit": "share of the votes cast",
       "citation": "U.S. Elections Project state turnout, 2016 to 2024 (approximate; a researcher should confirm the figures)"
-    }
-  },
-  "worldCitizenShareSpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's citizen share of a town's adults sits from the survey's, relative to its nearer bound: about the ACS five-year margin of error for a place's noncitizen count.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published 2024 figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.02,
-      "high": 0.1,
-      "unit": "share of the room to the nearer bound",
-      "citation": "ACS 2020-2024 B05001 place margins (approximate; a researcher should confirm the figures)"
     }
   },
   "speechCraftHalfAddresses": {
