@@ -7584,18 +7584,6 @@
       "citation": "NCES Digest of Education Statistics Table 205.50, average tuition across years and school levels (approximate; a researcher should confirm the figures)"
     }
   },
-  "worldBaseRateNatalitySpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's age-specific birth rates sit from the CDC natality tables, as a share: about two years of change in U.S. age-specific fertility (NVSS Births: Final Data 2023 and 2024, rates moved 1% to 4% a year).",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.02,
-      "high": 0.1,
-      "unit": "share of the published rate",
-      "citation": "data/research/renewal/natality-2023.json and natality-2024.json."
-    }
-  },
   "worldBaseRateMoversSpreadShare": {
     "value": 0.08,
     "tag": "ESTIMATED",

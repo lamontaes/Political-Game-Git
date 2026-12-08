@@ -1,16 +1,16 @@
 /**
  * The counted population drifts (PW-8). Once a month each place's counted
  * residents (the records the counts are read from) gain births and lose
- * deaths. How many comes from real rates applied to the counted totals: the
- * state's NCHS births by mother's age and the SSA cohort life tables. Moving
- * in and out is the counted-moves engine's. Fractions carry to the next
- * month, so a year's flows match the rates. Which record changes follows that
+ * deaths. How many comes from the counted people's own circumstances: each
+ * woman's standing toward a child at the birth strength (no published birth
+ * rate is read), and the life table's age curve moved by each person's own
+ * records. Moving in and out is the counted-moves engine's. Fractions carry to
+ * the next month. Which record changes follows that
  * record's own circumstances (age, work, children, means), never a roll; who
  * a newborn is comes from the world's seed, as all generation does. One row
  * per place per month records what happened; nothing is kept per counted
  * person per day.
  */
-import { worldRateFactor } from "./world-base-rates";
 import { addDays, makeIsoDate } from "./kernel/dates";
 import {
   bookCountedIllness,
@@ -22,13 +22,9 @@ import { createStableId } from "./kernel/ids";
 import { SeededRng } from "./kernel/rng";
 import { drawCanonicalNamedIdentity } from "./person-names";
 import { generatePersonIdentity } from "./gov-rules/person-identity";
-import { coreStateName } from "./place-lookup";
 import { parameter } from "./parameters";
 import { bedroomsForHousehold, hudRentRowFor } from "./hud-rents";
 import type { EntityId } from "./kernel/brands";
-import natality2023 from "../../data/research/renewal/natality-2023.json" with { type: "json" };
-import natality2024 from "../../data/research/renewal/natality-2024.json" with { type: "json" };
-import areaNames from "../../data/research/renewal/area-names.json" with { type: "json" };
 import {
   SSA_2023_MAX_AGE,
   ssa2023AnnualProbability,
@@ -72,7 +68,6 @@ import { lawApplied } from "./law-reach/applied";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
 import type { ModuleRow } from "./module-data";
 import type { CoreAPI, PersonId, PersonInput, PlaceId, Source } from "./types";
-import { placeStateKey } from "./place-map";
 import { fullRelativesOf } from "./residents-reads";
 export { fullRelativesOf } from "./residents-reads";
 
@@ -86,9 +81,8 @@ const HOUSING_STATUSES = [
 /** A household housing does not weigh on: factor one, the chance's own cache slot. */
 const UNSTRAINED = Object.freeze({ factor: 1, key: 0 });
 
-/** Unit conversions only: NCHS rates are per 1,000 women; HUD figures are dollars. */
-const PER_THOUSAND = 1000,
-  CENTS_PER_DOLLAR = 100,
+/** Unit conversions only: HUD figures are dollars. */
+const CENTS_PER_DOLLAR = 100,
   MS_PER_DAY = 86_400_000,
   /** The month the first run steps back by to find the illnesses already under way. */
   DAYS_PER_COUNT_MONTH = 30;
@@ -96,15 +90,11 @@ const RENEWAL_ID = "core2-renewal-v1";
 /** The youngest age at which anybody becomes a parent. */
 const YOUNGEST_PARENT_AGE = parameter("minimumParentAgeAtBirth");
 
-type AgeRates = Readonly<Record<string, number | null>>;
-interface NatalityArea {
-  ageRates: AgeRates;
-}
 const source = (date: string): Source => ({
   tag: "SOURCED",
   asOf: date,
   citation:
-    "Counted population flows: NCHS final natality 2024 (2023 where a 2024 cell is suppressed) by mother's age and state; SSA Actuarial Study No. 120 cohort life tables. Rates applied to counted totals; records chosen by their circumstances.",
+    "Counted population flows: births from each counted woman's own standing toward a child (age, children, partner, income, work, room) at the birth strength; deaths on the SSA period life table's age curve moved by each person's own conditions, care, coverage and housing. Records chosen by their circumstances.",
 });
 
 /** The monthly death record reaches the full people who already know its subject. */
@@ -135,39 +125,6 @@ export function notifyCountedDeaths(
       facts: { [`event:${id}:countsId`]: row.id },
     });
   }
-}
-
-/** The place's state, as the research files name it (else the world's own state). */
-function birthState(
-  api: CoreAPI,
-  placeId: PlaceId,
-): { key: string; name: string } {
-  const key =
-    placeStateKey(placeId) ?? placeStateKey(api.state.placeMetadata?.placeKey);
-  if (!key) throw new Error(`No state recorded for ${placeId}`);
-  const aliases = areaNames.aliases as Record<string, string>;
-  return { key, name: aliases[key] ?? coreStateName(key.slice(3))! };
-}
-
-/** Births per woman a year by age band: the state's 2024 rate, else 2023, else national. */
-function birthRates(stateName: string): Map<[number, number], number> {
-  const areas = [natality2024, natality2023].map(
-    (data) => (data.areas as Record<string, NatalityArea>)[stateName],
-  );
-  const national = (natality2024.areas as Record<string, NatalityArea>)[
-    "United States"
-  ]!.ageRates;
-  const rates = new Map<[number, number], number>();
-  for (const band of Object.keys(national)) {
-    const [low, high] = band.split("-").map(Number) as [number, number];
-    if (low < YOUNGEST_PARENT_AGE) continue;
-    const per1000 =
-      areas.map((area) => area?.ageRates[band]).find((rate) => rate != null) ??
-      national[band] ??
-      0;
-    rates.set([low, high], per1000 / PER_THOUSAND);
-  }
-  return rates;
 }
 
 /**
@@ -295,20 +252,26 @@ function standingParameters(api: CoreAPI): StandingParameters {
   };
 }
 
-/**
- * How a counted household stands toward a child now, from its record: the
- * same reasons full couples weigh (age, children, partner, income against
- * the place's median, work, room), without a full person's memory.
- */
-function birthStanding(
-  api: CoreAPI,
+/** The parts of a counted household's standing toward a child, each from its record. */
+interface BirthTerms {
+  /** Where her age sits on the age curve, from -1 (far off) to 1 (its center). */
+  readonly age: number;
+  /** Her children in the household. */
+  readonly children: number;
+  /** Whether a partner lives with her. */
+  readonly partner: boolean;
+  /** Income against the place's median, work and the cost of one more room, weighted together. */
+  readonly money: number;
+}
+
+function birthTerms(
   record: ResidentHouseholdRecord,
   woman: PersonInput,
   date: string,
   median: number,
   roomCost: number,
   p: StandingParameters,
-): number {
+): BirthTerms {
   const age = ageOf(woman, date);
   const distance = (age - p.ageCenter) / p.ageSpread;
   const children = record.people.filter(
@@ -322,14 +285,68 @@ function birthStanding(
   const employed = [woman, partner].filter(
     (row) => row && record.jobs.some((job) => job.personId === row.id),
   ).length;
+  return {
+    age: 2 * Math.exp(-distance * distance) - 1,
+    children,
+    partner: partner !== undefined,
+    money:
+      (p.incomeWeight * (ratio - 1)) / (ratio + 1) +
+      p.jobWeight * (employed - 1) -
+      (p.roomWeight * roomCost) / (wages * p.daysPerMeanYear + roomCost + 1),
+  };
+}
+
+/**
+ * How a counted household stands toward a child now, from its record: the
+ * same reasons full couples weigh (age, children, partner, income against
+ * the place's median, work, room), without a full person's memory.
+ */
+function birthStanding(
+  api: CoreAPI,
+  terms: BirthTerms,
+  p: StandingParameters,
+): number {
   return (
-    p.ageWeight * (2 * Math.exp(-distance * distance) - 1) +
-    p.childWeight * (p.noChildPull - p.perChildPull * children) +
-    (p.incomeWeight * (ratio - 1)) / (ratio + 1) +
-    p.jobWeight * (employed - 1) -
-    (p.roomWeight * roomCost) / (wages * p.daysPerMeanYear + roomCost + 1) +
+    p.ageWeight * terms.age +
+    p.childWeight * (p.noChildPull - p.perChildPull * terms.children) +
+    terms.money +
     // Read only without a partner, as it always was.
-    (partner ? 1 : -renewalParameter(api, "renewalWaitPull"))
+    (terms.partner ? 1 : -renewalParameter(api, "renewalWaitPull"))
+  );
+}
+
+/** The strengths a counted woman's yearly birth pull reads, each term on its own. */
+interface PullParameters {
+  readonly strength: number;
+  readonly agePeak: number;
+  readonly ageSpread: number;
+  readonly perAge: number;
+  readonly partner: number;
+}
+
+function pullParameters(api: CoreAPI): PullParameters {
+  return {
+    strength: renewalParameter(api, "renewalCountedBirthStrength"),
+    agePeak: renewalParameter(api, "renewalCountedBirthAgePeak"),
+    ageSpread: renewalParameter(api, "renewalAgeSpread"),
+    perAge: renewalParameter(api, "renewalCountedBirthLogPerAge"),
+    partner: renewalParameter(api, "renewalCountedBirthLogPartner"),
+  };
+}
+
+/**
+ * A counted woman's yearly birth pull: the birth strength, falling away on
+ * the log scale with the square of her distance from the age where births
+ * peak, and raised when a partner lives with her. Her household's children,
+ * money, work and room do not change how many births are owed (fitted over
+ * many drawn places, they moved the total next to nothing); they decide
+ * which households have them (`birthStanding`).
+ */
+function birthPull(age: number, partner: boolean, p: PullParameters): number {
+  const distance = (age - p.agePeak) / p.ageSpread;
+  return (
+    p.strength *
+    Math.exp(-p.perAge * distance * distance + (partner ? p.partner : 0))
   );
 }
 
@@ -386,13 +403,7 @@ function applyCountedPlaceSetup(
   const p = (key: string) => renewalParameter(api, key);
   const months = p("monthsPerYear");
   const store = api.moduleState(RENEWAL_ID);
-  const state = birthState(api, placeId);
-  // This world's table: the published rates times its own natality factor.
-  const natality = worldRateFactor(api.state.seed, "natality");
-  const rates = new Map(
-    [...birthRates(state.name)].map(([band, rate]) => [band, rate * natality]),
-  );
-  // Counted women follow the same rate as full ones, times how far the
+  // Counted women's pull is moved, as full ones' is, by how far the
   // place's own conditions (unemployment, home prices) have moved it.
   const webOn = core.modules.has(OUTCOME_WEB_MODULE_ID);
   const webBirths = webOn
@@ -428,7 +439,6 @@ function applyCountedPlaceSetup(
     p,
     months,
     store,
-    rates,
     webOn,
     webBirths,
     webBirthsFactor,
@@ -487,6 +497,7 @@ function applyCountedPlacePeople(
   // The renewal numbers, read at their first use here.
   const numbers: {
     standing?: StandingParameters;
+    pull?: PullParameters;
     exposure?: ExposureParameters;
   } = {};
   // The web's factor on each member's chance of a serious illness, by age and fifth.
@@ -571,6 +582,8 @@ function applyCountedPlaceRecord(
       amountMinor: number;
     }[],
     expected: { births: 0, deaths: 0 },
+    /** The real women of childbearing age the counted women stood for. */
+    women: 0,
     // The outcome web's factor on the place's birth rate this month, and
     // the web month record it was read from (null where the web is off).
     webBirths: webBirthsFactor,
@@ -975,23 +988,18 @@ function applyCountedPlaceBirths(
   fromPeople: ReturnType<typeof applyCountedPlacePeople>,
   fromRecord: ReturnType<typeof applyCountedPlaceRecord>,
 ) {
-  const {
-    counted,
-    tenureOf,
-    date,
-    carry,
-    core,
-    months,
-    p,
-    rates,
-    store,
-    webOn,
-  } = fromSetup;
+  const { counted, tenureOf, date, carry, core, months, p, store, webOn } =
+    fromSetup;
   const { weightOfPerson, numbers } = fromPeople;
   const { row } = fromRecord;
 
-  // Births: the state's rate for every counted woman of each age, summed;
-  // the households whose circumstances stand best toward a child first.
+  // Births from causes, as a full couple weighs them (no published rate):
+  // each counted woman who could carry a child adds her yearly pull, the
+  // birth strength moved on the log scale by how her household stands toward
+  // a child (age, children, partner, income against the place's median,
+  // work, room) and by the outcome web's factor for her age and home; the
+  // month's share of it, times the people she stands for, is owed, and the
+  // households whose circumstances stand best toward a child have the births.
   const hud = hudRentRowFor(placeId as EntityId, api.state.seed);
   const median =
     hud?.veryLow4 != null
@@ -1005,7 +1013,7 @@ function applyCountedPlaceBirths(
   const today = Date.parse(date);
   /** The real women of childbearing age the counted women stand for. */
   let bearing = 0;
-  const rateList = [...rates];
+  const lastAge = p("renewalLastBirthAge");
   /** One more bedroom, a year, at the place's fair market rents. */
   const roomCostOf = (record: ResidentHouseholdRecord) => {
     const size = record.people.length;
@@ -1020,7 +1028,7 @@ function applyCountedPlaceBirths(
       : 0;
   };
   // A woman already carrying a counted pregnancy has no other birth until it
-  // ends: she is neither a rate-funded mother nor exposed again.
+  // ends: she carries no pull toward another birth and is not exposed again.
   const already = new Set(
     store
       .table(unplannedTable)
@@ -1029,9 +1037,9 @@ function applyCountedPlaceBirths(
       .map((r) => String(r.motherId)),
   );
   // A continued pregnancy ends at term with a counted baby in the same
-  // household. The state's rate counts every birth, planned or not, so each
+  // household. The women's pull counts every birth, planned or not, so each
   // delivery is charged to the month's birth carry: unplanned births are
-  // part of the rate's total, never added to it.
+  // part of the pull's total, never added to it.
   for (const pregnancy of store.table(unplannedTable).rows()) {
     if (
       pregnancy.placeId !== placeId ||
@@ -1106,11 +1114,15 @@ function applyCountedPlaceBirths(
     for (const woman of members) {
       if (woman.looks?.gender !== "female") continue;
       const age = ageOf(woman, date);
-      const rate = rateList.find(
-        ([[low, high]]) => age >= low && age <= high,
-      )?.[1];
-      if (!rate) continue;
+      if (age < YOUNGEST_PARENT_AGE || age >= lastAge) continue;
       bearing += weightOfPerson(woman);
+      if (already.has(woman.id)) continue;
+      const recent = members.some(
+        (row) =>
+          woman.familyIds.includes(row.id) &&
+          (today - Date.parse(row.birthDate)) / MS_PER_DAY < spacing,
+      );
+      if (recent) continue;
       // The web's links land on each woman by her own age and home (a
       // recession delays births most among women in their early twenties;
       // dearer homes raise owners' births and lower renters').
@@ -1121,35 +1133,31 @@ function applyCountedPlaceBirths(
             tenure: tenureOf.get(woman.householdId),
           })
         : 1;
-      row.expected.births +=
-        monthlyShare(rate * webFactor, months) * weightOfPerson(woman);
-      if (already.has(woman.id)) continue;
-      const recent = members.some(
-        (row) =>
-          woman.familyIds.includes(row.id) &&
-          (today - Date.parse(row.birthDate)) / MS_PER_DAY < spacing,
-      );
-      if (recent) continue;
       const roomCost = roomCostOf(record);
-      mothers.push({
+      const terms = birthTerms(
         record,
         woman,
-        standing: birthStanding(
-          api,
-          record,
-          woman,
-          date,
-          median,
-          roomCost,
-          (numbers.standing ??= standingParameters(api)),
-        ),
-      });
+        date,
+        median,
+        roomCost,
+        (numbers.standing ??= standingParameters(api)),
+      );
+      const standing = birthStanding(api, terms, numbers.standing);
+      const pull = birthPull(
+        age,
+        terms.partner,
+        (numbers.pull ??= pullParameters(api)),
+      );
+      row.expected.births +=
+        monthlyShare(pull * webFactor, months) * weightOfPerson(woman);
+      mothers.push({ record, woman, standing });
     }
   }
   mothers.sort(
     (a, b) => b.standing - a.standing || compare(a.woman.id, b.woman.id),
   );
   recordAbortionRestriction(api, placeId, bearing);
+  row.women = bearing;
   carry.births += row.expected.births;
   const birthMothers = new Set<string>();
   for (const { record, woman } of mothers) {
@@ -1163,7 +1171,7 @@ function applyCountedPlaceBirths(
     row.births.push(baby.id);
     birthMothers.add(woman.id);
     // The town's birth record: a counted baby has no plan or pregnancy of
-    // its own, only the rate that counted it and the household it joined.
+    // its own, only the pull that counted it and the household it joined.
     store.table(birthsTable).put({
       id: `${baby.id}:birth`,
       childId: baby.id,
@@ -1182,7 +1190,6 @@ function applyCountedPlaceBirths(
     current,
     spacing,
     today,
-    rateList,
     roomCostOf,
     already,
     birthMothers,
@@ -1202,16 +1209,8 @@ function applyCountedPlaceExposure(
   const { date, months, p, store } = fromSetup;
   const { weightOfPerson, numbers } = fromPeople;
   const { row } = fromRecord;
-  const {
-    current,
-    already,
-    birthMothers,
-    rateList,
-    today,
-    spacing,
-    median,
-    roomCostOf,
-  } = fromBirths;
+  const { current, already, birthMothers, today, spacing, median, roomCostOf } =
+    fromBirths;
 
   // Unplanned pregnancies: the same rule as a full couple's, times the
   // households each record stands for. Each woman carries her own exposure,
@@ -1226,7 +1225,7 @@ function applyCountedPlaceExposure(
       if (woman.looks?.gender !== "female") continue;
       if (already.has(woman.id) || birthMothers.has(woman.id)) continue;
       const age = ageOf(woman, date);
-      if (!rateList.some(([[low, high]]) => age >= low && age <= high))
+      if (age < YOUNGEST_PARENT_AGE || age >= p("renewalLastBirthAge"))
         continue;
       if (!partnerOf(record, woman, date)) continue;
       const recent = members.some(
@@ -1280,12 +1279,15 @@ function applyCountedPlaceExposure(
       {
         standing: birthStanding(
           api,
-          record,
-          woman,
-          date,
-          median,
-          roomCostOf(record),
-          (numbers.standing ??= standingParameters(api)),
+          birthTerms(
+            record,
+            woman,
+            date,
+            median,
+            roomCostOf(record),
+            (numbers.standing ??= standingParameters(api)),
+          ),
+          numbers.standing,
         ),
       },
       cash,

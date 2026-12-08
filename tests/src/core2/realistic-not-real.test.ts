@@ -603,9 +603,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       }
   });
 
-  it("each world's birth, moving and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
+  it("each world's moving and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
     const tables: BaseRateTable[] = [
-      "natality",
       "movers",
       "collegeEnrollment",
       "collegeCompletion",
@@ -620,7 +619,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
 
   it("every play reader of those tables reads the world's factor", () => {
     for (const file of [
-      "births-counted.ts",
       // counted-moves.ts reads no ACS mover table since Pins family 29: its
       // rates are the country tier's, its arrivals from abroad the tier's month.
       "modules/moves.ts",
