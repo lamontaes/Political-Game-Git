@@ -871,6 +871,7 @@
         "src/core2/census-*.ts",
         "src/core2/opening-employment.ts",
         "src/core2/opening-town-jobs.ts",
+        "src/core2/opening-job-tenure.ts",
         "src/core2/opening-staffing.ts",
         "src/core2/opening-payroll-calendar.ts",
         "src/core2/opening-org-profiles.ts",

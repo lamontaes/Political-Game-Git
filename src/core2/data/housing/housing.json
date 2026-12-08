@@ -34,76 +34,7 @@
     }
   },
   "mortgage": {
-    "source": "ACS 2020-2024 B25027 mortgage status by age of householder and B25038 year householder moved in (national); NAR 2025 Profile of Home Buyers and Sellers median down payments.",
-    "ageBands": [
-      {
-        "minAge": 15,
-        "maxAgeExclusive": 35,
-        "mortgagedShare": 0.8161
-      },
-      {
-        "minAge": 35,
-        "maxAgeExclusive": 45,
-        "mortgagedShare": 0.8141
-      },
-      {
-        "minAge": 45,
-        "maxAgeExclusive": 55,
-        "mortgagedShare": 0.7445
-      },
-      {
-        "minAge": 55,
-        "maxAgeExclusive": 60,
-        "mortgagedShare": 0.6434
-      },
-      {
-        "minAge": 60,
-        "maxAgeExclusive": 65,
-        "mortgagedShare": 0.5467
-      },
-      {
-        "minAge": 65,
-        "maxAgeExclusive": 75,
-        "mortgagedShare": 0.4347
-      },
-      {
-        "minAge": 75,
-        "maxAgeExclusive": null,
-        "mortgagedShare": 0.2725
-      }
-    ],
-    "movedIn": [
-      {
-        "fromYear": 2023,
-        "toYear": 2024,
-        "share": 0.0202
-      },
-      {
-        "fromYear": 2020,
-        "toYear": 2022,
-        "share": 0.1326
-      },
-      {
-        "fromYear": 2010,
-        "toYear": 2019,
-        "share": 0.3655
-      },
-      {
-        "fromYear": 2000,
-        "toYear": 2009,
-        "share": 0.2118
-      },
-      {
-        "fromYear": 1990,
-        "toYear": 1999,
-        "share": 0.1337
-      },
-      {
-        "fromYear": 1970,
-        "toYear": 1989,
-        "share": 0.1363
-      }
-    ],
+    "source": "NAR 2025 Profile of Home Buyers and Sellers median down payments (the down payment a first-time and a repeat buyer put on a home, a relationship); when an owner bought and whether it still owes come from its own pay and cash (src/core2/housing-mortgages.ts).",
     "downPayment": {
       "firstTime": 0.1,
       "repeat": 0.23

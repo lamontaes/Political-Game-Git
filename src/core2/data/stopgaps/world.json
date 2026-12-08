@@ -295,12 +295,12 @@
     "id": "SG-WORLD-housing-mortgage-history",
     "kind": "assumed-data",
     "file": "src/core2/housing-mortgages.ts",
-    "line": 136,
-    "whatItFakes": "Each owner's purchase year comes from the move-in distribution by age rank (the town's county row, else its state's, else the nation's) and the loan is a 30-year fixed with the NAR median down payment and no refinancing; who owes by age follows the same row.",
-    "why": "No refinancing step exists: the rate history (historicalMortgageRate) is held but no owner refinances from it.",
+    "line": 198,
+    "whatItFakes": "Each owner bought its home the year its own pay, set aside at the buying engine's pace since it came of age, first covered the down payment, and still owes while the 30-year term runs unless its cash covers the balance; the loan is a 30-year fixed with the NAR median down payment and no refinancing, and nobody moved house in between.",
+    "why": "No housing history before the opening records each household's moves, sales and refinancing; the opening dates one purchase per owner from its own money (owner, Dec 7, 2026: \"No real figures in my game\").",
     "addedBy": "OPUS-WORLD",
     "addedAt": "2026-10-12",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: FHFA house price index by state and metro for purchase prices, ACS B25038 and B25027 by county, and refinancing waves from the rate history. Oct 23, 2026: ACS 2020-2024 B25038 and B25027 for every state and county are in data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json (Census Bureau; checked by scripts/research/housing-check.ts against the national shares openingMortgages reads in src/core2/housing-mortgages.ts); purchase prices already follow the state FHFA index (homePriceRatio). Reading the county rows, and refinancing from the rate history historicalMortgageRate already holds, is world-housing-mortgages-county-shares.",
+    "replacement": "The century's housing run (housing-past) records each household's purchases, moves and refinancing from 1925, and the opening reads its last purchase and loan instead of dating one.",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T4"
@@ -903,7 +903,7 @@
     "id": "SG-WORLD-draw-helpers-three",
     "kind": "rule-copy",
     "file": "src/core2/macro-model.ts",
-    "line": 185,
+    "line": 198,
     "whatItFakes": "Three helpers draw a world's offset around a published figure with the same rule (macro-model worldOffset, the budgets module's budgetWorldFactor, world-draw's worldOffsetShare), each with its own floor parameter of the same value.",
     "why": "Each source table was drawn in its own PR the same night; folding the macro and budget draws into world-draw would touch two merged readers and their tests in a statistics PR.",
     "addedBy": "realistic-money-and-population-per-world (Claude Opus, wire-office)",
@@ -1169,15 +1169,14 @@
     "status": "open"
   },
   {
-    "id": "SG-WORLD-prices-goods-use-national",
+    "id": "SG-WORLD-prices-goods-use-from-spending",
     "kind": "partial-model",
     "file": "src/core2/modules/place-prices.ts",
-    "line": 103,
-    "whatItFakes": "What households use of each priced good (transit trips, miles driven, miles per gallon, broadband subscriptions, containers bought, vehicles owned, roads in poor condition) is the nation's in every world; only the prices are this world's own (its price index times the survey's relationship).",
-    "why": "The economy does not yet make these uses from causes; the per-world draw around the published figures was retired (owner, Dec 7, 2026: worlds differ by their histories, not by a seed nudging a published number).",
-    "addedBy": "F5 housing helper (claude/project-thread-0s4qy8)",
-    "addedAt": "2026-12-07",
-    "replacement": "Each use from its own causes in the world: trips from the place's transit service and fares, miles and vehicles from where people live and work, subscriptions from price against pay, road condition from the road budget's spending.",
+    "whatItFakes": "A household's use of each priced good (transit trips, miles, the share with broadband, drink containers, vehicles) is a set number of hours of its pay spent on it over the good's price, so use falls one for one as a price rises against pay; miles per gallon, miles per vehicle and roads in poor condition at the reference road spending are the survey's relationships.",
+    "why": "The use of each good now comes from the world's own pay and prices (CTO, Dec 8, 2026: \"Goods use: derive it from the household's own income and prices\"); each good's own price elasticity, its service and the road budget's condition are not modeled yet.",
+    "addedBy": "F5 labor thread (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "Each good's own price elasticity of use, trips from the place's transit service, miles and vehicles from where people live and work, and road condition from the road budget's spending.",
     "status": "open"
   }
 ]
