@@ -5511,6 +5511,8 @@ export function postFundedOpenings(
     readonly count: number;
     readonly key: string;
     readonly lawId?: string;
+    /** How many jobs each opening stands for (a counted worker's weight); one where absent. */
+    readonly heads?: number;
   },
 ): number {
   // With no jobs engine (a unit test's small world) nobody fills an opening.
@@ -5534,6 +5536,9 @@ export function postFundedOpenings(
         openedAt: api.state.date,
         status: "open",
         reasonKey: jobsData.reasons.opening,
+        ...(input.heads !== undefined && input.heads !== 1
+          ? { heads: input.heads }
+          : {}),
         ...(input.lawId
           ? { fundedBy: { key: input.key, lawId: input.lawId } }
           : {}),

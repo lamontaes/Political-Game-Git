@@ -8,7 +8,10 @@
  * then the year's run time. Development tooling (the proof of
  * src/core2/modules/police-patrol.ts's hiring toward the line).
  *
- *   node --max-old-space-size=8192 --import tsx scripts/core2-year/police-staffing.ts [seed] [months]
+ *   node --max-old-space-size=8192 --import tsx scripts/core2-year/police-staffing.ts [seed] [months] [place key]
+ *
+ * The place is drawn from all 56 by the seed unless a key names one (a timing
+ * check on a large place).
  */
 import { randomBytes } from "node:crypto";
 import { performance } from "node:perf_hooks";
@@ -27,7 +30,10 @@ import { drawPlace } from "./place";
 const seed = process.argv[2] ?? randomBytes(8).toString("hex");
 const months = Number(process.argv[3] ?? 12);
 setBookkeeping(false);
-const place = drawPlace(seed, "police-staffing");
+const drawn = drawPlace(seed, "police-staffing");
+const place = process.argv[4]
+  ? { ...drawn, key: process.argv[4], name: `place ${process.argv[4]}` }
+  : drawn;
 const began = performance.now();
 const { core } = buildBenchWorld(place.seed, gameStartDate(), {
   twoLevel: true,

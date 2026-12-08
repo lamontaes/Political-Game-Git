@@ -42,7 +42,7 @@ import {
 } from "../budgets-treasury";
 import { BUDGETS_MODULE_ID, type GovernmentRow } from "./budgets";
 import { openingsAt, postFundedOpenings, withdrawOpening } from "./jobs";
-import { countedJobHeads, countedJobsOf } from "./residents";
+import { countedJobHeads, countedJobsOf, residentsRuntime } from "./residents";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 
@@ -87,6 +87,9 @@ interface Department {
   heads: number;
   pay: number;
   templateJobId?: string;
+  /** Its counted workers: their records and the jobs they stand for. */
+  countedRecords: number;
+  countedHeads: number;
 }
 
 interface Tally {
@@ -123,6 +126,8 @@ function tallies(api: CoreAPI): Map<string, Tally> {
       gov,
       heads: 0,
       pay: 0,
+      countedRecords: 0,
+      countedHeads: 0,
     };
     let found = department;
     const add = (
@@ -149,13 +154,12 @@ function tallies(api: CoreAPI): Map<string, Tally> {
         add(job.id, job.wageDailyMinor, job.hoursDaily, 1);
     }
     for (const job of countedJobsOf(c, org.id))
-      if (lineForPost(gov.level, job.id, org.classification) === POLICE_LINE)
-        add(
-          job.id,
-          job.wageDailyMinor,
-          job.hoursDaily,
-          countedJobHeads(c, job),
-        );
+      if (lineForPost(gov.level, job.id, org.classification) === POLICE_LINE) {
+        const heads = countedJobHeads(c, job);
+        add(job.id, job.wageDailyMinor, job.hoursDaily, heads);
+        here.countedRecords += 1;
+        here.countedHeads += heads;
+      }
     if (!found) continue;
     tally.govs.set(gov.id, gov);
     tally.departments.push(here);
@@ -185,15 +189,17 @@ function townLineWages(api: CoreAPI, gov: GovernmentRow): number | null {
  * for the town is shared among its departments here by their staff's pay
  * (evenly where none is paid yet); a department's share over its pay per
  * head is the staff it can pay. The gap to that, less the openings it has, is
- * closed at the jobs engine's pace a month, the fraction left over carried to
- * the next month on the department's hiring row, so a small gap is still
- * posted in time. Where the line pays for less than the staff and openings
+ * closed at the jobs engine's pace a month, in openings that each stand for
+ * as many jobs as a counted record of the department (or of the place) does,
+ * the part of an opening left over carried to the next month on the
+ * department's hiring row, so a small gap is still posted in time. Where the line pays for less than the staff and openings
  * held, the openings no measure funded are withdrawn, newest first. A
  * department with no one on it has no pay or job to copy and posts nothing.
  */
-function hireToLines(api: CoreAPI, tally: Tally): void {
+function hireToLines(api: CoreAPI, placeId: string, tally: Tally): void {
   const pace = api.parameter("jobsStaffGapActedPerMonth");
   const hiring = api.moduleState(PATROL_MODULE_ID).table("hiring");
+  const placeWeight = countedWeightOf(core(api), placeId);
   for (const gov of tally.govs.values()) {
     const wages = townLineWages(api, gov);
     if (wages === null) continue;
@@ -212,29 +218,58 @@ function hireToLines(api: CoreAPI, tally: Tally): void {
       if (room < 0) {
         // The line pays for fewer than are held and posted: what no measure
         // funded is withdrawn, newest first.
-        const over = Math.min(unfunded.length, Math.floor(-room));
-        for (const position of [...unfunded]
-          .sort((a, b) => b.id.localeCompare(a.id))
-          .slice(0, over))
+        let over = -room;
+        for (const position of [...unfunded].sort((a, b) =>
+          b.id.localeCompare(a.id),
+        )) {
+          if (over < (position.heads ?? 1)) break;
           withdrawOpening(api, position);
+          over -= position.heads ?? 1;
+        }
         hiring.remove(d.organizationId);
         continue;
       }
+      // An opening stands for as many jobs as the department's counted
+      // workers' records do, or the place's counted households' where it has
+      // none: the counted tier's own resolution, as the jobs engine's
+      // replacements are posted.
+      const heads = Math.max(
+        1,
+        d.countedRecords > 0 ? d.countedHeads / d.countedRecords : placeWeight,
+      );
       const carry = (held?.carry ?? 0) + pace * room;
-      const count = Math.floor(carry);
+      // Never more openings than the line has room for: where the room is
+      // smaller than a counted record, the opening stands for the room.
+      const size = Math.min(heads, Math.max(1, room));
+      const count = Math.floor(Math.min(carry, room) / size);
       if (count > 0)
         postFundedOpenings(api, {
           organizationId: d.organizationId,
           templateJobId: d.templateJobId,
           count,
           key: LINE_IN_FORCE,
+          heads: size,
         });
       hiring.put({
         id: d.organizationId,
-        carry: carry - count,
+        carry: carry - count * size,
       } as unknown as ModuleRow);
     }
   }
+}
+
+/** The jobs a counted household record of a place stands for on average: its households' weights over their records (one with none). */
+function countedWeightOf(c: CoreState, placeId: string): number {
+  const store = residentsRuntime(c)?.store;
+  if (!store) return 1;
+  let records = 0,
+    weight = 0;
+  for (const h of store.liveHouseholds())
+    if (h.placeId === placeId) {
+      records += 1;
+      weight += store.weightOf(h);
+    }
+  return records > 0 ? weight / records : 1;
 }
 
 /** A place's month row from its police today and the police lines in force. */
@@ -296,7 +331,7 @@ function run(api: CoreAPI): void {
     if (table(api).get(id)) continue;
     const row = rowOf(api, placeId, month, tally);
     table(api).put(row as unknown as ModuleRow);
-    hireToLines(api, tally);
+    hireToLines(api, placeId, tally);
     // The table keeps a year: the row a year back goes (no engine reads older).
     table(api).remove(`patrol:${placeId}:${monthsBefore(month, 12)}`);
   }
