@@ -5546,6 +5546,31 @@ export function postFundedOpenings(
   return posted;
 }
 
+/** What an opening a line in force pays for is posted under: `line-in-force:<line>` (no measure changed the line). */
+export const LINE_IN_FORCE_PREFIX = "line-in-force:";
+
+/**
+ * Whether a job was taken on an opening the line in force paid for (posted
+ * under `LINE_IN_FORCE_PREFIX`) on or after a day, read from the job's own id
+ * (`job:<opening id>:<person>`, the opening's id carrying its employer, the
+ * day it was posted and what it was posted under).
+ */
+export function hiredOnLineInForceSince(
+  jobId: string,
+  organizationId: string,
+  since: string,
+): boolean {
+  const head = `position:${organizationId}:`;
+  const at = jobId.indexOf(head);
+  if (at < 0) return false;
+  const rest = jobId.slice(at + head.length);
+  const day = rest.slice(0, "YYYY-MM-DD".length);
+  return (
+    rest.slice("YYYY-MM-DD:".length).startsWith(LINE_IN_FORCE_PREFIX) &&
+    day >= since
+  );
+}
+
 /** An employer's open openings, funded by a measure or not. */
 export function openingsAt(
   api: CoreAPI,

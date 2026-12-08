@@ -41,7 +41,12 @@ import {
   treasuryParameter,
 } from "../budgets-treasury";
 import { BUDGETS_MODULE_ID, type GovernmentRow } from "./budgets";
-import { openingsAt, postFundedOpenings, withdrawOpening } from "./jobs";
+import {
+  LINE_IN_FORCE_PREFIX,
+  openingsAt,
+  postFundedOpenings,
+  withdrawOpening,
+} from "./jobs";
 import { countedJobHeads, countedJobsOf, residentsRuntime } from "./residents";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
@@ -50,7 +55,7 @@ const PATROL_MODULE_ID = "core2-patrol-v1";
 /** The line police pay draws on (src/core2/data/budgets/treasury-spending.json postLines). */
 const POLICE_LINE = "police";
 /** What the openings a line in force pays for are posted under (no measure changed it). */
-const LINE_IN_FORCE = "line-in-force:police";
+const LINE_IN_FORCE = `${LINE_IN_FORCE_PREFIX}police`;
 /** After the budgets' month has closed on the 1st and the crime engine's on the 4th. */
 const SCHEDULE_DAY = "05";
 const RUN_KIND = "patrol-month";
