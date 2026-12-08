@@ -14,6 +14,12 @@ export interface WorldOpeningScale {
   readonly hourlyEarnings: number;
   /** The price index in the opening month. */
   readonly priceIndex: number;
+  /** A worker's paid hours in a year, which turn hourly pay into a year's pay. */
+  readonly hoursPerYear: number;
+  /** Payroll jobs in the opening month, thousands. */
+  readonly payrollJobsThousands: number;
+  /** Average hourly earnings in each month up to the opening, oldest first: what the world paid before it opened. */
+  readonly hourlyEarningsByMonth: readonly number[];
 }
 
 const kept = new Map<string, WorldOpeningScale>();
@@ -28,13 +34,27 @@ export function worldOpeningScale(
     // The macro tables first, then the core's own (the same lookup a world's parameters make).
     const p = (name: string) =>
       MACRO_PARAMETERS[name]?.value ?? parameter(name);
-    const opening = historyMonths(startedAt, seed, p).at(-1);
+    const months = historyMonths(startedAt, seed, p);
+    const opening = months.at(-1);
     if (!opening) throw new Error(`No opening month for ${startedAt}`);
     scale = {
       hourlyEarnings: opening.hourlyEarnings,
       priceIndex: opening.priceIndex,
+      hoursPerYear: p("countryHoursPerYear"),
+      payrollJobsThousands: opening.payrollJobsThousands,
+      hourlyEarningsByMonth: months.map((m) => m.hourlyEarnings),
     };
     kept.set(key, scale);
   }
   return scale;
+}
+
+/** The world's average hourly earnings `years` before its opening month, or its earliest month when it has none that old. */
+export function worldHourlyEarningsBefore(
+  seed: string,
+  startedAt: string,
+  years: number,
+): number {
+  const months = worldOpeningScale(seed, startedAt).hourlyEarningsByMonth;
+  return months[Math.max(0, months.length - 1 - years * 12)]!;
 }

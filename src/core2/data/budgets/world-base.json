@@ -1,0 +1,203 @@
+{
+  "about": "How strongly the world's own wage bill and the taxes in force move each government's opening budget (src/core2/budget-world-base.ts). A line a law taxes (income, general sales, property, profits, payroll) is the law's rate in force on the world's own base; every other line is a share of the world's wage bill a resident; spending is the year's revenue times the level's spending over revenue, divided by the level's mix. No value here is a level the world shows: each is the strength of a relationship, taken once from published totals and then left to the world (owner, Nov 16 and Dec 6, 2026).",
+  "calibration": "Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\").",
+  "federalCalibration": "Calibration only: U.S. Treasury Monthly Treasury Statement, fiscal 2025 receipts and outlays, over the same July 2025 wage bill a resident times the nation's residents. The published statement was deleted once these strengths were taken.",
+  "parameters": {
+    "incomeTaxReachOverAveragePay": {
+      "tag": "ESTIMATED",
+      "citation": "Income tax collected for each worker over the tax the law in force takes from one worker at the average pay: income above average and income that is not pay raise collections above that worker's tax. Calibration only: U.S. Treasury Monthly Treasury Statement, fiscal 2025 receipts and outlays, over the same July 2025 wage bill a resident times the nation's residents. The published statement was deleted once these strengths were taken. State: Census state individual income tax per resident (fiscal 2022, scaled to the opening year) over the tax each state's 2025 schedule takes from one worker at the July 2025 average pay, weighted by residents. Local income taxes use the state's reach.",
+      "federal": 2.766283,
+      "state": 2.093138
+    },
+    "payrollTaxReachOverAveragePay": {
+      "value": 1.097919,
+      "tag": "ESTIMATED",
+      "citation": "Payroll taxes collected for each worker over the employee's and employer's shares on the average pay (self-employment tax and pay above the average raise it). Calibration only: U.S. Treasury Monthly Treasury Statement, fiscal 2025 receipts and outlays, over the same July 2025 wage bill a resident times the nation's residents. The published statement was deleted once these strengths were taken."
+    },
+    "taxableSpendingShareOfWages": {
+      "value": 0.843318,
+      "tag": "ESTIMATED",
+      "citation": "What the general sales tax reaches for each dollar of the wage bill: state general sales tax collected over each state's general rate times its wage bill, summed over the states with a sales tax. Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\")."
+    },
+    "homeValueOverWages": {
+      "value": 7.079222,
+      "tag": "ESTIMATED",
+      "citation": "Value of the homes property tax reaches for each dollar of the wage bill: state and local property tax over each state's effective rate (ACS 2020-2024) times its wage bill. Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\")."
+    },
+    "profitShareOfWages": {
+      "state": 0.29271,
+      "federal": 0.206848,
+      "tag": "ESTIMATED",
+      "citation": "Profits a profit tax reaches for each dollar of the wage bill: corporate income tax collected over the rate in force times the wage bill (federal: the 21 percent rate; state: each state's rate, summed). Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\"). Calibration only: U.S. Treasury Monthly Treasury Statement, fiscal 2025 receipts and outlays, over the same July 2025 wage bill a resident times the nation's residents. The published statement was deleted once these strengths were taken."
+    },
+    "propertyTaxLevelShare": {
+      "state": 0.0333,
+      "county": 0.354,
+      "county-whole": 0.9667,
+      "city": 0.6127,
+      "tag": "ESTIMATED",
+      "citation": "Each level's share of the property tax a home pays: its national property tax a resident over the state and local total. Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\")."
+    }
+  },
+  "levels": {
+    "state": {
+      "otherRevenueShareOfWages": {
+        "chargesAndFees": 0.030151,
+        "federalAid": 0.124003,
+        "intergovernmental": 0.00228,
+        "miscellaneous": 0.019645,
+        "selectiveSalesTaxes": 0.021451,
+        "vehicleAndOtherTaxes": 0.013843
+      },
+      "spendingOverRevenue": 0.9016,
+      "spendingMix": {
+        "administration": 0.032813,
+        "corrections": 0.021339,
+        "fire": 0.0,
+        "healthAndHospitals": 0.071646,
+        "higherEducation": 0.107001,
+        "highways": 0.046561,
+        "housing": 0.005679,
+        "interest": 0.013616,
+        "localAid": 0.272467,
+        "naturalResources": 0.009977,
+        "otherPrograms": 0.041811,
+        "parks": 0.002589,
+        "police": 0.007496,
+        "schools": 0.038812,
+        "welfareAndMedicaid": 0.328194
+      }
+    },
+    "county": {
+      "otherRevenueShareOfWages": {
+        "chargesAndFees": 0.017236,
+        "corporateIncomeTax": 0.000186,
+        "federalAid": 0.006154,
+        "intergovernmental": 0.030918,
+        "miscellaneous": 0.004359,
+        "selectiveSalesTaxes": 0.001762,
+        "vehicleAndOtherTaxes": 0.002166
+      },
+      "spendingOverRevenue": 0.9382,
+      "spendingMix": {
+        "administration": 0.057556,
+        "corrections": 0.03536,
+        "fire": 0.014979,
+        "healthAndHospitals": 0.212935,
+        "higherEducation": 0.030217,
+        "highways": 0.038474,
+        "housing": 0.017114,
+        "interest": 0.025525,
+        "naturalResources": 0.009955,
+        "otherPrograms": 0.082645,
+        "parks": 0.013093,
+        "police": 0.049259,
+        "schools": 0.353579,
+        "welfareAndMedicaid": 0.059309
+      }
+    },
+    "county-whole": {
+      "otherRevenueShareOfWages": {
+        "chargesAndFees": 0.040757,
+        "corporateIncomeTax": 0.001227,
+        "federalAid": 0.016332,
+        "intergovernmental": 0.073866,
+        "miscellaneous": 0.011376,
+        "selectiveSalesTaxes": 0.004446,
+        "vehicleAndOtherTaxes": 0.005037
+      },
+      "spendingOverRevenue": 0.9419,
+      "spendingMix": {
+        "administration": 0.050169,
+        "corrections": 0.015952,
+        "fire": 0.031343,
+        "healthAndHospitals": 0.106929,
+        "higherEducation": 0.022543,
+        "highways": 0.040413,
+        "housing": 0.028539,
+        "interest": 0.03269,
+        "localAid": 0.009007,
+        "naturalResources": 0.006555,
+        "otherPrograms": 0.143118,
+        "parks": 0.021398,
+        "police": 0.05839,
+        "schools": 0.399858,
+        "welfareAndMedicaid": 0.033096
+      }
+    },
+    "city": {
+      "otherRevenueShareOfWages": {
+        "chargesAndFees": 0.023521,
+        "corporateIncomeTax": 0.00104,
+        "federalAid": 0.010178,
+        "intergovernmental": 0.042947,
+        "miscellaneous": 0.007017,
+        "selectiveSalesTaxes": 0.002685,
+        "vehicleAndOtherTaxes": 0.002871
+      },
+      "spendingOverRevenue": 0.9443,
+      "spendingMix": {
+        "administration": 0.045424,
+        "corrections": 0.003485,
+        "fire": 0.041856,
+        "healthAndHospitals": 0.03883,
+        "higherEducation": 0.017613,
+        "highways": 0.041658,
+        "housing": 0.035879,
+        "interest": 0.037292,
+        "localAid": 0.014793,
+        "naturalResources": 0.004371,
+        "otherPrograms": 0.181966,
+        "parks": 0.026734,
+        "police": 0.064256,
+        "schools": 0.429588,
+        "welfareAndMedicaid": 0.016255
+      }
+    },
+    "federal": {
+      "otherRevenueShareOfWages": {
+        "customsDuties": 0.018723,
+        "exciseTaxes": 0.010179,
+        "estateAndGiftTaxes": 0.002831,
+        "miscellaneousReceipts": 0.004605
+      },
+      "spendingOverRevenue": 1.3392,
+      "spendingMix": {
+        "socialSecurity": 0.225491,
+        "medicare": 0.142186,
+        "health": 0.139641,
+        "incomeSecurity": 0.100084,
+        "nationalDefense": 0.130763,
+        "veterans": 0.053804,
+        "netInterest": 0.138425,
+        "internationalAffairs": 0.006444,
+        "agriculture": 0.007038,
+        "communityAndRegionalDevelopment": 0.012059,
+        "transportation": 0.0208,
+        "education": 0.009871,
+        "otherPrograms": 0.013396
+      }
+    }
+  },
+  "stopgaps": {
+    "spendingMix": "SG-GOV-budget-world-spending-mix",
+    "federalDeficit": "SG-GOV-budget-world-federal-deficit"
+  },
+  "federalDebt": {
+    "heldOverRevenue": {
+      "value": 5.784142,
+      "tag": "ESTIMATED",
+      "citation": "The nation's debt held by the public over a year of its revenue: the world's opening debt is this many years of its own federal revenue. Calibration only: Treasury Debt to the Penny, September 30, 2025, over fiscal 2025 receipts (Monthly Treasury Statement, Table 9). The published statement was deleted once this strength was taken."
+    },
+    "intragovernmentalOverHeld": {
+      "value": 0.248561,
+      "tag": "ESTIMATED",
+      "citation": "Debt the government owes its own trust funds for each dollar held by the public: the part of the total debt the debt limit counts that the public does not hold. Calibration only: Debt to the Penny, December 31, 2025."
+    },
+    "limitOverTotal": {
+      "value": 1.067144,
+      "tag": "ESTIMATED",
+      "citation": "The statutory debt limit over the total debt at the opening, until an act sets the limit: the room the opening statute leaves. Calibration only: P.L. 119-21 sec. 72001's limit over the total public debt on December 31, 2025 (Debt to the Penny)."
+    }
+  }
+}

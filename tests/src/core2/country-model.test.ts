@@ -12,7 +12,7 @@ import {
   startingLawReader,
 } from "../../../src/core2/country-law";
 import { publishedStateStake } from "../../../src/core2/budget-stakes";
-import federalBudget from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
+import { worldBudgetLines } from "../../../src/core2/budget-world-base";
 import {
   COUNTRY_AGE_BANDS,
   COUNTRY_SECTORS,
@@ -39,6 +39,7 @@ import { historyMonths } from "../../../src/core2/macro-model";
 import { macroCoreData } from "../../../src/core2/modules/macro";
 import {
   openingRegionMonths,
+  REGION_STATES,
   stateFigures,
 } from "../../../src/core2/regional-model";
 
@@ -53,6 +54,7 @@ const rules = countryRules(p);
 const start = gameStartDate();
 const national = historyMonths(start, seed, p).at(-1)!;
 const regionMonths = openingRegionMonths(national, start, seed, p);
+const read = startingLawReader(seed, start);
 const opening = countryOpening(
   (fips) => {
     const own = stateFigures(regionMonths, fips);
@@ -66,8 +68,10 @@ const opening = countryOpening(
     unemploymentPct: national.unemploymentPct,
     policyRatePct: national.policyRatePct,
     expectedInflationPct: national.inflationPct,
+    payrollJobsThousands: national.payrollJobsThousands,
   },
   p,
+  read,
 );
 const drawn = Number.parseInt(seed.slice(0, 6), 16) % opening.states.length;
 const picked =
@@ -80,8 +84,32 @@ type Change = (
   series: string,
   answer: LawInForceAnswer,
 ) => LawInForceAnswer;
-const read = startingLawReader(seed, start);
-/** The federal budget in force: the FY 2025 outlays, in dollars, with any line changed by a share. */
+/**
+ * The nation's opening spending at this world's own base (budget-world-base.ts): the federal taxes
+ * in force on the world's opening wage bill, spent by the level's ratio and mix. No published
+ * statement is read (owner, Dec 7, 2026: no real figures in the game).
+ */
+const nationPeople = Object.values(REGION_STATES).reduce(
+  (n, state) => n + state.population,
+  0,
+);
+const federalState = `US-${Object.values(REGION_STATES)[0]!.usps}`;
+const FEDERAL_WORLD = worldBudgetLines(
+  "federal",
+  nationPeople,
+  {
+    annualPayPerWorker: national.hourlyEarnings * p("countryHoursPerYear"),
+    workersPerResident:
+      (national.payrollJobsThousands * p("macroThousand")) / nationPeople,
+  },
+  {
+    incomeTax: read(federalState, "income-tax"),
+    socialSecurity: read(federalState, "social-security-tax"),
+    medicare: read(federalState, "medicare-tax"),
+    corporateIncomeTax: read(federalState, "corporate-income-tax"),
+  },
+).spendingMinor;
+/** The federal budget in force: the world's opening spending, with any line changed by a share. */
 const federalOf = (raised: Readonly<Record<string, number>> = {}) =>
   federalSpendingReader(
     {
@@ -89,14 +117,14 @@ const federalOf = (raised: Readonly<Record<string, number>> = {}) =>
         ? "budget:test:raised"
         : "budget:test:base",
       spendingMinor: Object.fromEntries(
-        Object.entries(federalBudget.outlays).map(([line, dollars]) => [
+        Object.entries(FEDERAL_WORLD).map(([line, minor]) => [
           line,
-          dollars * (1 + (raised[line] ?? 0)),
+          minor * (1 + (raised[line] ?? 0)),
         ]),
       ),
     },
     (stateKey, line) => publishedStateStake(stateKey, `budget-line:${line}`),
-    1,
+    100,
   );
 const BASE_FEDERAL = federalOf();
 const lawOf = (change?: Change, index?: TaxIndex, federal = BASE_FEDERAL) =>
@@ -208,6 +236,73 @@ describe(`the country tier's month: ${where}`, () => {
       Math.abs(first.unemploymentPct - national.unemploymentPct),
       `${where}: month 1 is ${first.unemploymentPct}`,
     ).toBeLessThan(0.1);
+  });
+  it("opens a state's budget from its own taxes: a state whose sales tax is a point higher opens with the larger budget, and no other state moves", () => {
+    // The state whose sales tax is raised: the drawn one, or the next that has a state sales tax.
+    const order = [
+      ...opening.states.slice(drawn),
+      ...opening.states.slice(0, drawn),
+    ];
+    const passed: string[] = [];
+    const taxed = order.find((state) => {
+      const has = read(state.key, "sales-tax").levels.some(
+        (l) =>
+          l.level === "state" &&
+          typeof l.row?.value === "number" &&
+          l.row.value > 0,
+      );
+      if (!has) passed.push(`${state.usps} (no state sales tax)`);
+      return has;
+    });
+    if (!taxed)
+      throw new Error(
+        `${where}: no state has a sales tax; passed over ${passed.join(", ")}`,
+      );
+    const raised = countryOpening(
+      (fips) => {
+        const own = stateFigures(regionMonths, fips);
+        return {
+          unemploymentPct: own.unemploymentPct,
+          hourlyPay: own.hourlyEarnings,
+          priceLevelPct: own.priceLevelPct,
+        };
+      },
+      {
+        unemploymentPct: national.unemploymentPct,
+        policyRatePct: national.policyRatePct,
+        expectedInflationPct: national.inflationPct,
+        payrollJobsThousands: national.payrollJobsThousands,
+      },
+      p,
+      (stateKey, series) => {
+        const answer = read(stateKey, series);
+        if (series !== "sales-tax" || stateKey !== taxed.key) return answer;
+        return {
+          ...answer,
+          levels: answer.levels.map((l) =>
+            l.level === "state" && l.row && typeof l.row.value === "number"
+              ? { ...l, row: { ...l.row, value: l.row.value + 1 } }
+              : l,
+          ),
+        };
+      },
+    );
+    const said = `${where}, raised in ${taxed.usps}; passed over ${passed.join(", ") || "none"}`;
+    process.stdout.write(
+      `${said}: budget $${Math.round(opening.states.find((s) => s.key === taxed.key)!.budgetYear / 1e6)}m -> $${Math.round(raised.states.find((s) => s.key === taxed.key)!.budgetYear / 1e6)}m\n`,
+    );
+    for (const state of opening.states) {
+      const after = raised.states.find((s) => s.key === state.key)!;
+      expect(state.budgetYear, `${said}: ${state.usps}`).toBeGreaterThan(0);
+      if (state.key === taxed.key)
+        expect(after.budgetYear, `${said}: ${state.usps}`).toBeGreaterThan(
+          state.budgetYear,
+        );
+      else
+        expect(after.budgetYear, `${said}: ${state.usps}`).toBe(
+          state.budgetYear,
+        );
+    }
   });
 
   it("a part that counted more workers than people in a band resolves to jobs equal to its workers", () => {

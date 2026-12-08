@@ -3783,6 +3783,54 @@
       "now": "src/core2/laws-starting.ts openingAmountRows: the minimum wage a world opens with is what its own century's sessions set (centuryAmount), as a share of the world's own pay",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
+    },
+    {
+      "old": "data/research/money/government-budgets-2026.json",
+      "now": "src/core2/budget-world-base.ts: each state's opening budget is made from the world's own wage bill and the taxes in force; its fiscal year start is in data/research/money/public-budget-bases.json",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "data/research/money/federal-budget-fy2025.json",
+      "now": "src/core2/budget-world-base.ts: the nation's opening budget is the federal row of src/core2/data/budgets/world-base.json on the world's own wage bill; its debt is years of that revenue (src/core2/budgets-treasury.ts)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "src/core2/data/budgets/prior-year-growth.json",
+      "now": "src/core2/modules/budgets.ts: a budget before the opening is taken back by the world's own pay that year against its pay at the opening (worldHourlyEarningsBefore)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "data/research/money/puerto-rico-municipal-budget-fy2025.json",
+      "now": "src/core2/budget-world-base.ts: a municipio's opening budget is the county-whole row on the world's own wage bill and the taxes in force there",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "data/research/budgets/local-spending-by-type.json",
+      "now": "src/core2/budget-world-base.ts: the county, county-whole and city rows of src/core2/data/budgets/world-base.json divide local spending",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "scripts/research/export-public-budget-bases.py",
+      "now": "nothing stands in its place: data/research/money/public-budget-bases.json now holds only names, fiscal years and residents, edited by hand",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "scripts/core2/tooling/m1-07-coverage.ts",
+      "now": "nothing stands in its place: it held an island area to its published spending, and no published figure is held against a world's budget now (scripts/core2/tooling/m1-07-check.ts keeps the calendar, reach, balance and spread clauses)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
+    },
+    {
+      "old": "scripts/core2/tooling/m1-07-coverage.test.ts",
+      "now": "nothing stands in its place: it tested scripts/core2/tooling/m1-07-coverage.ts, deleted with it",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; every budget is made by the world, and the published tables were only calibration."
     }
   ]
 }

@@ -1,9 +1,9 @@
 /**
  * The country tier's day one, from the figures the repository already holds: each state's people,
- * jobs by sector, budget lines and surveyed moves. The share out of work, pay and prices are the
+ * jobs by sector and surveyed moves. A state's budget is its own taxes on its own pay
+ * (`budget-world-base.ts`). The share out of work, pay and prices are the
  * world's own opening figures (the regional rows, already moved by the world's draw), passed in.
  */
-import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import {
   COUNTRY_SECTORS,
@@ -12,6 +12,8 @@ import {
   type CountryStateOpening,
 } from "./country-model";
 import type { MacroParameter } from "./macro-model";
+import { worldStateAndLocalSpendingPerResident } from "./budget-world-base";
+import type { LawInForceAnswer } from "./laws-in-force";
 import { REGIONS, REGION_STATES } from "./regional-model";
 
 /** The survey's age bands that make up each of the tier's four. */
@@ -22,11 +24,6 @@ const MOVE_BANDS = [
   ["65-69", "70-74", "75+"],
 ] as const;
 
-type Lines = Record<string, number>;
-interface BudgetPlace {
-  state?: { spending: Lines };
-  local?: { spending: Lines };
-}
 interface MoverPlace {
   departurePerYearByAge: Record<string, number>;
   /** Newcomers from another county, state or abroad, for each resident. */
@@ -34,17 +31,10 @@ interface MoverPlace {
   abroadPerResidentPerYear: number;
 }
 type MoverLines = Partial<MoverPlace>;
-const BUDGETS = budgetBases as unknown as {
-  calibration: { factor: number };
-  places: Record<string, BudgetPlace>;
-};
 const MOVERS = moverRates as unknown as {
   national: MoverPlace;
   places: Record<string, MoverLines>;
 };
-
-const total = (lines: Lines | undefined) =>
-  Object.values(lines ?? {}).reduce((sum, value) => sum + value, 0);
 
 /** What a state's figures were at the world's opening month, by state FIPS. */
 export interface StateOpeningFigures {
@@ -61,11 +51,22 @@ export function countryOpening(
     unemploymentPct: number;
     policyRatePct: number;
     expectedInflationPct: number;
+    /** Payroll jobs in the opening month, thousands. */
+    payrollJobsThousands: number;
   },
   p: MacroParameter,
+  /** The law each state began with: its taxes write its opening budget. */
+  law: (stateKey: string, series: string) => LawInForceAnswer,
 ): CountryOpening {
   const hundred = p("macroHundred");
   const interstate = p("countryInterstateShareOfMoves");
+  // The nation's payroll jobs over its people: the workers a resident's taxes are paid on.
+  const nationPeople = Object.values(REGION_STATES).reduce(
+    (sum, state) => sum + state.population,
+    0,
+  );
+  const workersPerResident =
+    (national.payrollJobsThousands * p("macroThousand")) / nationPeople;
   const states = Object.entries(REGION_STATES).map(
     ([fips, state]): CountryStateOpening => {
       const key = `US-${state.usps}`;
@@ -82,16 +83,25 @@ export function countryOpening(
       }
       if (weight > 0)
         for (const sector of COUNTRY_SECTORS) mix[sector]! /= weight;
-      const budget = BUDGETS.places[key];
-      // State and local spending together; what the state passes to its local governments is counted once.
-      const perHead = budget?.state
-        ? total(budget.state.spending) +
-          total(budget.local?.spending) -
-          (budget.state.spending.localAid ?? 0)
-        : p("countryBudgetPerHeadFallback");
+      const own = figures(fips);
+      // State and local spending together, from the state's own pay and the taxes it began with.
+      const read = (series: string) => law(key, series);
+      const perHead = worldStateAndLocalSpendingPerResident(
+        {
+          annualPayPerWorker: own.hourlyPay * p("countryHoursPerYear"),
+          workersPerResident,
+        },
+        {
+          incomeTax: read("income-tax"),
+          socialSecurity: read("social-security-tax"),
+          medicare: read("medicare-tax"),
+          salesTax: read("sales-tax"),
+          corporateIncomeTax: read("corporate-income-tax"),
+          propertyTaxPercent: read("property-tax").value,
+        },
+      );
       // A place the survey gives no line for takes the nation's.
       const movers = { ...MOVERS.national, ...MOVERS.places[key] };
-      const own = figures(fips);
       return {
         key,
         fips,
@@ -101,7 +111,7 @@ export function countryOpening(
         hourlyPay: own.hourlyPay,
         priceLevel: own.priceLevelPct / hundred,
         mix,
-        budgetYear: perHead * state.population * BUDGETS.calibration.factor,
+        budgetYear: perHead * state.population,
         leaveYear: MOVE_BANDS.map(
           (ages) =>
             (ages.reduce(
