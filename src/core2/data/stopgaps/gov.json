@@ -2198,9 +2198,9 @@
     "addedBy": "Offices (Neon)",
     "addedAt": "2026-12-04",
     "replacement": "state-offices.json carries per-seat cycle classes where staggered boards have unequal classes, and executiveOffice reads them in place of the index rotation.",
-      "status": "open"
-    },
-    {
+    "status": "open"
+  },
+  {
     "id": "SG-GOV-century-ballot-measures",
     "kind": "missing-engine",
     "file": "src/core2/modules/ballot-measures.ts",
