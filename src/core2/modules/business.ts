@@ -2706,18 +2706,21 @@ export function enrollBusinessOwner(
  * day its founder, the best-paid worker the business engine makes its owner
  * (`bestPaidWorker`), began working there (the date the opening's one rule
  * gives a worker, `openingJobStart`: a full worker's held job, or the same
- * rule read for a counted worker). A business with no worker opens on day
- * one. No published rate of businesses closing sets any firm's age (owner,
+ * rule read for a counted worker), or the earliest start of a job still held
+ * in it if that came first. A business with no worker opens on day one. No published rate of businesses closing sets any firm's age (owner,
  * Dec 7, 2026: "No real figures in my game").
  */
 export function openingFoundings(api: CoreAPI): Map<string, string> {
   const c = core(api);
   const heldFrom = new Map<string, string>();
-  for (const commitment of c.work.commitments.values())
-    heldFrom.set(
-      `${commitment.personId}|${commitment.organizationId}`,
-      commitment.heldSince ?? commitment.startsAt,
-    );
+  const firstHeld = new Map<string, string>();
+  for (const commitment of c.work.commitments.values()) {
+    const since = commitment.heldSince ?? commitment.startsAt;
+    heldFrom.set(`${commitment.personId}|${commitment.organizationId}`, since);
+    const first = firstHeld.get(commitment.organizationId);
+    if (!first || since < first)
+      firstHeld.set(commitment.organizationId, since);
+  }
   const start = makeIsoDate(c.date);
   const counted = residentsRuntime(c)?.store;
   const out = new Map<string, string>();
@@ -2738,6 +2741,9 @@ export function openingFoundings(api: CoreAPI): Map<string, string> {
           currentDate: start,
         });
     }
+    // No business is founded after a job still held in it began.
+    const first = firstHeld.get(book.organizationId);
+    if (first && (!began || first < began)) began = first;
     out.set(book.organizationId, began && began < start ? began : start);
   }
   return out;
