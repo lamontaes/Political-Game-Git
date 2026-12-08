@@ -15,6 +15,7 @@
 import type { MacroParameter } from "./macro-model";
 import type { CoreAPI } from "./types";
 import { carriersOf } from "./module-fields";
+import { bandBirths, bandDeaths, COUNTRY_FIFTHS } from "./country-vital";
 
 export const COUNTRY_SECTORS = [
   "construction",
@@ -36,7 +37,7 @@ export const COUNTRY_AGE_BANDS = [
   "45-64",
   "65-plus",
 ] as const;
-export const COUNTRY_FIFTHS = 5;
+export { COUNTRY_FIFTHS } from "./country-vital";
 const PUBLIC: CountrySector = "government";
 const HOMES: CountrySector = "construction";
 const OLDEST = COUNTRY_AGE_BANDS.length - 1;
@@ -118,74 +119,6 @@ const pascal = (name: string) =>
     .join("");
 const BAND_KEYS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"];
 const FIFTH_KEYS = ["Fifth1", "Fifth2", "Fifth3", "Fifth4", "Fifth5"];
-
-/** The first and last age each band holds (the oldest runs to the end of the mortality curve). */
-const BAND_AGES: readonly (readonly [number, number])[] = [
-  [18, 29],
-  [30, 44],
-  [45, 64],
-  [65, 110],
-];
-
-/**
- * Births a year per adult in each band and income fifth, from causes, not
- * a published rate (owner, Dec 7, 2026): the birth strength times the age
- * relationship (how births fall away from the age they peak at, averaged
- * over the band's ages), moved on the log scale by how far the fifth's
- * household income sits below the middle (lower incomes have more children).
- */
-function bandBirths(p: MacroParameter): number[][] {
-  const center = p("countryBirthAgeCenter");
-  const spread = p("countryBirthAgeSpread");
-  const perFifth = p("countryBirthLogPerIncomeFifth");
-  return BAND_AGES.map(([from, to]) => {
-    let shape = 0;
-    for (let age = from; age <= to; age += 1) {
-      const d = (age + 0.5 - center) / spread;
-      shape += Math.exp(-(d * d) / 2);
-    }
-    shape /= to - from + 1;
-    return Array.from(
-      { length: COUNTRY_FIFTHS },
-      (_, fifth) =>
-        p("countryBirthStrength") *
-        shape *
-        Math.exp(perFifth * ((COUNTRY_FIFTHS - 1) / 2 - fifth)),
-    );
-  });
-}
-
-/**
- * Deaths a year per person in each band and income fifth, from the
- * mortality age curve's shape (a Gompertz-Makeham curve: a floor that does
- * not climb with age, and a part that climbs at a fixed log rate per year),
- * averaged over the band's ages by how many live to each, moved on the log
- * scale by how far the fifth's income sits below the middle.
- */
-function bandDeaths(p: MacroParameter): number[][] {
-  const floor = p("countryDeathFloorPerYear");
-  const at30 = p("countryDeathAt30PerYear");
-  const climb = p("countryDeathLogPerYearOfAge");
-  const perFifth = p("countryDeathLogPerIncomeFifth");
-  return BAND_AGES.map(([from, to]) => {
-    let living = 1;
-    let dying = 0;
-    let lived = 0;
-    for (let age = from; age <= to; age += 1) {
-      const q = Math.min(1, floor + at30 * Math.exp(climb * (age - 30)));
-      dying += living * q;
-      lived += living;
-      living *= 1 - q;
-    }
-    const rate = dying / lived;
-    return Array.from({ length: COUNTRY_FIFTHS }, (_, fifth) =>
-      Math.min(
-        1,
-        rate * Math.exp(perFifth * ((COUNTRY_FIFTHS - 1) / 2 - fifth)),
-      ),
-    );
-  });
-}
 
 /** The parameter table's rows as the rules the month reads. */
 export function countryRules(p: MacroParameter): CountryRules {
