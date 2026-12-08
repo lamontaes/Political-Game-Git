@@ -199,8 +199,6 @@ export const KNOWN_HITS: Readonly<Record<string, number>> = {
   "data/research/bill-samples/federal/united-states.json": 2,
   "data/research/core/corruption-bands-2014.json": 1,
   "data/research/government/county-row-offices-by-state.json": 2,
-  "data/research/laws/starting-law-2026/environment-energy.json": 11,
-  "data/research/laws/starting-law-2026/justice-public-safety.json": 2,
   "data/research/offices/roadmap-r34-pay-and-transition.json": 1,
   "data/research/outcome-web/links.json": 3,
   "data/research/outcome-web/place-outcome-bases-2024.json": 1,

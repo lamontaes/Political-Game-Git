@@ -9,15 +9,14 @@
  * the recorded rule's words.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { placeStateKeys } from "../../../src/core2/places";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import { buildPopulation } from "../../../src/core2/population";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI, registerModule } from "../../../src/core2/state";
-import { setHistoryMode } from "../../../src/core2/electorate-century";
 import {
   bribePull,
   considerBribe,
@@ -25,7 +24,6 @@ import {
 } from "../../../src/core2/modules/corruption";
 import {
   LAWS_MODULE_ID,
-  lawChain,
   lawInForce,
   openLaws,
 } from "../../../src/core2/modules/laws";
@@ -34,7 +32,10 @@ import {
   openOffices,
   townSeats,
 } from "../../../src/core2/modules/offices";
-import { openElections } from "../../../src/core2/modules/elections";
+import {
+  centuryLaw,
+  openElections,
+} from "../../../src/core2/modules/elections";
 import { openCampaigns } from "../../../src/core2/modules/campaigns";
 import { votesOf } from "../../../src/core2/modules/record";
 import {
@@ -99,13 +100,8 @@ const START = "2026-01-05";
 const seed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`legislature:${Date.now()}`).digest("hex");
-const authority = JSON.parse(
-  readFileSync(
-    "data/research/laws/starting-law-2026/labor-workforce.json",
-    "utf8",
-  ),
-).questions["us-policy-positions:labor-workforce.local-minimum-wage-authority"]
-  .answers as Record<string, { answer: string; preempts?: boolean }>;
+/** Every one of the 56 places a test may draw from; the world's own law decides what it allows. */
+const allPlaces = [...placeStateKeys()].sort((a, b) => a.localeCompare(b));
 function pick<T>(list: readonly T[], salt: string): T {
   const hash = createHash("sha256").update(`${seed}:${salt}`).digest("hex");
   return list[parseInt(hash.slice(0, 8), 16) % list.length]!;
@@ -150,8 +146,6 @@ function town(
     core: ReturnType<typeof createLifeCore>;
     api: ReturnType<typeof coreAPI>;
   }) => boolean,
-  /** The world setting "just like today": the state's real starting law (CTO line 6943316647). */
-  today = false,
 ) {
   for (let attempt = 0; attempt < 12; attempt += 1) {
     const state = pick(states, `${salt}:${attempt}`);
@@ -170,7 +164,6 @@ function town(
         minimumPeople: 250,
       }),
     );
-    if (today) setHistoryMode(core.seed, "today", START);
     openLaws(core);
     openOffices(core, seed, core.date);
     openElections(core);
@@ -215,16 +208,10 @@ describe(
   { timeout: 300_000 },
   () => {
     it("an ordinance raising the minimum wage passes or fails on members' reasons and, if enacted, raises named workers", () => {
-      const allowing = Object.keys(authority)
-        .filter((s) => authority[s]!.answer === "yes")
-        .sort();
-      // The research table names the states that allow it; the world's law
-      // in force is what its history made (worlds diverge from the real
-      // table), so the town is one where the world itself allows a council's
-      // wage, passing over a state whose starting law gives no local
-      // authority (Alaska, seed 7762e3e4: "state-gives-no-local-minimum-wage").
+      // The town is one where the world's own law allows a council's wage,
+      // passing over a state whose law gives no local authority.
       const { core, api, key, council } = town(
-        allowing,
+        allPlaces,
         "allow",
         (t) =>
           authorityFor(t.api, {
@@ -377,8 +364,7 @@ describe(
     });
 
     it("an ordinance adding to a budget line changes the city's budget when it passes", () => {
-      const allowing = Object.keys(authority).sort();
-      const { api, council } = town(allowing, "budget", withCity);
+      const { api, council } = town(allPlaces, "budget", withCity);
       const cityGov = governments(api).find((g) => g.level === "city")!;
       const city = budgetsOf(api, cityGov.id)[0]!;
       const before = city.spendingMinor.parks ?? 0;
@@ -411,7 +397,7 @@ describe(
     });
 
     it("a state member's project request becomes a line naming the city, and the grant lands in the city treasury", () => {
-      const states = Object.keys(authority)
+      const states = allPlaces
         .filter(
           (k) =>
             ![
@@ -529,7 +515,7 @@ describe(
     });
 
     it("a project request is included or left out by the officials' reads, and the read is the kept reason", () => {
-      const states = Object.keys(authority)
+      const states = allPlaces
         .filter(
           (k) =>
             ![
@@ -593,7 +579,7 @@ describe(
     });
 
     it("a state bill moves through both chambers on the same engine, the governor acts, and members' votes are on their records", () => {
-      const states = Object.keys(authority)
+      const states = allPlaces
         .filter(
           (k) =>
             ![
@@ -684,11 +670,7 @@ describe(
     });
 
     it("the mayor's budget priorities go to the council's vote at the fiscal year's start", () => {
-      const { core, api } = town(
-        Object.keys(authority).sort(),
-        "budget-vote",
-        withCity,
-      );
+      const { core, api } = town(allPlaces, "budget-vote", withCity);
       const city = governments(api).find((g) => g.level === "city")!;
       const mayor = townSeats(api).find(
         (s) => s.office.kind === "mayor" && s.holder?.personId,
@@ -721,11 +703,7 @@ describe(
     }, 120_000); // a whole fiscal year of daily work in one town; 30 s is too tight on slower runners
 
     it("a budget proposal that changes nothing still goes to the council as a bill with sections, and no bill is filed without one", () => {
-      const { core, api, key } = town(
-        Object.keys(authority).sort(),
-        "budget-no-changes",
-        withCity,
-      );
+      const { core, api, key } = town(allPlaces, "budget-no-changes", withCity);
       const city = governments(api).find((g) => g.level === "city")!;
       const mayor = townSeats(api).find(
         (s) => s.office.kind === "mayor" && s.holder?.personId,
@@ -773,11 +751,7 @@ describe(
     }, 120_000); // a whole fiscal year of daily work in one town
 
     it("a budget bill that passes changes the adopted budget by its lines; one that fails carries the enacted lines", () => {
-      const { core, api, key } = town(
-        Object.keys(authority).sort(),
-        "budget-lines",
-        withCity,
-      );
+      const { core, api, key } = town(allPlaces, "budget-lines", withCity);
       const city = governments(api).find((g) => g.level === "city")!;
       // No priorities set: the elected executive proposes from their own lean.
       const before = budgetsOf(api, city.id)[0]!;
@@ -829,10 +803,7 @@ describe(
     }, 120_000); // a whole fiscal year of daily work in one town
 
     it("a budget without an executive carries department lines without doubling funding", () => {
-      const { core, api, council } = town(
-        Object.keys(authority).sort(),
-        "department-budget",
-      );
+      const { core, api, council } = town(allPlaces, "department-budget");
       openBudgets(core);
       const city = governments(api).find((g) => g.level === "city")!;
       expect(city).toBeDefined();
@@ -878,7 +849,7 @@ describe(
     }, 240_000);
 
     it("the bill paper's catalog: 18 menus, amounts from the law in force, picks that draft real bills", () => {
-      const { api, council } = town(Object.keys(authority).sort(), "catalog");
+      const { api, council } = town(allPlaces, "catalog");
       const menus = billCatalog(api, "city");
       expect(menus).toHaveLength(18);
       const all = menus.flatMap((m) => m.topics.flatMap((t) => t.policies));
@@ -973,11 +944,19 @@ describe(
         ).toBe(true);
     });
 
-    it("a town whose state preempts local minimum wages gets the block in the rule's words (just like today: needs the state's real preemption law)", () => {
-      const preempting = Object.keys(authority)
-        .filter((s) => authority[s]!.preempts === true)
-        .sort();
-      const { api, council } = town(preempting, "preempt", undefined, true);
+    it("a town whose state preempts local minimum wages gets the block in the rule's words", () => {
+      // A town whose state's own law in force preempts a council's wage.
+      const { api, council } = town(
+        allPlaces,
+        "preempt",
+        (t) =>
+          authorityFor(t.api, {
+            kind: "law-amount",
+            series: "minimum-wage",
+            value: (lawInForce(t.api, "minimum-wage").value ?? 0) + 200,
+            unit: "minor/hour",
+          }).reason === "state-preempts-local-minimum-wage",
+      );
       const bill = draftBill(api, {
         bodyOfficeId: council[0]!.office.id,
         sponsorId: council[0]!.holder!.personId!,
@@ -998,14 +977,11 @@ describe(
       expect(holdEveryChamber(api, bill.id).status).toBe("blocked");
     });
 
-    it("a ban from the state blocks the seat's draft with its reason and never reaches a vote (just like today: needs the state's real preemption law)", () => {
+    it("a ban from the state blocks the seat's draft with its reason and never reaches a vote", () => {
       // The seat route (seatAct, seatView, holdVote) for the same preemption
-      // ban: the place is drawn by data from the places whose state preempts
-      // the town, never a named state, and the checks read the bill by id
-      // where the seat view and the vote read it.
-      const preempting = Object.keys(authority)
-        .filter((s) => authority[s]!.preempts === true)
-        .sort();
+      // ban: the place is drawn from all 56 and kept where the world's own law
+      // bars the town's wage, never a named state, and the checks read the
+      // bill by id where the seat view and the vote read it.
       let found:
         | {
             core: CoreState;
@@ -1016,8 +992,19 @@ describe(
             sponsor: string;
           }
         | undefined;
-      for (let attempt = 0; attempt < 8 && !found; attempt += 1) {
-        const state = pick(preempting, `seat-ban:state:${attempt}`);
+      // A world's own century decides which states bar their towns' wage, so
+      // states whose century granted the power are passed over before a build.
+      for (let attempt = 0; attempt < 56 && !found; attempt += 1) {
+        const state = pick(allPlaces, `seat-ban:state:${attempt}`);
+        const worldSeed = `${seed}:seat-ban:${attempt}`;
+        if (
+          centuryLaw(
+            worldSeed,
+            state,
+            "us-policy-positions:labor-workforce.local-minimum-wage-authority",
+          )?.value === 1
+        )
+          continue;
         const places = [
           ...searchCorePlaces("", Number.MAX_SAFE_INTEGER, {
             stateJurisdictionKey: state,
@@ -1026,14 +1013,22 @@ describe(
         ].sort((a, b) => a.key.localeCompare(b.key));
         if (!places.length) continue;
         const picked = pick(places, `seat-ban:place:${attempt}`);
-        const worldSeed = `${seed}:seat-ban:${attempt}`;
         const core = buildBenchWorld(worldSeed, gameStartDate(), {
           twoLevel: true,
           placeKey: picked.key,
-          settings: { history: "today" },
         }).core;
         const api = coreAPI(core);
-        if (authority[lawChain(api).stateKey]?.preempts !== true) continue;
+        // A world whose history set no wage law has a floor of nothing.
+        const wage = lawInForce(api, "minimum-wage").value ?? 0;
+        if (
+          authorityFor(api, {
+            kind: "law-amount",
+            series: "minimum-wage",
+            value: wage + 200,
+            unit: "minor/hour",
+          }).allowed
+        )
+          continue;
         const seat = townSeats(api).find(
           (s) => s.office.kind === "council" && s.holder?.personId,
         );
@@ -1056,13 +1051,12 @@ describe(
       process.stdout.write(
         `SEAT-BAN ${JSON.stringify({ place: placeName, seed: worldSeed })}\n`,
       );
-      const floor = lawInForce(api, "minimum-wage").value;
-      expect(floor, where).toBeDefined();
+      const floor = lawInForce(api, "minimum-wage").value ?? 0;
       const acted = seatAct(core, sponsor, {
         kind: "draft",
         officeId,
         series: "minimum-wage",
-        value: floor! + 200,
+        value: floor + 200,
       });
       const tag = `${where}; bill ${acted.id}`;
       expect(acted.status, tag).toBe("blocked");
@@ -1087,7 +1081,7 @@ describe(
     }, 600_000);
 
     it("a body may only set the amounts the law gives its level (no council sets SNAP or the Medicare tax)", () => {
-      const states = Object.keys(authority).sort();
+      const states = allPlaces;
       const { api, council } = town(states, "powers");
       const sponsor = council[0]!.holder!.personId!;
       for (const series of ["snap-maximum", "medicare-tax", "medicaid-match"]) {
@@ -1127,13 +1121,12 @@ describe(
       }
     });
 
-    it("the player casts their own vote and, as mayor, decides to sign or veto (audit 3) (just like today: needs the state's real law letting towns set a wage)", () => {
-      const states = Object.keys(authority).sort();
+    it("the player casts their own vote and, as mayor, decides to sign or veto (audit 3)", () => {
+      const states = allPlaces;
       const { core, api, council } = town(
         states,
         "player",
         withProvisionAndMayor,
-        true,
       );
       const player = council[0]!.holder!.personId!;
       (core as unknown as { playerId: string }).playerId = player;
@@ -1237,7 +1230,7 @@ describe(
 
 describe("asking a member to carry a bill", () => {
   it("the member answers from their own position, their tie to the asker and the asker's standing", () => {
-    const states = Object.keys(authority).sort();
+    const states = allPlaces;
     const { core, api, council } = town(states, "carry", withProvision);
     const seated = new Set(council.map((s) => s.holder?.personId));
     const asker = [...core.people.values()]
@@ -1279,7 +1272,7 @@ describe("asking a member to carry a bill", () => {
   });
 
   it("an ask to the player waits for their answer: agreeing files the bill, declining files nothing", () => {
-    const states = Object.keys(authority).sort();
+    const states = allPlaces;
     const { core, api, council } = town(states, "carry-player", withProvision);
     const player = council[0]!.holder!.personId!;
     (core as unknown as { playerId: string }).playerId = player;
@@ -1331,7 +1324,7 @@ describe("asking a member to carry a bill", () => {
   });
 
   it("the executive brings a bill through the member most inclined to carry it", () => {
-    const states = Object.keys(authority).sort();
+    const states = allPlaces;
     const { api, council } = town(states, "propose", withProvision);
     const body = council[0]!.office.id;
     const provision = PLATFORM_QUESTIONS.map((question): Provision => ({
@@ -1364,11 +1357,7 @@ describe("a bribe on a bill", () => {
   // A bribe is a payment for a decision: a member who took one on a bill
   // carries it in their position on that bill, part by part, and on no other.
   it("pulls the member who took it toward the payer's side, on that bill only", () => {
-    const { core, api, council } = town(
-      Object.keys(authority).sort(),
-      "bribe",
-      withProvision,
-    );
+    const { core, api, council } = town(allPlaces, "bribe", withProvision);
     registerModule(core, corruptionModule);
     const provision = PLATFORM_QUESTIONS.map((question): Provision => ({
       kind: "policy-question",
@@ -1427,7 +1416,7 @@ describe("a bribe on a bill", () => {
     const tried: string[] = [];
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const { core, api, council, key } = town(
-        Object.keys(authority).sort(),
+        allPlaces,
         `bribe-three:${attempt}`,
       );
       registerModule(core, corruptionModule);
@@ -1551,11 +1540,7 @@ describe("a member who has died", () => {
   // A seat whose holder is no longer living cannot attend or vote: the vote
   // records them absent, never present (the old rule counted them as there).
   it("is absent from the vote, and the others still vote", () => {
-    const { api, council } = town(
-      Object.keys(authority).sort(),
-      "dead-member",
-      withProvision,
-    );
+    const { api, council } = town(allPlaces, "dead-member", withProvision);
     const provision = PLATFORM_QUESTIONS.map((question): Provision => ({
       kind: "policy-question",
       question,

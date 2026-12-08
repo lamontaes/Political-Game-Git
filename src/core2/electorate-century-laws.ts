@@ -19,6 +19,7 @@ import {
   stanceLean,
 } from "./modules/officials";
 import { POLICY_QUESTIONS } from "./modules/laws";
+import amountTable from "./data/laws/century-amounts.json" with { type: "json" };
 
 /** A law the century's bodies enacted or repealed: the last change on one question at one place. */
 export interface CenturyLaw {
@@ -175,6 +176,171 @@ export function lawSession(
       })),
       signerSide: executiveSide,
       overridden,
+    });
+  }
+}
+
+/** An amount the century's bodies set in law: a share of a scale the world makes. */
+export interface CenturyAmount {
+  /** `century:amount:<place>:<series>`. */
+  readonly id: string;
+  readonly place: string;
+  readonly series: string;
+  /** The amount as a share of its scale after the last session that sat. */
+  readonly share: number;
+  /** The year the last session sat (the one after its November). */
+  readonly satYear: number;
+  /** The year the last change took force, or null when no session ever changed it. */
+  readonly changedYear: number | null;
+}
+
+interface AmountParameter {
+  readonly value: number;
+}
+
+/** One amount series as the century's sessions vote on it (`src/core2/data/laws/century-amounts.json`). */
+export interface AmountSeries {
+  readonly series: string;
+  readonly questions: Readonly<{ federal?: string; state?: string }>;
+  readonly raiseIs: number;
+  readonly scale: "hourly-earnings" | "none";
+  readonly unit: string;
+  /** By level: how much a member's support for a raise falls per share of the scale already set. */
+  readonly supportPerShare: Readonly<{
+    federal?: AmountParameter;
+    state?: AmountParameter;
+  }>;
+  readonly erosionPerYear: AmountParameter;
+  /** A session may lower it by law; one that may not falls only as pay outgrows it. */
+  readonly cutByLaw: boolean;
+}
+
+const AMOUNTS = amountTable as unknown as {
+  stepShare: AmountParameter;
+  series: Readonly<Record<string, Omit<AmountSeries, "series">>>;
+};
+
+/** The amount series the bodies of a level vote on, in a fixed order. */
+export function amountSeries(federal: boolean): readonly AmountSeries[] {
+  return Object.keys(AMOUNTS.series)
+    .sort()
+    .map((series) => ({ series, ...AMOUNTS.series[series]! }))
+    .filter((row) => (federal ? row.questions.federal : row.questions.state));
+}
+
+/**
+ * The amount a member at a lean would set: where their support for raising it, which falls as
+ * the amount grows (`supportPerShare`), reaches nothing. Below zero is no amount at all.
+ */
+function idealShare(
+  lean: number,
+  row: AmountSeries,
+  question: string,
+  federal: boolean,
+): number {
+  const per = federal ? row.supportPerShare.federal : row.supportPerShare.state;
+  if (!per) throw new Error(`No support per share for ${row.series}`);
+  return (row.raiseIs * memberSupportAt(lean, question)) / per.value;
+}
+
+/** The share the member at a given rank would set, counting from the most willing (`raise`) or the least. */
+function shareAtRank(
+  leans: readonly number[],
+  row: AmountSeries,
+  question: string,
+  rank: number,
+  raise: boolean,
+  federal: boolean,
+): number {
+  const shares = leans
+    .map((lean) => idealShare(lean, row, question, federal))
+    .sort((a, b) => (raise ? b - a : a - b));
+  return shares[Math.min(shares.length - 1, rank)]!;
+}
+
+/**
+ * One session's vote on each amount (stopgap SG-HIST-century-law-sessions): every chamber, the
+ * executive or a veto override has to agree, so the amount can move only as far as the most
+ * reluctant of them would take it, and a session goes part of the way there (`stepShare`), never a
+ * fixed step. An amount set in dollars first loses the ground pay gained since the last session.
+ */
+export function amountSession(
+  place: string,
+  year: number,
+  chambers: readonly SessionChamber[],
+  executiveSide: number,
+  series: readonly AmountSeries[],
+  amounts: Map<string, CenturyAmount>,
+  positions?: PartyPositions,
+): void {
+  if (!chambers.length || chambers.some((c) => !c.members.length)) return;
+  const leans = chambers.map((chamber) => memberLeans(chamber, positions));
+  const executive = stanceLean(
+    expectedIdeal(
+      executiveSide > 0 ? "republican" : "democratic",
+      "executive",
+      0,
+      positions?.[executiveSide],
+    ),
+  );
+  const override = campaignParameter("vetoOverrideShare");
+  const step = AMOUNTS.stepShare.value;
+  const sat = year + 1;
+  const federal = place === "US";
+  for (const row of series) {
+    const question = federal ? row.questions.federal : row.questions.state;
+    if (!question) continue;
+    const key = `${place}|${row.series}`;
+    const before = amounts.get(key);
+    const share =
+      (before?.share ?? 0) *
+      (1 - row.erosionPerYear.value) ** (before ? sat - before.satYear : 0);
+    let accepted = share;
+    for (const raise of row.cutByLaw ? [true, false] : [true]) {
+      // Each chamber's majority: the member whose vote makes it.
+      const majority = leans.map((sorted) =>
+        shareAtRank(
+          sorted,
+          row,
+          question,
+          Math.floor(sorted.length / 2),
+          raise,
+          federal,
+        ),
+      );
+      const agreed = raise ? Math.min(...majority) : Math.max(...majority);
+      if (raise ? agreed <= share : agreed >= share) continue;
+      const signer = idealShare(executive, row, question, federal);
+      if (raise ? signer > share : signer < share)
+        accepted = raise ? Math.min(agreed, signer) : Math.max(agreed, signer);
+      else {
+        // The executive objects: the chambers' override members decide.
+        const overrides = leans.map((sorted) =>
+          shareAtRank(
+            sorted,
+            row,
+            question,
+            Math.ceil(override * sorted.length) - 1,
+            raise,
+            federal,
+          ),
+        );
+        const carried = raise ? Math.min(...overrides) : Math.max(...overrides);
+        if (raise ? carried > share : carried < share) accepted = carried;
+      }
+      break;
+    }
+    // The bill the session passes moves the amount part of the way to what
+    // its most reluctant needed vote accepted; the next session can go on.
+    const passed = (accepted - share) * step;
+    const next = Math.max(0, share + passed);
+    amounts.set(key, {
+      id: `century:amount:${place}:${row.series}`,
+      place,
+      series: row.series,
+      share: next,
+      satYear: sat,
+      changedYear: next !== share ? sat : (before?.changedYear ?? null),
     });
   }
 }

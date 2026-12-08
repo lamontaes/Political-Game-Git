@@ -2151,24 +2151,26 @@ function accountFor(api: CoreAPI, jurisdiction: string): string | null {
   return gov ? `cash:${gov.organizationId}:residual` : null;
 }
 
-/** Residence law chains and their starting rows, by the residence's place id (static data). */
+/** Residence law chains and their opening rows, by world and the residence's place id. */
 const residenceLaw = new Map<
   string,
   { chain: LawChain; rows: readonly LawRowInput[] } | null
 >();
-function residenceLawFor(placeId: string) {
-  if (residenceLaw.has(placeId)) return residenceLaw.get(placeId)!;
+function residenceLawFor(seed: string, startedAt: string, placeId: string) {
+  const key = `${seed}|${startedAt}|${placeId}`;
+  if (residenceLaw.has(key)) return residenceLaw.get(key)!;
   let found: { chain: LawChain; rows: readonly LawRowInput[] } | null = null;
-  try {
-    const place = corePlaceByJurisdictionId(placeId as never);
-    if (place) {
-      const chain = lawChainForPlace(place.key);
-      found = { chain, rows: startingLawRows(chain) };
+  const place = corePlaceByJurisdictionId(placeId as never);
+  if (place) {
+    let chain: LawChain | null = null;
+    try {
+      chain = lawChainForPlace(place.key);
+    } catch {
+      chain = null;
     }
-  } catch {
-    found = null;
+    if (chain) found = { chain, rows: startingLawRows(chain, seed, startedAt) };
   }
-  residenceLaw.set(placeId, found);
+  residenceLaw.set(key, found);
   return found;
 }
 
@@ -2185,7 +2187,7 @@ function residentLaw(
 ): (series: string) => LawInForceAnswer {
   if (placeId === lawChain(api).townPlaceId)
     return (series) => lawInForceToday(api, series);
-  const own = residenceLawFor(placeId);
+  const own = residenceLawFor(api.state.seed, api.state.startedAt, placeId);
   const town = lawChain(api);
   const shared = new Set(town.levels.map((l) => l.jurisdiction));
   return (series) => {
