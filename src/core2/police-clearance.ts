@@ -28,19 +28,27 @@ export const clearedShare = (offense: string, hoursPerReport: number): number =>
   );
 
 /**
- * The police a patrol month row says the town has: the patrol engine's paid
- * hours (its staff's, limited by what the lines in force pay), and the
- * officers those hours are at its staff's own hours each. A department with
- * no one on it has no hours.
+ * The police hours a patrol month row says the town has: the patrol engine's
+ * paid hours (its staff's, limited by what the lines in force pay). A
+ * department with no one on it has no hours.
  */
-export function fundedPolice(patrol: PatrolMonth | undefined): {
-  hours: number;
-  officers: number;
-} {
-  if (!patrol || patrol.staff <= 0 || patrol.staffHours <= 0)
-    return { hours: 0, officers: 0 };
-  return {
-    hours: patrol.hours,
-    officers: patrol.hours / (patrol.staffHours / patrol.staff),
-  };
+export function fundedPoliceHours(patrol: PatrolMonth | undefined): number {
+  return !patrol || patrol.staff <= 0 || patrol.staffHours <= 0
+    ? 0
+    : patrol.hours;
+}
+
+/**
+ * The officers the lines in force pay for (the department's authorized
+ * strength): the line's wage money at the department's own pay a head. The
+ * outcome web reads this as the town's police, so a raise or a cut moves
+ * crime when the line moves, and a department still hiring up to its line
+ * (a world's opening months) is not read as police multiplying. A department
+ * with no line, or no one on it to read a pay from, stands at its staff.
+ */
+export function authorizedOfficers(patrol: PatrolMonth | undefined): number {
+  if (!patrol || patrol.staff <= 0) return 0;
+  if (patrol.lineWagesMinor === null || patrol.staffPayMinor <= 0)
+    return patrol.staff;
+  return (patrol.lineWagesMinor * patrol.staff) / patrol.staffPayMinor;
 }

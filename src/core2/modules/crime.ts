@@ -36,7 +36,7 @@ import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
 import { patrolMonth, patrolToday } from "./police-patrol";
-import { clearedShare, fundedPolice } from "../police-clearance";
+import { clearedShare, fundedPoliceHours } from "../police-clearance";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 
@@ -374,7 +374,7 @@ function reportShares(
 ): { share: Record<CrimeType, number>; cleared: Record<CrimeType, number> } {
   const patrol =
     patrolMonth(api, placeId, monthBefore(month)) ?? patrolToday(api, placeId);
-  const hours = fundedPolice(patrol).hours;
+  const hours = fundedPoliceHours(patrol);
   const share = {} as Record<CrimeType, number>;
   const cleared = {} as Record<CrimeType, number>;
   for (const type of CRIME_TYPES) {

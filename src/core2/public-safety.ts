@@ -89,7 +89,11 @@ import {
   type CountedFacility,
 } from "./modules/justice";
 import { residentsRuntime } from "./modules/residents";
-import { clearedShare, fundedPolice } from "./police-clearance";
+import {
+  authorizedOfficers,
+  clearedShare,
+  fundedPoliceHours,
+} from "./police-clearance";
 import { ownedHomes } from "./housing-reads";
 import { MORTGAGE_PREFIX } from "./housing-mortgages";
 import type { CoreAPI, CoreState, PersonId, Source } from "./types";
@@ -757,7 +761,7 @@ export function runSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/** The world's own officers per 1,000 residents: the police the town has (the patrol engine's month row, or today's police where none stands yet). */
+/** The world's own officers per 1,000 residents: the officers the town's police lines pay for (the patrol engine's month row, or today's police where none stands yet). */
 function officersPer1000(
   api: CoreAPI,
   placeId: string,
@@ -766,7 +770,7 @@ function officersPer1000(
 ): number {
   if (residents <= 0) return 0;
   const patrol = patrolMonth(api, placeId, month) ?? patrolToday(api, placeId);
-  return (fundedPolice(patrol).officers * 1000) / residents;
+  return (authorizedOfficers(patrol) * 1000) / residents;
 }
 
 /**
@@ -936,7 +940,7 @@ function arrest(
   const reports = crimes
     ? CRIME_TYPES.reduce((n, type) => n + crimes.types[type].reported, 0)
     : 0;
-  tally.patrolHours = fundedPolice(patrol).hours;
+  tally.patrolHours = fundedPoliceHours(patrol);
   tally.patrolRecordId = patrol?.id ?? "";
   tally.hoursPerReport = reports ? tally.patrolHours / reports : 0;
   if (crimes)
