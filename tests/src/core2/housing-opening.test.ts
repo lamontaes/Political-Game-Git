@@ -196,8 +196,15 @@ describe(`a drawn place's owners come from its own households' money (seed ${see
 
 describe(`the played bench world of a drawn place (seed ${seed})`, () => {
   it("has counted renters whose rent flows are settled in the first weeks", () => {
-    {
-      const drawn = drawPlace(seed, "core2-housing-counted-rent-world");
+    // A small place can have its few counted renters filled in as full
+    // households by the fortieth day; it holds no case, and is passed over
+    // by name.
+    const passedOver: string[] = [];
+    for (let draw = 0; draw < 6; draw++) {
+      const drawn = drawPlace(
+        draw === 0 ? seed : `${seed}:${draw}`,
+        "core2-housing-counted-rent-world",
+      );
       const world = buildBenchWorld(drawn.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: drawn.key,
@@ -210,13 +217,23 @@ describe(`the played bench world of a drawn place (seed ${seed})`, () => {
           flow.id.startsWith("rent:") && rt.households.has(flow.id.slice(5)),
       );
       const where = `${drawn.name} (${drawn.key}), place seed ${drawn.seed}, test seed ${seed}`;
-      expect(rents.length, `counted rent flows in ${where}`).toBeGreaterThan(0);
+      if (!rents.length) {
+        passedOver.push(`${where}: no counted renter on ${core.date}`);
+        continue;
+      }
       const paid = rents.filter((flow) => (flow.lastPaidMinor ?? 0) > 0);
       expect(
         paid.length,
         `counted rent flows settled in ${where}: first is ${rents[0]!.id}`,
       ).toBeGreaterThan(0);
+      process.stdout.write(
+        `housing-opening counted rent: ${where}, ${paid.length} of ${rents.length} settled; passed over: ${passedOver.join("; ") || "none"}\n`,
+      );
+      return;
     }
+    throw new Error(
+      `no drawn place kept a counted renter to day 40 (seed ${seed}); passed over: ${passedOver.join("; ")}`,
+    );
   }, 600_000);
 });
 
