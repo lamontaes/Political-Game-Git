@@ -317,7 +317,7 @@ export interface CountryState {
   /** Its prices against the nation's at the opening (1 is the nation), and its own prices since. */
   priceLevel: number;
   prices: number;
-  /** Unfilled openings, and how tight its job market is and has usually been. */
+  /** Unfilled openings, and how tight its job market is and has usually been (at the opening, the openings for each person looking it opened with). */
   openings: number;
   tightness: number;
   usualTightness: number | null;
@@ -1188,6 +1188,31 @@ export function openCountry(
       whatMoved: [],
     };
   });
+  // How many openings a state opens with for each person looking. With the same matching
+  // everywhere, a person looking finds work faster where fewer are out of work, and the openings
+  // for each of them follow the finding rate (the matching weight): a state with fewer out of
+  // work than the nation opens tighter, one with more opens slacker. Employers in every state are
+  // used to the nation's market, so pay there moves from the first month by how far its own
+  // market is from it, until they come to treat their own as usual.
+  let looking = 0,
+    inWork = 0;
+  for (const state of states)
+    for (const cell of state.cells) {
+      looking += cell.seekers;
+      inWork += cell.workers;
+    }
+  const findingOdds = (out: number, working: number) =>
+    out > 0 && working > 0 ? working / out : 1;
+  const nationOdds = findingOdds(looking, inWork);
+  for (const state of states) {
+    const odds = findingOdds(
+      sum(state.cells.map((cell) => cell.seekers)),
+      sum(state.cells.map((cell) => cell.workers)),
+    );
+    state.tightness =
+      rules.openingsPerSeeker *
+      (odds / nationOdds) ** (1 / (1 - rules.matchSeekerWeight));
+  }
   // The benefits the opening's federal budget pays each state's households: the cells' own
   // benefits are what those lines pay, and follow them from then on.
   for (const state of states)
@@ -1899,7 +1924,9 @@ function matchWorkers(
   const seekersBefore = sum(state.cells.map((cell) => cell.seekers));
   const workersBefore = sum(state.cells.map((cell) => cell.workers));
   const seekers = seekersBefore + ended;
-  if (first) state.openings = seekersBefore * rules.openingsPerSeeker;
+  // At the opening, `tightness` holds the openings for each person looking the state opened with.
+  const openedPerSeeker = state.tightness;
+  if (first) state.openings = seekersBefore * openedPerSeeker;
   // Fitted in the first month and fixed from then on: as many find work as came to look for it
   // (those let go, moved in, come of age), so the share looking starts where the state has it.
   const steadyHires = Math.max(
@@ -1932,16 +1959,21 @@ function matchWorkers(
   );
   state.openings -= hires;
   const tightness = seekers > 0 ? state.openings / seekers : state.tightness;
-  state.usualTightness ??= tightness;
+  // What employers have been used to: the market the state would have at the nation's share out of work.
+  state.usualTightness ??=
+    openedPerSeeker > 0
+      ? (tightness * rules.openingsPerSeeker) / openedPerSeeker
+      : tightness;
   // Pay rises with the price rises people expect and with what a worker makes, faster where
-  // workers are harder to find than employers there have been used to.
+  // workers are harder to find than employers there have been used to. A market with nobody
+  // looking or no opening standing (the rest of a state a played part has taken whole) has no
+  // tightness to read, and puts no pressure on pay either way.
+  const pressure =
+    tightness > 0 && state.usualTightness > 0
+      ? rules.payPerLogTightness * Math.log(tightness / state.usualTightness)
+      : 0;
   const payGrowthYear =
-    state.expectedInflation +
-    rules.productivityGrowthYear +
-    rules.payPerLogTightness *
-      Math.log(
-        Math.max(tightness, TINY) / Math.max(state.usualTightness, TINY),
-      );
+    state.expectedInflation + rules.productivityGrowthYear + pressure;
   state.cells.forEach((cell, at) => {
     const lost = workersBefore > 0 ? (ended * cell.workers) / workersBefore : 0;
     const looking = cell.seekers + lost;
