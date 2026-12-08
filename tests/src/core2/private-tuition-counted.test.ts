@@ -15,10 +15,8 @@ import {
 } from "../../../src/core2/modules/residents";
 import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
 import { parameter as p } from "../../../src/core2/parameters";
-import {
-  lastTuitionRanking,
-  tuitionPlans,
-} from "../../../src/core2/private-tuition-reenroll";
+import { tuitionPlans } from "../../../src/core2/private-tuition-reads";
+import { lastTuitionRanking } from "../../../src/core2/private-tuition-reenroll";
 import { fillInPerson } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 

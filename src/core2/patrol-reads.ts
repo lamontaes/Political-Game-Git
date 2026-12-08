@@ -55,12 +55,14 @@ export function registerPatrolToday(read: PatrolToday): void {
 
 /**
  * A place's police as a month row would hold them today, without writing
- * it (modules/police-patrol.ts `patrolToday`), or undefined where the patrol
- * engine is not loaded.
+ * it (modules/police-patrol.ts `patrolToday`, registered when that file
+ * loads; the world's module list loads it).
  */
 export function patrolToday(
   api: CoreAPI,
   placeId: string,
 ): PatrolMonth | undefined {
-  return today?.(api, placeId);
+  if (!today)
+    throw new Error("The patrol engine (police-patrol.ts) is not loaded.");
+  return today(api, placeId);
 }

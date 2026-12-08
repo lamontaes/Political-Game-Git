@@ -50,12 +50,12 @@ import {
 } from "../../../src/core2/school-measures";
 import {
   movedInSince,
-  SCHOOL_MEASURE,
   schoolStartYear,
   studentsByPlace,
   type SchoolGroupRow,
   type SchoolResultRow,
 } from "../../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { coreAPI } from "../../../src/core2/state";
 

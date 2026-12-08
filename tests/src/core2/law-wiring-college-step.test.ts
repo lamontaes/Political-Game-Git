@@ -46,10 +46,8 @@ import {
 } from "../../../src/core2/outcome-web-model";
 import { subjectWeight } from "../../../src/core2/outcome-web-reach";
 import { SCHOOL_MODULE_ID } from "../../../src/core2/school-measures";
-import {
-  SCHOOL_MEASURE,
-  type CollegeRow,
-} from "../../../src/core2/school-outcomes";
+import { type CollegeRow } from "../../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 

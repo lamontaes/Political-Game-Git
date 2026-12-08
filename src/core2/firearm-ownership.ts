@@ -24,6 +24,7 @@ import { placeLandSquareMiles } from "./home-distance";
 import { fullHouseholdIncomes, incomeBandOn } from "./counted-income-fifth";
 import { residentsRuntime } from "./residents-reads";
 import { crimeMet } from "./modules/crime";
+import { registerFirearmReads } from "./firearm-reads";
 import type { CoreAPI, CoreState, PersonState } from "./types";
 
 const PARAMS = rows.parameters as unknown as Readonly<
@@ -265,3 +266,5 @@ export function handgunBuyPull(householdPull: number, risk: number): number {
     Math.exp(p("carryLogPerRiskLevel") * risk)
   );
 }
+
+registerFirearmReads({ householdOwnsFirearm, countedFirearmShare });

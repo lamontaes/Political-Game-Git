@@ -46,26 +46,18 @@ import { baseOf, carriedLink } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { SeededRng } from "./kernel/rng";
 import { putOutputNumber } from "./output-numbers";
-import { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "./school-measures";
+import {
+  SCHOOL_MEASURE,
+  SCHOOL_MODULE_ID,
+  type SchoolMeasureRow,
+} from "./school-measures";
 import type { CoreAPI, CoreState } from "./types";
 import {
   openingPupilsPerTeacher,
   publicShareOfChildren,
-} from "./private-tuition-reenroll";
+} from "./private-tuition-reads";
 
 export type SchoolKind = "math" | "reading" | "graduation";
-
-/** The outcomes the engine decides (and, for spending, records), by name. */
-export const SCHOOL_MEASURE = {
-  math: "school.math-proficient-pct",
-  reading: "school.reading-proficient-pct",
-  graduation: "school.graduation-pct",
-  spending: "school.spending-per-student",
-  /** Of a graduating class, the share who enroll in college; the engine's own record, not an outcome the web keeps. */
-  enrollment: "school.college-enrollment-pct",
-  /** The web's college completion outcome: the engine multiplies each enrolled graduate's completion rate by its factor. */
-  college: "school.college-completion-pct",
-} as const;
 
 export interface Student {
   readonly id: string;

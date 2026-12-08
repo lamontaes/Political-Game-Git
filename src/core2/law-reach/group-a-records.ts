@@ -30,10 +30,7 @@ import type { CashJournalSourceSlot } from "../journal-state";
 import { reachOf } from "../counted-reach";
 import { isNoncitizen } from "../modules/people";
 import { citizenShareOf } from "../modules/voting";
-import {
-  countedFirearmShare,
-  householdOwnsFirearm,
-} from "../firearm-ownership";
+import { countedFirearmShare, householdOwnsFirearm } from "../firearm-reads";
 import { lawChain, yesLevels } from "../modules/laws-reads";
 import { residentsRuntime } from "../residents-reads";
 import { countedJobHeads } from "../counted-job-heads";

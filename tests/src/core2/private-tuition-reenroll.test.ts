@@ -9,10 +9,8 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
-import {
-  reenrollPrivateTuition,
-  tuitionPlans,
-} from "../../../src/core2/private-tuition-reenroll";
+import { tuitionPlans } from "../../../src/core2/private-tuition-reads";
+import { reenrollPrivateTuition } from "../../../src/core2/private-tuition-reenroll";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
