@@ -13,9 +13,14 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { lawChain } from "../../../src/core2/modules/laws";
 import foreclosureData from "../../../src/core2/data/housing/foreclosure.json" with { type: "json" };
-import shelterData from "../../../src/core2/data/housing/shelter-beds.json" with { type: "json" };
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { HOUSING_MODULE } from "../../../src/core2/modules/housing";
+import { tenants } from "../../../src/core2/housing-occupancy";
+import {
+  bedsAfter,
+  putShelterBeds,
+  shelterBeds,
+} from "../../../src/core2/housing-shelter-beds";
 import { worldCoreData } from "../../../src/core2/modules/world";
 import { coreAPI } from "../../../src/core2/state";
 import {
@@ -23,7 +28,6 @@ import {
   housingStatusCounts,
   housingStatusOf,
   reviewHomeless,
-  shelterBeds,
   type HousingStatusRow,
 } from "../../../src/core2/housing-homeless";
 import type { CoreInput, PersonInput, Source } from "../../../src/core2/types";
@@ -195,27 +199,19 @@ describe("where an evicted household goes", () => {
     expect(run("tenant")).toBe(place);
   });
 
-  it("else to a shelter bed while the place has one (the nation's rate times its people), else to the street", () => {
-    // The nation's year-round beds per 10,000 (a relationship, the same in
-    // every place) times the place's people. The nation's own rate needs a
-    // place of about 700 people for one bed, too slow to play here, so the
-    // test reads the same rule at 100 beds per 10,000: 100 people, one bed.
-    const national = shelterData.nationalBedsPer10k;
-    shelterData.nationalBedsPer10k = 100;
-    const rate = shelterData.nationalBedsPer10k;
-    const filler = Math.ceil(10_000 / rate) - 2;
-    const beds = Math.floor(((filler + 2) * rate) / 10_000);
-    expect(beds).toBe(1);
+  it("else to a shelter bed while the place has one (the beds its own homelessness built), else to the street", () => {
+    // The place's beds are a stock its homelessness built (housingPast, then
+    // each month's review); the fixture opens it with one bed, so the first of
+    // two evicted households takes it and the second has none.
+    const filler = 3;
     const core = createLifeCore(
       input("NY", [{ id: "first" }, { id: "second" }], [], filler),
       { data: worldCoreData(), modules: [HOUSING_MODULE] },
     );
     const api = coreAPI(core);
-    try {
-      advanceCore(core, "2021-09-30");
-    } finally {
-      shelterData.nationalBedsPer10k = national;
-    }
+    putShelterBeds(api, place, 1);
+    expect(shelterBeds(api, place)).toBe(1);
+    advanceCore(core, "2021-09-30");
     const byId = new Map(statuses(api).map((row) => [row.id, row]));
     expect(
       [
@@ -432,8 +428,31 @@ describe("an owner who stops paying the mortgage", () => {
   });
 });
 
-describe("shelter beds in a drawn place", () => {
-  it("the beds the eviction path reads are the nation's rate per 10,000 times the place's own people", () => {
+describe("shelter beds grow from the place's own homelessness", () => {
+  it("close a share of the gap each month: faster while too few than while too many", () => {
+    const core = createLifeCore(input("NY", [], [], 1), {
+      data: worldCoreData(),
+      modules: [HOUSING_MODULE],
+    });
+    const api = coreAPI(core);
+    const build = api.parameter("housingShelterBuildPerMonth");
+    const retire = api.parameter("housingShelterRetirePerMonth");
+    expect(retire).toBeLessThan(build);
+    // Ten people without a home and no beds: a year builds part of the gap.
+    expect(bedsAfter(api, 0, 10, 12)).toBeCloseTo(10 * (1 - (1 - build) ** 12));
+    // Ten spare beds and nobody to use them: a year lets fewer go.
+    expect(10 - bedsAfter(api, 10, 0, 12)).toBeCloseTo(
+      10 * (1 - (1 - retire) ** 12),
+    );
+    expect(bedsAfter(api, 0, 10, 12)).toBeGreaterThan(
+      10 - bedsAfter(api, 10, 0, 12),
+    );
+    // Never past the need from either side.
+    expect(bedsAfter(api, 0, 10, 600)).toBeLessThanOrEqual(10);
+    expect(bedsAfter(api, 10, 0, 600)).toBeGreaterThanOrEqual(0);
+  });
+
+  it("in a drawn place, day one's beds come from the past's renters and never exceed them", () => {
     const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
     const drawn = drawPlace(seed, "housing-homeless-shelter-beds");
     setBookkeeping(false);
@@ -443,17 +462,18 @@ describe("shelter beds in a drawn place", () => {
     });
     const api = coreAPI(core);
     const town = lawChain(api).townPlaceId;
-    const counts = housingStatusCounts(api, town);
-    const people =
-      counts.housed +
-      counts["doubled-up"] +
-      counts.sheltered +
-      counts.unsheltered;
-    const beds = shelterBeds(api, town);
     const where = `${drawn.name} (${drawn.key}), seed ${drawn.seed}`;
-    expect(people, where).toBeGreaterThan(0);
-    expect(beds, where).toBe(
-      Math.floor((people * shelterData.nationalBedsPer10k) / 10_000),
-    );
+    const row = api.moduleState("housing").table("shelterBeds").get(town) as
+      { beds: number; at: string } | undefined;
+    // The past wrote the town's beds before day one.
+    expect(row, `${where}: no beds row from the past`).toBeDefined();
+    expect(row!.at <= core.date, where).toBe(true);
+    expect(shelterBeds(api, town), where).toBe(Math.round(row!.beds));
+    // Beds only ever move toward the people who needed one, and in the past
+    // those were renters, so the town never holds more beds than renters.
+    const renters = tenants(api)
+      .filter((tenant) => tenant.placeId === town)
+      .reduce((n, tenant) => n + tenant.memberIds.length * tenant.weight, 0);
+    expect(row!.beds, where).toBeLessThanOrEqual(renters);
   }, 300_000);
 });

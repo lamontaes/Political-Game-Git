@@ -61,8 +61,8 @@ import {
   townWorkplaceWeights,
 } from "./town-employment-mix";
 import { parameter as p } from "./parameters";
+import { openingTenureYears } from "./opening-job-tenure";
 import {
-  TOWN_MEDIAN_TENURE_BY_AGE,
   TOWN_WORKPLACE_BY_KEY,
   TOWN_WORKPLACES,
   type OrganizationClassification,
@@ -95,8 +95,9 @@ const PART_TIME_HOURS = [
   p("townJobsPartTimeMaximumWeeklyHours"),
 ] as const;
 
+/** The median of the world's own tenure at an age (`openingTenureYears` at the median share). */
 function medianTenureYears(age: number): number {
-  return TOWN_MEDIAN_TENURE_BY_AGE.find(([below]) => age < below)![1];
+  return openingTenureYears(age, Math.LN2);
 }
 
 /**

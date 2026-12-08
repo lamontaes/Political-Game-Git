@@ -67,6 +67,17 @@
     "status": "open"
   },
   {
+    "id": "SG-HIST-housing-past-shelter-need",
+    "kind": "partial-model",
+    "file": "src/core2/housing-past.ts",
+    "whatItFakes": "The past's need for shelter beds is the day-one renters whose income, carried back by the nation's pay, fell short of their rent that year; the past evicts nobody, so its homeless are the renters who could not pay, not households the town removed.",
+    "why": "The past runs housing on today's households with no eviction pass (SG-HIST-housing-past-todays-households), and the CTO's ruling (Dec 8, 2026) asks for day one's beds from the century's own homelessness.",
+    "addedBy": "F5 labor thread (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "The past's own evictions and homelessness, counted by the housing engine's eviction path run on the past's households.",
+    "status": "open"
+  },
+  {
     "id": "SG-HIST-century-voters",
     "kind": "partial-model",
     "file": "src/core2/electorate-century.ts",

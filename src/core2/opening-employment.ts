@@ -14,7 +14,6 @@ import { activeWorkers, townResidents } from "./opening-town-jobs";
 /** The opening's first employment pass, the town's own jobs; this file is the second. */
 export { openingTownJobs } from "./opening-town-jobs";
 import {
-  TOWN_MEDIAN_TENURE_BY_AGE,
   TOWN_WORKPLACES,
   townWorkplaceFor,
   type Role,
@@ -37,6 +36,7 @@ import type {
   OpeningDraft as World,
 } from "./opening-draft";
 import { parameter as p } from "./parameters";
+import { openingTenureYears } from "./opening-job-tenure";
 import { stopgap } from "./stopgaps";
 import { worldEmploymentFactor } from "./world-opening-scale";
 import type { JobInput, Source } from "./types";
@@ -57,10 +57,11 @@ function yearsBefore(date: WorldDate, years: number): WorldDate {
   }
 }
 /**
- * When a worker took the job they hold at the opening: their age band's BLS
- * median tenure (TOWN_MEDIAN_TENURE_BY_AGE), spread within the band (an
- * exponential at that median; where in the spread a worker sits is a
- * generation fact keyed to them, so the same world gives the same start).
+ * When a worker took the job they hold at the opening: as long ago as the
+ * world's own layoffs and quits, walked back through the ages they were,
+ * take to add up to the worker's own share of them (`openingTenureYears`;
+ * where in the spread a worker sits is a generation fact keyed to them, so
+ * the same world gives the same start).
  * Never before they reached working age, nor before an employer founding
  * recorded before the opening: an employer written on the opening day is the
  * generator's stand-in for a founding nobody recorded, not a bound.
@@ -79,9 +80,6 @@ export function openingJobStart(input: {
   );
   const age =
     daysBetween(input.birthDate, input.currentDate) / p("daysPerMeanYear");
-  const median =
-    TOWN_MEDIAN_TENURE_BY_AGE.find(([below]) => age < below)?.[p("one")] ??
-    p("zero");
   const digits = p("seedHashDigits");
   const radix = p("seedPlaceHashRadix");
   const place =
@@ -93,7 +91,7 @@ export function openingJobStart(input: {
     ) +
       p("one") / p("two")) /
     radix ** digits;
-  const tenureYears = (median * -Math.log(p("one") - place)) / Math.LN2;
+  const tenureYears = openingTenureYears(age, -Math.log(p("one") - place));
   const estimatedStart = addDays(
     input.currentDate,
     -Math.round(tenureYears * p("daysPerMeanYear")),
