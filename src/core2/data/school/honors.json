@@ -1,6 +1,6 @@
 {
   "version": "core2-school-honors-v1",
-  "citation": "School honors are decided on their real calendar days from each place's own students. A place's expected count is its students of the honor's grades times the national rate (winners a year over students nationally in those grades); the students who rank highest on the honor's standing clear in order, and the fraction left over carries to the next year. There is no roll.",
+  "citation": "School honors are decided on their real calendar days from each place's own students. A place's bee crowns its highest-ranked student; a region's bee crowns the highest-ranked of the local champions of its county's places, as the world counts them. A rate honor's expected count is its students times the honor's rate; the students who rank highest clear in order, and the fraction left over carries to the next year. There is no roll.",
   "event": "school.honor",
   "calendar": {
     "daysPerWeek": 7,
@@ -14,10 +14,10 @@
     {
       "key": "spelling-bee-regional",
       "tier": "regional",
-      "about": "A middle-school student who wins a Scripps National Spelling Bee regional bee (or a state's bee that is its regional partner's) and goes to the national competition.",
+      "about": "A middle-school student who wins their region's spelling bee and goes on to the national competition: the region's bee is a field of the local champions of every place in the county, as the world counts its places, and crowns the highest-ranked of them.",
       "grades": [5, 6, 7, 8],
       "gradesTag": "ESTIMATED",
-      "gradesSource": "Scripps 2026 Official Rules, Rule 1: a speller 'must not have passed beyond the eighth grade' and 'must not have reached their 15th birthday on or before August 31, 2025' (https://spellingbee.com/sites/default/files/inline-files/SCRIPPS--2026%20SPELLING%20BEE%20OFFICIAL%20RULES_FINAL.pdf). The rules set no lower bound. The school engine's grades 5 to 8 (ages 10 to 13 on September 1) are taken as the middle school grades, and the rate below is taken over those four grades only.",
+      "gradesSource": "Scripps 2026 Official Rules, Rule 1: a speller 'must not have passed beyond the eighth grade' and 'must not have reached their 15th birthday on or before August 31, 2025' (https://spellingbee.com/sites/default/files/inline-files/SCRIPPS--2026%20SPELLING%20BEE%20OFFICIAL%20RULES_FINAL.pdf). The rules set no lower bound. The school engine's grades 5 to 8 (ages 10 to 13 on September 1) are taken as the middle school grades.",
       "day": {
         "month": "03",
         "date": "01",
@@ -25,20 +25,15 @@
         "source": "spellingbee.com (fetched Oct 29, 2026): 'In February and March, school champions from across the country will compete' in regional events, and 'Regional champions advance to the national competition in May'; the 2026 rules (Rule 11) count a regional champion 'on or after February 1, 2026'. The middle of the February-to-March window is March 1.",
         "spread": "February 1 to March 31 (the whole regional season)."
       },
-      "rate": {
-        "winnersPerYear": 247,
-        "studentsNationally": 15145000,
-        "tag": "ESTIMATED",
-        "source": "Winners: spellingbee.com (fetched Oct 29, 2026): 'For 247 students, that journey took them all the way to the National Competition in Washington, D.C.' (2026); Rule 11 of the 2026 rules makes each one the champion of a regional bee. Students: NCES Digest of Education Statistics, Table 203.10, public school enrollment fall 2020 in thousands, grade 5 3,647 + grade 6 3,748 + grade 7 3,861 + grade 8 3,889 = 15,145 (https://nces.ed.gov/programs/digest/d21/tables/dt21_203.10.asp).",
-        "derivation": "247 / 15,145,000 = 0.0000163 a year for a student of grades 5 to 8. Public enrollment only (private schools also enter Scripps bees, which makes the true rate per student a little lower), and a few national spellers are invited rather than regional champions.",
-        "spread": {
-          "low": 0.00000725,
-          "high": 0.0000319,
-          "about": "Low: 247 over all 34,059,000 prekindergarten-to-grade-8 students (NCES Table 203.10, fall 2020), if every grade were equally likely. High: 247 over the 7,750,000 students of grades 7 and 8 alone, where most national spellers are."
-        }
-      },
       "traits": [],
-      "stopgaps": []
+      "stopgaps": ["SG-SCHOOL-honors-region-is-county"],
+      "winners": {
+        "perRegion": 1,
+        "field": "spelling-bee-local",
+        "tag": "ESTIMATED",
+        "source": "spellingbee.com (fetched Oct 29, 2026, https://spellingbee.com/): 'In February and March, school champions from across the country will compete' in regional events, and 'Regional champions advance to the national competition in May'; Shaw Local (fetched Oct 29, 2026) describes a regional bee of the 'top spellers who had placed first and second in their respective local school district bees' (https://www.shawlocal.com/sauk-valley/morning-update/2025/02/19/lena-winslow-student-wins-43rd-annual-carroll-jo-daviess-stephenson-counties-regional-spelling-bee).",
+        "derivation": "A regional bee crowns one champion from the local champions it draws, so how many of a place's students go on is decided by the world's own competitors: the place's champion against the champions of the other places of its county the world counts that school year, ranked by the same standing. A world that counts more places in the county gives its town's champion a harder field; no national rate per student is read."
+      }
     },
     {
       "key": "spelling-bee-local",

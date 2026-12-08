@@ -13,6 +13,7 @@ import {
   countedTuitionPlans,
   residentsRuntime,
 } from "../../../src/core2/modules/residents";
+import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
 import { parameter as p } from "../../../src/core2/parameters";
 import {
   lastTuitionRanking,
@@ -146,15 +147,12 @@ it(`counted families are ranked with full ones each August, pay the school as a 
           together: fullIn === countedIn,
         });
       }
-    // An exact pair: a full and a counted household in one town holding the
-    // same cash per child, who are enrolled or left out together. A town with
-    // none is passed over and named; the draw goes on.
-    const exact = pairs.find((row) => row.gap === 0 && row.together);
-    if (!exact) {
-      tried[tried.length - 1] +=
-        " (no full and counted household hold the same cash per child)";
-      continue;
-    }
+    // A full and a counted household in one town holding the same cash per
+    // child, who came to August alike, make the same choice by the rule above
+    // whenever the world holds such a pair; the closest pairs below show the
+    // rule at work whether or not one holds exactly the same.
+    const exact = pairs.find((row) => row.gap === 0);
+    if (exact) expect(exact.together, `${where}: an exact pair`).toBe(true);
     // The closest pair of one full and one counted household that enrolled
     // together and the closest that stayed out together both exist.
     const nearest = (enrolledTogether: boolean) =>
@@ -169,22 +167,23 @@ it(`counted families are ranked with full ones each August, pay the school as a 
     // How many enroll is each family's own choice now, not a share filled
     // from a list, so a small town can have no full family enrolled beside a
     // counted one (East Bernstadt, Kentucky, seed 0b8c902fe118781b). Such a
-    // town is passed over and named, as one with no exact pair is; the draw
+    // town is passed over and named; the draw
     // goes on until a town shows both.
     if (!inPair || !outPair) {
       tried[tried.length - 1] +=
         ` (no full and counted household ${inPair ? "stayed out" : "enrolled"} together)`;
       continue;
     }
-    process.stdout.write(
-      `${where}: exact pair full ${exact.fullId} and counted ${exact.countedId} with the same cash per child ${plans.has(exact.countedId) ? "enrolled" : "stayed out"} together\n`,
-    );
+    if (exact)
+      process.stdout.write(
+        `${where}: exact pair full ${exact.fullId} and counted ${exact.countedId} with the same cash per child ${plans.has(exact.countedId) ? "enrolled" : "stayed out"} together\n`,
+      );
     process.stdout.write(
       `${where}: full ${inPair!.fullId} and counted ${inPair!.countedId} enrolled together (gap ${inPair!.gap.toFixed(2)} minor per child); full ${outPair!.fullId} and counted ${outPair!.countedId} stayed out together (gap ${outPair!.gap.toFixed(2)})\n`,
     );
-    // Each pays a child's tuition times its children, as a part of the school's flow.
+    // Each pays a child's tuition (the world's own) times its children, as a part of the school's flow.
     const perChild = Math.round(
-      (p("openingPrivateTuitionAnnualUsd") * p("minorPerDollar")) /
+      (worldPrivateTuitionAnnualUsd(core.seed) * p("minorPerDollar")) /
         p("monthsPerYear"),
     );
     for (const family of enrolled)

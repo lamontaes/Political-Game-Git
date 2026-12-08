@@ -19,14 +19,17 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
+import { allPlaces, placesUnder } from "../../../src/core2/place-map";
 import {
   clearHonor,
+  crownRegions,
   crownWinners,
   HONORS,
   honorRate,
   honorScore,
   honorsOn,
   isHonorDay,
+  regionOf,
   SCHOOL_HONOR_EVENT,
   type SchoolHonorRow,
 } from "../../../src/core2/school-honors";
@@ -101,6 +104,64 @@ describe("the honors data rows", () => {
     expect(regional.tier).toBe("regional");
     expect(local.grades).toEqual(regional.grades);
     expect(() => honorRate(local)).toThrow();
+  });
+
+  it("gives the regional bee no national rate: its field is the local bee's champions, one crowned a region", () => {
+    const local = HONORS.find((h) => h.key === "spelling-bee-local")!;
+    const regional = HONORS.find((h) => h.key === "spelling-bee-regional")!;
+    expect(regional.rate).toBeUndefined();
+    expect(() => honorRate(regional)).toThrow();
+    expect(regional.winners!.field).toBe(local.key);
+    expect(regional.winners!.perRegion).toBe(1);
+    expect(local.followedBy).toBe(regional.key);
+    // No published count of winners or students is left on the row.
+    expect(JSON.stringify(regional)).not.toMatch(
+      /winnersPerYear|studentsNationally/,
+    );
+  });
+});
+
+describe("a region's bee among the local champions", () => {
+  // Two towns the place map seats under one county, and a town of another
+  // county, drawn from the map by the test's seed.
+  const counties = allPlaces().filter(
+    (row) =>
+      row.level === "county" &&
+      placesUnder(row.id).filter((t) => t.level === "town").length >= 2,
+  );
+  const county =
+    counties[Number.parseInt(seed.slice(0, 8), 16) % counties.length]!;
+  const [a, b] = placesUnder(county.id).filter((t) => t.level === "town");
+  const other = allPlaces().find(
+    (row) => row.level === "town" && regionOf(row.id) !== county.id,
+  )!;
+
+  it("seats a town's champions in its county, and a place the map does not know in itself", () => {
+    expect(regionOf(a!.id)).toBe(county.id);
+    expect(regionOf(b!.id)).toBe(county.id);
+    expect(regionOf("no-such-place")).toBe("no-such-place");
+  });
+
+  it("crowns the highest-ranked champion of each county, so a town's champion goes on only by beating the others", () => {
+    const entrants = new Map<string, Student[]>([
+      [a!.id, [student("a1", 0.6)]],
+      [b!.id, [student("b1", 0.8)]],
+      [other.id, [student("o1", 0.1)]],
+    ]);
+    const crowned = crownRegions(entrants, (s) => s.standing, 1);
+    expect(crowned.get(county.id)!.crowned.map((s) => s.id)).toEqual(["b1"]);
+    expect(crowned.get(county.id)!.field).toBe(2);
+    // The other county's lone champion is not beaten by a stronger one elsewhere.
+    expect(crowned.get(regionOf(other.id))!.crowned.map((s) => s.id)).toEqual([
+      "o1",
+    ]);
+    // Alone in its county, the first town's champion would have gone on.
+    const alone = crownRegions(
+      new Map([[a!.id, [student("a1", 0.6)]]]),
+      (s) => s.standing,
+      1,
+    );
+    expect(alone.get(county.id)!.crowned.map((s) => s.id)).toEqual(["a1"]);
   });
 });
 
@@ -322,44 +383,35 @@ describe(`a played world's honors in ${place.name}, ${place.state} (seed ${seed}
       expect(carry.get(`honor:${local.key}:${town}`)).toBeUndefined();
     }
 
-    // The regional bee, March 1: the town's expected count is its students
-    // of grades 5 to 8 times the sourced rate, carried (the sliding scale).
+    // The regional bee, March 1: its field is the champions the local bees
+    // crowned this school year, and each county crowns its highest-ranked.
     advanceCore(core, makeIsoDate("2025-03-02"));
     const spelling = HONORS.find((h) => h.key === "spelling-bee-regional")!;
-    const middle = spelling.grades.reduce(
-      (n, grade) =>
-        n +
-        (
-          studentsByPlace(
-            api,
-            grade,
-            schoolStartYear("2025-03-01", "09-01"),
-            () => undefined,
-          ).get(town) ?? []
-        ).reduce((m, s) => m + s.weight, 0),
-      0,
+    const champions = new Set(
+      rows()
+        .filter((r) => r.honor === local.key && r.startYear === startYear)
+        .flatMap((r) => r.crownedIds),
     );
-    const spellingCarry = carry.get(`honor:${spelling.key}:${town}`) as
-      { owed: number; students: number; expected: number } | undefined;
-    if (middle) {
-      expect(spellingCarry).toBeDefined();
-      // The decision's own count is the town's middle school give or take the
-      // day's arrivals and departures; what it expected is that times the
-      // rate, and a first year owes exactly what was expected.
-      expect(spellingCarry!.students).toBeGreaterThan(middle * 0.9);
-      expect(spellingCarry!.students).toBeLessThan(middle * 1.1);
-      expect(spellingCarry!.expected).toBeCloseTo(
-        spellingCarry!.students * honorRate(spelling),
-        12,
-      );
-      const honoredAlready = rows()
-        .filter((r) => r.honor === spelling.key && r.placeId === town)
-        .reduce((n, r) => n + r.count, 0);
-      expect(spellingCarry!.owed + honoredAlready).toBeCloseTo(
-        spellingCarry!.expected,
-        12,
+    const regionalRows = rows().filter((r) => r.honor === spelling.key);
+    if (localRow) expect(localRow.crownedIds).toHaveLength(1);
+    // Every regional winner was a local champion, one a county at most.
+    const byRegion = new Map<string, number>();
+    for (const r of regionalRows) {
+      expect(r.date).toBe("2025-03-01");
+      expect(r.rate).toBeUndefined();
+      expect(r.owedBefore).toBeUndefined();
+      for (const id of r.crownedIds) expect(champions.has(id)).toBe(true);
+      expect(r.students).toBeGreaterThanOrEqual(r.count);
+      byRegion.set(
+        regionOf(r.placeId),
+        (byRegion.get(regionOf(r.placeId)) ?? 0) + r.count,
       );
     }
+    for (const n of byRegion.values()) expect(n).toBe(1);
+    // A world whose bees crowned champions sends one of them on, and no
+    // carry is kept: the regional reads no rate.
+    if (champions.size) expect(regionalRows.length).toBeGreaterThan(0);
+    expect(carry.get(`honor:${spelling.key}:${town}`)).toBeUndefined();
 
     // The signing day, December 3: seed the town owed a student's worth
     // from the years before (the world opens owing none: SG-SCHOOL-honors-no-history).

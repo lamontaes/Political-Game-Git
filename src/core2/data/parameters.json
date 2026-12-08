@@ -77,17 +77,17 @@
       "citation": "From a quick exchange to a long answer; to be checked against American Time Use Survey conversation lengths once fetched."
     }
   },
-  "tripMinutes": {
-    "value": 17,
+  "townTravelMilesPerHour": {
+    "value": 25.51,
     "role": "coefficient",
-    "tag": "ESTIMATED",
-    "citation": "Summary of Travel Trends: 2022 National Household Travel Survey (https://nhts.ornl.gov/assets/2022/pub/2022_NHTS_Summary_Travel_Trends.pdf, fetched Nov 8, 2026). Table 3-3, average person trip length by purpose, 2022: shopping 5.8 miles and family/personal errands 8.6 miles. Table 7-4, average commute speed, 2022: 25.51 miles per hour for all modes, 26.59 for a privately owned vehicle.",
-    "estimatedFrom": "The survey's summary gives trip length by purpose and speed for commutes, not trip time by purpose: 5.8 miles at about 25 miles per hour is 14 minutes (shopping) and 8.6 miles is 20 minutes (errands); 17 minutes is between them. Every trip to a place in town takes this, because the records hold no distance between two places (SG-PLAY-trip-time-average); a place's own distance and travel speed replace it.",
+    "tag": "SOURCED",
+    "citation": "Summary of Travel Trends: 2022 National Household Travel Survey (https://nhts.ornl.gov/assets/2022/pub/2022_NHTS_Summary_Travel_Trends.pdf, fetched Nov 8, 2026), Table 7-4, average commute speed, 2022: 25.51 miles per hour for all modes, 26.59 for a privately owned vehicle.",
+    "estimatedFrom": "A physical strength: how fast a trip across town covers the miles between two points on the world's map (home-distance.ts). The trip's length is the world's own; only the speed is read.",
     "spread": {
-      "low": 14,
-      "high": 21,
-      "unit": "minutes",
-      "citation": "NHTS 2022 Table 3-3 trip lengths (shopping, errands) over the Table 7-4 speeds (25.51 to 26.59 miles per hour)."
+      "low": 25.51,
+      "high": 26.59,
+      "unit": "miles per hour",
+      "citation": "NHTS 2022 Table 7-4, all modes to privately owned vehicle."
     }
   },
   "visitHours": {
@@ -8458,21 +8458,12 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "partyActiveShare": {
-    "value": 0.05,
+  "partyActivityTraitTop": {
+    "value": 2,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Share of adults who work or volunteer for a party, candidate or campaign. Pew Research Center, November 2020 post-election survey (n=11,818): 5 percent (pewresearch.org/short-reads/2020/12/14/key-findings-about-voter-engagement-in-the-2020-election). ANES 2020 (codebook, unweighted): 3.5 percent did other work for a party or candidate and 5.5 percent go to political meetings, rallies, speeches or dinners. Figures as reported in a search summary of those pages (not the pages themselves); check the weighted estimates before relying on the exact percentages.",
-    "estimatedFrom": "One national share for every county; the survey does not publish county shares, and the ANES figures are the codebook's unweighted frequencies.",
-    "spread": {
-      "low": 0.035,
-      "high": 0.06,
-      "unit": "share of adults",
-      "citation": "ANES 2020 (3.5 percent) to Pew 2020 rally attendance (6 percent)."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
+    "citation": "The strongest level a generated trait takes as the opening's people hold them (whole numbers from -2 to 2), so a party trait at 2 counts in full toward party activity and one at 1 for half.",
+    "estimatedFrom": "The opening's own trait scale, not a published figure."
   },
   "ownerAgeAfterVoting": {
     "value": 7,

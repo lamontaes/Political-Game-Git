@@ -10,6 +10,11 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
+import {
+  milesBetween,
+  placeLandSquareMiles,
+  tripHours,
+} from "../../../src/core2/home-distance";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
@@ -79,10 +84,21 @@ it("a trip, two visits, a talk and a wait move the clock past noon", async () =>
     organizationId: string;
   }[];
   expect(places.length, `${where}: somewhere to go`).toBeGreaterThan(1);
-  const trip = parameter("tripMinutes"),
-    errand = parameter("visitHours") * parameter("minutesPerHour");
+  // A trip is its miles on the world's map at the town's travel speed: from
+  // home to the first place, then from that place to the next.
+  const errand = parameter("visitHours") * parameter("minutesPerHour");
+  let from = core.people.get(me)!.householdId;
   let expected = start;
   for (const org of places.slice(0, 2)) {
+    const trip = Math.round(
+      tripHours(core, from, org.organizationId) * parameter("minutesPerHour"),
+    );
+    const miles = milesBetween(core, from, org.organizationId);
+    expect(miles, `${where}: the trip's miles`).toBeGreaterThan(0);
+    expect(miles, `${where}: within the town's map`).toBeLessThanOrEqual(
+      2 *
+        Math.sqrt(placeLandSquareMiles(core.placeMetadata.placeKey) / Math.PI),
+    );
     const visit = await ask(
       "POST",
       `/api/goto/visit?org=${encodeURIComponent(org.organizationId)}`,
@@ -90,6 +106,7 @@ it("a trip, two visits, a talk and a wait move the clock past noon", async () =>
     expect(visit.status, where).toBe(200);
     expected += trip + errand;
     expect(minute(), `${where}: a trip and an errand`).toBe(expected);
+    from = org.organizationId;
   }
 
   // A talk spends its lines when it ends.
