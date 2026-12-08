@@ -62,10 +62,9 @@ describe("coarse place counts", () => {
         // The place's opening pays at its starting law's minimum wage.
         const wage = townJobRate(
           met!.job.occupation,
-          coarse.jurisdictionId,
           50,
           startingMinimumHourlyAt(seed, place.key, gameStartDate()),
-          seed,
+          { seed, startedAt: gameStartDate() },
         );
         expect(met!.job.hourlyMinor, where).toBe(wage?.hourlyMinor ?? null);
       }

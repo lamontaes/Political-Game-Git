@@ -71,7 +71,7 @@
     },
     {
       "file": "data/research/money/minimum-wage-2026.json",
-      "reason": "Raw source the game does not read directly: source cited by src/core2/reference/town-pay.generated.ts. Its only direct reader was the old engine, deleted Oct 28, 2026."
+      "reason": "Raw source the game does not read directly: source cited by data/research/powers-catalog/catalog.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },
     {
       "file": "data/research/money/opening-employer-cash-buffers.json",
@@ -147,7 +147,7 @@
     },
     {
       "prefix": "data/research/housing/",
-      "files": 6,
+      "files": 5,
       "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "prefix": "data/research/macro/series/",
-      "files": 7,
+      "files": 3,
       "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
     },
     {

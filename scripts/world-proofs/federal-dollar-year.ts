@@ -13,9 +13,10 @@
  * spending on named sellers, the jobs and tax reads that moved, and the
  * national month rows before and after — and the calibration check: where the
  * one-year response (output moved per dollar of outlay change, both as shares
- * of output) falls against the researched band (macroFederalOutlayResponseBand
- * in the parameter table). The check prints; it does not fail the build when
- * the response sits outside the band.
+ * of output; the nation's output is the world's own, twelve months of what the
+ * country tier's states sold in the control) falls against the researched band
+ * (macroFederalOutlayResponseBand in the parameter table). The check prints;
+ * it does not fail the build when the response sits outside the band.
  *
  * node --import tsx scripts/world-proofs/federal-dollar-year.ts [seed] [placeKey] [days]
  */
@@ -35,6 +36,9 @@ import {
 import { residentsRuntime } from "../../src/core2/modules/residents";
 import { JOBS_MODULE_ID } from "../../src/core2/modules/jobs";
 import { MACRO_MODULE_ID } from "../../src/core2/modules/macro";
+import { allCountryStates } from "../../src/core2/macro-reads";
+import { parameter } from "../../src/core2/parameters";
+import { treasuryParameter } from "../../src/core2/budgets-treasury";
 import { purchaseTaxes } from "../../src/core2/modules/purchase-tax";
 import { drawPlace } from "../../tests/golden-path/place";
 import bandData from "../../src/core2/data/macro/parameters.json" with { type: "json" };
@@ -259,8 +263,18 @@ const parameters = bandData as unknown as Record<
   { value: number; spread: { low: number; high: number; unit: string } }
 >;
 const band = parameters.macroFederalOutlayResponseBand!;
-const nominalOutput = parameters.macroNominalOutputDollars!.value;
-const outlayShare = outlayChangeMinor / nominalOutput;
+// The nation's output in the control's last month, in cents a year: the world's own, as the
+// deficit measure reads it (gov-measures.ts nationalOutputMinor), never a published figure.
+const nominalOutputMinor =
+  allCountryStates(coreAPI(atBase.core)).reduce(
+    (sum, state) =>
+      sum + state.sectors.reduce((sold, row) => sold + row.sales, 0),
+    0,
+  ) *
+  treasuryParameter("monthsPerYear") *
+  parameter("minorPerDollar");
+const outlayShare =
+  nominalOutputMinor > 0 ? outlayChangeMinor / nominalOutputMinor : 0;
 const outputShare = (output - outputAtBase) / outputAtBase;
 const response = outlayShare !== 0 ? outputShare / outlayShare : 0;
 
@@ -320,6 +334,7 @@ console.log(
         },
       },
       calibration: {
+        nationalOutputMinor: nominalOutputMinor,
         outlayChangeShareOfOutput: outlayShare,
         outputMovedShareOfOutput: outputShare,
         response,

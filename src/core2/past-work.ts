@@ -55,6 +55,7 @@ import {
 import { openingWorkStatus } from "./modules/jobs";
 import { registerWorldMapPart } from "./snapshot";
 import { stopgap } from "./stopgaps";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { coreAPI } from "./state";
 import type {
   CoreAPI,
@@ -484,9 +485,10 @@ function planOf(
   if (entry > window.through) return undefined;
   const dayOne = elsewhere ? openingWorkStatus(api, person) : undefined;
   const current = currentOf(c, person);
+  // A worker with no recorded pay is paid an hour of the world's own median pay.
   const fallbackHourly =
-    p("fallbackAnnualWageMinor") /
-    (p("pastWorkWeeksPerYear") * p("pastWorkFullTimeWeeklyHours"));
+    p("minorPerDollar") *
+    dollarsOfPayHours(p("medianPayShareOfAverage"), c.seed, c.startedAt);
   const prison = prisonTermOf(c, person);
   const base = {
     person,

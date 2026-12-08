@@ -943,18 +943,6 @@
     "tag": "SOURCED",
     "citation": "Owner October 8 result-only/weekly-compaction ruling and P8 STATE retention policy; durable visible records are exempt."
   },
-  "fallbackAnnualWageMinor": {
-    "value": 4449120,
-    "tag": "ESTIMATED",
-    "citation": "BLS OEWS national all-occupations row 00-0000: May 2020 median hourly wage $20.17 (https://www.bls.gov/oes/2020/may/oes_nat.htm) and May 2021 median $22.00 (https://www.bls.gov/oes/2021/may/oes_nat.htm); OEWS 2,080-hour annualization.",
-    "estimatedFrom": "January 2021 interpolated between the May 2020 and May 2021 medians: $21.39/hour × 2,080 hours. Proxy only for a job with no recorded local or same-occupation rate.",
-    "spread": {
-      "low": 4195360,
-      "high": 4576000,
-      "unit": "USD minor units a year",
-      "citation": "May 2020 and May 2021 OEWS national medians × 2,080 hours."
-    }
-  },
   "deepPastMiddleSchoolOffsetYears": {
     "value": 6,
     "tag": "ESTIMATED",
@@ -1431,16 +1419,6 @@
       "unit": "hours of leisure and sports per diary day",
       "citation": "BLS ATUS 2025 Table 3 (https://www.bls.gov/news.release/atus.t03.htm), leisure and sports by age: 3.89 hours (35 to 44) to 7.39 (75 and over), held in src/core2/data/time-use-reference.json and checked by scripts/research/core-parameters-check.ts."
     }
-  },
-  "employmentCountyAge22": {
-    "value": 22,
-    "tag": "SOURCED",
-    "citation": "Census ACS B23001 age-category boundary from https://api.census.gov/data/2019/acs/acs5/groups/B23001.json; technical data crosswalk, not an actor decision threshold."
-  },
-  "employmentCountyAge62": {
-    "value": 62,
-    "tag": "SOURCED",
-    "citation": "Census ACS B23001 age-category boundary from https://api.census.gov/data/2019/acs/acs5/groups/B23001.json; technical data crosswalk, not an actor decision threshold."
   },
   "activityMinimumReferenceAge": {
     "value": 15,
@@ -7392,78 +7370,6 @@
       "citation": "Checked against one-decimal rounding and the 0.25-point policy step (macroPolicyStepPct): a third of the unemployment spread keeps a world's rate 0.27 points or more from the published one, and a third of the policy spread keeps it a step away."
     }
   },
-  "jobsWorldAgeRateSpreadShare": {
-    "value": 0.12,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's unemployment rate for an age band sits from the published CPS annual average, relative to the rate (the nearer bound): band rates move about a tenth from one year to the next outside a recession (BLS CPS Table A-10, unemployment rate by age, annual averages).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.25,
-      "unit": "share of the published rate",
-      "citation": "BLS CPS Table A-10 and Table 3 annual averages; year-to-year change of each age band rate."
-    }
-  },
-  "jobsWorldSeasonalSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's seasonal swing in an industry's staffing sits from the published 2010-2019 swing, as a share of the swing (BLS CES not seasonally adjusted over seasonally adjusted employment, by month).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the published monthly deviation from 1",
-      "citation": "BLS CES seasonal factors by supersector; the swing for construction and retail differs by a fifth or more between 2000-2009 and 2010-2019."
-    }
-  },
-  "jobsWorldEmploymentRateSpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's share of an age band that is employed in a county sits from the ACS 2020-2024 share, relative to its nearer bound: about the ACS five-year county margin of error on employment counts plus a year of change (B23001).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.03,
-      "high": 0.1,
-      "unit": "share of the distance to the nearer bound",
-      "citation": "ACS B23001 county margins of error; BLS LAUS county employment-population change year to year."
-    }
-  },
-  "jobsWorldPaySpreadShare": {
-    "value": 0.06,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's pay for an occupation in an area sits from the BLS OEWS May 2025 wage there: about the OEWS relative standard error of an area median (2% to 8%) plus a year of wage growth (3% to 5%).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.03,
-      "high": 0.12,
-      "unit": "share of the published wage",
-      "citation": "BLS OEWS May 2025 relative standard errors; BLS Employment Cost Index 12-month change."
-    }
-  },
-  "jobsWorldTenurePercentileSpreadPoints": {
-    "value": 5,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's pay percentile for a new hire and for a long-serving worker sit from the 25th and 75th that the game assumes: the OEWS tables publish quartile points, and an employer's pay scale runs a few percentile points either way.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 3,
-      "high": 10,
-      "unit": "percentile points",
-      "citation": "BLS OEWS percentile tables (10th, 25th, 50th, 75th, 90th); spacing of the published points."
-    }
-  },
-  "jobsWorldTenureYearsSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's years of tenure to the top of its pay range sit from the 20 years the game assumes, as a share of them (BLS Employee Tenure survey: median tenure by age band runs from 2.8 years for 25 to 34 to 9.9 years for 55 to 64).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.35,
-      "unit": "share of the tenure years",
-      "citation": "BLS Employee Tenure in 2024, Table 1."
-    }
-  },
   "townPayStartPercentile": {
     "value": 25,
     "tag": "TUNABLE",
@@ -7497,41 +7403,18 @@
       "citation": "BLS Employee Tenure: median tenure runs 9.9 years for 55 to 64 and the 90th percentile of tenure is well over 20."
     }
   },
-  "jobsWorldSectorMixSpreadShare": {
-    "value": 0.1,
+  "placeEarningsPayHours": {
+    "value": 1221,
     "tag": "ESTIMATED",
-    "citation": "How far a world's jobs in a sector or public group in a town sit from the Census County Business Patterns 2023 and BLS state ownership counts: sector employment in a county moves 2% to 10% a year and CBP withholds or rounds small cells.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
+    "citation": "Census ACS 2024 B20002, median earnings of people with earnings, the median across places ($42,820), over BLS CES average hourly earnings of all private employees in July 2024 ($35.08): a worker with earnings takes home about 1,221 hours of the nation's average pay in a year. Calibration only: the world sets the dollars.",
+    "estimatedFrom": "Owner, Dec 7, 2026: no real figures in the game; real data sets only the relationship. 42,820 / 35.08 = 1,220.6 hours.",
     "spread": {
-      "low": 0.04,
-      "high": 0.2,
-      "unit": "share of the published sector jobs",
-      "citation": "Census CBP year-to-year change by county sector; BLS state employment by ownership."
-    }
-  },
-  "jobsWorldPlaceEarningsSpreadShare": {
-    "value": 0.06,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's median earnings of a place's workers sit from the ACS 2024 median: the ACS place margin of error on median earnings (3% to 10% in small places) plus a year of wage growth.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.03,
-      "high": 0.12,
-      "unit": "share of the published median earnings",
-      "citation": "ACS B20002 place margins of error; BLS Employment Cost Index 12-month change."
-    }
-  },
-  "worldCashSpreadShare": {
-    "value": 0.3,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's typical transaction-account balance sits from the Survey of Consumer Finances 2022 median at the same income, as a share of that median. The median held by families with accounts moved by roughly a quarter to a half of its level between survey years in the Federal Reserve's SCF Bulletins (2016, 2019, 2022).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.15,
-      "high": 0.45,
-      "unit": "share of the published balance",
-      "citation": "Federal Reserve SCF Bulletins 2016, 2019 and 2022, median transaction-account balance of families holding accounts, in constant dollars (approximate; a researcher should confirm the figures)"
-    }
+      "low": 1000,
+      "high": 1450,
+      "unit": "hours of average hourly earnings a year",
+      "citation": "ACS B20002 place medians run from about four fifths to six fifths of the national median across most places."
+    },
+    "role": "coefficient"
   },
   "officialSavingsSpreadSigma": {
     "value": 2,
@@ -7597,42 +7480,6 @@
       "citation": "Neighboring quintile pairs in the BLS Consumer Expenditure Survey 2023 (approximate; a researcher should confirm the figures)"
     }
   },
-  "worldLivingCostSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's price level for everyday household spending sits from the BLS Consumer Expenditure Survey 2024 mean for its size and region, as a share of that mean. Census-region means sit within about 10% of the national mean in the survey's regional tables.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.15,
-      "unit": "share of the published monthly cost",
-      "citation": "BLS Consumer Expenditure Survey 2024, mean annual expenditures by region of residence against the national mean (approximate; a researcher should confirm the figures)"
-    }
-  },
-  "worldGoodsPriceSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's household spending on electricity, fuel, transit fares, broadband and beverage-container volume sits from the BLS Consumer Expenditure Survey 2024 and NTD 2023 averages, as a share of each average. Fuel and electricity spending moved by about this much in a year across 2021-2024 (BLS CE). Taxes and fees set by law are not drawn.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.18,
-      "unit": "share of the published amount",
-      "citation": "BLS CE 2021 to 2024 year-to-year change in household fuel and electricity spending (approximate; a researcher should confirm the figures)"
-    }
-  },
-  "worldGoodsTakeUpSpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's broadband subscription share sits from ACS 2024 table B28002, moved relative to the nearer bound (0 or 1). The share moved by about 1 to 4 points a year across ACS vintages.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.02,
-      "high": 0.1,
-      "unit": "share of the distance to the nearer bound",
-      "citation": "Census ACS 1-year B28002 broadband subscription share, 2019 to 2024 (approximate; a researcher should confirm the figures)"
-    }
-  },
   "worldBenefitSpreadShare": {
     "value": 0.08,
     "tag": "ESTIMATED",
@@ -7643,18 +7490,6 @@
       "high": 0.12,
       "unit": "share of the published monthly benefit",
       "citation": "SSA Monthly Statistical Snapshot and annual COLA announcements 2019 to 2025 (approximate; a researcher should confirm the figures)"
-    }
-  },
-  "worldDepositsSpreadShare": {
-    "value": 0.15,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's county bank deposits sit from the FDIC Summary of Deposits figure, as a share of it. U.S. domestic deposits changed by about -3% to +15% in a year across 2019-2024 (FDIC Quarterly Banking Profile).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.2,
-      "unit": "share of the published deposits",
-      "citation": "FDIC Quarterly Banking Profile, year-over-year change in domestic deposits, 2019 to 2024 (approximate; a researcher should confirm the figures)"
     }
   },
   "worldPrivateShareSpreadShare": {
@@ -7753,54 +7588,6 @@
       "citation": "Census Vintage estimates against the decennial census, median absolute difference for incorporated places (approximate; a researcher should confirm the figures)"
     }
   },
-  "businessWorldExitRateSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's yearly share of businesses that close sits from the published state rate, as a share of that rate (Census Business Dynamics Statistics 2023, establishment exit by state: the states' rates run from 7.8% under to 12.9% over the national 8.7% at the 10th and 90th percentiles; src/core2/data/business/bds-rates.json).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.063,
-      "high": 0.13,
-      "unit": "share of the exit rate",
-      "citation": "Median and 90th-percentile absolute distance of the 51 state exit rates from the national rate in src/core2/data/business/bds-rates.json (Census BDS 2023)."
-    }
-  },
-  "businessWorldOutsideOwnedSpreadShare": {
-    "value": 0.12,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's share of jobs in firms based outside the town sits from the published state share, as a share of the distance to the nearer bound (Census 2022 Economic Census EC2200SIZESUMU; states by SUSB 2022 firms of 500 or more employees; src/core2/data/business/ownership.json). The states run 5.5% either side of the national 61.7% at the median, about 3.4 points.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.09,
-      "high": 0.2,
-      "unit": "share of the distance to the nearer of 0 and 1",
-      "citation": "Median absolute distance of the 56 state shares from the national share (0.034) over the distance from the national share to one (0.383), with an allowance for the wider tails (src/core2/data/business/ownership.json)."
-    }
-  },
-  "businessWorldUnionRateSpreadShare": {
-    "value": 0.15,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's union membership rate sits from the published state rate, as a share of that rate (BLS, Union Members 2025, Table 5: the Current Population Survey's state estimates carry sampling error of a point or two on rates that run from 2.3% to 24.8%; src/core2/data/business/union-membership.json). A right-to-work law is law and moves it by its own table; only the starting rate is a statistic.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.08,
-      "high": 0.25,
-      "unit": "share of the membership rate",
-      "citation": "One to two points of survey error on a 6% to 15% state rate, an estimate of the Current Population Survey's state sampling error, not read from the table."
-    }
-  },
-  "businessWorldBooksSpreadShare": {
-    "value": 0.12,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's industry margin, pay share of sales and sales-sensitive cost share sit from the IRS aggregate for the industry, as a share of the ratio (IRS Statistics of Income, corporation returns tax year 2022, Table 5.1). The compiled table holds one tax year, so the spread is an estimate of the swing between years in an industry's aggregate, not a measured one.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.25,
-      "unit": "share of the ratio",
-      "citation": "Estimate: the year-to-year swing of industry aggregate margins and pay shares runs from a few percent of the ratio in steady industries to a quarter in volatile ones; not measured here."
-    }
-  },
   "pressWorldOutletSpreadShare": {
     "value": 0.2,
     "tag": "ESTIMATED",
@@ -7823,18 +7610,6 @@
       "high": 0.55,
       "unit": "share of the unit price",
       "citation": "Half the published price range over its midpoint: $150 to $500 is 0.58 of $300; $0.10 to $0.30 is 0.5 of $0.20 (campaign-unit-prices.json derivations)."
-    }
-  },
-  "businessWorldCountSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's count of a kind of business in a town sits from the published expectation (County Business Patterns 2023 establishments per resident times the town's population): the county's count of a kind moves 2% to 10% a year, and a town's share of it is an estimate by population.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.04,
-      "high": 0.2,
-      "unit": "share of the published count",
-      "citation": "Census County Business Patterns, year-over-year change in establishments by county and NAICS sector, 2019 to 2023."
     }
   },
   "townJobsOldestHireAge": {
@@ -8170,23 +7945,6 @@
       "high": 0.7,
       "unit": "craft (0 to 1)",
       "citation": "Chosen range; no study sets how many addresses it takes a speaker to master a device. Checked by a new speaker's first addresses being plain and a speaker of many addresses using the devices, not measured."
-    }
-  },
-  "employmentCellPriorCount": {
-    "value": 0.5,
-    "tag": "SOURCED",
-    "citation": "The Jeffreys prior for a binomial share, Beta(1/2, 1/2): a share read from x of n people is estimated as (x + 1/2) / (n + 1), which stays strictly between none and all for any sample. Brown, Cai and DasGupta (2001), Interval Estimation for a Binomial Proportion, Statistical Science 16(2): 101-133, recommend the Jeffreys interval for small samples; its center is this estimate. Read by publishedResidentEmploymentRate for the ACS county age cells (B23001 counts of a few dozen in small counties)."
-  },
-  "worldSmallDollarVolumeSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's small-dollar lending volume (the households that borrow from the town's payday or high-cost installment lender, and so the cash the lender lends) sits from the sourced national figure for a place, as a share of it. National household use fell from 1.5 percent in 2019 to 1.1 percent in 2021 (FDIC National Survey of Unbanked and Underbanked Households, Table 5.2), a change of about a quarter.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the sourced volume",
-      "citation": "FDIC 2023 survey, Table 5.2, payday loan use 2019 (1.5) against 2021 and 2023 (1.1); Pew 2012, Exhibit 8, 6.3 against 6.6 percent between regulatory types."
     }
   },
   "traitWeightPeoplePartner": {
@@ -8786,5 +8544,23 @@
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
     }
+  },
+  "employmentCalibrationUnemploymentPct": {
+    "value": 3.7,
+    "tag": "SOURCED",
+    "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
+    "role": "coefficient"
+  },
+  "scfCalibrationAverageHourlyEarnings": {
+    "value": 32.34,
+    "tag": "SOURCED",
+    "citation": "BLS CES average hourly earnings of all private employees, July 2022 ($32.34, series CES0500000003): a year of the nation's average pay in the dollars the Survey of Consumer Finances 2022 reports incomes in. Calibration only: it turns the survey's income groups into years of average pay, so a family's balance reads against this world's own pay.",
+    "role": "coefficient"
+  },
+  "medianPayShareOfAverage": {
+    "value": 0.723,
+    "tag": "SOURCED",
+    "citation": "BLS OEWS national all-occupations median hourly wage, May 2021 ($22.00, https://www.bls.gov/oes/2021/may/oes_nat.htm), over BLS CES average hourly earnings of all private employees, May 2021 ($30.41): the median worker earns about 0.72 of the average hour. Calibration only: a job no occupation row covers is paid this share of the world's own average pay.",
+    "role": "coefficient"
   }
 }

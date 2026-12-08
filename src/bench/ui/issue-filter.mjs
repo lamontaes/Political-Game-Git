@@ -122,3 +122,57 @@ export function issueFilterScreen({ words, choices, state, draw, countOf }) {
     body,
   );
 }
+
+/**
+ * A day and what it holds, in the order each day is first met: the law page says each day once
+ * (owner, Dec 8, 2026: fix the Issues sheet showing one date twice).
+ */
+function byDay(items, dayOf) {
+  const days = new Map();
+  for (const item of items) {
+    const day = dayOf(item) ?? null;
+    days.set(day, [...(days.get(day) ?? []), item]);
+  }
+  return [...days];
+}
+
+/** The levels with a law in force, by the day each began: [day, levels]. */
+export function inForceByDay(law) {
+  return byDay(
+    law.levels.filter((l) => l.row),
+    (l) => l.row.effectiveDate,
+  );
+}
+
+/** The phases still to come, by the day each starts: [day, phases]. */
+export function comingByDay(law) {
+  return byDay(law.pending ?? [], (p) => p.effectiveDate);
+}
+
+/**
+ * The changes a law page lists under "Changed": this law's, less a change to the value it already
+ * had, one the law in force already dates under "In force", and one still to come, which "Coming"
+ * already dates.
+ */
+export function changesOf(law, changes) {
+  return [...changes.took, ...changes.ahead].filter(
+    (c) =>
+      c.series === law.series &&
+      !(c.was != null && c.was === c.value) &&
+      !law.levels.some(
+        (l) => l.level === c.level && l.row?.effectiveDate === c.date,
+      ) &&
+      !(law.pending ?? []).some(
+        (p) => p.level === c.level && p.effectiveDate === c.date,
+      ),
+  );
+}
+
+/** Every day a law page names under In force, Coming and Changed, once for each place it stands. */
+export function lawPageDays(law, changes) {
+  return [
+    ...inForceByDay(law).map(([day]) => day),
+    ...comingByDay(law).map(([day]) => day),
+    ...new Set(changesOf(law, changes).map((c) => c.date)),
+  ].filter(Boolean);
+}

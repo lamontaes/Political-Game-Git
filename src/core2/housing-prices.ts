@@ -18,12 +18,12 @@
  *   owned (zero before day one).
  *
  * Published data calibrates the three responses (the fit in
- * scripts/research/home-price-fit.ts against FHFA's state indexes) and the
- * level's scale once (the ACS median at its value date); it never sets the
- * level. Every home's value is the one rule `homeValueAt`.
+ * scripts/research/home-price-fit.ts against FHFA's state indexes); it never
+ * sets the level, whose scale is the town's own typical home on day one (its
+ * households' pay times the nation's value-to-income relationship). Every
+ * home's value is the one rule `homeValueAt`.
  */
 import housingParameters from "./data/housing/parameters.json" with { type: "json" };
-import { worldOffsetUnit } from "./world-draw";
 
 const HOUSING_ROWS = housingParameters as unknown as Record<
   string,
@@ -31,27 +31,8 @@ const HOUSING_ROWS = housingParameters as unknown as Record<
 >;
 const pv = (key: string) => HOUSING_ROWS[key]!.value;
 
-/**
- * A signed offset between the floor share of the named housing spread row and
- * the whole spread, fixed by the world's seed and the key: generation of the
- * starting world, never an actor's outcome (owner, Oct 27: realistic, not
- * real). The one world draw (world-draw.ts), times this table's spread row.
- */
-export function housingWorldOffset(
-  seed: string,
-  key: string,
-  spread: string,
-): number {
-  return (
-    worldOffsetUnit(seed, `housing-world:${key}`) * HOUSING_ROWS[spread]!.value
-  );
-}
-
 /** A price level by date (the economy's simulated consumer prices), when the caller has one. */
 export type PriceLevel = (date: string) => number | undefined;
-
-/** ACS 2020-2024 five-year values are dated at the window's middle. */
-export const ACS_VALUE_DATE = "2022-07-01";
 
 export type P = (key: string) => number;
 
