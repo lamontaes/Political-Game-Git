@@ -718,10 +718,6 @@
       "what": "Upbringing, a hash-weighted pick",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/outcome-web-model.ts#drawnBaseOf": {
-      "made": "world-offset",
-      "what": "The outcome web's base rates"
-    },
     "src/core2/past-elections.ts#buildPriorElections": {
       "made": "world-offset",
       "what": "Prior election results"

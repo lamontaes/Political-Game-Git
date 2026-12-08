@@ -32,9 +32,9 @@ import { defenseBoostPct } from "../../../src/core2/gov-measures";
 import {
   DETENTION_LINK,
   detentionShift,
-  fullFacts,
   participationShift,
 } from "../../../src/core2/jobs-web";
+import { fullFacts } from "../../../src/core2/labor-facts";
 import {
   END_CASH_BAIL,
   type PretrialRow,
