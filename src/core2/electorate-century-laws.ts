@@ -69,8 +69,25 @@ export function sessionQuestions(federal: boolean): readonly string[] {
 /** Where each side's party stands in Congress at a session, by side (the century's parties). */
 export type PartyPositions = Readonly<Record<number, number>>;
 
-/** Each member's lean on the voters' scale, sorted, from their party's position and their seat. */
+const leansRead = new WeakMap<
+  SessionChamber,
+  { readonly positions: PartyPositions | undefined; readonly leans: number[] }
+>();
+
+/** A chamber's members' leans, read once for a session's laws and its amounts alike. */
 function memberLeans(
+  chamber: SessionChamber,
+  positions: PartyPositions | undefined,
+): number[] {
+  const read = leansRead.get(chamber);
+  if (read && read.positions === positions) return read.leans;
+  const leans = chamberLeans(chamber, positions);
+  leansRead.set(chamber, { positions, leans });
+  return leans;
+}
+
+/** Each member's lean on the voters' scale, sorted, from their party's position and their seat. */
+function chamberLeans(
   chamber: SessionChamber,
   positions: PartyPositions | undefined,
 ): number[] {
@@ -132,6 +149,11 @@ export function lawSession(
   questions: readonly string[],
   laws: Map<string, CenturyLaw>,
   positions?: PartyPositions,
+  /**
+   * Each question's support line as one pass of sessions has read it (the caller keeps it for
+   * that pass, so it reads the support of each question once, not at every session).
+   */
+  support?: Map<string, { readonly f0: number; readonly slope: number }>,
 ): void {
   if (!chambers.length || chambers.some((c) => !c.members.length)) return;
   const leans = chambers.map((chamber) => memberLeans(chamber, positions));
@@ -148,8 +170,13 @@ export function lawSession(
     const key = `${place}|${question}`;
     const current = laws.get(key)?.value ?? 0;
     // Support for "yes" is linear in a member's lean: f0 + slope x.
-    const f0 = memberSupportAt(0, question);
-    const slope = memberSupportAt(1, question) - f0;
+    let line = support?.get(question);
+    if (!line) {
+      const at0 = memberSupportAt(0, question);
+      line = { f0: at0, slope: memberSupportAt(1, question) - at0 };
+      support?.set(question, line);
+    }
+    const { f0, slope } = line;
     // For the change: enact (support above zero) or repeal (below).
     const direction = current === 1 ? -1 : 1;
     const votes = leans.map((sorted) => {
