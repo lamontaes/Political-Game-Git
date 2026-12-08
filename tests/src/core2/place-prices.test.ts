@@ -186,13 +186,13 @@ describe("prices a law sets", () => {
       { good: "electricity", kind: "share", value: 0.1 },
       power("electricity"),
       1,
-      worldGoods(core.seed).goods,
+      worldGoods(core.seed, core.startedAt).goods,
     );
     const fare = monthlyChange(
       { good: "transit-fare", kind: "price", value: 0 },
       power("transit-fare"),
       1,
-      worldGoods(core.seed).goods,
+      worldGoods(core.seed, core.startedAt).goods,
     );
     expect(electricity.payMinor).toBeGreaterThan(0);
     expect(fare.refundMinor).toBeGreaterThan(0);

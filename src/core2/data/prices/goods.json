@@ -2,21 +2,21 @@
   "source": {
     "tag": "SOURCED",
     "asOf": "2026-10-12",
-    "citation": "BLS Consumer Expenditure Survey 2024 (Table 2500); FHWA NHTS 2022 and VM-1 2023; EIA state and federal fuel taxes Jan 2026; NTD 2023 fares and trips; ACS 2024 B28002; Container Recycling Institute; TRIP via ASCE 2025 Report Card; FHWA 2018 road condition. Gathered in data/research/prices/household-prices-2026.json."
+    "citation": "BLS Consumer Expenditure Survey 2024 (Table 2500); FHWA NHTS 2022 and VM-1 2023; EIA state and federal fuel taxes Jan 2026; NTD 2023 fares and trips; ACS 2024 B28002; Container Recycling Institute; TRIP via ASCE 2025 Report Card; FHWA 2018 road condition. Gathered in data/research/prices/household-prices-2026.json. Every amount of money here is a relationship, never a price: household income in hours of the nation's average hourly pay (CES 2024 mean income $104,207 over $35.08, July 2024), and spending, fares and prices in points of the CPI-U (CES 2024, ACS 2024 and TRIP amounts over 313.569, July 2024; NTD 2023 fares over 305.691, July 2023). A world's amount is these times its own pay or price index on its first day (src/core2/modules/place-prices.ts `worldGoods`). The quantities and shares (trips, miles, miles per gallon, subscriptions, containers, vehicles, roads in poor condition) are the nation's, the same in every world until their own causes drive them (SG-WORLD-prices-goods-use-national)."
   },
-  "ceIncomeBeforeTaxesMinor": 10420700,
+  "ceIncomeBeforeTaxesPayHours": 2970.6,
   "goods": {
     "electricity": {
-      "ceAnnualMinor": 183289,
+      "ceAnnualPriceUnits": 5.8453,
       "elasticityParameter": "pricesElasticityElectricity"
     },
     "fuel": {
-      "ceAnnualMinor": 326295,
+      "ceAnnualPriceUnits": 10.4058,
       "elasticityParameter": "pricesElasticityFuel"
     },
     "transit-fare": {
       "tripsPerHouseholdYear": 52,
-      "farePerTripMinor": 149,
+      "farePerTripPriceUnits": 0.004874,
       "elasticityParameter": "pricesElasticityTransit"
     },
     "vehicle-miles": {
@@ -27,8 +27,8 @@
       "elasticityParameter": "pricesElasticityFuel"
     },
     "broadband": {
-      "monthlyPriceMinor": 7500,
       "subscriptionShare": 0.932,
+      "monthlyPricePriceUnits": 0.23918,
       "elasticityParameter": "pricesElasticityBroadband"
     },
     "beverage-container": {
@@ -36,10 +36,10 @@
       "elasticityParameter": "pricesElasticityBeverages"
     },
     "vehicle-repair": {
-      "extraCostPerVehiclePoorRoadsMinor": 72500,
       "vehiclesPerHousehold": 1.9,
       "poorShareBase": 0.226,
       "poorShareOfReferenceRoads": 0.226,
+      "extraCostPerVehiclePoorRoadsPriceUnits": 2.3121,
       "elasticityParameter": "pricesElasticityVehicles"
     },
     "cannabis": {

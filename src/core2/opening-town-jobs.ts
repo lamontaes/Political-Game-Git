@@ -414,9 +414,8 @@ function unwritableInTown(town: EntityId, key: string): boolean {
  */
 export function writableTownWeights(
   town: EntityId,
-  seed: string,
 ): readonly (readonly [string, number])[] {
-  const weights = new Map(townWorkplaceWeights(town, seed));
+  const weights = new Map(townWorkplaceWeights(town));
   for (const key of SOURCED_ONLY) {
     if (!unwritableInTown(town, key)) continue;
     const share = weights.get(key) ?? p("zero");
@@ -566,7 +565,7 @@ function fillTownJobs(
   const countyName = countyUnit
     ? countyDisplayName(countyUnit.name, countyUnit.id)
     : null;
-  const weights = writableTownWeights(town, draft.seed);
+  const weights = writableTownWeights(town);
   const organizations = new Map<string, EntityId>();
   const outletsOf = new Map<string, readonly number[]>();
   // The town's jobs today, counting the hires made here: staff and

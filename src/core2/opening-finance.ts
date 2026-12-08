@@ -12,7 +12,7 @@ import type { EntityId } from "./kernel/brands";
 import {
   DEFAULT_BUSINESS_BOOKS_DATA,
   projectOpeningBusiness,
-  worldBookRatio,
+  bookRatio,
   type BusinessBooksOptions,
 } from "./business-books";
 import dataJson from "./data/opening-finance.json" with { type: "json" };
@@ -115,10 +115,7 @@ function openingFinanceIndexInput(
   options: OpeningFinanceOptions = {},
 ) {
   const data = options.data ?? DEFAULT_OPENING_FINANCE_DATA;
-  const booksOptions: BusinessBooksOptions = {
-    ...options.books,
-    seed: input.seed,
-  };
+  const booksOptions: BusinessBooksOptions = { ...options.books };
   const bookData = booksOptions.data ?? DEFAULT_BUSINESS_BOOKS_DATA;
   const registry = booksOptions.parameters ?? PARAMETERS;
   const p = (key: string) => parameter(key, registry);
@@ -1094,7 +1091,7 @@ function openingFinanceLivingCostRegions(
         tag: "ESTIMATED",
         asOf: startedAt,
         citation: `${citation} ${LIVING_COSTS_SOURCE}`,
-        estimatedFrom: `BLS Consumer Expenditure Survey spending for the household's region and size, capped by its members' living-cost plans, at the town's sellers of each kind in shares by their capacity. Paid monthly from the first of the month after the opening. ${data.stopgapIds.join(", ")}`,
+        estimatedFrom: `This world's everyday basket for the household's size (the Consumer Expenditure Survey's relationship to the price index), capped by its members' living-cost plans, at the town's sellers of each kind in shares by their capacity. Paid monthly from the first of the month after the opening. ${data.stopgapIds.join(", ")}`,
       };
       livingSources.set(citation, source);
     }
@@ -1142,6 +1139,7 @@ function openingFinanceHouseholdContracts(
     data,
     livingSource,
     unboundHouseholdMonthlyByPlace,
+    startedAt,
   } = ctx;
   for (const household of households.values()) {
     const members = household.memberIds.map((id) => people.get(id)!);
@@ -1171,12 +1169,12 @@ function openingFinanceHouseholdContracts(
       Math.floor(assignedMonthly - existingMonthly),
     );
     const region = regionFor(household),
-      basketKey = JSON.stringify([region, members.length]);
+      basketKey = String(members.length);
     let basket = baskets.get(basketKey);
     if (!basket) {
       basket = worldMonthlyHouseholdLivingCosts(
         input.seed,
-        region,
+        startedAt,
         members.length,
       );
       baskets.set(basketKey, basket);
@@ -1329,7 +1327,6 @@ function openingFinanceBusinessContracts(
     p,
     monthlyEquivalent,
     zero,
-    input,
     one,
     eligibleSuppliers,
     allocate,
@@ -1362,12 +1359,7 @@ function openingFinanceBusinessContracts(
       (sum, row) => sum + monthlyEquivalent(row),
       zero,
     );
-    const salesCostShare = worldBookRatio(
-      input.seed,
-      kind,
-      "salesCostShare",
-      p,
-    );
+    const salesCostShare = bookRatio(kind, "salesCostShare", p);
     if (salesCostShare < zero || salesCostShare > one)
       throw new Error(
         `Invalid source sales-sensitive cost share: ${business.kindId}`,

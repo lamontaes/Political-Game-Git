@@ -25,7 +25,7 @@ import {
   economyMonthBefore,
   pastPriceRatio,
 } from "../../src/core2/housing-price-path";
-import { ACS_VALUE_DATE, stepLogLevel } from "../../src/core2/housing-prices";
+import { stepLogLevel } from "../../src/core2/housing-prices";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { advanceCore } from "../../src/core2/life";
 import { housingMacroParameter as p } from "../../src/core2/modules/housing";
@@ -36,6 +36,9 @@ import {
   publishedHomePriceRatio,
   publishedMortgageRate,
 } from "./home-price-fit";
+
+/** ACS 2020-2024 five-year values are dated at the window's middle. */
+const ACS_VALUE_DATE = "2022-07-01";
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => {
