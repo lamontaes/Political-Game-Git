@@ -1,0 +1,162 @@
+{
+  "source": {
+    "tag": "ESTIMATED",
+    "citation": "Each class's curve is fitted to two points of the national record, as calibration only: persons engaged in production by industry in 1929 (BEA NIPA Table 6.8A, read through FRED, vintage Sept 29, 2023; military left out) and wage-and-salary jobs by sector in 2025 (BLS Employment Projections Table 2.1; agriculture from BEA Table 6.8D 2022, which counts self-employed farmers), with real output per person engaged 5.52 times its 1929 level by 2022 (FRED GDPCA over BEA persons engaged). A class's level is its share where the world's output per job stands at its 1925 mark, and its income exponent is how strongly its share moves as output per job grows. Within a class the sectors split as they do in the 2025 record.",
+    "estimatedFrom": "Share of a class = level x (output per job relative to 1925) ^ incomeExponent, over the sum of every class; the world's own century gives output per job."
+  },
+  "classes": {
+    "farm": {
+      "level": 0.19034,
+      "incomeExponent": -1.6084,
+      "sectors": {
+        "11": 1.0
+      },
+      "tradable": {
+        "spread": 0.47,
+        "tag": "ESTIMATED",
+        "citation": "County agriculture shares in 1940 ran a coefficient of variation of about 0.3 to 0.7 (Greenspon and Hanson 2025, NBER WP 33721, Table 2: mean 27.98, SD 18.81 and mean 51.82, SD 15.49 by subsample); a log-normal spread of 0.47 gives a coefficient of variation of 0.5."
+      }
+    },
+    "mining": {
+      "level": 0.02244,
+      "incomeExponent": -1.0771,
+      "sectors": {
+        "21": 1.0
+      },
+      "tradable": {
+        "spread": 1.27,
+        "tag": "TUNABLE",
+        "citation": "No published county dispersion found; mining is the most concentrated sector (Pominova, Gabe and Crawley 2022, The Stability of Location Quotients: county location quotients up to 165). A log-normal spread of 1.27 gives a coefficient of variation of 2, a tunable guess."
+      }
+    },
+    "utilities": {
+      "level": 0.01092,
+      "incomeExponent": -0.6279,
+      "sectors": {
+        "22": 1.0
+      }
+    },
+    "construction": {
+      "level": 0.05088,
+      "incomeExponent": 0.0055,
+      "sectors": {
+        "23": 1.0
+      }
+    },
+    "manufacturing": {
+      "level": 0.2329,
+      "incomeExponent": -0.6366,
+      "sectors": {
+        "31": 1.0
+      },
+      "tradable": {
+        "spread": 0.7,
+        "tag": "ESTIMATED",
+        "citation": "County manufacturing shares in 1930 and 1940 ran a coefficient of variation of about 0.6 to 1.0 (Greenspon and Hanson 2025, NBER WP 33721, Table 2; Bartelme, Li and Velasquez 2026, Initial Conditions and the Big Push, Table A.1); a log-normal spread of 0.70 gives 0.8."
+      }
+    },
+    "wholesale": {
+      "level": 0.03848,
+      "incomeExponent": -0.0128,
+      "sectors": {
+        "42": 1.0
+      }
+    },
+    "transport": {
+      "level": 0.06694,
+      "incomeExponent": -0.2834,
+      "sectors": {
+        "48": 1.0
+      }
+    },
+    "information": {
+      "level": 0.01189,
+      "incomeExponent": 0.2354,
+      "sectors": {
+        "51": 1.0
+      }
+    },
+    "retailFood": {
+      "level": 0.1455,
+      "incomeExponent": 0.1379,
+      "sectors": {
+        "44": 0.5209,
+        "72": 0.4791
+      }
+    },
+    "finance": {
+      "level": 0.03475,
+      "incomeExponent": 0.291,
+      "sectors": {
+        "52": 0.7329,
+        "53": 0.2671
+      }
+    },
+    "health": {
+      "level": 0.01655,
+      "incomeExponent": 1.2693,
+      "sectors": {
+        "62": 1.0
+      }
+    },
+    "education": {
+      "level": 0.00633,
+      "incomeExponent": 0.8074,
+      "sectors": {
+        "61": 1.0
+      }
+    },
+    "recreation": {
+      "level": 0.00651,
+      "incomeExponent": 0.5502,
+      "sectors": {
+        "71": 1.0
+      }
+    },
+    "business": {
+      "level": 0.10224,
+      "incomeExponent": 0.3315,
+      "sectors": {
+        "54": 0.3718,
+        "55": 0.0905,
+        "56": 0.3109,
+        "81": 0.2268
+      }
+    },
+    "federal": {
+      "level": 0.01249,
+      "incomeExponent": 0.2152,
+      "public": "federal"
+    },
+    "stateLocal": {
+      "level": 0.05085,
+      "incomeExponent": 0.5404,
+      "public": "stateLocal"
+    }
+  },
+  "stateShareOfStateLocal": {
+    "value": 0.24,
+    "tag": "ESTIMATED",
+    "stopgapId": "SG-LABOR-public-jobs-national-split",
+    "citation": "BLS OEWS May 2025 state ownership estimates summed over the states that publish every figure: state government 4.78 million, local government 15.14 million."
+  },
+  "localGroups": {
+    "tag": "ESTIMATED",
+    "stopgapId": "SG-LABOR-public-jobs-national-split",
+    "citation": "BLS OEWS May 2025 state ownership estimates, local government by major occupation group, summed over the states that publish every figure.",
+    "shares": {
+      "11": 0.0556,
+      "13": 0.0345,
+      "21": 0.0432,
+      "25": 0.414,
+      "29": 0.0529,
+      "31": 0.0121,
+      "33": 0.1233,
+      "37": 0.0429,
+      "43": 0.1221,
+      "47": 0.0292,
+      "49": 0.0312,
+      "53": 0.0391
+    }
+  }
+}

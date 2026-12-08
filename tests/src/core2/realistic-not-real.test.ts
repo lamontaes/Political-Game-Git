@@ -26,6 +26,7 @@ import {
 } from "../../../src/core2/gov-rules/place-population";
 import { CREDIT_MODULE_ID } from "../../../src/core2/modules/credit";
 import { worldGoods } from "../../../src/core2/modules/place-prices";
+import { townWorkplaceWeights } from "../../../src/core2/town-employment-mix";
 import { medianTransactionBalance } from "../../../src/core2/starting-cash";
 import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
 import { worldBenefitMonthlyMinor } from "../../../src/core2/opening-income";
@@ -122,9 +123,6 @@ import type { CoreState } from "../../../src/core2/types";
 /** Audit rows still copied, by the pool item that fixes each. */
 export const NOT_YET: Readonly<Record<string, readonly number[]>> = {
   "world-disasters-from-conditions": [41],
-  // The town's sector mix (row 12) is its county's table read as shares,
-  // until the world's regional economy grows a place's industries.
-  "SG-LABOR-sector-mix-county-table": [12],
 };
 // Drawn, each with its own two-world test: row 6 in housing-world.test.ts,
 // rows 39 and 40 in outcome-bases-world.test.ts, row 50 in
@@ -432,12 +430,10 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("employment rates, pay and place earnings come from each world's own economy (audit rows 10, 11, 13)", () => {
+  it("employment rates, pay, the town's mix of work and place earnings come from each world's own economy (audit rows 10 to 13)", () => {
     // Row 4, each industry's season, is a relationship of one month to the
-    // next (the shape of its year), the same in every world; row 12, the
-    // town's sector mix, is still its county's table read as shares
-    // (SG-LABOR-sector-mix-county-table). Owner, Dec 7, 2026: "Real pay,
-    // jobs... come from the world".
+    // next (the shape of its year), the same in every world. Owner, Dec 7,
+    // 2026: "Real pay, jobs... come from the world".
     const worldA = { seed: a.seed, startedAt: a.startedAt },
       worldB = { seed: b.seed, startedAt: b.startedAt };
     // Row 10: every age band's employed share, read from the opening's
@@ -484,6 +480,15 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     expect(payA.length, where).toBeGreaterThan(0);
     expect(payA.join(), `${where} pay: other world`).not.toBe(payB.join());
     expect(townPayPercentile(0), where).toBeLessThan(townPayPercentile(20));
+    // Row 12: the town's mix of work grew in each world's own century from
+    // its counties' own 1925 base, so two worlds employ the town differently.
+    const town = corePlaceByKey(place.key)!.context.jurisdiction.id;
+    const mixA = [...townWorkplaceWeights(town, worldA)],
+      mixB = [...townWorkplaceWeights(town, worldB)];
+    expect(mixA.length, where).toBeGreaterThan(0);
+    expect(JSON.stringify(mixA), `${where} mix of work: other world`).not.toBe(
+      JSON.stringify(mixB),
+    );
     // Row 13: a place's median earnings are hours of this world's own pay.
     const earningsA = placeEarningsOf(place.key, a.seed, a.startedAt),
       earningsB = placeEarningsOf(place.key, b.seed, b.startedAt);

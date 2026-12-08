@@ -1,144 +1,229 @@
 /**
- * The sourced employment mix of a town: private sectors from its counties
- * (Census 2023 County Business Patterns), public employment from its state
- * (BLS May 2025 state ownership estimates), and the workplaces that stand for
- * each sector. Moved from the old engine's town-employment so the opening
- * reads it without the old world type. Which workplaces stand for a sector,
- * and in what shares, are GAME ASSUMPTIONS.
+ * The work a town does, grown from 1925 in each world's own economy (owner,
+ * Dec 7: "no real figures in my game. Every number comes from the world's own
+ * simulation, run from 1925"). Two causes make it:
+ *
+ * - The country's shift: as the world's own output per job grows over its
+ *   century (macro-model.ts centuryMonths), farm and factory work shrink in
+ *   share and health, schooling, trade and offices grow, each class of work as
+ *   strongly as the record says it does (data/jobs/industry-growth.json, its
+ *   curves fitted to the 1929 and 2025 record as calibration only). A world
+ *   whose economy grew less opens with more of its people on farms and in mills.
+ * - Each county's own base: what its land and mills could sell beyond it in
+ *   1925 (farming, mining, manufacturing), set when the world is made, and held
+ *   since (stopgap SG-LABOR-industry-base-held-from-1925). Work that serves the
+ *   town's own people follows the country's shift.
+ *
+ * Which workplaces stand for a sector, and in what shares, are GAME
+ * ASSUMPTIONS.
  */
 
-import { corePlaceByJurisdictionId } from "./place-lookup";
 import { placeCountyGeoids } from "./place-map";
-import {
-  COUNTY_SECTOR_EMPLOYMENT,
-  STATE_PUBLIC_EMPLOYMENT,
-  TOWN_EMPLOYMENT_META,
-} from "./reference/town-employment.generated";
+import { corePlaceByJurisdictionId } from "./place-lookup";
+import { centuryMonths, type MacroParameter } from "./macro-model";
+import { MACRO_PARAMETERS } from "./macro-reads";
+import { parameter } from "./parameters";
+import { seededUnit } from "./seeded";
+import growth from "./data/jobs/industry-growth.json" with { type: "json" };
 import type { EntityId } from "./kernel/brands";
 import { stopgap } from "./stopgaps";
 
-type Sector = (typeof TOWN_EMPLOYMENT_META.sectors)[number];
-type LocalGroup = (typeof TOWN_EMPLOYMENT_META.localGroups)[number];
+/** Two-digit NAICS sectors of private work. */
+export const SECTORS = [
+  "11",
+  "21",
+  "22",
+  "23",
+  "31",
+  "42",
+  "44",
+  "48",
+  "51",
+  "52",
+  "53",
+  "54",
+  "55",
+  "56",
+  "61",
+  "62",
+  "71",
+  "72",
+  "81",
+] as const;
+/** Local government's major occupation groups. */
+export const LOCAL_GROUPS = [
+  "11",
+  "13",
+  "21",
+  "25",
+  "29",
+  "31",
+  "33",
+  "37",
+  "43",
+  "47",
+  "49",
+  "53",
+] as const;
+type Sector = (typeof SECTORS)[number];
+type LocalGroup = (typeof LOCAL_GROUPS)[number];
 
-let countyTable: ReadonlyMap<string, readonly (number | null)[]> | null = null;
-let stateTable: ReadonlyMap<string, readonly (number | null)[]> | null = null;
+/** Where the work comes from, for the records that cite it. */
+export const TOWN_INDUSTRY_SOURCE = `The world's own century of output per job, each class of work moving with it as strongly as the record says (${growth.source.citation}), and each county's own 1925 base of farming, mining and manufacturing.`;
 
-const parseCells = (cells: string) =>
-  cells.split(",").map((value) => (value === "" ? null : Number(value)));
+interface WorkClass {
+  readonly level: number;
+  readonly incomeExponent: number;
+  readonly sectors?: Readonly<Record<string, number>>;
+  readonly public?: string;
+  readonly tradable?: { readonly spread: number };
+}
+const CLASSES = Object.entries(growth.classes) as [string, WorkClass][];
 
-function counties() {
-  if (countyTable) return countyTable;
-  const map = new Map<string, readonly (number | null)[]>();
-  for (const row of COUNTY_SECTOR_EMPLOYMENT.split(";")) {
-    const colon = row.indexOf(":");
-    map.set(row.slice(0, colon), parseCells(row.slice(colon + 1)));
-  }
-  return (countyTable = map);
+/** The world a town's work is read in: its seed and start. */
+export interface IndustryWorld {
+  readonly seed: string;
+  readonly startedAt: string;
 }
 
-function states() {
-  if (stateTable) return stateTable;
-  const map = new Map<string, readonly (number | null)[]>();
-  for (const row of STATE_PUBLIC_EMPLOYMENT.split(";")) {
-    const colon = row.indexOf(":");
-    map.set(row.slice(0, colon), parseCells(row.slice(colon + 1)));
-  }
-  return (stateTable = map);
+const p: MacroParameter = (key) =>
+  MACRO_PARAMETERS[key]?.value ?? parameter(key);
+
+const nationKept = new Map<string, ReadonlyMap<string, number>>();
+/**
+ * Each class of work's weight in the country on the opening: its curve read at
+ * the world's own output per job, as a multiple of its 1925 mark (the average
+ * of the century's first and last twelve months).
+ */
+function nationalClasses(world: IndustryWorld): ReadonlyMap<string, number> {
+  const key = `${world.seed}|${world.startedAt}`;
+  const kept = nationKept.get(key);
+  if (kept) return kept;
+  const months = centuryMonths(world.startedAt, world.seed, p);
+  const year = p("macroMonthsPerYear");
+  const perJob = (rows: readonly (typeof months)[number][]) =>
+    rows.reduce((n, row) => n + row.realOutput / row.payrollJobsThousands, 0) /
+    rows.length;
+  const grown =
+    months.length >= year
+      ? perJob(months.slice(-year)) / perJob(months.slice(0, year))
+      : 1;
+  const out = new Map(
+    CLASSES.map(([name, row]) => [
+      name,
+      row.level * Math.max(grown, Number.MIN_VALUE) ** row.incomeExponent,
+    ]),
+  );
+  if (nationKept.size > 64) nationKept.delete(nationKept.keys().next().value!);
+  nationKept.set(key, out);
+  return out;
 }
 
-/** Where a town's industry mix was read from. */
+/**
+ * A county's 1925 base in one class of selling work: how much more or less of
+ * it the county had than the country, set when the world is made (a log-normal
+ * multiple with mean one, as spread as the record's counties).
+ */
+function base(seed: string, county: string, name: string, spread: number) {
+  const u = Math.max(seededUnit(seed, `industry:${county}:${name}:a`), 1e-12);
+  const v = seededUnit(seed, `industry:${county}:${name}:b`);
+  const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  return Math.exp(spread * z - (spread * spread) / 2);
+}
+
+/** Every class's weight in one county (or the country, with no county). */
+function classesIn(
+  world: IndustryWorld,
+  county: string | null,
+): Map<string, number> {
+  // stopgapId: SG-LABOR-industry-base-held-from-1925 (a county's 1925 base holds; its firms do not yet grow or lose it from their own sales)
+  stopgap("SG-LABOR-industry-base-held-from-1925");
+  const nation = nationalClasses(world);
+  return new Map(
+    CLASSES.map(([name, row]) => [
+      name,
+      nation.get(name)! *
+        (county && row.tradable
+          ? base(world.seed, county, name, row.tradable.spread)
+          : 1),
+    ]),
+  );
+}
+
+/** Where a town's base was read from. */
 export type TownEmploymentBasis = "county" | "state" | "national";
 
 export interface TownEmploymentMix {
   readonly basis: TownEmploymentBasis;
-  /** Private employment by two-digit sector; a withheld cell counts nothing. */
+  /** Private work by two-digit sector, as weights. */
   readonly sectors: ReadonlyMap<Sector, number>;
-  /** Public employment on the same scale as `sectors`. */
+  /** Public work on the same scale as `sectors`. */
   readonly federal: number;
   readonly state: number;
   readonly local: ReadonlyMap<LocalGroup, number>;
 }
 
-function addSectors(
-  into: Map<Sector, number>,
-  cells: readonly (number | null)[],
-  weight: number,
-) {
-  TOWN_EMPLOYMENT_META.sectors.forEach((sector, n) => {
-    const value = cells[n];
-    if (value !== null && value !== undefined)
-      into.set(sector, (into.get(sector) ?? 0) + value * weight);
-  });
-}
-
-/**
- * The town's employment mix: private sectors from its counties, public
- * employment from its state. Pure, and cheap after the first call.
- */
-export function townEmploymentMix(town: EntityId): TownEmploymentMix {
-  const place = corePlaceByJurisdictionId(town);
-  const geoid = place?.sourceGeoid ?? null;
-  const stateFips = geoid?.slice(0, 2) ?? null;
+function mixOf(
+  classes: ReadonlyMap<string, number>,
+  basis: TownEmploymentBasis,
+): TownEmploymentMix {
+  // stopgapId: SG-LABOR-public-jobs-national-split (state against local, and local government's staff by group, split as in the national record until the town's own budget lines hire)
+  stopgap("SG-LABOR-public-jobs-national-split");
   const sectors = new Map<Sector, number>();
-  let basis: TownEmploymentBasis = "national";
-  const parts = geoid ? placeCountyGeoids(geoid) : [];
-  const found = parts.filter((county) => counties().has(county));
-  if (found.length > 0) {
-    basis = "county";
-    // Each county the town lies in, evenly: the index lists counties largest
-    // share first but a county's size is not its share of the town's jobs.
-    for (const county of found)
-      addSectors(sectors, counties().get(county)!, 1 / found.length);
-  } else if (stateFips) {
-    for (const [county, cells] of counties())
-      if (county.startsWith(stateFips)) addSectors(sectors, cells, 1);
-    if (sectors.size > 0) basis = "state";
+  let federal = 0;
+  let stateLocal = 0;
+  for (const [name, row] of CLASSES) {
+    const weight = classes.get(name) ?? 0;
+    if (row.public === "federal") federal += weight;
+    else if (row.public) stateLocal += weight;
+    else
+      for (const [sector, share] of Object.entries(row.sectors ?? {}))
+        sectors.set(
+          sector as Sector,
+          (sectors.get(sector as Sector) ?? 0) + weight * share,
+        );
   }
-  if (sectors.size === 0)
-    for (const cells of counties().values()) addSectors(sectors, cells, 1);
-
-  const privateTotal = [...sectors.values()].reduce((a, b) => a + b, 0);
-  const row = (stateFips && states().get(stateFips)) || nationalPublicRow();
-  const [total, federal] = row;
-  // The District of Columbia publishes no local government: its city
-  // government is counted as state government. There the state figure is the
-  // local one, split as local government is nationally.
-  const cityIsState = row[3] === null && row[2] !== null;
-  const stateGov = cityIsState ? 0 : row[2];
-  const local = cityIsState ? row[2] : row[3];
-  const publicTotal = (federal ?? 0) + (stateGov ?? 0) + (local ?? 0);
-  // Public jobs stand to the county's private jobs as they do in the state.
-  const scale =
-    total && total > publicTotal ? privateTotal / (total - publicTotal) : 0;
-  const localGroups = new Map<LocalGroup, number>();
-  const groupCells = (cityIsState ? nationalPublicRow() : row).slice(4);
-  const groupSum = groupCells.reduce<number>((a, b) => a + (b ?? 0), 0);
-  TOWN_EMPLOYMENT_META.localGroups.forEach((group, n) => {
-    const value = groupCells[n];
-    // Local government's groups share its whole total, so the ones BLS
-    // withheld do not shrink it.
-    if (value !== null && value !== undefined && groupSum > 0)
-      localGroups.set(group, ((local ?? 0) * scale * value) / groupSum);
-  });
+  const stateShare = growth.stateShareOfStateLocal.value;
+  const local = new Map<LocalGroup, number>(
+    LOCAL_GROUPS.map((group) => [
+      group,
+      stateLocal *
+        (1 - stateShare) *
+        (growth.localGroups.shares as Record<string, number>)[group]!,
+    ]),
+  );
   return {
     basis,
     sectors,
-    federal: (federal ?? 0) * scale,
-    state: (stateGov ?? 0) * scale,
-    local: localGroups,
+    federal,
+    state: stateLocal * stateShare,
+    local,
   };
 }
 
-let nationalRow: readonly (number | null)[] | null = null;
-function nationalPublicRow(): readonly (number | null)[] {
-  if (nationalRow) return nationalRow;
-  const sums: number[] = [];
-  for (const cells of states().values()) {
-    // Only states that publish every figure, so the sums stay comparable.
-    if (cells.some((cell) => cell === null)) continue;
-    cells.forEach((cell, n) => (sums[n] = (sums[n] ?? 0) + cell!));
+/**
+ * The town's work: the country's shift in this world, moved by the base of
+ * each county the town lies in, evenly (a county's size is not its share of
+ * the town's jobs). Pure, and cheap after the first call.
+ */
+export function townEmploymentMix(
+  town: EntityId,
+  world: IndustryWorld,
+): TownEmploymentMix {
+  const place = corePlaceByJurisdictionId(town);
+  const geoid = place?.sourceGeoid ?? null;
+  const counties = geoid ? placeCountyGeoids(geoid) : [];
+  if (counties.length > 0) {
+    const sum = new Map<string, number>();
+    for (const county of counties)
+      for (const [name, weight] of classesIn(world, county))
+        sum.set(name, (sum.get(name) ?? 0) + weight / counties.length);
+    return mixOf(sum, "county");
   }
-  return (nationalRow = sums);
+  const state = geoid?.slice(0, 2) ?? null;
+  return state
+    ? mixOf(classesIn(world, `state:${state}`), "state")
+    : mixOf(classesIn(world, null), "national");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -224,19 +309,14 @@ const LOCAL_GROUP_WORKPLACES: Readonly<
 };
 
 /**
- * Every workplace's share of the town's jobs: the mix of the work its county does, read as a
- * shape (each sector's share), never as a count the world shows.
+ * Every workplace's share of the town's jobs: the work its counties grew in
+ * this world, read as a shape (each sector's share), never as a count.
  */
 export function townWorkplaceWeights(
   town: EntityId,
+  world: IndustryWorld,
 ): ReadonlyMap<string, number> {
-  // stopgapId: SG-LABOR-sector-mix-county-table
-  stopgap("SG-LABOR-sector-mix-county-table");
-  return weightsOf(town);
-}
-
-function weightsOf(town: EntityId): ReadonlyMap<string, number> {
-  const mix = townEmploymentMix(town);
+  const mix = townEmploymentMix(town, world);
   const weights = new Map<string, number>();
   const spread = (
     amount: number,
@@ -255,16 +335,10 @@ function weightsOf(town: EntityId): ReadonlyMap<string, number> {
   return weights;
 }
 
-/**
- * A county's private employment by two-digit sector (Census 2023 County
- * Business Patterns), a withheld cell counting nothing; empty where the
- * county is not in the file.
- */
+/** A county's private work by two-digit sector, as weights, grown as a town's is. */
 export function countySectorEmployment(
   countyGeoid: string,
+  world: IndustryWorld,
 ): ReadonlyMap<string, number> {
-  const out = new Map<Sector, number>();
-  const cells = counties().get(countyGeoid);
-  if (cells) addSectors(out, cells, 1);
-  return out;
+  return mixOf(classesIn(world, countyGeoid), "county").sectors;
 }
