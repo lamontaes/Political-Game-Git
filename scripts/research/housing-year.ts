@@ -25,10 +25,8 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { coreAPI } from "../../src/core2/state";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { foreclosureSteps } from "../../src/core2/housing-foreclosure";
-import {
-  housingStatusCounts,
-  shelterBeds,
-} from "../../src/core2/housing-homeless";
+import { housingStatusCounts } from "../../src/core2/housing-homeless";
+import { shelterBeds } from "../../src/core2/housing-shelter-beds";
 import { publishedHomePriceRatio } from "./home-price-fit";
 import {
   EVICTION_STEPS,
@@ -208,7 +206,7 @@ const days = (a?: string, b?: string) =>
   )[usps];
   const city = state?.cities?.find(([c]) => c.toLowerCase() === name);
   console.log(
-    `\nshelter: ${beds} beds read by the eviction path (the nation's rate times people); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
+    `\nshelter: ${beds} beds read by the eviction path (grown from the town's own homelessness since 1925); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
   );
   console.log(
     `  statuses at year end: ${JSON.stringify({ doubledUp: counts["doubled-up"], sheltered: counts.sheltered, unsheltered: counts.unsheltered })}`,

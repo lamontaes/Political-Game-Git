@@ -518,6 +518,32 @@
       "citation": "Around BEA's 1-to-4-unit rate; older and newer studies of single-family depreciation run about 0.8 to 1.5 percent a year."
     }
   },
+  "housingShelterBuildPerMonth": {
+    "value": 0.03,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Estimate, no single source: a new shelter or added beds take a town one to three years from need to opening (funding, siting, a building), so about 3 percent of the gap closes in a month, half of it in about two years.",
+    "estimatedFrom": "How fast a place answers people without a home with beds, a relationship: the share of the gap between its beds and its people sheltered or on the street that it closes in a month while too few (src/core2/housing-homeless.ts `bedsAfter`).",
+    "spread": {
+      "low": 0.015,
+      "high": 0.06,
+      "unit": "share of the gap a month",
+      "citation": "Half the gap closed in one to four years."
+    }
+  },
+  "housingShelterRetirePerMonth": {
+    "value": 0.01,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Estimate, no single source: a shelter that has more beds than people seldom closes soon (its building and staff stay while it waits), so surplus beds go about a third as fast as missing ones are built, half of them in about six years.",
+    "estimatedFrom": "How slowly a place lets beds go once fewer need them, a relationship: the share of its surplus beds it closes in a month (src/core2/housing-homeless.ts `bedsAfter`).",
+    "spread": {
+      "low": 0.005,
+      "high": 0.02,
+      "unit": "share of the surplus a month",
+      "citation": "Half the surplus gone in three to twelve years."
+    }
+  },
   "housingApartmentDepreciationShare": {
     "value": 0.014,
     "tag": "ESTIMATED",

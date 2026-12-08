@@ -1,8 +1,0 @@
-{
-  "source": {
-    "tag": "SOURCED",
-    "citation": "A relationship, not a place's count: the nation's year-round emergency shelter, transitional housing and safe haven beds per 10,000 people, HUD 2025 Housing Inventory Count over Census Vintage 2025 population (data/research/housing/hic-2025-shelter-beds-by-state.json). A place's beds are this rate times its own people.",
-    "asOf": "2025-01-22"
-  },
-  "nationalBedsPer10k": 14.56
-}
