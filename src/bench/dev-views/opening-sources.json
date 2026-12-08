@@ -671,10 +671,6 @@
       "what": "A filled-in person's kept trait score, a hash",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/opening-private-tuition.ts#privateShareOf": {
-      "made": "world-offset",
-      "what": "Share of children in private school"
-    },
     "src/core2/opening-private-tuition.ts#worldPrivateTuitionAnnualUsd": {
       "made": "world-offset",
       "what": "Private school tuition"

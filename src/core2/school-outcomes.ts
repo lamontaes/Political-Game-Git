@@ -48,6 +48,10 @@ import { putOutputNumber } from "./output-numbers";
 import { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "./school-measures";
 import type { CoreAPI, CoreState } from "./types";
 import { worldRateFactor } from "./world-base-rates";
+import {
+  openingPupilsPerTeacher,
+  publicShareOfChildren,
+} from "./private-tuition-reenroll";
 
 export type SchoolKind = "math" | "reading" | "graduation";
 
@@ -378,7 +382,7 @@ export function pupilTeacherRatio(
   return (
     (cohortPupils *
       data.classSize.gradesPerDistrict.value *
-      api.parameter("openingPublicSchoolShare")) /
+      publicShareOfChildren(api, placeId)) /
     teachers
   );
 }
@@ -416,7 +420,7 @@ export function districtTeachers(api: CoreAPI, placeId: string): number {
  */
 export function classSizeShiftSd(api: CoreAPI, ratio: number): number {
   const cs = data.classSize;
-  const fewer = api.parameter("openingPupilTeacherRatio") - ratio;
+  const fewer = openingPupilsPerTeacher(api, ratio) - ratio;
   return (
     (fewer / cs.contrastPupils.value) *
     (cs.firstGradePercentilePoints.value / cs.percentileSd.value) *

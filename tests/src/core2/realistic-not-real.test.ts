@@ -38,11 +38,7 @@ import {
   worldMonthlyHouseholdLivingCosts,
 } from "../../../src/core2/reference/living-costs-data";
 import { worldBenefitMonthlyMinor } from "../../../src/core2/opening-income";
-import {
-  privateShareOf,
-  publishedPrivateShareOf,
-  worldPrivateTuitionAnnualUsd,
-} from "../../../src/core2/opening-private-tuition";
+import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
 import {
   debtBalanceMinor,
   debtBorrowedMinor,
@@ -713,13 +709,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       )?.openingEquityMinor;
     if (bank(a) !== undefined)
       expect(bank(a), `${where} row 17 credit:bank`).not.toBe(bank(b));
-    const key = a.placeMetadata.placeKey;
-    const share = (core: CoreState) =>
-      privateShareOf(undefined, key, core.seed);
-    expect(share(a), `${where} row 18`).not.toBe(
-      publishedPrivateShareOf(undefined, key),
-    );
-    expect(share(a), `${where} row 18`).not.toBe(share(b));
+    // The private share of a town's children is no draw at all: it is what
+    // its families chose (opening-private-tuition.test.ts).
     expect(worldPrivateTuitionAnnualUsd(a.seed), `${where} row 18`).not.toBe(
       worldPrivateTuitionAnnualUsd(b.seed),
     );
