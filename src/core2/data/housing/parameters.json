@@ -373,77 +373,6 @@
       "citation": "Savings beyond the down payment make a purchase feasible and are the main enabler of first-time buying (NAR 2025); a sliding pull by the log of means over the down payment, to one."
     }
   },
-  "housingTenureShrinkHomes": {
-    "value": 30,
-    "tag": "TUNABLE",
-    "citation": "A small place's ACS owner share is a sample reading (many tiny places read exactly 100% owned); it is pulled toward its county's share as if the county supplied this many homes (empirical-Bayes shrinkage of a binomial share).",
-    "spread": {
-      "low": 10,
-      "high": 100,
-      "unit": "homes",
-      "citation": "ACS 5-year tenure margins of error for places under 500 homes run roughly 5 to 15 points."
-    }
-  },
-  "housingWorldRentValueSpreadShare": {
-    "value": 0.08,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's county median rent and owner home value sit from the published ACS 2020-2024 medians: about the ACS five-year county margin of error plus a year of change (county median gross rent and home value margins run 2% to 10%; FHFA state prices moved 3% to 8% a year in 2022-2024).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published ACS figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.04,
-      "high": 0.15,
-      "unit": "share of the published median",
-      "citation": "ACS B25064 and B25077 county margins of error; FHFA all-transactions index."
-    }
-  },
-  "housingWorldOwnerShareSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's town owner-occupied share moves from the published ACS share, relative to its nearer bound: about the ACS five-year place margin of error on tenure (2 to 8 points in small places).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published ACS figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.2,
-      "unit": "share of the distance to the nearer bound",
-      "citation": "ACS B25003 place margins of error."
-    }
-  },
-  "housingWorldHudRentSpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's HUD fair market rent and income limit in an area sit from the published FY2025 value: HUD sets FMRs at the 40th percentile of recent movers and revises them by 2% to 8% a year; the ACS margin of error on the underlying gross rent runs 2% to 10%.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.03,
-      "high": 0.1,
-      "unit": "share of the published rent or limit",
-      "citation": "HUD FMR documentation, FY2023 to FY2025 year-over-year change by area."
-    }
-  },
-  "housingWorldShelterBedsSpreadShare": {
-    "value": 0.08,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's year-round shelter beds per 10,000 people sit from the HUD Housing Inventory Count 2025 rate for the state: state bed counts changed by 3% to 15% between the 2024 and 2025 counts.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.04,
-      "high": 0.15,
-      "unit": "share of the published rate",
-      "citation": "HUD Housing Inventory Count, year-round beds by state, 2024 versus 2025."
-    }
-  },
-  "housingWorldPermitSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's building permits per thousand people sit from the published state rate: state permit counts move 5% to 20% from one year to the next outside a downturn (Census Building Permits Survey annual state totals).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
-    "spread": {
-      "low": 0.05,
-      "high": 0.2,
-      "unit": "share of the published rate",
-      "citation": "Census Building Permits Survey, annual state totals by structure type, year-over-year change."
-    }
-  },
   "housingPriceRateResponse": {
     "value": 0.6,
     "tag": "ESTIMATED",
@@ -518,6 +447,94 @@
       "high": 3.3,
       "unit": "months",
       "citation": "The same series, 2004 to 2024: lowest 2.3 (2017), highest 3.3 (2010 and 2011)."
+    }
+  },
+  "housingFairRentStudioPayHours": {
+    "value": 35.328,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a rent: what an efficiency fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,281.71 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
+  },
+  "housingFairRentOneBedroomPayHours": {
+    "value": 38.26,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a rent: what a one-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,388.06 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
+  },
+  "housingFairRentTwoBedroomPayHours": {
+    "value": 45.882,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a rent: what a two-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $1,664.59 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
+  },
+  "housingFairRentThreeBedroomPayHours": {
+    "value": 59.363,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a rent: what a three-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $2,153.69 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
+  },
+  "housingFairRentFourBedroomPayHours": {
+    "value": 68.459,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a rent: what a four-bedroom fair market rent costs a month in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $2,483.68 a month, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's rent is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\").",
+    "role": "coefficient"
+  },
+  "housingVeryLowIncomeLimitPayHours": {
+    "value": 1554.7,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not an income: HUD's very low (50 percent) income limit for a family of four in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $56,406 a year, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's limit is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026).",
+    "role": "coefficient"
+  },
+  "housingLowIncomeLimitPayHours": {
+    "value": 2458.5,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not an income: HUD's low (80 percent) income limit for a family of four in hours of the nation's average hourly pay. HUD FY2025 Fair Market Rents and Section 8 income limits (https://www.huduser.gov/portal/datasets/fmr.html, https://www.huduser.gov/portal/datasets/il.html), weighted by each of HUD's 4,764 county and New England town areas' population: $89,194 a year, over BLS CES national average hourly earnings of all private employees, May 2025: $36.28 (series CES0500000003), the middle of HUD's fiscal year 2025. This world's limit is these hours times its own opening pay (src/core2/hud-rents.ts).",
+    "estimatedFrom": "Computed once offline from the HUD FY2025 table the game no longer carries (owner, Dec 7, 2026).",
+    "role": "coefficient"
+  },
+  "housingRenterRentShareOfIncome": {
+    "value": 0.31,
+    "tag": "SOURCED",
+    "citation": "A relationship, not a rent: the nation's median gross rent as a share of renter household income, 31.0 percent in 2023 (Census ACS 1-year table B25071; Census Bureau, \"Cost of Rent and Utilities Rose Faster Than Home Values in 2023\", Sept 2024, https://www.census.gov/library/stories/2024/09/acs-rent-burden.html). A town's typical rent on day one is its own renters' median income times this share (src/core2/modules/housing.ts).",
+    "role": "coefficient"
+  },
+  "housingHomeValuePerIncome": {
+    "value": 3.863,
+    "tag": "ESTIMATED",
+    "citation": "A relationship, not a value: the nation's median owner home value over its median household income, $303,400 over $78,538 (Census ACS 2019-2023 5-year, https://census.gov/newsroom/press-releases/2024/acs-5-year-homeowners-renters.html). A town's typical home on day one is its own households' median income times this ratio (src/core2/modules/housing.ts).",
+    "estimatedFrom": "The two medians are of different households (owners' homes, all households' incomes), so the ratio is applied to the town's median over all its households, the same measure.",
+    "role": "coefficient"
+  },
+  "housingHouseDepreciationShare": {
+    "value": 0.0114,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Fraumeni, 'The Measurement of Depreciation in the U.S. National Income and Product Accounts', Survey of Current Business, July 1997, Table 3 (BEA's rates, still in use): new 1-to-4-unit residential structures depreciate 1.14 percent a year, 5-or-more-unit structures 1.40 percent.",
+    "estimatedFrom": "How fast a house wears out, a relationship: the share of a town's owned homes its builders replace in a year before prices move their starts (src/core2/housing-construction.ts `yearlyStarts`).",
+    "spread": {
+      "low": 0.008,
+      "high": 0.015,
+      "unit": "share of owned homes a year",
+      "citation": "Around BEA's 1-to-4-unit rate; older and newer studies of single-family depreciation run about 0.8 to 1.5 percent a year."
+    }
+  },
+  "housingApartmentDepreciationShare": {
+    "value": 0.014,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Fraumeni, 'The Measurement of Depreciation in the U.S. National Income and Product Accounts', Survey of Current Business, July 1997, Table 3 (BEA's rates, still in use): new 1-to-4-unit residential structures depreciate 1.14 percent a year, 5-or-more-unit structures 1.40 percent.",
+    "estimatedFrom": "How fast an apartment building wears out, a relationship: the share of a town's rental units its builders replace in a year before prices move their starts (src/core2/housing-construction.ts `yearlyStarts`).",
+    "spread": {
+      "low": 0.01,
+      "high": 0.02,
+      "unit": "share of rental units a year",
+      "citation": "Around BEA's 5-or-more-unit rate."
     }
   }
 }

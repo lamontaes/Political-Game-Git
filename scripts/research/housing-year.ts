@@ -197,7 +197,7 @@ const days = (a?: string, b?: string) =>
 
 // Shelter beds.
 {
-  const beds = shelterBeds(api, world.placeId, usps);
+  const beds = shelterBeds(api, world.placeId);
   const counts = housingStatusCounts(api, world.placeId);
   const name = (world.place.displayName.split(",")[0] ?? "").toLowerCase();
   const state = (
@@ -208,7 +208,7 @@ const days = (a?: string, b?: string) =>
   )[usps];
   const city = state?.cities?.find(([c]) => c.toLowerCase() === name);
   console.log(
-    `\nshelter: ${beds} beds read by the eviction path (state rate times people); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
+    `\nshelter: ${beds} beds read by the eviction path (the nation's rate times people); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
   );
   console.log(
     `  statuses at year end: ${JSON.stringify({ doubledUp: counts["doubled-up"], sheltered: counts.sheltered, unsheltered: counts.unsheltered })}`,

@@ -28,12 +28,12 @@ export interface BirthCouple {
 
 const HUD_DOLLAR = 100;
 
-/** The place's HUD record: area median income and fair market rents (fixed tables, read once). */
+/** The place's fair market rents and income limits in this world, read once. */
 const hudRows = new Map<string, ReturnType<typeof hudRentRowFor>>();
-function placeHousing(placeId: string, seed: string) {
-  const key = `${seed}|${placeId}`;
+function placeHousing(placeId: string, seed: string, startedAt: string) {
+  const key = `${seed}|${startedAt}|${placeId}`;
   if (!hudRows.has(key))
-    hudRows.set(key, hudRentRowFor(placeId as EntityId, seed));
+    hudRows.set(key, hudRentRowFor(placeId as EntityId, seed, startedAt));
   return hudRows.get(key)!;
 }
 
@@ -140,7 +140,7 @@ export function birthCircumstances(
     (sum, person) => sum + person.liquidMinor,
     p("zero"),
   );
-  const hud = placeHousing(mother.placeId, api.state.seed);
+  const hud = placeHousing(mother.placeId, api.state.seed, api.state.startedAt);
   // HUD's very-low limit is half the area median family income.
   const median =
     hud?.veryLow4 != null

@@ -11,6 +11,7 @@
  * balanced journal on recorded dates.
  */
 import { addDays, makeIsoDate, lastDayOfMonth } from "./kernel/dates";
+import { stopgap } from "./stopgaps";
 import {
   OUTSIDE_MARKET_KIND,
   outsideMarketAccount,
@@ -35,9 +36,8 @@ import type {
   Source,
   WorkCommitmentInput,
 } from "./types";
-import PLACE_EARNINGS from "./data/place-earnings-2024.json" with { type: "json" };
 import schools from "./data/opening-public-schools.json" with { type: "json" };
-import { worldLevel } from "./world-draw";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { parameter } from "./parameters";
 import {
   outsideLaborForce,
@@ -270,25 +270,22 @@ export interface CollapseOptions {
   weights?: Readonly<Record<PlaceId, number>>;
 }
 
-/** The median annual earnings (dollars) of a place's workers in the ACS 2024 table; undefined where the sample is too thin (calibration). */
-export function publishedPlaceEarnings(placeKey: string): number | undefined {
-  return (PLACE_EARNINGS.byPlace as Readonly<Record<string, number>>)[placeKey];
-}
-
-/** This world's median earnings for a place: the published median moved once by the world's own offset (owner, Oct 27: realistic, not real). */
+/**
+ * This world's median earnings for a place's workers, dollars a year: the hours of the nation's
+ * average pay a worker with earnings takes home in a year (the relationship ACS B20002 gives,
+ * calibration only) at this world's own opening pay (owner, Dec 7, 2026: "no real figures in my
+ * game"). Every place reads the nation's relationship until the world's regional economy sets a
+ * place's own.
+ */
 export function placeEarningsOf(
   placeKey: string,
   seed: string,
-): number | undefined {
-  const published = publishedPlaceEarnings(placeKey);
-  return published === undefined
-    ? undefined
-    : worldLevel(
-        published,
-        seed,
-        `place-earnings:${placeKey}`,
-        "jobsWorldPlaceEarningsSpreadShare",
-      );
+  startedAt: string,
+): number {
+  void placeKey;
+  // stopgapId: SG-LABOR-place-earnings-national
+  stopgap("SG-LABOR-place-earnings-national");
+  return dollarsOfPayHours(parameter("placeEarningsPayHours"), seed, startedAt);
 }
 function collapseToTwoLevelsSetup(
   input: CoreInput,
@@ -843,7 +840,7 @@ function collapseToTwoLevelsUnplaced(
   // recorded wage. Many unplaced workers commute, so the town's own firms'
   // pay isn't theirs.
   const placeKey = input.placeMetadata?.placeKey ?? "";
-  const placeEarnings = placeEarningsOf(placeKey, input.seed);
+  const placeEarnings = placeEarningsOf(placeKey, input.seed, input.startedAt);
   const recordedMedian = annualWages[Math.floor(annualWages.length / 2)] ?? 0;
   // The place's median earnings (ACS B20002, people with earnings) count its
   // residents of noninstitutional group quarters too, a college town's
@@ -949,8 +946,8 @@ function collapseToTwoLevelsUnplaced(
             tag: "ESTIMATED",
             asOf: start,
             citation: placeEarnings
-              ? `Opening employment target (ACS county employed/civilian population by age, CPS where missing) less recorded jobs, at the place's median earnings${blended ? " blended toward the town's median recorded wage (BLS OEWS-based job pay)" : ""}. ${PLACE_EARNINGS.citation}`
-              : "Opening employment target (ACS county employed/civilian population by age, CPS where missing) less recorded jobs, at the town's median recorded wage (BLS OEWS-based job pay).",
+              ? `Opening employment target (the nation's employed-by-age pattern at the world's own employment) less recorded jobs, at the place's median earnings in this world${blended ? " blended toward the town's median recorded wage" : ""}.`
+              : "Opening employment target (the nation's employed-by-age pattern at the world's own employment) less recorded jobs, at the town's median recorded wage.",
             estimatedFrom: `${Math.round(unplaced)} counted ${quarters ? "residents of group-quarters rooms" : "workers"} in industries or places the opening doesn't model, each earning $${Math.round(pay / 100)} a year${
               !placeEarnings
                 ? " (the town's median recorded wage; no firm place estimate)"

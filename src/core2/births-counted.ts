@@ -992,7 +992,11 @@ function applyCountedPlaceBirths(
 
   // Births: the state's rate for every counted woman of each age, summed;
   // the households whose circumstances stand best toward a child first.
-  const hud = hudRentRowFor(placeId as EntityId, api.state.seed);
+  const hud = hudRentRowFor(
+    placeId as EntityId,
+    api.state.seed,
+    api.state.startedAt,
+  );
   const median =
     hud?.veryLow4 != null
       ? hud.veryLow4 * CENTS_PER_DOLLAR * p("renewalMedianPerVeryLowLimit")

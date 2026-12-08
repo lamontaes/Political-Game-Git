@@ -30,7 +30,7 @@
     "citations": [
       "Existing Census County Business Patterns 2023 county sector employment and BLS OEWS May 2025 public ownership mix in src/core2/reference/town-employment.generated.ts; not resident employment or observed establishment staff.",
       "Existing TOWN_WORKPLACES and Role weights in town-employment.ts are authored game assumptions, not measured sector-to-SOC staffing shares.",
-      "Existing TOWN_JOB_SOC and BLS OEWS May 2025 wage references in town-pay.generated.ts; same-occupation national median is a labeled fallback where no local observation exists.",
+      "Pay by occupation is the pay shape in src/core2/reference/town-pay-shape.ts (BLS OEWS May 2025 over CES average hourly earnings, a relationship) times the world's own average pay; no area wage table is read.",
       "Existing BLS Employee Tenure in January 2026 age-cohort median table in town-employment.ts; later-vintage opening proxy, no individual tenure spread reconstructed."
     ],
     "estimatedFrom": "Population-scaled finite opening allocation over recorded employers and already recorded compatible employee roles. Initial seed order distributes who held opening positions among supported real options; it never selects a future application, hire, firing or desired biography. Unsupported reference weight stays omitted."
