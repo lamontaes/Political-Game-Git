@@ -4,8 +4,8 @@
  * Every law the web runs into a death outcome or the uninsured share (a child
  * access law, a handgun purchase age, an abortion ban, the Medicaid expansion
  * and its work requirement, harm reduction, cannabis sales) changes in the
- * town on the second day, at every level: a law the place had when the
- * research's base levels were measured is repealed, and a law it lacked is
+ * town on the second day, at every level: a law the place had when the web
+ * opened is repealed, and a law it lacked is
  * enacted, so every link can run in every place. The bench world then
  * plays day by day, and its legislatures may change a law again. Each link
  * the web runs from those laws moves a web month only while the law as it
@@ -51,12 +51,12 @@ import {
 import {
   lawValue,
   OUTCOME_WEB_MODULE_ID,
+  webLawBase,
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
 import { RENEWAL_MODULE_ID } from "../../../src/core2/modules/renewal";
 import { countedHouseholdsByPlace } from "../../../src/core2/modules/residents";
 import {
-  CALIBRATED_AT,
   moderatorScale,
   WEB_LINKS,
 } from "../../../src/core2/outcome-web-model";
@@ -180,7 +180,7 @@ function play(drawSeed: string, change = true) {
   const api = coreAPI(core);
   const town = lawChain(api).townPlaceId;
   const atBase = Object.fromEntries(
-    LAWS.map((series) => [series, lawValue(api, series, CALIBRATED_AT, true)]),
+    LAWS.map((series) => [series, lawValue(api, series, core.date)]),
   ) as Record<string, number>;
   const changeTo = Object.fromEntries(
     LAWS.map((series) => [series, atBase[series] === 1 ? 0 : 1]),
@@ -318,7 +318,8 @@ function expectation(api: CoreAPI, atBase: Readonly<Record<string, number>>) {
     const base = atBase[series]!;
     // Before the calibration date a law stands as it did then.
     const back = monthsAfter(date, -row.lagMonths);
-    const lagged = back < CALIBRATED_AT ? CALIBRATED_AT : back;
+    const lawBase = webLawBase(api)!;
+    const lagged = back < lawBase ? lawBase : back;
     const then = lawValue(api, series, lagged);
     const now = lawValue(api, series, date);
     const moderator = row.moderator;

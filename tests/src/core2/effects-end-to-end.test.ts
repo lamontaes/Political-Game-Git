@@ -17,8 +17,9 @@
  *    someone they know raises it as a subject whose source is the record,
  *    and ordinary play says it: no grade holds its lines.
  *
- * The research's size is a share a point of unemployment above 4%, so the
- * link raises the rate only in a month the town's unemployment is above it;
+ * The research's size is a share a point of unemployment above the town's
+ * own when the web opened, so the link raises the rate only in a month the
+ * town's unemployment is above that;
  * the victims' own views are what move them, never a roll.
  *
  * Played in the bench world with every module, in a place drawn from all 56
