@@ -1,0 +1,756 @@
+/**
+ * Every town's people, grown from 1925 (owner, Dec 7: "no real figures in my
+ * game. Every number comes from the world's own simulation, run from 1925...
+ * Town names and the map stay real"). A town's size, ages, origins, who was
+ * born abroad, who is a citizen, its household shapes and the people in its
+ * group quarters on day one are what a century of this world's births, deaths,
+ * moves and arrivals left there, a year at a step from 1925 to the year before
+ * the start, never a published count.
+ *
+ * What the century starts from is seeded generation of what existed in 1925:
+ * a town's 1925 size follows its land on the map (a town with more land held
+ * more people) with a spread drawn once from the seed, and its people's ages
+ * and origins are drawn the same way. Every year after follows from the one
+ * before and from this world's own economy (macro-model.ts, `centuryMonths`):
+ * real pay per hour sets how likely each age is to die and how many children
+ * are born, the jobless rate holds births and arrivals back, and a town's own
+ * pull and size decide who moves in. Real data sets only how strongly one
+ * thing moves another (the parameter table's citations, data/people/century.json).
+ *
+ * The run is a pure read of the place, the seed and the strengths, worked out
+ * once per world and place, so every engine that reads a town reads the same
+ * figures and a person filled in later matches them.
+ */
+import centuryData from "./data/people/century.json" with { type: "json" };
+import { default as macroParameters } from "./data/macro/parameters.json";
+import { default as countryParameters } from "./data/country/parameters.json";
+import { centuryMonths } from "./macro-model";
+import { parameter, type Parameter } from "./parameters";
+import { ssa2023AnnualProbability } from "./health-mortality-table";
+import { allPlaces, placeRow, placeStateKey } from "./place-map";
+import { seededUnit } from "./seeded";
+import { gameStartDate } from "./game-start";
+import { PLACE_COUNTY_RELATIONS_ROWS } from "./reference/place-county-relations.generated";
+import {
+  GROUP_QUARTERS_TYPES,
+  type GroupQuartersType,
+} from "./group-quarters-types";
+import type { HouseholdShape } from "./household-shape";
+
+const CENTURY = centuryData.parameters as unknown as Readonly<
+  Record<string, Parameter>
+>;
+const MACRO = {
+  ...macroParameters,
+  ...countryParameters,
+} as unknown as Readonly<Record<string, Parameter>>;
+
+/** A strength of the town century (data/people/century.json). */
+export function centuryParameter(name: string): number {
+  return CENTURY[name] ? parameter(name, CENTURY) : parameter(name);
+}
+const c = centuryParameter;
+const macroP = (name: string) =>
+  MACRO[name] ? parameter(name, MACRO) : parameter(name);
+
+/** Where a town's people come from, in the order every origin table lists them. */
+export const ORIGINS = [
+  "white",
+  "hispanic",
+  "black",
+  "asian",
+  "other",
+] as const;
+export type Origin = (typeof ORIGINS)[number];
+
+/** Five-year age bands, 0-4 to 80-84, then 85 and over. */
+export const AGE_BAND_YEARS = 5;
+export const AGE_BANDS = 18;
+
+/** The record every reader cites for a town's people. */
+export const TOWN_CENTURY_SOURCE = {
+  tag: "ESTIMATED" as const,
+  citation:
+    "This world's own century of births, deaths, moves and arrivals, a year at a step from 1925 (town-century.ts); the strengths are the parameter table's (data/people/century.json).",
+};
+
+export interface TownCentury {
+  /** People living in the town on day one, whole. */
+  readonly population: number;
+  /** People by five-year age band (0-4 ... 80-84, 85+), summing to `population`. */
+  readonly ageBands: readonly number[];
+  /** Share of the town's people of each origin, in `ORIGINS` order, summing to 1. */
+  readonly originShares: readonly number[];
+  /** Share of the town's people born abroad. */
+  readonly foreignBornShare: number;
+  /** Share of the town's adults who are citizens. */
+  readonly adultCitizenShare: number;
+  /** Adults (18 and over). */
+  readonly adults: number;
+  /** Share of households of each shape, in `TOWN_HOUSEHOLD_SHAPES` order. */
+  readonly householdShares: readonly number[];
+  /** People living in group quarters, by type. */
+  readonly groupQuarters: Readonly<Record<GroupQuartersType, number>>;
+  /** The town's people at the end of each year from 1925, oldest first. */
+  readonly populationByYear: readonly number[];
+  readonly firstYear: number;
+}
+
+export const TOWN_HOUSEHOLD_SHAPES: readonly HouseholdShape[] = [
+  "alone",
+  "couple",
+  "couple-with-children",
+  "parent-with-children",
+  "housemates",
+];
+
+/* ---------------------------------------------------------------- land */
+
+let landByPlace: ReadonlyMap<string, number> | null = null;
+
+/** A town's land on the map, square kilometers (the Census place-in-county files' land area). */
+function placeLandKm2(geoid: string): number | null {
+  if (!landByPlace) {
+    const map = new Map<string, number>();
+    for (const [place, , land] of JSON.parse(PLACE_COUNTY_RELATIONS_ROWS) as [
+      string,
+      string,
+      number,
+      number,
+    ][])
+      map.set(place, (map.get(place) ?? 0) + land);
+    landByPlace = map;
+  }
+  const square = c("squareMetersPerSquareKilometer");
+  const land = landByPlace.get(geoid);
+  return land === undefined || !(land > 0) ? null : land / square;
+}
+
+/* ------------------------------------------------- the country's years */
+
+interface CenturyYear {
+  readonly year: number;
+  /** Death chance by band this year. */
+  readonly deathChance: Float64Array;
+  /** Births per woman of mothering age per year (the general fertility rate). */
+  readonly birthsPerWoman: number;
+  /** How much this year's economy draws arrivals from abroad, 1 at the century's mean jobless rate. */
+  readonly arrivalPull: number;
+  /** How much this year's economy moves people between towns, 1 at the century's mean jobless rate. */
+  readonly movePull: number;
+}
+
+const countryYears = new Map<string, readonly CenturyYear[]>();
+
+/** A person's chance of dying this year at an age, the two sexes alike, at the opening's mortality. */
+function modernDeathChance(age: number): number {
+  const female = Number(ssa2023AnnualProbability(age, "female"));
+  const male = Number(ssa2023AnnualProbability(age, "male"));
+  return (female + male) / c("two");
+}
+
+const modernBandDeaths = (() => {
+  let kept: Float64Array | null = null;
+  return () => {
+    if (kept) return kept;
+    kept = new Float64Array(AGE_BANDS);
+    for (let band = 0; band < AGE_BANDS; band += 1) {
+      const from = band * AGE_BAND_YEARS;
+      const to = band === AGE_BANDS - 1 ? c("oldestBandLastAge") : from + 4;
+      let sum = 0;
+      for (let age = from; age <= to; age += 1) sum += modernDeathChance(age);
+      kept[band] = sum / (to - from + 1);
+    }
+    return kept;
+  };
+})();
+
+/** The country's years from 1925 to the year before the start: what each year's economy did to deaths, births and moves. */
+function centuryYears(seed: string): readonly CenturyYear[] {
+  const kept = countryYears.get(seed);
+  if (kept) return kept;
+  const months = centuryMonths(gameStartDate(), seed, macroP);
+  const byYear = new Map<
+    number,
+    { wage: number; jobless: number; n: number }
+  >();
+  for (const month of months) {
+    const year = Number(month.month.slice(0, 4));
+    const row = byYear.get(year) ?? { wage: 0, jobless: 0, n: 0 };
+    row.wage += month.hourlyEarnings / month.priceIndex;
+    row.jobless += month.unemploymentPct;
+    row.n += 1;
+    byYear.set(year, row);
+  }
+  const startYear = Number(gameStartDate().slice(0, 4));
+  const years = [...byYear.keys()]
+    .filter((year) => year < startYear)
+    .sort((a, b) => a - b);
+  const wageOf = (year: number) => byYear.get(year)!.wage / byYear.get(year)!.n;
+  const joblessOf = (year: number) =>
+    byYear.get(year)!.jobless / byYear.get(year)!.n;
+  const lastWage = wageOf(years.at(-1)!);
+  const meanJobless =
+    years.reduce((sum, year) => sum + joblessOf(year), 0) / years.length;
+  const modern = modernBandDeaths();
+  const rows = years.map((year) => {
+    // Real pay against the opening year's: a poorer year dies younger and
+    // has more children (Preston curve; demographic transition).
+    const prosperity = Math.max(c("prosperityFloor"), wageOf(year) / lastWage);
+    const mortality = prosperity ** -c("mortalityPerProsperity");
+    const deathChance = new Float64Array(AGE_BANDS);
+    for (let band = 0; band < AGE_BANDS; band += 1)
+      deathChance[band] = Math.min(c("one"), modern[band]! * mortality);
+    const slack = (joblessOf(year) - meanJobless) / c("percent");
+    const birthsPerWoman =
+      c("birthsPerWomanYearAtOpening") *
+      prosperity ** -c("birthsPerProsperity") *
+      Math.max(c("zero"), c("one") - c("birthsPerJoblessShare") * slack);
+    return {
+      year,
+      deathChance,
+      birthsPerWoman,
+      arrivalPull: Math.max(
+        c("zero"),
+        c("one") - c("arrivalsPerJoblessShare") * slack,
+      ),
+      movePull: Math.max(
+        c("zero"),
+        c("one") - c("movesPerJoblessShare") * slack,
+      ),
+    };
+  });
+  if (countryYears.size >= c("worldsKept"))
+    countryYears.delete(countryYears.keys().next().value!);
+  countryYears.set(seed, rows);
+  return rows;
+}
+
+/* ------------------------------------------------------------- drawing */
+
+/** A standard normal number fixed by the seed and key (generation of what existed). */
+function seededNormal(seed: string, key: string): number {
+  const u = Math.max(Number.EPSILON, seededUnit(seed, `${key}:u`));
+  const v = seededUnit(seed, `${key}:v`);
+  return Math.sqrt(-c("two") * Math.log(u)) * Math.cos(c("two") * Math.PI * v);
+}
+
+const ORIGIN_START = ORIGINS.map((origin) => `originShare1925_${origin}`);
+const ORIGIN_SPREAD = ORIGINS.map((origin) => `originSpread1925_${origin}`);
+const ORIGIN_ARRIVALS = ORIGINS.map((origin) => `arrivalShare_${origin}`);
+const ORIGIN_BIRTHS = ORIGINS.map((origin) => `birthsRelative_${origin}`);
+
+/** The weight each age band carries among people who move, by its first year of age. */
+function moverWeight(band: number): number {
+  const age = band * AGE_BAND_YEARS + c("two");
+  const peak = c("moverPeakAge");
+  const width = c("moverAgeWidth");
+  const young = band < c("childBands") ? c("moverChildWeight") : c("one");
+  return young * Math.exp(-(((age - peak) / width) ** 2));
+}
+
+const moverWeights = (() => {
+  let kept: Float64Array | null = null;
+  return () => {
+    if (kept) return kept;
+    kept = new Float64Array(AGE_BANDS);
+    let total = 0;
+    for (let band = 0; band < AGE_BANDS; band += 1) {
+      kept[band] = moverWeight(band);
+      total += kept[band]!;
+    }
+    for (let band = 0; band < AGE_BANDS; band += 1) kept[band]! /= total;
+    return kept;
+  };
+})();
+
+/* ------------------------------------------------------------- the run */
+
+const towns = new Map<string, TownCentury>();
+
+function placeForm(geoid: string): string {
+  return placeRow(geoid)?.form ?? "none";
+}
+
+function startingSize(geoid: string, seed: string): number {
+  const form = placeForm(geoid) === "municipality" ? "Municipality" : "Place";
+  const land = placeLandKm2(geoid) ?? c(`medianLandKm2${form}`);
+  const level =
+    c(`logPeople1925AtOneKm2${form}`) +
+    c(`peoplePerLandElasticity${form}`) *
+      (Math.log(land) - Math.log(c("one") + land / c("landSaturationKm2"))) +
+    c(`logPeopleSpread${form}`) *
+      seededNormal(seed, `town-century:size:${geoid}`);
+  return Math.max(c("fewestPeople1925"), Math.exp(level));
+}
+
+/**
+ * The town's century, run once per world and place. Every town on the map has
+ * one (never unknown); `geoid` is the place's Census id as the map holds it.
+ */
+export function townCentury(geoid: string, seed: string): TownCentury {
+  const key = `${seed}|${geoid}`;
+  const known = towns.get(key);
+  if (known) return known;
+  const result = runTown(geoid, seed);
+  if (towns.size >= c("townsKept")) towns.delete(towns.keys().next().value!);
+  towns.set(key, result);
+  return result;
+}
+
+/** The strengths a run reads, looked up once per run rather than once a year. */
+function strengths<const N extends readonly string[]>(
+  names: N,
+): { readonly [K in N[number]]: number } {
+  const out: Record<string, number> = {};
+  for (const name of names) out[name] = c(name);
+  return out as { readonly [K in N[number]]: number };
+}
+
+function runTown(geoid: string, seed: string): TownCentury {
+  const k = strengths([
+    "adultShareOfBand15To19",
+    "ageShape1925BandRatio",
+    "agglomerationMoveRate",
+    "agglomerationScale",
+    "arrivalRate",
+    "arrivalsPerForeignBornShare",
+    "arrivalsPerPull",
+    "arrivalsPerSize",
+    "mostArrivalShare",
+    "childBands",
+    "foreignBornShare1925",
+    "foreignBornSpread1925",
+    "half",
+    "mostForeignBornShare",
+    "mostLeaveShare",
+    "motherFirstBand",
+    "motherLastBand",
+    "moveRateAtPull",
+    "naturalizedPerYear",
+    "noncitizenShareOfArrivals",
+    "noncitizenShareOfForeignBorn1925",
+    "one",
+    "referenceTownPeople",
+    "townPullSpread",
+    "zero",
+  ] as const);
+  const years = centuryYears(seed);
+  const size0 = startingSize(geoid, seed);
+  // 1925's ages: a young country, each band a share of the one below.
+  const bands = new Float64Array(AGE_BANDS);
+  {
+    const step = k.ageShape1925BandRatio;
+    let weight = 1;
+    let total = 0;
+    for (let band = 0; band < AGE_BANDS; band += 1) {
+      bands[band] = weight;
+      total += weight;
+      weight *= step;
+    }
+    for (let band = 0; band < AGE_BANDS; band += 1)
+      bands[band] = (bands[band]! / total) * size0;
+  }
+  // 1925's origins: the country's mix, each town's own spread from the seed.
+  const origins = new Float64Array(ORIGINS.length);
+  {
+    let total = 0;
+    ORIGINS.forEach((origin, i) => {
+      const share =
+        c(ORIGIN_START[i]!) *
+        Math.exp(
+          c(ORIGIN_SPREAD[i]!) *
+            seededNormal(seed, `town-century:origin:${origin}:${geoid}`),
+        );
+      origins[i] = share;
+      total += share;
+    });
+    for (let i = 0; i < origins.length; i += 1)
+      origins[i] = (origins[i]! / total) * size0;
+  }
+  let foreignBorn =
+    size0 *
+    k.foreignBornShare1925 *
+    Math.exp(
+      k.foreignBornSpread1925 *
+        seededNormal(seed, `town-century:foreign-born:${geoid}`),
+    );
+  foreignBorn = Math.min(foreignBorn, size0 * k.mostForeignBornShare);
+  let noncitizens = foreignBorn * k.noncitizenShareOfForeignBorn1925;
+  // The town's own pull on movers and arrivals (its setting, its harbor or
+  // crossroads): generation of what the place is, fixed for the century.
+  const pull =
+    k.townPullSpread * seededNormal(seed, `town-century:pull:${geoid}`);
+  const reference = k.referenceTownPeople;
+  const movers = moverWeights();
+  const childBands = k.childBands;
+  const motherFrom = k.motherFirstBand;
+  const motherTo = k.motherLastBand;
+  const populationByYear: number[] = [];
+  const originBirths = ORIGIN_BIRTHS.map((name) => c(name));
+  const originArrivals = ORIGIN_ARRIVALS.map((name) => c(name));
+
+  for (const year of years) {
+    let total = 0;
+    for (let band = 0; band < AGE_BANDS; band += 1) total += bands[band]!;
+    if (!(total > 0)) {
+      populationByYear.push(0);
+      continue;
+    }
+    // Births: women of mothering age (half of each band) times the year's rate.
+    let mothers = 0;
+    for (let band = motherFrom; band <= motherTo; band += 1)
+      mothers += bands[band]! * k.half;
+    const births = mothers * year.birthsPerWoman;
+    // Each origin's children, by its share of the town and how many children it has.
+    let weightTotal = 0;
+    const birthWeights = ORIGINS.map((_, i) => {
+      const w = origins[i]! * originBirths[i]!;
+      weightTotal += w;
+      return w;
+    });
+    // Deaths by band, then the year ages everyone: a fifth of each band
+    // moves up, the oldest band keeps its own.
+    let deaths = 0;
+    for (let band = 0; band < AGE_BANDS; band += 1) {
+      const died = bands[band]! * year.deathChance[band]!;
+      bands[band] = bands[band]! - died;
+      deaths += died;
+    }
+    for (let band = AGE_BANDS - 1; band >= 0; band -= 1) {
+      const up = band === AGE_BANDS - 1 ? 0 : bands[band]! / AGE_BAND_YEARS;
+      if (band < AGE_BANDS - 1) {
+        bands[band] = bands[band]! - up;
+        bands[band + 1] = bands[band + 1]! + up;
+      }
+    }
+    bands[0] = bands[0]! + births;
+    // Moves between towns: the town's pull and how big it already is
+    // (bigger towns draw more, with diminishing pull), in good years more.
+    const scale = Math.tanh(
+      Math.log(total / reference) / k.agglomerationScale,
+    );
+    const moveRate =
+      year.movePull *
+      (k.moveRateAtPull * pull + k.agglomerationMoveRate * scale);
+    const netMoves = Math.max(-total * k.mostLeaveShare, total * moveRate);
+    // Arrivals from abroad: the year's economy, the town's pull and size, and
+    // how many who came before already live there.
+    const foreignShare = foreignBorn / total;
+    const arrivals =
+      total *
+      Math.min(
+        k.mostArrivalShare,
+        k.arrivalRate *
+          year.arrivalPull *
+          Math.exp(
+            k.arrivalsPerPull * pull +
+              k.arrivalsPerSize * scale +
+              k.arrivalsPerForeignBornShare * foreignShare,
+          ),
+      );
+    for (let band = 0; band < AGE_BANDS; band += 1)
+      bands[band] = Math.max(
+        k.zero,
+        bands[band]! + (netMoves + arrivals) * movers[band]!,
+      );
+    // Origins: deaths and moves take each origin by its share; births and
+    // arrivals add by their own mixes.
+    const after = total - deaths + births + netMoves + arrivals;
+    const keepShare = Math.max(
+      k.zero,
+      (total - deaths + Math.min(0, netMoves)) / total,
+    );
+    for (let i = 0; i < origins.length; i += 1) {
+      origins[i] =
+        origins[i]! * keepShare +
+        (weightTotal > 0 ? (births * birthWeights[i]!) / weightTotal : 0) +
+        (Math.max(0, netMoves) * origins[i]!) / total +
+        arrivals * originArrivals[i]!;
+    }
+    // Born abroad: arrivals come in, people born abroad die and move with the
+    // town, and noncitizens naturalize.
+    const adultDeathShare = deaths / total;
+    foreignBorn = Math.max(
+      k.zero,
+      foreignBorn *
+        (k.one - adultDeathShare) *
+        (netMoves < 0 ? keepShare : 1) +
+        arrivals,
+    );
+    noncitizens = Math.max(
+      k.zero,
+      noncitizens *
+        (k.one - adultDeathShare - k.naturalizedPerYear) *
+        (netMoves < 0 ? keepShare : 1) +
+        arrivals * k.noncitizenShareOfArrivals,
+    );
+    foreignBorn = Math.min(foreignBorn, after);
+    noncitizens = Math.min(noncitizens, foreignBorn);
+    populationByYear.push(after);
+  }
+
+  // Day one: whole people, summing to the town's count.
+  const raw = Array.from(bands);
+  const total = raw.reduce((sum, n) => sum + n, 0);
+  const population = Math.max(k.one, Math.round(total));
+  const ageBands = wholeParts(raw, population);
+  const originTotal = Array.from(origins).reduce((sum, n) => sum + n, 0);
+  const originShares = Array.from(origins).map((n) => n / originTotal);
+  let adults = 0;
+  for (let band = 0; band < AGE_BANDS; band += 1)
+    adults += band < childBands ? 0 : ageBands[band]!;
+  // The 15-19 band is two-fifths adult.
+  adults += (ageBands[childBands - 1] ?? 0) * k.adultShareOfBand15To19;
+  adults = Math.round(adults);
+  const foreignBornShare = Math.min(k.one, foreignBorn / total);
+  const adultCitizenShare =
+    adults > 0
+      ? Math.min(
+          k.one,
+          Math.max(
+            k.zero,
+            k.one - (noncitizens / total) * (population / adults),
+          ),
+        )
+      : k.one;
+  return {
+    population,
+    ageBands,
+    originShares,
+    foreignBornShare,
+    adultCitizenShare,
+    adults,
+    householdShares: householdSharesOf(ageBands, years),
+    groupQuarters: groupQuartersOf(geoid, seed, ageBands, population),
+    populationByYear: populationByYear.map((n) => Math.round(n)),
+    firstYear: years[0]!.year,
+  };
+}
+
+/** Whole counts in proportion to `parts`, summing to `total` (largest remainders). */
+function wholeParts(parts: readonly number[], total: number): number[] {
+  const sum = parts.reduce((a, b) => a + b, 0);
+  if (!(sum > 0)) return parts.map((_, i) => (i === 0 ? total : 0));
+  const exact = parts.map((n) => (n / sum) * total);
+  const whole = exact.map(Math.floor);
+  let left = total - whole.reduce((a, b) => a + b, 0);
+  const order = exact
+    .map((n, i) => [n - Math.floor(n), i] as const)
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, i] of order) {
+    if (left <= 0) break;
+    whole[i] = (whole[i] ?? 0) + 1;
+    left -= 1;
+  }
+  return whole;
+}
+
+/**
+ * Household shapes from who lives in the town: the children need families
+ * (a share of them with one parent, more after jobless years), the old live
+ * alone more than the middle-aged, the young share a house, and the rest are
+ * couples. Shares of households, in `TOWN_HOUSEHOLD_SHAPES` order.
+ */
+function householdSharesOf(
+  ageBands: readonly number[],
+  years: readonly CenturyYear[],
+): number[] {
+  const childBands = c("childBands");
+  const youngTo = c("youngAdultLastBand");
+  const oldFrom = c("oldFirstBand");
+  let children = 0;
+  let young = 0;
+  let middle = 0;
+  let old = 0;
+  ageBands.forEach((n, band) => {
+    if (band < childBands - 1) children += n;
+    else if (band === childBands - 1) {
+      const adultPart = n * c("adultShareOfBand15To19");
+      children += n - adultPart;
+      young += adultPart;
+    } else if (band <= youngTo) young += n;
+    else if (band < oldFrom) middle += n;
+    else old += n;
+  });
+  const recent = years.slice(-c("recentYearsForFamilies"));
+  const recentPull =
+    recent.reduce((sum, year) => sum + year.movePull, 0) /
+    Math.max(1, recent.length);
+  const singleParentShare = Math.min(
+    c("mostSingleParentShare"),
+    c("singleParentShareOfFamilies") * (c("two") - recentPull),
+  );
+  const families = children / c("childrenPerFamily");
+  const singleParents = families * singleParentShare;
+  const coupleParents = families - singleParents;
+  let parents = singleParents + coupleParents * c("two");
+  // Parents come from the young and middle bands, in proportion.
+  const parentPool = young + middle;
+  parents = Math.min(parents, parentPool * c("mostParentShare"));
+  const youngLeft = young - parents * (parentPool > 0 ? young / parentPool : 0);
+  const middleLeft =
+    middle - parents * (parentPool > 0 ? middle / parentPool : 0);
+  const alone =
+    youngLeft * c("aloneShareYoung") +
+    middleLeft * c("aloneShareMiddle") +
+    old * c("aloneShareOld");
+  // Adults who neither live alone nor raise children live with a partner,
+  // or with housemates or other family (two to a household).
+  const youngNotAlone = youngLeft * (c("one") - c("aloneShareYoung"));
+  const middleNotAlone = middleLeft * (c("one") - c("aloneShareMiddle"));
+  const oldNotAlone = old * (c("one") - c("aloneShareOld"));
+  const sharing =
+    youngNotAlone * c("housemateShareYoung") +
+    middleNotAlone * c("housemateShareMiddle") +
+    oldNotAlone * c("housemateShareOld");
+  const housemates = sharing / c("two");
+  const couples =
+    (youngNotAlone + middleNotAlone + oldNotAlone - sharing) / c("two");
+  const counts = [alone, couples, coupleParents, singleParents, housemates].map(
+    (n) => Math.max(c("zero"), n),
+  );
+  const total = counts.reduce((a, b) => a + b, 0);
+  return total > 0
+    ? counts.map((n) => n / total)
+    : counts.map((_, i) => (i === 0 ? 1 : 0));
+}
+
+/**
+ * People in group quarters, by type: each type's share of the people it
+ * serves (the young for college housing and the military, the oldest for
+ * nursing homes, everyone for the rest), times how much of it the town hosts
+ * (a college, a prison or a base sits in some towns and not others: drawn once
+ * per world and place, generation of what the town is).
+ */
+function groupQuartersOf(
+  geoid: string,
+  seed: string,
+  ageBands: readonly number[],
+  population: number,
+): Record<GroupQuartersType, number> {
+  const youngFrom = c("childBands") - 1;
+  const youngTo = c("youngAdultLastBand");
+  let young = 0;
+  for (let band = youngFrom; band <= youngTo; band += 1)
+    young += ageBands[band]!;
+  const oldest = ageBands[AGE_BANDS - 1]! + ageBands[AGE_BANDS - 2]!;
+  const out = {} as Record<GroupQuartersType, number>;
+  let used = 0;
+  for (const type of GROUP_QUARTERS_TYPES) {
+    const served =
+      type === "college" || type === "military"
+        ? young
+        : type === "nursing"
+          ? oldest
+          : population;
+    const hosted = Math.exp(
+      c(`groupQuartersHostSpread_${type}`) *
+        seededNormal(seed, `town-century:group-quarters:${type}:${geoid}`) -
+        c(`groupQuartersHostSpread_${type}`) ** 2 / c("two"),
+    );
+    const count = Math.round(served * c(`groupQuartersShare_${type}`) * hosted);
+    out[type] = Math.max(0, Math.min(count, population - used));
+    used += out[type];
+  }
+  return out;
+}
+
+/* ------------------------------------------------------- a state's towns */
+
+let townsByState: ReadonlyMap<string, readonly string[]> | null = null;
+
+/** The towns on the map in a state (its key, "US-GA"), in map order. */
+export function stateTownIds(stateKey: string): readonly string[] {
+  if (!townsByState) {
+    const map = new Map<string, string[]>();
+    for (const row of allPlaces()) {
+      if (row.level !== "town") continue;
+      const state = placeStateKey(row.id);
+      if (!state) continue;
+      const list = map.get(state);
+      if (list) list.push(row.id);
+      else map.set(state, [row.id]);
+    }
+    townsByState = map;
+  }
+  return townsByState.get(stateKey) ?? [];
+}
+
+export interface PeopleSummary {
+  readonly population: number;
+  readonly adults: number;
+  /** In `ORIGINS` order, summing to 1. */
+  readonly originShares: readonly number[];
+  readonly foreignBornShare: number;
+  readonly adultCitizenShare: number;
+}
+
+const summaries = new Map<string, PeopleSummary>();
+
+/** A state's towns summed: its people, origins, share born abroad and citizen share of adults. Null for a key with no towns on the map. */
+export function stateTownsSummary(
+  stateKey: string,
+  seed: string,
+): PeopleSummary | null {
+  const key = `${seed}|${stateKey}`;
+  const known = summaries.get(key);
+  if (known) return known;
+  const ids = stateTownIds(stateKey);
+  if (!ids.length) return null;
+  let population = 0;
+  let adults = 0;
+  let foreignBorn = 0;
+  let citizens = 0;
+  const origins = ORIGINS.map(() => 0);
+  for (const id of ids) {
+    const town = townCentury(id, seed);
+    population += town.population;
+    adults += town.adults;
+    foreignBorn += town.foreignBornShare * town.population;
+    citizens += town.adultCitizenShare * town.adults;
+    town.originShares.forEach((share, i) => {
+      origins[i] = origins[i]! + share * town.population;
+    });
+  }
+  const summary: PeopleSummary = {
+    population,
+    adults,
+    originShares: origins.map((n) => (population > 0 ? n / population : 0)),
+    foreignBornShare: population > 0 ? foreignBorn / population : 0,
+    adultCitizenShare: adults > 0 ? citizens / adults : 1,
+  };
+  if (summaries.size >= c("worldsKept") * c("statesAndTerritoriesKept"))
+    summaries.delete(summaries.keys().next().value!);
+  summaries.set(key, summary);
+  return summary;
+}
+
+/** The age, whole years, of a person drawn from a town's own people at or above `youngest` (generation of who exists): a band by its count, then a year inside it. */
+export function townAgeDraw(
+  town: TownCentury,
+  unitBand: number,
+  unitYear: number,
+  youngest: number,
+  oldest = c("oldestBandLastAge"),
+): number {
+  let total = 0;
+  const weights = town.ageBands.map((n, band) => {
+    const from = band * AGE_BAND_YEARS;
+    const to = band === AGE_BANDS - 1 ? oldest : from + AGE_BAND_YEARS - 1;
+    const lo = Math.max(from, youngest);
+    const hi = Math.min(to, oldest);
+    const w = hi < lo ? 0 : (n * (hi - lo + 1)) / (to - from + 1);
+    total += w;
+    return [w, lo, hi] as const;
+  });
+  if (!(total > 0)) return youngest;
+  let point = unitBand * total;
+  for (const [w, lo, hi] of weights) {
+    if (w <= 0) continue;
+    point -= w;
+    if (point < 0) return lo + Math.min(hi - lo, Math.floor(unitYear * (hi - lo + 1)));
+  }
+  const last = weights.filter(([w]) => w > 0).at(-1)!;
+  return last[2];
+}

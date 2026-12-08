@@ -79,7 +79,6 @@ import {
   outsideLaborForce,
   placeGroupQuarters,
   placeReferencePopulation,
-  publishedPlaceReferencePopulation,
 } from "./gov-rules/place-population";
 import { PEOPLE_MIND_VERSION } from "./people-mind";
 import {
@@ -345,32 +344,24 @@ function wholeShares(exact: readonly number[]): number[] {
 
 /**
  * Each group-quarters type's residents in the opening's sample of `sample`
- * people (CTO, Nov 1: the count by place and type comes from the Census).
- * This world's count of a type is the Census count times the world's
- * population over the published one, never past the world's whole count;
- * the sample holds it in the sample's proportion, so the world's own count
- * cancels: the Census count times the sample over the published population
- * (or over the group-quarters total where that is larger). Empty where the
- * place has none.
+ * people: this world's count of the type in the town (its century,
+ * town-century.ts) in the sample's proportion of the town's people. Empty
+ * where the town has none.
  */
 function groupQuartersSample(
   place: CorePlace,
   sample: number,
+  seed: string,
 ): [GroupQuartersType, number][] {
-  const row = placeGroupQuarters(place.key);
-  const published = place.sourceGeoid
-    ? publishedPlaceReferencePopulation(place.sourceGeoid)?.value
+  const row = placeGroupQuarters(place.sourceGeoid, seed);
+  const people = place.sourceGeoid
+    ? placeReferencePopulation(place.sourceGeoid, seed)?.value
     : undefined;
-  if (
-    !row ||
-    !(row.total > p("zero")) ||
-    published === undefined ||
-    !(published > p("zero"))
-  )
+  if (!row || !(row.total > p("zero")) || !people || !(people > p("zero")))
     return [];
   const whole = wholeShares(
     GROUP_QUARTERS_TYPES.map(
-      (type) => (row.byType[type] * sample) / Math.max(published, row.total),
+      (type) => (row.byType[type] * sample) / Math.max(people, row.total),
     ),
   );
   return GROUP_QUARTERS_TYPES.flatMap((type, i) =>
@@ -616,11 +607,11 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     currentDate: startedAt,
     jurisdictions: [...jurisdictions.values()],
   });
-  const mix = householdMixForJurisdiction(town);
+  const mix = householdMixForJurisdiction(town, options.seed);
   const source = estimatedSource(
     startedAt,
     `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
-    `Generated opening cohort at ${startedAt}; ${mix.basis} household mix held from ACS 2020–2024, identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
+    `Generated opening cohort at ${startedAt}; household mix from the town's own century (${mix.basis}), identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
   );
   stopgap("SG-P8-family-network-coverage");
   const gaps = new Set<string>([
@@ -840,7 +831,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   // college housing, prisons, nursing homes, barracks and other quarters is
   // part of its population, so their share of the sample is carved out of
   // the same draw, and households are drawn for the rest only.
-  const quartersSample = groupQuartersSample(place, minimumPeople);
+  const quartersSample = groupQuartersSample(place, minimumPeople, options.seed);
   const quartersPeople = quartersSample.reduce(
     (sum, [, count]) => sum + count,
     p("zero"),
@@ -859,7 +850,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   // passes it over (src/bench/world.ts `passOver`).
   const everyShape = mix.shares.some(([, share]) => share > p("zero"))
     ? mix.shares.filter(([, share]) => share > p("zero"))
-    : householdMixForJurisdiction(null).shares;
+    : householdMixForJurisdiction(null, options.seed).shares;
   const playerAge = options.playerAge;
   const playerSex =
     options.playerGender === "female" || options.playerGender === "male"

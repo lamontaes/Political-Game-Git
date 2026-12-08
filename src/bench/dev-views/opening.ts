@@ -17,7 +17,6 @@
 import { coreAPI, personOrFillIn } from "../../core2/state";
 import { realLocalities } from "../../core2/places";
 import {
-  publishedPlaceReferencePopulation,
   placeReferencePopulation,
 } from "../../core2/gov-rules/place-population";
 import { townWorkplaceWeights } from "../../core2/modules/jobs";
@@ -213,7 +212,6 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
   const geoid = place?.sourceGeoid;
   const rows: OpeningRow[] = [];
   if (geoid) {
-    const published = publishedPlaceReferencePopulation(geoid);
     const world = placeReferencePopulation(geoid, core.seed);
     const key = `world-place-population:${geoid}`;
     rows.push(
@@ -221,10 +219,10 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
         "town.population",
         "People in town",
         world
-          ? `${shown(world.value)} (published ${shown(published?.value)})`
+          ? shown(world.value)
           : "none",
         {
-          source: published?.source,
+          source: world?.source,
           drawKey: `${key}: ${shown(worldOffsetUnit(core.seed, key))}`,
         },
       ),
