@@ -8,7 +8,6 @@
     "src/core2/world-base-rates.ts",
     "src/core2/scene-replies.ts",
     "src/core2/shares.ts",
-    "src/core2/labor-facts.ts",
     "src/core2/union-rate.ts",
     "src/core2/condition-pack.ts",
     "src/core2/gov-rules/place-population.ts",
@@ -806,6 +805,7 @@
         "src/core2/modules/business.ts",
         "src/core2/modules/macro.ts",
         "src/core2/business-module-id.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/regional-model.ts",
         "src/core2/pay-by-quarter.ts",
         "src/core2/modules/regional.ts",
@@ -853,6 +853,7 @@
       "paths": [
         "src/core2/shared-time.ts",
         "src/core2/work-closeness.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/country-law.ts",
         "src/core2/country-model.ts",
         "src/core2/country-opening.ts",

@@ -15,8 +15,6 @@
 /tests/src/core2/scene-replies.ts @lamontaes
 /src/core2/shares.ts @lamontaes
 /tests/src/core2/shares.ts @lamontaes
-/src/core2/labor-facts.ts @lamontaes
-/tests/src/core2/labor-facts.ts @lamontaes
 /src/core2/union-rate.ts @lamontaes
 /tests/src/core2/union-rate.ts @lamontaes
 /src/core2/condition-pack.ts @lamontaes
@@ -784,6 +782,8 @@
 /tests/src/core2/shared-time.ts @lamontaes
 /src/core2/work-closeness.ts @lamontaes
 /tests/src/core2/work-closeness.ts @lamontaes
+/src/core2/labor-facts.ts @lamontaes
+/tests/src/core2/labor-facts.ts @lamontaes
 /src/core2/country-law.ts @lamontaes
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
