@@ -116,6 +116,7 @@ import {
   STAFF_ROLES,
   type StaffRow,
 } from "../press-staff";
+import type { CountedNewsGroup } from "../counted-news-views";
 import {
   stancesOf,
   viewOf,
@@ -5676,6 +5677,20 @@ export function attackOutlet(
   return id;
 }
 
+/** Each outlet's followers in the counted groups, kept by the day's group list. */
+interface AudienceWeights {
+  readonly weighted: readonly {
+    readonly group: CountedNewsGroup;
+    readonly followers: number;
+    readonly allFollowers: number;
+  }[];
+  readonly total: number;
+}
+const audienceWeights = new WeakMap<
+  readonly CountedNewsGroup[],
+  Map<string, AudienceWeights>
+>();
+
 /** The audience already counted by the desk, distributed across its groups. */
 function countedNewsAudience(
   api: CoreAPI,
@@ -5703,23 +5718,40 @@ function countedNewsAudience(
     1,
     outletsHere(api).filter((o) => o.kind === outlet.kind).length,
   );
-  const groups = countedNewsGroups(api).filter(
-    (group) =>
-      group.placeId === outlet.placeId || (national && group.placeId === town),
-  );
-  // Each counted group's adults by the same rule as the full people, at
-  // each age and the nation's habit (`followLikelihood`).
-  const followers = (_count: number, byAge: ReadonlyMap<number, number>) =>
-    [...byAge].reduce(
-      (sum, [age, mass]) => sum + mass * followLikelihood(outlet.kind, age, 0),
-      0,
-    ) / (national ? Math.max(1, national.sides.length) : own);
-  const weighted = groups.map((group) => ({
-    group,
-    followers: followers(group.count, group.byAge),
-    allFollowers: followers(group.audienceCount, group.audienceByAge),
-  }));
-  const total = weighted.reduce((sum, row) => sum + row.allFollowers, 0);
+  const allGroups = countedNewsGroups(api);
+  // The groups' followers of an outlet are the same for every story it
+  // prints while the groups are (countedNewsGroups keeps one list a day).
+  const held =
+    audienceWeights.get(allGroups) ?? new Map<string, AudienceWeights>();
+  audienceWeights.set(allGroups, held);
+  const key = `${outlet.id}|${outlet.kind}|${outlet.placeId}|${outlet.tier}|${own}|${town}`;
+  let weights = held.get(key);
+  if (!weights) {
+    const groups = allGroups.filter(
+      (group) =>
+        group.placeId === outlet.placeId ||
+        (national && group.placeId === town),
+    );
+    // Each counted group's adults by the same rule as the full people, at
+    // each age and the nation's habit (`followLikelihood`).
+    const followers = (_count: number, byAge: ReadonlyMap<number, number>) =>
+      [...byAge].reduce(
+        (sum, [age, mass]) =>
+          sum + mass * followLikelihood(outlet.kind, age, 0),
+        0,
+      ) / (national ? Math.max(1, national.sides.length) : own);
+    const weighted = groups.map((group) => ({
+      group,
+      followers: followers(group.count, group.byAge),
+      allFollowers: followers(group.audienceCount, group.audienceByAge),
+    }));
+    weights = {
+      weighted,
+      total: weighted.reduce((sum, row) => sum + row.allFollowers, 0),
+    };
+    held.set(key, weights);
+  }
+  const { weighted, total } = weights;
   if (total <= 0) return [];
   const delivered =
     (printed.receivedCounted * namedReaders) / printed.receivedNamed;
