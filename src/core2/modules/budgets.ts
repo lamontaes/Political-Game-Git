@@ -2618,7 +2618,12 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     .sort((a, b) => b.date.localeCompare(a.date));
   const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const keyOf = (l: WithholdingLine) => `${l.level}|${l.tax}`;
+  // A line is its government's tax: a worker can owe two cities' income taxes
+  // on one paycheck (where they live and where they work), so the level alone
+  // would read one city's line against the other's as a change of law
+  // (Aldora, Georgia, seed 35649d4b…: twelve state workers "felt" the city
+  // income tax land every payday).
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.jurisdiction}|${l.tax}`;
   const now = new Set(record.lines.map(keyOf));
   // A line comes and goes with the size of the pay: a short week under the
   // withholding floor takes nothing at that level, and the next full week
@@ -2664,8 +2669,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
-    (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
-      0) / r.paidMinor;
+    (r.lines.find((l) => keyOf(l) === keyOf(of))?.minor ?? 0) / r.paidMinor;
   landTaxChange(api, {
     personId: record.personId,
     obligationId: record.id,
