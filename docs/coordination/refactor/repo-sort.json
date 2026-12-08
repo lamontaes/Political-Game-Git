@@ -5508,6 +5508,7 @@
     "src/core2/kernel/rng.ts",
     "src/core2/kernel/sha256.ts",
     "src/core2/knowledge-retention.ts",
+    "src/core2/labor-facts.ts",
     "src/core2/labor-past.ts",
     "src/core2/law-reach/applied.ts",
     "src/core2/law-reach/group-a-bargaining.ts",

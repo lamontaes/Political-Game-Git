@@ -8,6 +8,7 @@
     "src/core2/world-base-rates.ts",
     "src/core2/scene-replies.ts",
     "src/core2/shares.ts",
+    "src/core2/labor-facts.ts",
     "src/core2/union-rate.ts",
     "src/core2/condition-pack.ts",
     "src/core2/gov-rules/place-population.ts",

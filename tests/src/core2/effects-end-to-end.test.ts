@@ -247,18 +247,20 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
         { placeId: string; date: string } | undefined;
       expect(cause, `${where}: ${causeId}`).toBeDefined();
       expect(cause!.placeId, `${where}: ${causeId}`).toBe(web!.placeId);
-      // The research's size is a share a point above 4% unemployment, so the
-      // link raises the rate only above it.
+      // The research's size is a share a point above the place's own
+      // unemployment when the web opened, so the link raises the rate only
+      // above that opening level.
       const unemployment = web!.values[CAUSE]!;
-      expect(unemployment, `${where}: ${web!.id}`).toBeGreaterThan(4);
-      // Each link's effect is its researched size for each point above 4%.
+      const opened = web!.bases[CAUSE]!;
+      expect(unemployment, `${where}: ${web!.id}`).toBeGreaterThan(opened);
+      // Each link's effect is its researched size for each point above it.
       for (const key of links) {
         const link = WEB_LINKS.find((row) => row.key === key)!;
         const sizes = [
           link.size!,
           ...Object.values(link.sizeByPlace ?? {}).map((row) => row.size),
         ];
-        const perPoint = web!.effects[key]! / (unemployment - 4);
+        const perPoint = web!.effects[key]! / (unemployment - opened);
         expect(
           sizes.some((size) => Math.abs(size - perPoint) < 1e-9),
           `${where}: ${key} ${perPoint}`,

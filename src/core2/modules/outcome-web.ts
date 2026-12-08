@@ -43,7 +43,7 @@ import {
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreEventInput, CoreModule, CoreState } from "../types";
 import { townMetrics, WORLD_METRICS_MODULE_ID } from "./world-metrics";
-import { JOBS_MODULE_ID, laborGroupShares } from "./jobs";
+import { JOBS_MODULE_ID, laborGroupShares } from "../labor-facts";
 import { townFiguresByPlace } from "../housing-reads";
 import { schoolMeasure } from "../school-measures";
 import { propertyTaxRateInForce } from "../housing-reads";
