@@ -116,7 +116,6 @@ import {
   STAFF_ROLES,
   type StaffRow,
 } from "../press-staff";
-import type { CountedNewsGroup } from "../counted-news-views";
 import {
   stancesOf,
   viewOf,
@@ -5676,6 +5675,8 @@ export function attackOutlet(
   followCache.delete(api.state);
   return id;
 }
+
+type CountedNewsGroup = ReturnType<typeof countedNewsGroups>[number];
 
 /** Each outlet's followers in the counted groups, kept by the day's group list. */
 interface AudienceWeights {
