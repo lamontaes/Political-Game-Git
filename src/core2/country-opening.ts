@@ -12,7 +12,7 @@ import {
   type CountryStateOpening,
 } from "./country-model";
 import type { MacroParameter } from "./macro-model";
-import { worldStateAndLocalSpendingPerResident } from "./budget-world-base";
+import { worldStateAndLocalSpendingPerResident } from "./budgets-reads";
 import type { LawInForceAnswer } from "./laws-in-force";
 import { REGIONS, REGION_STATES } from "./regional-model";
 

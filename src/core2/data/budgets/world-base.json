@@ -11,16 +11,19 @@
     },
     "payrollTaxReachOverAveragePay": {
       "value": 1.097919,
+      "role": "coefficient",
       "tag": "ESTIMATED",
       "citation": "Payroll taxes collected for each worker over the employee's and employer's shares on the average pay (self-employment tax and pay above the average raise it). Calibration only: U.S. Treasury Monthly Treasury Statement, fiscal 2025 receipts and outlays, over the same July 2025 wage bill a resident times the nation's residents. The published statement was deleted once these strengths were taken."
     },
     "taxableSpendingShareOfWages": {
       "value": 0.843318,
+      "role": "coefficient",
       "tag": "ESTIMATED",
       "citation": "What the general sales tax reaches for each dollar of the wage bill: state general sales tax collected over each state's general rate times its wage bill, summed over the states with a sales tax. Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\")."
     },
     "homeValueOverWages": {
       "value": 7.079222,
+      "role": "coefficient",
       "tag": "ESTIMATED",
       "citation": "Value of the homes property tax reaches for each dollar of the wage bill: state and local property tax over each state's effective rate (ACS 2020-2024) times its wage bill. Calibration only: Census Bureau state and local government finances, fiscal 2022, carried to fiscal 2025 by NASBO's all-funds growth (factor 1.1506), each line's national average a resident over the wage bill a resident in July 2025 (158,542,000 payroll jobs times $36.47 an hour times 1,800 hours, over 340,110,988 residents: $30,601). The published tables were deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\")."
     },
@@ -53,7 +56,7 @@
       "spendingMix": {
         "administration": 0.032813,
         "corrections": 0.021339,
-        "fire": 0.0,
+        "fire": 0,
         "healthAndHospitals": 0.071646,
         "higherEducation": 0.107001,
         "highways": 0.046561,
@@ -186,16 +189,19 @@
   "federalDebt": {
     "heldOverRevenue": {
       "value": 5.784142,
+      "role": "opening",
       "tag": "ESTIMATED",
       "citation": "The nation's debt held by the public over a year of its revenue: the world's opening debt is this many years of its own federal revenue. Calibration only: Treasury Debt to the Penny, September 30, 2025, over fiscal 2025 receipts (Monthly Treasury Statement, Table 9). The published statement was deleted once this strength was taken."
     },
     "intragovernmentalOverHeld": {
       "value": 0.248561,
+      "role": "opening",
       "tag": "ESTIMATED",
       "citation": "Debt the government owes its own trust funds for each dollar held by the public: the part of the total debt the debt limit counts that the public does not hold. Calibration only: Debt to the Penny, December 31, 2025."
     },
     "limitOverTotal": {
       "value": 1.067144,
+      "role": "opening",
       "tag": "ESTIMATED",
       "citation": "The statutory debt limit over the total debt at the opening, until an act sets the limit: the room the opening statute leaves. Calibration only: P.L. 119-21 sec. 72001's limit over the total public debt on December 31, 2025 (Debt to the Penny)."
     }

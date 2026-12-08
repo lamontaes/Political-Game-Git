@@ -11,6 +11,7 @@
   },
   "macroThousand": {
     "value": 1000,
+    "role": "coefficient",
     "tag": "SOURCED",
     "citation": "Thousands scale, for series published in thousands."
   },
