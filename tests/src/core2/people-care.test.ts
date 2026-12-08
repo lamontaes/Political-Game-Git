@@ -12,6 +12,7 @@ import {
 import { careNeedOf, healthReport } from "../../../src/core2/modules/health";
 import { discretionaryHours } from "../../../src/core2/modules/work";
 import { coreAPI } from "../../../src/core2/state";
+import { actHours } from "../../../src/core2/day-hours";
 import { parameter } from "../../../src/core2/parameters";
 import { generatedOpening } from "../../../src/core2/generated-world";
 import type { CoreState, PersonState } from "../../../src/core2/types";
@@ -89,7 +90,12 @@ describe("caring for a grown relative at home", () => {
           row.actor.discretionaryEligibleV1 !== false &&
           !core.data.discretionaryIneligibleTiersV1?.includes(row.actor.tier) &&
           discretionaryHours(coreAPI(core), row.actor.id) >=
-            parameter("careHours");
+            actHours(
+              coreAPI(core),
+              row.actor,
+              core.data.actions.find((action) => action.effect === "care")!,
+              row.kin.id,
+            );
         expect(
           offered,
           `${where}: care for ${row.kin.id} by ${row.actor.id} (need ${row.need}, free hours ${discretionaryHours(coreAPI(core), row.actor.id)})`,

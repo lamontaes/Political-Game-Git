@@ -50,30 +50,6 @@
     "status": "resolved"
   },
   {
-    "id": "SG-P8-param-careHours",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 179,
-    "whatItFakes": "Prototype half-hour bounded family-care offer; not the ATUS population-average duration.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established. Resolved by P15 part 2b (OPUS-PEOPLE, 2026-10-10): careHours is now ESTIMATED from the 2025 ATUS caregiving time per participant-day (2.23 hours), as the CTO directed.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "An identified empirical range checked by an instrument-matched or activity-plan-matched calibration test; no parameter bound inferred from an unrelated outcome. Done Oct 12 (OPUS-CORE): careHours = 2.23, SOURCED from BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population eng…",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-P8-param-civicHours",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 186,
-    "whatItFakes": "ATUS organization/civic activity is aggregated across nonparticipants; one hour is a prototype offer duration, not an observed population average.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "An identified empirical range checked by an instrument-matched or activity-plan-matched calibration test; no parameter bound inferred from an unrelated outcome. Done Oct 12 (OPUS-CORE): civicHours = 2.18, SOURCED from BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population eng…",
-    "status": "resolved"
-  },
-  {
     "id": "SG-P8-param-stressBaseline",
     "kind": "uncalibrated-tunable",
     "file": "src/core2/data/parameters.json",
@@ -509,20 +485,6 @@
     "addedAt": "2026-10-09",
     "replacement": "Recorded compensation contract/cadence/laws, equivalent partition and amount/remainder conservation; separate revenue/consumption contracts.",
     "status": "open"
-  },
-  {
-    "id": "SG-P8-work-time-reserve",
-    "kind": "uncalibrated-time-plan",
-    "file": "src/core2/data/parameters.json",
-    "line": 1205,
-    "whatItFakes": "Every worker reserves one estimated sleep length (8.7 hours, the ATUS 2025 employed-adult average) and one waking recovery length (5.16 hours); neither varies by the person's age, job or children at home.",
-    "why": "Sleep reserve is planned, not observed; full education/care/consumption/primary-activity diary is absent.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Each person's sleep reserve from their own ATUS group (age, employed or not, a child under 18 at home: BLS ATUS 2025 Tables 8B and 8C, data/research/core/atus-2025-sleep.json), read per person by work.ts discretionaryHours and free-block.ts; builder item core-sleep-reserve-by-person. Until then workSleepReserveHours is ESTIMATED at 8.7 (employed midpoint, spread 8.56 to 8.83) and restDayHours at 5.16 (ATUS 2025 Table 3, spread 3.89 to 7.39 by age), both checked by scripts/research/core-parameters-check.ts; ATUS participant durations would be needed for a per-sitting rest length (core-recovery-hours-per-offer).",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T5"
   },
   {
     "id": "SG-P8-work-result-retention",

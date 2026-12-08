@@ -34,7 +34,6 @@ import {
   CLOSENESS,
   closenessBetween,
   homeTogether,
-  homeWorkIds,
   homeUpkeep,
   knownThroughRecords,
   metThrough,
@@ -42,6 +41,7 @@ import {
   tieHoursLost,
 } from "../closeness";
 import type { ModuleRow } from "../module-data";
+import { currentWorkIds } from "../work-reads";
 import { careNeedOf } from "./health";
 import { GRIEF, griefToday, recordDeath, withGrief } from "../grief";
 import { ENCOUNTERS } from "../encounters";
@@ -337,7 +337,10 @@ function shareHomeTime(api: CoreAPI): void {
         // shorter of their home days, by whether they are family.
         const together = homeTogether(core as CoreState, a.id, b.id, family);
         // The work that kept each from home, by record, for the trace.
-        const work = [...homeWorkIds(core, a.id), ...homeWorkIds(core, b.id)];
+        const work = [
+          ...currentWorkIds(core, a.id),
+          ...currentWorkIds(core, b.id),
+        ];
         pairs.push({ a: a.id, b: b.id, family, ...together, work });
         api.relationship(
           a.id,
@@ -388,24 +391,39 @@ function dependents(
 ): { id: string; need: number }[] {
   const rows: { id: string; need: number }[] = [];
   const zero = api.parameter("zero");
-  const today = makeIsoDate(api.state.date);
   for (const id of actor.familyIds) {
-    const other = api.state.people.get(id);
-    if (!other?.alive || other.householdId !== actor.householdId) continue;
-    const years =
-      daysBetween(makeIsoDate(other.birthDate), today) /
-      api.parameter("daysPerMeanYear");
-    const childNeed =
-      api.parameter("one") - years / api.parameter("householdChildAgeYears");
-    // A child needs care by age. A grown relative needs it by health, and how
-    // much of it this person gives follows how close the two are.
-    const need =
-      childNeed > zero
-        ? childNeed
-        : careNeedOf(api.state, id) * closenessBetween(api.state, actor.id, id);
+    const need = dependentNeed(api, actor, id);
     if (need > zero) rows.push({ id, need });
   }
   return rows;
+}
+
+/**
+ * How much care one relative at home asks of this person today, from 0 to
+ * 1: a child by age, a grown relative by health and by how close the two
+ * are. Zero for anyone not living at home or not alive.
+ */
+export function dependentNeed(
+  api: Pick<CoreAPI, "state" | "parameter">,
+  actor: Readonly<PersonState>,
+  otherId: string,
+): number {
+  const zero = api.parameter("zero");
+  const other = api.state.people.get(otherId);
+  if (!other?.alive || other.householdId !== actor.householdId) return zero;
+  const years =
+    daysBetween(makeIsoDate(other.birthDate), makeIsoDate(api.state.date)) /
+    api.parameter("daysPerMeanYear");
+  const childNeed =
+    api.parameter("one") - years / api.parameter("householdChildAgeYears");
+  // A child needs care by age. A grown relative needs it by health, and how
+  // much of it this person gives follows how close the two are.
+  const need =
+    childNeed > zero
+      ? childNeed
+      : careNeedOf(api.state, otherId) *
+        closenessBetween(api.state, actor.id, otherId);
+  return Math.max(zero, need);
 }
 
 /** The relatives a person's records name as their parents. */

@@ -8,13 +8,11 @@
  * Run: node --import tsx scripts/research/core-parameters-check.ts
  */
 import pew from "../../data/research/core/pew-2006-family-contact.json" with { type: "json" };
-import atus from "../../data/research/core/atus-2025-sleep.json" with { type: "json" };
 import laws from "../../data/research/core/state-law-adoption-dates-2025.json" with { type: "json" };
 import cps from "../../data/research/core/cps-asec-2023-mobility.json" with { type: "json" };
 import spring from "../../data/research/core/spring-2017-kin-proximity.json" with { type: "json" };
 import coppock from "../../data/research/core/coppock-2020-ad-persuasion.json" with { type: "json" };
 import corruption from "../../data/research/core/corruption-bands-2014.json" with { type: "json" };
-import timeUse from "../../src/core2/data/time-use-reference.json" with { type: "json" };
 import core from "../../src/core2/data/parameters.json" with { type: "json" };
 import past from "../../src/core2/data/past/parameters.json" with { type: "json" };
 import moves from "../../src/core2/data/moves/parameters.json" with { type: "json" };
@@ -68,40 +66,6 @@ check(
     tag: "ESTIMATED",
     low: round(contact.everyDay.outOfTown / contact.everyDay.inTown),
     high: round(perYear("outOfTown") / perYear("inTown")),
-  },
-);
-
-// ATUS 2025: the employed-adult midpoint and its two ends.
-const sleep = atus.sleepingHoursPerDay;
-check(
-  "parameters.json",
-  "workSleepReserveHours",
-  (core as Record<string, Row>).workSleepReserveHours,
-  {
-    value: round(
-      (sleep.employedWithHouseholdChild.value +
-        sleep.employedNoHouseholdChild.value) /
-        2,
-      1,
-    ),
-    tag: "ESTIMATED",
-    low: sleep.employedWithHouseholdChild.value,
-    high: sleep.employedNoHouseholdChild.value,
-  },
-);
-const leisure = timeUse.rows.map(
-  (row) => row.hoursPerDiaryDay.leisureAndSports.value,
-);
-check(
-  "parameters.json",
-  "restDayHours",
-  (core as Record<string, Row>).restDayHours,
-  {
-    value: timeUse.rows.find((row) => row.cohort.startsWith("Total"))!
-      .hoursPerDiaryDay.leisureAndSports.value,
-    tag: "ESTIMATED",
-    low: Math.min(...leisure),
-    high: Math.max(...leisure),
   },
 );
 
