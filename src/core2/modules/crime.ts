@@ -140,7 +140,21 @@ export function householdExposure(
 
 /** The arrest strength of each age band (one table with public safety's arrests). */
 const OFFENDING_AGES = safety.ageProfile.bands;
-const HARDSHIP = data.offending.hardshipByIncomeFifth;
+/** The middle of the five income fifths. */
+const MIDDLE_FIFTH = 2;
+const FIFTHS = [0, 1, 2, 3, 4];
+/**
+ * Each income fifth's hardship: offending moves by the hardship strength per
+ * fifth below the middle, scaled so the nation's five equal fifths average 1
+ * (data/crime/victimization.json `offending`).
+ */
+const HARDSHIP = (() => {
+  const pull = FIFTHS.map((fifth) =>
+    Math.exp(-data.offending.hardshipLogPerFifth * (fifth - MIDDLE_FIFTH)),
+  );
+  const mean = pull.reduce((a, b) => a + b, 0) / pull.length;
+  return pull.map((value) => value / mean);
+})();
 
 /**
  * One person's offending weight: their age band's arrest strength times their
@@ -608,8 +622,6 @@ function run(api: CoreAPI): void {
   api.stopgap("SG-CORE-crime-exposure-marginals");
   // stopgapId: SG-CORE-crime-offenders
   api.stopgap("SG-CORE-crime-offenders");
-  // stopgapId: SG-CORE-crime-offending-income-proxy
-  api.stopgap("SG-CORE-crime-offending-income-proxy");
   // stopgapId: SG-CORE-crime-arrests
   api.stopgap("SG-CORE-crime-arrests");
   // stopgapId: SG-WEB-crime-justice-links-unread
