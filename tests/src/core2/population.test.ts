@@ -131,13 +131,17 @@ describe("real-place one-time population import", () => {
     const byId = new Map(opening.people.map((person) => [person.id, person]));
     const checkedShapes = new Set<string>();
     for (const [index, household] of drawnHouseholds(opening).entries()) {
+      // The households are drawn from the world's own century (its seed),
+      // as buildPopulation draws them.
       const skeleton = townHouseholdSkeleton(
         context.seed,
         place.context.jurisdiction.id,
         index,
+        undefined,
+        seed,
       );
       const inputs = townHouseholdPeople(
-        context,
+        { ...context, worldSeed: seed },
         place.context.jurisdiction.id,
         index,
       );
