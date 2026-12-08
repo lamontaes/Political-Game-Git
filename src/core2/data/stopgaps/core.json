@@ -110,7 +110,7 @@
     "kind": "aggregate-voters",
     "file": "src/core2/opening-voter-groups.ts",
     "line": 1,
-    "whatItFakes": "Counted adults in the town vote as one group per age band: eligible voters are the count times the place's ACS 2020\u20132024 citizen share of adults blended with the state's CPS 2024 share for the band, turnout is the state's CPS 2024 citizen turnout (national rows where no state row exists, as for the island areas), and every group starts with its county's 2024 presidential two-party margin as its lean (the state's in Alaska, which reports by house district).",
+    "whatItFakes": "Counted adults in the town vote as one group per age band: eligible voters are the count times the place's ACS 2020–2024 citizen share of adults blended with the state's CPS 2024 share for the band, turnout is the state's CPS 2024 citizen turnout (national rows where no state row exists, as for the island areas), and every group starts with its county's 2024 presidential two-party margin as its lean (the state's in Alaska, which reports by house district).",
     "why": "In a two-level town only about 60 named people vote individually; elections need the counted population to vote from its own records (PLAY's report on GOV's elections). Resolved by the one-electorate change (owner, Oct 14, 2026): the groups are deleted; every counted adult votes from their own record and place in the town's lean order (src/core2/electorate.ts), counted votes are scaled by the place's ACS citizen share (src/core2/electorate-places.ts citizenShareOf), and CPS 2024 turnout is a check in src/core2/electorate.test.ts, not an input.",
     "addedBy": "OPUS-CORE",
     "addedAt": "2026-10-12",
@@ -628,17 +628,5 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
-    "id": "SG-CORE-crime-offending-income-proxy",
-    "kind": "estimated-data",
-    "file": "src/core2/modules/crime.ts",
-    "line": 525,
-    "whatItFakes": "How strongly a household's income fifth moves its people's offending is read from the BJS gradient of violent victimization by income (data/crime/victimization.json `offending.hardshipByIncomeFifth`), on the ground that offenders and victims are mostly the same neighbors; no study of offending by income is read.",
-    "why": "Only victimization tables by income were in the record when crime levels were moved off the published rates (Dec 7, 2026).",
-    "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "An offending-by-family-income strength from a register or panel study (for example Swedish register data on family income and violent offending, or the NLSY97 self-reported offending by income), stored as the hardship strength.",
-    "status": "open"
   }
 ]

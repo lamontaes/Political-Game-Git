@@ -469,7 +469,7 @@
     "file": "src/core2/data/laws/reach-group-a.json",
     "line": 617,
     "whatItFakes": "Child access prevention records the storage duty on every adult in a household with a child, not only gun owners.",
-    "why": "Gun ownership isn't recorded. Resolved Oct 16: each household keeps a firearm or not by its own draw against its state's survey rate (RAND 2020, `firearm-ownership.ts`), counted households by the same rate as a group, and the storage duty reaches only adults in owning households with a child.",
+    "why": "Gun ownership isn't recorded. Resolved Oct 16, and since Dec 8 each household keeps a firearm or not by its own pull (its place's crowding, its income fifth, its head's risk and the crime it met) against its own line (`firearm-ownership.ts`), counted groups in the share their own records give, and the storage duty reaches only adults in owning households with a child.",
     "addedBy": "OPUS-GOV (sub-agent A)",
     "addedAt": "2026-10-12",
     "replacement": "PEOPLE: firearm ownership on households (from survey rates by state, seeded per household at generation).",

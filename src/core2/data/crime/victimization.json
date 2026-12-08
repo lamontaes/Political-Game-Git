@@ -102,6 +102,7 @@
   "reportPoliceActionWeight": {
     "value": 1,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How strongly a victim's expectation that the police will act (the share of reports the place's police clear) moves them to report: at weight 1, a department that clears every report doubles the harm's pull to report against one that clears none. 'Police would not or could not help' is among the leading reasons victims give for not reporting (BJS, Victimizations Not Reported to the Police, 2006-2010, NCJ 238536). Spread 0.5 to 2."
   },
   "householdExposure": {
@@ -168,13 +169,17 @@
     }
   },
   "offending": {
-    "about": "Who offends in a place: every person 12 or older, weighted by their age band's arrest strength (the age profile in src/core2/data/public-safety/parameters.json `ageProfile.bands`, one table for both engines) times their household's hardship strength by income fifth (poorest first). The weights are relationship strengths: how strongly age and money move offending, not a level.",
-    "hardshipByIncomeFifth": [1.359, 0.983, 1.009, 0.779, 0.87],
+    "about": "Who offends in a place: every person 12 or older, weighted by their age band's arrest strength (the age profile in src/core2/data/public-safety/parameters.json `ageProfile.bands`, one table for both engines) times their household's hardship: the pull of being poorer, exp(-strength x (fifth - middle)), scaled so the nation's five equal fifths average 1. The weights are relationship strengths: how strongly age and money move offending, not a level.",
+    "hardshipLogPerFifth": 0.376,
     "hardshipSource": {
       "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Criminal Victimization, 2024 (NCJ 310547), table 3 (violent victimization by household income), cut into national fifths of persons (see personExposure below): the gradient of violent victimization by income, used for offending because offenders and victims are mostly the same neighbors.",
-      "asOf": "2024-12-31"
-    },
-    "stopgapId": "SG-CORE-crime-offending-income-proxy"
+      "citation": "How strongly a family's income moves its children's offending: Sariaslan, Larsson, D'Onofrio, Långström and Lichtenstein (2014), Childhood family income, adolescent violent criminality and substance misuse: quasi-experimental total population study, British Journal of Psychiatry 205(4):286-290 (Swedish register data on every child born 1989 to 1993): those from the lowest fifth of family income were convicted of violent crime about 4.5 times as often as those from the highest, ln 4.5 over four fifths. The study finds much of the gradient is shared family background, which the world's household fifth carries with it.",
+      "asOf": "2014-10-01",
+      "spread": {
+        "low": 0.2,
+        "high": 0.45,
+        "unit": "log of offending per income fifth"
+      }
+    }
   }
 }

@@ -228,16 +228,95 @@
         "citation": "Range of class prices."
       }
     },
-    "permitHolderShare": {
+    "firearmKeepStrength": {
+      "value": 2.65,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a household is pulled toward keeping a gun before its place, money, head and the crime it met move it: the pull at one resident a square mile, the middle income fifth, a head of middling risk and no crime met; a household keeps a gun when its pull reaches its own line, so a group keeps them in the share 1 - exp(-pull). Fitted once so a household at 2,000 residents a square mile (about the density the middle American lives at) and otherwise in the middle keeps a gun in 44 percent of cases (Gallup, Guns, 2023: 44 to 45 percent of households report a gun at home). That share and the RAND state estimates (Schell et al., State-Level Estimates of Household Firearm Ownership, TL-354, 2020) are checks in tests (tests/src/core2/firearm-ownership.test.ts), never values the game reads.",
+      "estimatedFrom": "A strength on the world's own causes (src/core2/firearm-ownership.ts).",
+      "spread": {
+        "low": 2.0,
+        "high": 3.3,
+        "unit": "pull at one resident a square mile",
+        "citation": "Gallup and Pew household shares, 2017 to 2023, 40 to 46 percent."
+      }
+    },
+    "firearmDensityElasticity": {
+      "value": 0.2,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a crowded place lowers the pull toward keeping a gun: the pull falls as the place's residents a square mile to this power. Fitted to Pew Research Center, America's Complex Relationship With Guns (June 2017): 46 percent of rural, 28 percent of suburban and 19 percent of urban adults own a gun, read across the roughly 200-fold density gap between a rural and an urban place.",
+      "spread": {
+        "low": 0.12,
+        "high": 0.28,
+        "unit": "elasticity of the pull on residents a square mile",
+        "citation": "Household rather than personal ownership, and other density cuts, move the gradient within this range."
+      }
+    },
+    "firearmLogPerIncomeFifth": {
+      "value": 0.17,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly money moves the pull toward keeping a gun, per income fifth above or below the middle (log of the pull): Pew Research Center (June 2017) and Gallup find ownership roughly doubles from the lowest family incomes to the highest, ln 2 over four fifths.",
+      "spread": {
+        "low": 0.08,
+        "high": 0.25,
+        "unit": "log of the pull per income fifth"
+      }
+    },
+    "firearmLogPerRiskLevel": {
+      "value": 0.1,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "citation": "How strongly a head of household who takes chances is pulled more toward keeping a gun, per level of the risk trait (-2 to 2). No study gives a trait strength on this scale; kept small so place and money lead.",
+      "spread": {
+        "low": 0,
+        "high": 0.25,
+        "unit": "log of the pull per trait level"
+      }
+    },
+    "firearmPerVictimization": {
       "value": 0.25,
       "tag": "ESTIMATED",
-      "citation": "Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States 2023: about 21 million permit holders against about 80 million adult gun owners.",
-      "estimatedFrom": "Share of adults (21 and older) in firearm-owning households who hold a permit where one is required.",
+      "role": "coefficient",
+      "citation": "How much each crime a household has met raises its pull toward keeping or carrying a gun: Hauser and Kleck (2013), Guns and Fear: A One-Way Street?, Crime and Delinquency 59(2): fear of crime moves people to acquire guns; Kleck, Kovandzic and Bellows (2016) find victimization raises defensive gun ownership. The size per victimization is an estimate within the studies' range.",
       "spread": {
         "low": 0.1,
+        "high": 0.5,
+        "unit": "added share of the pull per victimization met"
+      }
+    },
+    "carryStrength": {
+      "value": 0.888,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly an adult 21 or older in a gun home is pulled toward carrying one, before their risk, the crime their household met and the permit's cost move it. Fitted once so the middle adult, with the permit law's fee and class against the middle household's income per adult, carries in 25 percent of cases (Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States 2023: about 21 million permit holders against about 80 million gun owners). That share is a check in tests, never a value the game reads.",
+      "spread": {
+        "low": 0.5,
+        "high": 1.4,
+        "unit": "pull"
+      }
+    },
+    "carryLogPerRiskLevel": {
+      "value": 0.2,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "citation": "How strongly an adult who takes chances is pulled more toward carrying, or toward buying a handgun of their own, per level of the risk trait.",
+      "spread": {
+        "low": 0,
         "high": 0.4,
-        "unit": "share of adult gun-household members",
-        "citation": "CPRC state-by-state permit rates."
+        "unit": "log of the pull per trait level"
+      }
+    },
+    "carryPriceWeight": {
+      "value": 16,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a permit's cost against a household's monthly income per adult lowers the pull to carry: exp(-weight x cost / income). Fitted to Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States (2016): each $10 more in fees lowers the share of adults with a permit by about 0.4 percentage points (about 5 percent of holders), read at the middle household's income per adult.",
+      "spread": {
+        "low": 8,
+        "high": 30,
+        "unit": "per share of a month's income"
       }
     },
     "permitRampShare": {
@@ -256,17 +335,22 @@
       "tag": "SOURCED",
       "citation": "Most states issue concealed carry permits for four to five years (Giffords Law Center, Concealed Carry, 2024)."
     },
-    "handgunPurchaseRate": {
-      "value": 0.03,
+    "handgunBuyStrength": {
+      "value": 0.163,
       "tag": "ESTIMATED",
-      "citation": "ATF and NICS data: about 5 million handgun purchases a year among about 80 million gun owners; young adults buy less.",
-      "estimatedFrom": "Yearly share of 18-to-20-year-olds in firearm-owning households who buy a handgun from a private seller where no age limit applies.",
+      "role": "coefficient",
+      "citation": "How strongly a young adult in a gun home is pulled toward buying a handgun of their own over the years from 18 to 21, per unit of their household's pull toward keeping one. Fitted once so the middle household's young adult buys in 9 percent of cases over the three years (ATF and NICS: about 5 million handgun purchases a year among about 80 million owners, young adults buying less, about 3 percent a year). That rate is a check in tests, never a value the game reads.",
       "spread": {
-        "low": 0.015,
-        "high": 0.05,
-        "unit": "share per year",
-        "citation": "NICS handgun checks by age."
+        "low": 0.08,
+        "high": 0.28,
+        "unit": "buy pull per unit of household pull"
       }
+    },
+    "handgunBuyWindowMonths": {
+      "value": 36,
+      "tag": "SOURCED",
+      "role": "law",
+      "citation": "The months from 18 to 21 over which the young-adult handgun pull builds (the federal and permit age of 21 closes the window)."
     },
     "handgunPriceMinor": {
       "value": 50000,

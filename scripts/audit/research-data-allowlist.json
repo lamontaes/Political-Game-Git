@@ -46,6 +46,10 @@
       "reason": "Raw JOLTS monthly turnover rates by industry and state (2001 to 2019), the evidence behind the job-turnover parameters (docs/pool/items/world-job-turnover-far-below-jolts.md). Its only reader was the roadmap M1-04 check, which since 0a0d2b3ea5 tests causes by record and no longer reads the state's recorded bands."
     },
     {
+      "file": "data/research/justice/bop-federal-offenses-2026.json",
+      "reason": "The Bureau of Prisons' sentenced population by offense: the check the federal courts' stock is held to in tests/src/core2/federal-courts.test.ts. The federal courts engine makes its own stock from the nation's offending and the statutes (Dec 8, 2026), so no game code reads the table."
+    },
+    {
       "file": "data/research/justice/money-bail-2026.json",
       "reason": "Raw source the game does not read directly: source cited by data/laws/justice/lw17-person-landings.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },

@@ -140,7 +140,21 @@ export function householdExposure(
 
 /** The arrest strength of each age band (one table with public safety's arrests). */
 const OFFENDING_AGES = safety.ageProfile.bands;
-const HARDSHIP = data.offending.hardshipByIncomeFifth;
+/** The middle of the five income fifths. */
+const MIDDLE_FIFTH = 2;
+const FIFTHS = [0, 1, 2, 3, 4];
+/**
+ * Each income fifth's hardship: offending moves by the hardship strength per
+ * fifth below the middle, scaled so the nation's five equal fifths average 1
+ * (data/crime/victimization.json `offending`).
+ */
+const HARDSHIP = (() => {
+  const pull = FIFTHS.map((fifth) =>
+    Math.exp(-data.offending.hardshipLogPerFifth * (fifth - MIDDLE_FIFTH)),
+  );
+  const mean = pull.reduce((a, b) => a + b, 0) / pull.length;
+  return pull.map((value) => value / mean);
+})();
 
 /**
  * One person's offending weight: their age band's arrest strength times their
@@ -608,8 +622,6 @@ function run(api: CoreAPI): void {
   api.stopgap("SG-CORE-crime-exposure-marginals");
   // stopgapId: SG-CORE-crime-offenders
   api.stopgap("SG-CORE-crime-offenders");
-  // stopgapId: SG-CORE-crime-offending-income-proxy
-  api.stopgap("SG-CORE-crime-offending-income-proxy");
   // stopgapId: SG-CORE-crime-arrests
   api.stopgap("SG-CORE-crime-arrests");
   // stopgapId: SG-WEB-crime-justice-links-unread
@@ -689,4 +701,49 @@ export function crimeChange(api: CoreAPI, placeId: string): number {
   if (!start) return 0;
   const met = recent.reduce((n, r) => n + r.perHousehold, 0);
   return met / (start * recent.length) - 1;
+}
+
+/**
+ * The crime a place's households have met since the world opened: each full
+ * household's count of victimizations, and each counted group's count (its
+ * households together), read from the month rows and the groups' tallies.
+ * Read once a day.
+ */
+export interface CrimeMet {
+  readonly households: ReadonlyMap<string, number>;
+  readonly groups: ReadonlyMap<string, number>;
+}
+const metReads = new WeakMap<
+  object,
+  { date: string; byPlace: Map<string, CrimeMet> }
+>();
+const NO_CRIME: CrimeMet = { households: new Map(), groups: new Map() };
+
+export function crimeMet(api: CoreAPI, placeId: string): CrimeMet {
+  if (!core(api).modules.has(CRIME_MODULE_ID)) return NO_CRIME;
+  let read = metReads.get(api.state);
+  if (!read || read.date !== api.state.date)
+    metReads.set(
+      api.state,
+      (read = { date: api.state.date, byPlace: new Map() }),
+    );
+  const held = read.byPlace.get(placeId);
+  if (held) return held;
+  const households = new Map<string, number>();
+  const groups = new Map<string, number>();
+  for (const row of crimeMonths(api, placeId))
+    for (const victim of row.victims ?? [])
+      households.set(
+        victim.householdId,
+        (households.get(victim.householdId) ?? 0) + 1,
+      );
+  for (const row of table(api, "tallies").query("byPlace", [
+    placeId,
+  ]) as unknown as { groupId: string; counts: Record<string, number> }[]) {
+    const n = Object.values(row.counts ?? {}).reduce((a, b) => a + b, 0);
+    groups.set(row.groupId, (groups.get(row.groupId) ?? 0) + n);
+  }
+  const met = { households, groups };
+  read.byPlace.set(placeId, met);
+  return met;
 }
