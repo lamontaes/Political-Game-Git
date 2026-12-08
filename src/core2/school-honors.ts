@@ -43,7 +43,7 @@ import {
 } from "./school-outcomes";
 import type { CoreAPI, CoreState, PersonId } from "./types";
 import { weekdayOf } from "./kernel/dates";
-import { ownLine } from "./firearm-ownership";
+import { stableHash } from "./kernel/ids";
 import { placeCounty } from "./place-map";
 
 export const SCHOOL_HONOR_EVENT = data.event;
@@ -249,6 +249,12 @@ export function crownWinners(
     crowned: ranked.slice(0, winners),
     total: ranked.reduce((n, s) => n + s.weight, 0),
   };
+}
+
+/** A student's own seeded line for an honor: the pull that must build before they win it (a unit exponential read at their stable key). */
+function seniorLine(seed: string, key: string): number {
+  const hex = stableHash(`${seed}:honor:${key}`).slice(0, 12);
+  return -Math.log(1 - Number.parseInt(hex, 16) / 16 ** 12);
 }
 
 /** A student's pull toward a pull honor: the strength times the exponential of their honor score. Pure. */
@@ -467,7 +473,7 @@ export function decideSchoolHonors(
           students,
           score,
           api.parameter(honor.pull!.strengthParameter),
-          (s) => ownLine(api, `honor:${honor.key}:${s.id}:${startYear}`),
+          (s) => seniorLine(core.seed, `${honor.key}:${s.id}:${startYear}`),
           carried,
         );
         carry.put({
