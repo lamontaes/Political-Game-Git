@@ -137,7 +137,7 @@ export function coarsePlace(
     worldEmploymentFactor(seed, startedAt),
   );
   const workers = rows.reduce((sum, row) => sum + row.workers, 0);
-  const weights = townWorkplaceWeights(jurisdictionId);
+  const weights = townWorkplaceWeights(jurisdictionId, { seed, startedAt });
   const weightTotal = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,

@@ -19,8 +19,11 @@ import {
   type Role,
   type Workplace,
 } from "./town-workplaces";
-import { townEmploymentMix, townWorkplaceWeights } from "./town-employment-mix";
-import { TOWN_EMPLOYMENT_META } from "./reference/town-employment.generated";
+import {
+  TOWN_INDUSTRY_SOURCE,
+  townEmploymentMix,
+  townWorkplaceWeights,
+} from "./town-employment-mix";
 import {
   nationalMedianAnnualWage,
   townJobRate,
@@ -339,7 +342,7 @@ export function openingEmploymentFromRecordedRoles(
     employmentTarget += row.target;
   }
 
-  const weights = townWorkplaceWeights(town);
+  const weights = townWorkplaceWeights(town, world);
   const sourceWeight = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(p("zero"), value),
     p("zero"),
@@ -588,7 +591,7 @@ export function openingEmploymentFromRecordedRoles(
       hourlyMinor: Math.round(hourlyMinor),
       source: estimatedSource(
         world.currentDate,
-        `${TOWN_EMPLOYMENT_META.countyBusinessPatterns.source} ${TOWN_EMPLOYMENT_META.publicEmployment.source} ${TOWN_PAY_SHAPE_SOURCE} ${data.source.citations.join("; ")} ${quota.source}`,
+        `${TOWN_INDUSTRY_SOURCE} ${TOWN_PAY_SHAPE_SOURCE} ${data.source.citations.join("; ")} ${quota.source}`,
         `${data.source.estimatedFrom} Role template ${template.role.id}, employer ${template.organization.id}; cohort target ${selected.target} for ${selected.key}. ${rate ? `SOC ${rate.soc}, percentile ${rate.percentile}, the nation's pay for the work` : "National same-occupation median proxy; no local wage measurement"}. Hours retain the recorded role estimate. BLS age-band median tenure, spread within the band (an exponential at that median, the worker's place in it a generation fact), bounded by adulthood and by an employer founding recorded before the opening; start ${startedAt}. Initial generated assignment, not an application, offered vacancy, acceptance or future hiring decision.`,
       ),
     });
@@ -608,7 +611,7 @@ export function openingEmploymentFromRecordedRoles(
     receipt: {
       tag: "ESTIMATED",
       version: data.version,
-      basis: townEmploymentMix(town).basis,
+      basis: townEmploymentMix(town, world).basis,
       denominator:
         "Generated resident age cohorts times supplied ACS employed/civilian-age population where Armed Forces detail exists; ACS older bins use reported age population with that limitation. Missing county cells use national CPS employed/civilian-noninstitutional population times a tunable scale. The generated denominator is an initialization proxy, not observed local employment or inferred unemployment.",
       employmentTarget,

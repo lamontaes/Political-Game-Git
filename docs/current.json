@@ -3955,6 +3955,24 @@
       "now": "src/core2/housing-mortgages.ts boughtYearOf: the year an owner bought comes from its own pay",
       "when": "2026-12-08",
       "why": "Owner, Dec 7: no real figures in the game. The ACS shares of when owners moved in are deleted."
+    },
+    {
+      "old": "src/core2/reference/town-employment.generated.ts",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: the work a town's counties grew in this world from 1925, the country's shift as the world's own output per job grew (data/jobs/industry-growth.json, fitted to the 1929 and 2025 record as calibration only) and each county's own 1925 base of farming, mining and manufacturing",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "scripts/source/regional-money/export-town-employment.ts",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: nothing exports the county and state employment tables; the world grows each town's work",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "data/source/county-business-patterns",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: the county employment table is deleted; county spread in the 1930 and 1940 record calibrates how far a county's 1925 base strays from the country's",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
     }
   ]
 }

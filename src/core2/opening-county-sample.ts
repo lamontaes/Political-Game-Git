@@ -175,8 +175,8 @@ export function withCountySample(
     workers.push(...list.slice(0, Math.floor(list.length * rate)));
   }
   workers.sort((a, b) => a.id.localeCompare(b.id));
-  const sectors = [...countySectorEmployment(county.geoid)].sort((a, b) =>
-    a[0].localeCompare(b[0]),
+  const sectors = [...countySectorEmployment(county.geoid, input)].sort(
+    (a, b) => a[0].localeCompare(b[0]),
   );
   const total = sectors.reduce((n, [, jobs]) => n + jobs, 0);
   const employment = new Map<
