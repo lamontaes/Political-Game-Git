@@ -3,11 +3,13 @@
   "goodTimeDaysPerYear": {
     "value": 54,
     "tag": "SOURCED",
+    "role": "law",
     "citation": "18 U.S.C. 3624(b): up to 54 days of credit for each year of a sentence over one year; a term of a year or less is served in full."
   },
   "recordStrength": {
     "value": 0.29,
     "tag": "ESTIMATED",
+    "role": "coefficient",
     "citation": "How far each prior arrest moves a federal term up the statute's range (the place is 1 - exp(-strength x priors)): the federal guidelines place most defendants low in a statute's range, criminal history category I at the bottom (U.S. Sentencing Guidelines chapters 4 and 5), so the federal courts move up the range more slowly than a state court's grid. Fitted once so the federal prison stock the world's own flow rests at, all groups together, sits near the Bureau of Prisons' sentenced population by offense (Bureau of Prisons, Offenses, 2026); that stock is a check in tests, never a value the game reads.",
     "spread": {
       "low": 0.1,
@@ -20,13 +22,13 @@
       "statute": "21 U.S.C. 841(b)(1)(C): distribution of a controlled substance, no quantity threshold, up to 20 years.",
       "minMonths": 0,
       "maxMonths": 240,
-      "caseStrength": 0.00007631
+      "caseStrength": 7.631e-5
     },
     "Weapons": {
       "statute": "18 U.S.C. 922(g) and 924(a)(8): possession by a prohibited person, up to 15 years.",
       "minMonths": 0,
       "maxMonths": 180,
-      "caseStrength": 0.00003844
+      "caseStrength": 3.844e-5
     },
     "Immigration": {
       "statute": "8 U.S.C. 1326(a): reentry after removal, up to 2 years.",
@@ -38,19 +40,19 @@
       "statute": "18 U.S.C. 2252(a)(2) and (b)(1): receipt or distribution of child sexual abuse material, 5 to 20 years.",
       "minMonths": 60,
       "maxMonths": 240,
-      "caseStrength": 0.00001437
+      "caseStrength": 1.437e-5
     },
     "Fraud": {
       "statute": "18 U.S.C. 1343: wire fraud, up to 20 years.",
       "minMonths": 0,
       "maxMonths": 240,
-      "caseStrength": 0.00002446
+      "caseStrength": 2.446e-5
     },
     "Robbery": {
       "statute": "18 U.S.C. 2113(a): bank robbery, up to 20 years.",
       "minMonths": 0,
       "maxMonths": 240,
-      "caseStrength": 0.000006016
+      "caseStrength": 6.016e-6
     }
   },
   "caseStrengthSource": {

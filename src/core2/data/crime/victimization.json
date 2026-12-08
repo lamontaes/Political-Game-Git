@@ -102,6 +102,7 @@
   "reportPoliceActionWeight": {
     "value": 1,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "How strongly a victim's expectation that the police will act (the share of reports the place's police clear) moves them to report: at weight 1, a department that clears every report doubles the harm's pull to report against one that clears none. 'Police would not or could not help' is among the leading reasons victims give for not reporting (BJS, Victimizations Not Reported to the Police, 2006-2010, NCJ 238536). Spread 0.5 to 2."
   },
   "householdExposure": {
