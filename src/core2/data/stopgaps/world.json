@@ -1158,15 +1158,14 @@
     "status": "open"
   },
   {
-    "id": "SG-WORLD-housing-shelter-beds-national",
+    "id": "SG-WORLD-housing-shelter-pace-estimated",
     "kind": "partial-model",
-    "file": "src/core2/housing-homeless.ts",
-    "line": 159,
-    "whatItFakes": "A place's shelter beds are the nation's year-round beds per 10,000 people (HUD 2025 Housing Inventory Count) times its own people.",
-    "why": "No world funds or builds shelters through its budgets yet; the per-state bed table was a real figure per place and was deleted (owner, Dec 7, 2026).",
-    "addedBy": "F5 housing helper (claude/project-thread-0s4qy8)",
-    "addedAt": "2026-12-07",
-    "replacement": "The beds the place's and state's own budgets and charities fund, opened and closed by their spending and the homelessness they see.",
+    "file": "src/core2/housing-shelter-beds.ts",
+    "whatItFakes": "A place's shelter beds close a set share of the gap to its people without a home each month (housingShelterBuildPerMonth while too few, housingShelterRetirePerMonth while too many), not the beds its own budget, churches and charities choose to fund.",
+    "why": "The beds now grow from the town's own homelessness, in the past and in play (CTO, Dec 8, 2026: \"have the century grow them in response to the town's own simulated evictions and homelessness, so day one has beds\"); no budget line or charity funds a shelter yet, so the pace of building is an estimate.",
+    "addedBy": "F5 labor thread (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "The beds the place's and state's budgets and its charities fund, opened and closed by their spending against the homelessness they see.",
     "status": "open"
   },
   {
