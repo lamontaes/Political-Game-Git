@@ -58,17 +58,5 @@
     "addedAt": "2026-12-08",
     "replacement": "An assault carries an encounter record (who started it, where, and whether the place left a way out) written by the crime engine from the people and places involved, and the charging decision reads it; the state studies' claim share becomes a check in tests.",
     "status": "open"
-  },
-  {
-    "id": "SG-JUSTICE-federal-prison-flows",
-    "kind": "estimated-data",
-    "file": "src/core2/modules/federal-courts.ts",
-    "line": 130,
-    "whatItFakes": "Federal prison admissions and mean months are the Sentencing Commission's published table, the opening stock is the Bureau of Prisons' published count by offense, and the share of each year's stock that stays (federalStayShare* in src/core2/data/parameters.json) is derived from both: the nation's federal prisons hold the real population, not what the world's own federal cases and judges produced since 1925.",
-    "why": "The federal courts run as results for the nation (skill nation), with no federal case flow of their own; not reached in the Dec 7, 2026 real-figures pass.",
-    "addedBy": "f7-crime",
-    "addedAt": "2026-12-07",
-    "replacement": "Federal admissions from the world's own federal prosecutions (the national crime the world's people commit, the federal law in force and federal judges' records), the stock from the history run since 1925, with the Commission and Bureau figures as checks in tests and the mandatory-minimum effect kept as a strength.",
-    "status": "open"
   }
 ]

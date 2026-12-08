@@ -167,14 +167,38 @@ export function countedSentence(
     stateKey,
     STATUTE[offense] ?? "crime:vandalism",
   );
-  const min = range?.minMonths ?? 0;
-  const max = range?.maxMonths ?? 0;
-  const position = 1 - Math.exp(-p(api, "sentenceRecordStrength") * priors);
+  return sentenceFromRange(
+    api,
+    range?.minMonths ?? 0,
+    range?.maxMonths ?? 0,
+    priors,
+    pleaShare,
+    { statute: STATUTE[offense] ?? "" },
+  );
+}
+
+/**
+ * The sentence the court gives a convicted batch under a statutory range in
+ * months: the place in the range its prior arrests earn, cut by the plea
+ * discount for the share that pleads; the batch's terms spread around that
+ * (one rule for the states' courts and the federal courts, each court with
+ * its own strength for how far a record moves a term up the range).
+ */
+export function sentenceFromRange(
+  api: CoreAPI,
+  min: number,
+  max: number,
+  priors: number,
+  pleaShare: number,
+  cited: Record<string, string> = {},
+  recordStrength = p(api, "sentenceRecordStrength"),
+): CountedSentence {
+  const position = 1 - Math.exp(-recordStrength * priors);
   const months =
     (min + (max - min) * position) *
     (1 - p(api, "pleaDiscount") * Math.max(0, Math.min(1, pleaShare)));
   const reasons: Record<string, number | string> = {
-    statute: STATUTE[offense] ?? "",
+    ...cited,
     rangeMinMonths: min,
     rangeMaxMonths: max,
     priors,
