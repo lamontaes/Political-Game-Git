@@ -18,7 +18,7 @@
  */
 import shelterData from "./data/housing/shelter-beds.json" with { type: "json" };
 import { currentCloseness, levelFromHours } from "./closeness";
-import { openingClosenessHours } from "./opening-closeness";
+import { openingClosenessHours } from "./opening-ties";
 import { stopgap } from "./stopgaps";
 import {
   householdCash,

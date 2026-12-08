@@ -12,7 +12,6 @@ import {
   temperedHours,
   tieAfter,
 } from "./closeness";
-import { openingClosenessHours } from "./opening-closeness";
 import { validateCompactChoice } from "./compact-choice";
 import { bookkeeping } from "./bookkeeping";
 import { index, queueRelationshipDetail, retainLog } from "./decision-detail";
@@ -117,7 +116,7 @@ import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { moveLivingShare } from "./cost-of-living";
 import { CORE_API_VERSION, CORE_SCHEMA_VERSION, DEFAULT_DATA } from "./data";
 import { parameter, parameterValues } from "./parameters";
-import { openingTiesOf } from "./opening-ties";
+import { openingClosenessHours, openingTiesOf } from "./opening-ties";
 import {
   isExplicitlyControlledPersonV1,
   prepareControlledActTraceV1,

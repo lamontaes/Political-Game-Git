@@ -1034,6 +1034,8 @@
 /tests/src/core2/school-*.ts @lamontaes
 /src/core2/private-tuition-reenroll.ts @lamontaes
 /tests/src/core2/private-tuition-reenroll.ts @lamontaes
+/src/core2/private-tuition-reads.ts @lamontaes
+/tests/src/core2/private-tuition-reads.ts @lamontaes
 /src/core2/residents*.ts @lamontaes
 /tests/src/core2/residents*.ts @lamontaes
 /src/core2/population.ts @lamontaes
@@ -1050,6 +1052,8 @@
 /tests/src/core2/mind-*.ts @lamontaes
 /src/core2/closeness.ts @lamontaes
 /tests/src/core2/closeness.ts @lamontaes
+/src/core2/care-need.ts @lamontaes
+/tests/src/core2/care-need.ts @lamontaes
 /src/core2/family-origin.ts @lamontaes
 /tests/src/core2/family-origin.ts @lamontaes
 /src/core2/encounters.ts @lamontaes
@@ -1524,8 +1528,12 @@
 /tests/src/core2/modules/public-safety.ts @lamontaes
 /src/core2/modules/crime.ts @lamontaes
 /tests/src/core2/modules/crime.ts @lamontaes
+/src/core2/crime-offending.ts @lamontaes
+/tests/src/core2/crime-offending.ts @lamontaes
 /src/core2/modules/police-patrol.ts @lamontaes
 /tests/src/core2/modules/police-patrol.ts @lamontaes
+/src/core2/patrol-reads.ts @lamontaes
+/tests/src/core2/patrol-reads.ts @lamontaes
 /src/core2/modules/corruption.ts @lamontaes
 /tests/src/core2/modules/corruption.ts @lamontaes
 /src/core2/modules/justice-reads.ts @lamontaes
@@ -1538,6 +1546,8 @@
 /tests/src/core2/low-level-offenses.ts @lamontaes
 /src/core2/firearm-ownership.ts @lamontaes
 /tests/src/core2/firearm-ownership.ts @lamontaes
+/src/core2/firearm-reads.ts @lamontaes
+/tests/src/core2/firearm-reads.ts @lamontaes
 /src/core2/public-safety.ts @lamontaes
 /tests/src/core2/public-safety.ts @lamontaes
 /tests/src/core2/modules/crime.test.ts @lamontaes

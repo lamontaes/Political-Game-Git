@@ -9,7 +9,7 @@ import { piecesInput, piecesSource } from "../../support/core-pieces-fixture";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
-import { openingClosenessHours } from "../../../src/core2/opening-closeness";
+import { openingClosenessHours } from "../../../src/core2/opening-ties";
 import { ownUpkeep, reserveHours } from "../../../src/core2/day-hours";
 import { willOf } from "../../../src/core2/estates";
 import type {

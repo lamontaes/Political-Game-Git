@@ -1000,7 +1000,9 @@
         "src/core2/resident-schooling.ts",
         "src/core2/heard-claims.ts",
         "src/core2/world-poverty.ts",
-        "src/core2/person-state.ts"
+        "src/core2/person-state.ts",
+        "src/core2/care-need.ts",
+        "src/core2/opening-ties.ts"
       ],
       "paths": [
         "src/core2/modules/people.ts",
@@ -1056,6 +1058,7 @@
         "src/core2/opening-public-schools.ts",
         "src/core2/school-*.ts",
         "src/core2/private-tuition-reenroll.ts",
+        "src/core2/private-tuition-reads.ts",
         "src/core2/residents*.ts",
         "src/core2/population.ts",
         "src/core2/nativity.ts",
@@ -1064,6 +1067,7 @@
         "src/core2/emotion.ts",
         "src/core2/mind-*.ts",
         "src/core2/closeness.ts",
+        "src/core2/care-need.ts",
         "src/core2/family-origin.ts",
         "src/core2/encounters.ts",
         "src/core2/sitting-closeness.ts",
@@ -1535,19 +1539,25 @@
         "src/core2/modules/corruption.ts",
         "src/core2/justice-law.ts",
         "src/core2/firearm-ownership.ts",
-        "src/core2/justice-parameters.ts"
+        "src/core2/justice-parameters.ts",
+        "src/core2/patrol-reads.ts",
+        "src/core2/firearm-reads.ts",
+        "src/core2/crime-offending.ts"
       ],
       "paths": [
         "src/core2/modules/justice.ts",
         "src/core2/modules/public-safety.ts",
         "src/core2/modules/crime.ts",
+        "src/core2/crime-offending.ts",
         "src/core2/modules/police-patrol.ts",
+        "src/core2/patrol-reads.ts",
         "src/core2/modules/corruption.ts",
         "src/core2/modules/justice-reads.ts",
         "src/core2/modules/federal-courts.ts",
         "src/core2/justice-*.ts",
         "src/core2/low-level-offenses.ts",
         "src/core2/firearm-ownership.ts",
+        "src/core2/firearm-reads.ts",
         "src/core2/public-safety.ts",
         "tests/src/core2/modules/crime.test.ts",
         "tests/src/core2/federal-courts.test.ts",

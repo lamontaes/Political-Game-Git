@@ -33,7 +33,7 @@ import {
   metThrough,
   tieHoursLost,
 } from "../closeness";
-import { openingClosenessHours } from "../opening-closeness";
+import { openingClosenessHours } from "../opening-ties";
 import type { ModuleRow } from "../module-data";
 import { currentWorkIds } from "../work-reads";
 import { dependentNeed } from "../day-hours";
