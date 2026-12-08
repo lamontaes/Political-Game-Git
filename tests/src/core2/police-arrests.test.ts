@@ -5,9 +5,9 @@
  * offense with a victim name the crime engine's month record they followed,
  * and their defendants add up to that record's crimes reported to police,
  * times the share the police clear: 1 - exp(-strength x the police hours the
- * lines paid that month per crime reported). The realized clearance lands
- * near the FBI's published shares it was fitted to (a check, never a value
- * the game reads), and more hours a report clear more. A place drawn from all
+ * lines paid that month per crime reported). Each strength clears the FBI's
+ * published share at the hours it was fitted at (a check, never a value the
+ * game reads), and more hours a report clear more. A place drawn from all
  * 56; a place with no police hours, or no reported crime in the months run,
  * is passed over and named.
  */
@@ -47,11 +47,21 @@ const FOLLOWS = [
   { offense: "burglary", crime: "burglary", fbi2019: 0.138 },
   { offense: "property", crime: "other-property", fbi2019: 0.174 },
 ] as const;
-/** Reports of one offense over the months run before its cleared share is compared with the FBI's. */
-const MIN_REPORTS_FOR_A_SHARE = 10;
+/**
+ * The patrol hours a reported crime gets at the national staffing the
+ * strengths were fitted at (see each strength's citation).
+ */
+const FITTED_HOURS_PER_REPORT = 198;
 
-it("more police hours a report clear a larger share of each offense", () => {
-  for (const { offense } of FOLLOWS) {
+it("each strength clears the FBI's published share at the hours it was fitted at, and more hours clear more", () => {
+  // The calibration check, on the relationship and not on one world: a
+  // drawn town's own staffing and reports may leave it far from the
+  // national share, as real towns are.
+  for (const { offense, fbi2019 } of FOLLOWS) {
+    expect(clearedShare(offense, FITTED_HOURS_PER_REPORT)).toBeCloseTo(
+      fbi2019,
+      3,
+    );
     expect(clearedShare(offense, 0)).toBe(0);
     expect(clearedShare(offense, 400)).toBeGreaterThan(
       clearedShare(offense, 100),
@@ -99,7 +109,6 @@ it(`a month's arrests are the crime engine's reported crimes, cleared by the pol
         ...countedCases(api, "decided"),
       ];
       const checked: string[] = [];
-      const shares = new Map<string, { reported: number; charged: number }>();
       for (const crimes of crimeMonths(api, town)) {
         const safety = api
           .moduleState(PUBLIC_SAFETY_MODULE_ID)
@@ -115,10 +124,6 @@ it(`a month's arrests are the crime engine's reported crimes, cleared by the pol
           const defendants = filed.reduce((n, c) => n + c.count, 0);
           const expected =
             reported * clearedShare(offense, safety.hoursPerReport);
-          const share = shares.get(offense) ?? { reported: 0, charged: 0 };
-          share.reported += reported;
-          share.charged += defendants;
-          shares.set(offense, share);
           expect(
             defendants,
             `${where}: ${offense} in ${crimes.id}, ${reported} reported`,
@@ -150,22 +155,6 @@ it(`a month's arrests are the crime engine's reported crimes, cleared by the pol
       if (!(Math.max(...hours) > 0)) {
         tried.push(`${where}: no police hours paid`);
         continue;
-      }
-      // The calibration check: over the months run, the world's own
-      // clearance of each offense with enough reports to mean anything (a
-      // single report in a small town says nothing about a share) lands
-      // within a factor of three of the FBI's published share (its staffing
-      // and reports are its own).
-      for (const { offense, fbi2019 } of FOLLOWS) {
-        const share = shares.get(offense);
-        if (!share || share.reported < MIN_REPORTS_FOR_A_SHARE) continue;
-        const realized = share.charged / share.reported;
-        expect(realized, `${where}: ${offense} cleared`).toBeGreaterThan(
-          fbi2019 / 3,
-        );
-        expect(realized, `${where}: ${offense} cleared`).toBeLessThan(
-          Math.min(1, fbi2019 * 3),
-        );
       }
       console.log(
         `POLICE-ARRESTS ${where}: ${checked.length} offense-months; ${checked[0]}; passed over: ${tried.join("; ") || "none"}`,

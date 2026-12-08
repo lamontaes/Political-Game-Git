@@ -437,7 +437,7 @@
     },
     "restore-voting-to-turnout": {
       "waitingOn": [],
-      "carriedBy": "the law reach's eligibility (barredFromVoting and felonyDisenfranchisedShare in src/core2/law-reach/group-a-voting.ts), which takes the people a restoration law returns off the barred list, so they join the eligible voters and each decides turnout from their own record; the eligible turnout rate moves with them. The barred share is counted from the town's own records: its prison rooms, the counted prison terms its courts gave and the past convictions of its counted adults"
+      "carriedBy": "the law reach's eligibility (barredFromVoting and felonyDisenfranchisedShare in src/core2/law-reach/group-a-voting.ts), which takes the people a restoration law returns off the barred list, so they join the eligible voters and each decides turnout from their own record; the eligible turnout rate moves with them. The barred share is the state's (stopgap SG-GOV-REACH-A-convictions)"
     },
     "housing-line-to-evictions": {
       "waitingOn": [],
