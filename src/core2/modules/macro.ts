@@ -306,7 +306,11 @@ function rulesOf(api: CoreAPI): CountryRules {
 }
 
 /** The law in force in every state on a day (today unless one is given), read through the laws module where the world has one, else from the starting law. */
-function lawNow(api: CoreAPI, date: string = api.state.date) {
+function lawNow(
+  api: CoreAPI,
+  date: string = api.state.date,
+  monthOf?: (month: string) => MacroMonth | undefined,
+) {
   const read = (api.state as CoreState).modules.has(LAWS_MODULE_ID)
     ? (stateKey: string, series: string) =>
         stateLawInForce(api, stateKey, series, date)
@@ -315,7 +319,7 @@ function lawNow(api: CoreAPI, date: string = api.state.date) {
     read,
     params(api),
     date,
-    taxIndexOf(api, date),
+    taxIndexOf(api, date, monthOf),
     federalOn(api, date),
   );
 }
@@ -1415,7 +1419,8 @@ export function countryOutlook(api: CoreAPI, months: number): CountryOutlook {
     const nation = stepCountry(
       tier,
       {
-        law: lawNow(api, `${month}-01`),
+        // Indexed amounts move with January's prices and pay as the outlook makes them, not only as lived.
+        law: lawNow(api, `${month}-01`, (at) => made.get(at) ?? lived(at)),
         policyRate: rate / hundred,
         parts: (own) => {
           const held = partOf(api, own.key);
