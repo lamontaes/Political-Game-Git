@@ -58,7 +58,7 @@ import type {
   PersonState,
 } from "./types";
 import { OFFER_ROUND_PREDICTION } from "./types";
-import { actHours, actLengthReadsTarget, openDayHours } from "./day-hours";
+import { actHours, actLengthReadsTarget, openDayHours } from "./act-hours";
 
 export type Controller = (
   decision: DecisionResult,

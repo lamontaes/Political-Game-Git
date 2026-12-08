@@ -23,7 +23,7 @@ import { parameter } from "./parameters";
 import { plannedWorkMinutesOnDate, sleepHoursOf } from "./work-reads";
 import freeBlockJson from "./data/free-block.json" with { type: "json" };
 import { resolveOperation } from "./state";
-import { reserveHours } from "./day-hours";
+import { reserveHours } from "./act-hours";
 import type {
   ActOffer,
   CoreAPI,

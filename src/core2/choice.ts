@@ -5,7 +5,7 @@ import { countedPersonOf } from "./counted-actor";
 import { parameter } from "./parameters";
 import { isExplicitlyControlledPersonV1 } from "./player-control-state-v1";
 import { coreAPI, retainLog } from "./state";
-import { actHours } from "./day-hours";
+import { actHours } from "./act-hours";
 import { traitProbe } from "./trait-probe";
 import { traitLean } from "./trait-lean";
 export {

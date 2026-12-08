@@ -15,6 +15,7 @@ import { careNeedOf } from "./care-need";
 import { closenessBetween, homeMinutesPerDay, homeUpkeep } from "./closeness";
 import { daysBetween, daysBetweenText, makeIsoDate } from "./kernel/dates";
 import { stopgap } from "./stopgaps";
+import { registerActHours } from "./act-hours";
 import { traitLeanBetween } from "./trait-decisions";
 import type { ActionDefinition, CoreAPI, PersonState } from "./types";
 
@@ -192,3 +193,10 @@ export function dependentNeed(
         closenessBetween(api.state, actor.id, otherId);
   return Math.max(zero, need);
 }
+
+registerActHours({
+  actHours,
+  actLengthReadsTarget,
+  openDayHours,
+  reserveHours,
+});

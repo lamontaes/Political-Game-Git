@@ -82,6 +82,8 @@
 /tests/src/core2/decision-detail.ts @lamontaes
 /src/core2/choice.ts @lamontaes
 /tests/src/core2/choice.ts @lamontaes
+/src/core2/act-hours.ts @lamontaes
+/tests/src/core2/act-hours.ts @lamontaes
 /src/core2/compact-choice.ts @lamontaes
 /tests/src/core2/compact-choice.ts @lamontaes
 /src/core2/data.ts @lamontaes
@@ -1305,6 +1307,10 @@
 /tests/src/core2/retirement-claims-runtime.ts @lamontaes
 /src/core2/resident-schooling.ts @lamontaes
 /tests/src/core2/resident-schooling.ts @lamontaes
+/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.test.ts @lamontaes
+/tests/src/core2/college-from-causes.test.ts @lamontaes
 
 # Homes and the housing market (homes)
 /src/core2/modules/housing.ts @lamontaes
@@ -1557,6 +1563,10 @@
 /tests/src/core2/pending-bribe-not-reported.test.ts @lamontaes
 /tests/src/core2/law-wiring-justice.test.ts @lamontaes
 /tests/src/core2/law-wiring-crime-web.test.ts @lamontaes
+/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/crime-reporting-calibration.test.ts @lamontaes
+/tests/src/core2/firearm-ownership.test.ts @lamontaes
 
 # Owner-protected: the instructions, the workflows and the checks that judge every change (CTO, Nov 17, on issue 9747)
 /AGENTS.md @lamontaes

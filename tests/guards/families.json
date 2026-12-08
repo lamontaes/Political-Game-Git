@@ -65,6 +65,7 @@
         "src/core2/why-kept.ts",
         "src/core2/decision-detail.ts",
         "src/core2/choice.ts",
+        "src/core2/act-hours.ts",
         "src/core2/compact-choice.ts",
         "src/core2/data.ts",
         "src/core2/free-block.ts",
@@ -96,6 +97,7 @@
         "src/core2/why-kept.ts",
         "src/core2/decision-detail.ts",
         "src/core2/choice.ts",
+        "src/core2/act-hours.ts",
         "src/core2/compact-choice.ts",
         "src/core2/data.ts",
         "src/core2/free-block.ts",
@@ -847,7 +849,8 @@
         "src/core2/public-work-pay.ts",
         "src/core2/opening-customer-qualification.ts",
         "src/core2/opening-customers.ts",
-        "src/core2/opening-customer-geography.ts"
+        "src/core2/opening-customer-geography.ts",
+        "src/core2/country-model.ts"
       ],
       "paths": [
         "src/core2/shared-time.ts",
@@ -1002,7 +1005,8 @@
         "src/core2/world-poverty.ts",
         "src/core2/person-state.ts",
         "src/core2/care-need.ts",
-        "src/core2/opening-ties.ts"
+        "src/core2/opening-ties.ts",
+        "src/core2/day-hours.ts"
       ],
       "paths": [
         "src/core2/modules/people.ts",
@@ -1275,7 +1279,10 @@
         "src/core2/counted-moves-reads.ts",
         "src/core2/moves-reads.ts",
         "src/core2/retirement-claims-runtime.ts",
-        "src/core2/resident-schooling.ts"
+        "src/core2/resident-schooling.ts",
+        "src/core2/day-hours.ts",
+        "tests/src/core2/day-hours.test.ts",
+        "tests/src/core2/college-from-causes.test.ts"
       ]
     },
     {
@@ -1311,7 +1318,8 @@
         "src/core2/past-work.ts",
         "src/core2/past-public.ts",
         "src/core2/past-reads.ts",
-        "src/core2/pre-start-history.ts"
+        "src/core2/pre-start-history.ts",
+        "src/core2/past-justice.ts"
       ],
       "paths": [
         "src/core2/past.ts",
@@ -1565,7 +1573,10 @@
         "tests/src/core2/corruption-refusal.test.ts",
         "tests/src/core2/pending-bribe-not-reported.test.ts",
         "tests/src/core2/law-wiring-justice.test.ts",
-        "tests/src/core2/law-wiring-crime-web.test.ts"
+        "tests/src/core2/law-wiring-crime-web.test.ts",
+        "src/core2/police-clearance.ts",
+        "tests/src/core2/crime-reporting-calibration.test.ts",
+        "tests/src/core2/firearm-ownership.test.ts"
       ]
     }
   ]
