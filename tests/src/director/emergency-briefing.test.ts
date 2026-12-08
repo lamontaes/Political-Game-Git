@@ -17,13 +17,15 @@ import {
   EMERGENCY_OFFERED,
   EXECUTIVE_MODULE_ID,
   emergencyBriefingPosts,
-  emergencyPower,
+  emergencyPowerIn,
   pendingEmergencyOffers,
 } from "../../../src/core2/modules/executive";
 import { advanceCore } from "../../../src/core2/life";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { memberKey } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
+import { stateOffices } from "../../../src/core2/offices-state";
+import { placeStateKey } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import type { ScheduleEntry } from "../../../src/director/scheduling";
@@ -43,10 +45,12 @@ import {
 // emergency-briefing scene from it with the heads of the departments the disaster touches in the
 // room, and the player's answer in the scene is read by the executive engine (the same declaration
 // the engine writes for any other governor). Draw and wait: a place from all 56 whose county's
-// exposure builds a disaster within the world's first two months, under a governor with the
-// emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
+// exposure builds a disaster that begins within the world's first four weeks, under a governor with
+// the emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 const MONTHS = 2;
+/** The days a governor is played day by day before the disaster: the draw keeps a town whose disaster begins within them. */
+const WITHIN_DAYS = 28;
 
 let picked: DrawnTown | undefined;
 /** The drawn town, kept for every case: the first struck town whose state's governor holds the power. */
@@ -57,17 +61,20 @@ function town(): DrawnTown {
       months: MONTHS,
       maxDraws: 8000,
       skip,
+      accept: (_county, _hazard, _month, begins) =>
+        begins <= addDays(gameStartDate(), WITHIN_DAYS),
     });
     skip = found.draw + 1;
-    setBookkeeping(false);
-    const { core } = buildBenchWorld(found.place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: found.place.key,
-    });
-    const api = coreAPI(core);
+    // The state's own offices (the ones the offices engine opens a world
+    // with) hold a governor, and its executive research the power; read
+    // without building the world, which a place with no governor would
+    // build for nothing.
+    const stateKey = placeStateKey(found.place.key) ?? "";
     if (
-      townSeats(api).some((s) => s.office.kind === "governor" && s.holder) &&
-      emergencyPower(api)
+      stateOffices(stateKey, "", gameStartDate()).some(
+        (row) => row.office.kind === "governor",
+      ) &&
+      emergencyPowerIn(stateKey)
     )
       return (picked = found);
   }
@@ -242,7 +249,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       pendingEmergencyOffers(api, governorId).map((row) => row.id),
       where,
     ).not.toContain(offerId);
-  }, 1_800_000);
+  }, 120_000);
 
   it("is not staged where the player is not the governor: the engine declares as before", () => {
     const { where, core, api, hazardId } = worldAtDisaster(false);
@@ -258,7 +265,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       declared.map((row) => row.hazardRecordId),
       where,
     ).toContain(hazardId);
-  }, 1_800_000);
+  }, 120_000);
 
   // Longer than a minute for the game's own 30 played days of a governor's state (the window closes on its own date).
   it("leaves an offer the governor never answers theirs for 30 days, meets them again, then lapses with nothing declared", () => {
@@ -380,5 +387,5 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       pendingEmergencyOffers(api, governorId).map((row) => row.id),
       where,
     ).not.toContain(`emergency-offer:${hazardId}`);
-  }, 1_800_000);
+  }, 300_000);
 });
