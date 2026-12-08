@@ -1216,16 +1216,31 @@ export function syncSalesTax(api: CoreAPI): void {
         ? govs.find((g) => g.level === "county")
         : undefined) ?? govs.find((g) => g.level === "state");
   const rates = new Map<string, number>();
-  const rows = new Map<string, { key: string; lawId: string }[]>();
-  for (const l of answer.levels) {
-    if (!l.row || l.setAside || l.level === "federal") continue;
-    const gov = payee(l.level);
-    const value = l.row.value ?? 0;
-    if (!gov || !(value > 0)) continue;
-    rates.set(gov.id, (rates.get(gov.id) ?? 0) + value);
+  const rows = new Map<
+    string,
+    { key: string; lawId: string; beside?: string }[]
+  >();
+  const taxing = answer.levels.filter(
+    (l) =>
+      l.row &&
+      !l.setAside &&
+      l.level !== "federal" &&
+      payee(l.level) &&
+      (l.row.value ?? 0) > 0,
+  );
+  // The most local level's law is each buyer's and seller's own row; the levels above it are
+  // kept beside it, so a state's and a county's sales tax each name whom they reached.
+  const own = taxing.at(-1)?.level;
+  for (const l of taxing) {
+    const gov = payee(l.level)!;
+    rates.set(gov.id, (rates.get(gov.id) ?? 0) + l.row!.value!);
     rows.set(gov.id, [
       ...(rows.get(gov.id) ?? []),
-      { key: l.row.series, lawId: l.row.id },
+      {
+        key: l.row!.series,
+        lawId: l.row!.id,
+        ...(l.level === own ? {} : { beside: l.level }),
+      },
     ]);
   }
   const total = [...rates.values()].reduce((a, b) => a + b, 0);

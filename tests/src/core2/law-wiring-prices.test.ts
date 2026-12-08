@@ -504,14 +504,17 @@ function run(
       const buyer = buyers.find(
         (r) => r.target === "person" && r.amountMinor > 0,
       )!;
+      // A level above the most local one is kept beside the target's own row ("<id>|<level>").
+      const own = (targetId: string) =>
+        targetId.replace(/\|(state|county|township|city)$/, "");
       expect(
-        sellerRemittance(seller.targetId),
+        sellerRemittance(own(seller.targetId)),
         `${where}: seller ${seller.targetId} remitted ${l.row.series}`,
       ).toBeDefined();
       evidence[l.row.series] = {
         applied: buyer.id,
-        journal: sellerRemittance(seller.targetId)!,
-        reached: buyer.targetId,
+        journal: sellerRemittance(own(seller.targetId))!,
+        reached: own(buyer.targetId),
       };
       // The sales tax is every level's rate together: a state with no rate of
       // its own (its row at zero) is named by the level that taxes the sale.
