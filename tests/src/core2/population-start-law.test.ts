@@ -16,16 +16,26 @@ const startedAt = "2026-01-01";
 describe("opening pay rests on the minimum wage of the start date", () => {
   it("opens no worker in a drawn place below the world's own floor on the start date", () => {
     const seed = `start-law-pay:${stableHash(`${Date.now()}`)}`;
-    const places = realLocalities();
+    const draw = (key: string, size: number) =>
+      Number.parseInt(stableHash(key).slice(0, 8), 16) % size;
+    // A world's century may leave a state without a wage law, so draw a state first and step on
+    // from it (a draw over places alone lands in the states with the most of them), one drawn
+    // place per state, until two opened under a floor.
+    const states = [
+      ...new Set(realLocalities().map((place) => place.stateJurisdictionKey)),
+    ].sort();
     let withFloor = 0;
-    for (let step = 0; step < 6 && withFloor < 2; step += 1) {
-      const place =
-        places[
-          Number.parseInt(stableHash(`${seed}:${step}`).slice(0, 8), 16) %
-            places.length
-        ]!;
+    for (let step = 0; step < states.length && withFloor < 2; step += 1) {
+      const stateKey =
+        states[(draw(seed, states.length) + step) % states.length]!;
+      const places = realLocalities().filter(
+        (place) => place.stateJurisdictionKey === stateKey,
+      );
+      const place = places[draw(`${seed}:${stateKey}`, places.length)]!;
       const floor = startingMinimumHourlyAt(seed, place.key, startedAt);
-      const label = `${place.key} (${place.stateJurisdictionKey}, floor ${floor}) seed ${seed}`;
+      if (floor === null || floor <= 0) continue;
+      withFloor += 1;
+      const label = `${place.key} (${stateKey}, floor ${floor}) seed ${seed}`;
       const opening = buildPopulation({
         seed,
         placeKey: place.key,
@@ -34,8 +44,6 @@ describe("opening pay rests on the minimum wage of the start date", () => {
       });
       const hourly = opening.jobs.map((job) => job.hourlyMinor);
       expect(hourly.length, label).toBeGreaterThan(p("zero"));
-      if (floor === null || floor <= 0) continue;
-      withFloor += 1;
       expect(Math.min(...hourly), label).toBeGreaterThanOrEqual(
         Math.round(floor * p("minorPerDollar")),
       );
