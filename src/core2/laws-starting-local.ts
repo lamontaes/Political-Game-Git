@@ -56,7 +56,7 @@ export const HOME_RULE_QUESTION =
 /** A point inside a band, fixed by the world's seed and what it is for: the opening state, never a choice in play. */
 function drawIn(band: Band, seed: string, key: string): number {
   const [low, high] = band.spread;
-  return low + seededUnit(seed, `opening-local-tax:${key}`) * (high - low);
+  return low + (high - low) * seededUnit(seed, `opening-local-tax:${key}`);
 }
 
 const hundredths = (value: number) => Math.round(value * 100) / 100;
