@@ -1000,7 +1000,11 @@ function applyCountedPlaceBirths(
   // work, room) and by the outcome web's factor for her age and home; the
   // month's share of it, times the people she stands for, is owed, and the
   // households whose circumstances stand best toward a child have the births.
-  const hud = hudRentRowFor(placeId as EntityId, api.state.seed);
+  const hud = hudRentRowFor(
+    placeId as EntityId,
+    api.state.seed,
+    api.state.startedAt,
+  );
   const median =
     hud?.veryLow4 != null
       ? hud.veryLow4 * CENTS_PER_DOLLAR * p("renewalMedianPerVeryLowLimit")

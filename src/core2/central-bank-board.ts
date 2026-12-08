@@ -171,8 +171,10 @@ export function generateBoard(
       // What a family at the seat's pay keeps in checking and savings (SCF),
       // as every other named official is given, not an empty wallet.
       liquidMinor: Math.round(
-        medianTransactionBalance(board.memberPay.annualDollars, input.seed) *
-          p("minorPerDollar"),
+        medianTransactionBalance(board.memberPay.annualDollars, {
+          seed: input.seed,
+          startedAt: input.startedAt,
+        }) * p("minorPerDollar"),
       ),
       livingCostDailyMinor: p("zero"),
       source: {

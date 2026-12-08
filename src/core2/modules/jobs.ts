@@ -133,7 +133,6 @@ import {
 import { DEFAULT_HEALTH_DATA, severityImpulse } from "./health";
 import { coreAPI, fillInPerson, personOrFillIn } from "../state";
 import { bookkeeping } from "../bookkeeping";
-import { worldOffsetShare, worldOffsetUnit } from "../world-draw";
 
 export { JOBS_MODULE_ID };
 export const JOBS_PARAMETERS = jobsParameters as unknown as Readonly<
@@ -847,7 +846,7 @@ function commuterRoles(
   if (!byPlace) commuterRolesByPlace.set(core, (byPlace = new Map()));
   const known = byPlace.get(placeId);
   if (known) return known;
-  const weights = townWorkplaceWeights(placeId as EntityId, core.seed);
+  const weights = townWorkplaceWeights(placeId as EntityId);
   const total = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,
@@ -1069,17 +1068,14 @@ function openPositions(api: CoreAPI, organizationId: string): PositionRow[] {
 
 /** Each open business: the staff its demand calls for against the staff it has. */
 /**
- * An industry's employment this month against the opening month's, from BLS
- * CES seasonal factors; 1 for kinds with no series. With a world's seed
- * (play), the industry's swing is this world's own: each month's deviation
- * from 1 moved by one offset for the series (owner, Oct 27: realistic, not
- * real). Without it, the published factors (calibration).
+ * An industry's employment this month against the opening month's: the shape
+ * of its year (BLS CES seasonal factors, a relationship of one month to the
+ * next, calibration only); 1 for kinds with no series.
  */
 export function seasonalStaffing(
   kindId: string,
   date: string,
   openedAt: string,
-  seed?: string,
 ): number {
   const code = (seasonal.kinds as Record<string, string>)[kindId];
   const factors = code
@@ -1087,16 +1083,7 @@ export function seasonalStaffing(
     : undefined;
   if (!factors) return 1;
   const month = (iso: string) => Number(iso.slice(5, 7)) - 1;
-  const swing =
-    seed === undefined
-      ? 1
-      : 1 +
-        worldOffsetShare(
-          seed,
-          `seasonal:${code}`,
-          "jobsWorldSeasonalSpreadShare",
-        );
-  const at = (m: number) => 1 + (factors[m]! - 1) * swing;
+  const at = (m: number) => factors[m]!;
   return at(month(date)) / at(month(openedAt));
 }
 
@@ -1421,7 +1408,7 @@ function readStaffingTarget(
         ((book.price / book.anchorPrice || 1) * book.capacityMinor)
       : row.openingStaff) *
     // The season: the industry's staffing this month against the opening's (BLS CES seasonal factors).
-    seasonalStaffing(book.kindId, c.date, opened, c.seed);
+    seasonalStaffing(book.kindId, c.date, opened);
   const trading = businessTradingMonth(api, row.id);
   raiseUnfilledPay(api, row.id, positions, trading, staff);
   // A new business still hiring has made no sales of its own to read: it plans from its books' demand.
@@ -2889,9 +2876,9 @@ function hireRegional(
     memo,
   );
   if (!outside) return;
-  // The pay a new hire in their kind of work gets in the region: BLS OEWS
-  // (the metro or state area the place is in) at the starting percentile, as
-  // the opening prices its jobs, moved with the place's pay level since.
+  // The pay a new hire in their kind of work gets: the world's pay for the
+  // work at the starting percentile, as the opening prices its jobs, moved
+  // with the place's pay level since.
   // A place with no private employer of its own has no role to copy: the person's own last occupation sets the wage, else their last pay.
   const occupation =
     template?.occupationClassification ??
@@ -2899,10 +2886,9 @@ function hireRegional(
   const oews = occupation
     ? townJobRate(
         occupation,
-        seeker.placeId as EntityId,
-        townPayPercentile(p("zero"), c.seed),
+        townPayPercentile(p("zero")),
         minimumHourlyAt(api, seeker.placeId),
-        c.seed,
+        { seed: c.seed, startedAt: c.startedAt },
       )
     : null;
   if (!oews)
@@ -3464,8 +3450,7 @@ const findingReady = (seeker: SeekerRow): boolean =>
 /**
  * Days an opening waits before it can be filled: its industry's JOLTS
  * openings-to-hires ratio in months (src/core2/data/jobs/vacancy-duration.json),
- * placed inside the series' 45-month range by the firm's own offset in the
- * world. Size is not read (SG-LABOR-vacancy-size-uniform).
+ * the series' average. Size is not read (SG-LABOR-vacancy-size-uniform).
  */
 function vacancyDays(api: CoreAPI, position: PositionRow): number {
   const c = core(api),
@@ -3480,12 +3465,9 @@ function vacancyDays(api: CoreAPI, position: PositionRow): number {
       { months: { value: number; low: number; high: number } }
     >
   )[series ?? "total-private"]!.months;
-  const unit = worldOffsetUnit(c.seed, `vacancy:${position.organizationId}`);
-  // The firm sits between the series' average and its high (or low) end by the size of its offset.
-  const weight = Math.abs(unit);
-  const months =
-    row.value * (p("one") - weight) +
-    (unit >= p("zero") ? row.high : row.low) * weight;
+  // Every firm of a kind waits its industry's average: what it offers and who is looking move who
+  // takes the job, not how long the opening stands.
+  const months = row.value;
   stopgap("SG-LABOR-vacancy-size-uniform");
   return (months * p("jobsDaysPerYear")) / p("macroMonthsPerYear");
 }
