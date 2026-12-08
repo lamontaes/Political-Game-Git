@@ -26,10 +26,10 @@ import {
   crimeChange,
   crimeMonths,
   householdExposure,
-  offendingWeight,
   personExposure,
   type CrimeMonth,
 } from "../../../../src/core2/modules/crime";
+import { offendingWeight } from "../../../../src/core2/crime-offending";
 import { WEB_LINKS } from "../../../../src/core2/outcome-web-model";
 import type { CoreState } from "../../../../src/core2/types";
 

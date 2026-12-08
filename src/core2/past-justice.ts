@@ -4,7 +4,7 @@
  * opened, from the same causes the live crime engine offends by: each year
  * from 12 their offending weight (their age band's arrest strength times the
  * hardship of their household's income fifth, `offendingWeight` in
- * modules/crime.ts) at one arrest strength, moved by their own reliability,
+ * crime-offending.ts) at one arrest strength, moved by their own reliability,
  * builds a pull toward arrest; each time it reaches their next seeded line
  * they are arrested again, up to the start. Every arrest adds to the record a
  * court weighs: a felony conviction's pull grows with each arrest on record,
@@ -28,7 +28,7 @@ import {
 } from "./pre-start-history";
 import { coreAPI } from "./state";
 import type { HistoryRecord } from "./pre-start";
-import { offendingWeight } from "./modules/crime";
+import { offendingWeight } from "./crime-offending";
 import { fullHouseholdIncomes, incomeBandOn } from "./counted-income-fifth";
 import type { CoreState, IsoDate, PersonState } from "./types";
 

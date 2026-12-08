@@ -16,7 +16,12 @@
  * - `termLimitReached` and `lobbyingBarredUntil`: an officeholder's limits.
  */
 import { placeStateKey } from "../place-map";
-import { lawInForce, yesLevels } from "../modules/laws-reads";
+import {
+  LAWS_MODULE_ID,
+  lawChain,
+  lawInForce,
+  yesLevels,
+} from "../modules/laws-reads";
 const EXECUTIVE_TERM_LIMIT = "executive-term-limit";
 import {
   PHOTO_ID,
@@ -48,14 +53,13 @@ import {
   type TermRow,
 } from "../modules/offices";
 import { ELECTIONS_MODULE_ID, eachCountedResident } from "../elections-reads";
-import { LAWS_MODULE_ID, lawChain } from "../modules/laws";
 import {
   convictionsOf,
   countedPrisonTerms,
   inCustody,
   sentenceUnfinished,
 } from "../modules/justice";
-import { residentsRuntime } from "../modules/residents";
+import { residentsRuntime } from "../residents-reads";
 import { pastFelonyLikelihood } from "../past-justice";
 import { ageInYears } from "../kernel/dates";
 import type { PolicyHandler } from "./host";

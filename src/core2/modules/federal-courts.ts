@@ -34,7 +34,7 @@ import {
   priorArrests,
   sentenceFromRange,
 } from "../justice-counted";
-import { offendingWeight } from "./crime";
+import { offendingWeight } from "../crime-offending";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 import { lawInForce } from "./laws";
 
