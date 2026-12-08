@@ -247,6 +247,9 @@ describe("the parameters the minor-offense cases run on", () => {
   });
 });
 
+/** The days the three phases run (75, 120 and 120), and the month the last one's reading needs. */
+const PHASE_DAYS = 75 + 120 + 120 + 31;
+
 const run = (core: CoreState, days: number) =>
   advanceCore(core, addDays(makeIsoDate(core.date), days));
 
@@ -324,6 +327,23 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
         const opening = safety(api)
           .table("months")
           .get("safety:opening") as unknown as SafetyMonth;
+        // The three phases run inside one fiscal year: the raise and the cut amend that year's
+        // budget, and a new year's budget starts again from the lines the body enacted. Where
+        // the government's year turns before the phases end, they start the day after it turns.
+        const first = policeLine(api);
+        const fiscalStart = governments(api).find(
+          (g) => g.id === first.id,
+        )?.fiscalYearStart;
+        if (fiscalStart) {
+          const year = Number(core.date.slice(0, 4));
+          let turn = `${year}-${fiscalStart}`;
+          if (turn <= core.date) turn = `${year + 1}-${fiscalStart}`;
+          const daysToTurn =
+            (Date.parse(`${turn}T00:00:00Z`) -
+              Date.parse(`${core.date.slice(0, 10)}T00:00:00Z`)) /
+            86_400_000;
+          if (daysToTurn <= PHASE_DAYS) run(core, daysToTurn + 1);
+        }
         const line = policeLine(api);
         if (line.amount <= 0) {
           tried.push(`${where}: no police line`);
