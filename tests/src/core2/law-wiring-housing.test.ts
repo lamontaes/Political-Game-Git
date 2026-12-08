@@ -820,15 +820,21 @@ function play(
         ),
         `case ${row.id}: paying government has no applied row`,
       );
-      // The household's row adds up the lawyers each of its cases cost.
+      // The household's row under each law adds up the lawyers its cases
+      // under that law cost; a law enacted again keeps its own row.
       const costForHousehold = cases
-        .filter((x) => x.householdId === row.householdId)
+        .filter(
+          (x) =>
+            x.householdId === row.householdId &&
+            x.counselLawId === row.counselLawId,
+        )
         .reduce((sum, x) => sum + (x.counselCostMinor ?? 0), 0);
       check(
         "counsel",
         counsel.some(
           (r) =>
             r.targetId === row.householdId &&
+            r.lawId === row.counselLawId &&
             r.amountMinor === costForHousehold,
         ),
         `case ${row.id}: the household's row does not add up its cases (cost ${costForHousehold})`,
