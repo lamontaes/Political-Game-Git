@@ -396,8 +396,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     // Row 8: HUD fair market rents and the income limits are hours of this
     // world's own pay on its first day (owner, Dec 7, 2026: "No real figures
     // in my game"), so worlds on different pay open on different rows and no
-    // published row is read. Row 9's shelter beds are the nation's relationship
-    // per person (SG-WORLD-housing-shelter-beds-national), and permits replace
+    // published row is read. Row 9's shelter beds grow from the town's own
+    // homelessness since 1925 (housingPast), and permits replace
     // what the town's own homes wear out, with no state table to copy.
     const hud = (core: CoreState) =>
       hudRentRowFor(jurisdiction, core.seed, core.startedAt);
