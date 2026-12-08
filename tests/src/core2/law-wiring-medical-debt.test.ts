@@ -981,12 +981,22 @@ describe("medical bills and medical debt in a played world", () => {
             const billedIn = (rows: readonly MedicalBillRow[]) =>
               new Set(townFull(rows).map((row) => row.householdId));
             const twinBilled = billedIn(inTwin.rows);
+            // A household billed in the town in different months in the two
+            // worlds moved in or out in one of them: its bills, and so its
+            // debt, part by the move, not by its coverage.
+            const monthsIn = (rows: readonly MedicalBillRow[], id: string) =>
+              townFull(rows)
+                .filter((row) => row.householdId === id)
+                .map((row) => row.date)
+                .join(",");
             const matched = [...billedIn(withExpansion.rows)]
               .filter(
                 (id) =>
                   twinBilled.has(id) &&
                   withExpansion.debts.has(id) &&
-                  inTwin.debts.has(id),
+                  inTwin.debts.has(id) &&
+                  monthsIn(withExpansion.rows, id) ===
+                    monthsIn(inTwin.rows, id),
               )
               .sort();
             const expandedMedicaid = medicaidIn(withExpansion.rows);
