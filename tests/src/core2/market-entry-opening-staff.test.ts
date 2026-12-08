@@ -110,11 +110,12 @@ describe("a founded business is paid by the outside buyers it won from its first
       "8f3ccb88950177eb7865cdf9e9309e08981110a90485863070461caa82dfce65";
     const where = `Skagway, Alaska (0270760), seed ${seed}`;
     const rows = followFoundings(seed, "0270760", 300);
-    // The world founds inns, a building-services firm and factories in its first seven months.
+    // Which firms the world founds is its own, so the rule is checked on every founding that wins
+    // buyers, never a count of one seed's foundings (owner, Dec 8, 2026: "Yes, rewrite the test").
     expect(
       rows.length,
       `${where}: no founding won outside buyers`,
-    ).toBeGreaterThan(2);
+    ).toBeGreaterThan(0);
     expect(
       rows.some((row) => row.months.some((month) => month.staff > 0)),
       `${where}: no founding hired within the run`,
@@ -130,6 +131,10 @@ describe("a founded business is paid by the outside buyers it won from its first
       "7267935d62c897ff6a2b675177b96c7de73b8bb5cd851a0a2c431c61eacde194";
     const where = `Teaticket, Massachusetts (2569205), seed ${seed}`;
     const rows = followFoundings(seed, "2569205", 300);
+    expect(
+      rows.length,
+      `${where}: no founding won outside buyers`,
+    ).toBeGreaterThan(0);
     expect(
       rows.some((row) => row.months.some((month) => month.staff > 0)),
       `${where}: no founding hired within the run`,
