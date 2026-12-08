@@ -136,6 +136,7 @@
   },
   "stateShareOfStateLocal": {
     "value": 0.24,
+    "role": "coefficient",
     "tag": "ESTIMATED",
     "stopgapId": "SG-LABOR-public-jobs-national-split",
     "citation": "BLS OEWS May 2025 state ownership estimates summed over the states that publish every figure: state government 4.78 million, local government 15.14 million."
