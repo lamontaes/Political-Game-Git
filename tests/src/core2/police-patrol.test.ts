@@ -3,9 +3,11 @@
  * bench world, every module installed) of a place drawn from all 56, the
  * town's patrol-hours row for its first full month holds the paid hours of
  * the staff whose posts resolve to the police line. The police lines that pay
- * them are then cut to half of what that staff is paid, and each of the next
- * two months' rows holds the staff's hours times the share of their pay the
- * line in force still pays, below the first row's hours. The world's own
+ * them are then cut so the wage money they send the town (each government's
+ * line at the town's share of its people) is half of what that staff is paid,
+ * and each of the next two months' rows holds the staff's hours times the
+ * share of their pay the line in force still pays: fewer hours than the
+ * staff work, or a staff let go to what the line pays. The world's own
  * bodies may amend the line again (a council restoring it): a month after
  * such a measure is not the cut's, so the draw is passed over and named, and
  * the next place drawn.
@@ -18,12 +20,13 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   budgetInForce,
   lineWageShare,
+  townShareOf,
   treasuryParameter,
 } from "../../../src/core2/budgets-treasury";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { amendBudget } from "../../../src/core2/modules/budgets";
+import { amendBudget, governments } from "../../../src/core2/modules/budgets";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { patrolMonth } from "../../../src/core2/modules/police-patrol";
 import { coreAPI } from "../../../src/core2/state";
@@ -73,17 +76,25 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
         2,
       );
 
-      // Cut every police line that pays the town's police to half the staff's pay.
+      // Cut every police line that pays the town's police so the money they
+      // send the town is half the staff's pay.
       const months = treasuryParameter("monthsPerYear");
       const share = lineWageShare(api, "police");
       const govs = before!.governmentIds;
-      const target = (before!.staffPayMinor * months) / 2 / share / govs.length;
+      const townShare = (governmentId: string) =>
+        townShareOf(api, governments(api).find((g) => g.id === governmentId)!);
+      const target = (governmentId: string) =>
+        (before!.staffPayMinor * months) /
+        2 /
+        share /
+        govs.length /
+        townShare(governmentId);
       for (const governmentId of govs)
         amendBudget(api, {
           governmentId,
           line: "police",
           deltaMinor: Math.round(
-            target -
+            target(governmentId) -
               (budgetInForce(api, governmentId)?.spendingMinor.police ?? 0),
           ),
           measureId: CUT,
@@ -113,7 +124,9 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
         const lineWages = govs.reduce(
           (n, g) =>
             n +
-            ((budgetInForce(api, g)?.spendingMinor.police ?? 0) * share) /
+            ((budgetInForce(api, g)?.spendingMinor.police ?? 0) *
+              share *
+              townShare(g)) /
               months,
           0,
         );
@@ -127,10 +140,14 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
           row!.staffHours * paid,
           2,
         );
+        // The cut is felt: the line pays for fewer hours than the staff
+        // work, or the staff were let go to what it pays. (The department
+        // may have hired since the first row at a lower rate an hour, so its
+        // hours are not compared with the first row's.)
         expect(
-          row!.hours,
-          `${where}: ${id} hours against ${firstId}`,
-        ).toBeLessThan(before!.hours);
+          row!.hours < row!.staffHours || row!.staff < before!.staff,
+          `${where}: ${id} ${row!.hours.toFixed(1)} of ${row!.staffHours.toFixed(1)} hours, ${row!.staff} staff against ${before!.staff} at ${firstId}`,
+        ).toBe(true);
         seen.push(
           `${id} ${row!.staff} staff, ${row!.hours.toFixed(1)} of ${row!.staffHours.toFixed(1)} hours (line wages ${row!.lineWagesMinor}, staff pay ${row!.staffPayMinor})`,
         );
@@ -146,6 +163,89 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
     }
     throw new Error(
       `no drawn place kept the cut for a month: ${tried.join("; ")}`,
+    );
+  } finally {
+    setBookkeeping(true);
+  }
+}, 2_400_000);
+
+/**
+ * A department hires toward what its line pays. In a played world of a place
+ * drawn from all 56, where the first month's row shows the town's police
+ * lines paying for more staff than the departments hold (the wage money for
+ * the town over the staff's pay per head), the departments post openings for
+ * the gap through the jobs engine (`line-in-force:police` openings), the
+ * week's matching fills them, and four months on the staff is larger than at
+ * the first row and not past what the line pays. A place whose line pays for
+ * no more than its staff is passed over and named.
+ */
+it(`a police department hires toward the staff its line pays for (seed ${seed})`, () => {
+  setBookkeeping(false);
+  try {
+    const tried: string[] = [];
+    for (let draw = 0; draw < DRAWS; draw += 1) {
+      const place = drawPlace(`${seed}:${draw}`, "police-hiring");
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+      const api = coreAPI(core);
+      const town = lawChain(api).townPlaceId;
+      let month = nextMonth(core.date.slice(0, "YYYY-MM".length));
+      advanceCore(core, makeIsoDate(`${month}-06`));
+      const first = patrolMonth(api, town, month);
+      const payable = (row: NonNullable<typeof first>) =>
+        row.lineWagesMinor! / (row.staffPayMinor / row.staff);
+      if (
+        !first ||
+        first.staff <= 0 ||
+        first.lineWagesMinor === null ||
+        payable(first) < first.staff + 1
+      ) {
+        tried.push(
+          `${where}: ${first ? `${first.staff} staff, line pays for ${first.lineWagesMinor === null ? "none" : payable(first).toFixed(1)}` : "no patrol row"}`,
+        );
+        continue;
+      }
+      const departments = [...core.organizations.values()].filter(
+        (o) => o.placeId === town,
+      );
+      const posted = (
+        api.moduleState("jobs").table("positions").rows() as unknown as {
+          id: string;
+          organizationId: string;
+        }[]
+      ).filter(
+        (p) =>
+          p.id.includes(":line-in-force:police:") &&
+          departments.some((o) => o.id === p.organizationId),
+      );
+      expect(
+        posted.length,
+        `${where}: no line-in-force openings after ${first.id}`,
+      ).toBeGreaterThan(0);
+      for (let step = 0; step < 3; step += 1) {
+        month = nextMonth(month);
+        advanceCore(core, makeIsoDate(`${month}-06`));
+      }
+      const later = patrolMonth(api, town, month);
+      expect(later, `${where}: no row for ${month}`).toBeDefined();
+      expect(
+        later!.staff,
+        `${where}: ${later!.id} staff against ${first.id}`,
+      ).toBeGreaterThan(first.staff);
+      expect(
+        later!.staff,
+        `${where}: ${later!.id} staff against what its line pays for`,
+      ).toBeLessThanOrEqual(payable(later!));
+      process.stdout.write(
+        `POLICE-HIRING ${where}: ${first.id} ${first.staff.toFixed(0)} staff, line pays for ${payable(first).toFixed(1)}, ${posted.length} openings posted (${posted[0]!.id}); ${later!.id} ${later!.staff.toFixed(0)} staff, line pays for ${payable(later!).toFixed(1)}; passed over: ${tried.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    throw new Error(
+      `no drawn place's line paid for more police than it had: ${tried.join("; ")}`,
     );
   } finally {
     setBookkeeping(true);

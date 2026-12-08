@@ -5497,9 +5497,11 @@ function fundedHire(
 }
 
 /**
- * Openings a budget line newly funds at a public employer, posted like any
- * opening at the employer's pay for the role: the week's matching fills them
- * from named and counted seekers alike, and each hire records the line.
+ * Openings a budget line funds at a public employer, posted like any opening
+ * at the employer's pay for the role: the week's matching fills them from
+ * named and counted seekers alike. Where a measure changed the line (`lawId`),
+ * each hire records the line and that measure; openings the line in force
+ * already paid for and nobody held carry no measure.
  */
 export function postFundedOpenings(
   api: CoreAPI,
@@ -5508,7 +5510,7 @@ export function postFundedOpenings(
     readonly templateJobId: string;
     readonly count: number;
     readonly key: string;
-    readonly lawId: string;
+    readonly lawId?: string;
   },
 ): number {
   // With no jobs engine (a unit test's small world) nobody fills an opening.
@@ -5532,9 +5534,20 @@ export function postFundedOpenings(
         openedAt: api.state.date,
         status: "open",
         reasonKey: jobsData.reasons.opening,
-        fundedBy: { key: input.key, lawId: input.lawId },
+        ...(input.lawId
+          ? { fundedBy: { key: input.key, lawId: input.lawId } }
+          : {}),
       } satisfies PositionRow);
   return posted;
+}
+
+/** An employer's open openings, funded by a measure or not. */
+export function openingsAt(
+  api: CoreAPI,
+  organizationId: string,
+): readonly PositionRow[] {
+  if (!api.state.modules.has(JOBS_MODULE_ID)) return [];
+  return openPositions(api, organizationId);
 }
 
 /** An employer's open openings a budget line funds. */

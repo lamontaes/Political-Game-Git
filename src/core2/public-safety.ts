@@ -581,9 +581,9 @@ export interface SafetyMonth {
   readonly officersPer1000: number;
   readonly arrests: number;
   /**
-   * The police hours the town's police lines buy this month (the patrol
-   * engine's month row: the line's wage money at the department's own pay an
-   * hour), its row id, and those hours per crime reported to police this
+   * The police hours the town's police are paid for this month (the patrol
+   * engine's month row: its staff's hours, limited by what the lines in force
+   * pay), its row id, and those hours per crime reported to police this
    * month: what the clearance of each reported crime stands on.
    */
   readonly patrolHours: number;
@@ -757,7 +757,7 @@ export function runSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/** The world's own officers per 1,000 residents: what the town's police lines buy (the patrol engine's month row, or today's police where none stands yet). */
+/** The world's own officers per 1,000 residents: the police the town has (the patrol engine's month row, or today's police where none stands yet). */
 function officersPer1000(
   api: CoreAPI,
   placeId: string,
@@ -766,7 +766,7 @@ function officersPer1000(
 ): number {
   if (residents <= 0) return 0;
   const patrol = patrolMonth(api, placeId, month) ?? patrolToday(api, placeId);
-  return (fundedPolice(api, patrol).officers * 1000) / residents;
+  return (fundedPolice(patrol).officers * 1000) / residents;
 }
 
 /**
@@ -936,7 +936,7 @@ function arrest(
   const reports = crimes
     ? CRIME_TYPES.reduce((n, type) => n + crimes.types[type].reported, 0)
     : 0;
-  tally.patrolHours = fundedPolice(api, patrol).hours;
+  tally.patrolHours = fundedPolice(patrol).hours;
   tally.patrolRecordId = patrol?.id ?? "";
   tally.hoursPerReport = reports ? tally.patrolHours / reports : 0;
   if (crimes)
