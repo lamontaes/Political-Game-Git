@@ -268,30 +268,6 @@
     "citation": "Days from a resident's visit to a town office until its staff answer: five business days (seven calendar days), the Town of Lakeshore, Ontario customer service policy adopted in 2024 (https://www.lakeshore.ca/news/posts/lakeshore-moves-forward-with-customer-service-improvements/). Toronto acknowledges within two business days (https://www.toronto.ca/city-government/accountability-operations-customer-service/city-administration/staff-directory-divisions-and-customer-service/service-promise-standards/); Greater Sudbury answers mail within ten business days (https://www.greatersudbury.ca/city-hall/news-and-public-notices/2019/city-launches-new-customer-service-initiatives/).",
     "estimatedFrom": "Municipal customer-service standards; spread 2 to 14 calendar days. No US-wide survey of town office reply times was found."
   },
-  "stressBaseline": {
-    "value": 0.314,
-    "tag": "ESTIMATED",
-    "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16. The value is the opening stress of a newcomer and the average the modeled population is checked against; each person's own resting stress is computed by restingStress from their situation.",
-    "estimatedFrom": "The average person's resting stress, as a share of the 40-point PSS-10 scale: 12.57 of 40 (SD 6.42) in the German general-population norm. The U.S. norm (Cohen & Janicki-Deverts 2012, J. Applied Social Psychology 42:1320-1334) was not retrievable here and runs higher; the spread covers it.",
-    "spread": {
-      "low": 0.3,
-      "high": 0.42,
-      "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16. The value is the opening stress of a newcomer and the average the modeled population is checked against; each person's own resting stress is computed by restingStress from their situation."
-    }
-  },
-  "restingStressFloor": {
-    "value": 0.261,
-    "tag": "ESTIMATED",
-    "citation": "The part of resting stress that no recorded situation explains: the intercept of the resting-stress sum, set so the modeled population's average equals stressBaseline (the PSS-10 norm) in a drawn place.",
-    "estimatedFrom": "Calibrated to stressBaseline; the intercept moves with the weights below. Recalibrated Oct 19 from 0.271: across 28 drawn towns (seeds sm-0 to sm-13 and sn-0 to sn-13 of the stress calibration) the adults' mean sat 0.0098 above the norm (town-to-town spread 0.012), so the intercept comes down by that gap.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16."
-    }
-  },
   "restingStressMoneyWeight": {
     "value": 0.065,
     "tag": "ESTIMATED",
@@ -449,27 +425,27 @@
     }
   },
   "restingStressBroodingWeight": {
-    "value": 0.25,
+    "value": 0.31,
     "tag": "ESTIMATED",
-    "citation": "How much a person who broods dwells on stress, and a person low in brooding is spared it: the shift at the largest recorded brooding trait value (a recorded trait of one tenth of that value moves it a tenth as far). No verified survey table of PSS-10 by personality trait was found; neuroticism-type traits are among the strongest correlates of perceived stress, so the weight lets an extreme trait account for about 10 PSS-10 points (1.5 SD of the norm), since recorded traits cluster near the middle of their range (SD about 0.11 of the maximum).",
-    "estimatedFrom": "How much a person who broods dwells on stress: the largest shift a recorded brooding trait gives. No verified survey table of PSS-10 by personality trait was found; the size follows the usual finding that neuroticism-type traits are among the strongest correlates of perceived stress, and is set so the modeled spread is a fraction of the norm SD (6.42 points, 0.16).",
+    "role": "coefficient",
+    "citation": "How much brooding adds to a person's resting stress, from none (the least brooding recorded) to all of it (the most), on the PSS-10 scale over 40. No verified survey table of PSS-10 by personality trait was found; neuroticism-type traits are among the strongest correlates of perceived stress. Fitted Dec 8, 2026 with restingStressCalmWeight, at the 5 to 4 ratio the two traits had, over the full adults of eleven drawn places (seeds t01 to t14 of a stress draw, all 56 places eligible): the two loads are the only parts of resting stress an average person always carries, so their strength is set so those adults' resting stress averages near the PSS-10 norm (Klein et al. 2016, 12.57 of 40), which is checked only in tests/src/core2/resting-stress.test.ts. No published level is stored or read in play.",
     "spread": {
-      "low": 0.1,
-      "high": 0.4,
+      "low": 0.2,
+      "high": 0.45,
       "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved."
+      "citation": "The fit's range across the eleven drawn places (each place's adults alone), widened for the trait ratio, which is an estimate."
     }
   },
   "restingStressCalmWeight": {
-    "value": 0.2,
+    "value": 0.25,
     "tag": "ESTIMATED",
-    "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved.",
-    "estimatedFrom": "How much a calm person's stress is lowered, and a person low in calm raised, at the largest recorded trait value. Estimated like restingStressBroodingWeight.",
+    "role": "coefficient",
+    "citation": "How much a lack of calm adds to a person's resting stress, from none (the calmest recorded) to all of it (the least calm), on the PSS-10 scale over 40. No trait-specific table was retrieved; estimated like restingStressBroodingWeight. Fitted Dec 8, 2026 with restingStressCalmWeight, at the 5 to 4 ratio the two traits had, over the full adults of eleven drawn places (seeds t01 to t14 of a stress draw, all 56 places eligible): the two loads are the only parts of resting stress an average person always carries, so their strength is set so those adults' resting stress averages near the PSS-10 norm (Klein et al. 2016, 12.57 of 40), which is checked only in tests/src/core2/resting-stress.test.ts. No published level is stored or read in play.",
     "spread": {
-      "low": 0.08,
+      "low": 0.15,
       "high": 0.35,
       "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved."
+      "citation": "The fit's range across the eleven drawn places, widened for the trait ratio, which is an estimate."
     }
   },
   "restingStressHealthWeight": {

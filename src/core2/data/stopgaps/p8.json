@@ -50,18 +50,6 @@
     "status": "resolved"
   },
   {
-    "id": "SG-P8-param-stressBaseline",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 199,
-    "whatItFakes": "Prototype opening baseline on a normalized stress channel. No claim of a US population norm.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "A sourced value or tested empirical calibration for the same quantity. Done Oct 16 (people-stress-baseline-per-person): stressBaseline is ESTIMATED from the PSS-10 norm (Klein et al. 2016), and each person's resting stress is computed by restingStress from their money, work, age, traits and health.",
-    "status": "resolved"
-  },
-  {
     "id": "SG-P8-param-moodBaseline",
     "kind": "uncalibrated-tunable",
     "file": "src/core2/data/parameters.json",
