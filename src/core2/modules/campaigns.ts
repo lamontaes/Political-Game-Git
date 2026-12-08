@@ -72,7 +72,7 @@ import { transferCash } from "../budgets-treasury";
 import { notifySalesReceipt } from "./finance";
 import { filingClerkFor } from "./filing-clerk";
 import { medianTransactionBalance } from "./budgets";
-import { districtLean, groupAgreement, personLean } from "../campaign-views";
+import { groupAgreement, personLean } from "../campaign-views";
 import {
   campaignParameter,
   PLATFORM_QUESTIONS,
@@ -143,6 +143,7 @@ import {
   atLargeGroup,
   ballot,
   campaigning,
+  centurySignedLean,
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   petitionOf,
@@ -155,7 +156,6 @@ import {
   type ContestRow,
   type FilingRow,
   type PetitionSigner,
-  worldSwing,
 } from "./elections";
 export {
   STANCE_LOADINGS,
@@ -750,21 +750,23 @@ export function openCampaigns(core: CoreState): void {
   );
   // stopgapId: SG-GOV-views-stand-in
   api.stopgap("SG-GOV-views-stand-in");
+  // The town stands where the century left its House district (else its state).
+  const seed = api.state.seed;
+  const lean =
+    centurySignedLean(
+      seed,
+      town.stateKey,
+      district
+        ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
+        : undefined,
+    ) ??
+    centurySignedLean(seed, town.stateKey) ??
+    0;
   table(api, "town").put({
     id: "town",
     ...town,
     // A custom world's politics setting shifts where the town stands.
-    lean: Math.max(
-      -1,
-      Math.min(
-        1,
-        districtLean(
-          district?.geoid ?? null,
-          town.stateKey,
-          worldSwing(api.state.seed, town.stateKey.slice(3)),
-        ) + customPolitics(core).leanShift,
-      ),
-    ),
+    lean: Math.max(-1, Math.min(1, lean + customPolitics(core).leanShift)),
   });
   scheduleTurn(api);
 }

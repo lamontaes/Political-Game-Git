@@ -42,16 +42,17 @@
       "tag": "SOURCED",
       "source": "Children's Online Privacy Protection Act (15 U.S.C. 6501): platforms bar users under 13; state age verification laws cover 13 to 17 (Utah SB 152 of 2023)."
     },
-    "federalMinimumWageTargetMinor": {
-      "value": 1700,
-      "tag": "SOURCED",
-      "source": "Raise the Wage Act of 2023 (S. 2488, 118th Congress): $17.00 an hour."
+    "federalMinimumWageTargetShare": {
+      "value": 0.45,
+      "tag": "TUNABLE",
+      "source": "The floor a federal raise in play writes, as a share of the world's average hourly pay. Calibrated from the Raise the Wage Act of 2023 (S. 2488, 118th Congress): $17.00 against $37.81 average hourly earnings (BLS CES, 2026), 0.45. The dollars are the world's own.",
+      "spread": [0.35, 0.55]
     },
-    "stateMinimumWageTargetMinor": {
-      "value": 1500,
-      "tag": "ESTIMATED",
-      "source": "State and city increases to $15.00 an hour (California, New York, Illinois, New Jersey, Maryland, Massachusetts, Connecticut, Delaware; Economic Policy Institute Minimum Wage Tracker, 2024).",
-      "spread": [1200, 2000]
+    "stateMinimumWageTargetShare": {
+      "value": 0.4,
+      "tag": "TUNABLE",
+      "source": "The floor a state raise in play writes, as a share of the world's average hourly pay. Calibrated from the $15.00 standard of the state and city increases (Economic Policy Institute Minimum Wage Tracker, 2024) against $37.81 average hourly earnings (BLS CES, 2026), 0.40. The dollars are the world's own.",
+      "spread": [0.32, 0.53]
     },
     "paidLeavePremiumShare": {
       "value": 0.006,
@@ -197,7 +198,7 @@
     "minimumWageNextStepShare": {
       "value": 0.125,
       "tag": "ESTIMATED",
-      "source": "Where a state's floor already meets the $15 standard, a raise follows the next proposals: California's Proposition 32 (2024) would have raised its $16.00 floor to $18.00, 12.5 percent; Washington and Seattle proposals of 2024 to 2025 ran 10 to 20 percent above their indexed floors. A raise sets the larger of the $15 standard and the floor in force raised by this share, to the nearest quarter.",
+      "source": "Where a state's floor already meets the $15 standard, a raise follows the next proposals: California's Proposition 32 (2024) would have raised its $16.00 floor to $18.00, 12.5 percent; Washington and Seattle proposals of 2024 to 2025 ran 10 to 20 percent above their indexed floors. A raise sets the larger of the state standard (stateMinimumWageTargetShare of the world's pay) and the floor in force raised by this share, to the nearest quarter.",
       "spread": [0.08, 0.2]
     },
     "rightToWorkMembershipPoints": {

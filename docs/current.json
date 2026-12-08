@@ -3761,6 +3761,36 @@
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     },
     {
+      "old": "data/research/laws/starting-law-2026",
+      "now": "src/core2/modules/laws.ts openLaws: each policy question's opening law is what the world's own century of sessions enacted (centuryLaw); the questions themselves are src/core2/data/laws/policy-questions.json",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; real research was only calibration. The researched state-by-state starting answers are deleted."
+    },
+    {
+      "old": "src/core2/data/legislature/federal-answers.json",
+      "now": "src/core2/modules/laws.ts openLaws: the nation's opening law on each federal question is what the century's Congress enacted",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/executive/ban-the-box-public-hiring-2025-01.json",
+      "now": "nothing stands in its place: it fed scripts/research/build-ban-the-box-rows.ts, deleted with it",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real state figures in the game."
+    },
+    {
+      "old": "data/research/laws/minimum-wage-history-2000-2026.json",
+      "now": "src/core2/laws-starting.ts openingAmountRows: the minimum wage a world opens with is what its own century's sessions set (centuryAmount), as a share of the world's own pay",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
+    },
+    {
+      "old": "src/core2/data/elections/ballot-measures.json",
+      "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
+    },
+    {
       "old": "scripts/sameness/inputs/news-roll-call-six.jsonl",
       "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
       "when": "2026-12-07",

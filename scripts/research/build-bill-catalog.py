@@ -6,7 +6,7 @@ policies the engine supports today, each with one identity and one primary
 home (cross-links elsewhere), and the operations it supports:
 
 - law amounts in force (minimum wage; local income and sales tax): raise, lower;
-- the recorded policy questions (data/research/laws/starting-law-2026): enact,
+- the recorded policy questions (src/core2/data/laws/policy-questions.json): enact,
   repeal; placed in the subject of their own category;
 - budget lines (the Census spending functions in data/research/money/
   public-budget-bases.json): expand, restrict.
@@ -18,7 +18,6 @@ Run: python3 scripts/research/build-bill-catalog.py
 """
 
 import re
-import glob
 import json
 import pathlib
 
@@ -213,11 +212,7 @@ def main():
             "id": f"budget:federal:{line}", "name": f"Spending: {name}", "kind": "budget-line", "line": line,
             "operations": ["expand", "restrict"], "levels": ["federal"],
         })
-    questions = []
-    for path in sorted(glob.glob(str(ROOT / "data/research/laws/starting-law-2026/*.json"))):
-        if path.endswith(("metadata.json", "question-order.json")):
-            continue
-        questions += list(json.loads(pathlib.Path(path).read_text()).get("questions", {}).keys())
+    questions = json.loads((ROOT / "src/core2/data/laws/policy-questions.json").read_text())["questions"]
     for key in sorted(set(questions)):
         category, slug = key.split(":", 1)[1].split(".", 1)
         subject = CATEGORY_SUBJECT.get(category)

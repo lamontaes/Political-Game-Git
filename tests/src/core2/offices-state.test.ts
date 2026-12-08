@@ -391,27 +391,3 @@ it(`a played world seats every chamber the century elected from the century, and
   }
   expect(counted, `${where}: seats the century elected`).toBeGreaterThan(5_000);
 }, 600_000);
-
-it(`under "just like today", a played world seats its state's legislature by the roster's rule (seed ${seed})`, () => {
-  const place = drawPlace(seed, "legislature-seats");
-  const where = `${place.name} (${place.key}), seed ${seed}, history today`;
-  setBookkeeping(false);
-  const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: place.key,
-    settings: { history: "today" },
-  });
-  const chambers = playedChambers(core);
-  expect(chambers.length, where).toBeGreaterThan(0);
-  for (const { chamber, seats } of chambers) {
-    const c = chamberCheck(chamber.jurisdiction, chamber.kind, seats);
-
-    expect(c.seats - c.empty, `${where}: ${chamber.id}`).toBe(c.members);
-    // A chamber with no roster (a territory's) seats its legal size empty.
-    if (!c.members || c.members + c.empty === c.legal || c.members === c.legal)
-      expect(c.seats, `${where}: ${chamber.id}`).toBe(c.legal);
-    console.info(
-      `legislature seats: ${where}: ${chamber.id} ${c.seats} of ${c.legal}, e.g. ${seats[0]?.id}`,
-    );
-  }
-}, 600_000);
