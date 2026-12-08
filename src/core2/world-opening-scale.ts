@@ -1,6 +1,6 @@
 /**
  * What a dollar is worth in a world on its first day: the opening month of its own economy
- * (`historyMonths`, the published series moved by the world's offsets), read before anyone in
+ * (`historyMonths`, the end of the world's own century from 1925), read before anyone in
  * it exists. A law amount the century set as a share of pay (owner, Dec 7, 2026: "No real
  * figures in my game") is that share of this world's pay, so the minimum wage and pay come from
  * the same economy and neither waits on the other.
