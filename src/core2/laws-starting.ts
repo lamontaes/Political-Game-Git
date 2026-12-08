@@ -1,17 +1,16 @@
 /**
  * The law a world opens with, for every level that covers a place.
  *
- * The amounts the century's bodies set (the minimum wage and unemployment
- * insurance so far) come from the world's own history from 1925
- * (`centuryAmount`), as a share of the world's own opening pay (owner, Dec 7,
- * 2026: "No real figures in my game"). The series not yet moved there still
- * come from `data/laws/starting-law.json`. A place's chain is federal, its
- * state (or district or territory), its county areas, the township over it
- * where one governs, and the place itself; only those jurisdictions' rows
- * load, so a world never carries another place's law.
+ * Every opening row is the world's own (owner, Dec 7, 2026: "No real figures
+ * in my game"): the amounts and rules the century's bodies set from 1925
+ * (`openingAmountRows`, `openingRuleRows`, `openingBenefitRows`), each amount
+ * a share of the world's own opening pay, and the local rows drawn from the
+ * world's seed (`openingLocalRows`). A place's chain is federal, its state (or
+ * district or territory), its county areas, the township over it where one
+ * governs, and the place itself; only those jurisdictions' rows load, so a
+ * world never carries another place's law.
  */
 import type { GovernmentLevelWithTownship } from "./government-level";
-import startingLaw from "./data/laws/starting-law.json" with { type: "json" };
 import { placeCounty, placeRow, placeStateKey } from "./place-map";
 import { corePlaceByKey } from "./place-lookup";
 import { placeLocalGovernmentUnits } from "./gov-rules/local-governments";
@@ -65,10 +64,6 @@ export interface LawRowInput extends StartingLawRow {
   readonly id: string;
   readonly jurisdiction: string;
 }
-
-const data = startingLaw as unknown as {
-  jurisdictions: Readonly<Record<string, readonly StartingLawRow[]>>;
-};
 
 export function lawChainForPlace(placeKey: string): LawChain {
   const place = corePlaceByKey(placeKey);
@@ -230,9 +225,6 @@ export function startingLawRows(
 ): readonly LawRowInput[] {
   if (!seed) throw new Error("A world's opening law needs its seed.");
   const rows: LawRowInput[] = [];
-  for (const { jurisdiction } of chain.levels)
-    for (const row of data.jurisdictions[jurisdiction] ?? [])
-      rows.push({ ...row, jurisdiction, id: lawRowId(jurisdiction, row) });
   for (const { level, jurisdiction } of chain.levels)
     if (level === "federal" || level === "state")
       rows.push(...openingAmountRows(seed, jurisdiction, startedAt));

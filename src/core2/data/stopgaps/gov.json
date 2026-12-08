@@ -32,7 +32,7 @@
     "why": "The starting-law research was compiled for a 2026 start; the owner moved the start to January 20, 2025 on October 14, 2026, and a law in force must never be unknown.",
     "addedBy": "start/inauguration-2025",
     "addedAt": "2026-10-14",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Oct 23, 2026 (research-law-reach-sourced-parameters): the phases in force on January 20, 2025 are now sourced and built for the federal income tax and Social Security wage base (IRS Rev. Proc. 2024-40, Publication 15 2025), every state's income and sales tax and average local sales tax (Tax Foundation, January 1, 2025), SNAP maximums (USDA FNS FY2025), the Medicaid match for all 56 places (HHS FY2025, FR Doc. 2023-25636 and 2024-27938) and unemployment weekly bounds (DOL, January 2025), in data/research/laws/*-2025-*.json, written by scripts/research/build-starting-law.py and checked by scripts/research/check-start-law-2025.ts; rowsCarriedToStart (src/core2/laws-in-force.ts since Nov 10, 2026) no longer reaches those series. Still carried back (research-start-law-remaining-2025-phases): county and city income taxes, city sales taxes, county, city and some state minimum-wage tiers, state corporate income tax, local income tax authority, unemployment program terms, and the five territories' income and sales taxes.",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Oct 23, 2026 (research-law-reach-sourced-parameters): the phases in force on January 20, 2025 are now sourced and built for the federal income tax and Social Security wage base (IRS Rev. Proc. 2024-40, Publication 15 2025), every state's income and sales tax and average local sales tax (Tax Foundation, January 1, 2025), SNAP maximums (USDA FNS FY2025), the Medicaid match for all 56 places (HHS FY2025, FR Doc. 2023-25636 and 2024-27938) and unemployment weekly bounds (DOL, January 2025), in data/research/laws/*-2025-*.json, written by scripts/research/build-starting-law.py (removed) and checked by scripts/research/check-start-law-2025.ts (removed); rowsCarriedToStart (src/core2/laws-in-force.ts since Nov 10, 2026) no longer reaches those series. Still carried back (research-start-law-remaining-2025-phases): county and city income taxes, city sales taxes, county, city and some state minimum-wage tiers, state corporate income tax, local income tax authority, unemployment program terms, and the five territories' income and sales taxes.",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in-triage-t1",
@@ -2198,9 +2198,9 @@
     "addedBy": "Offices (Neon)",
     "addedAt": "2026-12-04",
     "replacement": "state-offices.json carries per-seat cycle classes where staggered boards have unequal classes, and executiveOffice reads them in place of the index rotation.",
-      "status": "open"
-    },
-    {
+    "status": "open"
+  },
+  {
     "id": "SG-GOV-century-ballot-measures",
     "kind": "missing-engine",
     "file": "src/core2/modules/ballot-measures.ts",
