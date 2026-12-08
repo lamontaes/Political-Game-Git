@@ -5,7 +5,7 @@
  * engine's month row) and the share of a kind's reports those hours clear.
  */
 import parameters from "./data/public-safety/parameters.json" with { type: "json" };
-import type { PatrolMonth } from "./modules/police-patrol";
+import type { PatrolMonth } from "./patrol-reads";
 
 const PARAMS = parameters.parameters as unknown as Readonly<
   Record<string, { readonly value: number }>

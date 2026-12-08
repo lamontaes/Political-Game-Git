@@ -19,7 +19,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { setJournalTrace } from "../../../src/core2/journal-state";
-import { patrolMonth } from "../../../src/core2/modules/police-patrol";
+import { patrolMonth } from "../../../src/core2/patrol-reads";
 import { advanceCore } from "../../../src/core2/life";
 import {
   amendBudget,

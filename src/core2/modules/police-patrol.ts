@@ -48,10 +48,15 @@ import {
   withdrawOpening,
 } from "./jobs";
 import { countedJobHeads, countedJobsOf, residentsRuntime } from "./residents";
+import {
+  PATROL_MODULE_ID,
+  patrolTable as table,
+  registerPatrolToday,
+  type PatrolMonth,
+} from "../patrol-reads";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 
-const PATROL_MODULE_ID = "core2-patrol-v1";
 /** The line police pay draws on (src/core2/data/budgets/treasury-spending.json postLines). */
 const POLICE_LINE = "police";
 /** After the budgets' month has closed on the 1st and the crime engine's on the 4th. */
@@ -59,28 +64,6 @@ const SCHEDULE_DAY = "05";
 const RUN_KIND = "patrol-month";
 const monthOf = (date: string) => date.slice(0, "YYYY-MM".length);
 
-export interface PatrolMonth {
-  /** patrol:<place>:<month> */
-  id: string;
-  placeId: string;
-  month: string;
-  date: string;
-  /** The governments whose police line pays the place's police. */
-  governmentIds: string[];
-  /** People on the police line (a counted job for its heads). */
-  staff: number;
-  /** Hours the staff's jobs are paid for this month. */
-  staffHours: number;
-  /** What the staff are paid this month, in minor units. */
-  staffPayMinor: number;
-  /** The month's wage money the police lines in force send the town (each at the town's share of its government's people), in minor units (null where no budget is in force). */
-  lineWagesMinor: number | null;
-  /** Patrol hours: the staff's hours, limited by what the line's wages pay. */
-  hours: number;
-}
-
-const table = (api: CoreAPI) =>
-  api.moduleState(PATROL_MODULE_ID).table("months");
 const core = (api: CoreAPI) => api.state as CoreState;
 
 /** One police department in the place: its government, its staff in heads, their month's pay and a job to copy for an opening. */
@@ -325,6 +308,7 @@ export function patrolToday(
     ? rowOf(api, placeId, api.state.date.slice(0, "YYYY-MM".length), tally)
     : undefined;
 }
+registerPatrolToday(patrolToday);
 
 function run(api: CoreAPI): void {
   const c = core(api);
@@ -400,15 +384,4 @@ function scheduleOn(state: CoreState, date: string): void {
     },
     sourceRecordIds: ["patrol:months"],
   });
-}
-
-/** A place's patrol-hours row for a month (YYYY-MM), by its id. */
-export function patrolMonth(
-  api: CoreAPI,
-  placeId: string,
-  month: string,
-): PatrolMonth | undefined {
-  if (!core(api).modules.has(PATROL_MODULE_ID)) return undefined;
-  return table(api).get(`patrol:${placeId}:${month}`) as unknown as
-    PatrolMonth | undefined;
 }

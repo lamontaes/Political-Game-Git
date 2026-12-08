@@ -78,7 +78,8 @@ import {
   latestCrimeMonth,
   type CrimeMonth,
 } from "./modules/crime";
-import { patrolMonth, patrolToday } from "./modules/police-patrol";
+import { patrolMonth } from "./patrol-reads";
+import { patrolToday } from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,

@@ -35,7 +35,7 @@ import { webReach, type WebPart } from "../outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
-import { patrolMonth, patrolToday } from "./police-patrol";
+import { patrolMonth, patrolToday } from "../patrol-reads";
 import { clearedShare, fundedPoliceHours } from "../police-clearance";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";

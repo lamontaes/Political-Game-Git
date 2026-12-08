@@ -29,7 +29,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { amendBudget, governments } from "../../../src/core2/modules/budgets";
 import { openingsAt } from "../../../src/core2/modules/jobs";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { patrolMonth } from "../../../src/core2/modules/police-patrol";
+import { patrolMonth } from "../../../src/core2/patrol-reads";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");

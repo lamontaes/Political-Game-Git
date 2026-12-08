@@ -22,7 +22,7 @@ import { makeIsoDate } from "../../src/core2/kernel/dates";
 import { advanceCore } from "../../src/core2/life";
 import { openingsAt } from "../../src/core2/modules/jobs";
 import { lawChain } from "../../src/core2/modules/laws";
-import { patrolMonth } from "../../src/core2/modules/police-patrol";
+import { patrolMonth } from "../../src/core2/patrol-reads";
 import { PUBLIC_SAFETY_MODULE_ID } from "../../src/core2/public-safety";
 import { coreAPI } from "../../src/core2/state";
 import { drawPlace } from "./place";
