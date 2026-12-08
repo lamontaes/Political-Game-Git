@@ -597,9 +597,6 @@ export function decideSchoolOutcome(
   return written;
 }
 
-const weightOf = (list: readonly Student[]) =>
-  list.reduce((n, s) => n + s.weight, 0);
-
 /**
  * A graduate's pull toward one college step, from what the world records of
  * them: the strength for a graduate of standing zero in the lowest income
