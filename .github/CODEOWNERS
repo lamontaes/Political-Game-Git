@@ -782,6 +782,8 @@
 /tests/src/core2/shared-time.ts @lamontaes
 /src/core2/work-closeness.ts @lamontaes
 /tests/src/core2/work-closeness.ts @lamontaes
+/src/core2/labor-facts.ts @lamontaes
+/tests/src/core2/labor-facts.ts @lamontaes
 /src/core2/country-law.ts @lamontaes
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
