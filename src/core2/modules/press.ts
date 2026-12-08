@@ -17,6 +17,7 @@
  */
 import bases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "../data/press/parameters.json" with { type: "json" };
+import countyPoints from "../data/places/county-points.json" with { type: "json" };
 import briefs from "../data/press/briefs.json" with { type: "json" };
 import nationalJson from "../data/press/national.json" with { type: "json" };
 import endorsing from "../data/press/endorsements.json" with { type: "json" };
@@ -477,13 +478,13 @@ function townFollowing(api: CoreAPI): TownFollowing {
 }
 
 /**
- * The adults of the town's market: its people (`marketPeople`) at the town's
+ * The adults of a kind's market: its people (`marketPeopleOf`) at the town's
  * own share of adults, never fewer than the town's own.
  */
-function marketAdults(api: CoreAPI): number {
+function marketAdults(api: CoreAPI, kind: LocalKind = "newspaper"): number {
   const town = townFollowing(api);
   const share = town.people > 0 ? town.adults / town.people : 0;
-  return Math.max(marketPeople(api) * share, town.adults);
+  return Math.max(marketPeopleOf(api, kind) * share, town.adults);
 }
 
 /**
@@ -580,14 +581,27 @@ function openLocalKinds(api: CoreAPI): LocalKind[] {
   return KINDS.filter((kind) => openOfKind(api, kind) > 0);
 }
 
-/** What a newspaper's whole cost is for each newsroom job, with the pay's employer taxes and its other costs. */
+/** What a newspaper's newsroom job costs a year: a reporter's pay and the employer's taxes on it. */
 function newsroomJobCostYearMinor(api: CoreAPI): number {
   const pay = pressParameter("reporterAnnualPayMinor");
+  return pay * (1 + employerTaxShareOfWage(api, pay));
+}
+
+/**
+ * What one reader's copy of one issue a week costs a paper in a year: the
+ * printing, delivery, sales and administration that go with each copy it
+ * prints (`newspaperCopyCostReporterHours`, in hours of a reporter's pay),
+ * each week of the year. A paper's costs beyond its newsroom follow the
+ * copies it prints, so a small weekly costs far less than a daily.
+ */
+function weeklyCopyYearMinor(): number {
+  const hourly =
+    pressParameter("reporterAnnualPayMinor") /
+    pressParameter("fullTimeHoursPerYear");
   return (
-    pay *
-    (1 +
-      employerTaxShareOfWage(api, pay) +
-      pressParameter("newspaperOtherCostPerNewsroomPayDollar"))
+    pressParameter("newspaperCopyCostReporterHours") *
+    hourly *
+    pressParameter("weeksPerYear")
   );
 }
 
@@ -595,16 +609,16 @@ function newsroomJobCostYearMinor(api: CoreAPI): number {
  * How many outlets of each kind the town's market keeps: what the market's
  * readers and advertisers would pay that kind in a year (the town's own
  * readers at its paper's price and its businesses' local news advertising,
- * at the market's adults over the town's), over what the smallest outlet of
- * the kind costs, and no more than the handful that cover politics. A
- * market that cannot pay for one has none.
+ * at the market's adults over the town's; a television station's market is
+ * everyone its signal reaches), over what the smallest outlet of the kind
+ * costs, and no more than the handful that cover politics. A market that
+ * cannot pay for one has none.
  */
 export function worldOutletCounts(api: CoreAPI): Record<LocalKind, number> {
   const town = townFollowing(api);
   const none = { newspaper: 0, television: 0, radio: 0 };
   if (!(town.adults > 0)) return none;
   const core = api.state as CoreState;
-  const scale = marketAdults(api) / town.adults;
   const readers = (kind: LocalKind) => town.followers.get(kind) ?? 0;
   const allReaders = KINDS.reduce((sum, kind) => sum + readers(kind), 0);
   const deps = outletMoneyDeps(api, [...KINDS]);
@@ -624,21 +638,25 @@ export function worldOutletCounts(api: CoreAPI): Record<LocalKind, number> {
     (1 +
       employerTaxShareOfWage(api, pay) +
       pressParameter("bureauMarginShare"));
-  const smallest: Record<LocalKind, number> = {
-    newspaper:
-      (pressParameter("newspaperNewsroomFloor") *
-        newsroomJobCostYearMinor(api)) /
-      (1 - pressParameter("newspaperMarginShare")),
-    television: station,
-    radio: station,
-  };
   const cap = pressParameter("maxOutletsPerKind");
   const count = (kind: LocalKind) => {
+    const scale = marketAdults(api, kind) / town.adults;
     const money =
       scale *
       (readers(kind) * (kind === "newspaper" ? subscriptionYearMinor(api) : 0) +
         (allReaders > 0 ? (ads * readers(kind)) / allReaders : 0));
-    return Math.min(cap, Math.floor(money / Math.max(1, smallest[kind])));
+    if (kind !== "newspaper")
+      return Math.min(cap, Math.floor(money / Math.max(1, station)));
+    // The smallest paper: its floor newsroom, and a weekly issue's copies for
+    // its share of the market's readers, paid from its revenue at its margin.
+    // The papers share the readers, so what the market keeps after printing
+    // every reader's weekly copy pays the papers' newsrooms.
+    const kept =
+      (1 - pressParameter("newspaperMarginShare")) * money -
+      scale * readers(kind) * weeklyCopyYearMinor();
+    const newsroom =
+      pressParameter("newspaperNewsroomFloor") * newsroomJobCostYearMinor(api);
+    return Math.min(cap, Math.max(0, Math.floor(kept / Math.max(1, newsroom))));
   };
   return {
     newspaper: count("newspaper"),
@@ -907,29 +925,129 @@ export function marketPeople(api: CoreAPI): number {
   return Math.max(recorded, counted, town);
 }
 
+const POINTS = (
+  countyPoints as unknown as {
+    points: Record<string, readonly [number, number]>;
+  }
+).points;
+const signalCache = new WeakMap<object, number>();
+
+/** Miles between two points on the map (latitude, longitude), on a round earth. */
+function milesBetween(
+  a: readonly [number, number],
+  b: readonly [number, number],
+): number {
+  const rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad;
+  const dLon = (b[1] - a[1]) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * pressParameter("earthRadiusMiles") * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * The people a television station's signal reaches from the town's county:
+ * every county whose interior point on the map lies within the signal's
+ * reach (`televisionSignalMiles`), the town's own included, at its recorded
+ * population, and never fewer than the world counts in the town's market
+ * (`marketPeople`). A county the map gives no point reaches no one beyond
+ * its market.
+ */
+function signalPeople(api: CoreAPI): number {
+  // The counties in reach do not move: they are summed once a world.
+  let reached = signalCache.get(api.state);
+  if (reached === undefined) {
+    const county = lawChain(api).countyGeoids[0];
+    const here = county ? POINTS[county] : undefined;
+    reached = 0;
+    if (here) {
+      const reach = pressParameter("televisionSignalMiles");
+      for (const [geoid, point] of Object.entries(POINTS))
+        if (milesBetween(here, point) <= reach)
+          reached += BASES.countyPopulation2024[geoid] ?? 0;
+    }
+    signalCache.set(api.state, reached);
+  }
+  return Math.max(marketPeople(api), reached);
+}
+
+/**
+ * The people a kind of local outlet's market holds: a television station's,
+ * everyone its signal reaches (`signalPeople`); a paper's or a news radio
+ * station's, the town's county (`marketPeople`).
+ */
+function marketPeopleOf(api: CoreAPI, kind: LocalKind): number {
+  return kind === "television" ? signalPeople(api) : marketPeople(api);
+}
+
 /**
  * The newsroom jobs a paper keeps: what its own yearly revenue pays at its
- * margin, a job's whole cost each, but never below the floor (its editor and
- * one reporter).
+ * margin after its print run (the copies of its issues for a year), a job's
+ * cost each, but never below the floor (its editor and one reporter).
  */
 export function newsroomJobsOf(
   revenueYearMinor: number,
   jobCostYearMinor: number,
+  printYearMinor = 0,
 ): number {
   return Math.max(
     pressParameter("newspaperNewsroomFloor"),
-    ((1 - pressParameter("newspaperMarginShare")) * revenueYearMinor) /
+    ((1 - pressParameter("newspaperMarginShare")) * revenueYearMinor -
+      printYearMinor) /
       Math.max(1, jobCostYearMinor),
   );
 }
 
+/** The copies a paper prints of each issue: one for each of its readers in town and in its market beyond. */
+function paperCopies(api: CoreAPI, outlet: OutletRow): number {
+  return countedAudience(api, outlet) + marketReadersOf(api, outlet);
+}
+
+const paidIssuesCache = new WeakMap<object, Map<string, number>>();
+
 /**
- * What a newspaper pays each year outside the town: the newsroom beyond its
- * town bureau (the jobs its revenue pays less the bureau's people, at a
- * reporter's pay and the employer's payroll tax; these workers live outside
- * the town and are not simulated) and the rest of its cost with each
- * newsroom job (printing, delivery, sales, administration). A station has no
- * whole-cost model yet and pays its town bureau alone.
+ * The issues a week a paper's money pays for: what its revenue keeps at its
+ * margin beyond its floor newsroom, over a week's copies for its readers for
+ * a year; never fewer than one. Read at most once a month for each paper.
+ */
+function paidIssuesPerWeek(api: CoreAPI, outlet: OutletRow): number {
+  const key = `${outlet.id}:${api.state.date.slice(0, 7)}`;
+  let held = paidIssuesCache.get(api.state);
+  if (!held) paidIssuesCache.set(api.state, (held = new Map()));
+  const cached = held.get(key);
+  if (cached !== undefined) return cached;
+  const kept =
+    (1 - pressParameter("newspaperMarginShare")) *
+      expectedRevenueYearMinor(api, outlet) -
+    pressParameter("newspaperNewsroomFloor") * newsroomJobCostYearMinor(api);
+  const weekly = paperCopies(api, outlet) * weeklyCopyYearMinor();
+  const issues = Math.max(1, weekly > 0 ? kept / weekly : 1);
+  held.set(key, issues);
+  return issues;
+}
+
+/**
+ * The issues a week a local outlet prints: as many as its week's space fills
+ * (its space over the stories an issue holds), and for a paper no more than
+ * its money pays for (`paidIssuesPerWeek`); between one a week and one a day.
+ */
+function issuesPerWeek(api: CoreAPI, outlet: OutletRow): number {
+  const week = api.parameter("daysPerWeek");
+  const space = weekSpace(api, outlet) / pressParameter("storiesPerIssue");
+  const paid =
+    outlet.kind === "newspaper" ? paidIssuesPerWeek(api, outlet) : week;
+  return Math.min(week, Math.max(1, Math.min(space, paid)));
+}
+
+/**
+ * What a newspaper pays each year outside the town: its print run (a copy of
+ * each issue it prints for each of its readers, `weeklyCopyYearMinor`: the
+ * printing, delivery, sales and administration that follow its copies) and
+ * the newsroom beyond its town bureau (the jobs its revenue pays after the
+ * print run, less the bureau's people, at a reporter's pay and the employer's
+ * payroll tax; these workers live outside the town and are not simulated). A
+ * station has no whole-cost model yet and pays its town bureau alone.
  */
 export function outsideNewsroomYearMinor(
   api: CoreAPI,
@@ -938,18 +1056,17 @@ export function outsideNewsroomYearMinor(
 ): number {
   // A station's cost stays its town bureau's pay until its whole-cost model.
   if (outlet.kind !== "newspaper") return 0;
+  const print =
+    issuesPerWeek(api, outlet) *
+    paperCopies(api, outlet) *
+    weeklyCopyYearMinor();
   const jobs = newsroomJobsOf(
     expectedRevenueYearMinor(api, outlet),
     newsroomJobCostYearMinor(api),
+    print,
   );
-  const pay = pressParameter("reporterAnnualPayMinor");
-  const other =
-    jobs * pay * pressParameter("newspaperOtherCostPerNewsroomPayDollar");
   return Math.round(
-    Math.max(0, jobs - bureauPeople) *
-      pay *
-      (1 + employerTaxShareOfWage(api, pay)) +
-      other,
+    Math.max(0, jobs - bureauPeople) * newsroomJobCostYearMinor(api) + print,
   );
 }
 
@@ -1057,18 +1174,21 @@ function planOutlets(
 ): OutletSpec[] {
   const townPeople =
     Number(api.state.placeMetadata.referencePopulation) || core.people.size;
-  const marketPeopleHere = marketPeople(api);
   const cap = pressParameter("maxOutletsPerKind");
   const wanted = worldOutletCounts(api);
   const names = new Set<string>();
   // The town's own outlets, then the national tier its people can follow.
   const specs: OutletSpec[] = [];
-  // The people each outlet serves: its market's, shared with the market's
-  // other outlets of its kind. Never fewer than the town's.
+  // The people each outlet serves: a paper's or a radio station's, its
+  // market's, shared with the market's other outlets of its kind; a
+  // television station's, everyone its signal reaches, since every station
+  // reaches all of them. Never fewer than the town's.
   const served = (kind: LocalKind): number =>
     Math.max(
       townPeople,
-      marketPeopleHere / Math.max(1, Math.min(cap, wanted[kind])),
+      kind === "television"
+        ? marketPeopleOf(api, kind)
+        : marketPeopleOf(api, kind) / Math.max(1, Math.min(cap, wanted[kind])),
     );
   for (const kind of KINDS)
     for (let index = 0; index < Math.min(cap, wanted[kind]); index += 1) {
@@ -3207,6 +3327,8 @@ export function deskContext(api: CoreAPI): DeskContext {
       (table(api, "stories").query("byWire", [wireId]) as unknown[]).length > 0,
     save: (story) => table(api, "stories").put(story as unknown as ModuleRow),
     countedFollowers: (outlet) => countedFollowersOf(api, outlet as OutletRow),
+    levelShare: (outlet, level) =>
+      levelAudienceShare(api, outlet as OutletRow, level),
     paperOfRecord: (outlet) =>
       outlet.tier !== "national" && townOutlet(api)?.id === outlet.id,
   };
@@ -4709,18 +4831,14 @@ function weekSpace(api: CoreAPI, outlet: OutletRow): number {
 
 /**
  * Days between a local outlet's issues, from its own record: a week over the
- * issues its week's space fills (its space over the stories an issue holds),
- * between one issue a week and one a day. A national outlet sits weekly.
+ * issues it prints (`issuesPerWeek`: what its week's space fills, and for a
+ * paper what its money pays for). A national outlet sits weekly.
  */
 export function issueDays(api: CoreAPI, outlet: OutletRow): number {
   // stopgapId: SG-PEOPLE-press-stories-per-issue
   const week = api.parameter("daysPerWeek");
   if (outlet.tier === "national") return week;
-  const perWeek = Math.min(
-    week,
-    Math.max(1, weekSpace(api, outlet) / pressParameter("storiesPerIssue")),
-  );
-  return Math.max(1, Math.round(week / perWeek));
+  return Math.max(1, Math.round(week / issuesPerWeek(api, outlet)));
 }
 
 /** The calendar row of a local outlet's next issue, and the day it is due on its row. */

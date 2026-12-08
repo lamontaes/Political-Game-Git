@@ -699,11 +699,11 @@
       "spread": [0.003, 0.008],
       "role": "coefficient"
     },
-    "newspaperOtherCostPerNewsroomPayDollar": {
-      "value": 8.98,
+    "newspaperCopyCostReporterHours": {
+      "value": 0.074,
       "tag": "ESTIMATED",
-      "source": "What a paper spends beyond newsroom pay (printing, delivery, sales, administration, rent) for each dollar of newsroom pay with its employer taxes: U.S. newspaper publishers' total expenses, 2018 (U.S. Census Bureau Service Annual Survey, FRED NPEAEEF351111), over their newsroom workers (Pew Research Center, Feb 2020) at a reporter's pay with employer taxes, less that pay. A ratio of one cost to another, not a level the game shows.",
-      "spread": [6, 12],
+      "source": "What a paper spends beyond its newsroom (printing, delivery, sales, administration, rent) for each copy of an issue it prints, in hours of a reporter's pay, so the level follows the world's own pay and a paper's costs follow the copies it prints, not its newsroom. Fitted once, outside the game: U.S. newspaper publishers' total expenses, 2018 ($24,002 million, U.S. Census Bureau Service Annual Survey, FRED NPEAEEF351111), less their 38,000 newsroom workers (Pew Research Center, Feb 2020) at a reporter's median pay with a tenth for employer taxes ($2,404 million), over the copies printed in 2018 (Pew Newspapers fact sheet: weekday circulation 28.6 million over 313 days and Sunday 30.8 million over 52, about 10,550 million copies), about $2.05 a copy, over a reporter's hourly pay ($57,500 over 2,080 hours, BLS OEWS 2023). Weeklies' copies are not in the published circulation, so the strength is on the high side. A ratio of cost to pay, not a level the game shows.",
+      "spread": [0.03, 0.1],
       "role": "coefficient"
     },
     "newspaperMarginShare": {
@@ -731,6 +731,18 @@
       "value": 10,
       "tag": "SOURCED",
       "source": "Years in a decade: the unit the age strengths (followAgeLogOddsPerDecade) are given in."
+    },
+    "televisionSignalMiles": {
+      "value": 60,
+      "tag": "ESTIMATED",
+      "source": "How far a full-power television station's signal carries from its market's county: the counties whose interior point lies within it are the people a station reaches. A full-power station's service contour runs roughly 50 to 70 miles from its transmitter (FCC, 47 CFR 73.622 and 73.625, noise-limited contour; FCC TV Query service maps). A reach on the real map, which stays real, never a count of viewers.",
+      "spread": [40, 80],
+      "role": "coefficient"
+    },
+    "earthRadiusMiles": {
+      "value": 3958.8,
+      "tag": "SOURCED",
+      "source": "The earth's mean radius in miles (IUGG mean radius 6,371.0 km), for miles between two points on the map."
     }
   }
 }

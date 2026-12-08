@@ -1,16 +1,14 @@
 /**
- * Private school enrollment each August. The opening decides which families
- * send their children to the town's private school once (opening-private-
- * tuition.ts); this repeats that ranking on the first of August with what the
- * families hold then. Full families with children aged 5 to 17 are ranked by
- * cash per child, the best-off enroll all their children until the town's
- * private share of school-age children (NCES) is reached, a family that fell
- * out of the quota ends its monthly tuition contract, one that moved in starts
- * one, and one whose children count changed pays the new amount. The share
- * checks the town's total; it never picks a family.
+ * Private school enrollment each August. The opening's families chose once
+ * (opening-private-tuition.ts); on the first of August each family chooses
+ * again with what it holds then and how its public school's students did
+ * (`choosesPrivateSchool`): a family that no longer chooses it ends its
+ * monthly tuition, one that newly does (or moved in) starts one, and one
+ * whose children count changed pays the new amount. No share of the town is
+ * filled; its private share is what its families chose.
  *
- * Counted families are ranked with them, each record times the households it
- * stands for, and their tuition is the household's part of the school's
+ * Counted families choose by the same rule, each record standing for the
+ * households it weighs, and their tuition is the household's part of the school's
  * merged purchase flow (modules/residents.ts); filling a family in turns the
  * part into its own living-plan seller.
  */
@@ -22,18 +20,27 @@ import { setEverydayPurchase } from "./modules/business";
 import { countedSchoolFamilies, setCountedTuition } from "./resident-schooling";
 import { countedTuitionPlans } from "./residents-reads";
 import {
-  privateShareOf,
+  choosesPrivateSchool,
   worldPrivateTuitionAnnualUsd,
 } from "./opening-private-tuition";
-import type { CoreAPI, CoreState, Source } from "./types";
+import { schoolMeasure } from "./school-measures";
+import { SCHOOL_MEASURE } from "./school-outcomes";
+import type { CoreAPI, CoreState, PlaceId, Source } from "./types";
 
-/** The list the last August ranking used, kept only while bookkeeping is on (tests and the bench read it). */
+/** The families the last August choice read, kept only while bookkeeping is on (tests and the bench read it). */
 const rankingUsed = new WeakMap<
   CoreState,
-  { id: string; placeId: string; cashPerChild: number; counted: boolean }[]
+  {
+    id: string;
+    placeId: string;
+    cashPerChild: number;
+    counted: boolean;
+    /** Whether the family was paying a private school when it chose again. */
+    wasEnrolled: boolean;
+  }[]
 >();
 
-/** The families the last August ranking ordered, with the cash per child it read; undefined unless bookkeeping was on. */
+/** The families the last August choice read, with the cash per child each weighed; undefined unless bookkeeping was on. */
 export function lastTuitionRanking(core: CoreState) {
   return rankingUsed.get(core);
 }
@@ -55,7 +62,7 @@ export function tuitionPlans(
   return out;
 }
 
-/** Re-rank the town's full families and match their tuition contracts to the quota. */
+/** Each family with school-age children chooses again, and its tuition contract follows its choice. */
 export function reenrollPrivateTuition(api: CoreAPI): void {
   const core = api.state as CoreState;
   const p = (key: string) => api.parameter(key);
@@ -108,8 +115,8 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     });
     families.set(home.placeId, list);
   }
-  // Counted families are ranked with them: same rule, each record times the
-  // households it stands for.
+  // Counted families choose by the same rule, each record standing for the
+  // households it weighs.
   const firstAge = p("openingSchoolAgeFirst"),
     lastAge = p("openingSchoolAgeLast");
   for (const family of countedSchoolFamilies(core, towns, firstAge, lastAge)) {
@@ -124,6 +131,12 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     });
     families.set(family.placeId, list);
   }
+  const now = tuitionPlans(core);
+  const countedNow = countedTuitionPlans(
+    core,
+    new Set(schools.map((row) => row.id)),
+    data.contractKind,
+  );
   if (bookkeeping())
     rankingUsed.set(
       core,
@@ -133,42 +146,39 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
           placeId,
           cashPerChild: row.cashPerChild,
           counted: row.counted === true,
+          wasEnrolled: (row.counted ? countedNow : now).has(row.id),
         })),
       ),
     );
-  const now = tuitionPlans(core);
-  const countedNow = countedTuitionPlans(
-    core,
-    new Set(schools.map((row) => row.id)),
-    data.contractKind,
-  );
   const wanted = new Map<
     string,
     { children: number; adults: string[]; schoolId: string; counted?: boolean }
   >();
   const enrolled = new Map<string, number>();
+  const tuitionYear = perChildMonthly * p("monthsPerYear");
   for (const [placeId, list] of [...families].sort((a, b) =>
     a[0].localeCompare(b[0]),
   )) {
-    const total = list.reduce((sum, row) => sum + row.children * row.weight, 0);
-    const quota = Math.max(
-      1,
-      Math.round(
-        total *
-          privateShareOf(placeId, core.placeMetadata?.placeKey, core.seed),
-      ),
-    );
+    // How the district's students did: the share passing math, the latest
+    // year the school engine kept; none yet, no pull.
+    const math = schoolMeasure(api, placeId, SCHOOL_MEASURE.math);
+    const passShare = math ? math.value / p("percent") : null;
     const local = schools.filter((row) => row.placeId === placeId);
-    let taken = 0;
-    for (const family of [...list].sort(
-      (a, b) => b.cashPerChild - a.cashPerChild || a.id.localeCompare(b.id),
-    )) {
-      if (taken >= quota) break;
-      taken += family.children * family.weight;
-      // A family already enrolled keeps its school; a new one goes where the fewest are.
+    for (const family of [...list].sort((a, b) => a.id.localeCompare(b.id))) {
       const current = family.counted
         ? countedNow.get(family.id)
         : now.get(family.id);
+      if (
+        !choosesPrivateSchool(
+          family.cashPerChild,
+          tuitionYear,
+          current !== undefined,
+          passShare,
+          p,
+        )
+      )
+        continue;
+      // A family already enrolled keeps its school; a new one goes where the fewest are.
       const kept = local.find((row) => row.id === current?.schoolId);
       const school =
         kept ??
@@ -189,7 +199,7 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
   const first = new Date(`${date}T00:00:00Z`);
   first.setUTCMonth(first.getUTCMonth() + 1, 1);
   const dueAt = makeIsoDate(first.toISOString().slice(0, 10));
-  // A family out of the quota stops paying; one whose children changed pays the new amount.
+  // A family that no longer chooses private school stops paying; one whose children changed pays the new amount.
   for (const [householdId, current] of now) {
     if (!towns.has(core.households.get(householdId)?.placeId ?? "")) continue;
     const want = wanted.get(householdId);
@@ -205,7 +215,7 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     tag: "ESTIMATED",
     asOf: date,
     citation: data.citation,
-    estimatedFrom: `Counted families with children aged ${firstAge}–${lastAge} at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year, ranked by cash per child with the full families until the private share of its state's school-age children (${privateShareOf(schools[0]?.placeId, core.placeMetadata?.placeKey, core.seed)}) is reached.`,
+    estimatedFrom: `Counted families with children aged ${firstAge}–${lastAge} at tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year whose cash per child covers the ${p("privateSchoolCashYearsWanted")} years of tuition a family wants in hand, fewer where the public school's students fall short.`,
   };
   const schoolOf = new Map(schools.map((row) => [row.id, row]));
   for (const [householdId, current] of countedNow) {
@@ -238,7 +248,7 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
       tag: "ESTIMATED",
       asOf: date,
       citation: data.citation,
-      estimatedFrom: `${want.children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year; this family is among the best-off per child in a town where the private share of its state's students is ${privateShareOf(core.organizations.get(want.schoolId)?.placeId, core.placeMetadata?.placeKey, core.seed)}.`,
+      estimatedFrom: `${want.children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} at tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year; the family's cash per child covers the years of tuition it wants in hand before it enrolls.`,
     };
     api.addFinanceContract({
       id: `private-tuition:${householdId}:${date}`,
@@ -257,4 +267,85 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
       source,
     } as FinanceContractInput);
   }
+}
+
+/**
+ * The share of a place's school-age children its public schools teach, as
+ * the world's own families chose: every child aged 5 to 17 living there
+ * (full people one each, counted families by the households they stand
+ * for), less those whose families pay a private school's tuition (a
+ * family's monthly tuition over a child's). One where the place has no
+ * child or no private school.
+ */
+export function publicShareOfChildren(api: CoreAPI, placeId: string): number {
+  const core = api.state as CoreState;
+  const p = (key: string) => api.parameter(key);
+  const date = makeIsoDate(core.date);
+  const first = p("openingSchoolAgeFirst"),
+    last = p("openingSchoolAgeLast");
+  const schools = [...core.organizations.values()].filter(
+    (row) =>
+      row.placeId === placeId &&
+      row.classification === data.supplierClassification,
+  );
+  if (!schools.length) return 1;
+  const perChildMonthly = Math.round(
+    (worldPrivateTuitionAnnualUsd(core.seed) * p("minorPerDollar")) /
+      p("monthsPerYear"),
+  );
+  if (!(perChildMonthly > 0)) return 1;
+  let children = 0;
+  for (const id of core.peopleByPlace.get(placeId) ?? []) {
+    const person = core.people.get(id);
+    if (!person?.alive) continue;
+    const age = ageOnDate(makeIsoDate(person.birthDate), date);
+    if (age >= first && age <= last) children += 1;
+  }
+  const counted = countedSchoolFamilies(
+    core,
+    new Set([placeId as PlaceId]),
+    first,
+    last,
+  );
+  const weight = new Map(counted.map((row) => [row.householdId, row.weight]));
+  for (const row of counted)
+    if (!core.households.has(row.householdId))
+      children += row.children * row.weight;
+  if (!(children > 0)) return 1;
+  let inPrivate = 0;
+  for (const [householdId, plan] of tuitionPlans(core))
+    if (core.households.get(householdId)?.placeId === placeId)
+      inPrivate += plan.monthlyMinor / perChildMonthly;
+  const ids = new Set(schools.map((row) => row.id));
+  for (const [householdId, plan] of countedTuitionPlans(
+    core,
+    ids,
+    data.contractKind,
+  ))
+    inPrivate +=
+      (plan.monthlyMinor / perChildMonthly) * (weight.get(householdId) ?? 0);
+  return Math.max(0, 1 - inPrivate / children);
+}
+
+/**
+ * The pupils each public school teacher had on the day the world opened: the
+ * town's school-age children less those its families sent to private school,
+ * over the district's teachers, as the opening recorded them. A world whose
+ * opening kept no district reads the ratio it is given (no change since).
+ */
+export function openingPupilsPerTeacher(api: CoreAPI, now: number): number {
+  const meta = (api.state as CoreState).placeMetadata ?? {};
+  const receipt = meta.openingPublicSchools
+    ? (JSON.parse(meta.openingPublicSchools) as {
+        schoolAgeChildren?: number;
+        teachers?: number;
+      })
+    : undefined;
+  const teachers = receipt?.teachers ?? 0;
+  if (!(teachers > 0)) return now;
+  const pupils = Math.max(
+    0,
+    (receipt?.schoolAgeChildren ?? 0) - Number(meta.openingPrivatePupils ?? 0),
+  );
+  return pupils / teachers;
 }

@@ -222,6 +222,11 @@ export interface DeskContext {
    * notice runs. Absent, every outlet is.
    */
   readonly paperOfRecord?: (outlet: DeskOutlet) => boolean;
+  /**
+   * The share of an outlet's audience a level's people make up
+   * (`levelAudienceShare`). Absent, every level is all of it.
+   */
+  readonly levelShare?: (outlet: DeskOutlet, level: WireLevel) => number;
   readonly save: (story: PrintedStory) => void;
   /**
    * The stories of each level an outlet has room for this week, which the
@@ -1367,13 +1372,18 @@ export function runDesk(
   // outlet's readers are among, or an address their own government's head
   // gave them, runs in the first issue after it, ahead of what
   // it already held, and still spends the room (a real paper does not push
-  // the result into later weeks).
+  // the result into later weeks). An address is its audience's own
+  // government's only where that government holds all of the outlet's
+  // audience (a village mayor's is not a market station's viewers'): there
+  // it waits for room like any other story of its level.
+  const ownGovernment = (item: WireItem) =>
+    (ctx.levelShare?.(outlet, item.level) ?? 1) >= 1;
   const breaking = new Set(
     open
       .filter(
         (item) =>
           (item.kind === "election-result" ||
-            !!item.facts?.[ADDRESS_SPEAKER_FACT]) &&
+            (!!item.facts?.[ADDRESS_SPEAKER_FACT] && ownGovernment(item))) &&
           involved(item) > 0,
       )
       .map((item) => item.id),

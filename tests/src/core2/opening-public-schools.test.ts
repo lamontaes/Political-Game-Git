@@ -37,11 +37,21 @@ describe(`the public school district in ${place.name}, ${place.state} (seed ${se
       (row) => row.organizationId === receipt.organizationId,
     );
     expect(jobs.length).toBe(receipt.teachers);
-    const wanted = Math.round(
-      (receipt.schoolAgeChildren * p("openingPublicSchoolShare")) /
-        p("openingPupilTeacherRatio"),
+    // The teachers are what the town's own pay keeps: its residents' day's
+    // pay at the strength by which public school pay follows earnings, over a
+    // teacher's day's pay; no ratio of pupils to teachers is set.
+    const teacherDay = jobs[0]?.wageDailyMinor;
+    if (teacherDay)
+      expect(receipt.teachersPaid).toBe(
+        Math.round(
+          (receipt.townEarningsDailyMinor *
+            p("publicTeacherPayPerEarningsDollar")) /
+            teacherDay,
+        ),
+      );
+    expect(receipt.teachers).toBe(
+      Math.min(receipt.teachersPaid, receipt.unplacedWorkers),
     );
-    expect(receipt.teachers).toBe(Math.min(wanted, receipt.unplacedWorkers));
     // A town the records show with no school-age children needs no teachers.
     if (!receipt.schoolAgeChildren) {
       expect(receipt.teachers).toBe(0);

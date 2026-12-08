@@ -95,6 +95,7 @@ it(`counted families are ranked with full ones each August, pay the school as a 
         id: row.id,
         placeId: row.placeId,
         cash: row.cashPerChild,
+        wasEnrolled: row.wasEnrolled,
       }));
     // A household that left the counts that day (moved, died, filled in)
     // cannot start a contract, so it is not a pair.
@@ -108,6 +109,7 @@ it(`counted families are ranked with full ones each August, pay the school as a 
         householdId: row.id,
         placeId: row.placeId,
         cashPerChild: row.cashPerChild,
+        wasEnrolled: row.wasEnrolled,
       }));
     const pairs: {
       fullId: string;
@@ -120,19 +122,22 @@ it(`counted families are ranked with full ones each August, pay the school as a 
         if (counted.placeId !== full.placeId) continue;
         const fullIn = fullPaying.has(full.id),
           countedIn = plans.has(counted.householdId);
-        // The rule ranks by cash per child, then by id (a tie at the quota's
-        // edge goes to the smaller id), so the ranking decides the pair.
-        const fullFirst =
-          full.cash > counted.cashPerChild ||
-          (full.cash === counted.cashPerChild &&
-            full.id.localeCompare(counted.householdId) < 0);
+        // Each family chooses by one rule from its cash per child, the
+        // town's tuition and its school's results, and a family already
+        // enrolled stays on less than a new one needs. So of two families in
+        // one town that came to August alike (both enrolled or both not), the
+        // one holding more per child is in whenever the other is, full or
+        // counted. (The rule used to fill a published share from the top of
+        // one list; with that quota gone, a family's own standing decides.)
+        if (full.wasEnrolled !== counted.wasEnrolled) continue;
+        const fullFirst = full.cash >= counted.cashPerChild;
         const [firstIn, lastIn] = fullFirst
           ? [fullIn, countedIn]
           : [countedIn, fullIn];
         if (lastIn)
           expect(
             firstIn,
-            `${where}: ${full.id} (${full.cash}) and ${counted.householdId} (${counted.cashPerChild}) rank on one list, so the one ranked first is in when the other is`,
+            `${where}: ${full.id} (${full.cash}) and ${counted.householdId} (${counted.cashPerChild}) came to August alike and choose by one rule, so the one holding more per child is in when the other is`,
           ).toBe(true);
         pairs.push({
           fullId: full.id,
@@ -161,14 +166,16 @@ it(`counted families are ranked with full ones each August, pay the school as a 
         .sort((a, b) => a.gap - b.gap)[0];
     const inPair = nearest(true),
       outPair = nearest(false);
-    expect(
-      inPair,
-      `${where}: a full and a counted household enrolled together`,
-    ).toBeDefined();
-    expect(
-      outPair,
-      `${where}: a full and a counted household stayed out together`,
-    ).toBeDefined();
+    // How many enroll is each family's own choice now, not a share filled
+    // from a list, so a small town can have no full family enrolled beside a
+    // counted one (East Bernstadt, Kentucky, seed 0b8c902fe118781b). Such a
+    // town is passed over and named, as one with no exact pair is; the draw
+    // goes on until a town shows both.
+    if (!inPair || !outPair) {
+      tried[tried.length - 1] +=
+        ` (no full and counted household ${inPair ? "stayed out" : "enrolled"} together)`;
+      continue;
+    }
     process.stdout.write(
       `${where}: exact pair full ${exact.fullId} and counted ${exact.countedId} with the same cash per child ${plans.has(exact.countedId) ? "enrolled" : "stayed out"} together\n`,
     );

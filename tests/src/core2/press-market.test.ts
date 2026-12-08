@@ -42,14 +42,35 @@ it("the paper strengths reproduce the published newspaper economics they were fi
   // U.S. newspaper publishers, 2018 (Census Service Annual Survey on FRED):
   // $24,002 million expenses and $25,436 million revenue over 38,000
   // newsroom workers (Pew, Feb 2020); a reporter's median pay $57,500 (BLS
-  // OEWS 2023) with a tenth for employer taxes.
-  const jobPay = 5_750_000 * 1.1;
-  const costPerJob =
-    jobPay * (1 + pressParameter("newspaperOtherCostPerNewsroomPayDollar"));
-  expect(costPerJob / 100).toBeGreaterThan(600_000);
-  expect(costPerJob / 100).toBeLessThan(660_000);
+  // OEWS 2023) with a tenth for employer taxes; about 10,550 million copies
+  // printed (Pew: 28.6 million weekday over 313 days, 30.8 million Sunday
+  // over 52).
+  const newsroom = 38_000 * 57_500 * 1.1;
+  const copies = 28.6e6 * 313 + 30.8e6 * 52;
+  const hourly = 57_500 / 2_080;
+  const otherCost =
+    pressParameter("newspaperCopyCostReporterHours") * hourly * copies;
+  expect(newsroom + otherCost).toBeGreaterThan(23_000e6);
+  expect(newsroom + otherCost).toBeLessThan(25_000e6);
   const margin = 1 - 24_002 / 25_436;
   expect(pressParameter("newspaperMarginShare")).toBeCloseTo(margin, 2);
+});
+
+it("a paper's costs beyond its newsroom follow the copies it prints, not its newsroom", () => {
+  // A print run of a year's copies leaves the rest of the money to the
+  // newsroom: more copies keep fewer newsroom jobs from the same revenue.
+  const jobCost = 70_000_000;
+  const revenue = 5_000_000_000;
+  const none = newsroomJobsOf(revenue, jobCost);
+  const weekly = newsroomJobsOf(revenue, jobCost, 1_000_000_000);
+  const daily = newsroomJobsOf(revenue, jobCost, 7_000_000_000);
+  expect(weekly).toBeLessThan(none);
+  expect(weekly * jobCost + 1_000_000_000).toBeCloseTo(
+    (1 - pressParameter("newspaperMarginShare")) * revenue,
+    0,
+  );
+  // A print run its revenue cannot pay leaves the floor newsroom.
+  expect(daily).toBe(pressParameter("newspaperNewsroomFloor"));
 });
 
 it("a paper's newsroom is what its own revenue pays at its margin, above a floor", () => {

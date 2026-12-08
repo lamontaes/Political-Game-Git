@@ -177,18 +177,6 @@
     "resolvedBy": "stand-in triage"
   },
   {
-    "id": "SG-SCHOOL-teachers-from-real-ratio",
-    "kind": "assumed-data",
-    "file": "src/core2/opening-public-schools.ts",
-    "line": 127,
-    "whatItFakes": "The town's public school teachers at the opening are its school-age children times the national public-school share (openingPublicSchoolShare) over the national pupil-teacher ratio (openingPupilTeacherRatio), both published levels; the school outcomes engine also reads the ratio as its reference class size.",
-    "why": "Owner, Dec 7: no real figures in the game. The teachers a district keeps should come from its own budget and the law in force (what its instruction line pays at the world's own teacher pay), and the public share from the world's own families choosing public or private school; the opening of public schools runs before the budgets open, and the ratio's other reader, src/core2/school-outcomes.ts, belongs to another session (the outcome web and college factor).",
-    "replacement": "Teachers sized from the district's instruction spending over the world's own teacher pay once its budget opens (the one budget engine), the public share from the world's own private schools and families, and the outcomes engine's class-size reference read from the world's own class sizes; then delete openingPublicSchoolShare and openingPupilTeacherRatio from src/core2/data/parameters.json.",
-    "addedBy": "claude/f7-press-helper",
-    "addedAt": "2026-12-07",
-    "status": "open"
-  },
-  {
     "id": "SG-SCHOOL-honors-national-rates",
     "kind": "assumed-data",
     "file": "src/core2/school-honors.ts",

@@ -5360,23 +5360,6 @@
       "citation": "The two step sizes the pre-start contract offers (src/core2/pre-start.ts)."
     }
   },
-  "openingPupilTeacherRatio": {
-    "value": 15.4,
-    "tag": "SOURCED",
-    "citation": "NCES, Digest of Education Statistics 2022, Table 208.20: public elementary and secondary pupil/teacher ratio, fall 2021, 15.4. https://nces.ed.gov/programs/digest/d22/tables/dt22_208.20.asp"
-  },
-  "openingPublicSchoolShare": {
-    "value": 0.87,
-    "tag": "ESTIMATED",
-    "citation": "NCES Fast Facts, Back-to-school statistics: fall 2021 public school enrollment 49.4 million and private 4.7 million; NCES NHES 2019: about 2.8% of school-age children homeschooled.",
-    "estimatedFrom": "49.4 / (49.4 + 4.7 + about 1.6 homeschooled) ≈ 0.87 of school-age children enrolled in public schools; pre-K in the public count is not separated.",
-    "spread": {
-      "low": 0.8,
-      "high": 0.92,
-      "unit": "share of children aged 5–17",
-      "citation": "State public shares range roughly from 0.80 to 0.92 (NCES Digest Table 205.80, private enrollment by state)."
-    }
-  },
   "openingSchoolAgeFirst": {
     "value": 5,
     "tag": "SOURCED",
@@ -5415,6 +5398,42 @@
     "value": 12420,
     "tag": "SOURCED",
     "citation": "NCES, Digest of Education Statistics 2021, Table 205.50: average tuition at all private elementary and secondary schools, 2011–12, $12,420 in constant 2020–21 dollars. https://nces.ed.gov/programs/digest/d21/tables/dt21_205.50.asp"
+  },
+  "privateSchoolCashYearsWanted": {
+    "value": 1.45,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The years of a child's private tuition a family wants to hold in cash, per child, before it enrolls its children (a family already enrolled stays while it can pay the year ahead). Fitted once, outside the game, over the families of seven drawn worlds' openings (seed privcal:0 to 6) so that the children whose families clear it are about the private share of U.S. school-age children (NCES Fast Facts, fall 2021: 4.7 million private of 54.1 million enrolled, about 9 percent); the published share is not kept in the game, and a town's private share is what its own families chose.",
+    "spread": {
+      "low": 1,
+      "high": 3,
+      "unit": "years of tuition held per child",
+      "citation": "From a family that commits on one year in hand to one that wants three."
+    }
+  },
+  "privateSchoolQualityPull": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How far a public school whose students fall short pulls a family toward private school: at this weight a district where none of its eighth graders pass math halves the years of tuition a family wants in hand before it enrolls (families weigh school quality in choosing private schools: Goldring and Phillips 2008, Journal of Education Policy 23(3); NCES Parent and Family Involvement survey 2019, parents' satisfaction by school type). No study gives its size.",
+    "spread": {
+      "low": 0,
+      "high": 0.8,
+      "unit": "share of the years wanted",
+      "citation": "From none (quality does not move families) to most."
+    }
+  },
+  "publicTeacherPayPerEarningsDollar": {
+    "value": 0.0207,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly a place's public school teacher pay follows its people's earnings: fitted once, outside the game, as U.S. public school teachers' pay (3.2 million teachers, NCES Digest 2022 Table 208.20, fall 2021, at an average salary of $66,397, Table 211.60, 2021-22: about $212 billion) over U.S. wages and salaries (BEA NIPA Table 2.1, 2021: $10,269 billion). Neither published level is kept in the game; a district's teachers are its own town's pay at this strength over its teacher's pay.",
+    "spread": {
+      "low": 0.016,
+      "high": 0.026,
+      "unit": "dollars of teacher pay per dollar earned",
+      "citation": "States' public school salaries over their wages range about a quarter either way (NCES Table 211.60 by state against BEA state wages)."
+    }
   },
   "openingCustomerClubMembershipsAnnualNationalUsd": {
     "value": 272,
@@ -7655,18 +7674,6 @@
       "high": 0.2,
       "unit": "share of the published deposits",
       "citation": "FDIC Quarterly Banking Profile, year-over-year change in domestic deposits, 2019 to 2024 (approximate; a researcher should confirm the figures)"
-    }
-  },
-  "worldPrivateShareSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's private-school share of students sits from the NCES fall-2021 share for its state, moved relative to the nearer bound (0 or 1). State private enrollment shares moved by about a fifth of their level between survey years (NCES Digest of Education Statistics).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the distance to the nearer bound",
-      "citation": "NCES Digest of Education Statistics, private school enrollment shares by state, fall 2011 against fall 2021 (approximate; a researcher should confirm the figures)"
     }
   },
   "worldTuitionSpreadShare": {
