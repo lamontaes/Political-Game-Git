@@ -241,30 +241,19 @@ describe(`a cut police line pays fewer police hours and makes fewer minor arrest
           ].filter((c) => c.id.startsWith(`case:${month.month}:lowlevel:`));
           return { month, cases, court: courtPosts.get(month.date) };
         };
-        // Phase one: the police lines as they began, once the departments
-        // hold the staff the lines pay for (a department still hiring up to
-        // its line is paid its staff's hours, which a cut does not reach).
+        // Phase one: the police lines as they began. A department the patrol
+        // engine meets for the first time posts its whole room at once, so it
+        // holds staff once the openings are taken.
         run(core, 75);
-        const limited = () => {
-          const m = read().month;
-          const row = patrolMonth(api, m.placeId, m.month);
-          return !!row && row.hours < row.staffHours;
-        };
         for (
           let wait = 0;
-          wait < MONTHS_TO_REACH_THE_LINE && !limited();
+          wait < MONTHS_TO_REACH_THE_LINE && !(read().month.patrolHours > 0);
           wait++
         )
           run(core, 30);
         const began = read();
         if (!(began.month.patrolHours > 0)) {
           tried.push(`${where}: no police hours paid (${began.month.id})`);
-          continue;
-        }
-        if (!limited()) {
-          tried.push(
-            `${where}: its police had not reached what the line pays by ${began.month.id}`,
-          );
           continue;
         }
         // The cut runs inside one fiscal year: it amends that year's budget,
@@ -284,15 +273,30 @@ describe(`a cut police line pays fewer police hours and makes fewer minor arrest
             86_400_000;
           if (daysToTurn <= CUT_DAYS) run(core, daysToTurn + 1);
         }
-        // Phase two: the line is cut to well under where it began; the
-        // hours it no longer pays fall the next month, before anyone is let go.
-        const now = policeLine(api).amount;
-        amendBudget(api, {
-          governmentId: line.id,
-          line: "police",
-          deltaMinor: -Math.round(now - line.amount * 0.5),
-          measureId: "test:police:cut-low-level",
-        });
+        // Phase two: every police line that pays the place is cut so its
+        // wages pay half of what the staff now cost (a line that pays for
+        // more staff than the department holds is cut further); the hours
+        // it no longer pays fall the next month, before anyone is let go.
+        const latest = read().month;
+        const row = patrolMonth(api, latest.placeId, latest.month)!;
+        const wages = row.lineWagesMinor ?? 0;
+        const keep =
+          wages > 0 ? 0.5 * Math.min(1, row.staffPayMinor / wages) : 0.5;
+        for (const governmentId of row.governmentIds) {
+          const gov = governments(api).find((g) => g.id === governmentId);
+          if (!gov) continue;
+          const budget = budgetsOf(api, gov.id)
+            .filter((b) => b.startsOn <= api.state.date)
+            .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0];
+          const now = budget?.spendingMinor["police"] ?? 0;
+          if (now <= 0) continue;
+          amendBudget(api, {
+            governmentId,
+            line: "police",
+            deltaMinor: -Math.round(now * (1 - keep)),
+            measureId: `test:police:cut-low-level:${governmentId}`,
+          });
+        }
         run(core, 60);
         const cut = read();
 
