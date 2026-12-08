@@ -32,7 +32,12 @@ const months = Number(process.argv[3] ?? 12);
 setBookkeeping(false);
 const drawn = drawPlace(seed, "police-staffing");
 const place = process.argv[4]
-  ? { ...drawn, key: process.argv[4], name: `place ${process.argv[4]}` }
+  ? {
+      ...drawn,
+      key: process.argv[4],
+      name: `the place keyed ${process.argv[4]}`,
+      state: "as named",
+    }
   : drawn;
 const began = performance.now();
 const { core } = buildBenchWorld(place.seed, gameStartDate(), {
