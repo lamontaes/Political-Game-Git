@@ -3937,6 +3937,18 @@
       "now": "src/core2/modules/housing.ts ownsAtOpening: who owns comes from each household's own saving",
       "when": "2026-12-08",
       "why": "Owner, Dec 7: no real figures in the game. The ACS tenure table it fed was deleted; its source goes with it."
+    },
+    {
+      "old": "data/research/housing/acs-2024-owner-mortgage-age.json",
+      "now": "src/core2/housing-mortgages.ts boughtYearOf: when an owner bought and whether it still owes come from its own pay and cash",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The ACS shares of owners with a mortgage by age and of when owners moved in are deleted."
+    },
+    {
+      "old": "data/research/housing/acs-2024-owner-moved-in.json",
+      "now": "src/core2/housing-mortgages.ts boughtYearOf: the year an owner bought comes from its own pay",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The ACS shares of when owners moved in are deleted."
     }
   ]
 }
