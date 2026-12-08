@@ -9,7 +9,6 @@
  * wage's effective date.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
 import { buildPopulation } from "../../../src/core2/population";
@@ -41,12 +40,6 @@ const START = "2026-01-05";
 const seed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`laws:${Date.now()}`).digest("hex");
-const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
-const research = {
-  localWage: json(
-    "data/research/laws/local-starting-law/local-minimum-wage.json",
-  ),
-};
 
 /** A series' opening value at a place, as this world's century and its first day left it (null: none). */
 function centuryValue(place: string, series: string): number | null {
