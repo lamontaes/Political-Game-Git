@@ -35,7 +35,7 @@ branch: claude/pool-gov-congress-passes-policy-laws
 
 **Waits on.** The three parts: gov-congress-passes-policy-laws-part-1-question-list-from-data, gov-congress-passes-policy-laws-part-2-stances-on-questions, gov-congress-passes-policy-laws-part-3-law-reaches-resident.
 
-**Files.** src/core2/modules/world-legislating.ts, src/core2/modules/legislature.ts, src/core2/data/legislature/congress-sessions.json, src/core2/data/legislature/federal-answers.json, data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating.test.ts
+**Files.** src/core2/modules/world-legislating.ts, src/core2/modules/legislature.ts, src/core2/data/legislature/congress-sessions.json, data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating.test.ts
 
 **Notes.** Filed by the CTO, Oct 29, from the owner's voice note on the governing brief (OWNER-DECISIONS, Oct 29 21:40 UTC). Read: OWNER-DECISIONS, DECISION-REGISTER, the governing brief's four research notes; searched the pool for twins.
 

@@ -33,6 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/ballot-measures.ts, src/core2/modules/legislature.ts, src/core2/data/elections/ballot-measures.json, src/core2/data/laws, scripts/traits/trait-wiring-audit.ts
+**Files.** src/core2/modules/ballot-measures.ts, src/core2/modules/legislature.ts, src/core2/data/laws, scripts/traits/trait-wiring-audit.ts
 
 **Notes.** Filed Oct 28 by the traits lead: in place 2474560, seed 092b17e0e593 (election window December 3, 2025 to December 3, 2026) the measure vote had no calls because that state has none on the list. Look-first: `OWNER-DECISIONS.md` (Oct 14, measures in early access; writing one is not), `DECISION-REGISTER.md` line 36 and line 1198 (a pending measure starts not in force).

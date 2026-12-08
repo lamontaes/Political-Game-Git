@@ -35,7 +35,7 @@ branch: claude/pool-laws-starting-law-local-bars-not-matching-statutes
 
 **Waits on.** Nothing.
 
-**Files.** data/research/laws/starting-law-2026/, src/core2/modules/laws.ts, src/core2/policy-authority.ts
+**Files.** src/core2/modules/laws.ts, src/core2/policy-authority.ts
 
 **Notes.** Found by the Dev Tester, Nov 8 night, from the Plainview, Tennessee county run (seed 14241446a4f28c37e26d032f7c62bb07531b1aaa6ae2cd79ab563ebcfabc449f) and the worlds glimpses. Sources for all 11 Tennessee and 8 Kansas rows are in the Dev Tester report.
 

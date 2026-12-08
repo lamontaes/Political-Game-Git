@@ -41,7 +41,7 @@ branch: claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-da
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/world-legislating.ts, src/core2/campaign-views.ts, src/core2/data/legislature/federal-axes.json (new), src/core2/data/legislature/federal-answers.json, data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating-federal.test.ts (new)
+**Files.** src/core2/modules/world-legislating.ts, src/core2/campaign-views.ts, src/core2/data/legislature/federal-axes.json (new), data/research/campaigns/federal-questions-2026.json, tests/src/core2/world-legislating-federal.test.ts (new)
 
 **Notes.** Claimed by next for opus-5234 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 00:25 UTC) on branch claude/pool-gov-congress-passes-policy-laws-part-1-question-list-from-data.
 
