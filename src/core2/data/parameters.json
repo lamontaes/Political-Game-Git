@@ -8477,10 +8477,10 @@
     }
   },
   "ownUpkeepBaseHours": {
-    "value": 2.05,
+    "value": 2.02,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "A grown person's own upkeep a day at adulthood in good health: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep). Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. After the fit, a person's upkeep moves with their own age and health.",
+    "citation": "The part of a grown person's own upkeep a day that their own body asks at adulthood in good health, eating alone: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep); the other adults and children at home (ownUpkeepHoursPerOtherAdult, ownUpkeepHoursWithChildren), age and health move it from there. Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. Refitted Dec 8, 2026 from 2.05 when the household strengths were added: over the full adults of four drawn worlds (3,530 adults, seeds upkeep-0 to upkeep-3, all 56 places eligible) the household part averaged +0.027 hours, so the average adult's day is unchanged.",
     "estimatedFrom": "BLS ATUS 2025 Table 3 by age (src/core2/data/time-use-reference.json).",
     "spread": {
       "low": 1.8,
@@ -8499,6 +8499,32 @@
       "high": 2,
       "unit": "hours a day at full care need",
       "citation": "From a little help to most of a morning."
+    }
+  },
+  "ownUpkeepHoursPerOtherAdult": {
+    "value": 0.16,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much longer a person's own meals run a day for each other adult at home (free-block.ts ownUpkeep): USDA ERS, Anekwe and Zeballos (2019), Food-Related Time Use: Changes and Demographic Differences, EIB-213, Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 72.1 minutes a day for a couple with no children against 62.5 for a single adult with no children, 9.6 minutes (0.16 hours). A strength; who is at home comes from the household record.",
+    "estimatedFrom": "(72.1 - 62.5) / 60 = 0.16 hours for the one other adult a couple adds; taken as the same for each further adult at home, which the table does not report.",
+    "spread": {
+      "low": 0.145,
+      "high": 0.16,
+      "unit": "hours a day per other adult",
+      "citation": "The same gap in ATUS 2004-07 (76.9 - 68.2 = 8.7 minutes) to 2014-17 (9.6 minutes)."
+    }
+  },
+  "ownUpkeepHoursWithChildren": {
+    "value": -0.118,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much shorter a person's own meals run a day where a child lives at home (free-block.ts ownUpkeep): USDA ERS EIB-213 (2019), Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 65.0 minutes a day for a couple with children against 72.1 for a couple without, 7.1 minutes (0.118 hours) less. A strength; whether a child lives there comes from the household record.",
+    "estimatedFrom": "(65.0 - 72.1) / 60 = -0.118 hours, the couples' gap (the larger group).",
+    "spread": {
+      "low": -0.187,
+      "high": -0.118,
+      "unit": "hours a day",
+      "citation": "From the single adults' gap (51.3 - 62.5 = 11.2 minutes) to the couples' (7.1 minutes), ATUS 2014-17."
     }
   },
   "ownUpkeepHoursPerYear": {
