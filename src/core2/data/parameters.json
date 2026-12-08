@@ -7600,12 +7600,12 @@
     "value": 0.21,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "A high school graduate's pull toward enrolling in college the fall after graduation, for a graduate of standing zero (school.ts standing: attendance share at weight 1 plus the study traits) in the lowest income fifth; their own standing and income fifth move it on the log scale, and they enroll when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 38 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
+    "citation": "A high school graduate's pull toward enrolling in college the fall after graduation, for a graduate of standing zero (school.ts standing: attendance share at weight 1 plus the study traits) in the lowest income fifth; their own standing and income fifth move it on the log scale, and they enroll when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 40 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
     "spread": {
       "low": 0.18,
       "high": 0.24,
       "unit": "pull (one less e to the minus pull is the share)",
-      "citation": "The fitted value across the per-place and pooled fits (0.209 equal-weighted by place), widened by the fit's spread over the drawn places."
+      "citation": "The fitted value across the per-place and pooled fits (0.212 equal-weighted by place), widened by the fit's spread over the drawn places."
     }
   },
   "collegeEnrollmentLogPerStanding": {
@@ -7634,10 +7634,10 @@
     }
   },
   "collegeCompletionPull": {
-    "value": 0.21,
+    "value": 0.22,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "An enrolled graduate's pull toward completing a bachelor's degree by normal time, for a graduate of standing zero in the lowest income fifth before the outcome web's factor for school.college-completion-pct; their own standing and income fifth move it on the log scale, the web's factor multiplies it, and they complete when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 38 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
+    "citation": "An enrolled graduate's pull toward completing a bachelor's degree by normal time, for a graduate of standing zero in the lowest income fifth before the outcome web's factor for school.college-completion-pct; their own standing and income fifth move it on the log scale, the web's factor multiplies it, and they complete when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 40 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
     "spread": {
       "low": 0.18,
       "high": 0.25,
