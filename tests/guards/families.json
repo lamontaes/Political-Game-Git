@@ -858,6 +858,7 @@
         "src/core2/labor-facts.ts",
         "src/core2/country-law.ts",
         "src/core2/country-model.ts",
+        "src/core2/country-vital.ts",
         "src/core2/country-opening.ts",
         "src/core2/modules/jobs.ts",
         "src/core2/modules/work.ts",

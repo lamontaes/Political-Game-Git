@@ -789,6 +789,8 @@
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
 /tests/src/core2/country-model.ts @lamontaes
+/src/core2/country-vital.ts @lamontaes
+/tests/src/core2/country-vital.ts @lamontaes
 /src/core2/country-opening.ts @lamontaes
 /tests/src/core2/country-opening.ts @lamontaes
 /src/core2/modules/jobs.ts @lamontaes
