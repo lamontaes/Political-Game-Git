@@ -548,10 +548,15 @@ function fullTownPay(
   return { income, adults };
 }
 
-/** What a paper charges a reader in a year: its price strength on the yearly income per adult where it sells. */
+/** What a paper charges a reader in a year: its price strength on the yearly income per adult where it sells, never below a weekly copy's cost. */
 export function subscriptionYearMinor(api: CoreAPI): number {
-  return (
-    pressParameter("newspaperPriceShareOfIncome") * incomePerAdultYearMinor(api)
+  // No paper sells a year of weekly copies for less than printing and
+  // delivering them cost it at its margin: where incomes are low the price
+  // stands at that floor and the paper's readers are fewer, not free.
+  return Math.max(
+    pressParameter("newspaperPriceShareOfIncome") *
+      incomePerAdultYearMinor(api),
+    weeklyCopyYearMinor() / (1 - pressParameter("newspaperMarginShare")),
   );
 }
 
@@ -909,7 +914,7 @@ function openOfKind(api: CoreAPI, kind: string): number {
  * in every place its residents live (the town and its county as the world
  * grew them), or, in a world that counts none beyond the town, the county's
  * recorded population (the population the world opened with), never fewer
- * than the town's.
+ * than the town's. A place with no county is in its territory's market.
  */
 export function marketPeople(api: CoreAPI): number {
   let counted = 0;
@@ -919,9 +924,21 @@ export function marketPeople(api: CoreAPI): number {
       api.state.people.size,
     townFollowing(api).people,
   );
+  const chain = lawChain(api);
+  const county = chain.countyGeoids[0];
+  if (!county) {
+    // A place with no county of record (an island area's towns) is in its
+    // territory's market: one paper serves the island, not each town.
+    const base = BASES.places[chain.stateKey];
+    const territory =
+      base?.population2024 ??
+      base?.puertoRicoPopulation2025 ??
+      base?.islandAreaPopulation2020 ??
+      0;
+    return Math.max(territory, counted, town);
+  }
   if (counted > town) return counted;
-  const county = lawChain(api).countyGeoids[0];
-  const recorded = county ? (BASES.countyPopulation2024[county] ?? 0) : 0;
+  const recorded = BASES.countyPopulation2024[county] ?? 0;
   return Math.max(recorded, counted, town);
 }
 

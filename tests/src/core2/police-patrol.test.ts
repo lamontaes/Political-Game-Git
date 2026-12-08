@@ -179,8 +179,8 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
  * lines paying for more staff than the departments hold (the wage money for
  * the town over the staff's pay per head), the departments post openings for
  * the gap through the jobs engine (`line-in-force:police` openings), the
- * week's matching fills them, and four months on the staff is larger than at
- * the first row and not past what the line pays. A place whose line pays for
+ * week's matching fills them, and four months on at least one is filled and
+ * the staff is not past what the line pays. A place whose line pays for
  * no more than its staff, or where nobody took an opening in the months run,
  * is passed over and named.
  */
@@ -250,10 +250,26 @@ it(`a police department hires toward the staff its line pays for (seed ${seed})`
         tried.push(`${where}: no seeker took a police opening by ${month}`);
         continue;
       }
+      // The hire is the opening filled by a person: a staff count alone can
+      // hide it behind an officer who left in the same months (Gila
+      // Crossing, Arizona, seed efcce724: one left in March, the opening
+      // was filled in May, four staff at both ends).
+      const filled = (
+        api.moduleState("jobs").table("positions").rows() as unknown as {
+          id: string;
+          organizationId: string;
+          status?: string;
+        }[]
+      ).filter(
+        (p) =>
+          p.id.includes(":line-in-force:police:") &&
+          departments.some((o) => o.id === p.organizationId) &&
+          p.status === "filled",
+      );
       expect(
-        later!.staff,
-        `${where}: ${later!.id} staff against ${first.id}`,
-      ).toBeGreaterThan(first.staff);
+        filled.length,
+        `${where}: line-in-force police openings filled by ${month}`,
+      ).toBeGreaterThan(0);
       expect(
         later!.staff,
         `${where}: ${later!.id} staff against what its line pays for`,
