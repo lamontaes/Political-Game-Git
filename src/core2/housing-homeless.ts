@@ -17,11 +17,8 @@
  * it, counts it and rents to it again from its counted record.
  */
 import shelterData from "./data/housing/shelter-beds.json" with { type: "json" };
-import {
-  currentCloseness,
-  levelFromHours,
-  openingClosenessHours,
-} from "./closeness";
+import { currentCloseness, levelFromHours } from "./closeness";
+import { openingClosenessHours } from "./opening-closeness";
 import { stopgap } from "./stopgaps";
 import {
   householdCash,

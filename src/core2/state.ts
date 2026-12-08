@@ -8,11 +8,11 @@ import { initialPersonState } from "./person-state";
 import {
   CLOSENESS,
   lastMetOnRow,
-  openingClosenessHours,
   sharedHoursBetween,
   temperedHours,
   tieAfter,
 } from "./closeness";
+import { openingClosenessHours } from "./opening-closeness";
 import { validateCompactChoice } from "./compact-choice";
 import { bookkeeping } from "./bookkeeping";
 import { index, queueRelationshipDetail, retainLog } from "./decision-detail";

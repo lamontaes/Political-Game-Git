@@ -6,7 +6,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { careNeedOf } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { initialPersonState } from "../../../src/core2/person-state";
 import { restingStress } from "../../../src/core2/resting-stress";
 import type { PersonState } from "../../../src/core2/types";

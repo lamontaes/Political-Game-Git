@@ -52,6 +52,7 @@ import {
 import { SSA_2023_MAX_AGE } from "../health-mortality-table";
 import { survivalThresholdFromDraws } from "../kernel/fixed-point";
 import { stableHash } from "../kernel/ids";
+import { healthRuntimes as runtimes } from "../care-need";
 import { parameter } from "../parameters";
 import { countedIllnessOf, endCountedIllness } from "../counted-illness";
 import { isDemoted } from "../counted-groups";
@@ -217,7 +218,7 @@ export interface YouthCannabisRecord {
   readonly used: boolean;
 }
 
-interface HealthRuntime {
+export interface HealthRuntime {
   initialized: boolean;
   /** People count at the last look; a change means newcomers to admit. */
   seenPeople: number;
@@ -287,7 +288,6 @@ interface HealthPlan {
   fifth?: number;
 }
 
-const runtimes = new WeakMap<object, HealthRuntime>();
 registerWorldMapPart("health-runtime", runtimes);
 
 function runtime(state: Readonly<CoreState>): HealthRuntime {
@@ -1502,33 +1502,6 @@ export function createHealthModule(
 
 export const HEALTH_MODULE = createHealthModule();
 declareSnapshotCovered(HEALTH_MODULE.id);
-
-/**
- * How much care a person's health asks of the people close to them today,
- * from 0 up toward 1. A serious illness under way asks for all of it. Short
- * of that, held conditions ask for a share that grows with their combined
- * hazard weight above ordinary health (the weight that sets the onset):
- * excess / (excess + the excess that asks for half). A sliding scale; no
- * threshold, and nothing here rolls a die. Zero for someone with no health
- * record, or where the health module is not installed.
- */
-export function careNeedOf(
-  state: Readonly<CoreState>,
-  personId: PersonId,
-): number {
-  const row = runtimes.get(state);
-  const zero = parameter("zero", state.data.parameters);
-  if (!row) return zero;
-  if (row.cases.get(personId)?.onsetEventId)
-    return parameter("one", state.data.parameters);
-  const plan = row.plans.get(personId);
-  if (!plan) return zero;
-  const excess = Math.max(zero, plan.micros / MULTIPLIER_ONE - 1);
-  return (
-    excess /
-    (excess + parameter("careNeedHalfExcessHazard", state.data.parameters))
-  );
-}
 
 /**
  * The serious illness a person had before they died or now, by its condition

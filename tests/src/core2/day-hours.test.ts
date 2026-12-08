@@ -12,7 +12,7 @@ import {
   sleepHoursFor,
   sleepHoursOf,
 } from "../../../src/core2/work-reads";
-import { dependentNeed } from "../../../src/core2/modules/people";
+import { dependentNeed } from "../../../src/core2/day-hours";
 import { parameter } from "../../../src/core2/parameters";
 import type { PersonState } from "../../../src/core2/types";
 

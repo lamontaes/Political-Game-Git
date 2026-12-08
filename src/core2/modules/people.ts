@@ -24,25 +24,19 @@ import {
   lifeWordsOf,
   rememberEvent,
 } from "../person-life";
-import {
-  addDays,
-  daysBetween,
-  makeIsoDate,
-  daysBetweenText,
-} from "../kernel/dates";
+import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import {
   CLOSENESS,
-  closenessBetween,
   homeTogether,
   homeUpkeep,
   knownThroughRecords,
   metThrough,
-  openingClosenessHours,
   tieHoursLost,
 } from "../closeness";
+import { openingClosenessHours } from "../opening-closeness";
 import type { ModuleRow } from "../module-data";
 import { currentWorkIds } from "../work-reads";
-import { careNeedOf } from "./health";
+import { dependentNeed } from "../day-hours";
 import { GRIEF, griefToday, recordDeath, withGrief } from "../grief";
 import { ENCOUNTERS } from "../encounters";
 import { OPENING_KIN } from "../opening-kin";
@@ -396,34 +390,6 @@ function dependents(
     if (need > zero) rows.push({ id, need });
   }
   return rows;
-}
-
-/**
- * How much care one relative at home asks of this person today, from 0 to
- * 1: a child by age, a grown relative by health and by how close the two
- * are. Zero for anyone not living at home or not alive.
- */
-export function dependentNeed(
-  api: Pick<CoreAPI, "state" | "parameter">,
-  actor: Readonly<PersonState>,
-  otherId: string,
-): number {
-  const zero = api.parameter("zero");
-  const other = api.state.people.get(otherId);
-  if (!other?.alive || other.householdId !== actor.householdId) return zero;
-  const years =
-    daysBetween(makeIsoDate(other.birthDate), makeIsoDate(api.state.date)) /
-    api.parameter("daysPerMeanYear");
-  const childNeed =
-    api.parameter("one") - years / api.parameter("householdChildAgeYears");
-  // A child needs care by age. A grown relative needs it by health, and how
-  // much of it this person gives follows how close the two are.
-  const need =
-    childNeed > zero
-      ? childNeed
-      : careNeedOf(api.state, otherId) *
-        closenessBetween(api.state, actor.id, otherId);
-  return Math.max(zero, need);
 }
 
 /** The relatives a person's records name as their parents. */

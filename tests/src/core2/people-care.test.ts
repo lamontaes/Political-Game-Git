@@ -9,7 +9,8 @@ import {
   availableActs,
   createLifeCore,
 } from "../../../src/core2/life";
-import { careNeedOf, healthReport } from "../../../src/core2/modules/health";
+import { healthReport } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { discretionaryHours } from "../../../src/core2/modules/work";
 import { coreAPI } from "../../../src/core2/state";
 import { actHours } from "../../../src/core2/day-hours";

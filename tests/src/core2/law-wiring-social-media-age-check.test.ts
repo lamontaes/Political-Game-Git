@@ -23,7 +23,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import reachParameters from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { countedPersonOf } from "../../../src/core2/counted-actor";
-import { careNeedOf } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
 import {
   lawValue,

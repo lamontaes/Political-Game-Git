@@ -9,8 +9,8 @@ import { piecesInput, piecesSource } from "../../support/core-pieces-fixture";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
-import { openingClosenessHours } from "../../../src/core2/closeness";
-import { ownUpkeep, reserveHours } from "../../../src/core2/free-block";
+import { openingClosenessHours } from "../../../src/core2/opening-closeness";
+import { ownUpkeep, reserveHours } from "../../../src/core2/day-hours";
 import { willOf } from "../../../src/core2/estates";
 import type {
   CoreInput,
