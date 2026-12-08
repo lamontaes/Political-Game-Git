@@ -111,7 +111,6 @@ const STATES = (
       string,
       {
         usps: string;
-        rppPct: Record<string, number>;
         perCapitaIncome: number | null;
         population: number;
       }
@@ -181,6 +180,8 @@ export interface Runtime {
   serial: number;
   /** After-tax real income by state and wage, for this month (cleared each month). */
   netCache: Map<string, number>;
+  /** Each state's price level this month (nation = 100), read once from the country tier. */
+  priceCache: Map<string, number>;
 }
 const runtimes = new WeakMap<CoreState, Runtime>();
 registerWorldMapPart("core2-counted-moves", runtimes);
@@ -190,11 +191,29 @@ const orderHashes = new WeakMap<
   { seed: string; byId: Map<string, string> }
 >();
 
-/** A state's regional price level (nation = 100), latest year. */
-function priceLevel(fips: string): number {
-  const rpp = STATES[fips]?.rppPct ?? {};
-  const year = Object.keys(rpp).sort().pop();
-  return year ? rpp[year]! : 100;
+/**
+ * A state's price level (nation = 100) in this world now: the country tier's
+ * own prices for the state (its opening level times how far its prices have
+ * moved since) against the people-weighted mean of the states'. A world
+ * without the national economy has no state prices of its own: the nation's.
+ */
+function priceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
+  if (!rt.priceCache.size) {
+    const states = allCountryStates(api);
+    const of = (state: (typeof states)[number]) =>
+      state.priceLevel * state.prices;
+    let people = 0,
+      weighted = 0;
+    for (const state of states) {
+      const adults = state.cells.reduce((sum, cell) => sum + cell.people, 0);
+      people += adults;
+      weighted += of(state) * adults;
+    }
+    if (weighted > 0)
+      for (const state of states)
+        rt.priceCache.set(state.fips, (100 * of(state) * people) / weighted);
+  }
+  return rt.priceCache.get(fips) ?? 100;
 }
 
 /**
@@ -202,13 +221,13 @@ function priceLevel(fips: string): number {
  * toward housing by what a renter spends on it over what every household does
  * (BEA's housing component of the regional price parities).
  */
-function renterPriceLevel(fips: string): number {
+function renterPriceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
   const row = (
     rppHousing as unknown as {
       byFips: Record<string, { allItems: number; housing: number }>;
     }
   ).byFips[fips];
-  const all = priceLevel(fips);
+  const all = priceLevel(api, rt, fips);
   if (!row) return all;
   const tilt =
     countedParameter("countedMovesRenterHousingWeight") -
@@ -286,7 +305,12 @@ function netIncome(
   if (value === undefined) {
     value =
       Math.max(1, wages - stateIncomeTax(api, rt, usps, wages)) /
-      ((renter ? renterPriceLevel : priceLevel)(FIPS_OF.get(usps) ?? "") / 100);
+      ((renter ? renterPriceLevel : priceLevel)(
+        api,
+        rt,
+        FIPS_OF.get(usps) ?? "",
+      ) /
+        100);
     rt.netCache.set(key, value);
   }
   return value;
@@ -392,6 +416,7 @@ export function runtimeOf(api: CoreAPI): Runtime | undefined {
     roomRelease: new Map(),
     serial: 0,
     netCache: new Map(),
+    priceCache: new Map(),
   };
   viewStates(api, rt);
   rt.restShare = openingRestShare(core, rt.townState);
@@ -758,6 +783,7 @@ function month(api: CoreAPI): void {
   const date = api.state.date;
   const adultAge = api.parameter("votingAge");
   rt.netCache.clear();
+  rt.priceCache.clear();
   // This month's states and movers, from the country tier.
   viewStates(api, rt);
   if (!rt.states.size) return;
