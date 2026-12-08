@@ -28,10 +28,9 @@ function whollyInQuarters(
   place: { readonly key: string; readonly sourceGeoid?: string | null },
   seed: string,
 ): boolean {
-  const people = place.sourceGeoid
-    ? placeReferencePopulation(place.sourceGeoid, seed)?.value
-    : undefined;
-  const quarters = placeGroupQuarters(place.key, seed)?.total ?? 0;
+  if (!place.sourceGeoid) return false;
+  const people = placeReferencePopulation(place.sourceGeoid, seed)?.value;
+  const quarters = placeGroupQuarters(place.sourceGeoid, seed)?.total ?? 0;
   return people !== undefined && people > 0 && quarters >= people;
 }
 
