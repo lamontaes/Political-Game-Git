@@ -466,6 +466,11 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
         expect(hourly, `${where} pay ${occupation}`).toBe(
           Math.round((annual / 2080) * 100),
         );
+      // A world whose history set no minimum wage still pays the market rate.
+      expect(
+        townJobRate(occupation, 50, null, worldA)?.hourlyMinor,
+        `${where} pay with no floor ${occupation}`,
+      ).toBe(hourly);
     }
     expect(payA.length, where).toBeGreaterThan(0);
     expect(payA.join(), `${where} pay: other world`).not.toBe(payB.join());

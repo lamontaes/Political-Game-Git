@@ -91,14 +91,13 @@ export interface TownJobRate {
 export function townJobRate(
   occupation: string | null,
   percentile: number,
-  /** The minimum wage where the job is, in dollars an hour: the law in force in play (`minimumHourlyAt`, wage-floor.ts), the starting law at an opening (`startingMinimumHourlyAt`, laws-in-force.ts). */
+  /** The minimum wage where the job is, in dollars an hour: the law in force in play (`minimumHourlyAt`, wage-floor.ts), the starting law at an opening (`startingMinimumHourlyAt`, laws-in-force.ts). Null where no floor stands (a world whose history set none): the job pays its market rate. */
   minimum: number | null,
   world: PayWorld,
 ): TownJobRate | null {
   const soc = occupation ? TOWN_JOB_SOC[occupation] : undefined;
   const cells = soc ? TOWN_PAY_SHAPE[soc] : undefined;
   if (!soc || !cells) return null;
-  if (minimum === null) return null;
   const share = interpolate(cells, percentile);
   if (share === null) return null;
   // stopgapId: SG-LABOR-pay-place-level-national
@@ -107,8 +106,10 @@ export function townJobRate(
   return {
     soc,
     percentile,
-    hourlyMinor: Math.round(Math.max(hourly, minimum) * 100),
-    floored: hourly < minimum,
+    hourlyMinor: Math.round(
+      (minimum === null ? hourly : Math.max(hourly, minimum)) * 100,
+    ),
+    floored: minimum !== null && hourly < minimum,
   };
 }
 
