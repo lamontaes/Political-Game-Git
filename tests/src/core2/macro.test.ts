@@ -10,13 +10,12 @@ import {
   withCentralBank,
 } from "../../../src/core2/modules/macro";
 import {
-  checkBands,
+  centuryMonths,
   historyMonths,
   countryMacroMonth,
-  macroWorldOffsets,
-  publishedMonths,
   type MacroMonth,
 } from "../../../src/core2/macro-model";
+import { checkBands } from "../../../scripts/core2/tooling/macro-bands";
 import {
   experiencedInflationPct,
   votersOn,
@@ -26,8 +25,6 @@ import {
 import { medianTransactionBalance } from "../../../src/core2/starting-cash";
 import { parameter } from "../../../src/core2/parameters";
 import type { CoreInput, CoreModule, Source } from "../../../src/core2/types";
-import { readFileSync } from "node:fs";
-import pmms from "../../../data/research/macro/series/pmms-monthly.json" with { type: "json" };
 import { allCountryStates } from "../../../src/core2/macro-reads";
 
 const data = macroCoreData();
@@ -39,6 +36,8 @@ const source: Source = {
   estimatedFrom: "Macro module fixture only.",
 };
 const place = "place:macro-fixture";
+const drawnSeed = (label: string) =>
+  `${label}-${Math.random().toString(36).slice(2, 10)}`;
 function opening(startedAt = "2021-01-01", seed = "macro-fixture"): CoreInput {
   return withCentralBank({
     seed,
@@ -84,20 +83,19 @@ const firstCandidateAppointer: CoreModule = {
 };
 
 describe("national economy", () => {
-  it("calibrates on the published figures of the last month before the start", () => {
-    const rows = publishedMonths("2021-01-01", p);
-    expect(rows).toHaveLength(13);
-    expect(rows.at(-1)).toMatchObject({
-      month: "2020-12",
-      unemploymentPct: 6.7,
-    });
+  it("opens on the last month of the world's own century, the last complete month before the start", () => {
+    const seed = drawnSeed("opening");
+    const rows = historyMonths("2021-01-01", seed, p);
+    expect(rows.length, seed).toBeGreaterThanOrEqual(13);
+    expect(rows.at(-1), seed).toBe(centuryMonths("2021-01-01", seed, p).at(-1));
+    expect(rows.at(-1)!.month, seed).toBe("2020-12");
   });
   it("a simulated two years follows from the states' sum; the 1990-2026 bands are reported beside it", () => {
-    // The module's own months from published openings, and from drawn worlds on the game's start date.
+    // The module's own months from worlds drawn on three start dates.
     const worlds: [string, string][] = [
-      ["2021-01-01", "macro-fixture"],
-      ["2026-10-01", "world-a"],
-      ["2025-01-20", "world-b"],
+      ["2021-01-01", drawnSeed("two-years")],
+      ["2026-10-01", drawnSeed("two-years")],
+      ["2025-01-20", drawnSeed("two-years")],
     ];
     for (const [start, seed] of worlds) {
       const where = `start ${start} seed ${seed}`;
@@ -140,17 +138,14 @@ describe("national economy", () => {
       );
     }
   });
-  it("the 2020 spike raised the normal rate on the record, and the opening month sits below trend", () => {
-    const months = publishedMonths("2021-01-01", p);
-    const at = (month: string) => months.find((row) => row.month === month)!;
-    const spikeBefore = at("2019-12");
-    const opening = months.at(-1)!;
-    // The spike lived through 2020 moved the normal rate up from where it stood.
-    expect(opening.naturalUnemploymentPct).toBeGreaterThan(
-      spikeBefore.naturalUnemploymentPct,
-    );
-    // Unemployment above the normal rate is a negative gap on the record.
-    expect(opening.outputGapPct).toBeLessThan(0);
+  it("in the century, unemployment above the normal rate is output below trend (Okun)", () => {
+    const seed = drawnSeed("okun");
+    for (const row of centuryMonths("2021-01-01", seed, p)) {
+      if (row.unemploymentPct === row.naturalUnemploymentPct) continue;
+      expect(Math.sign(row.outputGapPct), `${seed} ${row.month}`).toBe(
+        row.unemploymentPct > row.naturalUnemploymentPct ? -1 : 1,
+      );
+    }
   });
   it("the country tier holds every state as counts, and the national row is their sum", () => {
     const seed = `tier-${Math.random().toString(36).slice(2, 10)}`;
@@ -297,7 +292,7 @@ describe("national economy", () => {
     }
   });
   it("a higher policy rate raises the long rates the bank quotes, with no draws", () => {
-    const start = historyMonths("2026-10-01", "seed-a", p).at(-1)!;
+    const start = historyMonths("2026-10-01", drawnSeed("rates"), p).at(-1)!;
     const nation = {
       unemploymentPct: start.unemploymentPct,
       priceIndex: 1,
@@ -328,7 +323,7 @@ describe("national economy", () => {
       /multiplier|budgetimpulse/i.test(key),
     );
     expect(keys).toEqual([]);
-    const start = historyMonths("2026-10-01", "seed-a", p).at(-1)!;
+    const start = historyMonths("2026-10-01", drawnSeed("rates"), p).at(-1)!;
     const nation = {
       unemploymentPct: start.unemploymentPct,
       priceIndex: 1,
@@ -351,85 +346,6 @@ describe("national economy", () => {
   });
 });
 
-describe("the 30-year mortgage rate since June 2019", () => {
-  // FHFA's MIRS Transition Index by release date, as downloaded.
-  const index = new Map<string, number>();
-  for (const line of readFileSync(
-    new URL(
-      "../../data/research/macro/series/mirs-transition-index.csv",
-      new URL("../../../src/core2/macro.test.ts", import.meta.url).href,
-    ),
-    "utf8",
-  )
-    .split(/\r?\n/)
-    .slice(1)) {
-    const [date, value] = line.split(",");
-    if (!date || !value) continue;
-    const [month, , year] = date.split("/").map(Number) as [
-      number,
-      number,
-      number,
-    ];
-    // Each value measures the month two before its release.
-    const at = year * 12 + month - 1 - 2;
-    index.set(
-      `${Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, "0")}`,
-      Number(value),
-    );
-  }
-  // The opening reads back a window of months: openings a year apart cover
-  // every month from June 2019 to the last recorded one.
-  const byMonth = new Map(
-    ["2020-01-01", "2021-01-01", "2022-01-01", "2026-10-20"]
-      .flatMap((start) => publishedMonths(start, p))
-      .filter((row) => row.month >= "2019-06")
-      .map((row) => [row.month, row]),
-  );
-  const months = [...byMonth.values()].sort((a, b) =>
-    a.month.localeCompare(b.month),
-  );
-
-  it("reads FHFA's index for every month it covers, and the Treasury plus the spread only where it has not published", () => {
-    expect(months[0]!.month).toBe("2019-06");
-    expect(months.at(-1)!.month).toBe("2026-09");
-    expect(months.length).toBe(88);
-    const fallback: string[] = [];
-    for (const row of months) {
-      const published = index.get(row.month);
-      if (published !== undefined) {
-        expect(row.mortgage30Pct, row.month).toBe(published);
-        continue;
-      }
-      fallback.push(row.month);
-      expect(row.mortgage30Pct, row.month).toBeCloseTo(
-        row.treasury10Pct + p("macroMortgageSpreadOverTreasuryPct"),
-        10,
-      );
-    }
-    // Only the months FHFA has not measured yet: none from June 2019 to July 2026.
-    expect(fallback).toEqual(["2026-08", "2026-09"]);
-  });
-
-  it("names each month that moved from the excluded Freddie Mac survey, and by how much", () => {
-    const moved = months
-      .filter((row) => index.has(row.month))
-      .map((row) => ({
-        month: row.month,
-        by: row.mortgage30Pct - (pmms as Record<string, number>)[row.month]!,
-      }))
-      .filter((row) => Math.abs(row.by) > 1e-9);
-    process.stdout.write(
-      `MORTGAGE moved ${moved.length} months: ${moved.map((row) => `${row.month} ${row.by >= 0 ? "+" : ""}${row.by.toFixed(2)}`).join(", ")}\n`,
-    );
-    expect(moved.length).toBe(82);
-    // Within the spread recorded on the series.
-    for (const row of moved) {
-      expect(row.by, row.month).toBeGreaterThanOrEqual(-0.33 - 1e-9);
-      expect(row.by, row.month).toBeLessThanOrEqual(0.27 + 1e-9);
-    }
-  });
-});
-
 describe("the board", () => {
   it("opens every member with the cash a family at the seat's pay keeps, from the SCF, never an empty wallet", () => {
     const seed = `board-cash-${Math.random().toString(36).slice(2, 10)}`;
@@ -443,21 +359,21 @@ describe("the board", () => {
     expect(expected).toBeGreaterThan(0);
   });
   it("seats seven governors and twelve presidents, twelve voting, leaning by lived inflation", () => {
-    const board = generateBoard({ seed: "s", startedAt: "2021-01-01" }, p);
+    const world = { seed: drawnSeed("board"), startedAt: "2021-01-01" };
+    const board = generateBoard(world, p);
     expect(board.members).toHaveLength(19);
     expect(votersOn("2021-03-17", board.members)).toHaveLength(12);
-    const older = experiencedInflationPct(1950, 2021, p),
-      younger = experiencedInflationPct(1975, 2021, p);
-    expect(older).toBeGreaterThan(younger);
+    // Lived in the world's own prices: an older and a younger member learned different lessons.
+    const older = experiencedInflationPct(1950, 2021, world, p),
+      younger = experiencedInflationPct(1975, 2021, world, p);
+    expect(older, world.seed).not.toBe(younger);
     const sorted = [...board.members].sort(
       (a, b) => a.experiencedInflationPct - b.experiencedInflationPct,
     );
     expect(sorted.at(-1)!.inflationLean).toBeGreaterThan(
       sorted[0]!.inflationLean,
     );
-    expect(generateBoard({ seed: "s", startedAt: "2021-01-01" }, p)).toEqual(
-      board,
-    );
+    expect(generateBoard(world, p)).toEqual(board);
   });
   it("publishes monthly conditions, records every vote with its reasons, and reprices a linked line on the effective date", () => {
     const core = createCore(opening("2026-10-01"), {
@@ -528,78 +444,39 @@ describe("each world's own economy (owner, Oct 27: realistic, not real)", () => 
     "treasury10Pct",
     "mortgage30Pct",
   ] as const;
-  it("opens two worlds on different months, neither the published one, each inside its spread", () => {
-    const start = "2025-01-20";
-    const published = publishedMonths(start, p);
-    const a = historyMonths(start, "world-a", p);
-    const b = historyMonths(start, "world-b", p);
-    expect(a.map((row) => row.month)).toEqual(
-      published.map((row) => row.month),
-    );
-    for (const [i, real] of published.entries())
-      for (const key of FIGURES) {
-        expect(a[i]![key], `${real.month} ${key}`).not.toBe(real[key]);
-        expect(a[i]![key], `${real.month} ${key}`).not.toBe(b[i]![key]);
-      }
+  it("opens two worlds on different months from the same start", () => {
+    const start = "2025-01-20",
+      seedA = drawnSeed("world"),
+      seedB = drawnSeed("world");
+    const a = historyMonths(start, seedA, p);
+    const b = historyMonths(start, seedB, p);
+    expect(a.map((row) => row.month)).toEqual(b.map((row) => row.month));
     const open = a.at(-1)!,
-      real = published.at(-1)!;
-    const o = macroWorldOffsets("world-a", p);
-    const floor = parameter("worldDrawOffsetFloorShare");
-    for (const [moved, spread] of [
-      [
-        open.unemploymentPct - real.unemploymentPct,
-        "macroWorldUnemploymentSpreadPoints",
-      ],
-      [
-        open.inflationPct - real.inflationPct,
-        "macroWorldInflationSpreadPoints",
-      ],
-      [
-        open.policyRatePct - real.policyRatePct,
-        "macroWorldPolicyRateSpreadPoints",
-      ],
-      [
-        open.mortgage30Pct - real.mortgage30Pct,
-        "macroWorldLongRateSpreadPoints",
-      ],
-    ] as const) {
-      expect(Math.abs(moved), spread).toBeGreaterThanOrEqual(
-        floor * p(spread) - 0.05,
+      other = b.at(-1)!;
+    // The policy rate moves in whole steps, so two worlds can share one; the rest are their own.
+    for (const key of FIGURES.filter((key) => key !== "policyRatePct"))
+      expect(open[key], `${seedA} ${seedB} ${open.month} ${key}`).not.toBe(
+        other[key],
       );
-      expect(Math.abs(moved), spread).toBeLessThanOrEqual(p(spread) + 0.05);
-    }
-    // Said to one decimal, as the address says it, the opening rate is not the published one.
-    expect(open.unemploymentPct.toFixed(1)).not.toBe(
-      real.unemploymentPct.toFixed(1),
-    );
-    expect(Math.abs(o.unemploymentPoints)).toBeGreaterThan(0);
   });
   it("draws the same months again from the same seed", () => {
-    expect(historyMonths("2025-01-20", "world-a", p)).toEqual(
-      historyMonths("2025-01-20", "world-a", p),
+    const seed = drawnSeed("world");
+    expect(historyMonths("2025-01-20", seed, p), seed).toEqual(
+      historyMonths("2025-01-20", seed, p),
     );
   });
 });
 
 describe("history before the start (M1-14, the economy's part)", () => {
-  it("calibrates a 2026 world on every published month since January 2021", async () => {
-    const history = (
-      await import("../../../src/core2/data/macro/history.json", {
-        with: { type: "json" },
-      })
-    ).default;
-    const rows = publishedMonths("2026-10-01", p);
-    expect(rows[0]!.month).toBe("2021-01");
-    expect(rows.at(-1)!.month).toBe("2026-09");
-    expect(rows).toHaveLength(69);
-    const real = new Map(history.monthly.map((row) => [row.month, row]));
-    for (const row of rows) {
-      const source = real.get(row.month)!;
-      if (source.unemploymentPct !== undefined)
-        expect(row.unemploymentPct).toBe(source.unemploymentPct);
-      if (source.payrollJobsThousands !== undefined)
-        expect(row.payrollJobsThousands).toBe(source.payrollJobsThousands);
-    }
+  it("keeps a 2026 world's months since January 2021, the tail of its century", () => {
+    const seed = drawnSeed("kept");
+    const rows = historyMonths("2026-10-01", seed, p);
+    const century = centuryMonths("2026-10-01", seed, p);
+    expect(rows[0]!.month, seed).toBe(
+      `${2026 - p("macroHistoryKeptYears")}-01`,
+    );
+    expect(rows.at(-1)!.month, seed).toBe("2026-09");
+    expect(rows, seed).toEqual(century.slice(-rows.length));
   });
   it("leaves a member in place while no one names a successor, then fills the seat once an appointer does", () => {
     const run = (appointer: boolean) => {

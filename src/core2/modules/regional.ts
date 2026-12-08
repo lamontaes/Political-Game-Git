@@ -76,8 +76,8 @@ export function openRegional(
 ): void {
   const p = (key: string) => api.parameter(key);
   const { startedAt, seed } = api.state;
-  // The coarse years' real regional months (M1-14), then the opening month
-  // the regions step from. Retention (MEMORY-FLAT): the year before the
+  // The regions' months in the last years of this world's own century, then
+  // the opening month the regions step from. Retention (MEMORY-FLAT): the year before the
   // opening in full, and only each year's December before that.
   const kept = yearBefore(national.month);
   for (const month of history)

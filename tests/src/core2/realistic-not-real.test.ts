@@ -17,10 +17,8 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import {
-  publishedMonths,
-  type MacroMonth,
-} from "../../../src/core2/macro-model";
+import { historyMonths, type MacroMonth } from "../../../src/core2/macro-model";
+import publishedMacroMonths from "../../../data/research/macro/series/monthly.json" with { type: "json" };
 import { MACRO_MODULE_ID } from "../../../src/core2/modules/macro";
 import {
   placeReferencePopulation,
@@ -57,10 +55,7 @@ import { allOfficials } from "../../../src/core2/modules/officials";
 import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
 import { centuryRecordVotes } from "../../../src/core2/modules/elections";
 import { REGIONAL_MODULE_ID } from "../../../src/core2/modules/regional";
-import {
-  publishedRegionMonths,
-  type RegionMonth,
-} from "../../../src/core2/regional-model";
+import { type RegionMonth } from "../../../src/core2/regional-model";
 import { coreAPI } from "../../../src/core2/state";
 import { seasonalStaffing } from "../../../src/core2/modules/jobs";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
@@ -336,39 +331,53 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     coreAPI(core).moduleState(module).table(name).rows() as unknown as T[];
 
   it("the national economy's opening month (audit rows 1 and 2)", () => {
-    const real = publishedMonths(a.startedAt, p).at(-1)!;
+    // The world's own opening month, the last of its century; the published
+    // month it stands beside is the agencies' for that month (or their last).
+    const opening = historyMonths(a.startedAt, a.seed, p).at(-1)!.month;
+    const published = publishedMacroMonths as unknown as (Partial<
+      Record<(typeof MACRO_FIGURES)[number], number>
+    > & { month: string })[];
+    const real =
+      published.find((row) => row.month === opening) ?? published.at(-1)!;
     const at = (core: CoreState) =>
       rows<MacroMonth>(core, MACRO_MODULE_ID, "months").find(
-        (row) => row.month === real.month,
+        (row) => row.month === opening,
       )!;
     const ma = at(a),
       mb = at(b);
-    expect(ma, `${where}: macro-month:${real.month}`).toBeDefined();
+    expect(ma, `${where}: macro-month:${opening}`).toBeDefined();
     for (const key of MACRO_FIGURES) {
-      expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(real[key]);
-      expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(mb[key]);
+      if (real[key] !== undefined)
+        expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(real[key]);
+      if (key !== "policyRatePct")
+        expect(ma[key], `${where} ${ma.id} ${key}`).not.toBe(mb[key]);
     }
+    // The central bank moves its rate in quarter-point steps, so two worlds can
+    // stand on the same step in one month; their rate paths still differ.
+    const path = (core: CoreState) =>
+      historyMonths(core.startedAt, core.seed, p).map(
+        (row) => row.policyRatePct,
+      );
+    expect(path(a), `${where} policyRatePct path`).not.toEqual(path(b));
   });
 
   it("every state's and metro's opening month (audit row 3)", () => {
-    const month = publishedMonths(a.startedAt, p).at(-1)!;
-    const real = new Map(
-      publishedRegionMonths(month, p).map((row) => [row.id, row]),
-    );
+    // Made from each world's own national month (regional-model.ts), so no
+    // published regional month is read; the two worlds open apart.
+    const month = historyMonths(a.startedAt, a.seed, p).at(-1)!.month;
     const of = (core: CoreState) =>
       new Map(
         rows<RegionMonth>(core, REGIONAL_MODULE_ID, "months")
-          .filter((row) => row.month === month.month)
+          .filter((row) => row.month === month)
           .map((row) => [row.id, row]),
       );
     const ra = of(a),
       rb = of(b);
-    expect(ra.size, where).toBe(real.size);
+    expect(ra.size, where).toBeGreaterThan(0);
+    expect(rb.size, where).toBe(ra.size);
     for (const [id, row] of ra)
-      for (const key of REGION_FIGURES) {
-        expect(row[key], `${where} ${id} ${key}`).not.toBe(real.get(id)![key]);
+      for (const key of REGION_FIGURES)
         expect(row[key], `${where} ${id} ${key}`).not.toBe(rb.get(id)![key]);
-      }
   });
 
   it("every sitting holder's winning share (audit row 46)", () => {

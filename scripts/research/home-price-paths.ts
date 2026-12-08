@@ -28,12 +28,14 @@ import {
 import { ACS_VALUE_DATE, stepLogLevel } from "../../src/core2/housing-prices";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { advanceCore } from "../../src/core2/life";
-import { historicalMortgageRate } from "../../src/core2/macro-model";
 import { housingMacroParameter as p } from "../../src/core2/modules/housing";
 import { corePlaceByKey } from "../../src/core2/place-lookup";
 import { coreAPI } from "../../src/core2/state";
 import { drawPlace } from "../core2-year/place";
-import { publishedHomePriceRatio } from "./home-price-fit";
+import {
+  publishedHomePriceRatio,
+  publishedMortgageRate,
+} from "./home-price-fit";
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => {
@@ -116,7 +118,7 @@ const ruleRate = economyMonthBefore("2020-06", world, p).ratePct;
 const oldToday = typical * publishedHomePriceRatio(usps, ACS_VALUE_DATE, start);
 const oldBought =
   typical * publishedHomePriceRatio(usps, ACS_VALUE_DATE, "2020-07-01");
-const oldRate = historicalMortgageRate("2020-06", p);
+const oldRate = publishedMortgageRate("2020-06");
 console.log(
   `\nA first-time buyer of ${town}'s typical home in July 2020 (10% down, 30 years), on day one`,
 );
