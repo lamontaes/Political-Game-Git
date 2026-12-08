@@ -31,7 +31,7 @@ const kindOfOrg = (org: any): string => {
   const byCls = TOWN_WORKPLACES.find((wp) => wp.classification === cls);
   return byCls?.key ?? `other:${org.kind}`;
 };
-const mix = townWorkplaceWeights(town as any);
+const mix = townWorkplaceWeights(town as any, c);
 const mixTotal = [...mix.values()].reduce((a, b) => a + b, 0);
 const employers = new Map<string, number>();
 const jobs = new Map<string, number>();

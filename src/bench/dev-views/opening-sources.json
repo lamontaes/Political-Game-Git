@@ -42,8 +42,8 @@
       "by": "src/core2/gov-rules/place-population.ts worldPopulationOf: the published count moved by the world's offset (worldPopulationSpreadShare)"
     },
     "town.jobsMix": {
-      "made": "real-data",
-      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the county's County Business Patterns mix read as shares (stopgap SG-LABOR-sector-mix-county-table, until the world's regional economy sets it)"
+      "made": "generation",
+      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the work the town's counties grew in this world from 1925, the country's shift as the world's own output per job grew and each county's 1925 base of farming, mining and manufacturing"
     },
     "town.employersOfKind": {
       "made": "constant",

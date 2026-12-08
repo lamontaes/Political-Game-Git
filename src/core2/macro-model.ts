@@ -8,10 +8,19 @@
  * published month is read.
  */
 import regions from "./data/regional/regions.json" with { type: "json" };
+import { default as macroParameters } from "./data/macro/parameters.json";
+import { default as countryParameters } from "./data/country/parameters.json";
+import type { Parameter } from "./parameters";
 import { seededUnit } from "./seeded";
 import { bandBirths, bandDeaths } from "./country-vital";
 
 export type MacroParameter = (key: string) => number;
+
+/** The national economy's numbers: the central bank's and the published past's, and the country tier's (data/country). Kept here, beside the century they drive, so a reader that needs only the numbers loads no engine. */
+export const MACRO_PARAMETERS = {
+  ...macroParameters,
+  ...countryParameters,
+} as unknown as Readonly<Record<string, Parameter>>;
 
 export interface MacroMonth {
   id: string;

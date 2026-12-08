@@ -846,7 +846,7 @@ function commuterRoles(
   if (!byPlace) commuterRolesByPlace.set(core, (byPlace = new Map()));
   const known = byPlace.get(placeId);
   if (known) return known;
-  const weights = townWorkplaceWeights(placeId as EntityId);
+  const weights = townWorkplaceWeights(placeId as EntityId, core);
   const total = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,

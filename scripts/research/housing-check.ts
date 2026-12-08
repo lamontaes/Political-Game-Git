@@ -27,6 +27,10 @@
  *   Lab's 2018 national filing rate and its spread the lowest to the
  *   highest state rate (data/research/housing/eviction-filings-2026.json),
  *   and every state row's rate is its filings over its renting households.
+ * - home kinds: refitting ACS B25032's county counts
+ *   (data/research/housing/acs-2024-units-in-structure.json), each kind's
+ *   log odds against a house by the log of the county's households, gives
+ *   the housingKind* coefficients the housing engine reads.
  *
  * Run: node --import tsx scripts/research/housing-check.ts
  */
@@ -39,6 +43,7 @@ import foreclosureReads from "../../data/research/world/foreclosure-reads-2026.j
 import hic from "../../data/research/world/hud-hic-2025-beds-by-city.json" with { type: "json" };
 import acs from "../../data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json" with { type: "json" };
 import evictionFilings from "../../data/research/housing/eviction-filings-2026.json" with { type: "json" };
+import unitsInStructure from "../../data/research/housing/acs-2024-units-in-structure.json" with { type: "json" };
 import housingParameters from "../../src/core2/data/housing/parameters.json" with { type: "json" };
 
 const problems: string[] = [];
@@ -294,8 +299,69 @@ function checkEvictionFilings(): void {
   );
 }
 
+/**
+ * Refits each kind's log odds against a house by the log of a county's
+ * households: weighted least squares over counties of at least 200
+ * households, each weighted by its houses and homes of that kind in the
+ * tenure, rounded as the parameters are (base to 0.01, slope to 0.001).
+ */
+function checkHomeKinds(): void {
+  const counties = Object.values(
+    unitsInStructure.counties as Record<
+      string,
+      { own: number[]; rent: number[] }
+    >,
+  );
+  const parameters = housingParameters as Record<string, { value: number }>;
+  const kinds = ["Rowhouse", "Apartment", "MobileHome"] as const;
+  let fits = 0;
+  for (const tenure of ["own", "rent"] as const)
+    kinds.forEach((kind, i) => {
+      let sw = 0,
+        sx = 0,
+        sy = 0,
+        sxx = 0,
+        sxy = 0;
+      for (const county of counties) {
+        const homes = county[tenure];
+        const households =
+          county.own.reduce((n, v) => n + v, 0) +
+          county.rent.reduce((n, v) => n + v, 0);
+        const house = homes[0]!,
+          other = homes[i + 1]!;
+        if (households < 200 || house <= 0 || other <= 0) continue;
+        const x = Math.log(households),
+          y = Math.log(other / house),
+          w = house + other;
+        sw += w;
+        sx += w * x;
+        sy += w * y;
+        sxx += w * x * x;
+        sxy += w * x * y;
+      }
+      const slope = (sw * sxy - sx * sy) / (sw * sxx - sx * sx);
+      const base = (sy - slope * sx) / sw;
+      const name = `housingKind${tenure === "own" ? "Own" : "Rent"}${kind}`;
+      const read = {
+        base: parameters[`${name}Base`]?.value,
+        slope: parameters[`${name}PerLogHouseholds`]?.value,
+      };
+      if (read.base !== Math.round(base * 100) / 100)
+        fail(`home kinds: ${name}Base ${read.base}, refit ${base}`);
+      if (read.slope !== Math.round(slope * 1000) / 1000)
+        fail(
+          `home kinds: ${name}PerLogHouseholds ${read.slope}, refit ${slope}`,
+        );
+      fits++;
+    });
+  console.log(
+    `home kinds: ${fits} log-odds fits over ${counties.length} counties match the housingKind coefficients.`,
+  );
+}
+
 checkEviction();
 checkEvictionFilings();
+checkHomeKinds();
 checkPuertoRicoIndex();
 checkForeclosure();
 checkShelterBeds();
