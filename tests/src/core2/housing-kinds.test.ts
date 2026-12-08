@@ -10,14 +10,10 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { homeKindShares } from "../../../src/core2/modules/housing";
-import { dwellingKind, dwellingTenure } from "../../../src/core2/housing-reads";
+import { DWELLINGS_KEY } from "../../../src/core2/housing-reads";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
-import {
-  residentCounts,
-  residentsRuntime,
-} from "../../../src/core2/residents-reads";
+import { residentCounts } from "../../../src/core2/residents-reads";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 6;
@@ -91,32 +87,28 @@ function tally(kinds: readonly string[]): Record<string, number> {
   return out;
 }
 
-/** The opened town's size in homes and each owned or rented home's kind. */
+/**
+ * The opened town's size in households and the kind of each home the opening
+ * handed an owner or a renter, read from the housing module's own record of
+ * the homes it opened (a household that moves in later takes whatever home
+ * stands empty, so it says nothing about the opening's mix).
+ */
 function openedHomes(place: ReturnType<typeof drawPlace>) {
   const { core } = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: place.key,
   });
-  const api = coreAPI(core);
   const town = corePlaceByKey(place.key)!.context.jurisdiction.id;
   const counted =
     residentCounts(core).find((row) => row.placeId === town)?.households ?? 0;
   const full = [...core.households.values()].filter(
     (row) => row.placeId === town && row.memberIds.length && !row.quarters,
   ).length;
-  const ids = [
-    ...[...core.households.values()]
-      .filter((row) => row.placeId === town && !row.quarters)
-      .map((row) => row.id),
-    ...[...(residentsRuntime(core)?.store.liveHouseholds() ?? [])]
-      .filter((row) => row.placeId === town)
-      .map((row) => row.id),
-  ];
   const homes = { own: [] as string[], rent: [] as string[] };
-  for (const id of new Set(ids)) {
-    const tenure = dwellingTenure(api, id)?.tenure;
-    const kind = dwellingKind(api, id);
-    if (tenure && kind) homes[tenure].push(kind);
-  }
+  for (const [, tenure, , kind] of JSON.parse(
+    core.placeMetadata?.[DWELLINGS_KEY] ?? "[]",
+  ) as [string, string, number, string][])
+    if ((tenure === "own" || tenure === "rent") && kind)
+      homes[tenure].push(kind);
   return { size: full + counted, homes };
 }
