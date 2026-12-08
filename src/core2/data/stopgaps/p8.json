@@ -997,5 +997,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T5"
+  },
+  {
+    "id": "SG-P8-neighbors-town-density",
+    "kind": "missing-record",
+    "file": "src/core2/opening-ties.ts",
+    "line": 1,
+    "whatItFakes": "Every place of the world reads the town's own density of households (its full households and counted weights over its land) for how many households lie within a short walk of a home, though a county remainder or another place of the world is sparser or denser than the town.",
+    "why": "The world keeps land (2020 Census place-county parts) only for the town by its place key; the other places it counts carry no land of their own.",
+    "addedBy": "claude/f7-press-5",
+    "addedAt": "2026-12-08",
+    "replacement": "Each place of the world keeps its own land from the place map, so a county remainder's homes read the county's own density.",
+    "status": "open"
   }
 ]

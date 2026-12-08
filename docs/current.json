@@ -3795,6 +3795,12 @@
       "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
+    },
+    {
+      "old": "src/core2/data/school/honors.json division-one-signing rate (NCAA entering class over national public school seniors), honorRate and clearHonor in src/core2/school-honors.ts",
+      "now": "src/core2/school-honors.ts pullHonor: each senior signs on their own pull (schoolHonorDivisionOneStrength in src/core2/data/parameters.json times the exponential of their honor score) against their own seeded line; a counted senior's household weight at the share 1 - exp(-pull)",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. How many seniors sign is the world's own seniors and their traits; the NCAA level is checked only in tests/src/core2/school-honors.test.ts."
     }
   ]
 }

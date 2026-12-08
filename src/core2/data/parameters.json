@@ -7049,6 +7049,19 @@
       "citation": "From secondary conscientiousness over attendance and class grades (.21/.44 = 0.48) or GPA (.21/.41 = 0.51), to primary over class grades (.28/.44 = 0.64)."
     }
   },
+  "schoolHonorDivisionOneStrength": {
+    "value": 0.0039,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "The strength of a senior's pull toward signing to play at an NCAA Division I school (school-honors.ts): the pull is this strength times the exponential of the senior's honor score (the school standing plus the competitive, persistent and voluntary-effort traits at the standing's trait weight), and a full senior signs when the pull reaches their own seeded line; a counted senior's household weight signs at the share 1 - exp(-pull). Fitted Dec 8, 2026 over the seniors of drawn places (all 56 eligible), so that the world's signings a year over its seniors land near the NCAA's entering Division I class over public school seniors (NCAA, Estimated Probability of Competing in College Athletics, 2022-23, https://ncaaorg.s3.amazonaws.com/research/pro_beyond/2023RES_ProbabilityBeyondHSFiguresMethod.pdf; NCES Digest Table 203.10). That level is checked only in tests/src/core2/school-honors.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "Fitted in play: 14 drawn worlds (seeds d1play-0 to d1play-13, all 56 places eligible) run from the opening to the first signing day (December 3, 2025), reading every place's seniors and their integrated shares at a trial strength of 0.00576; the places' signing shares, each place counting once, averaged 0.0158 a senior (0.0066 to 0.0318 from place to place, by their seniors' attendance and traits), so the strength that puts the average at the NCAA's entering class over public school seniors is 0.00576 x 0.01058 / 0.0158 = 0.0039 (the share is close to proportional to the strength at these sizes). The trial at the opening's attendance (every senior at full attendance, 25 drawn places) had given 0.00576.",
+    "spread": {
+      "low": 0.0034,
+      "high": 0.0041,
+      "unit": "pull per unit of exp(honor score)",
+      "citation": "The strengths that put the drawn places' signings at the NCAA's own low (a 4.5-year cohort) and high (its 2024-25 percentages) readings of the entering class."
+    }
+  },
   "budgetWorldLineSpreadShare": {
     "value": 0.06,
     "tag": "ESTIMATED",
@@ -8348,27 +8361,36 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "neighborsKnownCap": {
-    "value": 8,
+  "neighborsWalkMiles": {
+    "value": 0.25,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Neighbors an adult knows by name once settled. Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey): 14% know none, 51% know 1 to 5, 19% know 6 to 10, 15% know 11 or more; the cap is the middle of the 6 to 10 band. Pew Research Center 2019 (pewresearch.org/short-reads/2019/08/15/facts-about-neighbors-in-u-s): 26% know most of their neighbors.",
-    "estimatedFrom": "No published source gives neighbors known by years of residence; the anchor is the settled count, the slope below is an assumption.",
+    "citation": "How far a short walk from home reaches, the radius of the disc whose households are a person's neighbors (opening-ties.ts nearbyHouseholds): a quarter mile, the five-minute walk planners draw a neighborhood around, from Clarence Perry's neighborhood unit (The Neighborhood Unit, Regional Survey of New York and Its Environs, vol. 7, 1929: a quarter-mile radius to the center) to the transit walkshed. A physical strength: how many households lie inside it is the world's own households over the town's land.",
     "spread": {
-      "low": 3,
-      "high": 14,
-      "unit": "neighbors",
-      "citation": "Ownerly 2020: the 1-to-5 band holds half of adults and the 11-or-more tail 15%."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
+      "low": 0.125,
+      "high": 0.5,
+      "unit": "miles",
+      "citation": "From a block or two to the half-mile, ten-minute walk planners also use."
+    }
+  },
+  "neighborsContactStrength": {
+    "value": 12,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How many of the homes near theirs a person of the average warm-to lean has met in settled years (opening-ties.ts neighborContacts; a warmer person more, a reserved one fewer, at the warm-to decision's trait weight): of the nearby households, a person knows nearby x (1 - exp(-contacts / nearby)) once settled, so a sparse place's people know most of the few homes near them and a dense place's a few of many. Fitted Dec 8, 2026 over the counted adults of 24 drawn places (seeds nbfit-0 to nbfit-23, all 56 places eligible, each place counting once) so their mean neighbors known lands near the Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey: 14% know none, 51% one to five, 19% six to ten, 15% eleven or more); the drawn places then ran 6 to 19% knowing none and 39 to 91% one to five. That level, and Pew Research Center 2018's rural against urban residents knowing most of their neighbors, are checked only in tests/src/core2/opening-ties.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "The survey's bands at their middles (none, 3, 8 and 15) give a mean of about 5.3 neighbors; the fit is the strength at which the drawn places' mean meets it.",
+    "spread": {
+      "low": 9.9,
+      "high": 15.4,
+      "unit": "contacts at the average warm-to lean",
+      "citation": "The strengths at which the same places' mean is 4.5 or 6.5, the survey's mean with its open top band read low or high."
     }
   },
   "neighborsKnownYears": {
     "value": 6,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (known = cap x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
+    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (opening-ties.ts neighborsKnown: known = nearby x (1 - exp(-contacts / nearby)) x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
     "estimatedFrom": "Assumed time constant anchored loosely on Pew's key-trust rise.",
     "spread": {
       "low": 3,
@@ -8527,10 +8549,10 @@
     }
   },
   "ownUpkeepBaseHours": {
-    "value": 2.05,
+    "value": 2.02,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "A grown person's own upkeep a day at adulthood in good health: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep). Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. After the fit, a person's upkeep moves with their own age and health.",
+    "citation": "The part of a grown person's own upkeep a day that their own body asks at adulthood in good health, eating alone: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep); the other adults and children at home (ownUpkeepHoursPerOtherAdult, ownUpkeepHoursWithChildren), age and health move it from there. Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. Refitted Dec 8, 2026 from 2.05 when the household strengths were added: over the full adults of four drawn worlds (3,530 adults, seeds upkeep-0 to upkeep-3, all 56 places eligible) the household part averaged +0.027 hours, so the average adult's day is unchanged.",
     "estimatedFrom": "BLS ATUS 2025 Table 3 by age (src/core2/data/time-use-reference.json).",
     "spread": {
       "low": 1.8,
@@ -8549,6 +8571,32 @@
       "high": 2,
       "unit": "hours a day at full care need",
       "citation": "From a little help to most of a morning."
+    }
+  },
+  "ownUpkeepHoursPerOtherAdult": {
+    "value": 0.16,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much longer a person's own meals run a day for each other adult at home (free-block.ts ownUpkeep): USDA ERS, Anekwe and Zeballos (2019), Food-Related Time Use: Changes and Demographic Differences, EIB-213, Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 72.1 minutes a day for a couple with no children against 62.5 for a single adult with no children, 9.6 minutes (0.16 hours). A strength; who is at home comes from the household record.",
+    "estimatedFrom": "(72.1 - 62.5) / 60 = 0.16 hours for the one other adult a couple adds; taken as the same for each further adult at home, which the table does not report.",
+    "spread": {
+      "low": 0.145,
+      "high": 0.16,
+      "unit": "hours a day per other adult",
+      "citation": "The same gap in ATUS 2004-07 (76.9 - 68.2 = 8.7 minutes) to 2014-17 (9.6 minutes)."
+    }
+  },
+  "ownUpkeepHoursWithChildren": {
+    "value": -0.118,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much shorter a person's own meals run a day where a child lives at home (free-block.ts ownUpkeep): USDA ERS EIB-213 (2019), Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 65.0 minutes a day for a couple with children against 72.1 for a couple without, 7.1 minutes (0.118 hours) less. A strength; whether a child lives there comes from the household record.",
+    "estimatedFrom": "(65.0 - 72.1) / 60 = -0.118 hours, the couples' gap (the larger group).",
+    "spread": {
+      "low": -0.187,
+      "high": -0.118,
+      "unit": "hours a day",
+      "citation": "From the single adults' gap (51.3 - 62.5 = 11.2 minutes) to the couples' (7.1 minutes), ATUS 2014-17."
     }
   },
   "ownUpkeepHoursPerYear": {
