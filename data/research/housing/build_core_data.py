@@ -2,7 +2,8 @@
 
 Eviction steps: each place's recorded statute values; a missing value takes
 the median of the high-confidence places and is listed in
-estimatedFields. Rents, home values and who owns come from each world's own
+estimatedFields. Rents, home values, who owns and what kind of home each
+household lives in come from each world's own
 pay and money (src/core2/modules/housing.ts), never a published table.
 """
 import json, pathlib, statistics
@@ -24,7 +25,7 @@ for key, v in ev.items():
     if row["cureAllowed"] is None:
         row["cureAllowed"] = True; row["estimatedFields"].append("cureAllowed")
     steps[key[3:]] = row
-doc = {"version": "housing-data-v1", "source": {"tag": "SOURCED", "asOf": "2026-10-12", "citation": "Census ACS 2020-2024 B25032 units in structure; state eviction statutes as recorded in data/research/housing/eviction-steps-2026.json."},
+doc = {"version": "housing-data-v1", "source": {"tag": "SOURCED", "asOf": "2026-10-12", "citation": "State eviction statutes as recorded in data/research/housing/eviction-steps-2026.json."},
        "eviction": steps, "evictionDefaults": defaults,
        "landlordNamePattern": "{place} Rentals", "reasons": {"notice": "rent-past-grace", "cured": "paid-within-notice", "filed": "rent-still-owed", "judgment": "rent-owed-and-notice-given", "removal": "judgment-for-possession", "settled": "counsel-negotiated-payment-plan", "planPaid": "payment-plan-completed", "planMissed": "payment-plan-missed"}}
 age = json.load(open(HERE / "acs-2024-owner-mortgage-age.json"))
@@ -37,8 +38,6 @@ doc["mortgage"] = {
     "movedIn": [{"fromYear": r["fromYear"], "toYear": r["toYear"], "share": round(r["owners"] / moved["ownerOccupied"], 4)} for r in moved["periods"]],
     "downPayment": {"firstTime": nar["firstTime"]["medianShare"], "repeat": nar["repeat"]["medianShare"]},
 }
-units = json.load(open(HERE / "acs-2024-units-in-structure.json"))
-doc["unitsInStructure"] = {"source": units["table"], "kinds": ["house", "rowhouse", "apartment", "mobile-home"], "counties": units["counties"], "nation": units["nation"]}
 hpi = json.load(open(HERE / "fhfa-hpi-state-2026q2.json"))
 doc["housePriceIndex"] = {"source": hpi["table"], "states": hpi["states"]}
 (ROOT / "src/core2/data/housing/housing.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")

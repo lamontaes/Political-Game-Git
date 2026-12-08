@@ -96,7 +96,7 @@ import {
   renewRentalLeases,
 } from "../housing-occupancy";
 import { openingUnplaced, regroupHousehold } from "../resident-households";
-import { residentsRuntime } from "../residents-reads";
+import { residentCounts, residentsRuntime } from "../residents-reads";
 import { LAWS_MODULE_ID, lawChain, lawInForce, webReach } from "./laws";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import lawParameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
@@ -239,14 +239,16 @@ function housingTownOf(input: CoreInput): Town | undefined {
       : [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   const usps = placeStateKey(place?.key)?.slice("US-".length);
   if (!placeId || !usps) return undefined;
-  // A place the county shares leave out reads its state's counties as a
-  // whole (the state's FIPS code with county 000: no county has that code,
-  // so the county readers fall back to the state's or the nation's mix); a
-  // place in no state the county tables cover (the island areas) is read by
-  // its own code under the nation.
+  // A place the map gives no county reads its state's counties as a whole
+  // (the state's FIPS code with county 000: no county has that code); a
+  // place in a state whose government units list no counties is read by its
+  // own code under the nation.
   const state = geoid.slice(0, 2);
   const wholeState =
-    geoid.length >= 2 && countyStates().has(state) ? `${state}000` : undefined;
+    geoid.length >= 2 &&
+    governmentUnitsForState(usps).some((row) => row.countyGeoid)
+      ? `${state}000`
+      : undefined;
   return {
     geoid,
     county: county || wholeState || `${NATION}:${usps}`,
@@ -255,29 +257,59 @@ function housingTownOf(input: CoreInput): Town | undefined {
   };
 }
 
-const UNITS = housingData.unitsInStructure as unknown as {
-  kinds: string[];
-  counties: Record<string, { own: number[]; rent: number[] }>;
-  nation: { own: number[]; rent: number[] };
-};
-let unitStates: ReadonlySet<string> | undefined;
-/** The states the county tables cover, by two-digit code. */
-function countyStates(): ReadonlySet<string> {
-  return (unitStates ??= new Set(
-    Object.keys(UNITS.counties).map((county) => county.slice(0, 2)),
-  ));
+/** Each kind's log odds against a house, before and per log step of the town's size, by tenure. */
+const KIND_ODDS = {
+  own: [
+    ["housingKindOwnRowhouseBase", "housingKindOwnRowhousePerLogHouseholds"],
+    ["housingKindOwnApartmentBase", "housingKindOwnApartmentPerLogHouseholds"],
+    [
+      "housingKindOwnMobileHomeBase",
+      "housingKindOwnMobileHomePerLogHouseholds",
+    ],
+  ],
+  rent: [
+    ["housingKindRentRowhouseBase", "housingKindRentRowhousePerLogHouseholds"],
+    [
+      "housingKindRentApartmentBase",
+      "housingKindRentApartmentPerLogHouseholds",
+    ],
+    [
+      "housingKindRentMobileHomeBase",
+      "housingKindRentMobileHomePerLogHouseholds",
+    ],
+  ],
+} as const;
+
+/**
+ * The shares of houses, rowhouses, apartments and mobile homes among a
+ * town's owners or renters, from the town's own household count: each kind's
+ * odds against a house rise or fall with the log of the town's size, so a
+ * small town is mostly houses and mobile homes and a big one mostly
+ * apartments and rowhouses.
+ */
+export function homeKindShares(
+  townHouseholds: number,
+  tenure: "own" | "rent",
+): [house: number, rowhouse: number, apartment: number, mobile: number] {
+  stopgap("SG-WORLD-housing-kinds-by-size");
+  const size = Math.log(Math.max(townHouseholds, 1));
+  const [row, apartment, mobile] = KIND_ODDS[tenure].map(([base, perLog]) =>
+    Math.exp(pv(base) + pv(perLog) * size),
+  ) as [number, number, number];
+  const total = 1 + row + apartment + mobile;
+  return [1 / total, row / total, apartment / total, mobile / total];
 }
 
 /**
- * What kind of home each household lives in: its county's mix of houses,
- * rowhouses, apartments and mobile homes for owners and for renters (ACS
- * B25032). Within each, the lowest incomes live in mobile homes, then
- * apartments, then rowhouses, the rest in houses; an owned house where
- * someone works on a farm is a farmhouse.
+ * What kind of home each household lives in: the town's mix of houses,
+ * rowhouses, apartments and mobile homes for owners and for renters, from its
+ * own size (`homeKindShares`). Within each, the lowest incomes live in mobile
+ * homes, then apartments, then rowhouses, the rest in houses; an owned house
+ * where someone works on a farm is a farmhouse.
  */
 function withKinds(
   input: CoreInput,
-  county: string,
+  townHouseholds: number,
   households: readonly {
     id: string;
     income: number;
@@ -285,7 +317,6 @@ function withKinds(
   }[],
   dwellings: readonly [string, "own" | "rent", number][],
 ): [string, "own" | "rent", number, string][] {
-  const mix = UNITS.counties[county] ?? UNITS.nation;
   const income = new Map(households.map((row) => [row.id, row.income]));
   const farms = new Set(
     (input.finance?.businesses ?? [])
@@ -314,7 +345,10 @@ function withKinds(
           (income.get(a[0]) ?? 0) - (income.get(b[0]) ?? 0) ||
           a[0].localeCompare(b[0]),
       );
-    const [house, row, apartment, mobile] = mix[tenure];
+    const [house, row, apartment, mobile] = homeKindShares(
+      townHouseholds,
+      tenure,
+    );
     const total = house! + row! + apartment! + mobile! || 1;
     // Lowest incomes first: mobile homes, apartments, rowhouses, then houses.
     const bounds = [
@@ -526,6 +560,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       .map((row) => ({
         id: row.id,
         counted: false,
+        weight: 1,
         memberIds: row.memberIds,
         income: householdIncome(
           input.jobs,
@@ -550,6 +585,11 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       .map((row) => ({
         id: row.household.id,
         counted: true,
+        // The homes the record stands for (`ResidentsInput.weights`).
+        weight:
+          row.household.weight ??
+          input.residents?.weights?.[row.household.placeId] ??
+          1,
         memberIds: row.household.memberIds,
         // What the household will be paid, as the residents' opening counts it:
         // its recorded jobs and its share of the place's unplaced workers.
@@ -817,7 +857,12 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         housingTown: town.placeId,
         housingCounty: town.county,
         [DWELLINGS_KEY]: JSON.stringify([
-          ...withKinds(input, town.county, households, dwellings),
+          ...withKinds(
+            input,
+            households.reduce((n, row) => n + row.weight, 0),
+            households,
+            dwellings,
+          ),
           ...groupDwellings(input, town.placeId),
         ]),
         ...(mortgages.terms.length
@@ -873,6 +918,17 @@ function openMissingHomes(api: CoreAPI): void {
         })
       )
         contracted.add(household.id);
+  // Each place's own size in homes: its full households and the homes its
+  // counted records stand for.
+  const placeHomes = new Map(
+    residentCounts(c).map((row) => [row.placeId as string, row.households]),
+  );
+  for (const household of c.households.values())
+    if (household.memberIds.length && !household.quarters)
+      placeHomes.set(
+        household.placeId,
+        (placeHomes.get(household.placeId) ?? 0) + 1,
+      );
   for (const [placeId, households] of missing) {
     const place = corePlaceByJurisdictionId(placeId as EntityId);
     const stateKey = placeStateKey(placeId) ?? undefined;
@@ -973,7 +1029,7 @@ function openMissingHomes(api: CoreAPI): void {
     });
     for (const [householdId, tenure, amount, kind] of withKinds(
       input,
-      county,
+      placeHomes.get(placeId) ?? households.length,
       households.map((row) => ({
         ...row,
         income: householdIncome(
