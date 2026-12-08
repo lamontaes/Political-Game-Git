@@ -1,12 +1,11 @@
 /**
  * The one reading of what a place's police can do with the reports they get,
  * shared by public safety (arrests) and the crime engine (whether a victim
- * bothers to tell the police): the hours the police lines buy (the patrol
+ * bothers to tell the police): the hours the police are paid for (the patrol
  * engine's month row) and the share of a kind's reports those hours clear.
  */
 import parameters from "./data/public-safety/parameters.json" with { type: "json" };
 import type { PatrolMonth } from "./modules/police-patrol";
-import type { CoreAPI } from "./types";
 
 const PARAMS = parameters.parameters as unknown as Readonly<
   Record<string, { readonly value: number }>
@@ -29,27 +28,27 @@ export const clearedShare = (offense: string, hoursPerReport: number): number =>
   );
 
 /**
- * The police a patrol month row says the town's lines buy: the line's wage
- * money at the department's own pay an hour (its staff's pay over their
- * hours), and the officers those hours are at its staff's own hours each.
- * Where no budget is in force the staff's paid hours stand; a department with
- * no one on it has no pay to read and buys nothing.
+ * The police hours a patrol month row says the town has: the patrol engine's
+ * paid hours (its staff's, limited by what the lines in force pay). A
+ * department with no one on it has no hours.
  */
-export function fundedPolice(
-  api: CoreAPI,
-  patrol: PatrolMonth | undefined,
-): {
-  hours: number;
-  officers: number;
-} {
-  if (!patrol || patrol.staff <= 0 || patrol.staffHours <= 0)
-    return { hours: 0, officers: 0 };
-  // stopgapId: SG-JUSTICE-police-hours-from-line-money
-  api.stopgap("SG-JUSTICE-police-hours-from-line-money");
-  const hoursEach = patrol.staffHours / patrol.staff;
+export function fundedPoliceHours(patrol: PatrolMonth | undefined): number {
+  return !patrol || patrol.staff <= 0 || patrol.staffHours <= 0
+    ? 0
+    : patrol.hours;
+}
+
+/**
+ * The officers the lines in force pay for (the department's authorized
+ * strength): the line's wage money at the department's own pay a head. The
+ * outcome web reads this as the town's police, so a raise or a cut moves
+ * crime when the line moves, and a department still hiring up to its line
+ * (a world's opening months) is not read as police multiplying. A department
+ * with no line, or no one on it to read a pay from, stands at its staff.
+ */
+export function authorizedOfficers(patrol: PatrolMonth | undefined): number {
+  if (!patrol || patrol.staff <= 0) return 0;
   if (patrol.lineWagesMinor === null || patrol.staffPayMinor <= 0)
-    return { hours: patrol.hours, officers: patrol.hours / hoursEach };
-  const hours =
-    patrol.lineWagesMinor / (patrol.staffPayMinor / patrol.staffHours);
-  return { hours, officers: hours / hoursEach };
+    return patrol.staff;
+  return (patrol.lineWagesMinor * patrol.staff) / patrol.staffPayMinor;
 }

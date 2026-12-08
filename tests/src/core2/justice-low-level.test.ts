@@ -19,6 +19,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { setJournalTrace } from "../../../src/core2/journal-state";
+import { patrolMonth } from "../../../src/core2/modules/police-patrol";
 import { advanceCore } from "../../../src/core2/life";
 import {
   amendBudget,
@@ -184,6 +185,9 @@ function policeLine(api: CoreAPI): { id: string; amount: number } {
   return { id: gov.id, amount: budget?.spendingMinor["police"] ?? 0 };
 }
 
+/** Months waited, after the first patrol rows, for a department to reach the staff its line pays for. */
+const MONTHS_TO_REACH_THE_LINE = 8;
+
 interface Phase {
   readonly month: SafetyMonth;
   readonly cases: CountedCaseRow[];
@@ -234,11 +238,30 @@ describe(`a cut police line pays fewer police hours and makes fewer minor arrest
           ].filter((c) => c.id.startsWith(`case:${month.month}:lowlevel:`));
           return { month, cases, court: courtPosts.get(month.date) };
         };
-        // Phase one: the police lines as they began.
+        // Phase one: the police lines as they began, once the departments
+        // hold the staff the lines pay for (a department still hiring up to
+        // its line is paid its staff's hours, which a cut does not reach).
         run(core, 75);
+        const limited = () => {
+          const m = read().month;
+          const row = patrolMonth(api, m.placeId, m.month);
+          return !!row && row.hours < row.staffHours;
+        };
+        for (
+          let wait = 0;
+          wait < MONTHS_TO_REACH_THE_LINE && !limited();
+          wait++
+        )
+          run(core, 30);
         const began = read();
         if (!(began.month.patrolHours > 0)) {
           tried.push(`${where}: no police hours paid (${began.month.id})`);
+          continue;
+        }
+        if (!limited()) {
+          tried.push(
+            `${where}: its police had not reached what the line pays by ${began.month.id}`,
+          );
           continue;
         }
         // Phase two: the line is cut to well under where it began; the

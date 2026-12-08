@@ -36,7 +36,7 @@ import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
 import { patrolMonth, patrolToday } from "./police-patrol";
-import { clearedShare, fundedPolice } from "../police-clearance";
+import { clearedShare, fundedPoliceHours } from "../police-clearance";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 
@@ -360,7 +360,7 @@ function monthBefore(month: string): string {
  * The share of each kind's victims who tell the police, from the place's own
  * police and its own victims: a victim reports at 1 - exp(-harm x (1 +
  * weight x cleared)), where cleared is the share of a report the police hours
- * the place's lines bought last month (the patrol engine's row) clear when
+ * the place paid for last month (the patrol engine's row) clear when
  * spread over every report this month's victims make. Reports and clearance
  * are settled together (a few rounds to a fixed point): more police time
  * makes victims expect action and report more, and more reports stretch each
@@ -374,7 +374,7 @@ function reportShares(
 ): { share: Record<CrimeType, number>; cleared: Record<CrimeType, number> } {
   const patrol =
     patrolMonth(api, placeId, monthBefore(month)) ?? patrolToday(api, placeId);
-  const hours = fundedPolice(api, patrol).hours;
+  const hours = fundedPoliceHours(patrol);
   const share = {} as Record<CrimeType, number>;
   const cleared = {} as Record<CrimeType, number>;
   for (const type of CRIME_TYPES) {
