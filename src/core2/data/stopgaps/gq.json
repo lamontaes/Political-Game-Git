@@ -73,7 +73,7 @@
     "id": "SG-GQ-institution-owner",
     "kind": "faked-mechanic",
     "file": "src/core2/modules/housing.ts",
-    "line": 407,
+    "line": 416,
     "whatItFakes": "Only college and nursing-home rooms name the institution that houses them (the town's college directory record, its nursing-home employer); a prison's, a juvenile facility's, a base's and other institutions' rooms name none.",
     "why": "The town records no prison, juvenile facility, military base or other institution.",
     "addedBy": "claude/speed-group-quarters-population",

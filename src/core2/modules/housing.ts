@@ -293,8 +293,8 @@ export function homeKindShares(
 ): [house: number, rowhouse: number, apartment: number, mobile: number] {
   stopgap("SG-WORLD-housing-kinds-by-size");
   const size = Math.log(Math.max(townHouseholds, 1));
-  const [row, apartment, mobile] = KIND_SIZE_COEFFICIENTS[tenure].map(([base, perLog]) =>
-    Math.exp(pv(base) + pv(perLog) * size),
+  const [row, apartment, mobile] = KIND_SIZE_COEFFICIENTS[tenure].map(
+    ([base, perLog]) => Math.exp(pv(base) + pv(perLog) * size),
   ) as [number, number, number];
   const total = 1 + row + apartment + mobile;
   return [1 / total, row / total, apartment / total, mobile / total];
