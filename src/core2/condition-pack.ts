@@ -94,7 +94,7 @@ function grown(k: number, from: number, x0: number, x1: number): number {
  * yearly hazard integrated over the years that count (from the start age, or
  * over the last episode window), times their causes. `behaviorLogPerLevel`
  * is the condition's log hazard per conscientiousness level, for the
- * conditions behavior drives (data/health.json behaviorConditions).
+ * conditions behavior drives (src/core2/data/health.json behaviorConditions).
  */
 export function conditionPull(
   condition: PackCondition,

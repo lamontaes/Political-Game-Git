@@ -1,7 +1,7 @@
 /**
  * How long a person's own acts take, from their own day. The one read every
  * engine makes for an act's length (`actHours`): an act whose effortParameter
- * names a rule in `data/day-hours.json` takes a share of the person's open
+ * names a rule in `src/core2/data/day-hours.json` takes a share of the person's open
  * day (`openDayHours`: the day less their sleep, their job's hours averaged
  * over its week, and their own and their home's upkeep), leaned by their
  * temperament toward the act's own kinds, plus, for care, hours for the need

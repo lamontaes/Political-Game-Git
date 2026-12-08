@@ -6,7 +6,7 @@
  * group, the nation's own offending (each adult's age-band arrest strength
  * times their income fifth's hardship, the crime engine's weights, over the
  * country tier's people) brings federal cases at the group's case strength
- * (data/justice/federal-groups.json and data/justice/federal-courts.json).
+ * (src/core2/data/justice/federal-groups.json and src/core2/data/justice/federal-courts.json).
  * The case engine decides them by the one rule the states' courts use
  * (src/core2/justice-counted.ts): a federal case is charged on a finished
  * investigation, so its evidence is whole; the defendants' prior arrests at

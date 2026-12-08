@@ -40,7 +40,7 @@
       "unit": "index, 100 at the place's own starting birth rate (the renewal engine's natality rates by age)",
       "source": {
         "tag": "SOURCED",
-        "citation": "The renewal engine's natality rates (data/research/renewal/natality-2023.json, natality-2024.json) are the base; the links move them proportionally.",
+        "citation": "The renewal engine's natality rates (data/research/renewal/natality-2024.json) are the base; the links move them proportionally.",
         "asOf": "2024-07-01"
       }
     },

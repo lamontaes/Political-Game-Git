@@ -16,7 +16,7 @@ const FIFTHS = [0, 1, 2, 3, 4];
 /**
  * Each income fifth's hardship: offending moves by the hardship strength per
  * fifth below the middle, scaled so the nation's five equal fifths average 1
- * (data/crime/victimization.json `offending`).
+ * (src/core2/data/crime/victimization.json `offending`).
  */
 const HARDSHIP = (() => {
   const pull = FIFTHS.map((fifth) =>
