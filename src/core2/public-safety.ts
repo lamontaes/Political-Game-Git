@@ -71,7 +71,7 @@ import {
   type GovernmentRow,
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import { baseOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
+import { awaitedRateOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import {
   CRIME_TYPES,
@@ -2124,7 +2124,7 @@ function webRate(
   const web = api.state.modules.has(OUTCOME_WEB_MODULE_ID)
     ? placeOutcome(api, placeId, measure)
     : undefined;
-  return web?.value ?? baseOf(measure, stateKey, api.state.seed).value;
+  return web?.value ?? awaitedRateOf(measure, stateKey).value;
 }
 
 /**
