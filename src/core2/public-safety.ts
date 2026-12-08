@@ -13,7 +13,8 @@
  * custody, stand-your-ground and the duty to retreat pick which self-defense
  * claims end at charging, and the sentence is jail or prison paid for by the
  * county or state treasury. Firearm laws reach the households that keep a
- * gun (the state's survey rate), their compliance costs and permit fees move
+ * gun (each household's own pull from its place, money, head and the crime it
+ * met, firearm-ownership.ts), their compliance costs and permit fees move
  * through the journal, the oversight board costs the city, immigration
  * partnership holds arrested noncitizens for agents, and the police, fire and
  * corrections lines set how much service the departments give.
@@ -39,8 +40,13 @@ import { fundOf } from "./modules/residents";
 import { isNoncitizen } from "./modules/people";
 import { citizenShareOf } from "./modules/voting";
 import {
-  householdOwnsFirearm,
-  firearmOwnershipRate,
+  carryPull,
+  countedGroupGuns,
+  handgunBuyPull,
+  householdKeepPull,
+  ownLine,
+  personCarryPull,
+  RISK_TRAIT,
 } from "./firearm-ownership";
 import { transfer, transferSplit } from "./budgets-treasury";
 import { dispositionDays, justiceParameter } from "./justice-law";
@@ -246,6 +252,8 @@ export interface FullPerson {
   readonly band: number;
   readonly noncitizen: boolean;
   readonly gunHome: boolean;
+  /** The household's pull toward keeping a gun (firearm-ownership.ts). */
+  readonly keepPull: number;
   readonly childHome: boolean;
 }
 
@@ -258,7 +266,7 @@ export interface GroupCensus {
   readonly nonCitizen: number[];
   readonly people: number;
   readonly households: number;
-  /** Adults aged 21 and older, 18 to 20, and young people, before the gun-home rate. */
+  /** Adults aged 21 and older, 18 to 20, and young people, before the gun-home share. */
   readonly adults21: number;
   readonly adults18to20: number;
   readonly childHouseholds: number;
@@ -268,12 +276,16 @@ export interface GroupCensus {
   readonly cash: number;
   /** How the group's households hold their homes (counted-groups tenure). */
   readonly tenure: string;
+  /** The group's pull toward keeping a gun, the share of its households that do, the crime met per household and its monthly income per adult (firearm-ownership.ts). */
+  readonly keepPull: number;
+  readonly gunShare: number;
+  readonly victimizationsPerHousehold: number;
+  readonly monthlyIncomePerAdult: number;
 }
 
 export interface Census {
   readonly placeId: string;
   readonly stateKey: string;
-  readonly gunRate: number;
   readonly full: FullPerson[];
   readonly groups: GroupCensus[];
   readonly people12: number;
@@ -317,7 +329,8 @@ export function takeCensus(api: CoreAPI): Census {
     households += 1;
     const ages = ids.map((id) => ageOn(core.people.get(id)!.birthDate, date));
     const childHome = ages.some((a) => a < safetyParameter("childAgeBelow"));
-    const gunHome = householdOwnsFirearm(api, householdId, chain.stateKey);
+    const keepPull = householdKeepPull(api, householdId);
+    const gunHome = keepPull >= ownLine(api, `firearms:${householdId}`);
     ids.forEach((id, i) => {
       residents += 1;
       const age = ages[i]!;
@@ -334,12 +347,14 @@ export function takeCensus(api: CoreAPI): Census {
         band,
         noncitizen: isNoncitizen(core.seed, id, citizenShare),
         gunHome,
+        keepPull,
         childHome,
       });
     });
   }
   // Counted groups: each member's packed age, weighted by their household.
   const groups = new Map<number, GroupCensus>();
+  const guns = countedGroupGuns(api, placeId);
   const rt = residentsRuntime(core);
   if (rt) {
     const store = rt.store;
@@ -364,6 +379,13 @@ export function takeCensus(api: CoreAPI): Census {
           youthTeens: 0,
           cash: 0,
           tenure: store.groups[h.group]!.tenure,
+          keepPull: guns.get(store.groups[h.group]!.id)?.keepPull ?? 0,
+          gunShare: guns.get(store.groups[h.group]!.id)?.share ?? 0,
+          victimizationsPerHousehold:
+            guns.get(store.groups[h.group]!.id)?.victimizationsPerHousehold ??
+            0,
+          monthlyIncomePerAdult:
+            guns.get(store.groups[h.group]!.id)?.monthlyIncomePerAdult ?? 0,
         };
         groups.set(h.group, g);
       }
@@ -404,7 +426,6 @@ export function takeCensus(api: CoreAPI): Census {
   return {
     placeId,
     stateKey: chain.stateKey,
-    gunRate: firearmOwnershipRate(chain.stateKey),
     full,
     groups: [...groups.values()],
     people12,
@@ -598,6 +619,8 @@ interface Carry {
   readonly arrest: Readonly<Record<string, number>>;
   readonly permit: number;
   readonly buy: number;
+  /** A young adult whose handgun pull reached their line: bought, or refused under an age limit. */
+  readonly bought?: boolean;
   readonly fire: number;
   readonly storage: boolean;
   readonly holder: boolean;
@@ -663,6 +686,11 @@ function namedResidents(api: CoreAPI, census: Census): GroupCensus {
     youthTeens: 0,
     cash,
     tenure: "none",
+    // No gun rule reads this case-flow group: its people are the full ones.
+    keepPull: 0,
+    gunShare: 0,
+    victimizationsPerHousehold: 0,
+    monthlyIncomePerAdult: 0,
   };
 }
 
@@ -1640,8 +1668,6 @@ function firearms(api: CoreAPI, census: Census): void {
   const accounts = api.accounts();
   const outside = outsideOf(api);
   const state = govAt(api, ["state", "county"]);
-  const rate = census.gunRate;
-  const months = safetyParameter("monthsPerYear");
   // Child access prevention: the households with a gun and a child buy a lock.
   const cap = lawIdOf(api, CHILD_ACCESS);
   if (cap && outside) {
@@ -1657,7 +1683,7 @@ function firearms(api: CoreAPI, census: Census): void {
       people.set(p.id, price);
     }
     for (const g of census.groups) {
-      const target = g.childHouseholds * rate;
+      const target = g.childHouseholds * g.gunShare;
       const held =
         (
           table(api, "storage").get(`storage:${g.id}`) as unknown as
@@ -1702,7 +1728,7 @@ function firearms(api: CoreAPI, census: Census): void {
           target: "group",
           engine: PUBLIC_SAFETY_MODULE_ID,
           what: "storage-duty",
-          count: Math.max(1, Math.round(g.childHouseholds * rate)),
+          count: Math.max(1, Math.round(g.childHouseholds * g.gunShare)),
           amountMinor: amount,
         });
     }
@@ -1720,12 +1746,12 @@ function firearms(api: CoreAPI, census: Census): void {
       });
     }
   }
-  // Permit to carry: adults in gun homes apply, pay the state fee and the class.
+  // Permit to carry: an adult in a gun home who wants to carry, weighed
+  // against what the permit and its class cost against the household's own
+  // income, applies, pays the state fee and the class, and renews each term
+  // while they still want to carry.
   const permit = lawIdOf(api, CARRY_PERMIT);
   if (permit && state) {
-    // stopgapId: SG-JUSTICE-firearm-behavior-rates
-    api.stopgap("SG-JUSTICE-firearm-behavior-rates");
-    const target = safetyParameter("permitHolderShare");
     const ramp = safetyParameter("permitRampShare");
     const renewal = 1 / safetyParameter("permitTermMonths");
     const fee = safetyParameter("permitFeeMinor");
@@ -1734,20 +1760,32 @@ function firearms(api: CoreAPI, census: Census): void {
     const groupTraining = new Map<number, number>();
     const groupCount = new Map<number, number>();
     for (const g of census.groups) {
-      const adults = g.adults21 * rate;
+      const adults = g.adults21 * g.gunShare;
+      const want =
+        1 -
+        Math.exp(
+          -carryPull(
+            0,
+            g.victimizationsPerHousehold,
+            fee + training,
+            g.monthlyIncomePerAdult,
+          ),
+        );
       const held =
         (
           table(api, "permits").get(`permits:${g.id}`) as unknown as
             { holders: number } | undefined
         )?.holders ?? 0;
-      const fresh = Math.max(0, (adults * target - held) * ramp);
-      const renewing = held * renewal;
+      const fresh = Math.max(0, (adults * want - held) * ramp);
+      // Holders who no longer want to carry let the permit lapse at renewal.
+      const lapsing = Math.max(0, held - adults * want) * renewal;
+      const renewing = (held - lapsing) * renewal;
       groupFees.set(g.index, (fresh + renewing) * fee);
       groupTraining.set(g.index, fresh * training);
       groupCount.set(g.index, adults);
       table(api, "permits").put({
         id: `permits:${g.id}`,
-        holders: held + fresh,
+        holders: held + fresh - lapsing,
       });
     }
     const personFees = new Map<PersonId, number>();
@@ -1755,17 +1793,31 @@ function firearms(api: CoreAPI, census: Census): void {
     const adultsFull = census.full.filter((p) => p.gunHome && p.age >= 21);
     for (const p of adultsFull) {
       const c = carryOf(api, p.id);
-      const want = c.holder ? renewal : target * ramp;
-      const owed = c.permit + want;
-      const apply = owed >= 1 - 1e-9;
+      const person = api.state.people.get(p.id);
+      if (!person) continue;
+      const wants =
+        personCarryPull(api, person, fee + training) >=
+        ownLine(api, `carry:${p.id}`);
+      if (!c.holder) {
+        if (!wants) continue;
+        table(api, "carry").put({
+          ...c,
+          permit: 0,
+          holder: true,
+        } as unknown as ModuleRow);
+        personFees.set(p.id, fee);
+        personTraining.set(p.id, training);
+        continue;
+      }
+      // A holder renews once a term, if they still want to carry.
+      const owed = c.permit + renewal;
+      const due = owed >= 1 - 1e-9;
       table(api, "carry").put({
         ...c,
-        permit: apply ? owed - 1 : owed,
-        holder: c.holder || apply,
+        permit: due ? owed - 1 : owed,
+        holder: !due || wants,
       } as unknown as ModuleRow);
-      if (!apply) continue;
-      personFees.set(p.id, fee);
-      if (!c.holder) personTraining.set(p.id, training);
+      if (due && wants) personFees.set(p.id, fee);
     }
     const source = sourceOf(
       api,
@@ -1807,7 +1859,7 @@ function firearms(api: CoreAPI, census: Census): void {
           amountMinor: paidFees.groups.get(g.index) ?? 0,
         });
       // Adults under 21 may not hold a permit: the refusal is the application.
-      const young = g.adults18to20 * rate;
+      const young = g.adults18to20 * g.gunShare;
       if (young > 0)
         lawApplied(api, {
           key: CARRY_PERMIT,
@@ -1830,15 +1882,19 @@ function firearms(api: CoreAPI, census: Census): void {
         amountMinor: amount,
       });
   }
-  // Handgun purchase age: young adults in gun homes buy from private sellers
-  // where no age limit applies; where one does, the sale is refused.
+  // Handgun purchase age: a young adult in a gun home is pulled toward a
+  // handgun of their own over the years from 18 to 21, by their household's
+  // pull and their own risk, and buys from a private seller when the pull
+  // reaches their own line; where an age limit applies, the sale is refused.
   const age = lawIdOf(api, HANDGUN_AGE);
   const price = safetyParameter("handgunPriceMinor");
-  const perMonth = safetyParameter("handgunPurchaseRate") / months;
+  const windowMonths = safetyParameter("handgunBuyWindowMonths");
   const groups = new Map<number, number>();
   const people = new Map<PersonId, number>();
   for (const g of census.groups) {
-    const buyers = g.adults18to20 * rate * perMonth;
+    // Each young adult who will buy does so once in the window.
+    const willBuy = 1 - Math.exp(-handgunBuyPull(g.keepPull, 0));
+    const buyers = (g.adults18to20 * g.gunShare * willBuy) / windowMonths;
     if (buyers <= 0) continue;
     if (age)
       lawApplied(api, {
@@ -1848,7 +1904,7 @@ function firearms(api: CoreAPI, census: Census): void {
         target: "group",
         engine: PUBLIC_SAFETY_MODULE_ID,
         what: "sale-refused-under-age",
-        count: Math.max(1, Math.round(g.adults18to20 * rate)),
+        count: Math.max(1, Math.round(g.adults18to20 * g.gunShare)),
         amountMinor: -(buyers * price),
       });
     else groups.set(g.index, buyers * price);
@@ -1861,11 +1917,14 @@ function firearms(api: CoreAPI, census: Census): void {
     )
       continue;
     const c = carryOf(api, p.id);
-    const owed = c.buy + perMonth;
-    const buy = owed >= 1 - 1e-9;
+    if (c.bought) continue;
+    const risk = api.state.people.get(p.id)?.traits[RISK_TRAIT] ?? 0;
+    const pull = c.buy + handgunBuyPull(p.keepPull, risk) / windowMonths;
+    const buy = pull >= ownLine(api, `handgun:${p.id}`);
     table(api, "carry").put({
       ...c,
-      buy: buy ? owed - 1 : owed,
+      buy: pull,
+      bought: buy,
     } as unknown as ModuleRow);
     if (!buy) continue;
     if (age)
@@ -1888,7 +1947,7 @@ function firearms(api: CoreAPI, census: Census): void {
       source: sourceOf(
         api,
         "Private handgun sales to adults under 21 where no state age limit applies (NICS and ATF purchase data).",
-        "Yearly purchase rate among young adults in firearm-owning households.",
+        "Young adults in gun homes whose own pull toward a handgun (their household's pull and their own risk) reached their line.",
       ),
       groups,
       people,

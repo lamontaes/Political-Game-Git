@@ -311,7 +311,7 @@ function evidenceOf(
 function lacking(api: CoreAPI): string[] {
   const census = takeCensus(api);
   const gunGroups = (of: (g: GroupCensus) => number) =>
-    census.groups.some((g) => Math.round(of(g) * census.gunRate) > 1);
+    census.groups.some((g) => Math.round(of(g) * g.gunShare) > 1);
   const needs: [string, boolean][] = [
     [
       "a police department",

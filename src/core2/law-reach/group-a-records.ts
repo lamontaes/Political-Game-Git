@@ -31,7 +31,7 @@ import { reachOf } from "../counted-reach";
 import { isNoncitizen } from "../modules/people";
 import { citizenShareOf } from "../modules/voting";
 import {
-  firearmOwnershipRate,
+  countedFirearmShare,
   householdOwnsFirearm,
 } from "../firearm-ownership";
 import { lawChain, yesLevels } from "../modules/laws-reads";
@@ -62,7 +62,7 @@ export interface ReachSpec {
     readonly withChildBelow?: string;
     /** Only people who are not citizens (see `isNoncitizen`). */
     readonly noncitizen?: boolean;
-    /** Only households that keep a firearm (a drawn fact, `firearm-ownership.ts`). */
+    /** Only households that keep a firearm (their own pull against their own line, `firearm-ownership.ts`). */
     readonly firearmHousehold?: boolean;
     readonly group?: string;
     readonly employing?: boolean;
@@ -321,10 +321,7 @@ function personMatches(
     });
     if (!hasChild) return false;
   }
-  if (
-    select.firearmHousehold &&
-    !householdOwnsFirearm(api, person.householdId, lawChain(api).stateKey)
-  )
+  if (select.firearmHousehold && !householdOwnsFirearm(api, person.householdId))
     return false;
   return true;
 }
@@ -361,9 +358,9 @@ function countedReach(
       ? { withChildBelow: p(select.withChildBelow)! }
       : {}),
   });
-  // Counted households keep a firearm at their state's rate, as a group.
+  // Counted households keep a firearm in the share their own records give.
   const share = select.firearmHousehold
-    ? firearmOwnershipRate(lawChain(api).stateKey)
+    ? countedFirearmShare(api, lawChain(api).townPlaceId)
     : 1;
   return Math.round(reach.counted.people * share);
 }

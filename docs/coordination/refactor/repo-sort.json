@@ -5307,7 +5307,6 @@
     "src/core2/data/past/parameters.json",
     "src/core2/data/past/public-traits.json",
     "src/core2/data/past/veterans-acs-2024.json",
-    "src/core2/data/people/firearm-ownership.json",
     "src/core2/data/people/group-quarters.json",
     "src/core2/data/place-citizenship-2024.json",
     "src/core2/data/place-earnings-2024.json",
