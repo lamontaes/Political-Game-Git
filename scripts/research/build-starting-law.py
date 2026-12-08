@@ -662,6 +662,9 @@ def property_taxes():
     }
 
 
+CENTURY_SERIES = {"minimum-wage", "unemployment-weekly-maximum", "unemployment-insurance"}
+
+
 def main():
     rows = []
     minimum_wages(rows)
@@ -681,6 +684,9 @@ def main():
     public_pay_floor(rows)
     start_phases(rows)
     rows = dated(rows)
+    # The world's own history from 1925 sets these now (src/core2/laws-starting.ts
+    # openingAmountRows; owner, Dec 7, 2026: "No real figures in my game").
+    rows = [r for r in rows if r["series"] not in CENTURY_SERIES]
     by_jurisdiction = {}
     calibrations = {}
     for item in rows:
@@ -689,7 +695,7 @@ def main():
         target.setdefault(key, []).append(item)
     document = {
         "id": "starting-law-in-force-2026",
-        "about": "Law in force at every level for each place, from the sourced research files. Built by scripts/research/build-starting-law.py; edit the research, not this file.",
+        "about": "Law in force at every level for each place, from the sourced research files, for the series the world's own history does not set yet (the minimum wage and unemployment insurance come from src/core2/laws-starting.ts openingAmountRows). Built by scripts/research/build-starting-law.py; edit the research, not this file.",
         "built": RETRIEVED,
         "jurisdictions": dict(sorted(by_jurisdiction.items())),
         "calibrations": dict(sorted(calibrations.items())),

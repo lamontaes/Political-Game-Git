@@ -1,0 +1,96 @@
+{
+  "about": "The law amounts the century's bodies set from 1925 (owner, Dec 7, 2026: \"No real figures in my game\"; \"It's all simulated by the game\"). Each amount is held as a share of a scale the world itself makes (its opening pay, from its own economy), and each session moves it by the vote of the most reluctant body that has to agree (src/core2/electorate-century-laws.ts `amountSession`). Real figures set only how strongly members' stances move an amount (supportPerShare, checked against the published shares named on each row); they never set an amount.",
+  "stepShare": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "spread": [0.25, 1],
+    "citation": "How far one session's change goes toward what its most reluctant needed body would accept: a bill raises a wage or a benefit part of the way, and the next session can go on. Checked against the shape of the federal minimum wage's raises, which came in steps across two or three years (U.S. Department of Labor, 'History of Federal Minimum Wage Rates', 1938 to 2009)."
+  },
+  "series": {
+    "minimum-wage": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+        "state": "us-policy-positions:labor-workforce.raise-minimum-wage"
+      },
+      "raiseIs": 1,
+      "scale": "hourly-earnings",
+      "unit": "minor/hour",
+      "supportPerShare": {
+        "federal": {
+          "value": 3,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.5, 2],
+          "citation": "How much a member's support for raising the minimum wage falls per share of average pay it already is. Checked against the published ratio of the minimum wage to average hourly earnings in November 2026: the federal 0.19 ($7.25 over $37.81, U.S. Department of Labor and BLS CES) and the median state's own 0.31 (U.S. Department of Labor, 'State Minimum Wage Laws', January 2026)."
+        },
+        "state": {
+          "value": 1.3,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.5, 2],
+          "citation": "How much a member's support for raising the minimum wage falls per share of average pay it already is. Checked against the published ratio of the minimum wage to average hourly earnings in November 2026: the federal 0.19 ($7.25 over $37.81, U.S. Department of Labor and BLS CES) and the median state's own 0.31 (U.S. Department of Labor, 'State Minimum Wage Laws', January 2026)."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0.031,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0.02, 0.045],
+        "citation": "A wage set in dollars falls behind pay as pay grows: average hourly earnings grew 3.1% a year from March 2006 ($20.04) to September 2026 ($37.81) (BLS CES, data/macro/history.json)."
+      },
+      "cutByLaw": false,
+      "cutByLawWhy": "A minimum wage falls behind pay as pay grows, not by a law that lowers it: from 1938 to 2026 neither Congress nor any state legislature cut a minimum wage in dollars (U.S. Department of Labor, 'History of Federal Minimum Wage Rates' and 'Changes in Basic Minimum Wages in Non-Farm Employment Under State Law')."
+    },
+    "unemployment-weekly-maximum": {
+      "questions": {
+        "state": "us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      },
+      "raiseIs": 1,
+      "scale": "hourly-earnings",
+      "unit": "USD/week",
+      "supportPerShare": {
+        "state": {
+          "value": 0.0212,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.5, 2],
+          "citation": "How much a member's support for raising the weekly unemployment maximum falls per hour of average pay it already is, read on the question of widening aid to people without work's pay (an estimate of how members read it until the catalog has its own question). Checked against the median state's weekly maximum in January 2026, 16.5 hours of average pay ($624 over $37.81; U.S. Department of Labor, 'Significant Provisions of State UI Laws', January 2026)."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0, 0.031],
+        "citation": "Most states set the weekly maximum as a share of the state's average weekly wage, so it keeps pace with pay (U.S. Department of Labor, 'Comparison of State Unemployment Laws 2025', table 3-6)."
+      },
+      "cutByLaw": true
+    },
+    "unemployment-max-weeks": {
+      "questions": {
+        "state": "us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "weeks",
+      "supportPerShare": {
+        "state": {
+          "value": 0.0135,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.5, 2],
+          "citation": "How much a member's support for paying unemployment benefits longer falls per week already paid, on the same question as the weekly maximum. Checked against the weeks most states pay in July 2026, 26 (U.S. Department of Labor, 'Significant Provisions of State UI Laws', July 2026)."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A count of weeks does not lose value as prices and pay grow."
+      },
+      "cutByLaw": true
+    }
+  }
+}

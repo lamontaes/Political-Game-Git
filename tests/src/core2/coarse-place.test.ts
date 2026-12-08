@@ -64,7 +64,7 @@ describe("coarse place counts", () => {
           met!.job.occupation,
           coarse.jurisdictionId,
           50,
-          startingMinimumHourlyAt(place.key, gameStartDate()),
+          startingMinimumHourlyAt(seed, place.key, gameStartDate()),
           seed,
         );
         expect(met!.job.hourlyMinor, where).toBe(wage?.hourlyMinor ?? null);

@@ -12,7 +12,6 @@ import {
   lawInForce,
   LOCAL_POWER_PREFIX,
   localPowerBarred,
-  localPowerGranted,
 } from "./modules/laws";
 import type { Authority } from "./modules/legislature";
 import type { CoreAPI } from "./types";
@@ -149,16 +148,6 @@ export function policyAuthority(
     // general home-rule grant, after the question's separate statutory gate.
     if (specificGrant?.value === 1)
       return result(true, "state-has-own-law", specificGrant.id);
-    // The state's statute gives its places this power by name (researched
-    // starting grant), independent of general home rule.
-    if (
-      localPowerGranted(api, question, column === "county" ? "county" : "city")
-    )
-      return result(
-        true,
-        "state-has-own-law",
-        `data/research/laws/starting-law-2026#${question}/${lawChain(api).stateKey}/localGrant`,
-      );
     if (
       cell?.may === "UNKNOWN" ||
       (cell?.may === "varies by state" && cell.status === "game-profile")

@@ -54,6 +54,7 @@ import {
   recordDiscretionaryTime,
   recordOfficeTime,
   rehourNamedJob,
+  reweekNamedJob,
 } from "./work-state";
 import {
   admitWorkAttendanceOwner,
@@ -2041,6 +2042,18 @@ export function coreAPI(core: CoreState): CoreAPI {
         throw new Error(`No recorded job to change the hours of: ${jobId}`);
       }
       rehourNamedJob(core, api, jobId, hoursDaily, source);
+    },
+    reweekJob(jobId, week, source) {
+      makeIsoDate(source.asOf);
+      if (source.asOf > core.date)
+        throw new Error("A week change cannot cite a later source.");
+      reweekNamedJob(
+        core,
+        api,
+        jobId,
+        { ...week, anchorDate: makeIsoDate(week.anchorDate) },
+        source,
+      );
     },
     addOrganization(row) {
       if (

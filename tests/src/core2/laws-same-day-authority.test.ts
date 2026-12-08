@@ -2,18 +2,18 @@
  * Of two state laws on one power that take effect the same day, the later
  * enacted governs, whichever table holds it: a policy question's answer (the
  * enactments table) or the power's own statute (the laws table). Played in
- * the bench world, in a place drawn from the states whose own law grants
- * their places a minimum wage at the opening (read from the research).
+ * the bench world, in a place drawn from all 56 by the seed: the test enacts
+ * both laws itself, so whatever the world's century left the state at the
+ * opening does not decide which governs.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import labor from "../../../data/research/laws/starting-law-2026/labor-workforce.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { stableHash } from "../../../src/core2/kernel/ids";
-import { placeLocalities } from "../../../src/core2/places";
+import { placeLocalities, placeStateKeys } from "../../../src/core2/places";
 import { governmentUnitsForPlace } from "../../../src/core2/reference/government-units";
 import { advanceCore } from "../../../src/core2/life";
 import { draftBill } from "../../../src/core2/modules/legislature";
@@ -21,7 +21,6 @@ import {
   enactLaw,
   lawChain,
   lawInForce,
-  yesLevels,
 } from "../../../src/core2/modules/laws";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
@@ -32,22 +31,15 @@ const QUESTION =
   "us-policy-positions:labor-workforce.local-minimum-wage-authority";
 const SERIES = "local-minimum-wage-authority";
 
-const answers = (
-  labor as unknown as {
-    questions: Record<string, { answers: Record<string, { answer?: string }> }>;
-  }
-).questions[QUESTION]!.answers;
-/** The states whose own law grants the authority at the opening, from the research. */
-const granting = Object.keys(answers)
-  .filter((k) => answers[k]!.answer === "yes")
-  .sort();
+/** Every place a test may draw: the 56 states and territories. */
+const states = [...placeStateKeys()].sort();
 
-/** A town in a granting state, with a seated council member, drawn by the seed. */
+/** A town with a seated council member, drawn by the seed from all 56. */
 function town(salt: string) {
   const tried: string[] = [];
   for (let n = 0; n < 12; n += 1) {
     const hash = stableHash(`${seed}:${salt}:${n}`);
-    const state = granting[parseInt(hash.slice(0, 8), 16) % granting.length]!;
+    const state = states[parseInt(hash.slice(0, 8), 16) % states.length]!;
     const localities = [...placeLocalities(state)]
       .filter((p) =>
         governmentUnitsForPlace(p.sourceGeoid ?? p.key).some(
@@ -67,15 +59,10 @@ function town(salt: string) {
       (s) => s.office.kind === "council" && s.holder?.personId,
     );
     const where = `${place.displayName} (${place.key}), seed ${hash}`;
-    if (yesLevels(api, QUESTION).length > 0 && council)
-      return { core, api, council, where };
-    tried.push(
-      `${where}: ${council ? "no grant at the opening" : "no council member"}`,
-    );
+    if (council) return { core, api, council, where };
+    tried.push(`${where}: no council member`);
   }
-  throw new Error(
-    `no drawn town with the grant and a council: ${tried.join("; ")}`,
-  );
+  throw new Error(`no drawn town with a council: ${tried.join("; ")}`);
 }
 
 const enact = (api: CoreAPI, series: string, value: 0 | 1, tag: string) =>

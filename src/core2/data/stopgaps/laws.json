@@ -42,6 +42,20 @@
     "resolvedBy": "stand-in triage"
   },
   {
+    "id": "SG-LAWS-neighbor-law-starting",
+    "kind": "faked-mechanic",
+    "file": "src/core2/modules/world-legislating.ts",
+    "line": 440,
+    "whatItFakes": "A bordering state's law on a question, which weighs on a state legislator's reason to carry the same change (neighborLawWeight), is the law the world's own century left that state, not its law in force: only the town's state legislates in a played world, so no other state's own acts are recorded and a neighbor never changes its law.",
+    "why": "Other states keep only coarse results; their legislatures do not sit in the played world.",
+    "addedBy": "night:laws-and-effects",
+    "addedAt": "2026-11-08",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Read each bordering state's law in force from the laws a coarse state legislature enacts for it, so a neighbor's change reaches its neighbors the next session.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
     "id": "SG-LAWS-federal-position-no-reader",
     "kind": "faked-mechanic",
     "file": "src/core2/modules/laws.ts",
@@ -160,5 +174,16 @@
     "addedBy": "claude/pins-16-amounts-read-the-law",
     "addedAt": "2026-11-17",
     "replacement": "Every local seat's pay ordinance in force on day one comes from History's century; seatPay's band and this stopgap are deleted, and a full-time seat's payroll wage follows the ordinance too."
+  },
+  {
+    "id": "SG-LAWS-unemployment-program-terms",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting.ts",
+    "whatItFakes": "A state's unemployment program opens with the weekly maximum and the weeks its own century of sessions set, but the rest of its terms (the share of pay a week's benefit is, the wages a claimant must have earned, and whether a first week waits unpaid) are the jobs engine's program-wide parameters (jobsBenefitWeeklyShare, jobsBenefitMinimumBasePeriodMinor), the same in every state, with no waiting week.",
+    "why": "No real state's program is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century votes only the two amounts so far.",
+    "addedBy": "claude/real-figures-3b-wages",
+    "addedAt": "2026-12-07",
+    "replacement": "The century's sessions vote the benefit share and the earnings test as amounts of their own, and the waiting week as a policy question, so each state's program is its own history's.",
+    "status": "open"
   }
 ]

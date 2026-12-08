@@ -41,7 +41,7 @@ import { wireItem } from "../../../src/core2/press-topics";
 import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
 import { statePlaces } from "../../../src/core2/electorate-places";
 import { researchedHolderParty } from "../../../src/core2/offices-holder-parties";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
 import partyCounts from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
 import research from "../../../data/research/offices/state-offices.json" with { type: "json" };
@@ -237,15 +237,14 @@ it(`every other place's chambers, governor and statewide executives sit as named
     `${where}: no holder seated in the research's party`,
   ).toBeGreaterThan(0);
   // A term-limited state's legislators' careers are capped by that state's
-  // own limit, not the town's.
+  // own limit, not the town's: the limit the world's own century left it.
   let capped = 0;
   for (const term of opened) {
     const office = officeOf.get(term.officeId)!;
     if (
       !office.kind.startsWith("legislature-") ||
       !office.termYears ||
-      POLICY_QUESTIONS[TERM_LIMITS]?.answers[office.jurisdiction]?.answer !==
-        "yes"
+      centuryLaw(place.seed, office.jurisdiction, TERM_LIMITS)?.value !== 1
     )
       continue;
     capped += 1;

@@ -2194,7 +2194,7 @@ export function beyondPower(
           ? {
               levels: ["state"],
               source:
-                "A state's law decides whether its cities, towns and counties may make their own rule on a question (data/research/laws/starting-law-2026, each question's preempts)",
+                "A state's law decides whether its cities, towns and counties may make their own rule on a question",
             }
           : undefined))
       : provision.kind === "policy-question" && provision.question

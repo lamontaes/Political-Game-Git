@@ -45,7 +45,7 @@ import {
 import { revenueGivenUp } from "../budgets-treasury";
 import { townConcernShare } from "./meetings";
 import { sessionPlaceKeys, sessionYear } from "../state-session-calendar";
-import { stateActEffectiveDate } from "./laws";
+import { openingQuestionLaw, stateActEffectiveDate } from "./laws";
 import { lawRowById } from "./laws-reads";
 import { leaderOf, presidingOfficer } from "./leadership";
 import { officialOf, officialStance } from "./officials";
@@ -535,8 +535,8 @@ const BORDERS = (
  * How the states that border a state stand on a change to a question: the
  * share with the law the change would make, less the share with the law it
  * would unmake, from -1 to 1 (0 for a body that is not a state's, or a
- * question the neighbors' research does not answer). A neighbor's law is its
- * researched starting law: only the town's state legislates in a played
+ * question no neighbor's legislature has voted). A neighbor's law is what the
+ * world's own century left it: only the town's state legislates in a played
  * world, so no neighbor's own acts are recorded.
  */
 export function neighborPull(
@@ -548,15 +548,16 @@ export function neighborPull(
   const neighbors = (
     BORDERS[jurisdiction.replace(/^US-/, "")]?.borders ?? []
   ).map((usps) => `US-${usps}`);
-  const answers = POLICY_QUESTIONS[question]?.answers;
-  if (!neighbors.length || !answers) return 0;
+  if (!neighbors.length || !POLICY_QUESTIONS[question]) return 0;
   let net = 0,
     counted = 0;
   for (const state of neighbors) {
-    const answer = answers[state]?.answer;
-    if (answer !== "yes" && answer !== "no") continue;
+    const law = openingQuestionLaw(api.state.seed, state, question);
+    if (law === undefined) continue;
+    // stopgapId: SG-LAWS-neighbor-law-starting
+    api.stopgap("SG-LAWS-neighbor-law-starting");
     counted += 1;
-    net += (answer === "yes" ? 1 : -1) * direction;
+    net += (law === 1 ? 1 : -1) * direction;
   }
   return counted ? net / counted : 0;
 }

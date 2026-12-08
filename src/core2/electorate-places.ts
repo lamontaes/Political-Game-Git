@@ -41,7 +41,6 @@ import {
   centuryDistrictLean,
   centuryStateShare,
   centuryLegislatureRoster,
-  historyMode,
 } from "./electorate-century";
 
 /** A place counted coarsely: how many may vote there and where it leans. */
@@ -369,10 +368,9 @@ export function statePlaces(
   territoryEligible?: number,
 ): readonly ElectoratePlace[] {
   const published = publishedStatePlaces(usps, seed, territoryEligible);
-  // In a world whose day one is the century's, the state stands where the century's last count
-  // left it: every place moves by one shift, keeping how its places differ from each other.
-  const target =
-    historyMode(seed) === "century" ? centuryStateShare(seed, usps) : undefined;
+  // The state stands where the century's last count left it: every place moves by one shift,
+  // keeping how its places differ from each other.
+  const target = centuryStateShare(seed, usps);
   if (target === undefined || !published.length) return published;
   const key = `${seed}|${usps}|${territoryEligible ?? ""}`;
   const hit = centuryPlaceCache.get(key);
@@ -500,15 +498,15 @@ export function stateRightShare(usps: string, seed: string): number | null {
  * winner carried, so that the same holder standing again with the opening's
  * inputs lands on 2024. A seat no one contested in 2024 leans like its
  * state's typical district toward the winner by the typical margin, sized as
- * the state's average district. In a world whose day one is the century's, it
- * stands where the century left it (`fromCentury`).
+ * the state's average district. It stands where the century left it
+ * (`fromCentury`).
  */
 export function housePlace(
   usps: string,
   code: string,
   seed: string,
 ): ElectoratePlace | null {
-  const key = `${seed}|${historyMode(seed)}|${usps}-${code}`;
+  const key = `${seed}|${usps}-${code}`;
   if (!houseCache.has(key))
     houseCache.set(
       key,
@@ -913,12 +911,10 @@ export function congressSeatKeys(stateKey: string): readonly string[] {
 /**
  * This world's roster of the legislatures and Congress: each seat's holder by
  * `worldSeatParty`'s rule, and each chamber's party counts moved by its seats
- * that changed hands. Built once per world. Congress is the century's (electorate-century.ts)
- * unless the world chose today's real record.
+ * that changed hands. Built once per world. Congress is the century's (electorate-century.ts).
  */
 export function worldRoster(seed: string): typeof ROSTER {
-  // One roster per world and per where its day one comes from (the century or today's record).
-  const cacheKey = `${seed}|${historyMode(seed)}`;
+  const cacheKey = seed;
   const known = rosters.get(cacheKey);
   if (known) return known;
   const fromCentury = centuryCongressRoster(seed);

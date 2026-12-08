@@ -17,7 +17,7 @@ import {
   LAWS_MODULE_ID,
   lawChain,
 } from "../../../src/core2/modules/laws";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import {
   leavePremiumsOf,
@@ -37,12 +37,12 @@ it("uses one premium formula, bounded by available pay", () => {
 });
 
 /**
- * Whether a state's researched starting answer is a paid-leave program: the
+ * Whether the world's own century left a state a paid-leave program: the
  * row the laws engine puts in force at the opening (modules/laws.ts), read
  * here before a world is opened. The opened world's own program decides.
  */
-const startsWithPaidLeave = (stateKey: string): boolean =>
-  POLICY_QUESTIONS[PAID_LEAVE_KEY]?.answers[stateKey]?.answer === "yes";
+const startsWithPaidLeave = (worldSeed: string, stateKey: string): boolean =>
+  centuryLaw(worldSeed, stateKey, PAID_LEAVE_KEY)?.value === 1;
 
 /** Draws screened against the starting law; at most OPENED of them opened. */
 const DRAWS = 2000;
@@ -61,7 +61,7 @@ it("records native premiums for both tiers and reads a controlled repeal immedia
       if (opened >= OPENED) break;
       const draw =
         named ?? drawPlace(`${base}:${attempt}`, "session-a-paid-leave");
-      if (!named && !startsWithPaidLeave(draw.state)) continue;
+      if (!named && !startsWithPaidLeave(draw.seed, draw.state)) continue;
       opened += 1;
       const where = `${draw.name} (${draw.key}), seed ${draw.seed}`;
       const { core, director } = buildBenchWorld(draw.seed, gameStartDate(), {
