@@ -39,6 +39,16 @@ const residentHouseholds = (input: CoreInput) => {
   const ids = new Set(residentsOf(input).map((person) => person.householdId));
   return input.households.filter((household) => ids.has(household.id));
 };
+/**
+ * The town's own households, drawn one by one: the group-quarters rooms the
+ * town's century holds (drawn after them, in the sample's proportion) left out.
+ */
+const drawnHouseholds = (input: CoreInput) =>
+  residentHouseholds(input).filter((household) => !household.quarters);
+const drawnResidents = (input: CoreInput) => {
+  const ids = new Set(drawnHouseholds(input).map((household) => household.id));
+  return residentsOf(input).filter((person) => ids.has(person.householdId));
+};
 
 beforeAll(() => {
   opening = buildPopulation({
@@ -120,7 +130,7 @@ describe("real-place one-time population import", () => {
     });
     const byId = new Map(opening.people.map((person) => [person.id, person]));
     const checkedShapes = new Set<string>();
-    for (const [index, household] of residentHouseholds(opening).entries()) {
+    for (const [index, household] of drawnHouseholds(opening).entries()) {
       const skeleton = townHouseholdSkeleton(
         context.seed,
         place.context.jurisdiction.id,
@@ -356,14 +366,14 @@ describe("real-place one-time population import", () => {
       minimumPeople: residentsOf(opening).length + p("populationTestIncrement"),
     });
     expect(
-      residentHouseholds(extended).slice(
+      drawnHouseholds(extended).slice(
         p("zero"),
-        residentHouseholds(opening).length,
+        drawnHouseholds(opening).length,
       ),
-    ).toEqual(residentHouseholds(opening));
+    ).toEqual(drawnHouseholds(opening));
     expect(
-      residentsOf(extended)
-        .slice(p("zero"), residentsOf(opening).length)
+      drawnResidents(extended)
+        .slice(p("zero"), drawnResidents(opening).length)
         .map((person) => [
           person.id,
           person.givenName,
@@ -373,7 +383,7 @@ describe("real-place one-time population import", () => {
           person.countyId,
         ]),
     ).toEqual(
-      residentsOf(opening).map((person) => [
+      drawnResidents(opening).map((person) => [
         person.id,
         person.givenName,
         person.familyName,
