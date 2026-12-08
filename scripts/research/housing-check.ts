@@ -15,9 +15,10 @@
  * - foreclosure: foreclosure.json's national and state average days to
  *   complete are ATTOM's latest published figures, and its statute fields
  *   match the reads (data/research/world/foreclosure-reads-2026.json).
- * - shelter beds: each state's beds per 10,000 in shelter-beds.json is its
- *   HUD 2025 HIC year-round beds over its population, and its city rows sum
- *   to its total (data/research/world/hud-hic-2025-beds-by-city.json).
+ * - shelter beds: the nation's beds per 10,000 in shelter-beds.json is the
+ *   HUD 2025 HIC's, each state's year-round beds over its population is the
+ *   rate its file records, and its city rows sum to its total
+ *   (data/research/world/hud-hic-2025-beds-by-city.json).
  * - mortgages: the county rows of ACS B25038 and B25027 sum to their
  *   state, the states to the nation, and the nation's shares are the ones
  *   housing.json's mortgage section reads
@@ -204,11 +205,9 @@ function checkShelterBeds(): void {
       cities?: [string, string[], number, ...number[]][];
     }
   >;
-  const rates = shelterData.bedsPer10k as Record<string, number>;
   let cities = 0;
   for (const [usps, row] of Object.entries(states)) {
     if (row.yearRoundBeds === null) {
-      if (usps in rates) fail(`shelter: ${usps} has a rate but no HIC rows`);
       continue;
     }
     const sum =
@@ -219,15 +218,13 @@ function checkShelterBeds(): void {
       fail(`shelter: ${usps} cities sum to ${sum}, total ${row.yearRoundBeds}`);
     const rate =
       Math.round((row.yearRoundBeds / row.population!) * 10_000 * 100) / 100;
-    if (rate !== row.bedsPer10k || rates[usps] !== rate)
-      fail(
-        `shelter: ${usps} rate ${rates[usps]} in shelter-beds.json, HIC ${rate}`,
-      );
+    if (rate !== row.bedsPer10k)
+      fail(`shelter: ${usps} rate ${row.bedsPer10k} in the HIC file, ${rate}`);
   }
   if (shelterData.nationalBedsPer10k !== hic.national.bedsPer10k)
     fail("shelter: national rate differs from the HIC");
   console.log(
-    `shelter beds: ${Object.keys(rates).length} places' rates match the 2025 HIC; ${cities} city rows for a builder's beds-by-place.`,
+    `shelter beds: the game's national rate matches the 2025 HIC; ${cities} city rows for a builder's beds-by-place.`,
   );
 }
 

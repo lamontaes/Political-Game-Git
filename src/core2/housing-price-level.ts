@@ -67,7 +67,7 @@ export function openPriceLevel(
   api: CoreAPI,
   placeId: string,
   input: {
-    /** The census median home value, in cents: day one's typical value. */
+    /** The town's own owners' typical home, in cents: day one's typical value. */
     readonly medianValueMinor: number;
     /** The town's median monthly pay on day one (0 where it has no jobs). */
     readonly townPayMinor: number;

@@ -230,7 +230,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
       ),
     );
   }
-  const world = townWorkplaceWeights(placeId as never, core.seed);
+  const world = townWorkplaceWeights(placeId as never);
   const total = (weights: ReadonlyMap<string, number>) =>
     [...weights.values()].reduce((sum, w) => sum + w, 0) || 1;
   const wTotal = total(world);
@@ -238,9 +238,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6))
     rows.push(
-      row("town.jobsMix", `Share of jobs: ${part}`, percent(weight / wTotal), {
-        drawKey: `sector-mix:${placeId}:${part}: ${shown(worldOffsetUnit(core.seed, `sector-mix:${placeId}:${part}`))}`,
-      }),
+      row("town.jobsMix", `Share of jobs: ${part}`, percent(weight / wTotal)),
     );
   const byKind = new Map<string, number>();
   for (const organization of core.organizations.values())

@@ -8,7 +8,6 @@ import { describe, expect, it } from "vitest";
  */
 const LOCKS = [
   "acs-county-citizenship/artifact-lock.json",
-  "acs-county-housing-commute/regional-artifact-lock.json",
   "acs-household-mix/regional-artifact-lock.json",
   "bls-pay-period/regional-artifact-lock.json",
   "career-occupations/regional-artifact-lock.json",

@@ -21,9 +21,10 @@ import { coreAPI } from "../../../src/core2/state";
 // red came and went with the commit. Christmas, Florida is the place the
 // file's own seed always played. Maytown, Kentucky is the runner's draw for
 // commit 6eb1ff91, where 1.2 percent of displaced workers set out to prove
-// themselves against a floor of 3.0; it stays here as an expected failure
-// (it.fails) for item tests-drives-economy-prove-oneself-low-maytown (Needs
-// cause).
+// themselves against a floor of 3.0 (item
+// tests-drives-economy-prove-oneself-low-maytown); since Dec 7 (F5: pay,
+// employment and cash open from the world's own economy) it passes, so it is
+// an ordinary case again.
 // Limit: the whole file runs in 20 s alone and 21 s beside group-quarters
 // (Nov 16, Train 800ae520), nearly all of it building the two worlds at load;
 // each case takes under a second, well inside the default 30 s.
@@ -32,7 +33,6 @@ const PINS = [
   {
     seed: "557be11b36cddcc1a09f8feede0919fb75aa9bf04be095068dbd657c6eae3a6c",
     placeKey: "2151042",
-    fails: "tests-drives-economy-prove-oneself-low-maytown",
   },
 ];
 

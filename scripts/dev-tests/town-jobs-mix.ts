@@ -11,7 +11,7 @@ import {
   countedJobsOf,
   countedJobHeads,
 } from "../../src/core2/residents-economy";
-import { publishedTownWorkplaceWeights } from "../../src/core2/town-employment-mix";
+import { townWorkplaceWeights } from "../../src/core2/town-employment-mix";
 import { TOWN_WORKPLACES } from "../../src/core2/town-workplaces";
 import { moduleState } from "../../src/core2/module-state";
 import { residentsRuntime } from "../../src/core2/modules/residents";
@@ -31,7 +31,7 @@ const kindOfOrg = (org: any): string => {
   const byCls = TOWN_WORKPLACES.find((wp) => wp.classification === cls);
   return byCls?.key ?? `other:${org.kind}`;
 };
-const mix = publishedTownWorkplaceWeights(town as any);
+const mix = townWorkplaceWeights(town as any);
 const mixTotal = [...mix.values()].reduce((a, b) => a + b, 0);
 const employers = new Map<string, number>();
 const jobs = new Map<string, number>();
