@@ -3961,42 +3961,33 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "griefResilientShare": {
-    "value": 0.459,
+  "griefHalfLifeCenterDays": {
+    "value": 65,
     "tag": "ESTIMATED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months, 94 (45.9%) showed the resilient pattern.",
-    "estimatedFrom": "Taken as the share whose grief has fallen to little by 6 months after a death. The study measured widowed adults aged about 72; the game applies it to every relative's loss (owner ruling, October 10, 2026).",
+    "role": "coefficient",
+    "citation": "Days for a mourner's grief to halve when they brood and are calm about as much as anyone and were not close to the one who died; each of those moves it on the log scale. Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
     "stopgapId": "SG-P15-grief-line"
   },
-  "griefChronicShare": {
-    "value": 0.156,
+  "griefLogPerBrooding": {
+    "value": 1.63,
     "tag": "ESTIMATED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months, 32 (15.6%) showed chronic grief.",
-    "estimatedFrom": "Taken as the share whose grief is still above little at 18 months. The 7.8% with chronic depression began depressed before the loss and are not counted here.",
+    "role": "coefficient",
+    "citation": "How strongly brooding lengthens grief: the log of the half-life per unit of the brooding facet on its two-sided scale (rumination is among the steadiest predictors of prolonged grief). Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
     "stopgapId": "SG-P15-grief-line"
   },
-  "griefEarlyCheckMonths": {
-    "value": 6,
-    "tag": "SOURCED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months: the first follow-up, 6 months after the loss."
+  "griefLogPerCalm": {
+    "value": 1.63,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly calm shortens grief: the log of the half-life per unit of the calm facet on its two-sided scale, held equal to the brooding strength. Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
+    "stopgapId": "SG-P15-grief-line"
   },
-  "griefLateCheckMonths": {
-    "value": 18,
-    "tag": "SOURCED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months: the second follow-up, 18 months after the loss."
-  },
-  "griefLittleFraction": {
-    "value": 0.25,
-    "tag": "TUNABLE",
-    "citation": "Share of the grief at a death that counts as little grief when the resilience spread is solved from Bonanno et al. (2002); the study classified people by depression and grief scores, not by a share of starting grief, so this is a modeling choice.",
-    "stopgapId": "SG-P15-grief-line",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "No empirical range identified; Bonanno et al. (2002) classify grief patterns by scores, not by this quantity."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
+  "griefLogPerCloseness": {
+    "value": 1,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly closeness to the one who died lengthens grief: the log of the half-life per unit of closeness (0 to 1), so the closest loss lasts about e times as long as a distant one. An estimate (losing a spouse or child grieves longest); the fit of the other three strengths held it here, where the two pattern shares came out closest.",
+    "stopgapId": "SG-P15-grief-line"
   },
   "griefPullWeight": {
     "value": 1,

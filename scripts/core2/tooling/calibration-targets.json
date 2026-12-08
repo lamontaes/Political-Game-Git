@@ -1329,19 +1329,6 @@
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
     },
     {
-      "parameter": "griefLittleFraction",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.25,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "P15 grief (src/core2/grief.ts, modules/people.ts): a relative's grief after a death and its pull on rest, family contact and organizing.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
       "parameter": "griefPullWeight",
       "tag": "TUNABLE",
       "currentValueForTraceabilityOnly": 1,
