@@ -863,11 +863,11 @@
     "snapMaximum": {
       "about": "The SNAP maximum allotment (7 U.S.C. 2017(a)): the cost of a thrifty diet for a family of four, from this world's own food prices at the opening (the national basket's food for four, src/core2/reference/living-costs-data.ts), and each household size as a share of it.",
       "fourPersonFoodShare": {
-        "value": 1.06,
+        "value": 0.82,
         "tag": "TUNABLE",
         "role": "coefficient",
-        "spread": [0.9, 1.2],
-        "citation": "The thrifty food plan's cost for four as a share of what a four-person household spends on food: the maximum for four, $1,285 a month in fiscal 2026 (USDA FNS, 'SNAP Cost-of-Living Adjustment, FY2026'), over the four-person household's food spending, $1,212 a month (BLS Consumer Expenditure Survey 2024, Table 1400).",
+        "spread": [0.7, 0.95],
+        "citation": "The thrifty food plan's cost for four as a share of what a four-person household spends on food: the maximum for four in the 48 contiguous states and D.C., $994 a month in fiscal 2026 (USDA FNS, 'SNAP Cost-of-Living Adjustment, FY2026'), over the four-person household's food spending, $1,212 a month (BLS Consumer Expenditure Survey 2024, Table 1400).",
         "stopgapId": "SG-LAWS-snap-maximum-food-plan"
       },
       "byHouseholdSize": {
@@ -876,7 +876,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [0.28, 0.32],
-          "citation": "One person's maximum over four's: $385 over $1,285 (USDA FNS, FY2026).",
+          "citation": "One person's maximum over four's: $298 over $994 (USDA FNS, FY2026, the 48 contiguous states and D.C.).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "2": {
@@ -884,7 +884,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [0.53, 0.57],
-          "citation": "$707 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$546 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "3": {
@@ -892,7 +892,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [0.77, 0.81],
-          "citation": "$1,015 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$785 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "4": {
@@ -908,7 +908,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [1.17, 1.21],
-          "citation": "$1,529 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$1,183 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "6": {
@@ -916,7 +916,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [1.41, 1.45],
-          "citation": "$1,838 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$1,421 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "7": {
@@ -924,7 +924,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [1.56, 1.6],
-          "citation": "$2,031 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$1,571 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         },
         "8": {
@@ -932,7 +932,7 @@
           "tag": "TUNABLE",
           "role": "coefficient",
           "spread": [1.78, 1.82],
-          "citation": "$2,314 over $1,285 (USDA FNS, FY2026).",
+          "citation": "$1,789 over $994 (USDA FNS, FY2026).",
           "stopgapId": "SG-LAWS-snap-maximum-food-plan"
         }
       },
@@ -941,7 +941,7 @@
         "tag": "TUNABLE",
         "role": "coefficient",
         "spread": [0.2, 0.24],
-        "citation": "Each person past eight: $282 over $1,285 (USDA FNS, FY2026).",
+        "citation": "Each person past eight: $218 over $994 (USDA FNS, FY2026).",
         "stopgapId": "SG-LAWS-snap-maximum-food-plan"
       },
       "notCovered": {
