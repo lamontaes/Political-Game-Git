@@ -381,6 +381,7 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           line: "police",
           deltaMinor: Math.max(1_000_000, Math.round(line.amount * 0.5)),
           measureId: "test:police:raise-low-level",
+          carry: true,
         });
         // The officers are read into the web a month later, and the link's
         // effect stands on that reading a month after that.
@@ -393,6 +394,7 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           line: "police",
           deltaMinor: -Math.round(now - line.amount * 0.5),
           measureId: "test:police:cut-low-level",
+          carry: true,
         });
         run(core, 120);
         const cut = read();
