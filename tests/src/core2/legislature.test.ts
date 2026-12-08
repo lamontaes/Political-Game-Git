@@ -32,7 +32,10 @@ import {
   openOffices,
   townSeats,
 } from "../../../src/core2/modules/offices";
-import { openElections } from "../../../src/core2/modules/elections";
+import {
+  centuryLaw,
+  openElections,
+} from "../../../src/core2/modules/elections";
 import { openCampaigns } from "../../../src/core2/modules/campaigns";
 import { votesOf } from "../../../src/core2/modules/record";
 import {
@@ -989,8 +992,19 @@ describe(
             sponsor: string;
           }
         | undefined;
-      for (let attempt = 0; attempt < 8 && !found; attempt += 1) {
+      // A world's own century decides which states bar their towns' wage, so
+      // states whose century granted the power are passed over before a build.
+      for (let attempt = 0; attempt < 56 && !found; attempt += 1) {
         const state = pick(allPlaces, `seat-ban:state:${attempt}`);
+        const worldSeed = `${seed}:seat-ban:${attempt}`;
+        if (
+          centuryLaw(
+            worldSeed,
+            state,
+            "us-policy-positions:labor-workforce.local-minimum-wage-authority",
+          )?.value === 1
+        )
+          continue;
         const places = [
           ...searchCorePlaces("", Number.MAX_SAFE_INTEGER, {
             stateJurisdictionKey: state,
@@ -999,15 +1013,14 @@ describe(
         ].sort((a, b) => a.key.localeCompare(b.key));
         if (!places.length) continue;
         const picked = pick(places, `seat-ban:place:${attempt}`);
-        const worldSeed = `${seed}:seat-ban:${attempt}`;
         const core = buildBenchWorld(worldSeed, gameStartDate(), {
           twoLevel: true,
           placeKey: picked.key,
         }).core;
         const api = coreAPI(core);
-        const wage = lawInForce(api, "minimum-wage").value;
+        // A world whose history set no wage law has a floor of nothing.
+        const wage = lawInForce(api, "minimum-wage").value ?? 0;
         if (
-          wage === undefined ||
           authorityFor(api, {
             kind: "law-amount",
             series: "minimum-wage",
@@ -1038,13 +1051,12 @@ describe(
       process.stdout.write(
         `SEAT-BAN ${JSON.stringify({ place: placeName, seed: worldSeed })}\n`,
       );
-      const floor = lawInForce(api, "minimum-wage").value;
-      expect(floor, where).toBeDefined();
+      const floor = lawInForce(api, "minimum-wage").value ?? 0;
       const acted = seatAct(core, sponsor, {
         kind: "draft",
         officeId,
         series: "minimum-wage",
-        value: floor! + 200,
+        value: floor + 200,
       });
       const tag = `${where}; bill ${acted.id}`;
       expect(acted.status, tag).toBe("blocked");
