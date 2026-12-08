@@ -500,7 +500,14 @@ function run(
       ).toBe(true);
       const seller = rows.find(
         (r) => r.target === "organization" && r.amountMinor > 0,
-      )!;
+      );
+      expect(
+        seller,
+        `${where}: ${l.row.series} row ${l.row.id} reached buyers but no seller remitted (sellers ${rows
+          .filter((r) => r.target === "organization")
+          .map((r) => `${r.targetId} ${r.what} ${r.amountMinor}`)
+          .join(", ")})`,
+      ).toBeDefined();
       const buyer = buyers.find(
         (r) => r.target === "person" && r.amountMinor > 0,
       )!;
@@ -508,12 +515,12 @@ function run(
       const own = (targetId: string) =>
         targetId.replace(/\|(state|county|township|city)$/, "");
       expect(
-        sellerRemittance(own(seller.targetId)),
-        `${where}: seller ${seller.targetId} remitted ${l.row.series}`,
+        sellerRemittance(own(seller!.targetId)),
+        `${where}: seller ${seller!.targetId} remitted ${l.row.series}`,
       ).toBeDefined();
       evidence[l.row.series] = {
         applied: buyer.id,
-        journal: sellerRemittance(own(seller.targetId))!,
+        journal: sellerRemittance(own(seller!.targetId))!,
         reached: own(buyer.targetId),
       };
       // The sales tax is every level's rate together: a state with no rate of
