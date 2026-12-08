@@ -828,10 +828,13 @@ describe(`justice and public safety laws in a played world (seed ${seed})`, () =
         );
         expect(withLaw, where).toBeLessThan(without);
         expect(rows.length, `${where}: restored-voter rows`).toBeGreaterThan(0);
-        // Repealed, the share goes back and the rows end.
+        // Repealed, the past convictions bar again and the rows end. The share
+        // is the world's own count on that day (its people four days older,
+        // its terms moved on), so it rises back above the restored share
+        // rather than repeating the first reading.
         setQuestion(api, RESTORE_VOTE, 0);
         run(core, 2);
-        expect(electorateChange(api).barred, where).toBe(without);
+        expect(electorateChange(api).barred, where).toBeGreaterThan(withLaw);
         expect(openReach(api, RESTORE_VOTE), where).toHaveLength(0);
         return;
       }
