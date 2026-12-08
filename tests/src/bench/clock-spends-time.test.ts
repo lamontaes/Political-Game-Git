@@ -24,10 +24,11 @@ const ask = async (method: string, path: string) => {
   });
   return {
     status: reply.status,
+    // A talk with no line opens nothing and answers null (routes/talk.ts).
     json: JSON.parse(String(reply.body)) as {
       packet?: { at: { date: string; minuteOfDay: number } };
       lines?: unknown[];
-    },
+    } | null,
   };
 };
 
@@ -58,11 +59,11 @@ it("a trip, two visits, a talk and a wait move the clock past noon", async () =>
   for (const other of ids.slice(1, 21)) {
     const opened = await ask("POST", `/api/talk/open?otherId=${other}`);
     expect(opened.status, where).toBe(200);
-    const said = (opened.json.lines ?? []).length;
+    const said = (opened.json?.lines ?? []).length;
     const left = await ask("POST", "/api/talk/leave");
     expect(left.status, where).toBe(200);
     expect(
-      left.json.packet,
+      left.json?.packet,
       `${where}: the evening's talk moved the clock`,
     ).toBeUndefined();
     if (said) break;
@@ -73,10 +74,10 @@ it("a trip, two visits, a talk and a wait move the clock past noon", async () =>
   ).toBeUndefined();
   const day = await ask("POST", "/api/advance?mode=day");
   expect(day.status, where).toBe(200);
-  expect(day.json.packet!.at.date, `${where}: the first Day's date`).toBe(
+  expect(day.json!.packet!.at.date, `${where}: the first Day's date`).toBe(
     addDays(makeIsoDate(opening), 1),
   );
-  const start = day.json.packet!.at.minuteOfDay as number;
+  const start = day.json!.packet!.at.minuteOfDay as number;
   const minute = () => world.player!.packet!.at.minuteOfDay as number;
   expect(start, `${where}: Day lands on the morning`).toBeLessThan(12 * 60);
 
