@@ -584,7 +584,11 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const town = place.context.jurisdiction.id;
   // The floor the opening's pay rests on is the minimum wage the starting law
   // gives on the start date (dollars an hour), not a later year's rate.
-  const startMinimumHourly = startingMinimumHourlyAt(options.seed, place.key, startedAt);
+  const startMinimumHourly = startingMinimumHourlyAt(
+    options.seed,
+    place.key,
+    startedAt,
+  );
   const counties = countyContexts(place);
   const jurisdictions = new Map([[town, place.context.jurisdiction]]);
   if (place.stateJurisdictionKey) {

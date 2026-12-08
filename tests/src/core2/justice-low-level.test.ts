@@ -163,6 +163,9 @@ describe("the parameters the minor-offense cases run on", () => {
   });
 });
 
+/** The days the cut runs, and the day after, which must fall inside one fiscal year. */
+const CUT_DAYS = 60 + 1;
+
 const run = (core: CoreState, days: number) =>
   advanceCore(core, addDays(makeIsoDate(core.date), days));
 
@@ -263,6 +266,23 @@ describe(`a cut police line pays fewer police hours and makes fewer minor arrest
             `${where}: its police had not reached what the line pays by ${began.month.id}`,
           );
           continue;
+        }
+        // The cut runs inside one fiscal year: it amends that year's budget,
+        // and a new year's budget starts again from the lines the body enacted.
+        // Where the government's year turns before the cut is read, the cut
+        // starts the day after it turns.
+        const fiscalStart = governments(api).find(
+          (g) => g.id === line.id,
+        )?.fiscalYearStart;
+        if (fiscalStart) {
+          const year = Number(core.date.slice(0, 4));
+          let turn = `${year}-${fiscalStart}`;
+          if (turn <= core.date) turn = `${year + 1}-${fiscalStart}`;
+          const daysToTurn =
+            (Date.parse(`${turn}T00:00:00Z`) -
+              Date.parse(`${core.date.slice(0, 10)}T00:00:00Z`)) /
+            86_400_000;
+          if (daysToTurn <= CUT_DAYS) run(core, daysToTurn + 1);
         }
         // Phase two: the line is cut to well under where it began; the
         // hours it no longer pays fall the next month, before anyone is let go.
