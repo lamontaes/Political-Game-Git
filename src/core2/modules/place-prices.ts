@@ -30,8 +30,6 @@ import { DEFAULT_BUSINESS_BOOKS_DATA } from "../business-books";
 import { type Subject } from "../laws-in-force";
 import { webLevel } from "../outcome-web-reach";
 import { webReach } from "../outcome-web-reach";
-import { baseOf } from "../laws-in-force";
-import { placeStateKey } from "../place-map";
 import { incomeBandOn } from "./residents";
 import { registerPricesWebGaps } from "../laws-in-force";
 import { sha256Hex } from "../kernel/sha256";
@@ -1391,10 +1389,7 @@ function webUse(
       },
     };
   if (rule.good === "beverage-container" && rule.kind === "per-unit") {
-    const placeKey = (api.state as CoreState).placeMetadata.placeKey ?? "";
-    const level =
-      webLevel(api, rule.placeId, RECYCLED, subject)?.level ??
-      baseOf(RECYCLED, placeStateKey(placeKey) ?? "", api.state.seed).value;
+    const level = webLevel(api, rule.placeId, RECYCLED, subject)?.level ?? 0;
     return { ...same, redemption: Math.min(1, Math.max(0, level / PERCENT)) };
   }
   if (rule.good === "transit-fare" && rule.kind === "price")

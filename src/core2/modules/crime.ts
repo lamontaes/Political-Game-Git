@@ -28,7 +28,6 @@ import { registerModule } from "../state";
 import { residentsRuntime, incomeBandOn } from "./residents";
 import { fullHouseholdIncomes } from "../counted-income-fifth";
 import { webReach, type WebPart } from "../outcome-web-reach";
-import { baseOf, publishedBaseOf } from "../outcome-web-model";
 import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
@@ -272,18 +271,13 @@ function countedUnits(api: CoreAPI, placeId: string): Unit[] {
 }
 
 /**
- * A kind's yearly rate per 1,000 in this world: the published NCVS rate moved
- * as the world's own level of its outcome moved from the published one
- * (owner, Oct 27: realistic, not real), so the crime engine and the outcome
- * web open on the same drawn level.
+ * A kind's yearly rate per 1,000. The outcome web keeps the crime outcomes as
+ * an index of 100 at the place's own opening (owner, Dec 7: no published
+ * level is a value the world plays), so the engine's rate is not moved by a
+ * drawn published level; the rate from causes is F7's (behavior rates).
  */
-function worldRatePer1000(api: CoreAPI, type: CrimeType): number {
-  const measure = TYPES[type].webMeasures[0]!;
-  const published = publishedBaseOf(measure, "").value;
-  return (
-    (TYPES[type].ratePer1000 * baseOf(measure, "", api.state.seed).value) /
-    published
-  );
+function worldRatePer1000(_api: CoreAPI, type: CrimeType): number {
+  return TYPES[type].ratePer1000;
 }
 
 const expectedFor = (

@@ -58,7 +58,7 @@ import {
   type GovernmentRow,
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import { baseOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
+import { awaitedRateOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import { latestCrimeMonth, type CrimeMonth } from "./modules/crime";
@@ -680,7 +680,7 @@ export function runSafetyMonth(api: CoreAPI): void {
     month,
     placeId: census.placeId,
     date: core.date,
-    officersPer1000: officersPer1000(census.stateKey, api.state.seed, police),
+    officersPer1000: officersPer1000(census.stateKey, police),
     ...tally,
     policeService: police.ratio,
     correctionsService: corrections.ratio,
@@ -695,13 +695,9 @@ export function runSafetyMonth(api: CoreAPI): void {
 }
 
 /** The officers the town's police lines fund per 1,000 residents: the state's recorded rate, scaled by the lines against where they began the year. */
-function officersPer1000(
-  stateKey: string,
-  seed: string,
-  police: Service,
-): number {
+function officersPer1000(stateKey: string, police: Service): number {
   return (
-    baseOf("police.officers-per-1000", stateKey, seed).value * police.ratio
+    awaitedRateOf("police.officers-per-1000", stateKey).value * police.ratio
   );
 }
 
@@ -718,18 +714,11 @@ export function openingSafetyMonth(api: CoreAPI): void {
     month: monthOf(api.state.date),
     placeId: chain.townPlaceId,
     date: api.state.date,
-    officersPer1000: baseOf(
-      "police.officers-per-1000",
-      chain.stateKey,
-      api.state.seed,
-    ).value,
+    officersPer1000: awaitedRateOf("police.officers-per-1000", chain.stateKey)
+      .value,
     arrests: 0,
     lowLevelArrests: 0,
-    lowLevelRatePer1000: baseOf(
-      LOW_LEVEL_MEASURE,
-      chain.stateKey,
-      api.state.seed,
-    ).value,
+    lowLevelRatePer1000: awaitedRateOf(LOW_LEVEL_MEASURE, chain.stateKey).value,
     lowLevelWebId: "",
     juvenileCases: 0,
     detained: 0,
@@ -796,8 +785,7 @@ function lowLevelStreams(
 ): Stream[] {
   const reach = webReach(api, census.placeId, LOW_LEVEL_MEASURE);
   const rate =
-    baseOf(LOW_LEVEL_MEASURE, census.stateKey, api.state.seed).value *
-    reach.factor;
+    awaitedRateOf(LOW_LEVEL_MEASURE, census.stateKey).value * reach.factor;
   tally.lowLevelRatePer1000 = rate;
   tally.lowLevelWebId = reach.recordId ?? "";
   const weight = LOW_LEVEL_RATIOS.reduce(
@@ -809,7 +797,7 @@ function lowLevelStreams(
   if (weight <= 0 || all <= 0) return [];
   const read = {
     webRecordId: reach.recordId ?? "",
-    officers: officersPer1000(census.stateKey, api.state.seed, police),
+    officers: officersPer1000(census.stateKey, police),
   };
   return rates.map((r) => ({
     key: LOW_LEVEL,
@@ -1901,7 +1889,7 @@ function webRate(
   const web = api.state.modules.has(OUTCOME_WEB_MODULE_ID)
     ? placeOutcome(api, placeId, measure)
     : undefined;
-  return web?.value ?? baseOf(measure, stateKey, api.state.seed).value;
+  return web?.value ?? awaitedRateOf(measure, stateKey).value;
 }
 
 /**

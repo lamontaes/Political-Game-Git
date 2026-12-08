@@ -19,8 +19,7 @@
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { placeStateKey } from "../place-map";
 import {
-  baseOf,
-  CALIBRATED_AT,
+  awaitedRateOf,
   derivedOf,
   engineMeasure,
   engineOwned,
@@ -32,6 +31,7 @@ import {
   linkEffect,
   OUTCOME_WEB_MODULE_ID,
   moderatorScale,
+  openingOf,
   scaleOf,
   sizeIn,
   WEB_LINKS,
@@ -43,6 +43,8 @@ import {
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreEventInput, CoreModule, CoreState } from "../types";
 import { townMetrics, WORLD_METRICS_MODULE_ID } from "./world-metrics";
+import { JOBS_MODULE_ID, laborGroupShares } from "../labor-facts";
+import { townFiguresByPlace } from "../housing-reads";
 import { schoolMeasure } from "../school-measures";
 import { propertyTaxRateInForce } from "../housing-reads";
 import { schoolsLineAboveBase } from "../budgets-treasury";
@@ -164,6 +166,15 @@ function dateMonthsBefore(date: string, months: number): string {
 
 const webState = (api: CoreAPI) =>
   store(api).table("state").get(STATE_ID) as WebState | undefined;
+/**
+ * The day the web measures law from: the day before it opened. A law in force
+ * then is part of every outcome's opening level; only a change from it moves
+ * an outcome.
+ */
+export function webLawBase(api: CoreAPI): string | undefined {
+  const state = webState(api);
+  return state && addDays(makeIsoDate(state.openedAt), -1);
+}
 const monthRow = (api: CoreAPI, placeId: string, month: string) =>
   store(api).table("months").get(`web:${placeId}:${month}`) as
     WebMonth | undefined;
@@ -203,21 +214,12 @@ function placesOf(api: CoreAPI): string[] {
 /**
  * The law on a policy question for the town on a date: 1 when any level's
  * latest row in force says yes, else 0. Rows are OPUS-GOV's laws module's
- * (the real law of every level, from the start date's records); where that
+ * (every level's law, opened from the world's own century); where that
  * module is not open, the law-took-effect events this module recorded.
- * `realOnly` reads only the real starting law: the research's base levels
- * already include the law each place really had, so only a change from it
- * moves an outcome, and no recorded law counts as "not yes".
  */
-export function lawValue(
-  api: CoreAPI,
-  series: string,
-  date: string,
-  realOnly = false,
-): number {
+export function lawValue(api: CoreAPI, series: string, date: string): number {
   const laws = SETTINGS.lawsModule;
   const open = (api.state as CoreState).modules.has(laws.moduleId);
-  if (realOnly && !open) return 0;
   const rows = (open
     ? api
         .moduleState(laws.moduleId)
@@ -429,6 +431,8 @@ interface Reading {
   readonly api: CoreAPI;
   readonly placeId: string;
   readonly stateKey: string;
+  /** The day before the web opened: the law a law cause is measured from. */
+  readonly lawBase: string;
   readonly index: number;
   readonly openingIndex: number;
   readonly values: Record<string, number>;
@@ -448,14 +452,15 @@ function rowAt(r: Reading, index: number): WebMonth | undefined {
 /** A cause's value as it stood in month `index` (today's date shifted back for a law). */
 function causeAt(r: Reading, measure: string, index: number): number | null {
   if (isLaw(measure)) {
-    // The starting law rows take effect on the calibration date, so a date
-    // before it reads the law as it stood then, not as absent: a place that
-    // repeals a law it began with feels the repeal a lag later.
+    // A date before the web opened reads the law the world opened with, the
+    // law it is measured from: a place that repeals a law it began with feels
+    // the repeal a lag later, and a law the century changed just before the
+    // opening is part of where the place began, not a change.
     const date = dateMonthsBefore(r.api.state.date, r.index - index);
     return lawValue(
       r.api,
       measure.slice(LAW_PREFIX.length),
-      date < CALIBRATED_AT ? CALIBRATED_AT : date,
+      date < r.lawBase ? r.lawBase : date,
     );
   }
   const derived = derivedOf(measure);
@@ -466,9 +471,9 @@ function causeAt(r: Reading, measure: string, index: number): number | null {
       ? rowAt(r, Math.min(index, r.index - 1))
       : undefined;
   if (keptOutcome(kept)) {
-    // Measured against the place's own opening level, not the published one.
-    const base =
-      r.first[kept] ?? baseOf(kept, r.stateKey, r.api.state.seed).value;
+    // Measured against the place's own opening level, made by the world.
+    const base = r.first[kept];
+    if (base === undefined) return null;
     const value = row?.values[kept] ?? base;
     if (!derived) return value;
     if (derived.suffix === ":pct-of-start")
@@ -501,15 +506,14 @@ function causeAt(r: Reading, measure: string, index: number): number | null {
   );
 }
 
-/** The level a cause is measured from: the law at calibration, the research's baseline, or the opening. */
+/**
+ * The level a cause is measured from: where the world stood when the web
+ * opened. A law reads the law the world opened with; a line above its base
+ * is zero by definition; every other cause reads its own first reading.
+ */
 function baselineOf(r: Reading, measure: string): number | undefined {
   if (isLaw(measure))
-    return lawValue(
-      r.api,
-      measure.slice(LAW_PREFIX.length),
-      CALIBRATED_AT,
-      true,
-    );
+    return lawValue(r.api, measure.slice(LAW_PREFIX.length), r.lawBase);
   const reader = engineMeasure(measure)?.baselineReader;
   const opened = webState(r.api)?.openedAt;
   const lawLevel =
@@ -518,7 +522,7 @@ function baselineOf(r: Reading, measure: string): number | undefined {
       : undefined;
   if (lawLevel !== undefined) return lawLevel;
   return (
-    fixedBaseline(measure, r.stateKey, r.api.state.seed) ??
+    fixedBaseline(measure) ??
     (
       store(r.api).table("baselines").get(r.placeId) as unknown as
         { values: Record<string, number> } | undefined
@@ -546,7 +550,14 @@ function effectOf(r: Reading, link: WebLink): number | null {
   const chained = keptOutcome(derivedOf(link.from)?.measure ?? link.from);
   const index = r.index - Math.max(link.lagMonths, chained ? 1 : 0);
   const value = phasedCause(r, link, index);
-  const baseline = baselineOf(r, link.from);
+  // A level that opens at zero counts all its causes have added (container
+  // recycling, borrowing cost, the corporate rate): a law already in force
+  // when the web opened adds its full effect from day one, measured from no
+  // law, so the opening is the world's own law and not a published level.
+  const baseline =
+    isLaw(link.from) && openingOf(link.to) === "zero"
+      ? 0
+      : baselineOf(r, link.from);
   if (value === null || baseline === undefined) return null;
   // A lagged law effect does not outlast the law: once the law is back where
   // the place began, the effect ends that day, not a lag later.
@@ -634,18 +645,123 @@ const OWN_RECORDS: Readonly<
   >
 > = { "voting.turnout-pct": townPresidentialTurnout };
 
+const PERCENT = 100;
+const PER_TEN_THOUSAND = 10_000;
+const MINOR_PER_DOLLAR = 100;
+
+/**
+ * A kept outcome's level in a place as the world's own records put it when
+ * the web opens, by the outcome's `opening` (outcome-web.json): null where
+ * the engine keeps no record of it here yet.
+ */
+function madeOpening(
+  api: CoreAPI,
+  placeId: string,
+  outcome: string,
+  values: Readonly<Record<string, number>>,
+): number | null {
+  // The economy's monthly rows hold the town's people, homes and pay; with
+  // no economy installed there is nothing to read yet.
+  const economy = (api.state as CoreState).modules.has(WORLD_METRICS_MODULE_ID);
+  const metrics = () =>
+    (economy
+      ? townMetrics(api).find((row) => row.placeId === placeId)
+      : undefined) as
+      (Record<string, number | undefined> & { placeId: string }) | undefined;
+  switch (openingOf(outcome)) {
+    case "engine":
+      return (
+        values[outcome] ?? readEngine(api, placeId, outcome)?.value ?? null
+      );
+    case "own-record":
+      return OWN_RECORDS[outcome]?.(api, placeId, null)?.value ?? null;
+    case "homeless-per-10k": {
+      const row = metrics();
+      const people = row?.people ?? 0;
+      return people > 0 && row?.peopleWithoutHome !== undefined
+        ? (row.peopleWithoutHome * PER_TEN_THOUSAND) / people
+        : null;
+    }
+    case "renter-share": {
+      const households = metrics()?.households ?? 0;
+      if (households <= 0) return null;
+      const renters = townFiguresByPlace(api, new Set([placeId])).get(
+        placeId,
+      )?.renters;
+      return households > 0 && renters !== undefined
+        ? (renters * PERCENT) / households
+        : null;
+    }
+    case "labor-group": {
+      if (!(api.state as CoreState).modules.has(JOBS_MODULE_ID)) return null;
+      const group = laborGroupShares(api, placeId)[
+        outcome as keyof ReturnType<typeof laborGroupShares>
+      ];
+      return group && group.of > 0 ? (group.at * PERCENT) / group.of : null;
+    }
+    case "median-hourly": {
+      const minor = metrics()?.medianHourlyMinor ?? 0;
+      return minor > 0 ? minor / MINOR_PER_DOLLAR : null;
+    }
+    default:
+      return null;
+  }
+}
+
+/**
+ * A kept outcome's opening level in a place: what the world's records make
+ * it (madeOpening); an index of 100 at the place's own opening where no
+ * engine keeps the outcome (or none has a record here yet, a stand-in the
+ * engine's first record replaces); zero for a level that counts only what its
+ * causes add; or, for the few rates an engine still starts from, the
+ * published rate (SG-WEB-absolute-rates-await-engines).
+ */
+function openingLevel(
+  api: CoreAPI,
+  placeId: string,
+  stateKey: string,
+  outcome: string,
+  values: Readonly<Record<string, number>>,
+): { value: number; standIn: boolean } {
+  const opening = openingOf(outcome);
+  if (opening === "awaited") {
+    // stopgapId: SG-WEB-absolute-rates-await-engines
+    api.stopgap("SG-WEB-absolute-rates-await-engines");
+    return { value: awaitedRateOf(outcome, stateKey).value, standIn: false };
+  }
+  if (opening === "zero") return { value: 0, standIn: false };
+  if (opening === "index")
+    return { value: SETTINGS.indexStart, standIn: false };
+  const made = madeOpening(api, placeId, outcome, values);
+  if (made !== null) return { value: made, standIn: false };
+  return {
+    value: scaleOf(outcome) === "level" ? 0 : SETTINGS.indexStart,
+    standIn: true,
+  };
+}
+
 /** Compute and record one place's month. */
 function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
   const date = api.state.date;
   const month = date.slice(0, "YYYY-MM".length);
   const baselines = store(api).table("baselines");
   const opening = baselines.get(placeId) as unknown as
-    { id: string; date: string; values: Record<string, number> } | undefined;
+    | {
+        id: string;
+        date: string;
+        values: Record<string, number>;
+        standIns?: readonly string[];
+      }
+    | undefined;
   const bases: Record<string, number> = { ...opening?.values };
+  // Outcomes that opened as an index because their engine had no record yet:
+  // the first record the engine makes becomes the level (rebase, below).
+  const standIns = new Set(opening?.standIns ?? []);
   const r: Reading = {
     api,
     placeId,
     stateKey: state.stateKey,
+    lawBase: addDays(makeIsoDate(state.openedAt), -1),
     index: monthIndex(month),
     openingIndex: monthIndex(state.openingMonth),
     values: {},
@@ -683,19 +799,33 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
   const pushes: Record<string, number> = {};
   // Last month's record (the nearest earlier one): each outcome carries on from it.
   const before = rowAt(r, r.index - 1);
+  // Each outcome's opening level in the place, made by the world and read
+  // once, before any link reads it: an engine's own record where one is kept,
+  // else an index of 100 at the place's own opening (openingLevel).
   for (const outcome of KEPT_OUTCOMES) {
-    // The place's own opening level, read once: the published level with this world's
-    // draw is the opening only (SG-WEB-opening-levels-published), never a level the
-    // world is rebuilt from.
-    if (bases[outcome] === undefined) {
-      // stopgapId: SG-WEB-opening-levels-published
-      api.stopgap("SG-WEB-opening-levels-published");
-      bases[outcome] = baseOf(outcome, state.stateKey, api.state.seed).value;
-      newBaseline = true;
-    }
-    const base = bases[outcome];
+    if (bases[outcome] !== undefined) continue;
+    const made = openingLevel(api, placeId, state.stateKey, outcome, r.values);
+    bases[outcome] = made.value;
+    if (made.standIn) standIns.add(outcome);
+    newBaseline = true;
+  }
+  /** The engine's first record of an outcome that opened as a stand-in becomes its level. */
+  const rebase = (outcome: string, value: number, push: number) => {
+    if (!standIns.delete(outcome)) return;
+    bases[outcome] =
+      scaleOf(outcome) === "level"
+        ? value - push
+        : push > 0
+          ? value / push
+          : value;
+    newBaseline = true;
+  };
+  for (const outcome of KEPT_OUTCOMES) {
     // An engine's own record of the outcome stands as read (poverty).
-    if (engineOwned(outcome) && r.values[outcome] !== undefined) continue;
+    if (engineOwned(outcome) && r.values[outcome] !== undefined) {
+      rebase(outcome, r.values[outcome]!, 1);
+      continue;
+    }
     const level = scaleOf(outcome) === "level";
     let product = 1,
       added = 0;
@@ -708,6 +838,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
     }
     const push = level ? added : product;
     pushes[outcome] = push;
+    const base = bases[outcome]!;
     const last = before?.values[outcome];
     const lastPush = before?.pushes?.[outcome];
     r.values[outcome] =
@@ -724,6 +855,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
     // the level from now on (the links go on moving it from there).
     const own = OWN_RECORDS[outcome]?.(api, placeId, before?.date ?? null);
     if (own) {
+      rebase(outcome, own.value, push);
       r.values[outcome] = own.value;
       engineSources[outcome] = own.recordId;
     }
@@ -733,6 +865,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
       ? schoolMeasure(api, placeId, outcome)
       : null;
     if (measured) {
+      rebase(outcome, measured.value, push);
       r.values[outcome] = measured.value;
       engineSources[outcome] = measured.recordId;
     }
@@ -742,6 +875,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
       id: placeId,
       date: opening?.date ?? date,
       values: { ...bases },
+      standIns: [...standIns].sort(),
     });
   const row: WebMonth = {
     id: `web:${placeId}:${month}`,

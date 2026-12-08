@@ -16,10 +16,12 @@ import {
   worldCoreData,
 } from "../../../src/core2/modules/world";
 import {
+  awaitedRateOf,
   COVERAGE_DATA,
   coverageTable,
-  baseOf,
+  linkCoverage,
   linkEffect,
+  openingOf,
   scaleOf,
   WEB_LINKS,
   type WebLink,
@@ -186,7 +188,8 @@ describe(`unemployment moves burglary, in a generated town (seed ${seed})`, () =
     // Layoffs raise unemployment over the same month with none.
     expect(u1).toBeGreaterThan(uTwin);
     const size = link("unemployment-to-burglary").size!;
-    const baseline = 4; // links.json baselines: unemployment the base rates were calibrated at
+    // Measured from the place's own unemployment when the web opened.
+    const baseline = after.bases["labor.unemployment-pct"]!;
     for (const row of [before, after])
       expect(row.effects["unemployment-to-burglary"]).toBeCloseTo(
         size * (row.values["labor.unemployment-pct"]! - baseline),
@@ -213,9 +216,9 @@ describe(`unemployment moves burglary, in a generated town (seed ${seed})`, () =
   }, 300_000);
 });
 
-describe(`drinking-water violations are read into low birth weight, in a generated town (seed ${seed})`, () => {
+describe(`drinking-water violations wait on a count of their own before low birth weight reads them, in a generated town (seed ${seed})`, () => {
   const place = drawPlace(seed, "outcome-web-water");
-  it(`${place.name}, ${place.state}: low birth weight reads the sized link to drinking-water violations every month`, () => {
+  it(`${place.name}, ${place.state}: low birth weight is its base times its links, and the violations link waits on a count`, () => {
     const core = createLifeCore(
       withWorldEconomy(
         generatedOpening(place, {
@@ -235,14 +238,17 @@ describe(`drinking-water violations are read into low birth weight, in a generat
     const key = "water-violations-to-infant-health";
     const size = link(key).size!;
     expect(size).toBeGreaterThan(0);
-    const rows = months(api, town).filter(
-      (row) => row.effects[key] !== undefined,
+    // No engine counts violations: the outcome opens as an index of 100 at
+    // the place's own opening, which cannot stand for a count of violations
+    // per system, so the sized link waits on the count (owner, Dec 7: no
+    // published level is a value the world plays).
+    expect(linkCoverage(link(key)).waitingOn).toContain(
+      "level:env.drinking-water-violations",
     );
+    const rows = months(api, town);
     expect(rows.length).toBeGreaterThan(6);
     for (const row of rows) {
-      const violations = row.values["env.drinking-water-violations"]!;
-      const base = row.bases["env.drinking-water-violations"]!;
-      expect(row.effects[key]).toBeCloseTo(size * (violations - base), 10);
+      expect(row.effects[key], row.id).toBeUndefined();
       // Low birth weight is its base times its links' factors.
       const factor = Object.entries(row.effects)
         .filter(([other]) => link(other).to === "health.low-birthweight")
@@ -251,10 +257,8 @@ describe(`drinking-water violations are read into low birth weight, in a generat
         row.bases["health.low-birthweight"]! * factor,
       );
     }
-    // Nothing in the world writes violations yet, so the cause sits at its
-    // opening level and the link adds nothing; one more violation per system
-    // would raise low birth weight by the sized 6%.
-    expect(rows.every((row) => row.effects[key] === 0)).toBe(true);
+    // Once a count exists, one more violation per system raises low birth
+    // weight by the sized 6%.
     expect(linkEffect(link(key), size, 3.6 + 1, 3.6)).toBeCloseTo(size);
   }, 600_000);
 });
@@ -323,8 +327,10 @@ describe(`a law ripples through the web and lands on people (seed ${seed})`, () 
 });
 
 // The outcomes the web did not produce are kept now (pool item
-// core-outcome-produced): each starts at its sourced national level and its
-// month record is that base moved by the links that run on it.
+// core-outcome-produced): each opens at the level the world makes it (an
+// index of 100 at the place's own opening where no engine keeps it, the rate
+// an engine still starts from for the few that await one) and its month
+// record is that base moved by the links that run on it.
 const ADDED_OUTCOMES = [
   "crime.property",
   "health.youth-firearm-deaths",
@@ -344,7 +350,7 @@ const ADDED_OUTCOMES = [
 
 describe(`the outcomes the web now produces, in a generated town (seed ${seed})`, () => {
   const place = drawPlace(seed, "outcome-web-produced");
-  it(`${place.name}, ${place.state}: each added outcome starts at its sourced level and is its base moved by its links`, () => {
+  it(`${place.name}, ${place.state}: each added outcome opens at the world's own level and is its base moved by its links`, () => {
     const core = createLifeCore(
       withWorldEconomy(
         generatedOpening(place, {
@@ -363,9 +369,13 @@ describe(`the outcomes the web now produces, in a generated town (seed ${seed})`
     const row = monthOf(api, town, `${Y}-03`);
     const stateKey = place.stateJurisdictionKey ?? "";
     for (const outcome of ADDED_OUTCOMES) {
-      const base = baseOf(outcome, stateKey, core.seed);
-      expect(base.source.tag, outcome).toBe("ESTIMATED");
-      expect(row.bases[outcome], outcome).toBe(base.value);
+      const base = { value: row.bases[outcome]! };
+      expect(Number.isFinite(base.value), outcome).toBe(true);
+      if (openingOf(outcome) === "index") expect(base.value, outcome).toBe(100);
+      if (openingOf(outcome) === "awaited")
+        expect(base.value, outcome).toBe(
+          awaitedRateOf(outcome, stateKey).value,
+        );
       const effects = Object.entries(row.effects)
         .filter(([key]) => link(key).to === outcome)
         .map(([, effect]) => effect);
