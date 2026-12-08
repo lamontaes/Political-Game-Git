@@ -150,7 +150,12 @@ function tallies(api: CoreAPI): Map<string, Tally> {
     }
     for (const job of countedJobsOf(c, org.id))
       if (lineForPost(gov.level, job.id, org.classification) === POLICE_LINE)
-        add(job.id, job.wageDailyMinor, job.hoursDaily, countedJobHeads(c, job));
+        add(
+          job.id,
+          job.wageDailyMinor,
+          job.hoursDaily,
+          countedJobHeads(c, job),
+        );
     if (!found) continue;
     tally.govs.set(gov.id, gov);
     tally.departments.push(here);
@@ -203,8 +208,7 @@ function hireToLines(api: CoreAPI, tally: Tally): void {
       const posted = open.reduce((n, p) => n + (p.heads ?? 1), 0);
       const room = payable - d.heads - posted;
       const held = hiring.get(d.organizationId) as
-        | { carry?: number }
-        | undefined;
+        { carry?: number } | undefined;
       if (room < 0) {
         // The line pays for fewer than are held and posted: what no measure
         // funded is withdrawn, newest first.

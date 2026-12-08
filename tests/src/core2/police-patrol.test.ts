@@ -82,7 +82,10 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
       const share = lineWageShare(api, "police");
       const govs = before!.governmentIds;
       const townShare = (governmentId: string) =>
-        townShareOf(api, governments(api).find((g) => g.id === governmentId)!);
+        townShareOf(
+          api,
+          governments(api).find((g) => g.id === governmentId)!,
+        );
       const target = (governmentId: string) =>
         (before!.staffPayMinor * months) /
         2 /
