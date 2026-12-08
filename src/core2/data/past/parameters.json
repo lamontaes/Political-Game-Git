@@ -314,36 +314,41 @@
       "citation": "One to five years."
     }
   },
-  "pastHospitalStayShare18to44": {
-    "value": 0.058,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 18-44 years: none 94.2 percent, so 5.8 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayShare45to64": {
-    "value": 0.077,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 45-64 years: none 92.3 percent, so 7.7 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayShare65Plus": {
-    "value": 0.167,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 65 years and over: none 83.3 percent, so 16.7 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayNotBirthShare": {
-    "value": 0.851,
+  "pastHospitalStayPullPerYear": {
+    "value": 0.0023,
     "tag": "ESTIMATED",
-    "citation": "The share of overnight hospital stays not for childbirth, taken as men's age-adjusted share with a stay over everyone's (6.3 over 7.4 percent; same table: male none 93.7, total none 92.6), since the table counts childbirth stays and no pregnancy is told (owner, Oct 20).",
-    "estimatedFrom": "NHIS 2018 Table P-10a, sex rows; women's excess is mostly childbirth at ages 18 to 44, applied here to every age.",
+    "role": "coefficient",
+    "citation": "The yearly pull toward a night in hospital that every adult carries at the adult age, whatever conditions they hold (an injury, a sudden illness): it grows with age at pastHospitalStayLogPerYearOfAge, and each adult condition held adds pastHospitalStayPullPerCondition; a pull that reaches the person's own seeded line is a stay (past-health.ts). Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
     "spread": {
-      "low": 0.75,
-      "high": 1,
-      "unit": "share",
-      "citation": "From all stays (1) to a quarter less."
-    },
-    "role": "coefficient"
+      "low": 0.001,
+      "high": 0.005,
+      "unit": "pull a year",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
+  },
+  "pastHospitalStayLogPerYearOfAge": {
+    "value": 0.058,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How fast every adult's own pull toward a night in hospital grows with age: its log per year past the adult age. Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.045,
+      "high": 0.07,
+      "unit": "log pull per year of age",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
+  },
+  "pastHospitalStayPullPerCondition": {
+    "value": 0.13,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The yearly pull toward a night in hospital that each adult condition a person holds that year adds (heart disease, cancer, COPD, stroke, diabetes, a substance use disorder: the health engine's condition pack). Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.1,
+      "high": 0.16,
+      "unit": "pull a year per condition held",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
   },
   "pastSessionMinimumPeople": {
     "value": 30,

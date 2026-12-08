@@ -63,8 +63,11 @@ const incomesOn = new WeakMap<
   { date: string; incomes: Map<string, number> }
 >();
 
-/** The income fifth of the household the person lives in, as the crime engine reads it. */
-function fifthOf(core: Readonly<CoreState>, person: Readonly<PersonState>) {
+/** The income fifth of the household the person lives in, as the crime engine reads it (the middle fifth with no household income recorded); every reader of the past reads it here. */
+export function fifthOf(
+  core: Readonly<CoreState>,
+  person: Readonly<PersonState>,
+) {
   const state = core as CoreState;
   let held = incomesOn.get(state);
   if (!held || held.date !== core.date) {
