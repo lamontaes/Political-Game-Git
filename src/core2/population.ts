@@ -1125,13 +1125,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     gaps.add(
       "Unsupported opening workplace/occupation shares remain omitted; unassigned actors are not declared unemployed.",
     );
-  if (
-    openingAllocation.receipt.ageTargets.some(
-      (row) => !row.basis.startsWith("county-ACS-"),
-    )
-  )
+  if (openingAllocation.receipt.ageTargets.length)
     gaps.add(
-      "Opening employment uses national CPS age priors with tunable missing-county scaling; no sourced local or territorial employment rate is claimed.",
+      "Opening employment reads the nation's age pattern at this world's own employment; no place has a rate of its own until the world's regional economy gives it one.",
     );
   const publicPayIdentities: OpeningPublicEmployerIdentity[] = [];
   const departmentOwners = departmentOwnersOf(place);
