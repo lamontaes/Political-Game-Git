@@ -82,10 +82,6 @@
       "reason": "Raw source the game does not read directly: source cited by scripts/core2/tooling/calibration-targets.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },
     {
-      "file": "data/research/money/state-paid-leave-premiums-2026.json",
-      "reason": "Raw source the game does not read directly: input to scripts/research/build-starting-law.py, which writes data the game reads; source cited by src/core2/data/laws/starting-law.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
-    },
-    {
       "file": "data/research/money/town-business-a71-2026.json",
       "reason": "Raw source the game does not read directly: source cited by src/core2/data/parameters.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },
@@ -148,11 +144,6 @@
     {
       "prefix": "data/research/housing/",
       "files": 6,
-      "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
-    },
-    {
-      "prefix": "data/research/laws/local-starting-law/",
-      "files": 11,
       "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
     },
     {
