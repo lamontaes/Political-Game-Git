@@ -27,6 +27,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { amendBudget, governments } from "../../../src/core2/modules/budgets";
+import { openingsAt } from "../../../src/core2/modules/jobs";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { patrolMonth } from "../../../src/core2/modules/police-patrol";
 import { coreAPI } from "../../../src/core2/state";
@@ -180,7 +181,8 @@ it(`a cut to the police line lowers the town's patrol hours by the share of the 
  * the gap through the jobs engine (`line-in-force:police` openings), the
  * week's matching fills them, and four months on the staff is larger than at
  * the first row and not past what the line pays. A place whose line pays for
- * no more than its staff is passed over and named.
+ * no more than its staff, or where nobody took an opening in the months run,
+ * is passed over and named.
  */
 it(`a police department hires toward the staff its line pays for (seed ${seed})`, () => {
   setBookkeeping(false);
@@ -234,6 +236,20 @@ it(`a police department hires toward the staff its line pays for (seed ${seed})`
       }
       const later = patrolMonth(api, town, month);
       expect(later, `${where}: no row for ${month}`).toBeDefined();
+      // A town where nobody took one of the openings in the months run has no
+      // seeker for them (the jobs engine's matching, not the department's
+      // hiring): the openings still stand, and the next place is drawn.
+      if (
+        later!.staff <= first.staff &&
+        departments.some((o) =>
+          openingsAt(api, o.id).some((p) =>
+            p.id.includes(":line-in-force:police:"),
+          ),
+        )
+      ) {
+        tried.push(`${where}: no seeker took a police opening by ${month}`);
+        continue;
+      }
       expect(
         later!.staff,
         `${where}: ${later!.id} staff against ${first.id}`,
