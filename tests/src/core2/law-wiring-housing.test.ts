@@ -262,7 +262,12 @@ function vouchersToReachFullHouseholds(
   let ahead = 0;
   const reached = { full: 0, counted: 0 };
   for (const t of ranked) {
-    if (ahead >= covered) reached[t.tier] += 1;
+    // A counted group with no income on the raise day is not counted as
+    // reached: its cash assistance can start before payday and move it down
+    // the rank (Whitney, Nevada: three such groups did; owner, Dec 8, 2026:
+    // "Change both and merge").
+    if (ahead >= covered && (t.tier === "full" || t.incomeMinor > 0))
+      reached[t.tier] += 1;
     ahead += t.weight;
     if (reached.full >= 3 && reached.counted >= 3) break;
   }
@@ -948,8 +953,28 @@ function play(
         seen.set(t.id, [...(seen.get(t.id) ?? []), t]);
     };
     note();
+    // The line is held where it was raised: a bill the government's own body
+    // passes in the window can take some of it back (Whitney, Nevada: the
+    // county commission's bill 2026-3 took 685,312,024 off the housing line
+    // seven days after the raise, and the line then reached no counted
+    // renter), so whatever it takes is put back the same day (owner, Dec 8,
+    // 2026: "Change both and merge").
+    const raised = (() => {
+      const b = budgetToday(api, gov);
+      return b ? lineExtra(api, gov, b, "housing") : 0;
+    })();
     for (let day = 0; day < HELPED_DAYS; day += 1) {
       step(core, 1);
+      const b = budgetToday(api, gov);
+      const short = b ? raised - lineExtra(api, gov, b, "housing") : 0;
+      if (short > 0)
+        amendBudget(api, {
+          governmentId: gov.id,
+          line: "housing",
+          deltaMinor: short,
+          measureId: `law-wiring-housing-line-held-${core.date}`,
+          carry: true,
+        });
       note();
     }
     // Rent help is paid under the measure that last changed the paying line, so

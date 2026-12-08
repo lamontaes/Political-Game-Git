@@ -12,6 +12,8 @@ interface Month {
   at: string;
   /** Its staff at its last staffing review. */
   staff: number;
+  /** Its openings filled now, which a staffing review counts later. */
+  filled: number;
   /** What its outside buyers pay it a month now. */
   outsideMinor: number;
 }
@@ -62,6 +64,7 @@ function followFoundings(seed: string, placeKey: string, days: number) {
       row.months.push({
         at: core.date,
         staff: employer?.staffing?.staff ?? 0,
+        filled: count("filled"),
         outsideMinor: flows.reduce((n, flow) => n + flow.amountMinor, 0),
       });
     }
@@ -117,7 +120,12 @@ describe("a founded business is paid by the outside buyers it won from its first
       `${where}: no founding won outside buyers`,
     ).toBeGreaterThan(0);
     expect(
-      rows.some((row) => row.months.some((month) => month.staff > 0)),
+      // A founding has hired once it fills an opening; it can close for its
+      // losses before a staffing review counts that staff (owner, Dec 8, 2026:
+      // "Change both and merge").
+      rows.some((row) =>
+        row.months.some((month) => month.staff > 0 || month.filled > 0),
+      ),
       `${where}: no founding hired within the run`,
     ).toBe(true);
     expectPaidFromFirstHire(where, rows);
@@ -136,7 +144,12 @@ describe("a founded business is paid by the outside buyers it won from its first
       `${where}: no founding won outside buyers`,
     ).toBeGreaterThan(0);
     expect(
-      rows.some((row) => row.months.some((month) => month.staff > 0)),
+      // A founding has hired once it fills an opening; it can close for its
+      // losses before a staffing review counts that staff (owner, Dec 8, 2026:
+      // "Change both and merge").
+      rows.some((row) =>
+        row.months.some((month) => month.staff > 0 || month.filled > 0),
+      ),
       `${where}: no founding hired within the run`,
     ).toBe(true);
     expectPaidFromFirstHire(where, rows);
