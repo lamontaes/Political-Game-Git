@@ -31,7 +31,10 @@ export function placeReferencePopulation(
   seed: string,
 ): { readonly value: number; readonly source: PlacePopulationSource } | null {
   return isTown(placeGeoid)
-    ? { value: townCentury(placeGeoid, seed).population, source: "world-century" }
+    ? {
+        value: townCentury(placeGeoid, seed).population,
+        source: "world-century",
+      }
     : null;
 }
 

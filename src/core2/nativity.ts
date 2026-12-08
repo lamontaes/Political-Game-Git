@@ -48,10 +48,7 @@ export function nativityFact(input: {
   readonly qualified: boolean;
   readonly source: Source;
 }): NonNullable<PersonInput["pastFacts"]>[number] {
-  const share = nativeShareOf(
-    placeStateKey(input.placeId) ?? null,
-    input.seed,
-  );
+  const share = nativeShareOf(placeStateKey(input.placeId) ?? null, input.seed);
   // Seeded generation of who exists, never a choice anyone makes.
   const native =
     input.qualified ||

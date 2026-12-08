@@ -846,7 +846,11 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   // college housing, prisons, nursing homes, barracks and other quarters is
   // part of its population, so their share of the sample is carved out of
   // the same draw, and households are drawn for the rest only.
-  const quartersSample = groupQuartersSample(place, minimumPeople, options.seed);
+  const quartersSample = groupQuartersSample(
+    place,
+    minimumPeople,
+    options.seed,
+  );
   const quartersPeople = quartersSample.reduce(
     (sum, [, count]) => sum + count,
     p("zero"),

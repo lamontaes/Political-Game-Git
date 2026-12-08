@@ -16,9 +16,7 @@
  */
 import { coreAPI, personOrFillIn } from "../../core2/state";
 import { realLocalities } from "../../core2/places";
-import {
-  placeReferencePopulation,
-} from "../../core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../core2/gov-rules/place-population";
 import { townWorkplaceWeights } from "../../core2/modules/jobs";
 import type { EntrantPick } from "../world";
 import { worldOffsetUnit } from "../../core2/world-draw";
@@ -218,9 +216,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
       row(
         "town.population",
         "People in town",
-        world
-          ? shown(world.value)
-          : "none",
+        world ? shown(world.value) : "none",
         {
           source: world?.source,
           drawKey: `${key}: ${shown(worldOffsetUnit(core.seed, key))}`,

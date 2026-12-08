@@ -446,9 +446,7 @@ function runTown(geoid: string, seed: string): TownCentury {
     bands[0] = bands[0]! + births;
     // Moves between towns: the town's pull and how big it already is
     // (bigger towns draw more, with diminishing pull), in good years more.
-    const scale = Math.tanh(
-      Math.log(total / reference) / k.agglomerationScale,
-    );
+    const scale = Math.tanh(Math.log(total / reference) / k.agglomerationScale);
     const moveRate =
       year.movePull *
       (k.moveRateAtPull * pull + k.agglomerationMoveRate * scale);
@@ -492,9 +490,7 @@ function runTown(geoid: string, seed: string): TownCentury {
     const adultDeathShare = deaths / total;
     foreignBorn = Math.max(
       k.zero,
-      foreignBorn *
-        (k.one - adultDeathShare) *
-        (netMoves < 0 ? keepShare : 1) +
+      foreignBorn * (k.one - adultDeathShare) * (netMoves < 0 ? keepShare : 1) +
         arrivals,
     );
     noncitizens = Math.max(
@@ -768,7 +764,8 @@ export function townAgeDraw(
   for (const [w, lo, hi] of weights) {
     if (w <= 0) continue;
     point -= w;
-    if (point < 0) return lo + Math.min(hi - lo, Math.floor(unitYear * (hi - lo + 1)));
+    if (point < 0)
+      return lo + Math.min(hi - lo, Math.floor(unitYear * (hi - lo + 1)));
   }
   const last = weights.filter(([w]) => w > 0).at(-1)!;
   return last[2];
