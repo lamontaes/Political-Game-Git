@@ -8311,27 +8311,36 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "neighborsKnownCap": {
-    "value": 8,
+  "neighborsWalkMiles": {
+    "value": 0.25,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Neighbors an adult knows by name once settled. Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey): 14% know none, 51% know 1 to 5, 19% know 6 to 10, 15% know 11 or more; the cap is the middle of the 6 to 10 band. Pew Research Center 2019 (pewresearch.org/short-reads/2019/08/15/facts-about-neighbors-in-u-s): 26% know most of their neighbors.",
-    "estimatedFrom": "No published source gives neighbors known by years of residence; the anchor is the settled count, the slope below is an assumption.",
+    "citation": "How far a short walk from home reaches, the radius of the disc whose households are a person's neighbors (opening-ties.ts nearbyHouseholds): a quarter mile, the five-minute walk planners draw a neighborhood around, from Clarence Perry's neighborhood unit (The Neighborhood Unit, Regional Survey of New York and Its Environs, vol. 7, 1929: a quarter-mile radius to the center) to the transit walkshed. A physical strength: how many households lie inside it is the world's own households over the town's land.",
     "spread": {
-      "low": 3,
-      "high": 14,
-      "unit": "neighbors",
-      "citation": "Ownerly 2020: the 1-to-5 band holds half of adults and the 11-or-more tail 15%."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
+      "low": 0.125,
+      "high": 0.5,
+      "unit": "miles",
+      "citation": "From a block or two to the half-mile, ten-minute walk planners also use."
+    }
+  },
+  "neighborsContactStrength": {
+    "value": 12,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How many of the homes near theirs a person of the average warm-to lean has met in settled years (opening-ties.ts neighborContacts; a warmer person more, a reserved one fewer, at the warm-to decision's trait weight): of the nearby households, a person knows nearby x (1 - exp(-contacts / nearby)) once settled, so a sparse place's people know most of the few homes near them and a dense place's a few of many. Fitted Dec 8, 2026 over the counted adults of 24 drawn places (seeds nbfit-0 to nbfit-23, all 56 places eligible, each place counting once) so their mean neighbors known lands near the Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey: 14% know none, 51% one to five, 19% six to ten, 15% eleven or more); the drawn places then ran 6 to 19% knowing none and 39 to 91% one to five. That level, and Pew Research Center 2018's rural against urban residents knowing most of their neighbors, are checked only in tests/src/core2/opening-ties.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "The survey's bands at their middles (none, 3, 8 and 15) give a mean of about 5.3 neighbors; the fit is the strength at which the drawn places' mean meets it.",
+    "spread": {
+      "low": 9.9,
+      "high": 15.4,
+      "unit": "contacts at the average warm-to lean",
+      "citation": "The strengths at which the same places' mean is 4.5 or 6.5, the survey's mean with its open top band read low or high."
     }
   },
   "neighborsKnownYears": {
     "value": 6,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (known = cap x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
+    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (opening-ties.ts neighborsKnown: known = nearby x (1 - exp(-contacts / nearby)) x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
     "estimatedFrom": "Assumed time constant anchored loosely on Pew's key-trust rise.",
     "spread": {
       "low": 3,
