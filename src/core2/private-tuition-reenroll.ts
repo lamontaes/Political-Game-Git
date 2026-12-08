@@ -30,7 +30,14 @@ import type { CoreAPI, CoreState, PlaceId, Source } from "./types";
 /** The families the last August choice read, kept only while bookkeeping is on (tests and the bench read it). */
 const rankingUsed = new WeakMap<
   CoreState,
-  { id: string; placeId: string; cashPerChild: number; counted: boolean }[]
+  {
+    id: string;
+    placeId: string;
+    cashPerChild: number;
+    counted: boolean;
+    /** Whether the family was paying a private school when it chose again. */
+    wasEnrolled: boolean;
+  }[]
 >();
 
 /** The families the last August choice read, with the cash per child each weighed; undefined unless bookkeeping was on. */
@@ -124,6 +131,12 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     });
     families.set(family.placeId, list);
   }
+  const now = tuitionPlans(core);
+  const countedNow = countedTuitionPlans(
+    core,
+    new Set(schools.map((row) => row.id)),
+    data.contractKind,
+  );
   if (bookkeeping())
     rankingUsed.set(
       core,
@@ -133,15 +146,10 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
           placeId,
           cashPerChild: row.cashPerChild,
           counted: row.counted === true,
+          wasEnrolled: (row.counted ? countedNow : now).has(row.id),
         })),
       ),
     );
-  const now = tuitionPlans(core);
-  const countedNow = countedTuitionPlans(
-    core,
-    new Set(schools.map((row) => row.id)),
-    data.contractKind,
-  );
   const wanted = new Map<
     string,
     { children: number; adults: string[]; schoolId: string; counted?: boolean }
