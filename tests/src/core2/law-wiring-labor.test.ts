@@ -219,7 +219,8 @@ function run(specId: string) {
       (j) => floorReaches(j) && (j.hourlyMinor ?? Infinity) < federalFloor,
     );
   for (const jobs of [readFull, readCounted]) {
-    if (under(jobs()) || floorNow >= federalFloor) continue;
+    // A world whose history set no wage law has no least the law allows to pay at.
+    if (under(jobs()) || floorNow <= 0 || floorNow >= federalFloor) continue;
     const lowest = jobs()
       .filter((j) => floorReaches(j) && (j.hourlyMinor ?? 0) > 0)
       .sort((a, b) => a.hourlyMinor! - b.hourlyMinor!)[0];
