@@ -100,6 +100,20 @@
     "status": "open"
   },
   {
+    "id": "SG-WORLD-housing-mortgage-history",
+    "kind": "assumed-data",
+    "file": "src/core2/housing-mortgages.ts",
+    "line": 198,
+    "whatItFakes": "Each owner bought its home the year its own pay, set aside at the buying engine's pace since it came of age, first covered the down payment, and still owes while the 30-year term runs unless its cash covers the balance; the loan is a 30-year fixed with the NAR median down payment and no refinancing, and nobody moved house in between.",
+    "why": "No housing history before the opening records each household's moves, sales and refinancing; the opening dates one purchase per owner from its own money (owner, Dec 7, 2026: \"No real figures in my game\").",
+    "addedBy": "OPUS-WORLD",
+    "addedAt": "2026-10-12",
+    "replacement": "The century's housing run (housing-past) records each household's purchases, moves and refinancing from 1925, and the opening reads its last purchase and loan instead of dating one.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T4"
+  },
+  {
     "id": "SG-WORLD-credit-island-deposits",
     "kind": "assumed-data",
     "file": "src/core2/modules/credit.ts",

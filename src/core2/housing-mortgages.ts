@@ -1,107 +1,68 @@
 /**
- * Owners' mortgages at the opening. Which owners still owe, and how much,
- * follows national records: the share of owners with a mortgage by the
- * householder's age (ACS B25027), when owners moved in (ACS B25038, older
- * owners earlier), the median down payment (NAR 2025), the 30-year rate in
- * the month they bought (FHFA MIRS and H.15) and prices then (CPI-U, until a
- * house price index is in the data). A loan bought more than 30 years ago is
- * paid off. The town bank holds loans up to what its capital carries; the
- * rest are held outside the town (most U.S. mortgages are sold into agency
- * securities). Each is a monthly payment to its holder: a standing bill for a
- * full household, a residents flow for counted ones.
+ * Owners' mortgages at the opening, from each household's own money. An
+ * owner bought its home the year its own pay, set aside at the buying
+ * engine's pace since it came of age, first covered the down payment
+ * (`boughtYearOf`); it still owes while that loan's 30-year term runs and its
+ * cash does not cover what is left. The loan is the price then (today's
+ * value moved back by this world's price level), the down payment for a
+ * first or repeat buyer and this world's own rate that year. No published
+ * share of owners with a mortgage, or of when owners moved in, sets any of
+ * it (owner, Dec 7, 2026: "No real figures in my game"). The town bank holds
+ * loans up to what its capital carries; the rest are held outside the town.
+ * Each is a monthly payment to its holder: a standing bill for a full
+ * household, a residents flow for counted ones.
  */
 import housingData from "./data/housing/housing.json" with { type: "json" };
-import acs from "../../data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json" with { type: "json" };
 import type { FinanceContractInput } from "./modules/finance";
 import type { MacroParameter } from "./macro-model";
 import type { ResidentFlowInput } from "./residents";
+import { DAYS_PER_YEAR } from "./household-income";
 import { economyMonthBefore, pastPriceRatio } from "./housing-price-path";
+import { stopgap } from "./stopgaps";
 import type { IsoDate, Source } from "./types";
 
 const DATA = housingData.mortgage;
-/** Where a place's shares came from: its county's ACS row, its state's, or the nation's (estimated). */
-export interface MortgageShares {
-  readonly source: "county" | "state" | "nation";
-  /** The ACS row's key: the county's FIPS, the state's postal code, or "nation". */
-  readonly key: string;
-  readonly movedIn: readonly {
-    fromYear: number;
-    toYear: number;
-    share: number;
-  }[];
-  readonly ageBands: readonly {
-    minAge: number;
-    maxAgeExclusive: number | null;
-    mortgagedShare: number;
-  }[];
-}
-
-const ACS = acs as unknown as {
-  columns: string[];
-  nation: string;
-  states: Record<string, { row: string }>;
-  counties: Record<string, string>;
-};
-const column = (name: string) => ACS.columns.indexOf(name);
-const MOVED_IN = [
-  "movedIn2023Later",
-  "movedIn2020to2022",
-  "movedIn2010to2019",
-  "movedIn2000to2009",
-  "movedIn1990to1999",
-  "movedIn1989Earlier",
-];
-const BANDS = [
-  "15to34",
-  "35to44",
-  "45to54",
-  "55to59",
-  "60to64",
-  "65to74",
-  "75up",
-];
 
 /**
- * The shares an opening reads for a place: who owes by householder age (ACS
- * B25027) and when owners moved in (ACS B25038), from its county's row, its
- * state's where the county has too few owners to publish a steady estimate,
- * and the nation's (marked an estimate by the caller) where the ACS has no
- * row, as for the island areas. The year ranges and age bands come from the
- * housing data; only the shares change with the place.
+ * What a household sets aside toward a down payment in a year on `incomeMinor`
+ * a day: the buying engine's own pace, at which a household on the town's
+ * median pay covers a first-time buyer's down payment at the first-time
+ * buyer's median age. Who owns on day one and the year each owner bought
+ * both read it.
  */
-export function mortgageShares(
-  county: string | undefined,
-  usps: string,
+export function downPaymentSavedPerYear(
+  incomeMinor: number,
   p: MacroParameter,
-): MortgageShares {
-  const owners = (row: string) => Number(row.split("|")[column("owners")]);
-  const countyRow = county ? ACS.counties[county] : undefined;
-  const stateRow = ACS.states[usps]?.row;
-  let row: string, source: MortgageShares["source"], key: string;
-  if (countyRow && owners(countyRow) >= p("housingMortgageCountyMinOwners")) {
-    [row, source, key] = [countyRow, "county", county!];
-  } else if (stateRow) {
-    [row, source, key] = [stateRow, "state", usps];
-  } else {
-    [row, source, key] = [ACS.nation, "nation", "nation"];
-  }
-  const cells = row.split("|").map(Number);
-  const at = (name: string) => cells[column(name)] ?? 0;
-  const totalMoved = MOVED_IN.reduce((n, name) => n + at(name), 0);
-  const movedIn = DATA.movedIn.map((period, i) => ({
-    ...period,
-    share: totalMoved > 0 ? at(MOVED_IN[i]!) / totalMoved : period.share,
-  }));
-  const ageBands = DATA.ageBands.map((band, i) => {
-    const owing = at(`mortgaged${BANDS[i]}`),
-      free = at(`free${BANDS[i]}`);
-    return {
-      ...band,
-      mortgagedShare:
-        owing + free > 0 ? owing / (owing + free) : band.mortgagedShare,
-    };
-  });
-  return { source, key, movedIn, ageBands };
+): number {
+  const pace =
+    (DATA.downPayment.firstTime * p("housingHomeValuePerIncome")) /
+    (p("housingFirstTimeBuyerMedianAge") - p("housingOwnerMinimumAge"));
+  return incomeMinor * DAYS_PER_YEAR * pace;
+}
+
+/**
+ * The year an owner bought its home: its coming of age plus the years its
+ * own pay, set aside at the buying engine's pace (the same pace that decides
+ * who owns on day one), takes to cover the down payment on the home its
+ * income stands for. Never later than the year before the opening and never
+ * before it came of age.
+ */
+export function boughtYearOf(
+  owner: {
+    readonly oldest: number;
+    readonly valueMinor: number;
+    readonly incomeMinor: number;
+  },
+  year: number,
+  p: MacroParameter,
+): number {
+  const adult = owner.oldest + p("housingOwnerMinimumAge");
+  const perYear = downPaymentSavedPerYear(owner.incomeMinor, p);
+  const years =
+    perYear > 0
+      ? (owner.valueMinor * DATA.downPayment.firstTime) / perYear
+      : Number.POSITIVE_INFINITY;
+  return Math.max(adult, Math.min(year - 1, Math.round(adult + years)));
 }
 
 export const MORTGAGE_PREFIX = "mortgage:";
@@ -118,6 +79,8 @@ export interface MortgageOwner {
   oldest: number;
   /** Household cash at the opening. */
   liquidMinor: number;
+  /** Household pay, cents a day. */
+  incomeMinor: number;
   /** Today's value of the home. */
   valueMinor: number;
 }
@@ -206,10 +169,8 @@ export function openingMortgages(input: {
   startedAt: IsoDate;
   dueAt: IsoDate;
   bankId: string;
-  /** The state, for its house price index and its ACS shares. */
+  /** The state, for its prices. */
   usps: string;
-  /** The town's five-digit county FIPS, for its ACS move-in and mortgage shares. */
-  county?: string;
   /** The world's seed, for its prices. */
   seed: string;
   /** What the town bank's capital lets it hold. */
@@ -231,64 +192,21 @@ export function openingMortgages(input: {
   const year = Number(input.startedAt.slice(0, "YYYY".length));
   const months = p("macroMonthsPerYear"),
     termMonths = p("housingMortgageTermYears") * months;
-  // Older owners moved in earlier: assign the ACS periods by age, oldest first.
-  const byAge = [...owners].sort(
-    (a, b) => a.oldest - b.oldest || a.id.localeCompare(b.id),
+  const bought = new Map<string, number>(
+    owners.map((owner) => [owner.id, boughtYearOf(owner, year, p)]),
   );
-  const shares = mortgageShares(input.county, input.usps, p);
-  const periods = [...shares.movedIn].sort((a, b) => a.fromYear - b.fromYear);
-  const bought = new Map<string, number>();
-  let cumulative = 0,
-    k = 0;
-  byAge.forEach((owner, i) => {
-    const quantile = (i + 0.5) / byAge.length;
-    while (k < periods.length - 1 && quantile > cumulative + periods[k]!.share)
-      cumulative += periods[k++]!.share;
-    const period = periods[k]!;
-    // Within its period, the place in the period's share sets the year.
-    const within = Math.min(
-      1,
-      Math.max(0, (quantile - cumulative) / (period.share || 1)),
-    );
-    const last = Math.min(period.toYear, year - 1);
-    const at = Math.round(period.fromYear + within * (last - period.fromYear));
-    // Never before the householder turned 18.
-    bought.set(
-      owner.id,
-      Math.max(at, owner.oldest + p("housingOwnerMinimumAge")),
-    );
-  });
-  // In each age band, the band's share still owes: the most recent buyers, then the least cash.
-  const owes = new Set<string>();
-  for (const band of shares.ageBands) {
-    const inBand = owners.filter((owner) => {
-      const age = year - owner.oldest;
-      return (
-        age >= band.minAge &&
-        (band.maxAgeExclusive === null || age < band.maxAgeExclusive)
-      );
-    });
-    const count = Math.round(inBand.length * band.mortgagedShare);
-    for (const owner of [...inBand]
-      .sort(
-        (a, b) =>
-          bought.get(b.id)! - bought.get(a.id)! ||
-          a.liquidMinor - b.liquidMinor ||
-          a.id.localeCompare(b.id),
-      )
-      .slice(0, count))
-      owes.add(owner.id);
-  }
+  stopgap("SG-WORLD-housing-mortgage-history");
   const contracts: FinanceContractInput[] = [],
     flows: ResidentFlowInput[] = [],
     terms: MortgageTerms[] = [],
     counted = new Map<string, Record<string, number>>();
   let room = input.bankRoomMinor;
   for (const owner of owners) {
-    if (!owes.has(owner.id) || owner.valueMinor <= 0) continue;
+    if (owner.valueMinor <= 0) continue;
     const boughtYear = bought.get(owner.id)!;
     const loan = mortgageFrom(owner, boughtYear, input);
-    if (!loan) continue;
+    // Paid off: the term has run, or the household's cash covers what is left.
+    if (!loan || owner.liquidMinor >= loan.balance) continue;
     const { rate, down, original, payment, balance, paid } = loan;
     const id = `${MORTGAGE_PREFIX}${owner.id}`;
     // A full household's standing bill can only pay a recorded local account, so the bank holds those loans.
