@@ -3795,6 +3795,12 @@
       "now": "src/core2/regional-model.ts openingRegionMonths: the island areas open on their own world's national rate, pay and price level from the century run",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game; the published island-area rates are deleted."
+    },
+    {
+      "old": "src/core2/data/elections/ballot-measures.json",
+      "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
     }
   ]
 }

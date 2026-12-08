@@ -155,17 +155,15 @@ function checkPlace(placeKey: string) {
     levels: want.chain.levels.map((l) => l.jurisdiction),
   };
   // Minimum wage: the governing floor is the highest of the levels' own (each the century's).
+  // A world whose century set no wage at either level has none of theirs to hold.
   const wage = lawInForce(api, "minimum-wage");
-  expect(wage.value).toBeGreaterThanOrEqual(
-    Math.max(
-      ...wage.levels
-        .filter(
-          (l) =>
-            l.row && !l.setAside && l.level !== "city" && l.level !== "county",
-        )
-        .map((l) => l.row!.value ?? 0),
-    ),
-  );
+  const wageFloors = wage.levels
+    .filter(
+      (l) => l.row && !l.setAside && l.level !== "city" && l.level !== "county",
+    )
+    .map((l) => l.row!.value ?? 0);
+  if (wageFloors.length)
+    expect(wage.value).toBeGreaterThanOrEqual(Math.max(...wageFloors));
   // Income tax: federal and state schedules.
   expect(level("income-tax", "federal")).toBe(want.federalIncomeTop);
   if (want.stateIncomeTop !== undefined)
@@ -288,15 +286,17 @@ describe("M1-01 laws in force, every level", () => {
       .moduleState(LAWS_MODULE_ID)
       .table("laws")
       .query("bySeriesOnly", ["minimum-wage"]) as unknown as LawRowInput[];
-    // Edge-case fixture: a city ordinance above every floor, as some preempted
+    // Edge-case fixture: a city ordinance above every floor the world's century set
+    // (or a floor of its own where the century set none), as some preempted
     // cities passed before their state voided them.
+    const above = Math.max(0, ...rows.map((r) => r.value ?? 0)) + 100;
     const ordinance: LawRowInput = {
       id: "fixture-ordinance",
       jurisdiction: chain.levels.at(-1)!.jurisdiction,
       level: "city",
       series: "minimum-wage",
       tier: "general",
-      value: 2500,
+      value: above,
       unit: "minor/hour",
       effectiveDate: "2025-01-01",
       endDate: null,
@@ -337,7 +337,7 @@ describe("M1-01 laws in force, every level", () => {
     expect(answer.levels.find((l) => l.level === "city")?.setAside).toMatch(
       /preempts/,
     );
-    expect(answer.value).toBeLessThan(2500);
+    expect(answer.value ?? 0).toBeLessThan(above);
     // Once the state grants its cities their own wage, the same ordinance governs above the
     // state's floor: a later state row on the authority, as a session's enactment writes it.
     const grant: LawRowInput = {
@@ -369,7 +369,7 @@ describe("M1-01 laws in force, every level", () => {
       }),
     );
     expect(granted.governing?.level).toBe("city");
-    expect(granted.value).toBe(2500);
+    expect(granted.value).toBe(above);
   });
 
   it("a phase not yet in effect doesn't apply until its date, then takes effect and raises a named worker", () => {
