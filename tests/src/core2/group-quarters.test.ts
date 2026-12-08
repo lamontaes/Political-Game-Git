@@ -11,36 +11,38 @@
  * - residents of institutions and military quarters hold no civilian job
  *   and no share of the unplaced workers, and no room gains a member;
  * - the town's eviction filings per 100 renter households sit inside the
- *   states' range (`housingEvictionFilingRate`, Eviction Lab 2018), measured
- *   in Storrs, with its state's own rate printed beside it.
+ *   states' range (`housingEvictionFilingRate`, Eviction Lab 2018), measured in the drawn place whose world holds the most group-quarters
+ *   residents, with its state's own rate printed beside it.
  *
- * Places: Storrs, Connecticut (0973980), the item's case (its 11,452 of
- * 15,207 residents in group quarters once rented as households and filled
- * the year with evictions); Ogden, Utah, whose sample holds residents of a
- * prison, a juvenile facility or a military base; and Brewer, Maine, with
- * group quarters of its own.
+ * Places: two are drawn from all 56 (Dec 8, replacing Storrs, Connecticut
+ * and Ogden, Utah, which were pinned for their published Census counts, a
+ * real value this world no longer has): of 40 places drawn at seed
+ * "group-quarters", each with its own world seed, the one whose world holds
+ * the most group-quarters residents carries the filing check, and the one
+ * whose world holds the most residents of a prison, a juvenile facility or a
+ * military base carries the institution checks. Brewer, Maine has group
+ * quarters of its own.
  *
  * Pinned (Nov 16). Before, the test drew its seed at run time from
  * GOLDEN_PATH_SEED or randomBytes and drew the second and third places from
  * it with `drawPlace`'s accept tests, so a red came and went with the draw.
  * The places were found once by running the old draw at seeds pin-gq-0 to
- * pin-gq-2 (Storrs and Ogden at pin-gq-1, Brewer at pin-gq-0). Two faults
- * stay here as red cases. Muscatine, Iowa (pin-gq-1's third draw) holds a
- * group-quarters home neither opened nor admitted on the Train at f26c10de
- * (item tests-group-quarters-room-neither-opened-nor-admitted; on the Train
- * at a62a2fda the same fault showed at Storrs, seed 085af212…, and the fault
- * moves between places as the code changes). Holden, West Virginia (the
- * institution draw at pin-gq-0) returned a room met on day one to the counts
- * with no tenure on the Train at f26c10de (item tests-group-quarters-met-
- * room-returns-without-group-tenure; Mount Hope, West Virginia at pin-gq-2
- * failed the same way); on the Train at 800ae520 it passed, and on the Train
- * at 6e9df72b it is red again. Both red rows are expected failures (it.fails)
- * that name their items.
+ * pin-gq-2 (Brewer at pin-gq-0). Muscatine, Iowa (pin-gq-1's third draw)
+ * holds a group-quarters home neither opened nor admitted on the Train at
+ * f26c10de (item tests-group-quarters-room-neither-opened-nor-admitted; the
+ * fault moves between places as the code changes), an expected failure
+ * (it.fails) that names its item. Holden, West Virginia (the institution
+ * draw at pin-gq-0) is the case of item tests-group-quarters-met-room-
+ * returns-without-group-tenure: a room met on day one, returned to the
+ * counts and filled in again later in the year has no counted record, which
+ * the test read as no tenure (cause found Dec 8 at Brewer and Ogden; the
+ * test now reads the room where it is at the year's end).
  */
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import evictionFilings from "../../../data/research/housing/eviction-filings-2026.json" with { type: "json" };
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
@@ -48,7 +50,11 @@ import {
   placeGroupQuarters,
   placeReferencePopulation,
 } from "../../../src/core2/gov-rules/place-population";
-import { CountedStore, type GroupKey } from "../../../src/core2/counted-groups";
+import {
+  CountedStore,
+  isDemoted,
+  type GroupKey,
+} from "../../../src/core2/counted-groups";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { countedDemotions } from "../../../src/core2/modules/counted-demotion";
@@ -76,6 +82,59 @@ const peopleOf = (key: string, seed: string) => {
     ? placeReferencePopulation(sourceGeoid, seed)?.value
     : undefined;
 };
+/**
+ * The two drawn rows: of 40 places drawn from all 56 at seed
+ * "group-quarters" (each with the draw's own hash as its world seed), the
+ * one whose world holds the most group-quarters residents, which carries the
+ * filing check, and the one whose world holds the most residents of an
+ * institution or a base, which carries the institution checks.
+ */
+const drawnRows = (() => {
+  const drawn = Array.from({ length: 40 }, (_, draw) => {
+    const place = drawPlace(
+      "group-quarters",
+      `group-quarters:${draw}`,
+      (key) => peopleOf(key, "group-quarters") !== undefined,
+    );
+    const quarters = placeGroupQuarters(
+      corePlaceByKey(place.key)?.sourceGeoid,
+      place.seed,
+    );
+    return {
+      key: place.key,
+      worldSeed: place.seed,
+      residents: quarters?.total ?? 0,
+      institutional: INSTITUTIONS.reduce(
+        (sum, type) => sum + (quarters?.byType[type] ?? 0),
+        0,
+      ),
+    };
+  });
+  const most = (by: (row: (typeof drawn)[number]) => number) =>
+    drawn.reduce((best, row) =>
+      by(row) > by(best) || (by(row) === by(best) && row.key < best.key)
+        ? row
+        : best,
+    );
+  const filing = most((row) => row.residents);
+  const institution = most((row) =>
+    row.key === filing.key ? -1 : row.institutional,
+  );
+  return [
+    {
+      key: filing.key,
+      worldSeed: filing.worldSeed,
+      filingCheck: true,
+      institutions: false,
+    },
+    {
+      key: institution.key,
+      worldSeed: institution.worldSeed,
+      filingCheck: false,
+      institutions: true,
+    },
+  ];
+})();
 const band = housingParameters.housingEvictionFilingRate.spread;
 /** A state's 2018 filing rate from the research file, by postal code. */
 const stateFilingRate = (usps: string | undefined) => {
@@ -87,10 +146,9 @@ const stateFilingRate = (usps: string | undefined) => {
   return row ? `${usps} ${String(row[rate])} (${String(row[2])})` : "none";
 };
 
-// Limit, Nov 16 on the Train at 800ae520, alone and beside the other pinned
-// files: Muscatine 356.1 s and 370.5 s, Ogden 355.9 s and 349.7 s, Brewer
-// 312.5 s and 318.5 s, Storrs 236.8 s and 254.7 s, Holden 68.1 s and 72.6 s;
-// twice the slowest is about 750 s.
+// Limit, Nov 16 on the Train at 800ae520: twice the slowest row then
+// (Muscatine, 370.5 s) is about 750 s. Dec 8, with the drawn rows, the whole
+// file took 1,720 s on two workers, every row inside the limit.
 describe("group quarters in the played world", { timeout: 750_000 }, () => {
   const rows: {
     key: string;
@@ -99,19 +157,7 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
     institutions: boolean;
     fails?: string;
   }[] = [
-    {
-      key: "0973980",
-      worldSeed: "pin-gq-1",
-      filingCheck: true,
-      institutions: false,
-    },
-    {
-      key: "4955980",
-      worldSeed:
-        "66318a1850c99a24802554a26a0eee699788255fdcc3a89b119754cfc3e711aa",
-      filingCheck: false,
-      institutions: true,
-    },
+    ...drawnRows,
     {
       key: "2306925",
       worldSeed:
@@ -332,12 +378,33 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       const demoted = countedDemotions(api).some(
         (row) => row.householdId === met.id,
       );
+      // A room returned to the counts can be filled in again later in the
+      // year (`fillInPerson` brings a returned household back with its own
+      // records), so it is read where it is at the year's end: a counted
+      // room keeps its group tenure and type, and a room filled in again is
+      // full, of its type, with no member left in the counts.
+      const back = store.liveHousehold(met.id);
+      const full = core.households.get(met.id);
+      const filledAgain =
+        demoted &&
+        !back &&
+        full?.memberIds.some((id) => {
+          const person = core.people.get(id);
+          return person?.alive && !isDemoted(person);
+        });
       console.log(
-        `group-quarters: ${key} room ${met.id} (${metType}) met on day one, ${demoted ? `returned to the counts with tenure ${store.liveHousehold(met.id)?.tenure}` : "still full"} at the year's end`,
+        `group-quarters: ${key} room ${met.id} (${metType}) met on day one, ${demoted ? (back ? `returned to the counts with tenure ${back.tenure}` : `returned to the counts and was filled in again (${filledAgain ? "full" : "neither counted nor full"})`) : "still full"} at the year's end`,
       );
-      if (demoted) {
-        expect(store.liveHousehold(met.id)?.tenure, met.id).toBe("group");
-        expect(store.liveHousehold(met.id)?.quarters, met.id).toBe(metType);
+      if (demoted && back) {
+        expect(back.tenure, met.id).toBe("group");
+        expect(back.quarters, met.id).toBe(metType);
+      } else if (demoted) {
+        expect(filledAgain, met.id).toBe(true);
+        expect(full?.quarters, met.id).toBe(metType);
+        for (const id of full!.memberIds) {
+          const person = core.people.get(id);
+          if (person?.alive) expect(isDemoted(person), id).toBe(false);
+        }
       }
     }
     // No unexplained rooms: the rooms at the year's end are the opening's
