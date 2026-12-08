@@ -154,8 +154,8 @@
     },
     "person.conditions": {
       "made": "generation",
-      "by": "Day one: src/core2/condition-pack.ts startingConditionAssignments, each condition's prevalence count spread through the place and age cell in household income order, smoking and drug use by conscientiousness, no draw. Anyone added later: src/core2/modules/health.ts lateConditions, a stable hash of the world seed, condition and person against the condition's prevalence at their age, moved by conscientiousness. Everyone's resilience line: a stable hash of the world seed and the person, read as the spread of the hazard a person reaches (owner's ruling, Oct 9)",
-      "replace": "A person's income and work once chronic-condition-income-gradients is sourced"
+      "by": "src/core2/condition-pack.ts conditionsHeld, read by src/core2/modules/health.ts personConditions for everyone, on day one and later: each condition's onset pull over the person's own past years, from their age, their household's income fifth among the world's households and, for smoking and drug use, their conscientiousness, against their own line (a stable hash of the world seed, the person and the condition); no published share is read. Everyone's resilience line: a stable hash of the world seed and the person, read as the spread of the hazard a person reaches (owner's ruling, Oct 9)",
+      "replace": "Occupation exposure and smoking once a person's record holds them"
     },
     "household.members": {
       "made": "generation",
@@ -262,9 +262,9 @@
       "what": "A person met in another place, from its Census rows",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/condition-pack.ts#selectionPlace": {
-      "made": "ad-hoc-draw",
-      "what": "Which illnesses a person has, a hash against rates",
+    "src/core2/condition-pack.ts#conditionLine": {
+      "made": "generation",
+      "what": "A person's own line for each illness: the onset pull their causes must build before it begins",
       "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/electorate-places.ts#citizenShareOf": {
@@ -435,10 +435,15 @@
       "made": "world-offset",
       "what": "The town bank's terms"
     },
-    "src/core2/modules/health.ts#lateConditions": {
+    "src/core2/modules/health.ts#personConditions": {
       "made": "generation",
-      "what": "Illnesses a person added after day one holds, a stable hash of the world seed and the person against the rate at their age, moved by conscientiousness",
-      "replace": "A person's income and work once chronic-condition-income-gradients is sourced"
+      "what": "Illnesses a person holds, their onset pull from age, household income fifth and conscientiousness against their own seeded line",
+      "replace": "Occupation exposure and smoking once a person's record holds them"
+    },
+    "src/core2/modules/health.ts#youthCannabisLine": {
+      "made": "generation",
+      "what": "A teen's own lines for cannabis use: the pull their age, personality and the law in force must build before each month of use",
+      "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/modules/health.ts#resilienceLine": {
       "made": "generation",

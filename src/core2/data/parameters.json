@@ -6996,17 +6996,19 @@
       "citation": "Bogg and Roberts 2004: other behavioral domains -.12 to -.25, drug use -.28."
     }
   },
-  "healthYouthCannabisPastMonthShare": {
-    "value": 0.0601,
+  "healthYouthCannabisMonthlyStrength": {
+    "value": 0.00685,
     "tag": "ESTIMATED",
-    "citation": "SAMHSA, 2023-2024 National Surveys on Drug Use and Health, State Estimates, Table 3 (Marijuana Use in the Past Month), Total U.S., 12-17: 6.01 percent (95% CI 5.59-6.47), https://www.samhsa.gov/data/sites/default/files/reports/rpt56957/2024-nsduh-sae-tables-percent-csvs/2024-nsduh-sae-tables-percent.pdf, read October 29, 2026. The 2023 Annual National Report agrees: \"adolescents aged 12 to 17 (6.0 percent or 1.6 million people)\" used marijuana in the past month (https://www.samhsa.gov/data/sites/default/files/reports/rpt47095/National%20Report/National%20Report/2023-nsduh-annual-national.htm).",
-    "estimatedFrom": "The national share of 12- to 17-year-olds who used marijuana in the past month stands in for each place's own share, which the same table gives by state; the state's law on sales moves it through the outcome web's link (cannabis-sales-to-youth-use), not through this number.",
-    "spread": {
-      "low": 0.0365,
-      "high": 0.0987,
-      "unit": "share of people aged 12 to 17",
-      "citation": "SAMHSA NSDUH 2023-2024 Table 3, 12-17 past-month use by state: lowest Hawaii 3.65 percent, highest Maine 9.87 percent."
-    }
+    "role": "coefficient",
+    "citation": "The pull toward past-month cannabis use a month adds for a 12-year-old of ordinary conscientiousness where the law moves nothing. Fitted once (Dec 8, 2026) with healthYouthCannabisLogPerYearOfAge so a world's 12- to 17-year-olds, their conscientiousness spread as the people engine draws it, land near the past-month use SAMHSA's 2023 National Survey on Drug Use and Health reports for that age (about 6 percent, rising roughly tenfold from 12-13 to 16-17); the survey's share is not stored here and is a band check in tests/src/core2/condition-pack.test.ts.",
+    "estimatedFrom": "Grid fit on log error over the six ages; the age groups' own shares are approximate readings of NSDUH's age breakdown, not separately retrieved in this pass."
+  },
+  "healthYouthCannabisLogPerYearOfAge": {
+    "value": 0.61,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much the monthly pull toward cannabis use climbs with each year of age from 12 to 17, on the log scale. Fitted with healthYouthCannabisMonthlyStrength to NSDUH 2023's rise in past-month use across the teen years (about tenfold from 12-13 to 16-17).",
+    "estimatedFrom": "Grid fit; the age groups' shares are approximate readings, not separately retrieved in this pass."
   },
   "healthTobaccoLogOddsPerLevel": {
     "value": -0.528,
@@ -7710,18 +7712,6 @@
       "high": 0.15,
       "unit": "share of the published rate",
       "citation": "data/research/migration/mover-rates-acs-2024.json."
-    }
-  },
-  "worldBaseRateConditionsSpreadShare": {
-    "value": 0.08,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's chronic-condition prevalence sits from the published pack, as a share: about the survey margin on adult chronic-condition prevalence (CDC BRFSS and NHIS state estimates differ from the national figure by 5% to 15%).",
-    "estimatedFrom": "The published prevalence table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.04,
-      "high": 0.15,
-      "unit": "share of the published prevalence",
-      "citation": "CDC BRFSS state-level prevalence ranges; the condition pack's own sources."
     }
   },
   "worldBaseRateCollegeEnrollmentSpreadShare": {

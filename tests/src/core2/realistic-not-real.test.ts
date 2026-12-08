@@ -61,10 +61,6 @@ import {
   publishedRegionMonths,
   type RegionMonth,
 } from "../../../src/core2/regional-model";
-import {
-  CONDITION_PACK,
-  conditionPrevalence,
-} from "../../../src/core2/condition-pack";
 import { coreAPI } from "../../../src/core2/state";
 import { seasonalStaffing } from "../../../src/core2/modules/jobs";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
@@ -607,11 +603,10 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       }
   });
 
-  it("each world's birth, moving, chronic-condition and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
+  it("each world's birth, moving and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
     const tables: BaseRateTable[] = [
       "natality",
       "movers",
-      "conditions",
       "collegeEnrollment",
       "collegeCompletion",
     ];
@@ -621,29 +616,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       expect(fa, `${where} ${table}`).not.toBe(1);
       expect(fa, `${where} ${table}`).not.toBe(fb);
     }
-    // The chronic-condition rate a person is held to, read through the
-    // function play uses, differs per world and from the published share.
-    const age = 55;
-    for (const condition of CONDITION_PACK.filter(
-      (c) => !c.infant && !c.childhood,
-    )) {
-      const published = conditionPrevalence(condition, age, "equal-mixture");
-      if (published === 0 || published >= 1) continue;
-      const ra = conditionPrevalence(
-        condition,
-        age,
-        "equal-mixture",
-        worldRateFactor(coreAPI(a).state.seed, "conditions"),
-      );
-      const rb = conditionPrevalence(
-        condition,
-        age,
-        "equal-mixture",
-        worldRateFactor(coreAPI(b).state.seed, "conditions"),
-      );
-      expect(ra, `${where} ${condition.key}`).not.toBe(published);
-      expect(ra, `${where} ${condition.key}`).not.toBe(rb);
-    }
   });
 
   it("every play reader of those tables reads the world's factor", () => {
@@ -651,7 +623,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       "births-counted.ts",
       // counted-moves.ts reads no ACS mover table since Pins family 29: its
       // rates are the country tier's, its arrivals from abroad the tier's month.
-      "modules/health.ts",
       "modules/moves.ts",
       "school-outcomes.ts",
     ])

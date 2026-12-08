@@ -1,6 +1,6 @@
 /**
  * Each world's base-rate tables (owner, Oct 27: realistic, not real): one
- * factor per published table (births, moves, chronic conditions,
+ * factor per published table (births, moves,
  * college enrollment, college completion), drawn once from the world's
  * seed by the shared world draw, that scales the whole table. A base rate checks totals and never picks one actor's
  * outcome; the factor only makes the world's own rates differ from the
@@ -12,7 +12,6 @@ import { worldLevel } from "./world-draw";
 const SPREAD = {
   natality: "worldBaseRateNatalitySpreadShare",
   movers: "worldBaseRateMoversSpreadShare",
-  conditions: "worldBaseRateConditionsSpreadShare",
   collegeEnrollment: "worldBaseRateCollegeEnrollmentSpreadShare",
   collegeCompletion: "worldBaseRateCollegeCompletionSpreadShare",
 } as const;
