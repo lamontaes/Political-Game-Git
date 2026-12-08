@@ -18,10 +18,11 @@
  * place's rate, so the web does not run them). Nothing here draws or limits a
  * level, and nothing moves it but the laws in force.
  *
- * The recorded history sets only where each county's hazard starts (the
- * disasters module's FEMA record); this module keeps what the warming does to
- * it. The national events engine and the town's disasters module read the
- * levels (`stateHazardRate`, `hazardRate`) and make the weather from them.
+ * Each county's hazard record (src/core2/data/climate/hazard-history.json,
+ * how often each hazard has struck it by season: its geography, like a fault
+ * line) sets where its hazard starts; this module keeps what the warming does
+ * to it. The national events engine and the town's disasters module read the
+ * levels (`hazardRate`) and make the world's own disasters from them.
  */
 import emissions from "../data/climate/emissions.json" with { type: "json" };
 import history from "../data/climate/hazard-history.json" with { type: "json" };
@@ -61,7 +62,7 @@ export interface ClimateMonth {
   readonly cumulativeGt: number;
   /** Degrees C of warming since the world opened. */
   readonly warmingC: number;
-  /** Each hazard's level against the opening's (1 = the recorded history's own). */
+  /** Each hazard's level against the opening's (1 = the hazard record's own). */
   readonly hazard: Readonly<Record<Hazard, number>>;
 }
 
@@ -208,7 +209,7 @@ export const CLIMATE_MODULE: CoreModule = {
 
 /** The latest month the climate keeps. */
 export function climateNow(api: CoreAPI): ClimateMonth | null {
-  // A world that has not opened the climate has no month: levels read as the recorded history's own.
+  // A world that has not opened the climate has no month: levels read as the hazard record's own.
   if (!api.state.modules.has(CLIMATE_MODULE_ID)) return null;
   const state = table(api, "state").get("climate:state") as
     { latestId: string } | undefined;
@@ -223,7 +224,7 @@ export function warmingNow(api: CoreAPI): number {
   return climateNow(api)?.warmingC ?? 0;
 }
 
-/** A hazard's level against the recorded history's own (1 before the climate has a month). */
+/** A hazard's level against the hazard record's own (1 before the climate has a month). */
 export function hazardFactor(api: CoreAPI, hazard: Hazard): number {
   return climateNow(api)?.hazard[hazard] ?? 1;
 }
@@ -236,10 +237,10 @@ export function seasonOf(month: number): 0 | 1 | 2 | 3 {
 const COUNTY_CELLS = history.byCounty as unknown as Record<string, number[][]>;
 
 /**
- * Declarations per month the county's recorded history shows for a hazard in a
+ * Disasters per month the county's hazard record gives for a hazard in a
  * calendar month's season (its season's count over the record's years, spread
  * over the season's three months); none where the county or the hazard has no
- * history.
+ * record.
  */
 export function recordedHazardRate(
   countyGeoid: string,
@@ -253,9 +254,9 @@ export function recordedHazardRate(
 }
 
 /**
- * Declarations per month a county's hazard now gives in a calendar month: the
- * recorded history's rate times the climate's level for the hazard, which
- * moves only with the carbon laws in force.
+ * Disasters per month a county's hazard now gives in a calendar month: the
+ * hazard record's rate times the climate's level for the hazard, which moves
+ * only with the carbon laws in force.
  */
 export function hazardRate(
   api: CoreAPI,
@@ -268,53 +269,23 @@ export function hazardRate(
   );
 }
 
-/** The last day FEMA's record of real disasters covers: after it the climate's hazard levels make the weather. */
-export { RECORD_END } from "../national-disaster-record";
-
-/** The hazard a FEMA incident type belongs to (flood, storm or wildfire), or none. */
-export function hazardOfIncident(incidentType: string): Hazard | undefined {
-  return (history.hazardOfIncidentType as Record<string, Hazard | undefined>)[
-    incidentType
-  ];
-}
-
-let stateCells: Map<string, number[][]> | undefined;
-/** The recorded history summed over a state's counties: hazard, then season, in declarations. */
-function stateHistory(usps: string): number[][] | undefined {
-  if (!stateCells) {
-    stateCells = new Map();
+let stateCounties: Map<string, string[]> | undefined;
+/** The counties of a state (USPS code) that have a hazard record, in code order. */
+export function countiesWithHazards(usps: string): readonly string[] {
+  if (!stateCounties) {
+    stateCounties = new Map();
     for (const [geoid, , rowState] of lookup.counties.rows as [
       string,
       string,
       string,
     ][]) {
-      const cell = COUNTY_CELLS[geoid];
-      if (!cell) continue;
-      const sum =
-        stateCells.get(rowState) ?? history.hazards.map(() => [0, 0, 0, 0]);
-      cell.forEach((seasons, h) =>
-        seasons.forEach((n, season) => (sum[h]![season]! += n)),
-      );
-      stateCells.set(rowState, sum);
+      if (!COUNTY_CELLS[geoid]) continue;
+      stateCounties.set(rowState, [
+        ...(stateCounties.get(rowState) ?? []),
+        geoid,
+      ]);
     }
+    for (const list of stateCounties.values()) list.sort();
   }
-  return stateCells.get(usps);
-}
-
-/**
- * County declarations per month a state's counties together give for a hazard
- * in a calendar month: the sum of their `hazardRate`s.
- */
-export function stateHazardRate(
-  api: CoreAPI,
-  usps: string,
-  hazard: Hazard,
-  month: number,
-): number {
-  const at = (history.hazards as readonly string[]).indexOf(hazard);
-  const cell = stateHistory(usps)?.[at];
-  if (!cell) return 0;
-  return (
-    (cell[seasonOf(month)]! / history.years / 3) * hazardFactor(api, hazard)
-  );
+  return stateCounties.get(usps) ?? [];
 }

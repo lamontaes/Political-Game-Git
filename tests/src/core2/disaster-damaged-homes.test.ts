@@ -1,6 +1,11 @@
+/**
+ * A disaster's damaged homes in the town: the weakest owners' homes are
+ * marked, each household is paid its own home's aid, and where the hazard's
+ * aid falls short of the repairs (a wildfire's, src/core2/data/disasters/
+ * damage.json) counted households that cannot pay leave the town.
+ */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -8,69 +13,68 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   damagedHomesOf,
   disasterAssistancePaid,
-  normalizedGovernmentName,
-  townDisastersWithDamage,
 } from "../../../src/core2/modules/disasters";
-import households from "../../../src/core2/data/disasters/households.json" with { type: "json" };
+import {
+  DISASTER_HAZARDS,
+  hazardDamage,
+} from "../../../src/core2/national-disaster-record";
 import { residentsAccountFor } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
-import { townsWithDamage } from "../../../scripts/core2/tooling/disaster-damage-screen";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+} from "../../support/town-disasters";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
+const MONTHS = 18;
 
 describe(`a disaster's damaged homes (seed ${seed})`, () => {
   it("marks the weakest owners' homes and pays their aid to their own accounts", () => {
     run(false);
-  }, 900_000);
-  it("sends counted households that cannot pay for repairs away when FEMA's damage is more than its aid and the pool is spent", () => {
+  }, 1_800_000);
+  it("sends counted households that cannot pay for repairs away when the hazard's aid is less than its repairs and the pool is spent", () => {
     run(true);
-  }, 900_000);
+  }, 1_800_000);
 });
-
-function damageBeatsAid(disaster: number, town: string): boolean {
-  const rows = households.byCountyDisaster as unknown as Record<
-    string,
-    Record<string, [number, number, number]>
-  >;
-  return Object.entries(rows).some(
-    ([key, towns]) =>
-      key.endsWith(`|${disaster}`) &&
-      (towns[town]?.[1] ?? 0) > (towns[town]?.[0] ?? 0),
-  );
-}
 
 function run(short: boolean): void {
   {
+    // The short case: a hazard whose aid per repair dollar is under one, so
+    // the aid alone cannot pay the repairs.
+    const hazards = DISASTER_HAZARDS.filter(
+      (hazard) =>
+        !short ||
+        (hazardDamage(hazard)?.householdAidPerRepairDollar.value ?? 1) < 1,
+    );
     const tried: string[] = [];
-    let opened = 0;
-    for (let draw = 0; draw < 2000 && opened < 10; draw++) {
-      const place = drawPlace(`${seed}:damaged:${draw}`, "core2-disasters");
-      const name = normalizedGovernmentName(place.name.split(",")[0] ?? "");
-      if (!townsWithDamage(place.state.replace(/^US-/, "")).has(name)) continue;
-      opened += 1;
-      const where = `${place.name}, ${place.state} (seed ${seed}:damaged:${draw})`;
-      const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+    for (let skip = 0, opened = 0; opened < 6; opened++) {
+      const town = drawStruckTown(seed, "core2-disasters-damaged", {
+        months: MONTHS,
+        maxDraws: 4000,
+        hazards,
+        skip,
+      });
+      skip = town.draw + 1;
+      const { core } = buildBenchWorld(town.place.seed, gameStartDate(), {
         twoLevel: true,
-        placeKey: place.key,
+        placeKey: town.place.key,
       });
       const api = coreAPI(core);
-      const yearEnd = addDays(makeIsoDate(core.date), 365);
-      const disaster = townDisastersWithDamage(api)
-        .filter((row) => row.declared > core.date && row.declared <= yearEnd)
-        // The short case: FEMA's damage in the town is more than its aid, so the pool cannot cover repairs from aid alone.
-        .filter((row) => !short || damageBeatsAid(row.number, name))
-        .sort((x, y) => x.declared.localeCompare(y.declared))[0];
-      if (!disaster) {
-        tried.push(`${where}: no damaged-home disaster in the year`);
-        continue;
-      }
+      const disaster = playToTownDisaster(
+        core,
+        MONTHS + 3,
+        town.where,
+        hazards,
+      );
+      const where = `${town.where}: disaster ${disaster.number}`;
       if (short) {
         // The town's counted households have spent their cash by the eve of the declaration, so only the aid pays repairs.
-        advanceCore(core, addDays(makeIsoDate(disaster.declared), -1));
-        const town = core.people.get(core.playerId ?? "")?.placeId as string;
-        const pool = residentsAccountFor(core, town)!;
+        const eve = addDays(makeIsoDate(disaster.declared), -1);
+        if (eve > core.date) advanceCore(core, eve);
+        const home = core.people.get(core.playerId ?? "")?.placeId as string;
+        const pool = residentsAccountFor(core, home)!;
         const sink = [...core.organizations.values()].find(
-          (org) => org.placeId === town,
+          (org) => org.placeId === home,
         )!;
         api.accounts().transfer({
           id: `test-drain:${disaster.number}`,
@@ -82,10 +86,10 @@ function run(short: boolean): void {
           source: { tag: "SOURCED", asOf: core.date, citation: "test" },
         });
       }
-      advanceCore(core, yearEnd);
+      advanceCore(core, addDays(makeIsoDate(disaster.declared), 1));
       const homes = damagedHomesOf(api, disaster.number);
-      if (!homes.length) {
-        tried.push(`${where}: no owned home to mark damaged`);
+      if (!homes.length || (short && !homes.some((home) => !home.headId))) {
+        tried.push(`${where}: no owned (counted) home to mark damaged`);
         continue;
       }
       // The weakest first: the marked homes are never stronger or dearer than an unmarked one in kind order.
@@ -110,12 +114,12 @@ function run(short: boolean): void {
       const moved = homes.filter((home) => home.moved);
       const sample = named[0] ?? homes[0]!;
       process.stdout.write(
-        `damaged homes: ${where}; disaster ${disaster.number}; ${homes.length} homes, ${named.length} named; household ${sample.householdId} (${sample.kind}) aid ${sample.aidMinor} cents, repairs ${sample.repairsPaidMinor} of ${sample.repairsOwedMinor}; ${moved.length} moved away${moved[0] ? ` (${moved[0].householdId})` : ""}; ${draw + 1} draws, ${opened} opened\n`,
+        `damaged homes: ${where}; disaster ${disaster.number}; ${homes.length} homes, ${named.length} named; household ${sample.householdId} (${sample.kind}) aid ${sample.aidMinor} cents, repairs ${sample.repairsPaidMinor} of ${sample.repairsOwedMinor}; ${moved.length} moved away${moved[0] ? ` (${moved[0].householdId})` : ""}; draw ${town.draw}\n`,
       );
       return;
     }
     throw new Error(
-      `no damaged homes in ${opened} opened places (seed ${seed}):\n${tried.join("\n")}`,
+      `no damaged homes in 6 opened places (seed ${seed}):\n${tried.join("\n")}`,
     );
   }
 }

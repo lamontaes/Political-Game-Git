@@ -2,13 +2,12 @@
  * A severe disaster reaches people through the outcome web, in a played world.
  *
  * A place is drawn from all 56 on a seed nobody chose (DISASTERS_WEB_SEED
- * names one). Places whose FEMA records show no disaster in the played window
- * with damage enough to read as severe in their town are passed over, named,
- * and drawing goes on. At the first place with one, the bench world is built
- * twice from the same seed: the treated world replays FEMA's declaration as
- * the game does; the control world is the same world with the disasters
- * engine switched off, so the declaration is never replayed. Both run to
- * 75 days after the incident began.
+ * names one). Places whose county's exposure builds no disaster in the played
+ * window, or builds one whose damage per resident would not read as severe,
+ * are passed over, named, and drawing goes on. At the first place with one,
+ * the bench world is built twice from the same seed: the treated world makes
+ * the disaster as the game does; the control world is the same world with
+ * the disasters engine switched off. Both run to 75 days after it began.
  *
  * Two links run on the disasters engine's own record (the severity on its
  * news event, read as `disaster.severe` by `severeDisasterReading`):
@@ -25,23 +24,19 @@
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { drawPlace } from "../../golden-path/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import declarations from "../../../src/core2/data/disasters/declarations.json" with { type: "json" };
-import households from "../../../src/core2/data/disasters/households.json" with { type: "json" };
 import severityData from "../../../src/core2/data/disasters/severity.json" with { type: "json" };
-import lookup from "../../../src/core2/data/places/place-lookup.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import type { IsoDate } from "../../../src/core2/kernel/brands";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
-import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { advanceCore } from "../../../src/core2/life";
 import {
   DISASTERS_MODULE_ID,
-  normalizedGovernmentName,
   severityOf,
 } from "../../../src/core2/modules/disasters";
+import { hazardDamage } from "../../../src/core2/national-disaster-record";
+import { drawStruckTown, type DrawnTown } from "../../support/town-disasters";
 import { ownedHomes } from "../../../src/core2/modules/housing";
 import { MOVES_MODULE_ID } from "../../../src/core2/modules/moves";
 import {
@@ -53,67 +48,34 @@ import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
 const seed = process.env.DISASTERS_WEB_SEED || randomBytes(20).toString("hex");
-/** The most places drawn before the test names every one it passed over and fails. */
-const MAX_DRAWS = 8000;
+/** The most struck towns drawn before the test names every one it passed over and fails. */
+const MAX_DRAWS = 40;
 /** Days after the incident begins that both worlds run: past the web's next monthly record and the moves engine's next review. */
 const RUN_DAYS = 75;
-/** The latest an incident may begin and leave RUN_DAYS inside the first year. */
-const LATEST_BEGIN_DAYS = 290;
+/** The latest month an incident may begin in and leave RUN_DAYS inside the first year. */
+const LATEST_BEGIN_MONTHS = 9;
 /** A disaster that reads this severe moves records by a share the test can tell from rounding. */
 const MIN_SEVERITY = 0.5;
-
-type DeclarationRow = [string, string, number, number, number];
-type TownFigures = [aid: number, damage: number, damagedHomes: number];
 
 const link = (key: string) => WEB_LINKS.find((row) => row.key === key)!;
 const HOME_VALUES = link("disaster-to-home-values");
 const OUT_MIGRATION = link("disaster-to-out-migration");
 
 interface Candidate {
-  readonly number: number;
-  readonly begins: string;
+  readonly month: string;
   readonly severity: number;
 }
 
 /**
- * From FEMA's records alone, the earliest disaster in the played window that
- * would read severe in the drawn place's town (any county of its state: the
- * opened world's own county decides).
+ * From the world's own figures alone, the severity the drawn town's first
+ * disaster would read at the hazard record's level: the hazard's damaged
+ * homes per resident on the severity ramp.
  */
-function screen(drawn: ReturnType<typeof drawPlace>): Candidate | undefined {
-  const usps = drawn.state.replace(/^US-/, "");
-  const start = gameStartDate();
-  const latest = addDays(start, LATEST_BEGIN_DAYS);
-  const town = normalizedGovernmentName(drawn.name.split(",")[0] ?? "");
-  const residents = placePopulation(drawn.key.replace(/^.*:/, ""), drawn.seed);
-  if (!residents) return undefined;
-  const byCounty = declarations.byCounty as unknown as Record<
-    string,
-    DeclarationRow[]
-  >;
-  const figures = households.byCountyDisaster as unknown as Record<
-    string,
-    Record<string, TownFigures>
-  >;
-  let best: Candidate | undefined;
-  for (const [county, , state] of lookup.counties.rows as [
-    string,
-    string,
-    string,
-  ][]) {
-    if (state !== usps) continue;
-    for (const row of [
-      ...(byCounty[county] ?? []),
-      ...(byCounty[`${county.slice(0, 2)}000`] ?? []),
-    ]) {
-      if (row[0] <= start || row[0] > latest) continue;
-      const homes = figures[`${county}|${row[4]}`]?.[town]?.[2] ?? 0;
-      const severity = severityOf(homes / residents);
-      if (severity >= MIN_SEVERITY && (!best || row[0] < best.begins))
-        best = { number: row[4], begins: row[0], severity };
-    }
-  }
-  return best;
+function screen(town: DrawnTown): Candidate | undefined {
+  const perResident =
+    hazardDamage(town.hazard)?.damagedHomesPerResident.value ?? 0;
+  const severity = severityOf(perResident);
+  return severity >= MIN_SEVERITY ? { month: town.month, severity } : undefined;
 }
 
 /** What a world kept, as plain data, so the first world can be let go before the second is built. */
@@ -216,7 +178,7 @@ function keep(core: CoreState): Kept {
 }
 
 function run(
-  drawn: ReturnType<typeof drawPlace>,
+  drawn: DrawnTown["place"],
   until: IsoDate,
   withoutDisasters: boolean,
 ): Kept {
@@ -262,15 +224,24 @@ describe("a severe disaster reaches home values and moving through the outcome w
       const bookkeeping = setBookkeeping(false);
       const passed: string[] = [];
       try {
-        for (let attempt = 0; attempt < MAX_DRAWS; attempt += 1) {
-          const drawn = drawPlace(seed, `law-wiring-disasters-web:${attempt}`);
-          const label = `${drawn.name} (draw ${attempt})`;
-          const found = screen(drawn);
+        for (let attempt = 0, skip = 0; attempt < MAX_DRAWS; attempt += 1) {
+          const town = drawStruckTown(seed, "law-wiring-disasters-web", {
+            months: LATEST_BEGIN_MONTHS,
+            maxDraws: 8000,
+            skip,
+          });
+          skip = town.draw + 1;
+          const drawn = town.place;
+          const label = town.where;
+          const found = screen(town);
           if (!found) {
-            passed.push(`${label}: no severe disaster in its FEMA records`);
+            passed.push(
+              `${label}: its ${town.hazard} disaster would not read severe`,
+            );
             continue;
           }
-          const until = addDays(makeIsoDate(found.begins), RUN_DAYS);
+          // The month's end, then the run's days.
+          const until = addDays(makeIsoDate(`${found.month}-28`), RUN_DAYS);
           const treated = run(drawn, until, false);
           if (!treated.event || treated.event.severity < MIN_SEVERITY) {
             passed.push(
@@ -395,12 +366,12 @@ describe("a severe disaster reaches home values and moving through the outcome w
           );
 
           console.log(
-            `disasters-web proof: ${drawn.name}, ${drawn.state}, seed ${seed}, draw ${attempt}: disaster ${found.number} began ${treated.event.date}, severity ${severity.toFixed(3)} on ${treated.event.id}; web ${web.id} at ${treated.date}: disaster.severe ${web.values["disaster.severe"]}, ${HOME_VALUES.key} ${web.effects[HOME_VALUES.key]!.toFixed(4)}, ${OUT_MIGRATION.key} ${web.effects[OUT_MIGRATION.key]!.toFixed(4)}; household ${household} home ${homeTreated} against ${homeControl} cents in the control world (x${(homeTreated / homeControl).toFixed(4)}, expected ${expectedValue.toFixed(4)} times the level's own step ${levelStep.toFixed(6)}) across ${ratios.length} owner households; ${person} pull factor ${leaving.toFixed(4)} against ${leavingControl.toFixed(4)} (x${(leaving / leavingControl).toFixed(4)}, expected ${expectedLeaving.toFixed(4)}) on ${record} across ${people.length} people`,
+            `disasters-web proof: ${drawn.name}, ${drawn.state}, seed ${seed}, draw ${town.draw}: a ${town.hazard} disaster began ${treated.event.date}, severity ${severity.toFixed(3)} on ${treated.event.id}; web ${web.id} at ${treated.date}: disaster.severe ${web.values["disaster.severe"]}, ${HOME_VALUES.key} ${web.effects[HOME_VALUES.key]!.toFixed(4)}, ${OUT_MIGRATION.key} ${web.effects[OUT_MIGRATION.key]!.toFixed(4)}; household ${household} home ${homeTreated} against ${homeControl} cents in the control world (x${(homeTreated / homeControl).toFixed(4)}, expected ${expectedValue.toFixed(4)} times the level's own step ${levelStep.toFixed(6)}) across ${ratios.length} owner households; ${person} pull factor ${leaving.toFixed(4)} against ${leavingControl.toFixed(4)} (x${(leaving / leavingControl).toFixed(4)}, expected ${expectedLeaving.toFixed(4)}) on ${record} across ${people.length} people`,
           );
           return;
         }
         throw new Error(
-          `no severe disaster in ${MAX_DRAWS} drawn places (seed ${seed}); passed over: ${passed.join("; ")}`,
+          `no severe disaster in ${MAX_DRAWS} struck towns (seed ${seed}); passed over: ${passed.join("; ")}`,
         );
       } finally {
         setBookkeeping(bookkeeping);

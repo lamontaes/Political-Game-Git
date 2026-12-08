@@ -3921,6 +3921,60 @@
       "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
+    },
+    {
+      "old": "src/core2/data/disasters/declarations.json",
+      "now": "src/core2/modules/disasters.ts makeWeather and src/core2/modules/national-events.ts generateMonth: the world's own disasters from each county's hazard exposure",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "src/core2/data/disasters/assistance.json",
+      "now": "src/core2/data/disasters/damage.json publicCostPerRepairDollar and countyShareOfPublicCost, read by src/core2/modules/disasters.ts declare under the law in force",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "src/core2/data/disasters/households.json",
+      "now": "src/core2/data/disasters/damage.json damagedHomesPerResident, repairShareOfValue and householdAidPerRepairDollar, applied to the town's own residents and homes",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/core2/tooling/fetch-disasters.ts",
+      "now": "src/core2/data/disasters/damage.json (the strengths, calibrated once; nothing is fetched)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/core2/tooling/build-disasters.ts",
+      "now": "src/core2/data/disasters/damage.json (the strengths, calibrated once; nothing is built from FEMA's tables)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/core2/tooling/build-disaster-severity.ts",
+      "now": "src/core2/data/disasters/severity.json (its two cutoffs kept as strengths)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/climate/build-hazard-history.mjs",
+      "now": "src/core2/data/climate/hazard-history.json (each county's exposure level by hazard and season, with no dates, titles or numbers)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/core2/tooling/disaster-damage-screen.ts",
+      "now": "tests/support/town-disasters.ts drawStruckTown: a test draws a town whose county's exposure builds a disaster",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
+    },
+    {
+      "old": "scripts/climate",
+      "now": "src/core2/data/climate/hazard-history.json (each county's exposure level by hazard and season; the folder held only its builder)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. Simulated disasters replace the real FEMA ones."
     }
   ]
 }

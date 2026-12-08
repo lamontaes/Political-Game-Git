@@ -1,9 +1,13 @@
+/**
+ * The town's disasters are the world's own (owner, Dec 7, 2026: "simulated
+ * disasters replace the real FEMA ones"). A world whose county's exposure
+ * builds a disaster begins it on its own day, pays the aid its law in force
+ * gives on the declaration, and the money balances; with no builder open the
+ * repairs go to the town's outside market.
+ */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import assistance from "../../../src/core2/data/disasters/assistance.json" with { type: "json" };
-import households from "../../../src/core2/data/disasters/households.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -11,23 +15,19 @@ import {
   damagedHomesOf,
   disasterAssistancePaid,
   disasterRepairsPaid,
-  normalizedGovernmentName,
   townDisasters,
-  townDisastersWithDamage,
 } from "../../../src/core2/modules/disasters";
 import { OUTSIDE_MARKET_KIND } from "../../../src/core2/opening-outside-market";
 import { coreAPI } from "../../../src/core2/state";
-import { townsWithDamage } from "../../../scripts/core2/tooling/disaster-damage-screen";
 import { generatedOpening } from "../../../src/core2/generated-world";
 import type { CoreState } from "../../../src/core2/types";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+} from "../../support/town-disasters";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
-// About one draw in 46 is a town whose records show homes damaged in the
-// first year, and most screened towns have the disaster in their opened world
-// (disasters-no-market.test.ts measures both), so these bounds all miss only
-// by a vanishing chance and fail naming every opened town when they do.
-const EDGE_DRAWS = 2000;
-const EDGE_OPENED = 10;
+const MONTHS = 12;
 
 const total = (core: CoreState) =>
   [...core.people.values(), ...core.organizations.values()].reduce(
@@ -39,139 +39,100 @@ const total = (core: CoreState) =>
     0,
   );
 
-/** Draw places from the seed until one has a disaster beginning in the world's first year. */
-function worldWithFirstYearDisaster() {
-  let core: CoreState | undefined,
-    due: ReturnType<typeof townDisasters> = [];
-  let where = "",
-    opened = "",
-    yearEnd = "";
-  for (let draw = 0; draw < 12 && !due.length; draw++) {
-    const place = drawPlace(`${seed}:${draw}`, "core2-disasters");
-    where = `${place.name}, ${place.state} (draw ${draw})`;
-    core = createLifeCore(
-      generatedOpening(place, {
+describe(`the world's disasters in the town (seed ${seed})`, () => {
+  it("begins on the world's own day, pays the aid the law gives, and balances", () => {
+    const town = drawStruckTown(seed, "core2-disasters", {
+      months: MONTHS,
+      maxDraws: 400,
+    });
+    const core = createLifeCore(
+      generatedOpening(town.place, {
         twoLevel: true,
         settings: { population: 1500 },
       }),
     );
-    opened = core.date;
-    const end = new Date(`${opened}T00:00:00Z`);
-    end.setUTCFullYear(end.getUTCFullYear() + 1);
-    end.setUTCDate(end.getUTCDate() - 1);
-    yearEnd = end.toISOString().slice(0, 10);
-    due = townDisasters(coreAPI(core)).filter(
-      (row) => row.begins > opened && row.begins <= yearEnd,
-    );
-  }
-  if (!core || !due.length)
-    throw new Error(`no first-year disaster in 12 draws; last ${where}`);
-  return { core, due, where, opened, yearEnd };
-}
-
-describe(`disasters from the record (seed ${seed})`, () => {
-  it("happens on FEMA's dates, pays the obligated assistance, and balances", () => {
-    // Draw places from the seed until one has a disaster beginning in the
-    // world's first year (any of the 56 places can be drawn; most years most
-    // counties have none).
-    const { core, due, where, opened, yearEnd } = worldWithFirstYearDisaster();
     const api = coreAPI(core);
+    const opened = core.date;
     const start = total(core);
-    advanceCore(core, yearEnd);
+    const disaster = playToTownDisaster(core, MONTHS + 3, town.where);
+    const where = `${town.where}: disaster ${disaster.number}`;
+    const end = addDays(makeIsoDate(disaster.declared), 1);
+    advanceCore(core, end);
+    const due = townDisasters(api).filter(
+      (row) => row.begins > opened && row.begins <= end,
+    );
     const events = [...core.durableLog.values()].filter(
       (row) => row.kind === "hazard.disaster",
     );
-    console.log(
-      `disasters in ${where}: ${events.length} events in the first year, ${disasterAssistancePaid(api).length} payments, ${disasterRepairsPaid(api).length} repairs`,
-    );
-    // One public, newsworthy event per declared disaster begun in the year.
-    expect(events.length).toBe(due.length);
-    for (const row of events) {
-      expect(row.date > opened && row.date <= yearEnd).toBe(true);
-      expect(row.facts?.disasterNumber).toBeDefined();
-    }
-    // Assistance declared in the year is paid in full, never more than FEMA
-    // obligated in the county, and money balances.
-    const rows = assistance.byCountyDisaster as Record<
-      string,
-      { county: number; towns: Record<string, number> }
-    >;
-    const homes = households.byCountyDisaster as unknown as Record<
-      string,
-      Record<string, [number, number, number]>
-    >;
-    const most = (disaster: number, at: 0 | 1) =>
-      Math.max(
+    // One public, newsworthy event per disaster begun, on its day.
+    expect(events.length, where).toBe(due.length);
+    for (const row of due)
+      expect(
+        events.find(
+          (event) => event.facts?.disasterNumber === String(row.number),
+        )?.date,
+        where,
+      ).toBe(row.begins);
+    // What was paid is the aid each disaster's record gives, and no more.
+    for (const row of due.filter((one) => one.declared < end)) {
+      const paid = disasterAssistancePaid(api).filter(
+        (one) => one.disaster === row.number,
+      );
+      const households = damagedHomesOf(api, row.number).reduce(
+        (n, home) => n + home.aidMinor,
         0,
-        ...Object.entries(homes)
-          .filter(([key]) => key.endsWith(`|${disaster}`))
-          .flatMap(([, towns]) => Object.values(towns).map((row) => row[at])),
       );
-    for (const row of disasterAssistancePaid(api)) {
-      if (
-        row.orgId.startsWith("cash:residents:") ||
-        damagedHomesOf(api, row.disaster).some(
-          (home) =>
-            home.headId && api.accounts().main(home.headId) === row.orgId,
-        )
-      ) {
-        // Households: never more than FEMA approved in any one town.
-        expect(row.cents).toBeLessThanOrEqual(most(row.disaster, 0));
-        continue;
-      }
-      const county = Object.entries(rows).find(([key]) =>
-        key.endsWith(`|${row.disaster}`),
+      const cents = paid.reduce((n, one) => n + one.cents, 0);
+      expect(cents, `${where}: disaster ${row.number}`).toBeLessThanOrEqual(
+        households +
+          Math.round((row.publicCostMinor ?? 0) * (row.federalShare ?? 0)) +
+          1,
       );
-      expect(county).toBeDefined();
-      const cap =
-        county![1].county +
-        Object.values(county![1].towns).reduce((n, v) => n + v, 0);
-      expect(row.cents).toBeLessThanOrEqual(cap);
     }
-    // Repairs: never more than the damage FEMA inspected in any one town.
-    for (const row of disasterRepairsPaid(api))
-      expect(row.cents).toBeLessThanOrEqual(most(row.disaster, 1));
-    expect(total(core)).toBe(start);
-  }, 300_000);
+    for (const row of disasterRepairsPaid(api)) {
+      const owed = damagedHomesOf(api, row.disaster).reduce(
+        (n, home) => n + home.repairsOwedMinor,
+        0,
+      );
+      expect(row.cents, where).toBeLessThanOrEqual(owed);
+    }
+    expect(total(core), where).toBe(start);
+    process.stdout.write(
+      `town disasters: ${where}; ${events.length} begun by ${core.date}, ${disasterAssistancePaid(api).length} payments, ${disasterRepairsPaid(api).length} repairs\n`,
+    );
+  }, 900_000);
 
   it("pays repairs to the town's outside market when no builder is open", () => {
-    // Draws from all 56; a draw whose state's FEMA figures show no town with
-    // homes damaged in the world's first year is passed over unopened. In an
-    // opened town with such a disaster due, the builders of the town are
+    // Draws from all 56; a town whose county builds no disaster within the
+    // year is passed over unopened. In the opened town the builders are
     // closed to a trade other than building on the eve of the declaration,
     // so the repairs have only the town's outside market to go to.
     const tried: string[] = [];
-    let opened = 0;
-    let draw = 0;
-    for (; draw < EDGE_DRAWS && opened < EDGE_OPENED; draw++) {
-      const place = drawPlace(`${seed}:edge:${draw}`, "core2-disasters");
-      const name = normalizedGovernmentName(place.name.split(",")[0] ?? "");
-      if (!townsWithDamage(place.state.replace(/^US-/, "")).has(name)) continue;
-      opened += 1;
-      const where = `${place.name}, ${place.state} (seed ${seed}:edge:${draw})`;
+    for (let skip = 0, opened = 0; opened < 6; opened++) {
+      const town = drawStruckTown(seed, "core2-disasters-edge", {
+        months: MONTHS,
+        maxDraws: 2000,
+        skip,
+      });
+      skip = town.draw + 1;
       // The player's own world: every module the bench installs.
-      const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      const { core } = buildBenchWorld(town.place.seed, gameStartDate(), {
         twoLevel: true,
-        placeKey: place.key,
+        placeKey: town.place.key,
       });
       const api = coreAPI(core);
-      const yearEnd = addDays(makeIsoDate(core.date), 365);
-      const disaster = townDisastersWithDamage(api)
-        .filter((row) => row.declared > core.date && row.declared <= yearEnd)
-        .sort((x, y) => x.declared.localeCompare(y.declared))[0];
-      // Progress, so a long draw that stops can be diagnosed from the log.
-      process.stdout.write(
-        `disaster repairs draw ${draw}: ${where}; ${disaster ? `disaster ${disaster.number} damaging homes, declared ${disaster.declared}` : "no damaged-home disaster in the year"}\n`,
-      );
-      if (!disaster) {
-        tried.push(`${where}: no damaged-home disaster in the year`);
+      const disaster = playToTownDisaster(core, MONTHS + 3, town.where);
+      const where = `${town.where}: disaster ${disaster.number}`;
+      const eve = addDays(makeIsoDate(disaster.declared), -1);
+      if (eve > core.date) advanceCore(core, eve);
+      if (!damagedHomesOf(api, disaster.number).length) {
+        tried.push(`${where}: no owners' homes damaged`);
         continue;
       }
-      advanceCore(core, addDays(makeIsoDate(disaster.declared), -1));
       // The repairs are paid where the player lives on the day.
-      const town = core.people.get(core.playerId ?? "")?.placeId;
+      const home = core.people.get(core.playerId ?? "")?.placeId;
       const market = [...core.organizations.values()].find(
-        (org) => org.kind === OUTSIDE_MARKET_KIND && org.placeId === town,
+        (org) => org.kind === OUTSIDE_MARKET_KIND && org.placeId === home,
       );
       if (!market) {
         tried.push(`${where}: no outside market recorded for the town`);
@@ -181,26 +142,13 @@ describe(`disasters from the record (seed ${seed})`, () => {
         if (org.classification === "enterprise:construction")
           (org as { classification?: string }).classification =
             "enterprise:other";
-      advanceCore(core, yearEnd);
+      advanceCore(core, addDays(makeIsoDate(disaster.declared), 1));
       const payee = api.accounts().main(market.id);
       const repairs = disasterRepairsPaid(api).filter(
         (row) => row.disaster === disaster.number && row.cents > 0,
       );
-      expect(
-        repairs.length,
-        `${where}: disaster ${disaster.number} paid repairs`,
-      ).toBeGreaterThan(0);
-      const event = [...core.durableLog.values()].find(
-        (row) =>
-          row.kind === "hazard.disaster" &&
-          Number(row.facts?.disasterNumber) === disaster.number,
-      );
-      expect(
-        event,
-        `${where}: disaster ${disaster.number} record`,
-      ).toBeDefined();
-      for (const row of repairs)
-        expect(row.to, `${where}: disaster ${row.disaster} payee`).toBe(payee);
+      expect(repairs.length, `${where}: paid repairs`).toBeGreaterThan(0);
+      for (const row of repairs) expect(row.to, `${where}: payee`).toBe(payee);
       // The payment is in the journal: the payee's account took in at least
       // what the repairs paid.
       const credited = core.cashJournal.totalsByAccount.get(payee);
@@ -210,12 +158,12 @@ describe(`disasters from the record (seed ${seed})`, () => {
       );
       expect(core.cashJournal.latestByAccount.get(payee), where).toBeDefined();
       process.stdout.write(
-        `disaster repairs to the outside market: ${where}; disaster ${event!.id}; repair ${disaster.number} ${paid} cents to ${payee}; journal ${core.cashJournal.latestByAccount.get(payee)?.id ?? ""}; ${draw + 1} draws, ${opened} opened\n`,
+        `disaster repairs to the outside market: ${where}; ${paid} cents to ${payee}; journal ${core.cashJournal.latestByAccount.get(payee)?.id ?? ""}; draw ${town.draw}\n`,
       );
       return;
     }
     throw new Error(
-      `no damaged-home disaster paid repairs to an outside market in ${opened} opened places of ${draw} draws (seed ${seed}):\n${tried.join("\n")}`,
+      `no town disaster paid repairs to an outside market (seed ${seed}):\n${tried.join("\n")}`,
     );
-  }, 600_000);
+  }, 1_800_000);
 });
