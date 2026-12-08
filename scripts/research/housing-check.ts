@@ -15,8 +15,8 @@
  * - foreclosure: foreclosure.json's national and state average days to
  *   complete are ATTOM's latest published figures, and its statute fields
  *   match the reads (data/research/world/foreclosure-reads-2026.json).
- * - shelter beds: the nation's beds per 10,000 in shelter-beds.json is the
- *   HUD 2025 HIC's, each state's year-round beds over its population is the
+ * - shelter beds (calibration only; the game's beds grow from its own
+ *   homelessness): each state's year-round beds over its population is the
  *   rate its file records, and its city rows sum to its total
  *   (data/research/world/hud-hic-2025-beds-by-city.json).
  * - mortgages: the county rows of ACS B25038 and B25027 sum to their
@@ -33,7 +33,6 @@
 import housing from "../../src/core2/data/housing/housing.json" with { type: "json" };
 import { EVICTION_STEPS } from "../../src/core2/modules/housing";
 import foreclosureData from "../../src/core2/data/housing/foreclosure.json" with { type: "json" };
-import shelterData from "../../src/core2/data/housing/shelter-beds.json" with { type: "json" };
 import evictionReads from "../../data/research/world/eviction-statute-reads-2026.json" with { type: "json" };
 import prIndex from "../../data/research/world/fhfa-hpi-pr-2026q2.json" with { type: "json" };
 import foreclosureReads from "../../data/research/world/foreclosure-reads-2026.json" with { type: "json" };
@@ -221,10 +220,8 @@ function checkShelterBeds(): void {
     if (rate !== row.bedsPer10k)
       fail(`shelter: ${usps} rate ${row.bedsPer10k} in the HIC file, ${rate}`);
   }
-  if (shelterData.nationalBedsPer10k !== hic.national.bedsPer10k)
-    fail("shelter: national rate differs from the HIC");
   console.log(
-    `shelter beds: the game's national rate matches the 2025 HIC; ${cities} city rows for a builder's beds-by-place.`,
+    `shelter beds: the 2025 HIC state rows add up; ${cities} city rows to calibrate the world's beds against.`,
   );
 }
 

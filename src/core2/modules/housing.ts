@@ -115,6 +115,7 @@ import {
   placeRemovedHousehold,
   removeCountedHousehold,
   reviewHomeless,
+  reviewShelterBeds,
 } from "../housing-homeless";
 import type {
   CoreAPI,
@@ -1074,6 +1075,8 @@ function scheduleReview(api: CoreAPI): void {
  */
 function rehouse(api: CoreAPI): void {
   const c = core(api);
+  // The month's beds first, so a household placed this month meets them.
+  reviewShelterBeds(api);
   const offers = new Map<string, CompletedRentalOffer>();
   // Each town's typical rent, read once until the review writes anything (a
   // lease, a status, a move): only a write can change the dwellings, leases
@@ -2937,6 +2940,7 @@ export const HOUSING_MODULE: PreStartModule = {
       occupancy: { indexes: { byProject: { fields: ["projectId"] } } },
       moves: {},
       statuses: { indexes: { byPlace: { fields: ["placeId"] } } },
+      shelterBeds: {},
       foreclosures: {
         indexes: { openByMortgage: { fields: ["mortgageId", "open"] } },
       },
