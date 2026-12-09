@@ -3278,27 +3278,27 @@
       "key": "outline-theme.answer.inaugural-i-m-a-no-on-that",
       "move": "answer",
       "kind": "spoken",
-      "text": "I'm a no on that. {belief-sentence}",
+      "text": "I'm a no on that, because {belief}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-state",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         }
       ],
@@ -3348,27 +3348,27 @@
       "key": "outline-theme.answer.inaugural-i-m-a-yes-on-that",
       "move": "answer",
       "kind": "spoken",
-      "text": "I'm a yes on that. {belief-sentence}",
+      "text": "I'm a yes on that, because {belief}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-state",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
@@ -4944,27 +4944,27 @@
       "key": "outline-theme.stand.inaugural-i-don-t-agree",
       "move": "stand",
       "kind": "spoken",
-      "text": "I don't agree. {belief-sentence}",
+      "text": "I don't agree, because {belief}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-state",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         }
       ],
@@ -4979,27 +4979,27 @@
       "key": "outline-theme.stand.inaugural-i-see-it-the-other-way",
       "move": "stand",
       "kind": "spoken",
-      "text": "I see it the other way. {belief-sentence}",
+      "text": "I see it the other way, because {belief}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-state",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence"],
+          "requiresFacts": ["belief"],
           "excludesFacts": []
         }
       ],
@@ -5147,27 +5147,27 @@
       "key": "outline-theme.answer.inaugural-yes",
       "move": "answer",
       "kind": "spoken",
-      "text": "Yes. {belief-sentence}",
+      "text": "Yes, because {belief}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-state",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
