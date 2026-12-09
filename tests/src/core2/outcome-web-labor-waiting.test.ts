@@ -37,7 +37,8 @@ const WAITING = {
  * keeps it as a topic, and the term read names it as an area an official's
  * term is graded on (it reads the outcome's value, never multiplies an
  * engine's rate by the link), and the registry of output numbers lists it as
- * the figure the web reads as a cause and the Metrics screen shows.
+ * the figure the web reads as a cause and the Metrics screen shows; the
+ * opening's past months record the town's rate as history.
  */
 const OTHER_USES: Readonly<Record<string, readonly string[]>> = {
   "labor.unemployment-pct": [
@@ -45,6 +46,7 @@ const OTHER_USES: Readonly<Record<string, readonly string[]>> = {
     "src/core2/data/news/outcome-news.json",
     "src/core2/data/term-read/areas.json",
     "src/core2/data/output-numbers.json",
+    "src/core2/labor-past.ts",
   ],
 };
 
@@ -170,7 +172,7 @@ describe("labor links whose cause nothing in the game produces", () => {
     expect(category.policies).toEqual([]);
   });
 
-  it("only counted moves reads the law that admits more immigrants, and no engine reads the web's dial for it", () => {
+  it("only the country law (where people from abroad arrive) reads the law that admits more immigrants, and no engine reads the web's dial for it", () => {
     const question = link("more-immigration-to-workforce").from.replace(
       /^law:/,
       "",
@@ -182,7 +184,7 @@ describe("labor links whose cause nothing in the game produces", () => {
     // admissions); the web link's own dial, and so its labor effect, is not.
     const engines = (text: string) =>
       naming(text).filter((path) => path.endsWith(".ts"));
-    expect(engines(question)).toEqual(["src/core2/modules/counted-moves.ts"]);
+    expect(engines(question)).toEqual(["src/core2/country-law.ts"]);
     expect(engines("immigration-admission")).toEqual([]);
   });
 
