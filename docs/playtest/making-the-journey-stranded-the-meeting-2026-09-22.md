@@ -52,7 +52,7 @@ no record of it.
 
 ## The fix
 
-`src/presentation/venue-activity.ts`: arriving is recorded the same way
+`src/presentation/venue-activity.ts` (removed): arriving is recorded the same way
 whichever control was pressed. The arrival event is now one function,
 `recordJourneyArrival`, called from both branches; performing a travel activity
 on its own looks up the destination it was booked for through the same
@@ -61,7 +61,7 @@ against it. No new route, no invented place, same adapters, same event key —
 so a destination that was never authored a journey is still refused exactly as
 before.
 
-`src/presentation/journey-then-destination.test.ts` holds it, in Springfield
+`src/presentation/journey-then-destination.test.ts` (removed) holds it, in Springfield
 and Baltimore. Without the fix both fail on the walk's own sentence, "The
 current location is not recorded"; with it the meeting is performable and
 completes.
