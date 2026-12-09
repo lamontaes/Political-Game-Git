@@ -71,7 +71,8 @@ import {
   type GovernmentRow,
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import { awaitedRateOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
+import { sizeIn, WEB_LINKS } from "./outcome-web-model";
+import { deathCauseRate } from "./death-cause";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import {
   CRIME_TYPES,
@@ -776,13 +777,34 @@ function officersPer1000(
 
 /**
  * The opening month's row: the town's police stand at the officers its own
- * police line employs, and no minor arrest has been made yet. The outcome web
- * reads this as the level every later change is measured from.
+ * police line employs, and the minor arrests run at the rate those officers'
+ * paid hours make over the town's people (lowLevelStreams), though none has
+ * been made yet. The outcome web reads this as the level every later change
+ * is measured from.
  */
 export function openingSafetyMonth(api: CoreAPI): void {
   if (!api.state.modules.has(LAWS_MODULE_ID)) return;
   const chain = lawChain(api);
   const census = takeCensus(api);
+  const month = monthOf(api.state.date);
+  const patrol =
+    patrolMonth(api, chain.townPlaceId, month) ??
+    patrolToday(api, chain.townPlaceId);
+  const opening: Tally = {
+    arrests: 0,
+    patrolHours: fundedPoliceHours(patrol),
+    patrolRecordId: patrol?.id ?? "",
+    hoursPerReport: 0,
+    lowLevelArrests: 0,
+    lowLevelRatePer1000: 0,
+    juvenileCases: 0,
+    detained: 0,
+    convicted: 0,
+    incarcerated: 0,
+    jailDays: 0,
+    detainerHolds: 0,
+  };
+  if (census.people12) lowLevelStreams(api, census, month, opening);
   table(api, "months").put({
     id: `safety:opening`,
     month: monthOf(api.state.date),
@@ -799,7 +821,7 @@ export function openingSafetyMonth(api: CoreAPI): void {
     patrolRecordId: "",
     hoursPerReport: 0,
     lowLevelArrests: 0,
-    lowLevelRatePer1000: 0,
+    lowLevelRatePer1000: opening.lowLevelRatePer1000,
     juvenileCases: 0,
     detained: 0,
     convicted: 0,
@@ -2114,17 +2136,12 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
   return incidents;
 }
 
-/** A measure the outcome web keeps for the place, or this world's starting level where it keeps none. */
-function webRate(
-  api: CoreAPI,
-  placeId: string,
-  stateKey: string,
-  measure: string,
-): number {
+/** A measure the outcome web keeps for the place, or the death-cause engine's own rate where it keeps none (deathCauseRate). */
+function webRate(api: CoreAPI, placeId: string, measure: string): number {
   const web = api.state.modules.has(OUTCOME_WEB_MODULE_ID)
     ? placeOutcome(api, placeId, measure)
     : undefined;
-  return web?.value ?? awaitedRateOf(measure, stateKey).value;
+  return web?.value ?? deathCauseRate(measure);
 }
 
 /**
@@ -2144,23 +2161,11 @@ function youthHarm(
     census.groups.reduce((n, g) => n + g.youthTeens, 0) +
     youthCount(api, safetyParameter("youthSuicideAgeFrom"));
   const deaths =
-    (webRate(
-      api,
-      census.placeId,
-      census.stateKey,
-      "health.youth-firearm-deaths",
-    ) *
-      youth) /
+    (webRate(api, census.placeId, "health.youth-firearm-deaths") * youth) /
     100000 /
     months;
   const suicides =
-    (webRate(
-      api,
-      census.placeId,
-      census.stateKey,
-      "health.youth-firearm-suicide",
-    ) *
-      teens) /
+    (webRate(api, census.placeId, "health.youth-firearm-suicide") * teens) /
     100000 /
     months;
   // stopgapId: SG-LAW-justice-youth-firearm-harm

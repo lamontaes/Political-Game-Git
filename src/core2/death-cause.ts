@@ -21,6 +21,7 @@
 import causeData from "./data/health/death-causes.json" with { type: "json" };
 import { conditionShare, MIDDLE_CAUSES, packCondition } from "./condition-pack";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
+import { keptDeathCauses } from "./outcome-web-model";
 import { webDayCache, webReach, type Subject } from "./outcome-web-reach";
 import { registerWorldMapPart } from "./snapshot";
 import type { CoreAPI, CoreState } from "./types";
@@ -31,6 +32,7 @@ export const OVERDOSE_CAUSE = "drug-overdose";
 export const DEATH_CAUSE_FACT_KEY = "causeOfDeath";
 export const SUBSTANCE_CONDITION = "substance-use-disorder";
 const HALF = 2;
+const PER_HUNDRED_THOUSAND = 100_000;
 /** The age the condition and rising shapes are measured from. */
 const SHAPE_AGE = 30;
 
@@ -135,6 +137,28 @@ function hazardAt(hazard: Hazard, whole: number, holds: number): number {
             ))
       );
   }
+}
+
+/**
+ * A kept outcome's rate per 100,000 people a year as this engine's own
+ * hazards make it: each cause the outcome counts (outcome-web.json
+ * `deathCauses`), at each whole age it counts weighted alike, before the web
+ * moves any. The outcome web opens the youth firearm measures here, and the
+ * public-safety engine reads it where the web keeps none. Zero for an outcome
+ * this engine does not make.
+ */
+export function deathCauseRate(measure: string): number {
+  const counted = keptDeathCauses(measure);
+  if (!counted) return 0;
+  const rows = CAUSES.filter((cause) => counted.causes.includes(cause.id));
+  let sum = 0,
+    ages = 0;
+  for (let whole = counted.ages.min; whole < counted.ages.max; whole += 1) {
+    ages += 1;
+    for (const cause of rows)
+      sum += hazardAt(cause.hazard, whole, countedHolding(cause.hazard, whole));
+  }
+  return ages ? (sum / ages) * PER_HUNDRED_THOUSAND : 0;
 }
 
 /** The share of people at an age holding a condition-kind cause's condition, from the pack's own onset model. */

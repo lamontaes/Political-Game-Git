@@ -11,12 +11,10 @@
  * factor: the research's floors and ceilings are checks on a finished run.
  */
 import web from "../../data/research/outcome-web/links.json" with { type: "json" };
-import awaited from "../../data/research/outcome-web/place-outcome-bases-2024.json" with { type: "json" };
 import local from "./data/outcome-web/outcome-web.json" with { type: "json" };
 import coverageData from "./data/outcome-web/coverage.json" with { type: "json" };
 import { GOV_MEASURES } from "./gov-measure-keys";
 import { OUTPUT_NUMBERS, type OutputNumber } from "./output-numbers";
-import type { Source } from "./types";
 
 export type Shape =
   | { readonly kind: "linear" }
@@ -121,8 +119,10 @@ export const WEB_SETTINGS = local;
  * `openingWhy`): an engine's own record (`engine`, `own-record` and the
  * world-metrics and jobs readers in modules/outcome-web.ts), an index of 100
  * at the place's own opening where no engine keeps the outcome yet (`index`),
- * zero for a level that counts only what its causes added (`zero`), or the
- * published rate an engine still starts from (`awaited`).
+ * zero for a level that counts only what its causes added (`zero`), the
+ * school engine's own cohort share from its students' standing (`school`), or
+ * the death-cause engine's own hazard over the ages the outcome counts
+ * (`death-cause`).
  */
 export type Opening =
   | "engine"
@@ -133,7 +133,8 @@ export type Opening =
   | "median-hourly"
   | "index"
   | "zero"
-  | "awaited";
+  | "school"
+  | "death-cause";
 
 interface KeptDefinition {
   readonly name?: string;
@@ -142,22 +143,13 @@ interface KeptDefinition {
   /** What an index stands in for, until an engine makes the outcome's level in its own unit. */
   readonly standsFor?: string;
   readonly opening: Opening;
+  /** A `death-cause` opening: the death causes it counts and the ages (the upper one not counted). */
+  readonly deathCauses?: readonly string[];
+  readonly ages?: { readonly min: number; readonly max: number };
 }
 
 const KEPT = local.keptOutcomes as unknown as Readonly<
   Record<string, KeptDefinition>
->;
-const AWAITED = awaited.measures as unknown as Readonly<
-  Record<
-    string,
-    {
-      readonly unit: string;
-      readonly national?: number;
-      readonly places?: Readonly<Record<string, number>>;
-      readonly estimatedFrom?: string;
-      readonly source: string | Source;
-    }
-  >
 >;
 /**
  * Causes measured from a level that is zero by definition (a line above its
@@ -252,48 +244,18 @@ export function causeAvailable(measure: string): boolean {
 }
 
 /**
- * The published rate an engine still starts from, for the few kept outcomes
- * whose engines read an absolute rate and do not yet make their own (school
- * proficiency and graduation, police per 1,000, low-level arrests and youth
- * firearm deaths; stopgap SG-WEB-absolute-rates-await-engines). Every other
- * outcome's opening is made by the world (modules/outcome-web.ts).
+ * The death causes and ages a kept outcome counts, for an outcome whose
+ * opening level is the death-cause engine's own hazard (`death-cause`):
+ * firearm deaths of people 1 to 19, firearm suicides of people 10 to 19.
  */
-export function awaitedRateOf(
-  measure: string,
-  stateKey: string,
-): { readonly value: number; readonly source: Source } {
-  const row = AWAITED[measure];
-  if (!row)
-    throw new Error(`${measure} opens from the world, not a published rate.`);
-  const cited: Source =
-    typeof row.source === "string"
-      ? { tag: "SOURCED", citation: row.source, asOf: awaited.calibratedAt }
-      : row.source;
-  const own = row.places?.[stateKey];
-  if (own !== undefined) return { value: own, source: cited };
-  if (row.national !== undefined)
-    return {
-      value: row.national,
-      source: {
-        ...cited,
-        tag: "ESTIMATED",
-        estimatedFrom:
-          row.estimatedFrom ?? "The national level; no level for this place.",
-      },
-    };
-  const values = Object.values(row.places ?? {}).sort((a, b) => a - b);
-  const middle = Math.floor(values.length / 2);
-  return {
-    value:
-      values.length % 2
-        ? values[middle]!
-        : (values[middle - 1]! + values[middle]!) / 2,
-    source: {
-      ...cited,
-      tag: "ESTIMATED",
-      estimatedFrom: `The median of the ${values.length} places the source reports; ${stateKey} is not among them.`,
-    },
-  };
+export function keptDeathCauses(measure: string): {
+  readonly causes: readonly string[];
+  readonly ages: { readonly min: number; readonly max: number };
+} | null {
+  const kept = KEPT[measure];
+  return kept?.opening === "death-cause" && kept.deathCauses && kept.ages
+    ? { causes: kept.deathCauses, ages: kept.ages }
+    : null;
 }
 
 /**
