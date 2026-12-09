@@ -215,7 +215,7 @@
       "key": "outline-local.creed.i-think-i-always-have",
       "move": "creed",
       "kind": "spoken",
-      "text": "I think {belief}. I always have.",
+      "text": "I think {belief}, and I always have.",
       "uses": [
         {
           "subject": "town-address",
@@ -791,27 +791,27 @@
       "key": "outline-local.answer.no",
       "move": "answer",
       "kind": "spoken",
-      "text": "No. {belief-sentence}",
+      "text": "No, since {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         }
       ],
@@ -826,27 +826,27 @@
       "key": "outline-local.answer.put-me-down-as-a-no",
       "move": "answer",
       "kind": "spoken",
-      "text": "Put me down as a no. {belief-sentence}",
+      "text": "Put me down as a no, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         }
       ],
@@ -969,27 +969,27 @@
       "key": "outline-local.answer.put-me-down-as-a-yes",
       "move": "answer",
       "kind": "spoken",
-      "text": "Put me down as a yes. {belief-sentence}",
+      "text": "Put me down as a yes, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
