@@ -4,8 +4,13 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { coreAPI } from "../../../src/core2/state";
-import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { coreAPI, resolveOperation } from "../../../src/core2/state";
+import {
+  addDays,
+  ageOnDate,
+  makeIsoDate,
+} from "../../../src/core2/kernel/dates";
+import { advanceCore } from "../../../src/core2/life";
 import { actHours, openDayHours } from "../../../src/core2/day-hours";
 import {
   currentWeeklyWorkMinutes,
@@ -14,7 +19,7 @@ import {
 } from "../../../src/core2/work-reads";
 import { dependentNeed } from "../../../src/core2/day-hours";
 import { parameter } from "../../../src/core2/parameters";
-import type { PersonState } from "../../../src/core2/types";
+import type { CoreModule, PersonState } from "../../../src/core2/types";
 
 // Each person's day comes from their own causes (owner, Dec 7: "Every number
 // comes from the world's own simulation"): sleep from the work their week
@@ -88,7 +93,6 @@ describe(`each person's day from their own causes (${where})`, () => {
     expect(rest, where).toBeGreaterThan(ATUS_2025.leisure.low);
     expect(rest, where).toBeLessThan(ATUS_2025.leisure.high);
     for (const [key, survey] of [
-      ["socialHours", ATUS_2025.socializing],
       ["civicHours", ATUS_2025.volunteering],
       ["lookupHours", ATUS_2025.governmentServices],
     ] as const) {
@@ -133,17 +137,43 @@ describe(`each person's day from their own causes (${where})`, () => {
       actHours(api, person, rest, undefined, open),
     );
     const visit = act("socialHours");
+    // Only sociability set, so no other trait already holds the lean at
+    // its limit (a person whose other traits do would visit as long either way).
     const warm: PersonState = {
       ...person,
-      traits: { ...person.traits, "people-mind-v1:sociability": 2 },
+      traits: { "people-mind-v1:sociability": 2 },
     };
     const cool: PersonState = {
       ...person,
-      traits: { ...person.traits, "people-mind-v1:sociability": -2 },
+      traits: { "people-mind-v1:sociability": -2 },
     };
     expect(actHours(api, warm, visit, undefined, open)).toBeGreaterThan(
       actHours(api, cool, visit, undefined, open),
     );
     expect(p("actLengthTraitWeight")).toBeGreaterThan(0);
   });
+
+  it("the visits people make land near the survey's socializing hours", () => {
+    // Owner, Dec 9 ("Yes, make both"): the survey's socializing time is per
+    // person who socialized that day, so it is checked against the visits the
+    // world's people make as they play, not every adult's open day.
+    let visits = 0;
+    let hours = 0;
+    const contact = resolveOperation(core, "effectHandlers", "contact")!;
+    const counter: CoreModule = {
+      id: "day-hours-visit-counter",
+      effectHandlers: {
+        contact: (moduleApi, actorId, chosen, ...rest) => {
+          visits += 1;
+          hours += chosen.effortHours ?? 0;
+          return contact(moduleApi, actorId, chosen, ...rest);
+        },
+      },
+    };
+    core.modules = new Map([[counter.id, counter], ...core.modules]);
+    advanceCore(core, addDays(makeIsoDate(core.date), 30));
+    expect(visits, where).toBeGreaterThan(0);
+    expect(hours / visits, where).toBeGreaterThan(ATUS_2025.socializing * 0.7);
+    expect(hours / visits, where).toBeLessThan(ATUS_2025.socializing * 1.3);
+  }, 600_000);
 });

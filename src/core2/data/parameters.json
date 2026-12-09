@@ -8466,10 +8466,10 @@
     "citation": "How much of a person's open day (day-hours.ts openDayHours: the day less their sleep, their job's hours over its week and their own and their home's upkeep) a rest takes. Fitted once so a played world's people average near the leisure the BLS American Time Use Survey 2025 Table 3 reports for everyone 15 and over; that figure is the band in tests/src/core2/day-hours.test.ts. After the fit a person with a long work week or a big household rests less. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
   },
   "socialOpenDayShare": {
-    "value": 0.186,
+    "value": 0.246,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "How much of a person's open day a visit with someone they know takes (day-hours.ts). Fitted once so a played world's adults average near the socializing time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+    "citation": "How much of a person's open day a visit with someone they know takes (day-hours.ts). Fitted so the visits a played world's people make average near the socializing time per participant-day of the BLS American Time Use Survey 2025 Table 1 (1.92 hours); the survey counts only people who socialized that day, so the fit is to visits made, not to every adult. Refitted Dec 9, 2026 on seven drawn places played 60 days (Atkins, Iowa, m0-07-a; Saugatuck, Michigan; Ty Ty, Georgia; Wabbaseka, Arkansas; Jeffersontown, Kentucky; Billington Heights, New York; Royal, Iowa; seeds fit-a to fit-f): at 0.186 their visits averaged 1.45 hours (1.35 to 1.62). The check is in tests/src/core2/day-hours.test.ts."
   },
   "civicOpenDayShare": {
     "value": 0.2,
