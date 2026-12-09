@@ -59,7 +59,7 @@ seat and for an Assembly seat alike:
 
 > **· 28 DAYS TO GO** — Running against _one named person_.
 
-The cause is two lines, in `src/presentation/campaign-projection.ts`, inside
+The cause is two lines, in `src/presentation/campaign-projection.ts` (removed), inside
 `fileForOffice`:
 
 ```ts
@@ -108,7 +108,7 @@ last step before the screen, and 71.95 and 28.05 both round up.
 
 Fixed in this branch: `displayedSharePercents` rounds by largest remainder, so
 what is printed totals 100.0 and no share moves by more than a tenth.
-`src/presentation/displayed-vote-shares.test.ts` holds the two walked races
+`src/presentation/displayed-vote-shares.test.ts` (removed) holds the two walked races
 and a property check over two to seven candidates.
 
 ## 4. Three more states still refuse outright, on main today

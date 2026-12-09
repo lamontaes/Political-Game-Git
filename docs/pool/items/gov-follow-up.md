@@ -13,7 +13,7 @@ source: "docs/coordination/OPUS-GOV.md line 66 (unchecked checklist line)"
 claimed-at: 2026-10-15T20:31:19.842Z
 ---
 
-**What.** Follow-up: the unemployment law rows describe each state's benefit basis in prose; the claim reads it with patterns. Add a structured basis field to `scripts/research/build-starting-law.py`.
+**What.** Follow-up: the unemployment law rows describe each state's benefit basis in prose; the claim reads it with patterns. Add a structured basis field to `scripts/research/build-starting-law.py` (removed).
 
 **Rules.** AGENTS.md rules; an effect is a read; nothing waits on another session.
 
