@@ -4,7 +4,6 @@ import {
   primaryReading,
   type MunicipalReading,
 } from "./municipal-government";
-import { publishedPlacePopulation } from "./place-population";
 
 /**
  * Ported from the old engine's `nationwide-world/local-chief-executive-rules.ts`.
@@ -143,9 +142,7 @@ export function readMayorTerm(reading: MunicipalReading): number | null {
 
 export function localChiefExecutiveRules(
   unit: GovernmentUnitIdentity,
-  populationOf: (
-    placeGeoid: string,
-  ) => number | null = publishedPlacePopulation,
+  populationOf: (placeGeoid: string) => number | null,
 ): LocalChiefExecutiveRules | null {
   if (unit.unitType !== "municipality" || !unit.functionalActive) return null;
   const government = municipalGovernmentForUnit(unit);

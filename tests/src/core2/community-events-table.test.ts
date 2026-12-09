@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import table from "../../../src/core2/data/world/community-events.json" with { type: "json" };
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -24,14 +25,18 @@ describe("community events by place type", () => {
   });
 
   it("resolves every locality of all 56 jurisdictions to a type that holds events", () => {
+    // Each place's size is its own town century's in a world (seeded).
+    const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
     const keys = placeStateKeys();
     expect(keys.length).toBe(56);
     for (const state of keys) {
       const rows = placeLocalities(state);
       expect(rows.length, state).toBeGreaterThan(0);
       for (const row of rows) {
-        const type = communityPlaceType(row.key);
-        expect(COMMUNITY_PLACE_TYPES, row.key).toContain(type);
+        const type = communityPlaceType(row.key, seed);
+        expect(COMMUNITY_PLACE_TYPES, `${row.key} seed ${seed}`).toContain(
+          type,
+        );
         expect(communityEventsFor(type).length, row.key).toBeGreaterThan(0);
       }
     }
@@ -48,7 +53,7 @@ describe("community events by place type", () => {
     "a drawn place holds dated or season-ruled events (%s)",
     (seed) => {
       const draw = drawPlace(seed, "community-events");
-      const type = communityPlaceType(draw.key);
+      const type = communityPlaceType(draw.key, draw.seed);
       const events = communityEventsFor(type);
       expect(
         events.length,

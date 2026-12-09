@@ -68,7 +68,7 @@ describe(`a county's ballot carries the row offices its state's law elects (seed
       for (const place of placesOf(usps)) {
         let offices: ReturnType<typeof localOfficesForPlace> = [];
         try {
-          offices = localOfficesForPlace(place);
+          offices = localOfficesForPlace(place, seed);
         } catch {
           offices = [];
         }
@@ -101,7 +101,7 @@ describe(`a county's ballot carries the row offices its state's law elects (seed
       // elects none of these: the drawn place's ballot carries no row office.
       const place = found?.place ?? placesOf(usps)[0];
       if (!place) return;
-      const offices = localOfficesForPlace(place).filter(
+      const offices = localOfficesForPlace(place, seed).filter(
         (office) => !found || office.jurisdiction === found.county,
       );
       for (const office of read) {

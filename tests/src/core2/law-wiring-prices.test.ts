@@ -50,7 +50,6 @@ const CANNABIS = `${P}business-commerce.legalize-cannabis-sales`;
 const GROCERIES = `${P}fiscal.exempt-groceries-from-sales-tax`;
 const GAS_BAN = `${P}environment-energy.ban-new-gas-hookups`;
 const SALES_TAX = "sales-tax";
-const LOCAL_AVERAGE = "local-sales-tax-average";
 
 /** Laws a monthly price settlement applies, with the good whose rule carries each and whether a treasury or provider is paid. */
 const PRICE_LAWS: readonly {
@@ -453,26 +452,27 @@ function run(
     };
   }
 
-  // Sales tax: sellers collect under the row in force (the place's own or the state's average local rate).
+  // Sales tax: sellers collect under the rows in force (the state's and the town's own).
   {
     const city = lawInForce(api, SALES_TAX).levels;
     const series = city
       .filter((l) => l.row && !l.setAside && l.level !== "federal")
       .map((l) => l.row!.series);
     expect(
-      series.every((s) => s === SALES_TAX || s === LOCAL_AVERAGE),
+      series.every((s) => s === SALES_TAX),
       `${where}: sales tax rows ${series.join(",")}`,
     ).toBe(true);
     for (const l of city) {
       if (!l.row || l.setAside || l.level === "federal") continue;
-      const rows = current(applied(core, l.row.series), enactedOn).filter(
+      // Every row recorded under this level's law, whenever it started: a
+      // level already in force before the laws above took effect records its
+      // sellers at the first settlement after the world opens, before
+      // enactedOn, and keeps them open while the law stays in force.
+      const rows = applied(core, l.row.series).filter(
         (r) => r.lawId === l.row!.id,
       );
       // A row at a rate of zero or less taxes no sale (syncSalesTax collects
-      // under positive rates only), so it applies to no seller. New Jersey's
-      // state average local rate is such a row: Tax Foundation shows -0.02
-      // because Salem County charges half the state rate, which pulls the
-      // average below zero.
+      // under positive rates only), so it applies to no seller.
       if (!((l.row.value ?? 0) > 0)) {
         expect(
           rows,
@@ -504,18 +504,28 @@ function run(
       ).toBe(true);
       const seller = rows.find(
         (r) => r.target === "organization" && r.amountMinor > 0,
-      )!;
+      );
+      expect(
+        seller,
+        `${where}: ${l.row.series} row ${l.row.id} reached buyers but no seller remitted (sellers ${rows
+          .filter((r) => r.target === "organization")
+          .map((r) => `${r.targetId} ${r.what} ${r.amountMinor}`)
+          .join(", ")})`,
+      ).toBeDefined();
       const buyer = buyers.find(
         (r) => r.target === "person" && r.amountMinor > 0,
       )!;
+      // A level above the most local one is kept beside the target's own row ("<id>|<level>").
+      const own = (targetId: string) =>
+        targetId.replace(/\|(state|county|township|city)$/, "");
       expect(
-        sellerRemittance(seller.targetId),
-        `${where}: seller ${seller.targetId} remitted ${l.row.series}`,
+        sellerRemittance(own(seller!.targetId)),
+        `${where}: seller ${seller!.targetId} remitted ${l.row.series}`,
       ).toBeDefined();
       evidence[l.row.series] = {
         applied: buyer.id,
-        journal: sellerRemittance(seller.targetId)!,
-        reached: buyer.targetId,
+        journal: sellerRemittance(own(seller!.targetId))!,
+        reached: own(buyer.targetId),
       };
       // The sales tax is every level's rate together: a state with no rate of
       // its own (its row at zero) is named by the level that taxes the sale.
@@ -600,29 +610,32 @@ function run(
   // A sales-tax rate change and its restoration: each is a new row the sellers are recorded under.
   {
     const old = lawInForce(api, SALES_TAX);
-    const level = old.levels.find((l) => l.row && l.level === "state")!;
-    // A state with no sales tax of its own has a state row at zero, which
-    // taxes no sale (syncSalesTax collects under positive rates only): the
-    // raise below then starts from zero, and the restore taxes nobody again.
-    const oldRate = level.row!.value ?? 0;
+    const level = old.levels.find((l) => l.row && l.level === "state");
+    // A state whose century left it no sales tax of its own has no state row
+    // (the town's local rate is what drew it) or one at zero, which taxes no
+    // sale (syncSalesTax collects under positive rates only): the raise below
+    // then starts from zero, and the restore taxes nobody again.
+    const oldRate = level?.row?.value ?? 0;
+    const oldId = level?.row?.id;
+    const jurisdiction = level?.jurisdiction ?? lawChain(api).stateKey;
     if (oldRate > 0) {
       // Sellers are recorded at their next sales (a new yearly rate row takes effect on January 1).
-      advanceUntilRecorded(core, level.row!.id, 0);
+      advanceUntilRecorded(core, oldId!, 0);
       const oldRows = open(applied(core, SALES_TAX));
       expect(
         oldRows.length,
-        `${where}: sellers recorded under the rate in force ${level.row!.id} on ${core.date}`,
+        `${where}: sellers recorded under the rate in force ${oldId} on ${core.date}`,
       ).toBeGreaterThan(0);
     } else
       expect(
-        open(applied(core, SALES_TAX)).filter((r) => r.lawId === level.row!.id),
-        `${where}: the state rate ${level.row!.id} is ${oldRate}, so it taxes no sale`,
+        open(applied(core, SALES_TAX)).filter((r) => r.lawId === oldId),
+        `${where}: the state rate ${oldId ?? "(none)"} is ${oldRate}, so it taxes no sale`,
       ).toHaveLength(0);
     enactLaw(api, {
-      jurisdiction: level.jurisdiction,
-      level: level.level,
+      jurisdiction,
+      level: "state",
       series: SALES_TAX,
-      value: (level.row!.value ?? 0) + 1,
+      value: oldRate + 1,
       effectiveDate: api.state.date,
       measureId: "test:sales-tax:raise",
       citation: "Controlled law case in a generated year.",
@@ -632,20 +645,20 @@ function run(
         .id;
     const raised = stateRow();
     advanceUntilRecorded(core, raised);
-    expect(raised, `${where}: raised row`).not.toBe(level.row!.id);
+    expect(raised, `${where}: raised row`).not.toBe(oldId);
     expect(
       open(applied(core, SALES_TAX)).some((r) => r.lawId === raised),
       `${where}: sellers recorded under the raised rate ${raised}`,
     ).toBe(true);
     expect(
-      open(applied(core, SALES_TAX)).some((r) => r.lawId === level.row!.id),
-      `${where}: the replaced rate ${level.row!.id} still open`,
+      open(applied(core, SALES_TAX)).some((r) => r.lawId === oldId),
+      `${where}: the replaced rate ${oldId} still open`,
     ).toBe(false);
     enactLaw(api, {
-      jurisdiction: level.jurisdiction,
-      level: level.level,
+      jurisdiction,
+      level: "state",
       series: SALES_TAX,
-      value: level.row!.value ?? 0,
+      value: oldRate,
       effectiveDate: api.state.date,
       measureId: "test:sales-tax:restore",
       citation: "Controlled law case in a generated year.",

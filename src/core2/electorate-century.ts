@@ -26,7 +26,10 @@
  * officer (pull request 3a). The legislatures, the economy and the laws follow, each on the same
  * steps.
  */
-import { setCenturyAmountReader } from "./laws-starting";
+import {
+  setCenturyAmountReader,
+  setCenturyQuestionReader,
+} from "./laws-starting";
 import {
   candidateReasons,
   nationalParty,
@@ -1292,7 +1295,7 @@ function openingLocal(
   const usps = stateKey.slice(3);
   const town = townEligibleVoters(placeKey, usps, seed);
   const counties = publishedStatePlaces(usps, seed);
-  for (const office of localOfficesForPlace(placeKey)) {
+  for (const office of localOfficesForPlace(placeKey, seed)) {
     if (!office.elected) continue;
     const officeKey = office.id.slice("office:".length);
     const whole =
@@ -2414,6 +2417,12 @@ setCenturyAmountReader((seed, place, series, openingYear) => {
         Math.max(0, openingYear - amount.satYear),
     changedYear: amount.changedYear,
   };
+});
+
+// The law rows read a question's law as the century left it: in force, with its record and year.
+setCenturyQuestionReader((seed, place, question) => {
+  const law = centuryLaw(seed, place, question);
+  return law?.value === 1 ? { id: law.id, changedYear: law.year } : null;
 });
 
 /**

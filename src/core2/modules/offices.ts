@@ -1342,7 +1342,7 @@ export function openOffices(
   recordInauguration(api, place.context.jurisdiction.id);
   const rule = municipalVacancyRule(stateKey.slice(3));
   const taken = new Set<string>();
-  const local = localOfficesForPlace(placeKey!);
+  const local = localOfficesForPlace(placeKey!, api.state.seed);
   const townRight = local.some((o) => o.byParty)
     ? townRightShare(api.state)
     : null;
