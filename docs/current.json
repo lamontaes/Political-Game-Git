@@ -3767,6 +3767,12 @@
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     },
     {
+      "old": "src/bench/ui/screen.mjs",
+      "now": "src/bench/ui/roster-screen.mjs: its one remaining screen, Continue as after a death, is a roster of the living with each person's card beside it; nothing else stands in its place",
+      "when": "2026-12-07",
+      "why": "Repo slimming, item 7 (owner, Dec 7): recordScreen had one caller left, so the renderer and its .record-* styles are deleted."
+    },
+    {
       "old": "data/research/laws/starting-law-2026",
       "now": "src/core2/modules/laws.ts openLaws: each policy question's opening law is what the world's own century of sessions enacted (centuryLaw); the questions themselves are src/core2/data/laws/policy-questions.json",
       "when": "2026-12-07",
@@ -4431,6 +4437,144 @@
       "now": "src/core2/school-outcomes.ts, src/core2/death-cause.ts and src/core2/public-safety.ts: the school, police, arrest and youth firearm rates open at what each engine's own records make",
       "when": "2026-12-09",
       "why": "Owner, Dec 7: no real figures in the game. The published levels survive only as a check in tests."
+    },
+    {
+      "old": "data/budgets/treasury-spending.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/queue.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/refactor/core-2026-11-26.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/refactor/offices-2026-11-27.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/night-2026-11-08",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/reports/sim-stories-2026-10-12.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/ui/mocks/screens-2026-10-14/README.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/ci",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/core2-year/pins-31-proof.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/pr-sweep.py",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/story/campaign-variety.mts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/bench/dev.html",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/data/player-asks.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/office-day-registry.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/outcome-web.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/director/data/stopgaps.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/director/outline-planner.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/presentation",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/presentation/character-components.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/simulation/people-upbringing.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/american-english-sweep.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/src/core2/filing-visit-talk.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/src/english/printed-words.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
     }
   ]
 }
