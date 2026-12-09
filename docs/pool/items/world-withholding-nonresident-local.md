@@ -34,9 +34,9 @@ checked: fable 2026-11-10
 
 **Waits on.** world-commuters-in-opening (until it lands no full worker lives outside the town they work in). The sourced nonresident local income tax rates for the 56 places have no item of their own: researching them (researcher skill, each row quoted from a fetched page) is this item's first step.
 
-**Files.** src/core2/modules/budgets.ts, src/core2/law-reach/group-b-money.ts, src/core2/data/laws/starting-law.json, src/core2/data/stopgaps/world.json
+**Files.** src/core2/modules/budgets.ts, src/core2/law-reach/group-b-money.ts, src/core2/data/stopgaps/world.json
 
-**Notes.** Split from gov-stopgap-budgets-faked-mechanic. The other withholding rows (residence law, the base's exemptions) stay on their own stopgaps.
+**Notes.** Split from gov-stopgap-budgets-faked-mechanic. The other withholding rows (residence law, the base's exemptions) stay on their own stopgaps. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 Looked at Oct 16 (claude/withholding-nonres), not built. The done-when needs a named worker who lives outside the town and works in it, and the played world has none yet: every employed resident lives in the town, since the commuters are the open item world-commuters-in-opening (and world-lodes-commutes for unplaced workers). Without a commuter there is no paycheck to withhold on and a test would need a hand-made fixture. Build that item first; then the nonresident row is a lookup of the workplace's local chain on the paycheck, in budgets.ts.
 

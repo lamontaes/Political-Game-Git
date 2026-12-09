@@ -288,8 +288,8 @@ function readLawInForce(
   date: string,
 ): LawInForceAnswer {
   const chain = lawChain(api);
-  // Only a wage floor reads the state's grant of local authority, and only
-  // the sales tax its state's average local rate: no other law reads them.
+  // Only a wage floor reads the state's grant of local authority: no other
+  // law reads it.
   const floor = LAW_SERIES[series] === "floor";
   const rows = lawRows(api, series);
   return resolveLawInForce({
@@ -319,9 +319,6 @@ function readLawInForce(
               (l) => l.level === "state",
             )?.row ?? null,
         }
-      : {}),
-    ...(series === "sales-tax"
-      ? { localAverage: calibrationRows(api, "local-sales-tax-average") }
       : {}),
     ...(series === "property-tax"
       ? { calibrationRows: calibrationRows(api, series) }

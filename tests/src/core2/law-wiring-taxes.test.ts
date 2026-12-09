@@ -255,8 +255,8 @@ function lacking(api: CoreAPI): string[] {
       "a state corporate rate",
       Number(stateRow("corporate-income-tax")?.value ?? 0) > 0,
     ],
-    // The local income tax authority is a state's grant to its localities
-    // (D.C. and the territories have no such row in the starting law).
+    // The local income tax authority is a state's grant to its localities,
+    // which every state, district and territory opens with from its century.
     [
       "a state local income tax authority row",
       !!stateRow("local-income-tax-authority"),
