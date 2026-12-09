@@ -215,20 +215,20 @@
       "key": "outline-local.creed.i-think-i-always-have",
       "move": "creed",
       "kind": "spoken",
-      "text": "I think {belief}, and I always have.",
+      "text": "Here in {realm-bare}, I think {belief}, and I always have.",
       "uses": [
         {
           "subject": "town-address",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief"],
+          "requiresFacts": ["belief", "realm-bare"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief"],
+          "requiresFacts": ["belief", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2923,13 +2923,13 @@
       "key": "outline-local.greeting.hello-friends",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Hello, friends.",
+      "text": "Hello, friends in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4542,13 +4542,13 @@
       "key": "outline-local.report.the-hardest-calls-i-made-this-year-were-about",
       "move": "report",
       "kind": "spoken",
-      "text": "The hardest calls I made this year were about {theme-name}.",
+      "text": "The hardest calls I made in {realm-bare} this year were about {theme-name}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "report",
           "tie": "frame",
-          "requiresFacts": ["theme-name"],
+          "requiresFacts": ["theme-name", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4920,13 +4920,13 @@
       "key": "outline-local.send-off.if-you-disagree-with-me-about-i-want-to-hear-it-before-the-vote",
       "move": "send-off",
       "kind": "spoken",
-      "text": "If you disagree with me about {theme-short}, I want to hear it before the vote.",
+      "text": "If anyone in {realm-bare} disagrees with me about {theme-short}, I want to hear it before the vote.",
       "uses": [
         {
           "subject": "town-address",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["theme-short"],
+          "requiresFacts": ["theme-short", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4989,7 +4989,7 @@
       "key": "outline-local.send-off.the-people-who-show-up-are-the-ones-who-change-things-in-thank-you-for",
       "move": "send-off",
       "kind": "spoken",
-      "text": "The people who show up are the ones who change things in {realm-name}. Thank you for showing up.",
+      "text": "The people who show up are the ones who change things in {realm-name}, so thank you for showing up.",
       "uses": [
         {
           "subject": "town-address",

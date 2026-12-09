@@ -3626,7 +3626,7 @@
       "key": "outline-theme.contrast.inaugural-not-everyone-agrees-some-would",
       "move": "contrast",
       "kind": "spoken",
-      "text": "Not everyone agrees. Some would {other-side}.",
+      "text": "Not everyone agrees, and some would {other-side}.",
       "uses": [
         {
           "subject": "inaugural",

@@ -3710,13 +3710,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -3726,6 +3719,29 @@
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
+      "elements": ["parallel-run-of-to-those-addresses"]
+    },
+    {
+      "key": "outline-call.address-to.state-of-the-state-to-the-voters-in-who-backed-someone-else",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the voters in {realm-name} who backed someone else: you'll get the same hearing from my office as anyone, over {term-left}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "the CTO",
+      "date": "2026-12-09",
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
@@ -3935,13 +3951,13 @@
       "key": "outline-call.greeting.state-of-the-state-spoken-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}.",
+      "text": "Members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4667,13 +4683,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -4683,6 +4692,29 @@
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
+      "elements": ["parallel-run-of-to-those-addresses"]
+    },
+    {
+      "key": "outline-call.address-to.state-of-the-state-to-the-people-of-who-voted-for-the-other-party",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the people of {realm-name} who voted for the other party: the next {term-left} are yours as much as mine.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "the CTO",
+      "date": "2026-12-09",
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
@@ -4872,13 +4904,13 @@
       "key": "outline-call.greeting.state-of-the-state-thank-you-for-having-me-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Thank you for having me, members of the {body-word}.",
+      "text": "Thank you for having me, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4961,13 +4993,13 @@
       "key": "outline-call.greeting.state-of-the-state-members-of-the-it-s-good-to-see-you",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}: it's good to see you.",
+      "text": "Members of the {realm-bare} {body-word}: it's good to see you.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -5297,13 +5329,13 @@
       "key": "outline-call.greeting.state-of-the-state-welcome-back-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Welcome back, members of the {body-word}.",
+      "text": "Welcome back, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
