@@ -1,6 +1,6 @@
 /**
- * Housing, first cut: every household owns or rents its home, in the town's
- * real owner share; renters pay rent to a landlord through a monthly bill
+ * Housing, first cut: every household owns or rents its home, owners by the
+ * town's own households' ages and pay; renters pay rent to a landlord through a monthly bill
  * that records arrears. An eviction starts only from rent owed past the
  * grace period and follows the place's own steps: notice, cure, filing,
  * hearing, judgment and removal, each a dated step on the module calendar.
@@ -16,6 +16,7 @@ import { payRentAssistance } from "../housing-assistance";
 import { governmentUnitsForState } from "../reference/government-units";
 import { placeCounty, placeStateKey } from "../place-map";
 import { householdDailyCostMinor } from "../household-cost";
+import { hudRentRowFor } from "../hud-rents";
 import { fullRelativesOf } from "../residents-reads";
 import {
   corePlaceByKey,
@@ -29,7 +30,6 @@ import {
   makeIsoDate,
 } from "../kernel/dates";
 import { stableHash } from "../kernel/ids";
-import countyNeighbors from "../data/housing/county-neighbors.json" with { type: "json" };
 import { decisionLean } from "../trait-decisions";
 import evictionSteps from "../../../data/research/housing/eviction-steps-2026.json" with { type: "json" };
 import housingData from "../data/housing/housing.json" with { type: "json" };
@@ -59,6 +59,7 @@ import {
 import { CREDIT_PARAMETERS } from "./business";
 import { DEFAULT_DATA } from "../data";
 import {
+  downPaymentSavedPerYear,
   MORTGAGE_PREFIX,
   MORTGAGE_TERMS_KEY,
   openingMortgages,
@@ -75,11 +76,7 @@ import {
   type Zoning,
 } from "../housing-construction";
 import { countUnmetBuyer, takeHomes } from "../housing-listings";
-import {
-  ACS_VALUE_DATE,
-  housingWorldOffset,
-  type PriceLevel,
-} from "../housing-prices";
+import { type PriceLevel } from "../housing-prices";
 import { economyMonthBefore } from "../housing-price-path";
 import {
   countBuyer,
@@ -100,7 +97,7 @@ import {
   renewRentalLeases,
 } from "../housing-occupancy";
 import { openingUnplaced, regroupHousehold } from "../resident-households";
-import { residentsRuntime } from "../residents-reads";
+import { residentCounts, residentsRuntime } from "../residents-reads";
 import { LAWS_MODULE_ID, lawChain, lawInForce, webReach } from "./laws";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import lawParameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
@@ -119,6 +116,7 @@ import {
   placeRemovedHousehold,
   removeCountedHousehold,
   reviewHomeless,
+  reviewShelterBeds,
 } from "../housing-homeless";
 import type {
   CoreAPI,
@@ -193,199 +191,10 @@ export const EVICTION_STEPS: Readonly<Record<string, Steps>> =
       },
     ]),
   );
-const RENT_VALUE = housingData.countyRentValue as unknown as Record<
-  string,
-  [number | null, number | null]
->;
-const COUNTY_NEIGHBORS = countyNeighbors.neighbors as Record<string, string[]>;
-const PLACE_TENURE = housingData.placeTenure as unknown as Record<
-  string,
-  [number, number]
->;
-const COUNTY_TENURE = housingData.countyTenure as unknown as Record<
-  string,
-  [number, number]
->;
 const LEASE_KIND = "household-purchase";
 const NATION = "nation";
-/** The nation's owner share and household-weighted county median rent and value, for places no county table covers. */
-const NATIONAL = (() => {
-  let homes = 0,
-    owned = 0,
-    rent = 0,
-    value = 0,
-    weight = 0;
-  for (const [county, row] of Object.entries(COUNTY_TENURE)) {
-    homes += row[0];
-    owned += row[1];
-    const rv = RENT_VALUE[county];
-    if (rv?.[0] && rv[1]) {
-      rent += rv[0] * row[0];
-      value += rv[1] * row[0];
-      weight += row[0];
-    }
-  }
-  return {
-    tenure: [homes, owned] as [number, number],
-    rentValue: [Math.round(rent / weight), Math.round(value / weight)] as [
-      number,
-      number,
-    ],
-  };
-})();
-interface IslandArea {
-  readonly ownerShare: number;
-  readonly medianRentUsd: number;
-  readonly medianValueUsd: number;
-  readonly valueDate: string;
-}
-const ISLAND_AREAS = (
-  housingData as unknown as {
-    islandAreas: { areas: Record<string, IslandArea> };
-  }
-).islandAreas.areas;
-/** An island area's own Census 2020 row, for a place whose county is `nation:<usps>`. */
-function islandAreaOf(county: string): IslandArea | undefined {
-  return county.startsWith(`${NATION}:`)
-    ? ISLAND_AREAS[`US-${county.slice(NATION.length + 1)}`]
-    : undefined;
-}
-/** The date a county's median home value stands at: the census for an island area, else the ACS window's middle. */
-export function valueDateOf(county: string): string {
-  return islandAreaOf(county)?.valueDate ?? ACS_VALUE_DATE;
-}
-function nationTenure(town: { county: string }): [number, number] | undefined {
-  if (!town.county.startsWith(`${NATION}:`)) return undefined;
-  const island = islandAreaOf(town.county);
-  if (island) return [10_000, Math.round(island.ownerShare * 10_000)];
-  // stopgapId: SG-WORLD-housing-island-areas
-  stopgap("SG-WORLD-housing-island-areas");
-  return NATIONAL.tenure;
-}
-/** Each state's household-weighted county median rent and value, for a county the ACS gives no median for. */
-const STATE_RENT_VALUE = (() => {
-  const sums = new Map<
-    string,
-    { rent: number; value: number; weight: number }
-  >();
-  for (const [county, row] of Object.entries(COUNTY_TENURE)) {
-    const rv = RENT_VALUE[county];
-    if (!rv?.[0] || !rv[1]) continue;
-    const state = county.slice(0, 2);
-    const sum = sums.get(state) ?? { rent: 0, value: 0, weight: 0 };
-    sum.rent += rv[0] * row[0];
-    sum.value += rv[1] * row[0];
-    sum.weight += row[0];
-    sums.set(state, sum);
-  }
-  return new Map(
-    [...sums].map(([state, sum]) => [
-      state,
-      [
-        Math.round(sum.rent / sum.weight),
-        Math.round(sum.value / sum.weight),
-      ] as [number, number],
-    ]),
-  );
-})();
-/** Each state's homes and owned homes over its counties, for a county the ACS tenure table does not list. */
-const STATE_TENURE = (() => {
-  const sums = new Map<string, [number, number]>();
-  for (const [county, row] of Object.entries(COUNTY_TENURE)) {
-    const sum = sums.get(county.slice(0, 2)) ?? [0, 0];
-    sum[0] += row[0];
-    sum[1] += row[1];
-    sums.set(county.slice(0, 2), sum);
-  }
-  return sums;
-})();
-/**
- * The owner share of a county the tenure table does not list (Connecticut's
- * old counties, which the ACS now publishes as planning regions): its
- * neighbors' homes and owned homes, then its state's, then the nation's.
- */
-function fallbackTenure(county: string): [number, number] | undefined {
-  let homes = 0;
-  let owned = 0;
-  for (const near of COUNTY_NEIGHBORS[county] ?? []) {
-    const row = COUNTY_TENURE[near];
-    if (!row) continue;
-    homes += row[0];
-    owned += row[1];
-  }
-  if (homes > 0) return [homes, owned];
-  return STATE_TENURE.get(county.slice(0, 2));
-}
-/**
- * The household-weighted median rent and value of the neighboring counties
- * that publish both (Census county adjacency), for a county the ACS withholds.
- */
-function neighborRentValue(county: string): [number, number] | undefined {
-  let rent = 0;
-  let value = 0;
-  let weight = 0;
-  for (const near of COUNTY_NEIGHBORS[county] ?? []) {
-    const rv = RENT_VALUE[near];
-    const homes = COUNTY_TENURE[near]?.[0];
-    if (!rv?.[0] || !rv[1] || !homes) continue;
-    rent += rv[0] * homes;
-    value += rv[1] * homes;
-    weight += homes;
-  }
-  return weight
-    ? [Math.round(rent / weight), Math.round(value / weight)]
-    : undefined;
-}
-/**
- * A county's median gross rent and owner home value in this world: the
- * published ACS medians moved once by the world's own offsets, drawn from
- * its seed (owner, Oct 27: realistic, not real; the medians calibrate).
- */
-export function rentValueOf(
-  county: string,
-  seed: string,
-): [number | null, number | null] {
-  const [rent, value] = publishedRentValueOf(county);
-  const moved = (median: number | null, part: string) =>
-    median === null
-      ? null
-      : median *
-        (housingMacroParameter("one") +
-          housingWorldOffset(
-            seed,
-            `${county}:${part}`,
-            "housingWorldRentValueSpreadShare",
-          ));
-  return [moved(rent, "rent"), moved(value, "value")];
-}
 
-/**
- * A county's median rent and home value. Where the ACS withholds one (a county
- * with too few households), the neighboring counties' household-weighted
- * median stands in, then the state's, then the nation's; never zero, which
- * would leave every owner without a home.
- *
- * Calibration only: play reads `rentValueOf`, this world's medians.
- */
-export function publishedRentValueOf(
-  county: string,
-): [number | null, number | null] {
-  if (county.startsWith(`${NATION}:`)) {
-    const island = islandAreaOf(county);
-    return island
-      ? [island.medianRentUsd, island.medianValueUsd]
-      : NATIONAL.rentValue;
-  }
-  const row = RENT_VALUE[county] as [number | null, number | null] | undefined;
-  if (row?.[0] && row[1]) return row;
-  const state =
-    neighborRentValue(county) ??
-    STATE_RENT_VALUE.get(county.slice(0, 2)) ??
-    NATIONAL.rentValue;
-  return [row?.[0] || state[0], row?.[1] || state[1]];
-}
-
-/** The year each owner bought its home (the opening's draw from ACS B25038), read by the housing history. */
+/** The year each owner bought its home (from its own pay, housing-mortgages.ts), read by the housing history. */
 const HOME_BOUGHT_KEY = "housingHomeBought";
 /** Housing's numbers with the economy's and credit's beside them (the price path and the mortgages read both). */
 export const housingMacroParameter = (key: string): number => {
@@ -432,14 +241,16 @@ function housingTownOf(input: CoreInput): Town | undefined {
       : [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   const usps = placeStateKey(place?.key)?.slice("US-".length);
   if (!placeId || !usps) return undefined;
-  // A place the county shares leave out reads its state's counties as a
-  // whole (the state's FIPS code with county 000: no county has that code,
-  // so the county fallbacks give the state's household-weighted figures);
-  // a place in no state the county tables cover (the island areas) uses its
-  // own island area's row, else the nation's figures, estimated.
+  // A place the map gives no county reads its state's counties as a whole
+  // (the state's FIPS code with county 000: no county has that code); a
+  // place in a state whose government units list no counties is read by its
+  // own code under the nation.
   const state = geoid.slice(0, 2);
   const wholeState =
-    geoid.length >= 2 && STATE_TENURE.has(state) ? `${state}000` : undefined;
+    geoid.length >= 2 &&
+    governmentUnitsForState(usps).some((row) => row.countyGeoid)
+      ? `${state}000`
+      : undefined;
   return {
     geoid,
     county: county || wholeState || `${NATION}:${usps}`,
@@ -448,22 +259,59 @@ function housingTownOf(input: CoreInput): Town | undefined {
   };
 }
 
-const UNITS = housingData.unitsInStructure as unknown as {
-  kinds: string[];
-  counties: Record<string, { own: number[]; rent: number[] }>;
-  nation: { own: number[]; rent: number[] };
-};
+/** The parameters that set how a town's size moves each kind against a house, by tenure: a base and a pull per log step of its household count. */
+const KIND_SIZE_COEFFICIENTS = {
+  own: [
+    ["housingKindOwnRowhouseBase", "housingKindOwnRowhousePerLogHouseholds"],
+    ["housingKindOwnApartmentBase", "housingKindOwnApartmentPerLogHouseholds"],
+    [
+      "housingKindOwnMobileHomeBase",
+      "housingKindOwnMobileHomePerLogHouseholds",
+    ],
+  ],
+  rent: [
+    ["housingKindRentRowhouseBase", "housingKindRentRowhousePerLogHouseholds"],
+    [
+      "housingKindRentApartmentBase",
+      "housingKindRentApartmentPerLogHouseholds",
+    ],
+    [
+      "housingKindRentMobileHomeBase",
+      "housingKindRentMobileHomePerLogHouseholds",
+    ],
+  ],
+} as const;
 
 /**
- * What kind of home each household lives in: its county's mix of houses,
- * rowhouses, apartments and mobile homes for owners and for renters (ACS
- * B25032). Within each, the lowest incomes live in mobile homes, then
- * apartments, then rowhouses, the rest in houses; an owned house where
- * someone works on a farm is a farmhouse.
+ * The shares of houses, rowhouses, apartments and mobile homes among a
+ * town's owners or renters, from the town's own household count: each kind's
+ * odds against a house rise or fall with the log of the town's size, so a
+ * small town is mostly houses and mobile homes and a big one mostly
+ * apartments and rowhouses.
+ */
+export function homeKindShares(
+  townHouseholds: number,
+  tenure: "own" | "rent",
+): [house: number, rowhouse: number, apartment: number, mobile: number] {
+  stopgap("SG-WORLD-housing-kinds-by-size");
+  const size = Math.log(Math.max(townHouseholds, 1));
+  const [row, apartment, mobile] = KIND_SIZE_COEFFICIENTS[tenure].map(
+    ([base, perLog]) => Math.exp(pv(base) + pv(perLog) * size),
+  ) as [number, number, number];
+  const total = 1 + row + apartment + mobile;
+  return [1 / total, row / total, apartment / total, mobile / total];
+}
+
+/**
+ * What kind of home each household lives in: the town's mix of houses,
+ * rowhouses, apartments and mobile homes for owners and for renters, from its
+ * own size (`homeKindShares`). Within each, the lowest incomes live in mobile
+ * homes, then apartments, then rowhouses, the rest in houses; an owned house
+ * where someone works on a farm is a farmhouse.
  */
 function withKinds(
   input: CoreInput,
-  county: string,
+  townHouseholds: number,
   households: readonly {
     id: string;
     income: number;
@@ -471,7 +319,6 @@ function withKinds(
   }[],
   dwellings: readonly [string, "own" | "rent", number][],
 ): [string, "own" | "rent", number, string][] {
-  const mix = UNITS.counties[county] ?? UNITS.nation;
   const income = new Map(households.map((row) => [row.id, row.income]));
   const farms = new Set(
     (input.finance?.businesses ?? [])
@@ -500,7 +347,10 @@ function withKinds(
           (income.get(a[0]) ?? 0) - (income.get(b[0]) ?? 0) ||
           a[0].localeCompare(b[0]),
       );
-    const [house, row, apartment, mobile] = mix[tenure];
+    const [house, row, apartment, mobile] = homeKindShares(
+      townHouseholds,
+      tenure,
+    );
     const total = house! + row! + apartment! + mobile! || 1;
     // Lowest incomes first: mobile homes, apartments, rowhouses, then houses.
     const bounds = [
@@ -606,75 +456,84 @@ function awardsDailyByHousehold(
 }
 
 /**
- * Who owns and who rents: the town's real owner share, owned by the
- * households whose oldest member is oldest and whose income is highest
- * (owning rises with age and income in the ACS). Renters' rent is the
- * county's median gross rent, scaled by income.
+ * Whether a household owns on day one, from its own money: what its own pay
+ * set aside over its years as an adult covers the down payment a first-time
+ * buyer puts on the home its income stands for (the town's typical home,
+ * scaled by the household's income as every opening home is). The pace of
+ * setting aside is the buying engine's own relationship: a household on the
+ * town's median pay covers the down payment at the first-time buyer's median
+ * age. What it saved bought its home in the past; the cash it holds today is
+ * what it has now, so a renter holding enough to buy weighs buying like any
+ * other (housing-buy.ts) rather than owning from day one. The home's price
+ * and the pay are the world's own, so no published homeownership rate sets
+ * how many own (owner, Dec 7, 2026: "No real figures in my game").
  */
-/** The town's owned-home share [homes, owned]: its survey share shrunk toward its county's by sample size. */
-function tenureOfTown(
-  town: {
-    geoid: string;
-    county: string;
-  },
-  seed: string,
-): [number, number] | undefined {
-  const published = publishedTenureOfTown(town);
-  if (!published) return undefined;
-  // This world's owner share: the survey's moved once by the world's offset,
-  // relative to its nearer bound so it stays between none and all.
-  const [homes, owned] = published;
-  const share = owned / homes;
-  const offset = housingWorldOffset(
-    seed,
-    `${town.geoid}:owners`,
-    "housingWorldOwnerShareSpreadShare",
+function ownsAtOpening(
+  valueMinor: number,
+  household: { income: number; adultYears: number },
+): boolean {
+  const setAside =
+    downPaymentSavedPerYear(household.income, housingMacroParameter) *
+    Math.max(0, household.adultYears);
+  return (
+    valueMinor > 0 &&
+    setAside >= valueMinor * housingData.mortgage.downPayment.firstTime
   );
-  return [
-    homes,
-    homes *
-      (share + offset * Math.min(share, housingMacroParameter("one") - share)),
-  ];
-}
-
-/** The town's published owned-home share [homes, owned] (calibration). */
-function publishedTenureOfTown(town: {
-  geoid: string;
-  county: string;
-}): [number, number] | undefined {
-  const placeTenure = PLACE_TENURE[town.geoid];
-  const countyTenure =
-    COUNTY_TENURE[town.county] ??
-    nationTenure(town) ??
-    fallbackTenure(town.county);
-  return placeTenure && countyTenure
-    ? [
-        placeTenure[0] + pv("housingTenureShrinkHomes"),
-        placeTenure[1] +
-          (pv("housingTenureShrinkHomes") * countyTenure[1]) / countyTenure[0],
-      ]
-    : (placeTenure ?? countyTenure);
 }
 
 /**
- * The renter households the place's housing records expect among `homes`
- * (household ids of the town's dwellings): the homes less the owners its
- * owner share gives them, as `withHousing` seeds them. Zero where a median
- * rent is missing (no rents are seeded) or the share leaves every home owned.
+ * Day one's typical rent, in cents a month: the town's own renters' median
+ * pay (cents a day) times the share of income the nation's renters spend on
+ * rent, a relationship, never a published rent (owner, Dec 7, 2026: "No real
+ * figures in my game").
+ */
+export function typicalRentMinor(renterMedianDailyMinor: number): number {
+  return Math.round(
+    (renterMedianDailyMinor *
+      DAYS_PER_YEAR *
+      pv("housingRenterRentShareOfIncome")) /
+      housingMacroParameter("macroMonthsPerYear"),
+  );
+}
+
+/**
+ * The daily pay (cents) whose renter burden share is `rentMinor` a month: the
+ * inverse of `typicalRentMinor`, for a town with no recorded income yet.
+ */
+function impliedDailyPay(rentMinor: number): number {
+  return (
+    (rentMinor * housingMacroParameter("macroMonthsPerYear")) /
+    (DAYS_PER_YEAR * pv("housingRenterRentShareOfIncome"))
+  );
+}
+
+/**
+ * Day one's typical home, in cents: the town's own households' median pay
+ * (cents a day) times what the nation's typical home costs in years of a
+ * typical household's income, a relationship, never a published value.
+ */
+export function typicalHomeValueMinor(medianDailyMinor: number): number {
+  return Math.round(
+    medianDailyMinor * DAYS_PER_YEAR * pv("housingHomeValuePerIncome"),
+  );
+}
+
+/**
+ * The renter households the place's housing records opened among `homes`
+ * (household ids of the town's dwellings): those the opening housed as
+ * renters, as `withHousing` seeds them. A group-quarters room is neither
+ * owned nor rented.
  */
 export function expectedRenterHouseholds(
   c: CoreState,
   homes: readonly string[],
 ): number {
-  const full = homes.flatMap((id) => c.households.get(id) ?? []);
-  const town = housingTownOf({
-    placeMetadata: c.placeMetadata,
-    households: full,
-  } as unknown as CoreInput);
-  if (!town) return 0;
-  const tenure = tenureOfTown(town, c.seed);
-  if (!tenure || !rentValueOf(town.county, c.seed)[0]) return 0;
-  return homes.length - Math.round((homes.length * tenure[1]) / tenure[0]);
+  const opened = new Map(
+    (
+      JSON.parse(c.placeMetadata?.[DWELLINGS_KEY] ?? "[]") as [string, string][]
+    ).map(([id, tenure]) => [id, tenure]),
+  );
+  return homes.filter((id) => opened.get(id) === "rent").length;
 }
 
 export function withHousing(input: CoreInput): CoreInput {
@@ -684,9 +543,6 @@ export function withHousing(input: CoreInput): CoreInput {
 }
 
 function withHousingAt(input: CoreInput, town: Town): CoreInput {
-  const tenure = tenureOfTown(town, input.seed);
-  const [medianRent] = rentValueOf(town.county, input.seed);
-  if (!tenure || !medianRent) return input;
   const people = new Map(input.people.map((row) => [row.id, row]));
   const fullAwards = awardsDailyByHousehold(input.finance?.contracts ?? []);
   const oldestOf = (births: readonly string[]) =>
@@ -706,6 +562,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       .map((row) => ({
         id: row.id,
         counted: false,
+        weight: 1,
         memberIds: row.memberIds,
         income: householdIncome(
           input.jobs,
@@ -730,6 +587,11 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       .map((row) => ({
         id: row.household.id,
         counted: true,
+        // The homes the record stands for (`ResidentsInput.weights`).
+        weight:
+          row.household.weight ??
+          input.residents?.weights?.[row.household.placeId] ??
+          1,
         memberIds: row.household.memberIds,
         // What the household will be paid, as the residents' opening counts it:
         // its recorded jobs and its share of the place's unplaced workers.
@@ -751,22 +613,60 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         ),
       })),
   ];
-  const owners = Math.round((households.length * tenure[1]) / tenure[0]);
   // The median among households with recorded income; the others pay no modeled rent.
-  const incomes = households
-    .map((row) => row.income)
-    .filter((income) => income > 0)
-    .sort((a, b) => a - b);
-  const medianIncome = incomes[Math.floor(incomes.length / 2)] ?? 0;
+  const medianOf = (rows: readonly { income: number }[]) => {
+    const incomes = rows
+      .map((row) => row.income)
+      .filter((income) => income > 0)
+      .sort((a, b) => a - b);
+    return incomes[Math.floor(incomes.length / 2)] ?? 0;
+  };
+  // With no recorded income in town, the pay that the world's own fair rent
+  // for a two-bedroom home stands for (`impliedDailyPay`).
+  const medianIncome =
+    medianOf(households) ||
+    impliedDailyPay(
+      hudRentRowFor(town.placeId as EntityId, input.seed, input.startedAt)
+        .rents[2]! * 100,
+    );
+  const medianValueMinor = typicalHomeValueMinor(medianIncome);
+  const offset = medianIncome * pv("housingIncomeOffsetShare");
+  // A home's value and rent scale with its household's income; with no recorded income in town, the median.
+  const incomeScale = (income: number) =>
+    medianIncome > 0
+      ? ((income + offset) / (medianIncome + offset)) **
+        pv("housingRentIncomeElasticity")
+      : 1;
+  // Who owns: each household whose own saving bought the home its pay stands for. They
+  // rank first, so the first `owners` in the rank are exactly those households.
+  const holds = new Set(
+    households
+      .filter((row) =>
+        ownsAtOpening(Math.round(medianValueMinor * incomeScale(row.income)), {
+          income: row.income,
+          adultYears:
+            Number(input.startedAt.slice(0, 4)) -
+            row.oldest -
+            pv("housingOwnerMinimumAge"),
+        }),
+      )
+      .map((row) => row.id),
+  );
+  const owners = holds.size;
   const rank = new Map(
     [...households]
       .sort(
         (a, b) =>
+          Number(holds.has(b.id)) - Number(holds.has(a.id)) ||
           a.oldest - b.oldest ||
           b.income - a.income ||
           a.id.localeCompare(b.id),
       )
       .map((row, i) => [row.id, i]),
+  );
+  const medianRentMinor = typicalRentMinor(
+    medianOf(households.filter((row) => rank.get(row.id)! >= owners)) ||
+      medianIncome,
   );
   // A landlord until businesses growing (M1-08) gives rentals real owners.
   stopgap("SG-WORLD-housing-landlord");
@@ -775,15 +675,8 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     tag: "ESTIMATED",
     asOf: input.startedAt,
     citation: housingData.source.citation,
-    estimatedFrom: `The town's ACS owner share (${tenure[1]} of ${tenure[0]} homes) and county ${town.county}'s median gross rent (${medianRent} dollars), scaled by each household's income.`,
+    estimatedFrom: `The town's own households: ${owners} of ${households.length} saved the down payment on their own home over their years as adults and own it, renters' median rent ${medianRentMinor} cents a month and the typical home ${medianValueMinor} cents from the town's median pay, each scaled by the household's income.`,
   };
-  const offset = medianIncome * pv("housingIncomeOffsetShare");
-  // A home's value and rent scale with its household's income; with no recorded income in town, the median.
-  const incomeScale = (income: number) =>
-    medianIncome > 0
-      ? ((income + offset) / (medianIncome + offset)) **
-        pv("housingRentIncomeElasticity")
-      : 1;
   const dueAt =
     addDays(
       makeIsoDate(`${input.startedAt.slice(0, "YYYY-MM".length)}-01`),
@@ -798,12 +691,11 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
   const bank = input.organizations.find(
     (row) => row.kind === "bank" && row.placeId === town.placeId,
   );
-  const medianValue = rentValueOf(town.county, input.seed)[1] ?? 0;
   const outside = townOutsideOf(input.organizations, town.placeId);
   // Each household's home: owners with today's value, renters with their rent.
   const dwellings: [string, "own" | "rent", number][] = [];
   const owning = households.filter((row) => rank.get(row.id)! < owners);
-  // The sourced value is the owners' median, so each home scales by its
+  // The typical home is the owners' median, so each home scales by its
   // household's income relative to the owners' own median scale.
   const ownerScales = owning
     .map((row) => incomeScale(row.income))
@@ -816,24 +708,22 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     payerIds: row.memberIds.filter((id) => people.has(id)),
     oldest: row.oldest,
     liquidMinor: row.liquidMinor,
+    incomeMinor: row.income,
     valueMinor: Math.round(
-      // The census median is the typical home's value on day one (the
-      // calibration point, as the census rent is the rents'); this world's
-      // price level walks the past back from it.
-      medianValue * 100 * (incomeScale(row.income) / ownerMedianScale),
+      // The town's typical home on day one; this world's price level walks
+      // the past back from it.
+      medianValueMinor * (incomeScale(row.income) / ownerMedianScale),
     ),
   }));
   for (const row of ownerRows) dwellings.push([row.id, "own", row.valueMinor]);
   const mortgages =
-    bank && medianValue > 0
+    bank && medianValueMinor > 0
       ? openingMortgages({
           owners: ownerRows,
           startedAt: makeIsoDate(input.startedAt),
           dueAt: makeIsoDate(dueAt),
           bankId: bank.id,
           usps: town.usps,
-          // The county's own ACS shares (a whole-state or island row reads its state's, else the nation's).
-          ...(/^\d{5}$/.test(town.county) ? { county: town.county } : {}),
           seed: input.seed,
           // Loans the bank's capital carries, of the residential-mortgage share of community bank loans.
           bankRoomMinor:
@@ -849,9 +739,9 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
       : { contracts: [], flows: [], terms: [], boughtYears: {} };
   leases.push(...mortgages.contracts);
   flows.push(...mortgages.flows);
-  // The sourced rent is the renters' median (ACS B25064), so each rent scales
-  // by its household's income relative to the renters' own median scale, as
-  // each home's value does for owners above.
+  // The typical rent is the renters' median, so each rent scales by its
+  // household's income relative to the renters' own median scale, as each
+  // home's value does for owners above.
   const renterScales = households
     .filter((row) => rank.get(row.id)! >= owners)
     .map((row) => incomeScale(row.income))
@@ -871,14 +761,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     if (rank.get(row.id)! < owners) continue;
     // Every renter owes rent, with or without income of its own (owner, Oct 14): a household its group's money or its own cash can't carry falls behind like any other.
     const scale = incomeScale(row.income) / renterMedianScale;
-    const spread =
-      housingMacroParameter("one") +
-      housingWorldOffset(
-        input.seed,
-        `rent:${row.id}`,
-        "housingWorldRentValueSpreadShare",
-      );
-    const amountMinor = Math.round(medianRent * 100 * scale * spread);
+    const amountMinor = Math.round(medianRentMinor * scale);
     const dueDay = leaseDueDay(row.id);
     const leaseDueAt = makeIsoDate(
       `${dueMonth}-${String(dueDay).padStart(2, "0")}`,
@@ -975,7 +858,12 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         housingTown: town.placeId,
         housingCounty: town.county,
         [DWELLINGS_KEY]: JSON.stringify([
-          ...withKinds(input, town.county, households, dwellings),
+          ...withKinds(
+            input,
+            households.reduce((n, row) => n + row.weight, 0),
+            households,
+            dwellings,
+          ),
           ...groupDwellings(input, town.placeId),
         ]),
         ...(mortgages.terms.length
@@ -1031,6 +919,17 @@ function openMissingHomes(api: CoreAPI): void {
         })
       )
         contracted.add(household.id);
+  // Each place's own size in homes: its full households and the homes its
+  // counted records stand for.
+  const placeHomes = new Map(
+    residentCounts(c).map((row) => [row.placeId as string, row.households]),
+  );
+  for (const household of c.households.values())
+    if (household.memberIds.length && !household.quarters)
+      placeHomes.set(
+        household.placeId,
+        (placeHomes.get(household.placeId) ?? 0) + 1,
+      );
   for (const [placeId, households] of missing) {
     const place = corePlaceByJurisdictionId(placeId as EntityId);
     const stateKey = placeStateKey(placeId) ?? undefined;
@@ -1131,7 +1030,7 @@ function openMissingHomes(api: CoreAPI): void {
     });
     for (const [householdId, tenure, amount, kind] of withKinds(
       input,
-      county,
+      placeHomes.get(placeId) ?? households.length,
       households.map((row) => ({
         ...row,
         income: householdIncome(
@@ -1232,6 +1131,8 @@ function scheduleReview(api: CoreAPI): void {
  */
 function rehouse(api: CoreAPI): void {
   const c = core(api);
+  // The month's beds first, so a household placed this month meets them.
+  reviewShelterBeds(api);
   const offers = new Map<string, CompletedRentalOffer>();
   // Each town's typical rent, read once until the review writes anything (a
   // lease, a status, a move): only a write can change the dwellings, leases
@@ -1552,8 +1453,9 @@ function typicalRentReader(api: CoreAPI): (placeId: string) => number {
 /**
  * The home a renter's rent stands for: the town's typical home (its price
  * level, the web's factor on home values in it) times its rent over the
- * town's typical rent, as rent scales with income. Undefined where the
- * county has no published value.
+ * town's typical rent, as rent scales with income. Where the place keeps no
+ * price level, its typical home and rent today. Undefined where the town has
+ * no owned home or rent to read.
  */
 export function rentHomeValue(
   api: CoreAPI,
@@ -1561,13 +1463,14 @@ export function rentHomeValue(
   rentMinor: number,
   typicalRent: (placeId: string) => number = typicalRentReader(api),
 ): number | undefined {
-  const town = rentValueOf(housingPlace(api, placeId).county, api.state.seed);
-  if (!town?.[1]) return undefined;
-  const level = placePriceLevel(api, placeId);
   const rentHere = typicalRent(placeId);
-  return level && rentHere > 0
-    ? level.now * (rentMinor / rentHere)
-    : town[1] * 100 * (rentMinor / ((town[0] ?? 1) * 100 || 1));
+  const level = placePriceLevel(api, placeId);
+  if (level)
+    return rentHere > 0 ? level.now * (rentMinor / rentHere) : undefined;
+  const town = townFigures(api, placeId);
+  return town.homeValueMinor > 0 && town.rentMinor > 0
+    ? town.homeValueMinor * (rentMinor / town.rentMinor)
+    : undefined;
 }
 
 /**
@@ -2935,9 +2838,7 @@ function settleArrears(
   const basketMonthMinor = Math.round(
     (householdDailyCostMinor({
       seed: c.seed,
-      stateKey: placeStateKey(
-        c.households.get(lease.householdId ?? "")?.placeId,
-      ),
+      startedAt: c.startedAt,
       size: Math.max(members.length, api.parameter("one")),
       rent: null,
       parameter: (key) => api.parameter(key),
@@ -3034,11 +2935,10 @@ export function openHousing(api: CoreAPI): void {
       // None yet at the opening: the economy keeps its first month after it.
       macroPrices(api) ? (macroPrices(api)!(api.state.date) ?? 0) : 1,
     );
-    // The place's home price level on day one: the census median, with this
-    // world's path walking the past back from it.
-    const county = housingPlace(api, landlord.placeId).county;
+    // The place's home price level on day one: its own owners' typical home,
+    // with this world's path walking the past back from it.
     openPriceLevel(api, landlord.placeId, {
-      medianValueMinor: (rentValueOf(county, api.state.seed)[1] ?? 0) * 100,
+      medianValueMinor: town.homeValueMinor,
       townPayMinor: town.monthlyPayMinor,
     });
   }
@@ -3096,6 +2996,7 @@ export const HOUSING_MODULE: PreStartModule = {
       occupancy: { indexes: { byProject: { fields: ["projectId"] } } },
       moves: {},
       statuses: { indexes: { byPlace: { fields: ["placeId"] } } },
+      shelterBeds: {},
       foreclosures: {
         indexes: { openByMortgage: { fields: ["mortgageId", "open"] } },
       },

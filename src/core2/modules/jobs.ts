@@ -60,14 +60,8 @@ import {
   type CountedStore,
 } from "../counted-groups";
 import { webFactorFor, type Subject } from "../outcome-web-reach";
-import {
-  countedFacts,
-  fullFacts,
-  inGroup,
-  markUnwiredLaborLinks,
-  participationShift,
-  type LaborFacts,
-} from "../jobs-web";
+import { markUnwiredLaborLinks, participationShift } from "../jobs-web";
+import { countedFacts, fullFacts, JOBS_MODULE_ID } from "../labor-facts";
 import {
   countedHouseholdJobChanged,
   keepCalendar,
@@ -139,9 +133,8 @@ import {
 import { DEFAULT_HEALTH_DATA, severityImpulse } from "./health";
 import { coreAPI, fillInPerson, personOrFillIn } from "../state";
 import { bookkeeping } from "../bookkeeping";
-import { worldOffsetShare, worldOffsetUnit } from "../world-draw";
 
-export const JOBS_MODULE_ID = "jobs";
+export { JOBS_MODULE_ID };
 export const JOBS_PARAMETERS = jobsParameters as unknown as Readonly<
   Record<string, Parameter>
 >;
@@ -853,7 +846,7 @@ function commuterRoles(
   if (!byPlace) commuterRolesByPlace.set(core, (byPlace = new Map()));
   const known = byPlace.get(placeId);
   if (known) return known;
-  const weights = townWorkplaceWeights(placeId as EntityId, core.seed);
+  const weights = townWorkplaceWeights(placeId as EntityId, core);
   const total = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,
@@ -1075,17 +1068,14 @@ function openPositions(api: CoreAPI, organizationId: string): PositionRow[] {
 
 /** Each open business: the staff its demand calls for against the staff it has. */
 /**
- * An industry's employment this month against the opening month's, from BLS
- * CES seasonal factors; 1 for kinds with no series. With a world's seed
- * (play), the industry's swing is this world's own: each month's deviation
- * from 1 moved by one offset for the series (owner, Oct 27: realistic, not
- * real). Without it, the published factors (calibration).
+ * An industry's employment this month against the opening month's: the shape
+ * of its year (BLS CES seasonal factors, a relationship of one month to the
+ * next, calibration only); 1 for kinds with no series.
  */
 export function seasonalStaffing(
   kindId: string,
   date: string,
   openedAt: string,
-  seed?: string,
 ): number {
   const code = (seasonal.kinds as Record<string, string>)[kindId];
   const factors = code
@@ -1093,16 +1083,7 @@ export function seasonalStaffing(
     : undefined;
   if (!factors) return 1;
   const month = (iso: string) => Number(iso.slice(5, 7)) - 1;
-  const swing =
-    seed === undefined
-      ? 1
-      : 1 +
-        worldOffsetShare(
-          seed,
-          `seasonal:${code}`,
-          "jobsWorldSeasonalSpreadShare",
-        );
-  const at = (m: number) => 1 + (factors[m]! - 1) * swing;
+  const at = (m: number) => factors[m]!;
   return at(month(date)) / at(month(openedAt));
 }
 
@@ -1427,7 +1408,7 @@ function readStaffingTarget(
         ((book.price / book.anchorPrice || 1) * book.capacityMinor)
       : row.openingStaff) *
     // The season: the industry's staffing this month against the opening's (BLS CES seasonal factors).
-    seasonalStaffing(book.kindId, c.date, opened, c.seed);
+    seasonalStaffing(book.kindId, c.date, opened);
   const trading = businessTradingMonth(api, row.id);
   raiseUnfilledPay(api, row.id, positions, trading, staff);
   // A new business still hiring has made no sales of its own to read: it plans from its books' demand.
@@ -2895,9 +2876,9 @@ function hireRegional(
     memo,
   );
   if (!outside) return;
-  // The pay a new hire in their kind of work gets in the region: BLS OEWS
-  // (the metro or state area the place is in) at the starting percentile, as
-  // the opening prices its jobs, moved with the place's pay level since.
+  // The pay a new hire in their kind of work gets: the world's pay for the
+  // work at the starting percentile, as the opening prices its jobs, moved
+  // with the place's pay level since.
   // A place with no private employer of its own has no role to copy: the person's own last occupation sets the wage, else their last pay.
   const occupation =
     template?.occupationClassification ??
@@ -2905,10 +2886,9 @@ function hireRegional(
   const oews = occupation
     ? townJobRate(
         occupation,
-        seeker.placeId as EntityId,
-        townPayPercentile(p("zero"), c.seed),
+        townPayPercentile(p("zero")),
         minimumHourlyAt(api, seeker.placeId),
-        c.seed,
+        { seed: c.seed, startedAt: c.startedAt },
       )
     : null;
   if (!oews)
@@ -3470,8 +3450,7 @@ const findingReady = (seeker: SeekerRow): boolean =>
 /**
  * Days an opening waits before it can be filled: its industry's JOLTS
  * openings-to-hires ratio in months (src/core2/data/jobs/vacancy-duration.json),
- * placed inside the series' 45-month range by the firm's own offset in the
- * world. Size is not read (SG-LABOR-vacancy-size-uniform).
+ * the series' average. Size is not read (SG-LABOR-vacancy-size-uniform).
  */
 function vacancyDays(api: CoreAPI, position: PositionRow): number {
   const c = core(api),
@@ -3486,12 +3465,9 @@ function vacancyDays(api: CoreAPI, position: PositionRow): number {
       { months: { value: number; low: number; high: number } }
     >
   )[series ?? "total-private"]!.months;
-  const unit = worldOffsetUnit(c.seed, `vacancy:${position.organizationId}`);
-  // The firm sits between the series' average and its high (or low) end by the size of its offset.
-  const weight = Math.abs(unit);
-  const months =
-    row.value * (p("one") - weight) +
-    (unit >= p("zero") ? row.high : row.low) * weight;
+  // Every firm of a kind waits its industry's average: what it offers and who is looking move who
+  // takes the job, not how long the opening stands.
+  const months = row.value;
   stopgap("SG-LABOR-vacancy-size-uniform");
   return (months * p("jobsDaysPerYear")) / p("macroMonthsPerYear");
 }
@@ -4329,101 +4305,6 @@ function reasonsOf(
   const reasons: Record<string, number> = { ...(result.selectedReasons ?? {}) };
   reasons.score = Object.values(reasons).reduce((n, v) => n + v, 0);
   return reasons;
-}
-
-/**
- * The labor outcomes the web keeps, read off the records: the share of each
- * group at work (full people and counted members, a counted household
- * standing for its weight) and the share of jobs under the low-wage line.
- */
-export function laborGroupShares(
-  api: CoreAPI,
-  placeId: string,
-): Record<
-  | "labor.mothers-participation"
-  | "labor.married-women-participation"
-  | "labor.older-employment"
-  | "labor.low-wage-jobs",
-  { readonly of: number; readonly at: number }
-> {
-  const c = core(api),
-    p = (key: string) => api.parameter(key);
-  const out = {
-    "labor.mothers-participation": { of: 0, at: 0 },
-    "labor.married-women-participation": { of: 0, at: 0 },
-    "labor.older-employment": { of: 0, at: 0 },
-    "labor.low-wage-jobs": { of: 0, at: 0 },
-  };
-  // Participation is being at work or looking for work; older employment is being at work.
-  const looking = new Set<string>(
-    [
-      ...(store(api).table("seekers").rows() as unknown as SeekerRow[]),
-      ...(store(api).table("countedSeekers").rows() as unknown as SeekerRow[]),
-    ].map((row) => row.personId),
-  );
-  const tally = (
-    facts: LaborFacts,
-    id: string,
-    working: boolean,
-    weight: number,
-  ) => {
-    for (const key of Object.keys(out).slice(0, 3))
-      if (inGroup(key, facts, p)) {
-        const row = out[key as keyof typeof out];
-        row.of += weight;
-        if (working || (key !== "labor.older-employment" && looking.has(id)))
-          row.at += weight;
-      }
-  };
-  const worked = new Set<string>();
-  for (const job of c.jobs.values()) {
-    if (job.endsAt !== undefined) continue;
-    const person = c.people.get(job.personId);
-    if (!person?.alive || person.placeId !== placeId) continue;
-    worked.add(job.personId);
-    out["labor.low-wage-jobs"].of += 1;
-    if ((job.hourlyMinor ?? 0) < p("jobsLowWageLineHourlyMinor"))
-      out["labor.low-wage-jobs"].at += 1;
-  }
-  for (const person of c.people.values())
-    if (person.alive && person.placeId === placeId)
-      tally(fullFacts(api, person.id, p)!, person.id, worked.has(person.id), 1);
-  const rt = residentsRuntime(c);
-  if (rt) {
-    const working = new Set<string>();
-    for (const [jobId, flow] of rt.wageFlowByJob) {
-      const job = rt.jobs.get(jobId);
-      if (job && !job.endsAt && !flow.endedAt) {
-        working.add(job.personId);
-        const place = rt.store.countedMember(job.personId);
-        if (
-          place !== undefined &&
-          rt.store.strings[rt.store.placeIx[place]!] === placeId
-        ) {
-          // As many jobs as the counted job stands for.
-          const w = rt.store.headsOfJob(
-            rt.store.households[rt.store.household[place]!]!,
-            jobId,
-          );
-          out["labor.low-wage-jobs"].of += w;
-          if ((job.hourlyMinor ?? 0) < p("jobsLowWageLineHourlyMinor"))
-            out["labor.low-wage-jobs"].at += w;
-        }
-      }
-    }
-    for (const h of rt.store.liveHouseholds()) {
-      if (h.placeId !== placeId) continue;
-      const w = rt.store.weightOf(h);
-      for (const m of rt.store.countedMembers(h))
-        tally(
-          countedFacts(api, rt.store, m, p),
-          rt.store.ids[m]!,
-          working.has(rt.store.ids[m]!),
-          w,
-        );
-    }
-  }
-  return out;
 }
 
 /** The web's log factor on the pull to be at work for one counted person, from the counts. */

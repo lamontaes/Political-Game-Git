@@ -16,13 +16,11 @@
  * household removed, holds no home (tenure "none"), and the same rule places
  * it, counts it and rents to it again from its counted record.
  */
-import shelterData from "./data/housing/shelter-beds.json" with { type: "json" };
 import {
   currentCloseness,
   levelFromHours,
   openingClosenessHours,
 } from "./closeness";
-import { stopgap } from "./stopgaps";
 import {
   householdCash,
   householdIncome,
@@ -41,12 +39,11 @@ import {
   type CountedStore,
 } from "./counted-groups";
 import { pairKey } from "./kernel/ids";
-import { housingWorldOffset } from "./housing-prices";
-import { parameter } from "./parameters";
 import { endResidentFlow } from "./resident-flows";
 import { HOUSING_STATUS_EVENT } from "./housing-status-event";
 import type { ModuleRow } from "./module-data";
 import { webFactorFor } from "./outcome-web-reach";
+import { bedsAfter, putShelterBeds, shelterBeds } from "./housing-shelter-beds";
 import type { CoreAPI, CoreState, PersonId } from "./types";
 export {
   HEALTH_STATUS_FACTORS,
@@ -152,52 +149,32 @@ function leftForElsewhere(
   );
 }
 
-/** Year-round shelter beds per 10,000 people: the state's (HUD HIC 2025), an island area with no Continuum of Care at the island-area median, else the nation's. */
-export function publishedShelterRateFor(usps: string): number {
-  return (
-    (shelterData.bedsPer10k as Record<string, number>)[usps] ??
-    (
-      shelterData.estimated as Record<
-        string,
-        { bedsPer10k: number } | undefined
-      >
-    )[usps]?.bedsPer10k ??
-    shelterData.nationalBedsPer10k
-  );
-}
-
-/** The state's shelter beds per 10,000 people in this world: the published rate moved once by the world's own offset (owner, Oct 27: realistic, not real). */
-export function shelterRateFor(usps: string, seed: string): number {
-  return (
-    publishedShelterRateFor(usps) *
-    (parameter("one") +
-      housingWorldOffset(
-        seed,
-        `shelter-beds:${usps}`,
-        "housingWorldShelterBedsSpreadShare",
-      ))
-  );
-}
-
-/** The place's year-round shelter beds: the state's beds per 10,000 (HUD HIC 2025) times its people. */
-export function shelterBeds(
-  api: CoreAPI,
-  placeId: string,
-  usps: string,
-): number {
-  // stopgapId: SG-WORLD-housing-shelter-beds-state-rate
-  stopgap("SG-WORLD-housing-shelter-beds-state-rate");
-  const rate = shelterRateFor(usps, api.state.seed);
-  // stopgapId: SG-WORLD-housing-shelter-territory
-  if (!(usps in shelterData.bedsPer10k))
-    stopgap("SG-WORLD-housing-shelter-territory");
-  const counts = housingStatusCounts(api, placeId);
-  const people =
-    counts.housed +
-    counts["doubled-up"] +
-    counts.sheltered +
-    counts.unsheltered;
-  return Math.floor((people * rate) / 10_000);
+/**
+ * The month's step: each place's beds move toward its people sheltered or on
+ * the street, by the rule its past ran (`bedsAfter`).
+ */
+export function reviewShelterBeds(api: CoreAPI): void {
+  const places = new Set<string>();
+  for (const row of table(api, "shelterBeds").rows() as unknown as {
+    id: string;
+  }[])
+    places.add(row.id);
+  for (const row of table(
+    api,
+    "statuses",
+  ).rows() as unknown as HousingStatusRow[])
+    places.add(row.placeId);
+  for (const placeId of [...places].sort()) {
+    const counts = housingStatusCounts(api, placeId);
+    const beds =
+      (table(api, "shelterBeds").get(placeId) as { beds: number } | undefined)
+        ?.beds ?? 0;
+    putShelterBeds(
+      api,
+      placeId,
+      bedsAfter(api, beds, counts.sheltered + counts.unsheltered, 1),
+    );
+  }
 }
 
 function setStatus(
@@ -571,7 +548,7 @@ export function placeRemovedHousehold(
         },
       });
   } else {
-    const beds = shelterBeds(api, placeId, input.usps);
+    const beds = shelterBeds(api, placeId);
     const used = housingStatusCounts(api, placeId).sheltered;
     row =
       used + memberIds.length <= beds
@@ -580,7 +557,7 @@ export function placeRemovedHousehold(
             status: "sheltered",
             shelterPlaceId: placeId,
             reasons: { bedsInPlace: beds, bedsTaken: used, cashMinor: cash },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           }
         : {
             ...base,
@@ -591,7 +568,7 @@ export function placeRemovedHousehold(
               noRelativeWithRoom: 1,
               cashMinor: cash,
             },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           };
   }
   setStatus(api, row, "housed");

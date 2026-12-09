@@ -15,10 +15,7 @@
 import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
-import {
-  HOUSING_MODULE_ID,
-  rentValueOf,
-} from "../../src/core2/modules/housing";
+import { HOUSING_MODULE_ID } from "../../src/core2/modules/housing";
 import { residentsRuntime } from "../../src/core2/modules/residents";
 import { coreAPI } from "../../src/core2/state";
 import { drawPlace } from "../core2-year/place";
@@ -70,12 +67,6 @@ for (const seed of seeds) {
     valueMinor?: number;
     rentMinor?: number;
   }[];
-  // The medians the opening aims at: the county's published figures, moved by
-  // this world's own offset (`rentValueOf`), in dollars.
-  const [targetRent, targetValue] = rentValueOf(
-    core.placeMetadata?.housingCounty ?? "",
-    core.seed,
-  );
   // Only the played town's households: the dwellings table also holds the
   // places opened around it.
   const townId = core.placeMetadata?.housingTown ?? "";
@@ -115,8 +106,6 @@ for (const seed of seeds) {
       seed,
       place: drawn.name,
       key: drawn.key,
-      targetValueDollars: targetValue === null ? null : Math.round(targetValue),
-      targetRentDollars: targetRent === null ? null : Math.round(targetRent),
       openingListOwnerMedianDollars: Math.round(median(listed) / 100),
       households: rows.filter((row) => inTown(row.householdId)).length,
       retiredHouseholds: rows.filter(

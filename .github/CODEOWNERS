@@ -782,6 +782,8 @@
 /tests/src/core2/shared-time.ts @lamontaes
 /src/core2/work-closeness.ts @lamontaes
 /tests/src/core2/work-closeness.ts @lamontaes
+/src/core2/labor-facts.ts @lamontaes
+/tests/src/core2/labor-facts.ts @lamontaes
 /src/core2/country-law.ts @lamontaes
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
@@ -816,6 +818,8 @@
 /tests/src/core2/opening-employment.ts @lamontaes
 /src/core2/opening-town-jobs.ts @lamontaes
 /tests/src/core2/opening-town-jobs.ts @lamontaes
+/src/core2/opening-job-tenure.ts @lamontaes
+/tests/src/core2/opening-job-tenure.ts @lamontaes
 /src/core2/opening-staffing.ts @lamontaes
 /tests/src/core2/opening-staffing.ts @lamontaes
 /src/core2/opening-payroll-calendar.ts @lamontaes
@@ -912,7 +916,6 @@
 /tests/src/core2/public-work-pay.test.ts @lamontaes
 /tests/src/core2/realistic-not-real.test.ts @lamontaes
 /tests/src/core2/regional.test.ts @lamontaes
-/tests/src/core2/resident-employment-counties.test.ts @lamontaes
 /tests/src/core2/retirement-onset-law.test.ts @lamontaes
 /tests/src/core2/staff-aide-attendance-cause.test.ts @lamontaes
 /tests/src/core2/town-jobs-real-work.test.ts @lamontaes
@@ -1428,7 +1431,6 @@
 /tests/src/core2/game-start.test.ts @lamontaes
 /tests/src/core2/group-quarters-turnover.test.ts @lamontaes
 /tests/src/core2/housemates-known.test.ts @lamontaes
-/tests/src/core2/island-employment.test.ts @lamontaes
 /tests/src/core2/life-contact-frequency.test.ts @lamontaes
 /tests/src/core2/life.test.ts @lamontaes
 /tests/src/core2/market-entry-opening-staff.test.ts @lamontaes
