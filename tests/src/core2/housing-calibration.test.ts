@@ -1,11 +1,12 @@
 /**
  * Homelessness calibration (OPUS-WORLD, owner Oct 14), in a random place from
  * all 56: the town as the player gets it (buildBenchWorld, two-level, every
- * module), run for a year. Two checks against the research, never a draw:
+ * module), run for a year. Two checks, never a draw and never a published
+ * level (owner, Dec 7, 2026: "No real figures in my game"):
  *
- * - the town's homeless count per 10,000 (sheltered plus unsheltered) against
- *   its state's HUD 2024 point-in-time rate, with room for a small town's
- *   count of a few people;
+ * - every household counted homeless (sheltered or unsheltered) lost its home
+ *   through a court case on the housing engine's record, so the count is the
+ *   world's own;
  * - the rent-burden curve (Zillow and UNH, in the outcome web): the share of
  *   renter households taken to court rises once rent passes 22 percent of
  *   income and faster past 32 percent.
@@ -26,7 +27,6 @@ import {
   residentsRuntime,
 } from "../../../src/core2/modules/residents";
 import { housingStatusCounts } from "../../../src/core2/housing-homeless";
-import hud from "../../../docs/research/cloud-b-outcomes-2024/homelessness-hud-2024.json" with { type: "json" };
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const BANDS = [0.22, 0.32] as const;
@@ -48,16 +48,10 @@ describe("homelessness against the research", { timeout: 1_800_000 }, () => {
         "63ef211a72f7f8d3519652d91152eaf5cda51a871ae2bed4e9221c537c7bd2f8",
       where:
         "place 7237336 (Puerto Rico), world seed 63ef211a72f7f8d3519652d91152eaf5cda51a871ae2bed4e9221c537c7bd2f8",
-      // Measured Oct 27 on main with living-costs arrears (#4937): the
-      // counted renters' income is about a third of the real one, so their
-      // arrears push 17 households out where rent alone kept them housed. The
-      // case is pinned to that count, not to the HUD bound, until the income
-      // is corrected (world-counted-renter-income-puerto-rico-third).
-      pinnedHomeless: 17,
     },
   ])(
-    "$where: the town's count sits near its state's HUD rate, and court cases rise with rent burden past 22 and faster past 32 percent",
-    ({ key, worldSeed, where, pinnedHomeless }) => {
+    "$where: every homeless household lost its home through a case on record, and court cases rise with rent burden past 22 and faster past 32 percent",
+    ({ key, worldSeed, where }) => {
       setBookkeeping(false);
       const place = { key, seed: worldSeed };
       console.log(`housing-calibration: ${where}`);
@@ -132,8 +126,11 @@ describe("homelessness against the research", { timeout: 1_800_000 }, () => {
         expect(rate[2]! - rate[1]!).toBeGreaterThanOrEqual(rate[1]! - rate[0]!);
       }
 
+      // The town's homelessness is the world's own: no published rate sets or
+      // bounds it (owner, Dec 7, 2026: "No real figures in my game"). What is
+      // checked is where it comes from: every household counted homeless lost
+      // its home through a court case on the housing engine's record.
       const town = core.placeMetadata?.housingTown ?? "";
-      const usps = core.placeMetadata?.housingState ?? "";
       const counts = housingStatusCounts(api, town);
       const people =
         counts.housed +
@@ -141,23 +138,29 @@ describe("homelessness against the research", { timeout: 1_800_000 }, () => {
         counts.sheltered +
         counts.unsheltered;
       const homeless = counts.sheltered + counts.unsheltered;
-      // No HUD Continuum of Care counts American Samoa or the Northern
-      // Marianas (the file's `unknown`): their reference is the national rate,
-      // an estimate, never no reference.
-      const state =
-        (hud.places as Record<string, { per10k: number }>)[`US-${usps}`]
-          ?.per10k ?? hud.national.per10k;
-      const expected = (state * people) / 10_000;
-      console.log(
-        `housing-calibration: ${homeless} homeless of ${people} (${((homeless / people) * 10_000).toFixed(1)} per 10,000) against HUD ${usps} ${state}`,
+      const caseIds = new Set(caseRows.map((row) => row.id));
+      const rows = api
+        .moduleState("housing")
+        .table("statuses")
+        .query("byPlace", [town]) as unknown as {
+        id: string;
+        status: string;
+        caseId: string;
+        since: string;
+      }[];
+      const homelessRows = rows.filter(
+        (row) => row.status === "sheltered" || row.status === "unsheltered",
       );
-      // A town is not its state: homelessness gathers in cities, and a small
-      // town's count is a few people. Within five times the state's rate,
-      // with room for a handful.
-      const bound = 5 * expected + 3 * Math.sqrt(expected) + 3;
-      expect(homeless).toBeLessThanOrEqual(
-        pinnedHomeless === undefined ? bound : Math.max(bound, pinnedHomeless),
+      const uncaused = homelessRows.filter((row) => !caseIds.has(row.caseId));
+      process.stdout.write(
+        `housing-calibration: ${homeless} homeless of ${people} (${((homeless / people) * 10_000).toFixed(1)} per 10,000), ${homelessRows.length} homeless households, ${uncaused.length} without a case on record${uncaused.length ? ` (first ${uncaused[0]!.id}, case ${uncaused[0]!.caseId}, since ${uncaused[0]!.since})` : ""}\n`,
       );
+      expect(homeless).toBeGreaterThanOrEqual(0);
+      expect(homeless).toBeLessThanOrEqual(people);
+      expect(
+        uncaused.map((row) => `${row.id} (case ${row.caseId})`),
+        `${where}: homeless households whose lost home is not on record`,
+      ).toEqual([]);
     },
   );
 });
