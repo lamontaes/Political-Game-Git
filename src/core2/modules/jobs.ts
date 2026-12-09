@@ -846,7 +846,7 @@ function commuterRoles(
   if (!byPlace) commuterRolesByPlace.set(core, (byPlace = new Map()));
   const known = byPlace.get(placeId);
   if (known) return known;
-  const weights = townWorkplaceWeights(placeId as EntityId);
+  const weights = townWorkplaceWeights(placeId as EntityId, core);
   const total = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,
@@ -5378,9 +5378,11 @@ function fundedHire(
 }
 
 /**
- * Openings a budget line newly funds at a public employer, posted like any
- * opening at the employer's pay for the role: the week's matching fills them
- * from named and counted seekers alike, and each hire records the line.
+ * Openings a budget line funds at a public employer, posted like any opening
+ * at the employer's pay for the role: the week's matching fills them from
+ * named and counted seekers alike. Where a measure changed the line (`lawId`),
+ * each hire records the line and that measure; openings the line in force
+ * already paid for and nobody held carry no measure.
  */
 export function postFundedOpenings(
   api: CoreAPI,
@@ -5389,7 +5391,9 @@ export function postFundedOpenings(
     readonly templateJobId: string;
     readonly count: number;
     readonly key: string;
-    readonly lawId: string;
+    readonly lawId?: string;
+    /** How many jobs each opening stands for (a counted worker's weight); one where absent. */
+    readonly heads?: number;
   },
 ): number {
   // With no jobs engine (a unit test's small world) nobody fills an opening.
@@ -5413,9 +5417,53 @@ export function postFundedOpenings(
         openedAt: api.state.date,
         status: "open",
         reasonKey: jobsData.reasons.opening,
-        fundedBy: { key: input.key, lawId: input.lawId },
+        ...(input.heads !== undefined && input.heads !== 1
+          ? { heads: input.heads }
+          : {}),
+        ...(input.lawId
+          ? { fundedBy: { key: input.key, lawId: input.lawId } }
+          : {}),
       } satisfies PositionRow);
   return posted;
+}
+
+/** What an opening a line in force pays for is posted under: `line-in-force:<line>` (no measure changed the line). */
+const LINE_IN_FORCE_PREFIX = "line-in-force:";
+
+/** The key openings a line in force pays for are posted under (read at the call, so a module that imports this file in a cycle reads it set). */
+export function lineInForceKey(line: string): string {
+  return `${LINE_IN_FORCE_PREFIX}${line}`;
+}
+
+/**
+ * Whether a job was taken on an opening the line in force paid for (posted
+ * under `LINE_IN_FORCE_PREFIX`) on or after a day, read from the job's own id
+ * (`job:<opening id>:<person>`, the opening's id carrying its employer, the
+ * day it was posted and what it was posted under).
+ */
+export function hiredOnLineInForceSince(
+  jobId: string,
+  organizationId: string,
+  since: string,
+): boolean {
+  const head = `position:${organizationId}:`;
+  const at = jobId.indexOf(head);
+  if (at < 0) return false;
+  const rest = jobId.slice(at + head.length);
+  const day = rest.slice(0, "YYYY-MM-DD".length);
+  return (
+    rest.slice("YYYY-MM-DD:".length).startsWith(LINE_IN_FORCE_PREFIX) &&
+    day >= since
+  );
+}
+
+/** An employer's open openings, funded by a measure or not. */
+export function openingsAt(
+  api: CoreAPI,
+  organizationId: string,
+): readonly PositionRow[] {
+  if (!api.state.modules.has(JOBS_MODULE_ID)) return [];
+  return openPositions(api, organizationId);
 }
 
 /** An employer's open openings a budget line funds. */

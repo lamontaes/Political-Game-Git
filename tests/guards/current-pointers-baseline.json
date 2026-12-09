@@ -13,7 +13,7 @@
     "docs/codex": 7,
     "docs/coordination": 11,
     "docs/decisions": 34,
-    "docs/design": 25,
+    "docs/design": 24,
     "docs/grading": 8,
     "docs/lanes": 5,
     "docs/legal": 7,
@@ -30,7 +30,7 @@
     "docs/work-orders": 18,
     "docs/writing": 5,
     "scripts": 10,
-    "src": 69,
+    "src": 67,
     "tests": 1
   }
 }

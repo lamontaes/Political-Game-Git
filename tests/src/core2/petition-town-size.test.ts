@@ -1,5 +1,6 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import placeCitizenship from "../../../src/core2/data/place-citizenship-2024.json" with { type: "json" };
+import { townEligibleVoters } from "../../../src/core2/electorate-places";
 import {
   ELECTIONS_MODULE_ID,
   filingRequirements,
@@ -19,15 +20,12 @@ import {
 
 // A council petition is never larger than the town (elections-petition-
 // larger-than-the-town): Johnson, Minnesota once asked 30 signatures of a
-// town of a few dozen adults, and the player never made the ballot.
-const byPlace = (
-  placeCitizenship as unknown as {
-    byPlace: Record<string, readonly [number, number]>;
-  }
-).byPlace;
+// town of a few dozen adults, and the player never made the ballot. A town's
+// citizen adults are its own century's in a world (town-century.ts).
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
 describe("a local petition fits the town", () => {
-  it("no locality in any place asks more council signatures than its citizen adults", () => {
+  it(`no locality in any place asks more council signatures than its citizen adults (seed ${seed})`, () => {
     const places = [...corePlaceStateIdentities()].flatMap((state) => [
       ...searchCorePlaces("", Number.MAX_SAFE_INTEGER, {
         stateJurisdictionKey: state.jurisdictionKey,
@@ -39,8 +37,14 @@ describe("a local petition fits the town", () => {
     const states = new Set<string>();
     for (const place of places) {
       const geoid = place.sourceGeoid ?? place.key;
-      const adults = byPlace[geoid]?.[0];
-      if (!place.stateJurisdictionKey || !adults) continue;
+      if (!place.stateJurisdictionKey) continue;
+      const eligible = townEligibleVoters(
+        place.key,
+        place.stateJurisdictionKey.slice(3),
+        seed,
+      );
+      const adults = eligible === null ? 0 : Math.floor(eligible);
+      if (!adults) continue;
       const count = filingRequirements(
         place.stateJurisdictionKey,
         "municipalOffice",

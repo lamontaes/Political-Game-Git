@@ -16,10 +16,7 @@
  */
 import { coreAPI, personOrFillIn } from "../../core2/state";
 import { realLocalities } from "../../core2/places";
-import {
-  publishedPlaceReferencePopulation,
-  placeReferencePopulation,
-} from "../../core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../core2/gov-rules/place-population";
 import { townWorkplaceWeights } from "../../core2/modules/jobs";
 import type { EntrantPick } from "../world";
 import { worldOffsetUnit } from "../../core2/world-draw";
@@ -213,24 +210,21 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
   const geoid = place?.sourceGeoid;
   const rows: OpeningRow[] = [];
   if (geoid) {
-    const published = publishedPlaceReferencePopulation(geoid);
     const world = placeReferencePopulation(geoid, core.seed);
     const key = `world-place-population:${geoid}`;
     rows.push(
       row(
         "town.population",
         "People in town",
-        world
-          ? `${shown(world.value)} (published ${shown(published?.value)})`
-          : "none",
+        world ? shown(world.value) : "none",
         {
-          source: published?.source,
+          source: world?.source,
           drawKey: `${key}: ${shown(worldOffsetUnit(core.seed, key))}`,
         },
       ),
     );
   }
-  const world = townWorkplaceWeights(placeId as never);
+  const world = townWorkplaceWeights(placeId as never, core);
   const total = (weights: ReadonlyMap<string, number>) =>
     [...weights.values()].reduce((sum, w) => sum + w, 0) || 1;
   const wTotal = total(world);

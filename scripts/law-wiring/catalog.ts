@@ -6,7 +6,6 @@
  */
 import billCatalog from "../../src/core2/data/legislature/bill-catalog.json" with { type: "json" };
 import seriesPowers from "../../src/core2/data/legislature/series-powers.json" with { type: "json" };
-import startingLaw from "../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import socialSecurityAges from "../../src/core2/data/laws/social-security-ages.json" with { type: "json" };
 import reachA from "../../src/core2/data/laws/reach-group-a.json" with { type: "json" };
 import reachB from "../../src/core2/data/laws/reach-group-b.json" with { type: "json" };
@@ -44,31 +43,13 @@ interface CatalogPolicy {
   levels: string[];
 }
 
-const STARTING = (
-  startingLaw as unknown as {
-    jurisdictions: Record<
-      string,
-      { level: string; series: string; estimate: boolean }[]
-    >;
-  }
-).jurisdictions;
-
-/**
- * Starting-law series that are not a law a body passes: each stands in for
- * the laws it summarizes, which are in the list themselves.
- */
-const NOT_A_LAW: Readonly<Record<string, string>> = {
-  "local-sales-tax-average":
-    "the average local sales tax rate where a place has no city row of its own (an estimate standing in for local sales-tax laws, which the sales-tax amount covers)",
-};
-
 /** Series a body changes through another law: the route, for link 2. */
 const CHANGED_BY: Readonly<Record<string, string>> = {
   "local-minimum-wage-authority":
     "question us-policy-positions:labor-workforce.local-minimum-wage-authority writes this series (group-a-wages.ts localWageAuthority)",
 };
 
-/** Every law: the bill catalog's policies, then each starting-law series no bill names. */
+/** Every law: the bill catalog's policies, then each tracked amount series (series-powers.json) no bill names. */
 export function allLaws(): readonly LawEntry[] {
   const out: LawEntry[] = [];
   const seen = new Set<string>();
@@ -102,11 +83,12 @@ export function allLaws(): readonly LawEntry[] {
         });
       }
   const series = new Set<string>();
-  for (const rows of Object.values(STARTING))
-    for (const r of rows) series.add(r.series);
-  series.add("property-tax");
+  for (const s of Object.keys(
+    (seriesPowers as { series: Record<string, unknown> }).series,
+  ))
+    series.add(s);
   for (const s of [...series].sort()) {
-    if (seen.has(s) || s in NOT_A_LAW) continue;
+    if (seen.has(s)) continue;
     seen.add(s);
     out.push({
       key: s,
@@ -119,26 +101,6 @@ export function allLaws(): readonly LawEntry[] {
   }
   return out;
 }
-
-/**
- * Series a place lacks a row for because its law has none of it, from a
- * survey of every place: the absence is the real starting value (zero).
- */
-const NONE_BY_SURVEY: Readonly<Record<string, string>> = {
-  "inheritance-tax":
-    "data/research/money/death-taxes-2026.json surveys every state; a state it does not list levies no inheritance tax",
-  "state-unemployment-tax":
-    "American Samoa, Guam and the Northern Mariana Islands run no unemployment insurance program (their unemployment-insurance row is 0; 26 U.S.C. 3306(j) covers the states, D.C., Puerto Rico and the Virgin Islands)",
-  "unemployment-weekly-maximum":
-    "American Samoa, Guam and the Northern Mariana Islands run no unemployment insurance program (their unemployment-insurance row is 0)",
-  "local-income-tax-authority":
-    "D.C. and the territories have no local governments below them that could levy an income tax (one level of government)",
-};
-
-/** The 56 places' state-level keys (50 states, D.C., five territories). */
-export const PLACE_KEYS = Object.keys(STARTING)
-  .filter((k) => /^US-[A-Z]{2}$/.test(k))
-  .sort();
 
 /** Link 1 from data: how many of the 56 places start with a row, and at which levels. */
 export function existsInData(law: LawEntry): {
@@ -169,38 +131,19 @@ export function existsInData(law: LawEntry): {
       evidence:
         "budgets opened per government in the world (src/core2/modules/budgets.ts openBudgets)",
     };
-  const levels: Record<string, number> = {};
-  const places = new Set<string>();
-  let estimated = 0;
-  let federal = false;
-  for (const [jur, rows] of Object.entries(STARTING))
-    for (const r of rows) {
-      if (r.series !== law.series) continue;
-      levels[r.level] = (levels[r.level] ?? 0) + 1;
-      if (r.estimate) estimated += 1;
-      if (jur === "US" || r.level === "federal") federal = true;
-      else if (PLACE_KEYS.includes(jur)) places.add(jur);
-    }
-  // The Social Security ages are federal law rows the laws module opens in
-  // every place from their own file (modules/laws.ts), not starting-law.json.
+  // Every place's opening amounts are what the world's century and seed
+  // left it (owner, Dec 7, 2026: "No real figures in my game"); the check
+  // (check.ts) names the drawn place's own opening row. The Social Security
+  // ages are federal rows the laws module opens from their own file.
   const ages = !!law.series && law.series in socialSecurityAges.series;
-  if (ages) federal = true;
-  // A federal law (one row in US) is in force in every place it covers.
-  const count = federal || NONE_BY_SURVEY[law.key] ? 56 : places.size;
   return {
-    places: law.series === "property-tax" ? 56 : count,
-    missing:
-      federal || law.series === "property-tax" || NONE_BY_SURVEY[law.key]
-        ? []
-        : PLACE_KEYS.filter((k) => !places.has(k)),
-    estimated,
-    levels,
-    evidence:
-      law.series === "property-tax"
-        ? "src/core2/data/laws/starting-law.json propertyTax"
-        : ages
-          ? "src/core2/data/laws/social-security-ages.json (federal, opened by src/core2/modules/laws.ts)"
-          : `src/core2/data/laws/starting-law.json jurisdictions${NONE_BY_SURVEY[law.key] ? `; elsewhere none: ${NONE_BY_SURVEY[law.key]}` : ""}`,
+    places: 56,
+    missing: [],
+    estimated: 0,
+    levels: ages ? { federal: 1 } : {},
+    evidence: ages
+      ? "src/core2/data/laws/social-security-ages.json (federal, opened by src/core2/modules/laws.ts)"
+      : "src/core2/laws-starting.ts (startingLawRows: the century's amounts and rules, the seed's local rows)",
   };
 }
 

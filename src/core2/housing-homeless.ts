@@ -16,13 +16,8 @@
  * household removed, holds no home (tenure "none"), and the same rule places
  * it, counts it and rents to it again from its counted record.
  */
-import shelterData from "./data/housing/shelter-beds.json" with { type: "json" };
-import {
-  currentCloseness,
-  levelFromHours,
-  openingClosenessHours,
-} from "./closeness";
-import { stopgap } from "./stopgaps";
+import { currentCloseness, levelFromHours } from "./closeness";
+import { openingClosenessHours } from "./opening-ties";
 import {
   householdCash,
   householdIncome,
@@ -45,6 +40,7 @@ import { endResidentFlow } from "./resident-flows";
 import { HOUSING_STATUS_EVENT } from "./housing-status-event";
 import type { ModuleRow } from "./module-data";
 import { webFactorFor } from "./outcome-web-reach";
+import { bedsAfter, putShelterBeds, shelterBeds } from "./housing-shelter-beds";
 import type { CoreAPI, CoreState, PersonId } from "./types";
 export {
   HEALTH_STATUS_FACTORS,
@@ -151,20 +147,31 @@ function leftForElsewhere(
 }
 
 /**
- * The place's year-round shelter beds: the nation's beds per 10,000 people
- * (HUD 2025 Housing Inventory Count), one relationship for every place, times
- * the place's own people.
+ * The month's step: each place's beds move toward its people sheltered or on
+ * the street, by the rule its past ran (`bedsAfter`).
  */
-export function shelterBeds(api: CoreAPI, placeId: string): number {
-  // stopgapId: SG-WORLD-housing-shelter-beds-national
-  stopgap("SG-WORLD-housing-shelter-beds-national");
-  const counts = housingStatusCounts(api, placeId);
-  const people =
-    counts.housed +
-    counts["doubled-up"] +
-    counts.sheltered +
-    counts.unsheltered;
-  return Math.floor((people * shelterData.nationalBedsPer10k) / 10_000);
+export function reviewShelterBeds(api: CoreAPI): void {
+  const places = new Set<string>();
+  for (const row of table(api, "shelterBeds").rows() as unknown as {
+    id: string;
+  }[])
+    places.add(row.id);
+  for (const row of table(
+    api,
+    "statuses",
+  ).rows() as unknown as HousingStatusRow[])
+    places.add(row.placeId);
+  for (const placeId of [...places].sort()) {
+    const counts = housingStatusCounts(api, placeId);
+    const beds =
+      (table(api, "shelterBeds").get(placeId) as { beds: number } | undefined)
+        ?.beds ?? 0;
+    putShelterBeds(
+      api,
+      placeId,
+      bedsAfter(api, beds, counts.sheltered + counts.unsheltered, 1),
+    );
+  }
 }
 
 function setStatus(

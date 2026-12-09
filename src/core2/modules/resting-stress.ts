@@ -9,7 +9,7 @@
  * people.
  */
 import { affectAt } from "../emotion";
-import { careNeedOf } from "./health";
+import { careNeedOf } from "../care-need";
 import { restingStress } from "../resting-stress";
 import { parameter, parameterValues } from "../parameters";
 import type { ModuleRow } from "../module-data";

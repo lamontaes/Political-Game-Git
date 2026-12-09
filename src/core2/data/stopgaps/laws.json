@@ -22,7 +22,7 @@
     "why": "No place data says which states let local sales taxes still reach groceries the state exempts (for example home-rule cities, or local option taxes kept on food), so the engine takes the common case of a uniform base.",
     "addedBy": "laws-grocery-exemption-reaches-buyers",
     "addedAt": "2026-10-28",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A per-state field in the starting-law research (data/research/laws/local-starting-law/sales-tax.json) saying whether local sales taxes follow the state's grocery exemption, sourced from each state's revenue department, read here so a state exemption spares only the levels its base covers.",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A per-state field in the starting-law research (data/research/laws/local-starting-law/sales-tax.json (removed)) saying whether local sales taxes follow the state's grocery exemption, sourced from each state's revenue department, read here so a state exemption spares only the levels its base covers.",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage"
@@ -121,20 +121,6 @@
     "status": "open"
   },
   {
-    "id": "SG-LAWS-records-response-unread",
-    "kind": "missing-engine",
-    "file": "data/research/laws/open-meetings-and-records-2026.json",
-    "line": 1,
-    "whatItFakes": "Each state's days to answer a public-records request (recordsDays, 43 of 56 places with a number, the rest ESTIMATED FROM AVERAGE by median) sit in the research file but are not loaded as law: nothing in the game files or answers a records request, so no engine could read the number.",
-    "why": "The game has no records request: a resident, reporter or the player cannot ask an office for a record, and no office answers one within days. The notice hours in the same file are loaded and read (scheduleVote). Dropped by the owner, Nov 10, 2026; its research is kept.",
-    "addedBy": "night:laws-and-effects",
-    "addedAt": "2026-11-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A records request a resident or the player can file with an office, answered within the state's days from the office's own staff time, with the delay and the denial kept as records; then load recordsDaysUsed as a law series and read it where the office answers.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage"
-  },
-  {
     "id": "SG-LAWS-official-salary-opening-table",
     "kind": "approximation",
     "file": "src/core2/modules/official-pay.ts",
@@ -198,6 +184,83 @@
     "addedBy": "claude/real-figures-3b-wages",
     "addedAt": "2026-12-07",
     "replacement": "The century's sessions vote the benefit share and the earnings test as amounts of their own, and the waiting week as a policy question, so each state's program is its own history's.",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-income-tax-schedule-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting.ts",
+    "whatItFakes": "Every graduated income tax a world opens with, federal and state, has the same five brackets at the same shares of the world's annual pay and of the top rate the century set; a flat one is a single bracket at that rate; joint filers get every amount doubled; a state's estate tax is flat at its top rate above the exemption; and no state opens with an inheritance tax. A territory whose own income tax stands in place of the federal one mirrors the federal rates and schedule, Puerto Rico and American Samoa included.",
+    "why": "No real schedule is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's sessions vote only each tax's top rate and the estate exemption.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The century's sessions vote where the brackets fall and how steeply they rise, a state's estate tax its own slide, and an inheritance tax as a question of its own, so each place's schedule is its own history's.",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-opening-local-taxes",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-local.ts",
+    "whatItFakes": "A county's and a town's opening income and sales taxes, and the combined tax on a home, are drawn from the world's seed inside a band (century-amounts.json openingLocalTaxes): each levied by the government closest to the people that has one (the town where it is incorporated, else the township over it, else a county with a government): a local income tax as a share of the state's top rate wherever the state grants the power and taxes income on its own (a territory whose code stands in place of the federal one has none), a local sales tax as a share of the state's rate wherever the state has one, and nonresidents owe the residents' rate.",
+    "why": "No real place's rate is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century sits no county or town sessions.",
+    "addedBy": "claude/real-figures-3d-local",
+    "addedAt": "2026-12-07",
+    "replacement": "The century sits county and town sessions from 1925, which vote their own income, sales and property taxes, so each place opens with its own history's rates.",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-payroll-tax-shape",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The payroll taxes and SSI a world opens with take the century's rates and benefit rate, but their other terms are fixed shapes over the world's own pay: the Social Security wage base, the Medicare added rate and where it begins, the unemployment wage base (one base for the federal tax and every state's), the federal unemployment tax's credit for state tax paid, and the couple's SSI rate. A state's unemployment tax is written only where its century left it an unemployment program, at one new-employer rate with no experience rating.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). The century's sessions vote only each tax's rate and the SSI benefit rate.",
+    "replacement": "The century's sessions vote the wage bases, the Medicare added rate and the SSI couple's rate as amounts of their own, and a state's unemployment tax rates by each employer's own layoffs.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-medicaid-match-formula",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The federal Medicaid match at every state and territory is worked out once at game start by the statute's rule (one less 0.45 times the square of income per resident over the nation's, between 50% and 83%), reading each state's regions' pay per resident on the world's first day as its income per resident, with no three-year average and no yearly recalculation. D.C. and the territories read the same rule as the states, with no match of their own set by a separate law.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). No real state's match is read; the world's own pay per resident stands for income per resident until the world keeps a state's personal income.",
+    "replacement": "The match is recalculated each federal fiscal year from each state's own personal income across the three years before, as the country tier keeps it, and Congress may set a place's match by act.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-snap-maximum-food-plan",
+    "file": "src/core2/laws-starting-benefits.ts",
+    "whatItFakes": "The SNAP maximum allotment is worked out once at game start from the world's national food spending for a four-person household on its first day, times a fixed share for a thrifty diet, with each household size a fixed share of the four-person amount; no place is raised for its own food prices, and no yearly cost-of-living row follows.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). No real allotment table is read; the world has no thrifty food plan of its own.",
+    "replacement": "The world prices a thrifty diet from its own food prices, by place, and the allotment is raised each October by that plan's cost, as 7 U.S.C. 2017(a) does.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-contribution-limit-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "A state that limits gifts limits them for every office, and its limits for the state senate, the state house and local races are the same shares of its governor's limit in every state; every limit counts per election.",
+    "why": "No real state's limits are read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's legislatures vote one limit, the governor's.",
+    "replacement": "The century's legislatures vote each office's limit and how it is counted (per election, per cycle or per year) as amounts of their own.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-LAWS-executive-term-limit-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "Every state whose law limits its governor's terms allows the same number of terms in a row; none counts them over a lifetime.",
+    "why": "No real state's constitution is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century decides only whether the governor's terms are limited.",
+    "replacement": "The century's sessions vote how many terms a governor may serve and whether they count in a row or over a lifetime.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
     "status": "open"
   }
 ]

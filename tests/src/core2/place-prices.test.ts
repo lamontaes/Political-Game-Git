@@ -13,6 +13,7 @@ import {
   setPlacePrice,
 } from "../../../src/core2/modules/place-prices";
 import { worldCoreData } from "../../../src/core2/modules/world";
+import { worldOpeningScale } from "../../../src/core2/world-opening-scale";
 import { coreAPI } from "../../../src/core2/state";
 import { collapseToTwoLevels } from "../../../src/core2/residents";
 import type { CoreInput, Source } from "../../../src/core2/types";
@@ -260,5 +261,54 @@ describe("prices a law sets", () => {
         "us-policy-positions:environment-energy.bottle-deposit",
       ),
     ).toBeNull();
+  });
+});
+
+describe("what households use comes from the world's own pay and prices", () => {
+  it("trips, miles, broadband, drinks and vehicles are what a world's pay buys at its prices", () => {
+    // Two worlds that opened on different histories: each one's use is its
+    // own budget in hours of its pay over its own price of a unit.
+    for (const seed of ["goods-use-a", "goods-use-b"]) {
+      const scale = worldOpeningScale(seed, start);
+      const real = scale.hourlyEarnings / scale.priceIndex;
+      const w = worldGoods(seed, start).goods;
+      const g = goods.goods;
+      expect(w["transit-fare"].tripsPerHouseholdYear, seed).toBeCloseTo(
+        (g["transit-fare"].farePayHoursPerHouseholdYear * real) /
+          g["transit-fare"].farePerTripPriceUnits,
+      );
+      expect(w["vehicle-miles"].milesPerHouseholdYear, seed).toBeCloseTo(
+        (g["vehicle-miles"].drivingPayHoursPerHouseholdYear * real) /
+          g["vehicle-miles"].costPerMilePriceUnits,
+      );
+      expect(w.broadband.subscriptionShare, seed).toBeCloseTo(
+        Math.min(
+          1,
+          (g.broadband.spendPayHoursPerMonth * real) /
+            g.broadband.monthlyPricePriceUnits,
+        ),
+      );
+      expect(w["beverage-container"].perPersonYear, seed).toBeCloseTo(
+        (g["beverage-container"].beveragePayHoursPerPersonYear * real) /
+          g["beverage-container"].containerPriceUnits,
+      );
+      expect(w["vehicle-repair"].vehiclesPerHousehold, seed).toBeCloseTo(
+        w["vehicle-miles"].milesPerHouseholdYear /
+          g["vehicle-repair"].milesPerVehicle,
+      );
+    }
+    // A world whose pay buys more drives more miles.
+    const real = (seed: string) =>
+      worldOpeningScale(seed, start).hourlyEarnings /
+      worldOpeningScale(seed, start).priceIndex;
+    const [rich, poor] = ["goods-use-a", "goods-use-b"].sort(
+      (x, y) => real(y) - real(x),
+    );
+    if (real(rich!) > real(poor!))
+      expect(
+        worldGoods(rich!, start).goods["vehicle-miles"].milesPerHouseholdYear,
+      ).toBeGreaterThan(
+        worldGoods(poor!, start).goods["vehicle-miles"].milesPerHouseholdYear,
+      );
   });
 });

@@ -38,12 +38,12 @@
   },
   "rows": {
     "town.population": {
-      "made": "world-offset",
-      "by": "src/core2/gov-rules/place-population.ts worldPopulationOf: the published count moved by the world's offset (worldPopulationSpreadShare)"
+      "made": "generation",
+      "by": "src/core2/town-century.ts townCentury: the town's 1925 size from its land (seeded), then a century of births, deaths, moves and arrivals on the world's own wages and jobless rate"
     },
     "town.jobsMix": {
-      "made": "real-data",
-      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the county's County Business Patterns mix read as shares (stopgap SG-LABOR-sector-mix-county-table, until the world's regional economy sets it)"
+      "made": "generation",
+      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the work the town's counties grew in this world from 1925, the country's shift as the world's own output per job grew and each county's 1925 base of farming, mining and manufacturing"
     },
     "town.employersOfKind": {
       "made": "constant",
@@ -149,13 +149,13 @@
     },
     "person.knownPeople": {
       "made": "generation",
-      "by": "Day one: src/core2/population.ts, each person knows the members of their own household, from the household record. Filled in later: src/core2/opening-ties.ts, everyone counted at the same employer (the employment record), and as many neighbors as their years in the home give on the neighbors-known curve (neighborsKnownCap, neighborsKnownYears); which neighbor households those are is a stable hash of the world seed, the person and the household",
+      "by": "Day one: src/core2/population.ts, each person knows the members of their own household, from the household record. Filled in later: src/core2/opening-ties.ts, everyone counted at the same employer (the employment record), and as many neighbors as the world's households within a short walk (the town's households over its land, neighborsWalkMiles), their own contacts (neighborsContactStrength, by their warm-to lean) and their years in the home (neighborsKnownYears) give (opening-ties.ts neighborsKnown); which neighbor households those are is a stable hash of the world seed, the person and the household",
       "replace": "Which neighbors from shared records: block, school class"
     },
     "person.conditions": {
       "made": "generation",
-      "by": "Day one: src/core2/condition-pack.ts startingConditionAssignments, each condition's prevalence count spread through the place and age cell in household income order, smoking and drug use by conscientiousness, no draw. Anyone added later: src/core2/modules/health.ts lateConditions, a stable hash of the world seed, condition and person against the condition's prevalence at their age, moved by conscientiousness. Everyone's resilience line: a stable hash of the world seed and the person, read as the spread of the hazard a person reaches (owner's ruling, Oct 9)",
-      "replace": "A person's income and work once chronic-condition-income-gradients is sourced"
+      "by": "src/core2/condition-pack.ts conditionsHeld, read by src/core2/modules/health.ts personConditions for everyone, on day one and later: each condition's onset pull over the person's own past years, from their age, their household's income fifth among the world's households and, for smoking and drug use, their conscientiousness, against their own line (a stable hash of the world seed, the person and the condition); no published share is read. Everyone's resilience line: a stable hash of the world seed and the person, read as the spread of the hazard a person reaches (owner's ruling, Oct 9)",
+      "replace": "Occupation exposure and smoking once a person's record holds them"
     },
     "household.members": {
       "made": "generation",
@@ -253,19 +253,9 @@
       "what": "Whether a new person is a citizen, a roll against a share",
       "replace": "From the parents' records; arrivals from origin data"
     },
-    "src/core2/civic-inputs.ts#districtHasJointUse": {
-      "made": "ad-hoc-draw",
-      "what": "Whether a school district shares its buildings, a roll against a share",
-      "replace": "Real data where the district reports it, else a world offset"
-    },
     "src/core2/coarse-place.ts#metResident": {
       "made": "generation",
       "what": "A person met in another place, from its Census rows",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/condition-pack.ts#selectionPlace": {
-      "made": "ad-hoc-draw",
-      "what": "Which illnesses a person has, a hash against rates",
       "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/electorate-places.ts#citizenShareOf": {
@@ -355,10 +345,6 @@
       "what": "Gender, weighted by data (own stream)",
       "replace": "The world's seeded unit keyed by the record's id"
     },
-    "src/core2/gov-rules/place-population.ts#worldPopulationOf": {
-      "made": "world-offset",
-      "what": "A place's population"
-    },
     "src/core2/home-distance.ts#homeDistanceMiles": {
       "made": "ad-hoc-draw",
       "what": "Miles to relatives, a hash",
@@ -415,11 +401,6 @@
       "made": "generation",
       "what": "Names of filled-in movers",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/modules/health.ts#lateConditions": {
-      "made": "generation",
-      "what": "Illnesses a person added after day one holds, a stable hash of the world seed and the person against the rate at their age, moved by conscientiousness",
-      "replace": "A person's income and work once chronic-condition-income-gradients is sourced"
     },
     "src/core2/modules/health.ts#resilienceLine": {
       "made": "generation",
@@ -626,10 +607,6 @@
       "made": "generation",
       "what": "A filled-in person's kept trait score, a hash",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/opening-private-tuition.ts#privateShareOf": {
-      "made": "world-offset",
-      "what": "Share of children in private school"
     },
     "src/core2/opening-private-tuition.ts#worldPrivateTuitionAnnualUsd": {
       "made": "world-offset",
@@ -843,6 +820,53 @@
     "src/english/outline-planner.ts#drawWeighted": {
       "made": "generation",
       "what": "Which wording piece an outline uses, weighted by the speaker's pull (presentation)"
+    },
+    "src/core2/modules/disasters.ts#makeWeather": {
+      "made": "generation",
+      "what": "A season's weather in a county, from its hazard record"
+    },
+    "src/core2/modules/national-events.ts#generateMonth": {
+      "made": "generation",
+      "what": "The month's disasters elsewhere in the country, from each county's hazard record"
+    },
+    "src/core2/opening-origin.ts#oneOfParents": {
+      "made": "generation",
+      "what": "Which parent's family origin a child of a mixed couple takes"
+    },
+    "src/core2/town-century.ts#<anonymous>": {
+      "made": "generation",
+      "what": "A seeded normal draw inside the town's century (seededNormal)"
+    },
+    "src/core2/town-century.ts#groupQuartersOf": {
+      "made": "generation",
+      "what": "How many of a town's people its prisons, nursing homes, dorms and barracks hold, on the world's seeded host factor"
+    },
+    "src/core2/town-century.ts#runTown": {
+      "made": "generation",
+      "what": "A town's 1925 family origins and age shape, on the world's seeded spread"
+    },
+    "src/core2/town-century.ts#startingSize": {
+      "made": "generation",
+      "what": "A town's size in 1925, from its land, on the world's seeded spread"
+    },
+    "src/core2/town-households.ts#ageIn": {
+      "made": "generation",
+      "what": "A household member's age, drawn from the town's own ages inside the role's window"
+    },
+    "src/core2/condition-pack.ts#conditionLine": {
+      "made": "generation",
+      "what": "A person's own line for each illness: the onset pull their causes must build before it begins",
+      "replace": "The world's seeded unit keyed by the record's id"
+    },
+    "src/core2/modules/health.ts#personConditions": {
+      "made": "generation",
+      "what": "Illnesses a person holds, their onset pull from age, household income fifth and conscientiousness against their own seeded line",
+      "replace": "Occupation exposure and smoking once a person's record holds them"
+    },
+    "src/core2/modules/health.ts#youthCannabisLine": {
+      "made": "generation",
+      "what": "A teen's own lines for cannabis use: the pull their age, personality and the law in force must build before each month of use",
+      "replace": "The world's seeded unit keyed by the record's id"
     }
   }
 }

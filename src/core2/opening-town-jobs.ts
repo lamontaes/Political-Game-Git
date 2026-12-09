@@ -17,12 +17,10 @@
  *
  * What is sourced and what is not:
  *
- * - The mix of industries is the town's own county's, from the Census 2023
- *   County Business Patterns (private employers), blended across the counties
- *   a town spans by land area. Public employment is the home state's, from the
- *   BLS May 2025 state ownership research estimates, scaled against the
- *   state's total employment (`reference/town-employment.generated.ts`,
- *   through `town-employment-mix.ts`).
+ * - The mix of industries is the town's counties' own, grown from 1925 in this
+ *   world: the country's shift as its own output per job grew, and each
+ *   county's 1925 base of farming, mining and manufacturing
+ *   (`town-employment-mix.ts`).
  * - Which workplaces and job titles stand for each industry and how many
  *   outlets of each a town has are GAME ASSUMPTIONS (`town-workplaces.ts`),
  *   until a researched occupation-by-industry table replaces them.
@@ -59,10 +57,11 @@ import {
 import {
   sectorSiblingWorkplaces,
   townWorkplaceWeights,
+  type IndustryWorld,
 } from "./town-employment-mix";
 import { parameter as p } from "./parameters";
+import { openingTenureYears } from "./opening-job-tenure";
 import {
-  TOWN_MEDIAN_TENURE_BY_AGE,
   TOWN_WORKPLACE_BY_KEY,
   TOWN_WORKPLACES,
   type OrganizationClassification,
@@ -95,8 +94,9 @@ const PART_TIME_HOURS = [
   p("townJobsPartTimeMaximumWeeklyHours"),
 ] as const;
 
+/** The median of the world's own tenure at an age (`openingTenureYears` at the median share). */
 function medianTenureYears(age: number): number {
-  return TOWN_MEDIAN_TENURE_BY_AGE.find(([below]) => age < below)![1];
+  return openingTenureYears(age, Math.LN2);
 }
 
 /**
@@ -414,8 +414,9 @@ function unwritableInTown(town: EntityId, key: string): boolean {
  */
 export function writableTownWeights(
   town: EntityId,
+  world: IndustryWorld,
 ): readonly (readonly [string, number])[] {
-  const weights = new Map(townWorkplaceWeights(town));
+  const weights = new Map(townWorkplaceWeights(town, world));
   for (const key of SOURCED_ONLY) {
     if (!unwritableInTown(town, key)) continue;
     const share = weights.get(key) ?? p("zero");
@@ -565,7 +566,7 @@ function fillTownJobs(
   const countyName = countyUnit
     ? countyDisplayName(countyUnit.name, countyUnit.id)
     : null;
-  const weights = writableTownWeights(town);
+  const weights = writableTownWeights(town, draft);
   const organizations = new Map<string, EntityId>();
   const outletsOf = new Map<string, readonly number[]>();
   // The town's jobs today, counting the hires made here: staff and
