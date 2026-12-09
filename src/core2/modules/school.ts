@@ -40,11 +40,10 @@ import {
   type PreStartModule,
 } from "../past-module";
 
-import { SCHOOL_MODULE_ID } from "../school-measures";
+import { SCHOOL_MEASURE, SCHOOL_MODULE_ID } from "../school-measures";
 import {
   decideSchoolOutcome,
   recordSchoolSpending,
-  SCHOOL_MEASURE,
   schoolStartYear,
   type SchoolResultRow,
 } from "../school-outcomes";

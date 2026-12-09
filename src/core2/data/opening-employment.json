@@ -28,7 +28,7 @@
   "source": {
     "tag": "ESTIMATED",
     "citations": [
-      "Existing Census County Business Patterns 2023 county sector employment and BLS OEWS May 2025 public ownership mix in src/core2/reference/town-employment.generated.ts; not resident employment or observed establishment staff.",
+      "The town's mix of work is its counties' own, grown from 1925 in this world (src/core2/town-employment-mix.ts): the country's shift as its own output per job grew, and each county's 1925 base of farming, mining and manufacturing.",
       "Existing TOWN_WORKPLACES and Role weights in town-employment.ts are authored game assumptions, not measured sector-to-SOC staffing shares.",
       "Pay by occupation is the pay shape in src/core2/reference/town-pay-shape.ts (BLS OEWS May 2025 over CES average hourly earnings, a relationship) times the world's own average pay; no area wage table is read.",
       "Existing BLS Employee Tenure in January 2026 age-cohort median table in town-employment.ts; later-vintage opening proxy, no individual tenure spread reconstructed."

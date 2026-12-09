@@ -14,6 +14,20 @@
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
+    "id": "SG-CORE-private-tuition-average",
+    "kind": "aggregate-spending",
+    "file": "src/core2/opening-private-tuition.ts",
+    "line": 72,
+    "whatItFakes": "The town's families with school-age children are ranked by cash per child and the best-off enroll all their children in the private school until the town's state's private share of students (NCES, fall 2021) is reached, each paying the average private tuition. The family's beliefs, the schools nearby and the child's own needs do not yet enter, and enrollment is fixed at the opening.",
+    "why": "Private schools had no customers at all, so they closed in every town.",
+    "addedBy": "OPUS-CORE",
+    "addedAt": "2026-10-12",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: PEOPLE's schools engine: each child's enrollment chosen from the family's income, beliefs and the schools nearby, moving as they change. Means-ranked enrollment replaced the even spread of the town's average on Oct 19.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
     "id": "SG-CORE-disasters-from-records",
     "kind": "behavior",
     "file": "src/core2/modules/disasters.ts",
@@ -128,11 +142,11 @@
     "kind": "missing-engine",
     "file": "src/core2/modules/crime.ts",
     "line": 498,
-    "whatItFakes": "Crimes happen to households with no offender: nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
+    "whatItFakes": "Offending is the place's pool: its people 12 and older, weighted by the arrest strength of their age and the hardship of their income fifth, make the month's count of each kind, but nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
     "why": "A full crime engine (offenders deciding to offend, police, courts) comes later; the web needs only victimization records.",
     "addedBy": "effect-web-crime",
     "addedAt": "2026-10-20",
-    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances, so the national rate is a check on its total.",
+    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances through the one chooser (the one crime system, owner Nov 2026), with the published victimization rates as the check on its total in tests.",
     "status": "open"
   },
   {
@@ -140,11 +154,11 @@
     "kind": "missing-engine",
     "file": "src/core2/modules/crime.ts",
     "line": 500,
-    "whatItFakes": "Arrests follow the crimes this engine records and the police were told of (public safety reads its month record), at each offense's FBI clearance rate and the police the town's lines fund, as counted cases the justice engine files; no officer decides an arrest, so a reported crime is cleared as a share of the month, not one by one.",
+    "whatItFakes": "Arrests follow the crimes this engine records and the police were told of (public safety reads its month record), cleared by the police hours the town's lines pay for each crime reported that month (1 - exp(-strength x hours per report)), as counted cases the justice engine files; no officer decides an arrest, so a reported crime is cleared as a share of the month, not one by one.",
     "why": "FBI clearance rates by offense type (UCR) apply only to crimes known to police and would need police and court engines to say who is arrested and charged; applying a rate alone would only be a number.",
     "addedBy": "effect-web-crime",
     "addedAt": "2026-10-20",
-    "replacement": "Police behavior that clears reported crimes one by one from the records (an officer, a lead, the victim's report), with the FBI clearance rates as the check on their totals.",
+    "replacement": "Police behavior that clears reported crimes one by one from the records (an officer, a lead, the victim's report), with the FBI clearance rates as the check on their totals in tests.",
     "status": "open"
   }
 ]

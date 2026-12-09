@@ -1,6 +1,7 @@
 import type { ModuleRow } from "../module-data";
 import drivesJson from "../data/drives.json" with { type: "json" };
 import { daysBetweenText } from "../kernel/dates";
+import { actHours } from "../day-hours";
 import { chooseAct } from "../choice";
 import { availableActs } from "../life";
 import { extendData } from "../data";
@@ -2096,10 +2097,6 @@ function drivesOnEvent(data: DrivesData): NonNullable<CoreModule["onEvent"]> {
       const drive =
         actorId && attached ? heldFor(api, actorId)?.get(attached) : undefined;
       if (drive && definition && actorId) {
-        const override =
-          api.state.data.work?.discretionaryDurationParameters?.[
-            definition.effect
-          ];
         traceAct(
           api,
           actorId,
@@ -2112,7 +2109,7 @@ function drivesOnEvent(data: DrivesData): NonNullable<CoreModule["onEvent"]> {
               api.parameter("hoursPerDay"),
               discretionaryHours(api, actorId),
             ),
-            effortHours: api.parameter(override ?? definition.effortParameter),
+            effortHours: actHours(api, actor, definition),
           },
           drive,
           "reconstructed",

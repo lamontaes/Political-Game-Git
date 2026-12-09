@@ -5,8 +5,10 @@
  * covers, whether a person of working age has a job, their age, how much they
  * brood and how calm they are, and (for a full person) how much their health
  * asks of them. Every term slides; nothing flips at a threshold and nothing
- * rolls a die. The scale is the PSS-10 total over its 40 points, so the
- * population's average and spread can be checked against the survey norms.
+ * rolls a die, and nothing is added that no cause explains: a calm person
+ * who rarely broods, with cash, work and health, rests near none. The scale
+ * is the PSS-10 total over its 40 points, so the population's average and
+ * spread can be checked against the survey norms (in tests only).
  * The same function serves a full person (monthly, in the resting-stress
  * module) and a counted person (when a counted group decides), so a counted
  * resident reads the same rule as a full person (one model, two tiers).
@@ -182,20 +184,16 @@ export function restingStress(
       (row.traits["personality-v1:facet-calm"] ?? zero) / scale,
     ),
   );
+  // Each trait as a load from none to its most: how far up the scale the
+  // person broods, and how far down it their calm sits. An average person
+  // carries about half of each; nobody's stress has a part no cause explains.
   const traits =
-    valueOf(values, "restingStressBroodingWeight") * brooding -
-    valueOf(values, "restingStressCalmWeight") * calm;
+    valueOf(values, "restingStressBroodingWeight") *
+      ((one + brooding) / valueOf(values, "two")) +
+    valueOf(values, "restingStressCalmWeight") *
+      ((one - calm) / valueOf(values, "two"));
   const health =
     valueOf(values, "restingStressHealthWeight") *
     Math.min(one, Math.max(zero, healthNeed));
-  return Math.max(
-    zero,
-    valueOf(values, "restingStressFloor") +
-      money +
-      jobless +
-      young -
-      old +
-      traits +
-      health,
-  );
+  return Math.max(zero, money + jobless + young - old + traits + health);
 }

@@ -45,6 +45,7 @@ import {
 import { scoreOffers, decisionFromScores } from "../choice";
 import rows from "../data/candidacy/parameters.json" with { type: "json" };
 import playerAsks from "../data/candidacy/player-asks.json" with { type: "json" };
+import { neighborsKnownOf } from "../opening-ties";
 import type { Parameter } from "../parameters";
 import type { ModuleRow } from "../module-data";
 import type {
@@ -499,14 +500,18 @@ function countedKnown(api: CoreAPI, voter: CountedVoter): number {
     voter.weeklyMinutes > zero || voter.employerId
       ? api.parameter("openingCoworkerGroupSize") - one
       : zero;
-  // The neighbors their years in one place have given them: a settled count
-  // reached as exp(-years / the time it takes) closes on it (estimated).
+  // The neighbors their years in one place have given them: of the world's
+  // households within a short walk, the share their own contacts reach.
+  // stopgapId: SG-P8-neighbors-town-density
+  api.stopgap("SG-P8-neighbors-town-density");
   const neighbors =
     voter.yearsInPlace === undefined
       ? zero
-      : api.parameter("neighborsKnownCap") *
-        (one -
-          Math.exp(-voter.yearsInPlace / api.parameter("neighborsKnownYears")));
+      : neighborsKnownOf(
+          api.state as CoreState,
+          voter.traits,
+          voter.yearsInPlace,
+        );
   return work + neighbors;
 }
 

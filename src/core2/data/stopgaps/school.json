@@ -12,7 +12,21 @@
     "status": "resolved",
     "resolvedAt": "2026-10-29",
     "resolvedBy": "claude/laws-college-step",
-    "resolution": "Resolved by the college step in decideCollege (src/core2/school-outcomes.ts): on the day a senior year's graduation is decided, each graduate is ranked by the same standing, within their income fifth, for whether they enroll in college and, of those who enroll, whether they complete a bachelor's. The completion rate is the NCES six-year share (moved by the world's own factor) times webReach(api, placeId, \"school.college-completion-pct\", { incomeFifth }), which is how higher-education-spending-to-college-completion reaches a named graduate; the rate, factor and web month row are kept on the graduate's college record (the school module's college table). schoolingOn (src/core2/modules/jobs.ts) reads the record once normal time has ended, a bachelor's for a completer and some college for an enrolled graduate who does not complete, and prices the hire on it. The share of adults holding a degree is still the web's ledger (SG-SCHOOL-college-stock-ledger); the step is decided at graduation (SG-SCHOOL-college-decided-at-graduation). Proved by src/core2/law-wiring-college-step.test.ts."
+    "resolution": "Resolved by the college step in decideCollege (src/core2/school-outcomes.ts): on the day a senior year's graduation is decided, each graduate's own pull, from their standing and income fifth, decides against their own seeded line whether they enroll in college and, of those who enroll, whether they complete a bachelor's. The completion pull is multiplied by webReach(api, placeId, \"school.college-completion-pct\", { incomeFifth }).factor, which is how higher-education-spending-to-college-completion reaches a named graduate; the rate, factor and web month row are kept on the graduate's college record (the school module's college table). schoolingOn (src/core2/modules/jobs.ts) reads the record once normal time has ended, a bachelor's for a completer and some college for an enrolled graduate who does not complete, and prices the hire on it. The share of adults holding a degree is still the web's ledger (SG-SCHOOL-college-stock-ledger); the step is decided at graduation (SG-SCHOOL-college-decided-at-graduation). Proved by src/core2/law-wiring-college-step.test.ts."
+  },
+  {
+    "id": "SG-SCHOOL-college-decided-at-graduation",
+    "kind": "estimated-rule",
+    "file": "src/core2/school-outcomes.ts",
+    "line": 526,
+    "whatItFakes": "A graduate's college enrollment and bachelor's completion are both decided on the day the senior year's graduation is decided, from each graduate's own pull (their standing and household income fifth, at strengths fitted so drawn places land near the NCES enrollment and six-year completion rates), not year by year in college; one completion pull stands for every enrolled graduate, two-year enrollees included; every completer holds the bachelor's at normal time (four years), though about a third take longer.",
+    "why": "The core records nothing of a student's years in college (credits, tuition paid, terms, a school), so there is nothing for a later year's completion to read except the spending that was in force when the web's factor was read. The step is a background simulation the owner ruled for on Oct 29, 2026 (docs/coordination/OWNER-DECISIONS.md), not a step the player takes, so the smallest version is a decision at graduation with the record kept for the years after.",
+    "addedBy": "claude/laws-college-step",
+    "addedAt": "2026-10-29",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A completion decided in the spring each enrolled graduate's normal time ends (and later for those who take longer), ranked by the same standing and multiplied by the web's factor for school.college-completion-pct as it then stands, with the NCES shares for the starters at four-year schools and for the two-year enrollees each applied to their own, each in src/core2/data/school/outcomes.json.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
   },
   {
     "id": "SG-SCHOOL-college-stock-ledger",
@@ -25,6 +39,20 @@
     "addedAt": "2026-10-29",
     "replacement": "The measure read from the degrees: the share of a place's adults whose schoolingOn is a bachelor's, with the web's ledger keeping no copy of it (docs/pool/items/web-college-completion-stock-not-accumulated.md).",
     "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-hispanic-enrollment",
+    "kind": "missing-engine",
+    "file": "src/core2/school-outcomes.ts",
+    "line": 447,
+    "whatItFakes": "The share of public school students who are Hispanic (school.hispanic-enrollment) stays the web's ledger; no engine decides it, so the enforcement link into it (enforcement-to-hispanic-enrollment, which runs in the web on the 287(g) partnership law) moves only that number.",
+    "why": "The core records no ethnicity on a student (neither a full person nor a counted household) and no enrollment by ethnicity: the school engine (schoolFor in src/core2/modules/school.ts) sends every school-age person to the town's one district, so enrollment is never decided, only attendance, and there is nothing for the link to change.",
+    "addedBy": "EFFECT-WEB-SCHOOLS",
+    "addedAt": "2026-10-20",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: An enrollment record by ethnicity (from the opening's school enrollment, src/core2/opening-public-schools.ts) that the school engine decides, with a student's ethnicity from the opening's population counts; at the moment it decides whether a student stays enrolled it multiplies the student's own rate by webReach(api, placeId, \"school.hispanic-enrollment\", subject), which is how enforcement-to-hispanic-enrollment (-0.10 after 24 months, Dee and Murphy 2020) changes who stays enrolled, read back as this measure.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
   },
   {
     "id": "SG-SCHOOL-links-not-running",
@@ -53,6 +81,20 @@
     "resolvedBy": "stand-in triage"
   },
   {
+    "id": "SG-SCHOOL-counted-attendance",
+    "kind": "behavior",
+    "file": "src/core2/school-outcomes.ts",
+    "line": 145,
+    "whatItFakes": "A counted student's attendance in the school standing, and a full student's before they have an attendance record, is the mean attendance share of the same place's full students of that grade, or every school day where the place has none recorded. The standing orders who in an income fifth passes or graduates; it never sets how many do.",
+    "why": "Only full people go to school day by day (school.ts records their days); a counted student has no attendance record. Today every full student attends every school day (SG-CORE-school-days), so the place's mean is every day and both tiers read the same value.",
+    "addedBy": "effect-web-schools",
+    "addedAt": "2026-10-24",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Counted students' attendance from the counted tier's own school days (the same attendance choice full students make, read for the group times its count), so the standing reads one recorded rule in both tiers.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
     "id": "SG-SCHOOL-spending-line-for-per-pupil",
     "kind": "faked-mechanic",
     "file": "src/core2/school-budget-line.ts",
@@ -62,6 +104,100 @@
     "addedBy": "web-reach-schools",
     "addedAt": "2026-10-24",
     "replacement": "The school engine's spending per enrolled student as the cause, measured against its first reading, once the schools line follows enrollment (and the equalized-funding law moves it), so students leaving or arriving change spending per student as the study's treatment does.",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-honors-no-history",
+    "kind": "history-gap",
+    "file": "src/core2/school-honors.ts",
+    "line": 276,
+    "whatItFakes": "Every place opens owing no school honors: each place's remainder (the fraction of a spelling-bee or Division I signing its students were expected to earn) starts at zero on the day the world opens, though the years before the start would have left each place somewhere between zero and one.",
+    "why": "The school years before the start (schoolHistory in past-school.ts) record where each person went to school but decide no honors, so there is no past remainder to read. The effect is that a small town's first honor comes about as many years after the start as it takes its expected counts to add up to one student, and a large town's comes in the first year.",
+    "addedBy": "words-school-honors",
+    "addedAt": "2026-10-29",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The school years before the start run the honors (the same rule, each past year's students and rate) so every place opens with the remainder its past leaves it.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-honors-athletic-ability",
+    "kind": "missing-record",
+    "file": "src/core2/school-honors.ts",
+    "line": 278,
+    "whatItFakes": "Which seniors sign to play at a Division I school is ranked by the school standing plus three personality traits (competitive, persistent, voluntary effort), because no record in the world gives a student's athletic ability, teams or sports. The traits move each senior's own pull toward signing, so they decide both who signs and, with the place's seniors, how many.",
+    "why": "No engine keeps a fitness, sport or team record for a student, and the health engine keeps conditions and strain, not fitness. Competing against others, sticking with practice and effort no one requires are the closest recorded traits.",
+    "addedBy": "words-school-honors",
+    "addedAt": "2026-10-29",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A student's sports and athletic ability as a record (a body and fitness record that grows with practice, and school teams with rosters), read by the honors in place of the traits, which then only break ties.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-honors-one-signing-day",
+    "kind": "estimated-calendar",
+    "file": "src/core2/school-honors.ts",
+    "line": 279,
+    "whatItFakes": "Every Division I signing of a senior class is decided on one day, the first Wednesday of December (the football early signing period), though the signings fall across the early period, the first Wednesday of February and the other sports' November and April periods.",
+    "why": "The research found the football dates (ESPN, Dec 3, 2025 and Feb 4, 2026) but no source for the share of a class that signs in each period, and a share would be a typed number.",
+    "addedBy": "words-school-honors",
+    "addedAt": "2026-10-29",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: One row per signing period in honors.json, each with the share of the year's Division I signings that fall in it, from NCAA signing-period data.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-honors-every-district-holds-a-bee",
+    "kind": "assumed-behavior",
+    "file": "src/core2/school-honors.ts",
+    "line": 280,
+    "whatItFakes": "Every place with students in grades 5 to 8 holds a spelling bee each year and crowns one winner, though not every school or district enrolls in the Scripps program, and a real place has several schools whose champions meet in a district or county bee.",
+    "why": "The core keeps one school district per place (schoolFor in src/core2/modules/school.ts) and no record of which districts enroll in a spelling bee program; Scripps publishes the 10 million students who start a bee (spellingbee.com) but not the enrolled schools or districts.",
+    "addedBy": "words-school-honors",
+    "addedAt": "2026-10-29",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The district's enrollment in the bee program as a record, a bee in each enrolled school and a district or county bee among their champions, so a place without a bee crowns no one and a place with several schools crowns several.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-class-size-cohort",
+    "kind": "estimate",
+    "file": "src/core2/school-outcomes.ts",
+    "line": 477,
+    "whatItFakes": "The district's pupil-teacher ratio is read from the tested cohort standing for each of the thirteen grades, a public share of them, over the district's teacher jobs; no roster of kindergarten-through-third classes exists, and the ratio the world opened on stands for the regular class. The researched quarter of the grade 3 advantage that remains at grade 8 is read from a chart.",
+    "why": "The school engine keeps one district and no classrooms, so class size is a district ratio, not a K-3 roster.",
+    "addedBy": "night:laws-and-effects",
+    "addedAt": "2026-11-08",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A classroom roster for kindergarten through grade 3 and each pupil's years in a small class.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-honors-region-is-county",
+    "kind": "assumed-behavior",
+    "file": "src/core2/school-honors.ts",
+    "line": 1,
+    "whatItFakes": "A regional spelling bee draws the local champions of every place in one county, as the place map seats the places the world counts; a real regional bee covers whatever area its sponsor (often a newspaper) takes on, from part of a county to several.",
+    "why": "The world records no bee sponsor and no regional bee's area; the county is the smallest area above the place that every place sits under on the one place map.",
+    "addedBy": "claude/f7-press-2",
+    "addedAt": "2026-12-08",
+    "replacement": "A regional bee held by a sponsor the world makes (a paper of the press module, by its market), whose field is the local champions of the places in that market.",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-joint-use-electorate",
+    "kind": "assumed-behavior",
+    "file": "src/core2/civic-inputs.ts",
+    "line": 1,
+    "whatItFakes": "A school district's joint use agreement is decided once, on the opening day, by its electorate's lean (the adults whose trust in others outweighs their skepticism against those it does not), standing for its board, which the world does not seat; it is not revisited in play, and the district's costs (custodial hours, insurance) do not enter it.",
+    "why": "The world seats no school board as a body and keeps no district budget below the town's schools line, so the electorate the board answers to is the nearest record of who decides.",
+    "addedBy": "claude/f7-press-2",
+    "addedAt": "2026-12-08",
+    "replacement": "A school board seated through the one body engine, voting a joint use agreement from its members' views and the district's costs, at the opening by the history from 1925 and again in play.",
     "status": "open"
   }
 ]

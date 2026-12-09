@@ -1,20 +1,27 @@
 /**
- * School honors (the town paper's side stories): a spelling bee won at the
- * regional level, a senior signing to play at a Division I school. Each honor
- * is a data row (src/core2/data/school/honors.json) with the real calendar
- * day it is decided on, the grades it is open to and the national rate: the
- * winners a year over the students nationally in those grades. Both tiers
- * follow one rule. A place's expected count is its students of those grades
- * times the rate, a counted student standing for as many real students as
- * their household's weight; the students who rank highest clear in order
- * (the school engine's `clearsInOrder`), and the fraction left over carries
- * to the next year, so a small town gets an honor every few years and a
- * large one every year. There is no roll: the rank is the student's own
- * standing (attendance and study traits) plus the honor's own traits.
+ * School honors (the town paper's side stories): a place's spelling bee, its
+ * champion's win at the regional bee, a senior signing to play at a Division I
+ * school. Each honor is a data row (src/core2/data/school/honors.json) with
+ * the real calendar day it is decided on and the grades it is open to. The
+ * rank is always the student's own standing (attendance and study traits)
+ * plus the honor's own traits; there is no roll.
  *
- * A bee (the local spelling bee) needs no rate: it crowns one winner in
- * every place with students of its grades, the highest-ranked, and a counted
- * winner is one winner, never named.
+ * A bee crowns winners whatever its entrants number. A place's own bee (the
+ * local spelling bee) crowns its highest-ranked student of the grades, and a
+ * counted winner is one winner, never named. A region's bee draws the local
+ * champions of every place of its county the world counts and crowns the
+ * highest-ranked of them, so how many of a town's students go on is decided
+ * by the world's own competitors, not a national rate.
+ *
+ * A pull honor (the Division I signing) is won by each student on their own:
+ * their pull is the honor's strength (a parameter row fitted on the world's
+ * own seniors) times the exponential of their honor score, and a full senior
+ * signs when that pull reaches their own seeded line. A counted senior stands
+ * for their household's weight, of whom the share 1 - exp(-pull) sign; that
+ * expected count accumulates in the place's carry and the highest-ranked
+ * counted seniors clear in order once it covers them (the school engine's
+ * `clearsInOrder`), as a counted graduate does. How many sign is the world's
+ * own seniors and their traits, never a national rate.
  *
  * An honor is kept as a row in the school module's `honors` table and
  * recorded as a public `school.honor` event (the press wire takes every
@@ -36,6 +43,8 @@ import {
 } from "./school-outcomes";
 import type { CoreAPI, CoreState, PersonId } from "./types";
 import { weekdayOf } from "./kernel/dates";
+import { stableHash } from "./kernel/ids";
+import { placeCounty } from "./place-map";
 
 export const SCHOOL_HONOR_EVENT = data.event;
 
@@ -54,21 +63,32 @@ interface HonorBasis {
   readonly derivation: string;
 }
 
-/** A national rate: the winners a year over the students nationally in the honor's grades. */
-interface HonorRate extends HonorBasis {
-  readonly winnersPerYear: number;
-  readonly studentsNationally: number;
-}
-
-/** A fixed number of winners in every place with students of the honor's grades (a bee always crowns its winner). */
-interface HonorWinners extends HonorBasis {
-  readonly perPlace: number;
+/**
+ * A pull honor: each student's pull is the strength (a parameter row, by
+ * name) times the exponential of their honor score, so the honor's own
+ * traits and the school standing move it on the log scale.
+ */
+interface HonorPull extends HonorBasis {
+  readonly strengthParameter: string;
 }
 
 /**
- * One honor, as the data file holds it: either a national `rate` (the places'
- * expected counts carry across years) or `winners` per place (a count that
- * needs no rate).
+ * A fixed number of winners a bee crowns (a bee always crowns its winner):
+ * in every place with students of the honor's grades (`perPlace`), or in
+ * every region from a field of another honor's champions (`perRegion` and
+ * `field`), so how many of a place's students go on is decided by the
+ * world's own competitors.
+ */
+interface HonorWinners extends HonorBasis {
+  readonly perPlace?: number;
+  readonly perRegion?: number;
+  /** The honor whose champions this school year are the field, by key. */
+  readonly field?: string;
+}
+
+/**
+ * One honor, as the data file holds it: either a `pull` each student wins on
+ * their own line, or `winners` a bee crowns (a count that needs no pull).
  */
 export interface HonorDefinition {
   readonly key: string;
@@ -77,10 +97,11 @@ export interface HonorDefinition {
   readonly day: HonorDay;
   /** The honor a winner of this one goes on toward (a local bee's regional), by key. */
   readonly followedBy?: string;
-  readonly rate?: HonorRate;
+  readonly pull?: HonorPull;
   readonly winners?: HonorWinners;
   /** The traits (besides the school standing) that rank students for it. */
   readonly traits: readonly string[];
+  readonly stopgaps: readonly string[];
 }
 
 export const HONORS = data.honors as unknown as readonly HonorDefinition[];
@@ -114,13 +135,13 @@ export interface SchoolHonorRow {
   readonly count: number;
   /** The full students among them; counted students are only counted. */
   readonly personIds: readonly string[];
-  /** Real students of the honor's grades in the place that day. */
+  /** Every student crowned, full or counted, by id: the field of the honor this one leads to. */
+  readonly crownedIds: readonly string[];
+  /** Real students of the honor's grades in the place that day; for a region's bee, the champions in its field. */
   readonly students: number;
-  /** A rate honor's national rate. */
-  readonly rate?: number;
-  /** The place's expected count today: students times the rate, or the winners a place always crowns. */
+  /** The place's expected count today: its students' integrated shares 1 - exp(-pull) for a pull honor, or the winners a place or region always crowns. */
   readonly expected: number;
-  /** A rate honor: what the place was owed (the remainder carried in, plus today's expected) and what it still is after. */
+  /** A pull honor: what the place's counted students were owed (the remainder carried in, plus today's counted expected) and what is still owed after. */
   readonly owedBefore?: number;
   readonly owedAfter?: number;
   readonly eventId: string;
@@ -128,17 +149,58 @@ export interface SchoolHonorRow {
 
 const stateOf = (api: CoreAPI) => api.moduleState(SCHOOL_MODULE_ID);
 
-/** The honor's national rate: winners a year over students nationally, per student of its grades. */
-export function honorRate(honor: HonorDefinition): number {
-  if (!honor.rate)
-    throw new Error(`${honor.key} crowns winners per place and has no rate`);
-  return honor.rate.winnersPerYear / honor.rate.studentsNationally;
+/**
+ * The region a place's champions meet in: the county the one place map seats
+ * it under, or the place itself where the map seats it under none.
+ */
+// stopgapId: SG-SCHOOL-honors-region-is-county
+export function regionOf(placeId: string): string {
+  return placeCounty(placeId)?.id ?? placeId;
+}
+
+/**
+ * A regional bee's winners: the field's entrants grouped by region, and in
+ * each region the highest-ranked `winners` of them, whatever the region's
+ * entrants number. Pure.
+ */
+export function crownRegions(
+  entrants: ReadonlyMap<string, readonly Student[]>,
+  score: (student: Student) => number,
+  winners: number,
+): Map<
+  string,
+  { readonly crowned: readonly Student[]; readonly field: number }
+> {
+  const byRegion = new Map<string, Student[]>();
+  for (const [placeId, students] of entrants) {
+    const region = regionOf(placeId);
+    byRegion.set(region, [...(byRegion.get(region) ?? []), ...students]);
+  }
+  const out = new Map<
+    string,
+    { readonly crowned: readonly Student[]; readonly field: number }
+  >();
+  for (const [region, students] of byRegion)
+    out.set(region, {
+      crowned: rankStudents(students, score).slice(0, winners),
+      field: students.length,
+    });
+  return out;
+}
+
+/** One place's decision for one honor on one day, before its row is kept. */
+interface Decided {
+  readonly cleared: readonly Student[];
+  readonly count: number;
+  readonly total: number;
+  readonly expected: number;
+  readonly owing?: { readonly owedBefore: number; readonly owedAfter: number };
 }
 
 /** What an honor's numbers rest on, for the record's source. */
 function basisOf(honor: HonorDefinition): HonorBasis {
-  const basis = honor.rate ?? honor.winners;
-  if (!basis) throw new Error(`${honor.key} has neither a rate nor winners`);
+  const basis = honor.pull ?? honor.winners;
+  if (!basis) throw new Error(`${honor.key} has neither a pull nor winners`);
   return basis;
 }
 
@@ -189,15 +251,31 @@ export function crownWinners(
   };
 }
 
+/** A student's own seeded line for an honor: the pull that must build before they win it (a unit exponential read at their stable key). */
+function seniorLine(seed: string, key: string): number {
+  const hex = stableHash(`${seed}:honor:${key}`).slice(0, 12);
+  return -Math.log(1 - Number.parseInt(hex, 16) / 16 ** 12);
+}
+
+/** A student's pull toward a pull honor: the strength times the exponential of their honor score. Pure. */
+export function honorPull(strength: number, score: number): number {
+  return strength * Math.exp(score);
+}
+
 /**
- * One place's honor for one day. The students rank by score, highest first
- * (ties by id); the owed share (carried remainder plus the expected count) is
- * spent down them in order. Pure: the caller keeps the carry and the records.
+ * One place's pull honor for one day. A full student wins when their pull
+ * reaches their own seeded line (`lineOf`). A counted student stands for
+ * their household's weight, of whom the integrated share 1 - exp(-pull) win:
+ * the place's counted students' shares add to what was carried in, and the
+ * counted students clear in order of rank while it covers their whole
+ * weight, the fraction left carried to next year. Pure: the caller keeps the
+ * carry and the records.
  */
-export function clearHonor(
+export function pullHonor(
   students: readonly Student[],
   score: (student: Student) => number,
-  rate: number,
+  strength: number,
+  lineOf: (student: Student) => number,
   carried: number,
 ): {
   readonly ranked: readonly Student[];
@@ -208,15 +286,34 @@ export function clearHonor(
   readonly owedAfter: number;
 } {
   const ranked = rankStudents(students, score);
-  const total = ranked.reduce((n, s) => n + s.weight, 0);
-  const expected = total * rate;
-  const owedBefore = carried + expected;
+  let total = 0;
+  let expected = 0;
+  let countedExpected = 0;
+  const won = new Set<string>();
+  const counted: Student[] = [];
+  for (const student of ranked) {
+    const pull = honorPull(strength, score(student));
+    const share = 1 - Math.exp(-pull);
+    total += student.weight;
+    expected += student.weight * share;
+    if (student.full) {
+      if (lineOf(student) <= pull) won.add(student.id);
+    } else {
+      countedExpected += student.weight * share;
+      counted.push(student);
+    }
+  }
+  const owedBefore = carried + countedExpected;
   const clears = clearsInOrder(
-    ranked.map((s) => s.weight),
+    counted.map((s) => s.weight),
     owedBefore,
   );
-  const cleared = ranked.filter((_, at) => clears[at]);
-  const owedAfter = cleared.reduce((owed, s) => owed - s.weight, owedBefore);
+  for (const [at, s] of counted.entries()) if (clears[at]) won.add(s.id);
+  const cleared = ranked.filter((s) => won.has(s.id));
+  const owedAfter = counted.reduce(
+    (owed, s, at) => (clears[at] ? owed - s.weight : owed),
+    owedBefore,
+  );
   return { ranked, cleared, total, expected, owedBefore, owedAfter };
 }
 
@@ -291,8 +388,12 @@ export function decideSchoolHonors(
     const doneKey = `honors:${honor.key}:${date}`;
     if (done.get(doneKey)) continue;
     done.put({ id: doneKey, date } as never);
-    // Every place opens owing no honors; the school years before the start
-    // give none.
+    // stopgapId: SG-SCHOOL-honors-no-history (every place opens owing no honors; the school years before the start give none)
+    if (honor.pull) api.stopgap(data.stopgaps.noHistory);
+    // stopgapId: SG-SCHOOL-honors-athletic-ability (no record gives a student's athletic ability; the honor's traits stand in to rank the seniors)
+    // stopgapId: SG-SCHOOL-honors-one-signing-day (every Division I signing of the class is decided on one day, not across the signing periods)
+    // stopgapId: SG-SCHOOL-honors-every-district-holds-a-bee (every place's district holds a bee and crowns a winner each year)
+    for (const id of honor.stopgaps) api.stopgap(id);
     const byPlace = new Map<string, Student[]>();
     for (const grade of honor.grades)
       for (const [placeId, list] of studentsByPlace(
@@ -315,25 +416,66 @@ export function decideSchoolHonors(
         traitWeight,
       );
     const basis = basisOf(honor);
-    for (const [placeId, students] of byPlace) {
-      let cleared: readonly Student[];
-      let count: number;
-      let total: number;
-      let expected: number;
-      let owing: { owedBefore: number; owedAfter: number } | undefined;
-      if (honor.winners) {
-        // A bee always crowns its winner: the place's highest-ranked student.
-        const result = crownWinners(students, score, honor.winners.perPlace);
-        cleared = result.crowned;
-        count = cleared.length;
-        total = result.total;
-        expected = honor.winners.perPlace;
-      } else {
+    const decided = new Map<string, Decided>();
+    if (honor.winners?.perRegion !== undefined) {
+      // A region's bee: the field is the champions the field honor crowned
+      // this school year, still students of the grades; each region crowns
+      // its highest-ranked, and the row is kept at the winner's place.
+      const champions = new Set(
+        (honors.rows() as unknown as SchoolHonorRow[])
+          .filter(
+            (row) =>
+              row.honor === honor.winners!.field && row.startYear === startYear,
+          )
+          .flatMap((row) => row.crownedIds ?? []),
+      );
+      const entrants = new Map<string, Student[]>();
+      const placeOf = new Map<string, string>();
+      for (const [placeId, students] of byPlace) {
+        const field = students.filter((s) => champions.has(s.id));
+        if (!field.length) continue;
+        entrants.set(placeId, field);
+        for (const s of field) placeOf.set(s.id, placeId);
+      }
+      for (const { crowned, field } of crownRegions(
+        entrants,
+        score,
+        honor.winners.perRegion,
+      ).values())
+        for (const winner of crowned) {
+          const placeId = placeOf.get(winner.id)!;
+          const kept = decided.get(placeId);
+          decided.set(placeId, {
+            cleared: [...(kept?.cleared ?? []), winner],
+            count: (kept?.count ?? 0) + 1,
+            total: field,
+            expected: honor.winners.perRegion,
+          });
+        }
+    } else
+      for (const [placeId, students] of byPlace) {
+        if (honor.winners?.perPlace !== undefined) {
+          // A bee always crowns its winner: the place's highest-ranked student.
+          const result = crownWinners(students, score, honor.winners.perPlace);
+          decided.set(placeId, {
+            cleared: result.crowned,
+            count: result.crowned.length,
+            total: result.total,
+            expected: honor.winners.perPlace,
+          });
+          continue;
+        }
         const carryId = `honor:${honor.key}:${placeId}`;
         const carried =
           (carry.get(carryId) as unknown as { owed: number } | undefined)
             ?.owed ?? 0;
-        const result = clearHonor(students, score, honorRate(honor), carried);
+        const result = pullHonor(
+          students,
+          score,
+          api.parameter(honor.pull!.strengthParameter),
+          (s) => seniorLine(core.seed, `${honor.key}:${s.id}:${startYear}`),
+          carried,
+        );
         carry.put({
           id: carryId,
           owed: result.owedAfter,
@@ -342,15 +484,21 @@ export function decideSchoolHonors(
           students: result.total,
           expected: result.expected,
         } as never);
-        cleared = result.cleared;
-        count = cleared.reduce((n, s) => n + s.weight, 0);
-        total = result.total;
-        expected = result.expected;
-        owing = {
-          owedBefore: result.owedBefore,
-          owedAfter: result.owedAfter,
-        };
+        decided.set(placeId, {
+          cleared: result.cleared,
+          count: result.cleared.reduce((n, s) => n + s.weight, 0),
+          total: result.total,
+          expected: result.expected,
+          owing: {
+            owedBefore: result.owedBefore,
+            owedAfter: result.owedAfter,
+          },
+        });
       }
+    for (const [
+      placeId,
+      { cleared, count, total, expected, owing },
+    ] of decided) {
       if (!cleared.length) continue;
       const id = `${honor.key}:${placeId}:${date}`;
       const eventId = `${SCHOOL_HONOR_EVENT}:${id}`;
@@ -367,8 +515,8 @@ export function decideSchoolHonors(
         startYear,
         count,
         personIds,
+        crownedIds: cleared.map((s) => s.id),
         students: total,
-        ...(honor.rate ? { rate: honorRate(honor) } : {}),
         expected,
         ...owing,
         eventId,

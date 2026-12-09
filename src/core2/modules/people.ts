@@ -24,25 +24,19 @@ import {
   lifeWordsOf,
   rememberEvent,
 } from "../person-life";
-import {
-  addDays,
-  daysBetween,
-  makeIsoDate,
-  daysBetweenText,
-} from "../kernel/dates";
+import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import {
   CLOSENESS,
-  closenessBetween,
   homeTogether,
-  homeWorkIds,
   homeUpkeep,
   knownThroughRecords,
   metThrough,
-  openingClosenessHours,
   tieHoursLost,
 } from "../closeness";
+import { openingClosenessHours } from "../opening-ties";
 import type { ModuleRow } from "../module-data";
-import { careNeedOf } from "./health";
+import { currentWorkIds } from "../work-reads";
+import { dependentNeed } from "../day-hours";
 import { GRIEF, griefToday, recordDeath, withGrief } from "../grief";
 import { ENCOUNTERS } from "../encounters";
 import { OPENING_KIN } from "../opening-kin";
@@ -245,10 +239,13 @@ export { FAMILY_CONTACT, FAMILY_GATHERING_MISSED } from "./kin-contact";
 export { FAMILY_QUARREL } from "./quarrel";
 // A housemate's call for help, for the director's rescue scene.
 export { HEALTH_RESCUED } from "./rescue";
-export { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "../school-measures";
+export {
+  SCHOOL_MEASURE,
+  SCHOOL_MODULE_ID,
+  type SchoolMeasureRow,
+} from "../school-measures";
 /** A person's school day, read through the people family's entry. */
 export { schoolDayOf } from "./school";
-export { SCHOOL_MEASURE } from "../school-outcomes";
 export { isNoncitizen, isUnauthorized } from "../citizenship";
 export { SPEECH_MODULE_ID, addressesGivenBy, deliverSpeech } from "./speech";
 export { ENCOUNTERS, meetAtMeeting, meetInTalk } from "../encounters";
@@ -337,7 +334,10 @@ function shareHomeTime(api: CoreAPI): void {
         // shorter of their home days, by whether they are family.
         const together = homeTogether(core as CoreState, a.id, b.id, family);
         // The work that kept each from home, by record, for the trace.
-        const work = [...homeWorkIds(core, a.id), ...homeWorkIds(core, b.id)];
+        const work = [
+          ...currentWorkIds(core, a.id),
+          ...currentWorkIds(core, b.id),
+        ];
         pairs.push({ a: a.id, b: b.id, family, ...together, work });
         api.relationship(
           a.id,
@@ -388,21 +388,8 @@ function dependents(
 ): { id: string; need: number }[] {
   const rows: { id: string; need: number }[] = [];
   const zero = api.parameter("zero");
-  const today = makeIsoDate(api.state.date);
   for (const id of actor.familyIds) {
-    const other = api.state.people.get(id);
-    if (!other?.alive || other.householdId !== actor.householdId) continue;
-    const years =
-      daysBetween(makeIsoDate(other.birthDate), today) /
-      api.parameter("daysPerMeanYear");
-    const childNeed =
-      api.parameter("one") - years / api.parameter("householdChildAgeYears");
-    // A child needs care by age. A grown relative needs it by health, and how
-    // much of it this person gives follows how close the two are.
-    const need =
-      childNeed > zero
-        ? childNeed
-        : careNeedOf(api.state, id) * closenessBetween(api.state, actor.id, id);
+    const need = dependentNeed(api, actor, id);
     if (need > zero) rows.push({ id, need });
   }
   return rows;

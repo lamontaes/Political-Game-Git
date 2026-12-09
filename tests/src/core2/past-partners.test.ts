@@ -19,7 +19,6 @@ import { partnershipGeo } from "../../../src/core2/opening-partnership";
 import { PAST_PARTNERSHIP_ENDED } from "../../../src/core2/past-partners";
 import {
   hospitalStayAges,
-  hospitalStayShare,
   PAST_HOSPITAL_STAY,
 } from "../../../src/core2/past-health";
 import { preStartHistory } from "../../../src/core2/pre-start";
@@ -267,7 +266,7 @@ it(`an earlier partnership comes from the opening's chain, in ${where}`, () => {
       );
       return hospitalStayAges(core, p, core.startedAt).at(-1) === age - 1;
     }).length;
-    return `${low}-${high - 1}: ${lastYear} of ${band.length} in the last year against ${(100 * hospitalStayShare(low)).toFixed(1)}%`;
+    return `${low}-${high - 1}: ${lastYear} of ${band.length} in the last year`;
   });
   process.stdout.write(
     `past hospital stays in ${where}: ${stays.length} of ${adults.length} opened adults had one before the start; ${lines.join("; ")}.\n`,

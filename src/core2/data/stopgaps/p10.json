@@ -42,6 +42,34 @@
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
   },
   {
+    "id": "SG-P10-health-minimal-port",
+    "kind": "missing-mechanic",
+    "file": "src/core2/modules/health.ts",
+    "line": 368,
+    "whatItFakes": "The health engine runs opening conditions, serious-illness onset, death and a person's own coverage reading; conditions that begin during life, poverty onset causes and injuries are absent (births run in the renewal engine).",
+    "why": "P10 needs a real recorded death from illness; no core2 health engine exists.",
+    "addedBy": "OPUS-DRIVES",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A full core2 health engine ported per the P11 plan.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-P10-event-severity",
+    "kind": "estimated-behavior",
+    "file": "src/core2/data/health.json",
+    "line": 21,
+    "whatItFakes": "Event impulses scale Holmes-Rahe life change units into core2 stress and mood impulses with tunable conversions.",
+    "why": "Events need a sized emotional impact; the life-change ranking is sourced but its conversion to the affect scale is not.",
+    "addedBy": "OPUS-DRIVES",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A calibrated appraisal model checked against bereavement and illness affect trajectories.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
     "id": "SG-P10-resilience-scale",
     "kind": "estimated-calibration",
     "file": "src/core2/data/health.json",

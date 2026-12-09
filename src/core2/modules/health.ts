@@ -1,5 +1,4 @@
 import healthJson from "../data/health.json" with { type: "json" };
-import { worldRateFactor } from "../world-base-rates";
 import { settleEstate } from "../estates";
 import { HOUSING_STATUS_EVENT } from "../housing-status-event";
 import {
@@ -15,11 +14,10 @@ import {
   daysBetweenText,
 } from "../kernel/dates";
 import {
-  CONDITION_PACK,
   conditionHazard,
-  conditionPrevalence,
-  personalityShares,
-  startingConditionAssignments,
+  conditionsHeld,
+  incomeFifthsBelowMiddle,
+  type HeldCondition,
 } from "../condition-pack";
 import {
   DEATH_WEB_REFRESH_DAY,
@@ -54,6 +52,7 @@ import {
 import { SSA_2023_MAX_AGE } from "../health-mortality-table";
 import { survivalThresholdFromDraws } from "../kernel/fixed-point";
 import { stableHash } from "../kernel/ids";
+import { healthRuntimes as runtimes } from "../care-need";
 import { parameter } from "../parameters";
 import { countedIllnessOf, endCountedIllness } from "../counted-illness";
 import { isDemoted } from "../counted-groups";
@@ -118,9 +117,9 @@ export { TRAIT_CHANGE_MODULE } from "./trait-change";
 
 /**
  * P10 producer, not a health engine: the existing Ruling 29/38/39 mortality
- * rule applied to core2 residents. Each resident's opening chronic conditions
- * come from the condition pack's prevalence cells (income-ranked, evenly
- * spaced; no roll), their strain accumulates from the SSA 2023 hazard times
+ * rule applied to core2 residents. Each resident's chronic conditions come
+ * from causes (condition-pack.ts: their onset pull from age, household income
+ * and conscientiousness against their own line; no roll), their strain accumulates from the SSA 2023 hazard times
  * those recorded weights from the world's opening day, and a serious illness
  * begins on the day the strain crosses the person's own resilience line. The death
  * follows after the old rule's remaining days. Both are typed events the
@@ -128,6 +127,7 @@ export { TRAIT_CHANGE_MODULE } from "./trait-change";
  */
 export interface HealthData {
   version: string;
+  stopgapId: string;
   calibrationCategory: "equal-mixture" | "male" | "female";
   onsetEventKind: string;
   deathEventKind: string;
@@ -142,7 +142,6 @@ export interface HealthData {
   unconditionedTopic: string;
   conditionFactKey: string;
   resilienceKey: string;
-  conditionHoldingKey: string;
   resilienceScaleParameter: string;
   resilience: { stopgapId: string };
   resilienceSpread: string;
@@ -164,10 +163,13 @@ export interface HealthData {
     measure: string;
     fromAge: number;
     belowAge: number;
-    shareParameter: string;
+    monthlyStrengthParameter: string;
+    logPerYearOfAgeParameter: string;
     logOddsPerLevelParameter: string;
     recordPrefix: string;
+    unreadStopgapId: string;
   };
+  traitStopgapId: string;
   onsetSeverity: Severity;
   jobLossSeverity: Severity;
   evictionSeverity: Severity;
@@ -181,10 +183,12 @@ export interface HealthData {
 interface Severity {
   lifeChangeUnitsParameter: string;
   maximumUnitsParameter: string;
+  stopgapId: string;
 }
 
 export const DEFAULT_HEALTH_DATA = healthJson as unknown as HealthData;
 const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
+const RESULTS_OPENING_GAP_STOPGAP = "SG-HEALTH-results-mode-opening-gap";
 
 export interface HealthCase {
   personId: PersonId;
@@ -204,9 +208,9 @@ export interface YouthCannabisRecord {
   readonly personId: PersonId;
   readonly placeId: string;
   readonly month: string;
-  /** Their own share after their conscientiousness moved it, scaled to the place's count. */
+  /** The pull the month added for them, after their conscientiousness moved it. */
   readonly share: number;
-  /** The national share times the web's factor, before personality. */
+  /** The month's pull for their age and place (the web's factor in it), before personality. */
   readonly placeShare: number;
   readonly factor: number;
   /** The web month row the factor stands on, or null. */
@@ -214,7 +218,7 @@ export interface YouthCannabisRecord {
   readonly used: boolean;
 }
 
-interface HealthRuntime {
+export interface HealthRuntime {
   initialized: boolean;
   /** People count at the last look; a change means newcomers to admit. */
   seenPeople: number;
@@ -241,10 +245,17 @@ interface HealthRuntime {
    * shifts who, not how many.
    */
   traitNorm: Map<string, number>;
+  /** The household incomes the opening recorded, sorted: where a household's income sits among them sets its income fifth. */
+  openingIncomes: number[];
+  /** Household pay read once a day, for people given a record that day. */
+  payOn?: { date: string; pay: Map<string, number | null> };
   /** Each full teen's latest past-month cannabis use record. */
   youthCannabis: Map<PersonId, YouthCannabisRecord>;
-  /** The fraction of a user each place's count carried to the next month. */
-  youthCannabisCarry: Map<string, number>;
+  /** Each full teen's running pull toward use, their crossings so far and their next line. */
+  youthCannabisPull: Map<
+    PersonId,
+    { pull: number; count: number; line: number }
+  >;
   /** The last day the daily work ran; the next run takes every booked day after it. */
   lastDay?: Day;
   /** Results mode's calendar keys for the month under way, forgotten when the next month books its own. */
@@ -277,7 +288,6 @@ interface HealthPlan {
   fifth?: number;
 }
 
-const runtimes = new WeakMap<object, HealthRuntime>();
 registerWorldMapPart("health-runtime", runtimes);
 
 function runtime(state: Readonly<CoreState>): HealthRuntime {
@@ -299,8 +309,9 @@ function runtime(state: Readonly<CoreState>): HealthRuntime {
       plans: new Map(),
       causeOfDeath: new Map(),
       traitNorm: new Map(),
+      openingIncomes: [],
       youthCannabis: new Map(),
-      youthCannabisCarry: new Map(),
+      youthCannabisPull: new Map(),
       monthKeys: [],
     };
     runtimes.set(state, row);
@@ -365,11 +376,6 @@ function setTraitNorms(
     "hazard",
     mean(api.parameter(data.hazardLogPerLevelParameter)),
   );
-  for (const condition of data.behaviorConditions)
-    row.traitNorm.set(
-      condition.key,
-      mean(api.parameter(condition.logOddsPerLevelParameter)),
-    );
 }
 
 function index(map: Map<IsoDate, Set<PersonId>>, date: IsoDate, id: PersonId) {
@@ -421,54 +427,40 @@ function resilienceLine(api: CoreAPI, data: HealthData, personId: string) {
 }
 
 /**
- * One person's conditions when they are not part of the opening cohort. The
- * opening ranks a whole cell (place, age, category) by household income, so a
- * single late person cannot be ranked jointly. The closest honest per-person
- * form: each pack condition is held when the person's own stable generation
- * quantile (a hash of the world seed and their id, like the resilience line)
- * falls under that condition's prevalence at their age. Totals match the
- * prevalence cells in expectation; the same person gets the same answer on
- * any day. Seeded generation of who exists, not a roll on an actor's act.
+ * One person's conditions, by the one rule for everyone (condition-pack.ts):
+ * each condition whose onset pull, built over their own past years from their
+ * age, their household's income fifth among the world's households and their
+ * conscientiousness, has reached their own seeded line. The same person gets
+ * the same answer on any day; no published share is read.
  */
-function lateConditions(
+function personConditions(
   api: CoreAPI,
   data: HealthData,
-  person: Readonly<PersonState>,
+  row: HealthRuntime,
+  person: Readonly<Pick<PersonState, "id" | "traits">>,
   age: number,
-): readonly string[] {
-  const digits = api.parameter("resilienceHashDigits");
-  const radix = api.parameter("seedPlaceHashRadix");
-  const held: string[] = [];
-  const row = runtime(api.state);
-  const slopes = behaviorSlopes(api, data);
-  for (const condition of CONDITION_PACK) {
-    // Behavior-driven conditions: the odds scale with conscientiousness,
-    // over the opening's mean so the prevalence overall is unchanged.
-    const slope = slopes.get(condition.key);
-    const shift =
-      slope === undefined
-        ? api.parameter("one")
-        : Math.exp(slope * conscientiousness(data, person)) /
-          (row.traitNorm.get(condition.key) ?? api.parameter("one"));
-    const hash = stableHash(
-      `${api.state.seed}:${data.conditionHoldingKey}:${condition.key}:${person.id}`,
-    );
-    const quantile =
-      Number.parseInt(hash.slice(api.parameter("zero"), digits), radix) /
-      radix ** digits;
-    if (
-      quantile <
-      conditionPrevalence(
-        condition,
-        age,
-        data.calibrationCategory,
-        worldRateFactor(api.state.seed, "conditions"),
-      ) *
-        shift
-    )
-      held.push(condition.key);
-  }
-  return held;
+  monthlyIncome: number | null,
+): readonly HeldCondition[] {
+  return conditionsHeld(
+    api.state.seed,
+    person.id as EntityId,
+    age,
+    {
+      incomeFifthsBelowMiddle: incomeFifthsBelowMiddle(
+        monthlyIncome,
+        row.openingIncomes,
+      ),
+      conscientiousness: conscientiousness(data, person),
+    },
+    behaviorSlopes(api, data),
+  );
+}
+
+/** A full person's household pay this month (one read of every job a day). */
+function payToday(api: CoreAPI, row: HealthRuntime, householdId: string) {
+  if (row.payOn?.date !== api.state.date)
+    row.payOn = { date: api.state.date, pay: householdMonthlyPay(api) };
+  return row.payOn.pay.get(householdId) ?? null;
 }
 
 /**
@@ -481,7 +473,7 @@ function assignPerson(
   data: HealthData,
   row: HealthRuntime,
   person: Readonly<PersonState>,
-  conditions: readonly string[],
+  conditions: readonly HeldCondition[],
   from: ReturnType<typeof makeIsoDate>,
   /** Housing already weighing on them when filled in (a counted household without a home). */
   housing?: { status: HousingStatus; evictedOn?: string },
@@ -491,7 +483,10 @@ function assignPerson(
   const p = (key: string) => api.parameter(key);
   const line = resilienceLine(api, data, person.id);
   row.resilienceLines.set(person.id, line);
-  row.conditionsByPerson.set(person.id, conditions);
+  row.conditionsByPerson.set(
+    person.id,
+    conditions.map((held) => held.key),
+  );
   const threshold = thresholdUnits(
     (line * BigInt(MULTIPLIER_ONE)) /
       BigInt(Math.round(p(data.resilienceScaleParameter) * MULTIPLIER_ONE)),
@@ -499,16 +494,11 @@ function assignPerson(
   const age = exactAge(api, person.birthDate, from);
   let micros = MULTIPLIER_ONE;
   let strongest: { key: string; micros: number } | undefined;
-  for (const key of conditions) {
-    const hazard = conditionHazard(
-      api.state.seed,
-      person.id as EntityId,
-      key,
-      age,
-    );
+  for (const held of conditions) {
+    const hazard = conditionHazard(held, age);
     micros = Math.round((micros * hazard.micros) / MULTIPLIER_ONE);
     if (!strongest || hazard.micros > strongest.micros)
-      strongest = { key, micros: hazard.micros };
+      strongest = { key: held.key, micros: hazard.micros };
   }
   row.plans.set(person.id, {
     from,
@@ -594,6 +584,7 @@ function scheduleOnset(
   // Their conscientiousness, read now, sets how fast strain builds; the
   // illness's severity below stays the conditions' own.
   const factor = hazardFactor(api, data, row, person);
+  api.stopgap(data.traitStopgapId);
   let searchFrom = from;
   if (lookback) {
     // A real place on its opening day has episodes in progress: strain was
@@ -696,6 +687,7 @@ function housingChanged(
         factor: api.parameter(factors[status] ?? "one"),
       });
     } else plan.evictedOn = date;
+    api.stopgap(data.stopgapId);
     scheduleOnset(api, data, row, person, date);
   }
 }
@@ -748,6 +740,7 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
     // own (the payment keeps a count; the counted flows read no closure or
     // job hours), so the counted tier keeps the place-level twin row and no
     // job-loss or long-hours factor.
+    // stopgapId: SG-HEALTH-own-records-counted
     const own = combineOwn(
       plan.coverageBase && readsOwnCoverage(age)
         ? ownCoverageFactor({
@@ -767,6 +760,7 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
         jobId: held?.id,
       }),
     );
+    if (own) api.stopgap("SG-HEALTH-own-records-counted");
     const web = deathWebFactor(
       api,
       person.placeId,
@@ -785,50 +779,77 @@ function refreshWebFactors(api: CoreAPI, data: HealthData, row: HealthRuntime) {
         factor: ownFactor,
         parts: own?.parts ?? [],
       });
+    api.stopgap(data.stopgapId);
     scheduleOnset(api, data, row, person, today);
   }
 }
 
 /**
- * The share of people this age in a place who used cannabis in the past
- * month, before personality: the national share (NSDUH) times this world's
- * chronic-conditions factor (the one the adult drug-use condition takes) and
- * the outcome web's factor for the place (cannabis-sales-to-youth-use moves it where the
- * state's sales law is in force). Null outside the teen ages. One rule for
- * both tiers: a full teen's share is moved by their conscientiousness from
- * this, and a counted teen carries it times their count (births-counted.ts).
+ * The pull toward using cannabis that a month adds for a teen of this age in
+ * a place, before personality: the monthly strength at 12, climbing with
+ * each year of age, times the outcome web's factor for the place (the link
+ * cannabis-sales-to-youth-use moves it where the state's sales law is in
+ * force). `share` is the part of the place's teens of this age that use in
+ * a month at that pull, for the counted tier, which carries it times its
+ * count (births-counted.ts). Null outside the teen ages. No published share
+ * is read: the strengths are fitted so a world's teens land near the survey
+ * (a band check in tests).
  */
 export function youthCannabisShare(
   api: CoreAPI,
   placeId: string,
   age: number,
   data: HealthData = DEFAULT_HEALTH_DATA,
-): { share: number; factor: number; recordId: string | null } | null {
+): {
+  share: number;
+  monthlyPull: number;
+  factor: number;
+  recordId: string | null;
+} | null {
   const band = data.youthCannabis;
   const whole = Math.floor(age);
   if (whole < band.fromAge || whole >= band.belowAge) return null;
   const web = youthCannabisWeb(api, placeId, band.measure, whole);
+  const monthlyPull =
+    api.parameter(band.monthlyStrengthParameter) *
+    Math.exp(
+      api.parameter(band.logPerYearOfAgeParameter) * (whole - band.fromAge),
+    ) *
+    web.factor;
   return {
-    share: Math.min(
-      api.parameter("one"),
-      api.parameter(band.shareParameter) *
-        worldRateFactor(api.state.seed, "conditions") *
-        web.factor,
-    ),
+    share: api.parameter("one") - Math.exp(-monthlyPull),
+    monthlyPull,
     factor: web.factor,
     recordId: web.recordId,
   };
 }
 
+/** A teen's next seeded line for cannabis use: the one after `count` crossings. */
+function youthCannabisLine(
+  api: CoreAPI,
+  data: HealthData,
+  personId: string,
+  count: number,
+): number {
+  const digits = api.parameter("resilienceHashDigits");
+  const radix = api.parameter("seedPlaceHashRadix");
+  const hash = stableHash(
+    `${api.state.seed}:${data.youthCannabis.recordPrefix}:${personId}:${count}`,
+  );
+  const unit =
+    Number.parseInt(hash.slice(api.parameter("zero"), digits), radix) /
+    radix ** digits;
+  return -Math.log(api.parameter("one") - unit);
+}
+
 /**
  * Once a month, on the web's refresh day, each full teen's past-month
- * cannabis use, by the rule the behavior conditions follow at the opening
- * (condition-pack.ts): each teen's share is the place's share for their age
- * moved on the log-odds scale by their conscientiousness (Bogg and Roberts
- * 2004, the drug-use slope), the place's count is the shares' sum with the
- * fraction carried to next month, and a teen used where the running share
- * of that count passes a whole number. No roll: the count is the rate's,
- * personality decides who, the web's factor moves every teen's share.
+ * cannabis use, from causes: the month adds the place's pull for their age
+ * (`youthCannabisShare`) moved by their conscientiousness on the log scale
+ * (Bogg and Roberts 2004, the drug-use slope) to their own running pull, and
+ * they used this month when it reached their next seeded line (as
+ * past-justice.ts counts arrests). No roll and no count to fill: their age,
+ * personality and the law in force decide.
  */
 function refreshYouthCannabis(
   api: CoreAPI,
@@ -841,15 +862,12 @@ function refreshYouthCannabis(
   const today = makeIsoDate(api.state.date);
   const month = api.state.date.slice(0, 7);
   const slope = api.parameter(band.logOddsPerLevelParameter);
-  const byPlace = new Map<
-    string,
-    {
-      person: Readonly<PersonState>;
-      found: NonNullable<ReturnType<typeof youthCannabisShare>>;
-    }[]
-  >();
-  for (const person of api.state.people.values()) {
-    if (!person.alive || isDemoted(person)) continue;
+  const teens: Readonly<PersonState>[] = [];
+  for (const person of api.state.people.values())
+    if (person.alive && !isDemoted(person)) teens.push(person);
+  teens.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const seen = new Set<PersonId>();
+  for (const person of teens) {
     const found = youthCannabisShare(
       api,
       person.placeId,
@@ -857,48 +875,42 @@ function refreshYouthCannabis(
       data,
     );
     if (!found) continue;
-    const list = byPlace.get(person.placeId) ?? [];
-    list.push({ person, found });
-    byPlace.set(person.placeId, list);
-  }
-  row.youthCannabis.clear();
-  if (!byPlace.size) return;
-  // No other engine reads the record yet (school, the adult condition at 18).
-  for (const [placeId, teens] of [...byPlace].sort((a, b) =>
-    a[0].localeCompare(b[0]),
-  )) {
-    teens.sort((a, b) =>
-      a.person.id < b.person.id ? -1 : a.person.id > b.person.id ? 1 : 0,
-    );
-    const shares = teens.map((teen) => teen.found.share);
-    const expected = shares.reduce((sum, share) => sum + share, 0);
-    const owed = expected + (row.youthCannabisCarry.get(placeId) ?? 0);
-    const count = Math.min(teens.length, Math.max(0, Math.round(owed)));
-    row.youthCannabisCarry.set(placeId, owed - count);
-    const weights = personalityShares(
-      shares,
-      teens.map((teen) => slope * conscientiousness(data, teen.person)),
-      expected,
-    );
-    const total = weights.reduce((sum, weight) => sum + weight, 0);
-    let running = api.parameter("zero");
-    for (const [position, teen] of teens.entries()) {
-      const before = Math.floor(running);
-      if (total > 0) running += (count * weights[position]!) / total;
-      const id = `${band.recordPrefix}:${teen.person.id}:${month}`;
-      row.youthCannabis.set(teen.person.id, {
-        id,
-        personId: teen.person.id,
-        placeId,
-        month,
-        share: weights[position] ?? 0,
-        placeShare: teen.found.share,
-        factor: teen.found.factor,
-        webRecordId: teen.found.recordId,
-        used: Math.floor(running) > before,
-      });
+    // No other engine reads the record yet (school, the adult condition at 18).
+    // stopgapId: SG-HEALTH-youth-cannabis-record-unread
+    api.stopgap(band.unreadStopgapId);
+    seen.add(person.id);
+    const own =
+      found.monthlyPull * Math.exp(slope * conscientiousness(data, person));
+    const pull = row.youthCannabisPull.get(person.id) ?? {
+      pull: api.parameter("zero"),
+      count: api.parameter("zero"),
+      line: youthCannabisLine(api, data, person.id, api.parameter("zero")),
+    };
+    pull.pull += own;
+    let used = false;
+    while (pull.pull >= pull.line) {
+      used = true;
+      pull.count += api.parameter("one");
+      pull.line += youthCannabisLine(api, data, person.id, pull.count);
     }
+    row.youthCannabisPull.set(person.id, pull);
+    row.youthCannabis.set(person.id, {
+      id: `${band.recordPrefix}:${person.id}:${month}`,
+      personId: person.id,
+      placeId: person.placeId,
+      month,
+      share: own,
+      placeShare: found.monthlyPull,
+      factor: found.factor,
+      webRecordId: found.recordId,
+      used,
+    });
   }
+  for (const id of [...row.youthCannabis.keys()])
+    if (!seen.has(id)) {
+      row.youthCannabis.delete(id);
+      row.youthCannabisPull.delete(id);
+    }
 }
 
 /** A full teen's latest past-month cannabis use record, or null. */
@@ -910,6 +922,7 @@ export function youthCannabisRecordOf(
 }
 
 function initialize(api: CoreAPI, data: HealthData, row: HealthRuntime) {
+  api.stopgap(data.stopgapId);
   const p = (key: string) => api.parameter(key);
   const start = makeIsoDate(api.state.startedAt);
   const pay = householdMonthlyPay(api);
@@ -949,25 +962,24 @@ function initialize(api: CoreAPI, data: HealthData, row: HealthRuntime) {
       ];
     }),
   ];
-  const assignments = startingConditionAssignments(
-    members.map(({ who, monthly }) => ({
-      personId: who.id as EntityId,
-      placeKey: who.placeId,
-      age: exactAge(api, who.birthDate, start),
-      category: data.calibrationCategory,
-      monthlyHouseholdIncomeMinor: monthly,
-      conscientiousness: conscientiousness(data, who),
-    })),
-    behaviorSlopes(api, data),
-    worldRateFactor(api.state.seed, "conditions"),
-  );
-  for (const { who: person } of members)
+  row.openingIncomes = members
+    .map(({ monthly }) => monthly)
+    .filter((monthly): monthly is number => monthly !== null)
+    .sort((x, y) => x - y);
+  for (const { who: person, monthly } of members)
     assignPerson(
       api,
       data,
       row,
       person,
-      assignments.get(person.id as EntityId) ?? [],
+      personConditions(
+        api,
+        data,
+        row,
+        person,
+        exactAge(api, person.birthDate, start),
+        monthly,
+      ),
       start,
       undefined,
       true,
@@ -1036,12 +1048,25 @@ function admitStandIn(
     birthDate: who.birthDate,
     traits: who.traits,
   } as unknown as PersonState;
+  api.stopgap(data.stopgapId);
   assignPerson(
     api,
     data,
     row,
     stand,
-    lateConditions(api, data, stand, exactAge(api, who.birthDate, today)),
+    personConditions(
+      api,
+      data,
+      row,
+      stand,
+      exactAge(api, who.birthDate, today),
+      (() => {
+        const income = huskIncomeOf(api.state as CoreState, id);
+        return income === undefined
+          ? null
+          : income / api.parameter("monthsPerYear");
+      })(),
+    ),
     today,
   );
 }
@@ -1062,13 +1087,21 @@ export function giveHealthRecord(
   const person = api.state.people.get(personId);
   if (!row.initialized || !person?.alive) return;
   if (row.conditionsByPerson.has(personId)) return;
+  api.stopgap(data.stopgapId);
   const today = makeIsoDate(api.state.date);
   assignPerson(
     api,
     data,
     row,
     person,
-    lateConditions(api, data, person, exactAge(api, person.birthDate, today)),
+    personConditions(
+      api,
+      data,
+      row,
+      person,
+      exactAge(api, person.birthDate, today),
+      payToday(api, row, person.householdId),
+    ),
     today,
     // A household filled in while without a home (or soon after an
     // eviction) carries that strain from today, as it did while counted.
@@ -1156,6 +1189,7 @@ function hearers(api: CoreAPI, person: Readonly<PersonState>, wide: boolean) {
 }
 
 export function severityImpulse(api: CoreAPI, severity: Severity) {
+  api.stopgap(severity.stopgapId);
   const share =
     api.parameter(severity.lifeChangeUnitsParameter) /
     api.parameter(severity.maximumUnitsParameter);
@@ -1219,6 +1253,7 @@ function hearBookedDay(
     if (!person && found && kept) {
       const who = huskIdentityOf(core, id);
       if (!who) continue;
+      api.stopgap(data.stopgapId);
       const days = remainingDaysAfterOnset({
         age: ageOnDate(makeIsoDate(who.birthDate), date),
         severity: found.severity,
@@ -1234,6 +1269,7 @@ function hearBookedDay(
     // their illness and death, by the same life-table share, and their
     // kept record waits for them to be met again (one model, two tiers).
     if (!person?.alive || !found || isDemoted(person)) continue;
+    api.stopgap(data.stopgapId);
     const event = caseEvent(
       api,
       data,
@@ -1264,6 +1300,7 @@ function hearBookedDay(
     if (holders) {
       const found = row.cases.get(id);
       if (!found?.onsetEventId || found.deathEventId) continue;
+      api.stopgap(data.stopgapId);
       const who = huskIdentityOf(api.state as CoreState, id);
       if (who)
         row.causeOfDeath.set(
@@ -1319,6 +1356,7 @@ function hearBookedDay(
         : undefined);
     const found = row.cases.get(id);
     if (!person?.alive || !found || isDemoted(person)) continue;
+    api.stopgap(data.stopgapId);
     const event = caseEvent(
       api,
       data,
@@ -1402,8 +1440,8 @@ function runHealthDay(api: CoreAPI, data: HealthData): void {
     booked <= today;
     booked = addDays(booked, one)
   ) {
-    // A day booked before the engine's first run in results mode is heard on
-    // that run.
+    // stopgapId: SG-HEALTH-results-mode-opening-gap (a day booked before the engine's first run in results mode is heard on that run)
+    if (booked < today) api.stopgap(RESULTS_OPENING_GAP_STOPGAP);
     hearBookedDay(api, data, row, booked);
   }
   row.lastDay = today;
@@ -1464,33 +1502,6 @@ export function createHealthModule(
 
 export const HEALTH_MODULE = createHealthModule();
 declareSnapshotCovered(HEALTH_MODULE.id);
-
-/**
- * How much care a person's health asks of the people close to them today,
- * from 0 up toward 1. A serious illness under way asks for all of it. Short
- * of that, held conditions ask for a share that grows with their combined
- * hazard weight above ordinary health (the weight that sets the onset):
- * excess / (excess + the excess that asks for half). A sliding scale; no
- * threshold, and nothing here rolls a die. Zero for someone with no health
- * record, or where the health module is not installed.
- */
-export function careNeedOf(
-  state: Readonly<CoreState>,
-  personId: PersonId,
-): number {
-  const row = runtimes.get(state);
-  const zero = parameter("zero", state.data.parameters);
-  if (!row) return zero;
-  if (row.cases.get(personId)?.onsetEventId)
-    return parameter("one", state.data.parameters);
-  const plan = row.plans.get(personId);
-  if (!plan) return zero;
-  const excess = Math.max(zero, plan.micros / MULTIPLIER_ONE - 1);
-  return (
-    excess /
-    (excess + parameter("careNeedHalfExcessHazard", state.data.parameters))
-  );
-}
 
 /**
  * The serious illness a person had before they died or now, by its condition

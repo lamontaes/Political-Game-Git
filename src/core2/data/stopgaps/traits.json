@@ -1,5 +1,19 @@
 [
   {
+    "id": "SG-TRAITS-counted-health-no-trait",
+    "kind": "partial-model",
+    "file": "src/core2/modules/health.ts",
+    "line": 1,
+    "whatItFakes": "Conscientiousness shifts who falls seriously ill and who holds behavior-driven conditions for full people only; a counted group draws its illnesses and deaths from the life-table share without its members' traits.",
+    "why": "The counted flows (renewal) pick who is ill by the group's share, and a group has no per-member hazard to scale; the factor is rescaled to the opening mean so totals still match the life tables, but the group's own trait mix does not move its rate.",
+    "addedBy": "traits-health",
+    "addedAt": "2026-10-20",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Counted illness reads the group's mean of the same factor (exp of the slope times each member's level, from the packed trait columns) when a month's owed illnesses are booked; a person filled in from a group already carries their own.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
     "id": "SG-TRAITS-file-claim-circumstances-tie",
     "kind": "partial-model",
     "file": "src/core2/jobs-benefits.ts",
@@ -12,5 +26,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-TRAITS-act-length-weight",
+    "kind": "tunable",
+    "file": "src/core2/day-hours.ts",
+    "line": 73,
+    "whatItFakes": "How strongly a person's temperament stretches or shortens their own act (a visit, a rest, a meeting, care): the exponential of a weight times their lean toward the act's own kinds over its opposite kinds. The weight is set by hand at a modest size; no study's coefficient sets it yet.",
+    "why": "An act's length now follows each person's own open day; temperament should move it too (a gregarious person lingers at a visit), but no published effect of a trait on the length of a time-use episode was found for this pass.",
+    "addedBy": "f7-press helper (time use from each person's day)",
+    "addedAt": "2026-12-08",
+    "replacement": "A published correlation between a Big Five trait and the length of the matching time-use episode (for example extraversion and time spent socializing), carried to this weight the way trait-calibrate.ts sizes the decision weights.",
+    "status": "open"
   }
 ]

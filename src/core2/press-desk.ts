@@ -222,6 +222,11 @@ export interface DeskContext {
    * notice runs. Absent, every outlet is.
    */
   readonly paperOfRecord?: (outlet: DeskOutlet) => boolean;
+  /**
+   * The share of an outlet's audience a level's people make up
+   * (`levelAudienceShare`). Absent, every level is all of it.
+   */
+  readonly levelShare?: (outlet: DeskOutlet, level: WireLevel) => number;
   readonly save: (story: PrintedStory) => void;
   /**
    * The stories of each level an outlet has room for this week, which the
@@ -810,6 +815,7 @@ function fileReporterStories(
   }: DeskScoring,
 ): void {
   if (!api.state.people.get(reporterId)?.alive) return;
+  const racesSeen = new Set<string>();
   // Briefs are the column's, never a reporter's story.
   const scored = base
     .filter((row) => !taken.has(row.item.id) && !BRIEF_KINDS.has(row.item.kind))
@@ -835,13 +841,13 @@ function fileReporterStories(
     )
     // One gift story and one endorsement story a race, the best of its
     // week's records, before any slot is spent on the rest.
-    .filter((row, at, all) => {
+    // (The first row of each race in that order is its best.)
+    .filter((row) => {
       const race = raceTold(row.item);
-      return (
-        !race ||
-        (!racesTold.has(race) &&
-          all.findIndex((other) => raceTold(other.item) === race) === at)
-      );
+      if (!race) return true;
+      if (racesSeen.has(race)) return false;
+      racesSeen.add(race);
+      return !racesTold.has(race);
     });
   const spent = ctx.weekSpent?.(outlet);
   // The week's count, less what this reporter's earlier issues of the week
@@ -1147,14 +1153,16 @@ export function runDesk(
   const routine = open.filter(
     (item) => item.kind === MEETING_KIND && !(Number(item.facts?.items) > 0),
   );
+  // The days each chamber voted, read once from the wire rather than once
+  // for every sitting.
+  const votedDays = new Set(
+    wire
+      .filter(sittingVote)
+      .map((vote) => `${vote.date}|${vote.facts!.chamber}`),
+  );
   const toldByVotes = (item: WireItem) =>
     item.kind === MEETING_KIND &&
-    wire.some(
-      (vote) =>
-        sittingVote(vote) &&
-        vote.date === item.date &&
-        vote.facts?.chamber === item.facts?.officeId,
-    );
+    votedDays.has(`${item.date}|${item.facts?.officeId}`);
   const told = new Set([
     ...routine.map((item) => item.id),
     ...open.filter(toldByVotes).map((item) => item.id),
@@ -1220,7 +1228,17 @@ export function runDesk(
       return (id) => inTown(id);
     return null;
   };
+  // What an item involves is read once a sitting: the base scores and the
+  // breaking list read the same answer.
+  const involvement = new Map<string, number>();
   const involved = (item: WireItem): number => {
+    const known = involvement.get(item.id);
+    if (known !== undefined) return known;
+    const count = involvedCount(item);
+    involvement.set(item.id, count);
+    return count;
+  };
+  const involvedCount = (item: WireItem): number => {
     // A charge against, or an exposure of, someone serving in a local office
     // is the town's business: it involves every follower, named or counted,
     // as a law in force does, so it is not outranked by every law and town
@@ -1366,13 +1384,18 @@ export function runDesk(
   // outlet's readers are among, or an address their own government's head
   // gave them, runs in the first issue after it, ahead of what
   // it already held, and still spends the room (a real paper does not push
-  // the result into later weeks).
+  // the result into later weeks). An address is its audience's own
+  // government's only where that government holds all of the outlet's
+  // audience (a village mayor's is not a market station's viewers'): there
+  // it waits for room like any other story of its level.
+  const ownGovernment = (item: WireItem) =>
+    (ctx.levelShare?.(outlet, item.level) ?? 1) >= 1;
   const breaking = new Set(
     open
       .filter(
         (item) =>
           (item.kind === "election-result" ||
-            !!item.facts?.[ADDRESS_SPEAKER_FACT]) &&
+            (!!item.facts?.[ADDRESS_SPEAKER_FACT] && ownGovernment(item))) &&
           involved(item) > 0,
       )
       .map((item) => item.id),

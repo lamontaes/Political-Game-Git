@@ -176,3 +176,26 @@ export function lawPageDays(law, changes) {
     ...new Set(changesOf(law, changes).map((c) => c.date)),
   ].filter(Boolean);
 }
+
+/**
+ * The days "What this did" names for each row the law passed, row by row: { from, until, stopped },
+ * stopped holding a day or null for each named person. Each day is said only where the page has not
+ * said it already, under In force, Coming, Changed or an earlier row (owner, Dec 8, 2026: a law's
+ * page says each day once); a person who stopped when the row was replaced is dated by its end.
+ * `did` is the rows `/api/law/did` hands the screen.
+ */
+export function didDays(law, changes, did) {
+  const said = new Set(lawPageDays(law, changes));
+  const once = (day) => {
+    if (!day || said.has(day)) return null;
+    said.add(day);
+    return day;
+  };
+  return did.map((d) => ({
+    from: once(d.effectiveDate),
+    until: once(d.replacedOn),
+    stopped: (d.named ?? []).map((p) =>
+      p.endedOn && p.endedOn !== d.replacedOn ? once(p.endedOn) : null,
+    ),
+  }));
+}

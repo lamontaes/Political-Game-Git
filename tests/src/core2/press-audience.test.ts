@@ -13,7 +13,8 @@
  * Pinned places: Fairmont, Nebraska (a village of about 560 in a market of
  * about 286,000), Creve Coeur, Illinois (a town of about 5,000 whose county
  * has two papers and a radio station of its own) and Omaha, Nebraska (a city
- * larger than its market's share).
+ * that is its county's papers' whole audience and a large part of the
+ * counties a station's signal reaches).
  */
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -69,10 +70,17 @@ const PLACES = [
     name: "Omaha, Nebraska",
     key: "3137000",
     seed: "omaha01",
-    // The city is the whole of every outlet's audience.
-    townShare: { newspaper: [1, 1], radio: [1, 1], television: [1, 1] },
+    // The city is the whole of its county's papers' and radio's audience; a
+    // station's signal reaches the counties around it too, so the city is a
+    // part of its viewers (checked below against the county's outlets).
+    townShare: { newspaper: [1, 1], radio: [1, 1] },
     townStoriesAtMost: Number.POSITIVE_INFINITY,
-    stationsSeekTheSeat: true,
+    // A council seat's weight at a station is the seat's weight to the town
+    // times the race's share of the station's viewers (checked below): the
+    // city is about a third of the people the signal reaches, so a council
+    // member stays under a station's bar, while the city's own record still
+    // fills a part of every station's week.
+    stationsSeekTheSeat: false,
   },
 ] as const;
 
@@ -102,6 +110,17 @@ describe.each(PLACES)("an outlet's audience ($name)", (place) => {
     expect(levelAudienceShare(api, recordOutlet, "town"), where).toBe(1);
     const local = all.filter((o) => o.id !== record);
     expect(local.length, where).toBeGreaterThan(0);
+    // A station's signal reaches at least the county the market's papers
+    // and radio serve: the town is no more of its viewers than of theirs.
+    const countyShares = local
+      .filter((o) => o.kind !== "television")
+      .map((o) => levelAudienceShare(api, o, "town"));
+    for (const station of local.filter((o) => o.kind === "television"))
+      for (const share of countyShares)
+        expect(
+          levelAudienceShare(api, station, "town"),
+          `${where}: ${station.id} against the county's outlets`,
+        ).toBeLessThanOrEqual(share);
     for (const outlet of local) {
       const range = (place.townShare as Record<string, readonly number[]>)[
         outlet.kind
@@ -153,6 +172,12 @@ describe.each(PLACES)("an outlet's audience ($name)", (place) => {
     } as FilingRow;
     for (const station of local.filter((o) => o.kind === "television")) {
       const worth = newsworthiness(api, again, station);
+      // The station weighs the seat at the town's weight times the race's
+      // share of its viewers.
+      expect(worth, `${where}: ${station.id}'s weight of the seat`).toBeCloseTo(
+        newsworthiness(api, again) * raceAudienceShare(api, station, held!.id),
+        9,
+      );
       const bar = pressParameter("televisionBar");
       if (place.stationsSeekTheSeat)
         expect(

@@ -25,7 +25,6 @@ import {
   bornInState,
   checkDeepPastResearch,
   faith,
-  jointUse,
   partnerGap,
   row,
 } from "./deep-past-check";
@@ -296,7 +295,7 @@ for (const [stage, key] of [
     (org) => org.facts?.meetingAccess !== "permission-not-established",
   );
   console.log(
-    `\nSchool and campus meeting places (band ${pct(jointUse.overall.low)} to ${pct(jointUse.overall.high)} of districts with a formal joint-use agreement, SHPPS 2012): ${offers.length} offers in the world, ${established.length} with access established${offers.length ? ` (${pct(established.length / offers.length)})` : "; none to count"}. Records: ${ids(offers.map((o) => o.id))}.`,
+    `\nSchool and campus meeting places (each district's joint-use agreement decided by its electorate): ${offers.length} offers in the world, ${established.length} with access established${offers.length ? ` (${pct(established.length / offers.length)})` : "; none to count"}. Records: ${ids(offers.map((o) => o.id))}.`,
   );
 }
 

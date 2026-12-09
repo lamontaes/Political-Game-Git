@@ -101,16 +101,8 @@
   },
   "lineage": [
     {
-      "file": "natality-2023.json",
-      "sha256": "cc9705af73853f20a7d9f487f2599fdb37420b3bfa025e087b074bf29b87e43b"
-    },
-    {
       "file": "natality-2024.json",
       "sha256": "8e3116ac7d926ca80fb6f4348f6436074231d47ea311fabc912ae7e66daf7167"
-    },
-    {
-      "file": "nchs-2023-table-8.txt",
-      "sha256": "138a0f7154b0355ed5e9d4b2a54d2b2cc607730880eef2a33454639c612c2ccd"
     },
     {
       "file": "nchs-2024-table-6.txt",

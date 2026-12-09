@@ -26,6 +26,7 @@ import {
   ALL,
   changesOf,
   comingByDay,
+  didDays,
   filterLaws,
   inForceByDay,
   issueFilterScreen,
@@ -5513,19 +5514,17 @@ const sheets = {
           (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
           text ?? "",
         );
-      const nodes = did.flatMap((d) => {
+      // Each day is said once on the page: one In force, Coming or Changed already names is left out.
+      const days = didDays(law, changes, did);
+      const nodes = did.flatMap((d, i) => {
+        const day = days[i];
         const head = row(
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            // The law in force already says its start date under "In force": said once.
-            ...(!d.replacedOn &&
-            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
-              d.effectiveDate
-              ? []
-              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
-            ...(d.replacedOn
-              ? [fill(w.until, { date: dateWords(d.replacedOn) })]
+            ...(day.from ? [fill(w.from, { date: dateWords(day.from) })] : []),
+            ...(day.until
+              ? [fill(w.until, { date: dateWords(day.until) })]
               : []),
           ].join(" · "),
         );
@@ -5557,13 +5556,13 @@ const sheets = {
                 ),
               ]
             : []),
-          ...d.named.map((p) =>
+          ...d.named.map((p, n) =>
             row(
               p.name,
               [
                 roundedMoney(p.amountMinor),
-                ...(p.endedOn
-                  ? [fill(w.stopped, { date: dateWords(p.endedOn) })]
+                ...(day.stopped[n]
+                  ? [fill(w.stopped, { date: dateWords(day.stopped[n]) })]
                   : []),
               ].join(" · "),
             ),

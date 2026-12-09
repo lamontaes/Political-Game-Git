@@ -14,7 +14,6 @@ const LOCKS = [
   "cbsa-delineations/regional-artifact-lock.json",
   "cbsa-delineations/ct-place-county-2023-artifact-lock.json",
   "consumer-expenditure/regional-artifact-lock.json",
-  "county-business-patterns/regional-artifact-lock.json",
   "crs-member-pay/artifact-lock.json",
   "economic-census-2022/regional-artifact-lock.json",
   "higher-education-finance/artifact-lock.json",

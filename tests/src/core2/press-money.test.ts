@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import news from "../../../data/research/press/local-news-2026.json" with { type: "json" };
+import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
@@ -20,6 +20,7 @@ import {
   outletsHere,
   pressParameter,
   PRESS_MODULE_ID,
+  subscriptionYearMinor,
 } from "../../../src/core2/modules/press";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import type {
@@ -105,13 +106,14 @@ it(`a paper's revenue is its readers' subscriptions and local businesses' ads, a
       for (const id of homes)
         for (const member of core.households.get(id)?.memberIds ?? [])
           core.focusPersonIds.add(member);
+    const priceAtOpening = subscriptionYearMinor(api);
     advanceCore(core, addDays(makeIsoDate(core.date), YEAR_DAYS));
     const subs = (m: OutletRevenueMonthRow) =>
       m.subscriptionsFullMinor + m.subscriptionsCountedMinor;
+    // The price per reader-month: the paper's price on its readers' incomes,
+    // the higher of the year's opening and its close (incomes move with pay).
     const price =
-      ((pressParameter("newspaperRevenuePerAdultYear") /
-        news.habits.national.localNewspapers) *
-        pressParameter("newspaperCirculationShare")) /
+      Math.max(priceAtOpening, subscriptionYearMinor(api)) /
       pressParameter("monthsPerYear");
     // The first paper that stayed open and whose readers both rose and fell.
     let chosen:
@@ -271,6 +273,11 @@ it(`a paper's revenue is its readers' subscriptions and local businesses' ads, a
       core.organizations.get(ad.advertiserId)?.placeId,
       `${where}: ${ad.advertiserId} is a town business`,
     ).toBe(paper.placeId);
+    // The stopgap is closed.
+    expect(
+      stopgaps.find((row) => row.id === "SG-PEOPLE-press-outlet-revenue")
+        ?.status,
+    ).toBe("resolved");
     const year = months.map(
       (m) =>
         `${m.month}: readers ${m.readers.toFixed(1)}, subscriptions ${subs(m)} (${m.subscriberPayments} full payments), ads ${m.adsMinor} (${m.adPayments}), wider audience ${m.shortfallMinor}`,
