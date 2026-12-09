@@ -44,7 +44,7 @@ import { BUDGETS_MODULE_ID, budgetsOf, governments } from "./modules/budgets";
 import type { MoveRecord } from "./modules/counted-moves";
 import { COUNTED_MOVES_MODULE_ID, countedMoves } from "./counted-moves-reads";
 import { placeOutcome } from "./modules/outcome-web-reads";
-import { carriedLink } from "./outcome-web-model";
+import { carriedLink, registerOpeningReader } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { SeededRng } from "./kernel/rng";
 import { putOutputNumber } from "./output-numbers";
@@ -375,6 +375,7 @@ export function placeSchoolShare(
   const share = students ? cohortShare(api, kind, students) : null;
   return share === null ? null : share * 100;
 }
+registerOpeningReader("school", placeSchoolShare);
 
 /** The standard normal density at x. */
 const normalDensity = (x: number) =>

@@ -28,6 +28,7 @@ import {
   keptOutcome,
   LAW_PREFIX,
   linkEffect,
+  engineOpening,
   OUTCOME_WEB_MODULE_ID,
   moderatorScale,
   openingOf,
@@ -45,8 +46,6 @@ import { townMetrics, WORLD_METRICS_MODULE_ID } from "./world-metrics";
 import { JOBS_MODULE_ID, laborGroupShares } from "../labor-facts";
 import { townFiguresByPlace } from "../housing-reads";
 import { schoolMeasure } from "../school-measures";
-import { placeSchoolShare } from "../school-outcomes";
-import { deathCauseRate } from "../death-cause";
 import { propertyTaxRateInForce } from "../housing-reads";
 import { schoolsLineAboveBase } from "../budgets-treasury";
 import { inTownChain } from "../laws-resolve";
@@ -707,9 +706,8 @@ function madeOpening(
       return minor > 0 ? minor / MINOR_PER_DOLLAR : null;
     }
     case "school":
-      return placeSchoolShare(api, placeId, outcome);
     case "death-cause":
-      return deathCauseRate(outcome);
+      return engineOpening(api, placeId, outcome);
     default:
       return null;
   }

@@ -71,8 +71,7 @@ import {
   type GovernmentRow,
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import { sizeIn, WEB_LINKS } from "./outcome-web-model";
-import { deathCauseRate } from "./death-cause";
+import { engineOpening, sizeIn, WEB_LINKS } from "./outcome-web-model";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import {
   CRIME_TYPES,
@@ -2136,12 +2135,12 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
   return incidents;
 }
 
-/** A measure the outcome web keeps for the place, or the death-cause engine's own rate where it keeps none (deathCauseRate). */
+/** A measure the outcome web keeps for the place, or its own engine's opening level where it keeps none (engineOpening). */
 function webRate(api: CoreAPI, placeId: string, measure: string): number {
   const web = api.state.modules.has(OUTCOME_WEB_MODULE_ID)
     ? placeOutcome(api, placeId, measure)
     : undefined;
-  return web?.value ?? deathCauseRate(measure);
+  return web?.value ?? engineOpening(api, placeId, measure) ?? 0;
 }
 
 /**

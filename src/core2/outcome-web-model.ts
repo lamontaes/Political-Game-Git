@@ -15,6 +15,7 @@ import local from "./data/outcome-web/outcome-web.json" with { type: "json" };
 import coverageData from "./data/outcome-web/coverage.json" with { type: "json" };
 import { GOV_MEASURES } from "./gov-measure-keys";
 import { OUTPUT_NUMBERS, type OutputNumber } from "./output-numbers";
+import type { CoreAPI } from "./types";
 
 export type Shape =
   | { readonly kind: "linear" }
@@ -256,6 +257,38 @@ export function keptDeathCauses(measure: string): {
   return kept?.opening === "death-cause" && kept.deathCauses && kept.ages
     ? { causes: kept.deathCauses, ages: kept.ages }
     : null;
+}
+
+/** An engine's own reading of a kept outcome's opening level in a place. */
+export type OpeningReader = (
+  api: CoreAPI,
+  placeId: string,
+  measure: string,
+) => number | null;
+const OPENING_READERS = new Map<Opening, OpeningReader>();
+
+/**
+ * The engine that makes a kept outcome's opening level registers its reader
+ * here (school-outcomes.ts for `school`, death-cause.ts for `death-cause`),
+ * so the web and the engines that read the web reach it without importing
+ * that engine's family.
+ */
+export function registerOpeningReader(
+  opening: "school" | "death-cause",
+  read: OpeningReader,
+): void {
+  OPENING_READERS.set(opening, read);
+}
+
+/** A kept outcome's opening level as its own engine makes it, or null where no engine registered one. */
+export function engineOpening(
+  api: CoreAPI,
+  placeId: string,
+  measure: string,
+): number | null {
+  const kept = KEPT[measure];
+  const read = kept ? OPENING_READERS.get(kept.opening) : undefined;
+  return read ? read(api, placeId, measure) : null;
 }
 
 /**

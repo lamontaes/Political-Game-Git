@@ -21,7 +21,7 @@
 import causeData from "./data/health/death-causes.json" with { type: "json" };
 import { conditionShare, MIDDLE_CAUSES, packCondition } from "./condition-pack";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
-import { keptDeathCauses } from "./outcome-web-model";
+import { keptDeathCauses, registerOpeningReader } from "./outcome-web-model";
 import { webDayCache, webReach, type Subject } from "./outcome-web-reach";
 import { registerWorldMapPart } from "./snapshot";
 import type { CoreAPI, CoreState } from "./types";
@@ -160,6 +160,9 @@ export function deathCauseRate(measure: string): number {
   }
   return ages ? (sum / ages) * PER_HUNDRED_THOUSAND : 0;
 }
+registerOpeningReader("death-cause", (_api, _placeId, measure) =>
+  deathCauseRate(measure),
+);
 
 /** The share of people at an age holding a condition-kind cause's condition, from the pack's own onset model. */
 const holdingCache = new Map<string, number>();
