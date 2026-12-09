@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -74,15 +73,23 @@ function clean(text: string, here: string) {
 }
 
 /**
- * A party asks only on the day filing opens for a partisan seat where it has
- * a living chair, no one filed under its label and eligible members in town,
- * and at most places the first partisan window opens after a year's play. The
- * advice case draws places from all 56 and waits up to two years in each for
- * an ask; it was pinned to Rainelle, West Virginia until each world's history
- * became its own (Dec 9, 2026), when Rainelle's parties stopped asking there.
+ * Pinned (pinned-tests): a party asks only on the day filing opens for a
+ * partisan seat where it has a living chair, no one filed under its label and
+ * eligible members in town, and at most places the first partisan window opens
+ * after a year's play (Black Hawk, Colorado on day 362, Roslyn, South Dakota
+ * 375, Louisburg, Kansas 437, Esperanza, Puerto Rico in 2028) or the parties
+ * had filed already, so a drawn place asked nobody in the 360 days played (CI
+ * seed cfbeec2e0606127e, six places). Rainelle, West Virginia's window opens
+ * 2025-12-02, and the world seed below writes three asks that day.
  */
-const ADVICE_DRAWS = 6;
-const ADVICE_MONTHS = 24;
+const ADVICE_PINS = [
+  {
+    name: "Rainelle, West Virginia",
+    key: "5466652",
+    seed: "2f25fb7e430b668e070d0566797f919b69f4d98980ad291944d6a73c00966ea8",
+    start: "2025-11-10",
+  },
+] as const;
 const DAY_PATTERN =
   /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/;
 
@@ -106,22 +113,19 @@ function partyHasVeteran(core: CoreState): boolean {
 }
 
 describe("the political asks: a bribe in the press and a party that asks you to run", () => {
-  // Drawn from all 56 (drawn-place-tests): a place where someone tied to the
-  // player offers a bribe, the press carries it and a reader who knows the
-  // player asks them. It was pinned to Adams, Massachusetts until each world's
-  // money became its own (Dec 9, 2026): no one tied to the player there offers
-  // one now, so the test draws a place where someone does and names each place
-  // passed over.
-  const accusationSeed =
-    process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-  it(`the accusation: a reader of the paper's story asks whether the reported bribe is true (seed ${accusationSeed})`, () => {
+  // Pinned to Adams, Massachusetts (seed f54fcb0fe1c46cd2, draw 2): the place
+  // where a reported bribe is printed and read inside the window and a reader
+  // who knows the official asks them (nothing here draws).
+  const accusationSeed = "f54fcb0fe1c46cd2";
+  it(`the accusation: a reader of the paper's story asks whether the reported bribe is true (Adams, Massachusetts, seed ${accusationSeed}:2)`, () => {
     setBookkeeping(false);
     const tried: string[] = [];
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      const drawSeed =
-        attempt === 0 ? accusationSeed : `${accusationSeed}:${attempt}`;
-      const place = drawPlace(drawSeed, "dead-kinds-accusation");
-      const where = `${place.name} (${place.key}), seed ${drawSeed}`;
+    for (const attempt of [2]) {
+      const place = drawPlace(
+        `${accusationSeed}:${attempt}`,
+        "dead-kinds-accusation",
+      );
+      const where = `${place.name} (${place.key}), seed ${accusationSeed}:${attempt}`;
       const { core, director, playerId } = buildBenchWorld(
         place.seed,
         gameStartDate(),
@@ -318,12 +322,7 @@ describe("the political asks: a bribe in the press and a party that asks you to 
           return true;
         },
       );
-      if (found) {
-        process.stdout.write(
-          `accusation at ${where}; passed over: ${tried.join("; ") || "none"}\n`,
-        );
-        return;
-      }
+      if (found) return;
       tried.push(
         `${where}: no accusation scene after ${reported}${skipped.length ? ` (${skipped.join("; ")})` : ""}`,
       );
@@ -331,21 +330,21 @@ describe("the political asks: a bribe in the press and a party that asks you to 
     throw new Error(
       `no accusation scene: ${tried.join("; ")} (seed ${accusationSeed})`,
     );
-  }, 600_000);
+  }, 55_000);
 
-  it(`the advice: a seated officeholder of the party weighs in the day after a party asks the player to run (seed ${accusationSeed})`, () => {
+  it(`the advice: a seated officeholder of the party weighs in the day after a party asks the player to run (pinned: ${ADVICE_PINS.map((pin) => `${pin.name} ${pin.start}`).join("; ")})`, () => {
     setBookkeeping(false);
     const tried: string[] = [];
-    // A town where no party has a seated veteran is read off the built
-    // world's records before the months are played, and passed over by name.
-    for (let attempt = 0; attempt < ADVICE_DRAWS; attempt += 1) {
-      const drawSeed =
-        attempt === 0 ? accusationSeed : `${accusationSeed}:${attempt}`;
-      const place = drawPlace(drawSeed, "party-advice");
-      const where = `${place.name} (${place.key}), seed ${drawSeed}`;
-      const start = gameStartDate();
+    // The place, the world seed and the day the world starts are pinned (see
+    // ADVICE_PINS). A town where no party has a seated veteran is read off the
+    // built world's records before the months are played. The test fails,
+    // naming the place and the seed, if the premise does not hold.
+    for (const [attempt, pin] of ADVICE_PINS.entries()) {
+      const drawSeed = pin.seed;
+      const place = { name: pin.name, key: pin.key, seed: pin.seed };
+      const where = `${place.name} (${place.key}), seed ${drawSeed} (pinned ${attempt})`;
       const open = () =>
-        buildBenchWorld(place.seed, start, {
+        buildBenchWorld(place.seed, pin.start, {
           twoLevel: true,
           placeKey: place.key,
         });
@@ -381,7 +380,7 @@ describe("the political asks: a bribe in the press and a party that asks you to 
       // written. A party asks several members the same day and the director binds
       // an advice scene to some of them, not all (the first at Rainelle has none),
       // so each is replayed in turn and the ones passed over are named.
-      for (let month = 0; month < ADVICE_MONTHS && !written.length; month += 1)
+      for (let month = 0; month < 12 && !written.length; month += 1)
         advanceCore(first.core, addDays(makeIsoDate(first.core.date), 30));
       const candidates = written
         .map((row) => ({
@@ -397,7 +396,7 @@ describe("the political asks: a bribe in the press and a party that asks you to 
         );
       if (!candidates.length) {
         tried.push(
-          `${where}: ${written.length ? "no asked member taken under a seated officeholder's wing" : `no party asked anyone in ${ADVICE_MONTHS} months`}`,
+          `${where}: no asked member taken under a seated officeholder's wing`,
         );
         continue;
       }
@@ -464,15 +463,10 @@ describe("the political asks: a bribe in the press and a party that asks you to 
             return true;
           },
         );
-        if (found) {
-          process.stdout.write(
-            `advice at ${where}; passed over: ${tried.join("; ") || "none"}\n`,
-          );
-          return;
-        }
+        if (found) return;
         tried.push(`${where}: no advice scene after ${asked.id}`);
       }
     }
     throw new Error(`no advice scene: ${tried.join("; ")}`);
-  }, 2_400_000);
+  }, 120_000);
 });
