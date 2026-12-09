@@ -211,13 +211,13 @@ export function drawOfficial(input: {
   // An independent sits where their seat leans.
   const spread =
     party === "other"
-        ? {
-            ...partySpread("other", input.body),
-            mean:
-              partySpread("other", input.body).mean +
-              input.districtLean * partySpread("other", input.body).sd,
-          }
-        : partySpread(party, input.body, input.partyPositions);
+      ? {
+          ...partySpread("other", input.body),
+          mean:
+            partySpread("other", input.body).mean +
+            input.districtLean * partySpread("other", input.body).sd,
+        }
+      : partySpread(party, input.body, input.partyPositions);
   const ideal = Math.max(-1, Math.min(1, spread.mean + spread.sd * z));
   const within = (ideal - spread.mean) / spread.sd;
   const names = data.wings.names[party];

@@ -522,17 +522,15 @@ export function federalOffices(
           estimate: true,
         }),
       },
-      seats: senateSeats(stateKey).map(
-        ({ index, electionYear }) => ({
-          id: `seat:${stateKey}:us-senate:${index}`,
-          officeId: id,
-          district: null,
-          index,
-          coversTown: true,
-          party: null,
-          ...(electionYear !== undefined ? { electionYear } : {}),
-        }),
-      ),
+      seats: senateSeats(stateKey).map(({ index, electionYear }) => ({
+        id: `seat:${stateKey}:us-senate:${index}`,
+        officeId: id,
+        district: null,
+        index,
+        coversTown: true,
+        party: null,
+        ...(electionYear !== undefined ? { electionYear } : {}),
+      })),
     });
   }
   const house = districts(usps, "congressional");
@@ -791,8 +789,7 @@ export function stateOffices(
   const unicameral =
     read("unicameral") !== undefined ||
     SEATS_AND_BALLOTS[stateKey]?.chambers?.legislature !== undefined;
-  const chambers: [string, DistrictChamber | null, RosterChamber][] =
-    unicameral
+  const chambers: [string, DistrictChamber | null, RosterChamber][] = unicameral
     ? [["unicameral", "state-upper", "legislature"]]
     : [
         ["upper", "state-upper", "upper"],

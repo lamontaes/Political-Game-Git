@@ -235,8 +235,7 @@ export function stateParties(
   return [...seats].map(([name, n]) => ({
     name,
     share: total ? n / total : 0,
-    source:
-      "The century's seats in the state's legislature: party seat shares",
+    source: "The century's seats in the state's legislature: party seat shares",
   }));
 }
 

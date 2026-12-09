@@ -13,11 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const MOVED = new Set([
-  "partyName",
-  "partySide",
-  "nationalParty",
-]);
+const MOVED = new Set(["partyName", "partySide", "nationalParty"]);
 const STATEMENT =
   /(import|export)(\s+type)?\s*\{([^}]*)\}\s*from\s*(["'])([^"']*\/appointments|\.\/appointments)\4;?/g;
 
