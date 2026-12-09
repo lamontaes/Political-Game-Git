@@ -113,6 +113,7 @@ function seatDistrict(seatId: string): string | null {
 export {
   federalOffices,
   partisanBallot,
+  placeSideLabel,
   senateSeats,
   stateOffices,
   townDistrict,

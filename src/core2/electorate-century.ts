@@ -62,6 +62,8 @@ import { readinessOf } from "./turnout";
 import { gameStartDate } from "./game-start";
 import {
   localOfficesForPlace,
+  partisanBallot,
+  placeSideLabel,
   seatTermEnd,
   stateOffices,
 } from "./modules/offices";
@@ -70,7 +72,6 @@ import stateOfficeResearch from "../../data/research/offices/state-offices.json"
 import electorsData from "./data/elections/electoral-votes.json" with { type: "json" };
 import data from "./data/history/century.json" with { type: "json" };
 import campaignData from "./data/campaigns/parameters.json" with { type: "json" };
-import { partisanBallot, placeSideLabel } from "./offices-state";
 
 const PARAMS = (
   data as unknown as { parameters: Record<string, { value: number }> }
