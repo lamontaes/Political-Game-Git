@@ -31,7 +31,6 @@ import {
 } from "./offices-reads";
 import { isPublicFigure } from "./past-public";
 import { reachedBy } from "./modules/laws";
-import { SCANDAL_REPORTED } from "./modules/corruption";
 import { lawChain, LAWS_MODULE_ID } from "./modules/laws";
 import { stancesOf, viewOf, VIEWS_SPEAKER_KEY } from "./modules/views-reads";
 import { VIEWS_MODULE_ID } from "./modules/views-constants";
@@ -1256,7 +1255,7 @@ export function runDesk(
     // town halls, so nobody who knew the official read it (Meeteetse,
     // Wyoming, and four more of eight drawn towns, seed f54fcb0fe1c46cd2).
     if (
-      item.kind === SCANDAL_REPORTED &&
+      item.kind === "scandal.reported" &&
       typeof item.facts?.officialId === "string" &&
       inTown(item.facts.officialId)
     )
