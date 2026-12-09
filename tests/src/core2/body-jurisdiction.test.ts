@@ -38,6 +38,7 @@ import {
   type OfficeInput,
 } from "../../../src/core2/offices-local";
 import { governmentUnit } from "../../../src/core2/reference/government-units";
+import { pastSessionPlan } from "../../../src/core2/electorate-century";
 import { coreAPI } from "../../../src/core2/state";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -148,6 +149,25 @@ it(`ordinary bills and voted laws read their actual body's government: ${where}`
       expect(bodyJurisdiction(api, "test:missing-body")).toBe(
         chain.levels.at(-1)!.jurisdiction,
       );
+      // The played state's last sitting before day one ran in a world of its
+      // own (past-sessions.ts, row 14): its laws reach this world dated and
+      // naming the bill that carried them, a bill that world's legislature
+      // held and this one's never did. Each is that state's, and is set
+      // aside here; the played year's own bills are the ones read below.
+      const plan = pastSessionPlan(place.seed);
+      const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
+      const sitting = new Set<string>();
+      for (const law of api
+        .moduleState(LAWS_MODULE_ID)
+        .table("laws")
+        .rows() as unknown as LawRowInput[]) {
+        const billId = law.terms?.enactedByBill;
+        if (typeof billId !== "string" || bills.get(billId)) continue;
+        expect(plan?.stateKey, `${law.id}: no bill and no past sitting`).toBe(
+          law.jurisdiction,
+        );
+        sitting.add(law.id);
+      }
       const opened = core.date;
       let witness: Record<string, unknown> | undefined;
       const checked = new Set<string>();
@@ -160,7 +180,7 @@ it(`ordinary bills and voted laws read their actual body's government: ${where}`
           .rows() as unknown as LawRowInput[];
         for (const law of laws) {
           const billId = law.terms?.enactedByBill;
-          if (typeof billId !== "string") continue;
+          if (typeof billId !== "string" || sitting.has(law.id)) continue;
           const bill = legislature
             .table("bills")
             .get(billId) as unknown as BillRow;
