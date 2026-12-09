@@ -9,7 +9,7 @@ import {
   ruleFlags,
   textBreaksRule,
   type LineRule,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import { freshRun, roseMessage } from "../../../scripts/words/run-rules";
 import {
   REPLY_FOLLOWS_RUBRIC,

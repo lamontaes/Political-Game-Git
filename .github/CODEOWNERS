@@ -66,8 +66,6 @@
 /tests/src/core2/stopgaps.ts @lamontaes
 /src/core2/stopgap-families.ts @lamontaes
 /tests/src/core2/stopgap-families.ts @lamontaes
-/src/core2/stopgaps-folder.ts @lamontaes
-/tests/src/core2/stopgaps-folder.ts @lamontaes
 /src/core2/seeded.ts @lamontaes
 /tests/src/core2/seeded.ts @lamontaes
 /src/core2/module-*.ts @lamontaes
@@ -871,16 +869,12 @@
 /tests/src/core2/world-opening-scale.ts @lamontaes
 /src/core2/regional-model.ts @lamontaes
 /tests/src/core2/regional-model.ts @lamontaes
-/src/core2/regional-reads.ts @lamontaes
-/tests/src/core2/regional-reads.ts @lamontaes
 /src/core2/credit-deposits.ts @lamontaes
 /tests/src/core2/credit-deposits.ts @lamontaes
 /src/core2/credit-reads.ts @lamontaes
 /tests/src/core2/credit-reads.ts @lamontaes
 /src/core2/prices-reads.ts @lamontaes
 /tests/src/core2/prices-reads.ts @lamontaes
-/src/core2/commuting-shares.ts @lamontaes
-/tests/src/core2/commuting-shares.ts @lamontaes
 /src/core2/cost-of-living.ts @lamontaes
 /tests/src/core2/cost-of-living.ts @lamontaes
 /src/core2/living-cost-split.ts @lamontaes
@@ -894,7 +888,6 @@
 /tests/src/core2/cannabis-sales-law.test.ts @lamontaes
 /tests/src/core2/civic-inputs-clerk-staff.test.ts @lamontaes
 /tests/src/core2/closure-counted-seeker-finite.test.ts @lamontaes
-/tests/src/core2/commuting-shares.test.ts @lamontaes
 /tests/src/core2/country-model.test.ts @lamontaes
 /tests/src/core2/country-town-part.test.ts @lamontaes
 /tests/src/core2/credit-audit.test.ts @lamontaes
@@ -1524,8 +1517,6 @@
 # Screens and the UI kit (screens)
 /src/bench/** @lamontaes
 /tests/src/bench/** @lamontaes
-/src/release/** @lamontaes
-/tests/src/release/** @lamontaes
 /desktop/** @lamontaes
 
 # Courts, police, crime and corruption (justice)
@@ -1543,8 +1534,6 @@
 /tests/src/core2/patrol-reads.ts @lamontaes
 /src/core2/modules/corruption.ts @lamontaes
 /tests/src/core2/modules/corruption.ts @lamontaes
-/src/core2/modules/justice-reads.ts @lamontaes
-/tests/src/core2/modules/justice-reads.ts @lamontaes
 /src/core2/modules/federal-courts.ts @lamontaes
 /tests/src/core2/modules/federal-courts.ts @lamontaes
 /src/core2/justice-*.ts @lamontaes

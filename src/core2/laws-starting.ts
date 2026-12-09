@@ -24,6 +24,8 @@ import {
 } from "./laws-starting-local";
 import { openingBenefitRows } from "./laws-starting-benefits";
 
+export { worldPropertyTaxShare } from "./laws-starting-local";
+
 export type LawLevelName = GovernmentLevelWithTownship;
 
 export interface LawChainLevel {

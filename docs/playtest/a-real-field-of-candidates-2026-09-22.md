@@ -35,8 +35,8 @@ And an independent could run."
 
 Two lines, and every candidacy in the game passes through one of them:
 
-- `src/presentation/campaign-projection.ts:670` — the ordinary filing route.
-- `src/presentation/nationwide-candidacy.ts:140` — the statewide route.
+- `src/presentation/campaign-projection.ts:670` (removed) — the ordinary filing route.
+- `src/presentation/nationwide-candidacy.ts:140` (removed) — the statewide route.
 
 Both called `ensureCampaignOpponents` with a literal `count: 1`. Nothing about
 the office, the state or the seat was consulted, so the number was not a bad

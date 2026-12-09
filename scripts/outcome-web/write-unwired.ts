@@ -12,7 +12,7 @@
 import {
   readStopgapFolder,
   writeStopgapFolder,
-} from "../../src/core2/stopgaps-folder";
+} from "../core2/stopgaps-folder";
 import { writeFileSync } from "node:fs";
 import { matrix } from "./effect-matrix";
 

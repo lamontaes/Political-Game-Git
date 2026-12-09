@@ -10,10 +10,10 @@ import {
   causeMatches,
   type SituationCause,
   type SituationLibrary,
-} from "./scheduling";
-import { P } from "../core2/parameters";
-import type { CoreState } from "../core2/types";
-import type { PersonLedger } from "./types";
+} from "../../src/director/scheduling";
+import { P } from "../../src/core2/parameters";
+import type { CoreState } from "../../src/core2/types";
+import type { PersonLedger } from "../../src/director/types";
 
 export interface ReachRow {
   typeKey: string;
