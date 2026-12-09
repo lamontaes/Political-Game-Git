@@ -24,6 +24,7 @@ import { countedStaffOf, residentsRuntime } from "../residents-reads";
 import { countedJobsOf } from "../residents-economy";
 import {
   fundedOpenings,
+  hiredOnLineInForceSince,
   layOffCounted,
   postFundedOpenings,
   withdrawOpening,
@@ -57,6 +58,12 @@ export interface StaffingRow {
   readonly fiscalYear?: number;
   /** The government whose line it is. */
   readonly governmentId?: string;
+  /**
+   * The day the base staff was counted. Staff hired after it on openings the
+   * line in force pays for (the patrol engine's hiring toward its line) are
+   * positions the base line pays, not this row's base or raise.
+   */
+  readonly baseFrom?: string;
 }
 
 /**
@@ -198,6 +205,11 @@ export const staffing: PolicyHandler = (api, change) => {
     const baseStaff = employers.length
       ? baseStaffFor(held, budget.fiscalYear, inPlace)
       : 0;
+    // The base is counted today unless this year's first change counted it.
+    const baseFrom =
+      held && held.fiscalYear === budget.fiscalYear && held.baseFrom
+        ? held.baseFrom
+        : api.state.date;
     // With no such employer in the town (a county jail elsewhere), the
     // government's record carries the positions the change funds or cuts.
     const positions = employers.length
@@ -214,6 +226,7 @@ export const staffing: PolicyHandler = (api, change) => {
       setOn: api.state.date,
       fiscalYear: budget.fiscalYear,
       governmentId: gov.id,
+      baseFrom,
     };
     table.put(row as unknown as ModuleRow);
     writeRows(api, change.key, change.lawId, specOf(change.key, "positions"), [
@@ -306,10 +319,23 @@ onReachCalendar(STAFFING_KIND, (api, work) => {
   ) as unknown as StaffingRow | undefined;
   if (!row) return;
   const state = api.state as CoreState;
-  const staff = currentStaff(api, row.organizationId);
+  // Staff taken on since the base was counted on openings the line in force
+  // pays for are the base line's, not this row's: they are neither held
+  // against its positions nor let go by it.
+  const ownBase = (jobId: string) =>
+    !hiredOnLineInForceSince(
+      jobId,
+      row.organizationId,
+      row.baseFrom ?? row.setOn,
+    );
+  const staff = currentStaff(api, row.organizationId).filter((s) =>
+    ownBase(s.jobId),
+  );
   // The employer's counted workers fill positions too, and the line's open
   // openings are positions already funded.
-  const counted = countedJobsOf(state, row.organizationId);
+  const counted = countedJobsOf(state, row.organizationId).filter((j) =>
+    ownBase(j.id),
+  );
   const open = fundedOpenings(api, row.organizationId, row.key);
   // Another government's raise at this employer (a city's and a county's
   // administration lines fund one employer) still has openings nobody has
@@ -350,7 +376,9 @@ onReachCalendar(STAFFING_KIND, (api, work) => {
         .filter((r) => r.what === "hired-on-budget-line")
         .map((r) => [r.targetId, r.since]),
     );
-    const everyone = layoffOrder(api, row.organizationId);
+    const everyone = layoffOrder(api, row.organizationId).filter((o) =>
+      ownBase(o.jobId),
+    );
     const hiredOnLine = everyone
       .filter((o) => lineHires.has(o.personId))
       .sort((a, b) =>

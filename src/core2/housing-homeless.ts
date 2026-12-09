@@ -16,11 +16,8 @@
  * household removed, holds no home (tenure "none"), and the same rule places
  * it, counts it and rents to it again from its counted record.
  */
-import {
-  currentCloseness,
-  levelFromHours,
-  openingClosenessHours,
-} from "./closeness";
+import { currentCloseness, levelFromHours } from "./closeness";
+import { openingClosenessHours } from "./opening-ties";
 import {
   householdCash,
   householdIncome,

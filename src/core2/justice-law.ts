@@ -217,6 +217,51 @@ const SENTENCING = sentencing as unknown as {
 const BRIBERY_OFFENSE = "crime:bribery";
 
 /**
+ * The first-offense sentence range, in months, for an offense in the state:
+ * the grade and range of the place's own statute (`crime:robbery`,
+ * `crime:burglary`, `crime:assault`, `crime:vandalism`, `crime:bribery`), or,
+ * where that statute could not be read, the mean of the places read (marked
+ * ESTIMATED FROM AVERAGE in the research). Null for an offense no statute row
+ * covers.
+ */
+export function offenseRange(
+  api: CoreAPI,
+  stateKey: string,
+  offenseKey: string,
+): {
+  minMonths: number;
+  maxMonths: number;
+  read: boolean;
+  source: Source;
+} | null {
+  const place = SENTENCING.places[stateKey];
+  const offense = place?.offenses[offenseKey];
+  const resolved =
+    offense?.class && place?.classes[offense.class]
+      ? place.classes[offense.class]!
+      : offense;
+  const average = SENTENCING.estimateAverages[offenseKey];
+  if (!average && !resolved) return null;
+  const minMonths = resolved?.minMonths ?? average!.minMonths;
+  // A life maximum is read as the averaged maximum.
+  const maxMonths = resolved?.maxMonths ?? average?.maxMonths ?? minMonths;
+  const read = offense?.basis === "SOURCED";
+  return {
+    minMonths,
+    maxMonths: Math.max(minMonths, maxMonths),
+    read,
+    source: {
+      tag: read ? "SOURCED" : "ESTIMATED",
+      citation: `data/research/justice/sentencing-ranges-2026.json ${stateKey} ${offenseKey}${offense?.citation ? ` (${offense.citation})` : ""}`,
+      asOf: api.state.date,
+      ...(read
+        ? {}
+        : { estimatedFrom: "ESTIMATED FROM AVERAGE of the places read" }),
+    },
+  };
+}
+
+/**
  * The first-offense sentence range, in months, for bribing or taking a bribe
  * as a public official in the state: the grade and range of the place's own
  * bribery statute, or, where that statute could not be read, the mean of the
@@ -226,28 +271,15 @@ export function briberyRange(
   api: CoreAPI,
   stateKey: string,
 ): { minMonths: number; maxMonths: number; source: Source } {
-  const place = SENTENCING.places[stateKey];
-  const offense = place?.offenses[BRIBERY_OFFENSE];
-  const resolved =
-    offense?.class && place?.classes[offense.class]
-      ? place.classes[offense.class]!
-      : offense;
-  const average = SENTENCING.estimateAverages[BRIBERY_OFFENSE]!;
-  const minMonths = resolved?.minMonths ?? average.minMonths;
-  // A life maximum is read as the averaged maximum.
-  const maxMonths = resolved?.maxMonths ?? average.maxMonths;
-  const read = offense?.basis === "SOURCED";
+  const range = offenseRange(api, stateKey, BRIBERY_OFFENSE)!;
   // stopgapId: SG-GOV-justice-bribery-grade
-  if (!read) api.stopgap("SG-GOV-justice-bribery-grade");
+  if (!range.read) api.stopgap("SG-GOV-justice-bribery-grade");
   return {
-    minMonths,
-    maxMonths: Math.max(minMonths, maxMonths),
-    source: {
-      tag: read ? "SOURCED" : "ESTIMATED",
-      citation: `data/research/justice/sentencing-ranges-2026.json ${stateKey} ${BRIBERY_OFFENSE}${offense?.citation ? ` (${offense.citation})` : ""}`,
-      asOf: api.state.date,
-      ...(read ? {} : { estimatedFrom: "SG-GOV-justice-bribery-grade" }),
-    },
+    minMonths: range.minMonths,
+    maxMonths: range.maxMonths,
+    source: range.read
+      ? range.source
+      : { ...range.source, estimatedFrom: "SG-GOV-justice-bribery-grade" },
   };
 }
 

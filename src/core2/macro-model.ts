@@ -12,6 +12,7 @@ import { default as macroParameters } from "./data/macro/parameters.json";
 import { default as countryParameters } from "./data/country/parameters.json";
 import type { Parameter } from "./parameters";
 import { seededUnit } from "./seeded";
+import { bandBirths, bandDeaths } from "./country-vital";
 
 export type MacroParameter = (key: string) => number;
 
@@ -78,6 +79,18 @@ function openingMonth(startedAt: string, p: MacroParameter): string {
 
 const AGE_BANDS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"] as const;
 
+/** The strengths the country tier's birth and death rates are made from (`country-vital.ts`). */
+const VITAL_KEYS = [
+  "countryBirthAgeCenter",
+  "countryBirthAgeSpread",
+  "countryBirthLogPerIncomeFifth",
+  "countryBirthStrength",
+  "countryDeathFloorPerYear",
+  "countryDeathAt30PerYear",
+  "countryDeathLogPerYearOfAge",
+  "countryDeathLogPerIncomeFifth",
+];
+
 /** Every number the century reads, so a changed strength runs a new century rather than reusing an old one. */
 const CENTURY_KEYS = [
   "one",
@@ -127,9 +140,8 @@ const CENTURY_KEYS = [
   ...AGE_BANDS.flatMap((band) => [
     `countryAdultShare${band}`,
     `countryParticipation${band}`,
-    `countryBirthsPerAdultYear${band}`,
-    `countryDeathsPerYear${band}`,
   ]),
+  ...VITAL_KEYS,
 ];
 
 /** The last few centuries run, by start, seed and strengths: every pass before the start reads the same one. */
@@ -190,19 +202,22 @@ function runCentury(
     creditMove = creditPace * creditSwing * unit("credit-moving");
   let stock = stockSwing * unit("stock-at"),
     stockMove = stockPace * stockSwing * unit("stock-moving");
-  // The labor force grows by births less deaths among adults; output per worker by the country tier's productivity growth.
+  // The labor force grows by births less deaths among adults, at the country tier's own rates
+  // from causes (each band's fifths are equal shares of it); output per worker by the tier's
+  // productivity growth.
+  const births = bandBirths(p),
+    deaths = bandDeaths(p);
+  const mean = (row: readonly number[]) =>
+    row.reduce((n, v) => n + v, zero) / row.length;
   let adults = zero,
     working = zero,
     added = zero;
-  for (const band of AGE_BANDS) {
+  AGE_BANDS.forEach((band, index) => {
     const share = p(`countryAdultShare${band}`);
     adults += share;
     working += share * p(`countryParticipation${band}`);
-    added +=
-      share *
-      (p(`countryBirthsPerAdultYear${band}`) -
-        p(`countryDeathsPerYear${band}`));
-  }
+    added += share * (mean(births[index]!) - mean(deaths[index]!));
+  });
   const laborGrowth = adults > zero ? added / adults : zero;
   const productivity = p("countryProductivityGrowthYear");
   const firstYear = p("macroCenturyFirstYear");

@@ -17,7 +17,7 @@ import {
   fileCandidacy,
   openContests,
 } from "../../../src/core2/modules/elections";
-import { careNeedOf } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { partyTie } from "../../../src/core2/modules/parties";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";

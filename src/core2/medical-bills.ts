@@ -79,7 +79,7 @@ import {
   mainBalance,
   recordMedicalDebt,
 } from "./modules/business";
-import { careNeedOf } from "./modules/health";
+import { careNeedOf } from "./care-need";
 import { householdStateOf } from "./modules/counted-moves";
 import {
   ENDED_BY_REQUIREMENT,

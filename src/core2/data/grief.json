@@ -2,11 +2,10 @@
   "version": "p15-grief-v1",
   "stopgapId": "SG-P15-grief-line",
   "deathEventKinds": ["life.death"],
-  "resilienceKey": "grief-resilience",
   "source": {
     "tag": "ESTIMATED",
-    "asOf": "2002-11-01",
-    "citation": "Bonanno, Wortman, Lehman, Tweed, Haring, Sonnega, Carr and Nesse (2002), Resilience to loss and chronic grief: a prospective study from preloss to 18-months postloss, Journal of Personality and Social Psychology 83(5):1150-1164. Of 205 widowed adults followed at 6 and 18 months: resilient 94 (45.9%), chronic grief 32 (15.6%), common grief 22 (10.7%), chronic depression 16 (7.8%), depressed-improved 21 (10.2%)."
+    "asOf": "2026-12-08",
+    "citation": "A relative's grief starts at their closeness to the person who died and halves every half-life of their own, read from their brooding and calm facets and that closeness (parameters griefHalfLifeCenterDays, griefLogPerBrooding, griefLogPerCalm, griefLogPerCloseness). The strengths were fitted so the mourners of a generated population land near the patterns Bonanno et al. (2002, Journal of Personality and Social Psychology 83(5):1150-1164) found in widowed adults; those shares are a test band only."
   },
   "bindings": [
     {

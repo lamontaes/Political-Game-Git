@@ -51,8 +51,8 @@
     "inputSha256": "c41dd1b1b81afa1ae005d361d856c89adaa09eb7f608211b339742e5b7275641"
   },
   "observations": {
-    "years": [2023, 2024],
-    "sourceFiles": ["natality-2023.json", "natality-2024.json"],
+    "years": [2024],
+    "sourceFiles": ["natality-2024.json"],
     "crudeRange": [10.8, 11.6]
   },
   "failedYears": [

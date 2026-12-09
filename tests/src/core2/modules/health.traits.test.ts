@@ -3,8 +3,7 @@
  * the people with high and low conscientiousness in the same place and at the
  * same age differ in when strain crosses their line (mortality, Kern and
  * Friedman 2008) and in who holds the conditions behavior drives (Bogg and
- * Roberts 2004), while the number of people holding them stays what the
- * prevalence tables say.
+ * Roberts 2004): their onset pull is moved by the researched slope.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../../src/bench/world";
@@ -17,11 +16,9 @@ import { gameStartDate } from "../../../../src/core2/game-start";
 import { advanceCore } from "../../../../src/core2/life";
 import {
   CONDITION_PACK,
-  conditionPrevalence,
-  startingConditionAssignments,
+  conditionShare,
 } from "../../../../src/core2/condition-pack";
 import { parameter } from "../../../../src/core2/parameters";
-import { worldRateFactor } from "../../../../src/core2/world-base-rates";
 import {
   healthReport,
   DEFAULT_HEALTH_DATA,
@@ -54,73 +51,30 @@ const ageYears = (birth: string, on: string) =>
   (Date.parse(on) - Date.parse(birth)) / (365.25 * 86_400_000);
 
 describe("health reads conscientiousness", () => {
-  it("puts behavior-driven conditions on the less conscientious, holding the same number", () => {
+  it("puts behavior-driven conditions on the less conscientious, by the researched slope", () => {
     const report = healthReport(core);
     const key = "substance-use-disorder";
-    const counts = { hiHeld: 0, hi: 0, loHeld: 0, lo: 0 };
-    // The opening's people, and what the same cells hold with personality off.
+    const condition = CONDITION_PACK.find((c) => c.key === key)!;
     const opening = [...core.people.values()].filter(
       (person) => person.alive && person.birthDate < core.startedAt,
     );
-    const flat = startingConditionAssignments(
-      opening.map((person) => ({
-        personId: person.id,
-        placeKey: person.placeId,
-        age: ageYears(person.birthDate, core.startedAt),
-        category: DEFAULT_HEALTH_DATA.calibrationCategory,
-        monthlyHouseholdIncomeMinor: null,
-      })),
-      new Map(),
-      worldRateFactor(SEED, "conditions"),
-    );
-    let expected = 0;
+    // The slope the world shows, fitted over every adult with a level: each
+    // one's pull is their age's at middle causes (the engine's own onset), on
+    // the scale a holding is read at (complementary log-log: one less the
+    // chance the line lies past the pull), plus one intercept, plus the slope
+    // times their level. Income moves this condition's onset only a little
+    // and is left in the intercept. Fisher scoring on the two terms.
+    const rows: { base: number; level: number; has: number }[] = [];
     let held = 0;
     for (const person of opening) {
-      if (flat.get(person.id)?.includes(key)) expected += 1;
-      const conditions = report.conditionsByPerson.get(person.id);
-      if (!conditions) continue;
-      const age = ageYears(person.birthDate, core.startedAt);
-      const has = conditions.includes(key);
-      if (has) held += 1;
-      const level = person.traits[TRAIT];
-      if (age < 18 || level === undefined || !Number.isInteger(level)) continue;
-      if (level >= 1) {
-        counts.hi += 1;
-        if (has) counts.hiHeld += 1;
-      } else if (level <= -1) {
-        counts.lo += 1;
-        if (has) counts.loHeld += 1;
-      }
-    }
-    const odds = (a: number, n: number) => a / Math.max(n - a, 1);
-    const ratio =
-      odds(counts.loHeld, counts.lo) / odds(counts.hiHeld, counts.hi);
-    // The slope the world shows, fitted over every adult with a level: each
-    // one's log odds is their age's prevalence on that scale (the engine's
-    // own), plus one intercept, plus the slope times their level. The two
-    // groups' odds ratio above rests on the few adults at level -1 or below
-    // (19 in this world), where one holder more or less halves or doubles it;
-    // the fit reads all of them (Newton's method on the two terms).
-    const condition = CONDITION_PACK.find((c) => c.key === key)!;
-    const factor = worldRateFactor(SEED, "conditions");
-    const rows: { base: number; level: number; has: number }[] = [];
-    for (const person of opening) {
       const age = ageYears(person.birthDate, core.startedAt);
       const level = person.traits[TRAIT];
-      const share = conditionPrevalence(
-        condition,
-        age,
-        DEFAULT_HEALTH_DATA.calibrationCategory,
-        factor,
-      );
-      if (age < 18 || level === undefined || !Number.isInteger(level)) continue;
-      if (share <= 0 || share >= 1) continue;
       const has = report.conditionsByPerson.get(person.id)?.includes(key);
-      rows.push({
-        base: Math.log(share / (1 - share)),
-        level,
-        has: has ? 1 : 0,
-      });
+      if (has) held += 1;
+      const pull = -Math.log(1 - conditionShare(condition, age));
+      if (age < 18 || level === undefined || !Number.isInteger(level)) continue;
+      if (pull <= 0) continue;
+      rows.push({ base: Math.log(pull), level, has: has ? 1 : 0 });
     }
     let intercept = 0;
     let fitted = 0;
@@ -132,11 +86,12 @@ describe("health reads conscientiousness", () => {
         h01 = 0,
         h11 = 0;
       for (const row of rows) {
-        const p =
-          1 / (1 + Math.exp(-(row.base + intercept + fitted * row.level)));
-        const w = p * (1 - p);
-        g0 += row.has - p;
-        g1 += (row.has - p) * row.level;
+        const mu = Math.exp(row.base + intercept + fitted * row.level);
+        const p = Math.min(1 - 1e-12, Math.max(1e-12, 1 - Math.exp(-mu)));
+        const score = ((row.has - p) * mu) / p;
+        const w = (mu * mu * (1 - p)) / p;
+        g0 += score;
+        g1 += score * row.level;
         h00 += w;
         h01 += w * row.level;
         h11 += w * row.level * row.level;
@@ -151,16 +106,15 @@ describe("health reads conscientiousness", () => {
         .logOddsPerLevelParameter,
     );
     console.log(
-      `place ${placeKey} seed ${SEED}: odds ratio low vs high ${ratio.toFixed(2)}, fitted slope ${fitted.toFixed(3)} (standard error ${error.toFixed(3)}) over ${rows.length} adults against ${researched}, held ${held} expected ${expected.toFixed(1)}`,
+      `place ${placeKey} seed ${SEED}: fitted slope ${fitted.toFixed(3)} (standard error ${error.toFixed(3)}) over ${rows.length} adults against ${researched}, ${held} holding it`,
     );
     expect(rows.length).toBeGreaterThan(100);
+    expect(held).toBeGreaterThan(0);
     // The less conscientious hold it more, and the fitted slope sits within
     // three of its own standard errors of the researched one (Bogg and
     // Roberts 2004, -0.716 per level).
     expect(fitted).toBeLessThan(0);
     expect(Math.abs(fitted - researched)).toBeLessThan(3 * error);
-    // Personality shifts who, not how many.
-    expect(Math.abs(held - expected) / expected).toBeLessThan(0.05);
   });
 
   // Last: it turns every trait to its opposite in the shared world.

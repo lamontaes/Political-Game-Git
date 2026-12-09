@@ -604,32 +604,6 @@
       "reviewNote": "Structural reference only. The developer target catalog explains the source-linked observations, measurement gap, and non-applicability where relevant; no expected facts are injected into P8."
     },
     {
-      "parameter": "civicHours",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 1,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Act eligibility/effort for civic action offers and current choice path.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
-      "parameter": "stressBaseline",
-      "tag": "ESTIMATED",
-      "currentValueForTraceabilityOnly": 0.314,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Initial affect state; affects need evaluation and ordinary choice scoring.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
       "parameter": "moodBaseline",
       "tag": "TUNABLE",
       "currentValueForTraceabilityOnly": 0,
@@ -1316,19 +1290,6 @@
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
     },
     {
-      "parameter": "extendedKinVisitShare",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.25,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "P15 people (src/core2/opening-kin.ts, opening-personality.ts, closeness.ts, modules/people.ts): kin, temperament, closeness and contact.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
       "parameter": "tieMissingWeightPerHour",
       "tag": "TUNABLE",
       "currentValueForTraceabilityOnly": 0.1,
@@ -1363,19 +1324,6 @@
       },
       "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
       "productionPath": "P15 people (src/core2/opening-kin.ts, opening-personality.ts, closeness.ts, modules/people.ts): kin, temperament, closeness and contact.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
-      "parameter": "griefLittleFraction",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.25,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "P15 grief (src/core2/grief.ts, modules/people.ts): a relative's grief after a death and its pull on rest, family contact and organizing.",
       "calibrationRange": null,
       "calibrated": false,
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
@@ -1474,19 +1422,6 @@
       },
       "mappingStatus": "applicability-blocked; contextual source does not identify individual convention",
       "reviewNote": "Equal education-option weight is unmeasured. American University confirms the option but not national prevalence or modeled employer payroll-group membership."
-    },
-    {
-      "parameter": "careHours",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.5,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Act eligibility/effort; current choice score and care-for-relative action path.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
     },
     {
       "parameter": "lifeEventStressScale",
@@ -1939,6 +1874,19 @@
       },
       "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
       "productionPath": "P10 drives module (src/core2/modules/drives.ts, modules/health.ts): event perception, drive formation, fading, drive acts and event impulses.",
+      "calibrationRange": null,
+      "calibrated": false,
+      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
+    },
+    {
+      "parameter": "actLengthTraitWeight",
+      "tag": "TUNABLE",
+      "currentValueForTraceabilityOnly": 0.3,
+      "checkRange": {
+        "ref": "P9-OUTCOME-WHOLE-LIFE"
+      },
+      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
+      "productionPath": "src/core2/day-hours.ts actHours: how strongly temperament stretches or shortens a person's own act.",
       "calibrationRange": null,
       "calibrated": false,
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
@@ -6703,11 +6651,6 @@
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
     },
     {
-      "parameter": "workSleepReserveHours",
-      "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
-      "reason": "Outcome reference present; applicability-blocked and unmeasured. The reserve is not actual recorded sleep; Table 3 personal care is broader and no complete diary or sleep bridge exists."
-    },
-    {
       "parameter": "workMorningStartMinute",
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
@@ -6731,11 +6674,6 @@
       "parameter": "workFireCycleDays",
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
-    },
-    {
-      "parameter": "restDayHours",
-      "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
-      "reason": "Outcome reference present; applicability-blocked and unmeasured. Waking recovery is not an instrument-equivalent ATUS primary activity and its coefficient interval is unidentified."
     },
     {
       "parameter": "openingMissingCountyEmploymentScale",
