@@ -974,6 +974,8 @@ function changeAmount(
   ids: Set<string>,
   /** Write the change as this level's own row, from that level's amount (else the law in force). */
   level?: string,
+  /** The amount the change sets; left out, the amount raised a tenth (a switch flipped). */
+  amount?: number,
 ): Change {
   const series = law.series!;
   const now = lawInForce(api, series);
@@ -1018,17 +1020,20 @@ function changeAmount(
   // the law in force can be several levels' sum (a federal and a state tax).
   const old = Number(g?.value ?? now.value ?? 0);
   const switched = isSwitch(api, series);
-  const next = switched
-    ? old === 1
-      ? 0
-      : 1
-    : old > 0 && LOWERED_CAPS.has(series)
-      ? Math.max(1, Math.round(old / 10))
-      : old > 0
-        ? Number.isInteger(old)
-          ? Math.max(old + 1, Math.round(old * 1.1))
-          : Math.round(old * 1.1 * 100) / 100
-        : (FIRST_AMOUNT[series] ?? 1);
+  const next =
+    amount !== undefined
+      ? amount
+      : switched
+        ? old === 1
+          ? 0
+          : 1
+        : old > 0 && LOWERED_CAPS.has(series)
+          ? Math.max(1, Math.round(old / 10))
+          : old > 0
+            ? Number.isInteger(old)
+              ? Math.max(old + 1, Math.round(old * 1.1))
+              : Math.round(old * 1.1 * 100) / 100
+            : (FIRST_AMOUNT[series] ?? 1);
   const date = addDays(makeIsoDate(api.state.date), 1);
   const row = enactLaw(api, {
     ...at,
@@ -1036,9 +1041,12 @@ function changeAmount(
     value: next,
     effectiveDate: date,
     measureId: `law-wiring-${tag}`,
-    citation: switched
-      ? "Law-wiring check: grant switched"
-      : "Law-wiring check: amount raised a tenth",
+    citation:
+      amount !== undefined
+        ? "Law-wiring check: amount set as asked"
+        : switched
+          ? "Law-wiring check: grant switched"
+          : "Law-wiring check: amount raised a tenth",
     ...(g?.unit ? { unit: g.unit } : {}),
     ...(g?.terms ? { terms: { ...g.terms } } : {}),
   });
@@ -1279,6 +1287,8 @@ export function checkLaw(
   control: Control,
   /** The level the law is changed at (`levelsFor`); left out, the town's lowest that may pass it. */
   level: string | undefined = AT,
+  /** For an amount law: the amount to set; left out, a tenth more than in force. */
+  amount?: number,
 ) {
   const started = Date.now();
   const w = build(drawn);
@@ -1349,7 +1359,7 @@ export function checkLaw(
     undo = c.undo;
     raised = c.lines ?? [];
   } else {
-    const c = changeAmount(api, law, tag, ids, level);
+    const c = changeAmount(api, law, tag, ids, level, amount);
     how = c.how;
     undo = c.undo;
   }
