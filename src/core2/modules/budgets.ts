@@ -63,10 +63,7 @@ import { worldOffsetUnit } from "../world-draw";
 import lawParameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import salesTaxBase from "../data/laws/sales-tax-base.json" with { type: "json" };
 import propertyTaxCaps from "../data/laws/property-tax-caps.json" with { type: "json" };
-import {
-  PROPERTY_TAX_AVERAGE_SOURCE,
-  stateEffectiveRate,
-} from "../housing-property-tax";
+import { stateEffectiveRate } from "../housing-property-tax";
 import { placeStateKey } from "../place-map";
 import {
   lawChainForPlace,
@@ -1383,20 +1380,21 @@ export function propertyTaxTerms(api: CoreAPI, placeId?: string) {
 }
 
 /**
- * Property tax for a home in a place whose law rows are not kept: its state's
- * average effective rate (ACS, by state), paid to its place's outside account
- * (the payee is left to `billPropertyTax`), marked as an estimate with its
- * source. Never the played town's rate or collector.
+ * Property tax for a home in a place whose law rows are not kept: the world's
+ * opening rate for its state, paid to its place's outside account (the payee
+ * is left to `billPropertyTax`), marked as an estimate. Never the played
+ * town's rate or collector.
  */
 function otherPlacePropertyTax(api: CoreAPI, placeId: string) {
   const usps = placeStateKey(placeId)?.slice(3) ?? "";
   return {
-    rate: stateEffectiveRate(usps),
+    rate: stateEffectiveRate(api.state.seed, usps),
     source: {
       tag: "ESTIMATED" as const,
-      citation: PROPERTY_TAX_AVERAGE_SOURCE.citation,
+      citation:
+        "The world's opening tax on a home, drawn at game start (century-amounts.json openingLocalTaxes)",
       asOf: api.state.date,
-      estimatedFrom: `${usps || "national"} average effective property tax rate; no law row is kept for this place`,
+      estimatedFrom: `the world's opening property tax for ${usps || "the nation"}; no law row is kept for this place`,
     },
   };
 }
@@ -2243,22 +2241,38 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = storedLawRowsOfSeries(api, series);
-    const seen = new Set(recorded.map((r) => r.id));
-    return resolveLawInForce({
-      series,
-      chain: own.chain,
-      date: api.state.date,
-      rows: [
+    const rowsOf = (of: string) => {
+      const recorded = storedLawRowsOfSeries(api, of);
+      const seen = new Set(recorded.map((r) => r.id));
+      return [
         ...recorded,
         ...own.rows.filter(
           (r) =>
-            r.series === series &&
-            !shared.has(r.jurisdiction) &&
-            !seen.has(r.id),
+            r.series === of && !shared.has(r.jurisdiction) && !seen.has(r.id),
         ),
-      ],
-    });
+      ];
+    };
+    const resolve = (of: string): LawInForceAnswer =>
+      resolveLawInForce({
+        series: of,
+        chain: own.chain,
+        date: api.state.date,
+        rows: rowsOf(of),
+        // A town's income tax stands only while its state grants the power,
+        // for a resident of another place in it as for the town's own
+        // (`readLawInForce`): Dennis, Massachusetts, seed f090a903…: a
+        // federal official living in the township kept paying its tax after
+        // the state took the power away.
+        ...(of === "income-tax"
+          ? {
+              localTaxGrant:
+                resolve("local-income-tax-authority").levels.find(
+                  (l) => l.level === "state",
+                )?.row ?? null,
+            }
+          : {}),
+      });
+    return resolve(series);
   };
 }
 

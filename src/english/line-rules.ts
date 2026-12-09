@@ -11,16 +11,20 @@
  * judged "no" is flagged, a line nobody has judged passes and is counted as
  * waiting for a verdict. A `place` rule's own reader runs outside the run.
  *
- * `runRules` is the whole machine in one pure function: pieces and the
- * ledger in, the pulled list out. A piece that breaks an enforced rule is
- * pulled, unless pulling it would leave one of its spots with no line that
- * breaks no enforced rule; then it waits (it keeps playing and heads the
- * rewrite queue). A piece the owner graded good is never pulled or waiting.
- * A `sample` rule never pulls; the lines it flags go in his next sample.
+ * `runRules` is the whole machine in one pure function: pieces and the ledger
+ * in, the lines that break a rule out. Nothing is pulled from play (owner,
+ * Dec 2: "No, don't block. Remove. Change. This is how we get bloat."; "No
+ * pull rule, verdict or check keeps a dead line and filters it."): a piece
+ * that breaks an enforced rule is a defect its bank's writer deletes or
+ * changes, and the English guard fails the build by its key and the rule's
+ * words while it is still in the bank. A piece the owner graded good is never
+ * counted against a rule; the rule is wrong, and the run reports the
+ * conflict. A `rewrite` rule's lines keep playing and head the rewrite queue;
+ * a `sample` rule's lines go in his next sample.
  *
  * Pure: no files, no world. `scripts/words/run-rules.ts` reads the banks.
  */
-import { heldByGrades, type PartGradeLedger } from "./english-grades";
+import { gradedBad, type PartGradeLedger } from "./english-grades";
 import {
   verdictId,
   verdictOf,
@@ -329,7 +333,7 @@ export const judgesLines = (rule: LineRule): boolean =>
   rule.test.kind === "judged" &&
   (rule.judges === "line" || rule.judges === "piece-in-context");
 
-/** The lines a `judged` rule judges now: those it applies to that the grades do not hold. */
+/** The lines a `judged` rule judges now: those it applies to that he did not fail. */
 export function lineSubjects(
   rule: LineRule,
   pieces: readonly RulePiece[],
@@ -337,7 +341,7 @@ export function lineSubjects(
 ): RulePiece[] {
   if (!judgesLines(rule)) return [];
   return pieces.filter(
-    (piece) => ruleApplies(rule, piece) && !heldByGrades(piece.key, ledger),
+    (piece) => ruleApplies(rule, piece) && !gradedBad(piece.key, ledger),
   );
 }
 
@@ -388,9 +392,9 @@ export interface ExchangeSubject {
 }
 
 /**
- * What an exchange rule judges now: for each line it applies to that the
- * grades do not hold, one subject per line it can follow in `pairs`, or the
- * line alone when it follows none. Sorted by line, then by the line before.
+ * What an exchange rule judges now: for each line it applies to that he did
+ * not fail, one subject per line it can follow in `pairs`, or the line alone
+ * when it follows none. Sorted by line, then by the line before.
  */
 export function exchangeSubjects(
   rule: LineRule,
@@ -409,7 +413,7 @@ export function exchangeSubjects(
   }
   return pieces
     .filter(
-      (piece) => ruleApplies(rule, piece) && !heldByGrades(piece.key, ledger),
+      (piece) => ruleApplies(rule, piece) && !gradedBad(piece.key, ledger),
     )
     .flatMap((piece): ExchangeSubject[] => {
       const list = [...(befores.get(piece.key) ?? [])].sort();
@@ -426,15 +430,16 @@ export function exchangeSubjects(
 }
 
 /**
- * What an exchange rule's verdicts do to its lines. A pair judged "no" is
- * barred: the line is not offered after that line. A line is flagged (pulled
- * when the rule is enforced) only when every one of its subjects is "no", so
- * it fits after nothing; a line judged alone is flagged by its own "no".
+ * What an exchange rule's verdicts say about its lines. A line is flagged
+ * when every one of its subjects is "no", so it fits after nothing; a line
+ * judged alone is flagged by its own "no". `judgedNoAfter` is the rest: the
+ * lines it was judged wrong after only some of the lines it answers, each
+ * with the verdict id, for the rewrite queue. Neither is barred in play.
  */
 export interface ExchangeOutcome {
   readonly flagged: ReadonlySet<string>;
-  /** Line to the lines it is barred after, each with the verdict id that barred it. */
-  readonly barred: ReadonlyMap<string, ReadonlyMap<string, string>>;
+  /** Line to the lines it was judged wrong after, each with that verdict's id. */
+  readonly judgedNoAfter: ReadonlyMap<string, ReadonlyMap<string, string>>;
   readonly count: VerdictCount;
 }
 
@@ -449,7 +454,7 @@ export function exchangeOutcome(
     byLine.set(subject.line, list);
   }
   const flagged = new Set<string>();
-  const barred = new Map<string, Map<string, string>>();
+  const judgedNoAfter = new Map<string, Map<string, string>>();
   let judged = 0;
   let bad = 0;
   for (const [line, list] of byLine) {
@@ -461,16 +466,16 @@ export function exchangeOutcome(
       bad += 1;
       no += 1;
       if (subject.keys.length === 2) {
-        const row = barred.get(line) ?? new Map<string, string>();
+        const row = judgedNoAfter.get(line) ?? new Map<string, string>();
         row.set(subject.keys[0]!, subject.id);
-        barred.set(line, row);
+        judgedNoAfter.set(line, row);
       }
     }
     if (no === list.length) flagged.add(line);
   }
   return {
     flagged,
-    barred,
+    judgedNoAfter,
     count: { judged, bad, waiting: subjects.length - judged },
   };
 }
@@ -489,8 +494,8 @@ export function pieceVerdictId(piece: RulePiece): string {
 /**
  * Whether a `judged` rule judges a line in each spot it is said (words
  * machine, part 2): the same words can be right from an aunt and wrong from a
- * stranger, so a verdict is about one use, and a "no" takes the line out of
- * that spot only (`pulledUses`).
+ * stranger, so a verdict is about one use, and a "no" is about that spot only
+ * (`brokenUses`).
  */
 export const judgesSpots = (rule: LineRule): boolean =>
   rule.test.kind === "judged" && rule.judges === "piece-in-context";
@@ -564,7 +569,7 @@ export function spotVerdict(
   );
 }
 
-/** Every line-in-spot a spot rule judges now: the grades do not hold the line. */
+/** Every line-in-spot a spot rule judges now: lines he did not fail. */
 export function spotSubjects(
   rule: LineRule,
   pieces: readonly RulePiece[],
@@ -572,7 +577,7 @@ export function spotSubjects(
 ): SpotSubject[] {
   if (!judgesSpots(rule)) return [];
   return pieces
-    .filter((piece) => !heldByGrades(piece.key, ledger))
+    .filter((piece) => !gradedBad(piece.key, ledger))
     .flatMap((piece) => pieceSpotSubjects(rule, piece));
 }
 
@@ -689,10 +694,10 @@ export function spotsOf(piece: RulePiece): string[] {
 }
 
 interface RuleCount {
-  /** Pieces that break the rule (any status, held or not, good or not). */
+  /** Pieces that break the rule (any status, graded good or not). */
   readonly flagged: number;
-  readonly pulled: number;
-  readonly waiting: number;
+  /** Pieces the rule holds against, once a line he graded good is left out. */
+  readonly counted: number;
   readonly examples: readonly string[];
   /** What a place rule reports about its judged verdicts (`reply-follows-the-line-before`). */
   readonly report?: ReplyFollowsReport;
@@ -709,18 +714,18 @@ interface VerdictCount {
 
 interface RunTotals {
   readonly pieces: number;
-  readonly heldByGrades: number;
-  readonly playableBefore: number;
-  readonly playableAfter: number;
-  readonly pulled: number;
-  readonly waiting: number;
+  /** Lines still in a bank that he graded bad or fix and never good: his to delete or change. */
+  readonly gradedBad: number;
+  /** Lines that break an enforced rule: the build fails while one is left in. */
+  readonly broken: number;
+  /** Lines an enforced spot rule breaks in some of the places they are said, not all. */
+  readonly brokenUses: number;
+  readonly rewrite: number;
   readonly sample: number;
   readonly spots: number;
   readonly spotsWithOneLine: number;
-  /** Spots whose every playable line is flagged, so every flagged line there waits. */
-  readonly spotsLeftWithOnlyWaiting: number;
-  /** Spots that had a playable line before the run and have none after it. Always 0. */
-  readonly spotsMadeSilent: number;
+  /** Spots whose every line breaks an enforced rule: a replacement has to be written, not only a deletion. */
+  readonly spotsAllBroken: number;
 }
 
 /** What the place rules' own readers found, for the run to carry (`scripts/words/run-rules.ts` builds them). */
@@ -729,19 +734,24 @@ export interface PlaceReports {
 }
 
 export interface RunResult {
-  readonly pulled: Readonly<Record<string, readonly string[]>>;
-  /** Lines taken out of some of their spots only: key -> spots (`useSpotId`). */
-  readonly pulledUses: Readonly<Record<string, readonly string[]>>;
-  readonly waiting: Readonly<Record<string, readonly string[]>>;
+  /** Lines that break an enforced rule: key to the rule ids. Each one fails the build. */
+  readonly broken: Readonly<Record<string, readonly string[]>>;
+  /** Lines an enforced spot rule breaks in some of their spots only: key -> spots (`useSpotId`). */
+  readonly brokenUses: Readonly<Record<string, readonly string[]>>;
+  /** Lines a `rewrite` rule flags: they keep playing and head the rewrite queue. */
+  readonly rewrite: Readonly<Record<string, readonly string[]>>;
   readonly sample: Readonly<Record<string, readonly string[]>>;
   /** The rewrite queue of the reply rule: lines no reply follows, with where one is needed. */
   readonly noReplyFollows: Readonly<Record<string, readonly string[]>>;
   /**
-   * Lines an enforced exchange rule bars after a line: line, then the line
-   * before, then `<rule id>:<verdict id>` of the verdict that barred it. The
-   * reply picker never offers a line after a line it is barred after.
+   * Lines an enforced exchange rule judged wrong after some, but not all, of
+   * the lines they answer: line, then the line before, then
+   * `<rule id>:<verdict id>`. The rewrite queue for the pairs; play bars
+   * none of them (owner, Dec 2).
    */
-  readonly barred: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  readonly judgedNoAfter: Readonly<
+    Record<string, Readonly<Record<string, string>>>
+  >;
   /** An enforced rule flags a piece the owner graded good: the rule is wrong. */
   readonly conflicts: readonly {
     readonly key: string;
@@ -771,10 +781,13 @@ const sortedRecord = (
 
 /**
  * Runs every rule over every piece. Deterministic and independent of the
- * order of `pieces`. A piece is pulled when it breaks an enforced rule, is
- * not graded good, is not already held by the grades, and every one of its
- * spots keeps at least one playable line that breaks no enforced rule. When
- * a spot has none, every flagged line in it waits instead.
+ * order of `pieces`. Nothing is taken out of play: a piece that breaks an
+ * enforced rule and that he did not grade good is `broken`, and the English
+ * guard fails the build by its key and the rule's words until its bank's
+ * writer deletes or changes it (owner, Dec 2: "No, don't block. Remove.
+ * Change."). A spot whose every line is broken is counted in
+ * `totals.spotsAllBroken`, so the writer knows a replacement is needed and
+ * not only a deletion.
  */
 export function runRules(
   rules: readonly LineRule[],
@@ -796,12 +809,12 @@ export function runRules(
   const conflicts: { key: string; rule: string }[] = [];
   const perRule = new Map<
     string,
-    { flagged: number; pulled: number; waiting: number; examples: string[] }
+    { flagged: number; counted: number; examples: string[] }
   >();
   const count = (id: string) => {
     let row = perRule.get(id);
     if (!row) {
-      row = { flagged: 0, pulled: 0, waiting: 0, examples: [] };
+      row = { flagged: 0, counted: 0, examples: [] };
       perRule.set(id, row);
     }
     return row;
@@ -849,13 +862,13 @@ export function runRules(
       ? ruleApplies(rule, piece) && outcome.flagged.has(piece.key)
       : ruleFlags(rule, piece, stores);
   };
-  const held = new Set<string>();
+  const gradedWrong = new Set<string>();
   const good = new Set<string>();
   for (const piece of pieces) {
-    if (heldByGrades(piece.key, ledger)) held.add(piece.key);
+    if (gradedBad(piece.key, ledger)) gradedWrong.add(piece.key);
     if (gradedGood(piece.key, ledger)) good.add(piece.key);
     for (const rule of enforced) {
-      // A line judged "no" in some of its spots, not all: it leaves those spots only.
+      // A line judged "no" in some of its spots, not all: those spots only.
       if (judgesSpots(rule) && !flags(rule, piece))
         for (const spot of spotsJudgedNo(rule, piece, stores)) {
           const row = count(rule.id);
@@ -863,7 +876,8 @@ export function runRules(
           row.examples.push(piece.key);
           if (good.has(piece.key))
             conflicts.push({ key: piece.key, rule: rule.id });
-          else if (!held.has(piece.key)) {
+          else {
+            row.counted += 1;
             const bySpot = spotBroken.get(piece.key) ?? new Map();
             bySpot.set(spot, [...(bySpot.get(spot) ?? []), rule.id]);
             spotBroken.set(piece.key, bySpot);
@@ -875,7 +889,8 @@ export function runRules(
         row.examples.push(piece.key);
         if (good.has(piece.key))
           conflicts.push({ key: piece.key, rule: rule.id });
-        else if (!held.has(piece.key)) {
+        else {
+          row.counted += 1;
           const list = broken.get(piece.key) ?? [];
           list.push(rule.id);
           broken.set(piece.key, list);
@@ -886,6 +901,7 @@ export function runRules(
       if (flags(rule, piece) || spotsJudgedNo(rule, piece, stores).length) {
         const row = count(rule.id);
         row.flagged += 1;
+        row.counted += 1;
         row.examples.push(piece.key);
         const list = sampled.get(piece.key) ?? [];
         list.push(rule.id);
@@ -895,33 +911,33 @@ export function runRules(
       if (flags(rule, piece)) {
         const row = count(rule.id);
         row.flagged += 1;
+        row.counted += 1;
         row.examples.push(piece.key);
-        if (!held.has(piece.key)) {
-          const list = queued.get(piece.key) ?? [];
-          list.push(rule.id);
-          queued.set(piece.key, list);
-        }
+        const list = queued.get(piece.key) ?? [];
+        list.push(rule.id);
+        queued.set(piece.key, list);
       }
   }
-  // An enforced exchange rule bars a line after each line it was judged "no"
-  // after; a line he graded good is never barred (the rule is wrong: a conflict).
-  const barred = new Map<string, Map<string, string>>();
+  // An enforced exchange rule judged a line wrong after some of the lines it
+  // answers: the rewrite queue for those pairs. A line he graded good is
+  // never counted against it (the rule is wrong: a conflict).
+  const judgedNoAfter = new Map<string, Map<string, string>>();
   for (const rule of enforced) {
     const outcome = exchanges.get(rule.id);
     if (!outcome) continue;
-    for (const [line, befores] of outcome.barred) {
+    for (const [line, befores] of outcome.judgedNoAfter) {
       if (good.has(line)) {
         if (!outcome.flagged.has(line))
           conflicts.push({ key: line, rule: rule.id });
         continue;
       }
-      const row = barred.get(line) ?? new Map<string, string>();
+      const row = judgedNoAfter.get(line) ?? new Map<string, string>();
       for (const [before, id] of befores)
         if (!row.has(before)) row.set(before, `${rule.id}:${id}`);
-      barred.set(line, row);
+      judgedNoAfter.set(line, row);
     }
   }
-  // Spots: who can say what, and which of them is safe (plays, breaks nothing).
+  // Spots: who can say what, and which of them is sound (breaks nothing).
   const spotPieces = new Map<string, RulePiece[]>();
   for (const piece of pieces)
     for (const spot of spotsOf(piece)) {
@@ -929,79 +945,33 @@ export function runRules(
       list.push(piece);
       spotPieces.set(spot, list);
     }
-  const safe = (piece: RulePiece) =>
-    !held.has(piece.key) && (!broken.has(piece.key) || good.has(piece.key));
-  const spotHasSafe = new Map<string, boolean>();
-  for (const [spot, list] of spotPieces) spotHasSafe.set(spot, list.some(safe));
-  const pulled = new Map<string, string[]>();
-  const waiting = new Map<string, string[]>();
-  const byKey = new Map(pieces.map((piece) => [piece.key, piece]));
-  for (const [key, ids] of broken) {
-    const piece = byKey.get(key)!;
-    const ok = spotsOf(piece).every((spot) => spotHasSafe.get(spot));
-    (ok ? pulled : waiting).set(key, ids);
-    for (const id of ids) count(id)[ok ? "pulled" : "waiting"] += 1;
-  }
-  // A spot pull: the line leaves one spot when that spot keeps another
-  // playable line that breaks nothing there; else it waits, still playing.
-  const pulledUses = new Map<string, string[]>();
-  const spotPulled = (piece: RulePiece, spot: string) =>
-    spotBroken.get(piece.key)?.has(spot) ?? false;
-  for (const [key, bySpot] of spotBroken) {
-    const piece = byKey.get(key)!;
-    if (pulled.has(key)) continue;
-    for (const [spot, ids] of bySpot) {
-      const others = spotPieces.get(`${piece.bank}|${spot}`) ?? [];
-      const ok = others.some(
-        (other) =>
-          other.key !== key &&
-          safe(other) &&
-          !pulled.has(other.key) &&
-          !spotPulled(other, spot),
-      );
-      if (ok) pulledUses.set(key, [...(pulledUses.get(key) ?? []), spot]);
-      else waiting.set(key, [...(waiting.get(key) ?? []), ...ids]);
-      for (const id of ids) count(id)[ok ? "pulled" : "waiting"] += 1;
-    }
-  }
-  // A rewrite rule never pulls: its lines wait, still playing, unless an enforced rule pulled them.
-  for (const [key, ids] of queued) {
-    if (pulled.has(key)) continue;
-    waiting.set(key, [...(waiting.get(key) ?? []), ...ids]);
-    for (const id of ids) count(id).waiting += 1;
-  }
-  let playableBefore = 0;
-  let playableAfter = 0;
-  for (const piece of pieces)
-    if (!held.has(piece.key)) {
-      playableBefore += 1;
-      if (!pulled.has(piece.key)) playableAfter += 1;
-    }
+  const sound = (piece: RulePiece) =>
+    !gradedWrong.has(piece.key) &&
+    (!broken.has(piece.key) || good.has(piece.key));
   let oneLine = 0;
-  let onlyWaiting = 0;
-  let silent = 0;
+  let allBroken = 0;
   for (const [spotId, list] of spotPieces) {
     const spot = spotId.slice(spotId.indexOf("|") + 1);
-    const playingBefore = list.filter((piece) => !held.has(piece.key));
-    const playingAfter = playingBefore.filter(
-      (piece) =>
-        !pulled.has(piece.key) &&
-        !(pulledUses.get(piece.key) ?? []).includes(spot),
-    );
     if (list.length === 1) oneLine += 1;
-    if (playingBefore.length > 0 && playingAfter.length === 0) silent += 1;
     if (
-      playingAfter.length > 0 &&
-      playingAfter.every((piece) => waiting.has(piece.key))
+      !list.some(
+        (piece) =>
+          sound(piece) && !(spotBroken.get(piece.key)?.has(spot) ?? false),
+      )
     )
-      onlyWaiting += 1;
+      allBroken += 1;
   }
   return {
-    pulled: sortedRecord(pulled),
-    pulledUses: sortedRecord(
-      new Map([...pulledUses].map(([key, spots]) => [key, spots.sort()])),
+    broken: sortedRecord(broken),
+    brokenUses: sortedRecord(
+      new Map(
+        [...spotBroken].map(([key, bySpot]) => [
+          key,
+          [...bySpot.keys()].sort(),
+        ]),
+      ),
     ),
-    waiting: sortedRecord(waiting),
+    rewrite: sortedRecord(queued),
     sample: sortedRecord(sampled),
     conflicts: conflicts.sort((a, b) =>
       a.key === b.key ? (a.rule < b.rule ? -1 : 1) : a.key < b.key ? -1 : 1,
@@ -1021,8 +991,8 @@ export function runRules(
     ),
     noReplyFollows:
       places["reply-follows-the-line-before"]?.noReplyFollows ?? {},
-    barred: Object.fromEntries(
-      [...barred]
+    judgedNoAfter: Object.fromEntries(
+      [...judgedNoAfter]
         .sort(([a], [b]) => (a < b ? -1 : 1))
         .map(([line, row]) => [
           line,
@@ -1034,34 +1004,16 @@ export function runRules(
     ),
     totals: {
       pieces: pieces.length,
-      heldByGrades: held.size,
-      playableBefore,
-      playableAfter,
-      pulled: pulled.size,
-      waiting: waiting.size,
+      gradedBad: gradedWrong.size,
+      broken: broken.size,
+      brokenUses: spotBroken.size,
+      rewrite: queued.size,
       sample: sampled.size,
       spots: spotPieces.size,
       spotsWithOneLine: oneLine,
-      spotsLeftWithOnlyWaiting: onlyWaiting,
-      spotsMadeSilent: silent,
+      spotsAllBroken: allBroken,
     },
   };
-}
-
-/** The file `scripts/words/run-rules.ts` writes and `bank-parts.ts` reads. */
-export interface PulledFile {
-  readonly schema: "english-pulled/1";
-  readonly pulled: Readonly<Record<string, readonly string[]>>;
-  /** Lines a spot rule took out of some spots only (`useSpotId`); play leaves those uses out (`bank-parts.ts`). */
-  readonly pulledUses?: Readonly<Record<string, readonly string[]>>;
-  readonly waiting: Readonly<Record<string, readonly string[]>>;
-  readonly sample: Readonly<Record<string, readonly string[]>>;
-  /** Lines after which no reply that fits follows: a new reply is needed (`spot` is `purpose/move`). */
-  readonly noReplyFollows: Readonly<Record<string, readonly string[]>>;
-  /** Lines barred after a line by an enforced exchange rule (`RunResult.barred`); the reply picker reads it. */
-  readonly barred: Readonly<Record<string, Readonly<Record<string, string>>>>;
-  /** Per `judged` rule past `awaiting-test`, lines waiting for a verdict: the count the guard holds new lines to. */
-  readonly awaitingVerdict: Readonly<Record<string, number>>;
 }
 
 /**
@@ -1087,24 +1039,6 @@ export function awaitingAfter(
     } else counts[rule] = count;
   }
   return { counts, rose };
-}
-
-export function pulledFileOf(
-  result: RunResult,
-  awaitingVerdict: Readonly<Record<string, number>> = result.awaitingVerdict,
-): PulledFile {
-  return {
-    schema: "english-pulled/1",
-    pulled: result.pulled,
-    ...(Object.keys(result.pulledUses).length
-      ? { pulledUses: result.pulledUses }
-      : {}),
-    waiting: result.waiting,
-    sample: result.sample,
-    noReplyFollows: result.noReplyFollows,
-    barred: result.barred,
-    awaitingVerdict,
-  };
 }
 
 /** What the guard reads to check where an enforced place rule points. */

@@ -14,7 +14,7 @@
   "weights": {
     "vote": 1.0
   },
-  "usedBy": ["news-roll-call"],
+  "usedBy": [],
   "turns": [
     {
       "name": "a vote that failed",

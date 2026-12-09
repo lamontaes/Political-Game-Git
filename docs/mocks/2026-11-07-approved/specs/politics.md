@@ -8,7 +8,7 @@ Gathered Nov 5, 2026, 3:17 p.m. Eastern, read only. Nothing was built, committed
 
 - OD: `docs/coordination/OWNER-DECISIONS.md` on main, cited by section heading
 - LAW: `docs/play-first/LAW.md`; ORDER: `docs/play-first/ORDER.md`
-- MOCKS-1014: `docs/ui/mocks/screens-2026-10-14/README.md` (pass 2, his reaction "good")
+- MOCKS-1014: `docs/ui/mocks/screens-2026-10-14/README.md` (removed) (pass 2, his reaction "good")
 - PT-1026, PT-1027: `cto-notes/playtest/2026-10-26-1.md` and `2026-10-27-1.md` (his typed words during the sittings); PT-1028: `docs/coordination/playtest/2026-10-28-1.md` (CTO log of the Oct 28 sitting)
 - REG: `docs/coordination/DECISION-REGISTER.md` (read-only history, newest wins)
 - REC: `docs/reports/owner-record/01-decisions-governing-current-work.md` and `05-overnight.md`

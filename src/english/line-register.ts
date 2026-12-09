@@ -1,8 +1,8 @@
 /**
  * The register of every bank line (owner, Nov 16: every line of dialogue or narration is registered
  * and traceable, so there are no leftovers). Computed from the banks in `data/english/parts/` and
- * the engines' own data, with no second list: each piece with its bank, move, tie class, whether
- * the grades or a rule hold it, the scene purposes that use it and whether an engine can place it.
+ * the engines' own data, with no second list: each piece with its bank, move, tie class, the scene
+ * purposes that use it and whether an engine can place it.
  * The code and data-file scans and the baseline are in scripts/words/line-register.ts; the dev scene
  * view (src/bench/dev-views/scene-trace.ts) reads this. A bank file added under data/english/parts
  * is added to BANKS here, and tests/guards/english/line-register.test.ts fails until it is.
@@ -12,7 +12,6 @@ import {
   CONVERSATION_BANK,
   MINED_CONVERSATION,
 } from "./mined/conversation-bank";
-import { playable } from "./bank-parts";
 import billPaperJson from "../../data/english/parts/bill-paper.json" with { type: "json" };
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
 import calendarJson from "../../data/english/parts/calendar.json" with { type: "json" };
@@ -188,8 +187,6 @@ export interface RegisteredLine {
   uses: number;
   /** What in the records the line is tied to; see `Tie`. */
   tie: Tie;
-  /** The grades or a rule hold it back. */
-  held: boolean;
   /** A conversation reply that says nothing of its own: no slot, no fact it needs and three words or fewer ("Oh, my."). */
   empty: boolean;
   /** The scene purposes (situation types' `purpose`) that use it, for scene-talk lines. */
@@ -362,7 +359,6 @@ function readBankLines(): RegisteredLine[] {
             ]),
           ),
         ],
-        held: !playable(piece),
         empty: saysNothing(piece, bank),
         reach:
           bank !== "conversation"

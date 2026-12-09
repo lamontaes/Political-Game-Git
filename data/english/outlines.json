@@ -894,36 +894,6 @@
         }
       ]
     },
-    "news-roll-call-headline": {
-      "surface": "dialogue",
-      "sections": [
-        {
-          "name": "headline",
-          "required": true,
-          "shapes": ["headline"]
-        }
-      ]
-    },
-    "news-roll-call": {
-      "surface": "dialogue",
-      "budgets": {
-        "*": 2,
-        "sponsor": 1,
-        "voted-against": 1
-      },
-      "sections": [
-        {
-          "name": "lede",
-          "required": true,
-          "shapes": ["lede"]
-        },
-        {
-          "name": "body",
-          "joins": true,
-          "shapes": ["margin-then-who-then-effect", "margin"]
-        }
-      ]
-    },
     "town-address": {
       "surface": "dialogue",
       "bridges": ["theme", "second", "third"],
@@ -1722,9 +1692,6 @@
     "voice-alone": {
       "moves": ["voice"]
     },
-    "margin": {
-      "moves": ["margin"]
-    },
     "said-then-mine": {
       "moves": ["stance", "said", "mine"],
       "needs": ["about"],
@@ -1785,9 +1752,6 @@
     },
     "disaster-placed": {
       "moves": ["disaster", "disaster-meaning?", "disaster-help?"]
-    },
-    "margin-then-who-then-effect": {
-      "moves": ["margin", "who?", "why?", "effect?"]
     },
     "history-told": {
       "moves": ["history", "history-meaning?"]
