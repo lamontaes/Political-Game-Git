@@ -806,21 +806,21 @@
     },
     {
       "file": "restored-liked-lines.json",
-      "key": "speech-stages.stage-opener.thank-you-all-for-being-here-in-place",
+      "key": "outline-local.greeting.thank-you-all-for-being-here-in",
       "date": "2026-12-09",
       "note": "The old line had no insert; this piece says it with one.",
       "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
     },
     {
       "file": "restored-liked-lines.json",
-      "key": "speech-stages.stage-closer.let-s-get-to-work-place",
+      "key": "outline-local.send-off.let-s-get-to-work",
       "date": "2026-12-09",
       "note": "The old line had no insert; this piece says it with one.",
       "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
     },
     {
       "file": "restored-liked-lines.json",
-      "key": "speech-stages.stage-closer.thank-you-all-place",
+      "key": "outline-local.send-off.thank-you-all-realm",
       "date": "2026-12-09",
       "note": "The old line had no insert; this piece says it with one.",
       "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
