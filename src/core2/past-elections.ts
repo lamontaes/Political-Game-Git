@@ -62,7 +62,11 @@ import {
   type PastElectionRow,
 } from "./past-module";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
-import { cpsAgeBand, cpsTurnout } from "./modules/elections";
+import {
+  citizenShareOf,
+  voterAgeBand,
+  worldTurnout,
+} from "./modules/elections";
 import { viewOf } from "./modules/views-reads";
 import { worldLevel } from "./world-draw";
 import viewsData from "./data/views/views.json" with { type: "json" };
@@ -155,7 +159,7 @@ function countyBallots(town: PastTown, office: PastOffice): number | undefined {
 }
 
 /**
- * The town's voters by the census age bands the electorate engine reads, on
+ * The town's voters by the age bands the electorate engine reads, on
  * a date: its counted residents and its full people old enough to vote, and
  * each band's lean from the full people's own views where the town has them.
  */
@@ -186,7 +190,7 @@ function townBands(
   const count = (birthDate: string, lean: number | null, weight = 1) => {
     const age = ageOnDate(makeIsoDate(birthDate), at);
     if (age < voting) return;
-    const band = cpsAgeBand(age);
+    const band = voterAgeBand(age);
     if (!band) return;
     const row = counts.get(band) ?? { adults: 0, lean: 0, leans: 0 };
     row.adults += weight;
@@ -206,22 +210,27 @@ function townBands(
     const view = viewOf(api, id);
     count(person.birthDate, view ? view.lean / leanMax : null);
   }
-  const all = cpsTurnout(town.usps);
-  const citizens = all?.citizenShare ?? 1;
+  // Adults at the town's own citizen share, at its state's century turnout.
+  const turnout =
+    worldTurnout(town.seed, town.usps) *
+    citizenShareOf(
+      api.state.placeMetadata.placeKey as string | undefined,
+      town.usps,
+      town.seed,
+    );
   const rows = [...counts]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([band, row]) => ({
       band,
       adults: row.adults,
-      turnout:
-        (cpsTurnout(town.usps, band)?.turnout ?? all?.turnout ?? 0) * citizens,
+      turnout,
       lean: row.leans ? row.lean / row.leans : 0,
     }));
   byDate.set(date, rows);
   return rows;
 }
 
-/** The town's ballots in a presidential year: its voters by age band at each band's turnout (electorate-places.ts `cpsTurnout`). */
+/** The town's ballots in a presidential year: its adult citizens at its state's turnout in this world's century (electorate-places.ts `worldTurnout`). */
 function townBallots(api: CoreAPI, town: PastTown, date: string): number {
   return townBands(api, town, date).reduce(
     (sum, b) => sum + b.adults * b.turnout,

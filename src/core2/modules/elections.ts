@@ -2790,11 +2790,12 @@ export {
   countyOf,
   countyPlaceIdOf,
   countyPlaceOfWorld,
-  cpsAgeBand,
-  cpsTurnout,
+  citizenShareOf,
   statePlaces,
   townBodyParties,
   townRightShare,
+  voterAgeBand,
+  worldTurnout,
 } from "../electorate-places";
 export {
   BALLOT_MEASURES_MODULE_ID,

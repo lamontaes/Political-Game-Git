@@ -5,11 +5,13 @@
  * rule that fills the record in is one for both tiers of the population:
  *
  * - Whether a person registers at all, apart from what the state does for
- *   them, comes from the share of their kind who are on the rolls in the
- *   real survey (CPS, November 2024, citizens by state and age band), spread
- *   over the town's people from their own id, as a person's starting carry
- *   is (`openingVoterCarry`). A state with automatic registration registers
- *   a person when their address changes or they turn 18.
+ *   them, comes from the share of their state's citizens on the rolls in
+ *   this world (its century turnout times the registered for each voter,
+ *   `worldRegisteredShare`), spread over the town's people from their own
+ *   id, as a person's starting carry is (`openingVoterCarry`). Who is on
+ *   the rolls by age is the world's: the young move more and wait to
+ *   register again. A state with automatic registration registers a person
+ *   when their address changes or they turn 18.
  * - How long they wait after a move, or after turning 18, comes from their
  *   own sense of duty: the median wait times e to the minus the slope times
  *   duty. A named person registers on the day the wait ends. A counted
@@ -24,9 +26,9 @@
  * (`decideTurnout`), the polling place (`pollingPlaceOf`) and the day's
  * record of who was turned away or registered at the polls.
  */
-import { addDays, ageInYears, daysBetween, makeIsoDate } from "./kernel/dates";
+import { addDays, daysBetween, makeIsoDate } from "./kernel/dates";
 import { campaignParameter } from "./campaign-data";
-import { cpsAgeBand, cpsRegistered } from "./electorate-places";
+import { worldRegisteredShare } from "./electorate-places";
 import { dwellingMovedIn } from "./housing-reads";
 import {
   PERSON_MOVED_IN,
@@ -153,7 +155,7 @@ export interface RegistrationDeps {
   readonly adults: () => readonly PersonState[];
   /** A voter's sense of duty (the turnout scale's duty term). */
   readonly dutyOf: (person: PersonState) => number;
-  /** The town's state (its two-letter postal code), for the survey's rates. */
+  /** The town's state (its two-letter postal code), for its share on the rolls. */
   readonly usps: string;
   readonly automatic: () => boolean;
 }
@@ -193,13 +195,7 @@ function lastMoveOf(api: CoreAPI, person: PersonState): string | undefined {
   return last;
 }
 
-/** The share of an age band's citizens on the rolls: the survey's, by the town's state. */
-function surveyShare(usps: string, age: number): number {
-  const band = cpsAgeBand(age);
-  return cpsRegistered(usps, band) ?? cpsRegistered(usps) ?? 0.7;
-}
-
-/** One person or counted record the opening roll holds, for finding the part of each age band that keeps off the rolls. */
+/** One person or counted record the opening roll holds, for finding the part of the town that keeps off the rolls. */
 export interface RollEntry {
   readonly age: number;
   readonly weight: number;
@@ -207,47 +203,41 @@ export interface RollEntry {
 }
 
 /**
- * Find, once and keep, the part of each age band that keeps off the rolls
- * so that the roll's expected share on them is the survey's for that band
- * (the people who moved lately are the ones the rule has waiting, so the
- * part that keeps off the rolls is what the survey leaves over).
+ * Find, once and keep, the part of the town's citizens that keeps off the
+ * rolls, so that the roll's expected share on them is its state's in this
+ * world (`worldRegisteredShare`). The people who moved lately are the ones
+ * the rule has waiting, so the part that keeps off the rolls is what the
+ * world's share leaves over; one part for every age, so the young's lower
+ * share comes from their own moves, not a table.
  */
 export function ensureKeptOff(
   deps: RegistrationDeps,
   roll: () => readonly RollEntry[],
 ): void {
   if (deps.table("registrationBase").get("registration-base")) return;
-  const bands = new Map<
-    string,
-    { w: number; a: number; b: number; age: number }
-  >();
+  let w = 0,
+    sumA = 0,
+    sumB = 0;
   for (const p of roll()) {
-    const key = cpsAgeBand(p.age) ?? "all";
     const { a, b } = countedParts(p.inputs);
-    const sum = bands.get(key) ?? { w: 0, a: 0, b: 0, age: p.age };
-    sum.w += p.weight;
-    sum.a += p.weight * a;
-    sum.b += p.weight * b;
-    bands.set(key, sum);
+    w += p.weight;
+    sumA += p.weight * a;
+    sumB += p.weight * b;
   }
-  const off: Record<string, number> = {};
-  for (const [key, sum] of bands) {
-    const survey = surveyShare(deps.usps, sum.age);
-    // The share on the rolls is (1 - off) * a + b; set it to the survey's.
-    const willing = (survey - sum.b / sum.w) / (sum.a / sum.w || 1);
-    off[key] = Math.min(0.7, Math.max(0, 1 - willing));
-  }
+  const share = worldRegisteredShare(deps.api.state.seed, deps.usps);
+  // The share on the rolls is (1 - off) * a + b; set it to the world's.
+  const willing = w > 0 ? (share - sumB / w) / (sumA / w || 1) : share;
   deps.table("registrationBase").put({
     id: "registration-base",
-    off,
+    off: Math.min(1, Math.max(0, 1 - willing)),
   } as unknown as ModuleRow);
 }
 
-/** The part of a person's age band that keeps off the rolls (zero for a band the opening roll did not hold). */
-export function keptOffOf(deps: RegistrationDeps, age: number): number {
+/** The part of the town's citizens that keeps off the rolls (zero before the opening roll was read). */
+export function keptOffOf(deps: RegistrationDeps): number {
   const row = deps.table("registrationBase").get("registration-base") as
-    { readonly off: Readonly<Record<string, number>> } | undefined;
-  return row?.off[cpsAgeBand(age) ?? "all"] ?? 0;
+    { readonly off: number } | undefined;
+  return typeof row?.off === "number" ? row.off : 0;
 }
 
 /** The record of one named person, read (never written). */
@@ -281,7 +271,7 @@ const reviewed = new WeakMap<object, string>();
  * Bring every named adult's registration up to the day: a person never seen
  * gets the record the world already has them in (a mover whose wait has not
  * run out is still at the old address; the share who keep off the rolls
- * are the survey's), and a person seen before is checked for a move and for
+ * are what the world's share leaves over), and a person seen before is checked for a move and for
  * their wait ending. A person is registered on the day their wait ended, not
  * the day this runs.
  */
@@ -361,8 +351,7 @@ function startRow(
   const grown = adultOn(person.birthDate, adultAge);
   const moved = lastMoveOf(api, person);
   const anchor = moved && moved > grown ? moved : grown;
-  const age = ageInYears(person.birthDate, date);
-  const off = keptOffOf(deps, age);
+  const off = keptOffOf(deps);
   const willing = keepsOffRolls(person.id) >= off;
   const base = {
     id: idOf(person.id),

@@ -336,6 +336,13 @@
       "source": "What the turnout calibration carried for registration laws in every place before registration was a record: the flat relief the automatic and same-day registration laws took off a voter's cost, averaged over the states that have them (about 0.4 of states with automatic registration at 0.03, and 0.4 with same-day at 0.06 times the age weight of a typical voter, about 0.33). The record now carries those laws state by state, so this is taken off every town voter's cost to leave the calibrated turnout where it was. Checked so a town's turnout with and without the registration record differs by about a point at an election in three drawn places.",
       "spread": [0, 0.05]
     },
+    "registeredPerVoter": {
+      "value": 1.127,
+      "role": "coefficient",
+      "tag": "ESTIMATED",
+      "source": "How many citizens are on the rolls for each one who votes in a presidential year: a strength, read against the world's own century turnout (electorate-places.ts worldRegisteredShare), never a share the rolls are held to. Fitted on the Census Bureau's November 2024 Current Population Survey, table 4a, United States: 73.6% of citizens registered against 65.3% who voted (73.6 / 65.3 = 1.127); the survey table itself is not in the game.",
+      "spread": [1.05, 1.25]
+    },
     "recordFamiliarityItems": {
       "value": 5,
       "tag": "TUNABLE",

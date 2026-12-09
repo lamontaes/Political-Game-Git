@@ -36,7 +36,7 @@ merged-at: 2026-11-16T00:49:22.136Z
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/country-model.ts, src/core2/modules/macro.ts, src/core2/budgets-treasury.ts, src/core2/data/stopgaps/nation.json, tests/golden-path/federal-dollar.node-test.ts, data/research/federal/federal-spending-by-state-fy2024.json
+**Files.** src/core2/country-model.ts, src/core2/modules/macro.ts, src/core2/budgets-treasury.ts, src/core2/data/stopgaps/nation.json, tests/golden-path/federal-dollar.node-test.ts, src/core2/data/country/federal-stakes.json
 
 **Notes.** The removed assertion compared chain.realOutput with control.realOutput in the last test of the file. scripts/world-proofs/federal-dollar-year.ts has a calibration section that now prints about zero response for the same reason. Related: core-country-tier-ledgers-replace-outside-budgets (the states' side of the same idea), money-tax-brackets-and-benefits-not-indexed-to-prices.
 

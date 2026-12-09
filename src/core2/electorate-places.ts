@@ -24,7 +24,6 @@ import {
   placesUnder,
   placeStateKey,
 } from "./place-map";
-import { lazyValue, readJsonData } from "./reference/lazy-data";
 import {
   centuryCongressRoster,
   centuryDistrictEligible,
@@ -49,44 +48,8 @@ export interface ElectoratePlace {
   readonly source: string;
 }
 
-interface CpsRow {
-  dimension: string;
-  geographyName: string;
-  group: string;
-  recordId: string;
-  metrics: Record<string, { value: { value?: number } }>;
-}
-// Read on first use; only the age and total rows this reads are kept, each
-// with the three measures it uses (the full corpus carries evidence for every cell).
-const CPS = lazyValue(() =>
-  (
-    readJsonData(
-      new URL(
-        "../../data/source/census-voting-registration/corpus.json",
-        import.meta.url,
-      ),
-    ) as readonly CpsRow[]
-  )
-    .filter((row) => row.dimension === "age" || row.dimension === "total")
-    .map((row): CpsRow => ({
-      dimension: row.dimension,
-      geographyName: row.geographyName,
-      group: row.group,
-      recordId: row.recordId,
-      metrics: Object.fromEntries(
-        [
-          "votedCitizenPercent",
-          "registeredCitizenPercent",
-          "adultPopulation",
-          "citizenAdultPopulation",
-        ]
-          .filter((key) => row.metrics[key] !== undefined)
-          .map((key) => [key, { value: { ...row.metrics[key]!.value } }]),
-      ),
-    })),
-);
-
-export const CPS_AGE_BANDS: readonly [number, number, string][] = [
+/** The age bands a place's voters are grouped in where their leans are read by age. */
+export const VOTER_AGE_BANDS: readonly [number, number, string][] = [
   [18, 25, "18 to 24 years"],
   [25, 35, "25 to 34 years"],
   [35, 45, "35 to 44 years"],
@@ -94,9 +57,9 @@ export const CPS_AGE_BANDS: readonly [number, number, string][] = [
   [65, 200, "65 years and over"],
 ];
 
-/** The CPS age band an age falls in. */
-export function cpsAgeBand(age: number): string | undefined {
-  return CPS_AGE_BANDS.find(([min, max]) => age >= min && age < max)?.[2];
+/** The voter age band an age falls in. */
+export function voterAgeBand(age: number): string | undefined {
+  return VOTER_AGE_BANDS.find(([min, max]) => age >= min && age < max)?.[2];
 }
 
 const stateNames = new Map<string, string>();
@@ -108,60 +71,50 @@ function stateName(usps: string): string | undefined {
 }
 
 /**
- * A state's November 2024 CPS citizen turnout and citizen share of adults,
- * for one age band or all ages (the national row where the survey has no
- * state row, as for the island areas).
+ * The nation's turnout at the century's last count: every state's two-party
+ * votes for President over every state's eligible voters (the world's own).
  */
-export function cpsTurnout(
-  usps: string,
-  band?: string,
-): {
-  readonly turnout: number;
-  readonly citizenShare: number;
-  readonly recordId: string;
-  readonly national: boolean;
-} | null {
-  const name = stateName(usps)?.toUpperCase();
-  const find = (geography: string) =>
-    CPS().find(
-      (row) =>
-        row.geographyName === geography &&
-        (band
-          ? row.dimension === "age" && row.group === band
-          : row.dimension === "total"),
-    );
-  const row = (name ? find(name) : undefined) ?? find("UNITED STATES");
-  const voted = row?.metrics.votedCitizenPercent?.value.value;
-  if (!row || voted === undefined) return null;
-  const adults = row.metrics.adultPopulation?.value.value,
-    citizens = row.metrics.citizenAdultPopulation?.value.value;
-  return {
-    turnout: voted / 100,
-    citizenShare:
-      adults && citizens !== undefined ? Math.min(1, citizens / adults) : 1,
-    recordId: row.recordId,
-    national: row.geographyName !== name,
-  };
+function nationalCenturyTurnout(seed: string): number {
+  let votes = 0,
+    eligible = 0;
+  for (const { usps } of corePlaceStateIdentities()) {
+    const turnout = centuryStateTurnout(seed, usps);
+    if (turnout === undefined) continue;
+    const people = centuryStateEligible(seed, usps);
+    votes += turnout * people;
+    eligible += people;
+  }
+  return eligible > 0 ? votes / eligible : 0;
+}
+const nationalTurnouts = new Map<string, number>();
+
+/**
+ * A state's citizens' turnout as this world's century from 1925 left it: its
+ * votes over its eligible voters at the last count, the nation's where the
+ * century counted nothing there. Every age reads it: how a voter's own years
+ * of elections build their habit is the turnout rule's (`countedHabit`).
+ */
+export function worldTurnout(seed: string, usps: string): number {
+  const own = centuryStateTurnout(seed, usps);
+  if (own !== undefined) return own;
+  let national = nationalTurnouts.get(seed);
+  if (national === undefined) {
+    national = nationalCenturyTurnout(seed);
+    nationalTurnouts.set(seed, national);
+  }
+  return national;
 }
 
 /**
- * The share of a state's citizens registered to vote in November 2024 (CPS
- * table 4c), for one age band or all ages; the national row where the
- * survey has no state row.
+ * The share of a state's citizens on the rolls in this world: its century
+ * turnout times the registered for each voter (`registeredPerVoter`, a
+ * strength fitted on the survey, never its share), at most all of them.
  */
-export function cpsRegistered(usps: string, band?: string): number | null {
-  const name = stateName(usps)?.toUpperCase();
-  const find = (geography: string) =>
-    CPS().find(
-      (row) =>
-        row.geographyName === geography &&
-        (band
-          ? row.dimension === "age" && row.group === band
-          : row.dimension === "total"),
-    );
-  const row = (name ? find(name) : undefined) ?? find("UNITED STATES");
-  const registered = row?.metrics.registeredCitizenPercent?.value.value;
-  return registered === undefined ? null : registered / 100;
+export function worldRegisteredShare(seed: string, usps: string): number {
+  return Math.min(
+    1,
+    worldTurnout(seed, usps) * campaignParameter("registeredPerVoter"),
+  );
 }
 
 /**

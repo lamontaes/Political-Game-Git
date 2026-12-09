@@ -77,9 +77,8 @@ describe(`turnout and the outcome web (${place.name}, seed ${seed})`, () => {
       // registered share of people like them (the calibration is of everyone),
       // so the web's factor is what is left when that share is put back.
       const factor =
-        (t.registered === 1
-          ? t.propensity * t.surveyRegistered
-          : t.propensity) / propensityOf(t);
+        (t.registered === 1 ? t.propensity * t.worldRegistered : t.propensity) /
+        propensityOf(t);
       // Equal unless the propensity hit its ceiling of one, or the voter is
       // not on the rolls (their turnout is the polls' registration cost's).
       if (t.propensity < 1 && t.registered === 1)

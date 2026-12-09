@@ -4716,9 +4716,27 @@
     },
     {
       "old": "src/core2/data/world-metrics/poverty-thresholds-2024.json",
-      "now": "src/core2/data/world-metrics/poverty-line.json and src/core2/world-poverty.ts povertyThresholdMinor: the official method (a multiple of food spending) at the world's own pay",
+      "now": "src/core2/data/world-metrics/poverty-line.json and src/core2/law-reach/poverty-line.ts povertyThresholdMinor: the official method (a multiple of food spending) at the world's own pay",
       "when": "2026-12-09",
       "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/laws/poverty-guidelines-2026.json",
+      "now": "src/core2/law-reach/poverty-line.ts povertyThresholdMinor and povertyLineDollars: the world's own poverty line, which every means test reads",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/federal/federal-spending-by-state-fy2024.json",
+      "now": "src/core2/data/country/federal-stakes.json, read by lineStakes in src/core2/budget-stakes.ts: each state's stake and population from the country tier's own people and jobs",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/source/census-voting-registration",
+      "now": "src/core2/electorate-places.ts worldTurnout and worldRegisteredShare: each state's turnout and share on the rolls from the century's last count",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
     }
   ]
 }

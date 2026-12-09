@@ -33,7 +33,7 @@ import {
 } from "../../../src/core2/electorate";
 import {
   choosesPresident,
-  cpsTurnout,
+  worldTurnout,
   stateRightShare,
   statePlaces,
 } from "../../../src/core2/electorate-places";
@@ -137,18 +137,18 @@ describe(`the one electorate (seed ${seed})`, () => {
       typical,
     );
     const turnout = town.cast / sample.length;
-    const cps = cpsTurnout(usps)!;
+    const century = worldTurnout(api.state.seed, usps);
     const tolerance = electorateParameter("countedTurnoutTolerance");
     console.log(
-      `${where}: counted turnout ${turnout.toFixed(3)} against CPS ${cps.turnout.toFixed(3)} (tolerance ${tolerance})`,
+      `${where}: counted turnout ${turnout.toFixed(3)} against the century's ${century.toFixed(3)} (tolerance ${tolerance})`,
     );
-    // The CPS figure is a comparison, not a target (owner, Nov 8): the turnout is a share of
+    // The century's figure is a comparison, not a target (owner, Nov 8): the turnout is a share of
     // the town's counted adults, and a gap wider than the tolerance is reported without failing.
     expect(turnout, where).toBeGreaterThan(0);
     expect(turnout, where).toBeLessThanOrEqual(1);
-    if (Math.abs(turnout - cps.turnout) >= tolerance)
+    if (Math.abs(turnout - century) >= tolerance)
       console.warn(
-        `TURNOUT WARN ${where}: ${turnout.toFixed(3)} is ${(turnout - cps.turnout).toFixed(3)} from the CPS ${cps.turnout.toFixed(3)} (tolerance ${tolerance})`,
+        `TURNOUT WARN ${where}: ${turnout.toFixed(3)} is ${(turnout - century).toFixed(3)} from the century's ${century.toFixed(3)} (tolerance ${tolerance})`,
       );
   });
 

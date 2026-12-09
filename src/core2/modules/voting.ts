@@ -264,9 +264,8 @@ import {
   statePlaces,
   worldRoster,
   type ElectoratePlace,
-  cpsAgeBand,
-  cpsRegistered,
-  cpsTurnout,
+  worldRegisteredShare,
+  worldTurnout,
 } from "../electorate-places";
 import {
   appealOfShare,
@@ -2292,10 +2291,11 @@ export function turnoutReasons(
 
 /**
  * A counted adult's habit: the same rule a named voter's own record feeds
- * (`habitOf`), given the record people like them have: their state's CPS
- * citizen turnout in November 2024 at their age band, over the November
- * elections their adult years held. It is their history before the start,
- * what they did then, not a figure the count is held to.
+ * (`habitOf`), given the record people like them have: their state's turnout
+ * as this world's century from 1925 left it (`worldTurnout`), over the
+ * November elections their adult years held, so the old carry more habit than
+ * the young. It is their history before the start, what they did then, not a
+ * figure the count is held to.
  */
 export function countedHabit(
   api: CoreAPI,
@@ -2304,11 +2304,7 @@ export function countedHabit(
 ): number {
   if (!voter.birthDate) return 0;
   const age = ageOnElection(voter.birthDate, date);
-  const rate = cpsTurnout(
-    town(api).stateKey.slice(3),
-    cpsAgeBand(age),
-  )?.turnout;
-  if (rate === undefined) return 0;
+  const rate = worldTurnout(api.state.seed, town(api).stateKey.slice(3));
   const elections = Math.max(
     0,
     Math.floor(
@@ -2333,8 +2329,8 @@ export interface TurnoutDecision extends TurnoutParts {
   readonly votes: boolean;
   /** The share of the voter's people on the rolls for the election (1 or 0 for a named person). */
   readonly registered: number;
-  /** The survey's registered share of citizens like them, which their propensity on the rolls is divided by. */
-  readonly surveyRegistered: number;
+  /** Their state's share of citizens on the rolls in this world, which their propensity on the rolls is divided by. */
+  readonly worldRegistered: number;
   /** The share of them who registered at the polls and voted. */
   readonly atPolls: number;
   /** The share of them who would have voted and were turned away for not being on the rolls. */
@@ -2428,13 +2424,13 @@ function decideTurnout(
       : null;
   // Registration: the turnout calibration is of the whole population, the
   // unregistered among it, so a voter on the rolls turns out at their
-  // propensity over the survey's registered share of people like them, and
+  // propensity over their state's share on the rolls in this world, and
   // one not on them (an old address, never registered, after the deadline)
   // only where the state registers people at the polls, at a cost.
   const reg = registrationReading(api, voter, input.date, duty);
   const webFactor = web ? web.factor : 1;
   const base = Math.min(1, propensityOf(parts) * webFactor);
-  const onRolls = Math.min(1, base / Math.max(0.01, reg.surveyShare));
+  const onRolls = Math.min(1, base / Math.max(0.01, reg.worldShare));
   const atPolls = reg.sameDay
     ? Math.min(
         1,
@@ -2490,7 +2486,7 @@ function decideTurnout(
     propensity,
     votes,
     registered: reg.share,
-    surveyRegistered: reg.surveyShare,
+    worldRegistered: reg.worldShare,
     atPolls: named ? registeredAtPolls : (1 - reg.share) * atPolls,
     turnedAway: named
       ? turnedAway
@@ -3671,8 +3667,8 @@ interface RegistrationReading {
   readonly share: number;
   /** Why a named person is not on the rolls. */
   readonly why: "on" | "old-address" | "not-registered" | "after-deadline";
-  /** The survey's registered share of citizens like them (the turnout calibration's), 0 to 1. */
-  readonly surveyShare: number;
+  /** Their state's share of citizens on the rolls in this world (`worldRegisteredShare`), 0 to 1. */
+  readonly worldShare: number;
   readonly sameDay: boolean;
 }
 
@@ -3693,12 +3689,11 @@ function registrationReading(
     (voter as { birthDate?: string }).birthDate ?? person?.birthDate;
   const age = birthDate ? ageOn({ birthDate }, date) : 40;
   const usps = deps.usps;
-  const rate =
-    cpsRegistered(usps, cpsAgeBand(age)) ?? cpsRegistered(usps) ?? 0.7;
+  const rate = worldRegisteredShare(api.state.seed, usps);
   if (person) {
     const deadline = sameDay ? null : addDays(makeIsoDate(date), -deadlineDays);
     const why = onTheList(deps, person, deadline);
-    return { share: why === "on" ? 1 : 0, why, surveyShare: rate, sameDay };
+    return { share: why === "on" ? 1 : 0, why, worldShare: rate, sameDay };
   }
   const counted = voter as {
     readonly weight?: number;
@@ -3716,8 +3711,8 @@ function registrationReading(
     automatic: automaticRegistrationInForce(api),
     deadlineDays,
   });
-  const share = Math.min(1, Math.max(0, (1 - keptOffOf(deps, age)) * a + b));
-  return { share, why: "on", surveyShare: rate, sameDay };
+  const share = Math.min(1, Math.max(0, (1 - keptOffOf(deps)) * a + b));
+  return { share, why: "on", worldShare: rate, sameDay };
 }
 
 /**
