@@ -2090,7 +2090,7 @@ function outsideSeller(api: CoreAPI): string {
 
 /**
  * A unit price in this world, in minor units: the unit's hours of the world's
- * own average pay at its opening (`data/campaigns/unit-prices.json`; owner,
+ * own average pay at its opening (`src/core2/data/campaigns/unit-prices.json`; owner,
  * Dec 7, 2026: "Every number comes from the world's own simulation"), never
  * below one cent.
  */

@@ -18,7 +18,7 @@
  * official there (a vacancy no resident accepted; not reached in the two
  * played years).
  * Salaries are the law in force (a body's pay act); an office no act has set
- * opens at its hours of the world's own average pay (`data/offices/salary.json`),
+ * opens at its hours of the world's own average pay (`src/core2/data/offices/salary.json`),
  * a state office at its place's fixed position in the spread; an office with
  * no row (an auditor, a public service commissioner) is paid the state
  * treasurer's salary, and its citation says so.
@@ -67,7 +67,7 @@ const SALARY_HOURS = salaryHours.parameters as unknown as Readonly<
   >
 >;
 
-/** Which salary row pays each office kind (the keys of data/offices/salary.json). */
+/** Which salary row pays each office kind (the keys of src/core2/data/offices/salary.json). */
 const FEDERAL_KEYS: Readonly<Record<string, string>> = {
   president: "president",
   "vice-president": "vicePresident",
@@ -181,7 +181,7 @@ function placePosition(seed: string, stateKey: string, key: string): number {
 
 /**
  * The salary an office opens with in a world when no pay act has set it: its
- * hours of the world's own average pay at the opening (`data/offices/salary.json`),
+ * hours of the world's own average pay at the opening (`src/core2/data/offices/salary.json`),
  * a state office at its place's fixed position in the spread across places. An
  * office the table has no row for is paid like the treasurer.
  * stopgapId: SG-LAWS-official-salary-opening-table
@@ -213,7 +213,7 @@ export function openingOfficialSalary(
       : ` (paid like the ${key}; no salary is set for ${row.officeKind})`;
   return {
     annualMinor: dollars * 100,
-    citation: `${federal ? "US" : row.stateKey} ${key}${via}: ${Math.round(placeHours)} hours of this world's average pay at its opening (data/offices/salary.json)`,
+    citation: `${federal ? "US" : row.stateKey} ${key}${via}: ${Math.round(placeHours)} hours of this world's average pay at its opening (src/core2/data/offices/salary.json)`,
     tag: "ESTIMATED",
     spreadPct: Math.round(
       (federal ? (hours.estimateSpreadShare ?? 0) : spread) * 100,

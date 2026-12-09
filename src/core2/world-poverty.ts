@@ -46,7 +46,7 @@ const ONE_PERSON_FOOD_UNITS = (
  * person's line is the official measure's multiple of a year's food, the
  * basket's food turned into hours of this world's own pay on its first day
  * (`dollarsOfPayHours`, the century's opening month); a household's size, its children and an older householder
- * move it by the measure's shape (data/world-metrics/poverty-line.json,
+ * move it by the measure's shape (src/core2/data/world-metrics/poverty-line.json,
  * ratios only). `priceIndex` is how far this world's prices have moved since
  * it opened (`sinceOpeningIndex`, read once per pass), 1 on day one, so the
  * line moves with this world's economy.
