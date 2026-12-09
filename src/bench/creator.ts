@@ -464,6 +464,7 @@ export function applyChosenPerson(
         chosen.recipe.person,
         core.people.get(id)?.looks?.origin,
         placeStateKey(core.placeMetadata?.placeKey ?? "") ?? "",
+        core.seed,
       )
     : undefined;
   // The chosen birthday moves the player's birthday only within their own age: a stand-in of

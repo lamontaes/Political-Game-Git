@@ -155,5 +155,17 @@
     "addedAt": "2026-12-02",
     "replacement": "A national outlet's issues come from its own record by the same rule as a local one's (`issueDays`), with its beat's room built from its reporters.",
     "status": "open"
+  },
+  {
+    "id": "SG-PEOPLE-municipio-population-real",
+    "kind": "assumed-data",
+    "file": "src/core2/gov-rules/county-governing-body-rules.ts",
+    "line": 180,
+    "whatItFakes": "Puerto Rico's municipios still take their residents from the published ACS 2020-2024 counts (data/research/money/place-population-acs-2024.json), which decide which municipios exist and lie under a place (reference/government-units.ts) and the seat band each municipio's law sets for its assembly (here). Every town's own count is this world's town century since Dec 8; a municipio is not a town, so it has no century of its own yet.",
+    "why": "The town century grows towns, not municipios, and no engine yet sums a municipio's towns or grows the municipio as its own place. Left in place on the CTO's ruling of Dec 8 (job 6, population from the century) rather than deleted, since deleting it removes Puerto Rico's county bodies.",
+    "addedBy": "claude/project-thread-rgn3ux",
+    "addedAt": "2026-12-08",
+    "replacement": "A municipio's residents are the sum of its towns' century counts (or the municipio grows as its own place in town-century.ts); the published counts and their file are deleted, and the seat band reads the world's count.",
+    "status": "open"
   }
 ]

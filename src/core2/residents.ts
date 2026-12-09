@@ -851,8 +851,8 @@ function collapseToTwoLevelsUnplaced(
   const quartersShare =
     placeEarnings && recordedMedian > 0
       ? placeNoninstitutionalQuartersShare(
-          placeKey,
           corePlaceByKey(placeKey)?.sourceGeoid,
+          input.seed,
         )
       : 0;
   const median = placeEarnings

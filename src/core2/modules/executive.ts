@@ -2285,7 +2285,14 @@ export function answerEmergencyOffer(
 export function emergencyPower(
   api: CoreAPI,
 ): { readonly basis: string; readonly confidence: string } | null {
-  const raw = RESEARCH.places[lawChain(api).stateKey]?.canOrder ?? [];
+  return emergencyPowerIn(lawChain(api).stateKey);
+}
+
+/** A state's researched power to declare an emergency, by its state key; null where it has none. */
+export function emergencyPowerIn(
+  stateKey: string,
+): { readonly basis: string; readonly confidence: string } | null {
+  const raw = RESEARCH.places[stateKey]?.canOrder ?? [];
   const found = Array.isArray(raw)
     ? raw.find((r) => (r as { key: string }).key === "emergency-declaration")
     : undefined;

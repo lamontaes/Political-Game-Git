@@ -37,18 +37,21 @@
     "addedBy": "Nation",
     "addedAt": "2026-11-08",
     "replacement": "Detail built on open from the causes: the counties the hazard's level struck, the housing stock, building codes and budgets in force (SG-NATION-disaster-damage-from-causes).",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-07",
+    "resolvedBy": "Job 6, no real figures (owner, Dec 7, 2026)",
+    "resolution": "Every disaster is the world's own at every date: no real declaration is replayed and no recorded disaster's days or figures are reused. Each county's exposure builds from its hazard record and the warming; a state disaster reaches the counties whose own exposure holds enough of one, and its damage comes from the struck counties' people, the hazard's damage per resident (src/core2/data/disasters/damage.json) and the town's homes."
   },
   {
     "id": "SG-NATION-vulnerability-proxy",
     "kind": "assumed-data",
     "file": "src/core2/modules/disasters.ts",
     "line": 1,
-    "whatItFakes": "FEMA records how many homes a disaster damaged in a town but not whose; the homes marked damaged are the owners' homes of the weakest kinds (mobile home, farmhouse, house, rowhouse, apartment) and then the lowest valued, and each damaged household takes an equal part of the town's FEMA aid and repair bill.",
+    "whatItFakes": "The disaster's damage is a count of homes for the town, not whose; the homes marked damaged are the owners' homes of the weakest kinds (mobile home, farmhouse, house, rowhouse, apartment) and then the lowest valued. Rented homes are counted in the damage but no renter household is marked or paid.",
     "why": "The records carry a count and a town total, not a home-by-home list; no construction-age, flood-zone or insurance record is kept for a household's home yet.",
     "addedBy": "Nation",
     "addedAt": "2026-11-09",
-    "replacement": "Damage by each home's build year, kind, flood zone and insurance from the housing record, aid by each household's own FEMA award, and repairs by the household's own bill.",
+    "replacement": "Damage by each home's build year, kind, flood zone and insurance from the housing record, renters' homes marked through their landlords, and aid by each household's own award.",
     "status": "open"
   },
   {
@@ -111,6 +114,42 @@
     "addedBy": "World B",
     "addedAt": "2026-11-17",
     "replacement": "The played places' firms' sales to, and their households' purchases from, the rest of their state, read from the town's own books each month (the same reader SG-NATION-town-part-scaled-books waits on).",
+    "status": "open"
+  },
+  {
+    "id": "SG-NATION-disaster-intensity",
+    "kind": "missing-mechanic",
+    "file": "src/core2/modules/climate.ts",
+    "line": 1,
+    "whatItFakes": "How hard one disaster hits comes from its county's hazard record alone (climate.ts hazardIntensity): the season's share of the county's record and the county's record against the other counties', each a sliding power fitted so the record's disasters spread like FEMA's damage per resident (src/core2/data/disasters/damage.json intensity). Two disasters of a hazard that begin in the same county and season hit equally hard; one storm's, flood's or fire's own wind, rain or fuel is not simulated, and no town's preparedness or building codes move it.",
+    "why": "No dice: one disaster's own strength needs a cause the world keeps, and the world keeps no weather record of each storm, flood or fire, nor a town's preparedness spending.",
+    "addedBy": "Job 6 (no real figures)",
+    "addedAt": "2026-12-07",
+    "replacement": "A weather record per hazard event (wind speed, rainfall, fire weather) from the climate engine, and the town's preparedness and building codes in force, sizing each disaster's damage per resident.",
+    "status": "open"
+  },
+  {
+    "id": "SG-NATION-county-people-from-region",
+    "kind": "assumed-data",
+    "file": "src/core2/modules/national-events.ts",
+    "line": 1,
+    "whatItFakes": "The people of a county a national disaster struck are its region's people shared evenly over the region's counties: the world keeps people by region, not by county.",
+    "why": "The country tier keeps regions (metro and rest of state), not counties.",
+    "addedBy": "Job 6 (no real figures)",
+    "addedAt": "2026-12-07",
+    "replacement": "County people from the country tier once it keeps counties.",
+    "status": "open"
+  },
+  {
+    "id": "SG-NATION-disaster-home-value-from-town",
+    "kind": "assumed-data",
+    "file": "src/core2/modules/national-events.ts",
+    "line": 1,
+    "whatItFakes": "A home a disaster elsewhere damaged is worth the mean value of the owned homes the housing engine holds in the played town today, whatever state it is in.",
+    "why": "The world keeps home values only for the played town's homes.",
+    "addedBy": "Job 6 (no real figures)",
+    "addedAt": "2026-12-07",
+    "replacement": "Each state's own home values from the country tier's housing.",
     "status": "open"
   }
 ]

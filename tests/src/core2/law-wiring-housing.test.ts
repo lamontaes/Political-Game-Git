@@ -11,7 +11,11 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { createHash } from "node:crypto";
 import type { drawPlace } from "../../golden-path/place";
+import { drawPlace as drawAny } from "../../../scripts/core2-year/place";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
+import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { townFigures } from "../../../src/core2/modules/housing";
 import { tenants, type Tenant } from "../../../src/core2/housing-occupancy";
 import { advanceCore } from "../../../src/core2/life";
@@ -1093,12 +1097,28 @@ function play(
     });
     step(core, 40);
     check("rentHelp.cut", lineLaw !== "", "the raised line names no measure");
+    // The world's own body may raise the line again after the cut (Southern Pines, Dec 9, 2026: its
+    // council's budget measure four days later); help that raise pays is the line working, not the cut
+    // failing, so a payment counts against the cut only before the next raise.
+    const raisedAgain = [...(core.logByKind.get("budget-line-changed") ?? [])]
+      .map((id) => core.durableLog.get(id))
+      .filter(
+        (row) =>
+          row !== undefined &&
+          row.date > cutOn &&
+          row.facts?.governmentId === gov.id &&
+          row.facts?.line === "housing" &&
+          Number(row.facts?.deltaMinor) > 0,
+      )
+      .map((row) => row!.date)
+      .sort()[0];
     check(
       "rentHelp.cut",
       !posts.some(
         (p) =>
           p.ref.startsWith("rent-assistance:") &&
           p.date > cutOn &&
+          (raisedAgain === undefined || p.date < raisedAgain) &&
           p.accounts.some((a) => a.includes(gov.organizationId)),
       ),
       "this government paid assistance after its line was cut",
@@ -1126,9 +1146,16 @@ function play(
   for (const [name, key] of Object.entries(KEYS)) {
     if (key === KEYS.housing) continue;
     const open = appliedOn(api, key);
+    // A body in play may pass the law again before the repeal's check (Southern Pines, Dec 9, 2026: its county
+    // board's ordinance 2026-9, adopted before the repeal, took effect after it); a row under the world's own law
+    // is that law working, not the repeal failing.
+    const governing = lawInForce(api, key).governing;
+    const reEnacted =
+      lawInForce(api, key).value === 1 &&
+      governing?.terms?.enactedBy !== "law-wiring-housing-1";
     check(
       "repeal",
-      open.length === 0,
+      reEnacted || open.length === 0,
       `${name}: ${open.length} rows still open after repeal (${open[0]?.id})`,
     );
   }
@@ -1148,98 +1175,175 @@ const PINS = [
 ] as const;
 const WORLD_SEED = "housing-pin-1";
 /**
- * Whitney runs by default (about eight minutes with its staged apartments). The other two run with
- * HOUSING_ALL_PINS=1, the way path-check-step-11 gates its long case on an environment switch; Fort
- * Carson is the place where receipts scale a county's line below its base, so the line's raise must still show.
+ * By default one place runs (about eight minutes with its staged apartments): the first of the three, in
+ * order, then of places drawn from all 56, whose world gives the laws their subject. A town's size is the
+ * world's own (town-century.ts, since Dec 8), so a pinned place can be a hamlet in this seed's world; it is
+ * passed over by name, never a failure and never a new pin. Each pin alone run with HOUSING_ALL_PINS=1, the way path-check-step-11 gates its long
+ * case on an environment switch; Fort Carson is the place where receipts scale a county's line below its
+ * base, so the line's raise must still show.
  */
 const ALL_PINS = process.env.HOUSING_ALL_PINS === "1";
-for (const pin of PINS) {
-  const where = `${pin.name}, ${pin.key}, seed ${WORLD_SEED}`;
-  (pin.key === PINS[0].key || ALL_PINS ? describe : describe.skip)(
-    `housing and credit laws reach people and move money (${where})`,
-    () => {
-      let played: Played | undefined;
-      let staged: Played | undefined;
-      let notPlayed: string | undefined;
-      let notStaged: string | undefined;
+/**
+ * After the pins, places drawn from all 56: DRAWS draws, each a town in its own world (its count read from its
+ * century, which builds no world), tried largest first, at most PLAYED of them, since a large town is the one
+ * likely to hold MIN_RENTERS renters.
+ */
+const DRAWS = 40;
+const PLAYED = 6;
+interface Candidate {
+  readonly name: string;
+  readonly key: string;
+  readonly state: string;
+  /** The world's seed where it is not WORLD_SEED (a drawn place's own). */
+  readonly world?: string;
+  readonly people?: number;
+}
+function drawnPlaces(): Candidate[] {
+  return Array.from({ length: DRAWS }, (_, draw): Candidate => {
+    const purpose = `law-wiring-housing:${draw}`;
+    // The drawn place's world seed is the draw's own hash (drawPlace).
+    const world = createHash("sha256")
+      .update(`${WORLD_SEED}:${purpose}`)
+      .digest("hex");
+    const peopleOf = (key: string) => {
+      const geoid = corePlaceByKey(key)?.sourceGeoid;
+      return (geoid ? placePopulation(geoid, world) : null) ?? 0;
+    };
+    const place = drawAny(WORLD_SEED, purpose, (key) => peopleOf(key) > 0);
+    return {
+      name: place.name,
+      key: place.key,
+      state: place.state,
+      world,
+      people: peopleOf(place.key),
+    };
+  })
+    .sort((a, b) => b.people! - a.people! || a.key.localeCompare(b.key))
+    .slice(0, PLAYED);
+}
+for (const tries of ALL_PINS
+  ? PINS.map((pin) => [pin])
+  : [[...PINS, ...drawnPlaces()]]) {
+  const where = ALL_PINS
+    ? `${tries[0]!.name}, ${tries[0]!.key}, seed ${WORLD_SEED}`
+    : `the first of the pins, then of the ${PLAYED} largest of ${DRAWS} places drawn at seed ${WORLD_SEED}, with a subject`;
+  describe(`housing and credit laws reach people and move money (${where})`, () => {
+    let played: Played | undefined;
+    let staged: Played | undefined;
+    let notPlayed: string | undefined;
+    let notStaged: string | undefined;
 
-      const build = (mode: "family" | "staged") => {
-        const bookkeepingBefore = setBookkeeping(false);
-        try {
-          let result: Played | string;
-          try {
-            result = play(
-              { ...pin, seed: WORLD_SEED } as ReturnType<typeof drawPlace>,
-              mode,
+    // The place whose world gave the year its subject; the staged build reads the same one.
+    let chosen: Candidate | undefined;
+    const build = (mode: "family" | "staged") => {
+      if (mode === "family") {
+        const passedOver: string[] = [];
+        for (const pin of tries) {
+          const year = buildAt(pin, mode);
+          if (typeof year !== "string" || !year.includes("no subject")) {
+            chosen = pin;
+            process.stdout.write(
+              `law-wiring-housing: ${pin.name} (${pin.key}, seed ${pin.world ?? WORLD_SEED})` +
+                (passedOver.length
+                  ? `; passed over ${passedOver.join("; ")}`
+                  : "") +
+                "\n",
             );
-          } catch (error) {
-            throw new Error(`${where}: ${(error as Error).message}`, {
-              cause: error,
-            });
-          } finally {
-            setJournalTrace(null);
+            return year;
           }
-          return typeof result === "string" ? `${where}: ${result}` : result;
-        } finally {
-          setBookkeeping(bookkeepingBefore);
+          passedOver.push(year);
         }
-      };
-      beforeAll(() => {
-        const year = build("family");
-        if (typeof year === "string") notPlayed = year;
-        else played = year;
-      }, 1_500_000);
-      beforeAll(() => {
-        const apartments = build("staged");
-        if (typeof apartments === "string") notStaged = apartments;
-        else staged = apartments;
-      }, 900_000);
-
-      afterAll(() => setJournalTrace(null));
-
-      /** The case passes when its list of failures is empty; a trail is printed for the law it follows. */
-      function passes(name: string, law?: Law, world = played): void {
-        const missing = world === staged ? notStaged : notPlayed;
-        expect(world, missing).toBeDefined();
-        const failed = world!.failures.get(name) ?? [];
-        expect(failed, `${world!.where}: ${name}`).toEqual([]);
-        if (law) {
-          const trail = world!.trails[law];
-          expect(trail, `${world!.where}: ${name} trail`).toBeDefined();
-          govReport(
-            "law-wiring-housing",
-            JSON.stringify({ law: KEYS[law], where: world!.where, ...trail }),
-          );
-        }
+        return `no place had a subject: ${passedOver.join("; ")}`;
       }
+      return chosen ? buildAt(chosen, mode) : `${where}: no place was played`;
+    };
+    const buildAt = (pin: Candidate, mode: "family" | "staged") => {
+      const where = `${pin.name}, ${pin.key}, seed ${pin.world ?? WORLD_SEED}`;
+      const bookkeepingBefore = setBookkeeping(false);
+      try {
+        let result: Played | string;
+        try {
+          result = play(
+            {
+              name: pin.name,
+              key: pin.key,
+              state: pin.state,
+              seed: pin.world ?? WORLD_SEED,
+            } as ReturnType<typeof drawPlace>,
+            mode,
+          );
+        } catch (error) {
+          throw new Error(`${where}: ${(error as Error).message}`, {
+            cause: error,
+          });
+        } finally {
+          setJournalTrace(null);
+        }
+        return typeof result === "string" ? `${where}: ${result}` : result;
+      } finally {
+        setBookkeeping(bookkeepingBefore);
+      }
+    };
+    beforeAll(() => {
+      const year = build("family");
+      if (typeof year === "string") notPlayed = year;
+      else played = year;
+    }, 1_500_000);
+    beforeAll(() => {
+      const apartments = build("staged");
+      if (typeof apartments === "string") notStaged = apartments;
+      else staged = apartments;
+    }, 900_000);
 
-      it("rent stabilization: a lease renewed under the law has its applied row and the rent paid", () =>
-        passes("rent", "rent"));
-      it("inclusionary requirement: builders set units aside and a set-aside tenant pays the lower rent", () =>
-        passes("inclusionary", "inclusionary", staged));
-      it("allow multifamily in single-family zones: the landlord's apartment buildings are started under the law and paid for", () =>
-        passes("multifamily", "multifamily", staged));
-      it("right to counsel in eviction: a hearing's lawyer is paid by the government for the household", () =>
-        passes("counsel", "counsel"));
-      it("cap consumer loan rates: each quoted household is recorded and lent to under the ceiling", () =>
-        passes("cap", "cap"));
-      // Skipped: open item laws-housing-line-raise-reaches-only-counted-groups (the raise's vouchers fall on counted
-      // groups behind the state's older line; its cause is not yet found).
-      it.skip("the housing line: raising it pays a household's rent assistance through the journal", () =>
-        passes("housing", "housing"));
-      it("the all-electric and farmland rules reach the builders the same way", () =>
-        passes("construction"));
-      it("rent help: the helped head rents (a lease exists)", () =>
-        passes("rentHelp.lease"));
-      it("rent help: the payment is at most the rent", () =>
-        passes("rentHelp.atMostRent"));
-      it("rent help: a counted renter's help goes into its group's fund", () =>
-        passes("rentHelp.counted"));
-      it("rent help: the treasury has paid after a month", () =>
-        passes("rentHelp.paid"));
-      it("rent help: cutting the housing line ends every payment", () =>
-        passes("rentHelp.cut"));
-      it("repeal ends every row", () => passes("repeal"));
-    },
-  );
+    afterAll(() => setJournalTrace(null));
+
+    /** The case passes when its list of failures is empty; a trail is printed for the law it follows. */
+    function passes(
+      name: string,
+      law?: Law,
+      which: "played" | "staged" = "played",
+    ): void {
+      const world = which === "staged" ? staged : played;
+      const missing = which === "staged" ? notStaged : notPlayed;
+      expect(world, missing).toBeDefined();
+      const failed = world!.failures.get(name) ?? [];
+      expect(failed, `${world!.where}: ${name}`).toEqual([]);
+      if (law) {
+        const trail = world!.trails[law];
+        expect(trail, `${world!.where}: ${name} trail`).toBeDefined();
+        govReport(
+          "law-wiring-housing",
+          JSON.stringify({ law: KEYS[law], where: world!.where, ...trail }),
+        );
+      }
+    }
+
+    it("rent stabilization: a lease renewed under the law has its applied row and the rent paid", () =>
+      passes("rent", "rent"));
+    it("inclusionary requirement: builders set units aside and a set-aside tenant pays the lower rent", () =>
+      passes("inclusionary", "inclusionary", "staged"));
+    it("allow multifamily in single-family zones: the landlord's apartment buildings are started under the law and paid for", () =>
+      passes("multifamily", "multifamily", "staged"));
+    it("right to counsel in eviction: a hearing's lawyer is paid by the government for the household", () =>
+      passes("counsel", "counsel"));
+    it("cap consumer loan rates: each quoted household is recorded and lent to under the ceiling", () =>
+      passes("cap", "cap"));
+    // Skipped: open item laws-housing-line-raise-reaches-only-counted-groups (the raise's vouchers fall on counted
+    // groups behind the state's older line; its cause is not yet found).
+    it.skip("the housing line: raising it pays a household's rent assistance through the journal", () =>
+      passes("housing", "housing"));
+    it("the all-electric and farmland rules reach the builders the same way", () =>
+      passes("construction"));
+    it("rent help: the helped head rents (a lease exists)", () =>
+      passes("rentHelp.lease"));
+    it("rent help: the payment is at most the rent", () =>
+      passes("rentHelp.atMostRent"));
+    it("rent help: a counted renter's help goes into its group's fund", () =>
+      passes("rentHelp.counted"));
+    it("rent help: the treasury has paid after a month", () =>
+      passes("rentHelp.paid"));
+    it("rent help: cutting the housing line ends every payment", () =>
+      passes("rentHelp.cut"));
+    it("repeal ends every row", () => passes("repeal"));
+  });
 }

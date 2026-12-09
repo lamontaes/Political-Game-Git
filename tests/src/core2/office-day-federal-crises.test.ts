@@ -1,19 +1,17 @@
 /**
  * The situation room (pool item office-stopgap-office-day-federal-president-
- * missing-record): a disaster the disasters
- * engine writes from a FEMA declaration opens the president's situation room
+ * missing-record, SG-OFFICE-FED-situation-room): a disaster the disasters
+ * engine writes when the world makes one opens the president's situation room
  * with the department that answers it, and the daily brief tells the
- * president. A random place from all 56 whose county has a disaster that
- * begins in the next year.
+ * president. A random place from all 56 whose county's exposure builds a
+ * disaster within the year.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
-import { townDisasters } from "../../../src/core2/modules/disasters";
 import {
   OFFICES_MODULE_ID,
   type TermRow,
@@ -25,26 +23,29 @@ import {
 } from "../../../src/core2/office-day-federal-president";
 import { federalParameter } from "../../../src/core2/office-day-federal";
 import { coreAPI } from "../../../src/core2/state";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+} from "../../support/town-disasters";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const MONTHS = 11;
 
 it("opens the situation room on a disaster record, with the department that answers it", () => {
-  const tried: string[] = [];
-  for (let draw = 0; draw < 12; draw += 1) {
-    const place = drawPlace(`${seed}:${draw}`, "situation-room");
+  const town = drawStruckTown(seed, "situation-room", {
+    months: MONTHS,
+    maxDraws: 2000,
+  });
+  {
+    const place = town.place;
     const world = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
     });
-    tried.push(`${place.name} (${place.key})`);
     const core = world.core;
     const api = coreAPI(core);
-    const horizon = addDays(makeIsoDate(core.date), 330);
-    const ahead = townDisasters(api)
-      .filter((row) => row.begins > core.date && row.begins < horizon)
-      .sort((a, b) => a.begins.localeCompare(b.begins))[0];
-    if (!ahead) continue;
-    const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
+    const where = town.where;
+    const ahead = playToTownDisaster(core, MONTHS + 3, where);
     expect(crisesToday(api), where).toEqual([]);
     advanceCore(core, addDays(makeIsoDate(ahead.begins), 2));
     const crisis = crisesToday(api).find((row) =>
@@ -88,7 +89,5 @@ it("opens the situation room on a disaster record, with the department that answ
       crisesToday(api).some((row) => row.recordId === crisis!.recordId),
       where,
     ).toBe(false);
-    return;
   }
-  throw new Error(`No drawn town had a disaster to come: ${tried.join("; ")}`);
 }, 3_600_000);

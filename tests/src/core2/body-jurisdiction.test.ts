@@ -53,7 +53,7 @@ const YEAR_DRAWS = 4;
 
 it(`real unit identities retain the federal, county, township and city edges: ${where}`, () => {
   const chain = lawChainForPlace(drawn.key);
-  for (const office of localOfficesForPlace(drawn.key))
+  for (const office of localOfficesForPlace(drawn.key, drawn.seed))
     expect(inTownChain(chain, officeLawJurisdiction(chain, office))).toBe(true);
   expect(
     officeLawJurisdiction(chain, {
@@ -66,7 +66,7 @@ it(`real unit identities retain the federal, county, township and city edges: ${
   // Property-selected reference data, not laws inserted into a played world.
   for (const kind of ["township", "city"] as const) {
     const findOffice = (key: string) => {
-      return localOfficesForPlace(key).find((office) => {
+      return localOfficesForPlace(key, replay).find((office) => {
         return office.level === kind;
       });
     };

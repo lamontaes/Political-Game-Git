@@ -11,20 +11,21 @@
  *
  * Realistic, not real (owner, Oct 27): every world opens on its own 2024. One
  * national swing and each state's own move every place's two-party share,
- * each state's votes cast move by the world's turnout, and the town's citizen
- * share is drawn around its survey figure, all once per world from its seed.
+ * each state's votes cast move by the world's turnout, all once per world
+ * from its seed. The town's adults and its citizen share come from its own
+ * century (`town-century.ts`).
  * The eligible voters stay the people who live there, so a world's turnout
  * differs from the published one.
  */
 import { shareValue } from "./shares";
 import { seededUnit } from "./seeded";
 import COUNTY_PRESIDENTIAL from "./data/county-presidential-2024.json" with { type: "json" };
-import PLACE_CITIZENSHIP from "./data/place-citizenship-2024.json" with { type: "json" };
+import { placePopulation } from "./gov-rules/place-population";
+import { stateTownsSummary, townCentury } from "./town-century";
 import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import delegates from "../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import { nationalParty, partySide } from "./appointments";
 import partyCounts from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
-import { bookkeeping } from "./bookkeeping";
 import { campaignParameter } from "./campaign-data";
 import {
   LEGISLATIVE_RESULTS_CITATION,
@@ -35,7 +36,7 @@ import { parameter } from "./parameters";
 import { corePlaceByKey, corePlaceStateIdentities } from "./place-lookup";
 import { placeCountyPopulationShares, placeStateKey } from "./place-map";
 import { lazyValue, readJsonData } from "./reference/lazy-data";
-import { worldOffsetUnit, worldRate } from "./world-draw";
+import { worldOffsetUnit } from "./world-draw";
 import {
   centuryCongressRoster,
   centuryDistrictLean,
@@ -173,66 +174,35 @@ export function cpsRegistered(usps: string, band?: string): number | null {
   return registered === undefined ? null : registered / 100;
 }
 
-/** Shares already worked out, per place, state and seed (play only). */
-const citizenShares = new Map<string, number>();
-
 /**
- * The town's citizen share of adults: its ACS 2020-2024 count, blended with
- * its state's CPS share so a small place's noisy sample leans on its state.
+ * The town's citizen share of adults, as its own century left it: who
+ * arrived from abroad, who was born there and who naturalized
+ * (`town-century.ts`). Outside a town, its state's towns together.
  */
 export function citizenShareOf(
   placeKey: string | undefined,
   usps: string,
   seed: string,
 ): number {
-  // In play the tables and registry never change, so each share is worked
-  // out once; bookkeeping recomputes it, as `parameter` re-reads its registry.
-  const play = !bookkeeping();
-  const key = play ? JSON.stringify([placeKey ?? null, usps, seed]) : "";
-  if (play) {
-    const known = citizenShares.get(key);
-    if (known !== undefined) return known;
-  }
-  // This world's share, drawn around the survey's (realistic, not real).
-  const share = worldRate(
-    publishedCitizenShareOf(placeKey, usps),
-    seed,
-    `citizenship:${placeKey ?? usps}`,
-    "worldCitizenShareSpreadShare",
-  );
-  if (play) citizenShares.set(key, share);
-  return share;
-}
-
-/** The survey's citizen share of the town's adults (calibration only). */
-export function publishedCitizenShareOf(
-  placeKey: string | undefined,
-  usps: string,
-): number {
-  const state = cpsTurnout(usps)?.citizenShare ?? 1;
-  const own = placeKey
-    ? (
-        PLACE_CITIZENSHIP.byPlace as unknown as Record<string, [number, number]>
-      )[placeKey]
-    : undefined;
-  if (!own) return state;
-  const prior = parameter("citizenShareStatePriorAdults");
-  return (own[0] + prior * state) / (own[1] + prior);
+  const geoid = placeKey ? corePlaceByKey(placeKey)?.sourceGeoid : undefined;
+  if (geoid && placePopulation(geoid, seed) !== null)
+    return townCentury(geoid, seed).adultCitizenShare;
+  return stateTownsSummary(`US-${usps}`, seed)?.adultCitizenShare ?? 1;
 }
 
 /**
- * The town's eligible voters: its adults (ACS 2020-2024) at this world's citizen share. Null
- * where the town has no count of adults.
+ * The town's eligible voters: its adults at its citizen share, both from its
+ * own century. Null where the place is no town.
  */
 export function townEligibleVoters(
   placeKey: string,
   usps: string,
   seed: string,
 ): number | null {
-  const own = (
-    PLACE_CITIZENSHIP.byPlace as unknown as Record<string, [number, number]>
-  )[placeKey];
-  return own ? own[1] * citizenShareOf(placeKey, usps, seed) : null;
+  const geoid = corePlaceByKey(placeKey)?.sourceGeoid;
+  if (!geoid || placePopulation(geoid, seed) === null) return null;
+  const town = townCentury(geoid, seed);
+  return town.adults * citizenShareOf(placeKey, usps, seed);
 }
 
 /**

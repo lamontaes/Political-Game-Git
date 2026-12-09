@@ -1,5 +1,19 @@
 [
   {
+    "id": "SG-GQ-ages-by-type",
+    "kind": "estimated-parameter",
+    "file": "src/core2/population.ts",
+    "line": 873,
+    "whatItFakes": "Each group-quarters type's residents are aged and sexed from a TUNABLE profile (src/core2/data/people/group-quarters.json: age bands with shares, each checked against plus or minus 0.10, and a female share with its own spread), split by largest remainder with ages spread evenly across each band. Other noninstitutional quarters start at 16: a shelter's younger children live there with a parent, which a room of residents of one sex cannot hold.",
+    "why": "The research file holds each place's group-quarters count by type but no ages or sex (2020 P5); P28 has three age groups for the island areas only. Nothing in the repository holds the national age and sex profile of each type.",
+    "addedBy": "claude/speed-group-quarters-population",
+    "addedAt": "2026-11-01",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The 2020 Census Demographic and Housing Characteristics tables PCO3 to PCO10 (group quarters population by sex and age for each major type, national level), fetched by a researcher and read in place of the TUNABLE shares (SOURCED).",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
     "id": "SG-GQ-room-size",
     "kind": "estimated-parameter",
     "file": "src/core2/population.ts",
