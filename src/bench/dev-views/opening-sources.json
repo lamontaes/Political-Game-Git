@@ -38,8 +38,8 @@
   },
   "rows": {
     "town.population": {
-      "made": "world-offset",
-      "by": "src/core2/gov-rules/place-population.ts worldPopulationOf: the published count moved by the world's offset (worldPopulationSpreadShare)"
+      "made": "generation",
+      "by": "src/core2/town-century.ts townCentury: the town's 1925 size from its land (seeded), then a century of births, deaths, moves and arrivals on the world's own wages and jobless rate"
     },
     "town.jobsMix": {
       "made": "generation",
@@ -344,10 +344,6 @@
       "made": "generation",
       "what": "Gender, weighted by data (own stream)",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/gov-rules/place-population.ts#worldPopulationOf": {
-      "made": "world-offset",
-      "what": "A place's population"
     },
     "src/core2/home-distance.ts#homeDistanceMiles": {
       "made": "ad-hoc-draw",
@@ -824,6 +820,38 @@
     "src/english/outline-planner.ts#drawWeighted": {
       "made": "generation",
       "what": "Which wording piece an outline uses, weighted by the speaker's pull (presentation)"
+    },
+    "src/core2/modules/disasters.ts#makeWeather": {
+      "made": "generation",
+      "what": "A season's weather in a county, from its hazard record"
+    },
+    "src/core2/modules/national-events.ts#generateMonth": {
+      "made": "generation",
+      "what": "The month's disasters elsewhere in the country, from each county's hazard record"
+    },
+    "src/core2/opening-origin.ts#oneOfParents": {
+      "made": "generation",
+      "what": "Which parent's family origin a child of a mixed couple takes"
+    },
+    "src/core2/town-century.ts#<anonymous>": {
+      "made": "generation",
+      "what": "A seeded normal draw inside the town's century (seededNormal)"
+    },
+    "src/core2/town-century.ts#groupQuartersOf": {
+      "made": "generation",
+      "what": "How many of a town's people its prisons, nursing homes, dorms and barracks hold, on the world's seeded host factor"
+    },
+    "src/core2/town-century.ts#runTown": {
+      "made": "generation",
+      "what": "A town's 1925 family origins and age shape, on the world's seeded spread"
+    },
+    "src/core2/town-century.ts#startingSize": {
+      "made": "generation",
+      "what": "A town's size in 1925, from its land, on the world's seeded spread"
+    },
+    "src/core2/town-households.ts#ageIn": {
+      "made": "generation",
+      "what": "A household member's age, drawn from the town's own ages inside the role's window"
     },
     "src/core2/condition-pack.ts#conditionLine": {
       "made": "generation",

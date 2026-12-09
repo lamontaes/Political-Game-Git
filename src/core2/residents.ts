@@ -854,8 +854,8 @@ function collapseToTwoLevelsUnplaced(
   const quartersShare =
     placeEarnings && recordedMedian > 0
       ? placeNoninstitutionalQuartersShare(
-          placeKey,
           corePlaceByKey(placeKey)?.sourceGeoid,
+          input.seed,
         )
       : 0;
   if (quartersShare > 0) stopgap("SG-GQ-place-earnings-blend");

@@ -36,7 +36,7 @@ function openingEvents(state: CoreState): void {
   const placeKey = state.placeMetadata?.placeKey;
   const placeId = placeJurisdictionId(placeKey);
   if (placeKey && placeId) {
-    const placeType = communityPlaceType(placeKey);
+    const placeType = communityPlaceType(placeKey, state.seed);
     const year = Number(state.date.slice(0, 4));
     for (const event of communityEventsFor(placeType))
       for (const y of [year - 1, year])
@@ -131,7 +131,7 @@ function bookYear(api: CoreAPI, year: number): void {
   const placeId = placeJurisdictionId(placeKey);
   if (!placeKey || !placeId) return;
   const calendar = moduleCalendar(c, COMMUNITY_EVENTS_MODULE_ID);
-  const type = communityPlaceType(placeKey);
+  const type = communityPlaceType(placeKey, c.seed);
   // stopgapId: SG-WORLD-community-event-saturday
   api.stopgap("SG-WORLD-community-event-saturday");
   for (const event of communityEventsFor(type)) {
