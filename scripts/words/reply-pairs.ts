@@ -27,7 +27,7 @@ import type { JudgedStore } from "../../src/english/judged";
 import type { RulePiece } from "../english/line-rules";
 import {
   exchangePairs,
-  playableParts,
+  sceneTalkParts,
   PARTS_DIR,
   readBankPieces,
   readLedger,
@@ -101,12 +101,12 @@ export function bankKeys(): Set<string> {
  * line, whatever the verdicts say now. A sheet's ids all belong to it.
  */
 export function knownPairs(): ReplyPair[] {
-  return distinctPairs(pairsOf(playableParts(), { everyFit: true }));
+  return distinctPairs(pairsOf(sceneTalkParts(), { everyFit: true }));
 }
 
 /** Every distinct (before, reply) pair play can offer now, given the verdicts so far. */
 export function currentPairs(): ReplyPair[] {
-  return distinctPairs(pairsOf(playableParts()));
+  return distinctPairs(pairsOf(sceneTalkParts()));
 }
 
 const bucket = (count: number) =>
@@ -437,7 +437,7 @@ export function pathSheets(
 
 /** The sheets for these options: pure of the disk apart from reading the bank and verdicts. */
 export function sheetsFor(options: SheetOptions = {}): SheetsResult {
-  const parts = playableParts();
+  const parts = sceneTalkParts();
   const text = new Map(parts.map((part) => [part.key, part]));
   const verdicts = readStore(REPLY_STORE);
   const seen = new Map<string, number>();

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { playable } from "../../../src/english/bank-parts";
 import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
 import type { BankPart } from "../../../src/english/scene-talk-words";
 import {
@@ -14,9 +13,8 @@ import { tableOf } from "../../../src/english/reply-follows";
 import { idsHash } from "../../../src/english/judged";
 import { buildTalks, observedPairs } from "../../support/scene-talk-fixture";
 
-const parts = (sceneBank as unknown as { parts: BankPart[] }).parts.filter(
-  playable,
-);
+// Every part in the bank: nothing is filtered at play time (owner, Dec 2).
+const parts = (sceneBank as unknown as { parts: BankPart[] }).parts;
 
 describe("reply pairs", () => {
   const scenes = talkScenes();
@@ -76,7 +74,7 @@ describe("reply pairs", () => {
     expect([...new Set(missed)]).toEqual([]);
   }, 300_000);
 
-  it("only lists playable pieces on both sides, and never a piece after itself", () => {
+  it("only lists pieces of the bank on both sides, and never a piece after itself", () => {
     const keys = new Set(parts.map((part) => part.key));
     for (const pair of pairs) {
       expect(keys.has(pair.before), pair.before).toBe(true);

@@ -36,7 +36,7 @@ branch: claude/pool-words-machine-part-7-saved-verdicts-for-rules-a-program-cann
 
 **Waits on.** Nothing. words-machine-part-1-tests-for-rules-that-judge-one-line and words-machine-part-2-tests-for-rules-that-judge-a-piece-in-its-spot edit data/english/line-rules.json too: merge main in before pushing.
 
-**Files.** data/english/line-rules.json, data/english/judged/, data/english/pulled.json, scripts/english/line-rules.ts, scripts/words/verdicts.ts, scripts/words/reply-pairs.ts, tests/guards/english/line-rules.test.ts, .agents/skills/words-engine/SKILL.md, .claude/skills/words-engine/SKILL.md
+**Files.** data/english/line-rules.json, data/english/judged/, data/english/awaiting-verdicts.json, scripts/english/line-rules.ts, scripts/words/verdicts.ts, scripts/words/reply-pairs.ts, tests/guards/english/line-rules.test.ts, .agents/skills/words-engine/SKILL.md, .claude/skills/words-engine/SKILL.md
 
 **Notes.** Not seen in the game (2026-11-11, second-session-2): no place (words machine, no-explaining rule), seed none, main 170bd92c: marked one no-explaining line bad, folded it, ran words:rules: pulled.json stayed empty because every judged rule is awaiting-test; only the reply rule is enforced
 

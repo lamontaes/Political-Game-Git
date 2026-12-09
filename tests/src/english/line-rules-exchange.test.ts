@@ -1,8 +1,10 @@
 /**
  * Words machine part 3: a rule that judges a line with the line it answers.
- * Each line is judged after each line it can follow; a "no" pair bars the
- * line after that line only, and the line is pulled only when it is "no"
- * after every line it can follow.
+ * Each line is judged after each line it can follow. A "no" pair goes on the
+ * rewrite queue for that pair, and the line itself breaks the rule only when
+ * it is "no" after every line it can follow. Nothing is barred at play time:
+ * the picker reads one table, the rule's own "no" verdicts (owner, Dec 2:
+ * "No, don't block. Remove. Change.").
  */
 import { describe, expect, it } from "vitest";
 import type { PartGradeLedger } from "../../../src/english/english-grades";
@@ -12,17 +14,12 @@ import {
   exchangeOutcome,
   exchangeSubjects,
   judgesExchanges,
-  pulledFileOf,
   runRules,
   type LinePair,
   type LineRule,
   type RulePiece,
 } from "../../../scripts/english/line-rules";
-import {
-  REPLY_STORE_TABLE,
-  follows,
-  withBarred,
-} from "../../../src/english/reply-follows";
+import { follows, tableOf } from "../../../src/english/reply-follows";
 
 const piece = (key: string, text: string, move: string): RulePiece => ({
   bank: "scene-talk",
@@ -106,13 +103,15 @@ describe("what a no pair does", () => {
     PAIRS,
   );
 
-  it("bars the line after that line only and keeps it in play", () => {
+  it("queues the pair after that line only and keeps the line in play", () => {
     const outcome = exchangeOutcome(
       subjects,
       store([pairId(other, promise)], [pairId(ask, promise)]),
     );
     expect(outcome.flagged.has("promise")).toBe(false);
-    expect([...outcome.barred.get("promise")!.keys()]).toEqual(["other"]);
+    expect([...outcome.judgedNoAfter.get("promise")!.keys()]).toEqual([
+      "other",
+    ]);
     expect(outcome.count).toEqual({ judged: 2, bad: 1, waiting: 1 });
   });
 
@@ -124,7 +123,10 @@ describe("what a no pair does", () => {
     expect(outcome.flagged.has("promise")).toBe(true);
   });
 
-  it("an enforced rule's bars reach the picker's table, named by rule and verdict", () => {
+  // Before Dec 2 the run barred the pair at play time. Now it only names it,
+  // for its writer to change the reply or delete it; the picker reads the
+  // rule's own "no" verdicts and nothing else.
+  it("an enforced rule queues the pair for a rewrite, named by rule and verdict, and bars nothing", () => {
     const run = runRules(
       [exchange("enforced")],
       PIECES,
@@ -133,16 +135,18 @@ describe("what a no pair does", () => {
       new Map([["commits", store([pairId(other, promise)])]]),
       PAIRS,
     );
-    expect(run.pulled).toEqual({});
-    expect(run.barred).toEqual({
+    expect(run.broken).toEqual({});
+    expect(run.judgedNoAfter).toEqual({
       promise: { other: `commits:${pairId(other, promise)}` },
     });
-    const table = withBarred(REPLY_STORE_TABLE, pulledFileOf(run).barred);
-    expect(follows("promise", "other", table)).toBe(false);
+    // The one table play reads: the rule's "no" verdicts, which this fixture
+    // store is not. Nothing the run found is added to it.
+    const table = tableOf({});
+    expect(follows("promise", "other", table)).toBe(true);
     expect(follows("promise", "ask", table)).toBe(true);
   });
 
-  it("a sample rule bars nothing and pulls nothing", () => {
+  it("a sample rule queues nothing and breaks nothing", () => {
     const run = runRules(
       [exchange("sample")],
       PIECES,
@@ -153,12 +157,12 @@ describe("what a no pair does", () => {
       ]),
       PAIRS,
     );
-    expect(run.barred).toEqual({});
-    expect(run.pulled).toEqual({});
+    expect(run.judgedNoAfter).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.sample).toEqual({ promise: ["commits"] });
   });
 
-  it("never bars a line he graded good: the rule is in conflict", () => {
+  it("never holds a line he graded good against the rule: the rule is in conflict", () => {
     const liked: PartGradeLedger = {
       ...NO_GRADES,
       parts: { promise: { good: 1, bad: 0 } } as PartGradeLedger["parts"],
@@ -171,7 +175,7 @@ describe("what a no pair does", () => {
       new Map([["commits", store([pairId(other, promise)])]]),
       PAIRS,
     );
-    expect(run.barred).toEqual({});
+    expect(run.judgedNoAfter).toEqual({});
     expect(run.conflicts).toEqual([{ key: "promise", rule: "commits" }]);
   });
 });

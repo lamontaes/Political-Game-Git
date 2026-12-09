@@ -177,7 +177,7 @@ async function types({ labels, send }, board) {
           body.append(
             el(
               "li",
-              `${line.text} [${labels.ties[line.tie]}${line.requires.length ? `; ${labels.needs}: ${line.requires.join(", ")}` : ""}${line.reach === "unreached" ? `; ${labels.reach}: no` : ""}${line.held ? `; ${labels.heldByRule}` : ""}] ${line.key}`,
+              `${line.text} [${labels.ties[line.tie]}${line.requires.length ? `; ${labels.needs}: ${line.requires.join(", ")}` : ""}${line.reach === "unreached" ? `; ${labels.reach}: no` : ""}] ${line.key}`,
             ),
           );
         more.append(body);
