@@ -451,12 +451,16 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
       disaster.hazard,
       Number(disaster.begins.slice(5, 7)),
     );
-  const homes = Math.round(
+  // The homes the hazard is expected to damage, a sliding scale: a town too
+  // small to lose a whole home still has public repairs (roads, culverts,
+  // buildings) in proportion, so the public cost reads the expected count and
+  // only the homes marked damaged are whole.
+  const expectedHomes =
     residents *
-      (damage?.damagedHomesPerResident.value ?? 0) *
-      intensity *
-      hazardFactor(api, disaster.hazard),
-  );
+    (damage?.damagedHomesPerResident.value ?? 0) *
+    intensity *
+    hazardFactor(api, disaster.hazard);
+  const homes = Math.round(expectedHomes);
   const owned = ownedHomes(api, town);
   const meanValue = owned.length
     ? owned.reduce((n, home) => n + home.valueMinor, 0) / owned.length
@@ -476,7 +480,10 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
     damagedHomes: homes,
     homeDamageMinor,
     publicCostMinor: Math.round(
-      homeDamageMinor * (damage?.publicCostPerRepairDollar.value ?? 0),
+      expectedHomes *
+        meanValue *
+        (damage?.repairShareOfValue.value ?? 0) *
+        (damage?.publicCostPerRepairDollar.value ?? 0),
     ),
     federalShare: federalPublicShare(api, statesShare),
     statesShare,
