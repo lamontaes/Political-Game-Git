@@ -8,7 +8,7 @@ How the game is built, as it is today. Written for someone who will open files b
 
 `src/core2` is the engine. It holds the world: the date, every person, every account, every office, and the record of what happened. Everything else in the repository is a client of it: the game screen, Dev mode, the story director, the English engine, the desktop shell, the tests.
 
-The old core (`src/simulation`) and the old appearance folder (`src/presentation`) were deleted on Oct 28, 2026. The opening town is built by the core's own opening files into a plain draft (`src/core2/opening-draft.ts`). `npm run old-imports` still refuses any file that imports the deleted folders; what moved and how is `docs/design/core2-porting-plan.md`.
+The old core (`src/simulation`) and the old appearance folder (`src/presentation` (removed)) were deleted on Oct 28, 2026. The opening town is built by the core's own opening files into a plain draft (`src/core2/opening-draft.ts`). `npm run old-imports` still refuses any file that imports the deleted folders; what moved and how is `docs/design/core2-porting-plan.md`.
 
 ## Building a world
 

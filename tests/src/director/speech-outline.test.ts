@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import OUTLINES from "../../../src/director/data/speech-outlines.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { outlineOf } from "../../../src/director/speech-outline";
+import TOLD from "../../../data/english/outlines.json" with { type: "json" };
 setBookkeeping(false);
 
 /** Two full clauses joined by a comma alone (a simple reader; the shared composed check replaces it once it lands on main). */
@@ -39,36 +40,21 @@ export function commaSplices(text: string): string[] {
 }
 
 describe("every speech through the one outline planner", () => {
-  it("puts how a question stands before the ask in every point shape (rule 44)", () => {
-    for (const [name, shape] of Object.entries(OUTLINES.pointShapes.shapes)) {
-      const moves = shape.moves as readonly string[];
-      const asked = moves.indexOf("ask");
-      expect(asked, name).toBeGreaterThan(-1);
-      for (const before of ["today", "figure", "question"])
-        if (moves.includes(before))
-          expect(moves.indexOf(before), `${name}: ${before}`).toBeLessThan(
-            asked,
-          );
-    }
-  });
-
-  it("has an outline row for every kind of speech, with a salutation first and a close last", () => {
-    for (const kind of [
-      "inaugural",
-      "state-of-the-union",
-      "state-of-the-state",
-      "town-address",
-      "campaign",
-      "floor",
-      "victory",
-      "concession",
-      "swearing-in",
-    ]) {
-      const row = outlineOf(kind);
-      expect(row.sections[0], kind).toBe("salutation");
-      expect(row.sections.at(-1), kind).toBe("close");
-      for (const section of row.required)
-        expect(row.sections, kind).toContain(section);
+  it("has a planner row and an outline row for every kind of speech, with a greeting first and a close last", () => {
+    for (const kind of Object.keys(OUTLINES.kinds)) {
+      outlineOf(kind);
+      const row = TOLD.kinds[kind as keyof typeof TOLD.kinds] as
+        | { sections: readonly { name: string; required?: boolean }[] }
+        | undefined;
+      expect(row, kind).toBeTruthy();
+      const names = row!.sections.map((section) => section.name);
+      expect(names[0], kind).toBe("greeting");
+      expect(names.at(-1), kind).toBe("close");
+      for (const section of ["greeting", "close"])
+        expect(
+          row!.sections.find((row) => row.name === section)?.required,
+          `${kind} ${section}`,
+        ).toBe(true);
     }
     expect(outlineOf("inaugural").numberedAsks).toBe(false);
     expect(outlineOf("inaugural").ownRecord).toBe(false);

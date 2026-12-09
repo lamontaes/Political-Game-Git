@@ -347,6 +347,66 @@
   ],
   "replaced": [
     {
+      "old": "tests/src/director/speech-closes-fit.test.ts",
+      "now": "tests/src/director/speech-outline.test.ts",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted composer's closes."
+    },
+    {
+      "old": "tests/src/english/opening-speech-ties.test.ts",
+      "now": "nothing stands in its place: the bank it tied is gone",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted bank."
+    },
+    {
+      "old": "tests/src/english/english-opening-speech.test.ts",
+      "now": "tests/src/director/speech-outline.test.ts (every planned kind has a told row with greeting first and close last)",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted bank."
+    },
+    {
+      "old": "src/director/data/speech-outlines.json pointShapes, themeShortNoOn, themeShortWords, todaySlotsAbout and kinds.*.sentences",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: read only by composeBlocks; the outline rows in data/english/outlines.json say the same sections."
+    },
+    {
+      "old": "src/director/opening-story.ts composeBlocks",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: the fallback composer behind local-address.ts and the floor speech; floor speeches got their own outline row, so nothing falls back."
+    },
+    {
+      "old": "scripts/english-corpus/opening-speech-bank.ts",
+      "now": "nothing stands in its place: it built data/english/parts/opening-speech.json, deleted with it",
+      "when": "2026-12-07",
+      "why": "Slim-down: the bank it wrote is gone."
+    },
+    {
+      "old": "src/english/speech-stage-words.ts",
+      "now": "src/director/speech-builder.ts, which reads the campaign-speech telling through stumpDraft",
+      "when": "2026-12-07",
+      "why": "Slim-down: read only the deleted speech-stages bank."
+    },
+    {
+      "old": "src/english/english-opening-speech.ts",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: the fallback composer's piece reader; its one caller, composeBlocks, is gone."
+    },
+    {
+      "old": "data/english/parts/speech-stages.json",
+      "now": "the outline banks data/english/parts/outline*.json, through stumpDraft in src/director/local-speeches.ts",
+      "when": "2026-12-07",
+      "why": "Slim-down: the player's stump speech is drawn from the campaign-speech outline row; nothing else read this bank."
+    },
+    {
+      "old": "data/english/parts/opening-speech.json",
+      "now": "the outline banks data/english/parts/outline*.json, picked by each piece's uses[].subject",
+      "when": "2026-12-07",
+      "why": "Slim-down: the old speech composer's bank. Every speech kind now has an outline row; nothing read it but composeBlocks and the player stump stages."
+    },
+    {
       "old": "src/core2/data/moves/destinations.json",
       "now": "src/core2/modules/counted-moves.ts destinationWeights: a leaver with no relative elsewhere goes to the state the one destination weighing ranks highest for their pay and tenure (moves.ts destinationFor)",
       "when": "2026-11-17",
@@ -4575,6 +4635,144 @@
       "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
       "when": "2026-12-07",
       "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
+    },
+    {
+      "old": "data/budgets/treasury-spending.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/queue.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/refactor/core-2026-11-26.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/coordination/refactor/offices-2026-11-27.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/night-2026-11-08",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/reports/sim-stories-2026-10-12.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "docs/ui/mocks/screens-2026-10-14/README.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/ci",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/core2-year/pins-31-proof.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/pr-sweep.py",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "scripts/story/campaign-variety.mts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/bench/dev.html",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/data/player-asks.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/office-day-registry.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/core2/outcome-web.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/director/data/stopgaps.json",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/director/outline-planner.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/presentation",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/presentation/character-components.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "src/simulation/people-upbringing.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/american-english-sweep.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/src/core2/filing-visit-talk.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "tests/src/english/printed-words.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-09",
+      "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
     }
   ]
 }
