@@ -8,7 +8,7 @@
     "https://www.nga.org/governors/"
   ],
   "license": "Congress and Open States data are public domain (CC0); governors' names are facts read from NGA pages and only their hashes are kept.",
-  "coverage": "Congress (all current members), 50 governors (National Governors Association, via data/source/electoral-calibration-2024) and current state legislators in 52 jurisdictions from Open States. Other statewide officers are not yet included.",
+  "coverage": "Congress (all current members), 50 governors (National Governors Association, https://www.nga.org/governors/) and current state legislators in 52 jurisdictions from Open States. Other statewide officers are not yet included.",
   "hashes": [
     "000e5cbdbe61b46d",
     "0018085a74ad2f75",

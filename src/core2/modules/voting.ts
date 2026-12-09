@@ -2526,9 +2526,9 @@ export function fileStandingCandidates(api: CoreAPI, contestId: string): void {
 /** A contest's right two-party share: its places' votes-weighted lean, the town's own where none is counted. */
 export function contestRightShare(api: CoreAPI, contest: ContestRow): number {
   const { places } = basePlaces(api, contest);
-  const votes = places.reduce((s, p) => s + p.votes2024, 0);
+  const votes = places.reduce((s, p) => s + p.votes, 0);
   return votes
-    ? places.reduce((s, p) => s + p.votes2024 * p.rightShare, 0) / votes
+    ? places.reduce((s, p) => s + p.votes * p.rightShare, 0) / votes
     : (1 + townLean(api)) / 2;
 }
 
@@ -4857,7 +4857,7 @@ function racePlaces(
             name: "the rest of the town",
             eligible: rest,
             rightShare: (1 + townLean(api)) / 2,
-            votes2024: 0,
+            votes: 0,
             source: `The town's population (${String(api.state.placeMetadata.referencePopulation)}) past its named and counted residents, at their adult and citizen shares`,
             inTown: true,
             local: true,
@@ -4903,7 +4903,7 @@ function publicReasons(
   const key = `${api.state.date}|${contest.id}|${filings.map((f) => f.id).join(",")}`;
   if (byKey.has(key)) return byKey.get(key)!;
   const { places } = basePlaces(api, contest);
-  const votes = places.reduce((s, p) => s + p.votes2024, 0);
+  const votes = places.reduce((s, p) => s + p.votes, 0);
   const right = contestRightShare(api, contest);
   const seat = contest.incumbentTermId
     ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
@@ -6571,9 +6571,9 @@ export function electoralCollege(
             statePlaces(key.slice(3), api.state.seed),
           )
         : [];
-    const votes = places.reduce((s, b) => s + b.votes2024, 0);
+    const votes = places.reduce((s, b) => s + b.votes, 0);
     const lean = votes
-      ? places.reduce((s, b) => s + b.votes2024 * b.rightShare, 0) / votes
+      ? places.reduce((s, b) => s + b.votes * b.rightShare, 0) / votes
       : 0.5;
     const field = town?.inputs.length
       ? town.inputs
@@ -7098,9 +7098,8 @@ function worldRacePlaces(api: CoreAPI, race: Race): readonly ElectoratePlace[] {
   if (race.office === "us-house") {
     const place = housePlace(usps, race.code, api.state.seed);
     if (place) return [place];
-    // A delegate's seat with no House vote on record (a territory): the
-    // place at its 2024 delegate race's lean, sized by the votes it cast.
-    const delegate = statePlaces(usps, api.state.seed, 1)[0];
+    // A delegate's seat the century does not count: the whole territory.
+    const delegate = statePlaces(usps, api.state.seed)[0];
     return delegate ? [delegate] : [];
   }
   // A seat the whole state elects (a senator, a governor, an attorney
@@ -7382,9 +7381,9 @@ function decide(
   // Each place at the lean the world keeps for it: its own last result carried forward.
   const places = keptPlaces(api, race.usps, worldRacePlaces(api, race));
   const date = api.state.date;
-  const votesAt2024 = places.reduce((s, b) => s + b.votes2024, 0);
+  const votesAt2024 = places.reduce((s, b) => s + b.votes, 0);
   const lean = votesAt2024
-    ? places.reduce((s, b) => s + b.votes2024 * b.rightShare, 0) / votesAt2024
+    ? places.reduce((s, b) => s + b.votes * b.rightShare, 0) / votesAt2024
     : (places[0]?.rightShare ??
       0.5 + side * campaignParameter("legislativeSeatMargin"));
   const cycle = electionCycle(date);

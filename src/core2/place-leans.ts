@@ -229,10 +229,10 @@ export function keptPlaces<
 /** A state's whole right share as its places' kept leans give it, weighted as the published share is; null where the state has no counted place. */
 export function keptStateRightShare(api: CoreAPI, usps: string): number | null {
   const places = keptPlaces(api, usps, statePlaces(usps, api.state.seed));
-  const votes = places.reduce((sum, place) => sum + place.votes2024, 0);
+  const votes = places.reduce((sum, place) => sum + place.votes, 0);
   return votes
     ? places.reduce(
-        (sum, place) => sum + place.votes2024 * place.rightShare,
+        (sum, place) => sum + place.votes * place.rightShare,
         0,
       ) / votes
     : null;

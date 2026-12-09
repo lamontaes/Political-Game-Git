@@ -132,8 +132,6 @@ export {
   senateSides,
   stateRightShare,
   worldRoster,
-  worldSeatParty,
-  worldSwing,
 } from "../electorate-places";
 /** The century before day one (electorate-century.ts), for the engines that seat and record its result. */
 export {

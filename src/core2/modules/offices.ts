@@ -100,7 +100,6 @@ import {
   senateClassNext,
   townBodyParties,
   townRightShare,
-  worldSeatParty,
 } from "./elections";
 
 /** A House seat's district code from its id (`seat:<state>:us-house:<district>`), null at large. */
@@ -1049,7 +1048,7 @@ export function seatTerm(api: CoreAPI, input: SeatTermInput): TermRow {
 /**
  * The offices with each seat held by the party that holds it in this world: the party the
  * century before day one left in it where the century runs the seat (electorate-century.ts: the
- * presidency and Congress so far), else the seat's own record moved by the world's swing. A
+ * presidency and Congress so far), else the seat's own record. A
  * Senate seat the century runs is up in its own class's next year.
  */
 function worldParties(
@@ -1066,9 +1065,7 @@ function worldParties(
           : undefined;
       return {
         ...seat,
-        party:
-          centurySeatParty(seed, date, entry.office, seat) ??
-          worldSeatParty(seed, entry.office, seat),
+        party: centurySeatParty(seed, date, entry.office, seat) ?? seat.party,
         ...(member
           ? { electionYear: senateClassNext(member.senateClass, date) }
           : {}),
@@ -3036,11 +3033,7 @@ export type { OfficeLevel } from "../offices-local";
 /** A government's title as people say it, read through the executive family's entry. */
 export { partySide } from "../party-sides";
 export { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
-export {
-  CORPUS,
-  worldWinnerShare,
-  type PastRace,
-} from "../offices-past-results";
+export { worldWinnerShare } from "../offices-past-results";
 
 const ticketPlaces = (
   stateOfficesResearch as unknown as {
