@@ -227,7 +227,7 @@ export function openingBenefitRows(
       ),
     );
   if (!SHAPES.snapMaximum.notCovered.places.includes(place)) {
-    const sizes = snapAllotments(seed);
+    const sizes = snapAllotments(seed, startedAt);
     out.push(
       row(
         "federal",
@@ -320,13 +320,16 @@ function medicaidMatchPercent(
  * the world's own food prices on its first day, and each size as a share of it.
  * stopgapId: SG-LAWS-snap-maximum-food-plan
  */
-function snapAllotments(seed: string): {
+function snapAllotments(
+  seed: string,
+  startedAt: string,
+): {
   readonly byHouseholdSize: Readonly<Record<string, number>>;
   readonly additionalPerson: number;
 } {
   const food = worldMonthlyHouseholdLivingCosts(
     seed,
-    "national",
+    startedAt,
     4,
   ).categories.find((row) => row.key === "food");
   if (!food) throw new Error("The world's living costs have no food.");
