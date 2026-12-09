@@ -15,7 +15,7 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { metricsView } from "../../../src/bench/metrics";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -40,11 +40,11 @@ describe("the town's labor market a year before the start", () => {
       const drawn = drawPlace(SEED, `labor-past:${draw}`);
       // Fourteen months of a big place do not fit the case's limit (a played
       // year of Washington, D.C. took over 700 s): a place over the size the
-      // limit was measured at is named and passed over, read from its published
+      // limit was measured at is named and passed over, read from this world's own
       // population before any world is built.
       const geoid = corePlaceByKey(drawn.key)?.sourceGeoid;
       const people = geoid
-        ? publishedPlaceReferencePopulation(geoid)?.value
+        ? placeReferencePopulation(geoid, drawn.seed)?.value
         : undefined;
       if (people !== undefined && people > MAX_PEOPLE) {
         tried.push(

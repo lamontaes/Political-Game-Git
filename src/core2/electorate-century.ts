@@ -1295,7 +1295,7 @@ function openingLocal(
   const usps = stateKey.slice(3);
   const town = townEligibleVoters(placeKey, usps, seed);
   const counties = publishedStatePlaces(usps, seed);
-  for (const office of localOfficesForPlace(placeKey)) {
+  for (const office of localOfficesForPlace(placeKey, seed)) {
     if (!office.elected) continue;
     const officeKey = office.id.slice("office:".length);
     const whole =

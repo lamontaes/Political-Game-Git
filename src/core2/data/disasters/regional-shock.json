@@ -1,12 +1,18 @@
 {
-  "about": "How a disaster lowers the struck state's jobs for its recovery (Nation, Nov 8, 2026). Read by src/core2/modules/national-events.ts (the size) and src/core2/modules/regional.ts (the fade). The size follows where the federal aid per resident of the struck counties stands between the 90th and the 99th percentile of the disasters in FEMA's record (the research's ends of the ramp), and the recovery runs the same effect years as the town's disasters (src/core2/data/disasters/severity.json).",
+  "about": "How a disaster lowers the struck state's jobs for its recovery (Nation, Nov 8, 2026). Read by src/core2/national-disaster-record.ts (the size) and src/core2/modules/regional.ts (the fade). The loss slides with the homes the disaster damaged per resident of the counties it struck, as a share of the damage at which research finds the worst loss, and with the struck counties' share of the state; the recovery runs the same effect years as the town's disasters (src/core2/data/disasters/severity.json).",
   "jobsLossAtWorstShare": {
-    "role": "level",
     "value": 0.015,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "source": "Roth Tran and Wilson 2023, The Local Economic Impact of Natural Disasters (FRBSF Working Paper 2020-34), p. 25 to 26: 'a disaster with damages p.c. equal to the 99th percentile causes population to decline by roughly 1.5% after eight years.' Jobs are taken to follow population one for one in the struck counties. The loss is the worst disaster's, scaled by the aid ramp and by the struck counties' share of the state.",
+    "source": "Roth Tran and Wilson 2023, The Local Economic Impact of Natural Disasters (FRBSF Working Paper 2020-34), p. 25 to 26: 'a disaster with damages p.c. equal to the 99th percentile causes population to decline by roughly 1.5% after eight years.' Jobs are taken to follow population one for one in the struck counties.",
     "estimatedFrom": "Population response of the struck county at the most severe damages, taken as the jobs response.",
     "spread": [0.005, 0.03]
+  },
+  "worstDamagedHomesPerResident": {
+    "value": 0.3278,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "source": "Roth Tran and Wilson 2023, p. 25 to 26 (the 99th percentile of damages per capita), measured on FEMA's household figures: the 99th percentile of the homes FEMA inspected as damaged per resident, over 9,654 town rows of disasters declared since 2020 that match one Census place of their state by name (Census Vintage 2025 estimate).",
+    "estimatedFrom": "The damage at which jobsLossAtWorstShare holds; the loss slides in a straight line below and above it (nothing flips at a threshold)."
   }
 }

@@ -33,6 +33,7 @@ import {
 import type { GovernmentUnitIdentity } from "./reference/government-units";
 import { countyDisplayName } from "./business-names";
 import { governmentProperName } from "./government-proper-name";
+import { placePopulation } from "./gov-rules/place-population";
 
 /**
  * The place as its body's name says it: a town's, village's or city's class
@@ -234,7 +235,10 @@ function municipalBodyName(unit: GovernmentUnitIdentity): string {
   return `${proper} ${bodyNames.municipal.value}`;
 }
 
-function cityOffices(unit: GovernmentUnitIdentity): OfficeInput[] {
+function cityOffices(
+  unit: GovernmentUnitIdentity,
+  seed: string,
+): OfficeInput[] {
   const offices: OfficeInput[] = [];
   const body = localGoverningBodyRules(unit);
   if (
@@ -284,7 +288,9 @@ function cityOffices(unit: GovernmentUnitIdentity): OfficeInput[] {
           }
         : {}),
     });
-  const chief = localChiefExecutiveRules(unit);
+  const chief = localChiefExecutiveRules(unit, (geoid) =>
+    placePopulation(geoid, seed),
+  );
   const vice = chief ? localViceMayorRules(unit) : null;
   const law = islandVacancyLaw(unit);
   if (chief)
@@ -468,12 +474,16 @@ function boardOffices(
   return offices;
 }
 
-/** Every local office whose seats cover the place. */
-export function localOfficesForPlace(placeKey: string): readonly OfficeInput[] {
+/** Every local office whose seats cover the place; the town's size, which
+ * decides how a large city's mayor is chosen, is the world's own (seed). */
+export function localOfficesForPlace(
+  placeKey: string,
+  seed: string,
+): readonly OfficeInput[] {
   const place = corePlaceByKey(placeKey);
   const units = placeLocalGovernmentUnits(place);
   return [
-    ...units.municipal.flatMap(cityOffices),
+    ...units.municipal.flatMap((unit) => cityOffices(unit, seed)),
     ...units.townships
       .slice(0, 1)
       .flatMap((unit) => boardOffices(unit, "township")),
