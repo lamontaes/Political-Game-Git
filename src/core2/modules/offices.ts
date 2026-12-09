@@ -132,6 +132,7 @@ import {
   isOutsideOffice,
   officeById,
   servingTermsOf,
+  servingTermsOfOffice,
   table,
 } from "../offices-reads";
 export {
@@ -144,7 +145,10 @@ export {
   seatsOfOffices,
   servingTerms,
   servingTermsOf,
+  servingTermsOfOffice,
+  servingTermsOnSeat,
   termById,
+  termOnSeat,
   termsOfPerson,
   townSeats,
 } from "../offices-reads";
@@ -595,35 +599,6 @@ export function allTerms(api: CoreAPI): readonly TermRow[] {
 export function termCount(api: CoreAPI): number {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return 0;
   return table(api, "terms").size;
-}
-
-/** The terms serving in one office (every seat of it). */
-export function servingTermsOfOffice(
-  api: CoreAPI,
-  officeId: string,
-): readonly TermRow[] {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
-  return table(api, "terms").query("byOfficeStatus", [
-    officeId,
-    "serving",
-  ]) as unknown as TermRow[];
-}
-
-/** The terms serving on one seat (one, once the seat is held; none while it is vacant). */
-export function servingTermsOnSeat(
-  api: CoreAPI,
-  seatId: string,
-): readonly TermRow[] {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
-  return table(api, "terms").query("bySeatStatus", [
-    seatId,
-    "serving",
-  ]) as unknown as TermRow[];
-}
-
-/** The term serving on a seat, or undefined where the seat is vacant. */
-export function termOnSeat(api: CoreAPI, seatId: string): TermRow | undefined {
-  return servingTermsOnSeat(api, seatId)[0];
 }
 
 /** The terms a seat's holders have left (a seat's history, newest by end date), none where the seat never had a holder. */
@@ -2341,12 +2316,9 @@ function viceMayorSuccessor(
   ) as unknown as (OfficeInput & { vacancyRule: VacancyRule }) | undefined;
   if (office?.vacancyRule.successor !== "vice-mayor") return null;
   const viceOffice = `office:${office.jurisdiction}:vice-mayor`;
-  const vice = (
-    table(api, "terms").query("byOfficeStatus", [
-      viceOffice,
-      "serving",
-    ]) as unknown as TermRow[]
-  ).find((term) => term.personId && term.personId !== input.previous.personId);
+  const vice = servingTermsOfOffice(api, viceOffice).find(
+    (term) => term.personId && term.personId !== input.previous.personId,
+  );
   if (!vice?.personId) return null;
   const citation = office.vacancyRule.citation ?? office.source;
   return {

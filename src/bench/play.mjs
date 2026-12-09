@@ -69,7 +69,6 @@ import { lockLabel, lockToggle } from "./ui/lock.mjs";
 import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
-import { recordScreen } from "./ui/screen.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass, tvSet } from "./ui/tv-set.mjs";
@@ -3404,23 +3403,34 @@ const sheets = {
       // Only the living can be carried on as.
       .filter((p) => p.alive !== false)
       .filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i);
-    // The one who died, then each living person they can carry on as: a name
-    // opens that life.
-    return recordScreen({
-      sections: [
+    // The one who died heads the list of each living person they can carry on as; a name
+    // opens that person's card, and Play opens that life.
+    let request = 0;
+    return rosterScreen({
+      title: `${me.card.name} †`,
+      className: "handoff",
+      groups: [
         {
-          items: [
-            { fact: [me.card.name, "†"] },
-            {
-              people: people.map((p) => ({
-                name: p.name,
-                note: p.why,
-                onOpen: () => playAs(p.id),
-              })),
-            },
-          ],
+          entries: people.map((p) => ({
+            key: p.id,
+            label: p.name,
+            aside: p.why,
+          })),
         },
       ],
+      render: async (entry) => {
+        const mine = ++request;
+        const built = await personCardNode(
+          { personId: entry.key, name: entry.label },
+          () => mine === request,
+        );
+        const play = makeButton({
+          className: "action primary",
+          textContent: controls.handoff.play,
+        });
+        play.addEventListener("click", () => playAs(entry.key));
+        return [...(built ? [built.node] : []), buttonRow(play)];
+      },
     });
   },
   // How the place is doing (owner, Nov 5, ruling 23: "Keep it, call it Metrics"): plain numbers,
@@ -5916,7 +5926,7 @@ async function openSheet(tab) {
   // A screen is as tall as what it holds (owner, Oct 27: "so much dead space");
   // the calendar, the people web and two-column readers fill the window.
   // A screen that ends under its content fits; one that flows in columns or
-  // lays its sections out in a grid (Politics, Budgets) takes the window.
+  // lays its sections out side by side (Politics, Budgets) takes the window.
   $("sheet").style.minHeight = "";
   $("sheet").style.minWidth = "";
   $("sheet").classList.toggle(
@@ -5924,7 +5934,7 @@ async function openSheet(tab) {
     !["calendar", "people", "watch", "bills"].includes(tab) &&
       !$("sheet-body").classList.contains("cols") &&
       !$("sheet-body").querySelector(
-        ".screen-grid, .split-screen:not(.single.government-screen)",
+        ".split-screen:not(.single.government-screen)",
       ),
   );
   // Bills end under their content, up to the window's height (CTO, Nov 24: the panel fits its content).

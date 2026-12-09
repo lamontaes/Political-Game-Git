@@ -277,34 +277,6 @@
       "elements": ["first-day-of-school-in-a-homemade-dress"]
     },
     {
-      "key": "journal.school-line-started.i-attended-school",
-      "move": "school-line-started",
-      "kind": "spoken",
-      "text": "I attended {school}.",
-      "uses": [
-        {
-          "move": "school-line-started",
-          "subject": "school",
-          "role": "line",
-          "choice": "started",
-          "journal": [
-            {
-              "kindPrefix": "school:",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": ["first-day-of-school-in-a-homemade-dress"]
-    },
-    {
       "key": "journal.school-line-started.i-was-enrolled-at-school",
       "move": "school-line-started",
       "kind": "spoken",
@@ -1892,34 +1864,6 @@
       "move": "home-line-moved",
       "kind": "spoken",
       "text": "We moved back to {place}.",
-      "uses": [
-        {
-          "move": "home-line-moved",
-          "subject": "home",
-          "role": "line",
-          "choice": "moved",
-          "journal": [
-            {
-              "kindPrefix": "moved",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "tag": {
-        "move": "tell",
-        "key": "departure"
-      },
-      "elements": ["a-move-told-by-its-reason-and-how-they-went"]
-    },
-    {
-      "key": "journal.home-line-moved.i-came-to-place",
-      "move": "home-line-moved",
-      "kind": "spoken",
-      "text": "I came to {place}.",
       "uses": [
         {
           "move": "home-line-moved",

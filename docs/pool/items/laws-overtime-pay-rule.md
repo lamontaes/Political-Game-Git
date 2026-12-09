@@ -34,8 +34,8 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/data/laws/starting-law.json, src/core2/work-state.ts, src/core2/work-pay-period.ts, src/core2/modules/work.ts, src/core2/overtime-pay.test.ts (new)
+**Files.** src/core2/work-state.ts, src/core2/work-pay-period.ts, src/core2/modules/work.ts, src/core2/overtime-pay.test.ts (new)
 
-**Notes.** Split from core-stopgap-work-prototype-pay-projection by pool feeder Oct 20; the stand-in research (docs/research/stand-in-figures-2026-10-12.md) notes the DOL state payday and overtime pages as the source.
+**Notes.** Split from core-stopgap-work-prototype-pay-projection by pool feeder Oct 20; the stand-in research (docs/research/stand-in-figures-2026-10-12.md) notes the DOL state payday and overtime pages as the source. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 **Notes (Fable B, Nov 10, depth sweep).** Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10). It would have added overtime and salaried pay to the work engine with a new law series; no overtime law is on the bill menu today and no ruling asks for one.

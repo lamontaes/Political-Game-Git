@@ -1,6 +1,5 @@
 /**
- * The owner's grades, read by the English engine (00s P3: "grades are DATA
- * the engine reads").
+ * The owner's grades, as the record of what he said about each line.
  *
  * The owner's grades come from his voice notes on played scenes, or from the
  * grade control in play, as one grade file per set in `data/english/grades/`.
@@ -11,10 +10,13 @@
  *     { "i": 4, "grade": "BAD", "note": "...", "parts": ["journal.vote.b"] } ] }
  *
  * `scripts/dialogue-batch/apply-grades.ts` folds every grade file into one
- * ledger, `data/english/part-grades.json`, counted per part key. The engine
- * reads that ledger here: a part the owner graded BAD or FIX, and never GOOD,
- * is held back, so the next line comes from another part of the same bank.
- * Nothing is reworded; a held part is simply not chosen.
+ * ledger, `data/english/part-grades.json`, counted per part key.
+ *
+ * Nothing reads the ledger at play time (owner, Dec 2: "No, don't block.
+ * Remove. Change. This is how we get bloat."). A line he failed is changed in
+ * place or deleted from its bank by that bank's writer, so a part still in a
+ * bank that he graded BAD or FIX and never GOOD is a defect: `gradedBad` is
+ * what the grading tooling and the build check read to name it.
  *
  * Pure: reads data, never the world.
  */
@@ -64,18 +66,20 @@ export interface PartGradeLedger {
 export const PART_GRADES = ledgerFile as PartGradeLedger;
 
 /**
- * Whether the owner's grades hold a part back.
+ * Whether the owner failed a part: it is his to delete or change, and a part
+ * still in a bank that this names fails the build
+ * (`tests/guards/english/line-rules.test.ts`). Nothing filters it in play.
  *
- * With an axis, the part is held on that axis when it was graded BAD or FIX
+ * With an axis, the part failed on that axis when it was graded BAD or FIX
  * there and never GOOD there; its grades on other axes do not count.
  *
  * Without an axis: a part graded BAD or FIX on a line of its own, and never
- * GOOD, is held. A part that only shared graded lines with other parts is
- * held once two such lines were BAD or FIX and none was GOOD, so one bad
- * neighbor does not sink a part that may be fine. A part graded on axes is
- * also held when every axis it was graded on is BAD or FIX and none is GOOD.
+ * GOOD, failed. A part that only shared graded lines with other parts failed
+ * once two such lines were BAD or FIX and none was GOOD, so one bad neighbor
+ * does not sink a part that may be fine. A part graded on axes also failed
+ * when every axis it was graded on is BAD or FIX and none is GOOD.
  */
-export function heldByGrades(
+export function gradedBad(
   partKey: string,
   ledger: PartGradeLedger = PART_GRADES,
   axis?: string,

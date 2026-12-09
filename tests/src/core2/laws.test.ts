@@ -9,7 +9,6 @@
  * wage's effective date.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
 import { buildPopulation } from "../../../src/core2/population";
@@ -27,6 +26,8 @@ import { resolveLawInForce } from "../../../src/core2/laws-in-force";
 import {
   lawChainForPlace,
   openingAmountRows,
+  startingCalibrationRows,
+  startingLawRows,
   type LawRowInput,
 } from "../../../src/core2/laws-starting";
 import "../../../src/core2/electorate-century";
@@ -39,20 +40,8 @@ const START = "2026-01-05";
 const seed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`laws:${Date.now()}`).digest("hex");
-const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
-const research = {
-  localWage: json(
-    "data/research/laws/local-starting-law/local-minimum-wage.json",
-  ),
-  sales: json("data/research/laws/local-starting-law/sales-tax.json"),
-  property: json(
-    "data/research/laws/local-starting-law/property-tax-effective.json",
-  ),
-  snap: json("data/research/laws/local-starting-law/snap-maximums.json"),
-  medicaid: json("data/research/laws/local-starting-law/medicaid-match.json"),
-};
 
-/** A series' opening value at a level, as this world's century left it (null: none). */
+/** A series' opening value at a place, as this world's century and its first day left it (null: none). */
 function centuryValue(place: string, series: string): number | null {
   return (
     openingAmountRows(seed, place, START).find((r) => r.series === series)
@@ -87,53 +76,37 @@ function world(placeKey: string, startedAt = START) {
   return core;
 }
 
-const on = (
-  row: {
-    effectiveDate?: string;
-    operativeAt?: string;
-    endDateExclusive?: string | null;
-  },
-  date: string,
-) =>
-  (row.effectiveDate ?? row.operativeAt)! <= date &&
-  (row.endDateExclusive == null || date < row.endDateExclusive);
-
 /** What each level's source says (the century or a research file), read independently of the module. */
 function expectedFromResearch(placeKey: string) {
   const chain = lawChainForPlace(placeKey);
   const state = chain.stateKey;
-  const county = chain.countyGeoids[0];
-  const geoid = chain.levels.at(-1)!.jurisdiction.slice("place:".length);
-  const sales = research.sales.places[state];
-  const sample = sales.samples.find(
-    (s: { censusPlaceGeoid?: string }) => s.censusPlaceGeoid === geoid,
-  );
-  const snapRows = (research.snap.places[state] ?? []) as {
-    effectiveDate: string;
-    endDateExclusive: string;
-    maximumByHouseholdSize: Record<string, number>;
-  }[];
-  const medicaidRows = (research.medicaid.places[state] ?? []) as {
-    effectiveDate: string;
-    endDateExclusive: string;
-    value: number;
-  }[];
+  // The county's and town's own taxes are the world's opening draw (laws-starting-local.ts).
+  const opening = startingLawRows(chain, seed, START);
+  const atLevel = (series: string, level: string) =>
+    opening.find(
+      (r) =>
+        r.series === series &&
+        r.level === level &&
+        chain.levels.some((l) => l.jurisdiction === r.jurisdiction),
+    ) ?? null;
+  // A local tax is levied by the one local government that governs the town.
+  const localRow = (series: string) =>
+    ["city", "township", "county"]
+      .map((level) => atLevel(series, level))
+      .find((row) => row !== null) ?? null;
   return {
     chain,
     stateIncomeTop: centuryValue(state, "income-tax"),
     federalIncomeTop: centuryValue("US", "income-tax"),
     salesState: centuryValue(state, "sales-tax"),
-    salesLocal: sample
-      ? Math.round((sample.combinedRate - sales.stateRate) * 10000) / 10000
-      : sales.localAllowed
-        ? sales.avgLocalRate
-        : undefined,
-    property:
-      county && research.property.counties[county] !== undefined
-        ? research.property.counties[county]
-        : research.property.states[state]?.rate,
-    snap: snapRows.find((r) => on(r, START))?.maximumByHouseholdSize["1"],
-    medicaid: medicaidRows.find((r) => on(r, START))?.value,
+    salesLocal: localRow("sales-tax"),
+    incomeLocal: localRow("income-tax"),
+    grantsLocalIncomeTax:
+      atLevel("local-income-tax-authority", "state")?.value ?? null,
+    property: startingCalibrationRows(chain, seed, START)[0]?.value,
+    // The SNAP maximum and the Medicaid match apply there by the world's own food prices and pay.
+    snap: centuryValue(state, "snap-maximum") ?? undefined,
+    medicaid: centuryValue(state, "medicaid-match") ?? undefined,
   };
 }
 
@@ -171,11 +144,33 @@ function checkPlace(placeKey: string) {
       income.levels.find((l) => l.level === "state")?.row?.value,
     );
   }
-  // Sales tax: the century's state rate and the place's local rate (sampled or the state average).
+  // Sales tax: the century's state rate and the town's own opening local rate,
+  // which stands only beside a state sales tax.
   expect(level("sales-tax", "state") ?? null).toBe(want.salesState);
-  if (want.salesLocal !== undefined)
-    expect(level("sales-tax", "city")).toBe(want.salesLocal);
-  // Property tax: the county's effective rate, or the state's.
+  if (want.salesLocal)
+    expect(level("sales-tax", want.salesLocal.level)).toBe(
+      want.salesLocal.value,
+    );
+  for (const name of ["city", "township", "county"])
+    if (name !== want.salesLocal?.level)
+      expect(level("sales-tax", name) ?? null).toBeNull();
+  if (!want.salesState) expect(want.salesLocal).toBeNull();
+  // A local income tax stands only where the state grants the power and taxes income.
+  expect(level("local-income-tax-authority", "state")).toBe(
+    want.grantsLocalIncomeTax,
+  );
+  if (want.incomeLocal)
+    expect(level("income-tax", want.incomeLocal.level)).toBe(
+      want.incomeLocal.value,
+    );
+  for (const name of ["city", "township", "county"])
+    if (name !== want.incomeLocal?.level)
+      expect(level("income-tax", name) ?? null).toBeNull();
+  if (want.incomeLocal !== null) {
+    expect(want.grantsLocalIncomeTax).toBe(1);
+    expect(want.stateIncomeTop ?? 0).toBeGreaterThan(0);
+  }
+  // Property tax: the world's opening rate on a home where the town lies.
   if (want.property !== undefined)
     expect(lawInForce(api, "property-tax").value).toBe(want.property);
   // Benefits.
