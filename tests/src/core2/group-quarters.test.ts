@@ -28,10 +28,11 @@
  * it with `drawPlace`'s accept tests, so a red came and went with the draw.
  * The places were found once by running the old draw at seeds pin-gq-0 to
  * pin-gq-2 (Brewer at pin-gq-0). Muscatine, Iowa (pin-gq-1's third draw)
- * holds a group-quarters home neither opened nor admitted on the Train at
- * f26c10de (item tests-group-quarters-room-neither-opened-nor-admitted; the
- * fault moves between places as the code changes), an expected failure
- * (it.fails) that names its item. Holden, West Virginia (the institution
+ * held a group-quarters home neither opened nor admitted on the Train at
+ * f26c10de (item tests-group-quarters-room-neither-opened-nor-admitted): a
+ * household admitted from the waiting list and later filled in as a full
+ * household, which the test looked for only among counted ones (cause found
+ * Dec 9, 2026; the test now looks in both). Holden, West Virginia (the institution
  * draw at pin-gq-0) is the case of item tests-group-quarters-met-room-
  * returns-without-group-tenure: a room met on day one, returned to the
  * counts and filled in again later in the year has no counted record, which
@@ -171,7 +172,6 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
         "699ba32e2ba2dbfca445ba8ce32f5b6b504de63eb4b81c18db5aa95b075ca764",
       filingCheck: false,
       institutions: false,
-      fails: "tests-group-quarters-room-neither-opened-nor-admitted",
     },
     // Red at f26c10de, green at 800ae520, red again on the Train at
     // 6e9df72b (Nov 16).
