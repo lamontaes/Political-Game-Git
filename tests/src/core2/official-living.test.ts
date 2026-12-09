@@ -13,7 +13,6 @@ import {
   type TermRow,
 } from "../../../src/core2/modules/offices";
 import { OFFICIAL_PAY_MODULE_ID } from "../../../src/core2/modules/official-pay";
-import { placeStateKey } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 
@@ -71,7 +70,7 @@ it(`seated officials keep a household and spend it in ${place.name}, seed ${seed
   // The everyday basket without a home, for one person where they live.
   const basket = householdDailyCostMinor({
     seed: core.seed,
-    stateKey: placeStateKey(sample.placeId),
+    startedAt: core.startedAt,
     size: 1,
     rent: null,
     parameter: (key) => api.parameter(key),

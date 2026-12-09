@@ -11,7 +11,7 @@
  */
 import { P } from "../core2/parameters";
 import { daysBetweenText } from "../core2/kernel/dates";
-import { careNeedOf } from "../core2/modules/health";
+import { careNeedOf } from "../core2/care-need";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import {

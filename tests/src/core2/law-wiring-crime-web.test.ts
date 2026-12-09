@@ -50,12 +50,11 @@ import {
 } from "../../../src/core2/modules/outcome-web";
 import { WORLD_METRICS_MODULE_ID } from "../../../src/core2/modules/world-metrics";
 import { WEB_LINKS } from "../../../src/core2/outcome-web-model";
-import { CASH_BAIL, safetyParameter } from "../../../src/core2/public-safety";
+import { CASH_BAIL } from "../../../src/core2/public-safety";
 import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
-import crimeData from "../../../src/core2/data/crime/victimization.json" with { type: "json" };
 
 const seed = process.env.CRIME_WEB_SEED ?? randomBytes(20).toString("hex");
 const TRIES = 5;
@@ -192,37 +191,26 @@ describe("pretrial-detention-to-conviction reaches the counted defendants the co
             expect(lawReasons.detentionSize, `${where}: ${id}`).toBe(size);
             const heldLaw = law.case.detained / law.case.count;
             const heldBase = base.case.detained / base.case.count;
-            // The control keeps money bail: it holds what the offense's base share was measured at, and convicts the base share.
-            expect(
-              baseReasons.heldShare,
-              `${where}: ${base.case.id}`,
-            ).toBeCloseTo(baseReasons.heldOnMoneyShare as number, 12);
-            expect(
-              base.sentence.convicted / base.case.count,
-              `${where}: ${base.sentence.id}`,
-            ).toBeCloseTo(baseReasons.baseShare as number, 12);
-            // The base conviction share is the offense's own parameter, unchanged.
-            expect(baseReasons.baseShare).toBe(
-              safetyParameter(`convictedShare.${base.case.offense}`),
-            );
-            // The law's world has the same defendants' money-bail share (their cash differs a little after a year of different bail), but holds fewer of them.
-            const moneyLaw = lawReasons.heldOnMoneyShare as number;
-            const moneyBase = baseReasons.heldOnMoneyShare as number;
-            expect(
-              Math.abs(moneyLaw - moneyBase),
-              `${where}: ${id}`,
-            ).toBeLessThan(0.02);
-            // Each convicted at the released rate times one plus the size for the held: the law's case against the control's.
-            const expected =
-              (1 + size * heldLaw) /
-              (1 + size * moneyLaw) /
-              ((1 + size * heldBase) / (1 + size * moneyBase));
-            expect(
-              law.sentence.convicted /
-                law.case.count /
-                (base.sentence.convicted / base.case.count),
-              `${where}: ${law.sentence.id} against ${base.sentence.id}`,
-            ).toBeCloseTo(expected, 9);
+            // Each world convicts at its released defendants' verdict share
+            // (from the case's evidence and the defendants' money) times one
+            // plus the link's size for the share held.
+            for (const [row, reasons, held] of [
+              [law, lawReasons, heldLaw],
+              [base, baseReasons, heldBase],
+            ] as const) {
+              expect(reasons.heldShare, `${where}: ${row.case.id}`).toBeCloseTo(
+                held,
+                12,
+              );
+              const released = reasons.releasedShare as number;
+              expect(released, `${where}: ${row.case.id}`).toBeGreaterThan(0);
+              expect(
+                row.sentence.convicted / row.case.count,
+                `${where}: ${row.sentence.id}`,
+              ).toBeCloseTo(Math.min(1, released * (1 + size * held)), 9);
+            }
+            // Holding fewer moves the law's case down by the link, against the control.
+            const expected = (1 + size * heldLaw) / (1 + size * heldBase);
             expect(expected, `${where}: ${id}`).toBeLessThan(1);
           }
           const first = fewerHeld[0]!;
@@ -245,6 +233,8 @@ describe("pretrial-detention-to-conviction reaches the counted defendants the co
 /** Days to play: three months of records, the first on the opening's first 4th. */
 const DAYS = 80;
 const SHIFT_POINTS = 3;
+/** FBI NIBRS Estimates, Data Year 2024, Indicator Table 1b: vandalism at a residence or hotel per 1,000 households (the check the strength was fitted to). */
+const NIBRS_2024_VANDALISM_PER_1000_HOUSEHOLDS = 8.04;
 /** About 2,000 households: at 8.04 per 1,000 a year, a month owes more than one. */
 const MIN_VANDALISM_PEOPLE = 5000;
 
@@ -391,8 +381,11 @@ describe("unemployment-to-vandalism and crime-level-to-vandalism reach the house
         expect(rise, `${where}: ${key}`).toBeLessThanOrEqual(
           high * SHIFT_POINTS * 1.1,
         );
-        // Households are victimized by vandalism at the NIBRS-sized rate, times the web's factor for the place.
-        const rate = crimeData.types.vandalism.ratePer1000;
+        // The world's own vandalism level (its people's offending) lands near
+        // the NIBRS 2024 household level the strength was fitted to (8.04 per
+        // 1,000 households a year), times the web's factor for the place: a
+        // calibration check, never a value the game reads.
+        const rate = NIBRS_2024_VANDALISM_PER_1000_HOUSEHOLDS;
         const perHousehold = base.types.vandalism.expected / base.households;
         const owedAtRate = rate / 1000 / 12;
         expect(

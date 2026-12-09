@@ -1,6 +1,6 @@
 {
   "version": "small-dollar-v2",
-  "about": "The small-dollar lender (payday and high-cost installment) a place has where its state's law allows one: the lender's kind and name, and the question whose law in force decides it. Read by src/core2/modules/credit.ts (smallDollarLenderFor) at the opening: a state whose law caps consumer loan rates (the world's own, from its century) has no lender; every other state's lender charges the product's typical annual rate (parameter smallDollarFallbackApr). No real state's law or rate is read (owner, Dec 7, 2026: \"No real figures in my game\"). The volume takes a per-world spread (worldSmallDollarVolumeSpreadShare).",
+  "about": "The small-dollar lender (payday and high-cost installment) a place has where its state's law allows one: the lender's kind and name, and the question whose law in force decides it. Read by src/core2/modules/credit.ts (smallDollarLenderFor) at the opening: a state whose law caps consumer loan rates (the world's own, from its century) has no lender; every other state's lender charges the product's typical annual rate (parameter smallDollarFallbackApr). No real state's law or rate is read (owner, Dec 7, 2026: \"No real figures in my game\"). The volume is the borrowing households times loans a year times each loan's size, hours of this world's own opening pay (parameter smallDollarLoanPayHours).",
   "lenderKind": "small-dollar-lender",
   "lenderNamePattern": "{place} Cash Advance",
   "question": "us-policy-positions:business-commerce.cap-consumer-loan-rates",

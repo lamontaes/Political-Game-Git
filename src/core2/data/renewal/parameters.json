@@ -258,14 +258,44 @@
   "renewalCountedBirthSpacingDays": {
     "value": 456,
     "tag": "ESTIMATED",
-    "citation": "PW-8: a counted woman whose youngest child is younger than this is not next in line for a counted birth: about six months postpartum plus a 266-day pregnancy. Births this close together are a small share of U.S. births (CDC NCHS, interpregnancy intervals, NVSS).",
+    "citation": "PW-8: a counted woman whose youngest child is younger than this carries no pull toward a counted birth and is not next in line for one: about six months postpartum plus a 266-day pregnancy. Births this close together are a small share of U.S. births (CDC NCHS, interpregnancy intervals, NVSS).",
     "estimatedFrom": "Short interpregnancy intervals (under six months) are uncommon; six months plus gestation.",
     "spread": {
       "low": 365,
       "high": 548,
       "unit": "days",
-      "citation": "Twelve to eighteen months between births; the town's yearly total is set by the rates either way."
+      "citation": "Twelve to eighteen months between births; a woman this close to her last birth carries no pull toward the next."
     }
+  },
+  "renewalCountedBirthStrength": {
+    "value": 0.0936,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The yearly birth pull of a counted woman at the age where births peak with no partner at home (one model with the full couples, who weigh the same reasons). Fitted Dec 8, 2026 over the counted women of 45 places drawn from all 56 (draw seeds s01 to s58 and three more for Puerto Rico, Guam and American Samoa, purpose births-fit2; the few worlds that failed to build left out), each in its first counted month: the strength, the peak and the fall-off so the women's births by five-year age band land near the shape of NCHS 2024's national births by mother's age, and each place's total near its state's published rates for its own women (Births: Final Data for 2024, NVSR 75(2), Table 6). Those published rates are not stored or read in play; the span of published general fertility rates is a band in tests/src/core2/births-counted-band.test.ts. Across the drawn places the model's total sat within 0.65 to 1.26 of its state's rates (log spread 0.14), 31 to 66 births a year per 1,000 women."
+  },
+  "renewalCountedBirthLogPerAge": {
+    "value": 1.147,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How fast a counted woman's birth pull falls away from the peak age: the log of the pull per squared distance from the peak, in units of renewalAgeSpread (so the fall-off is a smooth curve with no cut-off but the body's). Fitted Dec 8, 2026 over the counted women of 45 places drawn from all 56 (draw seeds s01 to s58 and three more for Puerto Rico, Guam and American Samoa, purpose births-fit2; the few worlds that failed to build left out), each in its first counted month: the strength, the peak and the fall-off so the women's births by five-year age band land near the shape of NCHS 2024's national births by mother's age, and each place's total near its state's published rates for its own women (Births: Final Data for 2024, NVSR 75(2), Table 6). Those published rates are not stored or read in play; the span of published general fertility rates is a band in tests/src/core2/births-counted-band.test.ts. Across the drawn places the model's total sat within 0.65 to 1.26 of its state's rates (log spread 0.14), 31 to 66 births a year per 1,000 women."
+  },
+  "renewalCountedBirthAgePeak": {
+    "value": 29.26,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The age at which a counted woman's birth pull is highest, a shape of the pull, not a published mean age read in play. Fitted Dec 8, 2026 over the counted women of 45 places drawn from all 56 (draw seeds s01 to s58 and three more for Puerto Rico, Guam and American Samoa, purpose births-fit2; the few worlds that failed to build left out), each in its first counted month: the strength, the peak and the fall-off so the women's births by five-year age band land near the shape of NCHS 2024's national births by mother's age, and each place's total near its state's published rates for its own women (Births: Final Data for 2024, NVSR 75(2), Table 6). Those published rates are not stored or read in play; the span of published general fertility rates is a band in tests/src/core2/births-counted-band.test.ts. Across the drawn places the model's total sat within 0.65 to 1.26 of its state's rates (log spread 0.14), 31 to 66 births a year per 1,000 women."
+  },
+  "renewalCountedBirthLogPartner": {
+    "value": 0.3,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much a partner living with a counted woman raises her birth pull, on the log scale. NCHS's 2023 figures put the birth rate of unmarried women (in the high 30s per 1,000) at a little under half the married women's rate (40% of births to unmarried women), a log ratio near 0.77. The counted households' partner mark counts any adult relative within a generation of her age, siblings included, and fitted freely over the drawn places it came out near zero; 0.77 spread the places twice as far as the published state rates differ. 0.3 is held as the researched strength damped for that mark, and keeps every drawn place inside the published span. Fitted Dec 8, 2026 over the counted women of 45 places drawn from all 56 (draw seeds s01 to s58 and three more for Puerto Rico, Guam and American Samoa, purpose births-fit2; the few worlds that failed to build left out), each in its first counted month: the strength, the peak and the fall-off so the women's births by five-year age band land near the shape of NCHS 2024's national births by mother's age, and each place's total near its state's published rates for its own women (Births: Final Data for 2024, NVSR 75(2), Table 6). Those published rates are not stored or read in play; the span of published general fertility rates is a band in tests/src/core2/births-counted-band.test.ts. Across the drawn places the model's total sat within 0.65 to 1.26 of its state's rates (log spread 0.14), 31 to 66 births a year per 1,000 women."
+  },
+  "renewalLastBirthAge": {
+    "value": 50,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The age past which a woman carries no birth in the counted flows: the body's limit, not a rate (NCHS natality counts births to women 50 and older as well under one in a thousand)."
   },
   "renewalRecoveryWeight": {
     "value": 6,

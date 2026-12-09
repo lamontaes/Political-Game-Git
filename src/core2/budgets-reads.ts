@@ -6,6 +6,9 @@ import type {
 } from "./modules/employer-taxes";
 import type { CoreAPI, CoreState } from "./types";
 
+/** The opening spending per resident a world's own wages and laws support, for the country opening. */
+export { worldStateAndLocalSpendingPerResident } from "./budget-world-base";
+
 /** The module ids, written here (the engines' own files name the same strings) so a door reads the tables without loading the engines. A door that named the wrong table fails `economy-reads.test.ts`, which reads each door in a played world. */
 const BUDGETS_MODULE_ID = "core2-budgets-v1";
 const EMPLOYER_TAXES_MODULE_ID = "core2-employer-taxes-v1";

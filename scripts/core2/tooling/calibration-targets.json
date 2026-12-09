@@ -604,32 +604,6 @@
       "reviewNote": "Structural reference only. The developer target catalog explains the source-linked observations, measurement gap, and non-applicability where relevant; no expected facts are injected into P8."
     },
     {
-      "parameter": "civicHours",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 1,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Act eligibility/effort for civic action offers and current choice path.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
-      "parameter": "stressBaseline",
-      "tag": "ESTIMATED",
-      "currentValueForTraceabilityOnly": 0.314,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Initial affect state; affects need evaluation and ordinary choice scoring.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
       "parameter": "moodBaseline",
       "tag": "TUNABLE",
       "currentValueForTraceabilityOnly": 0,
@@ -1316,19 +1290,6 @@
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
     },
     {
-      "parameter": "extendedKinVisitShare",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.25,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "P15 people (src/core2/opening-kin.ts, opening-personality.ts, closeness.ts, modules/people.ts): kin, temperament, closeness and contact.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
       "parameter": "tieMissingWeightPerHour",
       "tag": "TUNABLE",
       "currentValueForTraceabilityOnly": 0.1,
@@ -1363,19 +1324,6 @@
       },
       "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
       "productionPath": "P15 people (src/core2/opening-kin.ts, opening-personality.ts, closeness.ts, modules/people.ts): kin, temperament, closeness and contact.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
-    },
-    {
-      "parameter": "griefLittleFraction",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.25,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "P15 grief (src/core2/grief.ts, modules/people.ts): a relative's grief after a death and its pull on rest, family contact and organizing.",
       "calibrationRange": null,
       "calibrated": false,
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
@@ -1474,19 +1422,6 @@
       },
       "mappingStatus": "applicability-blocked; contextual source does not identify individual convention",
       "reviewNote": "Equal education-option weight is unmeasured. American University confirms the option but not national prevalence or modeled employer payroll-group membership."
-    },
-    {
-      "parameter": "careHours",
-      "tag": "TUNABLE",
-      "currentValueForTraceabilityOnly": 0.5,
-      "checkRange": {
-        "ref": "P9-OUTCOME-WHOLE-LIFE"
-      },
-      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
-      "productionPath": "Act eligibility/effort; current choice score and care-for-relative action path.",
-      "calibrationRange": null,
-      "calibrated": false,
-      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
     },
     {
       "parameter": "lifeEventStressScale",
@@ -1939,6 +1874,19 @@
       },
       "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
       "productionPath": "P10 drives module (src/core2/modules/drives.ts, modules/health.ts): event perception, drive formation, fading, drive acts and event impulses.",
+      "calibrationRange": null,
+      "calibrated": false,
+      "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
+    },
+    {
+      "parameter": "actLengthTraitWeight",
+      "tag": "TUNABLE",
+      "currentValueForTraceabilityOnly": 0.3,
+      "checkRange": {
+        "ref": "P9-OUTCOME-WHOLE-LIFE"
+      },
+      "mappingStatus": "joint-P9-output-target; not individual coefficient calibration",
+      "productionPath": "src/core2/day-hours.ts actHours: how strongly temperament stretches or shortens a person's own act.",
       "calibrationRange": null,
       "calibrated": false,
       "limitation": "P9 output comparison is a concrete end-to-end target. The target suite cannot identify this parameter separately and no numeric bound is asserted."
@@ -6315,47 +6263,6 @@
       "calibrationStatus": "blocked and unmeasured; source mean does not establish a coefficient bound."
     },
     {
-      "id": "EMPIRICAL-RETIREMENT-FUNDING-FLOWS",
-      "kind": "external empirical observable",
-      "revision": "preserved-treasury-mts-fy2025-table9",
-      "sources": [
-        {
-          "id": "treasury-mts-fy2025",
-          "title": "Monthly Treasury Statement Table 9, FY2025 through September 30, 2025",
-          "publisher": "U.S. Department of the Treasury",
-          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:eq:2025-09-30"
-        }
-      ],
-      "sourceFiles": {
-        "data/research/money/federal-budget-fy2025.json": "a37720bb90b8050ac846542e30ff9e57a8e54cb3ee2f3ec35aa93f25c15927ac"
-      },
-      "observations": [
-        {
-          "quantity": "Social Security functional outlays in fiscal year 2025",
-          "unit": "nominal USD per federal fiscal year",
-          "cohort": "National federal functional outlays including more than retired-worker benefits",
-          "dateWindow": {
-            "earliest": "2024-10-01",
-            "latest": "2025-09-30",
-            "precision": "federal-fiscal-year"
-          },
-          "sourceFile": "data/research/money/federal-budget-fy2025.json",
-          "sourceRefs": ["treasury-mts-fy2025"],
-          "observedValue": 1580685783033.83,
-          "rawPublishedValue": "1580685783033.83",
-          "uncertainty": "Preserved administrative aggregate, not sampling variance, individual dispersion, modeled account liquidity or a coefficient interval."
-        }
-      ],
-      "testRoute": {
-        "implementationStatus": "planned",
-        "routeStatus": "blocked: no matched 2021 portfolio membership/liquidity/source-specific funding evaluator",
-        "commandTemplate": "Root-owned prepared-input funding/income receipts and actual cash conservation audit",
-        "evaluationContract": "Report covered award portfolio, all new finite stocks, requested/paid/unfunded contributor transfers, actual recipient income, source/vintage gap and independent aggregate comparison; no survival or target-gap tuning."
-      },
-      "parameterApplicability": "Applicability-blocked: Treasury FY2025 national Social Security functional outlays identify a real aggregate annual flow, not retirement-only covered-person membership, a 2021 represented portfolio appropriation, opening liquid balances or either allocation coefficient.",
-      "calibrationStatus": "blocked and unmeasured; aggregate annual flow does not identify allocation coefficients."
-    },
-    {
       "id": "EMPIRICAL-OPENING-CUSTOMER-BUDGET-CALIBRATION",
       "kind": "external empirical observable",
       "revision": "preserved-bls-cex-calendar-2024-opening-customer-context",
@@ -6703,11 +6610,6 @@
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
     },
     {
-      "parameter": "workSleepReserveHours",
-      "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
-      "reason": "Outcome reference present; applicability-blocked and unmeasured. The reserve is not actual recorded sleep; Table 3 personal care is broader and no complete diary or sleep bridge exists."
-    },
-    {
       "parameter": "workMorningStartMinute",
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
@@ -6731,11 +6633,6 @@
       "parameter": "workFireCycleDays",
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
       "reason": "Outcome reference present; applicability-blocked and unmeasured. Age-work diary means expose contextual activity totals, but not the parameter-specific attendance or schedule coefficient interval."
-    },
-    {
-      "parameter": "restDayHours",
-      "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE",
-      "reason": "Outcome reference present; applicability-blocked and unmeasured. Waking recovery is not an instrument-equivalent ATUS primary activity and its coefficient interval is unidentified."
     },
     {
       "parameter": "openingMissingCountyEmploymentScale",
@@ -6839,7 +6736,6 @@
     "src/core2/data/time-use-reference.json": "c60d48d0d9633883487a324255fd36f5cfb3a93d79216ab9a86e915d15754437",
     "src/core2/data/parameters.json": "99e6713a1b79c4924f983609dfe161846f1255486d52ef78bd83432058a39d84",
     "data/research/money/public-programs-2026.json": "dc577439edac9cb16ae022156b0cec92cff96933d9f651f3836f131e841e8193",
-    "data/research/money/federal-budget-fy2025.json": "a37720bb90b8050ac846542e30ff9e57a8e54cb3ee2f3ec35aa93f25c15927ac",
     "data/research/money/opening-customer-cex-2024.json": "88f9f8b9f59b45a8d55d2d5612c754daee23a993bfe476823325015ba2ac535b",
     "src/core2/data/opening-employer-cash-reference.json": "cbc4f26a3ebfa9d098e2dd44614bb1315c322a1199b20c7c284c7c68a3abd8af",
     "data/research/money/opening-employer-cash-buffers.json": "d6a20e11c0db0532146704c429070bf1da5b6f66b1beec4efc1f62981910f198",

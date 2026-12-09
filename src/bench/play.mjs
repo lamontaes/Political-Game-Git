@@ -24,7 +24,11 @@ import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
+  changesOf,
+  comingByDay,
+  didDays,
   filterLaws,
+  inForceByDay,
   issueFilterScreen,
   levelChoices,
 } from "./ui/issue-filter.mjs";
@@ -5510,19 +5514,17 @@ const sheets = {
           (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
           text ?? "",
         );
-      const nodes = did.flatMap((d) => {
+      // Each day is said once on the page: one In force, Coming or Changed already names is left out.
+      const days = didDays(law, changes, did);
+      const nodes = did.flatMap((d, i) => {
+        const day = days[i];
         const head = row(
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            // The law in force already says its start date under "In force": said once.
-            ...(!d.replacedOn &&
-            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
-              d.effectiveDate
-              ? []
-              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
-            ...(d.replacedOn
-              ? [fill(w.until, { date: dateWords(d.replacedOn) })]
+            ...(day.from ? [fill(w.from, { date: dateWords(day.from) })] : []),
+            ...(day.until
+              ? [fill(w.until, { date: dateWords(day.until) })]
               : []),
           ].join(" · "),
         );
@@ -5554,13 +5556,13 @@ const sheets = {
                 ),
               ]
             : []),
-          ...d.named.map((p) =>
+          ...d.named.map((p, n) =>
             row(
               p.name,
               [
                 roundedMoney(p.amountMinor),
-                ...(p.endedOn
-                  ? [fill(w.stopped, { date: dateWords(p.endedOn) })]
+                ...(day.stopped[n]
+                  ? [fill(w.stopped, { date: dateWords(day.stopped[n]) })]
                   : []),
               ].join(" · "),
             ),
@@ -5575,21 +5577,13 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
-      const held = law.levels.filter((l) => l.row);
-      const oneDay =
-        held.length > 1 &&
-        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
-        held[0].row.effectiveDate;
-      const inForce = [
-        ...held.flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them.
+      const inForce = inForceByDay(law).flatMap(([day, levels]) => [
+        ...levels.map((l) =>
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate && !oneDay
-            ? [row(labels.since, dateWords(l.row.effectiveDate))]
-            : []),
-        ]),
-        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
-      ];
+        ),
+        ...(day ? [row(labels.since, dateWords(day))] : []),
+      ]);
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5616,42 +5610,39 @@ const sheets = {
             }),
         )
       ).filter(Boolean);
-      const coming = law.pending.map((pending) =>
+      // Phases that start the same day are one row, so a date is said once.
+      const coming = comingByDay(law).map(([day, phases]) =>
         row(
-          setBy(pending.level),
-          `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
+          dateWords(day),
+          phases
+            .map(
+              (pending) =>
+                `${setBy(pending.level)} ${lawText(law, pending.value, pending.unit)}`,
+            )
+            .join(" · "),
         ),
       );
       // A change names the measure that made it by its paper's title, never its id, and what it set
       // at which level; changes on one day are one row, so a date is said once.
       const changeParts = await Promise.all(
-        [...changes.took, ...changes.ahead]
-          // A law that took effect at the value it already had changed nothing, and the law in
-          // force already says when it began under "In force".
-          .filter(
-            (c) =>
-              c.series === law.series &&
-              !(c.was != null && c.was === c.value) &&
-              !law.levels.some(
-                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
-              ),
-          )
-          .map(async (change) => {
-            const paper = change.measure
-              ? await api(
-                  `/api/bill?billId=${encodeURIComponent(change.measure)}`,
-                ).catch(() => null)
-              : null;
-            return {
-              date: change.date,
-              text: [
-                paper?.title,
-                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
-              ]
-                .filter(Boolean)
-                .join(" · "),
-            };
-          }),
+        // A law that took effect at the value it already had changed nothing, the law in force
+        // already says when it began under "In force", and "Coming" already dates what is ahead.
+        changesOf(law, changes).map(async (change) => {
+          const paper = change.measure
+            ? await api(
+                `/api/bill?billId=${encodeURIComponent(change.measure)}`,
+              ).catch(() => null)
+            : null;
+          return {
+            date: change.date,
+            text: [
+              paper?.title,
+              `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        }),
       );
       const byDate = new Map();
       for (const part of changeParts)

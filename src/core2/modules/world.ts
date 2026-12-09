@@ -48,10 +48,7 @@ export const WORLD_MODULES = [
 ] as const;
 
 export function withWorldEconomy(input: CoreInput): CoreInput {
-  const economy = withMembershipDues(
-    withHousing(withTownBank(withCentralBank(input))),
-  );
-  return economy;
+  return withMembershipDues(withHousing(withTownBank(withCentralBank(input))));
 }
 
 export function worldCoreData(base: CoreData = DEFAULT_DATA): CoreData {
