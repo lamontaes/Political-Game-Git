@@ -2243,22 +2243,38 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = storedLawRowsOfSeries(api, series);
-    const seen = new Set(recorded.map((r) => r.id));
-    return resolveLawInForce({
-      series,
-      chain: own.chain,
-      date: api.state.date,
-      rows: [
+    const rowsOf = (of: string) => {
+      const recorded = storedLawRowsOfSeries(api, of);
+      const seen = new Set(recorded.map((r) => r.id));
+      return [
         ...recorded,
         ...own.rows.filter(
           (r) =>
-            r.series === series &&
-            !shared.has(r.jurisdiction) &&
-            !seen.has(r.id),
+            r.series === of && !shared.has(r.jurisdiction) && !seen.has(r.id),
         ),
-      ],
-    });
+      ];
+    };
+    const resolve = (of: string): LawInForceAnswer =>
+      resolveLawInForce({
+        series: of,
+        chain: own.chain,
+        date: api.state.date,
+        rows: rowsOf(of),
+        // A town's income tax stands only while its state grants the power,
+        // for a resident of another place in it as for the town's own
+        // (`readLawInForce`): Dennis, Massachusetts, seed f090a903…: a
+        // federal official living in the township kept paying its tax after
+        // the state took the power away.
+        ...(of === "income-tax"
+          ? {
+              localTaxGrant:
+                resolve("local-income-tax-authority").levels.find(
+                  (l) => l.level === "state",
+                )?.row ?? null,
+            }
+          : {}),
+      });
+    return resolve(series);
   };
 }
 
