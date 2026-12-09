@@ -150,16 +150,16 @@ export function composeFloorSpeech(
   );
   // The member speaks to whoever presides, by the post's title and family
   // name ("Mayor Ortiz"), where someone else holds the chair.
-  const presidingFact: Record<string, ReturnType<typeof fact>> =
-    presiding && title
-      ? {
-          presiding: fact(
-            `${title} ${presiding.familyName}`,
-            presidingId!,
-            office.id,
-          ),
-        }
-      : {};
+  const presidingFact: Record<string, ReturnType<typeof fact>> = presiding &&
+  title
+    ? {
+        presiding: fact(
+          `${title} ${presiding.familyName}`,
+          presidingId!,
+          office.id,
+        ),
+      }
+    : {};
   return spoken(core, "floor", memberId, {
     ...telling,
     facts: { ...telling.facts, ...presidingFact },

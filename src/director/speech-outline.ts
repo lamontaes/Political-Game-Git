@@ -2214,7 +2214,8 @@ export function planSpeech(
           if (figuredFacts["context-years"]) yearsSaid = true;
           // The figure's span is said once in an address: a later point
           // with the same measure goes without it.
-          const figured = !!topic && (!!figuredFacts["context-years"] || !yearsSaid);
+          const figured =
+            !!topic && (!!figuredFacts["context-years"] || !yearsSaid);
           // One turn line between two points, never before the first (the
           // Words lead, Nov 16, rule 3): the next point said by its plain
           // name. A hurt address's turn to its theme is hurtOrder's.

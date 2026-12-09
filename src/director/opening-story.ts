@@ -315,10 +315,7 @@ function addressRecordOf(
         addressAiring(core, core.people.get(playerId)!.placeId).minuteOfDay,
       ),
       [ADDRESS_FACT.style]: story.addressKind,
-      [ADDRESS_FACT.said]: saidFact(
-        story.speechKind,
-        story.address.sentences,
-      ),
+      [ADDRESS_FACT.said]: saidFact(story.speechKind, story.address.sentences),
       [ADDRESS_FACT.rememberedAt]: String(
         story.address.sentences.indexOf(story.address.rememberedLine),
       ),
