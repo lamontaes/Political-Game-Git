@@ -13,11 +13,11 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { startingLawReader } from "../../../src/core2/country-law";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { LawInForceAnswer } from "../../../src/core2/laws-in-force";
 import { lawChain, stateLawInForce } from "../../../src/core2/modules/laws";
+import { placeStateKeys } from "../../../src/core2/places";
 import { coreAPI } from "../../../src/core2/state";
 
 const SERIES = [
@@ -27,12 +27,9 @@ const SERIES = [
   "corporate-income-tax",
   "unemployment-insurance",
 ];
-const STATES = Object.keys(
-  (startingLaw as unknown as { jurisdictions: Record<string, unknown> })
-    .jurisdictions,
-).filter((key) => /^US-[A-Z]{2}$/.test(key));
+const STATES = placeStateKeys();
 const start = gameStartDate();
-/** Well after every first phase the research records has begun. */
+/** Well after every first phase the world opens with has begun. */
 const later = addDays(makeIsoDate(start), 540);
 const stateRow = (answer: LawInForceAnswer) => {
   const found = answer.levels.find((row) => row.level === "state");

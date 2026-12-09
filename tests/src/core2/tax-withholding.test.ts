@@ -25,7 +25,6 @@ import {
   searchCorePlaces,
   corePlaceStateIdentities,
 } from "../../../src/core2/place-lookup";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { openingAmountRows } from "../../../src/core2/laws-starting";
 import "../../../src/core2/electorate-century";
 
@@ -341,13 +340,7 @@ describe("amounts the law indexes move with prices and pay (money-tax-brackets-a
     expect(take(true)).toBe(55_800);
   });
 
-  it("a world's income taxes open indexed to its own pay from its opening year, and the wage base as the starting law says", () => {
-    const law = startingLaw as unknown as {
-      jurisdictions: Record<
-        string,
-        { series: string; terms?: Record<string, unknown> }[]
-      >;
-    };
+  it("a world's income taxes open indexed to its own pay from its opening year, and the Social Security wage base with it", () => {
     const year = Number(START.slice(0, 4));
     const indexedOf = (key: string) =>
       openingAmountRows(seed, key, START).find((r) => r.series === "income-tax")
@@ -369,9 +362,13 @@ describe("amounts the law indexes move with prices and pay (money-tax-brackets-a
     expect(taxing.length, `seed ${seed}`).toBeGreaterThan(0);
     const drawn = pick(taxing, "indexed-state");
     expect(indexedOf(drawn), `${drawn} (seed ${seed})`).toMatchObject(opening);
-    expect(
-      law.jurisdictions.US?.find((row) => row.series === "social-security-tax")
-        ?.terms?.indexed,
-    ).toMatchObject({ wageBase: "wages" });
+    // The Social Security wage base is the world's own too, raised with its pay from the opening year.
+    const ss = openingAmountRows(seed, "US", START).find(
+      (r) => r.series === "social-security-tax",
+    );
+    expect(ss?.terms?.indexed, `seed ${seed}`).toMatchObject({
+      dollarYear: year,
+      wageBase: "wages",
+    });
   });
 });
