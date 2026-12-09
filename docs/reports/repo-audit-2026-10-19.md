@@ -94,17 +94,17 @@ State of that work: 13 open draft PRs carry pieces of it (#5031, #5032, #5073, #
 
 ### B1. Folders and their importers
 
-| Folder                                    | Files |    Size | Importers outside it                                                                             | Verdict                                                            |
-| ----------------------------------------- | ----: | ------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `src/maps`                                |    56 | 28.4 MB | none by import; `src/bench/map.ts` loads `geometry/states/*.json` by URL                         | keep (it is data; move to `data/` or `public/` later)              |
-| `src/presentation` (removed)              |    15 |  0.3 MB | 25 non-test (22 art scripts, `src/bench/appearance.ts`, `src/bench/creator.ts`, `src/authoring`) | old engine; lift appearance engine, then delete                    |
-| `src/authoring`                           |     6 |  0.1 MB | `scripts/dev-lab/compiled-art-usage.ts` only                                                     | art desk; delete with its script unless the art desk is still used |
-| `src/education`                           |     1 | 0.02 MB | old core only                                                                                    | delete                                                             |
-| `src/fiscal-authority`                    |     2 | 0.14 MB | old core only                                                                                    | delete                                                             |
-| `src/source`                              |     3 | 0.01 MB | none                                                                                             | delete now                                                         |
-| `src/districts`                           |    13 | 12.4 MB | core2 (2) + old core (8)                                                                         | keep                                                               |
-| `src/english`, `src/rules`, `src/release` |    22 |  0.1 MB | bench, director, core2                                                                           | keep                                                               |
-| `fixtures/` (top level), `tooling/`       | 9 + 1 |  2.8 MB | none (only listed in `scripts/dead-code/reachable.mjs`)                                          | delete now                                                         |
+| Folder                                              | Files |    Size | Importers outside it                                                                             | Verdict                                                            |
+| --------------------------------------------------- | ----: | ------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `src/maps`                                          |    56 | 28.4 MB | none by import; `src/bench/map.ts` loads `geometry/states/*.json` by URL                         | keep (it is data; move to `data/` or `public/` later)              |
+| `src/presentation` (removed)                        |    15 |  0.3 MB | 25 non-test (22 art scripts, `src/bench/appearance.ts`, `src/bench/creator.ts`, `src/authoring`) | old engine; lift appearance engine, then delete                    |
+| `src/authoring`                                     |     6 |  0.1 MB | `scripts/dev-lab/compiled-art-usage.ts` only                                                     | art desk; delete with its script unless the art desk is still used |
+| `src/education`                                     |     1 | 0.02 MB | old core only                                                                                    | delete                                                             |
+| `src/fiscal-authority`                              |     2 | 0.14 MB | old core only                                                                                    | delete                                                             |
+| `src/source`                                        |     3 | 0.01 MB | none                                                                                             | delete now                                                         |
+| `src/districts`                                     |    13 | 12.4 MB | core2 (2) + old core (8)                                                                         | keep                                                               |
+| `src/english`, `src/rules`, `src/release` (removed) |    22 |  0.1 MB | bench, director, core2                                                                           | keep                                                               |
+| `fixtures/` (top level), `tooling/`                 | 9 + 1 |  2.8 MB | none (only listed in `scripts/dead-code/reachable.mjs`)                                          | delete now                                                         |
 
 ### B2. `scripts/` (472 files, 47 folders): overlaps
 
@@ -289,7 +289,7 @@ Result: about **980 files and 27.6 MB** of code gone, one engine.
 
 ### 4. Keep, and why
 
-`src/core2`, `src/bench`, `src/director`, `src/english`, `src/rules`, `src/release` (the game); `src/districts` and `src/maps` (core2 and the bench read them; `src/maps` is data and could move to `data/`); `desktop/`; the guards (`tests/guards/`, `tests/golden-path/`, `scripts/core2-guard/`, `scripts/zero-dice-guard.mjs`, `scripts/release/`, `scripts/storage/`, `scripts/secrets/`, `scripts/report-check/`, `scripts/audit/`); `docs/pool/`, `OWNER-DECISIONS.md`, `AGENTS.md`, `CLAUDE.md`, `docs/ROADMAP.md`, `docs/research/`, `docs/archive/`; `data/source` captures (pinned by SHA; move to LFS rather than delete).
+`src/core2`, `src/bench`, `src/director`, `src/english`, `src/rules`, `src/release` (removed) (the game); `src/districts` and `src/maps` (core2 and the bench read them; `src/maps` is data and could move to `data/`); `desktop/`; the guards (`tests/guards/`, `tests/golden-path/`, `scripts/core2-guard/`, `scripts/zero-dice-guard.mjs`, `scripts/release/`, `scripts/storage/`, `scripts/secrets/`, `scripts/report-check/`, `scripts/audit/`); `docs/pool/`, `OWNER-DECISIONS.md`, `AGENTS.md`, `CLAUDE.md`, `docs/ROADMAP.md`, `docs/research/`, `docs/archive/`; `data/source` captures (pinned by SHA; move to LFS rather than delete).
 
 ### 5. Pool items to add or change
 

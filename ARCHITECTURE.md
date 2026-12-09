@@ -87,11 +87,9 @@ Every shortcut is a row in the register under `src/core2/data/stopgaps/`, one fi
 - **`src/bench/`: the game and Dev mode.**
   - `play.html` and `play.mjs` are the game screen. `dev-mode.ts`, `dev-api.ts` and the `ui/dev-*.mjs` panels are Dev mode, including Trace; its controls sit on the game's own screens.
   - `handler.ts` holds the `/api/*` routes, shared by `server.ts` (`npm run bench`, port 3000) and the desktop shell.
-  - `world.ts` builds the world. `src/bench/*.browser.mjs` are the browser checks.
+  - `world.ts` builds the world. `tests/src/bench/*.browser.mjs` are the browser checks.
 - **`desktop/`: the Electron shell and updater.** It bundles the bench handler; no game logic.
 - **Political geography:** `src/districts/` and `src/maps/`.
-- **Old or unused folders, to be removed:**
-  - `src/release/` (an old build-identity copy; the live one is `scripts/release/`, and the bug report is `scripts/core2/bug-report.ts`).
 
 ## Data
 

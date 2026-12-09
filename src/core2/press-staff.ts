@@ -26,6 +26,7 @@ import { payPostFromOutside } from "./modules/official-pay";
 import { fillInIdentity, fillInPerson } from "./state";
 import { countedResidents } from "./elections-reads";
 import { startPublicJob } from "./public-payroll";
+import { outsideLaborForce } from "./gov-rules/place-population";
 import { outsideAccountOf } from "./budgets-treasury";
 import staffJson from "./data/press/staff.json" with { type: "json" };
 import mastheadsJson from "./data/press/mastheads.json" with { type: "json" };
@@ -210,7 +211,8 @@ export function hireStaffMember(
 }
 
 /**
- * A jobless adult of the role's age among the town's counted residents, taken
+ * A jobless adult of the role's age among the town's counted residents in the
+ * civilian labor force, taken
  * first in id order (the ids are the world's seeded hashes); undefined when
  * the town has none left.
  */
@@ -223,6 +225,9 @@ export function townResident(
   const today = Date.parse(core.date);
   const rows = countedResidents(core).filter((voter) => {
     if (voter.placeId !== townPlaceId || voter.weeklyMinutes > 0) return false;
+    // Someone in a prison, a nursing home or barracks holds no public post
+    // (`startPublicJob`'s rule), so a newsroom does not hire them.
+    if (outsideLaborForce(voter.quarters)) return false;
     const age = (today - Date.parse(voter.birthDate)) / (365.25 * 86_400_000);
     return age >= minAge && age <= maxAge;
   });
