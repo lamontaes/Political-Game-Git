@@ -261,6 +261,16 @@ const statePlaceCache = new Map<string, readonly ElectoratePlace[]>();
  * century's last count left the state, each county apart from the rest by its own seeded opening
  * shift (`centuryCountyLeanSpread`); a territory with no counties is one place.
  */
+/** A county's own opening lean, apart from its state, before the state's one shift. */
+function countyOwnLean(
+  seed: string,
+  countyId: string,
+  half: number,
+  spread: number,
+): number {
+  return half + (2 * seededUnit(seed, `century:lean:${countyId}`) - 1) * spread;
+}
+
 // stopgapId: SG-HIST-century-county-leans
 export function statePlaces(
   usps: string,
@@ -272,10 +282,7 @@ export function statePlaces(
   const sizes = worldCountySizes(usps, seed);
   const half = parameter("half");
   const spread = centuryParameter("centuryCountyLeanSpread");
-  const own = sizes.map(
-    (size) =>
-      half + (2 * seededUnit(seed, `century:lean:${size.id}`) - 1) * spread,
-  );
+  const own = sizes.map((size) => countyOwnLean(seed, size.id, half, spread));
   const eligible = sizes.reduce((sum, size) => sum + size.eligible, 0);
   const at = (shift: number, i: number) =>
     Math.max(0, Math.min(1, own[i]! + shift));
