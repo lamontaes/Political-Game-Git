@@ -37,7 +37,8 @@ import {
   federalDebtOf,
 } from "../../../src/core2/budgets-treasury";
 import debtData from "../../../src/core2/data/budgets/federal-debt.json" with { type: "json" };
-import federalBudget from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
+import { WORLD_FEDERAL_DEBT } from "../../../src/core2/budget-world-base";
+import { worldFederalRevenueMinor } from "../../../src/core2/modules/budgets";
 import {
   publishedStateStake,
   stateStake,
@@ -670,10 +671,9 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       );
     const da = debt(a),
       db = debt(b);
+    // The world's own debt before its draw: years of its own federal revenue (no published balance is kept).
     const held = Math.round(
-      federalBudget.debtHeldByPublic[
-        debtData.balanceAsOf as keyof typeof federalBudget.debtHeldByPublic
-      ]! * 100,
+      worldFederalRevenueMinor(coreAPI(a)) * WORLD_FEDERAL_DEBT.heldOverRevenue,
     );
     expect(da.size, where).toBeGreaterThan(1);
     for (const h of debtData.holders) {
@@ -681,15 +681,16 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       expect(opening, `${where} federal-debt ${h.id}`).not.toBe(db.get(h.id));
       expect(
         opening,
-        `${where} federal-debt ${h.id} against the published share`,
+        `${where} federal-debt ${h.id} against the undrawn base at the published share`,
       ).not.toBe(Math.round(held * h.share));
     }
     const total = (m: Map<string, number>) =>
       [...m.values()].reduce((x, y) => x + y, 0);
     expect(total(da), `${where} federal debt`).not.toBe(total(db));
-    expect(total(da), `${where} federal debt against the published`).not.toBe(
-      held,
-    );
+    expect(
+      total(da),
+      `${where} federal debt against the undrawn base`,
+    ).not.toBe(held);
     // Each government's charges mix, by service.
     const charges = (core: CoreState) =>
       new Map(

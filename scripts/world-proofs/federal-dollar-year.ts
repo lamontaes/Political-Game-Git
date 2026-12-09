@@ -42,7 +42,6 @@ import { treasuryParameter } from "../../src/core2/budgets-treasury";
 import { purchaseTaxes } from "../../src/core2/modules/purchase-tax";
 import { drawPlace } from "../../tests/golden-path/place";
 import bandData from "../../src/core2/data/macro/parameters.json" with { type: "json" };
-import federalBase from "../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
 
 const seed = process.argv[2] ?? randomBytes(20).toString("hex");
 // A place drawn from all 56 by the seed, as the golden-path runner draws.
@@ -55,9 +54,6 @@ const start = gameStartDate();
 const LINE = "socialSecurity";
 /** One line in twenty up: a change a player could pass, big enough to read. */
 const RAISE_SHARE = 0.05;
-const outlays = (federalBase as unknown as { outlays: Record<string, number> })
-  .outlays;
-const lineChangeMinor = Math.round(outlays[LINE]! * 100 * RAISE_SHARE);
 
 type Row = Record<string, unknown>;
 type Core = ReturnType<typeof buildBenchWorld>["core"];
@@ -71,16 +67,25 @@ const total = (record: Readonly<Record<string, number>>) =>
   sum(Object.values(record));
 
 /**
- * Build one played world and run it a game year. `changes` is the federal
- * budget line the player passes in dev mode (re-asserted daily until Congress
- * votes, so the president's own February request cannot overwrite it); `{}`
- * holds the year's budget at its base.
+ * Build one played world and run it a game year. `raiseShare` is how far the
+ * player raises the federal line in dev mode, as a share of the world's own
+ * opening line (re-asserted daily until Congress votes, so the president's own
+ * February request cannot overwrite it); 0 holds the year's budget at its base.
  */
-function play(changes: Readonly<Record<string, number>>) {
+function play(raiseShare: number) {
   const world = buildBenchWorld(seed, start, { twoLevel: true, placeKey });
   const core = world.core;
   const api = coreAPI(core);
   const federal = governments(api).find((row) => row.level === "federal")!;
+  const opening =
+    budgetsOf(api, federal.id)
+      .filter((row) => row.startsOn <= start)
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
+      .at(-1)?.spendingMinor[LINE] ?? 0;
+  const lineChangeMinor = Math.round(opening * raiseShare);
+  const changes: Readonly<Record<string, number>> = lineChangeMinor
+    ? { [LINE]: lineChangeMinor }
+    : {};
   const voted = () =>
     budgetsOf(api, federal.id).some((row) => row.startsOn > start);
   const end = addDays(makeIsoDate(start), days);
@@ -98,8 +103,8 @@ function play(changes: Readonly<Record<string, number>>) {
   return { world, core, api, federal };
 }
 
-const withChange = play({ [LINE]: lineChangeMinor });
-const atBase = play({});
+const withChange = play(RAISE_SHARE);
+const atBase = play(0);
 const placeId = withChange.world.placeId;
 
 // The federal budget the year adopted, against its base and the control.

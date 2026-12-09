@@ -143,7 +143,7 @@
     "file": "src/core2/modules/budgets.ts",
     "line": 233,
     "whatItFakes": "Local spending is shared between county and city by function (counties: welfare, health and hospitals, corrections, highways, natural resources; cities and townships: the rest), and local revenue in the same proportion.",
-    "why": "Census reports local government finances combined, not by government. Resolved by OPUS-GOV (2026-10-13): each function divides between county and city by the state's shares in the Census 2022 Annual Survey of State and Local Government Finances by type of government (data/research/budgets/local-spending-by-type.json).",
+    "why": "Census reports local government finances combined, not by government. Resolved by OPUS-GOV (2026-10-13): each function divides between county and city by the state's shares in the Census 2022 Annual Survey of State and Local Government Finances by type of government. That table was deleted Dec 7, 2026; the county and city rows of src/core2/budget-world-base.ts replaced it.",
     "addedBy": "OPUS-GOV",
     "addedAt": "2026-10-12",
     "replacement": "Census FY2024 individual government finances (data/source/government-finances) for each county and city, with estimates for the rest.",
@@ -1525,8 +1525,8 @@
   {
     "id": "SG-GOV-territory-budget-mix",
     "kind": "assumed-data",
-    "file": "scripts/research/export-public-budget-bases.py",
-    "line": 244,
+    "file": "src/core2/budget-world-base.ts",
+    "line": 1,
     "whatItFakes": "An island area's state-level government has no spending or revenue by function in the data (Census state finances cover the states and D.C.). Its budget takes the states' residents-weighted function mix, scaled to the area's own all-funds spending a resident where published (Guam, the Virgin Islands, Puerto Rico) and to the median of those where not (American Samoa, the Northern Marianas), with revenue equal to spending.",
     "why": "public-budget-bases.json holds an all-funds total for three island areas and no breakdown for any; without a budget its treasury is empty and its officials and agencies cannot be paid.",
     "addedBy": "claude/territory-admin-line",
@@ -2042,8 +2042,8 @@
   {
     "id": "SG-GOV-territory-municipal-mix",
     "kind": "assumed-data",
-    "file": "scripts/research/export-public-budget-bases.py",
-    "line": 315,
+    "file": "src/core2/budget-world-base.ts",
+    "line": 1,
     "whatItFakes": "A Puerto Rico municipio's budget takes the island's 78 municipios' real approved General Fund revenue for fiscal 2024-25 by line (the island's mix), scaled to the municipio's own approved total over its own residents (OGP, all 78), and its spending takes the states' city spending mix without schools and higher education, equal to revenue; each municipio's own revenue lines, spending by function and federal grants are not read; the other territories (Guam, the Virgin Islands, American Samoa, the Northern Marianas) have no local government row.",
     "why": "The OGP publishes each municipio's revenue lines and spending by function in files that were not read (only the island's revenue lines and each municipio's total were); the budgets engine reads one row per territory, scaled here by each municipio's total.",
     "addedBy": "Nation",
@@ -2174,7 +2174,10 @@
     "addedBy": "Offices",
     "addedAt": "2026-11-28",
     "replacement": "Each island municipality's own approved budget by function and its revenue by source, from the area's budget documents, as a city row in public-budget-bases.json.",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-07",
+    "resolvedBy": "F3 budgets from the world base",
+    "resolution": "An island municipality's opening budget is the city row of the world's own base (src/core2/budget-world-base.ts): the taxes in force on the world's wage bill for the residents it governs, and its other lines as shares of that wage bill. No published row is read."
   },
   {
     "id": "SG-GOV-seat-designation-block",
@@ -2210,6 +2213,30 @@
     "addedBy": "claude/real-figures-2-today-guard",
     "addedAt": "2026-12-07",
     "replacement": "Legislatures that refer amendments and measures to the ballot, and groups that put initiatives on it, through the one bill and petition engines; the measures they make go on the ballot with putOnBallot.",
+    "status": "open"
+  },
+  {
+    "id": "SG-GOV-budget-world-spending-mix",
+    "kind": "estimated-data",
+    "file": "src/core2/budget-world-base.ts",
+    "line": 1,
+    "whatItFakes": "Each level's opening spending is its revenue times one ratio of spending over revenue, split by one mix of functions for every state and town, and each revenue line no law sets (charges, federal aid, selective sales taxes and the rest) is one share of the world's wage bill.",
+    "why": "Owner, Dec 7, 2026: no real figures in the game; the Census and Treasury budget tables were deleted, and these ratios are their calibration, the same everywhere so a place's budget differs only by its own pay and its own laws.",
+    "addedBy": "F3 budgets from the world base",
+    "addedAt": "2026-12-07",
+    "replacement": "Each place's own spending needs from its own records (its schools' pupils, its roads, its caseloads) setting the mix, and fees and aid from the engines that charge and grant them.",
+    "status": "open"
+  },
+  {
+    "id": "SG-GOV-budget-world-federal-deficit",
+    "kind": "estimated-data",
+    "file": "src/core2/budget-world-base.ts",
+    "line": 1,
+    "whatItFakes": "The nation's opening spending is its revenue times one ratio (fiscal 2025's outlays over receipts), so every world opens with the same deficit as a share of its revenue, and the opening debt is a fixed number of years of revenue.",
+    "why": "Owner, Dec 7, 2026: no real figures; the Treasury statement was deleted and its ratios kept as calibration until the history from 1925 builds the debt year by year.",
+    "addedBy": "F3 budgets from the world base",
+    "addedAt": "2026-12-07",
+    "replacement": "The federal budget and debt carried year by year through the history from 1925, each year's deficit from that year's laws and economy.",
     "status": "open"
   }
 ]

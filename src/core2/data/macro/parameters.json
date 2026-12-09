@@ -9,6 +9,12 @@
     "tag": "SOURCED",
     "citation": "Percent scale."
   },
+  "macroThousand": {
+    "value": 1000,
+    "role": "coefficient",
+    "tag": "SOURCED",
+    "citation": "Thousands scale, for series published in thousands."
+  },
   "macroHalf": {
     "value": 0.5,
     "tag": "SOURCED",

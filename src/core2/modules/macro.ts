@@ -813,8 +813,14 @@ function openedTier(api: CoreAPI, opening: Readonly<MacroMonth>): CountryTier {
         policyRatePct: opening.policyRatePct,
         // People open expecting the price rises the last twelve months gave them.
         expectedInflationPct: opening.inflationPct,
+        payrollJobsThousands: opening.payrollJobsThousands,
       },
       p,
+      startingLawReader(
+        api.state.seed,
+        api.state.startedAt,
+        api.state.startedAt,
+      ),
     ),
     // The opening is fitted under the law the world began with: the law in force the day
     // before the start. A law enacted on the first day (dev mode's law control, before the
