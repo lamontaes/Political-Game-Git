@@ -267,15 +267,31 @@ function monthRows(api: CoreAPI): SafetyMonth[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function policeLine(api: CoreAPI): { id: string; amount: number } {
-  const gov =
-    governments(api).find((g) => g.level === "city") ??
-    governments(api).find((g) => g.level === "county") ??
-    governments(api).find((g) => g.level === "state")!;
-  const budget = budgetsOf(api, gov.id)
-    .filter((b) => b.startsOn <= api.state.date)
-    .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0];
-  return { id: gov.id, amount: budget?.spendingMinor["police"] ?? 0 };
+/**
+ * The police line the test moves: the largest of the lines the town's police
+ * service reads (the city's and the county's together, or the state's where
+ * neither exists). Moving a small city line beside a large county one moves
+ * the service by a few percent, which the county's own budget bills can
+ * outweigh (Castleton, VT, seed aa94428a4dfb4fdd74ffe1e88dea03f4035f89a9:
+ * the county's police line was 26 times the town's and its board raised it
+ * 3% while the test cut the town's in half). Pass the id to read the same
+ * government's line again.
+ */
+function policeLine(api: CoreAPI, id?: string): { id: string; amount: number } {
+  const all = governments(api);
+  const local = all.filter((g) => g.level === "city" || g.level === "county");
+  const govs = id
+    ? all.filter((g) => g.id === id)
+    : local.length
+      ? local
+      : all.filter((g) => g.level === "state");
+  const lines = govs.map((gov) => {
+    const budget = budgetsOf(api, gov.id)
+      .filter((b) => b.startsOn <= api.state.date)
+      .sort((a, b) => b.startsOn.localeCompare(a.startsOn))[0];
+    return { id: gov.id, amount: budget?.spendingMinor["police"] ?? 0 };
+  });
+  return lines.reduce((a, b) => (b.amount > a.amount ? b : a));
 }
 
 interface Phase {
@@ -346,7 +362,7 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           if (daysToTurn > RAISE_DAY - 15 && daysToTurn <= LAST_READ_DAY + 5)
             run(core, daysToTurn - (RAISE_DAY - 15));
         }
-        const line = policeLine(api);
+        const line = policeLine(api, first.id);
         if (line.amount <= 0) {
           tried.push(`${where}: no police line`);
           continue;
@@ -410,7 +426,7 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
         run(core, 120);
         const raised = read();
         // Phase three: the line is cut to well under where it began.
-        const now = policeLine(api).amount;
+        const now = policeLine(api, line.id).amount;
         amendBudget(api, {
           governmentId: line.id,
           line: "police",
