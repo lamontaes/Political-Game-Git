@@ -934,27 +934,27 @@
       "key": "outline-local.answer.yes",
       "move": "answer",
       "kind": "spoken",
-      "text": "Yes. {belief-sentence}",
+      "text": "Yes, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
@@ -2659,13 +2659,13 @@
       "key": "outline-local.send-off.thank-you-all",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Thank you all.",
+      "text": "Thank you, all of you in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2679,13 +2679,13 @@
       "key": "outline-local.greeting.welcome-everyone",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Welcome, everyone.",
+      "text": "Welcome, everyone from {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2699,13 +2699,13 @@
       "key": "outline-local.greeting.hello-everyone",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Hello, everyone.",
+      "text": "Hello, everyone in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2900,13 +2900,13 @@
       "key": "outline-local.greeting.good-evening-neighbors",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Good evening, neighbors.",
+      "text": "Good evening, neighbors in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["evening"],
+          "requiresFacts": ["evening", "realm-bare"],
           "excludesFacts": []
         }
       ],
