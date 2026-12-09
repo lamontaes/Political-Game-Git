@@ -16,7 +16,6 @@ import type { CoreAPI, CoreState } from "../types";
 import { lawChain, lawInForce } from "../modules/laws-reads";
 import { residentsRuntime } from "../residents-reads";
 import {
-  povertyLineDollars,
   reachParameter,
   selectResidents,
   townFacts,
@@ -78,15 +77,16 @@ export function allotments(api: CoreAPI): ((size: number) => number) | null {
 /**
  * One household's monthly benefit in dollars: zero unless its gross income is
  * at or under 130 percent of the poverty line and its net income at or under
- * 100 percent. Retirement benefits are unearned, so only wages take the 20
- * percent earned income deduction.
+ * 100 percent. The line is the household's own (the world's poverty line,
+ * read when the day's facts were built). Retirement benefits are unearned, so
+ * only wages take the 20 percent earned income deduction.
  */
 export function foodAidDollars(
   household: HouseholdFacts,
-  povertyAnnual: number,
   allotment: (size: number) => number,
 ): number {
   const months = reachParameter("monthsPerYear");
+  const povertyAnnual = household.povertyLineDollars;
   const gross = household.incomeDollars / months;
   if (gross > (reachParameter("snapGrossIncomeShare") * povertyAnnual) / months)
     return 0;
@@ -133,11 +133,7 @@ export function runFoodAid(
     const residentsOrg = residentsRuntime(
       api.state as CoreState,
     )?.input.accounts.find((a) => a.placeId === chain.townPlaceId)?.accountId;
-    const heads = selectResidents(
-      facts,
-      { householdHead: true },
-      chain.stateKey,
-    );
+    const heads = selectResidents(facts, { householdHead: true });
     const limited = timeLimitedNow(api, gov.id, FOOD_AID_KEY, timeLimit);
     const paid: string[] = [];
     // Each covered adult's own months count (7 CFR 273.24): the people the
@@ -165,9 +161,9 @@ export function runFoodAid(
       // The stopped member's income still counts; the allotment is for the rest.
       const unit = Math.max(0, household.size - stopped.length);
       if (unit <= 0) continue;
+      // The line stays the whole household's.
       const dollars = foodAidDollars(
         stopped.length ? { ...household, size: unit } : household,
-        povertyLineDollars(chain.stateKey, household.size, facts.priceIndex),
         allotment,
       );
       if (dollars <= 0) continue;

@@ -221,11 +221,7 @@ function play(place: ReturnType<typeof drawPlace>, requirement: boolean) {
   // Who the requirement reaches on the last day: a head who aged out of it,
   // took work, or gained a child is no longer under it and may draw again.
   const reachedNow = new Set(
-    selectResidents(
-      facts,
-      groupBPolicy(ASSIST_WORK)!.people!,
-      lawChain(api).stateKey,
-    ).map((r) => r.id),
+    selectResidents(facts, groupBPolicy(ASSIST_WORK)!.people!).map((r) => r.id),
   );
   // The households the benefit pays: it pays a household on its oldest member.
   const householdOf = new Map(

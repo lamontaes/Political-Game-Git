@@ -1,0 +1,67 @@
+{
+  "id": "country-federal-stakes",
+  "about": "What each line of the federal budget follows into a state in the country tier: the count of the state's own people or jobs whose share of the nation's sets how much of the line reaches the state per resident. A state's stake in a line is its count per resident over the nation's (1 is the nation), read from the tier's own states as they stand (src/core2/budget-stakes.ts, lineStakes); the tier shares each line among the states by it (src/core2/country-law.ts, federalSpendingReader), and a member of Congress weighs it on a bill that moves the line (src/core2/modules/officials.ts). No published figure is read: a state whose people grow older takes more of Social Security because the world aged them. Counts: residents (everyone), children, people:<age band> (COUNTRY_AGE_BANDS), people:bottom-fifth (the lowest income fifth), jobs:<sector> (COUNTRY_SECTORS). A line this table does not name follows residents.",
+  "tag": "ESTIMATED",
+  "lines": {
+    "socialSecurity": {
+      "follows": "people:65-plus",
+      "citation": "Old-age and survivors insurance is the bulk of Social Security, paid to retired workers and their survivors from 62 on (Social Security Act Title II, 42 U.S.C. 402), so a state's share follows its people 65 and over."
+    },
+    "medicare": {
+      "follows": "people:65-plus",
+      "citation": "Medicare covers people 65 and over, with a smaller part for people with disabilities (42 U.S.C. 426), so a state's share follows its people 65 and over."
+    },
+    "veterans": {
+      "follows": "people:65-plus",
+      "citation": "Veterans' pensions, compensation and VA care go mostly to older veterans (VA's Veteran Population Projection Model puts about half of living veterans at 65 and over); the tier keeps no veterans, so a state's share follows its people 65 and over."
+    },
+    "incomeSecurity": {
+      "follows": "people:bottom-fifth",
+      "citation": "Income security pays food assistance, Supplemental Security Income, the refundable credits and housing assistance by means test (7 U.S.C. 2014, 42 U.S.C. 1382), so a state's share follows its people in the lowest income fifth."
+    },
+    "health": {
+      "follows": "people:bottom-fifth",
+      "citation": "Federal health spending outside Medicare is mostly Medicaid and the Children's Health Insurance Program, paid for people with low incomes (42 U.S.C. 1396a), so a state's share follows its people in the lowest income fifth."
+    },
+    "communityAndRegionalDevelopment": {
+      "follows": "people:bottom-fifth",
+      "citation": "Community development block grants are allocated by formula on poverty, overcrowded housing and population (42 U.S.C. 5306), so a state's share follows its people in the lowest income fifth."
+    },
+    "education": {
+      "follows": "children",
+      "citation": "Federal elementary and secondary aid (Title I, special education) is allocated by counts of school-age children (20 U.S.C. 6333, 20 U.S.C. 1411), so a state's share follows its children."
+    },
+    "nationalDefense": {
+      "follows": "jobs:government",
+      "citation": "Defense money lands where bases and their uniformed and civilian staff are, counted as government jobs in the tier's sectors, so a state's share follows its government jobs."
+    },
+    "administration": {
+      "follows": "jobs:government",
+      "citation": "General government (federal agencies' own operations) is paid as federal payroll and offices, counted as government jobs, so a state's share follows its government jobs."
+    },
+    "internationalAffairs": {
+      "follows": "jobs:government",
+      "citation": "What international affairs spends at home is the agencies' own staff and offices, counted as government jobs, so a state's share follows its government jobs; the rest leaves the country (federal-lines.json)."
+    },
+    "naturalResources": {
+      "follows": "jobs:mining-logging",
+      "citation": "Natural resources and environment money goes to land, water and resource management where the land is worked; the tier's nearest count is its natural resources and mining sector's jobs."
+    },
+    "agriculture": {
+      "follows": "jobs:mining-logging",
+      "citation": "Farm income support and conservation payments go to farm operators; the tier keeps no farm sector, and the BLS supersector its mining-logging sector stands for is natural resources and mining, which takes in agriculture, forestry and fishing, so a state's share follows those jobs."
+    },
+    "transportation": {
+      "follows": "jobs:trade-transport-utilities",
+      "citation": "Highway, transit and aviation money follows the traffic a state carries; the tier's nearest count is its trade, transportation and utilities sector's jobs."
+    },
+    "netInterest": {
+      "follows": "residents",
+      "citation": "Interest is paid to bondholders wherever they hold the debt and leaves the cells (federal-lines.json), so it is shared by residents alone."
+    },
+    "otherPrograms": {
+      "follows": "residents",
+      "citation": "The remaining programs have no one group they follow, so they are shared by residents alone."
+    }
+  }
+}

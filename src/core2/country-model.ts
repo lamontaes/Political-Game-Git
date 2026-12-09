@@ -359,8 +359,11 @@ export interface CountryFederalMonth {
 
 /** The law in force, as the month needs it. The module reads the game's law rows; a test passes its own. */
 export interface CountryLaw {
-  /** The federal budget in force, line by line, as it reaches this state, dollars a year. */
-  federalSpendingYear(state: CountryState): readonly CountryFederalLine[];
+  /** The federal budget in force, line by line, as it reaches this state among all the tier's states, dollars a year. */
+  federalSpendingYear(
+    state: CountryState,
+    states: readonly CountryState[],
+  ): readonly CountryFederalLine[];
   /** What is withheld from one worker's year of pay, dollars a year: for the state, and for the nation (income and payroll taxes). */
   withheld(
     state: CountryState,
@@ -505,10 +508,11 @@ interface Incomes {
 function federalTo(
   law: CountryLaw,
   state: CountryState,
+  states: readonly CountryState[],
   to: CountryFederalDestination,
 ): number {
   let dollars = 0;
-  for (const line of law.federalSpendingYear(state))
+  for (const line of law.federalSpendingYear(state, states))
     if (line.to === to) dollars += line.dollarsYear;
   return dollars;
 }
@@ -517,10 +521,11 @@ function federalTo(
 function federalMonth(
   law: CountryLaw,
   state: CountryState,
+  states: readonly CountryState[],
   transfers: number,
   months: number,
 ): CountryFederalMonth {
-  const lines = law.federalSpendingYear(state);
+  const lines = law.federalSpendingYear(state, states);
   let purchases = 0,
     elsewhere = 0;
   for (const line of lines)
@@ -541,6 +546,7 @@ function federalMonth(
 /** Pay, the taxes the law withholds, and benefits for one state's cells this month. */
 function incomes(
   state: CountryState,
+  states: readonly CountryState[],
   law: CountryLaw,
   prices: number,
   rules: CountryRules,
@@ -555,7 +561,7 @@ function incomes(
   const scale = relative > 0 ? (wageBill * months) / relative : 0;
   const owners = ownersOf(state, rules) || 1;
   // Benefits follow the federal budget's household lines against the opening's.
-  const toHouseholds = federalTo(law, state, "households");
+  const toHouseholds = federalTo(law, state, states, "households");
   const benefits =
     state.federalHouseholdsAtOpening > TINY
       ? toHouseholds / state.federalHouseholdsAtOpening
@@ -640,7 +646,7 @@ function demands(
   rules: CountryRules,
   opening: boolean,
 ): Demands {
-  const got = incomes(state, law, tier.priceIndex, rules);
+  const got = incomes(state, tier.states, law, tier.priceIndex, rules);
   // Households hold back when the share out of work has been rising around them.
   const rising =
     Math.max(0, countryUnemployment(state) - state.unemploymentMonths[0]!) *
@@ -711,7 +717,7 @@ function demands(
   // A sector with no jobs left in the state (a played part has taken them all)
   // sells nothing to the budget: its dollars would pile up as sales no one is
   // there to make, and come back inflated with the part's books.
-  for (const line of law.federalSpendingYear(state))
+  for (const line of law.federalSpendingYear(state, tier.states))
     if (
       line.to !== "households" &&
       line.to !== "elsewhere" &&
@@ -727,7 +733,13 @@ function demands(
     invested,
     publicBudget,
     bySector,
-    federal: federalMonth(law, state, got.transfers, rules.monthsPerYear),
+    federal: federalMonth(
+      law,
+      state,
+      tier.states,
+      got.transfers,
+      rules.monthsPerYear,
+    ),
   };
 }
 
@@ -1126,7 +1138,12 @@ export function openCountry(
   // The benefits the opening's federal budget pays each state's households: the cells' own
   // benefits are what those lines pay, and follow them from then on.
   for (const state of states)
-    state.federalHouseholdsAtOpening = federalTo(law, state, "households");
+    state.federalHouseholdsAtOpening = federalTo(
+      law,
+      state,
+      states,
+      "households",
+    );
   const tier: CountryTier = {
     id: "country",
     month: 0,

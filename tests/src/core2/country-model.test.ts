@@ -11,7 +11,7 @@ import {
   federalSpendingReader,
   startingLawReader,
 } from "../../../src/core2/country-law";
-import { publishedStateStake } from "../../../src/core2/budget-stakes";
+import { lineStakes } from "../../../src/core2/budget-stakes";
 import { worldBudgetLines } from "../../../src/core2/budget-world-base";
 import {
   COUNTRY_AGE_BANDS,
@@ -123,7 +123,6 @@ const federalOf = (raised: Readonly<Record<string, number>> = {}) =>
         ]),
       ),
     },
-    (stateKey, line) => publishedStateStake(stateKey, `budget-line:${line}`),
     100,
   );
 const BASE_FEDERAL = federalOf();
@@ -504,6 +503,73 @@ describe(`the country tier's month: ${where}`, () => {
       base.months.at(-1)!.unemploymentPct,
     );
   }, 120_000);
+
+  it("a state's stake in a federal line comes from its own people and jobs: more people 65 and over, more of Social Security", () => {
+    const tier = openCountry(opening, lawOf(), rules);
+    const states = tier.states;
+    const own = stateOf(tier, picked.usps);
+    const people = (state: CountryState) => countryPeople(state);
+    const over65 = (state: CountryState) =>
+      state.cells
+        .filter((cell) => cell.band === COUNTRY_AGE_BANDS.indexOf("65-plus"))
+        .reduce((n, cell) => n + cell.people, 0);
+    const government = (state: CountryState) =>
+      state.sectors.find((row) => row.sector === "government")!.jobs;
+    // The stake is the state's count per resident over the nation's, read from the tier's states.
+    const nationOf = (count: (state: CountryState) => number) =>
+      states.reduce((n, state) => n + count(state), 0) /
+      states.reduce((n, state) => n + people(state), 0);
+    const defense = lineStakes(states, "nationalDefense");
+    expect(defense.get(own.key), where).toBeCloseTo(
+      government(own) / people(own) / nationOf(government),
+      9,
+    );
+    // A line no row names follows residents: every state's stake is the nation's.
+    for (const stake of lineStakes(states, "no-such-line").values())
+      expect(stake, where).toBe(1);
+    // Some of the picked state's working-age people grow old: its Social Security stake rises
+    // above the one it had and above one, and its share of the line rises with it.
+    const before = lineStakes(states, "socialSecurity").get(own.key)!;
+    const sharesOf = (tierStates: readonly CountryState[]) => {
+      const reader = federalSpendingReader(
+        { id: "budget:test:stake", spendingMinor: { socialSecurity: 1e12 } },
+        100,
+      );
+      return reader(
+        tierStates.find((row) => row.key === own.key)!,
+        tierStates,
+      )[0]!.dollarsYear;
+    };
+    const paidBefore = sharesOf(states);
+    const aged = structuredClone(states);
+    const ownAged = aged.find((row) => row.key === own.key)!;
+    const young = ownAged.cells.filter((cell) => cell.band === 0);
+    const old = ownAged.cells.filter(
+      (cell) => cell.band === COUNTRY_AGE_BANDS.indexOf("65-plus"),
+    );
+    young.forEach((cell, index) => {
+      const moved = cell.people * 0.2;
+      cell.people -= moved;
+      old[index]!.people += moved;
+    });
+    const after = lineStakes(aged, "socialSecurity").get(own.key)!;
+    process.stderr.write(
+      `${where}: Social Security stake ${before.toFixed(4)} -> ${after.toFixed(4)} with ${Math.round(over65(own))} -> ${Math.round(over65(ownAged))} people 65 and over\n`,
+    );
+    expect(after, where).toBeGreaterThan(before);
+    expect(after, where).toBeGreaterThan(1);
+    expect(sharesOf(aged), where).toBeGreaterThan(paidBefore);
+    // Every line's dollars are shared out whole among the states.
+    const reader = federalSpendingReader(
+      { id: "budget:test:whole", spendingMinor: { medicare: 1e12 } },
+      100,
+    );
+    const total = aged.reduce(
+      (n, state) => n + reader(state, aged)[0]!.dollarsYear,
+      0,
+    );
+    expect(total / 1e10, where).toBeCloseTo(1, 9);
+  });
 
   it("a state that ends its income tax pays its workers more, takes in less and budgets less; a state with none is unchanged", () => {
     const base = run(36);

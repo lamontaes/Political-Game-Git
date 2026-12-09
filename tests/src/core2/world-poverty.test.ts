@@ -36,8 +36,11 @@ import { worldOpeningScale } from "../../../src/core2/world-opening-scale";
 import {
   householdPoverty,
   povertyByPlace,
-  povertyThresholdMinor,
 } from "../../../src/core2/world-poverty";
+import {
+  povertyLineDollars,
+  povertyThresholdMinor,
+} from "../../../src/core2/law-reach/poverty-line";
 
 const seed = process.env.WEB_POVERTY_SEED || randomBytes(8).toString("hex");
 const firstPlace = drawPlace(seed, "web-poverty");
@@ -107,6 +110,32 @@ describe(`the poverty line is made from this world's own pay (seed ${seed})`, ()
       expect(there > here, `${size} people, ${kids} children`).toBe(b > a);
       expect(there / here).toBeCloseTo(b / a, 4);
     }
+    // The means tests' line is the same line, read from the members' ages.
+    const ages = [44, 41, 9, 6];
+    const mine = povertyLineDollars(world, ages);
+    expect(mine).toBe(povertyThresholdMinor(world, 4, 2, 44) / 100);
+    const theirs = povertyLineDollars({ seed: other, startedAt }, ages);
+    expect(theirs > mine, "the means-test line follows the world's pay").toBe(
+      b > a,
+    );
+  });
+  it("is the one line the poverty measure and every means test read", () => {
+    // The same household, read by the line's ages helper and by its parts.
+    for (const ages of [[30], [72], [70, 68], [35, 33, 4], [50, 12, 10, 8, 3]])
+      expect(povertyLineDollars(world, ages, 1.05)).toBe(
+        povertyThresholdMinor(
+          world,
+          ages.length,
+          ages.filter(
+            (a) =>
+              a <
+              (line as Record<string, { value: number }>).povertyAdultAgeFrom!
+                .value,
+          ).length,
+          Math.max(...ages),
+          1.05,
+        ) / 100,
+      );
   });
 });
 

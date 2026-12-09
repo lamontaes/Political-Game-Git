@@ -61,9 +61,7 @@ describe(`a business owner under the Medicaid work requirement (seed ${seed})`, 
         continue;
       }
       const people = groupBPolicy(WORK)!.people!;
-      const reached = new Set(
-        selectResidents(facts, people, chain.stateKey).map((r) => r.id),
-      );
+      const reached = new Set(selectResidents(facts, people).map((r) => r.id));
       // The owner's recorded hours reach the requirement's monthly hours.
       const monthly =
         (bare.weeklyMinutes * reachParameter("weeksPerYear")) /
@@ -76,15 +74,27 @@ describe(`a business owner under the Medicaid work requirement (seed ${seed})`, 
       expect(reached.has(bare.id), `${where}: ${bare.id} (owner) reached`).toBe(
         false,
       );
-      // Someone with no job, no business and no recorded hours is still reached.
-      const idle = facts.residents.find(
-        (r) => r.named && reached.has(r.id) && !ownerIds.includes(r.id),
+      // Everyone with no job, no business and no recorded hours whom the
+      // requirement's other terms (age, income, children) cover is still reached.
+      const idle = selectResidents(facts, {
+        ...people,
+        hoursBelowPerMonth: undefined,
+      }).filter(
+        (r) =>
+          r.named &&
+          !ownerIds.includes(r.id) &&
+          !r.employed &&
+          r.weeklyMinutes === 0,
       );
-      if (!idle) {
-        tried.push(`${where}: no idle adult the requirement reaches`);
+      if (!idle.length) {
+        tried.push(`${where}: no idle adult the requirement covers`);
         continue;
       }
-      expect(idle.weeklyMinutes, `${where}: ${idle.id}`).toBe(0);
+      for (const r of idle)
+        expect(
+          reached.has(r.id),
+          `${where}: ${r.id} (no job, business or hours) reached`,
+        ).toBe(true);
       return;
     }
     throw new Error(`No drawn place had both witnesses: ${tried.join("; ")}`);

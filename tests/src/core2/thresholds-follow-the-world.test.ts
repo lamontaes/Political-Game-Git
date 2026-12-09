@@ -1,7 +1,7 @@
 /**
- * The four thresholds (the poverty line, made from this world's own pay,
- * the HHS poverty guideline every means test reads, the income fifth limits
- * and the award a new retirement claim sets) stand as the world opened on
+ * The thresholds (the poverty line, made from this world's own pay, which the
+ * poverty measure and every means test read, the income fifth limits and the
+ * award a new retirement claim sets) stand as the world opened on
  * day one and then move with this world's own prices or pay, read from the
  * economy's own months (SG-WORLD-tax-index-january). Played in a place drawn
  * from all 56 on a seed nobody chose.
@@ -20,11 +20,8 @@ import {
 } from "../../../src/core2/counted-income-fifth";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { advanceCore } from "../../../src/core2/life";
-import { povertyLineDollars as hhsLineDollars } from "../../../src/core2/law-reach/poverty-line";
-import {
-  placesFacts,
-  povertyLineDollars as reachLineDollars,
-} from "../../../src/core2/law-reach/group-b-people";
+import { povertyLineDollars } from "../../../src/core2/law-reach/poverty-line";
+import { placesFacts } from "../../../src/core2/law-reach/group-b-people";
 import {
   groupKeyOf,
   householdIncome,
@@ -33,10 +30,8 @@ import {
 import { retirementAwardMonthlyMinor } from "../../../src/core2/modules/retirement-claims";
 import { coreAPI } from "../../../src/core2/state";
 import { sinceOpeningIndex, taxIndexOf } from "../../../src/core2/tax-index";
-import {
-  householdPoverty,
-  povertyThresholdMinor,
-} from "../../../src/core2/world-poverty";
+import { householdPoverty } from "../../../src/core2/world-poverty";
+import { povertyThresholdMinor } from "../../../src/core2/law-reach/poverty-line";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(replay, "thresholds-follow-the-world");
@@ -66,7 +61,7 @@ describe("thresholds follow the world's own prices and pay", () => {
         poverty: householdPoverty(core)
           .slice(0, 40)
           .map((row) => ({ ...row })),
-        guideline: reachLineDollars(chain.stateKey, 3, 1),
+        line: povertyLineDollars(core, [40, 40, 10], 1),
         fifthBands: households.map((h) =>
           incomeBandOf(householdIncome(rt, h), 1),
         ),
@@ -94,12 +89,15 @@ describe("thresholds follow the world's own prices and pay", () => {
         retirementAwardMonthlyMinor(api, claimant)!.monthlyMinor,
         `${where}: day-one award`,
       ).toBe(first.award);
+      // Every means test reads the same line, each household's own, from its facts.
       const dayOneFacts = placesFacts(api, [chain.townPlaceId]);
-      expect(dayOneFacts.priceIndex, `${where}: day-one facts index`).toBe(1);
-      expect(
-        hhsLineDollars(chain.stateKey, 3, dayOneFacts.priceIndex),
-        `${where}: day-one guideline`,
-      ).toBe(hhsLineDollars(chain.stateKey, 3));
+      const dayOneHomes = [...dayOneFacts.households.values()].slice(0, 40);
+      expect(dayOneHomes.length).toBeGreaterThan(0);
+      for (const h of dayOneHomes)
+        expect(
+          h.povertyLineDollars,
+          `${where}: day-one means-test line of ${h.id}`,
+        ).toBe(povertyLineDollars(core, h.ages, 1));
 
       // A year and about a month on, in February of the next year.
       advanceCore(core, addDays(makeIsoDate(`${openingYear + 1}-02-10`), 0));
@@ -133,25 +131,19 @@ describe("thresholds follow the world's own prices and pay", () => {
           `${where}: household ${row.householdId} line ${row.thresholdMinor} against base times ${prices}`,
         ).toBe(true);
 
-      // 2. The HHS guideline every means test reads, by the prices.
+      // 2. The line every means test reads, each household's, by the prices.
       const facts = placesFacts(api, [chain.townPlaceId]);
+      const homes = [...facts.households.values()].slice(0, 40);
+      expect(homes.length).toBeGreaterThan(0);
+      for (const h of homes)
+        expect(
+          near(h.povertyLineDollars, povertyLineDollars(core, h.ages) * prices),
+          `${where}: means-test line of ${h.id} ${h.povertyLineDollars} against base times ${prices}`,
+        ).toBe(true);
+      const moved = povertyLineDollars(core, [40, 40, 10], prices);
       expect(
-        near(facts.priceIndex, prices),
-        `${where}: facts index ${facts.priceIndex} against ${prices}`,
-      ).toBe(true);
-      expect(
-        near(
-          reachLineDollars(chain.stateKey, 3, facts.priceIndex),
-          first.guideline * prices,
-        ),
-        `${where}: reach guideline ${reachLineDollars(chain.stateKey, 3, facts.priceIndex)} against ${first.guideline} times ${prices}`,
-      ).toBe(true);
-      expect(
-        near(
-          hhsLineDollars(chain.stateKey, 3, facts.priceIndex),
-          hhsLineDollars(chain.stateKey, 3) * prices,
-        ),
-        `${where}: HHS guideline`,
+        near(moved, first.line * prices),
+        `${where}: line ${moved} against ${first.line} times ${prices}`,
       ).toBe(true);
 
       // 3. The income fifth limits, by the pay. A pay between the old and
@@ -196,7 +188,7 @@ describe("thresholds follow the world's own prices and pay", () => {
       process.stderr.write(
         `thresholds ${where}: prices ${prices}, wages ${wages}; ` +
           `poverty ${first.poverty[0]!.thresholdMinor} -> ${rows[0]!.thresholdMinor}; ` +
-          `guideline ${first.guideline} -> ${reachLineDollars(chain.stateKey, 3, facts.priceIndex)}; ` +
+          `line of three ${first.line} -> ${moved}; ` +
           `award ${first.award} -> ${now.monthlyMinor}\n`,
       );
     } finally {

@@ -31,7 +31,7 @@
  * 120 days after it was billed (26 CFR 1.501(r)-6) is placed for collection
  * as a medical-debt record on its books (the credit engine's loans, kind
  * "medical"). The provider weighs each household: the further its income
- * sits under the poverty guideline for its size, the more of the bill is
+ * sits under the world's poverty line for it, the more of the bill is
  * written off as financial assistance and the less is sent to collections
  * (collectionsShare), times the outcome web's factor for
  * finance.medical-debt-in-collections, the measure the expansion's
@@ -80,7 +80,6 @@ import {
   recordMedicalDebt,
 } from "./modules/business";
 import { careNeedOf } from "./care-need";
-import { householdStateOf } from "./modules/counted-moves";
 import {
   ENDED_BY_REQUIREMENT,
   federalBenefitLine,
@@ -107,6 +106,7 @@ import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
 /** The engine named on the law-reach rows these bills write. */
 const MEDICAL_BILLS_ENGINE = "medical-bills";
 import { parameter, type Parameter } from "./parameters";
+import { sinceOpeningIndex } from "./tax-index";
 import type {
   CoreAPI,
   CoreState,
@@ -205,7 +205,7 @@ export interface MedicalBillRow {
   readonly journalIds: readonly string[];
   /** The share of what is unpaid past the wait sent to collections (the provider's weighing of the household's income, times the web's factor; the rest the provider writes off), and the web month row. */
   readonly collectionsShare: number;
-  /** The household's income over the poverty guideline for its size, as the provider weighed it. */
+  /** The household's income over the world's poverty line for the household, as the provider weighed it. */
   readonly incomeOverPoverty: number;
   /** The place's price of a month of ordinary care the bill was priced at, and the health pay it was read from (carePrices). */
   readonly careUnitMonthlyMinor: number;
@@ -238,6 +238,8 @@ function billedPlaces(api: CoreAPI): ReadonlySet<string> | null {
 
 interface Person {
   readonly personId: string;
+  /** Age today, which the poverty line reads (its children and eldest member). */
+  readonly age: number;
   readonly plan: BillPlan;
   readonly careNeed: number;
   /** The work requirement holds this person's Medicaid coverage ended today. */
@@ -372,6 +374,7 @@ function householdsToBill(
     const own = plan(person.id, age, coverage.get(person.id) === "employer");
     list.push({
       personId: person.id,
+      age,
       plan: own,
       careNeed: careNeedOf(core, person.id),
       endedByRequirement: endedByRequirement(person.id, own),
@@ -403,6 +406,7 @@ function householdsToBill(
         const own = plan(personId, age, countedHolders.has(h.id));
         return {
           personId,
+          age,
           plan: own,
           // The illness is in `share` of the households the record stands
           // for (all of them where absent): the record's care need is that part.
@@ -663,17 +667,18 @@ function billMembers(
 /**
  * The share of a household's bills unpaid past the wait that its provider
  * sends to collections rather than writing off as financial assistance. The
- * provider weighs the household's own income against the poverty guideline
- * for its size, on a sliding scale: a household far under the midpoint is
+ * provider weighs the household's own income against the world's poverty
+ * line for its size, children and eldest member, on a sliding scale: a household far under the midpoint is
  * written off nearly whole, one far over it is sent nearly whole. The web's
  * factor then moves it where a law does.
  */
 function collectionsShare(
   api: CoreAPI,
   h: Household,
+  priceIndex: number,
 ): {
   share: number;
-  /** The household's income over the poverty guideline for its size. */
+  /** The household's income over the world's poverty line for the household. */
   incomeOverPoverty: number;
   reach: WebReach;
   except: readonly string[];
@@ -689,8 +694,9 @@ function collectionsShare(
   const one = api.parameter("one");
   const line =
     povertyLineDollars(
-      householdStateOf(api.state as CoreState, h.placeId) ?? "",
-      h.members.length,
+      api.state,
+      h.members.map((m) => m.age),
+      priceIndex,
     ) * api.parameter("minorPerDollar");
   const incomeOverPoverty = line > 0 ? h.incomeAnnualMinor / line : 0;
   // Log-odds rise with the log of income over the midpoint; no income at all
@@ -986,6 +992,8 @@ export function billMedicalCare(
   );
   if (!households.length) return { insurerMinor: 0, members: 0 };
   const prices = carePrices(api);
+  // How far this world's prices have moved since it opened: the poverty line moves with them.
+  const priceIndex = sinceOpeningIndex(api, "prices");
   const bills = billMembers(api, households, prices);
   const billOf = (householdId: string) =>
     (bills.get(householdId) ?? []).reduce((n, m) => n + m.billMinor, 0);
@@ -1085,6 +1093,7 @@ export function billMedicalCare(
     const { share, incomeOverPoverty, reach, except } = collectionsShare(
       api,
       h,
+      priceIndex,
     );
     // Each bill past the wait sends its own part, which keeps its own first
     // delinquency (the day it was billed) for the credit report's wait.

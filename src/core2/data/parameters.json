@@ -6961,18 +6961,6 @@
       "citation": "src/core2/data/budgets/federal-debt.json; src/core2/data/budgets/spending-payees.json; data/research/money/service-charges-2022.json."
     }
   },
-  "budgetWorldStakeSpreadShare": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's federal spending per resident in a state on one budget line sits from the published ratio to the national average: about a year's change in USAspending's state totals by agency (grants and contracts swing 5% to 20% a year).",
-    "estimatedFrom": "Owner, Oct 27: realistic, not real. Each state's stake in each line is moved once by the world's factor (budgetWorldFactor).",
-    "spread": {
-      "low": 0.05,
-      "high": 0.2,
-      "unit": "share of the published ratio",
-      "citation": "data/research/federal/federal-spending-by-state-fy2024.json."
-    }
-  },
   "pastWorkLayoffsPerQuarter": {
     "value": 0.029,
     "role": "coefficient",

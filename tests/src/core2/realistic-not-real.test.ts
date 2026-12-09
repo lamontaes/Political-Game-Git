@@ -35,10 +35,12 @@ import {
 import debtData from "../../../src/core2/data/budgets/federal-debt.json" with { type: "json" };
 import { WORLD_FEDERAL_DEBT } from "../../../src/core2/budget-world-base";
 import { worldFederalRevenueMinor } from "../../../src/core2/modules/budgets";
+import { stateStake } from "../../../src/core2/budget-stakes";
+import { allCountryStates } from "../../../src/core2/macro-reads";
 import {
-  publishedStateStake,
-  stateStake,
-} from "../../../src/core2/budget-stakes";
+  countryPeople,
+  type CountryState,
+} from "../../../src/core2/country-model";
 import { serviceChargeShares } from "../../../src/core2/budgets-service-charges";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { partyName } from "../../../src/core2/appointments";
@@ -642,26 +644,56 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       cb = charges(b);
     for (const [id, share] of ca)
       if (cb.has(id)) expect(share, `${where} ${id}`).not.toBe(cb.get(id));
-    // The state's stake in each federal line it has one in.
+    // The state's stake in each federal line is its world's own: the count
+    // the line follows (its people 65 and over, its government jobs) per
+    // resident over the nation's, read from the country tier's states. No
+    // published stake is read; where the world's make-up differs, so do the
+    // two worlds' stakes.
     const stateKey = lawChain(coreAPI(a)).stateKey;
+    const over65 = (state: CountryState) =>
+      state.cells
+        .filter((cell) => cell.band === 3)
+        .reduce((n, cell) => n + cell.people, 0);
+    const government = (state: CountryState) =>
+      state.sectors.find((row) => row.sector === "government")?.jobs ?? 0;
+    const fromWorld = (
+      core: CoreState,
+      count: (state: CountryState) => number,
+    ) => {
+      const states = allCountryStates(coreAPI(core));
+      const own = states.find((state) => state.key === stateKey);
+      if (!own) return 1;
+      const nation =
+        states.reduce((n, state) => n + count(state), 0) /
+        states.reduce((n, state) => n + countryPeople(state), 0);
+      return count(own) / countryPeople(own) / nation;
+    };
     let stakes = 0;
-    for (const line of [
-      "nationalDefense",
-      "health",
-      "socialSecurity",
-      "medicare",
-      "transportation",
-    ]) {
+    for (const [line, count] of [
+      ["socialSecurity", over65],
+      ["medicare", over65],
+      ["nationalDefense", government],
+    ] as const) {
       const q = `budget-line:${line}`;
-      const real = publishedStateStake(stateKey, q);
-      if (real === 1) continue;
-      stakes += 1;
       const sa = stateStake(coreAPI(a), stateKey, q);
-      expect(sa, `${where} ${stateKey} ${q}`).not.toBe(real);
+      expect(sa, `${where} ${stateKey} ${q}`).toBeCloseTo(
+        fromWorld(a, count),
+        9,
+      );
+      expect(
+        stateStake(coreAPI(b), stateKey, q),
+        `${where} ${stateKey} ${q}`,
+      ).toBeCloseTo(fromWorld(b, count), 9);
+      if (Math.abs(sa - 1) < 1e-9) continue;
+      stakes += 1;
       expect(sa, `${where} ${stateKey} ${q}`).not.toBe(
         stateStake(coreAPI(b), stateKey, q),
       );
     }
+    expect(
+      stakes,
+      `${where} ${stateKey}: a stake its world sets apart from the nation`,
+    ).toBeGreaterThan(0);
     process.stdout.write(
       `TREASURY ${where}: ${da.size} debt holders, ${ca.size} charge shares, ${stakes} stakes\n`,
     );

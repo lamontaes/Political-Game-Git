@@ -20,7 +20,6 @@
 import { payVeterans } from "./group-b-veterans";
 import type { CoreAPI } from "../types";
 import { registerPolicyHandler } from "./host";
-import { povertyLineDollars } from "./poverty-line";
 import {
   endPlaceRule,
   PLACE_PRICES_MODULE_ID,
@@ -146,7 +145,7 @@ function reachOf(
   const facts = townFacts(api, chain.townPlaceId);
   const selected =
     input.selected ??
-    (input.people ? selectResidents(facts, input.people, chain.stateKey) : []);
+    (input.people ? selectResidents(facts, input.people) : []);
   const named = new Map<string, Record<string, number>>();
   let counted = 0;
   for (const r of selected) {
@@ -199,12 +198,11 @@ const ASSISTANCE_WORK =
 function assistanceTimeLimit(
   api: CoreAPI,
   facts: TownFacts,
-  stateKey: string,
 ): AssistanceTimeLimit | null {
   const row = yesLevels(api, ASSISTANCE_WORK)[0]?.row;
   const people = data.policies[ASSISTANCE_WORK]?.people;
   if (!row || !people) return null;
-  const reached = selectResidents(facts, people, stateKey);
+  const reached = selectResidents(facts, people);
   return {
     key: ASSISTANCE_WORK,
     lawId: row.id,
@@ -238,11 +236,10 @@ export const WELFARE_WORK_RULE: PeopleSelector = {
 function welfareTimeLimit(
   api: CoreAPI,
   facts: TownFacts,
-  stateKey: string,
 ): AssistanceTimeLimit | null {
   const row = yesLevels(api, ASSISTANCE_WORK)[0]?.row;
   if (!row) return null;
-  const reached = selectResidents(facts, WELFARE_WORK_RULE, stateKey);
+  const reached = selectResidents(facts, WELFARE_WORK_RULE);
   return {
     key: ASSISTANCE_WORK,
     lawId: row.id,
@@ -274,20 +271,17 @@ const VOUCHER =
 function medicaidCovered(
   api: CoreAPI,
   facts: TownFacts,
-  stateKey: string,
 ): {
   covered: ResidentFacts[];
   ended?: { key: string; lawId: string; ids: string[] };
 } {
   const people = data.policies[MEDICAID_EXPAND]?.people;
   if (!people) return { covered: [] };
-  const covered = selectResidents(facts, people, stateKey);
+  const covered = selectResidents(facts, people);
   const workRow = yesLevels(api, MEDICAID_WORK)[0]?.row;
   const workPeople = data.policies[MEDICAID_WORK]?.people;
   if (!workPeople || !workRow) return { covered };
-  const ended = new Set(
-    selectResidents(facts, workPeople, stateKey).map((r) => r.id),
-  );
+  const ended = new Set(selectResidents(facts, workPeople).map((r) => r.id));
   // The requirement is read here, where coverage is decided: each adult it
   // ends coverage for is recorded against it, and no longer against the
   // expansion that covered them.
@@ -565,7 +559,7 @@ function runPolicy(
         townStatePlaces(api, chain.townPlaceId, chain.stateKey),
       );
       const who: ReturnType<typeof medicaidCovered> = inForce
-        ? medicaidCovered(api, billed, chain.stateKey)
+        ? medicaidCovered(api, billed)
         : { covered: [] };
       const paid = recordCoverage(api, {
         key,
@@ -599,9 +593,7 @@ function runPolicy(
     }
     case "preschool-payment": {
       const children =
-        inForce && def.people
-          ? selectResidents(facts, def.people, chain.stateKey)
-          : [];
+        inForce && def.people ? selectResidents(facts, def.people) : [];
       const paid = payPreschool(api, {
         key,
         lawId: input.lawId,
@@ -631,18 +623,14 @@ function runPolicy(
       return;
     }
     case "energy-assistance-payment": {
-      // The limit in force is a percent of the poverty line for the household's size.
+      // The limit in force is a percent of the household's own poverty line.
       const answer = lawInForce(api, key);
       const limit = answer.value;
       const lawId = input.lawId || answer.governing?.id || key;
       const households =
         inForce && limit
           ? [...facts.households.values()].filter(
-              (h) =>
-                h.incomeDollars <=
-                (povertyLineDollars(chain.stateKey, h.size, facts.priceIndex) *
-                  limit) /
-                  100,
+              (h) => h.incomeDollars <= (h.povertyLineDollars * limit) / 100,
             )
           : [];
       const paid = payEnergyAssistance(api, {
@@ -742,7 +730,7 @@ function runPolicy(
       );
       const children =
         inForce && def.people && limit
-          ? selectResidents(facts, def.people, chain.stateKey).filter((c) => {
+          ? selectResidents(facts, def.people).filter((c) => {
               const household = facts.households.get(c.householdId);
               return (
                 household !== undefined &&
@@ -936,13 +924,13 @@ function runBudgetLine(
     for (const job of jobs) orgs.add(job.organizationId);
   }
   if (def.benefit && def.people) {
-    selected = selectResidents(facts, def.people, chain.stateKey);
+    selected = selectResidents(facts, def.people);
     personTerms = payBenefits(api, {
       key,
       service,
       heads: selected,
       modeledShare: share,
-      timeLimit: welfareTimeLimit(api, facts, chain.stateKey),
+      timeLimit: welfareTimeLimit(api, facts),
     });
   }
   if (def.roadCondition && api.state.modules.has(PLACE_PRICES_MODULE_ID)) {
@@ -1022,10 +1010,7 @@ const FOOD_AID_ACTIVE = "food-aid";
 /** The baseline SNAP benefit, paid from the maximum allotment in force. */
 function payFoodAid(api: CoreAPI): void {
   const chain = lawChain(api);
-  runFoodAid(
-    api,
-    assistanceTimeLimit(api, townFacts(api, chain.townPlaceId), chain.stateKey),
-  );
+  runFoodAid(api, assistanceTimeLimit(api, townFacts(api, chain.townPlaceId)));
 }
 
 /** Run one policy in force again against the law as it stands today. */

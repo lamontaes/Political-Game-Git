@@ -15,12 +15,12 @@ import { governments } from "../../../../src/core2/modules/budgets";
 import { lawChain, lawInForce } from "../../../../src/core2/modules/laws";
 import { coreAPI } from "../../../../src/core2/state";
 import { foodAidDollars } from "../../../../src/core2/law-reach/group-b-food-aid";
-import {
-  povertyLineDollars,
-  townFacts,
-} from "../../../../src/core2/law-reach/group-b-people";
+import { townFacts } from "../../../../src/core2/law-reach/group-b-people";
 import { rowsOf } from "../../../../src/core2/law-reach/group-b-store";
 
+// A test line for the formula, not a published figure: the game's line is the
+// world's own (src/core2/law-reach/poverty-line.ts), read into each household's facts.
+const poverty = (size: number) => 15000 + 5000 * (size - 1);
 const household = (
   size: number,
   incomeDollars: number,
@@ -32,37 +32,33 @@ const household = (
   incomeDollars,
   ...(retirementDollars ? { retirementDollars } : {}),
   ages: Array.from({ length: size }, () => 40),
+  povertyLineDollars: poverty(size),
 });
 
 // FY2025 maximum allotments, 48 states: 1 person $292, 4 people $975.
 const allotment = (size: number) => ({ 1: 292, 2: 536, 4: 975 })[size] ?? 0;
-const poverty = (size: number) => 15650 + 5500 * (size - 1);
 
 describe("foodAidDollars", () => {
   it("pays the full allotment to a household with no income", () => {
-    expect(foodAidDollars(household(1, 0), poverty(1), allotment)).toBe(292);
+    expect(foodAidDollars(household(1, 0), allotment)).toBe(292);
   });
   it("takes 30 percent of net income, after the 20 percent earned deduction and the standard deduction", () => {
     // $1,000 a month: net = 1000 - 200 - 204 = 596; contribution 179.
-    expect(foodAidDollars(household(1, 12000), poverty(1), allotment)).toBe(
-      292 - 179,
-    );
+    expect(foodAidDollars(household(1, 12000), allotment)).toBe(292 - 179);
   });
   it("does not take the earned deduction from a retirement benefit", () => {
     // Same $1,000, all retirement: net = 1000 - 204 = 796; contribution 239.
-    expect(
-      foodAidDollars(household(1, 12000, 12000), poverty(1), allotment),
-    ).toBe(292 - 239);
+    expect(foodAidDollars(household(1, 12000, 12000), allotment)).toBe(
+      292 - 239,
+    );
   });
   it("pays nothing above 130 percent of the poverty line", () => {
     const limit = (1.3 * poverty(1)) / 12;
-    expect(
-      foodAidDollars(household(1, (limit + 1) * 12), poverty(1), allotment),
-    ).toBe(0);
+    expect(foodAidDollars(household(1, (limit + 1) * 12), allotment)).toBe(0);
   });
   it("pays a one-person household that qualifies at least the minimum benefit", () => {
     // $1,600 a month: net = 1600 - 320 - 204 = 1076, contribution 323, the formula leaves 0; the minimum is 8 percent of 292.
-    expect(foodAidDollars(household(1, 19200), poverty(1), allotment)).toBe(23);
+    expect(foodAidDollars(household(1, 19200), allotment)).toBe(23);
   });
 });
 
@@ -125,9 +121,7 @@ describe("the baseline benefit in a played year", () => {
       expect(
         home.incomeDollars,
         `${where}: ${row.recipientId} paid above 130% of poverty`,
-      ).toBeLessThanOrEqual(
-        1.3 * povertyLineDollars(lawChain(api).stateKey, home.size) + 1,
-      );
+      ).toBeLessThanOrEqual(1.3 * home.povertyLineDollars + 1);
     }
     // The treasury paid: a recipient's obligation has moved money into their account.
     const paid = rows.reduce(

@@ -10,75 +10,23 @@
  * compensation counts as income, as in the Census official measure (money
  * income, which lists unemployment compensation among its sources).
  */
-import line from "./data/world-metrics/poverty-line.json" with { type: "json" };
-import basket from "./data/living-costs/basket.json" with { type: "json" };
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { ageOn, type HouseholdKind } from "./counted-groups";
-import { assistanceIncomeByHousehold } from "./modules/laws";
 import {
+  assistanceIncomeByHousehold,
+  povertyChildren,
+  povertyThresholdMinor,
   ssiIncomeByHousehold,
   veteransIncomeByHousehold,
 } from "./modules/laws";
 import { openClaims } from "./jobs-reads";
-import { parameter, type Parameter } from "./parameters";
 import { reachParameter } from "./law-reach/reach-parameters";
 import { householdIncome, residentsRuntime } from "./residents-reads";
 import { retirementClaims } from "./retirement-claims-runtime";
 import { awardYearMinor, jobYearMinor } from "./household-income";
 import { coreAPI } from "./state";
 import { sinceOpeningIndex } from "./tax-index";
-import { dollarsOfPayHours } from "./world-opening-scale";
 import type { CoreState } from "./types";
-
-const LINE = line as unknown as Readonly<Record<string, Parameter>>;
-const at = (key: string) => parameter(key, LINE);
-
-/** A year's food for one person, in points of the price index (the basket's food, one person). */
-const ONE_PERSON_FOOD_UNITS = (
-  basket.categories as unknown as Record<
-    string,
-    { annualPriceUnitsBySize: Record<string, number> }
-  >
-).food!.annualPriceUnitsBySize["1"]!;
-
-/**
- * The line, in minor units a year, for a household in this world. One
- * person's line is the official measure's multiple of a year's food, the
- * basket's food turned into hours of this world's own pay on its first day
- * (`dollarsOfPayHours`, the century's opening month); a household's size, its children and an older householder
- * move it by the measure's shape (src/core2/data/world-metrics/poverty-line.json,
- * ratios only). `priceIndex` is how far this world's prices have moved since
- * it opened (`sinceOpeningIndex`, read once per pass), 1 on day one, so the
- * line moves with this world's economy.
- * stopgapId: SG-WORLD-tax-index-january
- */
-export function povertyThresholdMinor(
-  world: Pick<CoreState, "seed" | "startedAt">,
-  size: number,
-  children: number,
-  eldestAge: number,
-  priceIndex = 1,
-): number {
-  const people = Math.max(1, Math.min(size, at("povertyLargestSize")));
-  const kids = Math.max(0, Math.min(children, size - 1));
-  const elder =
-    eldestAge >= at("povertyElderAgeFrom") &&
-    kids === 0 &&
-    size <= at("povertyElderMaxSize");
-  const onePerson = dollarsOfPayHours(
-    at("povertyFoodMultiple") *
-      ONE_PERSON_FOOD_UNITS *
-      at("povertyPayHoursPerPricePoint"),
-    world.seed,
-    world.startedAt,
-  );
-  const dollars =
-    onePerson *
-    (people <= 1 ? 1 : at(`povertySizeRatio${people}`)) *
-    at("povertyRatioPerChild") ** kids *
-    (elder ? at("povertyElderRatio") : 1);
-  return Math.round(dollars * 100 * priceIndex);
-}
 
 export interface HouseholdPoverty {
   readonly householdId: string;
@@ -192,7 +140,7 @@ export function householdPoverty(core: CoreState): HouseholdPoverty[] {
     // share of its place's workers' pay is a fraction of a worker, and a sum of
     // fractions is not a whole number of cents.
     const incomeMinor = Math.round(annualMinor);
-    const children = ages.filter((a) => a < at("povertyAdultAgeFrom")).length;
+    const children = povertyChildren(ages);
     const eldestAge = Math.max(...ages);
     const adults = ages.length - children;
     const thresholdMinor = povertyThresholdMinor(

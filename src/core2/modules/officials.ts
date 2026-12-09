@@ -1584,10 +1584,10 @@ export function officialParts(
     0,
   );
   // A member of Congress also weighs what a budget line sends their state
-  // against the national average, on a doubling scale: twice the average
-  // pulls a full point toward more, half a full point toward less (a sliding
-  // scale, no threshold; an outlier like a capital's headquarters spending
-  // counts no more than twice).
+  // against the national average (the state's stake, from its own people and
+  // jobs: budget-stakes.ts), on a doubling scale: twice the average pulls a
+  // full point toward more, half a full point toward less (a sliding scale,
+  // no threshold; a state far from the nation counts no more than twice).
   const stake =
     row.bodyKind === "us-house" || row.bodyKind === "us-senate"
       ? stances.reduce(
