@@ -231,9 +231,7 @@ export function keptStateRightShare(api: CoreAPI, usps: string): number | null {
   const places = keptPlaces(api, usps, statePlaces(usps, api.state.seed));
   const votes = places.reduce((sum, place) => sum + place.votes, 0);
   return votes
-    ? places.reduce(
-        (sum, place) => sum + place.votes * place.rightShare,
-        0,
-      ) / votes
+    ? places.reduce((sum, place) => sum + place.votes * place.rightShare, 0) /
+        votes
     : null;
 }

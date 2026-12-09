@@ -9,7 +9,6 @@
  * 1925 left it (`electorate-century.ts`), and its votes are those voters at
  * its state's turnout in the century's last count.
  */
-import { shareValue } from "./shares";
 import { seededUnit } from "./seeded";
 import { placePopulation } from "./gov-rules/place-population";
 import { stateTownIds, stateTownsSummary, townCentury } from "./town-century";
@@ -26,7 +25,6 @@ import {
   placeStateKey,
 } from "./place-map";
 import { lazyValue, readJsonData } from "./reference/lazy-data";
-import { worldOffsetUnit } from "./world-draw";
 import {
   centuryCongressRoster,
   centuryDistrictEligible,
@@ -87,8 +85,6 @@ const CPS = lazyValue(() =>
       ),
     })),
 );
-const CPS_CITATION =
-  "U.S. Census Bureau, Current Population Survey, November 2024 Voting and Registration Supplement, table 4c";
 
 export const CPS_AGE_BANDS: readonly [number, number, string][] = [
   [18, 25, "18 to 24 years"],
@@ -602,7 +598,9 @@ export function congressSeatKeys(stateKey: string): readonly string[] {
   const electors = (
     electorsData as unknown as { states: Record<string, number> }
   ).states[stateKey];
-  const districts = stateKey === "US-DC" ? 0 : (electors ?? 0) - 2;
+  // Electors less the two senators: a place the roster seats no senators for (the District)
+  // chooses electors but is apportioned no districts.
+  const districts = ROSTER.congress[stateKey]?.senate ? (electors ?? 0) - 2 : 0;
   if (districts > 1)
     for (let district = 1; district <= districts; district += 1)
       keys.add(String(district));
