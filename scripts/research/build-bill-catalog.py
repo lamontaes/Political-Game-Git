@@ -8,8 +8,8 @@ home (cross-links elsewhere), and the operations it supports:
 - law amounts in force (minimum wage; local income and sales tax): raise, lower;
 - the recorded policy questions (src/core2/data/laws/policy-questions.json): enact,
   repeal; placed in the subject of their own category;
-- budget lines (the Census spending functions in data/research/money/
-  public-budget-bases.json): expand, restrict.
+- budget lines (each level's spending lines in
+  src/core2/data/budgets/world-base.json): expand, restrict.
 
 Topics with no supported policy yet stay listed with supported: false, the
 development inventory the design asks for, never an empty docket.
@@ -129,8 +129,8 @@ BUDGET_LINES = {
     "administration": ("government", "Agencies and public employment"),
 }
 
-# The federal budget's lines (data/research/money/federal-budget-fy2025.json, the
-# Treasury's statement) Congress changes in an appropriations act, each under the
+# The federal budget's lines (src/core2/data/budgets/world-base.json, the
+# federal level's spending mix) Congress changes in an appropriations act, each under the
 # topic whose subject it funds. A line shares its id with a state line of the
 # same name only when it is the same line; these are the nation's own.
 FEDERAL_BUDGET_LINES = {

@@ -185,5 +185,16 @@
     "addedAt": "2026-12-07",
     "replacement": "The century's sessions vote the benefit share and the earnings test as amounts of their own, and the waiting week as a policy question, so each state's program is its own history's.",
     "status": "open"
+  },
+  {
+    "id": "SG-LAWS-income-tax-schedule-shape",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting.ts",
+    "whatItFakes": "Every graduated income tax a world opens with, federal and state, has the same five brackets at the same shares of the world's annual pay and of the top rate the century set; a flat one is a single bracket at that rate; joint filers get every amount doubled; a state's estate tax is flat at its top rate above the exemption; and no state opens with an inheritance tax. A territory whose own income tax stands in place of the federal one mirrors the federal rates and schedule, Puerto Rico and American Samoa included.",
+    "why": "No real schedule is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's sessions vote only each tax's top rate and the estate exemption.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The century's sessions vote where the brackets fall and how steeply they rise, a state's estate tax its own slide, and an inheritance tax as a question of its own, so each place's schedule is its own history's.",
+    "status": "open"
   }
 ]

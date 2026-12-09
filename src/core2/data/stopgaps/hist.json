@@ -318,5 +318,27 @@
     "addedAt": "2026-11-18",
     "replacement": "The founded party's nominees in House and legislative races where its voters are, its electors where it leads a state, and a contingent election among three (the electoral college and the century's seats read the party's own side, not R or D).",
     "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-federal-tax-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's Congress sets the federal income, corporate and estate tax rates and the estate exemption by how its members stand on raising the federal minimum wage, read as how far each wants income moved toward working people, because the catalog has no federal tax question.",
+    "why": "No real federal tax law is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the federal policy questions have none on taxes.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains federal tax questions (a higher top rate, a corporate rate, the estate tax), each with its party stances, and the century's Congress votes the tax amounts on them.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-sales-tax-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets its sales tax rate by how its members stand on a balanced operating budget, read as wanting the revenue to balance it, because the catalog has no sales tax question.",
+    "why": "No real state's sales tax is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the state policy questions have none on a sales tax rate.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains a state sales tax question with its party stances, and the century's legislatures vote the rate on it.",
+    "status": "open"
   }
 ]

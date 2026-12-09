@@ -1517,17 +1517,6 @@
     "role": "opening",
     "stopgapId": "SG-NATION-country-tier-working-values"
   },
-  "countryBudgetPerHeadFallback": {
-    "value": 9000,
-    "tag": "TUNABLE",
-    "citation": "State and local spending a person, dollars a year, where a place has no published budget lines. Working value, set near the national average of state and local direct spending a person; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
-    "role": "opening",
-    "stopgapId": "SG-NATION-country-tier-working-values"
-  },
   "countryMoveJobsPullPerPoint": {
     "value": 0.05,
     "tag": "TUNABLE",
