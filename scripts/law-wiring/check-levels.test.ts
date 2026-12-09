@@ -64,12 +64,13 @@ let laws: Control;
 let lines: Control;
 
 describe(`the law checker changes a law at the level asked (${drawn.name}, ${drawn.seed})`, () => {
+  // Two control worlds now run their history from 1925 before day one; measured Dec 9 at about 200 s for both and up to 120 s a case, alone on a 4-core cloud machine.
   beforeAll(() => {
     setBookkeeping(false);
     startTraces();
     laws = runControl(drawn, allLaws(), true);
     lines = runControl(drawn, allLaws(), false);
-  }, 210_000);
+  }, 480_000);
 
   it("is drawn where the case was measured", () => {
     expect(drawn.name).toBe("Eveleth, Minnesota");
@@ -99,7 +100,7 @@ describe(`the law checker changes a law at the level asked (${drawn.name}, ${dra
     expect(r.change).toMatch(/ at state \(law:US-MN:state:/);
     expect(r.change).not.toMatch(/governs/);
     expect(r.reach.open).toBeGreaterThan(0);
-  }, 120_000);
+  }, 300_000);
 
   it("raises the federal minimum wage as Congress's own row, and says a higher state floor still governs", () => {
     const r = checkLaw(drawn, law("minimum-wage"), laws, "federal");
@@ -110,16 +111,16 @@ describe(`the law checker changes a law at the level asked (${drawn.name}, ${dra
     if (stateWage > raisedFederal)
       expect(r.change).toMatch(/; law:US-MN:state:minimum-wage:\S+ governs$/);
     if (stateWage < raisedFederal) expect(r.change).not.toMatch(/governs/);
-  }, 75_000);
+  }, 300_000);
 
   it("enacts a yes-or-no law at the state only, and it reaches renters", () => {
     const r = checkLaw(drawn, law(RENT), laws, "state");
     expect(r.change).toMatch(/^enacted at state \(law:US-MN:state:/);
     expect(r.reach.open).toBeGreaterThan(0);
-  }, 75_000);
+  }, 300_000);
 
   it("changes the state government's own budget line, not the town's", () => {
     const r = checkLaw(drawn, law("budget-line:police"), lines, "state");
     expect(r.change).toMatch(/^US-MN police /);
-  }, 75_000);
+  }, 300_000);
 });
