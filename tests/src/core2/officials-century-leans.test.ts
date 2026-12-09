@@ -11,7 +11,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   centurySignedLean,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { createLifeCore } from "../../../src/core2/life";
@@ -41,7 +41,7 @@ it("seats every official on the century's last count in their district and state
         minimumPeople: 200,
       }),
     );
-    setHistoryMode(core.seed, "century", gameStartDate(), place.state);
+    setCenturyOpening(core.seed, gameStartDate(), place.state);
     openOffices(core, core.seed, core.date);
     openOfficials(core);
     let states = 0,

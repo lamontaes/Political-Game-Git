@@ -21,6 +21,7 @@ Two months of work left more than 5,000 files here. Most are history. This page 
 | `grading/`                                                                     | English-engine grading batches.                                                                                                         |
 | `ui/kit13/`                                                                    | The approved look.                                                                                                                      |
 | `packages/M7-early-access.md`                                                  | The early-access checklist.                                                                                                             |
+| `FINDINGS.md`                                                                  | Bugs, conflicts and duplications noticed Dec 7, one entry each in the order found; look only, nothing fixed.                            |
 
 ## Reference
 

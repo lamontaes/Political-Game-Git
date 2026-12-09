@@ -1,38 +1,39 @@
-/** Opening cash: what a family at a given income keeps in its accounts (SCF 2022). */
+/** Opening cash: what a family at a given income keeps in its accounts (SCF 2022's shape). */
 import { parameter as p } from "./parameters";
-import { worldLevel } from "./world-draw";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import scf from "../../data/research/money/scf-transaction-accounts-2022.json" with { type: "json" };
 
 /**
- * The money a family at this income keeps in checking, savings and money
- * market accounts, as the Survey of Consumer Finances 2022 measured it: the
- * median held by families that hold such accounts, for each income group
- * (`data/research/money/scf-transaction-accounts-2022.json`). Between two
- * groups' median incomes the balance's share of income is read along a line
- * in the logarithm of income; outside them it takes the nearest group's share.
- * A share, not a dollar amount, so the 2022 table reads the same at 2026 pay.
- * This is the published calibration; play reads `medianTransactionBalance`.
+ * The share of a year's income a family keeps in checking, savings and money market accounts, by
+ * where its income stands against a year of the nation's average pay: the Survey of Consumer
+ * Finances 2022 median held by families that hold such accounts, for each income group
+ * (`data/research/money/scf-transaction-accounts-2022.json`), with each group's income read as
+ * years of 2022's average pay (calibration only). Between two groups the share is read along a
+ * line in the logarithm of that standing; outside them it takes the nearest group's share.
+ * `averageYear` is a year of average pay in the world the family lives in.
  */
-export function publishedTransactionBalance(annualPay: number): number {
+export function transactionBalanceShare(
+  annualPay: number,
+  averageYear: number,
+): number {
+  const calibrationYear =
+    p("scfCalibrationAverageHourlyEarnings") * p("annualWorkHours");
   const points = scf.groups.map((group) => ({
-    logIncome: Math.log(group.medianFamilyIncome),
+    logStanding: Math.log(group.medianFamilyIncome / calibrationYear),
     share: group.medianTransactionAccounts / group.medianFamilyIncome,
   }));
   const first = points[0]!;
   const last = points.at(-1)!;
-  if (annualPay <= 0) return 0;
-  const logPay = Math.log(annualPay);
-  let share: number;
-  if (logPay <= first.logIncome) share = first.share;
-  else if (logPay >= last.logIncome) share = last.share;
-  else {
-    const upper = points.findIndex((point) => point.logIncome >= logPay);
-    const low = points[upper - 1]!;
-    const high = points[upper]!;
-    const along = (logPay - low.logIncome) / (high.logIncome - low.logIncome);
-    share = low.share + along * (high.share - low.share);
-  }
-  return annualPay * share;
+  if (annualPay <= 0 || averageYear <= 0) return 0;
+  const logStanding = Math.log(annualPay / averageYear);
+  if (logStanding <= first.logStanding) return first.share;
+  if (logStanding >= last.logStanding) return last.share;
+  const upper = points.findIndex((point) => point.logStanding >= logStanding);
+  const low = points[upper - 1]!;
+  const high = points[upper]!;
+  const along =
+    (logStanding - low.logStanding) / (high.logStanding - low.logStanding);
+  return low.share + along * (high.share - low.share);
 }
 
 /**
@@ -49,22 +50,24 @@ export function ageBalanceFactor(headAge: number): number {
 }
 
 /**
- * What a family at this income, and with a head of this age when it is
- * known, keeps in its accounts in this world: the published median, scaled
- * by one balance level drawn per world from its seed (realistic, not real;
- * owner, Oct 27). Every opening cash reads this.
+ * What a family at this income, and with a head of this age when it is known, keeps in its
+ * accounts in this world: its income times the share a family at its standing keeps, standing
+ * read against this world's own average pay. Every opening cash reads this.
  */
 export function medianTransactionBalance(
   annualPay: number,
-  seed: string,
+  world: { seed: string; startedAt: string },
   headAge?: number,
 ): number {
-  return worldLevel(
-    publishedTransactionBalance(annualPay) *
-      (headAge === undefined ? 1 : ageBalanceFactor(headAge)),
-    seed,
-    "world-cash-level",
-    "worldCashSpreadShare",
+  const averageYear = dollarsOfPayHours(
+    p("annualWorkHours"),
+    world.seed,
+    world.startedAt,
+  );
+  return (
+    annualPay *
+    transactionBalanceShare(annualPay, averageYear) *
+    (headAge === undefined ? 1 : ageBalanceFactor(headAge))
   );
 }
 
@@ -80,6 +83,7 @@ export function householdOpeningCash(
   workers: number,
   adults: number,
   seed: string,
+  startedAt: string,
   /** The household's own savings draw against the median (`householdBalanceDraw`, household-balance-draw.ts). */
   draw: number,
   /** The household's oldest adult's age, when known. */
@@ -90,7 +94,7 @@ export function householdOpeningCash(
     draw *
       medianTransactionBalance(
         earnings * Math.max(p("one"), workers),
-        seed,
+        { seed, startedAt },
         headAge,
       ) *
       p("minorPerDollar"),

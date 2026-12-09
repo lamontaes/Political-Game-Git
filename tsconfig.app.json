@@ -21,7 +21,6 @@
     "types": ["vite/client"]
   },
   "files": [
-    "data/research/laws/starting-law-2026/index.ts",
     "scripts/core2-year/place.ts",
     "tests/golden-path/place.ts",
     "tests/support/campaign-incumbent-response-test-kit.ts",

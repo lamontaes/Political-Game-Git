@@ -15,7 +15,7 @@ import type {
 import {
   centuryOf,
   centuryParameter,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
 
@@ -115,7 +115,7 @@ describe("a founded party stands a ticket from the next presidential year", () =
       const place = drawPlace(`${RUN}:${i}`, "history-competes");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const century = centuryOf(place.seed, gameStartDate());
       const first = century.foundings[0];
       for (const race of century.presidencies) {

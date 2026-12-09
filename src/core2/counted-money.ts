@@ -84,12 +84,20 @@ interface Withheld {
   readonly tax: string;
 }
 
-/** Each government's residual account by jurisdiction, where budgets run. */
+/**
+ * Each government's residual account by the jurisdiction its law is filed under, where budgets
+ * run: its id, and for a township the unit its treasury carries as its government key.
+ */
 function governmentAccounts(api: CoreAPI): Map<string, string> {
   const out = new Map<string, string>();
   try {
-    for (const row of governments(api))
-      out.set(row.id, `cash:${row.organizationId}:residual`);
+    for (const row of governments(api)) {
+      const account = `cash:${row.organizationId}:residual`;
+      out.set(row.id, account);
+      const key = api.state.organizations.get(row.organizationId)
+        ?.governmentFacts?.governmentKey;
+      if (key && !out.has(key)) out.set(key, account);
+    }
   } catch {
     // No budgets engine in this world: nothing is withheld.
   }

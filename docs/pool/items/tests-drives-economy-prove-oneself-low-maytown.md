@@ -38,3 +38,4 @@ Seen: Maytown, Kentucky, seed 557be11b36cddcc1a09f8feede0919fb75aa9bf04be095068d
 **Notes.**
 
 - Nov 16, views thread: assertion "expected 0.011811023622047244 to be greater than 0.030197500501166808" at drives-economy.test.ts line 71.
+- Dec 7, F5 (real figures, branch claude/project-thread-0s4qy8): the Maytown seed passes once pay, employment and opening cash come from the world's own economy; the it.fails mark is removed there. The cause of the old low share was not traced; a second session should run M1-11 on a drawn place after that branch lands.

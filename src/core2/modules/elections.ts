@@ -44,7 +44,6 @@ import playerOffices from "../data/offices/player-offices.json" with { type: "js
 import {
   centuryLegislatures,
   centuryOf,
-  historyMode,
   type CenturyCongress,
   type CenturyFounding,
   type CenturyParty,
@@ -145,23 +144,22 @@ export {
   centuryParties,
   centuryOf,
   centurySignedLean,
+  centuryStateShare,
   centuryPresidency,
   centuryRace,
   centuryRecordVotes,
   centurySeatParty,
   centurySeatRace,
   senateClassNext,
-  historyMode,
   presidencyPartyTerms,
   runCentury,
   runLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
   type Century,
   type CenturyCongress,
   type CenturyPresidency,
   type CenturySeat,
   type CenturySeatRace,
-  type HistoryMode,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
 
@@ -614,8 +612,7 @@ const centuryIds = new WeakMap<CoreState, Map<string, HistoryRow>>();
  * The century the world ran from 1925 is the nation's history: every
  * presidency, and by its kind each Congress, each party's stance by year, the
  * parties founded, each seat as the century left it and the races each seat
- * kept, read by the one history reader (src/core2/past-history.ts). A world
- * that opened on today's real record ran no century and has none. The races
+ * kept, read by the one history reader (src/core2/past-history.ts). The races
  * the elections engine holds are history too (`election.contest`).
  */
 const CENTURY_HISTORY: HistorySource = {
@@ -626,9 +623,7 @@ const CENTURY_HISTORY: HistorySource = {
       ...(ask.kinds?.includes(CONTEST_HELD)
         ? contestRows(core, ask.about)
         : []),
-      ...(historyMode(core.seed) === "century"
-        ? centuryRows(core, ask.kinds)
-        : []),
+      ...centuryRows(core, ask.kinds),
     ];
   },
   row(core, id) {
@@ -639,7 +634,6 @@ const CENTURY_HISTORY: HistorySource = {
         .get(id) as unknown as ContestRow | undefined;
       if (contest) return contestHistory(core, contest);
     }
-    if (historyMode(core.seed) !== "century") return undefined;
     let ids = centuryIds.get(core);
     if (!ids) {
       ids = new Map(
@@ -2690,34 +2684,38 @@ export function keepPetitionCheck(
   const contest = table(api, "contests").get(
     filing.contestId,
   ) as unknown as ContestRow;
-  api.emit({
-    id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
-    date: api.state.date,
-    kind: PETITION_CHECKED_EVENT,
-    personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
-    placeId: town(api).townPlaceId,
-    source: {
-      tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
-      citation: petition.rule.source,
-      asOf: api.state.date,
-      ...(petition.rule.scale
-        ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
-        : {}),
-    },
-    publicRecord: true,
-    news: true,
-    facts: {
-      filingId: filing.id,
-      petitionId: petition.id,
-      contestId: contest.id,
-      office: contest.title,
-      status,
-      signatures: String(petition.signed),
-      valid: String(check.valid),
-      needed: String(petition.needed),
-      filedWith: filing.filedWith,
-    },
-  });
+  // Where the law asks no signatures the clerk takes the filing at the
+  // counter and there is nothing to check, so no check is kept (the Journal
+  // had told "0 good names, 0 needed" and the press a check of nothing).
+  if (petition.needed > 0)
+    api.emit({
+      id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
+      date: api.state.date,
+      kind: PETITION_CHECKED_EVENT,
+      personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
+      placeId: town(api).townPlaceId,
+      source: {
+        tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
+        citation: petition.rule.source,
+        asOf: api.state.date,
+        ...(petition.rule.scale
+          ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
+          : {}),
+      },
+      publicRecord: true,
+      news: true,
+      facts: {
+        filingId: filing.id,
+        petitionId: petition.id,
+        contestId: contest.id,
+        office: contest.title,
+        status,
+        signatures: String(petition.signed),
+        valid: String(check.valid),
+        needed: String(petition.needed),
+        filedWith: filing.filedWith,
+      },
+    });
   // Keep results, not their history (owner, Oct 7, Nov 5, Nov 8): once the
   // clerk has checked a petition, its check keeps what counted (the valid
   // count and the names struck), and no reader asks for its signatures again

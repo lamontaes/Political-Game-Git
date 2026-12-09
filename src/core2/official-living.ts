@@ -21,7 +21,6 @@ import { seededNormal } from "./officials-roster";
 import { outsideGovernment } from "./outside-governments";
 import { outsideAccountOf } from "./budgets-treasury";
 import { homePaidDailyMinor } from "./housing-reads";
-import { placeStateKey } from "./place-map";
 import type { CoreAPI } from "./types";
 
 export interface OfficialHousehold {
@@ -40,17 +39,17 @@ export function officialHousehold(
   return {
     livingCostDailyMinor: householdDailyCostMinor({
       seed: api.state.seed,
-      stateKey,
+      startedAt: api.state.startedAt,
       size: p("one"),
-      rent: hudStateRentRow(stateKey, api.state.seed),
+      rent: hudStateRentRow(stateKey, api.state.seed, api.state.startedAt),
       annualPayMinor,
       parameter: p,
     }),
     savingsMinor: Math.round(
-      medianTransactionBalance(
-        annualPayMinor / p("minorPerDollar"),
-        api.state.seed,
-      ) *
+      medianTransactionBalance(annualPayMinor / p("minorPerDollar"), {
+        seed: api.state.seed,
+        startedAt: api.state.startedAt,
+      }) *
         p("minorPerDollar") *
         // This official's own savings around the median at their pay
         // (generation of who they are, drawn once from the seed and their id).
@@ -127,7 +126,7 @@ export function spendLivingCost(
     ? Math.max(
         householdDailyCostMinor({
           seed: api.state.seed,
-          stateKey: placeStateKey(person.placeId),
+          startedAt: api.state.startedAt,
           size: api.parameter("one"),
           rent: null,
           parameter: (key) => api.parameter(key),

@@ -158,17 +158,16 @@ describe("opening-only employment source and preservation", () => {
         expect(age.rate).toBeGreaterThanOrEqual(p("zero"));
         expect(age.rate).toBeLessThanOrEqual(p("one"));
         expect(age.source).toBeTruthy();
-        // An island area reads its own 2020 Census table, never the national proxy.
-        if (place.key.startsWith("territory:"))
-          expect(age.basis).toMatch(/^county-ACS-/);
-        if (!age.basis.startsWith("county-ACS-")) {
-          expect(age.basis).toContain("tunable-missing-county");
-          expect(
-            input.gaps.some((gap) =>
-              gap.includes("no sourced local or territorial employment rate"),
-            ),
-          ).toBe(true);
-        }
+        // Every place, island areas included, reads the nation's age pattern at
+        // this world's own employment; no real county or territory table is read.
+        expect(age.basis).toBe(
+          "national-age-pattern-at-the-world's-own-employment",
+        );
+        expect(
+          input.gaps.some((gap) =>
+            gap.includes("at this world's own employment"),
+          ),
+        ).toBe(true);
       }
       const employers = new Set(input.organizations.map((row) => row.id));
       for (const job of input.jobs)
