@@ -5,7 +5,7 @@
  * when the world isn't alive.
  *
  * Each assertion comes from one of the 20 breaks in
- * docs/reports/sim-stories-2026-10-12.md (branch cto/sim-stories-1905) and
+ * docs/reports/sim-stories-2026-10-12.md (removed) (branch cto/sim-stories-1905) and
  * names the module responsible. An assertion that fails today is listed in
  * FAILING_TODAY with the session fixing it and is checked the other way round
  * (like `it.fails`): the check stays green while it is broken, and when the

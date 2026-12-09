@@ -1,5 +1,5 @@
 /**
- * Budget lines buy from the town's own firms (data/budgets/treasury-spending.json,
+ * Budget lines buy from the town's own firms (data/budgets/treasury-spending.json (removed),
  * providers): in a drawn place, after a month of a played world, the police
  * and fire lines buy from the town's repair shop or store, the health line
  * from its clinic or care home, corrections from its kitchens, clinic or

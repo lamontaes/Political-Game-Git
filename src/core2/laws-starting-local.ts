@@ -61,6 +61,22 @@ function drawIn(band: Band, seed: string, key: string): number {
 
 const hundredths = (value: number) => Math.round(value * 100) / 100;
 
+/** The world's opening property tax on a home in a jurisdiction, as an annual share of value: drawn from the seed, never a real rate. */
+export function worldPropertyTaxShare(
+  seed: string,
+  jurisdiction: string,
+): number {
+  return (
+    hundredths(
+      drawIn(
+        LOCAL.propertyTaxPercentOfValue,
+        seed,
+        `property-tax:${jurisdiction}`,
+      ),
+    ) / 100
+  );
+}
+
 /**
  * The government closest to the people that can levy a tax on the place: the town where it is
  * incorporated, else the township over it, else its county where the county has a government.

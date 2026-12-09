@@ -812,7 +812,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     add(
       row.id,
       Math.round(
-        (row.valueMinor * stateEffectiveRate(town.usps)) /
+        (row.valueMinor * stateEffectiveRate(input.seed, town.usps)) /
           housingMacroParameter("macroMonthsPerYear"),
       ),
     );
