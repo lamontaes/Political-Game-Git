@@ -1097,12 +1097,28 @@ function play(
     });
     step(core, 40);
     check("rentHelp.cut", lineLaw !== "", "the raised line names no measure");
+    // The world's own body may raise the line again after the cut (Southern Pines, Dec 9, 2026: its
+    // council's budget measure four days later); help that raise pays is the line working, not the cut
+    // failing, so a payment counts against the cut only before the next raise.
+    const raisedAgain = [...(core.logByKind.get("budget-line-changed") ?? [])]
+      .map((id) => core.durableLog.get(id))
+      .filter(
+        (row) =>
+          row !== undefined &&
+          row.date > cutOn &&
+          row.facts?.governmentId === gov.id &&
+          row.facts?.line === "housing" &&
+          Number(row.facts?.deltaMinor) > 0,
+      )
+      .map((row) => row!.date)
+      .sort()[0];
     check(
       "rentHelp.cut",
       !posts.some(
         (p) =>
           p.ref.startsWith("rent-assistance:") &&
           p.date > cutOn &&
+          (raisedAgain === undefined || p.date < raisedAgain) &&
           p.accounts.some((a) => a.includes(gov.organizationId)),
       ),
       "this government paid assistance after its line was cut",
@@ -1130,9 +1146,16 @@ function play(
   for (const [name, key] of Object.entries(KEYS)) {
     if (key === KEYS.housing) continue;
     const open = appliedOn(api, key);
+    // A body in play may pass the law again before the repeal's check (Southern Pines, Dec 9, 2026: its county
+    // board's ordinance 2026-9, adopted before the repeal, took effect after it); a row under the world's own law
+    // is that law working, not the repeal failing.
+    const governing = lawInForce(api, key).governing;
+    const reEnacted =
+      lawInForce(api, key).value === 1 &&
+      governing?.terms?.enactedBy !== "law-wiring-housing-1";
     check(
       "repeal",
-      open.length === 0,
+      reEnacted || open.length === 0,
       `${name}: ${open.length} rows still open after repeal (${open[0]?.id})`,
     );
   }

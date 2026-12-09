@@ -366,7 +366,10 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
         expect(opening.has(row.householdId), row.id).toBe(false);
         continue;
       }
-      const room = store.liveHousehold(row.householdId)?.quarters;
+      // A household admitted and since filled in (met, or hired) keeps its room as a full one.
+      const room =
+        store.liveHousehold(row.householdId)?.quarters ??
+        core.households.get(row.householdId as never)?.quarters;
       if (room === undefined) continue;
       expect(
         (row as { fromPlace?: string }).fromPlace,
