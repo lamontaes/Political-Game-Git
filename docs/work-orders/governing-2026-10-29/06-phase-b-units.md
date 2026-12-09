@@ -127,7 +127,7 @@ This re-slices `05-phase-b-plan.md` (Oct 30) so that M3-01 can flip first and M3
   - The player's "agree" (:413-421) also writes a promise row with its cause.
   - Replies are keyed by (bill, member, asker), and the latest answer wins. Today asking on several days stacks a favor each time (:469-486).
   - replyPull stops counting a reply that wrote a promise.
-- **Resolves:** `SG-WORDS-favor-promise-keeps-unread` (`src/director/data/stopgaps.json:436`).
+- **Resolves:** `SG-WORDS-favor-promise-keeps-unread` (`src/director/data/stopgaps.json:436` (removed)).
 - **Done when:** `src/core2/word-given-played.test.ts` runs with the player seated as sponsor in a drawn place.
   - The chain is the vote-ahead id, then the scene.reply id, then the promise row id (from the colleague, to the player, with billId and firmness).
   - At the roll, that colleague's vote row reasons name the promise id.

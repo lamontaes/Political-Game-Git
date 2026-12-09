@@ -1401,6 +1401,61 @@
           "shapes": ["chapter-open-moved"]
         }
       ]
+    },
+    "floor-speech": {
+      "surface": "dialogue",
+      "budgets": {
+        "*": 3,
+        "presiding": 1,
+        "realm-name": 1,
+        "to": 1,
+        "theme-short": 1
+      },
+      "sections": [
+        {
+          "name": "greeting",
+          "required": true,
+          "camera": "salutation",
+          "shapes": ["greeting"]
+        },
+        {
+          "name": "theme",
+          "required": true,
+          "joins": true,
+          "camera": "country",
+          "shapes": [
+            "today-then-stand",
+            "stand-with-reason",
+            "question-then-answer",
+            "contrast-then-stand",
+            "stand-alone"
+          ],
+          "develop": ["stand-reason", "pledge"],
+          "least": {
+            "value": 2,
+            "tag": "TUNABLE",
+            "spread": [2, 3],
+            "checkedAgainst": "A House one-minute addresses the chair, makes one point and yields (CRS RL30135; src/director/data/speech-outlines.json `floor-speech`, 2 to 6 sentences): the point is two or three sentences, not an address's paragraph."
+          }
+        },
+        {
+          "name": "close",
+          "required": true,
+          "camera": "close",
+          "shapes": ["send-off-alone"]
+        }
+      ],
+      "terse": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-practical",
+        "personality-v1:facet-meticulous",
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-skeptical"
+      ],
+      "leastSentences": {
+        "value": 3,
+        "about": "TUNABLE: the shortest floor speech the planner tells: the chair addressed, the one point and the ask for the vote (a House one-minute, CRS RL30135; 2 to 6 sentences in src/director/data/speech-outlines.json `floor-speech`)."
+      }
     }
   },
   "shapes": {
@@ -1712,6 +1767,10 @@
     },
     "families-told": {
       "moves": ["families", "families-turn?"]
+    },
+    "stand-alone": {
+      "moves": ["stand"],
+      "fallback": true
     }
   },
   "weights": {
@@ -1812,7 +1871,8 @@
           "state-of-the-union",
           "state-of-the-state",
           "town-address",
-          "campaign-speech"
+          "campaign-speech",
+          "floor-speech"
         ],
         "refusesWhen": "\\b(this|the) year\\b",
         "unless": [

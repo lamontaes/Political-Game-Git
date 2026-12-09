@@ -195,7 +195,7 @@ funding, so a player passing a spending law alone is told when it starts, not
 that there is no money.
 
 **The interaction between the two laws is real and is already asserted in the
-suite.** `src/presentation/civic-funded-service.test.ts` builds the same life
+suite.** `src/presentation/civic-funded-service.test.ts` (removed) builds the same life
 twice, once with $202.00 collected and once with $101.00, against an
 appropriation of $200.00. Fully funded, both service periods are paid and
 delivered from collected public cash. Underfunded, the second period is refused

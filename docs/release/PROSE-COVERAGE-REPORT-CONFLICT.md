@@ -92,7 +92,7 @@ recommendation above should be read as covering the class rather than the one
 file — but the two are not the same case, and the difference decides how
 confidently to act.
 
-The census has **no tripwire at all**. `src/presentation/dehardwire-census.test.ts`
+The census has **no tripwire at all**. `src/presentation/dehardwire-census.test.ts` (removed)
 touches it twice and neither case reads the committed bytes:
 
 - the first runs `scripts/dehardwire-census.mjs --check`, which recomputes the
