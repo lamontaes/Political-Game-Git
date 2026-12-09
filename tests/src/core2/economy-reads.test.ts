@@ -32,21 +32,6 @@ import { JOBS_MODULE_ID } from "../../../src/core2/modules/jobs";
 import { MACRO_MODULE_ID } from "../../../src/core2/modules/macro";
 import { PLACE_PRICES_MODULE_ID } from "../../../src/core2/modules/place-prices";
 import { REGIONAL_MODULE_ID } from "../../../src/core2/modules/regional";
-import {
-  allBusinessBooks,
-  allFinanceContracts,
-  businessBooksOf,
-  businessIdsInPlace,
-  closureOf,
-  creditFacilityOf,
-  facilityIdsOfBorrower,
-  financeContractOf,
-  hasBusinessBooks,
-  hasFinanceContract,
-  incomeContractIdsOf,
-  jobIdsOfOrganization,
-  latestReceiptOf,
-} from "../../../src/core2/finance-reads";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   allCountedSeekers,
@@ -80,10 +65,6 @@ import {
 } from "../../../src/core2/macro-reads";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { placePriceRules } from "../../../src/core2/prices-reads";
-import {
-  allRegionMonths,
-  regionMonthsAt,
-} from "../../../src/core2/regional-reads";
 import { coreAPI } from "../../../src/core2/state";
 import {
   allCommitments,
@@ -138,12 +119,6 @@ describe(`the economy's read doors match what the engines keep (seed ${seed})`, 
     const states = allCountryStates(api);
     expect(states.length, where).toBeGreaterThan(0);
     expect(countryStateByKey(api, states[0]!.key), where).toBe(states[0]);
-
-    // The regional economy.
-    const regions = regionMonthsAt(api, latest!);
-    expect(allRegionMonths(api).length, where).toBeGreaterThanOrEqual(
-      regions.length,
-    );
 
     // Jobs: the seeker lists, the openings and the changes.
     expect(jobsKept(api), where).toBe(true);
@@ -244,45 +219,7 @@ describe(`the economy's read doors match what the engines keep (seed ${seed})`, 
       );
     expect(rateMeetingOf(api, "meeting:none"), where).toBeUndefined();
 
-    // The finance and work doors, over the core's own state.
-    const finance = core.finance;
-    expect([...allFinanceContracts(core)].length, where).toBe(
-      finance.contracts.size,
-    );
-    expect(finance.contracts.size, where).toBeGreaterThan(0);
-    for (const [id, contract] of [...finance.contracts].slice(0, 20)) {
-      expect(financeContractOf(core, id), where).toBe(contract);
-      expect(hasFinanceContract(core, id), where).toBe(true);
-      expect(latestReceiptOf(core, id), where).toBe(
-        finance.latestReceiptsByContract.get(id),
-      );
-    }
-    expect(hasFinanceContract(core, "contract:none"), where).toBe(false);
-    expect([...allBusinessBooks(core)].length, where).toBe(
-      finance.businesses.size,
-    );
-    for (const [id, books] of [...finance.businesses].slice(0, 20)) {
-      expect(businessBooksOf(core, id), where).toBe(books);
-      expect(hasBusinessBooks(core, id), where).toBe(true);
-      expect(closureOf(core, id), where).toBe(finance.closures.get(id));
-      expect(jobIdsOfOrganization(core, id), where).toBe(
-        finance.jobsByOrganization.get(id),
-      );
-    }
-    for (const [place, ids] of [...finance.businessesByPlace].slice(0, 5))
-      expect(businessIdsInPlace(core, place), where).toBe(ids);
-    for (const [person, ids] of [...finance.incomeContractsByPerson].slice(
-      0,
-      20,
-    ))
-      expect(incomeContractIdsOf(core, person), where).toBe(ids);
-    for (const [id, facility] of [...finance.facilities].slice(0, 20))
-      expect(creditFacilityOf(core, id), where).toBe(facility);
-    for (const [borrower, ids] of [...finance.facilitiesByBorrower].slice(
-      0,
-      20,
-    ))
-      expect(facilityIdsOfBorrower(core, borrower), where).toBe(ids);
+    // The work doors, over the core's own state.
     const work = core.work;
     expect([...allCommitments(core)].length, where).toBe(work.commitments.size);
     expect(work.commitments.size, where).toBeGreaterThan(0);

@@ -23,7 +23,7 @@ import {
   ruleApplies,
   type LineRule,
   type RulePiece,
-} from "../../src/english/line-rules";
+} from "../english/line-rules";
 
 /** One line of a path as the scene said it. */
 export interface PathLine {

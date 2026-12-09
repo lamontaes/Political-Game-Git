@@ -34,7 +34,7 @@ checked: fable 2026-11-10
 
 **Waits on.** world-commuters-in-opening.
 
-**Files.** src/core2/residents.ts, src/core2/modules/residents.ts, src/core2/counted-money.ts, src/core2/modules/counted-demotion.ts, src/core2/commuting-shares.ts, src/core2/law-reach/group-b-people.ts, tests/src/core2/counted-weight-unplaced.test.ts
+**Files.** src/core2/residents.ts, src/core2/modules/residents.ts, src/core2/counted-money.ts, src/core2/modules/counted-demotion.ts, src/core2/law-reach/group-b-people.ts, tests/src/core2/counted-weight-unplaced.test.ts
 
 **Notes.** Found Oct 20 (claude/political-game-pool-yucp92-vv) while claiming world-lodes-commutes. The consumers of the unplaced flow are in src/core2/modules/residents.ts (lines near 308, 524, 583, 1706), counted-moves.ts, counted-money.ts, counted-demotion.ts and law-reach/group-b-people.ts; the flow is matched by finance kind in most and by id prefix in counted-weight-unplaced.test.ts. The LODES file keeps only live-work, live-out and work-in totals, not destination places, so the commute destination is a recorded account, not a named town, until the origin-destination matrix is kept. Claim released Oct 23: branch gone.
 

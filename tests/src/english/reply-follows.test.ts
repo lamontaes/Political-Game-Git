@@ -12,7 +12,7 @@ import {
   tableOf,
   type ReplyFollowsTable,
 } from "../../../src/english/reply-follows";
-import { replyPairs } from "../../../src/english/reply-pairs";
+import { replyPairs } from "../../../scripts/english/reply-pairs";
 import { talkReplyFlow, talkScenes } from "../../../src/director/scene-talk";
 import {
   buildTalks,

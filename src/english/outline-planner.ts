@@ -111,6 +111,8 @@ interface OutlineRow {
       {
         readonly said?: string;
         readonly endings?: Readonly<Record<string, string>>;
+        /** The moves that say the slot in full though its budget is spent: a close blesses the state by its name, never "God bless the state." */
+        readonly fullAt?: readonly string[];
       }
     >
   >;
@@ -391,6 +393,7 @@ function shortWhereSpent(
   kind: string,
   facts: TellingFacts,
   spent: ReadonlyMap<string, number>,
+  move: string,
 ): TellingFacts {
   let out: Record<string, TellingFacts[string]> | null = null;
   const own = outlineRow(kind).shortForms ?? {};
@@ -402,6 +405,7 @@ function shortWhereSpent(
     const fact = facts[slot];
     if (!fact?.text) continue;
     const form = own[slot];
+    if (form?.fullAt?.includes(move)) continue;
     const ending = Object.entries(form?.endings ?? {}).find(([word]) =>
       new RegExp(`\\b${word}$`).test(fact.text.trim()),
     );
@@ -594,7 +598,9 @@ function wordMove(
   shortened: Readonly<Record<string, string>>;
 } | null {
   // A slot whose budget is spent is said short where it has a short form.
-  const said = shortWhereSpent(input.kind, input.facts, spent);
+  const said = shortWhereSpent(input.kind, input.facts, spent, move);
+  const fullHere = (slot: string) =>
+    !!outlineRow(input.kind).shortForms?.[slot]?.fullAt?.includes(move);
   const fitting = partsOf(input.kind).filter(
     (part) =>
       part.move === move &&
@@ -603,6 +609,7 @@ function wordMove(
       !(part.use.excludesFacts ?? []).some((fact) => !!input.facts[fact]) &&
       slotsOf(part.text).every(
         (slot) =>
+          fullHere(slot) ||
           (spent.get(saidOf(said, slot)) ?? 0) < budgetOf(input.kind, slot),
       ),
   );

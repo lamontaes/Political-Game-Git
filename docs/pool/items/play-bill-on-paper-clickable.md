@@ -21,6 +21,6 @@ claimed-at: 2026-10-27T19:53:14.014Z
 
 **Done when.** In a drawn place from all 56 (name it and the seed), with the player's filed bill and one other bill before the same body: a screenshot of each opened as the paper, with title, sponsor, sections in plain words, the floor date and whip; a screenshot after clicking one section showing the estimate beside it, naming the record ids it read; the old bill rows gone (grep named in the PR body); the browser check for the Legislature screen passes on a restarted bench.
 
-**Files.** src/bench/legislature.ts,src/bench/bill-tally.ts,src/bench/seat-bill-text.ts,src/bench/ui/,src/bench/data/controls.json,data/english/bill-sections.json,data/english/bill-names.json
+**Files.** src/bench/legislature.ts,tests/support/bill-tally.ts,src/bench/seat-bill-text.ts,src/bench/ui/,src/bench/data/controls.json,data/english/bill-sections.json,data/english/bill-names.json
 
 **Notes.** Filed by the CTO Oct 27 19:50 UTC for the owner's own choice of a bounded feature to hand to another model. lead: play-first. milestone: play-first. Read: OWNER-DECISIONS (bills on paper, Sept 25, Oct 14, Oct 26), DECISION-REGISTER (Legislative Content Menus, Proposal V1), prior-rulings, LAW; searched docs/pool/items for bill-on-paper: none.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { billTally } from "../../../src/bench/bill-tally";
+import { billTally } from "../../support/bill-tally";
 
 describe("billTally", () => {
   it("prints the floor count when members voted", () => {
