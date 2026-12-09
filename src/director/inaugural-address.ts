@@ -12,7 +12,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { SPEECH_MODULE_ID, deliverSpeech } from "../core2/modules/people";
 import { questionTo } from "../english/question-names";
 import { P } from "../core2/parameters";
-import { standsOf } from "./speech-builder";
+import { standsOf } from "./speech-outline";
 import { swornOffice } from "./swearing-in";
 
 /** The move whose reply argues the speaker's own stand in the address. */

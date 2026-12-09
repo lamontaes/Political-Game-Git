@@ -33,6 +33,8 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/director/opening-story.ts, src/english/english-opening-speech.ts, data/english/parts/opening-speech.json, src/core2/office-day-federal-calendar.ts
+**Files.** src/director/opening-story.ts, src/english/outline-planner.ts, data/english/parts/outline.json, src/core2/office-day-federal-calendar.ts
 
 **Notes.** TODO
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.
