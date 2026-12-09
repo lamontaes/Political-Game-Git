@@ -8,7 +8,7 @@ Gathered Thursday, Nov 5, 2026, about 3:15 p.m. Eastern, read-only, to redesign 
 
 - OD: `docs/coordination/OWNER-DECISIONS.md` on main (sections named by their date and UTC time).
 - LAW: `docs/play-first/LAW.md`. ORDER: `docs/play-first/ORDER.md`.
-- MOCKS: `docs/ui/mocks/screens-2026-10-14/README.md` and its `shots/` (person.png, who.png, jobs.png, people.png, journal.png).
+- MOCKS: `docs/ui/mocks/screens-2026-10-14/README.md` (removed) and its `shots/` (person.png, who.png, jobs.png, people.png, journal.png).
 - Mac logs: `cto-notes/playtest/2026-10-26-1.md` and `cto-notes/playtest/2026-10-27-1.md` (his words typed or spoken during play).
 - Voice note: `docs/coordination/voice-notes/2026-10-24-playtest.md`.
 - Pool: `docs/pool/items/<name>.md`. Code today: `src/bench/play.mjs`, `src/bench/card.ts`, `src/bench/ui/people-web.mjs`, `src/bench/ui/journal-page.mjs`, `src/bench/ui/timeline.mjs`, `src/bench/data/controls.json`.
