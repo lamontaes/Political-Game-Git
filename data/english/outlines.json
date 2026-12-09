@@ -522,7 +522,8 @@
       },
       "shortForms": {
         "realm-name": {
-          "said": "the state"
+          "said": "the state",
+          "fullAt": ["blessing"]
         }
       },
       "sections": [

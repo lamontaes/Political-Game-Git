@@ -4032,13 +4032,6 @@
           "tie": "frame",
           "requiresFacts": [],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
