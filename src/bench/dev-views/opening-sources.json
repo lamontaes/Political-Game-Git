@@ -42,8 +42,8 @@
       "by": "src/core2/town-century.ts townCentury: the town's 1925 size from its land (seeded), then a century of births, deaths, moves and arrivals on the world's own wages and jobless rate"
     },
     "town.jobsMix": {
-      "made": "real-data",
-      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the county's County Business Patterns mix read as shares (stopgap SG-LABOR-sector-mix-county-table, until the world's regional economy sets it)"
+      "made": "generation",
+      "by": "src/core2/town-employment-mix.ts townWorkplaceWeights: the work the town's counties grew in this world from 1925, the country's shift as the world's own output per job grew and each county's 1925 base of farming, mining and manufacturing"
     },
     "town.employersOfKind": {
       "made": "constant",
@@ -669,10 +669,6 @@
       "made": "generation",
       "what": "Upbringing, a hash-weighted pick",
       "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/outcome-web-model.ts#drawnBaseOf": {
-      "made": "world-offset",
-      "what": "The outcome web's base rates"
     },
     "src/core2/past-elections.ts#buildPriorElections": {
       "made": "world-offset",

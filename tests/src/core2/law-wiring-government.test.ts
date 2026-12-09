@@ -291,6 +291,31 @@ describe(`government operations laws are applied by their engines (seed ${seed})
         const owedAtStart = new Map(VOTING_LAWS.map((k) => [k, owedOf(k)]));
         const start = posts.length;
         advanceCore(core, next(api, 35));
+        // The state's own legislature, in play, may repeal an election law the
+        // test enacted before its rows are read: that state is no subject.
+        const repealed = VOTING_LAWS.filter((key) =>
+          (
+            api
+              .moduleState(LAWS_MODULE_ID)
+              .table("laws")
+              .rows() as unknown as LawRowInput[]
+          ).some(
+            (row) =>
+              row.series === key &&
+              row.value === 0 &&
+              row.effectiveDate > enactedOn &&
+              row.effectiveDate <= api.state.date &&
+              !String(row.terms?.enactedBy ?? "").startsWith(
+                "law-wiring-government",
+              ),
+          ),
+        );
+        if (repealed.length) {
+          tried.push(
+            `${drawn.name} (${drawn.key}): the state repealed ${repealed.join(", ")} in play`,
+          );
+          continue;
+        }
 
         // Registration: photo ID and automatic registration reach named
         // voters and counted groups, and the administering government paid.

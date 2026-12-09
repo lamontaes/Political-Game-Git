@@ -51,7 +51,6 @@ import {
   LIVING_COSTS_SOURCE,
 } from "./reference/living-costs-data";
 import { openingOrganizationProfiles } from "./opening-org-profiles";
-import { TOWN_EMPLOYMENT_META } from "./reference/town-employment.generated";
 import {
   nationalMedianAnnualWage,
   townJobRate,
@@ -1000,7 +999,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   );
   const employmentSource = estimatedSource(
     startedAt,
-    `${TOWN_EMPLOYMENT_META.countyBusinessPatterns.source} ${TOWN_EMPLOYMENT_META.publicEmployment.source} src/core2/opening-town-jobs.ts`,
+    "src/core2/data/jobs/industry-growth.json src/core2/opening-town-jobs.ts",
     "Existing deterministic matcher and authored workplace/role mix, interpreted as an opening estimate; employment vintages are not observed opening-day jobs.",
   );
   const roles = new Map(
@@ -1148,13 +1147,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     gaps.add(
       "Unsupported opening workplace/occupation shares remain omitted; unassigned actors are not declared unemployed.",
     );
-  if (
-    openingAllocation.receipt.ageTargets.some(
-      (row) => !row.basis.startsWith("county-ACS-"),
-    )
-  )
+  if (openingAllocation.receipt.ageTargets.length)
     gaps.add(
-      "Opening employment uses national CPS age priors with tunable missing-county scaling; no sourced local or territorial employment rate is claimed.",
+      "Opening employment reads the nation's age pattern at this world's own employment; no place has a rate of its own until the world's regional economy gives it one.",
     );
   const publicPayIdentities: OpeningPublicEmployerIdentity[] = [];
   const departmentOwners = departmentOwnersOf(place);

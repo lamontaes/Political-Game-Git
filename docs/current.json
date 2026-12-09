@@ -3827,6 +3827,12 @@
       "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The per-state BLS union membership rates are deleted."
     },
     {
+      "old": "src/core2/data/housing/shelter-beds.json",
+      "now": "src/core2/housing-homeless.ts shelterBeds and bedsAfter: a place's beds are a stock its own homelessness built, grown in housingPast from the renters whose rent outran their pay since 1925 and moved each month toward its people without a home",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. CTO, Dec 8: have the century grow shelter beds in response to the town's own simulated homelessness. The HUD national beds-per-10,000 rate is deleted."
+    },
+    {
       "old": "src/core2/data/housing/owner-share-by-age.json",
       "now": "src/core2/modules/housing.ts ownsAtOpening: a household owns on day one when its cash and what its own pay set aside over its adult years cover the down payment on its home",
       "when": "2026-12-08",
@@ -3902,9 +3908,7 @@
       "old": "tests/src/core2/island-employment.test.ts",
       "now": "tests/src/core2/work.test.ts: employment by age follows the world's own employment in every place, island areas included",
       "when": "2026-12-07",
-      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted island-area Census rows."
-    },
-    {
+      "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. It checked the deleted island-area Census rows.",
       "old": "src/core2/data/macro/history.json",
       "now": "src/core2/macro-model.ts centuryMonths: each world's own economy, run a month at a step from January 1925; the published series stay as calibration only in data/research/macro/series/, and the 1990-2026 band check is scripts/core2/tooling/macro-bands.ts",
       "when": "2026-12-07",
@@ -3917,10 +3921,58 @@
       "why": "Owner, Dec 7: no real figures in the game; the published island-area rates are deleted."
     },
     {
+      "old": "data/research/outcome-web/placeholder-ledger.json",
+      "now": "nothing stands in its place: each kept outcome's opening level is made by the world (src/core2/modules/outcome-web.ts openingLevel), so no state needs a stand-in published level",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game; real tables are deleted, not gated."
+    },
+    {
       "old": "src/core2/data/elections/ballot-measures.json",
       "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
+    },
+    {
+      "old": "data/source/acs-county-housing-commute",
+      "now": "src/core2/modules/housing.ts typicalRentMinor and typicalHomeValueMinor: rent and home values come from the world's own pay",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The county rent and home value table it fed was deleted; its source goes with it."
+    },
+    {
+      "old": "data/research/housing/tenure-acs-2024.json",
+      "now": "src/core2/modules/housing.ts ownsAtOpening: who owns comes from each household's own saving",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The ACS tenure table it fed was deleted; its source goes with it."
+    },
+    {
+      "old": "data/research/housing/acs-2024-owner-mortgage-age.json",
+      "now": "src/core2/housing-mortgages.ts boughtYearOf: when an owner bought and whether it still owes come from its own pay and cash",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The ACS shares of owners with a mortgage by age and of when owners moved in are deleted."
+    },
+    {
+      "old": "data/research/housing/acs-2024-owner-moved-in.json",
+      "now": "src/core2/housing-mortgages.ts boughtYearOf: the year an owner bought comes from its own pay",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The ACS shares of when owners moved in are deleted."
+    },
+    {
+      "old": "src/core2/reference/town-employment.generated.ts",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: the work a town's counties grew in this world from 1925, the country's shift as the world's own output per job grew (data/jobs/industry-growth.json, fitted to the 1929 and 2025 record as calibration only) and each county's own 1925 base of farming, mining and manufacturing",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "scripts/source/regional-money/export-town-employment.ts",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: nothing exports the county and state employment tables; the world grows each town's work",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
+    },
+    {
+      "old": "data/source/county-business-patterns",
+      "now": "src/core2/town-employment-mix.ts townEmploymentMix: the county employment table is deleted; county spread in the 1930 and 1940 record calibrates how far a county's 1925 base strays from the country's",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. Every number comes from the world's own simulation, run from 1925. Real data sets only the strength of a relationship."
     },
     {
       "old": "src/core2/data/disasters/declarations.json",

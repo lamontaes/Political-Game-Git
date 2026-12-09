@@ -60,14 +60,8 @@ import {
   type CountedStore,
 } from "../counted-groups";
 import { webFactorFor, type Subject } from "../outcome-web-reach";
-import {
-  countedFacts,
-  fullFacts,
-  inGroup,
-  markUnwiredLaborLinks,
-  participationShift,
-  type LaborFacts,
-} from "../jobs-web";
+import { markUnwiredLaborLinks, participationShift } from "../jobs-web";
+import { countedFacts, fullFacts, JOBS_MODULE_ID } from "../labor-facts";
 import {
   countedHouseholdJobChanged,
   keepCalendar,
@@ -140,7 +134,7 @@ import { DEFAULT_HEALTH_DATA, severityImpulse } from "./health";
 import { coreAPI, fillInPerson, personOrFillIn } from "../state";
 import { bookkeeping } from "../bookkeeping";
 
-export const JOBS_MODULE_ID = "jobs";
+export { JOBS_MODULE_ID };
 export const JOBS_PARAMETERS = jobsParameters as unknown as Readonly<
   Record<string, Parameter>
 >;
@@ -852,7 +846,7 @@ function commuterRoles(
   if (!byPlace) commuterRolesByPlace.set(core, (byPlace = new Map()));
   const known = byPlace.get(placeId);
   if (known) return known;
-  const weights = townWorkplaceWeights(placeId as EntityId);
+  const weights = townWorkplaceWeights(placeId as EntityId, core);
   const total = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,
@@ -4311,101 +4305,6 @@ function reasonsOf(
   const reasons: Record<string, number> = { ...(result.selectedReasons ?? {}) };
   reasons.score = Object.values(reasons).reduce((n, v) => n + v, 0);
   return reasons;
-}
-
-/**
- * The labor outcomes the web keeps, read off the records: the share of each
- * group at work (full people and counted members, a counted household
- * standing for its weight) and the share of jobs under the low-wage line.
- */
-export function laborGroupShares(
-  api: CoreAPI,
-  placeId: string,
-): Record<
-  | "labor.mothers-participation"
-  | "labor.married-women-participation"
-  | "labor.older-employment"
-  | "labor.low-wage-jobs",
-  { readonly of: number; readonly at: number }
-> {
-  const c = core(api),
-    p = (key: string) => api.parameter(key);
-  const out = {
-    "labor.mothers-participation": { of: 0, at: 0 },
-    "labor.married-women-participation": { of: 0, at: 0 },
-    "labor.older-employment": { of: 0, at: 0 },
-    "labor.low-wage-jobs": { of: 0, at: 0 },
-  };
-  // Participation is being at work or looking for work; older employment is being at work.
-  const looking = new Set<string>(
-    [
-      ...(store(api).table("seekers").rows() as unknown as SeekerRow[]),
-      ...(store(api).table("countedSeekers").rows() as unknown as SeekerRow[]),
-    ].map((row) => row.personId),
-  );
-  const tally = (
-    facts: LaborFacts,
-    id: string,
-    working: boolean,
-    weight: number,
-  ) => {
-    for (const key of Object.keys(out).slice(0, 3))
-      if (inGroup(key, facts, p)) {
-        const row = out[key as keyof typeof out];
-        row.of += weight;
-        if (working || (key !== "labor.older-employment" && looking.has(id)))
-          row.at += weight;
-      }
-  };
-  const worked = new Set<string>();
-  for (const job of c.jobs.values()) {
-    if (job.endsAt !== undefined) continue;
-    const person = c.people.get(job.personId);
-    if (!person?.alive || person.placeId !== placeId) continue;
-    worked.add(job.personId);
-    out["labor.low-wage-jobs"].of += 1;
-    if ((job.hourlyMinor ?? 0) < p("jobsLowWageLineHourlyMinor"))
-      out["labor.low-wage-jobs"].at += 1;
-  }
-  for (const person of c.people.values())
-    if (person.alive && person.placeId === placeId)
-      tally(fullFacts(api, person.id, p)!, person.id, worked.has(person.id), 1);
-  const rt = residentsRuntime(c);
-  if (rt) {
-    const working = new Set<string>();
-    for (const [jobId, flow] of rt.wageFlowByJob) {
-      const job = rt.jobs.get(jobId);
-      if (job && !job.endsAt && !flow.endedAt) {
-        working.add(job.personId);
-        const place = rt.store.countedMember(job.personId);
-        if (
-          place !== undefined &&
-          rt.store.strings[rt.store.placeIx[place]!] === placeId
-        ) {
-          // As many jobs as the counted job stands for.
-          const w = rt.store.headsOfJob(
-            rt.store.households[rt.store.household[place]!]!,
-            jobId,
-          );
-          out["labor.low-wage-jobs"].of += w;
-          if ((job.hourlyMinor ?? 0) < p("jobsLowWageLineHourlyMinor"))
-            out["labor.low-wage-jobs"].at += w;
-        }
-      }
-    }
-    for (const h of rt.store.liveHouseholds()) {
-      if (h.placeId !== placeId) continue;
-      const w = rt.store.weightOf(h);
-      for (const m of rt.store.countedMembers(h))
-        tally(
-          countedFacts(api, rt.store, m, p),
-          rt.store.ids[m]!,
-          working.has(rt.store.ids[m]!),
-          w,
-        );
-    }
-  }
-  return out;
 }
 
 /** The web's log factor on the pull to be at work for one counted person, from the counts. */

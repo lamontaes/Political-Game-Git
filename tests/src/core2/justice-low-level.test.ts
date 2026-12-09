@@ -27,8 +27,7 @@ import {
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
 import {
-  baseOf,
-  publishedBaseOf,
+  awaitedRateOf,
   linkCoverage,
   WEB_LINKS,
   COVERAGE_DATA,
@@ -61,7 +60,7 @@ describe("the minor offenses' starting rate, in all 56 places", () => {
     expect(keys).toHaveLength(56);
     const notReported = new Set(research.notReported.places);
     for (const key of keys) {
-      const base = publishedBaseOf(LOW_LEVEL_MEASURE, key);
+      const base = awaitedRateOf(LOW_LEVEL_MEASURE, key);
       expect(base.value, key).toBeGreaterThan(0);
       const missing = notReported.has(key.slice("US-".length));
       // Drug possession is ESTIMATED everywhere, so the six together are too.
@@ -115,7 +114,7 @@ describe("the minor offenses' starting rate, in all 56 places", () => {
       expect(Math.abs(place.per1000 - sum / 100), key).toBeLessThanOrEqual(
         0.0005 + 1e-9,
       );
-      expect(publishedBaseOf(LOW_LEVEL_MEASURE, key).value, key).toBe(
+      expect(awaitedRateOf(LOW_LEVEL_MEASURE, key).value, key).toBe(
         place.per1000,
       );
       for (const offense of Object.values(place.byOffense))
@@ -247,6 +246,10 @@ describe("the parameters the minor-offense cases run on", () => {
   });
 });
 
+/** The day the raise is made, and the day the last phase is read (75, then 120 and 120). */
+const RAISE_DAY = 75;
+const LAST_READ_DAY = RAISE_DAY + 120 + 120;
+
 const run = (core: CoreState, days: number) =>
   advanceCore(core, addDays(makeIsoDate(core.date), days));
 
@@ -320,10 +323,29 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             gross,
           });
         });
-        const base = baseOf(LOW_LEVEL_MEASURE, stateKey, core.seed).value;
+        const base = awaitedRateOf(LOW_LEVEL_MEASURE, stateKey).value;
         const opening = safety(api)
           .table("months")
           .get("safety:opening") as unknown as SafetyMonth;
+        // The raise and the cut run inside one fiscal year: they amend that year's budget, and
+        // a new year's budget starts again from the lines the body enacted. Where the
+        // government's year turns between the raise and the last reading, the world plays on
+        // until the turn falls fifteen days before the raise, inside the first phase.
+        const first = policeLine(api);
+        const fiscalStart = governments(api).find(
+          (g) => g.id === first.id,
+        )?.fiscalYearStart;
+        if (fiscalStart) {
+          const year = Number(core.date.slice(0, 4));
+          let turn = `${year}-${fiscalStart}`;
+          if (turn <= core.date) turn = `${year + 1}-${fiscalStart}`;
+          const daysToTurn =
+            (Date.parse(`${turn}T00:00:00Z`) -
+              Date.parse(`${core.date.slice(0, 10)}T00:00:00Z`)) /
+            86_400_000;
+          if (daysToTurn > RAISE_DAY - 15 && daysToTurn <= LAST_READ_DAY + 5)
+            run(core, daysToTurn - (RAISE_DAY - 15));
+        }
         const line = policeLine(api);
         if (line.amount <= 0) {
           tried.push(`${where}: no police line`);
@@ -382,7 +404,6 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           line: "police",
           deltaMinor: Math.max(1_000_000, Math.round(line.amount * 0.5)),
           measureId: "test:police:raise-low-level",
-          carry: true,
         });
         // The officers are read into the web a month later, and the link's
         // effect stands on that reading a month after that.
@@ -395,7 +416,6 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
           line: "police",
           deltaMinor: -Math.round(now - line.amount * 0.5),
           measureId: "test:police:cut-low-level",
-          carry: true,
         });
         run(core, 120);
         const cut = read();
@@ -478,11 +498,17 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
         expect(cut.month.lowLevelRatePer1000, where).toBeLessThan(
           began.month.lowLevelRatePer1000,
         );
+        // The arrests are the rate times the town's residents, and the town
+        // keeps growing or shrinking from month to month. Each count is held
+        // against the phase just before it, four months earlier: eight months
+        // apart, a growing town's count can rise while its rate falls (Carlin,
+        // NV, seed db97523b56f288297504a80dd4930b1add189d6f: the cut lowered
+        // the rate by half a percent and the town grew by more).
         expect(raised.month.lowLevelArrests, where).toBeGreaterThan(
           began.month.lowLevelArrests,
         );
         expect(cut.month.lowLevelArrests, where).toBeLessThan(
-          began.month.lowLevelArrests,
+          raised.month.lowLevelArrests,
         );
         // Drug possession moved with the line like the rest: more arrests
         // when the police line was raised, fewer when it was cut.
@@ -491,7 +517,7 @@ describe(`a raised police line makes more minor arrests and a cut makes fewer (s
             .filter((c) => c.category === "drugPossession")
             .reduce((n, c) => n + c.count, 0);
         expect(drugArrests(raised), where).toBeGreaterThan(drugArrests(began));
-        expect(drugArrests(cut), where).toBeLessThan(drugArrests(began));
+        expect(drugArrests(cut), where).toBeLessThan(drugArrests(raised));
         console.log(
           `justice-low-level in ${where}: court costs ${raised.court?.id}; state rate ${base}/1,000; began ${began.month.id} -> ${began.web.id} (${began.cases[0]!.id}) rate ${began.month.lowLevelRatePer1000.toFixed(4)}; raised ${raised.month.id} -> ${raised.web.id} (${raised.cases[0]!.id}) officers ${raised.officersRow.id} ${raised.officersRow.officersPer1000.toFixed(3)} (read into ${raised.earlier.id}) rate ${raised.month.lowLevelRatePer1000.toFixed(4)} arrests ${raised.month.lowLevelArrests.toFixed(3)}; cut ${cut.month.id} -> ${cut.web.id} (${cut.cases[0]!.id}) officers ${cut.officersRow.id} ${cut.officersRow.officersPer1000.toFixed(3)} (read into ${cut.earlier.id}) rate ${cut.month.lowLevelRatePer1000.toFixed(4)} arrests ${cut.month.lowLevelArrests.toFixed(3)}; drug possession ${raised.cases.find((c) => c.category === "drugPossession")!.id} ${drugArrests(raised).toFixed(3)} arrests raised, ${drugArrests(began).toFixed(3)} began, ${drugArrests(cut).toFixed(3)} cut`,
         );

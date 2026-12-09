@@ -224,7 +224,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
       ),
     );
   }
-  const world = townWorkplaceWeights(placeId as never);
+  const world = townWorkplaceWeights(placeId as never, core);
   const total = (weights: ReadonlyMap<string, number>) =>
     [...weights.values()].reduce((sum, w) => sum + w, 0) || 1;
   const wTotal = total(world);

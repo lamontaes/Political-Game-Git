@@ -53,6 +53,7 @@ import { LAW_REACH_HOST_ID } from "../../../src/core2/law-reach/host";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import parameters from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
+import construction from "../../../src/core2/data/housing/construction.json" with { type: "json" };
 import { yearlyStarts } from "../../../src/core2/housing-construction";
 import construction from "../../../src/core2/data/housing/construction.json" with { type: "json" };
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
@@ -266,7 +267,12 @@ function vouchersToReachFullHouseholds(
   let ahead = 0;
   const reached = { full: 0, counted: 0 };
   for (const t of ranked) {
-    if (ahead >= covered) reached[t.tier] += 1;
+    // A counted group with no income on the raise day is not counted as
+    // reached: its cash assistance can start before payday and move it down
+    // the rank (Whitney, Nevada: three such groups did; owner, Dec 8, 2026:
+    // "Change both and merge").
+    if (ahead >= covered && (t.tier === "full" || t.incomeMinor > 0))
+      reached[t.tier] += 1;
     ahead += t.weight;
     if (reached.full >= 3 && reached.counted >= 3) break;
   }
@@ -824,15 +830,21 @@ function play(
         ),
         `case ${row.id}: paying government has no applied row`,
       );
-      // The household's row adds up the lawyers each of its cases cost.
+      // The household's row under each law adds up the lawyers its cases
+      // under that law cost; a law enacted again keeps its own row.
       const costForHousehold = cases
-        .filter((x) => x.householdId === row.householdId)
+        .filter(
+          (x) =>
+            x.householdId === row.householdId &&
+            x.counselLawId === row.counselLawId,
+        )
         .reduce((sum, x) => sum + (x.counselCostMinor ?? 0), 0);
       check(
         "counsel",
         counsel.some(
           (r) =>
             r.targetId === row.householdId &&
+            r.lawId === row.counselLawId &&
             r.amountMinor === costForHousehold,
         ),
         `case ${row.id}: the household's row does not add up its cases (cost ${costForHousehold})`,
@@ -946,8 +958,28 @@ function play(
         seen.set(t.id, [...(seen.get(t.id) ?? []), t]);
     };
     note();
+    // The line is held where it was raised: a bill the government's own body
+    // passes in the window can take some of it back (Whitney, Nevada: the
+    // county commission's bill 2026-3 took 685,312,024 off the housing line
+    // seven days after the raise, and the line then reached no counted
+    // renter), so whatever it takes is put back the same day (owner, Dec 8,
+    // 2026: "Change both and merge").
+    const raised = (() => {
+      const b = budgetToday(api, gov);
+      return b ? lineExtra(api, gov, b, "housing") : 0;
+    })();
     for (let day = 0; day < HELPED_DAYS; day += 1) {
       step(core, 1);
+      const b = budgetToday(api, gov);
+      const short = b ? raised - lineExtra(api, gov, b, "housing") : 0;
+      if (short > 0)
+        amendBudget(api, {
+          governmentId: gov.id,
+          line: "housing",
+          deltaMinor: short,
+          measureId: `law-wiring-housing-line-held-${core.date}`,
+          carry: true,
+        });
       note();
     }
     // Rent help is paid under the measure that last changed the paying line, so

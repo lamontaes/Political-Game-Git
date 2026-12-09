@@ -34,7 +34,6 @@
 import { readFileSync } from "node:fs";
 import { placeStateKey } from "../../../src/core2/place-map";
 import housingData from "../../../src/core2/data/housing/housing.json" with { type: "json" };
-import regionsData from "../../../src/core2/data/regional/regions.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   EVICTION_STEPS,

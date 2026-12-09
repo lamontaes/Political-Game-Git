@@ -141,7 +141,7 @@ const prices = (core: CoreState) =>
   new Map(
     [...core.finance.businesses].map(([id, book]) => [
       id,
-      book.price / book.anchorPrice,
+      { price: book.price / book.anchorPrice, kind: book.kindId },
     ]),
   );
 
@@ -149,9 +149,24 @@ describe(`prices and place services take the web's factor (${place.name}, seed $
   it("a business's own price follows the factor on household prices", () => {
     const a = play({}, 120, prices);
     const b = play({ "household.prices": 1.05 }, 120, prices);
+    // A dearer town can draw a new seller of the same kind, who splits that
+    // kind's buyers, and a seller who loses half its buyers cuts its price.
+    // That is competition, not the factor, so a business is compared only
+    // where its kind has the same number of sellers in both worlds (owner,
+    // Dec 8, 2026: "Yes, change and merge").
+    const sellers = (run: Map<string, { kind: string }>) => {
+      const count = new Map<string, number>();
+      for (const { kind } of run.values())
+        count.set(kind, (count.get(kind) ?? 0) + 1);
+      return count;
+    };
+    const before = sellers(a),
+      after = sellers(b);
     const ratios = [...b]
-      .filter(([id]) => a.has(id))
-      .map(([id, price]) => price / a.get(id)!);
+      .filter(
+        ([id, { kind }]) => a.has(id) && before.get(kind) === after.get(kind),
+      )
+      .map(([id, { price }]) => price / a.get(id)!.price);
     expect(ratios.length).toBeGreaterThan(0);
     const reviewed = ratios.filter((r) => Math.abs(r - 1) > 1e-9);
     expect(reviewed.length).toBeGreaterThan(0);

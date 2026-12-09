@@ -2,7 +2,6 @@
   "steering": {
     "src/core2/finance-state.ts": 1,
     "src/core2/health-own.ts": 1,
-    "src/core2/housing-mortgages.ts": 1,
     "src/core2/modules/campaigns.ts": 3,
     "src/core2/modules/employer-taxes.ts": 2,
     "src/core2/modules/jobs.ts": 1,
@@ -43,7 +42,6 @@
     "src/core2/data/office-day/state-parameters.json": 17,
     "src/core2/data/offices/tenure.json": 12,
     "src/core2/data/officials/officials.json": 24,
-    "src/core2/data/outcome-web/outcome-web.json": 1,
     "src/core2/data/outside-market.json": 18,
     "src/core2/data/parameters.json": 853,
     "src/core2/data/past/parameters.json": 26,
@@ -113,7 +111,6 @@
     "src/core2/data/views/views.json": "Laws",
     "src/core2/finance-state.ts": "Money",
     "src/core2/health-own.ts": "Laws",
-    "src/core2/housing-mortgages.ts": "Laws",
     "src/core2/macro-model.ts": "Money",
     "src/core2/modules/campaigns.ts": "Laws",
     "src/core2/modules/employer-taxes.ts": "Jobs",

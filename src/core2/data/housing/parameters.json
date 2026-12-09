@@ -36,12 +36,6 @@
     "tag": "SOURCED",
     "citation": "NAR 2025 Profile of Home Buyers and Sellers: the median first-time buyer is 40 (data/research/housing/nar-2025-down-payments.json)."
   },
-  "housingMortgageCountyMinOwners": {
-    "value": 1000,
-    "tag": "TUNABLE",
-    "role": "opening",
-    "citation": "A county with fewer owner households than this reads its state's ACS row for the move-in and mortgage shares: the published county estimates carry wide margins at small counts (data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json, limits). Checked against the state row's share of owners with a loan, which the county shares must stay near in a county this size."
-  },
   "housingOwnerMinimumAge": {
     "value": 18,
     "tag": "SOURCED",
@@ -524,6 +518,32 @@
       "citation": "Around BEA's 1-to-4-unit rate; older and newer studies of single-family depreciation run about 0.8 to 1.5 percent a year."
     }
   },
+  "housingShelterBuildPerMonth": {
+    "value": 0.03,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Estimate, no single source: a new shelter or added beds take a town one to three years from need to opening (funding, siting, a building), so about 3 percent of the gap closes in a month, half of it in about two years.",
+    "estimatedFrom": "How fast a place answers people without a home with beds, a relationship: the share of the gap between its beds and its people sheltered or on the street that it closes in a month while too few (src/core2/housing-homeless.ts `bedsAfter`).",
+    "spread": {
+      "low": 0.015,
+      "high": 0.06,
+      "unit": "share of the gap a month",
+      "citation": "Half the gap closed in one to four years."
+    }
+  },
+  "housingShelterRetirePerMonth": {
+    "value": 0.01,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Estimate, no single source: a shelter that has more beds than people seldom closes soon (its building and staff stay while it waits), so surplus beds go about a third as fast as missing ones are built, half of them in about six years.",
+    "estimatedFrom": "How slowly a place lets beds go once fewer need them, a relationship: the share of its surplus beds it closes in a month (src/core2/housing-homeless.ts `bedsAfter`).",
+    "spread": {
+      "low": 0.005,
+      "high": 0.02,
+      "unit": "share of the surplus a month",
+      "citation": "Half the surplus gone in three to twelve years."
+    }
+  },
   "housingApartmentDepreciationShare": {
     "value": 0.014,
     "tag": "ESTIMATED",
@@ -536,5 +556,89 @@
       "unit": "share of rental units a year",
       "citation": "Around BEA's 5-or-more-unit rate."
     }
+  },
+  "housingKindOwnRowhouseBase": {
+    "value": -8.4,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's owners lives in a rowhouse rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2961 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and rowhouses held by owners."
+  },
+  "housingKindOwnRowhousePerLogHouseholds": {
+    "value": 0.455,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its owners lives in a rowhouse rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2961 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and rowhouses held by owners."
+  },
+  "housingKindOwnApartmentBase": {
+    "value": -10.93,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's owners lives in an apartment rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2644 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and apartments held by owners."
+  },
+  "housingKindOwnApartmentPerLogHouseholds": {
+    "value": 0.627,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its owners lives in an apartment rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2644 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and apartments held by owners."
+  },
+  "housingKindOwnMobileHomeBase": {
+    "value": 0.77,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's owners lives in a mobile home rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3172 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and mobile homes held by owners."
+  },
+  "housingKindOwnMobileHomePerLogHouseholds": {
+    "value": -0.336,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its owners lives in a mobile home rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3172 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and mobile homes held by owners."
+  },
+  "housingKindRentRowhouseBase": {
+    "value": -5.46,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's renters lives in a rowhouse rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2828 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and rowhouses held by renters."
+  },
+  "housingKindRentRowhousePerLogHouseholds": {
+    "value": 0.326,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its renters lives in a rowhouse rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 2828 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and rowhouses held by renters."
+  },
+  "housingKindRentApartmentBase": {
+    "value": -3.38,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's renters lives in an apartment rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3191 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and apartments held by renters."
+  },
+  "housingKindRentApartmentPerLogHouseholds": {
+    "value": 0.369,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its renters lives in an apartment rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3191 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and apartments held by renters."
+  },
+  "housingKindRentMobileHomeBase": {
+    "value": 1.29,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "The log odds that one of a town's renters lives in a mobile home rather than a house, before the town's size moves it. Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3098 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and mobile homes held by renters."
+  },
+  "housingKindRentMobileHomePerLogHouseholds": {
+    "value": -0.296,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "U.S. Census Bureau, American Community Survey 2020-2024 five-year, table B25032 (Tenure by Units in Structure).",
+    "estimatedFrom": "How much each log step of a town's household count moves the log odds that one of its renters lives in a mobile home rather than a house (bigger towns build more apartments and rowhouses and fewer mobile homes). Fit by scripts/research/housing-check.ts: weighted least squares of the log odds against a house, by the log of a county's households, over the 3098 counties of at least 200 households in the ACS 2020-2024 five-year table B25032 (data/research/housing/acs-2024-units-in-structure.json), each county weighted by its houses and mobile homes held by renters."
   }
 }

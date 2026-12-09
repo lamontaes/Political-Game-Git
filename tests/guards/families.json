@@ -806,6 +806,7 @@
         "src/core2/modules/business.ts",
         "src/core2/modules/macro.ts",
         "src/core2/business-module-id.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/regional-model.ts",
         "src/core2/pay-by-quarter.ts",
         "src/core2/modules/regional.ts",
@@ -853,6 +854,7 @@
       "paths": [
         "src/core2/shared-time.ts",
         "src/core2/work-closeness.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/country-law.ts",
         "src/core2/country-model.ts",
         "src/core2/country-opening.ts",
@@ -870,6 +872,7 @@
         "src/core2/census-*.ts",
         "src/core2/opening-employment.ts",
         "src/core2/opening-town-jobs.ts",
+        "src/core2/opening-job-tenure.ts",
         "src/core2/opening-staffing.ts",
         "src/core2/opening-payroll-calendar.ts",
         "src/core2/opening-org-profiles.ts",

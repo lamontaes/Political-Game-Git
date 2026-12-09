@@ -2,7 +2,7 @@
   {
     "id": "SG-LABOR-counted-partner-proxy",
     "kind": "estimated-behavior",
-    "file": "src/core2/jobs-web.ts",
+    "file": "src/core2/labor-facts.ts",
     "line": 1,
     "whatItFakes": "A counted member's marital status and which relative is their child: a woman is married when an adult relative within the minimum parent age of her age lives in her household, and a mother when a relative under 5 is at least that much younger.",
     "why": "The counts keep family pairs without their kind and carry no marital status, so the web's mothers and married-women outcomes cannot read a counted woman's own record.",
@@ -303,15 +303,38 @@
     "status": "open"
   },
   {
-    "id": "SG-LABOR-sector-mix-county-table",
+    "id": "SG-LABOR-industry-base-held-from-1925",
+    "kind": "faked-mechanic",
+    "file": "src/core2/town-employment-mix.ts",
+    "line": 139,
+    "whatItFakes": "A county's 1925 base of farming, mining and manufacturing, set when the world is made, holds through the century: its firms do not grow it or lose it from their own sales, and the country's shift is one curve per class of work, so manufacturing does not rise to a mid-century peak before it falls.",
+    "why": "The county employment table was a real figure per county and was deleted (owner, Dec 7, 2026: \"No real figures in my game\"); no engine yet runs each county's firms through the century.",
+    "addedBy": "F5 (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "Each county's selling work grows or shrinks from its own firms' sales and costs over the century, run by the regional economy (regional-model.ts, family F2), and the country's shift read from what households buy as their incomes grow.",
+    "status": "open"
+  },
+  {
+    "id": "SG-LABOR-public-jobs-national-split",
     "kind": "missing-local-observation",
     "file": "src/core2/town-employment-mix.ts",
-    "line": 231,
-    "whatItFakes": "A town's mix of work (which industries and public bodies employ its workers) is its county's Census County Business Patterns and public employment shares, read as shares, not run by the world.",
-    "why": "The world-offset on the mix was retired (owner, Dec 7, 2026: \"No real figures in my game\"), and no engine yet grows a place's industries through the century; the county table is still a real figure per county.",
+    "line": 170,
+    "whatItFakes": "State against local government jobs, and local government's staff by occupation group (teachers, police, clerks and the rest), split as in the national record in every town.",
+    "why": "The state public employment table was a real figure per state and was deleted (owner, Dec 7, 2026: \"No real figures in my game\"); the town's budget lines do not yet hire their own staff at the opening.",
     "addedBy": "F5 (claude/project-thread-0s4qy8)",
-    "addedAt": "2026-12-07",
-    "replacement": "A place's industries grown by the world's regional economy run from 1925 (regional-model.ts, family F2), read at the opening, and the county table deleted.",
+    "addedAt": "2026-12-08",
+    "replacement": "Each government's staff hired by its own budget lines (budgets, family F3), and the public share of work grown by the same curve as the rest.",
+    "status": "open"
+  },
+  {
+    "id": "SG-LABOR-opening-tenure-steady-economy",
+    "kind": "partial-model",
+    "file": "src/core2/opening-job-tenure.ts",
+    "whatItFakes": "How long each worker has held their day-one job is walked back through the ages they were by the jobs engine's own layoff and quit pulls at the reference economy (no rise in unemployment, the town's own pay, a lean of zero), not through the economy's own months before day one or the worker's own leans; and a job's pull to end does not fall with its years held, so long tenures are rarer than in a real labor market.",
+    "why": "The BLS tenure table by age was a real figure the world showed (CTO, Dec 8, 2026: \"Job tenure: derive it from the world's own hiring and quit history\"); the opening places each job before the past's working lives run, so the economy pass's months and the worker's leans are not yet read here.",
+    "addedBy": "F5 labor thread (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "The day-one job's start read from the past's own working life (past-work.ts) run through the economy pass's months with the worker's leans, and a pull to leave that falls with the years a job has been held, in play and in the past alike.",
     "status": "open"
   }
 ]
