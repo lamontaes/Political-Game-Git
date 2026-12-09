@@ -86,6 +86,7 @@ import {
   vacancyById,
   seatById,
   servingTermsOnSeat,
+  termOnSeat,
   termsOfPerson,
   officeById,
   incompatibleOffices,
@@ -2731,18 +2732,13 @@ export function keepPetitionCheck(
   return status;
 }
 
-/** The term serving on a seat today, or null. */
-function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  return (servingTermsOnSeat(api, seatId)[0] ?? null) as TermRow | null;
-}
-
 /**
  * Point a contest not yet held at the term serving on its seat now: a holder
  * who left, an appointee or a special election's winner is the incumbent.
  */
 export function syncIncumbent(api: CoreAPI, contest: ContestRow): ContestRow {
   if (contest.electionDate < api.state.date) return contest;
-  const serving = servingTerm(api, contest.seatId);
+  const serving = termOnSeat(api, contest.seatId);
   if (!serving || serving.id === contest.incumbentTermId) return contest;
   const next = { ...contest, incumbentTermId: serving.id };
   table(api, "contests").put(next as unknown as ModuleRow);

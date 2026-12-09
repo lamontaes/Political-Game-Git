@@ -4612,7 +4612,7 @@ export function storiesOfWire(
 }
 
 /** A town outlet's people: its head and reporters, with their roles. */
-export function staffOf(api: CoreAPI, outletId: string): readonly StaffRow[] {
+export function deskOf(api: CoreAPI, outletId: string): readonly StaffRow[] {
   if (!api.state.modules.has(PRESS_MODULE_ID)) return [];
   return table(api, "staff").query("byOutlet", [
     outletId,
@@ -4660,7 +4660,7 @@ function whyLeft(api: CoreAPI, row: StaffRow): string {
 export function refreshPressStaff(api: CoreAPI): void {
   const core = api.state as CoreState;
   for (const outlet of outletsHere(api)) {
-    const rows = [...staffOf(api, outlet.id)];
+    const rows = [...deskOf(api, outlet.id)];
     for (const row of rows) {
       if (row.role === "owner" || row.leftOn) continue;
       const person = core.people.get(row.id);
@@ -4704,7 +4704,7 @@ export function refreshPressStaff(api: CoreAPI): void {
           : core.date,
       } as unknown as ModuleRow);
     }
-    const active = staffOf(api, outlet.id).filter((row) => !row.leftOn);
+    const active = deskOf(api, outlet.id).filter((row) => !row.leftOn);
     const heads = active.filter((row) => row.role === "head");
     const headId =
       heads.find((row) => row.id === outlet.headId)?.id ?? heads[0]?.id ?? null;
@@ -4740,7 +4740,7 @@ export function reassessSharedMarkets(api: CoreAPI): void {
     const cost = outsideNewsroomYearMinor(
       api,
       outlet,
-      staffOf(api, outlet.id).filter((s) => !s.leftOn).length,
+      deskOf(api, outlet.id).filter((s) => !s.leftOn).length,
     );
     book.anchorAnnualDemandMinor = book.annualDemandMinor = demand;
     book.capacityMinor = demand;

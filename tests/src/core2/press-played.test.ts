@@ -19,7 +19,7 @@ import {
   followersOf,
   outletsHere,
   refreshPressStaff,
-  staffOf,
+  deskOf,
   storiesPrinted,
 } from "../../../src/core2/modules/press";
 import { startPublicJob } from "../../../src/core2/public-payroll";
@@ -172,7 +172,7 @@ describe("the press in the played world", () => {
       outletsHere(api).find((o) => o.id === local!.id)!.reporterIds,
     ).not.toContain(personId);
     expect(
-      staffOf(api, local!.id).find((row) => row.id === personId)?.leftOn,
+      deskOf(api, local!.id).find((row) => row.id === personId)?.leftOn,
     ).toBe(core.date);
     const returnedJobId = startPublicJob(api, {
       personId,
@@ -188,10 +188,10 @@ describe("the press in the played world", () => {
       outletsHere(api).find((o) => o.id === local!.id)!.reporterIds,
     ).toContain(personId);
     expect(
-      staffOf(api, local!.id).find((row) => row.id === personId)?.jobId,
+      deskOf(api, local!.id).find((row) => row.id === personId)?.jobId,
     ).toBe(returnedJobId);
     expect(
-      staffOf(api, local!.id).find((row) => row.id === personId)?.leftOn,
+      deskOf(api, local!.id).find((row) => row.id === personId)?.leftOn,
     ).toBeUndefined();
     const sizeAfter = core.jobs.size;
     refreshPressStaff(api);
