@@ -18,7 +18,7 @@ import type { ModuleTable } from "./module-state";
 import { isoDateFromParts, lastDayOfMonth, weekdayOf } from "./kernel/dates";
 import { townOutsideOf } from "./opening-outside-market";
 import { placeStateKey } from "./place-map";
-import { worldPropertyTaxShare } from "./laws-starting-local";
+import { worldPropertyTaxShare } from "./laws-starting";
 import { transferCash } from "./budgets-treasury";
 import type { CoreAPI, CoreState, Source } from "./types";
 import { terms } from "./housing-reads";
