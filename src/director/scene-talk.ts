@@ -3868,7 +3868,7 @@ export function lastAnswerAlong(
  * Every scene the director can word: each situation type with a purpose (and
  * each variant of its family), and each type with none under its key's
  * generic arc. The English engine's reply pairs
- * (`src/english/reply-pairs.ts`) are listed for these.
+ * (`scripts/english/reply-pairs.ts`) are listed for these.
  */
 export function talkScenes(): {
   purpose: string;
