@@ -14,8 +14,7 @@ import type {
 } from "./country-model";
 import federalLines from "./data/country/federal-lines.json" with { type: "json" };
 import { unemploymentTermsOf } from "./jobs-reads";
-import { withholdingFor } from "./budgets-treasury";
-import { lineStakes } from "./budget-stakes";
+import { lineStakes, withholdingFor } from "./budgets-treasury";
 import { countryPeople } from "./country-model";
 import type { LawInForceAnswer } from "./laws-in-force";
 import { resolveLawInForce } from "./laws-resolve";

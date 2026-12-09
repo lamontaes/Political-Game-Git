@@ -4737,6 +4737,12 @@
       "now": "src/core2/electorate-places.ts worldTurnout and worldRegisteredShare: each state's turnout and share on the rolls from the century's last count",
       "when": "2026-12-09",
       "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/money/population-2024.json",
+      "now": "removed; its only reader was scripts/research/federal-spending-by-state.py, deleted with the federal spending table",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game."
     }
   ]
 }
