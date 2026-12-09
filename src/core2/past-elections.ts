@@ -20,14 +20,15 @@
  * where the record engine marks them kept or broken by the prior term's votes
  * and the voting engine weighs them.
  */
-import { centuryRace, centurySeatRace } from "./modules/elections";
 import {
   centuryDistrictEligible,
   centuryPresidency,
+  centuryRace,
+  centurySeatRace,
   centuryStateEligible,
   centuryStateTurnout,
-} from "./electorate-century";
-import { statePlaces } from "./electorate-places";
+  statePlaces,
+} from "./modules/elections";
 import { governmentUnit } from "./reference/government-units";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import { novemberGeneralElectionDay, partySide } from "./modules/offices";

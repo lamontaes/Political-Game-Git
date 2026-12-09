@@ -161,6 +161,12 @@ export {
   type CenturySeatRace,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
+// Re-exported so past races size their ballots through this entry (families guard).
+export {
+  centuryDistrictEligible,
+  centuryStateEligible,
+  centuryStateTurnout,
+} from "../electorate-century";
 
 export interface ContestRow extends ElectionDates {
   readonly id: string;
