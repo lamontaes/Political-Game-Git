@@ -95,7 +95,7 @@ describe("a local body is named the way people write it", () => {
     // board whose own name holds "Township", a county board whose own name
     // holds "County", and a township committee whose name begins with it.
     const boards = (key: string) =>
-      localOfficesForPlace(key)
+      localOfficesForPlace(key, seed)
         .filter((office) => office.kind.endsWith("-board"))
         .map((office) => office.bodyName);
     // Westminster, Ohio: Auglaize Township and Allen County.
@@ -117,7 +117,7 @@ describe("a local body is named the way people write it", () => {
     let checked = 0;
     for (let i = 0; i < 24; i += 1) {
       const place = drawPlace(`${seed}:${i}`, "body-names");
-      for (const office of localOfficesForPlace(place.key)) {
+      for (const office of localOfficesForPlace(place.key, place.seed)) {
         if (!office.bodyName) continue;
         checked += 1;
         const where = `${place.name}: ${office.bodyName}`;
@@ -142,7 +142,7 @@ describe("a local body is named the way people write it", () => {
     for (const government of named) {
       let council;
       try {
-        council = localOfficesForPlace(government.placeGeoid!).find(
+        council = localOfficesForPlace(government.placeGeoid!, seed).find(
           (office) => office.kind === "council",
         );
       } catch {
@@ -191,7 +191,7 @@ describe("a local body is named the way people write it", () => {
           continue;
         let council;
         try {
-          council = localOfficesForPlace(unit.placeGeoid).find(
+          council = localOfficesForPlace(unit.placeGeoid, seed).find(
             (office) =>
               office.kind === "council" && office.jurisdiction === unit.id,
           );
@@ -230,7 +230,7 @@ describe("a local body is named the way people write it", () => {
         scope: "locality",
       })) {
         try {
-          board = localOfficesForPlace(place.key).find(
+          board = localOfficesForPlace(place.key, seed).find(
             (office) => office.kind === "township-board",
           );
         } catch {

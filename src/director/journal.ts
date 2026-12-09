@@ -12,15 +12,6 @@ import {
   LEGISLATURE_MODULE_ID,
   type BillRow,
 } from "../core2/modules/legislature";
-import { LAWS_MODULE_ID } from "../core2/modules/laws";
-import type { LawRowInput } from "../core2/laws-starting";
-import {
-  billNumberAndTitle,
-  billTitleOf,
-  billTitleSaid,
-} from "../english/bill-names";
-import { amountSubjectAt } from "../english/bill-sections";
-import { topicInSentence } from "../english/policy-names";
 import { laterRecordsOf, officePhrase } from "./journal-later";
 import type { CoreState, IsoDate, PersonId, PersonState } from "../core2/types";
 import {
@@ -52,6 +43,13 @@ import {
 } from "../english/journal-words";
 import { DEFAULT_DIRECTOR_DATA, type Director } from "./ledger";
 import { comingOfAgeOn } from "./coming-of-age";
+import { eveningChapter } from "./journal-evening";
+import { billName, lawName, lawTopic } from "./law-names";
+
+export { billName, lawName, lawTopic };
+import { chapterOpenTelling } from "./journal-chapter-open";
+import { markWordsStopgap } from "../core2/stopgaps";
+import { tell, type TellingInput } from "../english/outline-planner";
 import { causeRecordFacts } from "./cause-facts";
 import { raceMargin } from "./race-margin";
 import {
@@ -195,73 +193,6 @@ function madeWith(core: Readonly<CoreState>, personId: PersonId) {
 }
 
 /**
- * A bill's real name, from the legislature's own record of it, as a
- * sentence says it: "the Wage Floor Increase Act". Undefined where the bill
- * is not on record or has no name, and the line that would name it is left
- * out.
- */
-export function billName(
-  core: Readonly<CoreState>,
-  billId: string | undefined,
-  /** Said with its number first ("HB 9, the Income Tax Act"), as a scene about it names it. */
-  withNumber = false,
-): string | undefined {
-  if (!billId || !core.modules.has(LEGISLATURE_MODULE_ID)) return undefined;
-  const api = coreAPI(core as CoreState);
-  const row = api
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as BillRow | undefined;
-  const title = row ? billTitleOf(row)?.title : undefined;
-  if (!title) return undefined;
-  return withNumber && row?.number
-    ? billNumberAndTitle(row.number, row.form.kind, title)
-    : billTitleSaid(title);
-}
-
-/**
- * A law's name, from the bill that enacted it, as a sentence says it ("the
- * Bottle Deposit Act"), with the records it rests on. Undefined for a law no
- * bill enacted, and the line that would name it is left out.
- */
-export function lawName(
-  core: Readonly<CoreState>,
-  lawId: string | undefined,
-): { text: string; recordIds: string[] } | undefined {
-  if (!lawId || !core.modules.has(LAWS_MODULE_ID)) return undefined;
-  const law = coreAPI(core as CoreState)
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .get(lawId) as unknown as LawRowInput | undefined;
-  const billId = law?.terms?.enactedByBill;
-  const text = typeof billId === "string" ? billName(core, billId) : undefined;
-  return text ? { text, recordIds: [lawId, billId as string] } : undefined;
-}
-
-/**
- * A law no bill enacted (a starting law), by what it is about ("electricity
- * and the grid"), from its own record: what the line says in place of a name.
- */
-export function lawTopic(
-  core: Readonly<CoreState>,
-  lawId: string | undefined,
-): { text: string; recordIds: string[] } | undefined {
-  if (!lawId || !core.modules.has(LAWS_MODULE_ID)) return undefined;
-  const law = coreAPI(core as CoreState)
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .get(lawId) as unknown as (LawRowInput & { level?: string }) | undefined;
-  // An amount is said at its own law's level, as the scenes say it: the
-  // federal income tax is "the federal income tax rate", never the bank's
-  // "the local income tax rate" (Bradford, New Hampshire, seed jy-1751).
-  const text = law
-    ? ((law.level ? amountSubjectAt(law.series, law.level) : undefined) ??
-      topicInSentence(law.series))
-    : null;
-  return text ? { text, recordIds: [lawId] } : undefined;
-}
-
-/**
  * An employer's name as the person says it in a sentence, by the kind of its
  * record ("the Town of Island Falls", "Neal's Market"), citing the records
  * that name it.
@@ -325,176 +256,26 @@ export function placeLabel(placeId: string | undefined): string | null {
   return name ? stateInSentence(name) : null;
 }
 
+type HouseholdSetup = ReturnType<typeof householdSetup>;
+type SchoolRow = ReturnType<typeof schoolsAttended>[number];
+
 /**
- * The household's own story, read from the records the engines ran for the
- * years before the start (owner, Oct 28, 2026: "simulate to the birth
- * year"): the day the person and their partner set up home and the day their
- * parents did (`family.partnered`, the people engine), where the family came
- * from (the place of their recorded birth), a parent's new job they were old
- * enough to remember (the working-life run), the first school they attended
- * (the school engine's run), what the household's earners do now (their
- * jobs' records), and each parent and sibling the family records name. Each
- * moment cites its record's id; the place is named from the place records,
- * and a person only the writer knows by name is skipped.
+ * What each earner in the household does for work now, from the one reader the card and Travel
+ * tell it from, and what a parent's job meant to the person. The last step of `householdMoments`.
  */
-function householdMoments(
+function earnerMoments(
   core: Readonly<CoreState>,
   person: PersonState,
-): JournalMoment[] {
-  const history = (kind: string, personId: PersonId) =>
-    pastOf(core, personId, [kind]);
-  const made = madeWith(core, person.id);
-  // Each relative once, from the first family fact that names them.
-  const toldOf = new Set<string>();
-  const parentIds = new Set(
-    made
-      .filter((fact) =>
-        ["family:parent", "family:other-parent"].includes(fact.kind),
-      )
-      .map((fact) => fact.facts?.otherPersonId),
-  );
-  // The parents or siblings of one story, told together as one moment.
-  const familyGroups = new Map<string, PersonId[]>();
-  for (const fact of made) {
-    const id = fact.facts?.otherPersonId as PersonId | undefined;
-    const kin = id ? core.people.get(id) : undefined;
-    const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
-    if (!kin?.alive || !(parent || fact.kind === "family:sibling")) continue;
-    const category = familyCategory(person, kin, parent);
-    const group = familyGroups.get(category) ?? [];
-    if (!group.includes(id!)) group.push(id!);
-    familyGroups.set(category, group);
-  }
-  const bornOn = makeIsoDate(person.birthDate);
-  const base = (id: string, date: string) => ({
-    id,
-    date: date as IsoDate,
-    causeId: id,
-    causeFactId: id,
-    hindsight: zero,
-    impact: zero,
-    echoes: [] as Moment["echoes"],
-  });
-  const placeOf = (placeId: string | undefined, recordId: string): Facts => {
-    const text = placeLabel(placeId);
-    return text ? { place: { text, sourceRecordIds: [recordId] } } : {};
-  };
-  const moments: JournalMoment[] = [];
-  // Each parent from the day the person was born: those who raised them at
-  // home together, or the one who lived apart, by the household each is in.
-  // Brothers and sisters by their birth against the person's own, older
-  // ones together and younger ones together.
-  for (const fact of made) {
-    const otherId = fact.facts?.otherPersonId;
-    const relative = otherId ? core.people.get(otherId) : undefined;
-    const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
-    if (
-      !relative?.alive ||
-      !(parent || fact.kind === "family:sibling") ||
-      toldOf.has(relative.id)
-    )
-      continue;
-    const category = familyCategory(person, relative, parent);
-    const group = familyGroups.get(category) ?? [];
-    group.forEach((id) => toldOf.add(id));
-    const born = relative.birthDate > bornOn ? relative.birthDate : bornOn;
-    moments.push({
-      ...base(fact.id, fact.kind === "family:sibling" ? born : bornOn),
-      // Several brothers and sisters have their own wordings (plural verbs).
-      causeKind:
-        group.length > one && category.startsWith("household:sibling-")
-          ? category.replace("sibling-", "siblings-")
-          : category,
-      counterpartIds: group,
-      beat: "roots",
-    });
-  }
-  // Their own birth, where the run's record puts their family that day: the
-  // story starts there (owner, Oct 27: "written like a story from birth").
-  for (const row of history("person.birth", person.id)) {
-    const actFacts = placeOf(row.placeId, row.id);
-    if (actFacts.place)
-      moments.push({
-        ...base(row.id, row.date),
-        causeKind: "person.birth",
-        counterpartIds: [],
-        selfNamed: true,
-        actFacts,
-        beat: "roots",
-      });
-  }
-  // The day they and their partner set up home, where their records put
-  // them then.
-  for (const row of history(FAMILY_PARTNERED, person.id)) {
-    const otherId = row.personIds?.find((id) => id !== person.id);
-    const actFacts = placeOf(row.placeId, row.id);
-    if (otherId && actFacts.place)
-      moments.push({
-        ...base(row.id, row.date),
-        causeKind: "household:partners-met",
-        counterpartIds: [otherId],
-        actFacts,
-      });
-  }
-  // The day their parents set up home, told to their child.
-  const parents = [...parentIds].filter((id): id is string => !!id);
-  const parentsMet = parents.length
-    ? history(FAMILY_PARTNERED, parents[zero] as PersonId).find((row) =>
-        parents.every((id) => row.personIds?.includes(id as PersonId)),
-      )
-    : undefined;
-  if (parentsMet) {
-    const actFacts = placeOf(parentsMet.placeId, parentsMet.id);
-    if (actFacts.place)
-      moments.push({
-        ...base(parentsMet.id, parentsMet.date),
-        causeKind: "household:parents-met:where-they-lived",
-        counterpartIds: [],
-        actFacts,
-        beat: "roots",
-      });
-  }
-  // The day they came to the county, from the moves engine's run before the
-  // start (told as their own move, to where they live now).
-  for (const row of history(PERSON_MOVED_IN, person.id))
-    moments.push({
-      ...base(row.id, row.date),
-      causeKind: "moved",
-      counterpartIds: [],
-      selfNamed: true,
-    });
-  // The working-life run's spells the person was old enough to remember and
-  // still a child at home for: a relative's start or move is told inside the
-  // one sentence about that relative's work (lead, Nov 11: "one sentence per
-  // person").
-  const remembers = addDays(
-    bornOn,
-    Math.round(
-      pastParameter(null, "pastEarliestMemoryAge") * P.daysPerMeanYear,
-    ),
-  );
-  const grown = addDays(bornOn, Math.round(P.votingAge * P.daysPerMeanYear));
-  // The first school they attended, and the high school when it was another
-  // school, told by the school's own record ("When I was 5, I started at
-  // ..."); a school with no record of its own goes unnamed and untold.
-  const schools = schoolsAttended(core, person.id).filter((row) => row.name);
-  const first = schools.find((row) => row.stage === "elementary");
-  const high = schools.find(
-    (row) => row.stage === "high" && row.schoolId !== first?.schoolId,
-  );
-  for (const school of [first, high])
-    if (school && school.date < core.startedAt)
-      moments.push({
-        ...base(school.recordId, school.date),
-        causeKind: `household:school-started:${school.stage}`,
-        counterpartIds: [],
-        actFacts: {
-          school: {
-            text: properName(school.name!),
-            sourceRecordIds: [school.recordId, school.schoolId],
-          },
-        },
-      });
+  s: HouseholdSetup,
+  c: {
+    parents: string[];
+    remembers: IsoDate;
+    grown: IsoDate;
+    first: SchoolRow | undefined;
+  },
+) {
+  const { parentIds, bornOn, base, moments } = s;
+  const { remembers, grown } = c;
   // What each earner in the household does for work now: the job they held
   // on day one and each office they serve in, from the one reader the card
   // and Travel tell it from (`personWorkOf`), so the journal never says a
@@ -650,7 +431,237 @@ function householdMoments(
       },
     });
   }
-  return moments;
+}
+
+/**
+ * The spells of the working-life run the person was old enough to remember, and the first school
+ * they attended and the high school when it was another: the third step of `householdMoments`.
+ */
+function schoolMoments(
+  core: Readonly<CoreState>,
+  person: PersonState,
+  s: HouseholdSetup,
+) {
+  const { bornOn, base, moments } = s;
+  // The working-life run's spells the person was old enough to remember and
+  // still a child at home for: a relative's start or move is told inside the
+  // one sentence about that relative's work (lead, Nov 11: "one sentence per
+  // person").
+  const remembers = addDays(
+    bornOn,
+    Math.round(
+      pastParameter(null, "pastEarliestMemoryAge") * P.daysPerMeanYear,
+    ),
+  );
+  const grown = addDays(bornOn, Math.round(P.votingAge * P.daysPerMeanYear));
+  // The first school they attended, and the high school when it was another
+  // school, told by the school's own record ("When I was 5, I started at
+  // ..."); a school with no record of its own goes unnamed and untold.
+  const schools = schoolsAttended(core, person.id).filter((row) => row.name);
+  const first = schools.find((row) => row.stage === "elementary");
+  const high = schools.find(
+    (row) => row.stage === "high" && row.schoolId !== first?.schoolId,
+  );
+  for (const school of [first, high])
+    if (school && school.date < core.startedAt)
+      moments.push({
+        ...base(school.recordId, school.date),
+        causeKind: `household:school-started:${school.stage}`,
+        counterpartIds: [],
+        actFacts: {
+          school: {
+            text: properName(school.name!),
+            sourceRecordIds: [school.recordId, school.schoolId],
+          },
+        },
+      });
+  return { remembers, grown, first };
+}
+
+/**
+ * Each parent from the day the person was born, the brothers and sisters, the partner and where
+ * they moved in from: the second step of `householdMoments`.
+ */
+function familyMoments(
+  core: Readonly<CoreState>,
+  person: PersonState,
+  s: HouseholdSetup,
+) {
+  const {
+    history,
+    made,
+    toldOf,
+    parentIds,
+    familyGroups,
+    bornOn,
+    base,
+    placeOf,
+    moments,
+  } = s;
+  // Each parent from the day the person was born: those who raised them at
+  // home together, or the one who lived apart, by the household each is in.
+  // Brothers and sisters by their birth against the person's own, older
+  // ones together and younger ones together.
+  for (const fact of made) {
+    const otherId = fact.facts?.otherPersonId;
+    const relative = otherId ? core.people.get(otherId) : undefined;
+    const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
+    if (
+      !relative?.alive ||
+      !(parent || fact.kind === "family:sibling") ||
+      toldOf.has(relative.id)
+    )
+      continue;
+    const category = familyCategory(person, relative, parent);
+    const group = familyGroups.get(category) ?? [];
+    group.forEach((id) => toldOf.add(id));
+    const born = relative.birthDate > bornOn ? relative.birthDate : bornOn;
+    moments.push({
+      ...base(fact.id, fact.kind === "family:sibling" ? born : bornOn),
+      // Several brothers and sisters have their own wordings (plural verbs).
+      causeKind:
+        group.length > one && category.startsWith("household:sibling-")
+          ? category.replace("sibling-", "siblings-")
+          : category,
+      counterpartIds: group,
+      beat: "roots",
+    });
+  }
+  // Their own birth, where the run's record puts their family that day: the
+  // story starts there (owner, Oct 27: "written like a story from birth").
+  for (const row of history("person.birth", person.id)) {
+    const actFacts = placeOf(row.placeId, row.id);
+    if (actFacts.place)
+      moments.push({
+        ...base(row.id, row.date),
+        causeKind: "person.birth",
+        counterpartIds: [],
+        selfNamed: true,
+        actFacts,
+        beat: "roots",
+      });
+  }
+  // The day they and their partner set up home, where their records put
+  // them then.
+  for (const row of history(FAMILY_PARTNERED, person.id)) {
+    const otherId = row.personIds?.find((id) => id !== person.id);
+    const actFacts = placeOf(row.placeId, row.id);
+    if (otherId && actFacts.place)
+      moments.push({
+        ...base(row.id, row.date),
+        causeKind: "household:partners-met",
+        counterpartIds: [otherId],
+        actFacts,
+      });
+  }
+  // The day their parents set up home, told to their child.
+  const parents = [...parentIds].filter((id): id is string => !!id);
+  const parentsMet = parents.length
+    ? history(FAMILY_PARTNERED, parents[zero] as PersonId).find((row) =>
+        parents.every((id) => row.personIds?.includes(id as PersonId)),
+      )
+    : undefined;
+  if (parentsMet) {
+    const actFacts = placeOf(parentsMet.placeId, parentsMet.id);
+    if (actFacts.place)
+      moments.push({
+        ...base(parentsMet.id, parentsMet.date),
+        causeKind: "household:parents-met:where-they-lived",
+        counterpartIds: [],
+        actFacts,
+        beat: "roots",
+      });
+  }
+  // The day they came to the county, from the moves engine's run before the
+  // start (told as their own move, to where they live now).
+  for (const row of history(PERSON_MOVED_IN, person.id))
+    moments.push({
+      ...base(row.id, row.date),
+      causeKind: "moved",
+      counterpartIds: [],
+      selfNamed: true,
+    });
+  return { parents };
+}
+
+/**
+ * What every step of `householdMoments` shares: the person's history, what they were made with,
+ * the relatives told so far and the list of moments the steps add to. The first step.
+ */
+function householdSetup(core: Readonly<CoreState>, person: PersonState) {
+  const history = (kind: string, personId: PersonId) =>
+    pastOf(core, personId, [kind]);
+  const made = madeWith(core, person.id);
+  // Each relative once, from the first family fact that names them.
+  const toldOf = new Set<string>();
+  const parentIds = new Set(
+    made
+      .filter((fact) =>
+        ["family:parent", "family:other-parent"].includes(fact.kind),
+      )
+      .map((fact) => fact.facts?.otherPersonId),
+  );
+  // The parents or siblings of one story, told together as one moment.
+  const familyGroups = new Map<string, PersonId[]>();
+  for (const fact of made) {
+    const id = fact.facts?.otherPersonId as PersonId | undefined;
+    const kin = id ? core.people.get(id) : undefined;
+    const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
+    if (!kin?.alive || !(parent || fact.kind === "family:sibling")) continue;
+    const category = familyCategory(person, kin, parent);
+    const group = familyGroups.get(category) ?? [];
+    if (!group.includes(id!)) group.push(id!);
+    familyGroups.set(category, group);
+  }
+  const bornOn = makeIsoDate(person.birthDate);
+  const base = (id: string, date: string) => ({
+    id,
+    date: date as IsoDate,
+    causeId: id,
+    causeFactId: id,
+    hindsight: zero,
+    impact: zero,
+    echoes: [] as Moment["echoes"],
+  });
+  const placeOf = (placeId: string | undefined, recordId: string): Facts => {
+    const text = placeLabel(placeId);
+    return text ? { place: { text, sourceRecordIds: [recordId] } } : {};
+  };
+  const moments: JournalMoment[] = [];
+  return {
+    history,
+    made,
+    toldOf,
+    parentIds,
+    familyGroups,
+    bornOn,
+    base,
+    placeOf,
+    moments,
+  };
+}
+
+/**
+ * The household's own story, read from the records the engines ran for the
+ * years before the start (owner, Oct 28, 2026: "simulate to the birth
+ * year"): the day the person and their partner set up home and the day their
+ * parents did (`family.partnered`, the people engine), where the family came
+ * from (the place of their recorded birth), a parent's new job they were old
+ * enough to remember (the working-life run), the first school they attended
+ * (the school engine's run), what the household's earners do now (their
+ * jobs' records), and each parent and sibling the family records name. Each
+ * moment cites its record's id; the place is named from the place records,
+ * and a person only the writer knows by name is skipped.
+ */
+function householdMoments(
+  core: Readonly<CoreState>,
+  person: PersonState,
+): JournalMoment[] {
+  const s = householdSetup(core, person);
+  const { parents } = familyMoments(core, person, s);
+  const { remembers, grown, first } = schoolMoments(core, person, s);
+  earnerMoments(core, person, s, { parents, remembers, grown, first });
+  return s.moments;
 }
 
 /**
@@ -1103,23 +1114,50 @@ function onceKey(oncePer: string, facts: Facts): string | undefined {
     : undefined;
 }
 
+/** What composeJournal reads besides the person: the page's last day, its words, who holds which office. */
+export interface JournalOptions {
+  through?: IsoDate;
+  /** The words the English engine writes it with; the mined bank's by default. */
+  words?: JournalWords;
+  /** Who holds which office now; the offices engine's serving terms by default. */
+  officeOf?: (personId: PersonId) => Fact | undefined;
+}
+
 export function composeJournal(
   core: Readonly<CoreState>,
   director: Director,
   personId: PersonId,
-  options: {
-    through?: IsoDate;
-    /** The words the English engine writes it with; the mined bank's by default. */
-    words?: JournalWords;
-    /** Who holds which office now; the offices engine's serving terms by default. */
-    officeOf?: (personId: PersonId) => Fact | undefined;
-  } = {},
+  options: JournalOptions = {},
 ): JournalChapter[] {
+  return journalTold(core, director, personId, options).chapters;
+}
+
+/**
+ * The outline planner's inputs for the sentences that opened the Journal's
+ * chapters (`chapterOpenTelling`), one per chapter the planner told, in
+ * order: what the sameness gate measures the row by
+ * (scripts/sameness/record-journal-chapter-inputs.mts).
+ */
+export function journalChapterOpeners(
+  core: Readonly<CoreState>,
+  director: Director,
+  personId: PersonId,
+  options: JournalOptions = {},
+): TellingInput[] {
+  return journalTold(core, director, personId, options).openers;
+}
+
+function journalTold(
+  core: Readonly<CoreState>,
+  director: Director,
+  personId: PersonId,
+  options: JournalOptions,
+): { chapters: JournalChapter[]; openers: TellingInput[] } {
   const words = options.words;
   const rows = journalRows(words);
   const person = core.people.get(personId);
   const book = director.ledger.people.get(personId);
-  if (!person || !book) return [];
+  if (!person || !book) return { chapters: [], openers: [] };
   const kin = familyFactsOf(person);
   const named = new Set<PersonId>();
   // Whose moment it is, when it is someone else's: a relative first, then
@@ -1472,6 +1510,9 @@ export function composeJournal(
         facts["age-then"] = ageThen(person.birthDate, person.id);
       }
     }
+    // An age of 0 is never said ("I was 0 when we moved"): the fact is left
+    // out, so the lines that need it don't play.
+    if (facts["age-then"]?.text === "0") delete facts["age-then"];
     const row = rows.find((entry) =>
       moment.causeKind.startsWith(entry.kindPrefix),
     );
@@ -1770,6 +1811,8 @@ export function composeJournal(
     core.data.parameters.yearSpanDays!.value / (P.two * P.two * P.two);
 
   const chapters: JournalChapter[] = [];
+  // The planner's inputs for the sentences that opened a chapter.
+  const openers: TellingInput[] = [];
   // Where life happened (a school, a job): never a chapter or an entry, only
   // where the person knew someone who matters later.
   const employerIds: string[] = [];
@@ -1779,6 +1822,9 @@ export function composeJournal(
   // relative's, on the same day) opened last.
   const chapterOfContest = new Map<string, (typeof chapters)[number]>();
   let chapterKind: string | undefined;
+  // The town the first chapter is titled by when no record names where it
+  // was lived (born elsewhere, the birthplace not on record).
+  let rootsTitledBy: Facts[string] | undefined;
   const toldOnce = new Set<string>();
   const beatEntries = new Map<string, JournalLine>();
   // The wordings a run's row has told each person in (row.wordOnce).
@@ -1924,6 +1970,8 @@ export function composeJournal(
       // when that record names no place.
       const place =
         placeName(placeOfRecord(moment.causeId)) ?? placeName(person.placeId);
+      if (!chapters.length && !ownTitle && !facts.place && place)
+        rootsTitledBy = place;
       const title =
         ownTitle ??
         render(
@@ -1934,7 +1982,11 @@ export function composeJournal(
         ) ??
         render(
           { part: "first-title" },
-          place ? { ...facts, place } : facts,
+          // The chapter is titled by where its stretch of life was lived:
+          // the moment's own place where it names one (where they were
+          // born), else where they live now (CTO, Nov 24: two chapters both
+          // named for the town, the first opening on another).
+          place ? { place, ...facts } : facts,
           `${moment.id}:title`,
           sourceIds,
         );
@@ -1957,14 +2009,20 @@ export function composeJournal(
       // scene of it was with.
       moment.causeKind === SCHOOL_FINISHED;
     // A move the household made together is "we".
+    const age = ageAt(moment.date);
+    const young = age < P.votingAge;
+    // A child's own move is the household's: the moves engine moves a
+    // household and holds a mover back for the children at home, so a child
+    // never moves alone. The player's own ledger holds only their own move,
+    // so the same-day count never sees the others (W3, Nov 24: no drawn
+    // opener held a household move).
     const together =
+      (own && young && moment.causeKind === "moved") ||
       (selfCount ??
         (row.sameDay
           ? ownEvents.get(`${row.sameDay}|${moment.date}`)
           : undefined) ??
         one) > one;
-    const age = ageAt(moment.date);
-    const young = age < P.votingAge;
     let event: ReturnType<typeof render> = null;
     if (row.hasOwnLine && own) {
       const won = facts.winner?.text === personId;
@@ -2022,7 +2080,43 @@ export function composeJournal(
           text: row.firstToldStage,
           sourceRecordIds: [moment.causeId],
         };
+      // The sentence that opens a chapter is told by the one outline planner
+      // (journal-chapter-open.ts) where its row tells the moment; where the
+      // planner's bank cannot say it, the row composer stands in
+      // (SG-WORDS-chapter-opener-awaits-outline).
+      const opens = chapter!.key === moment.id;
+      const opened: { by?: TellingInput } = {};
+      const planned = (key: string) => {
+        const input = opens
+          ? chapterOpenTelling(
+              core,
+              personId,
+              moment,
+              row,
+              facts,
+              { own, together, young, named: !!facts.other },
+              key,
+            )
+          : null;
+        delete opened.by;
+        if (!input) return null;
+        const said = tell(input);
+        if (!said) {
+          // stopgapId: SG-WORDS-chapter-opener-awaits-outline
+          markWordsStopgap("SG-WORDS-chapter-opener-awaits-outline");
+          return null;
+        }
+        opened.by = input;
+        const text = said.paragraphs.join(" ");
+        return {
+          text: text.charAt(zero).toUpperCase() + text.slice(one),
+          sourceRecordIds: [
+            ...new Set(said.sentences.flatMap((row) => row.sourceRecordIds)),
+          ] as string[],
+        };
+      };
       const wordLine = (key: string) =>
+        planned(key) ??
         render(
           {
             part: "line",
@@ -2078,6 +2172,7 @@ export function composeJournal(
           wordedFor,
           (wordings.get(wordedFor) ?? new Set()).add(shapeOf(event.text)),
         );
+      if (event && opened.by) openers.push(opened.by);
     }
     if (!event) continue;
     if (once !== undefined) toldOnce.add(once);
@@ -2101,7 +2196,9 @@ export function composeJournal(
     // When they were young, the age frames it: "When I was 7, my father died."
     // Only what happened around a young person (a death, a move, an
     // illness), as the row says; never a race or their own child's birth.
-    if (young && row.framesAge) {
+    // Never "When I was 0": a moment in the first year of life is told
+    // without its age (Oakwood, seed d3e8d77bc357f92b, W3 on Nov 24).
+    if (young && row.framesAge && age > zero) {
       const frame = render(
         { part: "memoir", field: "whenAge" },
         {
@@ -2436,6 +2533,41 @@ export function composeJournal(
     });
     home.lines.sort((a, b) => a.date.localeCompare(b.date));
   }
+  // A first chapter titled by the town only for want of a birthplace, where
+  // a later chapter is titled by the town too, is titled by where that
+  // stretch was lived: the place the move into town came from (pre-grade
+  // and the CTO, Nov 24: "Whitmore Village, Hawaii" twice, then "Before
+  // Whitmore Village, Hawaii", "a chapter name no person would write").
+  // With no such place on record, the two chapters are one.
+  const roots = chapters[zero];
+  const twin =
+    roots && rootsTitledBy
+      ? chapters.find((row) => row !== roots && row.title === roots.title)
+      : undefined;
+  if (roots && twin) {
+    const movedIn = pastOf(core, personId, [PERSON_MOVED_IN]).find((entry) =>
+      placeLabel(String(entry.facts.fromPlaceId ?? "")),
+    );
+    const from = movedIn ? placeLabel(String(movedIn.facts.fromPlaceId)) : null;
+    const title =
+      movedIn && from
+        ? render(
+            { part: "first-title" },
+            { place: { text: from, sourceRecordIds: [movedIn.id] } },
+            `${roots.key}:title`,
+            [movedIn.id],
+          )
+        : null;
+    if (title) roots.title = title.text;
+    else {
+      twin.lines.unshift(...roots.lines);
+      twin.from = roots.from;
+      roots.lines.length = zero;
+    }
+  }
+  // The opening evening, told as one diary entry (journal-evening.ts).
+  const evening = eveningChapter(core, director, personId, through);
+  if (evening) chapters.push(evening);
   const kept = chapters.filter((row) => row.lines.length > zero);
   // Every moment the entries tell, the ledger's and the history's, so a
   // line whose record the one before caused is joined by that cause.
@@ -2478,7 +2610,7 @@ export function composeJournal(
     line.text = joined.text;
     line.sourceRecordIds = joined.sourceRecordIds;
   }
-  return kept;
+  return { chapters: kept, openers };
 }
 
 /** The names a record carries: its own id, its people and its facts' ids. */

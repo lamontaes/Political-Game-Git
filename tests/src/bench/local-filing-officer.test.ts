@@ -114,7 +114,7 @@ it(`every local filing counter has someone at it, a county board of elections to
     // A place with no local government of its own (the District of Columbia
     // files its mayor and council chair as statewide offices) has no local
     // counter to check; it is passed over by name, as a place with no board is.
-    if (!boards || !localOfficesForPlace(place.key).length) {
+    if (!boards || !localOfficesForPlace(place.key, place.seed).length) {
       passedOver.push(place.name);
       continue;
     }

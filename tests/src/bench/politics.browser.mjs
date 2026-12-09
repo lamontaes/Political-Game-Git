@@ -70,7 +70,7 @@ try {
     assert.ok(cards > 0, `${level}: no member cards`);
     console.log("Government", level, "cards", cards);
     await page.screenshot({
-      path: `docs/play-first/shots/play-first-12-politics-screen-to-mock-a/government-${level}.png`,
+      path: `test-results/proof/play-first-12-politics-screen-to-mock-a/government-${level}.png`,
     });
   }
   // A member card opens that person's card (owner, Oct 29: see and jump).
@@ -109,7 +109,7 @@ try {
     `${pick.label} draws its members`,
   );
   await page.screenshot({
-    path: "docs/play-first/shots/play-first-12-politics-screen-to-mock-a/state-switched.png",
+    path: "test-results/proof/play-first-12-politics-screen-to-mock-a/state-switched.png",
   });
   await picker.selectOption("");
   await page.locator('[data-level="local"]').click();
@@ -143,7 +143,7 @@ try {
       );
     }
     await page.screenshot({
-      path: `docs/play-first/shots/play-first-12-politics-screen-to-mock-a/${tab.toLowerCase()}.png`,
+      path: `test-results/proof/play-first-12-politics-screen-to-mock-a/${tab.toLowerCase()}.png`,
     });
   }
   assert.equal(await page.locator("#card-clock").textContent(), clock);

@@ -28,7 +28,6 @@
  * The passed step is overtaken, so the law ends at the next step's amount.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -37,6 +36,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import type { ModuleRow } from "../../../src/core2/module-data";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import { LAWS_MODULE_ID, lawInForce } from "../../../src/core2/modules/laws";
 import {
   LEGISLATURE_MODULE_ID,
@@ -72,18 +72,16 @@ const BUILDS = 16;
 const DRAWS = 200;
 /** A town's lawmaking bodies, in the order a member is looked for. */
 const BODIES = ["council", "township-board", "county-board"];
-/** The starting law on whether a state lets its places set a wage floor. */
-const localWage = (
-  JSON.parse(
-    readFileSync(
-      "data/research/laws/starting-law-2026/labor-workforce.json",
-      "utf8",
-    ),
-  ) as {
-    questions: Record<string, { answers: Record<string, { answer: string }> }>;
-  }
-).questions["us-policy-positions:labor-workforce.local-minimum-wage-authority"]!
-  .answers;
+/**
+ * Whether the world's own century left a state letting its places set a wage
+ * floor: the law in force on the question at the opening.
+ */
+const localWage = (worldSeed: string, state: string) =>
+  centuryLaw(
+    worldSeed,
+    state,
+    "us-policy-positions:labor-workforce.local-minimum-wage-authority",
+  )?.value === 1;
 
 const ENACTED = new Set(["enacted", "signed", "overridden"]);
 const ENDED = new Set(["failed", "vetoed", "blocked"]);
@@ -96,7 +94,7 @@ it(`a bill drafted from the seat phases in a minimum wage by two dated steps, an
     for (let draw = 0; draw < DRAWS && builds < BUILDS; draw += 1) {
       const place = drawPlace(`${seed}:${draw}`, "phase-in");
       const where = `${place.name} (${place.key}), seed ${seed} draw ${draw}, world seed ${place.seed}`;
-      if (localWage[place.state]?.answer !== "yes") continue;
+      if (!localWage(place.seed, place.state)) continue;
       builds += 1;
       const { core } = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
@@ -133,12 +131,21 @@ it(`a bill drafted from the seat phases in a minimum wage by two dated steps, an
       // Two steps over the law in force: one and two dollars over the
       // highest floor already on record for either date (a rise a higher
       // level has scheduled included), three and five months on: after any
-      // meeting, signature and ordinance delay.
+      // meeting, signature and ordinance delay. A world's own history may
+      // leave no floor, or one under what every employer already pays, so the
+      // steps start from the floor or the least an employer pays, whichever
+      // is higher: the bill raises someone's pay at each step.
       const today = makeIsoDate(core.date);
       const dates = [addDays(today, 90), addDays(today, 150)] as const;
-      const base = Math.max(
+      const floor = Math.max(
         ...[today, ...dates].map((d) => lawInForce(api, SERIES, d).value ?? 0),
       );
+      const leastPaid = Math.min(
+        ...[...core.work.commitments.values()]
+          .filter((c) => c.endsAt === undefined && c.hourlyMinor > 0)
+          .map((c) => c.hourlyMinor),
+      );
+      const base = Math.max(floor, leastPaid);
       const steps = [
         { value: base + 100, effectiveDate: dates[0] },
         { value: base + 200, effectiveDate: dates[1] },

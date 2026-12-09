@@ -8,7 +8,7 @@ import { govReport } from "../../../scripts/core2/gov-test-report";
 import { buildPopulation } from "../../../src/core2/population";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { openLaws } from "../../../src/core2/modules/laws";
+import { lawInForce, openLaws } from "../../../src/core2/modules/laws";
 import { openOffices } from "../../../src/core2/modules/offices";
 import { openElections } from "../../../src/core2/modules/elections";
 import { openCampaigns } from "../../../src/core2/modules/campaigns";
@@ -89,7 +89,11 @@ describe("GOV measures for the outcome web", () => {
         if (m !== "labor.minimum-wage-to-median")
           expect(read[m]!, `${where} ${m}`).toBeLessThanOrEqual(1);
       }
-    expect(read["labor.minimum-wage"], where).toBeGreaterThanOrEqual(7.25);
+    // The floor in force, in dollars: the world's century's own, so no real floor to compare to.
+    const floor = lawInForce(api, "minimum-wage").value;
+    expect(read["labor.minimum-wage"], where).toBe(
+      floor === null ? null : floor / 100,
+    );
     const city = governments(api).find((g) => g.level === "city");
     if (city && budgetsOf(api, city.id).length) {
       const before = govMeasure(api, "budget.parks-added-pct");

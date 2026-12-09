@@ -5,21 +5,9 @@
  * economy's pay and 30-year rate. The opening's values, the opening's
  * mortgages and the housing history all read this one path.
  */
-import history from "./data/macro/history.json" with { type: "json" };
-import { worldMortgageRate, worldPublishedMonth } from "./macro-model";
+import { centuryMonths, worldMonth } from "./macro-model";
 import { stepLogLevel, supportedLog, type P } from "./housing-prices";
 import { stopgap } from "./stopgaps";
-
-const CPI = new Map(
-  (history.annualCpi as { year: number; index: number }[]).map((row) => [
-    row.year,
-    row.index,
-  ]),
-);
-const FIRST_MONTH = (history.monthly as { month: string }[])[0]!.month;
-const FIRST_PAY_MONTH = (
-  history.monthly as { month: string; hourlyEarnings?: number }[]
-).find((row) => row.hourlyEarnings !== undefined)!.month;
 
 const nextMonth = (month: string) => {
   const y = Number(month.slice(0, 4)),
@@ -29,8 +17,9 @@ const nextMonth = (month: string) => {
 
 /**
  * The economy's month before day one, as the price level reads it: this
- * world's pay and 30-year rate (the published months moved by the world's
- * offsets, the same figures the economy's pre-start pass records). One
+ * world's pay and 30-year rate in its own century (macro-model.ts), the same
+ * figures the economy's pre-start pass records. A month before the century
+ * reads its first month; one after the opening reads the opening. One
  * accessor, read by the path, the mortgages and play's fallback.
  */
 export function economyMonthBefore(
@@ -38,26 +27,11 @@ export function economyMonthBefore(
   world: PriceWorld,
   p: P,
 ): { pay: number; ratePct: number } {
-  const row = worldPublishedMonth(month, world.startedAt, world.seed, p);
-  let pay = row?.hourlyEarnings;
-  if (pay === undefined) {
-    // Before the earnings series begins, pay moves with consumer prices.
-    // stopgapId: SG-WORLD-housing-price-pay-before-earnings
-    stopgap("SG-WORLD-housing-price-pay-before-earnings");
-    const first = worldPublishedMonth(
-      FIRST_PAY_MONTH,
-      world.startedAt,
-      world.seed,
-      p,
-    )!;
-    pay =
-      first.hourlyEarnings! *
-      ((row?.priceIndex ?? first.priceIndex!) / first.priceIndex!);
-  }
-  return {
-    pay,
-    ratePct: worldMortgageRate(month, world.startedAt, world.seed, p),
-  };
+  const months = centuryMonths(world.startedAt, world.seed, p);
+  const row =
+    worldMonth(month, world.startedAt, world.seed, p) ??
+    (month < months[0]!.month ? months[0]! : months.at(-1)!);
+  return { pay: row.hourlyEarnings, ratePct: row.mortgage30Pct };
 }
 
 /** A world's path of the price level before day one, relative: exp(log level) by month. */
@@ -98,7 +72,8 @@ export function pricePathTo(world: PriceWorld, p: P): PricePath {
   const logByMonth = new Map<string, number>();
   const recent: number[] = [];
   let level: number | undefined;
-  for (let month = FIRST_MONTH; month <= through; month = nextMonth(month)) {
+  const from = centuryMonths(world.startedAt, world.seed, p)[0]!.month;
+  for (let month = from; month <= through; month = nextMonth(month)) {
     const { pay, ratePct } = economyMonthBefore(month, world, p);
     const inputs = { payIndex: pay / payAtStart, ratePct, pressure: 0 };
     level =
@@ -109,7 +84,7 @@ export function pricePathTo(world: PriceWorld, p: P): PricePath {
     if (recent.length > p("macroMonthsPerYear") + 1) recent.shift();
     logByMonth.set(month, level);
   }
-  const path = { from: FIRST_MONTH, through, logByMonth, payAtStart };
+  const path = { from, through, logByMonth, payAtStart };
   // A few worlds at once (tests build several); the oldest goes first.
   if (paths.size >= 8) paths.delete(paths.keys().next().value!);
   paths.set(key, path);
@@ -118,21 +93,14 @@ export function pricePathTo(world: PriceWorld, p: P): PricePath {
 
 /**
  * The relative level on a date before or at day one. Before the economy's
- * first month, it moves with consumer prices from there.
+ * first month (January 1925), the first month's level: nothing of the world
+ * runs before it.
  */
 export function pastLogLevel(path: PricePath, date: string): number {
   const month = date.slice(0, 7);
-  const at = month > path.through ? path.through : month;
-  const held = path.logByMonth.get(at);
-  if (held !== undefined) return held;
-  // stopgapId: SG-WORLD-housing-price-before-economy
-  stopgap("SG-WORLD-housing-price-before-economy");
-  const first = Number(path.from.slice(0, 4)),
-    year = Math.max(Number(month.slice(0, 4)), [...CPI.keys()][0]!);
-  return (
-    path.logByMonth.get(path.from)! +
-    Math.log(CPI.get(Math.min(year, first))! / CPI.get(first)!)
-  );
+  const at =
+    month > path.through ? path.through : month < path.from ? path.from : month;
+  return path.logByMonth.get(at)!;
 }
 
 /** The last 13 months of the path through day one, oldest first: play's momentum starts from them. */

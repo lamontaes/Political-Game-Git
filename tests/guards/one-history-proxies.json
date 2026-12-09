@@ -155,12 +155,6 @@
       },
       {
         "file": "src/core2/modules/officials.ts",
-        "name": "centuryOf",
-        "writes": "day one's officials",
-        "reason": "Gives an official with no recorded party the side the century left their state leaning to."
-      },
-      {
-        "file": "src/core2/modules/officials.ts",
         "name": "centuryParties",
         "writes": "day one's officials",
         "reason": "Draws each official's ideal around where the century put their party."

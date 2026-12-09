@@ -72,7 +72,6 @@ import { fieldsOf } from "../module-fields";
 import {
   enactLaw,
   repealLaw,
-  calibrationRows,
   lastEnactment,
   lawChain,
   lawInForce,
@@ -2039,20 +2038,20 @@ export function authorityFor(api: CoreAPI, provision: Provision): Authority {
     // The state's grant of local income-tax authority is the row in force
     // today (a later row withdraws what an earlier one granted, by a state
     // bill from the catalog's law:local-income-tax-authority); a local sales
-    // tax reads the same research's recorded local authority. Its average
-    // rate is a calibration fact, not a statute to be enacted or repealed.
-    const rows =
+    // tax stands on the state's own: a place may levy one beside a state
+    // sales tax in force today.
+    const rows = lawInForce(
+      api,
       provision.series === "income-tax"
-        ? lawInForce(api, "local-income-tax-authority")
-            .levels.filter((l) => l.level === "state" && l.row)
-            .map((l) => l.row!)
-        : calibrationRows(api, "local-sales-tax-average").filter(
-            (r) => r.jurisdiction === chain.stateKey,
-          );
+        ? "local-income-tax-authority"
+        : "sales-tax",
+    )
+      .levels.filter((l) => l.level === "state" && l.row && !l.setAside)
+      .map((l) => l.row!);
     const allowed =
       provision.series === "income-tax"
         ? rows.some((r) => r.value === 1)
-        : rows.length > 0;
+        : rows.some((r) => (r.value ?? 0) > 0);
     return allowed
       ? {
           allowed: true,
@@ -2194,7 +2193,7 @@ export function beyondPower(
           ? {
               levels: ["state"],
               source:
-                "A state's law decides whether its cities, towns and counties may make their own rule on a question (data/research/laws/starting-law-2026, each question's preempts)",
+                "A state's law decides whether its cities, towns and counties may make their own rule on a question",
             }
           : undefined))
       : provision.kind === "policy-question" && provision.question

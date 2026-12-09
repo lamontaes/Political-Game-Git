@@ -47,8 +47,17 @@ export interface PurchaseTaxInput {
     readonly lawKey?: string;
     readonly lawId?: string;
   }[];
-  /** The law rows this tax enforces (policy key and row id), each recorded as applied to every seller it taxes. */
-  laws?: readonly { readonly key: string; readonly lawId: string }[];
+  /**
+   * The law rows this tax enforces (policy key and row id), each recorded as applied to every
+   * seller it taxes. Where another level's tax on the same key is the target's own row (the most
+   * local), this one is kept beside it under `beside` (the level), as an income tax's levels are,
+   * so neither level's law ends the other's row.
+   */
+  laws?: readonly {
+    readonly key: string;
+    readonly lawId: string;
+    readonly beside?: string;
+  }[];
   /** First day in force; the next day when left out. */
   from?: IsoDate;
   source: Source;
@@ -174,6 +183,8 @@ interface Pending {
   readonly key: string;
   readonly lawId: string;
   readonly targetId: string;
+  /** The buyer or seller itself, where `targetId` is a row kept beside its own. */
+  readonly ownId?: string;
   readonly target: "person" | "group" | "organization";
   /** The place whose counted residents a group target stands for. */
   readonly countedIn?: PlaceId;
@@ -232,8 +243,9 @@ function flushApplied(api: CoreAPI): void {
   const accounts: Pending[] = [];
   for (const row of day.values()) {
     if (row.target !== "group") record(row, undefined);
-    else if (householdCount(row.targetId) === undefined) accounts.push(row);
-    else record(row, householdCount(row.targetId));
+    else if (householdCount(row.ownId ?? row.targetId) === undefined)
+      accounts.push(row);
+    else record(row, householdCount(row.ownId ?? row.targetId));
   }
   for (const row of accounts) {
     const whole = store?.weightedPeople(row.countedIn!) ?? 1;
@@ -259,18 +271,25 @@ function flushApplied(api: CoreAPI): void {
 function noteSale(
   core: CoreState,
   sale: SalesReceiptNotice,
-  law: { readonly key: string; readonly lawId: string },
+  law: {
+    readonly key: string;
+    readonly lawId: string;
+    readonly beside?: string;
+  },
   what: string,
   buyersMinor: number,
   sellerMinor: number,
 ): void {
   const share = Math.round(buyersMinor / Math.max(1, sale.buyerIds.length));
+  const { beside, ...named } = law;
+  const target = (id: string) =>
+    beside ? { targetId: `${id}|${beside}`, ownId: id } : { targetId: id };
   for (const buyerId of sale.buyerIds)
     note(
       core,
       {
-        ...law,
-        targetId: buyerId,
+        ...named,
+        ...target(buyerId),
         target: sale.counted ? "group" : "person",
         ...(sale.counted ? { countedIn: sale.placeId } : {}),
         what,
@@ -279,7 +298,7 @@ function noteSale(
     );
   note(
     core,
-    { ...law, targetId: sale.sellerId, target: "organization", what },
+    { ...named, ...target(sale.sellerId), target: "organization", what },
     sellerMinor,
   );
 }

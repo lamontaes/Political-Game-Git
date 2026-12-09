@@ -23,7 +23,7 @@ No session asks the owner, registers a stopgap of kind `owner-decision`, or writ
 3. `docs/play-first/LAW.md` for anything the player sees.
 4. A search of `docs/` and `docs/pool/items/` for the subject's words.
 
-The question's text, in the PR body and in the stopgap's `why`, ends with `Read: OWNER-DECISIONS (<date of newest ruling read>), DECISION-REGISTER, LAW; searched: <terms>`. A question without that line is a defect, and a merger sends the PR back for it. If a ruling exists, the session quotes it and builds it; it never asks again.
+The question's text, in the PR body and in the stopgap's `why`, ends with `Read: OWNER-DECISIONS (<date of newest ruling read>), DECISION-REGISTER, LAW; searched: <terms>`. A question without that line is a defect, and the CTO sends the PR back for it. If a ruling exists, the session quotes it and builds it; it never asks again.
 
 ## Research is allowed and expected
 
@@ -31,14 +31,10 @@ Any session may research before building or asking: fetch real pages, read `data
 
 ## Review is by a different session, not a different program
 
-"Adversarial review" means the session that checks a change is not the session that wrote it. Any model and any program qualify, on any account. What makes it real: a fresh context, the changed-file checks run on the merged result, the PR body read against the item's done-when, and one attempt to break the claim (another seed, another drawn place, the break-it run). Nobody merges their own PR. A merger that merges without running the checks is a defect found by `merger` (merge-audit part).
+"Adversarial review" means the session that checks a change is not the session that wrote it. Any model and any program qualify, on any account. What makes it real: a fresh context, the changed-file checks run on the merged result, the PR body read against the item's done-when, and one attempt to break the claim (another seed, another drawn place, the break-it run). Builders never merge; the CTO merges, and a merge without the checks run is a defect found by `merger` (merge-audit part).
 
-## The crew (owner, Oct 26)
+## The crew
 
-- **The game:** the owner with a local Opus session on the play-first lane, and the Words session on scenes and people, graded against Wildermyth (`OWNER-DECISIONS.md`, Oct 26).
-- **The engines underneath:** one Opus lead for laws and effects together (one checker, one matrix), with at most two Sonnet helpers. Speed is one Sonnet job at a time. Traits rows live in the effects matrix.
-- **Checking:** five or six Sonnet mergers by PR number modulo the count, in `MERGE-FIRST.md` order, lane first; one or two Sonnet fixers on send-backs.
-- **The pool:** Sonnet workers on open bug items, one at a time, SMART.
-- **The CTO** records rulings, keeps the merge order, audits the mergers, and sizes every assignment above.
+Who is running and what each owns is the "Who's who" table in `docs/coordination/wave-dec1/check-in.md`; each session works its section of `docs/coordination/wave-dec1/queue.md`. Every session is a builder (owner, Nov 26: "all of these need to be builders only. You can do the merging and all that shit."); merging, trains, CI and conflicts are the CTO's, under the owner's standing authority (Dec 1). The CTO records rulings and sizes every assignment.
 
 Everything runs without the owner in the loop. A stop for the owner is a design call about his own play, written as a flagged decision with the reading line above, and the work continues on the simplest version.

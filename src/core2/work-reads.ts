@@ -266,6 +266,73 @@ export function workData(api: CoreAPI): WorkData {
   return data;
 }
 
+/**
+ * The work commitments that keep a person busy today: their current job's,
+ * in force on this date.
+ */
+export function currentWorkIds(
+  state: Pick<CoreState, "date" | "people" | "work">,
+  personId: string,
+): string[] {
+  const person = state.people.get(personId);
+  const ids: string[] = [];
+  for (const id of state.work.commitmentsByPerson?.get(personId) ?? []) {
+    const row = state.work.commitments.get(id);
+    if (!row || row.jobId !== person?.jobId) continue;
+    if (row.startsAt > state.date || (row.endsAt && row.endsAt < state.date))
+      continue;
+    ids.push(id);
+  }
+  return ids;
+}
+
+/** The minutes a week a person's current job schedules (`currentWorkIds`). */
+export function currentWeeklyWorkMinutes(
+  state: Pick<CoreState, "data" | "date" | "people" | "work">,
+  personId: string,
+): number {
+  let weekly = parameter("zero", state.data.parameters);
+  for (const id of currentWorkIds(state, personId))
+    weekly += state.work.commitments.get(id)!.expectedWeeklyMinutes;
+  return weekly;
+}
+
+/**
+ * The hours a day a person sleeps, from the work their week holds: a share
+ * of the day (`sleepDayShare`), less a share of each hour of work averaged
+ * over the week (`sleepWorkCrowding`). Both are strengths fitted once so the
+ * played world's people land near the survey's sleep for the employed and
+ * for everyone (tests/src/core2/day-hours.test.ts); after that, how long a
+ * person sleeps follows their own job. The same rule serves a counted
+ * group, from its weekly minutes.
+ */
+export function sleepHoursFor(
+  parameters: CoreState["data"]["parameters"],
+  weeklyWorkMinutes: number,
+): number {
+  const workHoursPerDay =
+    weeklyWorkMinutes /
+    parameter("daysPerWeek", parameters) /
+    parameter("minutesPerHour", parameters);
+  return Math.max(
+    parameter("zero", parameters),
+    parameter("sleepDayShare", parameters) *
+      (parameter("hoursPerDay", parameters) -
+        parameter("sleepWorkCrowding", parameters) * workHoursPerDay),
+  );
+}
+
+/** `sleepHoursFor` a full person, from their current job. */
+export function sleepHoursOf(
+  state: Pick<CoreState, "data" | "date" | "people" | "work">,
+  personId: string,
+): number {
+  return sleepHoursFor(
+    state.data.parameters,
+    currentWeeklyWorkMinutes(state, personId),
+  );
+}
+
 export function discretionaryHours(api: CoreAPI, personId: string): number {
   const data = api.state.data.work;
   if (!data) return api.parameter("hoursPerDay");
@@ -277,7 +344,7 @@ export function discretionaryHours(api: CoreAPI, personId: string): number {
   return Math.max(
     api.parameter("zero"),
     api.parameter("hoursPerDay") -
-      api.parameter(data.sleepReserveParameter) -
+      sleepHoursOf(api.state, personId) -
       used / api.parameter("minutesPerHour"),
   );
 }

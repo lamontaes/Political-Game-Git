@@ -1,119 +1,83 @@
-import declarations from "./data/disasters/declarations.json" with { type: "json" };
-import assistance from "./data/disasters/assistance.json" with { type: "json" };
-import households from "./data/disasters/households.json" with { type: "json" };
+/**
+ * The record a disaster the world makes leaves, and the strengths its damage
+ * is sized by (src/core2/data/disasters/damage.json). Shared by the town's
+ * disasters engine (modules/disasters.ts) and the rest of the country's
+ * (modules/national-events.ts), so both size a disaster by the same rule: the
+ * hazard's homes damaged per resident of the places it reached, times how
+ * hard it hit each (the county's hazard record for the season and against the
+ * other counties', climate.ts `hazardIntensity`), moved by the warming; a damaged home's repairs a share of its value; household aid and
+ * the public repair cost per dollar of home damage; and the federal share of
+ * that public cost from the law in force. Every amount comes from the world's
+ * own residents, homes and laws (owner, Dec 7, 2026: no real figures).
+ */
+import damageData from "./data/disasters/damage.json" with { type: "json" };
 import shockData from "./data/disasters/regional-shock.json" with { type: "json" };
-import history from "./data/climate/hazard-history.json" with { type: "json" };
 import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
-import { placeStateKey } from "./place-map";
 import type { CoreAPI } from "./types";
 import type { Hazard } from "./modules/climate";
 
-/** The last day FEMA's record of real disasters covers: after it the climate's hazard levels make the weather. */
-export const RECORD_END: string = history.recordEnd;
 export const NATIONAL_EVENTS_MODULE_ID = "national-events";
-/** The first year of FEMA's record the history is read from. */
-const FIRST_YEAR = 2000;
 
-type Row = [string, string, number, number, number];
+/** The hazards a disaster comes from (heat and drought have no hazard record of disasters yet). */
+export const DISASTER_HAZARDS = ["flood", "storm", "wildfire"] as const;
+export type DisasterHazard = (typeof DISASTER_HAZARDS)[number];
 
-export interface Recorded {
-  readonly number: number;
-  /** The county codes (FIPS) FEMA declared for it in the state. */
-  readonly countyCodes: string[];
-  readonly stateKey: string;
-  readonly incidentType: string;
-  readonly counties: number;
-  /** The day of the month the incident began. */
-  readonly day: number;
+interface Strength {
+  readonly value: number;
+}
+interface HazardDamage {
+  readonly damagedHomesPerResident: Strength;
+  readonly repairShareOfValue: Strength;
+  readonly householdAidPerRepairDollar: Strength;
+  readonly publicCostPerRepairDollar: Strength;
+  readonly countyShareOfPublicCost: Strength;
+  readonly declarationLagDays: Strength;
 }
 
-export interface NationalEventRow {
-  readonly id: string;
-  readonly kind: "disaster";
-  /** The day it begins. */
-  readonly date: string;
-  readonly stateKey: string;
-  readonly counties: number;
-  readonly incidentType: string;
-  /** FEMA's disaster number, the key to its detail (read on open). */
-  readonly disasterNumber: number;
-  /** The hazard level it came from (flood, storm or wildfire), for a disaster the climate made; absent for a recorded one. */
-  readonly hazard?: Hazard;
+/** A hazard's damage strengths (damage.json). */
+export function hazardDamage(hazard: Hazard): HazardDamage | undefined {
+  return (damageData.hazards as Record<string, HazardDamage | undefined>)[
+    hazard
+  ];
 }
 
-let record: Map<string, Recorded[]> | undefined;
-/** FEMA's disasters 2000-2024 by recorded year and month ("2011-04"), one entry per state a disaster reached. */
-export function recordedHistory(): Map<string, Recorded[]> {
-  if (record) return record;
-  const found = new Map<
-    string,
-    {
-      begins: string;
-      type: number;
-      state: string;
-      counties: number;
-      number: number;
-      codes: string[];
-    }
-  >();
-  const list = declarations.byCounty as unknown as Record<string, Row[]>;
-  for (const [county, rows] of Object.entries(list)) {
-    const state = placeStateKey(`county:${county}`);
-    if (!state) continue;
-    for (const row of rows) {
-      const year = Number(row[0].slice(0, 4));
-      if (year < FIRST_YEAR || row[0] > RECORD_END) continue;
-      const key = `${state}|${row[4]}`;
-      const one = found.get(key);
-      if (one) {
-        one.counties += 1;
-        one.codes.push(county);
-      } else
-        found.set(key, {
-          begins: row[0],
-          type: row[2],
-          state,
-          counties: 1,
-          number: row[4],
-          codes: [county],
-        });
-    }
-  }
-  record = new Map();
-  for (const key of [...found.keys()].sort()) {
-    const one = found.get(key)!;
-    const month = one.begins.slice(0, "YYYY-MM".length);
-    const list = record.get(month) ?? [];
-    list.push({
-      number: one.number,
-      countyCodes: one.codes,
-      stateKey: one.state,
-      incidentType: declarations.types[one.type] ?? "Other",
-      counties: one.counties,
-      day: Number(one.begins.slice(8, 10)),
-    });
-    record.set(month, list);
-  }
-  return record;
+/** The kind of disaster a hazard makes, in FEMA's incident words ("Severe Storm"), which the words and the cabinet read. */
+export function incidentTypeOf(hazard: Hazard): string {
+  return (
+    (damageData.incidentTypes as Record<string, string | undefined>)[hazard] ??
+    ""
+  );
 }
 
-let byNumberState: Map<string, Recorded> | undefined;
-export function recordedFor(
-  stateKey: string,
-  number: number,
-): Recorded | undefined {
-  if (!byNumberState) {
-    byNumberState = new Map();
-    for (const list of recordedHistory().values())
-      for (const one of list)
-        byNumberState.set(`${one.stateKey}|${one.number}`, one);
-  }
-  return byNumberState.get(`${stateKey}|${number}`);
+/** How much of a whole disaster a county's own exposure holds for a disaster begun elsewhere in its state to reach it. */
+export const COUNTY_REACH_EXPOSURE: number =
+  damageData.countyReachExposure.value;
+
+/** The day of a month (1 to `lastDay`) a build-up of `rate` a month crossed `whole`, having held `before` on the first. */
+export function crossingDay(
+  before: number,
+  rate: number,
+  whole: number,
+  lastDay: number,
+): number {
+  if (rate <= 0) return 1;
+  // The day the month's even build-up reaches the whole: the first day when
+  // it was already there, the last when it gets there only at the month's end.
+  const day = Math.ceil(((whole - before) / rate) * lastDay);
+  return day < 1 ? 1 : day > lastDay ? lastDay : day;
 }
 
-const COUNTY_POPULATION = (
-  budgetBases as unknown as { countyPopulation2024: Record<string, number> }
-).countyPopulation2024;
+/**
+ * The federal share of eligible public repair costs: the statutory share, or
+ * the lower one where a law has the states share disaster costs (both from the
+ * parameter table; whether the law is in force is the caller's read).
+ */
+export function federalPublicShare(api: CoreAPI, statesShare: boolean): number {
+  return statesShare
+    ? api.parameter("disasterFederalShareWhenStatesShare")
+    : api.parameter("disasterStatutoryFederalShare");
+}
+
 export const STATE_POPULATION = (
   budgetBases as unknown as {
     places: Record<
@@ -127,60 +91,36 @@ export const STATE_POPULATION = (
   }
 ).places;
 
-/** The federal aid (Public Assistance plus household aid) of a recorded disaster in a state, cents, and the struck counties' population. */
-function aidAndPopulation(rec: Recorded): { aid: number; population: number } {
-  const aid = assistance.byCountyDisaster as unknown as Record<
-    string,
-    { county: number; towns: Record<string, number> }
-  >;
-  const homes = households.byCountyDisaster as unknown as Record<
-    string,
-    Record<string, [number, number, number]>
-  >;
-  let cents = 0;
-  let population = 0;
-  for (const code of rec.countyCodes) {
-    population += COUNTY_POPULATION[code] ?? 0;
-    const key = `${code}|${rec.number}`;
-    const a = aid[key];
-    if (a)
-      cents += a.county + Object.values(a.towns).reduce((n, v) => n + v, 0);
-    for (const t of Object.values(homes[key] ?? {})) cents += t[0];
-  }
-  return { aid: cents, population };
-}
-
-let cutoffs: { low: number; high: number } | undefined;
-/**
- * The aid per resident at the 90th and the 99th percentile of the disasters
- * in FEMA's record that have both aid and a population on record: the
- * research's ends of the ramp (below the 90th percentile the longer-run
- * response is slightly positive; the 99th percentile disaster takes about
- * 1.5 percent of the population).
- */
-function aidCutoffs(): { low: number; high: number } {
-  if (cutoffs) return cutoffs;
-  const perResident: number[] = [];
-  for (const list of recordedHistory().values())
-    for (const rec of list) {
-      const { aid, population } = aidAndPopulation(rec);
-      if (aid > 0 && population > 0) perResident.push(aid / population);
-    }
-  perResident.sort((a, b) => a - b);
-  const at = (q: number) =>
-    perResident[
-      Math.min(perResident.length - 1, Math.floor(q * perResident.length))
-    ] ?? 0;
-  return (cutoffs = { low: at(0.9), high: at(0.99) });
+export interface NationalEventRow {
+  readonly id: string;
+  readonly kind: "disaster";
+  /** The day it begins. */
+  readonly date: string;
+  readonly stateKey: string;
+  readonly counties: number;
+  readonly incidentType: string;
+  /** The world's own number for the disaster, the key to its detail. */
+  readonly disasterNumber: number;
+  /** The hazard it came from (flood, storm or wildfire). */
+  readonly hazard: Hazard;
+  /** The counties (FIPS) it reached in the state: those whose own exposure held enough of a disaster. */
+  readonly countyCodes: readonly string[];
+  /** The people living in those counties, from the world's regions. */
+  readonly struckPopulation: number;
+  /** The people living in the state, from the world's regions. */
+  readonly statePopulation: number;
+  /** Homes it damaged: each struck county's residents times the hazard's damage per resident and how hard it hit there (its hazard record), moved by the warming. */
+  readonly damagedHomes: number;
+  /** What a damaged home was worth in the world the day it began (set that day). */
+  readonly homeValueMinor?: number;
 }
 
 /**
- * The share of a state's jobs a disaster takes for its recovery, built when
- * the disaster is opened: the worst disaster's loss (jobsLossAtWorstShare),
- * scaled by where the aid FEMA put in per resident of the struck counties
- * stands on a straight ramp from the record's 90th to its 99th percentile,
- * and by the struck counties' share of the state. Zero below the 90th
- * percentile and where the counties have no population on record. The
+ * The share of a state's jobs a disaster takes for its recovery: the worst
+ * disaster's loss (jobsLossAtWorstShare) scaled in a straight line by the
+ * homes the disaster damaged per resident of the struck counties over the
+ * damage at which research finds that loss, and by the struck counties' share
+ * of the state. Zero where the counties have no residents in the world. The
  * regional economy reads it as a fading offset (`regionalShock`).
  */
 export function disasterJobsLossShare(
@@ -191,23 +131,17 @@ export function disasterJobsLossShare(
     .moduleState(NATIONAL_EVENTS_MODULE_ID)
     .table("events")
     .get(eventId) as unknown as NationalEventRow | undefined;
-  const rec = row ? recordedFor(row.stateKey, row.disasterNumber) : undefined;
-  if (!row || !rec) return undefined;
-  const { aid, population: struck } = aidAndPopulation(rec);
-  const place = STATE_POPULATION[row.stateKey];
-  const state =
-    place?.population2024 ??
-    place?.puertoRicoPopulation2025 ??
-    place?.islandAreaPopulation2020 ??
-    0;
-  if (!struck || !state) return { stateKey: row.stateKey, share: 0 };
-  const { low, high } = aidCutoffs();
-  const severity =
-    high > low
-      ? Math.min(1, Math.max(0, (aid / struck - low) / (high - low)))
-      : 0;
+  if (!row) return undefined;
+  const struck = row.struckPopulation ?? 0;
+  const state = row.statePopulation ?? 0;
+  if (!(struck > 0) || !(state > 0))
+    return { stateKey: row.stateKey, share: 0 };
+  const perResident = row.damagedHomes / struck;
   return {
     stateKey: row.stateKey,
-    share: shockData.jobsLossAtWorstShare.value * severity * (struck / state),
+    share:
+      shockData.jobsLossAtWorstShare.value *
+      (perResident / shockData.worstDamagedHomesPerResident.value) *
+      (struck / state),
   };
 }

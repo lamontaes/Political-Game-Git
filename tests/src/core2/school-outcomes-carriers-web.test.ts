@@ -39,12 +39,12 @@ import {
   type SchoolMeasureRow,
 } from "../../../src/core2/school-measures";
 import {
-  SCHOOL_MEASURE,
   schoolStartYear,
   studentsByPlace,
   type SchoolGroupRow,
   type SchoolResultRow,
 } from "../../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import schoolData from "../../../src/core2/data/school/outcomes.json" with { type: "json" };
 import schoolDays from "../../../src/core2/data/school-days.json" with { type: "json" };
 import { coreAPI } from "../../../src/core2/state";

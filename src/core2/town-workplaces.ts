@@ -501,24 +501,6 @@ export const TOWN_WORKPLACE_BY_KEY = new Map(
   TOWN_WORKPLACES.map((place) => [place.key, place]),
 );
 
-/**
- * MEASURED: median years with the current employer by age, wage and salary
- * workers, January 2026 (Bureau of Labor Statistics, Employee Tenure in
- * 2026, Table 1, released September 24, 2026). At the opening a worker's
- * tenure spreads around their age band's median (src/core2/opening-employment.ts),
- * never from before they turned 18.
- */
-export const TOWN_MEDIAN_TENURE_BY_AGE: readonly (readonly [number, number])[] =
-  [
-    [20, 0.8],
-    [25, 1.5],
-    [35, 3.0],
-    [45, 4.7],
-    [55, 7.0],
-    [65, 9.6],
-    [Infinity, 9.9],
-  ];
-
 /* The part-time share of each workplace kind is in data/shares.json (`partTimeShare`, src/core2/shares.ts). */
 
 /** The town workplace an employer was written from, and the role held. */

@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -24,7 +24,11 @@ import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
+  changesOf,
+  comingByDay,
+  didDays,
   filterLaws,
+  inForceByDay,
   issueFilterScreen,
   levelChoices,
 } from "./ui/issue-filter.mjs";
@@ -2635,18 +2639,65 @@ function markLife(node) {
 }
 /**
  * A card never runs past its panel (owner's menu rule; CTO, Nov 18). The life
- * story sits under the bust; when it does not fit there it moves to the card's
- * second column, which has the room, and stays under the bust when the panel
- * holds it either way.
+ * story sits under the bust; when it is longer than the room there it moves to
+ * the card's second column, which has more, and stays under the bust when it
+ * fits. Either way a story longer than its section scrolls inside it.
  */
 function fitLifeStory(facts) {
   const life = facts.querySelector('[data-life="1"]');
   if (!life || life.closest(".mx3col")) return;
-  const panel = $("person").getBoundingClientRect();
-  if (life.getBoundingClientRect().bottom <= panel.bottom - 8) return;
+  // The card is bounded by its panel, so the story scrolls inside its own section when it is
+  // longer than the room under the bust: it goes to the second column instead, which has more.
+  const body = life.querySelector(".secbody");
+  if (!body || body.scrollHeight <= body.clientHeight + 1) return;
   const columns = facts.querySelectorAll(".mx3col");
   const target = columns[columns.length - 1];
   if (target) target.append(life);
+}
+/**
+ * A story that scrolls in its section ends on its last whole line, the way a list ends on its last
+ * whole row (the CTO's Dec 2 ruling): the box is cut back to the foot of the last line it shows
+ * whole, so no line is half under the box's edge. The lists' `wholeRowsWithin` is not used here: a
+ * story's rows are its sentences, which wrap over several lines, and cutting back to a whole one
+ * shrank the card by up to 150 pixels where a line is 21. The box is measured from its own lines,
+ * so a late face or a resize asks again.
+ */
+function endStoryOnWholeLine(facts) {
+  const body = facts.querySelector('[data-life="1"] .secbody');
+  if (!body) return;
+  body.style.maxHeight = "";
+  body.scrollTop = 0;
+  const layoutRoom = body.clientHeight;
+  if (body.scrollHeight <= layoutRoom + 1) return;
+  // Lines are measured on screen and the box is sized in its own pixels: the ratio is the page's
+  // scale above 1440 by 900.
+  const scale = body.getBoundingClientRect().height / body.offsetHeight || 1;
+  const top = body.getBoundingClientRect().top + body.clientTop * scale;
+  const lines = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.nodeValue.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    for (const line of range.getClientRects())
+      if (line.height > 4 * scale)
+        lines.push([(line.top - top) / scale, (line.bottom - top) / scale]);
+  }
+  // The foot moves up to the top of any line it would cut; a line shares its row with taller
+  // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
+  let foot = layoutRoom;
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const [from, to] of lines)
+      if (from < foot - 0.5 && to > foot + 2.5) {
+        foot = from;
+        moved = true;
+      }
+  }
+  // Nothing whole fits (a very short box): leave the box as the card made it.
+  if (foot < 40 || foot >= layoutRoom) return;
+  const height = parseFloat(getComputedStyle(body).height);
+  body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
 async function showPerson(person) {
   const request = ++personRequest;
@@ -2660,6 +2711,14 @@ async function showPerson(person) {
   show("person", true);
   fitLifeStory($("person-facts"));
   $("game").classList.add("person-open");
+  // The story's face loads just after a card opens and changes where its lines wrap, so the story is
+  // fitted again once the faces are in (the wait fitPagersNow makes for the lists).
+  document.fonts?.ready.then(() =>
+    requestAnimationFrame(() => {
+      fitLifeStory($("person-facts"));
+      endStoryOnWholeLine($("person-facts"));
+    }),
+  );
   $("person-close").focus();
 }
 $("person-close").addEventListener("click", closePerson);
@@ -3215,10 +3274,20 @@ const sheets = {
               labels.pay,
               `${moneyWords(job.wageDailyMinor)} ${labels.daily}`,
             ),
-            row(
-              labels.hours,
-              `${Number(job.hoursDaily.toFixed(1))} ${labels.daily}`,
-            ),
+            ...(job.week
+              ? [
+                  row(
+                    labels.hours,
+                    labels.weekHours
+                      .replace(
+                        "{hours}",
+                        String(Math.round(job.week.weeklyMinutes / 60)),
+                      )
+                      .replace("{from}", timeWords(job.week.startMinute))
+                      .replace("{to}", timeWords(job.week.endMinute)),
+                  ),
+                ]
+              : []),
             // Leaving is the holder's own press. A post held by office, or a
             // business you own, has its own way out and shows no button.
             ...(job.leave === null
@@ -3269,14 +3338,6 @@ const sheets = {
                           labels.pay,
                           `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
                         ),
-                        ...(o.hoursDaily !== null
-                          ? [
-                              row(
-                                labels.hours,
-                                `${Number(o.hoursDaily.toFixed(1))} ${labels.daily}`,
-                              ),
-                            ]
-                          : []),
                         (() => {
                           const apply = makeButton({
                             textContent: o.applied
@@ -5463,19 +5524,17 @@ const sheets = {
           (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
           text ?? "",
         );
-      const nodes = did.flatMap((d) => {
+      // Each day is said once on the page: one In force, Coming or Changed already names is left out.
+      const days = didDays(law, changes, did);
+      const nodes = did.flatMap((d, i) => {
+        const day = days[i];
         const head = row(
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            // The law in force already says its start date under "In force": said once.
-            ...(!d.replacedOn &&
-            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
-              d.effectiveDate
-              ? []
-              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
-            ...(d.replacedOn
-              ? [fill(w.until, { date: dateWords(d.replacedOn) })]
+            ...(day.from ? [fill(w.from, { date: dateWords(day.from) })] : []),
+            ...(day.until
+              ? [fill(w.until, { date: dateWords(day.until) })]
               : []),
           ].join(" · "),
         );
@@ -5507,13 +5566,13 @@ const sheets = {
                 ),
               ]
             : []),
-          ...d.named.map((p) =>
+          ...d.named.map((p, n) =>
             row(
               p.name,
               [
                 roundedMoney(p.amountMinor),
-                ...(p.endedOn
-                  ? [fill(w.stopped, { date: dateWords(p.endedOn) })]
+                ...(day.stopped[n]
+                  ? [fill(w.stopped, { date: dateWords(day.stopped[n]) })]
                   : []),
               ].join(" · "),
             ),
@@ -5528,21 +5587,13 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
-      const held = law.levels.filter((l) => l.row);
-      const oneDay =
-        held.length > 1 &&
-        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
-        held[0].row.effectiveDate;
-      const inForce = [
-        ...held.flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them.
+      const inForce = inForceByDay(law).flatMap(([day, levels]) => [
+        ...levels.map((l) =>
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate && !oneDay
-            ? [row(labels.since, dateWords(l.row.effectiveDate))]
-            : []),
-        ]),
-        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
-      ];
+        ),
+        ...(day ? [row(labels.since, dateWords(day))] : []),
+      ]);
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5569,42 +5620,39 @@ const sheets = {
             }),
         )
       ).filter(Boolean);
-      const coming = law.pending.map((pending) =>
+      // Phases that start the same day are one row, so a date is said once.
+      const coming = comingByDay(law).map(([day, phases]) =>
         row(
-          setBy(pending.level),
-          `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
+          dateWords(day),
+          phases
+            .map(
+              (pending) =>
+                `${setBy(pending.level)} ${lawText(law, pending.value, pending.unit)}`,
+            )
+            .join(" · "),
         ),
       );
       // A change names the measure that made it by its paper's title, never its id, and what it set
       // at which level; changes on one day are one row, so a date is said once.
       const changeParts = await Promise.all(
-        [...changes.took, ...changes.ahead]
-          // A law that took effect at the value it already had changed nothing, and the law in
-          // force already says when it began under "In force".
-          .filter(
-            (c) =>
-              c.series === law.series &&
-              !(c.was != null && c.was === c.value) &&
-              !law.levels.some(
-                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
-              ),
-          )
-          .map(async (change) => {
-            const paper = change.measure
-              ? await api(
-                  `/api/bill?billId=${encodeURIComponent(change.measure)}`,
-                ).catch(() => null)
-              : null;
-            return {
-              date: change.date,
-              text: [
-                paper?.title,
-                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
-              ]
-                .filter(Boolean)
-                .join(" · "),
-            };
-          }),
+        // A law that took effect at the value it already had changed nothing, the law in force
+        // already says when it began under "In force", and "Coming" already dates what is ahead.
+        changesOf(law, changes).map(async (change) => {
+          const paper = change.measure
+            ? await api(
+                `/api/bill?billId=${encodeURIComponent(change.measure)}`,
+              ).catch(() => null)
+            : null;
+          return {
+            date: change.date,
+            text: [
+              paper?.title,
+              `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        }),
       );
       const byDate = new Map();
       for (const part of changeParts)
@@ -6072,6 +6120,9 @@ document.addEventListener("fullscreenchange", () => {
 
 fitUiScale();
 window.addEventListener("resize", fitUiScale);
+window.addEventListener("resize", () => {
+  if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
+});
 
 // A dock that comes into view under a resting pointer (the click that began the
 // life, a scene that ends, a sheet that closes) shows no hover light until the

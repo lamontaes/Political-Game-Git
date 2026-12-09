@@ -242,6 +242,33 @@ export function townPayByPlace(
   return new Map([...pay].map(([id, rows]) => [id, median(rows)]));
 }
 
+/**
+ * How many homes in a place are owned: its owner households' dwellings, a
+ * counted household counting as many as its weight says (as `collectRents`).
+ */
+export function ownedHomeCount(api: CoreAPI, placeId: string): number {
+  const c = api.state as CoreState;
+  if (!c.modules.has(HOUSING_MODULE_ID)) return 0;
+  const residents = residentsRuntime(c);
+  let n = 0;
+  for (const row of housing(api).table("dwellings").rows() as unknown as {
+    householdId: string;
+    tenure: string;
+  }[]) {
+    if (row.tenure !== "own") continue;
+    const at =
+      c.households.get(row.householdId)?.placeId ??
+      countedHousehold(c, row.householdId)?.placeId;
+    if (at !== placeId) continue;
+    const counted = residents?.store.householdOf.get(row.householdId);
+    n +=
+      counted === undefined
+        ? 1
+        : residents!.store.weightOf(residents!.store.households[counted]!);
+  }
+  return n;
+}
+
 /** Owned homes for property tax (OPUS-GOV): each owner household's place and the home's value today. */
 export function ownedHomes(
   api: CoreAPI,
