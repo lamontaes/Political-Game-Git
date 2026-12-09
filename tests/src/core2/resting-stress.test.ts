@@ -6,20 +6,21 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { careNeedOf } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { initialPersonState } from "../../../src/core2/person-state";
-import { PARAMETERS } from "../../../src/core2/parameters";
 import { restingStress } from "../../../src/core2/resting-stress";
 import type { PersonState } from "../../../src/core2/types";
 
 // Resting stress is each person's own (owner, Oct 16): a weighted read of
 // their money, work, age, traits and health on the PSS-10 scale over 40, with
-// the population's average at the norm (stressBaseline, 12.57 of 40) and a
-// spread that is a third to all of the norm's (SD 6.42 of 40 = 0.16). The rest
-// of the norm's spread is what happens to people, which the appraisal adds.
+// the population's average near the norm and a spread that is a third to all
+// of the norm's. Nothing in play reads the norm: it is the band the fitted
+// trait strengths are checked against here (Klein et al. 2016, BMC Psychiatry
+// 16:159, Table 4: 12.57 of 40, SD 6.42). The rest of the norm's spread is
+// what happens to people, which the appraisal adds.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const place = drawPlace(seed, "resting-stress");
-const normMean = PARAMETERS.stressBaseline!.value;
+const normMean = 12.57 / 40;
 const normSd = 6.42 / 40;
 const stats = (values: number[]) => {
   const mean = values.reduce((a, b) => a + b, 0) / values.length;

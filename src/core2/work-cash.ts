@@ -222,7 +222,8 @@ function captureWorkContext(
     "minutesPerHour",
     "daysPerWeek",
     "mondayIndex",
-    r.field(data, "sleepReserveParameter"),
+    "sleepDayShare",
+    "sleepWorkCrowding",
   ])
     session.parameter(key);
   for (const age of r.array(

@@ -17,14 +17,15 @@
  *     nation's moved by that region's own price level and pay since the
  *     opening;
  * (3) every state's and metro's opening figures in the played world are the
- *     real ones (BLS LAUS unemployment, BLS CES jobs, BEA regional price
- *     parities; src/core2/data/regional/regions.json carries the series).
+ *     ones its own rule makes from the world's own national opening month
+ *     (regional-model.ts, openingRegionMonths; no published series is read).
  * Exits nonzero naming each failed clause.
  */
 import { createHash } from "node:crypto";
 import regionsData from "../../../src/core2/data/regional/regions.json" with { type: "json" };
 import stats from "../../../data/research/regional/series/stats.json" with { type: "json" };
 import {
+  openingRegionMonths,
   stateFigures,
   REGIONS,
   type RegionMonth,
@@ -32,7 +33,6 @@ import {
 import { type MacroMonth } from "../../../src/core2/macro-model";
 import { advanceCore } from "../../../src/core2/life";
 import { buildPlayedWorld, nextDay, playYear } from "./m1-played-year";
-import { openingRateMatches, weightedRate } from "./m1-measures";
 
 const world = buildPlayedWorld();
 const { api, core } = world;
@@ -171,106 +171,37 @@ for (const row of placesTable.rows() as unknown as {
 }
 if (!followed.length) failures.push("no place has a region");
 
-// (3) Opening figures against the real series, read straight from the data.
-type Series = Record<string, Record<string, number>>;
-const real = regionsData.series as unknown as {
-  stateUnemploymentPct: Series;
-  stateJobsThousands: Series;
-  stateHourlyEarnings: Series;
-  metroUnemploymentPct: Series;
-};
-const latest = (series: Record<string, number> | undefined) => {
-  if (!series) return undefined;
-  let found: number | undefined;
-  for (const [at, value] of Object.entries(series).sort())
-    if (at <= opening) found = value;
-  return found;
-};
+// (3) Opening figures against the world's own rule: every region's opening
+// month is the one openingRegionMonths makes from the world's own national
+// opening month (its century from 1925) and the region's makeup.
+const expected = new Map(
+  openingRegionMonths(nationOpening, core.startedAt, core.seed, (key) =>
+    api.parameter(key),
+  ).map((row) => [row.regionId, row]),
+);
 let statesChecked = 0,
   metrosChecked = 0;
-const noSeries: string[] = [];
-const scaledStates: string[] = [];
 for (const fips of fipsList) {
   const rows = openingRows.filter((row) => row.stateFips === fips);
-  const usps = REGIONS.find((row) => row.stateFips === fips)!.stateUsps;
-  const people = (row: RegionMonth) =>
-    REGIONS.find((region) => region.id === row.regionId)!.population;
-  const total = rows.reduce((sum, row) => sum + people(row), 0);
-  const jobs = latest(real.stateJobsThousands[fips]),
-    unemployment = latest(real.stateUnemploymentPct[fips]),
-    pay = latest(real.stateHourlyEarnings[fips]);
-  if (jobs === undefined || unemployment === undefined) {
-    noSeries.push(usps);
-    continue;
-  }
-  statesChecked += 1;
-  const jobsNow = rows.reduce((sum, row) => sum + row.jobsThousands, 0);
-  if (!near(jobsNow, jobs))
-    failures.push(
-      `${usps}: opening jobs ${jobsNow.toFixed(1)}k, real ${jobs}k`,
-    );
-  const rates = rows.map((row) => ({
-    pct: row.unemploymentPct,
-    people: people(row),
-  }));
-  // No case is excused: the state's weighted rate matches the published one.
-  if (!openingRateMatches(rates, unemployment))
-    failures.push(
-      `${usps}: opening unemployment ${weightedRate(rates).toFixed(3)}%, real ${unemployment}%`,
-    );
-  if (pay !== undefined) {
-    const payNow =
-      rows.reduce((sum, row) => sum + row.hourlyEarnings * people(row), 0) /
-      total;
-    if (!near(payNow, pay))
-      failures.push(
-        `${usps}: opening hourly pay ${payNow.toFixed(2)}, real ${pay} (${(100 * (payNow / pay - 1)).toFixed(2)}%)`,
-      );
-  }
-  // A metro's published rate covers its whole area, which can cross state
-  // lines. Where the state has no rest region, or its metros leave the rest
-  // no positive rate, every region carries one shared factor that brings the
-  // state to its published rate; elsewhere the factor is one.
-  const regionsOf = REGIONS.filter((region) => region.stateFips === fips);
-  const metroRate = (region: (typeof REGIONS)[number]) =>
-    latest(real.metroUnemploymentPct[region.lausMetroCode ?? ""]) ??
-    unemployment;
-  const metroRegions = regionsOf.filter((region) => region.kind === "metro");
-  const metroWeighted = metroRegions.reduce(
-    (sum, region) => sum + metroRate(region) * region.population,
-    0,
-  );
-  const restPeople =
-    regionsOf.find((region) => region.kind !== "metro")?.population ?? 0;
-  const statePeople =
-    metroRegions.reduce((sum, region) => sum + region.population, 0) +
-    restPeople;
-  const shared =
-    restPeople > 0 && unemployment * statePeople - metroWeighted > 0
-      ? 1
-      : (unemployment * statePeople) /
-        (metroWeighted + unemployment * restPeople);
-  if (shared !== 1) scaledStates.push(`${usps} x${shared.toFixed(4)}`);
+  if (rows.length) statesChecked += 1;
   for (const row of rows) {
-    const region = REGIONS.find((r) => r.id === row.regionId)!;
-    if (region.kind !== "metro") continue;
-    const metro = latest(real.metroUnemploymentPct[region.lausMetroCode ?? ""]);
-    if (metro !== undefined) {
-      metrosChecked += 1;
-      if (Math.abs(row.unemploymentPct - metro * shared) > 1e-9)
-        failures.push(
-          `${region.id}: opening unemployment ${row.unemploymentPct}%, real ${metro}% (state factor ${shared})`,
-        );
+    const want = expected.get(row.regionId);
+    if (!want) {
+      failures.push(`${row.regionId}: no opening month from the world's rule`);
+      continue;
     }
-    const years = Object.keys(region.rppPct)
-      .map(Number)
-      .sort()
-      .filter((year) => year <= Number(opening.slice(0, 4)));
-    const rpp = years.length ? region.rppPct[String(years.at(-1))] : undefined;
-    if (rpp !== undefined && Math.abs(row.priceLevelPct - rpp) > 1e-9)
-      failures.push(
-        `${region.id}: opening price level ${row.priceLevelPct}, real ${rpp}`,
-      );
+    if (REGIONS.find((r) => r.id === row.regionId)?.kind === "metro")
+      metrosChecked += 1;
+    for (const key of [
+      "unemploymentPct",
+      "jobsThousands",
+      "hourlyEarnings",
+      "priceLevelPct",
+    ] as const)
+      if (!near(row[key], want[key]))
+        failures.push(
+          `${row.regionId}: opening ${key} ${row[key]}, the world's rule gives ${want[key]}`,
+        );
   }
 }
 if (!statesChecked) failures.push("no state opening figure was checked");
@@ -299,8 +230,6 @@ console.log(
       source: regionsData.source.citation,
       statesChecked,
       metrosChecked,
-      statesWithoutSeries: noSeries,
-      statesScaledToTheirRate: scaledStates,
     },
   }),
 );

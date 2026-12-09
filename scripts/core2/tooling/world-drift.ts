@@ -7,7 +7,8 @@
  *   node --max-old-space-size=8192 --import tsx scripts/core2/tooling/world-drift.ts <seed> <key> [years]
  */
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
-import { checkBands, type MacroMonth } from "../../../src/core2/macro-model";
+import { type MacroMonth } from "../../../src/core2/macro-model";
+import { checkBands } from "./macro-bands";
 import {
   WORLD_MODULES,
   withWorldEconomy,

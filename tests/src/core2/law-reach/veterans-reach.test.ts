@@ -1,8 +1,8 @@
 /**
  * The federal veterans line pays the town's veterans (pool item
  * laws-veterans-line-pays-the-towns-veterans): the treasury's monthly close
- * pays each full resident the past's service pass says served, and the
- * counted veterans by the ACS share for their age, from the federal
+ * pays each full resident the past's service pass says served, and each
+ * counted member the same generation made a veteran, from the federal
  * treasury. Congress then raises the line a tenth, and after the next close
  * the bill's page and dev mode's bill card name the full veterans whose
  * benefit rose, count the counted ones and show the extra dollars. Pinned to

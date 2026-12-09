@@ -65,6 +65,7 @@
         "src/core2/why-kept.ts",
         "src/core2/decision-detail.ts",
         "src/core2/choice.ts",
+        "src/core2/act-hours.ts",
         "src/core2/compact-choice.ts",
         "src/core2/data.ts",
         "src/core2/free-block.ts",
@@ -96,6 +97,7 @@
         "src/core2/why-kept.ts",
         "src/core2/decision-detail.ts",
         "src/core2/choice.ts",
+        "src/core2/act-hours.ts",
         "src/core2/compact-choice.ts",
         "src/core2/data.ts",
         "src/core2/free-block.ts",
@@ -675,7 +677,6 @@
         "tests/src/core2/federal-mandate-levels.test.ts",
         "tests/src/core2/federal-rule-reversal.test.ts",
         "tests/src/core2/federal-snap-cash-scope.test.ts",
-        "tests/src/core2/federal-stay-share.test.ts",
         "tests/src/core2/fill-in-older-workers.test.ts",
         "tests/src/core2/fiscal-law-level-review.test.ts",
         "tests/src/core2/governor-priorities.test.ts",
@@ -807,6 +808,7 @@
         "src/core2/modules/business.ts",
         "src/core2/modules/macro.ts",
         "src/core2/business-module-id.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/regional-model.ts",
         "src/core2/pay-by-quarter.ts",
         "src/core2/modules/regional.ts",
@@ -849,13 +851,16 @@
         "src/core2/public-work-pay.ts",
         "src/core2/opening-customer-qualification.ts",
         "src/core2/opening-customers.ts",
-        "src/core2/opening-customer-geography.ts"
+        "src/core2/opening-customer-geography.ts",
+        "src/core2/country-model.ts"
       ],
       "paths": [
         "src/core2/shared-time.ts",
         "src/core2/work-closeness.ts",
+        "src/core2/labor-facts.ts",
         "src/core2/country-law.ts",
         "src/core2/country-model.ts",
+        "src/core2/country-vital.ts",
         "src/core2/country-opening.ts",
         "src/core2/modules/jobs.ts",
         "src/core2/modules/work.ts",
@@ -871,6 +876,7 @@
         "src/core2/census-*.ts",
         "src/core2/opening-employment.ts",
         "src/core2/opening-town-jobs.ts",
+        "src/core2/opening-job-tenure.ts",
         "src/core2/opening-staffing.ts",
         "src/core2/opening-payroll-calendar.ts",
         "src/core2/opening-org-profiles.ts",
@@ -934,7 +940,6 @@
         "tests/src/core2/public-work-pay.test.ts",
         "tests/src/core2/realistic-not-real.test.ts",
         "tests/src/core2/regional.test.ts",
-        "tests/src/core2/resident-employment-counties.test.ts",
         "tests/src/core2/retirement-onset-law.test.ts",
         "tests/src/core2/staff-aide-attendance-cause.test.ts",
         "tests/src/core2/town-jobs-real-work.test.ts",
@@ -1002,7 +1007,10 @@
         "src/core2/resident-schooling.ts",
         "src/core2/heard-claims.ts",
         "src/core2/world-poverty.ts",
-        "src/core2/person-state.ts"
+        "src/core2/person-state.ts",
+        "src/core2/care-need.ts",
+        "src/core2/opening-ties.ts",
+        "src/core2/day-hours.ts"
       ],
       "paths": [
         "src/core2/modules/people.ts",
@@ -1058,6 +1066,7 @@
         "src/core2/opening-public-schools.ts",
         "src/core2/school-*.ts",
         "src/core2/private-tuition-reenroll.ts",
+        "src/core2/private-tuition-reads.ts",
         "src/core2/residents*.ts",
         "src/core2/population.ts",
         "src/core2/nativity.ts",
@@ -1066,6 +1075,7 @@
         "src/core2/emotion.ts",
         "src/core2/mind-*.ts",
         "src/core2/closeness.ts",
+        "src/core2/care-need.ts",
         "src/core2/family-origin.ts",
         "src/core2/encounters.ts",
         "src/core2/sitting-closeness.ts",
@@ -1273,7 +1283,10 @@
         "src/core2/counted-moves-reads.ts",
         "src/core2/moves-reads.ts",
         "src/core2/retirement-claims-runtime.ts",
-        "src/core2/resident-schooling.ts"
+        "src/core2/resident-schooling.ts",
+        "src/core2/day-hours.ts",
+        "tests/src/core2/day-hours.test.ts",
+        "tests/src/core2/college-from-causes.test.ts"
       ]
     },
     {
@@ -1309,7 +1322,8 @@
         "src/core2/past-work.ts",
         "src/core2/past-public.ts",
         "src/core2/past-reads.ts",
-        "src/core2/pre-start-history.ts"
+        "src/core2/pre-start-history.ts",
+        "src/core2/past-justice.ts"
       ],
       "paths": [
         "src/core2/past.ts",
@@ -1426,7 +1440,6 @@
         "tests/src/core2/game-start.test.ts",
         "tests/src/core2/group-quarters-turnover.test.ts",
         "tests/src/core2/housemates-known.test.ts",
-        "tests/src/core2/island-employment.test.ts",
         "tests/src/core2/life-contact-frequency.test.ts",
         "tests/src/core2/life.test.ts",
         "tests/src/core2/market-entry-opening-staff.test.ts",
@@ -1537,19 +1550,24 @@
         "src/core2/modules/corruption.ts",
         "src/core2/justice-law.ts",
         "src/core2/firearm-ownership.ts",
-        "src/core2/justice-parameters.ts"
+        "src/core2/justice-parameters.ts",
+        "src/core2/patrol-reads.ts",
+        "src/core2/firearm-reads.ts",
+        "src/core2/crime-offending.ts"
       ],
       "paths": [
         "src/core2/modules/justice.ts",
         "src/core2/modules/public-safety.ts",
         "src/core2/modules/crime.ts",
+        "src/core2/crime-offending.ts",
         "src/core2/modules/police-patrol.ts",
+        "src/core2/patrol-reads.ts",
         "src/core2/modules/corruption.ts",
         "src/core2/modules/justice-reads.ts",
         "src/core2/modules/federal-courts.ts",
         "src/core2/justice-*.ts",
-        "src/core2/low-level-offenses.ts",
         "src/core2/firearm-ownership.ts",
+        "src/core2/firearm-reads.ts",
         "src/core2/public-safety.ts",
         "tests/src/core2/modules/crime.test.ts",
         "tests/src/core2/federal-courts.test.ts",
@@ -1557,7 +1575,10 @@
         "tests/src/core2/corruption-refusal.test.ts",
         "tests/src/core2/pending-bribe-not-reported.test.ts",
         "tests/src/core2/law-wiring-justice.test.ts",
-        "tests/src/core2/law-wiring-crime-web.test.ts"
+        "tests/src/core2/law-wiring-crime-web.test.ts",
+        "src/core2/police-clearance.ts",
+        "tests/src/core2/crime-reporting-calibration.test.ts",
+        "tests/src/core2/firearm-ownership.test.ts"
       ]
     }
   ]

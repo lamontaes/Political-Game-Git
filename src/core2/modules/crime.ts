@@ -2,16 +2,18 @@
  * Victimization records. Once a month, for each place the outcome web covers,
  * the crimes the web keeps (burglary, other property crime, vandalism,
  * robbery, assault) happen to households, as records. How many comes from the
- * national NCVS rate of each kind (vandalism, which the NCVS does not
- * publish, from the FBI's NIBRS estimates) times the web's factor for the
- * place, summed over every
- * household by weight (a counted household stands for as many real ones as
- * its weight says, the same rule as a full one), with the fractional
- * remainder carried to the next month. Which household is victimized is not
- * rolled: each household is owed its own share of the expected count, from
- * its exposure (income, tenure and household kind for property crime; age and
- * income of each member for violent crime, from the NCVS tables in
- * data/crime/victimization.json), and the households most owed are
+ * place's own people: every person 12 or older is an offending unit weighted
+ * by the arrest strength of their age and the hardship of their household's
+ * income fifth, both tiers alike (a counted household stands for as many real
+ * ones as its weight says, the same rule as a full one), and each kind's
+ * strength per 1,000 units (data/crime/victimization.json) times the web's
+ * factor for the place (police, unemployment and the laws in force) makes the
+ * month's count, with the fractional remainder carried to the next month. No
+ * published rate is read: a younger or poorer place offends more, an older or
+ * richer one less, as its own history made it. Which household is victimized
+ * is not rolled: each household is owed its share of the count by its
+ * exposure (income, tenure and household kind for property crime; age and
+ * income of each member for violent crime), and the households most owed are
  * victimized first, so equal exposure takes turns.
  *
  * A full household's victimization is a log record (`crime.victimized`) that
@@ -19,19 +21,22 @@
  * group. A place-month row holds the counts, how many were reported to
  * police, and the index the web and the voters read.
  *
- * No offender, police or court is modeled here: see the stopgaps
- * SG-CORE-crime-offenders and SG-CORE-crime-arrests.
+ * Offending is the place's pool, not one person's decision, and no police or
+ * court is modeled here: see the stopgaps SG-CORE-crime-offenders and
+ * SG-CORE-crime-arrests.
  */
 import { ageInYears } from "../kernel/dates";
 import data from "../data/crime/victimization.json" with { type: "json" };
+import { offendingWeight } from "../crime-offending";
 import { registerModule } from "../state";
 import { residentsRuntime, incomeBandOn } from "./residents";
 import { fullHouseholdIncomes } from "../counted-income-fifth";
 import { webReach, type WebPart } from "../outcome-web-reach";
-import { baseOf, publishedBaseOf } from "../outcome-web-model";
 import { OUTCOME_WEB_MODULE_ID } from "./outcome-web";
 import { allWebMonths } from "./outcome-web-reads";
 import { liveCountedCrimeTally } from "./views";
+import { patrolMonth, patrolToday } from "../patrol-reads";
+import { clearedShare, fundedPoliceHours } from "../police-clearance";
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 
@@ -45,10 +50,13 @@ const TYPES = data.types as Record<
   CrimeType,
   {
     unit: "household" | "person";
-    ratePer1000: number;
-    reportedShare: number;
+    /** Victimizations of this kind a year per 1,000 offending units: a strength, not a level. */
+    offendingStrengthPer1000Units: number;
+    /** How strongly the harm of this kind moves a victim to tell the police; null where every counted one is known to police. */
+    reportStrength: number | null;
+    /** The offense whose clearance the victim weighs (public safety's offense key). */
+    clearedAs: string | null;
     webMeasures: string[];
-    source: { tag: "SOURCED" | "ESTIMATED"; citation: string; asOf: string };
   }
 >;
 const PER_THOUSAND = 1000;
@@ -58,7 +66,7 @@ export const VIOLENT: readonly CrimeType[] = ["robbery", "assault"];
 const PROPERTY: readonly CrimeType[] = ["burglary", "other-property"];
 
 export interface TypeMonth {
-  /** The expected count before rounding: rate x web factor x exposure, summed by weight. */
+  /** The expected count before rounding: the place's offending x strength x web factor, summed by weight. */
   expected: number;
   /**
    * The fraction of a crime the place carried into the month from the months
@@ -70,10 +78,13 @@ export interface TypeMonth {
   count: number;
   fullCount: number;
   countedCount: number;
-  /** Of those, how many were reported to police (the NCVS share, carried). */
+  /** Of those, how many were reported to police (each victim's weighing of harm and police action, carried). */
   reported: number;
   /** The fraction of a report carried in from the months before, as `carriedIn` for reports. */
   reportedCarriedIn: number;
+  /** The share of this kind's victims who told the police, and the share of reports they expected the police to clear. */
+  reportedShare: number;
+  clearedExpected: number;
   /** The web's factor on the national rate for this place and kind. */
   factor: number;
   /** The web links behind the factor. */
@@ -144,6 +155,8 @@ interface Unit {
   /** Relative exposure per household, and summed over its persons 12 and older. */
   propertyExposure: number;
   violentExposure: number;
+  /** Its people's offending weight, summed over its persons (weighted). */
+  offending: number;
   /** A full household's members, for the log record. */
   memberIds?: readonly string[];
   /** The member with the most violent exposure, who the violent record names. */
@@ -189,9 +202,11 @@ function fullUnits(
           : undefined;
     let violent = 0,
       persons12 = 0,
+      offending = 0,
       victimId: string | undefined,
       top = -1;
     people.forEach((person, i) => {
+      offending += offendingWeight(ages[i]!, fifth);
       if (ages[i]! < 12) return;
       persons12 += 1;
       const exposure = personExposure(ages[i]!, fifth);
@@ -210,6 +225,7 @@ function fullUnits(
       persons12,
       propertyExposure: householdExposure(fifth, tenure, kind),
       violentExposure: violent,
+      offending,
       memberIds: people.map((p) => p.id),
       victimId,
     });
@@ -229,6 +245,7 @@ function countedUnits(api: CoreAPI, placeId: string): Unit[] {
     let households = 0,
       persons = 0,
       persons12 = 0,
+      offending = 0,
       violent = 0;
     for (const index of group.households) {
       const household = store.households[index]!;
@@ -238,6 +255,7 @@ function countedUnits(api: CoreAPI, placeId: string): Unit[] {
       for (const member of store.countedMembers(household)) {
         const age = ageOn(store.born[member]!, date);
         persons += weight;
+        offending += weight * offendingWeight(age, group.incomeBand);
         if (age < 12) continue;
         persons12 += weight;
         violent += weight * personExposure(age, group.incomeBand);
@@ -266,42 +284,17 @@ function countedUnits(api: CoreAPI, placeId: string): Unit[] {
           group.kind,
         ),
       violentExposure: violent,
+      offending,
     });
   }
   return units;
 }
 
-/**
- * A kind's yearly rate per 1,000 in this world: the published NCVS rate moved
- * as the world's own level of its outcome moved from the published one
- * (owner, Oct 27: realistic, not real), so the crime engine and the outcome
- * web open on the same drawn level.
- */
-function worldRatePer1000(api: CoreAPI, type: CrimeType): number {
-  const measure = TYPES[type].webMeasures[0]!;
-  const published = publishedBaseOf(measure, "").value;
-  return (
-    (TYPES[type].ratePer1000 * baseOf(measure, "", api.state.seed).value) /
-    published
-  );
-}
-
-const expectedFor = (
-  ratePer1000: number,
-  type: CrimeType,
-  unit: Unit,
-  factor: number,
-  monthsPerYear: number,
-): number => {
-  const rate = ratePer1000 / PER_THOUSAND / monthsPerYear;
-  return (
-    rate *
-    factor *
-    (TYPES[type].unit === "household"
-      ? unit.propertyExposure
-      : unit.violentExposure)
-  );
-};
+/** A unit's exposure to a kind of crime: its household's, or its persons' summed. */
+const exposureOf = (type: CrimeType, unit: Unit): number =>
+  TYPES[type].unit === "household"
+    ? unit.propertyExposure
+    : unit.violentExposure;
 
 /** A value kept in a table and carried to the next month. */
 function carried(api: CoreAPI, id: string): number {
@@ -330,6 +323,64 @@ function typeFactor(
   return { factor, links: [...links].sort(), recordId };
 }
 
+/** The month before a YYYY-MM month. */
+function monthBefore(month: string): string {
+  const total = Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 2;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
+}
+
+/**
+ * The share of each kind's victims who tell the police, from the place's own
+ * police and its own victims: a victim reports at 1 - exp(-harm x (1 +
+ * weight x cleared)), where cleared is the share of a report the police hours
+ * the place paid for last month (the patrol engine's row) clear when
+ * spread over every report this month's victims make. Reports and clearance
+ * are settled together (a few rounds to a fixed point): more police time
+ * makes victims expect action and report more, and more reports stretch each
+ * hour thinner. A kind counted only from police records is all reported.
+ */
+function reportShares(
+  api: CoreAPI,
+  placeId: string,
+  month: string,
+  types: Record<CrimeType, TypeMonth>,
+): { share: Record<CrimeType, number>; cleared: Record<CrimeType, number> } {
+  const patrol =
+    patrolMonth(api, placeId, monthBefore(month)) ?? patrolToday(api, placeId);
+  const hours = fundedPoliceHours(patrol);
+  const share = {} as Record<CrimeType, number>;
+  const cleared = {} as Record<CrimeType, number>;
+  for (const type of CRIME_TYPES) {
+    share[type] = TYPES[type].reportStrength === null ? 1 : 0;
+    cleared[type] = 0;
+  }
+  for (let round = 0; round < REPORT_ROUNDS; round += 1) {
+    const reports = CRIME_TYPES.reduce(
+      (n, type) => n + types[type].count * share[type],
+      0,
+    );
+    const perReport = hours / Math.max(1, reports);
+    for (const type of CRIME_TYPES) {
+      const row = TYPES[type];
+      if (row.reportStrength === null || !row.clearedAs) continue;
+      cleared[type] = clearedShare(row.clearedAs, perReport);
+      share[type] = reportShareAt(type, cleared[type]);
+    }
+  }
+  return { share, cleared };
+}
+const REPORT_ROUNDS = 6;
+
+/** The share of a kind's victims who tell the police when they expect this share of reports cleared. */
+export function reportShareAt(type: CrimeType, cleared: number): number {
+  const strength = TYPES[type].reportStrength;
+  if (strength === null) return 1;
+  return (
+    1 -
+    Math.exp(-strength * (1 + data.reportPoliceActionWeight.value * cleared))
+  );
+}
+
 function runPlace(
   api: CoreAPI,
   placeId: string,
@@ -342,6 +393,8 @@ function runPlace(
   const households = everyone.reduce((n, u) => n + u.households, 0);
   const persons12 = everyone.reduce((n, u) => n + u.persons12, 0);
   const persons = everyone.reduce((n, u) => n + u.persons, 0);
+  // The place's own offending: its people by age and money, both tiers.
+  const offending = everyone.reduce((n, u) => n + u.offending, 0);
   if (!households) return;
   const types = {} as Record<CrimeType, TypeMonth>;
   const victims: CrimeMonth["victims"] = [];
@@ -349,13 +402,19 @@ function runPlace(
   const source = {
     tag: "ESTIMATED" as const,
     asOf: api.state.date,
-    citation: `Victimization records: the national NCVS rate of each kind (data/crime/victimization.json) times the outcome web's factor for the place, shared out by each household's exposure.`,
-    estimatedFrom: `BJS Criminal Victimization 2024 rates; exposure by income, tenure, household kind and age from BJS tables.`,
+    citation: `Victimization records: the place's own offending (its people's ages and income fifths, times each kind's strength in data/crime/victimization.json) times the outcome web's factor for the place, shared out by each household's exposure.`,
+    estimatedFrom: `Offending strengths and exposure by income, tenure, household kind and age fitted from BJS tables; the level is this world's own.`,
   };
   for (const type of CRIME_TYPES) {
     const { factor, links, recordId } = typeFactor(api, placeId, type);
-    const ratePer1000 = worldRatePer1000(api, type);
     webRecordId = recordId ?? webRecordId;
+    // The month's count: the place's offending at this kind's strength, moved
+    // by the web's factor, owed to the households by their exposure.
+    const owedThisMonth =
+      (offending * TYPES[type].offendingStrengthPer1000Units * factor) /
+      PER_THOUSAND /
+      monthsPerYear;
+    const exposed = everyone.reduce((n, u) => n + exposureOf(type, u), 0);
     let expectedFull = 0,
       expectedCounted = 0;
     // Every household and counted group is owed its own expected count; the
@@ -363,7 +422,9 @@ function runPlace(
     // units owed the most are the ones victimized, one at a time.
     const owed = new Map<string, number>();
     for (const unit of everyone) {
-      const e = expectedFor(ratePer1000, type, unit, factor, monthsPerYear);
+      const e = exposed
+        ? (owedThisMonth * exposureOf(type, unit)) / exposed
+        : 0;
       if (unit.full) expectedFull += e;
       else expectedCounted += e;
       const key = `${type}:${unit.id}`;
@@ -450,21 +511,37 @@ function runPlace(
       }
     }
     const count = fullCount + countedCount;
-    const reportKey = `${placeId}:${type}:reported`;
-    const reportedCarriedIn = carried(api, reportKey);
-    const reportedTotal = reportedCarriedIn + count * TYPES[type].reportedShare;
-    const reported = Math.floor(reportedTotal);
-    keep(api, reportKey, reportedTotal - reported);
     types[type] = {
       expected: expectedFull + expectedCounted,
       carriedIn,
       count,
       fullCount,
       countedCount,
-      reported,
-      reportedCarriedIn,
+      reported: 0,
+      reportedCarriedIn: 0,
+      reportedShare: 0,
+      clearedExpected: 0,
       factor,
       links,
+    };
+  }
+  // Who tells the police: each victim weighs the harm of the kind against
+  // whether the police would do anything, the share of reports the place's
+  // police hours clear when spread over every report made this month.
+  const told = reportShares(api, placeId, month, types);
+  for (const type of CRIME_TYPES) {
+    const reportKey = `${placeId}:${type}:reported`;
+    const reportedCarriedIn = carried(api, reportKey);
+    const reportedTotal =
+      reportedCarriedIn + types[type].count * told.share[type];
+    const reported = Math.floor(reportedTotal);
+    keep(api, reportKey, reportedTotal - reported);
+    types[type] = {
+      ...types[type],
+      reported,
+      reportedCarriedIn,
+      reportedShare: told.share[type],
+      clearedExpected: told.cleared[type],
     };
   }
   // The place's first month is where its index starts.
@@ -597,4 +674,49 @@ export function crimeChange(api: CoreAPI, placeId: string): number {
   if (!start) return 0;
   const met = recent.reduce((n, r) => n + r.perHousehold, 0);
   return met / (start * recent.length) - 1;
+}
+
+/**
+ * The crime a place's households have met since the world opened: each full
+ * household's count of victimizations, and each counted group's count (its
+ * households together), read from the month rows and the groups' tallies.
+ * Read once a day.
+ */
+export interface CrimeMet {
+  readonly households: ReadonlyMap<string, number>;
+  readonly groups: ReadonlyMap<string, number>;
+}
+const metReads = new WeakMap<
+  object,
+  { date: string; byPlace: Map<string, CrimeMet> }
+>();
+const NO_CRIME: CrimeMet = { households: new Map(), groups: new Map() };
+
+export function crimeMet(api: CoreAPI, placeId: string): CrimeMet {
+  if (!core(api).modules.has(CRIME_MODULE_ID)) return NO_CRIME;
+  let read = metReads.get(api.state);
+  if (!read || read.date !== api.state.date)
+    metReads.set(
+      api.state,
+      (read = { date: api.state.date, byPlace: new Map() }),
+    );
+  const held = read.byPlace.get(placeId);
+  if (held) return held;
+  const households = new Map<string, number>();
+  const groups = new Map<string, number>();
+  for (const row of crimeMonths(api, placeId))
+    for (const victim of row.victims ?? [])
+      households.set(
+        victim.householdId,
+        (households.get(victim.householdId) ?? 0) + 1,
+      );
+  for (const row of table(api, "tallies").query("byPlace", [
+    placeId,
+  ]) as unknown as { groupId: string; counts: Record<string, number> }[]) {
+    const n = Object.values(row.counts ?? {}).reduce((a, b) => a + b, 0);
+    groups.set(row.groupId, (groups.get(row.groupId) ?? 0) + n);
+  }
+  const met = { households, groups };
+  read.byPlace.set(placeId, met);
+  return met;
 }

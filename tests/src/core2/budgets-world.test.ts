@@ -1,8 +1,10 @@
 /**
  * Each world's public budgets (owner, Oct 27: "realistic not real... it goes
  * for every statistic unless it is in law"). One place drawn from all 56, two
- * played worlds from two seeds: every government's opening budget line
- * differs from the published base and from the other world's.
+ * played worlds from two seeds: every government's opening budget line is
+ * drawn around the world's own base (the taxes in force on its own wage bill,
+ * `worldBaseBudgetFor`; no published table is kept since Dec 7, 2026) and
+ * differs from the other world's.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -14,7 +16,7 @@ import { lawChain } from "../../../src/core2/modules/laws";
 import {
   BUDGETS_MODULE_ID,
   governments,
-  publishedBudgetFor,
+  worldBaseBudgetFor,
   type BudgetRow,
 } from "../../../src/core2/modules/budgets";
 import { coreAPI } from "../../../src/core2/state";
@@ -44,14 +46,15 @@ describe(`each world's opening budgets (${where})`, () => {
           .rows() as unknown as BudgetRow[]
       ).map((row) => [row.id, row]),
     );
-  it("opens every line off the published base and off the other world's", () => {
+  it("opens every line off the world's undrawn base and off the other world's", () => {
     const ba = budgets(a),
       bb = budgets(b);
     const govs = new Map(governments(a).map((g) => [g.id, g]));
     let lines = 0;
     for (const [id, row] of ba) {
       const gov = govs.get(row.governmentId)!;
-      const real = publishedBudgetFor(
+      const real = worldBaseBudgetFor(
+        a,
         gov,
         lawChain(a).stateKey,
         row.fiscalYear,
