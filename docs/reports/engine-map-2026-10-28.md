@@ -172,7 +172,7 @@ The grade measures the owner's rule of one engine per mechanic, with levels, off
 
 - **Engine:** `modules/laws.ts` (`lawChain` :384, `lawInForce` :465) over `laws-in-force.ts` (`resolveLawInForce` :206) and `laws-starting.ts`. Effects: `law-reach/host.ts` (one handler per policy key, `registerPolicyHandler` :147) and the outcome web (`modules/outcome-web.ts`, `outcome-web-model.ts`).
 - **Does:** loads each level's real starting law, applies enacted phases on their dates, tells each reach handler when a law took effect, and moves one measure by another through researched links.
-- **Level enters:** data rows. This is the best-shaped engine: law, level and place are rows (`data/laws/starting-law.json`, `data/research/laws/starting-law-2026/*`, `data/research/outcome-web/links.json`), and handlers are keyed by policy, not by level. A few level lines remain: `laws-in-force.ts` (8), `question-wages.ts:167-199`, `law-reach/group-a-wages.ts:82-103`, `modules/outcome-web.ts:230, 250`.
+- **Level enters:** data rows. This is the best-shaped engine: law, level and place are rows (`data/laws/starting-law.json`, `data/research/laws/starting-law-2026/*` (removed), `data/research/outcome-web/links.json`), and handlers are keyed by policy, not by level. A few level lines remain: `laws-in-force.ts` (8), `question-wages.ts:167-199`, `law-reach/group-a-wages.ts:82-103`, `modules/outcome-web.ts:230, 250`.
 - **Read by:** 61 modules, 4 director files, 10 bench files. The outcome web reaches no screen or scene directly, only through other engines.
 - **Second copies:** C4 (above).
   - `policy-answers.ts` holds the starting answers by state beside the `laws-starting.ts` rows (inferred: two data sets for one starting law).

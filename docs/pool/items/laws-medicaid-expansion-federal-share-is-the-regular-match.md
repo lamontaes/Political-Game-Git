@@ -37,4 +37,4 @@ merged-at: 2026-11-13T01:44:04.407Z
 
 **Files.** src/core2/law-reach/group-b-money.ts, src/core2/data/laws/reach-group-b-parameters.json
 
-**Notes.** From the laws lead, Oct 25, on the health-schools helper's report. Use the researcher skill. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
+**Notes.** From the laws lead, Oct 25, on the health-schools helper's report. Use the researcher skill. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` (removed) was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
