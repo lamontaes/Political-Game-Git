@@ -15,6 +15,7 @@
 import type { MacroParameter } from "./macro-model";
 import type { CoreAPI } from "./types";
 import { carriersOf } from "./module-fields";
+import { bandBirths, bandDeaths, COUNTRY_FIFTHS } from "./country-vital";
 
 export const COUNTRY_SECTORS = [
   "construction",
@@ -36,7 +37,7 @@ export const COUNTRY_AGE_BANDS = [
   "45-64",
   "65-plus",
 ] as const;
-export const COUNTRY_FIFTHS = 5;
+export { COUNTRY_FIFTHS } from "./country-vital";
 const PUBLIC: CountrySector = "government";
 const HOMES: CountrySector = "construction";
 const OLDEST = COUNTRY_AGE_BANDS.length - 1;
@@ -96,8 +97,10 @@ export interface CountryRules {
   moveIncomeElasticity: number;
   movePushElasticity: number;
   moveJobsPullPerPoint: number;
-  birthsPerAdultYear: readonly number[];
-  deathsPerYear: readonly number[];
+  /** Births a year per adult, by age band and income fifth, from the birth relationship (`bandBirths`). */
+  birthsPerAdultYear: readonly (readonly number[])[];
+  /** Deaths a year per person, by age band and income fifth, from the mortality age curve (`bandDeaths`). */
+  deathsPerYear: readonly (readonly number[])[];
   yearsAsChild: number;
   yearsInBand: readonly number[];
   /** Of people arriving from abroad, the share who are children and the share in each adult age band; together they are everyone. */
@@ -175,8 +178,8 @@ export function countryRules(p: MacroParameter): CountryRules {
     moveIncomeElasticity: p("countryMoveIncomeElasticity"),
     movePushElasticity: p("countryMovePushElasticity"),
     moveJobsPullPerPoint: p("countryMoveJobsPullPerPoint"),
-    birthsPerAdultYear: bands("countryBirthsPerAdultYear"),
-    deathsPerYear: bands("countryDeathsPerYear"),
+    birthsPerAdultYear: bandBirths(p),
+    deathsPerYear: bandDeaths(p),
     yearsAsChild: p("countryYearsAsChild"),
     yearsInBand: bands("countryYearsInBand"),
     // Whoever arrives from abroad and is not an adult is a child, so the shares are everyone.
@@ -933,7 +936,7 @@ function moves(
   return { moved, left, arrived };
 }
 
-/** Births, coming of age, aging into the next band, and deaths, at each band's yearly rate. */
+/** Births, coming of age, aging into the next band, and deaths, at each band and fifth's yearly rate from causes. */
 function people(
   tier: CountryTier,
   rules: CountryRules,
@@ -955,8 +958,10 @@ function people(
     let born = 0,
       workersGone = 0;
     state.cells.forEach((cell, index) => {
-      born += (cell.people * rules.birthsPerAdultYear[cell.band]!) / months;
-      const dying = rules.deathsPerYear[cell.band]! / months;
+      born +=
+        (cell.people * rules.birthsPerAdultYear[cell.band]![cell.fifth]!) /
+        months;
+      const dying = rules.deathsPerYear[cell.band]![cell.fifth]! / months;
       const years = rules.yearsInBand[cell.band]!;
       const aging = cell.band < OLDEST && years > 0 ? 1 / years / months : 0;
       const next =

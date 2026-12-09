@@ -187,6 +187,50 @@ function run(
 const stateOf = (tier: CountryTier, usps: string) =>
   tier.states.find((row) => row.usps === usps)!;
 
+describe("the country tier's births and deaths come from causes", () => {
+  // No published birth or death rate is read in play: births come from the
+  // birth strength, the age relationship and the income fifth; deaths from
+  // the mortality age curve's shape and the income fifth. The published
+  // national levels are the calibration's checks, here only.
+  const shares = COUNTRY_AGE_BANDS.map((_, band) => rules.adultShare[band]!);
+  const adults = shares.reduce((a, b) => a + b, 0);
+  const perAdult = (table: readonly (readonly number[])[]) =>
+    table.reduce(
+      (sum, fifths, band) =>
+        sum +
+        (shares[band]! * fifths.reduce((a, b) => a + b, 0)) / fifths.length,
+      0,
+    ) / adults;
+  it("lands births per adult near NCHS 2024 (3.62 million births against about 262 million adults: 0.0138 a year, within 30 percent), most of them before 45", () => {
+    const births = perAdult(rules.birthsPerAdultYear);
+    expect(
+      Math.abs(Math.log(births / 0.0138)),
+      `${births.toFixed(5)} a year`,
+    ).toBeLessThan(Math.log(1.3));
+    expect(rules.birthsPerAdultYear[2]![2]!).toBeLessThan(
+      rules.birthsPerAdultYear[1]![2]! / 10,
+    );
+    expect(rules.birthsPerAdultYear[3]![2]!).toBeLessThan(1e-6);
+  });
+  it("lands adult deaths near the SSA 2023 life table's band rates (about 0.001, 0.002, 0.0064 and 0.050 a year, within 30 percent) and rises with age and with lower income", () => {
+    const table = [0.00103, 0.00212, 0.00642, 0.0505];
+    rules.deathsPerYear.forEach((fifths, band) => {
+      const mean = fifths.reduce((a, b) => a + b, 0) / fifths.length;
+      expect(
+        Math.abs(Math.log(mean / table[band]!)),
+        `band ${COUNTRY_AGE_BANDS[band]}: ${mean.toFixed(5)}`,
+      ).toBeLessThan(Math.log(1.3));
+      for (let fifth = 1; fifth < fifths.length; fifth += 1)
+        expect(fifths[fifth]!).toBeLessThan(fifths[fifth - 1]!);
+      if (band > 0)
+        expect(mean).toBeGreaterThan(
+          rules.deathsPerYear[band - 1]!.reduce((a, b) => a + b, 0) /
+            fifths.length,
+        );
+    });
+  });
+});
+
 describe(`the country tier's month: ${where}`, () => {
   it("opens every state on the world's own figures, and the nation on their sum", () => {
     const tier = openCountry(opening, lawOf(), rules);

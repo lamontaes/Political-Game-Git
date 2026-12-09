@@ -33,12 +33,12 @@ import {
   type SchoolMeasureRow,
 } from "../../../src/core2/school-measures";
 import {
-  SCHOOL_MEASURE,
   schoolStartYear,
   studentsByPlace,
   type SchoolGroupRow,
   type SchoolResultRow,
 } from "../../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import schoolDays from "../../../src/core2/data/school-days.json" with { type: "json" };
 import { ageOn } from "../../../src/core2/counted-groups";
 import {

@@ -30,11 +30,7 @@ import { townWorkplaceWeights } from "../../../src/core2/town-employment-mix";
 import { medianTransactionBalance } from "../../../src/core2/starting-cash";
 import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
 import { worldBenefitMonthlyMinor } from "../../../src/core2/opening-income";
-import {
-  privateShareOf,
-  publishedPrivateShareOf,
-  worldPrivateTuitionAnnualUsd,
-} from "../../../src/core2/opening-private-tuition";
+import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
 import {
   debtBalanceMinor,
   debtBorrowedMinor,
@@ -54,10 +50,6 @@ import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
 import { centuryRecordVotes } from "../../../src/core2/modules/elections";
 import { REGIONAL_MODULE_ID } from "../../../src/core2/modules/regional";
 import { type RegionMonth } from "../../../src/core2/regional-model";
-import {
-  CONDITION_PACK,
-  conditionPrevalence,
-} from "../../../src/core2/condition-pack";
 import { coreAPI } from "../../../src/core2/state";
 import {
   DEFAULT_RESIDENT_EMPLOYMENT,
@@ -90,17 +82,11 @@ import {
   type BaseRateTable,
 } from "../../../src/core2/world-base-rates";
 import unitPriceData from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
-import newsData from "../../../data/research/press/local-news-2026.json" with { type: "json" };
 import {
   CAMPAIGNS_MODULE_ID,
   publishedUnitPrice,
   unitPrice,
 } from "../../../src/core2/modules/campaigns";
-import {
-  publishedOutletLevels,
-  worldOutletCounts,
-  type PlaceNews,
-} from "../../../src/core2/modules/press";
 import { schoolsAttended } from "../../../src/core2/past";
 import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
 import {
@@ -505,54 +491,22 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("each world's birth, moving, chronic-condition and college-going tables differ from the published ones and from the other world (audit rows 32 to 36)", () => {
-    const tables: BaseRateTable[] = [
-      "natality",
-      "movers",
-      "conditions",
-      "collegeEnrollment",
-      "collegeCompletion",
-    ];
+  it("each world's moving table differs from the published one and from the other world (audit rows 32 to 36; college going comes from each graduate's own pull, college-from-causes.test.ts)", () => {
+    const tables: BaseRateTable[] = ["movers"];
     for (const table of tables) {
       const fa = worldRateFactor(coreAPI(a).state.seed, table);
       const fb = worldRateFactor(coreAPI(b).state.seed, table);
       expect(fa, `${where} ${table}`).not.toBe(1);
       expect(fa, `${where} ${table}`).not.toBe(fb);
     }
-    // The chronic-condition rate a person is held to, read through the
-    // function play uses, differs per world and from the published share.
-    const age = 55;
-    for (const condition of CONDITION_PACK.filter(
-      (c) => !c.infant && !c.childhood,
-    )) {
-      const published = conditionPrevalence(condition, age, "equal-mixture");
-      if (published === 0 || published >= 1) continue;
-      const ra = conditionPrevalence(
-        condition,
-        age,
-        "equal-mixture",
-        worldRateFactor(coreAPI(a).state.seed, "conditions"),
-      );
-      const rb = conditionPrevalence(
-        condition,
-        age,
-        "equal-mixture",
-        worldRateFactor(coreAPI(b).state.seed, "conditions"),
-      );
-      expect(ra, `${where} ${condition.key}`).not.toBe(published);
-      expect(ra, `${where} ${condition.key}`).not.toBe(rb);
-    }
   });
 
   it("every play reader of those tables reads the world's factor", () => {
     for (const file of [
-      "births-counted.ts",
       // counted-moves.ts reads no ACS mover table since Pins family 29: its
       // rates are the country tier's, its arrivals from abroad the tier's month.
-      "modules/health.ts",
       // modules/moves.ts reads no world factor since F5 (Dec 7, 2026): a
       // move's rate is its life stage's, the world draw retired.
-      "school-outcomes.ts",
     ])
       expect(
         readFileSync(
@@ -609,13 +563,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       )?.openingEquityMinor;
     if (bank(a) !== undefined)
       expect(bank(a), `${where} row 17 credit:bank`).not.toBe(bank(b));
-    const key = a.placeMetadata.placeKey;
-    const share = (core: CoreState) =>
-      privateShareOf(undefined, key, core.seed);
-    expect(share(a), `${where} row 18`).not.toBe(
-      publishedPrivateShareOf(undefined, key),
-    );
-    expect(share(a), `${where} row 18`).not.toBe(share(b));
+    // The private share of a town's children is no draw at all: it is what
+    // its families chose (opening-private-tuition.test.ts).
     expect(worldPrivateTuitionAnnualUsd(a.seed), `${where} row 18`).not.toBe(
       worldPrivateTuitionAnnualUsd(b.seed),
     );
@@ -675,34 +624,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
   it("local news outlets and campaign prices (audit rows 26, 27)", () => {
     const apiA = coreAPI(a),
       apiB = coreAPI(b);
-    // Row 26: outlets of each kind across the states' counts (a town that has the whole state's share).
-    const places = Object.values(
-      (newsData as unknown as { places: Record<string, PlaceNews> }).places,
-    );
-    expect(places.length, where).toBeGreaterThan(0);
-    // A state's count is whole and most states hold a few stations, so two
-    // worlds' totals can coincide (Aunu'u, American Samoa, seed
-    // 0099ec5284330be1: 325 television stations in both); each kind's total
-    // differs from the published one, and the states' counts differ between
-    // worlds as a row.
-    for (const kind of ["newspaper", "television", "radio"] as const) {
-      const total = (read: (counts: PlaceNews) => number) =>
-        places.reduce((sum, counts) => sum + read(counts), 0);
-      expect(
-        total((c) => worldOutletCounts(a.seed, c, 1)[kind]),
-        `${where} ${kind} outlets across states: published`,
-      ).not.toBe(total((c) => Math.round(publishedOutletLevels(c, 1)[kind])));
-    }
-    const outletRow = (seed: string) =>
-      places
-        .map((c) => {
-          const n = worldOutletCounts(seed, c, 1);
-          return `${n.newspaper}/${n.television}/${n.radio}`;
-        })
-        .join();
-    expect(outletRow(a.seed), `${where} outlets: other world`).not.toBe(
-      outletRow(b.seed),
-    );
+    // Row 26 (outlets per state) is gone: a town's outlets are made by its
+    // own market (press worldOutletCounts), with no published count to differ from.
     // Row 27: every price the market sets; what the Postal Service or a law sets stays as published.
     const marketA: number[] = [],
       marketB: number[] = [];

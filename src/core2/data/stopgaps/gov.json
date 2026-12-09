@@ -456,11 +456,11 @@
     "kind": "missing-record",
     "file": "src/core2/data/laws/reach-group-a.json",
     "line": 447,
-    "whatItFakes": "Felony disenfranchisement takes each state's share of the voting-eligible population (The Sentencing Project, Locked Out 2024; the national share for D.C. and the territories the report omits) and half of it back where a restoration law is in force, instead of people's own records.",
+    "whatItFakes": "The restoration law's estimated reach (restoredVoterShare in src/core2/data/laws/reach-group-a-parameters.json) is half The Sentencing Project's national barred share, not the people the world's own records return to the rolls. Who is barred itself is read from the world's records (felonyDisenfranchisedShare, Dec 7, 2026).",
     "why": "People have no conviction or sentence records.",
     "addedBy": "OPUS-GOV (sub-agent A)",
     "addedAt": "2026-10-12",
-    "replacement": "GOV and PEOPLE: conviction and sentence records on people and counted residents; voting eligibility then reads each record.",
+    "replacement": "The restoration law's reach row counts the people its change returns from felonyDisenfranchisedShare's records (counted past convictions and released prison terms) instead of a share.",
     "status": "open"
   },
   {
@@ -469,7 +469,7 @@
     "file": "src/core2/data/laws/reach-group-a.json",
     "line": 617,
     "whatItFakes": "Child access prevention records the storage duty on every adult in a household with a child, not only gun owners.",
-    "why": "Gun ownership isn't recorded. Resolved Oct 16: each household keeps a firearm or not by its own draw against its state's survey rate (RAND 2020, `firearm-ownership.ts`), counted households by the same rate as a group, and the storage duty reaches only adults in owning households with a child.",
+    "why": "Gun ownership isn't recorded. Resolved Oct 16, and since Dec 8 each household keeps a firearm or not by its own pull (its place's crowding, its income fifth, its head's risk and the crime it met) against its own line (`firearm-ownership.ts`), counted groups in the share their own records give, and the storage duty reaches only adults in owning households with a child.",
     "addedBy": "OPUS-GOV (sub-agent A)",
     "addedAt": "2026-10-12",
     "replacement": "PEOPLE: firearm ownership on households (from survey rates by state, seeded per household at generation).",

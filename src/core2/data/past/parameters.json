@@ -254,40 +254,28 @@
       "citation": "Hazard ratios of 1.2 to 1.6 per standard deviation in the same studies."
     }
   },
-  "pastArrestShareBy18": {
-    "value": 0.159,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Brame, Turner, Paternoster and Bushway (2012), Cumulative prevalence of arrest from ages 8 to 23 in a national sample, Pediatrics 129(1):21-27 (NLSY97; abstract fetched Nov 12, 2026 from PubMed 22184650): \"By age 18, the in-sample cumulative arrest prevalence rate lies between 15.9% and 26.8%\". Arrests exclude minor traffic violations. The lower bound is taken.",
+  "pastArrestStrength": {
+    "value": 0.0208,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly a person's offending weight (their age band's arrest strength times their household's hardship, the live crime engine's own weights) builds their pull toward an arrest: arrests a year per unit of weight. Fitted once so a person at the national middle (hardship 1, reliability 0) is arrested by 23 at the lower bound Brame, Turner, Paternoster and Bushway (2012, Pediatrics 129(1):21-27, NLSY97) give, 30.2 percent; that share and their 15.9 percent by 18 are checks in tests (tests/src/core2/past-justice.test.ts), never values the game reads. The arrest age profile is the FBI's for all arrests, so first arrests come later in this world than in the study: about 11 percent by 18.",
     "spread": {
-      "low": 0.159,
-      "high": 0.268,
-      "unit": "share",
-      "citation": "The study's bounds at age 18."
+      "low": 0.0208,
+      "high": 0.0305,
+      "unit": "arrests a year per unit of offending weight",
+      "citation": "The study's bounds at age 23, 30.2 to 41.4 percent."
     }
   },
-  "pastArrestShareBy23": {
-    "value": 0.302,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Brame et al. (2012), same abstract: \"the in-sample age-23 prevalence rate must lie between 30.2% and 41.4%\" (if those with missing data are at least as likely to have been arrested as the observed cases). The lower bound is taken.",
-    "spread": {
-      "low": 0.302,
-      "high": 0.414,
-      "unit": "share",
-      "citation": "The study's bounds at age 23."
-    }
-  },
-  "pastFelonyConvictionShare": {
-    "value": 0.08,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Shannon, Uggen, Schnittker, Thompson, Wakefield and Massoglia (2017), The Growth, Scope, and Spatial Distribution of People With Felony Records in the United States, 1948-2010, Demography 54(5) (abstract fetched Nov 12, 2026 from PubMed 28895078): \"people with felony convictions account for 8 % of all adults\". Read here as the share of those arrested by 23 who are convicted, 0.08 over pastArrestShareBy23.",
+  "pastConvictionPerArrest": {
+    "value": 0.0986,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much each arrest on a person's record adds to the pull toward a felony conviction (a court weighs the record, and a longer record is charged and sentenced harder). Fitted once so that, at the arrest strength over adult lives from 18 to 80, the share of adults with a felony conviction lands near Shannon, Uggen, Schnittker, Thompson, Wakefield and Massoglia (2017, Demography 54(5)): 8 percent of adults; that share is a check in tests, never a value the game reads.",
     "spread": {
       "low": 0.06,
-      "high": 0.1,
-      "unit": "share of all adults",
-      "citation": "A quarter either side; the study's estimate is for 2010."
+      "high": 0.15,
+      "unit": "pull per arrest on record",
+      "citation": "Shannon et al. 2017's range across states and years."
     }
   },
   "pastConvictionLagYears": {
@@ -302,16 +290,16 @@
       "citation": "A quarter year to two years."
     }
   },
-  "pastPrisonShare": {
-    "value": 0.03,
-    "role": "level",
-    "tag": "SOURCED",
-    "citation": "Shannon et al. (2017), The Growth, Scope, and Spatial Distribution of People With Felony Records in the United States, 1948-2010, Demography 54(5) (abstract fetched Nov 12, 2026 from PubMed 28895078): \"We estimate that 3 % of the total U.S. adult population ... has ever been to prison\". Read here as the share of the convicted who went to prison, 0.03 over pastFelonyConvictionShare.",
+  "pastPrisonPerArrest": {
+    "value": 0.345,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How much each arrest a convicted person had adds to the pull toward a prison term rather than probation or jail. Fitted once so that, with the arrest and conviction strengths, the share of adults ever in prison lands near Shannon et al. (2017, Demography 54(5)): 3 percent; that share is a check in tests, never a value the game reads.",
     "spread": {
-      "low": 0.02,
-      "high": 0.04,
-      "unit": "share of all adults",
-      "citation": "A third either side; the study's estimate is for 2010."
+      "low": 0.2,
+      "high": 0.6,
+      "unit": "pull per arrest on record",
+      "citation": "Shannon et al. 2017's range across states and years."
     }
   },
   "pastPrisonTermYears": {
@@ -326,36 +314,41 @@
       "citation": "One to five years."
     }
   },
-  "pastHospitalStayShare18to44": {
-    "value": 0.058,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 18-44 years: none 94.2 percent, so 5.8 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayShare45to64": {
-    "value": 0.077,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 45-64 years: none 92.3 percent, so 7.7 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayShare65Plus": {
-    "value": 0.167,
-    "tag": "SOURCED",
-    "citation": "National Center for Health Statistics, Summary Health Statistics: National Health Interview Survey, 2018, Table P-10a (fetched Nov 11, 2026, https://ftp.cdc.gov/pub/HEALTH_STATISTICS/NCHS/NHIS/SHS/2018_SHS_Table_P-10.pdf): share with one or more overnight hospital stays in the past 12 months, 65 years and over: none 83.3 percent, so 16.7 percent had one or more. Stays for childbirth are included and emergency-room nights excluded; read with pastHospitalStayNotBirthShare.",
-    "role": "coefficient"
-  },
-  "pastHospitalStayNotBirthShare": {
-    "value": 0.851,
+  "pastHospitalStayPullPerYear": {
+    "value": 0.0023,
     "tag": "ESTIMATED",
-    "citation": "The share of overnight hospital stays not for childbirth, taken as men's age-adjusted share with a stay over everyone's (6.3 over 7.4 percent; same table: male none 93.7, total none 92.6), since the table counts childbirth stays and no pregnancy is told (owner, Oct 20).",
-    "estimatedFrom": "NHIS 2018 Table P-10a, sex rows; women's excess is mostly childbirth at ages 18 to 44, applied here to every age.",
+    "role": "coefficient",
+    "citation": "The yearly pull toward a night in hospital that every adult carries at the adult age, whatever conditions they hold (an injury, a sudden illness): it grows with age at pastHospitalStayLogPerYearOfAge, and each adult condition held adds pastHospitalStayPullPerCondition; a pull that reaches the person's own seeded line is a stay (past-health.ts). Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
     "spread": {
-      "low": 0.75,
-      "high": 1,
-      "unit": "share",
-      "citation": "From all stays (1) to a quarter less."
-    },
-    "role": "coefficient"
+      "low": 0.001,
+      "high": 0.005,
+      "unit": "pull a year",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
+  },
+  "pastHospitalStayLogPerYearOfAge": {
+    "value": 0.058,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How fast every adult's own pull toward a night in hospital grows with age: its log per year past the adult age. Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.045,
+      "high": 0.07,
+      "unit": "log pull per year of age",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
+  },
+  "pastHospitalStayPullPerCondition": {
+    "value": 0.13,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The yearly pull toward a night in hospital that each adult condition a person holds that year adds (heart disease, cancer, COPD, stroke, diabetes, a substance use disorder: the health engine's condition pack). Fitted Dec 8, 2026 with the other hospital-stay strengths over the full adults of ten drawn places (seeds h01 to h10 of a hospital draw, all 56 places eligible; about 8,800 adults), each with the adult conditions they hold by the health engine's condition pack, so the yearly share of adults with an overnight stay not for childbirth lands near the National Health Interview Survey's by age (NCHS Summary Health Statistics 2018, Table P-10a: 5.8, 7.7 and 16.7 percent at 18 to 44, 45 to 64 and 65 and over, less childbirth stays). Those shares are a band in tests/src/core2/past-hospital-stays.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.1,
+      "high": 0.16,
+      "unit": "pull a year per condition held",
+      "citation": "The fit's range over subsets of the drawn places."
+    }
   },
   "pastSessionMinimumPeople": {
     "value": 30,

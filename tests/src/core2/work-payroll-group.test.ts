@@ -1,6 +1,7 @@
 import { resolveSavedTraceV1 } from "../../../src/core2/saved-trace-v1";
 /** Additive actual attendance/cash fixtures. UNEXECUTED by the source-only author. */
 import { describe, expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { DEFAULT_DATA } from "../../../src/core2/data";
 import { parameter as p } from "../../../src/core2/parameters";
 import { advanceDate } from "../../../src/core2/calendar";
@@ -240,7 +241,7 @@ function earn(
       {
         definition,
         targetId: id,
-        availableHours: p("hoursPerDay") - p(cfg.sleepReserveParameter),
+        availableHours: p("hoursPerDay") - sleepHoursOf(f.core, worker),
         effortHours: p("one"),
       },
     ]);
