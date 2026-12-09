@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parameter as p } from "../../../src/core2/parameters";
 import { createLifeCore, advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
+import { actHours } from "../../../src/core2/day-hours";
 import {
   advancePlayerV1,
   resumePlayerV1,
@@ -377,7 +378,7 @@ describe("controlled player clock contracts", () => {
     expect(packet.kind).toBe("complete");
     expect(core.work.lastAttendanceByJob.get("job")?.absentMinutes).toBe(60);
   });
-  it("cites and guards the actual discretionary duration override instead of the longer action default", () => {
+  it("cites and guards the person's own act length", () => {
     const core = fresh();
     let packet = advancePlayerV1(core, {
       controlledPersonId: "worker",
@@ -388,10 +389,14 @@ describe("controlled player clock contracts", () => {
     if (packet.kind !== "choice")
       throw new Error("Expected discretionary choice");
     const rest = packet.offers.find((o) => o.actionId === "rest")!;
-    expect(rest.durationMinutes).toBe(p("restDayHours") * p("minutesPerHour"));
-    expect(rest.durationEvidence.effortParameter).toBe("restDayHours");
+    const restAct = core.data.actions.find((row) => row.id === "rest")!;
+    expect(rest.durationMinutes).toBe(
+      actHours(coreAPI(core), core.people.get("worker")!, restAct) *
+        p("minutesPerHour"),
+    );
+    expect(rest.durationEvidence.effortParameter).toBe("restHours");
     const before = boundary(core),
-      actual = core.data.parameters.restDayHours!;
+      actual = core.data.parameters.restOpenDayShare!;
     const previous = actual.value;
     try {
       actual.value += p("one");

@@ -9,7 +9,6 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import filingDeadlines from "../../../src/core2/data/elections/filing-deadlines.json" with { type: "json" };
 import cycles from "../../../src/core2/data/elections/municipal-cycles.json" with { type: "json" };
-import felony from "../../../src/core2/data/elections/felony-disenfranchisement.json" with { type: "json" };
 import termStarts from "../../../src/core2/data/elections/term-starts.json" with { type: "json" };
 import recallUnresolved from "../../../src/core2/data/elections/recall-threshold-unresolved.json" with { type: "json" };
 import tieRules from "../../../data/research/elections/tie-rules-2026.json" with { type: "json" };
@@ -23,7 +22,10 @@ import { breakElectionTie } from "../../../src/core2/election-ties";
 import {
   felonyDisenfranchisedShare,
   barredFromVoting,
+  prisonPartOfBarredShare,
 } from "../../../src/core2/law-reach/group-a-voting";
+import { incarceratedMayVote } from "../../../src/core2/justice-parameters";
+import { placeStateKey } from "../../../src/core2/place-map";
 import { municipalRulePackFor } from "../../../src/core2/gov-rules/municipal-election-rule-packs";
 import { FILING_LEAD_DAYS } from "../../../src/core2/gov-rules/town-election-calendar";
 import {
@@ -765,11 +767,17 @@ describe(`election law from data (place ${drawn.name}, ${drawn.state}, seed ${se
     expect(methodAt(line + 1), state).toBe(rule.method);
   });
 
-  it("felony disenfranchisement is the state's own share; no named person is barred without a record", () => {
+  it("felony disenfranchisement is the world's own records; no named person is barred without a record", () => {
     const core = worldIn(drawn.key);
     const api = coreAPI(core) as CoreAPI;
-    const own = (felony.states as Record<string, number>)[drawn.state];
-    expect(felonyDisenfranchisedShare(api)).toBe(own ?? felony.nationalShare);
+    const share = felonyDisenfranchisedShare(api);
+    // The town's own counted adults barred by their records, never fewer than
+    // those held in its prison rooms. The Sentencing Project's highest state
+    // share in 2024 (about 10 percent) is a band here, never a value read.
+    expect(share).toBeGreaterThanOrEqual(prisonPartOfBarredShare(api));
+    expect(share).toBeLessThan(0.15);
+    if (incarceratedMayVote(api, placeStateKey(drawn.key) ?? "").may)
+      expect(share).toBe(0);
     expect(barredFromVoting(api, [...core.people.keys()][0]!)).toBe(false);
   });
 

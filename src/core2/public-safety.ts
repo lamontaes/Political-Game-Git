@@ -2,8 +2,9 @@
  * Ordinary crime, courts, jail and prison, firearm laws, civilian oversight
  * and fire service for the town, at both tiers (one model, two tiers). Once a
  * month the crimes the crime engine recorded and the police were told of
- * (its month record for the town) become expected arrests by offense, at
- * each offense's clearance rate and the police the town's lines fund, shared
+ * (its month record for the town) become expected arrests by offense: the
+ * share cleared rises with the police hours the town's lines pay (the patrol
+ * engine's month row) for each crime reported that month, shared
  * across age bands in proportion to the recorded ages of every person. The
  * cases are filed, decided and served in the justice engine (one case and
  * sentence engine, engine map E13); this engine brings the arrests, posts and
@@ -12,7 +13,8 @@
  * custody, stand-your-ground and the duty to retreat pick which self-defense
  * claims end at charging, and the sentence is jail or prison paid for by the
  * county or state treasury. Firearm laws reach the households that keep a
- * gun (the state's survey rate), their compliance costs and permit fees move
+ * gun (each household's own pull from its place, money, head and the crime it
+ * met, firearm-ownership.ts), their compliance costs and permit fees move
  * through the journal, the oversight board costs the city, immigration
  * partnership holds arrested noncitizens for agents, and the police, fire and
  * corrections lines set how much service the departments give.
@@ -20,12 +22,11 @@
  * Minor quality-of-life offenses (disorderly conduct, drunkenness, liquor law
  * violations, loitering, vagrancy and drug possession) are six more streams,
  * one per category: police start them, so no victimization stands behind
- * them. Their count is the state's real 2024 arrest rate for each category
- * times the outcome web's factor for the place, and that factor is the police
- * staffing the town's budget line funds, read through the sized
- * police-to-low-level-arrests link (`webReach`). A larger force makes more of
- * these arrests; a cut makes fewer. Every category takes the same ages and
- * case outcomes (see low-level-offenses.ts for the rates).
+ * them. Their count is each category's strength times the police hours the
+ * town's lines pay (the patrol engine's month row) times the town's own
+ * minor-offending weight per resident (its people by age): more police time
+ * makes more of these arrests, a cut fewer, and a younger town has more.
+ * Every category takes the same ages and case outcomes.
  *
  * Every application is recorded with `lawApplied` where the engine reads
  * the law. Nothing here is rolled: counts come from rates and the person's
@@ -39,12 +40,24 @@ import { fundOf } from "./modules/residents";
 import { isNoncitizen } from "./modules/people";
 import { citizenShareOf } from "./modules/voting";
 import {
-  householdOwnsFirearm,
-  firearmOwnershipRate,
+  carryPull,
+  countedGroupGuns,
+  handgunBuyPull,
+  householdKeepPull,
+  ownLine,
+  personCarryPull,
+  RISK_TRAIT,
 } from "./firearm-ownership";
 import { transfer, transferSplit } from "./budgets-treasury";
-import { justiceParameter } from "./justice-law";
-import { lowLevelRates } from "./low-level-offenses";
+import { dispositionDays, justiceParameter } from "./justice-law";
+import {
+  countedEvidence,
+  countedSentence,
+  countedVerdict,
+  dangerHeldShare,
+  priorArrests,
+  type CountedSentence,
+} from "./justice-counted";
 import { END_CASH_BAIL } from "./justice-pretrial";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
 import type { ModuleRow } from "./module-data";
@@ -59,9 +72,14 @@ import {
 } from "./modules/budgets";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
 import { awaitedRateOf, sizeIn, WEB_LINKS } from "./outcome-web-model";
-import { webReach } from "./outcome-web-reach";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
-import { latestCrimeMonth, type CrimeMonth } from "./modules/crime";
+import {
+  CRIME_TYPES,
+  latestCrimeMonth,
+  type CrimeMonth,
+} from "./modules/crime";
+import { patrolMonth } from "./patrol-reads";
+import { patrolToday } from "./modules/police-patrol";
 import {
   countedCases,
   countedCustodyServing,
@@ -72,6 +90,13 @@ import {
   type CountedFacility,
 } from "./modules/justice";
 import { residentsRuntime } from "./modules/residents";
+import {
+  authorizedOfficers,
+  clearedShare,
+  fundedPoliceHours,
+} from "./police-clearance";
+import { ownedHomes } from "./housing-reads";
+import { MORTGAGE_PREFIX } from "./housing-mortgages";
 import type { CoreAPI, CoreState, PersonId, Source } from "./types";
 
 export const PUBLIC_SAFETY_MODULE_ID = "core2-public-safety-v1";
@@ -101,6 +126,8 @@ export function safetyParameter(key: string): number {
   return row.value;
 }
 const BANDS = parameters.ageProfile.bands;
+/** The minor-offense categories and each one's arrests per patrol hour at a minor-offending weight of one per resident. */
+export const LOW_LEVEL_CATEGORIES = parameters.lowLevelArrests.categories;
 /** Each age band's arrest ratio for the minor offenses, aligned with `BANDS`. */
 const LOW_LEVEL_RATIOS: readonly number[] =
   parameters.ageProfile.lowLevel.ratios;
@@ -125,10 +152,8 @@ const OFFENSES = [
 /**
  * The minor offenses police start themselves: disorderly conduct,
  * drunkenness, liquor law violations, loitering, vagrancy and drug possession.
- * The web keeps their arrests per 1,000 residents a year, from the state's
- * real rates added together, moved by the police staffing link.
+ * Public safety makes them from the police hours and the town's people.
  */
-export const LOW_LEVEL_MEASURE = "justice.low-level-arrests";
 const LOW_LEVEL = "lowlevel" as const;
 type OffenseKey = (typeof OFFENSES)[number]["key"] | typeof LOW_LEVEL;
 
@@ -232,6 +257,8 @@ export interface FullPerson {
   readonly band: number;
   readonly noncitizen: boolean;
   readonly gunHome: boolean;
+  /** The household's pull toward keeping a gun (firearm-ownership.ts). */
+  readonly keepPull: number;
   readonly childHome: boolean;
 }
 
@@ -244,7 +271,7 @@ export interface GroupCensus {
   readonly nonCitizen: number[];
   readonly people: number;
   readonly households: number;
-  /** Adults aged 21 and older, 18 to 20, and young people, before the gun-home rate. */
+  /** Adults aged 21 and older, 18 to 20, and young people, before the gun-home share. */
   readonly adults21: number;
   readonly adults18to20: number;
   readonly childHouseholds: number;
@@ -252,12 +279,18 @@ export interface GroupCensus {
   readonly youthTeens: number;
   /** What the group's people hold, in minor units. */
   readonly cash: number;
+  /** How the group's households hold their homes (counted-groups tenure). */
+  readonly tenure: string;
+  /** The group's pull toward keeping a gun, the share of its households that do, the crime met per household and its monthly income per adult (firearm-ownership.ts). */
+  readonly keepPull: number;
+  readonly gunShare: number;
+  readonly victimizationsPerHousehold: number;
+  readonly monthlyIncomePerAdult: number;
 }
 
 export interface Census {
   readonly placeId: string;
   readonly stateKey: string;
-  readonly gunRate: number;
   readonly full: FullPerson[];
   readonly groups: GroupCensus[];
   readonly people12: number;
@@ -301,7 +334,8 @@ export function takeCensus(api: CoreAPI): Census {
     households += 1;
     const ages = ids.map((id) => ageOn(core.people.get(id)!.birthDate, date));
     const childHome = ages.some((a) => a < safetyParameter("childAgeBelow"));
-    const gunHome = householdOwnsFirearm(api, householdId, chain.stateKey);
+    const keepPull = householdKeepPull(api, householdId);
+    const gunHome = keepPull >= ownLine(api, `firearms:${householdId}`);
     ids.forEach((id, i) => {
       residents += 1;
       const age = ages[i]!;
@@ -318,12 +352,14 @@ export function takeCensus(api: CoreAPI): Census {
         band,
         noncitizen: isNoncitizen(core.seed, id, citizenShare),
         gunHome,
+        keepPull,
         childHome,
       });
     });
   }
   // Counted groups: each member's packed age, weighted by their household.
   const groups = new Map<number, GroupCensus>();
+  const guns = countedGroupGuns(api, placeId);
   const rt = residentsRuntime(core);
   if (rt) {
     const store = rt.store;
@@ -347,6 +383,14 @@ export function takeCensus(api: CoreAPI): Census {
           youth: 0,
           youthTeens: 0,
           cash: 0,
+          tenure: store.groups[h.group]!.tenure,
+          keepPull: guns.get(store.groups[h.group]!.id)?.keepPull ?? 0,
+          gunShare: guns.get(store.groups[h.group]!.id)?.share ?? 0,
+          victimizationsPerHousehold:
+            guns.get(store.groups[h.group]!.id)?.victimizationsPerHousehold ??
+            0,
+          monthlyIncomePerAdult:
+            guns.get(store.groups[h.group]!.id)?.monthlyIncomePerAdult ?? 0,
         };
         groups.set(h.group, g);
       }
@@ -387,7 +431,6 @@ export function takeCensus(api: CoreAPI): Census {
   return {
     placeId,
     stateKey: chain.stateKey,
-    gunRate: firearmOwnershipRate(chain.stateKey),
     full,
     groups: [...groups.values()],
     people12,
@@ -539,13 +582,21 @@ export interface SafetyMonth {
   /** The town and day the month stands for (the outcome web reads engine rows by place). */
   readonly placeId: string;
   readonly date: string;
-  /** Sworn officers per 1,000 residents: the state's recorded rate times the town's police service. */
+  /** Officers per 1,000 residents: the people the town's police line employs (the patrol engine's row). */
   readonly officersPer1000: number;
   readonly arrests: number;
-  /** The minor-offense arrests among them, the rate they were made at and the web month row that rate stood on. */
+  /**
+   * The police hours the town's police are paid for this month (the patrol
+   * engine's month row: its staff's hours, limited by what the lines in force
+   * pay), its row id, and those hours per crime reported to police this
+   * month: what the clearance of each reported crime stands on.
+   */
+  readonly patrolHours: number;
+  readonly patrolRecordId: string;
+  readonly hoursPerReport: number;
+  /** The minor-offense arrests among them, and the rate they were made at (arrests per 1,000 residents a year). */
   readonly lowLevelArrests: number;
   readonly lowLevelRatePer1000: number;
-  readonly lowLevelWebId: string;
   readonly juvenileCases: number;
   readonly detained: number;
   readonly convicted: number;
@@ -573,6 +624,8 @@ interface Carry {
   readonly arrest: Readonly<Record<string, number>>;
   readonly permit: number;
   readonly buy: number;
+  /** A young adult whose handgun pull reached their line: bought, or refused under an age limit. */
+  readonly bought?: boolean;
   readonly fire: number;
   readonly storage: boolean;
   readonly holder: boolean;
@@ -593,11 +646,13 @@ const carryOf = (api: CoreAPI, id: string): Carry =>
 
 interface Tally {
   arrests: number;
-  /** Of those, the minor offenses (the state's rate times the web's police factor). */
+  patrolHours: number;
+  patrolRecordId: string;
+  hoursPerReport: number;
+  /** Of those, the minor offenses (each category's strength times the police hours and the town's minor-offending weight). */
   lowLevelArrests: number;
   /** The rate they were made at, arrests per 1,000 residents a year, and the web month it stood on. */
   lowLevelRatePer1000: number;
-  lowLevelWebId: string;
   juvenileCases: number;
   detained: number;
   convicted: number;
@@ -635,6 +690,12 @@ function namedResidents(api: CoreAPI, census: Census): GroupCensus {
     youth: 0,
     youthTeens: 0,
     cash,
+    tenure: "none",
+    // No gun rule reads this case-flow group: its people are the full ones.
+    keepPull: 0,
+    gunShare: 0,
+    victimizationsPerHousehold: 0,
+    monthlyIncomePerAdult: 0,
   };
 }
 
@@ -655,9 +716,11 @@ export function runSafetyMonth(api: CoreAPI): void {
   ]);
   const tally: Tally = {
     arrests: 0,
+    patrolHours: 0,
+    patrolRecordId: "",
+    hoursPerReport: 0,
     lowLevelArrests: 0,
     lowLevelRatePer1000: 0,
-    lowLevelWebId: "",
     juvenileCases: 0,
     detained: 0,
     convicted: 0,
@@ -666,7 +729,7 @@ export function runSafetyMonth(api: CoreAPI): void {
     detainerHolds: 0,
   };
   resolveDue(api, month, tally);
-  arrest(api, census, month, police, tally);
+  arrest(api, census, month, tally);
   serveTerms(api, month, corrections, tally);
   firearms(api, census);
   oversight(api, census);
@@ -680,7 +743,12 @@ export function runSafetyMonth(api: CoreAPI): void {
     month,
     placeId: census.placeId,
     date: core.date,
-    officersPer1000: officersPer1000(census.stateKey, police),
+    officersPer1000: officersPer1000(
+      api,
+      census.placeId,
+      census.residents,
+      month,
+    ),
     ...tally,
     policeService: police.ratio,
     correctionsService: corrections.ratio,
@@ -694,32 +762,44 @@ export function runSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-/** The officers the town's police lines fund per 1,000 residents: the state's recorded rate, scaled by the lines against where they began the year. */
-function officersPer1000(stateKey: string, police: Service): number {
-  return (
-    awaitedRateOf("police.officers-per-1000", stateKey).value * police.ratio
-  );
+/** The world's own officers per 1,000 residents: the officers the town's police lines pay for (the patrol engine's month row, or today's police where none stands yet). */
+function officersPer1000(
+  api: CoreAPI,
+  placeId: string,
+  residents: number,
+  month: string,
+): number {
+  if (residents <= 0) return 0;
+  const patrol = patrolMonth(api, placeId, month) ?? patrolToday(api, placeId);
+  return (authorizedOfficers(patrol) * 1000) / residents;
 }
 
 /**
- * The opening month's row: no line has changed yet, so the town's police
- * stand at the state's recorded rate. The outcome web reads this as the
- * level every later change is measured from.
+ * The opening month's row: the town's police stand at the officers its own
+ * police line employs, and no minor arrest has been made yet. The outcome web
+ * reads this as the level every later change is measured from.
  */
 export function openingSafetyMonth(api: CoreAPI): void {
   if (!api.state.modules.has(LAWS_MODULE_ID)) return;
   const chain = lawChain(api);
+  const census = takeCensus(api);
   table(api, "months").put({
     id: `safety:opening`,
     month: monthOf(api.state.date),
     placeId: chain.townPlaceId,
     date: api.state.date,
-    officersPer1000: awaitedRateOf("police.officers-per-1000", chain.stateKey)
-      .value,
+    officersPer1000: officersPer1000(
+      api,
+      chain.townPlaceId,
+      census.residents,
+      monthOf(api.state.date),
+    ),
     arrests: 0,
+    patrolHours: 0,
+    patrolRecordId: "",
+    hoursPerReport: 0,
     lowLevelArrests: 0,
-    lowLevelRatePer1000: awaitedRateOf(LOW_LEVEL_MEASURE, chain.stateKey).value,
-    lowLevelWebId: "",
+    lowLevelRatePer1000: 0,
     juvenileCases: 0,
     detained: 0,
     convicted: 0,
@@ -736,8 +816,7 @@ export function openingSafetyMonth(api: CoreAPI): void {
   } satisfies SafetyMonth as unknown as ModuleRow);
 }
 
-const cleared = (o: OffenseKey) => safetyParameter(`cleared${cap(o)}`);
-const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+export { clearedShare };
 
 /** The age at which adult court begins: raised where the juvenile age law is in force. */
 function adultCourtAge(api: CoreAPI): { age: number; lawId: string | null } {
@@ -761,56 +840,55 @@ interface Stream {
   readonly ratios: readonly number[];
   readonly weight: number;
   /** What the count was read from, kept on each case (only the minor offenses read the web). */
-  readonly read?: { readonly webRecordId: string; readonly officers: number };
+  readonly read?: {
+    readonly patrolRecordId: string;
+    readonly officers: number;
+  };
   /** The crime engine's month record an offense with a victim followed. */
   readonly crimeRecordId?: string;
 }
 
 /**
  * The minor offenses this month, one stream per category. Police start these
- * arrests, so there is no victimization to clear: the count is the state's
- * real 2024 rate (a check on the total) times the web's factor for the place,
- * which the sized police-to-low-level-arrests link moves with the officers per
- * 1,000 the police lines fund. The web holds one rate for the six categories
- * together; each category gets its own share of it, its real rate in the state
- * over the six added up, so the streams add to the web's month exactly. The
- * case flow reads the factor and the web month row it stands on here, the
- * moment it records the month's arrests.
+ * arrests, so there is no victimization to clear: each category's count is
+ * its strength times the police hours the town's lines paid this month (the
+ * patrol engine's row) times the town's minor-offending weight per resident
+ * (each age band's ratio times the people in it, both tiers). A raised line
+ * that hires officers makes more of these arrests, a cut fewer, and a younger
+ * town has more; no published rate is read.
  */
 function lowLevelStreams(
   api: CoreAPI,
   census: Census,
-  police: Service,
+  month: string,
   tally: Tally,
 ): Stream[] {
-  const reach = webReach(api, census.placeId, LOW_LEVEL_MEASURE);
-  const rate =
-    awaitedRateOf(LOW_LEVEL_MEASURE, census.stateKey).value * reach.factor;
-  tally.lowLevelRatePer1000 = rate;
-  tally.lowLevelWebId = reach.recordId ?? "";
   const weight = LOW_LEVEL_RATIOS.reduce(
     (n, ratio, i) => n + ratio * census.bandTotals[i]!,
     0,
   );
-  const rates = lowLevelRates(census.stateKey);
-  const all = rates.reduce((n, r) => n + r.ratePer1000, 0);
-  if (weight <= 0 || all <= 0) return [];
+  if (weight <= 0 || census.residents <= 0 || tally.patrolHours <= 0) {
+    tally.lowLevelRatePer1000 = 0;
+    return [];
+  }
+  const perResident = weight / census.residents;
   const read = {
-    webRecordId: reach.recordId ?? "",
-    officers: officersPer1000(census.stateKey, police),
+    patrolRecordId: tally.patrolRecordId,
+    officers: officersPer1000(api, census.placeId, census.residents, month),
   };
-  return rates.map((r) => ({
+  const streams = LOW_LEVEL_CATEGORIES.map((c) => ({
     key: LOW_LEVEL,
-    category: r.category.key,
+    category: c.key,
     violent: false,
-    expected:
-      (rate * (r.ratePer1000 / all) * census.residents) /
-      1000 /
-      safetyParameter("monthsPerYear"),
+    expected: c.perPatrolHour * tally.patrolHours * perResident,
     ratios: LOW_LEVEL_RATIOS,
     weight,
     read,
   }));
+  const all = streams.reduce((n, st) => n + st.expected, 0);
+  tally.lowLevelRatePer1000 =
+    (all * safetyParameter("monthsPerYear") * 1000) / census.residents;
+  return streams;
 }
 
 /** The crime engine's record of the town's month, when it has made one. */
@@ -828,7 +906,6 @@ function arrest(
   api: CoreAPI,
   census: Census,
   month: string,
-  police: Service,
   tally: Tally,
 ): void {
   const court = adultCourtAge(api);
@@ -857,22 +934,29 @@ function arrest(
   // The crimes the crime engine recorded this month and the police were told
   // of; a month it has not recorded (no web month for the town) brings none.
   const crimes = crimeMonthOf(api, census.placeId, month);
-  const service = Math.pow(
-    police.ratio,
-    safetyParameter("policeServiceElasticity"),
-  );
+  // The police time the lines paid this month (the patrol engine's row, on
+  // the 5th), spread over every crime reported to police: a place with no
+  // police hours clears nothing.
+  const patrol = patrolMonth(api, census.placeId, month);
+  const reports = crimes
+    ? CRIME_TYPES.reduce((n, type) => n + crimes.types[type].reported, 0)
+    : 0;
+  tally.patrolHours = fundedPoliceHours(patrol);
+  tally.patrolRecordId = patrol?.id ?? "";
+  tally.hoursPerReport = reports ? tally.patrolHours / reports : 0;
   if (crimes)
     for (const offense of OFFENSES)
       streams.push({
         key: offense.key,
         violent: offense.violent,
         expected:
-          crimes.types[offense.crime].reported * cleared(offense.key) * service,
+          crimes.types[offense.crime].reported *
+          clearedShare(offense.key, tally.hoursPerReport),
         ratios: BANDS.map((b) => b.ratio),
         weight: weightTotal,
         crimeRecordId: crimes.id,
       });
-  streams.push(...lowLevelStreams(api, census, police, tally));
+  streams.push(...lowLevelStreams(api, census, month, tally));
   for (const {
     key,
     category,
@@ -935,6 +1019,7 @@ function arrest(
           syg,
           bailLaw,
           juvenileLaw: court.lawId,
+          evidence: countedEvidence(key, tally.hoursPerReport),
         }),
       );
     }
@@ -952,14 +1037,70 @@ function arrest(
   courtCosts(api, cases);
 }
 
-/** Days a jail term runs for an offense: the minor offenses are misdemeanors, with shorter terms than a felony's. */
-const jailDays = (offense: OffenseKey) =>
-  safetyParameter(
-    offense === LOW_LEVEL ? "jailSentenceDays.lowlevel" : "jailSentenceDays",
+/** Months from filing to disposition: the state's time to disposition, the one the person path reads. */
+const dueMonths = (api: CoreAPI) =>
+  Math.max(
+    1,
+    Math.round(
+      dispositionDays(api, lawChain(api).stateKey).days /
+        safetyParameter("daysPerMonth"),
+    ),
   );
 
-const dueMonths = (offense: OffenseKey) =>
-  Math.max(1, Math.round(safetyParameter(`dispositionMonths.${offense}`)));
+/** The middle age of a band, for reading a record by age. */
+const bandAge = (band: number) =>
+  (BANDS[band]!.from + Math.min(BANDS[band]!.below, BANDS[band]!.from + 30)) /
+  2;
+
+/**
+ * What one case costs the treasuries: the court's own cost per case, and the
+ * jail, prison or placement days its convictions serve, by the case's own
+ * evidence, the defendants' money and record and the state's range.
+ */
+function caseCost(
+  api: CoreAPI,
+  offense: OffenseKey,
+  court: "adult" | "juvenile",
+  evidence: number,
+  cash: number,
+  band: number,
+): number {
+  const verdict = countedVerdict(api, evidence, cash);
+  const sentence = countedSentence(
+    api,
+    lawChain(api).stateKey,
+    offense,
+    priorArrests(api.state, bandAge(band)),
+    verdict.share,
+  );
+  const marginal = safetyParameter("marginalCostShare");
+  if (court === "juvenile")
+    return (
+      safetyParameter("juvenileCourtCostPerCaseMinor") +
+      verdict.share *
+        sentence.incarcerated *
+        placementDays(sentence) *
+        safetyParameter("juvenilePerDiemMinor") *
+        marginal
+    );
+  return (
+    safetyParameter("courtCostPerCaseMinor") +
+    verdict.share *
+      sentence.incarcerated *
+      ((1 - sentence.prison) *
+        sentence.jailDays *
+        safetyParameter("jailPerDiemMinor") +
+        sentence.prison *
+          sentence.prisonDays *
+          safetyParameter("prisonPerDiemMinor")) *
+      marginal
+  );
+}
+
+/** A juvenile placement's days: the term the court would set, wherever an adult would serve it. */
+const placementDays = (sentence: CountedSentence) =>
+  (1 - sentence.prison) * sentence.jailDays +
+  sentence.prison * sentence.prisonDays;
 
 /** The share of a group's defendants who cannot post bail: a sliding scale on what its people hold against the bail. */
 function unableToPost(api: CoreAPI, group: GroupCensus): number {
@@ -1060,6 +1201,7 @@ function batchCase(
     syg: string | null;
     bailLaw: string | null;
     juvenileLaw: string | null;
+    evidence: number;
   },
 ): CaseRow {
   const id = `case:${input.month}:${input.offense}${input.category ? `:${input.category}` : ""}:${input.court}:${input.band}`;
@@ -1068,9 +1210,19 @@ function batchCase(
   // base conviction share stands at (see resolveDue).
   let heldOnMoney = 0;
   const byId = new Map(census.groups.map((g) => [g.id, g]));
+  // What the defendants hold each: their groups' cash per person.
+  const cashPerDefendant =
+    input.count > 0
+      ? Object.entries(input.groups).reduce((n, [gid, k]) => {
+          const g = byId.get(gid);
+          return n + (g && g.people > 0 ? (k * g.cash) / g.people : 0);
+        }, 0) / input.count
+      : 0;
   if (input.court === "adult") {
+    // Where money bail has ended, a court holds a violent defendant for
+    // danger by their record: the band's share with a felony on it.
     const dangerous = input.violent
-      ? safetyParameter("dangerDetentionShare")
+      ? dangerHeldShare(api.state, bandAge(input.band))
       : 0;
     let avoided = 0;
     for (const [gid, n] of Object.entries(input.groups)) {
@@ -1081,7 +1233,7 @@ function batchCase(
       avoided += n * Math.max(0, cash - (input.bailLaw ? dangerous : cash));
     }
     if (input.bailLaw && avoided > 0) {
-      const days = dueMonths(input.offense) * safetyParameter("daysPerMonth");
+      const days = dueMonths(api) * safetyParameter("daysPerMonth");
       const perDiem =
         safetyParameter("jailPerDiemMinor") *
         safetyParameter("marginalCostShare");
@@ -1123,7 +1275,24 @@ function batchCase(
     for (const [gid, n] of Object.entries(input.groups)) {
       if (BANDS[input.band]!.from < safetyParameter("juvenileAgeDefault"))
         break;
-      const amountMinor = n * juvenileMinusAdultCost(input.offense);
+      const amountMinor =
+        n *
+        (caseCost(
+          api,
+          input.offense,
+          "juvenile",
+          input.evidence,
+          cashPerDefendant,
+          input.band,
+        ) -
+          caseCost(
+            api,
+            input.offense,
+            "adult",
+            input.evidence,
+            cashPerDefendant,
+            input.band,
+          ));
       added += amountMinor;
       lawApplied(api, {
         key: JUVENILE_AGE,
@@ -1149,6 +1318,7 @@ function batchCase(
   // to retreat, and the ones with no safe retreat where there is one.
   let count = input.count;
   if (input.court === "adult" && input.offense === "assault") {
+    api.stopgap("SG-JUSTICE-self-defense-shares");
     const claims = input.count * safetyParameter("forceClaimShare");
     const retreat = safetyParameter("retreatPossibleShare");
     const dismissed = claims * (input.syg ? 1 : 1 - retreat);
@@ -1160,7 +1330,15 @@ function batchCase(
       let spared = 0;
       for (const [gid, n] of Object.entries(input.groups)) {
         const amountMinor =
-          -(saved * (n / input.count)) * adultCaseCost(input.offense);
+          -(saved * (n / input.count)) *
+          caseCost(
+            api,
+            input.offense,
+            "adult",
+            input.evidence,
+            cashPerDefendant,
+            input.band,
+          );
         spared += amountMinor;
         lawApplied(api, {
           key: STAND_GROUND,
@@ -1195,32 +1373,15 @@ function batchCase(
     bailLawId: input.bailLaw ?? "",
     ...(input.read
       ? {
-          webRecordId: input.read.webRecordId,
+          patrolRecordId: input.read.patrolRecordId,
           officersPer1000: input.read.officers,
         }
       : {}),
     ...(input.crimeRecordId ? { crimeRecordId: input.crimeRecordId } : {}),
-    dueMonth: addMonths(input.month, dueMonths(input.offense)),
+    evidence: input.evidence,
+    cashPerDefendant,
+    dueMonth: addMonths(input.month, dueMonths(api)),
   };
-}
-
-/** What one juvenile case costs the treasuries beyond what the same adult case would. */
-function juvenileMinusAdultCost(offense: OffenseKey): number {
-  const adult =
-    safetyParameter("courtCostPerCaseMinor") +
-    safetyParameter(`convictedShare.${offense}`) *
-      safetyParameter(`incarceratedShare.${offense}`) *
-      jailDays(offense) *
-      safetyParameter("jailPerDiemMinor") *
-      safetyParameter("marginalCostShare");
-  const juvenile =
-    safetyParameter("juvenileCourtCostPerCaseMinor") +
-    safetyParameter("juvenileAdjudicatedShare") *
-      safetyParameter("juvenilePlacedShare") *
-      safetyParameter("juvenilePlacementDays") *
-      safetyParameter("juvenilePerDiemMinor") *
-      safetyParameter("marginalCostShare");
-  return juvenile - adult;
 }
 
 /** The county pays the added defense and prosecution cost of each case it files. */
@@ -1263,50 +1424,67 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
       [];
     let convicted: number;
     let reasons: Record<string, number | string> | undefined;
+    // The case's own records decide it (src/core2/justice-counted.ts): the
+    // evidence the police time built, what the defendants hold, their prior
+    // record and the state's range for the offense.
+    const evidence = c.evidence ?? countedEvidence(offense, 0);
+    const verdict = countedVerdict(api, evidence, c.cashPerDefendant ?? 0);
+    const priors = priorArrests(api.state, bandAge(c.band));
     if (c.court === "adult") {
       // pretrial-detention-to-conviction: a defendant held until the case is
       // decided is convicted at the released defendant's rate times one plus
-      // the link's size. The offense's base share was measured with the
-      // detention money bail brings, so the case is convicted at the base
-      // where it holds that many, and at fewer where the law held fewer.
+      // the link's size.
       const heldShare = c.count > 0 ? c.detained / c.count : 0;
-      const moneyShare =
-        c.count > 0 ? (c.heldOnMoney ?? c.detained) / c.count : 0;
-      const base = safetyParameter(`convictedShare.${offense}`);
       const detention = sizeIn(DETENTION_LINK, lawChain(api).stateKey);
-      const released = base / (1 + detention * moneyShare);
-      convicted = count * released * (1 + detention * heldShare);
+      convicted = Math.min(
+        count,
+        count * verdict.share * (1 + detention * heldShare),
+      );
+      const sentence = countedSentence(
+        api,
+        lawChain(api).stateKey,
+        offense,
+        priors,
+        verdict.share,
+      );
       reasons = {
         link: DETENTION_LINK.key,
-        baseShare: base,
+        ...verdict.reasons,
+        releasedShare: verdict.share,
         heldShare,
-        heldOnMoneyShare: moneyShare,
         detentionSize: detention,
-        releasedShare: released,
+        ...sentence.reasons,
       };
-      const incarcerated =
-        convicted * safetyParameter(`incarceratedShare.${offense}`);
-      const prison = incarcerated * safetyParameter(`prisonShare.${offense}`);
+      const incarcerated = convicted * sentence.incarcerated;
+      const prison = incarcerated * sentence.prison;
       terms.push(
         {
           facility: "jail",
           count: incarcerated - prison,
-          days: jailDays(offense),
+          days: sentence.jailDays,
         },
         {
           facility: "prison",
           count: prison,
-          days: safetyParameter("prisonSentenceDays"),
+          days: sentence.prisonDays,
         },
       );
       tally.convicted += convicted;
       tally.incarcerated += incarcerated;
     } else {
-      convicted = count * safetyParameter("juvenileAdjudicatedShare");
+      convicted = count * verdict.share;
+      const sentence = countedSentence(
+        api,
+        lawChain(api).stateKey,
+        offense,
+        priors,
+        verdict.share,
+      );
+      reasons = { ...verdict.reasons, ...sentence.reasons };
       terms.push({
         facility: "juvenile",
-        count: convicted * safetyParameter("juvenilePlacedShare"),
-        days: safetyParameter("juvenilePlacementDays"),
+        count: convicted * sentence.incarcerated,
+        days: placementDays(sentence),
       });
     }
     decideCountedCase(api, c.id, {
@@ -1317,14 +1495,6 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
     returnCountedBail(api, c);
   }
 }
-
-const adultCaseCost = (offense: OffenseKey) =>
-  safetyParameter("courtCostPerCaseMinor") +
-  safetyParameter(`convictedShare.${offense}`) *
-    safetyParameter(`incarceratedShare.${offense}`) *
-    jailDays(offense) *
-    safetyParameter("jailPerDiemMinor") *
-    safetyParameter("marginalCostShare");
 
 /** Jail and prison days the treasuries pay for this month, scaled to what the corrections line can house. */
 function serveTerms(
@@ -1503,8 +1673,6 @@ function firearms(api: CoreAPI, census: Census): void {
   const accounts = api.accounts();
   const outside = outsideOf(api);
   const state = govAt(api, ["state", "county"]);
-  const rate = census.gunRate;
-  const months = safetyParameter("monthsPerYear");
   // Child access prevention: the households with a gun and a child buy a lock.
   const cap = lawIdOf(api, CHILD_ACCESS);
   if (cap && outside) {
@@ -1520,7 +1688,7 @@ function firearms(api: CoreAPI, census: Census): void {
       people.set(p.id, price);
     }
     for (const g of census.groups) {
-      const target = g.childHouseholds * rate;
+      const target = g.childHouseholds * g.gunShare;
       const held =
         (
           table(api, "storage").get(`storage:${g.id}`) as unknown as
@@ -1565,7 +1733,7 @@ function firearms(api: CoreAPI, census: Census): void {
           target: "group",
           engine: PUBLIC_SAFETY_MODULE_ID,
           what: "storage-duty",
-          count: Math.max(1, Math.round(g.childHouseholds * rate)),
+          count: Math.max(1, Math.round(g.childHouseholds * g.gunShare)),
           amountMinor: amount,
         });
     }
@@ -1583,10 +1751,12 @@ function firearms(api: CoreAPI, census: Census): void {
       });
     }
   }
-  // Permit to carry: adults in gun homes apply, pay the state fee and the class.
+  // Permit to carry: an adult in a gun home who wants to carry, weighed
+  // against what the permit and its class cost against the household's own
+  // income, applies, pays the state fee and the class, and renews each term
+  // while they still want to carry.
   const permit = lawIdOf(api, CARRY_PERMIT);
   if (permit && state) {
-    const target = safetyParameter("permitHolderShare");
     const ramp = safetyParameter("permitRampShare");
     const renewal = 1 / safetyParameter("permitTermMonths");
     const fee = safetyParameter("permitFeeMinor");
@@ -1595,20 +1765,32 @@ function firearms(api: CoreAPI, census: Census): void {
     const groupTraining = new Map<number, number>();
     const groupCount = new Map<number, number>();
     for (const g of census.groups) {
-      const adults = g.adults21 * rate;
+      const adults = g.adults21 * g.gunShare;
+      const want =
+        1 -
+        Math.exp(
+          -carryPull(
+            0,
+            g.victimizationsPerHousehold,
+            fee + training,
+            g.monthlyIncomePerAdult,
+          ),
+        );
       const held =
         (
           table(api, "permits").get(`permits:${g.id}`) as unknown as
             { holders: number } | undefined
         )?.holders ?? 0;
-      const fresh = Math.max(0, (adults * target - held) * ramp);
-      const renewing = held * renewal;
+      const fresh = Math.max(0, (adults * want - held) * ramp);
+      // Holders who no longer want to carry let the permit lapse at renewal.
+      const lapsing = Math.max(0, held - adults * want) * renewal;
+      const renewing = (held - lapsing) * renewal;
       groupFees.set(g.index, (fresh + renewing) * fee);
       groupTraining.set(g.index, fresh * training);
       groupCount.set(g.index, adults);
       table(api, "permits").put({
         id: `permits:${g.id}`,
-        holders: held + fresh,
+        holders: held + fresh - lapsing,
       });
     }
     const personFees = new Map<PersonId, number>();
@@ -1616,17 +1798,31 @@ function firearms(api: CoreAPI, census: Census): void {
     const adultsFull = census.full.filter((p) => p.gunHome && p.age >= 21);
     for (const p of adultsFull) {
       const c = carryOf(api, p.id);
-      const want = c.holder ? renewal : target * ramp;
-      const owed = c.permit + want;
-      const apply = owed >= 1 - 1e-9;
+      const person = api.state.people.get(p.id);
+      if (!person) continue;
+      const wants =
+        personCarryPull(api, person, fee + training) >=
+        ownLine(api, `carry:${p.id}`);
+      if (!c.holder) {
+        if (!wants) continue;
+        table(api, "carry").put({
+          ...c,
+          permit: 0,
+          holder: true,
+        } as unknown as ModuleRow);
+        personFees.set(p.id, fee);
+        personTraining.set(p.id, training);
+        continue;
+      }
+      // A holder renews once a term, if they still want to carry.
+      const owed = c.permit + renewal;
+      const due = owed >= 1 - 1e-9;
       table(api, "carry").put({
         ...c,
-        permit: apply ? owed - 1 : owed,
-        holder: c.holder || apply,
+        permit: due ? owed - 1 : owed,
+        holder: !due || wants,
       } as unknown as ModuleRow);
-      if (!apply) continue;
-      personFees.set(p.id, fee);
-      if (!c.holder) personTraining.set(p.id, training);
+      if (due && wants) personFees.set(p.id, fee);
     }
     const source = sourceOf(
       api,
@@ -1668,7 +1864,7 @@ function firearms(api: CoreAPI, census: Census): void {
           amountMinor: paidFees.groups.get(g.index) ?? 0,
         });
       // Adults under 21 may not hold a permit: the refusal is the application.
-      const young = g.adults18to20 * rate;
+      const young = g.adults18to20 * g.gunShare;
       if (young > 0)
         lawApplied(api, {
           key: CARRY_PERMIT,
@@ -1691,15 +1887,19 @@ function firearms(api: CoreAPI, census: Census): void {
         amountMinor: amount,
       });
   }
-  // Handgun purchase age: young adults in gun homes buy from private sellers
-  // where no age limit applies; where one does, the sale is refused.
+  // Handgun purchase age: a young adult in a gun home is pulled toward a
+  // handgun of their own over the years from 18 to 21, by their household's
+  // pull and their own risk, and buys from a private seller when the pull
+  // reaches their own line; where an age limit applies, the sale is refused.
   const age = lawIdOf(api, HANDGUN_AGE);
   const price = safetyParameter("handgunPriceMinor");
-  const perMonth = safetyParameter("handgunPurchaseRate") / months;
+  const windowMonths = safetyParameter("handgunBuyWindowMonths");
   const groups = new Map<number, number>();
   const people = new Map<PersonId, number>();
   for (const g of census.groups) {
-    const buyers = g.adults18to20 * rate * perMonth;
+    // Each young adult who will buy does so once in the window.
+    const willBuy = 1 - Math.exp(-handgunBuyPull(g.keepPull, 0));
+    const buyers = (g.adults18to20 * g.gunShare * willBuy) / windowMonths;
     if (buyers <= 0) continue;
     if (age)
       lawApplied(api, {
@@ -1709,7 +1909,7 @@ function firearms(api: CoreAPI, census: Census): void {
         target: "group",
         engine: PUBLIC_SAFETY_MODULE_ID,
         what: "sale-refused-under-age",
-        count: Math.max(1, Math.round(g.adults18to20 * rate)),
+        count: Math.max(1, Math.round(g.adults18to20 * g.gunShare)),
         amountMinor: -(buyers * price),
       });
     else groups.set(g.index, buyers * price);
@@ -1722,11 +1922,14 @@ function firearms(api: CoreAPI, census: Census): void {
     )
       continue;
     const c = carryOf(api, p.id);
-    const owed = c.buy + perMonth;
-    const buy = owed >= 1 - 1e-9;
+    if (c.bought) continue;
+    const risk = api.state.people.get(p.id)?.traits[RISK_TRAIT] ?? 0;
+    const pull = c.buy + handgunBuyPull(p.keepPull, risk) / windowMonths;
+    const buy = pull >= ownLine(api, `handgun:${p.id}`);
     table(api, "carry").put({
       ...c,
-      buy: buy ? owed - 1 : owed,
+      buy: pull,
+      bought: buy,
     } as unknown as ModuleRow);
     if (!buy) continue;
     if (age)
@@ -1749,7 +1952,7 @@ function firearms(api: CoreAPI, census: Census): void {
       source: sourceOf(
         api,
         "Private handgun sales to adults under 21 where no state age limit applies (NICS and ATF purchase data).",
-        "Yearly purchase rate among young adults in firearm-owning households.",
+        "Young adults in gun homes whose own pull toward a handgun (their household's pull and their own risk) reached their line.",
       ),
       groups,
       people,
@@ -1806,40 +2009,70 @@ function oversight(api: CoreAPI, census: Census): void {
     });
 }
 
-/** Structure fires: more loss where the fire line has been cut. */
+/**
+ * Structure fires, from each home's own record: a home burns from the people
+ * living in it (cooking and heating, the causes of most home fires) at one
+ * strength per resident-year, each full household carried until its owed
+ * fires reach one, a counted group's households paying their expected part.
+ * The loss is a share of what the home is worth (an owned home's own value,
+ * else the town's owned homes as the world values them), more where the fire
+ * line has been cut. Who pays is read from the home's tenure: a mortgage's
+ * terms require hazard insurance, so the insurer pays; a renter's building is
+ * the landlord's; an owner with no mortgage pays the loss.
+ */
 function fireService(api: CoreAPI, census: Census, fire: Service): number {
-  const outside = outsideOf(api);
+  const core = api.state as CoreState;
   const months = safetyParameter("monthsPerYear");
-  const incidents =
-    (census.households * safetyParameter("fireStructureRatePer1000")) /
-    1000 /
-    months;
+  const strength = safetyParameter("fireStrengthPerResidentYear") / months;
+  const incidents = census.residents * strength;
+  const outside = outsideOf(api);
   if (!outside || incidents <= 0) return incidents;
   const factor = Math.max(
-    0.3,
+    0,
     1 + safetyParameter("fireServiceLossSlope") * (1 - fire.ratio),
   );
-  const loss =
-    safetyParameter("fireLossMinor") *
-    factor *
-    safetyParameter("fireUninsuredShare");
+  const share = safetyParameter("fireLossShareOfValue") * factor;
+  const owned = new Map(
+    ownedHomes(api, census.placeId).map((h) => [h.householdId, h.valueMinor]),
+  );
+  const values = [...owned.values()];
+  const townHome = values.length
+    ? values.reduce((a, b) => a + b, 0) / values.length
+    : 0;
   const groups = new Map<number, number>();
+  for (const g of census.groups)
+    if (g.tenure === "other")
+      groups.set(g.index, g.people * strength * townHome * share);
   const people = new Map<PersonId, number>();
-  const per = incidents / Math.max(1, census.households);
-  for (const g of census.groups) groups.set(g.index, g.households * per * loss);
-  const heads = new Map<string, FullPerson>();
-  for (const p of census.full)
-    if (!heads.has(p.householdId) || p.age > heads.get(p.householdId)!.age)
-      heads.set(p.householdId, p);
-  for (const p of heads.values()) {
-    const c = carryOf(api, p.id);
-    const owed = c.fire + per;
+  const homes = new Map<string, PersonId[]>();
+  for (const id of core.peopleByPlace.get(census.placeId) ?? []) {
+    const p = core.people.get(id);
+    if (p?.alive)
+      homes.set(p.householdId, [...(homes.get(p.householdId) ?? []), id]);
+  }
+  for (const [householdId, ids] of homes) {
+    const head = [...ids].sort(
+      (a, b) =>
+        core.people
+          .get(a)!
+          .birthDate.localeCompare(core.people.get(b)!.birthDate) ||
+        a.localeCompare(b),
+    )[0]!;
+    const c = carryOf(api, head);
+    const owed = c.fire + ids.length * strength;
     const burns = owed >= 1 - 1e-9;
     table(api, "carry").put({
       ...c,
       fire: burns ? owed - 1 : owed,
     } as unknown as ModuleRow);
-    if (burns) people.set(p.id, loss);
+    if (!burns) continue;
+    const value = owned.get(householdId);
+    const mortgaged = core.finance.contracts.has(
+      `${MORTGAGE_PREFIX}${householdId}`,
+    );
+    // Renters' and mortgaged homes are insured by their landlord and lender.
+    if (value === undefined || mortgaged) continue;
+    people.set(head, value * share);
   }
   const paid = levy(api, {
     id: `public-safety:fire-loss:${api.state.date}`,
@@ -1847,8 +2080,8 @@ function fireService(api: CoreAPI, census: Census, fire: Service): number {
     reason: "public-safety:fire-repair",
     source: sourceOf(
       api,
-      "Uninsured share of direct structure fire loss (NFPA Fire Loss in the United States 2022; Insurance Information Institute).",
-      "Households' share of the loss per fire.",
+      "A home fire's loss, a share of the home's value, paid by an owner with no mortgage (a mortgage requires hazard insurance; a rented building is the landlord's).",
+      "The share of a home's value one fire costs, fitted once to NFPA Fire Loss in the United States 2022.",
     ),
     groups,
     people,

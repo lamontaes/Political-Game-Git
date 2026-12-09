@@ -1,5 +1,6 @@
 /** Proposed integration regressions. Author did not execute any fixture. */
 import { describe, it, expect } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { DEFAULT_DATA } from "../../../src/core2/data";
 import { parameter as p } from "../../../src/core2/parameters";
 import { advanceDate } from "../../../src/core2/calendar";
@@ -232,8 +233,7 @@ function fixture(
     offer = {
       definition: action,
       targetId: commitment,
-      availableHours:
-        p("hoursPerDay") - p(core.data.work!.sleepReserveParameter),
+      availableHours: p("hoursPerDay") - sleepHoursOf(core, worker),
       effortHours: p("one"),
     },
     decision = chooseAct(core, worker, [offer]);
@@ -318,8 +318,7 @@ function earned(
       {
         definition: action,
         targetId: cid,
-        availableHours:
-          p("hoursPerDay") - p(f.core.data.work!.sleepReserveParameter),
+        availableHours: p("hoursPerDay") - sleepHoursOf(f.core, worker),
         effortHours: absent ? p("zero") : p("one"),
       },
     ]);

@@ -249,7 +249,7 @@ near(
 );
 
 // Opening pregnancies: the share is each place's fertility rate times the
-// gestation, over all 56 places in the natality table the births engine reads.
+// gestation, over all 56 places in the natality table (calibration data; play reads none of it).
 const pregnancy = read<{
   rows: {
     generalFertilityRate: { value: number };

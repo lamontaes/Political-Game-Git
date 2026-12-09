@@ -82,6 +82,8 @@
 /tests/src/core2/decision-detail.ts @lamontaes
 /src/core2/choice.ts @lamontaes
 /tests/src/core2/choice.ts @lamontaes
+/src/core2/act-hours.ts @lamontaes
+/tests/src/core2/act-hours.ts @lamontaes
 /src/core2/compact-choice.ts @lamontaes
 /tests/src/core2/compact-choice.ts @lamontaes
 /src/core2/data.ts @lamontaes
@@ -654,7 +656,6 @@
 /tests/src/core2/federal-mandate-levels.test.ts @lamontaes
 /tests/src/core2/federal-rule-reversal.test.ts @lamontaes
 /tests/src/core2/federal-snap-cash-scope.test.ts @lamontaes
-/tests/src/core2/federal-stay-share.test.ts @lamontaes
 /tests/src/core2/fill-in-older-workers.test.ts @lamontaes
 /tests/src/core2/fiscal-law-level-review.test.ts @lamontaes
 /tests/src/core2/governor-priorities.test.ts @lamontaes
@@ -788,6 +789,8 @@
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
 /tests/src/core2/country-model.ts @lamontaes
+/src/core2/country-vital.ts @lamontaes
+/tests/src/core2/country-vital.ts @lamontaes
 /src/core2/country-opening.ts @lamontaes
 /tests/src/core2/country-opening.ts @lamontaes
 /src/core2/modules/jobs.ts @lamontaes
@@ -1037,6 +1040,8 @@
 /tests/src/core2/school-*.ts @lamontaes
 /src/core2/private-tuition-reenroll.ts @lamontaes
 /tests/src/core2/private-tuition-reenroll.ts @lamontaes
+/src/core2/private-tuition-reads.ts @lamontaes
+/tests/src/core2/private-tuition-reads.ts @lamontaes
 /src/core2/residents*.ts @lamontaes
 /tests/src/core2/residents*.ts @lamontaes
 /src/core2/population.ts @lamontaes
@@ -1053,6 +1058,8 @@
 /tests/src/core2/mind-*.ts @lamontaes
 /src/core2/closeness.ts @lamontaes
 /tests/src/core2/closeness.ts @lamontaes
+/src/core2/care-need.ts @lamontaes
+/tests/src/core2/care-need.ts @lamontaes
 /src/core2/family-origin.ts @lamontaes
 /tests/src/core2/family-origin.ts @lamontaes
 /src/core2/encounters.ts @lamontaes
@@ -1304,6 +1311,10 @@
 /tests/src/core2/retirement-claims-runtime.ts @lamontaes
 /src/core2/resident-schooling.ts @lamontaes
 /tests/src/core2/resident-schooling.ts @lamontaes
+/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.test.ts @lamontaes
+/tests/src/core2/college-from-causes.test.ts @lamontaes
 
 # Homes and the housing market (homes)
 /src/core2/modules/housing.ts @lamontaes
@@ -1526,8 +1537,12 @@
 /tests/src/core2/modules/public-safety.ts @lamontaes
 /src/core2/modules/crime.ts @lamontaes
 /tests/src/core2/modules/crime.ts @lamontaes
+/src/core2/crime-offending.ts @lamontaes
+/tests/src/core2/crime-offending.ts @lamontaes
 /src/core2/modules/police-patrol.ts @lamontaes
 /tests/src/core2/modules/police-patrol.ts @lamontaes
+/src/core2/patrol-reads.ts @lamontaes
+/tests/src/core2/patrol-reads.ts @lamontaes
 /src/core2/modules/corruption.ts @lamontaes
 /tests/src/core2/modules/corruption.ts @lamontaes
 /src/core2/modules/justice-reads.ts @lamontaes
@@ -1536,10 +1551,10 @@
 /tests/src/core2/modules/federal-courts.ts @lamontaes
 /src/core2/justice-*.ts @lamontaes
 /tests/src/core2/justice-*.ts @lamontaes
-/src/core2/low-level-offenses.ts @lamontaes
-/tests/src/core2/low-level-offenses.ts @lamontaes
 /src/core2/firearm-ownership.ts @lamontaes
 /tests/src/core2/firearm-ownership.ts @lamontaes
+/src/core2/firearm-reads.ts @lamontaes
+/tests/src/core2/firearm-reads.ts @lamontaes
 /src/core2/public-safety.ts @lamontaes
 /tests/src/core2/public-safety.ts @lamontaes
 /tests/src/core2/modules/crime.test.ts @lamontaes
@@ -1549,6 +1564,10 @@
 /tests/src/core2/pending-bribe-not-reported.test.ts @lamontaes
 /tests/src/core2/law-wiring-justice.test.ts @lamontaes
 /tests/src/core2/law-wiring-crime-web.test.ts @lamontaes
+/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/crime-reporting-calibration.test.ts @lamontaes
+/tests/src/core2/firearm-ownership.test.ts @lamontaes
 
 # Owner-protected: the instructions, the workflows and the checks that judge every change (CTO, Nov 17, on issue 9747)
 /AGENTS.md @lamontaes

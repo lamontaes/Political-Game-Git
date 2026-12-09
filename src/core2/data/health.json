@@ -12,7 +12,6 @@
   "unconditionedTopic": "serious-illness",
   "conditionFactKey": "condition",
   "resilienceKey": "resilience-line",
-  "conditionHoldingKey": "condition-holding",
   "resilienceScaleParameter": "resilienceBaseRateScale",
   "resilience": {
     "stopgapId": "SG-P10-resilience-scale"
@@ -34,9 +33,9 @@
     "estimatedFrom": "Pure helpers of the existing no-dice mortality rule, applied to core2 residents from the world's opening day; no seeded roll decides a death date."
   },
   "gaps": [
-    "Conditions that begin during life, coverage records and the below-poverty-line onset cause are not ported; only opening conditions and the serious-illness onset and death they lead to run.",
+    "Conditions are held from causes when a person's record is written (condition-pack.ts) and are not re-read as the person ages in play; occupation exposure and smoking have no person-level record yet.",
     "Injury, sudden illness and births have no core2 producer yet.",
-    "Household income for the opening condition ranking uses recorded job pay; households without recorded pay sort as unknown, as in the old rule."
+    "Household income for a condition's onset uses recorded job pay; a household without recorded pay sits at the world's middle income."
   ],
   "conscientiousnessTrait": "people-mind-v1:reliability",
   "hazardLogPerLevelParameter": "healthConscientiousnessLogHazardPerLevel",
@@ -51,11 +50,12 @@
     }
   ],
   "youthCannabis": {
-    "about": "Each full person aged 12 to 17 carries a past-month cannabis use record, decided once a month on the web's refresh day by the adult drug-use condition's rule: the national share, times the world's chronic-conditions factor, moved on the log-odds scale by their conscientiousness, the place's count from the share, and the outcome web's factor for health.youth-cannabis-use on each teen's share (cannabis-sales-to-youth-use).",
+    "about": "Each full person aged 12 to 17 carries a past-month cannabis use record, decided once a month on the web's refresh day from causes: the month's pull (a strength at 12 climbing with age, times the outcome web's factor for health.youth-cannabis-use, cannabis-sales-to-youth-use), moved on the log scale by their conscientiousness, adds to their own running pull, and they used that month when it reached their next seeded line.",
     "measure": "health.youth-cannabis-use",
     "fromAge": 12,
     "belowAge": 18,
-    "shareParameter": "healthYouthCannabisPastMonthShare",
+    "monthlyStrengthParameter": "healthYouthCannabisMonthlyStrength",
+    "logPerYearOfAgeParameter": "healthYouthCannabisLogPerYearOfAge",
     "logOddsPerLevelParameter": "healthDrugUseLogOddsPerLevel",
     "recordPrefix": "youth-cannabis",
     "unreadStopgapId": "SG-HEALTH-youth-cannabis-record-unread"
