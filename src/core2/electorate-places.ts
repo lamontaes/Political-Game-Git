@@ -244,6 +244,40 @@ export function worldCountySizes(
   return sizes;
 }
 
+/**
+ * How a place's people grew over the world's century: each year's people from 1925 over day one's,
+ * oldest first, for the played town (`placeKey`) or, with `countyId`, every town the map puts under
+ * that county. A local seat's electorate is day one's times its year's share, so a 1925 school board
+ * race is counted among the town's 1925 voters, not today's (`town-century.ts` populationByYear).
+ */
+export function placeGrowth(
+  seed: string,
+  usps: string,
+  placeKey: string,
+  countyId?: string,
+): { readonly firstYear: number; readonly shares: readonly number[] } | null {
+  const ids = countyId
+    ? stateTownIds(`US-${usps}`).filter(
+        (id) => placeParent(id)?.id === countyId,
+      )
+    : [placeKey];
+  let firstYear: number | undefined;
+  let today = 0;
+  const totals: number[] = [];
+  for (const id of ids) {
+    const town = townCentury(id, seed);
+    if (!(town.population > 0)) continue;
+    firstYear ??= town.firstYear;
+    if (town.firstYear !== firstYear) continue;
+    today += town.population;
+    town.populationByYear.forEach((people, at) => {
+      totals[at] = (totals[at] ?? 0) + people;
+    });
+  }
+  if (firstYear === undefined || !(today > 0)) return null;
+  return { firstYear, shares: totals.map((people) => people / today) };
+}
+
 const PLACES_SOURCE =
   "this world's adult citizens (src/core2/town-century.ts) at its state's turnout in the century's last count; where it stands: the century's last count and the county's own opening shift (src/core2/electorate-century.ts)";
 
