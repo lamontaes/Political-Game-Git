@@ -26,7 +26,8 @@ import {
   corePlaceStateIdentities,
 } from "../../../src/core2/place-lookup";
 import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
-import indexing from "../../../data/research/money/tax-indexing-2026.json" with { type: "json" };
+import { openingAmountRows } from "../../../src/core2/laws-starting";
+import "../../../src/core2/electorate-century";
 
 const START = "2026-01-05";
 const seed =
@@ -340,42 +341,37 @@ describe("amounts the law indexes move with prices and pay (money-tax-brackets-a
     expect(take(true)).toBe(55_800);
   });
 
-  it("the starting law marks the federal rows and the indexing states' rows indexed, and others not", () => {
+  it("a world's income taxes open indexed to its own pay from its opening year, and the wage base as the starting law says", () => {
     const law = startingLaw as unknown as {
       jurisdictions: Record<
         string,
         { series: string; terms?: Record<string, unknown> }[]
       >;
     };
-    const indexedOf = (key: string, series: string) =>
-      law.jurisdictions[key]?.find((row) => row.series === series)?.terms
-        ?.indexed as Record<string, unknown> | undefined;
-    expect(indexedOf("US", "income-tax")).toMatchObject({
-      dollarYear: 2026,
-      brackets: "prices",
-      standardDeduction: "prices",
-    });
-    expect(indexedOf("US", "social-security-tax")).toMatchObject({
-      wageBase: "wages",
-    });
-    for (const key of indexing.states.bracketsIndexed)
-      expect(indexedOf(key, "income-tax")?.brackets, key).toBe("prices");
-    // A state with an income tax on neither list keeps its dollars (Tax Foundation 2026).
-    const listed = new Set([
-      ...indexing.states.bracketsIndexed,
-      ...indexing.states.standardDeductionIndexed,
-    ]);
-    const unlisted = Object.keys(law.jurisdictions).filter(
-      (key) =>
-        /^US-[A-Z]{2}$/.test(key) &&
-        !listed.has(key) &&
-        law.jurisdictions[key]!.some((row) => row.series === "income-tax"),
-    );
-    expect(unlisted.length).toBeGreaterThan(0);
-    const drawn = pick(unlisted, "unindexed-state");
+    const year = Number(START.slice(0, 4));
+    const indexedOf = (key: string) =>
+      openingAmountRows(seed, key, START).find((r) => r.series === "income-tax")
+        ?.terms?.indexed as Record<string, unknown> | undefined;
+    // The century set the rates; the schedule is in the world's opening dollars, moving with its pay.
+    const opening = {
+      dollarYear: year,
+      brackets: "wages",
+      standardDeduction: "wages",
+    };
+    expect(indexedOf("US")).toMatchObject(opening);
+    const taxing = corePlaceStateIdentities()
+      .map((s) => s.jurisdictionKey)
+      .filter((key) =>
+        openingAmountRows(seed, key, START).some(
+          (r) => r.series === "income-tax" && (r.value ?? 0) > 0,
+        ),
+      );
+    expect(taxing.length, `seed ${seed}`).toBeGreaterThan(0);
+    const drawn = pick(taxing, "indexed-state");
+    expect(indexedOf(drawn), `${drawn} (seed ${seed})`).toMatchObject(opening);
     expect(
-      indexedOf(drawn, "income-tax"),
-      `${drawn} (seed ${seed})`,
-    ).toBeUndefined();
+      law.jurisdictions.US?.find((row) => row.series === "social-security-tax")
+        ?.terms?.indexed,
+    ).toMatchObject({ wageBase: "wages" });
   });
 });

@@ -16,8 +16,12 @@
  * - `termLimitReached` and `lobbyingBarredUntil`: an officeholder's limits.
  */
 import { placeStateKey } from "../place-map";
-import { stateTownIds, stateTownsSummary, townCentury } from "../town-century";
-import { lawInForce, yesLevels } from "../modules/laws-reads";
+import {
+  LAWS_MODULE_ID,
+  lawChain,
+  lawInForce,
+  yesLevels,
+} from "../modules/laws-reads";
 const EXECUTIVE_TERM_LIMIT = "executive-term-limit";
 import {
   PHOTO_ID,
@@ -40,8 +44,6 @@ export {
   LOBBYING_BAN,
 } from "./voting-keys";
 import type { CoreAPI, CoreState, PersonState, Source } from "../types";
-import felonyData from "../data/elections/felony-disenfranchisement.json" with { type: "json" };
-import { electionsParameter } from "../elections-calendar";
 import { campaignParameter } from "../campaign-data";
 import { incarceratedMayVote } from "../justice-parameters";
 import {
@@ -50,12 +52,16 @@ import {
   termLimitReachedBy,
   type TermRow,
 } from "../modules/offices";
-import { ELECTIONS_MODULE_ID } from "../elections-reads";
+import { ELECTIONS_MODULE_ID, eachCountedResident } from "../elections-reads";
 import {
   convictionsOf,
+  countedPrisonTerms,
   inCustody,
   sentenceUnfinished,
 } from "../modules/justice";
+import { residentsRuntime } from "../residents-reads";
+import { pastFelonyLikelihood } from "../past-justice";
+import { ageInYears } from "../kernel/dates";
 import type { PolicyHandler } from "./host";
 import { lawApplied, lawNoLongerApplies } from "./applied";
 import {
@@ -529,64 +535,91 @@ export function applyElectionLaws(
 }
 
 /**
- * The share of the counted adults who can't vote for a felony conviction:
- * the town's state's own share (The Sentencing Project, Locked Out 2024,
- * `data/elections/felony-disenfranchisement.json`), less the part a
- * restoration law in force returns to the rolls (those who have finished
- * their sentences). D.C. and the territories, which the report leaves out,
- * take the national share until conviction records exist
- * (SG-GOV-REACH-A-convictions).
+ * The town's counted adults as the justice records would bar them, once a
+ * day: those held in its adult correctional rooms (where the state bars
+ * people in prison), those the counted cases put in prison and still hold,
+ * those those cases released (barred for good where no restoration law is in
+ * force), and those whose own past holds a felony conviction (the past's own
+ * rule, `pastFelonyLikelihood`, read for each counted adult's age, household
+ * and reliability, times their weight: one model for both tiers). A past
+ * conviction's term ended before the start, so a restoration law in force
+ * returns them all. Shares of the town's counted adults.
+ */
+function countedBarred(api: CoreAPI): { prison: number; barred: number } {
+  const core = api.state as CoreState;
+  const restore = inForce(api, RESTORE_VOTE);
+  const key = `${core.date}|${restore}|${residentsRuntime(core)?.store.membersVersion ?? 0}`;
+  const held = barredOn.get(core);
+  if (held?.key === key) return held.value;
+  const value = { prison: 0, barred: 0 };
+  const stateKey = placeStateKey(String(core.placeMetadata.placeKey ?? ""));
+  if (!incarceratedMayVote(api, stateKey ?? "").may) {
+    // The town's own adults; a world with no laws open counts everyone it holds.
+    const town = core.modules.has(LAWS_MODULE_ID)
+      ? lawChain(api).townPlaceId
+      : undefined;
+    const adultAge = api.parameter("votingAge");
+    let adults = 0,
+      prison = 0,
+      past = 0;
+    eachCountedResident(core, (store, h, m) => {
+      if (town !== undefined && store.text(store.placeIx[m]!) !== town) return;
+      const born = store.born[m]!;
+      if (ageInYears(born, core.date) < adultAge) return;
+      const weight = store.weightOf(h);
+      adults += weight;
+      if (h.quarters === "adultCorrectional") {
+        prison += weight;
+        return;
+      }
+      if (!restore)
+        past +=
+          weight *
+          pastFelonyLikelihood(
+            core,
+            born,
+            store.groups[h.group]!.incomeBand,
+            store.packedTraits(m),
+          );
+    });
+    if (adults > 0) {
+      // Counted people the town's own courts sent to prison: barred while
+      // they serve, and after where no restoration law returns them.
+      const served = countedPrisonTerms(api);
+      value.prison = prison / adults;
+      value.barred = Math.min(
+        1,
+        value.prison +
+          (past + served.serving + (restore ? 0 : served.released)) / adults,
+      );
+    }
+  }
+  barredOn.set(core, { key, value });
+  return value;
+}
+const barredOn = new WeakMap<
+  CoreState,
+  { key: string; value: { prison: number; barred: number } }
+>();
+
+/**
+ * The share of the town's counted adults who can't vote for a felony
+ * conviction, from the world's own records (`countedBarred`): none where the
+ * state lets people vote from prison.
  */
 export function felonyDisenfranchisedShare(api: CoreAPI): number {
-  const stateKey = placeStateKey(
-    String(api.state.placeMetadata.placeKey ?? ""),
-  );
-  const shares = felonyData.states as Record<string, number>;
-  const own = stateKey ? shares[stateKey] : undefined;
-  if (own === undefined) {
-    // stopgapId: SG-GOV-REACH-A-convictions
-    api.stopgap("SG-GOV-REACH-A-convictions");
-  }
-  const base = own ?? felonyData.nationalShare;
-  return inForce(api, RESTORE_VOTE)
-    ? base * (1 - electionsParameter("restoredFractionOfDisenfranchised"))
-    : base;
-}
-
-/** A state's adults held in its towns' prisons, per world (play only). */
-const correctionalByState = new Map<string, number>();
-
-function stateCorrectionalAdults(stateKey: string, seed: string): number {
-  const key = `${seed}|${stateKey}`;
-  const known = correctionalByState.get(key);
-  if (known !== undefined) return known;
-  let held = 0;
-  for (const id of stateTownIds(stateKey))
-    held += townCentury(id, seed).groupQuarters.adultCorrectional;
-  correctionalByState.set(key, held);
-  return held;
+  return countedBarred(api).barred;
 }
 
 /**
- * The part of the state's barred share that is people held in its prisons:
- * the adults its towns' prisons hold over the adults its towns hold, both as
- * this world's century from 1925 left them (`town-century.ts`). The counted
- * electorate leaves those rooms out where the state bars them, so the
- * barred share applied to everyone else is the rest, and no one is barred
- * twice. Zero where the state lets people vote from prison, or the state
- * has no towns. Estimated: the towns leave out prisons outside any
- * place.
+ * The part of the barred share that is people held in the town's adult
+ * correctional rooms. The counted electorate leaves those rooms out where
+ * the state bars them, so the barred share applied to everyone else is the
+ * rest, and no one is barred twice. Zero where the state lets people vote
+ * from prison.
  */
 export function prisonPartOfBarredShare(api: CoreAPI): number {
-  const placeKey = String(api.state.placeMetadata.placeKey ?? "");
-  const stateKey = placeStateKey(placeKey);
-  if (!stateKey || incarceratedMayVote(api, stateKey).may) return 0;
-  const people = stateTownsSummary(stateKey, api.state.seed)?.adults ?? 0;
-  if (people <= 0) return 0;
-  return Math.min(
-    felonyDisenfranchisedShare(api),
-    stateCorrectionalAdults(stateKey, api.state.seed) / people,
-  );
+  return countedBarred(api).prison;
 }
 
 /** Whether the state bars the people held in its prisons from voting. */

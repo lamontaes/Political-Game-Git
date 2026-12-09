@@ -77,19 +77,6 @@
       "citation": "From a quick exchange to a long answer; to be checked against American Time Use Survey conversation lengths once fetched."
     }
   },
-  "tripMinutes": {
-    "value": 17,
-    "role": "coefficient",
-    "tag": "ESTIMATED",
-    "citation": "Summary of Travel Trends: 2022 National Household Travel Survey (https://nhts.ornl.gov/assets/2022/pub/2022_NHTS_Summary_Travel_Trends.pdf, fetched Nov 8, 2026). Table 3-3, average person trip length by purpose, 2022: shopping 5.8 miles and family/personal errands 8.6 miles. Table 7-4, average commute speed, 2022: 25.51 miles per hour for all modes, 26.59 for a privately owned vehicle.",
-    "estimatedFrom": "The survey's summary gives trip length by purpose and speed for commutes, not trip time by purpose: 5.8 miles at about 25 miles per hour is 14 minutes (shopping) and 8.6 miles is 20 minutes (errands); 17 minutes is between them. Every trip to a place in town takes this, because the records hold no distance between two places (SG-PLAY-trip-time-average); a place's own distance and travel speed replace it.",
-    "spread": {
-      "low": 14,
-      "high": 21,
-      "unit": "minutes",
-      "citation": "NHTS 2022 Table 3-3 trip lengths (shopping, errands) over the Table 7-4 speeds (25.51 to 26.59 miles per hour)."
-    }
-  },
   "visitHours": {
     "value": 1,
     "role": "coefficient",
@@ -245,28 +232,6 @@
     "tag": "SOURCED",
     "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
   },
-  "restHours": {
-    "value": 9.03,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
-  },
-  "socialHours": {
-    "value": 1.92,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1 and news release; https://www.bls.gov/news.release/atus.t01.htm and https://www.bls.gov/news.release/atus.nr0.htm"
-  },
-  "careHours": {
-    "value": 2.23,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population engaging in each activity, averages per day' (released 2026-06-25), https://www.bls.gov/news.release/atus.t01.htm: caring for and helping household members, 2.23 hours per participant-day (22.0% of people on an average day); nonhousehold members 1.97 hours.",
-    "estimatedFrom": "One completed care act is one participant-day of household care; the 22.0% participation share is the outcome check, not a bound."
-  },
-  "civicHours": {
-    "value": 2.18,
-    "tag": "SOURCED",
-    "citation": "BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population engaging in each activity, averages per day' (released 2026-06-25), https://www.bls.gov/news.release/atus.t01.htm: volunteering (organizational and civic activities), 2.18 hours per participant-day (5.3% of people on an average day); religious and spiritual 1.41 hours.",
-    "estimatedFrom": "One civic act (join, organize, approach) is one participant-day of volunteering; the 5.3% participation share is the outcome check."
-  },
   "causeGroupMonthlySpendShare": {
     "value": 0.75,
     "tag": "ESTIMATED",
@@ -289,30 +254,6 @@
     "tag": "ESTIMATED",
     "citation": "Days from a resident's visit to a town office until its staff answer: five business days (seven calendar days), the Town of Lakeshore, Ontario customer service policy adopted in 2024 (https://www.lakeshore.ca/news/posts/lakeshore-moves-forward-with-customer-service-improvements/). Toronto acknowledges within two business days (https://www.toronto.ca/city-government/accountability-operations-customer-service/city-administration/staff-directory-divisions-and-customer-service/service-promise-standards/); Greater Sudbury answers mail within ten business days (https://www.greatersudbury.ca/city-hall/news-and-public-notices/2019/city-launches-new-customer-service-initiatives/).",
     "estimatedFrom": "Municipal customer-service standards; spread 2 to 14 calendar days. No US-wide survey of town office reply times was found."
-  },
-  "stressBaseline": {
-    "value": 0.314,
-    "tag": "ESTIMATED",
-    "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16. The value is the opening stress of a newcomer and the average the modeled population is checked against; each person's own resting stress is computed by restingStress from their situation.",
-    "estimatedFrom": "The average person's resting stress, as a share of the 40-point PSS-10 scale: 12.57 of 40 (SD 6.42) in the German general-population norm. The U.S. norm (Cohen & Janicki-Deverts 2012, J. Applied Social Psychology 42:1320-1334) was not retrievable here and runs higher; the spread covers it.",
-    "spread": {
-      "low": 0.3,
-      "high": 0.42,
-      "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16. The value is the opening stress of a newcomer and the average the modeled population is checked against; each person's own resting stress is computed by restingStress from their situation."
-    }
-  },
-  "restingStressFloor": {
-    "value": 0.261,
-    "tag": "ESTIMATED",
-    "citation": "The part of resting stress that no recorded situation explains: the intercept of the resting-stress sum, set so the modeled population's average equals stressBaseline (the PSS-10 norm) in a drawn place.",
-    "estimatedFrom": "Calibrated to stressBaseline; the intercept moves with the weights below. Recalibrated Oct 19 from 0.271: across 28 drawn towns (seeds sm-0 to sm-13 and sn-0 to sn-13 of the stress calibration) the adults' mean sat 0.0098 above the norm (town-to-town spread 0.012), so the intercept comes down by that gap.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Klein et al. (2016), 'Psychological stress in the German general population: PSS-10 norm values', BMC Psychiatry 16:159, N=2,463, Table 4 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4877813), read in full on 2026-10-16."
-    }
   },
   "restingStressMoneyWeight": {
     "value": 0.065,
@@ -471,27 +412,27 @@
     }
   },
   "restingStressBroodingWeight": {
-    "value": 0.25,
+    "value": 0.31,
     "tag": "ESTIMATED",
-    "citation": "How much a person who broods dwells on stress, and a person low in brooding is spared it: the shift at the largest recorded brooding trait value (a recorded trait of one tenth of that value moves it a tenth as far). No verified survey table of PSS-10 by personality trait was found; neuroticism-type traits are among the strongest correlates of perceived stress, so the weight lets an extreme trait account for about 10 PSS-10 points (1.5 SD of the norm), since recorded traits cluster near the middle of their range (SD about 0.11 of the maximum).",
-    "estimatedFrom": "How much a person who broods dwells on stress: the largest shift a recorded brooding trait gives. No verified survey table of PSS-10 by personality trait was found; the size follows the usual finding that neuroticism-type traits are among the strongest correlates of perceived stress, and is set so the modeled spread is a fraction of the norm SD (6.42 points, 0.16).",
+    "role": "coefficient",
+    "citation": "How much brooding adds to a person's resting stress, from none (the least brooding recorded) to all of it (the most), on the PSS-10 scale over 40. No verified survey table of PSS-10 by personality trait was found; neuroticism-type traits are among the strongest correlates of perceived stress. Fitted Dec 8, 2026 with restingStressCalmWeight, at the 5 to 4 ratio the two traits had, over the full adults of eleven drawn places (seeds t01 to t14 of a stress draw, all 56 places eligible): the two loads are the only parts of resting stress an average person always carries, so their strength is set so those adults' resting stress averages near the PSS-10 norm (Klein et al. 2016, 12.57 of 40), which is checked only in tests/src/core2/resting-stress.test.ts. No published level is stored or read in play.",
     "spread": {
-      "low": 0.1,
-      "high": 0.4,
+      "low": 0.2,
+      "high": 0.45,
       "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved."
+      "citation": "The fit's range across the eleven drawn places (each place's adults alone), widened for the trait ratio, which is an estimate."
     }
   },
   "restingStressCalmWeight": {
-    "value": 0.2,
+    "value": 0.25,
     "tag": "ESTIMATED",
-    "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved.",
-    "estimatedFrom": "How much a calm person's stress is lowered, and a person low in calm raised, at the largest recorded trait value. Estimated like restingStressBroodingWeight.",
+    "role": "coefficient",
+    "citation": "How much a lack of calm adds to a person's resting stress, from none (the calmest recorded) to all of it (the least calm), on the PSS-10 scale over 40. No trait-specific table was retrieved; estimated like restingStressBroodingWeight. Fitted Dec 8, 2026 with restingStressCalmWeight, at the 5 to 4 ratio the two traits had, over the full adults of eleven drawn places (seeds t01 to t14 of a stress draw, all 56 places eligible): the two loads are the only parts of resting stress an average person always carries, so their strength is set so those adults' resting stress averages near the PSS-10 norm (Klein et al. 2016, 12.57 of 40), which is checked only in tests/src/core2/resting-stress.test.ts. No published level is stored or read in play.",
     "spread": {
-      "low": 0.08,
+      "low": 0.15,
       "high": 0.35,
       "unit": "share of the PSS-10 scale (points / 40)",
-      "citation": "Estimated from the width of the PSS-10 norm SD in Klein et al. (2016); no trait-specific table was retrieved."
+      "citation": "The fit's range across the eleven drawn places, widened for the trait ratio, which is an estimate."
     }
   },
   "restingStressHealthWeight": {
@@ -912,19 +853,6 @@
       "citation": "From two weeks, about the gap between a weekly group's meetings missed twice, to a season; checked against the year-three speed band (speed:year)."
     }
   },
-  "extendedKinVisitShare": {
-    "value": 0.25,
-    "tag": "TUNABLE",
-    "citation": "Visits to one grandparent, grandchild, aunt, uncle, niece, nephew or a child's other parent, as a share of the GSS frequency of a social evening with any relative.",
-    "stopgapId": "SG-P15-params-uncalibrated",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "The GSS asks about relatives as a group; no source gives visits per extended relative."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
-  },
   "tieMissingWeightPerHour": {
     "value": 0.1,
     "tag": "TUNABLE",
@@ -1003,18 +931,6 @@
     "value": 12,
     "tag": "SOURCED",
     "citation": "Owner result-only records ruling; per-person monthly receipts retain the current measured year, aggregate totals remain."
-  },
-  "lookupHours": {
-    "value": 0.91,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table A-1 (https://www.bls.gov/tus/tables/a1-2025.pdf): Government services, 0.91 hours per day for the people who did it that day (0.3 percent of people 15 and over a day). Recorded with the 2018 to 2024 tables in data/research/core/bls-atus-table-a1-2025.json; scripts/research/content-year.ts checks this row against that file.",
-    "estimatedFrom": "ATUS has no activity for looking up which local office handles something. The nearest measured activity is Using Government Services (ATUS 2018 lexicon, category 10 01: police and fire services, social services, obtaining licenses and paying fines, fees and taxes), so its 2025 duration for the people who did it stands in for one look-up act. It is a duration, not a share: who looks something up still follows the person's own drive and choice score.",
-    "spread": {
-      "low": 0.72,
-      "high": 1.06,
-      "unit": "hours per look-up act (ATUS hours per day for people who did the activity)",
-      "citation": "BLS ATUS Table A-1, Government services, hours per day for people who did it, every year the figure is published: 0.72 (2018), 0.87 (2019), 1.06 (2021), 0.72 (2024), 0.91 (2025); suppressed in 2022 and 2023."
-    }
   },
   "openingPeerGroupSize": {
     "value": 20,
@@ -1290,19 +1206,6 @@
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE"
     }
   },
-  "workSleepReserveHours": {
-    "value": 8.7,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table 8B (https://www.bls.gov/news.release/atus.t08b.htm), employed adults 18 and over, annual averages: sleeping 8.83 hours per diary day with no household child under 18, 8.56 with one. Not-employed adults sleep more (Table 8C: 9.37 and 9.31); all adults average 9.03 (Table 1, https://www.bls.gov/news.release/atus.t01.htm). Recorded in data/research/core/atus-2025-sleep.json, checked by scripts/research/core-parameters-check.ts.",
-    "spread": {
-      "low": 8.56,
-      "high": 8.83,
-      "unit": "hours per diary day",
-      "citation": "BLS ATUS 2025 Table 8B, employed adults: with a household child under 18 (8.56) to with none (8.83)."
-    },
-    "stopgapId": "SG-P8-work-time-reserve",
-    "estimatedFrom": "The midpoint of the two employed-adult figures in Table 8B, because the table gives no total for employed adults and the share of employed adults with a child at home is not read here. It replaces the all-adults mean of 9.03, which includes people who do not work. One reserve serves every person and every day; the figure that would make it SOURCED is each person's own ATUS group (age, employed or not, a child at home), read per person."
-  },
   "workRoutineRetentionWeeks": {
     "value": 4,
     "tag": "TUNABLE",
@@ -1405,19 +1308,6 @@
     "stopgapId": "SG-P8-work-schedule-data",
     "checkRange": {
       "ref": "EMPIRICAL-PRIMARY-ACTIVITY-AGE"
-    }
-  },
-  "restDayHours": {
-    "value": 5.16,
-    "tag": "ESTIMATED",
-    "citation": "BLS American Time Use Survey 2025, Table 3: leisure and sports, 5.16 hours per day for people 15 and over (src/core2/data/time-use-reference.json).",
-    "estimatedFrom": "The rest act stands for the day's leisure: the free-time planner (free-block.ts) takes at most one act per need per day, so one rest act is the whole day's leisure and takes the ATUS daily leisure and sports time, averaged over everyone 15 and over (CTO, October 10, 2026: rest gets a real leisure length so it competes for the evening). Measured Oct 19: shortening it to one sitting cuts the leisure hours per day almost in proportion, because a person still rests once a day (docs/pool/items/core-recovery-hours-per-offer.md). ATUS leisure ranges from 3.89 hours (35 to 44) to 7.39 (75 and over); one value serves every age here.",
-    "stopgapId": "SG-P8-work-time-reserve",
-    "spread": {
-      "low": 3.89,
-      "high": 7.39,
-      "unit": "hours of leisure and sports per diary day",
-      "citation": "BLS ATUS 2025 Table 3 (https://www.bls.gov/news.release/atus.t03.htm), leisure and sports by age: 3.89 hours (35 to 44) to 7.39 (75 and over), held in src/core2/data/time-use-reference.json and checked by scripts/research/core-parameters-check.ts."
     }
   },
   "activityMinimumReferenceAge": {
@@ -4036,43 +3926,6 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "griefResilientShare": {
-    "value": 0.459,
-    "tag": "ESTIMATED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months, 94 (45.9%) showed the resilient pattern.",
-    "estimatedFrom": "Taken as the share whose grief has fallen to little by 6 months after a death. The study measured widowed adults aged about 72; the game applies it to every relative's loss (owner ruling, October 10, 2026).",
-    "stopgapId": "SG-P15-grief-line"
-  },
-  "griefChronicShare": {
-    "value": 0.156,
-    "tag": "ESTIMATED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months, 32 (15.6%) showed chronic grief.",
-    "estimatedFrom": "Taken as the share whose grief is still above little at 18 months. The 7.8% with chronic depression began depressed before the loss and are not counted here.",
-    "stopgapId": "SG-P15-grief-line"
-  },
-  "griefEarlyCheckMonths": {
-    "value": 6,
-    "tag": "SOURCED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months: the first follow-up, 6 months after the loss."
-  },
-  "griefLateCheckMonths": {
-    "value": 18,
-    "tag": "SOURCED",
-    "citation": "Bonanno, Wortman, Lehman et al. (2002), Journal of Personality and Social Psychology 83(5):1150-1164, Results: of 205 widowed adults followed at 6 and 18 months: the second follow-up, 18 months after the loss."
-  },
-  "griefLittleFraction": {
-    "value": 0.25,
-    "tag": "TUNABLE",
-    "citation": "Share of the grief at a death that counts as little grief when the resilience spread is solved from Bonanno et al. (2002); the study classified people by depression and grief scores, not by a share of starting grief, so this is a modeling choice.",
-    "stopgapId": "SG-P15-grief-line",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "No empirical range identified; Bonanno et al. (2002) classify grief patterns by scores, not by this quantity."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
-  },
   "griefPullWeight": {
     "value": 1,
     "tag": "TUNABLE",
@@ -4858,7 +4711,7 @@
     "citation": "How much harder a death in the family pushes toward a lasting drive than the responses' own fits say: a multiple of the cause, guard and calling fits in the two bereavement rules only. Cause-sharing and speeches keep the fits as they are, because doubling them for every event would raise the causes people take up from hearing of one from 7% to 39% (replay of recorded played-year responses). Calibrated Oct 24 (traits lead) to the share of the bereaved who carry on: 65.7% resilient after a potential trauma, 95% interval 61.6 to 69.8 (Galatzer-Levy, Huang and Bonanno 2018, data/research/people/trauma-trajectories-2018.json; the spousal-loss cohort alone was 45.9%, Bonanno and others 2002, data/research/people/bonanno-bereavement-patterns-2002.json). Measured: 1,000 bereaved adults with generated temperaments (src/core2/drives.test.ts, seed p10-drives-bands) 64.1% carry on; played years at this value, 41 drawn places, 636 of 950 bereaved adults (family and household of the person who died, 16 and older) carried on, 66.9% (95% interval 63.9 to 69.9). At 2.0 the played share read 69.9% and at 2.05 71.3% in earlier pooled batches, hence 2.1.",
     "stopgapId": "SG-P10-params-uncalibrated",
     "spread": {
-      "low": 2.0,
+      "low": 2,
       "high": 2.15,
       "unit": "scale",
       "citation": "In the fixture a scale of 1.9 gives 70.9% and 2.2 gives 60.1% of the bereaved carrying on against the 61.6 to 69.8% band; replaying 341 recorded bereaved responses from played years, the share stays inside the band from about 2.0 to 2.25."
@@ -5336,23 +5189,6 @@
       "high": 3,
       "unit": "months per step",
       "citation": "The two step sizes the pre-start contract offers (src/core2/pre-start.ts)."
-    }
-  },
-  "openingPupilTeacherRatio": {
-    "value": 15.4,
-    "tag": "SOURCED",
-    "citation": "NCES, Digest of Education Statistics 2022, Table 208.20: public elementary and secondary pupil/teacher ratio, fall 2021, 15.4. https://nces.ed.gov/programs/digest/d22/tables/dt22_208.20.asp"
-  },
-  "openingPublicSchoolShare": {
-    "value": 0.87,
-    "tag": "ESTIMATED",
-    "citation": "NCES Fast Facts, Back-to-school statistics: fall 2021 public school enrollment 49.4 million and private 4.7 million; NCES NHES 2019: about 2.8% of school-age children homeschooled.",
-    "estimatedFrom": "49.4 / (49.4 + 4.7 + about 1.6 homeschooled) ≈ 0.87 of school-age children enrolled in public schools; pre-K in the public count is not separated.",
-    "spread": {
-      "low": 0.8,
-      "high": 0.92,
-      "unit": "share of children aged 5–17",
-      "citation": "State public shares range roughly from 0.80 to 0.92 (NCES Digest Table 205.80, private enrollment by state)."
     }
   },
   "openingSchoolAgeFirst": {
@@ -5972,7 +5808,7 @@
     "tag": "ESTIMATED",
     "citation": "Brown and Taylor 2014, Household finances and the 'Big Five' personality traits (Journal of Economic Psychology 45), Table 3 singles, probability of holding unsecured debt per standard deviation: conscientiousness -3.37 points, openness +3.35, extraversion +3.07 (base rate 0.4847), the strongest an odds ratio of 1.34 between the thirds. Weight set with scripts/traits/trait-calibrate.ts on played years of Holualoa, Hawaii (place key 1515700, seed 6f7794a4906f, 10,357 calls: weight 1.15, odds ratio 1.34) and Peacham, Vermont (place key 5054325, seed 58e683537f9b, 5,491 calls: weight 1.2, odds ratio 1.34). A stock of debt held is the nearest published proxy for the chance of taking it on.",
     "spread": {
-      "low": 1.0,
+      "low": 1,
       "high": 1.4,
       "unit": "weight",
       "citation": "Weights 1.0 to 1.4 give odds ratios of 1.29 to 1.40 between the thirds in the same calls; the study's interval for conscientiousness is -6.0 to -0.7 points."
@@ -6040,7 +5876,7 @@
     "tag": "ESTIMATED",
     "citation": "The trait weight of the corruption.take decision. Calibrated Oct 24, 2026 against its row in data/research/trait-effect-sizes.json (Pletzer, Bentvelzen, Oostrom and de Vries 2019, Journal of Vocational Behavior 112:369-383: honesty-humility against workplace deviance, corrected rho -0.482): on the adults of fourteen drawn towns (run seed fit1, label take-calibration) and checked on fourteen more (check2), the weight at which the third leaning most toward corruption takes as many times as often as the third leaning least as the latent model gives at the rate the towns show. Fitted with corruptionNeedWeight (0.5), corruptionPressureWeight (5.5) and corruptionTakeHonestPull (4.65): 6.3 percent take a $2,000 bribe from someone with a tie of 0.3, ratio 9.9 against 11.6 (check towns 7.2 percent, 11.8 against 10.7).",
     "spread": {
-      "low": 2.0,
+      "low": 2,
       "high": 2.4,
       "unit": "weight",
       "citation": "Measured on both sets of fourteen towns at the fitted reasons and pull: at 2.0 the fit towns' ratio between thirds is 0.66 of the latent model's and at 2.4 the check towns' is 1.54 of it; at 2.2 both sets are within a factor of 1.2."
@@ -6157,7 +5993,7 @@
     }
   },
   "hardshipWeightJobsBenefitsFileClaim": {
-    "value": 1.0,
+    "value": 1,
     "tag": "ESTIMATED",
     "citation": "Whittaker, Der, Cook and Saunders 2010, Predicting which people with psychosocial distress are at risk of becoming dependent on state benefits (BMJ 341:c3838): GHQ-12 psychological distress caseness rose before people started claiming incapacity benefit, odds ratio 1.6 (95% CI 1.3 to 1.9) from two years before. No study of stress and filing for unemployment insurance was found; this is the closest published size for how much distress raises claiming a state benefit, from a British panel of a disability benefit, so it names the direction (stress pulls toward claiming) and a size, not a measured effect on this filing. How much the stress a layoff left pulls an eligible worker toward filing, in the same score as the base and the traits' lean (jobs-benefits.ts fileClaim).",
     "estimatedFrom": "ln(1.6), 0.47, for the average layoff's stress 0.47. A layoff for a person of average temperament raises stress by 0.47 (47 of 100 Holmes and Rahe units, srrsFiredAtWork over srrsMaximumUnits, times lifeEventStressScale 1, with no closeness to themselves), so a weight is the study's log odds ratio divided by 0.47: the study's effect for the average layoff, and more or less for a person hit harder or softer (emotion.ts scales the impulse by their traits, Bolger and Schilling 1991). If lifeEventStressScale is recalibrated, divide these again.",
@@ -6175,7 +6011,7 @@
     "estimatedFrom": "The mean of ln(1.325) and ln(1.6), 0.377, over the average layoff's stress 0.47. A layoff for a person of average temperament raises stress by 0.47 (47 of 100 Holmes and Rahe units, srrsFiredAtWork over srrsMaximumUnits, times lifeEventStressScale 1, with no closeness to themselves), so a weight is the study's log odds ratio divided by 0.47: the study's effect for the average layoff, and more or less for a person hit harder or softer (emotion.ts scales the impulse by their traits, Bolger and Schilling 1991). If lifeEventStressScale is recalibrated, divide these again.",
     "spread": {
       "low": 0.6,
-      "high": 1.0,
+      "high": 1,
       "unit": "score per unit of stress",
       "citation": "The move weight (0.6) and the claim weight (1.0) it averages."
     }
@@ -6447,7 +6283,7 @@
     "estimatedFrom": "default.personality-behavior in data/research/trait-effect-sizes.json, scaled from average-level to a single occasion; replaces the hand-set traitDecisionWeight of 0.5.",
     "spread": {
       "low": 0.1,
-      "high": 1.0,
+      "high": 1,
       "unit": "weight",
       "citation": "The two places' own fits, each on fewer than 100 chair decisions."
     }
@@ -6641,7 +6477,7 @@
     "citation": "Weight on a prosecutor's own traits (confronting against playing safe) when deciding whether a case is worth opening and charging; half the reporter's: the office's standards narrow a prosecutor's own temperament. Carried from the former prosecutorTraitWeight.",
     "spread": {
       "low": 0.25,
-      "high": 1.0,
+      "high": 1,
       "unit": "weight",
       "citation": "The former parameter's spread, carried with it."
     },
@@ -6944,18 +6780,6 @@
       "citation": "Bogg and Roberts 2004: other behavioral domains -.12 to -.25, drug use -.28."
     }
   },
-  "healthYouthCannabisPastMonthShare": {
-    "value": 0.0601,
-    "tag": "ESTIMATED",
-    "citation": "SAMHSA, 2023-2024 National Surveys on Drug Use and Health, State Estimates, Table 3 (Marijuana Use in the Past Month), Total U.S., 12-17: 6.01 percent (95% CI 5.59-6.47), https://www.samhsa.gov/data/sites/default/files/reports/rpt56957/2024-nsduh-sae-tables-percent-csvs/2024-nsduh-sae-tables-percent.pdf, read October 29, 2026. The 2023 Annual National Report agrees: \"adolescents aged 12 to 17 (6.0 percent or 1.6 million people)\" used marijuana in the past month (https://www.samhsa.gov/data/sites/default/files/reports/rpt47095/National%20Report/National%20Report/2023-nsduh-annual-national.htm).",
-    "estimatedFrom": "The national share of 12- to 17-year-olds who used marijuana in the past month stands in for each place's own share, which the same table gives by state; the state's law on sales moves it through the outcome web's link (cannabis-sales-to-youth-use), not through this number.",
-    "spread": {
-      "low": 0.0365,
-      "high": 0.0987,
-      "unit": "share of people aged 12 to 17",
-      "citation": "SAMHSA NSDUH 2023-2024 Table 3, 12-17 past-month use by state: lowest Hawaii 3.65 percent, highest Maine 9.87 percent."
-    }
-  },
   "healthTobaccoLogOddsPerLevel": {
     "value": -0.528,
     "tag": "ESTIMATED",
@@ -7104,25 +6928,25 @@
   "budgetWorldLineSpreadShare": {
     "value": 0.06,
     "tag": "ESTIMATED",
-    "citation": "How far a world's budget line sits from the published one, as a share of it: about a year's change in a state or local government's line (Census Annual Survey of State and Local Government Finances, fiscal 2021 to 2022, functions moved 2% to 10%) and the federal receipts and outlays' year-to-year change (Monthly Treasury Statement, fiscal 2024 to 2025).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published line is the center; a world's offset for each government and line is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
+    "citation": "How far a world's budget line sits from the line its own tax base makes, as a share of it: about a year's change in a state or local government's line (Census Annual Survey of State and Local Government Finances, fiscal 2021 to 2022, functions moved 2% to 10%) and the federal receipts and outlays' year-to-year change (Monthly Treasury Statement, fiscal 2024 to 2025).",
+    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The world-base line (src/core2/budget-world-base.ts) is the center; a world's offset for each government and line is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread.",
     "spread": {
       "low": 0.03,
       "high": 0.12,
-      "unit": "share of the published line",
-      "citation": "data/research/money/public-budget-bases.json; data/research/money/federal-budget-fy2025.json."
+      "unit": "share of the world-base line",
+      "citation": "Census Annual Survey of State and Local Government Finances, fiscal 2021 to 2022, and the Monthly Treasury Statement, fiscal 2024 to 2025: calibration only; the published tables were deleted Dec 7, 2026."
     }
   },
   "budgetWorldDebtSpreadShare": {
     "value": 0.04,
     "tag": "ESTIMATED",
-    "citation": "How far a world's opening federal debt held by the public sits from the published balance, as a share of it: about half a year's growth (Treasury, Debt to the Penny: held by the public rose about 7% from fiscal 2024's end to fiscal 2025's).",
-    "estimatedFrom": "Owner, Oct 27: realistic, not real. The published balance is the center; the offset is drawn once from the world's seed at Start (budgetWorldFactor).",
+    "citation": "How far a world's opening federal debt held by the public sits from its years of revenue (world-base.json federalDebt), as a share of it: about half a year's growth (Treasury, Debt to the Penny: held by the public rose about 7% from fiscal 2024's end to fiscal 2025's).",
+    "estimatedFrom": "Owner, Oct 27: realistic, not real. The world-base balance is the center; the offset is drawn once from the world's seed at Start (budgetWorldFactor).",
     "spread": {
       "low": 0.02,
       "high": 0.07,
-      "unit": "share of the published balance",
-      "citation": "data/research/money/federal-budget-fy2025.json debtHeldByPublic."
+      "unit": "share of the world-base balance",
+      "citation": "Treasury, Debt to the Penny, fiscal 2024 to 2025: calibration only; the published balance was deleted Dec 7, 2026."
     }
   },
   "budgetWorldShareSpreadShare": {
@@ -7217,7 +7041,7 @@
     "estimatedFrom": "ln(40/17)/ln(9/3.7) is about 0.96, held a little lower because the 2011 duration also reflects the length of the recession: how finding work slows as unemployment rises against its mean. This one elasticity is the whole market-tightness input of the find: job openings per unemployed worker are a function of the unemployment rate (the Beveridge curve, the matching function's reduced form), so a separate openings term would repeat it. FRED carries JOLTS job openings only by Census region and nationally (JTS00NEJOR, JTS00MWJOR, JTS00SOJOR, JTS00WEJOR, JTSJOR), and the world simulates its own later months, so no real openings series exists to read past the opening. A true second input needs regional employers with postings (Jobs and economy and the Coordinator, Nov 8, 2026).",
     "spread": {
       "low": 0.4,
-      "high": 1.0,
+      "high": 1,
       "unit": "elasticity",
       "citation": "CPS duration of unemployment, 2001-2019."
     }
@@ -7481,18 +7305,6 @@
       "citation": "SSA Monthly Statistical Snapshot and annual COLA announcements 2019 to 2025 (approximate; a researcher should confirm the figures)"
     }
   },
-  "worldPrivateShareSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's private-school share of students sits from the NCES fall-2021 share for its state, moved relative to the nearer bound (0 or 1). State private enrollment shares moved by about a fifth of their level between survey years (NCES Digest of Education Statistics).",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published value.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.3,
-      "unit": "share of the distance to the nearer bound",
-      "citation": "NCES Digest of Education Statistics, private school enrollment shares by state, fall 2011 against fall 2021 (approximate; a researcher should confirm the figures)"
-    }
-  },
   "worldTuitionSpreadShare": {
     "value": 0.1,
     "tag": "ESTIMATED",
@@ -7505,18 +7317,6 @@
       "citation": "NCES Digest of Education Statistics Table 205.50, average tuition across years and school levels (approximate; a researcher should confirm the figures)"
     }
   },
-  "worldBaseRateNatalitySpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's age-specific birth rates sit from the CDC natality tables, as a share: about two years of change in U.S. age-specific fertility (NVSS Births: Final Data 2023 and 2024, rates moved 1% to 4% a year).",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.02,
-      "high": 0.1,
-      "unit": "share of the published rate",
-      "citation": "data/research/renewal/natality-2023.json and natality-2024.json."
-    }
-  },
   "worldBaseRateMoversSpreadShare": {
     "value": 0.08,
     "tag": "ESTIMATED",
@@ -7527,54 +7327,6 @@
       "high": 0.15,
       "unit": "share of the published rate",
       "citation": "data/research/migration/mover-rates-acs-2024.json."
-    }
-  },
-  "worldBaseRateConditionsSpreadShare": {
-    "value": 0.08,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's chronic-condition prevalence sits from the published pack, as a share: about the survey margin on adult chronic-condition prevalence (CDC BRFSS and NHIS state estimates differ from the national figure by 5% to 15%).",
-    "estimatedFrom": "The published prevalence table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.04,
-      "high": 0.15,
-      "unit": "share of the published prevalence",
-      "citation": "CDC BRFSS state-level prevalence ranges; the condition pack's own sources."
-    }
-  },
-  "worldBaseRateCollegeEnrollmentSpreadShare": {
-    "value": 0.06,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's immediate college enrollment share sits from the NCES figure, as a share: about the swing in the national rate across the years NCES publishes it. NCES Digest of Education Statistics 2023, Table 302.10 (https://nces.ed.gov/programs/digest/d23/tables/dt23_302.10.asp), percent of recent high school completers enrolled in college, 2010 to 2022: 68.1, 68.2, 66.2, 65.9, 68.4, 69.2, 69.8, 66.7, 69.1, 66.2, 62.7, 61.8, 62.0 (mean 66.5, range 61.8 to 69.8, 7 percent below to 5 percent above the mean).",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use, college enrollment, college completion) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.03,
-      "high": 0.1,
-      "unit": "share of the published rate",
-      "citation": "The same Digest table: the lowest and highest years sit 7.1 percent below and 5.0 percent above the thirteen-year mean."
-    }
-  },
-  "worldBaseRateCollegeCompletionSpreadShare": {
-    "value": 0.05,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's six-year bachelor's completion share sits from the NCES figure, as a share: about the change between entering cohorts. NCES Condition of Education 2022, Undergraduate Retention and Graduation Rates (https://nces.ed.gov/programs/coe/indicator/ctr/undergrad-retention-graduation): \"This 6-year graduation rate increased from 58 percent (for students who began their studies in 2004) to 64 percent (for students who began their studies in 2014).\"",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use, college enrollment, college completion) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.03,
-      "high": 0.08,
-      "unit": "share of the published rate",
-      "citation": "The same page: 58 and 64 percent sit 5 percent below and above their midpoint, 61."
-    }
-  },
-  "pressWorldOutletSpreadShare": {
-    "value": 0.2,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's count of newspapers, television stations and news radio stations in a state sits from the published figure, as a share of the count (Medill, The State of Local News 2024: about 5,600 newspapers; FCC Public Notice DA 26-49: 1,777 full-power TV stations). The per-state counts here are estimated allocations of those totals (data/research/press/local-news-2026.json), so the allocation's own error dominates.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.1,
-      "high": 0.35,
-      "unit": "share of the outlet count",
-      "citation": "From a year's loss of papers (a few percent of the total, Medill 2024) up to the error of splitting a national total across states by estimate (data/research/press/local-news-2026.json meta note)."
     }
   },
   "campaignWorldUnitPriceSpreadShare": {
@@ -7996,78 +7748,6 @@
       "citation": "The hours a short call takes; closeness fades by half-life, so the effect is read in the played year's tie levels."
     }
   },
-  "federalStayShareDrug": {
-    "value": 0.515,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table.",
-    "spread": {
-      "low": 0.258,
-      "high": 1.03,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
-  "federalStayShareWeapons": {
-    "value": 0.928,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table. Category mismatch: The Bureau's weapons, explosives and arson stock includes firearm counts from cases the Commission files under another primary offense, so the stock is larger than the firearms flow alone explains.",
-    "spread": {
-      "low": 0.464,
-      "high": 1.856,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
-  "federalStayShareImmigration": {
-    "value": 0.336,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table.",
-    "spread": {
-      "low": 0.168,
-      "high": 0.672,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
-  "federalStayShareSexOffenses": {
-    "value": 0.497,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table.",
-    "spread": {
-      "low": 0.249,
-      "high": 0.994,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
-  "federalStayShareFraud": {
-    "value": 0.787,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table.",
-    "spread": {
-      "low": 0.394,
-      "high": 1.574,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
-  "federalStayShareRobbery": {
-    "value": 0.295,
-    "tag": "TUNABLE",
-    "role": "coefficient",
-    "citation": "Derived by scripts/justice/derive-federal-stay-share.ts from the Bureau of Prisons stock by offense (data/research/justice/bop-federal-offenses-2026.json) and the Sentencing Commission's fiscal 2025 prison admissions and mean sentences (data/research/justice/ussc-federal-sentencing-fy2025.json): stock x 12 / (admissions x mean months). The share of the sentence imposed that people in the group spend in custody, below the 85.2 percent statutory good-time ceiling (18 U.S.C. 3624(b)); the federal case stream calibrates against the stock, so this is the value it starts from and is checked against the Bureau's table.",
-    "spread": {
-      "low": 0.148,
-      "high": 0.59,
-      "unit": "share of sentence served",
-      "citation": "Half to double: the admissions are one year's and the Bureau's offense table counts everyone it has offense data for."
-    }
-  },
   "mentorAgeGapYears": {
     "value": 10,
     "role": "coefficient",
@@ -8226,49 +7906,17 @@
       "ref": "P9-OUTCOME-WHOLE-LIFE"
     }
   },
-  "neighborsKnownCap": {
-    "value": 8,
-    "role": "coefficient",
-    "tag": "ESTIMATED",
-    "citation": "Neighbors an adult knows by name once settled. Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey): 14% know none, 51% know 1 to 5, 19% know 6 to 10, 15% know 11 or more; the cap is the middle of the 6 to 10 band. Pew Research Center 2019 (pewresearch.org/short-reads/2019/08/15/facts-about-neighbors-in-u-s): 26% know most of their neighbors.",
-    "estimatedFrom": "No published source gives neighbors known by years of residence; the anchor is the settled count, the slope below is an assumption.",
-    "spread": {
-      "low": 3,
-      "high": 14,
-      "unit": "neighbors",
-      "citation": "Ownerly 2020: the 1-to-5 band holds half of adults and the 11-or-more tail 15%."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
-  },
   "neighborsKnownYears": {
     "value": 6,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (known = cap x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
+    "citation": "Years of living in one place for a household to know about two thirds of the neighbors it will ever know (opening-ties.ts neighborsKnown: known = nearby x (1 - exp(-contacts / nearby)) x (1 - exp(-years / this))). Pew Research Center 2018 (pewresearch.org/social-trends/2018/05/22/how-urban-suburban-and-rural-residents-interact-with-their-neighbors): trusting a neighbor with keys rises from 34% under a year to 47% at 1 to 5 years to 64% at 6 or more, leveling off at six.",
     "estimatedFrom": "Assumed time constant anchored loosely on Pew's key-trust rise.",
     "spread": {
       "low": 3,
       "high": 12,
       "unit": "years",
       "citation": "Assumed range around the six-year level-off in Pew 2018."
-    },
-    "checkRange": {
-      "ref": "P9-OUTCOME-WHOLE-LIFE"
-    }
-  },
-  "partyActiveShare": {
-    "value": 0.05,
-    "role": "coefficient",
-    "tag": "ESTIMATED",
-    "citation": "Share of adults who work or volunteer for a party, candidate or campaign. Pew Research Center, November 2020 post-election survey (n=11,818): 5 percent (pewresearch.org/short-reads/2020/12/14/key-findings-about-voter-engagement-in-the-2020-election). ANES 2020 (codebook, unweighted): 3.5 percent did other work for a party or candidate and 5.5 percent go to political meetings, rallies, speeches or dinners. Figures as reported in a search summary of those pages (not the pages themselves); check the weighted estimates before relying on the exact percentages.",
-    "estimatedFrom": "One national share for every county; the survey does not publish county shares, and the ANES figures are the codebook's unweighted frequencies.",
-    "spread": {
-      "low": 0.035,
-      "high": 0.06,
-      "unit": "share of adults",
-      "citation": "ANES 2020 (3.5 percent) to Pew 2020 rally attendance (6 percent)."
     },
     "checkRange": {
       "ref": "P9-OUTCOME-WHOLE-LIFE"
@@ -8353,7 +8001,7 @@
     "value": 0.375,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "The share of the waking time two family members are both home that they spend in each other's company (closeness.ts homeTogether). Fitted once: ATUS 2019 reports 243 minutes a day with household family (Kannan and Veazie 2022, SSM Population Health 21:101331); with a 15.3-hour waking day (24 less workSleepReserveHours 8.7) and the more-working of a typical pair at about 4.5 hours of work a day (ATUS 2025 Table 3: 3.32 hours for all persons 15 and over, employed adults about 7.9 on days worked), both are home about 648 minutes, and 243 / 648 = 0.375. After the fit a pair's minutes follow their own schedules.",
+    "citation": "The share of the waking time two family members are both home that they spend in each other's company (closeness.ts homeTogether). Fitted once: ATUS 2019 reports 243 minutes a day with household family (Kannan and Veazie 2022, SSM Population Health 21:101331); with a 15.3-hour waking day (24 less about 8.7 hours of sleep for an employed adult, as work-reads.ts sleepHoursFor now gives it) and the more-working of a typical pair at about 4.5 hours of work a day (ATUS 2025 Table 3: 3.32 hours for all persons 15 and over, employed adults about 7.9 on days worked), both are home about 648 minutes, and 243 / 648 = 0.375. After the fit a pair's minutes follow their own schedules.",
     "estimatedFrom": "Kannan and Veazie (2022) ATUS 2019; BLS ATUS 2025 Table 3.",
     "spread": {
       "low": 0.3,
@@ -8407,17 +8055,17 @@
     "citation": "The bother and cost of making a will, against which a person's stakes (willStakeWeight per e-fold of months of their own living cost saved) and their partner and children (willHeirWeight each) weigh, with the shared trait lean (estates.ts willReasons). Fitted once, Nov 17, over the adults of three drawn played worlds (Huntingdon TN, Hartford AL, Manzanita OR; 2,850 adults): at 1.25 about 44% lean toward having a will, Gallup's share of U.S. adults (May 2016, 'Majority in U.S. Do Not Have a Will'); the same fit gave 50% at 1.0 and 38% at 1.5. After the fit a world's share moves with its own people's savings and families.",
     "estimatedFrom": "Gallup May 2016, 44% of U.S. adults have a will; fit table in PR #9852.",
     "spread": {
-      "low": 1.0,
+      "low": 1,
       "high": 1.5,
       "unit": "lean",
       "citation": "From half of adults to 38% at the same three worlds."
     }
   },
   "ownUpkeepBaseHours": {
-    "value": 2.05,
+    "value": 2.02,
     "tag": "ESTIMATED",
     "role": "coefficient",
-    "citation": "A grown person's own upkeep a day at adulthood in good health: personal care beyond the sleep the work schedule reserves (workSleepReserveHours 8.7), and meals (free-block.ts ownUpkeep). Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. After the fit, a person's upkeep moves with their own age and health.",
+    "citation": "The part of a grown person's own upkeep a day that their own body asks at adulthood in good health, eating alone: personal care beyond sleep (work-reads.ts sleepHoursFor), and meals (free-block.ts ownUpkeep); the other adults and children at home (ownUpkeepHoursPerOtherAdult, ownUpkeepHoursWithChildren), age and health move it from there. Fitted once with ownUpkeepHoursPerYear so the ATUS 2025 Table 3 age groups are met at their middles: personal care less 8.7 plus eating and drinking runs about 2.0 to 2.3 hours from ages 25 to 64 and 2.2 to 2.7 past 65; the average adult lands near 2.3. Refitted Dec 8, 2026 from 2.05 when the household strengths were added: over the full adults of four drawn worlds (3,530 adults, seeds upkeep-0 to upkeep-3, all 56 places eligible) the household part averaged +0.027 hours, so the average adult's day is unchanged.",
     "estimatedFrom": "BLS ATUS 2025 Table 3 by age (src/core2/data/time-use-reference.json).",
     "spread": {
       "low": 1.8,
@@ -8468,7 +8116,7 @@
     "tag": "TUNABLE",
     "citation": "Minutes a lobbyist's meeting with a member counts as time together on their tie (interest-groups.ts): a short office visit. Moved from a literal 0.1 hours in code (Pins, Nov 17).",
     "spread": {
-      "low": 3.0,
+      "low": 3,
       "high": 18,
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
@@ -8492,7 +8140,7 @@
     "tag": "TUNABLE",
     "citation": "Minutes a leaker and the reporter they tell spend together, as time on their tie (press.ts): one meeting. Moved from a literal 0.5 hours in code (Pins, Nov 17).",
     "spread": {
-      "low": 15.0,
+      "low": 15,
       "high": 90,
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
@@ -8504,7 +8152,7 @@
     "tag": "TUNABLE",
     "citation": "Minutes an official's hiring talk with a new staffer counts as time together on their tie (staff.ts). Moved from a literal 0.1 hours in code (Pins, Nov 17).",
     "spread": {
-      "low": 3.0,
+      "low": 3,
       "high": 18,
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
@@ -8527,5 +8175,293 @@
     "tag": "SOURCED",
     "citation": "BLS OEWS national all-occupations median hourly wage, May 2021 ($22.00, https://www.bls.gov/oes/2021/may/oes_nat.htm), over BLS CES average hourly earnings of all private employees, May 2021 ($30.41): the median worker earns about 0.72 of the average hour. Calibration only: a job no occupation row covers is paid this share of the world's own average pay.",
     "role": "coefficient"
+  },
+  "townTravelMilesPerHour": {
+    "value": 25.51,
+    "role": "coefficient",
+    "tag": "SOURCED",
+    "citation": "Summary of Travel Trends: 2022 National Household Travel Survey (https://nhts.ornl.gov/assets/2022/pub/2022_NHTS_Summary_Travel_Trends.pdf, fetched Nov 8, 2026), Table 7-4, average commute speed, 2022: 25.51 miles per hour for all modes, 26.59 for a privately owned vehicle.",
+    "estimatedFrom": "A physical strength: how fast a trip across town covers the miles between two points on the world's map (home-distance.ts). The trip's length is the world's own; only the speed is read.",
+    "spread": {
+      "low": 25.51,
+      "high": 26.59,
+      "unit": "miles per hour",
+      "citation": "NHTS 2022 Table 7-4, all modes to privately owned vehicle."
+    }
+  },
+  "griefHalfLifeCenterDays": {
+    "value": 65,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "Days for a mourner's grief to halve when they brood and are calm about as much as anyone and were not close to the one who died; each of those moves it on the log scale. Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
+    "stopgapId": "SG-P15-grief-line"
+  },
+  "griefLogPerBrooding": {
+    "value": 1.63,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly brooding lengthens grief: the log of the half-life per unit of the brooding facet on its two-sided scale (rumination is among the steadiest predictors of prolonged grief). Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
+    "stopgapId": "SG-P15-grief-line"
+  },
+  "griefLogPerCalm": {
+    "value": 1.63,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly calm shortens grief: the log of the half-life per unit of the calm facet on its two-sided scale, held equal to the brooding strength. Fitted Dec 8, 2026 with the other grief strengths over every relative pair (closeness on their tie) of three generated populations (seeds p15-grief, g2, g3; about 16,000 pairs): the center and the two trait strengths, held equal, so the share of mourners whose grief is a quarter of its start or less by 6 months lands near Bonanno et al.'s resilient pattern and the share still above it at 18 months near their chronic grief (Bonanno, Wortman, Lehman et al. 2002, Journal of Personality and Social Psychology 83(5):1150-1164). Those shares are a band in tests/src/core2/grief.test.ts and are not stored or read in play.",
+    "stopgapId": "SG-P15-grief-line"
+  },
+  "griefLogPerCloseness": {
+    "value": 1,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly closeness to the one who died lengthens grief: the log of the half-life per unit of closeness (0 to 1), so the closest loss lasts about e times as long as a distant one. An estimate (losing a spouse or child grieves longest); the fit of the other three strengths held it here, where the two pattern shares came out closest.",
+    "stopgapId": "SG-P15-grief-line"
+  },
+  "privateSchoolCashYearsWanted": {
+    "value": 1.45,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The years of a child's private tuition a family wants to hold in cash, per child, before it enrolls its children (a family already enrolled stays while it can pay the year ahead). Fitted once, outside the game, over the families of seven drawn worlds' openings (seed privcal:0 to 6) so that the children whose families clear it are about the private share of U.S. school-age children (NCES Fast Facts, fall 2021: 4.7 million private of 54.1 million enrolled, about 9 percent); the published share is not kept in the game, and a town's private share is what its own families chose.",
+    "spread": {
+      "low": 1,
+      "high": 3,
+      "unit": "years of tuition held per child",
+      "citation": "From a family that commits on one year in hand to one that wants three."
+    }
+  },
+  "privateSchoolQualityPull": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How far a public school whose students fall short pulls a family toward private school: at this weight a district where none of its eighth graders pass math halves the years of tuition a family wants in hand before it enrolls (families weigh school quality in choosing private schools: Goldring and Phillips 2008, Journal of Education Policy 23(3); NCES Parent and Family Involvement survey 2019, parents' satisfaction by school type). No study gives its size.",
+    "spread": {
+      "low": 0,
+      "high": 0.8,
+      "unit": "share of the years wanted",
+      "citation": "From none (quality does not move families) to most."
+    }
+  },
+  "publicTeacherPayPerEarningsDollar": {
+    "value": 0.0207,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly a place's public school teacher pay follows its people's earnings: fitted once, outside the game, as U.S. public school teachers' pay (3.2 million teachers, NCES Digest 2022 Table 208.20, fall 2021, at an average salary of $66,397, Table 211.60, 2021-22: about $212 billion) over U.S. wages and salaries (BEA NIPA Table 2.1, 2021: $10,269 billion). Neither published level is kept in the game; a district's teachers are its own town's pay at this strength over its teacher's pay.",
+    "spread": {
+      "low": 0.016,
+      "high": 0.026,
+      "unit": "dollars of teacher pay per dollar earned",
+      "citation": "States' public school salaries over their wages range about a quarter either way (NCES Table 211.60 by state against BEA state wages)."
+    }
+  },
+  "healthYouthCannabisMonthlyStrength": {
+    "value": 0.00685,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The pull toward past-month cannabis use a month adds for a 12-year-old of ordinary conscientiousness where the law moves nothing. Fitted once (Dec 8, 2026) with healthYouthCannabisLogPerYearOfAge so a world's 12- to 17-year-olds, their conscientiousness spread as the people engine draws it, land near the past-month use SAMHSA's 2023 National Survey on Drug Use and Health reports for that age (about 6 percent, rising roughly tenfold from 12-13 to 16-17); the survey's share is not stored here and is a band check in tests/src/core2/condition-pack.test.ts.",
+    "estimatedFrom": "Grid fit on log error over the six ages; the age groups' own shares are approximate readings of NSDUH's age breakdown, not separately retrieved in this pass."
+  },
+  "healthYouthCannabisLogPerYearOfAge": {
+    "value": 0.61,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much the monthly pull toward cannabis use climbs with each year of age from 12 to 17, on the log scale. Fitted with healthYouthCannabisMonthlyStrength to NSDUH 2023's rise in past-month use across the teen years (about tenfold from 12-13 to 16-17).",
+    "estimatedFrom": "Grid fit; the age groups' shares are approximate readings, not separately retrieved in this pass."
+  },
+  "schoolHonorDivisionOneStrength": {
+    "value": 0.0039,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "The strength of a senior's pull toward signing to play at an NCAA Division I school (school-honors.ts): the pull is this strength times the exponential of the senior's honor score (the school standing plus the competitive, persistent and voluntary-effort traits at the standing's trait weight), and a full senior signs when the pull reaches their own seeded line; a counted senior's household weight signs at the share 1 - exp(-pull). Fitted Dec 8, 2026 over the seniors of drawn places (all 56 eligible), so that the world's signings a year over its seniors land near the NCAA's entering Division I class over public school seniors (NCAA, Estimated Probability of Competing in College Athletics, 2022-23, https://ncaaorg.s3.amazonaws.com/research/pro_beyond/2023RES_ProbabilityBeyondHSFiguresMethod.pdf; NCES Digest Table 203.10). That level is checked only in tests/src/core2/school-honors.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "Fitted in play: 14 drawn worlds (seeds d1play-0 to d1play-13, all 56 places eligible) run from the opening to the first signing day (December 3, 2025), reading every place's seniors and their integrated shares at a trial strength of 0.00576; the places' signing shares, each place counting once, averaged 0.0158 a senior (0.0066 to 0.0318 from place to place, by their seniors' attendance and traits), so the strength that puts the average at the NCAA's entering class over public school seniors is 0.00576 x 0.01058 / 0.0158 = 0.0039 (the share is close to proportional to the strength at these sizes). The trial at the opening's attendance (every senior at full attendance, 25 drawn places) had given 0.00576.",
+    "spread": {
+      "low": 0.0034,
+      "high": 0.0041,
+      "unit": "pull per unit of exp(honor score)",
+      "citation": "The strengths that put the drawn places' signings at the NCAA's own low (a 4.5-year cohort) and high (its 2024-25 percentages) readings of the entering class."
+    }
+  },
+  "collegeEnrollmentPull": {
+    "value": 0.21,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "A high school graduate's pull toward enrolling in college the fall after graduation, for a graduate of standing zero (school.ts standing: attendance share at weight 1 plus the study traits) in the lowest income fifth; their own standing and income fifth move it on the log scale, and they enroll when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 40 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.18,
+      "high": 0.24,
+      "unit": "pull (one less e to the minus pull is the share)",
+      "citation": "The fitted value across the per-place and pooled fits (0.212 equal-weighted by place), widened by the fit's spread over the drawn places."
+    }
+  },
+  "collegeEnrollmentLogPerStanding": {
+    "value": 1.2,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly a graduate's own standing moves their pull to enroll: the log of the pull per unit of standing. Standing is ordered by attendance (correlation with grades .41 to .44, Credé, Roch and Kieszczynka 2010, Review of Educational Research 80(2)) and conscientiousness (.21 in secondary school, Poropat 2009, Psychological Bulletin 135(2)); taking that correlation (about .44) as the link from a graduate's standing to their readiness to enroll gives a probit slope of .44 over the square root of one less .44 squared, about .49 per standard deviation, which near the middle of the curve is about .49 on the log-pull scale; the drawn seniors' standing has a standard deviation of about 0.40, so about 1.2 per unit.",
+    "estimatedFrom": "A conversion of published correlations with grades, not a fitted enrollment model; the sign and order of size only.",
+    "spread": {
+      "low": 0.8,
+      "high": 1.6,
+      "unit": "log pull per unit of standing",
+      "citation": "The correlations' range (.21 to .44) taken through the same conversion."
+    }
+  },
+  "collegeEnrollmentLogPerIncomeFifth": {
+    "value": 0.18,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly a graduate's household income fifth (0 lowest to 4 highest, incomeBandOn) moves their pull to enroll: the log of the pull per fifth. Fitted Dec 8, 2026 as the least-squares slope, on the log-pull scale, of the enrollment of recent high school completers by family income (NCES Digest of Education Statistics 2017, Table 302.30, 2010 to 2016 means: low income 56.1, middle 64.6, high 81.9 percent), the middle income read at the middle fifth. Only the slope is kept; the levels are not stored or read in play.",
+    "spread": {
+      "low": 0.12,
+      "high": 0.25,
+      "unit": "log pull per income fifth",
+      "citation": "The same table's year-to-year range of the low-income figure (45.5 to 69.2 percent) taken through the same slope."
+    }
+  },
+  "collegeCompletionPull": {
+    "value": 0.22,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "An enrolled graduate's pull toward completing a bachelor's degree by normal time, for a graduate of standing zero in the lowest income fifth before the outcome web's factor for school.college-completion-pct; their own standing and income fifth move it on the log scale, the web's factor multiplies it, and they complete when it reaches their own seeded line (school-outcomes.ts decideCollege). Fitted Dec 8, 2026 with the other college strengths over the high school seniors of 40 drawn places (seeds c01 to c40 of a college draw, all 56 places eligible; the lowest-standing seniors of each fifth set aside as the graduation step would), so the drawn places' graduates enroll near the NCES immediate enrollment rate (Condition of Education 2024, 62 percent) and enrolled graduates complete near the NCES six-year rate (Condition of Education 2022, 64 percent). Those levels are a band in tests/src/core2/college-from-causes.test.ts and are not stored or read in play.",
+    "spread": {
+      "low": 0.18,
+      "high": 0.25,
+      "unit": "pull (one less e to the minus pull is the share)",
+      "citation": "The fitted value across the per-place and pooled fits, widened by the fit's spread over the drawn places."
+    }
+  },
+  "collegeCompletionLogPerStanding": {
+    "value": 1.2,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an enrolled graduate's own standing moves their pull to complete: the log of the pull per unit of standing, taken equal to collegeEnrollmentLogPerStanding by the same conversion of the attendance and conscientiousness correlations with grades (Credé, Roch and Kieszczynka 2010; Poropat 2009), grades in college standing for the record that carries a student to a degree.",
+    "estimatedFrom": "The enrollment strength's conversion, applied to completion; the sign and order of size only.",
+    "spread": {
+      "low": 0.8,
+      "high": 1.6,
+      "unit": "log pull per unit of standing",
+      "citation": "As collegeEnrollmentLogPerStanding."
+    }
+  },
+  "collegeCompletionLogPerIncomeFifth": {
+    "value": 0.14,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly an enrolled graduate's household income fifth moves their pull to complete: the log of the pull per fifth. Fitted Dec 8, 2026 from the six-year completion gap between Pell recipients and others (The Education Trust, The Pell Partnership, Nichols 2015: about 50 against 65 percent), the two lowest fifths read as eligible and the two highest as not (school outcomes data, gradient.eligibleShareByIncomeFifth): the gap on the log-pull scale over the three fifths between them. Only the slope is kept; the levels are not stored or read in play.",
+    "spread": {
+      "low": 0.08,
+      "high": 0.15,
+      "unit": "log pull per income fifth",
+      "citation": "Kelchen's narrower gap (51.4 against 59.2 percent, 2010 entrants) through the same slope, to the Education Trust gap."
+    }
+  },
+  "neighborsWalkMiles": {
+    "value": 0.25,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How far a short walk from home reaches, the radius of the disc whose households are a person's neighbors (opening-ties.ts nearbyHouseholds): a quarter mile, the five-minute walk planners draw a neighborhood around, from Clarence Perry's neighborhood unit (The Neighborhood Unit, Regional Survey of New York and Its Environs, vol. 7, 1929: a quarter-mile radius to the center) to the transit walkshed. A physical strength: how many households lie inside it is the world's own households over the town's land.",
+    "spread": {
+      "low": 0.125,
+      "high": 0.5,
+      "unit": "miles",
+      "citation": "From a block or two to the half-mile, ten-minute walk planners also use."
+    }
+  },
+  "neighborsContactStrength": {
+    "value": 12,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How many of the homes near theirs a person of the average warm-to lean has met in settled years (opening-ties.ts neighborContacts; a warmer person more, a reserved one fewer, at the warm-to decision's trait weight): of the nearby households, a person knows nearby x (1 - exp(-contacts / nearby)) once settled, so a sparse place's people know most of the few homes near them and a dense place's a few of many. Fitted Dec 8, 2026 over the counted adults of 24 drawn places (seeds nbfit-0 to nbfit-23, all 56 places eligible, each place counting once) so their mean neighbors known lands near the Ownerly 2020 survey of 2,700 US adults (ownerly.com/data-analysis/do-you-know-your-neighbors-survey: 14% know none, 51% one to five, 19% six to ten, 15% eleven or more); the drawn places then ran 6 to 19% knowing none and 39 to 91% one to five. That level, and Pew Research Center 2018's rural against urban residents knowing most of their neighbors, are checked only in tests/src/core2/opening-ties.test.ts; no published level is stored or read in play.",
+    "estimatedFrom": "The survey's bands at their middles (none, 3, 8 and 15) give a mean of about 5.3 neighbors; the fit is the strength at which the drawn places' mean meets it.",
+    "spread": {
+      "low": 9.9,
+      "high": 15.4,
+      "unit": "contacts at the average warm-to lean",
+      "citation": "The strengths at which the same places' mean is 4.5 or 6.5, the survey's mean with its open top band read low or high."
+    }
+  },
+  "partyActivityTraitTop": {
+    "value": 2,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "The strongest level a generated trait takes as the opening's people hold them (whole numbers from -2 to 2), so a party trait at 2 counts in full toward party activity and one at 1 for half.",
+    "estimatedFrom": "The opening's own trait scale, not a published figure."
+  },
+  "ownUpkeepHoursPerOtherAdult": {
+    "value": 0.16,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much longer a person's own meals run a day for each other adult at home (free-block.ts ownUpkeep): USDA ERS, Anekwe and Zeballos (2019), Food-Related Time Use: Changes and Demographic Differences, EIB-213, Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 72.1 minutes a day for a couple with no children against 62.5 for a single adult with no children, 9.6 minutes (0.16 hours). A strength; who is at home comes from the household record.",
+    "estimatedFrom": "(72.1 - 62.5) / 60 = 0.16 hours for the one other adult a couple adds; taken as the same for each further adult at home, which the table does not report.",
+    "spread": {
+      "low": 0.145,
+      "high": 0.16,
+      "unit": "hours a day per other adult",
+      "citation": "The same gap in ATUS 2004-07 (76.9 - 68.2 = 8.7 minutes) to 2014-17 (9.6 minutes)."
+    }
+  },
+  "ownUpkeepHoursWithChildren": {
+    "value": -0.118,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How much shorter a person's own meals run a day where a child lives at home (free-block.ts ownUpkeep): USDA ERS EIB-213 (2019), Table 3 (https://ers.usda.gov/webdocs/publications/95399/eib-213.pdf, fetched Dec 8, 2026), ATUS 2014-17, primary eating and drinking: 65.0 minutes a day for a couple with children against 72.1 for a couple without, 7.1 minutes (0.118 hours) less. A strength; whether a child lives there comes from the household record.",
+    "estimatedFrom": "(65.0 - 72.1) / 60 = -0.118 hours, the couples' gap (the larger group).",
+    "spread": {
+      "low": -0.187,
+      "high": -0.118,
+      "unit": "hours a day",
+      "citation": "From the single adults' gap (51.3 - 62.5 = 11.2 minutes) to the couples' (7.1 minutes), ATUS 2014-17."
+    }
+  },
+  "sleepDayShare": {
+    "value": 0.389,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly the length of the day carries into a person's sleep (work-reads.ts sleepHoursFor): sleep is this share of the day less the work the person's week crowds in. Fitted once with sleepWorkCrowding so a person with no job sleeps what the BLS American Time Use Survey 2025 (Table 8C) finds for adults not employed, and the played world's employed adults what Table 8B finds for the employed; the survey's hours are the band in tests/src/core2/day-hours.test.ts, never a value the game reads. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "sleepWorkCrowding": {
+    "value": 0.3,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of each hour of work, averaged over the person's week, comes out of their sleep (work-reads.ts sleepHoursFor). Fitted once with sleepDayShare on a played world's employed adults to the gap the BLS American Time Use Survey 2025 shows between employed and not-employed adults' sleep (Tables 8B and 8C); the survey's hours are the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "restOpenDayShare": {
+    "value": 0.545,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day (day-hours.ts openDayHours: the day less their sleep, their job's hours over its week and their own and their home's upkeep) a rest takes. Fitted once so a played world's people average near the leisure the BLS American Time Use Survey 2025 Table 3 reports for everyone 15 and over; that figure is the band in tests/src/core2/day-hours.test.ts. After the fit a person with a long work week or a big household rests less. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "socialOpenDayShare": {
+    "value": 0.246,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day a visit with someone they know takes (day-hours.ts). Fitted so the visits a played world's people make average near the socializing time per participant-day of the BLS American Time Use Survey 2025 Table 1 (1.92 hours); the survey counts only people who socialized that day, so the fit is to visits made, not to every adult. Refitted Dec 9, 2026 on seven drawn places played 60 days (Atkins, Iowa, m0-07-a; Saugatuck, Michigan; Ty Ty, Georgia; Wabbaseka, Arkansas; Jeffersontown, Kentucky; Billington Heights, New York; Royal, Iowa; seeds fit-a to fit-f): at 0.186 their visits averaged 1.45 hours (1.35 to 1.62). The check is in tests/src/core2/day-hours.test.ts."
+  },
+  "civicOpenDayShare": {
+    "value": 0.2,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day joining a group, organizing a meeting or approaching an office takes (day-hours.ts). Fitted once so a played world's adults average near the volunteering time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "lookupOpenDayShare": {
+    "value": 0.081,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much of a person's open day looking up which local office handles something takes (day-hours.ts). Fitted once so a played world's adults average near the government-services time per participant-day of the BLS American Time Use Survey 2025 Table A-1 (the nearest measured activity); that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "careHoursAtFullNeed": {
+    "value": 5.7,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "The hours a day of care a relative at home asks when their need is whole (a newborn, a relative in a serious illness), scaled by their own need (people.ts dependentNeed: a child's falls with age, a grown relative's follows their health and closeness). Fitted once so a played world's care acts average near the household caregiving time per participant-day of the BLS American Time Use Survey 2025 Table 1; that figure is the band in tests/src/core2/day-hours.test.ts. Fitted Dec 8, 2026 on four drawn places' opening worlds (Brook Forest, Colorado, 0808950; Coats, Kansas, 2014525; Hope Mills, North Carolina, 3732640; Courtenay, North Dakota, 3816380; seeds fit-a to fit-d)."
+  },
+  "actLengthTraitWeight": {
+    "value": 0.3,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How strongly a person's temperament stretches or shortens their own act (day-hours.ts): the act's length times the exponential of this weight times their lean toward the act's own kinds over its opposite kinds (-1 to 1). Set by hand at a modest size, so the strongest lean moves an act's length by about a third either way; registered as SG-TRAITS-act-length-weight until a study sizes it.",
+    "checkRange": {
+      "ref": "P9-OUTCOME-WHOLE-LIFE"
+    },
+    "stopgapId": "SG-TRAITS-act-length-weight"
   }
 }

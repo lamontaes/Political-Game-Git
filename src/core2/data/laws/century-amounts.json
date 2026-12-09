@@ -91,6 +91,337 @@
         "citation": "A count of weeks does not lose value as prices and pay grow."
       },
       "cutByLaw": true
+    },
+    "income-tax-top-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+        "state": "us-policy-positions:fiscal.graduated-income-tax"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.35,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.2, 0.5],
+          "citation": "The top income tax rate a member with no stance either way would set. Checked against the federal top rate across the century: 24% in 1929, 70% from 1965 to 1980, 28% in 1988 and 37% since 2018 (IRS Statistics of Income, 'Historical Table 23'); its middle is about 0.35 to 0.40."
+        },
+        "state": {
+          "value": 0.05,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.02, 0.08],
+          "citation": "The top income tax rate a member with no stance either way would set, in a state whose law taxes income. Checked against the middle top rate of the states with an income tax, about 5% (Tax Foundation, 'State Individual Income Tax Rates and Brackets, 2026')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 4,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [2, 8],
+          "citation": "How much a member's support for redistribution moves the top rate they would set, per share of income. Read on the federal minimum-wage question, how far a member wants pay and income moved toward working people, until the catalog has a federal tax question (stopgap SG-HIST-century-federal-tax-question). Checked against the federal top rate's swing between parties' eras, from 28% to 70% (IRS Statistics of Income, 'Historical Table 23').",
+          "stopgapId": "SG-HIST-century-federal-tax-question"
+        },
+        "state": {
+          "value": 6,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [3, 12],
+          "citation": "How much a member's support for taxing higher incomes at higher rates moves the top rate they would set. Checked against the spread of state top rates among states with an income tax, from about 2.5% to about 11% (Tax Foundation, 'State Individual Income Tax Rates and Brackets, 2026')."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "corporate-income-tax-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+        "state": "us-policy-positions:fiscal.graduated-income-tax"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.3,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.15, 0.45],
+          "citation": "The corporate income tax rate a member with no stance either way would set. Checked against the federal corporate rate across the century: 12% in 1929, 52% in the 1950s, 34 to 35% from 1987 to 2017 and 21% since 2018 (IRS Statistics of Income, corporation income tax rates)."
+        },
+        "state": {
+          "value": 0.06,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.03, 0.09],
+          "citation": "The corporate rate a member with no stance either way would set, in a state whose law taxes income. Checked against the middle state corporate rate, about 6.5% (Tax Foundation, 'State Corporate Income Tax Rates and Brackets, 2026')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 6,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [3, 12],
+          "citation": "How much a member's support for redistribution moves the corporate rate they would set. Read on the federal minimum-wage question, how far a member wants pay and income moved toward working people, until the catalog has a federal tax question (stopgap SG-HIST-century-federal-tax-question).",
+          "stopgapId": "SG-HIST-century-federal-tax-question"
+        },
+        "state": {
+          "value": 10,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [5, 20],
+          "citation": "How much a member's support for taxing higher incomes at higher rates moves the corporate rate they would set. Checked against the spread of state corporate rates, about 2.5% to 11.5% (Tax Foundation, 2026)."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "sales-tax-rate": {
+      "questions": {
+        "state": "us-policy-positions:fiscal.balanced-operating-budget"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "state": {
+          "value": 0.045,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.02, 0.06],
+          "citation": "The state sales tax rate a member with no stance on balancing the budget would set. Checked against the middle state sales tax rate, about 6% (Tax Foundation, 'State and Local Sales Tax Rates, 2026')."
+        }
+      },
+      "supportPerShare": {
+        "state": {
+          "value": 20,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [10, 40],
+          "citation": "How much a member's support for a balanced operating budget moves the sales tax rate they would set, read as wanting the revenue to balance it (stopgap SG-HIST-century-sales-tax-question, until the catalog has a sales tax question). Checked against the spread of state rates, 2.9% to 7.25% (Tax Foundation, 2026).",
+          "stopgapId": "SG-HIST-century-sales-tax-question"
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "estate-tax-top-rate": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+        "state": "us-policy-positions:fiscal.graduated-income-tax"
+      },
+      "raiseIs": 1,
+      "scale": "none",
+      "unit": "share",
+      "neutralShare": {
+        "federal": {
+          "value": 0.35,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.2, 0.5],
+          "citation": "The estate tax top rate a member with no stance either way would set. Checked against the federal top rate across the century: 20% in 1926, 77% from 1941 to 1976, 55% in the 1980s and 40% since 2013 (IRS, 'History of the Estate Tax')."
+        },
+        "state": {
+          "value": 0,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0, 0.02],
+          "citation": "A member with no stance would set no state estate tax: most states have none (12 states and D.C. do; Tax Foundation, 'Estate and Inheritance Taxes by State, 2026')."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 5,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [2.5, 10],
+          "citation": "How much a member's support for redistribution moves the estate tax rate they would set. Read on the federal minimum-wage question, how far a member wants pay and income moved toward working people, until the catalog has a federal tax question (stopgap SG-HIST-century-federal-tax-question).",
+          "stopgapId": "SG-HIST-century-federal-tax-question"
+        },
+        "state": {
+          "value": 2.5,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.25, 5],
+          "citation": "How much a member's support for taxing higher incomes at higher rates moves the state estate tax rate they would set. Checked against state estate tax top rates of 12% to 20% where states have one (Tax Foundation, 2026)."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "SOURCED",
+        "role": "coefficient",
+        "spread": [0, 0],
+        "citation": "A rate is set in percent, so pay growing does not wear it down."
+      },
+      "cutByLaw": true
+    },
+    "estate-tax-exemption": {
+      "questions": {
+        "federal": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+        "state": "us-policy-positions:fiscal.graduated-income-tax"
+      },
+      "raiseIs": -1,
+      "scale": "hourly-earnings",
+      "unit": "USD",
+      "neutralShare": {
+        "federal": {
+          "value": 300000,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [150000, 500000],
+          "citation": "The estate a member with no stance either way would leave untaxed, in hours of average pay. Checked against the federal exclusion, about 400,000 hours of average pay in 2026 ($15,000,000 over $37.81) and about 50,000 hours in 1990 ($600,000 over $10.20) (IRS, 'History of the Estate Tax'; BLS CES)."
+        },
+        "state": {
+          "value": 100000,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [25000, 200000],
+          "citation": "The estate a member with no stance either way would leave untaxed under a state estate tax, in hours of average pay. Checked against state exemptions of $1,000,000 to $13,990,000, about 26,000 to 370,000 hours of average pay (Tax Foundation, 2026)."
+        }
+      },
+      "supportPerShare": {
+        "federal": {
+          "value": 5e-6,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [2.5e-6, 1e-5],
+          "citation": "How much a member's support for redistribution lowers the estate they would leave untaxed, per hour of average pay. Read on the federal minimum-wage question, how far a member wants pay and income moved toward working people, until the catalog has a federal tax question (stopgap SG-HIST-century-federal-tax-question).",
+          "stopgapId": "SG-HIST-century-federal-tax-question"
+        },
+        "state": {
+          "value": 6.7e-6,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [3.3e-6, 1.34e-5],
+          "citation": "How much a member's support for taxing higher incomes at higher rates lowers the state exemption they would set, per hour of average pay."
+        }
+      },
+      "erosionPerYear": {
+        "value": 0,
+        "tag": "ESTIMATED",
+        "role": "coefficient",
+        "spread": [0, 0.031],
+        "citation": "The federal exclusion and most state exemptions are indexed to prices, so they keep pace (IRS Rev. Proc. 2025-32; Tax Foundation, 2026)."
+      },
+      "cutByLaw": true
     }
+  },
+  "incomeTaxSchedule": {
+    "about": "The shape of a graduated income tax schedule, in shares of the world's own annual pay (hourly earnings times 2,080 hours) and shares of the law's top rate. A flat schedule is one bracket at the top rate. Married couples filing jointly have every threshold and the deduction doubled. Checked against the shape of the federal schedule in 2026 (IRS Rev. Proc. 2025-32) over average pay of $78,645 (BLS CES).",
+    "standardDeductionAnnualPay": {
+      "value": 0.2,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "spread": [0.1, 0.3],
+      "citation": "The standard deduction as a share of annual pay: the federal one was 0.20 in 2026 ($16,100 over $78,645)."
+    },
+    "brackets": [
+      {
+        "overAnnualPay": {
+          "value": 0,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0, 0],
+          "citation": "The first bracket starts at the first dollar."
+        },
+        "topRateShare": {
+          "value": 0.3,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.2, 0.4],
+          "citation": "The first bracket's rate as a share of the top rate: federal 10 over 37 in 2026."
+        }
+      },
+      {
+        "overAnnualPay": {
+          "value": 0.2,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.1, 0.3],
+          "citation": "Federal: the 12% bracket began at 0.16 of annual pay in 2026."
+        },
+        "topRateShare": {
+          "value": 0.5,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.3, 0.6],
+          "citation": "Federal 12 to 22 over 37."
+        }
+      },
+      {
+        "overAnnualPay": {
+          "value": 0.7,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.5, 1],
+          "citation": "Federal: the 22% bracket began at 0.64 of annual pay in 2026."
+        },
+        "topRateShare": {
+          "value": 0.65,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.55, 0.75],
+          "citation": "Federal 22 to 24 over 37."
+        }
+      },
+      {
+        "overAnnualPay": {
+          "value": 2.5,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1.5, 3.5],
+          "citation": "Federal: the 32% bracket began at 2.57 of annual pay in 2026."
+        },
+        "topRateShare": {
+          "value": 0.85,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [0.8, 0.95],
+          "citation": "Federal 32 over 37."
+        }
+      },
+      {
+        "overAnnualPay": {
+          "value": 8,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [5, 10],
+          "citation": "Federal: the 37% bracket began at 8.1 of annual pay in 2026."
+        },
+        "topRateShare": {
+          "value": 1,
+          "tag": "TUNABLE",
+          "role": "coefficient",
+          "spread": [1, 1],
+          "citation": "The top bracket is the top rate."
+        }
+      }
+    ]
+  },
+  "taxCodeInPlaceOfFederal": {
+    "places": ["US-AS", "US-GU", "US-MP", "US-PR", "US-VI"],
+    "citation": "Where federal law has a territory tax its own residents' income in place of the federal tax: Guam, the Virgin Islands and the Northern Mariana Islands by a mirror of the federal code (48 U.S.C. 1421i, 1397, 1801), Puerto Rico and American Samoa by codes of their own (26 U.S.C. 933, 931). In the game every one of them mirrors the federal rates the century's Congress set (stopgap SG-LAWS-income-tax-schedule-shape)."
   }
 }
