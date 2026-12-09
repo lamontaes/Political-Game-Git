@@ -458,7 +458,6 @@
 /tests/src/core2/official-pay-return.test.ts @lamontaes
 /tests/src/core2/official-salary-law.test.ts @lamontaes
 /tests/src/core2/official-salary-statewide.test.ts @lamontaes
-/tests/src/core2/official-salary-table.test.ts @lamontaes
 /tests/src/core2/officials.test.ts @lamontaes
 /tests/src/core2/recall-for-cause.test.ts @lamontaes
 /tests/src/core2/seat-winner-day.test.ts @lamontaes

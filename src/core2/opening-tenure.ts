@@ -2,10 +2,10 @@
  * Years in place on every household of the opening (town, kin and county
  * sample alike, both tiers): the day the household moved into its home. The
  * length of a stay is the survival of not having moved, run backward from the
- * head's age on the state's ACS yearly rate of moving at all by age band: the
- * share who left the county plus the share who moved within it
- * (mover-rates-acs-2024.json, the same rates the kin, the moves engine and the
- * past's moves pass use). A town home's tenure, as the housing opening drew
+ * head's age on the world's own yearly rate of moving at all by age band: the
+ * share who leave the county plus the share who move within it
+ * (world-base-rates.ts, the same rule the kin, the moves engine and the past's
+ * moves pass read). A town home's tenure, as the housing opening drew
  * it, splits that rate by the moves engine's own owner hold
  * (`movesOwnerHold`) over this world's own share of owners among householders
  * of that age, so renters move more often than owners and each age's average
@@ -13,12 +13,11 @@
  * sits (generation of who exists, never an outcome of play). A stay cannot be
  * longer than the head's adult life.
  */
-import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import moveRows from "./data/moves/parameters.json" with { type: "json" };
 import { addDays, ageInYears, makeIsoDate } from "./kernel/dates";
 import { SeededRng } from "./kernel/rng";
 import { openingTenureOf } from "./housing-reads";
-import { placeStateKey } from "./place-map";
+import { MOVING_AGE_BANDS, movingRatesByBand } from "./world-base-rates";
 import { parameter as p } from "./parameters";
 import type { CoreInput, HouseholdInput, IsoDate, PersonInput } from "./types";
 
@@ -74,20 +73,12 @@ export function yearsInPlaceOf(
   return most;
 }
 
-/** The state's yearly rate of moving at all by age band: leaving the county plus moving within it. */
-function movingRates(stateKey: string): Rates {
-  type Row = {
-    departurePerYearByAge: Rates;
-    withinCountyPerYearByAge?: Rates;
-  };
-  const row: Row =
-    (moverRates.places as Record<string, Row>)[stateKey] ?? moverRates.national;
-  const within = row.withinCountyPerYearByAge ?? {};
+/** The world's yearly rate of moving at all by age band: leaving the county plus moving within it. */
+function movingRates(): Rates {
+  const leaving = movingRatesByBand("leaving");
+  const within = movingRatesByBand("within");
   return Object.fromEntries(
-    Object.entries(row.departurePerYearByAge).map(([band, rate]) => [
-      band,
-      rate + (within[band] ?? p("zero")),
-    ]),
+    MOVING_AGE_BANDS.map((band) => [band, leaving[band] + within[band]]),
   );
 }
 
@@ -136,8 +127,8 @@ function tenureScales(
   };
 }
 
-/** The bands a tenure's share is counted in: the mover rates' own. */
-const BANDS: Rates = moverRates.national.departurePerYearByAge;
+/** The bands a tenure's share is counted in: the moving rule's own. */
+const BANDS: Rates = movingRatesByBand("leaving");
 
 /**
  * Each household's multiple of its age's moving hazard from the tenure of its
@@ -165,8 +156,7 @@ export function tenureScaleOf(
 
 /** Every household of the opening gets the day it moved in, once the housing opening has drawn each town home's tenure. */
 export function withYearsInPlace(input: CoreInput): CoreInput {
-  const stateKey = placeStateKey(input.placeMetadata?.placeKey ?? "") ?? "";
-  const rates = movingRates(stateKey);
+  const rates = movingRates();
   const start = makeIsoDate(input.startedAt);
   const people = new Map(input.people.map((row) => [row.id, row]));
   const headAge = (members: readonly (PersonInput | undefined)[]) =>

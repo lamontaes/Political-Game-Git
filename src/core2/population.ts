@@ -113,7 +113,7 @@ import {
 import { birthCohortGivenName } from "./gov-rules/given-name-cohorts";
 import { inventedPersonBirthDate } from "./person-invented-age";
 import { SeededRng } from "./kernel/rng";
-import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import { movingRatesByBand } from "./world-base-rates";
 import { buildOpeningKin, OPENING_KIN } from "./opening-kin";
 import {
   BIRTHPLACE_FACT,
@@ -1679,7 +1679,7 @@ interface OpeningFamilyInput {
   world: OpeningDraft;
   town: EntityId;
   stateId?: string;
-  /** The state's USPS jurisdiction key ("US-CA"), for its ACS leaving rates. */
+  /** The state's USPS jurisdiction key ("US-CA"), for where its grown residents were born. */
   stateKey?: string;
   /** A year's earnings of one worker of the town, which the relatives' opening cash reads. */
   earnings: number;
@@ -1730,10 +1730,7 @@ function openingFamilies(input: OpeningFamilyInput): {
       startedAt,
       townId: input.town,
       ...(input.stateId ? { stateId: input.stateId } : {}),
-      departurePerYearByAge: (
-        moverRates.places[input.stateKey as keyof typeof moverRates.places] ??
-        moverRates.national
-      ).departurePerYearByAge,
+      departurePerYearByAge: movingRatesByBand("leaving"),
       ...(input.stateKey
         ? {
             bornInStateShare: bornInStateShare({

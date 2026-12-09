@@ -1,8 +1,9 @@
 /**
  * Military service before the start (gap sheet, Nov 12, 2026, row 4: no past
  * held service): when a person is opened, the work pass's `serviceOf` says
- * whether they served (the ACS 2024 veteran share for their sex, age and
- * state, against their own seeded line) and when, and this writes the day
+ * whether they served (the world's pull to enlist in the year they came of
+ * age, read from its own century's unemployment, against their own seeded
+ * line) and when, and this writes the day
  * they enlisted and the day they were discharged into their own past.
  */
 import { ownPastKind } from "./own-past-kinds";
@@ -47,9 +48,9 @@ export function pastServiceFor(
       tag: "ESTIMATED" as const,
       asOf: core.date,
       citation:
-        "ACS 2024 B21001, veterans among civilians by sex, age and state (src/core2/data/past/veterans-acs-2024.json), and one first term of pastServiceYears (10 U.S.C. 505(c)).",
+        "This world's own century: its unemployment in the year the person came of age, moving the pull to enlist (src/core2/data/past/parameters.json pastEnlistmentPullMale, pastEnlistmentPullFemale and pastEnlistmentUnemploymentElasticity), and one first term of pastServiceYears (10 U.S.C. 505(c)).",
       estimatedFrom:
-        "The person's own seeded line against their veteran share; the term starts the day their schooling ended.",
+        "The person's own seeded line against the world's pull to enlist that year; the term starts the day their schooling ended.",
     };
     const rows: Omit<HistoryRecord, "moduleId">[] = (
       [

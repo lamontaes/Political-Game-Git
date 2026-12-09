@@ -1580,7 +1580,7 @@
   "countryAbroadShareAge18To29": {
     "value": 0.2984,
     "tag": "TUNABLE",
-    "citation": "Of people arriving from abroad, the share aged 18 to 29. Working value, set near the age mix of arrivals from abroad in data/research/migration/mover-rates-acs-2024.json (national, American Community Survey 2024); the research item for the country tier replaces it with a sourced figure.",
+    "citation": "Of people arriving from abroad, the share aged 18 to 29: the age shape of arrivals, a relationship and not a count (how many arrive is the world's own, countryAbroadArrivalsPerResidentYear). Computed once offline from the national columns of ACS 2024 one-year table B07001 (Geographical Mobility in the Past Year by Age for Current Residence), the people who moved from abroad by the five coarse bands (lines 082-083, 084-086, 087-089, 090-093, 094-096) over all who did, as a shape only: who among arrivals from abroad is what age, not how many come.",
     "spread": {
       "status": "unmeasured",
       "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
@@ -1591,7 +1591,7 @@
   "countryAbroadShareAge30To44": {
     "value": 0.2601,
     "tag": "TUNABLE",
-    "citation": "Of people arriving from abroad, the share aged 30 to 44. Working value, set near the age mix of arrivals from abroad in data/research/migration/mover-rates-acs-2024.json (national, American Community Survey 2024); the research item for the country tier replaces it with a sourced figure.",
+    "citation": "Of people arriving from abroad, the share aged 30 to 44: the age shape of arrivals, a relationship and not a count (how many arrive is the world's own, countryAbroadArrivalsPerResidentYear). Computed once offline from the national columns of ACS 2024 one-year table B07001 (Geographical Mobility in the Past Year by Age for Current Residence), the people who moved from abroad by the five coarse bands (lines 082-083, 084-086, 087-089, 090-093, 094-096) over all who did, as a shape only: who among arrivals from abroad is what age, not how many come.",
     "spread": {
       "status": "unmeasured",
       "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
@@ -1602,7 +1602,7 @@
   "countryAbroadShareAge45To64": {
     "value": 0.1498,
     "tag": "TUNABLE",
-    "citation": "Of people arriving from abroad, the share aged 45 to 64. Working value, set near the age mix of arrivals from abroad in data/research/migration/mover-rates-acs-2024.json (national, American Community Survey 2024); the research item for the country tier replaces it with a sourced figure.",
+    "citation": "Of people arriving from abroad, the share aged 45 to 64: the age shape of arrivals, a relationship and not a count (how many arrive is the world's own, countryAbroadArrivalsPerResidentYear). Computed once offline from the national columns of ACS 2024 one-year table B07001 (Geographical Mobility in the Past Year by Age for Current Residence), the people who moved from abroad by the five coarse bands (lines 082-083, 084-086, 087-089, 090-093, 094-096) over all who did, as a shape only: who among arrivals from abroad is what age, not how many come.",
     "spread": {
       "status": "unmeasured",
       "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
@@ -1613,7 +1613,7 @@
   "countryAbroadShareAge65Plus": {
     "value": 0.0807,
     "tag": "TUNABLE",
-    "citation": "Of people arriving from abroad, the share aged 65 and over. Working value, set near the age mix of arrivals from abroad in data/research/migration/mover-rates-acs-2024.json (national, American Community Survey 2024); the research item for the country tier replaces it with a sourced figure.",
+    "citation": "Of people arriving from abroad, the share aged 65 and over: the age shape of arrivals, a relationship and not a count (how many arrive is the world's own, countryAbroadArrivalsPerResidentYear). Computed once offline from the national columns of ACS 2024 one-year table B07001 (Geographical Mobility in the Past Year by Age for Current Residence), the people who moved from abroad by the five coarse bands (lines 082-083, 084-086, 087-089, 090-093, 094-096) over all who did, as a shape only: who among arrivals from abroad is what age, not how many come.",
     "spread": {
       "status": "unmeasured",
       "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
@@ -1687,28 +1687,6 @@
     "role": "coefficient",
     "stopgapId": "SG-NATION-country-tier-working-values"
   },
-  "countryPlaceFitPasses": {
-    "value": 40,
-    "tag": "TUNABLE",
-    "citation": "Passes used at the opening to fit each state's draw to its surveyed arrivals. Working value; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
-    "role": "opening",
-    "stopgapId": "SG-NATION-country-tier-working-values"
-  },
-  "countryPlaceFitStep": {
-    "value": 0.8,
-    "tag": "TUNABLE",
-    "citation": "How far each pass moves a state's draw toward its surveyed arrivals. Working value; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
-    "role": "opening",
-    "stopgapId": "SG-NATION-country-tier-working-values"
-  },
   "countryUnemploymentViewMonths": {
     "value": 3,
     "tag": "TUNABLE",
@@ -1719,5 +1697,28 @@
     },
     "role": "coefficient",
     "stopgapId": "SG-NATION-country-tier-working-values"
+  },
+  "countryAbroadArrivalsPerResidentYear": {
+    "value": 0.0076,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "The world's base rate of people arriving from abroad in a year, for each resident of a state, before any law to admit more (countryAdmitMoreImmigrantsAbroadRise): the same in every state, so where they settle and how many a state holds follow its own people and births from then on. Calibrated, not copied: set so that a world's national arrivals from abroad land near the published ACS 2024 national rate (B07001 line 081 'Moved from abroad' over line 001: 2,552,193 of 336,636,468, 0.76%), a check a run is compared against, never a value a place shows.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Set Dec 9, 2026 when the per-state ACS mover table was deleted (owner, Dec 7: no real figures in the game); not yet fitted across drawn worlds' national totals."
+    }
+  },
+  "countryAdmitMoreImmigrantsAbroadRise": {
+    "value": 0.0203,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much a federal law to admit more immigrants (us-federal-positions:immigration.admit-more-immigrants) raises each state's arrivals from abroad while it stands, as a share of them: country-law.ts abroadFactor. The February 2024 Senate border deal would have raised employment-based visas 13 percent and family-based visas 7 percent for five years (American Immigration Council, quoting the bill). Applied to the statutory worldwide levels in 8 U.S.C. 1151 (https://www.law.cornell.edu/uscode/text/8/1151): 140,000 employment-based plus 480,000 family-sponsored, that is 51,800 more admissions a year, over the 2,552,193 people ACS 2024 finds moved from abroad: 0.0203.",
+    "estimatedFrom": "The extra admissions such a law writes over the arrivals from abroad they join; the law's strength, not a count the world shows.",
+    "spread": {
+      "low": 0.01,
+      "high": 0.04,
+      "unit": "share of arrivals from abroad",
+      "citation": "The deal's own phrasing (the percentages are for five years, the base levels shift with unused visas) puts it between half and double."
+    }
   }
 }

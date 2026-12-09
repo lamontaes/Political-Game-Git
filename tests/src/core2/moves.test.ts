@@ -7,7 +7,11 @@ import {
 import natality from "../../../data/research/renewal/natality-2024.json" with { type: "json" };
 import { createRenewalCore } from "../../../src/core2/births-setup";
 import { RENEWAL_MODULE_ID } from "../../../src/core2/modules/renewal";
-import rates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import {
+  MOVING_AGE_BANDS,
+  movingBandOf,
+  movingRateOfBand,
+} from "../../../src/core2/world-base-rates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   departuresSeen,
@@ -22,8 +26,8 @@ import { drawPlace } from "../../golden-path/place";
 import { generatedOpening } from "../../../src/core2/generated-world";
 
 // M1-09, moves: over half a year in a drawn place, adults leave town by their own
-// choice at about the rate people their age in their state leave a county
-// (ACS 2024), each with recorded reasons and a destination from a record;
+// choice at about the world's own rate for people their age (world-base-rates.ts),
+// each with recorded reasons and a destination from a record;
 // the people who stay are the ones their ties hold.
 // Without the runner, a place drawn from all 56 the way the runner draws.
 const drawn = drawPlace("moves-default", "M1-09");
@@ -43,24 +47,14 @@ const cash = () =>
   );
 const openingCash = cash();
 const opening = makeIsoDate(input.startedAt);
-const RATES = rates as unknown as {
-  ageBands: string[];
-  national: { departurePerYearByAge: Record<string, number> };
-  places: Record<string, { departurePerYearByAge: Record<string, number> }>;
-};
 const bandOf = (birthDate: string) =>
-  RATES.ageBands.find((band) => {
-    const [low, high] = band.replace("+", "-").split("-");
-    const age = ageOnDate(makeIsoDate(birthDate), opening);
-    return age >= Number(low) && (!high || age <= Number(high));
-  });
+  movingBandOf(ageOnDate(makeIsoDate(birthDate), opening));
 const adults = [...core.people.values()].filter(
   (row) => row.alive && row.tier !== "husk" && bandOf(row.birthDate),
 );
 const state =
   corePlaceByJurisdictionId(adults[0]!.placeId as never)
     ?.stateJurisdictionKey ?? "";
-const acs = (RATES.places[state] ?? RATES.national).departurePerYearByAge;
 // Half a year keeps the check inside the golden-path budget.
 const MONTHS = 6;
 const parentsAtHome = new Set(
@@ -127,7 +121,7 @@ const births = api
 
 describe(`moves over half a year in ${input.placeMetadata?.placeName} (seed ${seed})`, () => {
   it("sends adults away by age at the strength the research gives, wherever the world's count lands", () => {
-    // The ACS rate for an adult's age in their state sets how fast their pull
+    // The world's rate for an adult's age (its base times the age's weight) sets how fast their pull
     // to leave builds, so age moves leaving in proportion to that rate. The
     // count is the world's own: a town that empties or holds on still passes.
     // What is checked is the relationship. If leaving is in proportion to
@@ -138,9 +132,11 @@ describe(`moves over half a year in ${input.placeMetadata?.placeName} (seed ${se
     expect(departedAdults.length).toBeGreaterThan(0);
     const rateOf = (id: string) => {
       const person = adults.find((row) => row.id === id)!;
-      return acs[bandOf(person.birthDate)!]!;
+      return movingRateOfBand("leaving", bandOf(person.birthDate)!);
     };
-    const atRisk = adults.map((row) => acs[bandOf(row.birthDate)!]!);
+    const atRisk = adults.map((row) =>
+      movingRateOfBand("leaving", bandOf(row.birthDate)!),
+    );
     const mean = (xs: readonly number[]) =>
       xs.reduce((sum, x) => sum + x, 0) / xs.length;
     const m1 = mean(atRisk);
@@ -283,7 +279,7 @@ describe(`moves over half a year in ${input.placeMetadata?.placeName} (seed ${se
         ),
       );
     let compared = 0;
-    for (const band of RATES.ageBands) {
+    for (const band of MOVING_AGE_BANDS) {
       const staying = adults
         .filter(
           (row) =>

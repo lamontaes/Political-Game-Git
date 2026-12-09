@@ -17,10 +17,11 @@
  * local seat is not on its list unless the officials engine seated a named
  * official there (a vacancy no resident accepted; not reached in the two
  * played years).
- * Salaries come from `data/research/offices/official-salaries-2026.json`:
- * a governor's is sourced, the rest are estimates with a spread; an office
- * the table lacks (an auditor, a public service commissioner) is paid the
- * state treasurer's salary, and its citation says so.
+ * Salaries are the law in force (a body's pay act); an office no act has set
+ * opens at its hours of the world's own average pay (`data/offices/salary.json`),
+ * a state office at its place's fixed position in the spread; an office with
+ * no row (an auditor, a public service commissioner) is paid the state
+ * treasurer's salary, and its citation says so.
  *
  * An official with no household cost of their own (everyone filled in from
  * a recorded identity) is given one the day they are seated: the Consumer
@@ -28,7 +29,7 @@
  * pay keeps (official-living). Each payday they spend that month's cost out
  * of what they hold, to the outside account (their sellers are not in town).
  */
-import salaries from "../../../data/research/offices/official-salaries-2026.json" with { type: "json" };
+import salaryHours from "../data/offices/salary.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import { BUDGETS_MODULE_ID, governments, withholdPay } from "./budgets";
 import { notePublicPay, outsideAccountOf } from "../budgets-treasury";
@@ -43,34 +44,29 @@ import {
 import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import { giveLivingCost, spendLivingCost } from "../official-living";
-import payFacts from "../../../data/source/official-office-pay/facts.json" with { type: "json" };
 import { outsideGovernment } from "../outside-governments";
 import { placeStateKey } from "../place-map";
 import { keepsWhy } from "../why-kept";
+import { stableHash } from "../kernel/ids";
+import { dollarsOfPayHours } from "../world-opening-scale";
 import { lawInForce, stateLawInForce, type LawRowInput } from "./laws";
 import { lawApplied, lawNoLongerApplies } from "../law-reach/applied";
 
 export const OFFICIAL_PAY_MODULE_ID = "core2-official-pay-v1";
 
-type SalaryRow = Readonly<Record<string, number | string | boolean | null>>;
-const TABLE = salaries as unknown as {
-  federal: SalaryRow & { source: string };
-  states: Readonly<Record<string, SalaryRow & { source: string }>>;
-  provenance: {
-    estimated: {
-      spreadPct: { governor: number; legislator: number; statewide: number };
-      statewideShareOfGovernor: number;
-      statewideShareBasis: string;
-      estimatedFrom: string;
-    };
-  };
-};
-/** The sourced annual figures, each with the statute or commission it was read from. */
-const SOURCED_PAY = new Map(
-  payFacts.facts.map((c) => [`${c.office}:${c.state}`, c]),
-);
+/** Each office's opening pay in hours of the world's average pay, and how far a place sits from it. */
+const SALARY_HOURS = salaryHours.parameters as unknown as Readonly<
+  Record<
+    string,
+    {
+      readonly value: number;
+      readonly citation: string;
+      readonly placeSpreadShare?: number;
+    }
+  >
+>;
 
-/** Which salary row pays each office kind (the research file's keys). */
+/** Which salary row pays each office kind (the keys of data/offices/salary.json). */
 const FEDERAL_KEYS: Readonly<Record<string, string>> = {
   president: "president",
   "vice-president": "vicePresident",
@@ -87,7 +83,7 @@ const STATE_KEYS: Readonly<Record<string, string>> = {
   "secretary-of-state": "secretaryOfState",
   treasurer: "treasurer",
 };
-/** A statewide office the table lacks, or lists as not separate, is paid like these, in order. */
+/** A statewide office with no salary row of its own is paid like these, in order. */
 const STATEWIDE_FALLBACK = ["treasurer", "secretaryOfState", "attorneyGeneral"];
 
 interface PayRow {
@@ -173,97 +169,89 @@ const fromLaw = (row: LawRowInput, via = ""): OfficialSalary => ({
   lawSeries: row.series,
 });
 
+/** Where a world's seat pays sits in its place's spread, from -0.5 to 0.5: one fixed position per world, place and office, never a draw for a person. */
+function placePosition(seed: string, stateKey: string, key: string): number {
+  return (
+    parseInt(stableHash(`${seed}|${stateKey}|salary:${key}`).slice(0, 8), 16) /
+      0x1_0000_0000 -
+    0.5
+  );
+}
+
 /**
- * The office's yearly salary in cents and where the figure comes from. In a
- * world (`api`), the salary a body enacted for the office (its law row in
- * force on `date`) is paid; an office no act has set yet is paid the opening
- * table's figure. stopgapId: SG-LAWS-official-salary-opening-table
+ * The salary an office opens with in a world when no pay act has set it: its
+ * hours of the world's own average pay at the opening (`data/offices/salary.json`),
+ * a state office at its place's fixed position in the spread across places. An
+ * office the table has no row for is paid like the treasurer.
+ * stopgapId: SG-LAWS-official-salary-opening-table
+ */
+export function openingOfficialSalary(
+  row: OfficialRow,
+  world: { readonly seed: string; readonly startedAt: string },
+): OfficialSalary | null {
+  const federal = FEDERAL_KEYS[row.officeKind] ?? FEDERAL_KEYS[row.bodyKind];
+  const own = federal
+    ? federal
+    : row.bodyKind === "legislature"
+      ? "legislatorAnnual"
+      : STATE_KEYS[row.officeKind];
+  const key = own ?? (federal ? undefined : STATEWIDE_FALLBACK[0]);
+  const hours = key ? SALARY_HOURS[key] : undefined;
+  if (!key || !hours) return null;
+  const spread = federal ? 0 : (hours.placeSpreadShare ?? 0);
+  const placeHours =
+    hours.value *
+    (1 +
+      (spread ? 2 * placePosition(world.seed, row.stateKey, key) * spread : 0));
+  const dollars = Math.round(
+    dollarsOfPayHours(placeHours, world.seed, world.startedAt),
+  );
+  const via =
+    key === own
+      ? ""
+      : ` (paid like the ${key}; no salary is set for ${row.officeKind})`;
+  return {
+    annualMinor: dollars * 100,
+    citation: `${federal ? "US" : row.stateKey} ${key}${via}: ${Math.round(placeHours)} hours of this world's average pay at its opening (data/offices/salary.json)`,
+    tag: "ESTIMATED",
+    spreadPct: Math.round(spread * 100),
+    estimatedFrom: hours.citation,
+  };
+}
+
+/**
+ * The office's yearly salary in cents and where the figure comes from: the
+ * salary a body enacted for the office (its law row in force on `date`), or,
+ * for an office no act has set yet, its opening salary from the world's pay.
  */
 export function officialSalary(
   row: OfficialRow,
-  api?: CoreAPI,
-  date: string = api?.state.date ?? "",
+  api: CoreAPI,
+  date: string = api.state.date,
 ): OfficialSalary | null {
   const federal =
     FEDERAL_KEYS[row.officeKind] ?? FEDERAL_KEYS[row.bodyKind] ?? undefined;
   if (federal) {
-    const law = api ? salaryLaw(api, federal, null, date) : null;
+    const law = salaryLaw(api, federal, null, date);
     if (law) return fromLaw(law);
-    if (api) api.stopgap("SG-LAWS-official-salary-opening-table");
-    const dollars = TABLE.federal[federal];
-    return typeof dollars === "number"
-      ? {
-          annualMinor: dollars * 100,
-          citation: `${federal}: ${TABLE.federal[`${federal}Source`] ?? TABLE.federal.source}`,
-          tag: "SOURCED",
-        }
-      : null;
+  } else {
+    const own =
+      row.bodyKind === "legislature"
+        ? "legislatorAnnual"
+        : STATE_KEYS[row.officeKind];
+    for (const key of [...(own ? [own] : []), ...STATEWIDE_FALLBACK]) {
+      const law = salaryLaw(api, key, row.stateKey, date);
+      if (law)
+        return fromLaw(
+          law,
+          key === own
+            ? ""
+            : ` (paid like the ${key}; no salary is set for ${row.officeKind})`,
+        );
+    }
   }
-  const state = TABLE.states[row.stateKey];
-  if (!state) return null;
-  const own =
-    row.bodyKind === "legislature"
-      ? "legislatorAnnual"
-      : STATE_KEYS[row.officeKind];
-  const spread = TABLE.provenance.estimated.spreadPct;
-  for (const key of [...(own ? [own] : []), ...STATEWIDE_FALLBACK]) {
-    const law = api ? salaryLaw(api, key, row.stateKey, date) : null;
-    if (law)
-      return fromLaw(
-        law,
-        key === own
-          ? ""
-          : ` (paid like the ${key}; no salary is set for ${row.officeKind})`,
-      );
-    const usps = row.stateKey.replace(/^US-/, "");
-    const published =
-      key === "governor"
-        ? SOURCED_PAY.get(`governor:${usps}`)
-        : key === "legislatorAnnual"
-          ? SOURCED_PAY.get(`state-legislator:${usps}`)
-          : undefined;
-    const dollars = published?.annualDollars ?? state[key];
-    if (typeof dollars !== "number") continue;
-    if (api) api.stopgap("SG-LAWS-official-salary-opening-table");
-    const via =
-      key === own
-        ? ""
-        : ` (paid like the ${key}; the table has no row for ${row.officeKind})`;
-    if (published)
-      return {
-        annualMinor: dollars * 100,
-        citation: `${row.stateKey} ${key}${via}: ${published.sourceUrl} (${published.referencePeriod}). ${published.locator}`,
-        tag: "SOURCED",
-      };
-    return {
-      annualMinor: dollars * 100,
-      citation: `${row.stateKey} ${key}${via}: ${state.source}`,
-      tag: "ESTIMATED",
-      spreadPct:
-        key === "governor"
-          ? spread.governor
-          : key === "legislatorAnnual"
-            ? spread.legislator
-            : spread.statewide,
-      estimatedFrom: TABLE.provenance.estimated.estimatedFrom,
-    };
-  }
-  // No statewide figure at all (a territory): the share of the governor's pay
-  // the table uses for the secretary of state and treasurer.
-  const governor =
-    SOURCED_PAY.get(`governor:${row.stateKey.replace(/^US-/, "")}`)
-      ?.annualDollars ?? state.governor;
-  if (typeof governor === "number") {
-    const share = TABLE.provenance.estimated.statewideShareOfGovernor;
-    return {
-      annualMinor: Math.round(governor * share) * 100,
-      citation: `${row.stateKey} ${share} of the governor's pay (the table has no statewide figure for ${row.officeKind}): ${state.source}`,
-      tag: "ESTIMATED",
-      spreadPct: TABLE.provenance.estimated.spreadPct.statewide,
-      estimatedFrom: `${TABLE.provenance.estimated.estimatedFrom} ${TABLE.provenance.estimated.statewideShareBasis}`,
-    };
-  }
-  return null;
+  api.stopgap("SG-LAWS-official-salary-opening-table");
+  return openingOfficialSalary(row, api.state);
 }
 
 const salarySource = (salary: OfficialSalary, asOf: string): Source =>
@@ -465,7 +453,8 @@ function resalaried(api: CoreAPI, row: PayRow): PayRow {
       engine: OFFICIAL_PAY_MODULE_ID,
       what: "salary-set-by-law",
       amountMinor:
-        salary.annualMinor - (officialSalary(official)?.annualMinor ?? 0),
+        salary.annualMinor -
+        (openingOfficialSalary(official, api.state)?.annualMinor ?? 0),
     });
   for (const series of SALARY_SERIES)
     if (series !== salary?.lawSeries)

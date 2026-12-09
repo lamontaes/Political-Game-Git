@@ -64,7 +64,7 @@ it(`pays officials by paycheck with withholding in ${place.name} (${place.key}),
   let sourced = 0;
   let estimated = 0;
   for (const row of officials) {
-    const salary = officialSalary(row);
+    const salary = officialSalary(row, api);
     if (!salary) continue;
     expect(salary.citation.length, `${where}: ${row.id}`).toBeGreaterThan(0);
     if (salary.tag === "SOURCED") sourced += 1;
