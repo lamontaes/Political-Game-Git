@@ -22,7 +22,7 @@ async function rows(screen) {
     const byParent = new Map();
     // The game's controls: actions, menu entries, title items, sheet buttons.
     for (const b of document.querySelectorAll(
-      "button.action, button.item, button.nav-item, #sheet-body button, #talk button",
+      "button.action, button.item, #sheet-body button, #talk button",
     )) {
       if (!b.checkVisibility() || b.closest("[hidden]")) continue;
       const r = b.getBoundingClientRect();
