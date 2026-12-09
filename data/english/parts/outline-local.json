@@ -5615,6 +5615,7 @@
       "move": "send-off",
       "kind": "spoken",
       "text": "That's where I stand on this {measure}, and I ask for your vote.",
+      "after": ["stand", "stand-reason", "answer", "pledge"],
       "uses": [
         {
           "subject": "floor-speech",
