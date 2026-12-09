@@ -18,7 +18,7 @@ import {
   stopgapFamilyFile,
   STOPGAP_FOLDER,
   writeStopgapFolder,
-} from "../../../src/core2/stopgaps-folder";
+} from "../../../scripts/core2/stopgaps-folder";
 import {
   inspectOpenRowFiles,
   type TripwireDiagnostic,

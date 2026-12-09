@@ -34,10 +34,7 @@
  *
  * Pure: reads the director's casting records (`situation-casting.ts`), no world.
  */
-import {
-  ARC_VARIANT_FAMILIES,
-  SITUATION_TYPES,
-} from "../director/situation-casting";
+import { ARC_VARIANT_FAMILIES, SITUATION_TYPES } from "./situation-casting";
 
 interface TypeRole {
   readonly key: string;

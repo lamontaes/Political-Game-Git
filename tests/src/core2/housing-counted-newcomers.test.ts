@@ -25,7 +25,10 @@ import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const DRAWS = 4;
+// Most of the 56 places' localities are small towns, where one February
+// often brings one newcomer or none, so four draws can all pass over the case
+// (seed 2f388baae9112015 drew four such towns); eight rarely do.
+const DRAWS = 8;
 
 /** One drawn place: null when its case was proved, else why it was passed over. */
 function playPlace(draw: number): string | null {
@@ -166,4 +169,4 @@ it(`newcomers to the town buy or rent a home like the household they were drawn 
   throw new Error(
     `no drawn place staged buyers, renters and a sold home's money (seed ${seed}): ${tried.join("; ")}`,
   );
-}, 300_000);
+}, 600_000);

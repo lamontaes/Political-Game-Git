@@ -114,6 +114,18 @@
     "resolvedBy": "stand-in triage T4"
   },
   {
+    "id": "SG-WORLD-housing-county-estimate",
+    "kind": "assumed-data",
+    "file": "src/core2/modules/housing.ts",
+    "line": 169,
+    "whatItFakes": "Where the ACS withholds a county's median rent or home value (a county with very few households: Kalawao, Hawaii; Edwards, Kenedy, Loving and Culberson, Texas), the state's household-weighted county median stands in, then the nation's.",
+    "why": "Resolved Oct 19 (gov-standins-housing): a county the ACS withholds takes the household-weighted median of its neighboring counties (Census county adjacency, src/core2/data/housing/county-neighbors.json); the state and nation stand in only if no neighbor publishes. world-property-tax-zero-home-values: a missing value read as zero left every owner in the county without a home. world-property-tax-zero-home-values: a missing value read as zero left every owner in the county without a home, so no property tax was collected.",
+    "addedBy": "CLAUDE-WORLD",
+    "addedAt": "2026-10-16",
+    "replacement": "The county's own median from the ACS 5-year table when it is published, or the median of its neighboring counties.",
+    "status": "resolved"
+  },
+  {
     "id": "SG-WORLD-credit-minimum-loan",
     "kind": "uncalibrated-tunable",
     "file": "src/core2/data/credit/parameters.json",
@@ -126,6 +138,20 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T4"
+  },
+  {
+    "id": "SG-WORLD-property-tax-rate",
+    "kind": "assumed-data",
+    "file": "src/core2/housing-property-tax.ts",
+    "line": 94,
+    "whatItFakes": "Every owner pays the state's average effective property tax rate, to the outside account, with no assessment cap.",
+    "why": "The county's rate in force, its cap and its treasury are OPUS-GOV's law in force (lawInForce(api, \"property-tax\")), on its branch.",
+    "addedBy": "OPUS-WORLD",
+    "addedAt": "2026-10-12",
+    "replacement": "registerPropertyTax with the county's rate, cap and treasury from the law in force.",
+    "status": "resolved",
+    "resolution": "The budgets engine registers the rate, cap and payee from the law in force (registerPropertyTax) in every played world; the state-average fallback is deleted, and a place with no law registered is billed nothing. The state average still sizes the opening's outside living cost.",
+    "resolvedAt": "2026-10-20"
   },
   {
     "id": "SG-WORLD-business-compliance-cost",
