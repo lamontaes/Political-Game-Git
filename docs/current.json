@@ -941,6 +941,12 @@
       "why": "It held four lines of a meeting's minutes, lines no engine read, deleted with every bank line written before Nov 15 (owner, Nov 17: delete everything the engine did not write)."
     },
     {
+      "old": "data/english/pulled.json",
+      "now": "nothing filters a line in play: a line that breaks an enforced rule, or one he graded bad, fails npm run words:rules (scripts/words/run-rules.ts brokenLines) until its bank writer deletes or changes it. data/english/awaiting-verdicts.json carries the judged-verdict backlog that pulled.json also held.",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 2: \"No, don't block. Remove. Change. This is how we get bloat.\" No pull rule, verdict or check keeps a dead line and filters it."
+    },
+    {
       "old": "scripts/english-corpus/newscast-bank.test.ts",
       "now": "deleted with the bank lines it asserted (owner, Nov 17: delete everything the engine did not write); restore it from commit 99b153081dd12a52a34f4ff591add360472a15b6",
       "when": "2026-11-17",
