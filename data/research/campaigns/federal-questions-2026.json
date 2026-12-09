@@ -1688,7 +1688,7 @@
       ],
       "reader": "src/core2/country-law.ts:196",
       "readerReads": "key",
-      "readerNote": "The country tier's month reads the key at country-law.ts:196 (abroadFactor): where a yes holds, arrivals from abroad rise by the researched share (data/research/migration/mover-rates-acs-2024.json). It moves the country tier's flows, not a named resident.",
+      "readerNote": "The country tier's month reads the key in country-law.ts (abroadFactor): where a yes holds, arrivals from abroad rise by the law's researched strength (countryAdmitMoreImmigrantsAbroadRise, src/core2/data/country/parameters.json). It moves the country tier's flows, not a named resident.",
       "reachesNamedResident": false,
       "cheapestReader": "Already built.",
       "sixtyVotes": false,

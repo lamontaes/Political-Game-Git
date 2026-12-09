@@ -4,7 +4,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { stableHash } from "../../../src/core2/kernel/ids";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
-import moverRates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import { movingRatesByBand } from "../../../src/core2/world-base-rates";
 import { buildOpeningKin, OPENING_KIN } from "../../../src/core2/opening-kin";
 import { buildPopulation } from "../../../src/core2/population";
 import { parameter as p } from "../../../src/core2/parameters";
@@ -125,28 +125,45 @@ describe("generated opening kin", () => {
   });
 
   it("gives children who share a relative's home that parent's household surname", () => {
-    const byId = new Map(opening.people.map((person) => [person.id, person]));
-    const childrenOf = new Map<string, string[]>();
-    for (const link of opening.familyLinks ?? []) {
-      if (link.kind !== "parent-child") continue;
-      const [parent, child] = link.personIds;
-      childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), child]);
-    }
+    // A small town may hold no relative's home with two children in it; the
+    // case is found by drawing further places by the seed until one does.
     let checked = 0;
-    for (const [parentId, childIds] of childrenOf) {
-      const parent = byId.get(parentId)!;
-      if (parent.tier !== OPENING_KIN.kinTier) continue;
-      const home = childIds
-        .map((id) => byId.get(id)!)
-        .filter((child) => child.householdId === parent.householdId);
-      if (home.length < 2) continue;
-      checked += 1;
-      expect(
-        new Set(home.map((child) => child.familyName)).size,
-        parentId,
-      ).toBe(1);
+    const seen: string[] = [];
+    for (let draw = 0; draw < 12 && checked === 0; draw += 1) {
+      const drawSeed = draw === 0 ? seed : `${seed}:${draw}`;
+      const place = draw === 0 ? drawn : drawnPlace(drawSeed);
+      const built =
+        draw === 0
+          ? opening
+          : buildPopulation({
+              seed: drawSeed,
+              startedAt,
+              placeKey: place.place.key,
+              minimumPeople: p("populationTestIncrement"),
+            });
+      seen.push(`${place.place.key} (seed ${drawSeed})`);
+      const byId = new Map(built.people.map((person) => [person.id, person]));
+      const childrenOf = new Map<string, string[]>();
+      for (const link of built.familyLinks ?? []) {
+        if (link.kind !== "parent-child") continue;
+        const [parent, child] = link.personIds;
+        childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), child]);
+      }
+      for (const [parentId, childIds] of childrenOf) {
+        const parent = byId.get(parentId)!;
+        if (parent.tier !== OPENING_KIN.kinTier) continue;
+        const home = childIds
+          .map((id) => byId.get(id)!)
+          .filter((child) => child.householdId === parent.householdId);
+        if (home.length < 2) continue;
+        checked += 1;
+        expect(
+          new Set(home.map((child) => child.familyName)).size,
+          `${parentId} in ${seen.at(-1)}`,
+        ).toBe(1);
+      }
     }
-    expect(checked).toBeGreaterThan(0);
+    expect(checked, `drawn: ${seen.join(", ")}`).toBeGreaterThan(0);
   });
 
   it("is the same world for the same seed and a different one for another", () => {
@@ -181,7 +198,7 @@ describe("kin structure from one household", () => {
     townId: "town",
     countyId: "county",
     stateId: "state",
-    departurePerYearByAge: moverRates.national.departurePerYearByAge,
+    departurePerYearByAge: movingRatesByBand("leaving"),
     name: ({ familyName }: { familyName: string | null }) => ({
       givenName: "Given",
       familyName: familyName ?? "Drawn",

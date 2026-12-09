@@ -148,7 +148,7 @@ function playPlace(seed: string, skipped: string[]): boolean {
   expect([...kinds.get("legislator")!].length, where).toBeGreaterThan(0);
 
   // The per diem: where the place pays one, a member who sat is paid from the state's treasury.
-  const rate = perDiemOf(lawChain(api).stateKey, core.seed);
+  const rate = perDiemOf(lawChain(api).stateKey, core);
   advanceCore(core, addDays(start, 400));
   const paid = perDiemPaidTo(api, legislator.personId);
   if (rate && rate.basis !== "none" && rate.dailyMinor > 0 && paid.length) {
