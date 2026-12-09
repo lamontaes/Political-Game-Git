@@ -15,7 +15,7 @@ import {
   countedCoverageOf,
   coverageOf,
   planRateOf,
-  staffOf,
+  staffByEmployer,
   workerPremium,
   type CountedCoverageRow,
   type CoverageRow,
@@ -25,6 +25,7 @@ import {
   residentsRuntime,
 } from "../../../src/core2/modules/residents";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
+import { countedJobHeads } from "../../../src/core2/counted-job-heads";
 
 // Counted households hold a coverage record and pay a premium by the same rule
 // as a full person (people-coverage-counted): one year of a drawn place, with
@@ -423,9 +424,10 @@ it(`a counted household pays the premium a full household of its shape pays, and
 }, 600_000);
 
 // One model, two tiers: ranking by an employer's size counts a counted job as
-// many jobs as the households its record stands for. A drawn place opened with
-// every counted household standing for three.
-it(`an employer's staff counts each counted job times its household's weight, in a place drawn from seed ${seed}`, () => {
+// many jobs as it stands for (its household's weight, unless the employer's
+// staffing set it otherwise). A drawn place opened with every counted
+// household standing for three.
+it(`an employer's staff counts each counted job as the heads it stands for, in a place drawn from seed ${seed}`, () => {
   setBookkeeping(false);
   // A place with no counted job has nothing to weigh: draw again, and say which
   // places were passed over (a town this small can hold no counted worker).
@@ -450,7 +452,7 @@ it(`an employer's staff counts each counted job times its household's weight, in
     for (const h of rt.store.liveHouseholds())
       for (const job of h.jobs)
         if (job.endsAt === undefined && countedJob(core, job.id)) {
-          add(job.organizationId, rt.store.weightOf(h));
+          add(job.organizationId, countedJobHeads(core, job));
           records++;
         }
     if (!records) {
@@ -459,7 +461,7 @@ it(`an employer's staff counts each counted job times its household's weight, in
     }
     if (passed.length)
       process.stdout.write(`counted staff: passed over ${passed.join("; ")}\n`);
-    const staff = staffOf(api);
+    const staff = staffByEmployer(api);
     expect(staff.size, where).toBe(expected.size);
     for (const [id, jobs] of expected)
       expect(staff.get(id), `${where} ${id}`).toBeCloseTo(jobs, 6);

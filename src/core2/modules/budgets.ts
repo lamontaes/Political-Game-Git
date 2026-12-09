@@ -1238,16 +1238,31 @@ export function syncSalesTax(api: CoreAPI): void {
         ? govs.find((g) => g.level === "county")
         : undefined) ?? govs.find((g) => g.level === "state");
   const rates = new Map<string, number>();
-  const rows = new Map<string, { key: string; lawId: string }[]>();
-  for (const l of answer.levels) {
-    if (!l.row || l.setAside || l.level === "federal") continue;
-    const gov = payee(l.level);
-    const value = l.row.value ?? 0;
-    if (!gov || !(value > 0)) continue;
-    rates.set(gov.id, (rates.get(gov.id) ?? 0) + value);
+  const rows = new Map<
+    string,
+    { key: string; lawId: string; beside?: string }[]
+  >();
+  const taxing = answer.levels.filter(
+    (l) =>
+      l.row &&
+      !l.setAside &&
+      l.level !== "federal" &&
+      payee(l.level) &&
+      (l.row.value ?? 0) > 0,
+  );
+  // The most local level's law is each buyer's and seller's own row; the levels above it are
+  // kept beside it, so a state's and a county's sales tax each name whom they reached.
+  const own = taxing.at(-1)?.level;
+  for (const l of taxing) {
+    const gov = payee(l.level)!;
+    rates.set(gov.id, (rates.get(gov.id) ?? 0) + l.row!.value!);
     rows.set(gov.id, [
       ...(rows.get(gov.id) ?? []),
-      { key: l.row.series, lawId: l.row.id },
+      {
+        key: l.row!.series,
+        lawId: l.row!.id,
+        ...(l.level === own ? {} : { beside: l.level }),
+      },
     ]);
   }
   const total = [...rates.values()].reduce((a, b) => a + b, 0);
@@ -2166,10 +2181,12 @@ function cutShareFact(
   return { share: String(Math.min(1, cut / before)) };
 }
 
-/** The government account a law row's jurisdiction pays into. */
+/**
+ * The government account a law row's jurisdiction pays into: a township's law is filed under
+ * its unit, the government key its treasury carries (`governmentOfJurisdiction`).
+ */
 function accountFor(api: CoreAPI, jurisdiction: string): string | null {
-  const gov = table(api, "governments").get(jurisdiction) as unknown as
-    GovernmentRow | undefined;
+  const gov = governmentOfJurisdiction(api, jurisdiction);
   return gov ? `cash:${gov.organizationId}:residual` : null;
 }
 
@@ -2226,22 +2243,38 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = storedLawRowsOfSeries(api, series);
-    const seen = new Set(recorded.map((r) => r.id));
-    return resolveLawInForce({
-      series,
-      chain: own.chain,
-      date: api.state.date,
-      rows: [
+    const rowsOf = (of: string) => {
+      const recorded = storedLawRowsOfSeries(api, of);
+      const seen = new Set(recorded.map((r) => r.id));
+      return [
         ...recorded,
         ...own.rows.filter(
           (r) =>
-            r.series === series &&
-            !shared.has(r.jurisdiction) &&
-            !seen.has(r.id),
+            r.series === of && !shared.has(r.jurisdiction) && !seen.has(r.id),
         ),
-      ],
-    });
+      ];
+    };
+    const resolve = (of: string): LawInForceAnswer =>
+      resolveLawInForce({
+        series: of,
+        chain: own.chain,
+        date: api.state.date,
+        rows: rowsOf(of),
+        // A town's income tax stands only while its state grants the power,
+        // for a resident of another place in it as for the town's own
+        // (`readLawInForce`): Dennis, Massachusetts, seed f090a903…: a
+        // federal official living in the township kept paying its tax after
+        // the state took the power away.
+        ...(of === "income-tax"
+          ? {
+              localTaxGrant:
+                resolve("local-income-tax-authority").levels.find(
+                  (l) => l.level === "state",
+                )?.row ?? null,
+            }
+          : {}),
+      });
+    return resolve(series);
   };
 }
 
@@ -2623,7 +2656,12 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     .sort((a, b) => b.date.localeCompare(a.date));
   const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const keyOf = (l: WithholdingLine) => `${l.level}|${l.tax}`;
+  // A line is its government's tax: a worker can owe two cities' income taxes
+  // on one paycheck (where they live and where they work), so the level alone
+  // would read one city's line against the other's as a change of law
+  // (Aldora, Georgia, seed 35649d4b…: twelve state workers "felt" the city
+  // income tax land every payday).
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.jurisdiction}|${l.tax}`;
   const now = new Set(record.lines.map(keyOf));
   // A line comes and goes with the size of the pay: a short week under the
   // withholding floor takes nothing at that level, and the next full week
@@ -2669,8 +2707,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
-    (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
-      0) / r.paidMinor;
+    (r.lines.find((l) => keyOf(l) === keyOf(of))?.minor ?? 0) / r.paidMinor;
   landTaxChange(api, {
     personId: record.personId,
     obligationId: record.id,

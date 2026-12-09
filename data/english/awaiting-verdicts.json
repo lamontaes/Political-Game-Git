@@ -1,0 +1,8 @@
+{
+  "schema": "english-awaiting-verdicts/1",
+  "about": "Per judged rule, how many lines have no verdict in their current words. Written by npm run words:rules; the English guard holds a new or changed line to it, so the backlog only falls. No line is filtered in play (owner, Dec 2).",
+  "awaitingVerdict": {
+    "narration-assumes-no-reason": 0,
+    "reply-second-move-follows-the-first (pairs)": 0
+  }
+}

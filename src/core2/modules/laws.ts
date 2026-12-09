@@ -302,7 +302,7 @@ export function openLaws(core: CoreState): LawChain {
         sourceRecordIds: [row.id],
       });
   }
-  for (const row of startingCalibrationRows(chain))
+  for (const row of startingCalibrationRows(chain, api.state.seed, today))
     state.table("calibrations").put(row as unknown as ModuleRow);
   // Social Security's retirement ages are federal law (owner, Oct 12).
   for (const row of socialSecurityRows(today))

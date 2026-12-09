@@ -941,6 +941,12 @@
       "why": "It held four lines of a meeting's minutes, lines no engine read, deleted with every bank line written before Nov 15 (owner, Nov 17: delete everything the engine did not write)."
     },
     {
+      "old": "data/english/pulled.json",
+      "now": "nothing filters a line in play: a line that breaks an enforced rule, or one he graded bad, fails npm run words:rules (scripts/words/run-rules.ts brokenLines) until its bank writer deletes or changes it. data/english/awaiting-verdicts.json carries the judged-verdict backlog that pulled.json also held.",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 2: \"No, don't block. Remove. Change. This is how we get bloat.\" No pull rule, verdict or check keeps a dead line and filters it."
+    },
+    {
       "old": "scripts/english-corpus/newscast-bank.test.ts",
       "now": "deleted with the bank lines it asserted (owner, Nov 17: delete everything the engine did not write); restore it from commit 99b153081dd12a52a34f4ff591add360472a15b6",
       "when": "2026-11-17",
@@ -3761,6 +3767,12 @@
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     },
     {
+      "old": "src/bench/ui/screen.mjs",
+      "now": "src/bench/ui/roster-screen.mjs: its one remaining screen, Continue as after a death, is a roster of the living with each person's card beside it; nothing else stands in its place",
+      "when": "2026-12-07",
+      "why": "Repo slimming, item 7 (owner, Dec 7): recordScreen had one caller left, so the renderer and its .record-* styles are deleted."
+    },
+    {
       "old": "data/research/laws/starting-law-2026",
       "now": "src/core2/modules/laws.ts openLaws: each policy question's opening law is what the world's own century of sessions enacted (centuryLaw); the questions themselves are src/core2/data/laws/policy-questions.json",
       "when": "2026-12-07",
@@ -3783,6 +3795,186 @@
       "now": "src/core2/laws-starting.ts openingAmountRows: the minimum wage a world opens with is what its own century's sessions set (centuryAmount), as a share of the world's own pay",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. The real state and federal minimum wage history is deleted."
+    },
+    {
+      "old": "data/research/campaigns/campaign-finance-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/ccdf-income-limits-2025.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/local-income-tax.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/local-minimum-wage.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/medicaid-match.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/minimum-wage-regions.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/property-tax-effective.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/sales-tax.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/snap-maximums.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/state-income-tax-married-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/territory-corporate-income-tax-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/territory-income-tax-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/unemployment-insurance.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/local-starting-law/unemployment-weekly-bounds.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/open-meetings-and-records-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/laws/ssi-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/business-taxes-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/death-taxes-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/federal-income-tax-schedules.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/minimum-wage-dated-matrix-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/state-corporate-income-tax-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/state-income-tax-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/state-paid-leave-premiums-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "data/research/money/tax-indexing-2026.json",
+      "now": "nothing stands in its place: research only the starting-law build and check scripts read, deleted with them",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game."
+    },
+    {
+      "old": "scripts/research/build-starting-law.py",
+      "now": "nothing stands in its place: it built or checked src/core2/data/laws/starting-law.json or its research, deleted with it",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The table it served is gone."
+    },
+    {
+      "old": "scripts/research/check-start-law-2025.ts",
+      "now": "nothing stands in its place: it built or checked src/core2/data/laws/starting-law.json or its research, deleted with it",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The table it served is gone."
+    },
+    {
+      "old": "scripts/research/export-acs-property-tax.py",
+      "now": "nothing stands in its place: it built or checked src/core2/data/laws/starting-law.json or its research, deleted with it",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The table it served is gone."
+    },
+    {
+      "old": "src/core2/data/laws/starting-law.json",
+      "now": "src/core2/laws-starting.ts startingLawRows: every opening law row is the world's own, from its century (openingAmountRows, openingRuleRows, openingBenefitRows) and its seed (openingLocalRows)",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. No real law table opens a world."
+    },
+    {
+      "old": "tests/src/core2/law-cites-no-build-notes.test.ts",
+      "now": "nothing stands in its place: it checked the cites in src/core2/data/laws/starting-law.json, and the world's opening rows carry none",
+      "when": "2026-12-08",
+      "why": "Owner, Dec 7: no real figures in the game. The table it checked is gone."
+    },
+    {
+      "old": "src/core2/data/elections/ballot-measures.json",
+      "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
     },
     {
       "old": "data/research/money/government-budgets-2026.json",
@@ -3969,12 +4161,6 @@
       "now": "nothing stands in its place: each kept outcome's opening level is made by the world (src/core2/modules/outcome-web.ts openingLevel), so no state needs a stand-in published level",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game; real tables are deleted, not gated."
-    },
-    {
-      "old": "src/core2/data/elections/ballot-measures.json",
-      "now": "src/core2/modules/ballot-measures.ts putOnBallot: the ballot holds only what the world's own legislatures and petitions put there",
-      "when": "2026-12-07",
-      "why": "Owner, Dec 7: no real figures in the game. The real 2026 ballot list is deleted."
     },
     {
       "old": "data/source/acs-county-housing-commute",
@@ -4233,6 +4419,18 @@
       "now": "src/core2/crime-offending.ts and src/core2/patrol-reads.ts: minor arrests and officers from the police time the lines buy",
       "when": "2026-12-08",
       "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "scripts/sameness/inputs/news-roll-call-six.jsonl",
+      "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
+      "when": "2026-12-07",
+      "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
+    },
+    {
+      "old": "scripts/sameness/inputs/news-roll-call-headline-six.jsonl",
+      "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
+      "when": "2026-12-07",
+      "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
     },
     {
       "old": "data/research/offices/official-salaries-2026.json",
