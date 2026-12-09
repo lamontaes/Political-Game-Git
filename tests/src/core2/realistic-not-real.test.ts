@@ -92,9 +92,14 @@ import {
   supportShare,
 } from "../../../src/core2/campaign-views";
 import supportData from "../../../data/research/campaigns/policy-support-2026.json" with { type: "json" };
-import electoralCorpus from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import {
+  centuryStateShare,
+  centuryStateVote,
+} from "../../../src/core2/electorate-century";
+import {
+  choosesPresident,
   citizenShareOf,
+  congressStateKeys,
   stateRightShare,
   stateTwoPartyVotes,
 } from "../../../src/core2/electorate-places";
@@ -847,30 +852,31 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("the 2024 vote by state and county, its turnout, the town's citizen share and the contested map (audit row 42)", () => {
-    const states = (
-      electoralCorpus as unknown as {
-        presidentialByState: {
-          stateUsps: string;
-          totalsByParty: Record<string, number>;
-        }[];
-      }
-    ).presidentialByState;
+  it("the vote by state and county, its turnout, the town's citizen share and the contested map (audit row 42)", () => {
+    // No published vote is read (owner, Dec 7, 2026: "no real figures in my
+    // game"): each state's county places stand where the century's last count
+    // left the state and cast its count's votes, so the state's share and
+    // votes are the century's, and two worlds' centuries differ.
+    const states = congressStateKeys().filter(choosesPresident);
     expect(states.length, where).toBeGreaterThan(0);
-    for (const { stateUsps: usps, totalsByParty } of states) {
-      const dem = totalsByParty.democratic ?? 0,
-        rep = totalsByParty.republican ?? 0;
+    for (const stateKey of states) {
+      const usps = stateKey.slice(3);
       const shareA = stateRightShare(usps, a.seed)!,
         shareB = stateRightShare(usps, b.seed)!;
-      expect(shareA, `${where} row 42 ${usps} share`).not.toBeCloseTo(
-        rep / (dem + rep),
-        6,
+      expect(shareA, `${where} row 42 ${usps} share`).toBeCloseTo(
+        centuryStateShare(a.seed, usps)!,
+        9,
       );
       expect(shareA, `${where} row 42 ${usps} share`).not.toBe(shareB);
+      const votesA = stateTwoPartyVotes(usps, a.seed);
+      const counted = centuryStateVote(a.seed, stateKey)!.votes;
       expect(
-        stateTwoPartyVotes(usps, a.seed),
-        `${where} row 42 ${usps} votes`,
-      ).not.toBe(stateTwoPartyVotes(usps, b.seed));
+        Math.abs(votesA - counted) / counted,
+        `${where} row 42 ${usps} votes ${votesA} against the century's ${counted}`,
+      ).toBeLessThan(1e-9);
+      expect(votesA, `${where} row 42 ${usps} votes`).not.toBe(
+        stateTwoPartyVotes(usps, b.seed),
+      );
     }
     const usps = lawChain(coreAPI(a)).stateKey.slice(3);
     const placeKey = a.placeMetadata.placeKey as string | undefined;
@@ -880,8 +886,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       expect(citizensA, `${where} row 42 citizens`).not.toBe(
         citizenShareOf(placeKey, usps, b.seed),
       );
-    // The campaigns engine's starting town lean: the House district's 2024
-    // vote as each world's swing moved it.
+    // The campaigns engine's starting town lean: where each world's century
+    // left the town's House district.
     const townLean = (core: CoreState) =>
       (
         coreAPI(core)
@@ -900,7 +906,7 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
         .join(" ");
     expect(map(a.seed), `${where} row 42 contested map`).not.toBe(map(b.seed));
     process.stdout.write(
-      `VOTE-2024 ${where}: town lean ${leanA?.toFixed(4)} and ${leanB?.toFixed(4)}; ${usps} opens at ${stateRightShare(usps, a.seed)?.toFixed(4)} and ${stateRightShare(usps, b.seed)?.toFixed(4)} Republican; contested ${contestedStates2024(
+      `VOTE ${where}: town lean ${leanA?.toFixed(4)} and ${leanB?.toFixed(4)}; ${usps} opens at ${stateRightShare(usps, a.seed)?.toFixed(4)} and ${stateRightShare(usps, b.seed)?.toFixed(4)} Republican; contested ${contestedStates2024(
         a.seed,
       )
         .map((s) => s.usps)

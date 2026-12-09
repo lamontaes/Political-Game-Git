@@ -130,8 +130,8 @@ describe("M2-10 state and federal races in the world", () => {
         r.seatId,
       ).toEqual(stood);
       const votes = raceVotes(api, r);
-      // A territory's delegate race is sized by its 2024 votes cast
-      // (house-delegates-2024.json, votesCast) wherever one is on record;
+      // A territory's delegate race is sized by the world's own voters at
+      // the turnout of the century's last delegate race there;
       // American Samoa's nonpartisan race has no two-caucus place.
       if (
         ["US-PR", "US-GU", "US-VI", "US-MP"].includes(

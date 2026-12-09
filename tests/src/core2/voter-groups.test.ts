@@ -167,20 +167,17 @@ it(`voter groups are the counted electorate in ${place.name}, seed ${place.seed}
   }
 
   // Places counted from the sample stay inside their eligible voters: the
-  // town itself (every place has one) and the state's counted places, where
-  // the record has any (some territories have none).
+  // town itself (every place has one) and the state's counted places (its
+  // county areas, or a territory with no counties as one place).
   const town = {
     id: "town",
     name: "town",
     eligible: sample.reduce((n, s) => n + s.weight, 0),
     rightShare: 0.5,
-    votes2024: 0,
+    votes: 0,
     source: "the town's counted adults",
   };
-  const places = [
-    town,
-    ...statePlaces(place.state.slice(3), core.seed, weighted),
-  ];
+  const places = [town, ...statePlaces(place.state.slice(3), core.seed)];
   const counted = countPlaces(sample, places, typical);
   expect(counted.places.length, where).toBe(places.length);
   // The town casts its people's turnout, rounded to whole voters. Read at a
