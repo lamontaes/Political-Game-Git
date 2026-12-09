@@ -34,16 +34,16 @@
       "reason": "Raw research evidence on the measured effects of ban the box (26 sourced findings); the outcome-web link for the question will cite it. The game does not read the file."
     },
     {
-      "file": "data/research/housing/acs-2024-owner-mortgage-age.json",
-      "reason": "Raw source the game does not read directly: input to data/research/housing/build_core_data.py, which writes data the game reads. Its only direct reader was the old engine, deleted Oct 28, 2026."
-    },
-    {
       "file": "data/research/housing/nar-2025-down-payments.json",
       "reason": "Raw source the game does not read directly: input to data/research/housing/build_core_data.py, which writes data the game reads; source cited by src/core2/data/housing/parameters.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },
     {
       "file": "data/research/jobs/series/turnover.json",
       "reason": "Raw JOLTS monthly turnover rates by industry and state (2001 to 2019), the evidence behind the job-turnover parameters (docs/pool/items/world-job-turnover-far-below-jolts.md). Its only reader was the roadmap M1-04 check, which since 0a0d2b3ea5 tests causes by record and no longer reads the state's recorded bands."
+    },
+    {
+      "file": "data/research/justice/bop-federal-offenses-2026.json",
+      "reason": "The Bureau of Prisons' sentenced population by offense: the check the federal courts' stock is held to in tests/src/core2/federal-courts.test.ts. The federal courts engine makes its own stock from the nation's offending and the statutes (Dec 8, 2026), so no game code reads the table."
     },
     {
       "file": "data/research/justice/money-bail-2026.json",
@@ -71,7 +71,7 @@
     },
     {
       "file": "data/research/money/minimum-wage-2026.json",
-      "reason": "Raw source the game does not read directly: source cited by src/core2/reference/town-pay.generated.ts. Its only direct reader was the old engine, deleted Oct 28, 2026."
+      "reason": "Raw source the game does not read directly: source cited by data/research/powers-catalog/catalog.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },
     {
       "file": "data/research/money/opening-employer-cash-buffers.json",
@@ -112,6 +112,10 @@
     {
       "file": "data/research/stopgaps-oct19/C-government-law.json",
       "reason": "Raw research result for the open stopgap rows (value, spread, sources, one-line builder note each); builders apply a row into the game's own data and resolve its stopgap (pool item research-stopgaps-oct19-apply), the game never reads the file."
+    },
+    {
+      "file": "data/research/justice/low-level-arrests-2024.json",
+      "reason": "Calibration source: the FBI's 2024 minor-offense arrests the public-safety strengths (src/core2/data/public-safety/parameters.json lowLevelArrests) were fitted to, and the check tests/src/core2/justice-low-level.test.ts holds them against; the game reads no published arrest rate (owner, Dec 7, 2026)."
     }
   ],
   "awaitingReader": [
@@ -147,7 +151,7 @@
     },
     {
       "prefix": "data/research/housing/",
-      "files": 6,
+      "files": 3,
       "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
     },
     {
@@ -157,7 +161,7 @@
     },
     {
       "prefix": "data/research/macro/series/",
-      "files": 7,
+      "files": 3,
       "reason": "Research evidence gathered for this area; no code under src/ or scripts/ reads these files yet. Found unread on Oct 16 when the scanner stopped counting a quoted \"data/research/\" prefix as a read of everything under it."
     },
     {

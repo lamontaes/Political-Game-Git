@@ -9,7 +9,7 @@ import {
 import { stopgap } from "../stopgaps";
 import { FinanceReadGuard } from "../finance-plan";
 
-import { careNeedOf } from "./health";
+import { careNeedOf } from "../care-need";
 import type {
   ActOffer,
   CoreAPI,
@@ -23,6 +23,7 @@ import type {
   WorkScheduleSlot,
 } from "../types";
 import { fieldsOf } from "../module-fields";
+import { actHours } from "../day-hours";
 import {
   dateSegments,
   discretionaryHours,
@@ -292,7 +293,6 @@ export function prepareWorkChoice(
   if (calendar) captureWorkChoiceData(reads, calendar, zero, one);
   const attendance = reads.field(data, "attendanceAction"),
     absenceAction = reads.field(data, "absenceAction"),
-    sleepParameter = reads.field(data, "sleepReserveParameter"),
     registry = reads.field(dataOwner, "parameters");
   captureWorkChoiceData(reads, attendance, zero, one);
   captureWorkChoiceData(reads, absenceAction, zero, one);
@@ -302,7 +302,8 @@ export function prepareWorkChoice(
     "minutesPerHour",
     "hoursPerDay",
     "daysPerWeek",
-    sleepParameter,
+    "sleepDayShare",
+    "sleepWorkCrowding",
     "needWeight",
     "goalWeight",
     "driveWeight",
@@ -826,7 +827,13 @@ export function recordDiscretionaryActivity(
 ): void {
   if (!api.state.data.work) return;
   const hours =
-    offer.effortHours ?? api.parameter(offer.definition.effortParameter);
+    offer.effortHours ??
+    actHours(
+      api,
+      api.state.people.get(personId),
+      offer.definition,
+      offer.targetId,
+    );
   const minutes = hours * api.parameter("minutesPerHour");
   api.recordDiscretionaryTime(personId, minutes);
   const category =

@@ -32,4 +32,6 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/official-pay.ts, src/core2/public-pay-floor.ts, src/core2/town-pay.ts, src/core2/wage-floor.ts, src/core2/modules/jobs.ts, src/core2/coarse-place.ts, src/core2/population.ts, src/core2/paid-leave.ts, src/core2/office-day-pay.ts, src/core2/modules/office-day.ts, src/core2/budgets-treasury.ts, src/core2/modules/laws.ts, src/core2/reference/town-pay.generated.ts, src/core2/data/stopgaps/laws.json, the eight readers of the income fifth, and the four new tests (`thresholds-follow-the-world.test.ts` too)
+**Files.** src/core2/modules/official-pay.ts, src/core2/public-pay-floor.ts, src/core2/town-pay.ts, src/core2/wage-floor.ts, src/core2/modules/jobs.ts, src/core2/coarse-place.ts, src/core2/population.ts, src/core2/paid-leave.ts, src/core2/office-day-pay.ts, src/core2/modules/office-day.ts, src/core2/budgets-treasury.ts, src/core2/modules/laws.ts, src/core2/reference/town-pay-shape.ts, src/core2/data/stopgaps/laws.json, the eight readers of the income fifth, and the four new tests (`thresholds-follow-the-world.test.ts` too)
+
+**Notes.** Dec 7 (F5, real figures): the OEWS area wage table is deleted; pay by occupation is the occupation pay shape times the world's own average pay.

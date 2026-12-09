@@ -23,7 +23,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import reachParameters from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { countedPersonOf } from "../../../src/core2/counted-actor";
-import { careNeedOf } from "../../../src/core2/modules/health";
+import { careNeedOf } from "../../../src/core2/care-need";
 import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
 import {
   lawValue,
@@ -31,7 +31,7 @@ import {
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
-import { CALIBRATED_AT, WEB_LINKS } from "../../../src/core2/outcome-web-model";
+import { WEB_LINKS } from "../../../src/core2/outcome-web-model";
 import { webReach } from "../../../src/core2/outcome-web-reach";
 import { initialPersonState } from "../../../src/core2/person-state";
 import { parameterValues } from "../../../src/core2/parameters";
@@ -111,13 +111,13 @@ function prove(
       placeKey: drawn.key,
     }).core;
   const lawWorld = build();
-  const historyHadLaw = Boolean(
-    lawValue(coreAPI(lawWorld), QUESTION, CALIBRATED_AT, true),
-  );
+  // The web measures law from the day before it opens: the day built.
+  const lawBase = lawWorld.date;
+  const historyHadLaw = Boolean(lawValue(coreAPI(lawWorld), QUESTION, lawBase));
   const worlds = { law: lawWorld, twin: build() };
   // The world's own history decides whether a place began with the law. Where
   // it did not, the case sets its own premise: the law in force at every level
-  // from the web's calibration date, in both worlds, before play.
+  // from the day the web measures law from, in both worlds, before play.
   if (requireLawAtCalibration && !historyHadLaw)
     for (const name of ["law", "twin"] as const) {
       const api = coreAPI(worlds[name]);
@@ -127,15 +127,16 @@ function prove(
           level: level.level,
           series: QUESTION,
           value: 1,
-          effectiveDate: CALIBRATED_AT,
+          effectiveDate: lawBase,
           measureId: `test:age-check:opened:${name}`,
-          citation: "Controlled law case: in force at calibration.",
+          citation: "Controlled law case: in force when the web opened.",
         });
     }
   const openedWithLaw =
     requireLawAtCalibration ||
-    Boolean(lawValue(coreAPI(lawWorld), QUESTION, CALIBRATED_AT, true));
-  const enactedOn = worlds.law.date;
+    Boolean(lawValue(coreAPI(lawWorld), QUESTION, lawBase));
+  // The day the web opens: a law from then is a change from its opening.
+  const enactedOn = addDays(makeIsoDate(worlds.law.date), 1);
   for (const [name, value] of [
     ["law", 1],
     ["twin", 0],

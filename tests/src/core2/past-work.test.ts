@@ -28,10 +28,7 @@ import {
 import { BUSINESS_MODULE_ID } from "../../../src/core2/modules/business";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
-import {
-  historyMonths,
-  worldPublishedMonth,
-} from "../../../src/core2/macro-model";
+import { historyMonths, worldMonth } from "../../../src/core2/macro-model";
 import type { PersonId } from "../../../src/core2/types";
 
 // A named place and seed reproduce a report's draw (the label prints both).
@@ -97,7 +94,7 @@ describe(`the economy's months the run reads are this world's, ${label}`, () => 
     let shared = 0;
     for (const row of months) {
       const month = row.date.slice(0, "YYYY-MM".length);
-      const world = worldPublishedMonth(month, core.startedAt, core.seed, p)!;
+      const world = worldMonth(month, core.startedAt, core.seed, p)!;
       const kept = opening.get(month);
       if (kept) shared += 1;
       for (const key of [

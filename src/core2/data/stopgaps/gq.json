@@ -73,7 +73,7 @@
     "id": "SG-GQ-institution-owner",
     "kind": "faked-mechanic",
     "file": "src/core2/modules/housing.ts",
-    "line": 483,
+    "line": 416,
     "whatItFakes": "Only college and nursing-home rooms name the institution that houses them (the town's college directory record, its nursing-home employer); a prison's, a juvenile facility's, a base's and other institutions' rooms name none.",
     "why": "The town records no prison, juvenile facility, military base or other institution.",
     "addedBy": "claude/speed-group-quarters-population",
@@ -148,20 +148,6 @@
     "status": "resolved",
     "resolvedAt": "2026-11-04",
     "resolution": "Staff candidates (src/core2/modules/staff.ts, roomOutsideLaborForce, full and counted) and public posts (src/core2/public-payroll.ts) read the household's group-quarters type with the jobs engine's outsideLaborForce: a resident of an institution or barracks is neither hired as staff nor seated in a public post. Found by group-quarters.test.ts in places 5007975 (a staffer) and 4037650 (a town finance director)."
-  },
-  {
-    "id": "SG-GQ-county-employment-denominator",
-    "kind": "assumed-data",
-    "file": "src/core2/opening-employment.ts",
-    "line": 430,
-    "whatItFakes": "The opening's employment target reads each county's ACS employment rate by age (employed over civilians 16 and over, B23001) over the town's residents outside institutions and military quarters, though the county's civilians include its own institutional residents: in a county with many of them (a prison county) the town's target is low by their share of each age row.",
-    "why": "B23001 does not separate the institutional population. One denominator for the opening's targets and the collapse's unplaced workers (both without the residents outside the civilian labor force) keeps the opening from filling a prison's or a nursing home's share of the target from the town's households.",
-    "addedBy": "claude/speed-group-quarters-population",
-    "addedAt": "2026-11-01",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Each county's employed over its civilian noninstitutional population by age (ACS PUMS, or B23001 less the county's institutional residents by age from the 2020 Census DHC), read in place of the B23001 rate.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
     "id": "SG-GQ-waiting-list-order",

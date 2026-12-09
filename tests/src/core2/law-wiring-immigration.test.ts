@@ -17,11 +17,11 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   authorizationMeasure,
-  fullFacts,
   participationShift,
   UNDOCUMENTED,
   US_BORN,
 } from "../../../src/core2/jobs-web";
+import { fullFacts } from "../../../src/core2/labor-facts";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { appliedOn } from "../../../src/core2/law-reach/applied";
 import { advanceCore } from "../../../src/core2/life";

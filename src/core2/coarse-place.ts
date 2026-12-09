@@ -3,30 +3,27 @@
  * owner's two-level rule): counts of its workers by age and by job, read from
  * the same tables the player's town is built from, never a second simulation.
  * Nothing here is stored or stepped: the counts are a pure reading of the
- * place's Census population, its county's employment by age (ACS), its
- * sourced industry mix and its wage tables, and a person met there is filled
- * in from them (`metResident`): the same person every time for the same world
+ * place's population, the world's employment by age, its industry mix and
+ * the world's pay for each kind of work, and a person met there is filled in
+ * from them (`metResident`): the same person every time for the same world
  * seed, place and ordinal, with an age, a job and a wage the counts show.
  *
- * Estimate: the place's workers are its county's employed by age row, scaled
- * by the place's share of the county. Age and job are drawn independently
- * except that a role's minimum age is honored.
+ * Estimate: the place's workers are the nation's employed by age pattern at
+ * the world's own employment, scaled to the place. Age and job are drawn
+ * independently except that a role's minimum age is honored.
  */
 import { SeededRng } from "./kernel/rng";
 import { stableHash } from "./kernel/ids";
-import { placeCounty } from "./place-map";
 import { corePlaceByKey } from "./place-lookup";
 import residentData from "./data/resident-employment.json" with { type: "json" };
-import type {
-  EmploymentAgeRow,
-  ResidentEmploymentData,
-} from "./opening-employment";
+import type { ResidentEmploymentData } from "./opening-employment";
 
 import { parameter as p } from "./parameters";
 import { TOWN_WORKPLACES, type Role } from "./town-workplaces";
 import { townJobRate } from "./town-pay";
 import { startingMinimumHourlyAt } from "./laws-resolve";
 import { gameStartDate } from "./game-start";
+import { worldEmploymentFactor } from "./world-opening-scale";
 import { placeReferencePopulation } from "./gov-rules/place-population";
 import { townWorkplaceWeights } from "./modules/jobs";
 
@@ -72,46 +69,21 @@ const cache = new Map<string, CoarsePlace | null>();
 
 function ageRowsOf(
   data: ResidentEmploymentData,
-  county: string | undefined,
   residents: number,
+  employment: number,
 ): { rows: CoarseAgeRow[]; basis: string } {
-  const counts = county ? data.countyCounts[county] : undefined;
-  const rowsOf = (list: readonly EmploymentAgeRow[]) =>
-    list.map((row, index) => {
-      const next = list[index + 1];
-      const minAge = p(row.minimumAgeParameter);
-      const maxAge = row.maximumAgeParameter
-        ? p(row.maximumAgeParameter)
-        : next
-          ? p(next.minimumAgeParameter)
-          : oldestAge();
-      return { row, minAge, maxAge };
-    });
-  if (counts) {
-    const bands = rowsOf(data.countyAgeRows);
-    const total = bands.reduce(
-      (sum, { row }) =>
-        sum +
-        Number(
-          (counts[row.id] as { ageTotal?: string } | undefined)?.ageTotal ?? 0,
-        ),
-      0,
-    );
-    if (total > 0) {
-      const share = residents / total;
-      return {
-        rows: bands.map(({ row, minAge, maxAge }) => ({
-          id: row.id,
-          minAge,
-          maxAge,
-          workers: Number(counts[row.id]?.employed ?? 0) * share,
-        })),
-        basis: "county-ACS-employed-by-age scaled by the place's share",
-      };
-    }
-  }
-  // No county table: the nation's employed by age, scaled to the place.
-  const bands = rowsOf(data.nationalAgeRows);
+  const list = data.nationalAgeRows;
+  const bands = list.map((row, index) => {
+    const next = list[index + 1];
+    const minAge = p(row.minimumAgeParameter);
+    const maxAge = row.maximumAgeParameter
+      ? p(row.maximumAgeParameter)
+      : next
+        ? p(next.minimumAgeParameter)
+        : oldestAge();
+    return { row, minAge, maxAge };
+  });
+  // The nation's employed by age, at the world's own employment, scaled to the place.
   const total = bands.reduce(
     (sum, { row }) =>
       sum +
@@ -128,9 +100,11 @@ function ageRowsOf(
       maxAge,
       workers:
         (row.nationalEmployedParameter ? p(row.nationalEmployedParameter) : 0) *
-        share,
+        share *
+        employment,
     })),
-    basis: "national-CPS-employed-by-age scaled by the place's population",
+    basis:
+      "national employed-by-age pattern at the world's own employment, scaled by the place's population",
   };
 }
 
@@ -155,29 +129,31 @@ export function coarsePlace(
     return null;
   }
   const jurisdictionId = place.context.jurisdiction.id;
-  const county = placeCounty(placeKey)?.id.slice("county:".length);
-  const { rows, basis } = ageRowsOf(data, county, residents);
+  // Built from the place's opening, before its own world runs.
+  const startedAt = gameStartDate();
+  const { rows, basis } = ageRowsOf(
+    data,
+    residents,
+    worldEmploymentFactor(seed, startedAt),
+  );
   const workers = rows.reduce((sum, row) => sum + row.workers, 0);
-  const weights = townWorkplaceWeights(jurisdictionId, seed);
+  const weights = townWorkplaceWeights(jurisdictionId, { seed, startedAt });
   const weightTotal = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(0, value),
     0,
   );
   const jobs: CoarseJobRow[] = [];
-  // Built from the place's opening, before its own world runs: the starting law's minimum.
-  const minimum = startingMinimumHourlyAt(seed, placeKey, gameStartDate());
+  // The starting law's minimum.
+  const minimum = startingMinimumHourlyAt(seed, placeKey, startedAt);
   for (const workplace of TOWN_WORKPLACES) {
     const weight = Math.max(0, weights.get(workplace.key) ?? 0);
     if (weight <= 0 || weightTotal <= 0) continue;
     const roleTotal = workplace.roles.reduce((sum, r) => sum + r.weight, 0);
     for (const role of workplace.roles as readonly Role[]) {
-      const median = townJobRate(
-        role.occupation,
-        jurisdictionId,
-        wagePercentile(),
-        minimum,
+      const median = townJobRate(role.occupation, wagePercentile(), minimum, {
         seed,
-      );
+        startedAt,
+      });
       jobs.push({
         workplace: workplace.key,
         title: role.title,
