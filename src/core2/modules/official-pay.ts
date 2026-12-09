@@ -62,6 +62,7 @@ const SALARY_HOURS = salaryHours.parameters as unknown as Readonly<
       readonly value: number;
       readonly citation: string;
       readonly placeSpreadShare?: number;
+      readonly estimateSpreadShare?: number;
     }
   >
 >;
@@ -214,7 +215,9 @@ export function openingOfficialSalary(
     annualMinor: dollars * 100,
     citation: `${federal ? "US" : row.stateKey} ${key}${via}: ${Math.round(placeHours)} hours of this world's average pay at its opening (data/offices/salary.json)`,
     tag: "ESTIMATED",
-    spreadPct: Math.round(spread * 100),
+    spreadPct: Math.round(
+      (federal ? (hours.estimateSpreadShare ?? 0) : spread) * 100,
+    ),
     estimatedFrom: hours.citation,
   };
 }

@@ -6,35 +6,40 @@
       "tag": "ESTIMATED",
       "role": "coefficient",
       "unit": "hours of average hourly pay a year",
-      "citation": "The President's salary: $400,000 (3 U.S.C. 102). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+      "citation": "The President's salary: $400,000 (3 U.S.C. 102). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars. How far the estimate may sit either way: federal pay is set by Congress in steps and has fallen behind or caught up with average pay by about a third over the last fifty years (members' pay has been frozen at $174,000 since 2009 while average hourly earnings rose by more than half), so the level carries a 35 percent spread; the world's one federal pay is not moved by it.",
+      "estimateSpreadShare": 0.35
     },
     "vicePresident": {
       "value": 7527,
       "tag": "ESTIMATED",
       "role": "coefficient",
       "unit": "hours of average hourly pay a year",
-      "citation": "The Vice President's salary: $284,600 (CRS 97-1011, 2025). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+      "citation": "The Vice President's salary: $284,600 (CRS 97-1011, 2025). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars. How far the estimate may sit either way: federal pay is set by Congress in steps and has fallen behind or caught up with average pay by about a third over the last fifty years (members' pay has been frozen at $174,000 since 2009 while average hourly earnings rose by more than half), so the level carries a 35 percent spread; the world's one federal pay is not moved by it.",
+      "estimateSpreadShare": 0.35
     },
     "senator": {
       "value": 4602,
       "tag": "ESTIMATED",
       "role": "coefficient",
       "unit": "hours of average hourly pay a year",
-      "citation": "A senator's salary: $174,000 (CRS 97-1011). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+      "citation": "A senator's salary: $174,000 (CRS 97-1011). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars. How far the estimate may sit either way: federal pay is set by Congress in steps and has fallen behind or caught up with average pay by about a third over the last fifty years (members' pay has been frozen at $174,000 since 2009 while average hourly earnings rose by more than half), so the level carries a 35 percent spread; the world's one federal pay is not moved by it.",
+      "estimateSpreadShare": 0.35
     },
     "representative": {
       "value": 4602,
       "tag": "ESTIMATED",
       "role": "coefficient",
       "unit": "hours of average hourly pay a year",
-      "citation": "A representative's salary: $174,000 (CRS 97-1011). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+      "citation": "A representative's salary: $174,000 (CRS 97-1011). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars. How far the estimate may sit either way: federal pay is set by Congress in steps and has fallen behind or caught up with average pay by about a third over the last fifty years (members' pay has been frozen at $174,000 since 2009 while average hourly earnings rose by more than half), so the level carries a 35 percent spread; the world's one federal pay is not moved by it.",
+      "estimateSpreadShare": 0.35
     },
     "cabinetSecretary": {
       "value": 6628,
       "tag": "ESTIMATED",
       "role": "coefficient",
       "unit": "hours of average hourly pay a year",
-      "citation": "A cabinet secretary's salary: Executive Schedule Level I, $250,600 (OPM Salary Table 2025-EX). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+      "citation": "A cabinet secretary's salary: Executive Schedule Level I, $250,600 (OPM Salary Table 2025-EX). Calibration only (Dec 9, 2026): the published 2026 salary over BLS CES average hourly earnings of all private employees in 2026 ($37.81, series CES0500000003), so the office's pay is this many hours of the world's own average pay at its opening; the game never plays the published dollars. How far the estimate may sit either way: federal pay is set by Congress in steps and has fallen behind or caught up with average pay by about a third over the last fifty years (members' pay has been frozen at $174,000 since 2009 while average hourly earnings rose by more than half), so the level carries a 35 percent spread; the world's one federal pay is not moved by it.",
+      "estimateSpreadShare": 0.35
     },
     "governor": {
       "value": 4411,
