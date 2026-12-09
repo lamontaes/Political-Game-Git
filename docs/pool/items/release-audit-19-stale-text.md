@@ -35,8 +35,10 @@ merged-at: 2026-11-15T22:35:38.296Z
 
 **Waits on.** Nothing.
 
-**Files.** .prettierignore, src/core2/data/stopgaps/world.json, tests/src/core2/territory-deposits.test.ts
+**Files.** .prettierignore, src/core2/data/stopgaps/world.json, tests/src/core2/credit-territories.test.ts
 
 **Notes.** Item 19 of docs/reports/merge-audit-2026-10-20.md, split from release-merge-audit-oct20-fixes. Released from idle draft #5180 by the CTO, Oct 26.
 
 Lane 5 (pool truth, Nov 3): the item was open but still named an old claim, `claude/political-game-pool-76ksvw` (2026-10-20). Cleared from the front matter and kept here.
+
+Dec 7 (F5, real figures): tests/src/core2/territory-deposits.test.ts and the FDIC county deposits table are deleted; SG-WORLD-credit-island-deposits is resolved (deposits are the banked share of the world's own cash). The island-deposits part of this item is moot; Files now names credit-territories.test.ts.

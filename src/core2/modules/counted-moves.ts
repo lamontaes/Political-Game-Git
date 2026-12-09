@@ -111,7 +111,6 @@ const STATES = (
       string,
       {
         usps: string;
-        rppPct: Record<string, number>;
         perCapitaIncome: number | null;
         population: number;
       }
@@ -181,6 +180,8 @@ export interface Runtime {
   serial: number;
   /** After-tax real income by state and wage, for this month (cleared each month). */
   netCache: Map<string, number>;
+  /** Each state's price level this month (nation = 100), read once from the country tier. */
+  priceCache: Map<string, number>;
 }
 const runtimes = new WeakMap<CoreState, Runtime>();
 registerWorldMapPart("core2-counted-moves", runtimes);
@@ -190,11 +191,29 @@ const orderHashes = new WeakMap<
   { seed: string; byId: Map<string, string> }
 >();
 
-/** A state's regional price level (nation = 100), latest year. */
-function priceLevel(fips: string): number {
-  const rpp = STATES[fips]?.rppPct ?? {};
-  const year = Object.keys(rpp).sort().pop();
-  return year ? rpp[year]! : 100;
+/**
+ * A state's price level (nation = 100) in this world now: the country tier's
+ * own prices for the state (its opening level times how far its prices have
+ * moved since) against the people-weighted mean of the states'. A world
+ * without the national economy has no state prices of its own: the nation's.
+ */
+function priceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
+  if (!rt.priceCache.size) {
+    const states = allCountryStates(api);
+    const of = (state: (typeof states)[number]) =>
+      state.priceLevel * state.prices;
+    let people = 0,
+      weighted = 0;
+    for (const state of states) {
+      const adults = state.cells.reduce((sum, cell) => sum + cell.people, 0);
+      people += adults;
+      weighted += of(state) * adults;
+    }
+    if (weighted > 0)
+      for (const state of states)
+        rt.priceCache.set(state.fips, (100 * of(state) * people) / weighted);
+  }
+  return rt.priceCache.get(fips) ?? 100;
 }
 
 /**
@@ -202,13 +221,13 @@ function priceLevel(fips: string): number {
  * toward housing by what a renter spends on it over what every household does
  * (BEA's housing component of the regional price parities).
  */
-function renterPriceLevel(fips: string): number {
+function renterPriceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
   const row = (
     rppHousing as unknown as {
       byFips: Record<string, { allItems: number; housing: number }>;
     }
   ).byFips[fips];
-  const all = priceLevel(fips);
+  const all = priceLevel(api, rt, fips);
   if (!row) return all;
   const tilt =
     countedParameter("countedMovesRenterHousingWeight") -
@@ -236,13 +255,14 @@ function stateIncomeTax(
       usps === rt.townState
         ? lawInForce(api, "income-tax")
         : stateLawInForce(api, `US-${usps}`, "income-tax");
-  // A world without the laws module reads the research's starting law by the
+  // A world without the laws module reads the law it opened with by the
   // same rule, on today's date (never a table of its own).
   else
-    answer = startingLawReader(core.date, core.startedAt)(
-      `US-${usps}`,
-      "income-tax",
-    );
+    answer = startingLawReader(
+      core.seed,
+      core.date,
+      core.startedAt,
+    )(`US-${usps}`, "income-tax");
   const lines = withholdingFor({
     paidMinor: Math.round(wages * 100),
     periodDays: 365,
@@ -285,7 +305,12 @@ function netIncome(
   if (value === undefined) {
     value =
       Math.max(1, wages - stateIncomeTax(api, rt, usps, wages)) /
-      ((renter ? renterPriceLevel : priceLevel)(FIPS_OF.get(usps) ?? "") / 100);
+      ((renter ? renterPriceLevel : priceLevel)(
+        api,
+        rt,
+        FIPS_OF.get(usps) ?? "",
+      ) /
+        100);
     rt.netCache.set(key, value);
   }
   return value;
@@ -391,6 +416,7 @@ export function runtimeOf(api: CoreAPI): Runtime | undefined {
     roomRelease: new Map(),
     serial: 0,
     netCache: new Map(),
+    priceCache: new Map(),
   };
   viewStates(api, rt);
   rt.restShare = openingRestShare(core, rt.townState);
@@ -758,6 +784,7 @@ function month(api: CoreAPI): void {
   const date = api.state.date;
   const adultAge = api.parameter("votingAge");
   rt.netCache.clear();
+  rt.priceCache.clear();
   // This month's states and movers, from the country tier.
   viewStates(api, rt);
   if (!rt.states.size) return;
@@ -1509,7 +1536,18 @@ function arrivals(
           (band < 0 || byBand[b]! > byBand[band]!)
         )
           band = b;
-      const shapes = band < 0 ? here.all : here.byBand[band]!;
+      const allShapes = band < 0 ? here.all : here.byBand[band]!;
+      // Prefer a household whose members are all in age bands still due, so
+      // an arrival does not deepen an already over-drawn age band.
+      const fitting = allShapes.filter((h) =>
+        store
+          .countedMembers(h)
+          .every(
+            (m) =>
+              byBand[coarseIndex(ageOn(store.born[m]!, date), adultAge)]! > 0,
+          ),
+      );
+      const shapes = fitting.length ? fitting : allShapes;
       // The origin most due at that age, else at any age.
       let origin: string | undefined;
       let most = 0;
@@ -1602,11 +1640,12 @@ function arrivals(
 }
 
 /**
- * Each counted place's working-age people without an open job, as a share in
- * points, against the counted places' together (working-age people
- * weighted): above zero where work is scarcer than in the places around it.
+ * Each counted place's working-age people without work (neither an open job
+ * row nor a share of the household's unplaced workers), as a share in points,
+ * against the counted places' together (working-age people weighted): above
+ * zero where work is scarcer than in the places around it.
  */
-function withoutWorkPoints(
+export function withoutWorkPoints(
   residents: ResidentsRuntime,
   date: string,
 ): Map<PlaceId, number> {
@@ -1618,16 +1657,24 @@ function withoutWorkPoints(
   for (const h of store.liveHouseholds()) {
     if (h.quarters) continue;
     const weight = store.weightOf(h);
+    const held = new Set(
+      h.jobs.filter((j) => j.endsAt === undefined).map((j) => j.personId),
+    );
     let n = 0;
+    let free = 0;
     for (const m of store.countedMembers(h)) {
       const a = ageOn(store.born[m]!, date);
-      if (a >= from && a < below) n++;
+      if (a >= from && a < below) {
+        n++;
+        if (!held.has(store.ids[m]!)) free++;
+      }
     }
     if (!n) continue;
+    const withoutWork = free - (h.unplacedWorkers ?? 0);
     working.set(h.placeId, (working.get(h.placeId) ?? 0) + n * weight);
     without.set(
       h.placeId,
-      (without.get(h.placeId) ?? 0) + openWorkers(residents, h, date) * weight,
+      (without.get(h.placeId) ?? 0) + withoutWork * weight,
     );
   }
   let all = 0,

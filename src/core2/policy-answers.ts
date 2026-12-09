@@ -1,85 +1,20 @@
 /**
- * The researched starting answers to the recorded policy questions, by state
- * (`data/research/laws/starting-law-2026/`): read by the laws engine as law
- * rows in force at the opening, and by the legislature for authority.
+ * The recorded policy questions a government can answer by law. Which places
+ * have a law on each is the world's own: the century from 1925 enacts it and
+ * play changes it (owner, Dec 7, 2026: "It's all simulated by the game").
  */
 import { PLATFORM_QUESTIONS } from "./campaign-data";
 import questionPowers from "../../data/research/powers-catalog/question-powers.json" with { type: "json" };
-import lawAgricultureNaturalResources from "../../data/research/laws/starting-law-2026/agriculture-natural-resources.json" with { type: "json" };
-import lawBusinessCommerce from "../../data/research/laws/starting-law-2026/business-commerce.json" with { type: "json" };
-import lawCivilFamilyCommunity from "../../data/research/laws/starting-law-2026/civil-family-community.json" with { type: "json" };
-import lawEducation from "../../data/research/laws/starting-law-2026/education.json" with { type: "json" };
-import lawEnvironmentEnergy from "../../data/research/laws/starting-law-2026/environment-energy.json" with { type: "json" };
-import lawFiscal from "../../data/research/laws/starting-law-2026/fiscal.json" with { type: "json" };
-import lawGovernmentOperations from "../../data/research/laws/starting-law-2026/government-operations.json" with { type: "json" };
-import lawHealthHumanServices from "../../data/research/laws/starting-law-2026/health-human-services.json" with { type: "json" };
-import lawHousingLandUse from "../../data/research/laws/starting-law-2026/housing-land-use.json" with { type: "json" };
-import lawJusticePublicSafety from "../../data/research/laws/starting-law-2026/justice-public-safety.json" with { type: "json" };
-import lawLaborCommerce from "../../data/research/laws/starting-law-2026/labor-commerce.json" with { type: "json" };
-import lawLaborWorkforce from "../../data/research/laws/starting-law-2026/labor-workforce.json" with { type: "json" };
-import lawTechnologyPrivacy from "../../data/research/laws/starting-law-2026/technology-privacy.json" with { type: "json" };
-import lawTransportationInfrastructure from "../../data/research/laws/starting-law-2026/transportation-infrastructure.json" with { type: "json" };
+import policyQuestions from "./data/laws/policy-questions.json" with { type: "json" };
 
-export type StartingAnswers = Record<
-  string,
-  {
-    source?: string;
-    answers: Record<
-      string,
-      {
-        preempts?: boolean;
-        /**
-         * The state's statute gives its places this power by name, so they may
-         * legislate on the question although the state grants no general home
-         * rule. Needs `localGrantCite`; `localGrantLevels` narrows it to the
-         * levels the statute names (both when absent). A `local-power:` law row
-         * enacted in play overrides it.
-         */
-        localGrant?: boolean;
-        localGrantCite?: string;
-        localGrantLevels?: readonly string[];
-        /** The date a federal ("US") answer takes effect. */
-        operativeAt?: string;
-        answer?: string;
-        estimated?: string;
-        /** The source researched for this jurisdiction's answer. */
-        source?: string;
-        /** The statute or rule the answer rests on, where the research names one. */
-        cite?: string;
-        /** Numeric provisions attached to this researched answer. */
-        lawTerms?: readonly {
-          questionKey: string;
-          key: string;
-          value: number;
-          unit: string;
-        }[];
-      }
-    >;
-  }
->;
+/** A recorded policy question. */
+export interface PolicyQuestion {
+  readonly key: string;
+}
 
-/** Every recorded starting-law policy question, by key. */
-export const POLICY_QUESTIONS: StartingAnswers = Object.assign(
-  {},
-  ...[
-    lawAgricultureNaturalResources,
-    lawBusinessCommerce,
-    lawCivilFamilyCommunity,
-    lawEducation,
-    lawEnvironmentEnergy,
-    lawFiscal,
-    lawGovernmentOperations,
-    lawHealthHumanServices,
-    lawHousingLandUse,
-    lawJusticePublicSafety,
-    lawLaborCommerce,
-    lawLaborWorkforce,
-    lawTechnologyPrivacy,
-    lawTransportationInfrastructure,
-  ].map(
-    (file) => (file as unknown as { questions: StartingAnswers }).questions,
-  ),
-);
+/** Every recorded policy question, by key, in the game's order. */
+export const POLICY_QUESTIONS: Readonly<Record<string, PolicyQuestion>> =
+  Object.fromEntries(policyQuestions.questions.map((key) => [key, { key }]));
 
 /** Existing canonical law series for a question at a particular level. */
 export const POLICY_SERIES_BY_LEVEL: Readonly<

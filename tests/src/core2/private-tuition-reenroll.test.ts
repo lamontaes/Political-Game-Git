@@ -8,15 +8,13 @@ import tuition from "../../../src/core2/data/opening-private-tuition.json";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { privateShareOf } from "../../../src/core2/opening-private-tuition";
-import {
-  reenrollPrivateTuition,
-  tuitionPlans,
-} from "../../../src/core2/private-tuition-reenroll";
+import { worldPrivateTuitionAnnualUsd } from "../../../src/core2/opening-private-tuition";
+import { tuitionPlans } from "../../../src/core2/private-tuition-reads";
+import { reenrollPrivateTuition } from "../../../src/core2/private-tuition-reenroll";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
-// Private enrollment is ranked again each August on what families hold
+// Each family chooses private school again each August on what it holds
 // (core-private-tuition-yearly-reenrollment).
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const src = {
@@ -26,7 +24,7 @@ const src = {
   estimatedFrom: "test",
 };
 
-it(`a family that fell below the cutoff stops paying tuition and one that rose above it starts the next August, seed ${seed}`, () => {
+it(`a family that can no longer pay the year ahead stops paying tuition and one that now holds the years a family wants starts the next August, seed ${seed}`, () => {
   setBookkeeping(false);
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const place = drawPlace(seed, `tuition:${attempt}`);
@@ -37,7 +35,7 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
     const api = coreAPI(core);
     const state = core as CoreState;
     const to = (month: string, year: number) => makeIsoDate(`${year}-${month}`);
-    // The first August enrolls the best-off full families (counted ones keep the opening's).
+    // The first August: each full family chooses on what it holds.
     const year = Number(core.date.slice(0, 4));
     advanceCore(core, to(tuition.reenrollOn, year));
     advanceCore(core, to("08-02", year));
@@ -66,27 +64,15 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
     const young = (householdId: string) => family(householdId)?.adults;
     const enrolled = [...before.keys()].find((id) => young(id));
     const town = enrolled ? state.households.get(enrolled)!.placeId : "";
-    // The quota the engine fills that August; the claim that a family which
-    // lost its means stops holds only where the best-off family alone fills it.
-    const townChildren = [...state.households.values()]
-      .filter((home) => home.placeId === town)
-      .reduce((sum, home) => sum + (family(home.id)?.children ?? 0), 0);
-    const quota = Math.max(
-      1,
-      Math.round(
-        townChildren * privateShareOf(town, state.placeMetadata?.placeKey),
-      ),
-    );
     const other = [...state.households.values()].find(
       (home) =>
-        home.placeId === town &&
-        !before.has(home.id) &&
-        (family(home.id)?.children ?? 0) >= quota,
+        home.placeId === town && !before.has(home.id) && family(home.id),
     );
     const outside = outsideAccountOf(api);
     if (!enrolled || !other || !outside) continue;
     const accounts = api.accounts();
-    // The enrolled family loses everything it holds; the other becomes the best off in town.
+    // The enrolled family loses everything it holds; the other comes to hold
+    // twice the years of tuition a family wants in hand for its children.
     for (const adult of young(enrolled)!) {
       const held = state.people.get(adult.id)!.liquidMinor;
       if (held > 0)
@@ -100,22 +86,14 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
           source: src,
         });
     }
-    // Three times the best cash per child in town, for this family's children:
-    // enough to put it first, without a pile that the households' own money
-    // rules move away on the first of the month.
-    const bestPerChild = Math.max(
-      ...[...state.households.values()]
-        .filter((home) => home.placeId === town)
-        .map(
-          (home) =>
-            home.memberIds.reduce(
-              (sum, id) => sum + (state.people.get(id)?.liquidMinor ?? 0),
-              0,
-            ) / Math.max(1, family(home.id)?.children ?? 1),
-        ),
-    );
+    const tuitionYear =
+      worldPrivateTuitionAnnualUsd(core.seed) * api.parameter("minorPerDollar");
     const fund = Math.ceil(
-      3 * bestPerChild * family(other.id)!.children + 1_000_000,
+      2 *
+        api.parameter("privateSchoolCashYearsWanted") *
+        tuitionYear *
+        family(other.id)!.children +
+        1_000_000,
     );
     accounts.transfer({
       id: `test:fund:${young(other.id)![0]!.id}`,
@@ -127,7 +105,7 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
       source: src,
     });
     // The first of the month moves money out of the households' liquid cash
-    // before the ranking runs, so the ranking is run directly on the cash set
+    // before the choice runs, so the choice is run directly on the cash set
     // above; the engine's own August run is what enrolled the first families.
     advanceCore(core, next);
     expect(core.date, `${place.name}: the year was played to July`).toBe(next);
@@ -136,7 +114,7 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
     const where = `${place.name} [${place.key}], seed ${seed}`;
     expect(
       after.has(other.id),
-      `${where}: the best-off family ${other.id} starts paying tuition`,
+      `${where}: the family ${other.id} that now holds the years it wants starts paying tuition`,
     ).toBe(true);
     expect(
       after.has(enrolled),

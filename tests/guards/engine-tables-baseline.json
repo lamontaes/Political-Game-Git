@@ -247,9 +247,12 @@
       "elections": 1
     },
     "src/director/journal.ts": {
-      "bodies": 2,
-      "laws": 2,
+      "bodies": 1,
       "offices": 2
+    },
+    "src/director/law-names.ts": {
+      "bodies": 1,
+      "laws": 2
     },
     "src/director/life-news.ts": {
       "jobs-businesses": 1

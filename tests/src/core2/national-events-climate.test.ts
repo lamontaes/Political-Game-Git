@@ -1,11 +1,12 @@
 /**
- * The country's disasters after FEMA's record come from the climate's hazard
- * levels (Nation, Nov 9): each state's exposure to flood, storm and wildfire
- * grows with its recorded rate moved by the warming, and a disaster happens
- * the month the exposure holds one more whole disaster. Two small worlds, the
+ * The country's disasters come from the climate's hazard levels at every date
+ * (Nation, Nov 9; owner, Dec 7: no real disasters): each county's exposure to
+ * flood, storm and wildfire grows with its hazard record's rate moved by the
+ * warming, and a disaster begins in a state the month one of its counties
+ * holds one more whole disaster than have reached it. Two small worlds, the
  * same but for the federal power-plant rule flipped on day one in one, run to
  * early 2028 (past the rule's 24 months of lag): the disasters are the
- * recorded rate's, and the exposures differ by the laws.
+ * exposures', and the exposures differ by the laws.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -65,8 +66,7 @@ function run(flip: boolean) {
     .table("exposure")
     .rows() as unknown as {
     id: string;
-    expected: number;
-    fired: number;
+    counties: Record<string, [number, number]>;
   }[];
   const years =
     (Date.parse("2028-01-20") - Date.parse(opened)) / (365.25 * 86_400_000);
@@ -74,7 +74,7 @@ function run(flip: boolean) {
 }
 
 describe(`the country's disasters from the climate's hazard levels (seed ${seed})`, () => {
-  it("makes disasters after the record from exposures that move only with the laws", () => {
+  it("makes disasters from county exposures that move only with the laws", () => {
     const base = run(false);
     const twin = run(true);
     // Every disaster is the world's own: it comes from a hazard level, and
@@ -91,23 +91,37 @@ describe(`the country's disasters from the climate's hazard levels (seed ${seed}
         exposureIds.has(`exposure:${e.stateKey}:${e.hazard}`),
         `${e.id} has an exposure row`,
       ).toBe(true);
-      // Opened, it shows the counties and aid of a template disaster of its state.
-      expect(nationalDisasterDetail(base.api, e.id)?.counties.length).toBe(
-        e.counties,
-      );
+      // Opened, it shows the counties it reached and the homes it damaged.
+      const detail = nationalDisasterDetail(base.api, e.id)!;
+      expect(detail.counties.length).toBe(e.counties);
+      expect(detail.homesDamaged).toBe(e.damagedHomes);
+      // The counties it reached are its own state's.
+      for (const county of e.countyCodes)
+        expect(
+          exposureIds.has(`exposure:${e.stateKey}:${e.hazard}`) &&
+            county in
+              base.exposures.find(
+                (row) => row.id === `exposure:${e.stateKey}:${e.hazard}`,
+              )!.counties,
+          `${e.id}: ${county} is a county of ${e.stateKey}`,
+        ).toBe(true);
     }
-    // A disaster has happened for each whole one the exposure holds, never more.
-    for (const row of base.exposures) {
-      expect(row.fired, row.id).toBe(Math.floor(row.expected));
-    }
-    // Generated per year, the count matches the recorded rate it comes from (about the record's yearly flood, storm and wildfire disasters).
+    // Every county has been struck within one whole disaster of what its
+    // exposure holds: a county that crossed a whole one was reached.
+    for (const row of base.exposures)
+      for (const [county, [expected, fired]] of Object.entries(row.counties)) {
+        expect(expected - fired, `${row.id} ${county}`).toBeLessThan(1);
+        expect(expected - fired, `${row.id} ${county}`).toBeGreaterThan(-1);
+      }
     const months = new Set(made.map((e) => e.date.slice(0, 7)));
-    const expectedTotal = base.exposures.reduce((n, r) => n + r.expected, 0);
-    const generatedYears = base.years;
-    expect(expectedTotal / generatedYears).toBeGreaterThan(50);
     // The twin differs by the laws, and only by them: its exposures sum moves the way the rule's link says.
     const sum = (rows: typeof base.exposures) =>
-      rows.reduce((n, r) => n + r.expected, 0);
+      rows.reduce(
+        (n, r) =>
+          n +
+          Object.values(r.counties).reduce((m, [expected]) => m + expected, 0),
+        0,
+      );
     const direction = twin.open ? 1 : -1;
     expect(Math.sign(sum(twin.exposures) - sum(base.exposures))).toBe(
       direction,
