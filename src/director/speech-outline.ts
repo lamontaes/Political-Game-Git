@@ -229,7 +229,7 @@ export function macroMonths(core: CoreState): {
         .rows() as unknown as MacroMonth[])
     : [];
   // Before the macro engine's first day the opening month is the one it
-  // will open from: this world's own drawn months (`historyMonths`).
+  // will open from: the last months of this world's own century (`historyMonths`).
   const months = (
     recorded.length ? recorded : historyMonths(core.startedAt, core.seed, p)
   )

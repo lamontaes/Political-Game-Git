@@ -1,5 +1,6 @@
 /** Controlled owning graphs; SOURCE-ONLY, UNEXECUTED by this packet's author. */
 import { describe, expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { advanceDate } from "../../../src/core2/calendar";
 import { DEFAULT_BUSINESS_BOOKS_DATA } from "../../../src/core2/business-books";
 import { chooseAct, createLifeCore } from "../../../src/core2/life";
@@ -159,7 +160,6 @@ function saved(core: CoreState) {
 }
 function attendance(core: CoreState, present = true): WorkAttendanceInput {
   const cfg = core.data.work!,
-    api = coreAPI(core),
     row = core.work.commitments.get("work")!,
     planned = p("minutesPerHour"),
     attended = present ? planned : zero,
@@ -167,8 +167,7 @@ function attendance(core: CoreState, present = true): WorkAttendanceInput {
       {
         definition: present ? cfg.attendanceAction : cfg.absenceAction,
         targetId: row.id,
-        availableHours:
-          p("hoursPerDay") - api.parameter(cfg.sleepReserveParameter),
+        availableHours: p("hoursPerDay") - sleepHoursOf(core, "worker"),
         effortHours: present ? one : zero,
       },
     ]);

@@ -178,6 +178,10 @@
     "sourceKinds": ["high-school"],
     "districtIdLength": 7,
     "affordances": ["public-meeting-place"],
-    "citation": "A school district's formal joint use agreement letting outside groups use school property, generated with the world for each district (NCES CCD district id, the first seven digits of the school's id) at the share of districts that had one in its Census region: CDC School Health Policies and Practices Study 2012, Jones and Wendel, Preventing Chronic Disease 2015;12:140560, Table 2 (data/research/core/shpps-2012-joint-use.json). Territories take the national share."
+    "traits": {
+      "welcome": "personality-v1:initial-trust",
+      "wary": "personality-v1:facet-skeptical"
+    },
+    "citation": "A school district's formal joint use agreement letting outside groups use school property (NCES CCD district id, the first seven digits of the school's id), decided on the opening day by the district's electorate: the adults whose trust in others outweighs their skepticism against those it does not, each for the real adults they stand for."
   }
 }

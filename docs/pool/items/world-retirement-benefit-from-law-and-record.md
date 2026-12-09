@@ -34,8 +34,8 @@ checked: fable 2026-11-10
 
 **Waits on.** world-social-security-earnings-record and world-jobs-counted-retiree-income (done).
 
-**Files.** src/core2/modules/retirement-claims.ts, src/core2/social-security-law.ts, src/core2/data/laws/social-security-ages.json, src/core2/data/laws/starting-law.json, src/core2/data/opening-income.json, src/core2/retirement-benefit-formula.test.ts (new), src/core2/data/stopgaps/core.json
+**Files.** src/core2/modules/retirement-claims.ts, src/core2/social-security-law.ts, src/core2/data/laws/social-security-ages.json, src/core2/data/opening-income.json, src/core2/retirement-benefit-formula.test.ts (new), src/core2/data/stopgaps/core.json
 
-**Notes.** Split from world-stopgap-retirement-claims-program-stand-in by pool feeder Oct 20.
+**Notes.** Split from world-stopgap-retirement-claims-program-stand-in by pool feeder Oct 20. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10). It would have sized a pension from the Social Security formula; no player sees a retiree's formula, and the stand-in item it closed is dropped.

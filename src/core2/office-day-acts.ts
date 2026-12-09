@@ -1055,7 +1055,7 @@ function meetDepartmentHeadAct(host: OfficeActHost) {
       how: "did",
       recordId: offer.targetId,
       position: null,
-      detail: `${hours} hours`,
+      detail: String(hours),
     });
   };
 }

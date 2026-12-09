@@ -12,7 +12,6 @@ import classSizeJson from "../../data/research/core/nces-ntps-2021-class-size.js
 import attainmentJson from "../../data/research/core/acs-2023-b15001-attainment-by-state.json" with { type: "json" };
 import bornInStateJson from "../../data/research/core/acs-2023-b05002-born-in-state.json" with { type: "json" };
 import faithJson from "../../data/research/core/pew-rls-2023-24-faith-by-state.json" with { type: "json" };
-import jointUseJson from "../../data/research/core/shpps-2012-joint-use.json" with { type: "json" };
 import parametersJson from "../../src/core2/data/parameters.json" with { type: "json" };
 import partnershipJson from "../../src/core2/data/opening-partnership.json" with { type: "json" };
 
@@ -67,9 +66,6 @@ export const bornInState = bornInStateJson as unknown as {
 };
 export const faith = faithJson as unknown as {
   places: Record<string, { tag: string; studyGroupShares: Shares }>;
-};
-export const jointUse = jointUseJson as unknown as {
-  overall: { share: number; low: number; high: number };
 };
 const parameters = parametersJson as unknown as Record<string, Row>;
 export const row = (key: string): Row => {
@@ -243,11 +239,6 @@ export function checkDeepPastResearch(): string[] {
       place.bornWhereTheyLiveShare > 0 && place.bornWhereTheyLiveShare < 1,
       `Born-in-place share for ${key} is not a share.`,
     );
-  expect(
-    jointUse.overall.low <= jointUse.overall.share &&
-      jointUse.overall.share <= jointUse.overall.high,
-    "The joint-use share is outside its interval.",
-  );
   return failures;
 }
 

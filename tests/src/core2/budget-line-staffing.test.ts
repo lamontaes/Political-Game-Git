@@ -27,7 +27,10 @@ import {
 import { staffingOf } from "../../../src/core2/law-reach/group-a-staffing";
 import { advanceCore } from "../../../src/core2/life";
 import { amendBudget, governments } from "../../../src/core2/modules/budgets";
-import { fundedOpenings } from "../../../src/core2/modules/jobs";
+import {
+  fundedOpenings,
+  hiredOnLineInForceSince,
+} from "../../../src/core2/modules/jobs";
 import { countedJobsOf } from "../../../src/core2/residents-economy";
 import { coreAPI } from "../../../src/core2/state";
 
@@ -67,12 +70,20 @@ for (const key of Object.keys(STAFFING))
       ).find((g) => g);
       const employers = townOrganizations(api, STAFFING[key]!.employers);
       // Named staff and counted workers alike hold the funded positions.
+      // Staff a department takes on meanwhile toward what its line in force
+      // pays (the patrol engine's police hiring) are the base line's, not
+      // the raise's, and are not counted here.
+      const opened = core.date;
       const staff = () =>
         employers.reduce(
           (n, o) =>
             n +
-            currentStaff(api, o.id).length +
-            countedJobsOf(core, o.id).length,
+            currentStaff(api, o.id).filter(
+              (s) => !hiredOnLineInForceSince(s.jobId, o.id, opened),
+            ).length +
+            countedJobsOf(core, o.id).filter(
+              (j) => !hiredOnLineInForceSince(j.id, o.id, opened),
+            ).length,
           0,
         );
       const held = staff();

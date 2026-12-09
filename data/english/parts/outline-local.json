@@ -5754,6 +5754,72 @@
         "floor-ends-on-yield-or-thanks",
         "floor-the-ask-is-to-the-body"
       ]
+    },
+    {
+      "key": "outline-local.greeting.thank-you-all-for-being-here-in",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Thank you all for being here in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-opener.thank-you-all-for-being-here-in-place",
+      "elements": ["stump-announcement-situation"]
+    },
+    {
+      "key": "outline-local.send-off.let-s-get-to-work",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Let's get to work, {realm-bare}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["realm-bare"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-closer.let-s-get-to-work-place",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
+    },
+    {
+      "key": "outline-local.send-off.thank-you-all-realm",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Thank you all, {realm-bare}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["realm-bare"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-closer.thank-you-all-place",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     }
   ]
 }

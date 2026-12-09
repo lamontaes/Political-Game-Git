@@ -12,13 +12,13 @@
  * members' own reasons, and each member's record names the question once.
  */
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import { lawInForce } from "../../../src/core2/modules/laws";
 import {
   draftBill,
@@ -39,18 +39,16 @@ const SERIES = "minimum-wage";
 const BODIES = ["council", "township-board", "county-board"];
 const DRAWS = 200;
 const BUILDS = 6;
-/** The starting law on whether a state lets its places set a wage floor. */
-const localWage = (
-  JSON.parse(
-    readFileSync(
-      "data/research/laws/starting-law-2026/labor-workforce.json",
-      "utf8",
-    ),
-  ) as {
-    questions: Record<string, { answers: Record<string, { answer: string }> }>;
-  }
-).questions["us-policy-positions:labor-workforce.local-minimum-wage-authority"]!
-  .answers;
+/**
+ * Whether the world's own century left a state letting its places set a wage
+ * floor: the law in force on the question at the opening.
+ */
+const localWage = (worldSeed: string, state: string) =>
+  centuryLaw(
+    worldSeed,
+    state,
+    "us-policy-positions:labor-workforce.local-minimum-wage-authority",
+  )?.value === 1;
 
 /** Every part of a position that a bill's questions move. */
 const PARTS = [
@@ -71,7 +69,7 @@ it(`a member weighs a raise in two dated steps once, as the same raise in one se
     for (let draw = 0; draw < DRAWS && builds < BUILDS; draw += 1) {
       const place = drawPlace(`${seed}:${draw}`, "phase-in-position");
       const key = pinned ?? place.key;
-      if (!pinned && localWage[place.state]?.answer !== "yes") continue;
+      if (!pinned && !localWage(place.seed, place.state)) continue;
       builds += 1;
       const where = `${pinned ? key : `${place.name} (${key})`}, seed ${seed} draw ${draw}, world seed ${place.seed}`;
       const { core } = buildBenchWorld(place.seed, gameStartDate(), {

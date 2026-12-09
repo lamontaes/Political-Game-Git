@@ -16,7 +16,7 @@ import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { placeStateKey } from "../../../src/core2/place-map";
 import { localOfficesForPlace } from "../../../src/core2/offices-local";
 import { nextElectionForSeat } from "../../../src/core2/elections-calendar";
-import { publishedPlacePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { PLATFORM_QUESTIONS } from "../../../src/core2/campaign-data";
 import { coreAPI } from "../../../src/core2/state";
@@ -66,7 +66,7 @@ const days = (from: string, to: string) =>
  */
 function qualifies(placeKey: string, seed: string, start: string) {
   const geoid = corePlaceByKey(placeKey)?.sourceGeoid;
-  const people = geoid ? publishedPlacePopulation(geoid) : null;
+  const people = geoid ? placePopulation(geoid, seed) : null;
   if (people === null || people > SMALL_TOWN) return null;
   // Building a town's offices runs its state's century (several seconds a
   // place), so the town's own election calendar is read first: a seat's race
@@ -76,7 +76,7 @@ function qualifies(placeKey: string, seed: string, start: string) {
   if (
     !geoid ||
     !stateKey ||
-    !localOfficesForPlace(placeKey).some((office) => {
+    !localOfficesForPlace(placeKey, seed).some((office) => {
       if (!office.elected) return false;
       const next = nextElectionForSeat({
         office,
