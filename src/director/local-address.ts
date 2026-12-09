@@ -21,7 +21,7 @@ import { applyCoreEvent, coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { AddressKind } from "./address-kind";
 import { ADDRESS_FACT } from "./opening-facts";
-import { composeBlocks, type OpeningSentence } from "./opening-story";
+import type { OpeningSentence } from "./opening-story";
 import {
   addressTelling,
   tellingOfPlan,
@@ -29,7 +29,6 @@ import {
   type AddressTelling,
   type AddressTellingKind,
 } from "./address-telling";
-import { hasOutline } from "../english/outline-planner";
 import { partsOf, saidFact } from "./address-render";
 import {
   planSpeech,
@@ -43,19 +42,14 @@ import { governmentProperName } from "../core2/government-proper-name";
 import { officeWords } from "../english/said-as";
 import { markWordsStopgap } from "../core2/stopgaps";
 import { recordAddressResponse } from "./address-response";
-import type { OpeningSpeechKind } from "../english/english-opening-speech";
 import localData from "./data/local-address.json" with { type: "json" };
 import { bodySaid } from "./body-said";
 import { headsLocalExecutive } from "../core2/offices-executives";
 
 export type LocalLevel = "state" | "town";
 
-/** Whether a level's address has an outline row the one planner tells it from. */
-const isTold = (subject: OpeningSpeechKind): subject is AddressTellingKind =>
-  hasOutline(subject);
-
 interface LevelData {
-  readonly subject: OpeningSpeechKind;
+  readonly subject: AddressTellingKind;
   readonly eventKind: string;
   readonly office: string;
   readonly policyLevel: "state" | "city";
@@ -348,7 +342,7 @@ export function localAddressTelling(
 ): AddressTelling | null {
   const speaker = localAddressSpeaker(core, level);
   const subject = DATA.levels[level].subject;
-  if (!speaker || !isTold(subject)) return null;
+  if (!speaker) return null;
   return addressTelling(
     core,
     subject,
@@ -376,16 +370,11 @@ export function composeLocalAddress(
   // mayor's views, so a mayor has no stands to ask for).
   if (!plan.theme && !plan.asks.length) return null;
   const id = addressEventId(level, core.date);
-  // A State of the State and a mayor's address are told through the one
-  // outline planner where their outline banks can say every required section;
-  // the old composer stands in until then (SG-WORDS-addresses-await-outline).
-  const told = isTold(subject)
-    ? toldSentences(tellingOfPlan(core, subject, outlineSpeaker, plan, id))
-    : null;
-  if (!told)
-    // stopgapId: SG-WORDS-addresses-await-outline
-    markWordsStopgap("SG-WORDS-addresses-await-outline");
-  const sentences = told ?? composeBlocks(core, speaker, plan.blocks);
+  // Told through the one outline planner; an address whose required section
+  // cannot be said is not given.
+  const sentences = toldSentences(
+    tellingOfPlan(core, subject, outlineSpeaker, plan, id),
+  );
   if (!sentences?.length) return null;
   return {
     id,
@@ -437,7 +426,7 @@ export function recordLocalAddress(
     placeId: player.placeId,
     source: {
       tag: "SOURCED",
-      citation: `The ${DATA.levels[level].office}'s address, composed by the English engine from the world's records (data/english/parts/opening-speech.json).`,
+      citation: `The ${DATA.levels[level].office}'s address, told by the one outline planner from the world's records (data/english/outlines.json).`,
       asOf: core.date as never,
     },
     publicRecord: true,
@@ -449,7 +438,6 @@ export function recordLocalAddress(
       [ADDRESS_FACT.style]: story.addressKind,
       [ADDRESS_FACT.said]: saidFact(
         DATA.levels[level].subject,
-        story.points,
         story.sentences,
       ),
       [ADDRESS_FACT.rememberedAt]: String(
