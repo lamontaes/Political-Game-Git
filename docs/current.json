@@ -3827,6 +3827,150 @@
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
     },
     {
+      "old": "src/release",
+      "now": "nothing; scripts/release/build-identity.ts is the live build stamp (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/districts/query.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/finance-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/regional-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/modules/justice-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/commuting-shares.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/districts/place-precinct-population.generated.json",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/candidacy/benchmarks.json",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/elections/electoral-calibration.generated.json",
+      "now": "nothing; the game reads data/source/electoral-calibration-2024/corpus.json (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/time-use-reference.json",
+      "now": "data/research/core/time-use-reference.json",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/core2/stopgaps-folder.ts",
+      "now": "scripts/core2/stopgaps-folder.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/reach.ts",
+      "now": "scripts/dialogue-batch/reach.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/answerable-asks.ts",
+      "now": "scripts/english/answerable-asks.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/line-rules.ts",
+      "now": "scripts/english/line-rules.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/reply-pairs.ts",
+      "now": "scripts/english/reply-pairs.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/rulings-read.ts",
+      "now": "scripts/english/rulings-read.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/situation-casting.ts",
+      "now": "scripts/english/situation-casting.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/spot-tags.ts",
+      "now": "scripts/english/spot-tags.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/address-sentences.ts",
+      "now": "tests/support/address-sentences.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/bill-tally.ts",
+      "now": "tests/support/bill-tally.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/campaign-trail.mjs",
+      "now": "tests/support/campaign-trail.mjs",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/trail-act.mjs",
+      "now": "tests/support/trail-act.mjs",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "tests/src/core2/commuting-shares.test.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; the test of a file nothing in the game read, deleted with it."
+    },
+    {
+      "old": "tests/src/districts/query.test.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; the test of a file nothing in the game read, deleted with it."
+    },
+    {
       "old": "src/bench/ui/screen.mjs",
       "now": "src/bench/ui/roster-screen.mjs: its one remaining screen, Continue as after a death, is a roster of the living with each person's card beside it; nothing else stands in its place",
       "when": "2026-12-07",

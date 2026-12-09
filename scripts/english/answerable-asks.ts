@@ -2,7 +2,7 @@
  * Rule 108 (words machine): a question is offered only if the record can
  * answer it. Sorts each asking line of a composed scene talk into the Words
  * lead's four classes, by path, and lists the failures. The guard
- * (`tests/guards/english/answerable-asks.test.ts`) and the report script
+ * (`tests/english-answerable-asks.test.ts`) and the report script
  * (`scripts/words/answerable-asks.ts`) both read it. It changes no bank.
  *   1 courtesy opener (out of the rule)
  *   2 a question the player's own offered replies answer (passes while a reply follows)
@@ -13,7 +13,7 @@ import type {
   SceneTalk,
   SceneTalkLine,
   TreeNode,
-} from "../director/scene-talk";
+} from "../../src/director/scene-talk";
 
 /** A bank part and the facts it is guarded on, as the bank file holds them. */
 export interface FactPart {
