@@ -4233,6 +4233,42 @@
       "now": "src/core2/crime-offending.ts and src/core2/patrol-reads.ts: minor arrests and officers from the police time the lines buy",
       "when": "2026-12-08",
       "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/offices/federal-executive-2026.json",
+      "now": "src/core2/electorate-century.ts: the president's and vice president's party is the century's 2024 winner",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/legislature-party-counts-2026.json",
+      "now": "src/core2/electorate-century.ts for every Congress and legislative party; data/research/offices/seats-and-ballots.json for district member counts, party-label ballots and state party names (structure only)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/statewide-executive-parties-2026.json",
+      "now": "src/core2/electorate-century.ts for each statewide officer's party; data/research/offices/seats-and-ballots.json (partisanExecutives) for which offices are elected on party ballots",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/unrecorded-holder-parties-2026.json",
+      "now": "src/core2/electorate-century.ts seats every holder on a party ballot; data/research/offices/seats-and-ballots.json says which chambers and offices carry no party labels, whose holders sit with no party",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "src/core2/offices-holder-parties.ts",
+      "now": "src/core2/offices-state.ts partisanBallot, reading data/research/offices/seats-and-ballots.json (which offices carry no party labels); every other holder's party is the century's (src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "scripts/research/export-legislature-party-counts.py",
+      "now": "removed; nothing replaces it (the real roster it exported is deleted; party counts come from src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
     }
   ]
 }

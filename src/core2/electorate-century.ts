@@ -33,7 +33,6 @@ import {
 import {
   candidateReasons,
   nationalParty,
-  partySide,
   type CandidateReasons,
   typicalSpendPerVote,
   type CandidateInputs,
@@ -53,7 +52,6 @@ import {
 import {
   congressSeatKeys,
   congressStateKeys,
-  rosterLabel,
   publishedStatePlaces,
   townEligibleVoters,
 } from "./electorate-places";
@@ -69,11 +67,10 @@ import {
 } from "./modules/offices";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import stateOfficeResearch from "../../data/research/offices/state-offices.json" with { type: "json" };
-import statewideParties from "../../data/research/offices/statewide-executive-parties-2026.json" with { type: "json" };
 import electorsData from "./data/elections/electoral-votes.json" with { type: "json" };
 import data from "./data/history/century.json" with { type: "json" };
 import campaignData from "./data/campaigns/parameters.json" with { type: "json" };
-import legislatureParties from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import { partisanBallot, placeSideLabel } from "./offices-state";
 
 const PARAMS = (
   data as unknown as { parameters: Record<string, { value: number }> }
@@ -954,21 +951,6 @@ const STATE_OFFICES = (
     >;
   }
 ).places;
-const STATEWIDE_PARTISAN = (
-  statewideParties as unknown as {
-    places: Record<string, Record<string, { partisanElection: boolean }>>;
-  }
-).places;
-
-const LEGISLATURE_PARTIES = (
-  legislatureParties as unknown as {
-    places: Record<
-      string,
-      Record<string, { parties?: Record<string, number> } | undefined>
-    >;
-  }
-).places;
-
 /**
  * How many terms in a row a chamber's member may win, from the chamber's term limit in
  * data/research/offices/state-offices.json (in terms, or its years over the chamber's term);
@@ -994,53 +976,41 @@ function chamberTermLimit(
 }
 
 /**
- * Whether a chamber is elected on the two national sides: most of its published members belong
- * to a party with a side (data/research/offices/legislature-party-counts-2026.json, read for
- * which parties stand there, never who holds a seat). A chamber elected without party labels
- * (Nebraska's) or with a place's own parties, or with no party record, keeps what play reads
- * (stopgap SG-HIST-century-parties).
+ * Whether a chamber is elected on the two national sides: its ballot carries party labels
+ * (data/research/offices/seats-and-ballots.json, read for which chambers parties contest, never
+ * who holds a seat). A chamber elected without party labels (Nebraska's, American Samoa's)
+ * seats no party.
  */
 function nationalChamber(stateKey: string, rosterChamber: string): boolean {
-  const parties = LEGISLATURE_PARTIES[stateKey]?.[rosterChamber]?.parties;
-  if (!parties) return false;
-  let sided = 0,
-    all = 0;
-  for (const [party, members] of Object.entries(parties)) {
-    all += members;
-    if (partySide(party) !== 0) sided += members;
-  }
-  return all > 0 && sided * 2 > all;
+  return partisanBallot(
+    stateKey,
+    rosterChamber === "legislature"
+      ? "legislature-unicameral"
+      : `legislature-${rosterChamber}`,
+  );
 }
 
 /**
- * The party a side's winner in a chamber carries: the chamber's own largest published party of
- * that side (Minnesota's Democratic-Farmer-Labor, Puerto Rico's Partido Nuevo Progresista), else
- * the roster's national label for the side.
+ * A chamber's party label for a side: the place's own affiliate of the side where it has one
+ * (Minnesota's Democratic-Farmer-Labor, Puerto Rico's Partido Nuevo Progresista), else the
+ * side's national party.
  */
-/** A chamber's party label for a side, as the roster names it (the offices engine's party for a seat). */
 export function chamberLabel(
   stateKey: string,
   rosterChamber: string | undefined,
   side: number,
 ): string {
-  const parties = rosterChamber
-    ? LEGISLATURE_PARTIES[stateKey]?.[rosterChamber]?.parties
-    : undefined;
-  let best: string | undefined,
-    most = 0;
-  for (const [party, members] of Object.entries(parties ?? {}))
-    if (partySide(party) === side && members > most) {
-      best = party;
-      most = members;
-    }
-  return best ?? rosterLabel(side);
+  return (
+    (rosterChamber ? placeSideLabel(stateKey, side) : undefined) ??
+    nationalParty(side)
+  );
 }
 
 /**
  * Every statewide office elected on a party ballot, at every place that has one: the governor
  * and the other partisan executives, each with its term, a year of its cycle and its term limit
  * (data/research/offices/state-offices.json; which run with party labels from
- * statewide-executive-parties-2026.json's `partisanElection`, never its parties). An office the
+ * data/research/offices/seats-and-ballots.json, never who holds them). An office the
  * offices engine builds as several seats (a commission of five) is one entry per seat, keyed by
  * the engine's own seat id and cycling in the year the engine gives that seat, as a
  * legislature's seats are (`seatId`); an office of one seat stays one entry under its kind.
@@ -1066,10 +1036,7 @@ function statewideExecutives(startDate: string): readonly {
     const built = stateOffices(stateKey, "", startDate);
     for (const office of STATE_OFFICES[stateKey]!.executives ?? []) {
       if (!office.nextRegularElectionYear) continue;
-      const partisan =
-        office.key === "governor" ||
-        STATEWIDE_PARTISAN[stateKey]?.[office.key]?.partisanElection === true;
-      if (!partisan) continue;
+      if (!partisanBallot(stateKey, office.key)) continue;
       const limit =
         office.termLimit && office.termLimit.kind !== "none"
           ? office.termLimit.terms
@@ -2504,7 +2471,7 @@ export function centurySeatParty(
   if (!member) return undefined;
   return member.chamber === "legislature"
     ? chamberLabel(member.stateKey, member.rosterChamber, member.side)
-    : rosterLabel(member.side);
+    : nationalParty(member.side);
 }
 
 /**
@@ -2539,7 +2506,7 @@ export function centuryDistrictLean(
  */
 export function centuryCongressRoster(
   seed: string,
-): Record<string, Record<string, string[]>> | undefined {
+): Record<string, Record<string, string[]>> {
   const congress: Record<string, Record<string, string[]>> = {};
   const seats = [...centuryOf(seed, openingOf(seed)).seats.values()].sort(
     (a, b) => a.key.localeCompare(b.key),
@@ -2549,8 +2516,8 @@ export function centuryCongressRoster(
     if (seat.chamber !== "senate" && seat.chamber !== "house") continue;
     const place = (congress[seat.stateKey] ??= {});
     if (seat.chamber === "senate")
-      (place.senate ??= [])[Number(seat.rosterKey)] = rosterLabel(seat.side);
-    else place[seat.rosterKey] = [rosterLabel(seat.side)];
+      (place.senate ??= [])[Number(seat.rosterKey)] = nationalParty(seat.side);
+    else place[seat.rosterKey] = [nationalParty(seat.side)];
   }
   return congress;
 }
@@ -2561,12 +2528,10 @@ export function centuryCongressRoster(
  */
 export function centuryLegislatureRoster(
   seed: string,
-):
-  | Record<
-      string,
-      Record<string, { members: number; parties: Record<string, number> }>
-    >
-  | undefined {
+): Record<
+  string,
+  Record<string, { members: number; parties: Record<string, number> }>
+> {
   const places: Record<
     string,
     Record<string, { members: number; parties: Record<string, number> }>

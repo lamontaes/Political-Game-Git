@@ -21,7 +21,6 @@
  * world was made, and every vote follows from it.
  */
 import { stateStake } from "../budgets-treasury";
-import senateClasses from "../../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import tenure from "../data/offices/tenure.json" with { type: "json" };
 import { coreAPI, fillInIdentity, registerModule } from "../state";
 import { workFromHome } from "../places";
@@ -48,7 +47,6 @@ import {
   centuryParties,
   centurySignedLean,
   centuryStateShare,
-  publishedSenateSeats,
   worldRoster,
 } from "./elections";
 import { caseShift } from "./views";
@@ -67,14 +65,14 @@ import {
 } from "../officials-roster";
 import officialsData from "../data/officials/officials.json" with { type: "json" };
 import { nationalHomeState, recordPresident } from "../officials-president";
-// The Elections family reads the researched holder party through this entry.
-export { researchedHolderParty } from "../offices-holder-parties";
 export { partySide } from "../party-sides";
 export { drawOfficialIdentity } from "../officials-identity";
 import {
   electedWithGovernorOnTicket,
   isOutsideOffice,
   OFFICES_MODULE_ID,
+  partisanBallot,
+  senateSeats,
   type TermRow,
   vacateSeat,
   vacateUnheldSeat,
@@ -301,11 +299,6 @@ export function lastUnheldParty(api: CoreAPI, seatId: string): string | null {
 const weight = (key: keyof typeof OFFICIALS_DATA.weights) =>
   OFFICIALS_DATA.weights[key].value;
 
-const classes = (
-  senateClasses as unknown as {
-    states: Record<string, { party: string; nextElection: number }[]>;
-  }
-).states;
 const TENURE = (
   tenure as unknown as { parameters: Record<string, { value: number }> }
 ).parameters;
@@ -464,13 +457,12 @@ function nextEven(date: string): number {
 }
 
 /**
- * The party of a holder the roster doesn't record (a statewide executive, a
- * seat whose roster row is missing): the party the research reads for that
- * seat (data/research/offices/unrecorded-holder-parties-2026.json: none for
- * an office elected without party labels; the opening holder's otherwise);
+ * The party of a holder the century did not seat a party for: none for an
+ * office elected without party labels (data/research/offices/seats-and-ballots.json);
  * the governor's, for a lieutenant governor elected on the governor's
- * ticket; otherwise the party that carried the state in 2024, as an estimate
- * until the seat is read (stopgap SG-OFFICIALS-unrecorded-party).
+ * ticket; a House member's from the world's roster; otherwise the side the
+ * century left the state leaning to, as an estimate until the century runs
+ * the seat (stopgap SG-OFFICIALS-unrecorded-party).
  */
 function unrecordedParty(
   api: CoreAPI,
@@ -483,6 +475,8 @@ function unrecordedParty(
       party: term.party,
       ...(term.partySource ? { partySource: term.partySource } : {}),
     };
+  if (!partisanBallot(stateKey, kind))
+    return { party: null, partySource: "elected without party labels" };
   const governor = (
     api
       .moduleState(OFFICES_MODULE_ID)
@@ -497,8 +491,7 @@ function unrecordedParty(
       party: governor.party,
       partySource: "elected on the governor's ticket",
     };
-  // A House seat the published roster leaves vacant is held in the world
-  // roster by the party its own vote favors: the one source of the fact.
+  // A House seat's holder is the century's, in the world's roster.
   const house = /^seat:(US-[A-Z]{2}):us-house:(\d+)$/.exec(term.seatId);
   const rostered = house
     ? worldRoster(api.state.seed).congress[house[1]!]?.[
@@ -576,25 +569,15 @@ function specs(api: CoreAPI, seed: string, townState: string): Spec[] {
   }
   // Congress outside the town's state: every seat in the roster.
   for (const [stateKey, seats] of Object.entries(roster.congress)) {
-    const senateYears = [...(classes[stateKey] ?? [])];
+    const senateYears = senateSeats(stateKey);
     for (const [seat, parties] of Object.entries(seats))
       parties.forEach((party, index) => {
         const senate = seat === "senate";
         const seatId = congressSeatId(stateKey, seat, index);
         if (held.has(seatId) || held.has(atLarge(seatId))) return;
         const bodyKind: BodyKind = senate ? "us-senate" : "us-house";
-        const cls = senate
-          ? senateYears.splice(
-              Math.max(
-                0,
-                // A class pairs with its seat by the published holder.
-                senateYears.findIndex(
-                  (c) => c.party === publishedSenateSeats(stateKey)[index],
-                ),
-              ),
-              1,
-            )[0]
-          : undefined;
+        // A class pairs with its seat by order, as the century seats them.
+        const cls = senate ? senateYears[index] : undefined;
         out.push({
           key: seatId,
           seatId,
@@ -607,7 +590,7 @@ function specs(api: CoreAPI, seed: string, townState: string): Spec[] {
           party: partyName(party),
           serviceStart: drawnServiceStart(seed, seatId, bodyKind, date),
           nextElectionYear: senate
-            ? (cls?.nextElection ?? null)
+            ? (cls?.electionYear ?? null)
             : nextEven(date),
           termYears: senate ? 6 : 2,
           role: "sitting-legislator-at-opening",
@@ -767,10 +750,6 @@ function drawAll(
   const seats = all.map((spec) => {
     const lean = leans.get(spec.key)!;
     const group = stats.get(groupOf(spec))!;
-    // The roster's caucus belongs to the opening's holder only.
-    const roster = opening
-      ? OFFICIALS_DATA.independents.caucus[spec.seatId]
-      : undefined;
     const identity = identities.get(spec.key)!;
     const personId = spec.term
       ? `official:${spec.term.id}`
@@ -786,7 +765,6 @@ function drawAll(
           : (signed(spec) - group.mean) / group.sd,
       districtLean: lean.lean,
       leader: roles.has(spec.key),
-      ...(roster ? { caucus: roster } : {}),
       temperament: temperamentOf(api.state as CoreState, personId, identity),
       ...(positions ? { partyPositions: positions } : {}),
     });
@@ -1223,9 +1201,10 @@ function holderInput(api: CoreAPI, term: TermRow): SeatInput {
     stateKey,
     district: seat?.district ?? null,
     // Another place's holder sits in the party their term carries (the
-    // roster's or the research's from the opening, the race's after), none
-    // where neither read one (SG-GOV-outside-seat-party-unread), so the
-    // person matches their term row.
+    // century's from the opening, the race's after), none where the seat's
+    // ballot carries no party labels or the century did not reach it
+    // (SG-GOV-outside-seat-party-unread), so the person matches their term
+    // row.
     ...(isOutsideOffice(api, office)
       ? {
           party: term.party,

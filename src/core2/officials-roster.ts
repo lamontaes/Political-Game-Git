@@ -35,13 +35,7 @@ export const OFFICIALS_DATA = officialsData as unknown as {
   };
   wings: { cut: number; names: Record<PartyKey, readonly string[]> };
   signatureIssues: { count: Weight; tiltSd: Weight };
-  independents: {
-    caucus: Record<
-      string,
-      { caucus: string; formerParty?: string; leftPartyOn?: string }
-    >;
-    betweenBand: Weight;
-  };
+  independents: { betweenBand: Weight };
   traits: { keys: Record<string, Spread>; levelSd: Weight };
   weights: Record<
     | "views"
@@ -139,7 +133,6 @@ export interface SignatureIssue {
 export interface IndependentRecord {
   /** The party they caucus with, or null for a truly independent member. */
   readonly caucus: string | null;
-  readonly caucusSource: "roster" | "own views";
   /** Why they're independent, read from their views. */
   readonly reason:
     | "between the parties"
@@ -147,7 +140,6 @@ export interface IndependentRecord {
     | "breaks with their side's party on their own issues";
   /** The questions behind that reason (their own issues that break with the party). */
   readonly reasonQuestions: readonly string[];
-  readonly formerParty?: string;
 }
 
 export interface OfficialDraw {
@@ -204,8 +196,6 @@ export function drawOfficial(input: {
   readonly districtZ: number;
   readonly districtLean: number;
   readonly leader: boolean;
-  /** The roster's caucus record for an independent, where it has one. */
-  readonly caucus?: { caucus: string; formerParty?: string };
   /** Their level on every trait from the residents' temperament model (opening-personality.ts). */
   readonly temperament: Readonly<Record<string, number>>;
   /** Where each side's party stands, by side, in a world whose history sets it (the century's parties). */
@@ -218,16 +208,9 @@ export function drawOfficial(input: {
   const z =
     pull * Math.max(-3, Math.min(3, input.districtZ)) +
     Math.sqrt(1 - pull * pull) * seededNormal(at("ideal"));
-  // An independent's side is their seat's: the caucus they keep, or the way
-  // their district leans.
-  // An independent who caucuses with a party sits within its range (each of
-  // the 119th Congress's independents does, Voteview); one who caucuses with
-  // no one sits where their seat leans.
-  const caucusKey = input.caucus ? partyKey(input.caucus.caucus) : null;
+  // An independent sits where their seat leans.
   const spread =
-    caucusKey && caucusKey !== "other"
-      ? partySpread(caucusKey, input.body, input.partyPositions)
-      : party === "other"
+    party === "other"
         ? {
             ...partySpread("other", input.body),
             mean:
@@ -281,7 +264,7 @@ export function drawOfficial(input: {
     ambition,
     independent:
       party === "other"
-        ? independentRecord(input.body, ideal, signature, input.caucus)
+        ? independentRecord(input.body, ideal, signature)
         : null,
   };
 }
@@ -374,14 +357,13 @@ export function ownStance(
 
 /**
  * Whom an independent caucuses with and why they're independent, read from
- * their own views: the roster's caucus where it records one; otherwise the
- * party closest to them, unless they sit between the parties.
+ * their own views: the party closest to them, unless they sit between the
+ * parties.
  */
 export function independentRecord(
   body: BodyKind,
   ideal: number,
   signature: readonly SignatureIssue[],
-  roster?: { caucus: string; formerParty?: string },
 ): IndependentRecord {
   const left = partySpread("democratic", body);
   const right = partySpread("republican", body);
@@ -401,13 +383,11 @@ export function independentRecord(
       ? "further out than their side's party"
       : "breaks with their side's party on their own issues";
   return {
-    caucus: roster ? roster.caucus : between ? null : nearestName,
-    caucusSource: roster ? "roster" : "own views",
+    caucus: between ? null : nearestName,
     reason,
     reasonQuestions:
       reason === "breaks with their side's party on their own issues"
         ? breaks
         : signature.map((s) => s.question),
-    ...(roster?.formerParty ? { formerParty: roster.formerParty } : {}),
   };
 }
