@@ -4,12 +4,17 @@
  * all pass is graded at each, not only as a town law. Pinned to Eveleth,
  * Minnesota (checker seed take-effect-2), where the town keeps a budget. The
  * minimum wages are the world's own (owner, Dec 7, 2026: "No real figures in
- * my game"), so each case reads the amount the change started from.
+ * my game"), so each case reads the amount the change started from, and the
+ * state's raise is set a tenth over the town's lowest pay so it can reach
+ * someone.
  * Measured Nov 14 on the Train at 8b6c8903: the two controls about 105 s, each
  * case about 38 s; the limits are about twice that.
  */
 import { beforeAll, describe, expect, it } from "vitest";
+import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
+import { gameStartDate } from "../../src/core2/game-start";
+import { residentsRuntime } from "../../src/core2/residents-reads";
 import { allLaws } from "./catalog";
 import {
   checkLaw,
@@ -24,15 +29,34 @@ const law = (key: string) => allLaws().find((l) => l.key === key)!;
 const RENT = "us-policy-positions:housing-land-use.rent-stabilization";
 
 /** "minimum-wage <from> -> <to> at <level>": the change's two amounts, in cents an hour. */
-function raised(change: string, level: string) {
+function raised(change: string, level: string, asked?: number) {
   const m = new RegExp(`^minimum-wage (\\d+) -> (\\d+) at ${level} `).exec(
     change,
   );
   expect(m, change).not.toBeNull();
   const [from, to] = [Number(m![1]), Number(m![2])];
-  // The checker raises an amount by a tenth.
-  expect(to).toBe(Math.round(from * 1.1));
+  // The checker raises an amount by a tenth, or sets the amount asked.
+  expect(to).toBe(asked ?? Math.round(from * 1.1));
   return from;
+}
+
+/**
+ * A tenth over the lowest hourly pay among the town's counted jobs on day one:
+ * a state floor there reaches workers in this world, whatever floor the
+ * world's own history left (Dec 9, 2026: at every place drawn for the law
+ * checker every job paid more than a tenth over the floor in force, so a
+ * tenth's raise reached nobody).
+ */
+function overLowestPay(drawn: ReturnType<typeof drawLawPlace>): number {
+  const { core } = buildBenchWorld(drawn.seed, gameStartDate(), {
+    twoLevel: true,
+    placeKey: drawn.key,
+  });
+  const pays = [...(residentsRuntime(core)?.jobs.values() ?? [])]
+    .filter((job) => job.endsAt === undefined && (job.hourlyMinor ?? 0) > 0)
+    .map((job) => job.hourlyMinor!);
+  expect(pays.length, `${drawn.name}: counted jobs`).toBeGreaterThan(0);
+  return Math.round(Math.min(...pays) * 1.1);
 }
 let stateWage = 0;
 
@@ -68,13 +92,14 @@ describe(`the law checker changes a law at the level asked (${drawn.name}, ${dra
   });
 
   it("raises the state's minimum wage as the state's own row, and it reaches workers", () => {
-    const r = checkLaw(drawn, law("minimum-wage"), laws, "state");
+    const asked = overLowestPay(drawn);
+    const r = checkLaw(drawn, law("minimum-wage"), laws, "state", asked);
     expect(r.level).toBe("state");
-    stateWage = raised(r.change, "state");
+    stateWage = raised(r.change, "state", asked);
     expect(r.change).toMatch(/ at state \(law:US-MN:state:/);
     expect(r.change).not.toMatch(/governs/);
     expect(r.reach.open).toBeGreaterThan(0);
-  }, 75_000);
+  }, 120_000);
 
   it("raises the federal minimum wage as Congress's own row, and says a higher state floor still governs", () => {
     const r = checkLaw(drawn, law("minimum-wage"), laws, "federal");
