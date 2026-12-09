@@ -9,7 +9,6 @@ import { appliedOn } from "../../../src/core2/law-reach/applied";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
 import { repealStartingAnswers } from "../../support/law-test-start";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { buildPopulation } from "../../../src/core2/population";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
@@ -618,10 +617,7 @@ describe("law reach, group B: every policy reaches people through its engine", (
   for (const key of householdRecords)
     it(`${key}: every household reached (its head carries the terms); employers bound; repeal ends it`, () => {
       // Where the state bars its places from the rule, only the state makes it.
-      const at = POLICY_QUESTIONS[key]?.answers[lawChain(api).stateKey]
-        ?.preempts
-        ? "state"
-        : LOCAL;
+      const at = localPowerBarred(api, key) ? "state" : LOCAL;
       enact(key, 1, at);
       expect(reached(key), `${where} ${key}`).toBe(householdsWithAdults());
       const def = groupBPolicy(key)!;

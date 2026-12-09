@@ -201,11 +201,12 @@ export function countryLaw(
 }
 
 /**
- * A state's law read from the research's starting law alone, by the same rule
+ * A state's law read from the law the world opened with alone, by the same rule
  * the laws module uses: for a world that has no laws module open (a model test,
  * a small world), where no act has changed anything.
  */
 export function startingLawReader(
+  seed: string,
   date: string,
   /** The world's first day: a series recorded only from a later date is in force from then. */
   startedAt: string = date,
@@ -226,7 +227,7 @@ export function startingLawReader(
         ],
       },
       date,
-      rows: stateOpeningLawRows(stateKey, startedAt).filter(
+      rows: stateOpeningLawRows(stateKey, startedAt, seed).filter(
         (row) => row.series === series,
       ),
     });

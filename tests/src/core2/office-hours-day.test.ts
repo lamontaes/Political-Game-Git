@@ -18,6 +18,7 @@
  * test, the first council member with a job of their own).
  */
 import { expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { DevMode } from "../../../src/bench/dev-mode";
 import personDay from "../../../src/bench/dev-views/person-day";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -109,7 +110,7 @@ it("an official's sittings and post fill their day, once, and not a day they sta
   // Their day adds up: the office, their free time and the sleep the day
   // keeps back come to the day's hours, never more.
   const dayHours = api.parameter("hoursPerDay");
-  const sleep = api.parameter(core.data.work!.sleepReserveParameter);
+  const sleep = sleepHoursOf(core, senator);
   for (const [date, row] of day) {
     expect(
       (row.senator.work + row.senator.free) / hour +

@@ -3,20 +3,19 @@
  * moves, how far a link moves its outcome, and whether each researched link
  * runs on the new core or waits on a named measure.
  *
- * An outcome the web keeps is its modeled base times the product of its
- * links' factors (a "level" outcome adds them instead). Each factor is the
- * link's researched size times how far its cause sits from the cause's
- * baseline, shaped by the link's kind. Nothing here draws a level or clips a
+ * An outcome the web keeps is its opening level in the place, made by the
+ * world, times the product of its links' factors (a "level" outcome adds them
+ * instead). Each factor is the link's researched size times how far its cause
+ * sits from where the cause stood when the place opened, shaped by the link's
+ * kind; real data sets only the sizes. Nothing here draws a level or clips a
  * factor: the research's floors and ceilings are checks on a finished run.
  */
 import web from "../../data/research/outcome-web/links.json" with { type: "json" };
-import bases from "../../data/research/outcome-web/place-outcome-bases-2024.json" with { type: "json" };
-import ledger from "../../data/research/outcome-web/placeholder-ledger.json" with { type: "json" };
+import awaited from "../../data/research/outcome-web/place-outcome-bases-2024.json" with { type: "json" };
 import local from "./data/outcome-web/outcome-web.json" with { type: "json" };
 import coverageData from "./data/outcome-web/coverage.json" with { type: "json" };
 import { GOV_MEASURES } from "./gov-measure-keys";
 import { OUTPUT_NUMBERS, type OutputNumber } from "./output-numbers";
-import { worldOffsetUnit } from "./world-draw";
 import type { Source } from "./types";
 
 export type Shape =
@@ -109,40 +108,62 @@ export interface Varies {
 
 export type Scale = "share" | "index" | "rate" | "level";
 
-interface BaseDefinition {
-  readonly name: string;
-  readonly unit: string;
-  readonly scale?: Scale;
-  readonly places: Readonly<Record<string, number>>;
-}
-
 /** The web module's id; here so readers of the web need not load the module itself. */
 export const OUTCOME_WEB_MODULE_ID = "core2-outcome-web-v1";
 export const WEB_LINKS = (web.links as unknown as readonly WebLink[]).map(
   (link) => (link.readFrom ? { ...link, from: link.readFrom } : link),
 );
 export const WEB_VERSION = web.version;
-/** The date the research's base levels describe; laws in force then are the baseline. */
-export const CALIBRATED_AT = web.calibratedAt;
 export const WEB_SETTINGS = local;
-const BASES = bases.measures as unknown as Readonly<
-  Record<string, BaseDefinition>
+
+/**
+ * How a kept outcome's opening level is made by the world (outcome-web.json
+ * `openingWhy`): an engine's own record (`engine`, `own-record` and the
+ * world-metrics and jobs readers in modules/outcome-web.ts), an index of 100
+ * at the place's own opening where no engine keeps the outcome yet (`index`),
+ * zero for a level that counts only what its causes added (`zero`), or the
+ * published rate an engine still starts from (`awaited`).
+ */
+export type Opening =
+  | "engine"
+  | "own-record"
+  | "homeless-per-10k"
+  | "renter-share"
+  | "labor-group"
+  | "median-hourly"
+  | "index"
+  | "zero"
+  | "awaited";
+
+interface KeptDefinition {
+  readonly name?: string;
+  readonly scale: Scale;
+  readonly unit: string;
+  /** What an index stands in for, until an engine makes the outcome's level in its own unit. */
+  readonly standsFor?: string;
+  readonly opening: Opening;
+}
+
+const KEPT = local.keptOutcomes as unknown as Readonly<
+  Record<string, KeptDefinition>
 >;
-const KEPT_LOCAL = local.keptOutcomes as unknown as Readonly<
+const AWAITED = awaited.measures as unknown as Readonly<
   Record<
     string,
     {
-      readonly scale: Scale;
       readonly unit: string;
       readonly national?: number;
-      /** A real level by state, D.C. and territory where the source reports one (else the national level, marked ESTIMATED). */
       readonly places?: Readonly<Record<string, number>>;
-      /** Why a place the source leaves out starts from the national level. */
       readonly estimatedFrom?: string;
-      readonly source: Source;
+      readonly source: string | Source;
     }
   >
 >;
+/**
+ * Causes measured from a level that is zero by definition (a line above its
+ * base, a change since the opening, a ratio a threshold reads); every other
+ * cause is measured from the place's own opening reading.
+ */
 const BASELINES = web.baselines as Readonly<
   Record<string, { readonly value: number }>
 >;
@@ -162,8 +183,6 @@ const ENGINE: Readonly<Record<string, NonNullable<OutputNumber["web"]>>> =
 export const LAW_PREFIX = "law:";
 /** An index outcome reads 100 where the place began. */
 const INDEX_START = local.indexStart;
-/** The top of a percent scale. */
-const INDEX_HUNDRED = 100;
 
 /** Derived readings of a kept outcome: how far its causes moved it. */
 const SUFFIXES = [
@@ -184,18 +203,28 @@ export function derivedOf(
   return null;
 }
 
-/** Outcomes the web keeps itself: every measure with a real base, and the crime and birth outcomes. */
+/** Outcomes the web keeps itself. */
 export function keptOutcome(measure: string): boolean {
-  return measure in BASES || measure in KEPT_LOCAL;
+  return measure in KEPT;
 }
 
-export const KEPT_OUTCOMES: readonly string[] = [
-  ...Object.keys(BASES),
-  ...Object.keys(KEPT_LOCAL),
-].sort();
+export const KEPT_OUTCOMES: readonly string[] = Object.keys(KEPT).sort();
 
 export function scaleOf(measure: string): Scale {
-  return BASES[measure]?.scale ?? KEPT_LOCAL[measure]?.scale ?? "share";
+  return KEPT[measure]?.scale ?? "share";
+}
+
+/** How the world makes a kept outcome's opening level. */
+export function openingOf(measure: string): Opening | undefined {
+  return KEPT[measure]?.opening;
+}
+
+/**
+ * Whether a kept outcome is an index standing in for a level no engine makes
+ * yet: a link that reads it in its own unit waits on that engine.
+ */
+export function standsIn(measure: string): boolean {
+  return KEPT[measure]?.standsFor !== undefined;
 }
 
 export function engineMeasure(measure: string) {
@@ -222,161 +251,63 @@ export function causeAvailable(measure: string): boolean {
   );
 }
 
-const median = (values: readonly number[]): number => {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2
-    ? sorted[middle]!
-    : (sorted[middle - 1]! + sorted[middle]!) / 2;
-};
-
-const WORLD = local.worldBases;
-const LAW_MEASURES = new Set<string>(WORLD.lawMeasures);
-
-/** Whether a kept outcome's level is a percent, which stays between 0 and 100. */
-function isPercent(measure: string): boolean {
-  const kept = KEPT_LOCAL[measure];
-  if (kept) return kept.scale === "share";
-  return BASES[measure]?.unit.startsWith("percent") ?? false;
-}
-
-/** Each world's drawn levels, by seed, measure and place. */
-const worldBases = new Map<
-  string,
-  { readonly value: number; readonly source: Source }
->();
-
 /**
- * A kept outcome's starting level in a state in this world: the published
- * level (`publishedBaseOf`) moved once by the world's own offset, drawn from
- * its seed (owner, Oct 27: realistic, not real). A rate in law and an index
- * that starts at 100 keep their level. A percent moves relative to its nearer
- * bound, so it stays between 0 and 100.
+ * The published rate an engine still starts from, for the few kept outcomes
+ * whose engines read an absolute rate and do not yet make their own (school
+ * proficiency and graduation, police per 1,000, low-level arrests and youth
+ * firearm deaths; stopgap SG-WEB-absolute-rates-await-engines). Every other
+ * outcome's opening is made by the world (modules/outcome-web.ts).
  */
-export function baseOf(
-  measure: string,
-  stateKey: string,
-  seed: string,
-): { readonly value: number; readonly source: Source } {
-  // Read every month by several engines: the world's draw is fixed, so it is
-  // drawn once per world, measure and place.
-  const key = `${seed}|${measure}|${stateKey}`;
-  const known = worldBases.get(key);
-  if (known) return known;
-  const drawn = drawnBaseOf(measure, stateKey, seed);
-  worldBases.set(key, drawn);
-  return drawn;
-}
-
-function drawnBaseOf(
-  measure: string,
-  stateKey: string,
-  seed: string,
-): { readonly value: number; readonly source: Source } {
-  const published = publishedBaseOf(measure, stateKey);
-  const local = KEPT_LOCAL[measure];
-  const index =
-    local?.scale === "index" || BASES[measure]?.unit.startsWith("index");
-  if (LAW_MEASURES.has(measure) || index) return published;
-  // A national level (a kept outcome with no per-place figures) is one level
-  // for the whole world, the same in every state.
-  const where = local && !local.places ? "nation" : stateKey;
-  // The one world draw (world-draw.ts), times this table's spread row.
-  const share =
-    worldOffsetUnit(seed, `outcome-base:${measure}:${where}`) *
-    WORLD.spreadShare.value;
-  const value = published.value;
-  const room = isPercent(measure)
-    ? Math.min(value, INDEX_HUNDRED - value)
-    : Math.abs(value);
-  return {
-    value: value + share * room,
-    source: {
-      ...published.source,
-      tag: "ESTIMATED",
-      estimatedFrom: `This world's level, drawn around the published one (${WORLD.about.split(".")[0]}).`,
-    },
-  };
-}
-
-/**
- * A kept outcome's published starting level in a state: its recorded 2024
- * level, the research's labeled estimate where the source left the place out,
- * or the median of the places it reports (labeled). Never zero. Calibration
- * only: play reads `baseOf`, this world's level.
- */
-export function publishedBaseOf(
+export function awaitedRateOf(
   measure: string,
   stateKey: string,
 ): { readonly value: number; readonly source: Source } {
-  const local = KEPT_LOCAL[measure];
-  if (local?.places) {
-    const own = local.places[stateKey];
-    return own !== undefined
-      ? { value: own, source: local.source }
-      : {
-          value: local.national!,
-          source: {
-            ...local.source,
-            tag: "ESTIMATED",
-            estimatedFrom: local.estimatedFrom,
-          },
-        };
-  }
-  if (local)
+  const row = AWAITED[measure];
+  if (!row)
+    throw new Error(`${measure} opens from the world, not a published rate.`);
+  const cited: Source =
+    typeof row.source === "string"
+      ? { tag: "SOURCED", citation: row.source, asOf: awaited.calibratedAt }
+      : row.source;
+  const own = row.places?.[stateKey];
+  if (own !== undefined) return { value: own, source: cited };
+  if (row.national !== undefined)
     return {
-      value: local.scale === "index" ? INDEX_START : local.national!,
-      source: local.source,
-    };
-  const definition = BASES[measure];
-  if (!definition) throw new Error(`No base for outcome ${measure}.`);
-  const citation = `${bases.id}: ${definition.name} (${definition.unit}).`;
-  const own = definition.places[stateKey];
-  if (own !== undefined)
-    return {
-      value: own,
-      source: { tag: "SOURCED", citation, asOf: bases.calibratedAt },
-    };
-  const entry = ledger.entries.find(
-    (row) => row.measure === measure && row.jurisdictionKeys.includes(stateKey),
-  );
-  if (entry?.value !== undefined)
-    return {
-      value: entry.value,
+      value: row.national,
       source: {
+        ...cited,
         tag: "ESTIMATED",
-        citation,
-        asOf: bases.calibratedAt,
-        estimatedFrom: entry.estimatedFrom,
+        estimatedFrom:
+          row.estimatedFrom ?? "The national level; no level for this place.",
       },
     };
+  const values = Object.values(row.places ?? {}).sort((a, b) => a - b);
+  const middle = Math.floor(values.length / 2);
   return {
-    value: median(Object.values(definition.places)),
+    value:
+      values.length % 2
+        ? values[middle]!
+        : (values[middle - 1]! + values[middle]!) / 2,
     source: {
+      ...cited,
       tag: "ESTIMATED",
-      citation,
-      asOf: bases.calibratedAt,
-      estimatedFrom: `The median of the ${Object.keys(definition.places).length} places the source reports; ${stateKey} is not among them.`,
+      estimatedFrom: `The median of the ${values.length} places the source reports; ${stateKey} is not among them.`,
     },
   };
 }
 
-/** The level a cause is measured from: only a move away from it moves an outcome. */
-export function fixedBaseline(
-  measure: string,
-  stateKey: string,
-  seed: string,
-): number | undefined {
+/**
+ * The level a cause is measured from where it is fixed: zero by definition for
+ * a line above its base or a change since the opening, and the start of a
+ * derived reading. Undefined for every other cause, which is measured from the
+ * place's own opening reading (modules/outcome-web.ts, the baselines table).
+ */
+export function fixedBaseline(measure: string): number | undefined {
   const derived = derivedOf(measure);
   if (derived) return derived.suffix === ":pct-of-start" ? INDEX_START : 0;
-  // An engine-kept outcome starts where the engine's record first read.
-  if (keptOutcome(measure))
-    return engineMeasure(measure)
-      ? undefined
-      : baseOf(measure, stateKey, seed).value;
+  if (keptOutcome(measure)) return undefined;
   return BASELINES[measure]?.value;
 }
-
 /** The link's size here: a per-place size where the research gives one. */
 export function sizeIn(link: WebLink, stateKey: string): number {
   return link.sizeByPlace?.[stateKey]?.size ?? link.size ?? 0;
@@ -464,6 +395,15 @@ export function linkCoverage(link: WebLink): Coverage {
   else if (!causeAvailable(link.from)) waitingOn.push(link.from);
   if (link.moderator && !causeAvailable(link.moderator.measure))
     waitingOn.push(link.moderator.measure);
+  // A cause kept as an index stand-in has no level in its own unit yet: a link
+  // that reads it in that unit (a point, a violation) waits on the engine
+  // that makes the level. A relative reading (an elasticity, a percent of the
+  // start or of the change) reads the index as it is.
+  const ownUnit = unitLevelWanted(link.from, link.shape.kind !== "elasticity");
+  if (!personShape && ownUnit) waitingOn.push(ownUnit);
+  const moderatorUnit =
+    link.moderator && unitLevelWanted(link.moderator.measure, true);
+  if (moderatorUnit) waitingOn.push(moderatorUnit);
   if (!keptOutcome(link.to)) waitingOn.push(link.to);
   // An outcome an engine owns (poverty) stands at the engine's record: the web
   // multiplies none of its links in (recordMonth in modules/outcome-web.ts),
@@ -479,6 +419,19 @@ export function linkCoverage(link: WebLink): Coverage {
       ...(needsSize ? { needsSize: true as const } : {}),
     };
   return { key: link.key, wired: true };
+}
+
+/**
+ * `level:<outcome>` when `measure` reads a kept outcome that is an index
+ * stand-in in its own unit (plain, or as the units its causes moved it);
+ * null otherwise.
+ */
+function unitLevelWanted(measure: string, inOwnUnit: boolean): string | null {
+  if (!inOwnUnit) return null;
+  const derived = derivedOf(measure);
+  if (derived && derived.suffix !== ":moved-by-causes") return null;
+  const kept = derived?.measure ?? measure;
+  return keptOutcome(kept) && standsIn(kept) ? `level:${kept}` : null;
 }
 
 /** The links that run, by the outcome they move. */
@@ -506,7 +459,7 @@ export function engineReadWanted(link: WebLink): string {
 
 /** Who provides a missing measure (the longest matching prefix in the owners table). */
 export function ownerOf(measure: string): string {
-  const name = measure.replace(/^(person|reader):/, "");
+  const name = measure.replace(/^(person|reader|level):/, "");
   const owners = local.measureOwners.owners as Record<string, string>;
   const match = Object.keys(owners)
     .filter((prefix) => name.startsWith(prefix))

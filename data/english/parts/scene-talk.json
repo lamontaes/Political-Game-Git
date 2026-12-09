@@ -1339,32 +1339,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-answer.we-re-close-but-not-there-yet-we-need-needed",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "We're close, but not there yet. We need {needed}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-ask.where-are-we-now",
-          "requiresFacts": ["votes", "needed", "votes-short"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.follow-answer.we-have-votes-that-s-enough-to-pass-if-nobody-moves",
       "move": "follow-answer",
       "kind": "spoken",
@@ -3159,60 +3133,6 @@
       "elements": ["concession-congratulates-by-a-call-mentioned-in-passing"]
     },
     {
-      "key": "scene-talk.follow-plea.please-for-everyone-who-worked-on-office-make-the-call",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "Please, for everyone who worked on the race for {office}, make the call.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-plea.i-know-it-hurts-please-call-opponent",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "I know it hurts. Please call {opponent}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
       "key": "scene-talk.close-thank.thank-you-for-calling-opponent-it-was-a-gracious-thing-to-do",
       "move": "close-thank",
       "kind": "spoken",
@@ -3470,31 +3390,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.opponent-ran-a-hard-race-and-i-respect-that",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "{opponent} ran a hard race, and I respect that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.reply-tell.i-couldn-t-have-run-for-office-without-every-one-of-you",
       "move": "reply-tell",
       "kind": "spoken",
@@ -3679,32 +3574,6 @@
       "elements": ["both-camps-fill-the-same-room-on-election-night"]
     },
     {
-      "key": "scene-talk.close-thank.thank-you-first-for-running-for-office",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Thank you, {first}, for running for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.narrate-narrate.your-phone-starts-buzzing-the-moment-the-race-for-office-is-called",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -3886,31 +3755,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-tell.i-m-tired-and-happy-and-i-m-a-little-scared-of-letting-place-down",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I'm tired and happy, and I'm a little scared of letting {place} down.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.reply-ask.what-are-people-in-place-saying-out-there",
       "move": "reply-ask",
       "kind": "spoken",
@@ -3961,59 +3805,6 @@
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-accept.good-place-is-glad-it-s-you",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good. {place} is glad it's you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": ["answer", "tell"],
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "glad",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      }
-    },
-    {
-      "key": "scene-talk.follow-press.that-s-not-an-answer-what-will-you-do-first-for-place",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "That's not an answer. What will you do first for {place}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "answer",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "press",
-        "key": "honor"
-      },
-      "elements": ["victory-promises-are-a-short-list-of-first-acts"]
     },
     {
       "key": "scene-talk.follow-press.come-on-give-us-one-thing-you-ll-do-for-place",
@@ -4068,32 +3859,6 @@
         "key": "honor"
       },
       "elements": ["supporters-at-the-watch-party-say-who-came-out"]
-    },
-    {
-      "key": "scene-talk.close-thank.thanks-for-running-for-office-first",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Thanks for running for {office}, {first}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      }
     },
     {
       "key": "scene-talk.follow-accept.i-will-i-ll-print-what-i-find",
@@ -4363,56 +4128,6 @@
         }
       ],
       "bearing": "anxious",
-      "origin": "authored",
-      "author": "Scene builder A",
-      "date": "2026-10-27",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
-      }
-    },
-    {
-      "key": "scene-talk.state-ask.you-decided-and-i-m-the-one-finding-out-who-has-child-on-those-nights",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "You decided, and I'm the one finding out who has {child} on those nights.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-time"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Scene builder A",
-      "date": "2026-10-27",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
-      }
-    },
-    {
-      "key": "scene-talk.state-ask.you-filed-fine-tell-me-who-has-child-the-nights-you-re-out",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "You filed. Fine. Tell me who has {child} the nights you're out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-time"]
-        }
-      ],
-      "bearing": "guarded",
       "origin": "authored",
       "author": "Scene builder A",
       "date": "2026-10-27",
@@ -5829,31 +5544,6 @@
       "tag": {
         "move": "promise",
         "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.state-ask.our-savings-cover-cushion-of-what-the-paychecks-don-t-and-the-race-runs-remainin",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "Our savings cover {cushion} of what the paychecks don't, and the race runs {remaining}. How do we pay for the rest?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "family-filing",
-          "key": "news-received",
-          "requiresFacts": ["stake-money"]
-        }
-      ],
-      "bearing": "anxious",
-      "origin": "authored",
-      "author": "Words and director session",
-      "date": "2026-10-28",
-      "tag": {
-        "move": "ask",
-        "key": "news-received"
       }
     },
     {
@@ -11967,31 +11657,6 @@
       "date": "2026-11-15",
       "tag": {
         "move": "answer",
-        "key": "colleague-word"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.all-right-i-ll-go-with-the-committee",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right. I'll go with the committee.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "after": "press"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Claude Sonnet (carry #9328, Words lead ruling-2 fault 5)",
-      "date": "2026-11-15",
-      "tag": {
-        "move": "agree",
         "key": "colleague-word"
       }
     },
@@ -31210,31 +30875,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-accept.all-right",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "All right.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "requiresFacts": ["asker-back"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      }
-    },
-    {
       "key": "scene-talk.follow-accept.take-the-days-you-need-i-ve-waited-away-already",
       "move": "follow-accept",
       "kind": "spoken",
@@ -46051,32 +45691,6 @@
       "elements": ["pattern-a05-the-party-asks-you-to-run"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-if-the-party-in-place-is-behind-me-i-ll-run",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right. If the party in {place} is behind me, I'll run.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-to-run",
-          "key": "run-asked",
-          "after": "answer"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the home writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "run-asked"
-      },
-      "elements": ["pattern-a05-the-party-asks-you-to-run"]
-    },
-    {
       "key": "scene-talk.reply-decline.that-s-kind-but-i-still-can-t-name",
       "move": "reply-decline",
       "kind": "spoken",
@@ -57909,30 +57523,6 @@
       "date": "2026-11-18",
       "tag": {
         "move": "thank",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.close-accept.all-right-i-won-t-call-about-position-again",
-      "move": "close-accept",
-      "kind": "spoken",
-      "text": "All right. I won't call about {position} again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "accept",
         "key": "favor-asked"
       }
     },
@@ -73649,81 +73239,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-agree.i-m-a-yes-on-bill-and-i-ll-say-so-out-loud",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I'm a yes on {bill}, and I'll say so out loud.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.you-can-put-me-down-for-bill",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "You can put me down for {bill}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.bill-has-my-vote",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "{bill} has my vote.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "requiresFacts": ["bill"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "vote-wanted"
-      }
-    },
-    {
       "key": "scene-talk.reply-refuse.i-m-a-no-on-bill-and-i-d-rather-say-it-now-than-surprise-you",
       "move": "reply-refuse",
       "kind": "spoken",
@@ -84920,32 +84435,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-answer.i-want-to-talk-about-what-comes-first-in-office",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "I want to talk about what comes first in {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
       "key": "scene-talk.reply-tell.i-m-going-to-thank-every-volunteer-by-name-then-say-what-i-ll-do-first-in-office",
       "move": "reply-tell",
       "kind": "spoken",
@@ -85262,87 +84751,6 @@
         "key": "honor"
       },
       "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-will-play-well-and-opponent-will-hear-it-too",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That will play well, and {opponent} will hear it too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "tell",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-opponent-thanked-by-office-not-name"]
-    },
-    {
-      "key": "scene-talk.follow-accept.good-that-s-the-line-for-office-i-ll-have-it-ready-for-the-screens",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good, that's the line for {office}. I'll have it ready for the screens.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "tell",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
-      "key": "scene-talk.follow-press.this-is-the-wrong-time-to-leave-opponent-out-the-room-will-notice",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "This is the wrong time to leave {opponent} out. The room will notice.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "after": "answer",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "press",
-        "key": "honor"
-      },
-      "elements": ["victory-opponent-thanked-by-office-not-name"]
     },
     {
       "key": "scene-talk.follow-press.one-more-thing-they-ll-want-to-hear-what-you-do-first-in-office",
@@ -87184,10 +86592,10 @@
       "elements": ["mayor-wins-by-dozens-and-the-recount-grows-it"]
     },
     {
-      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-place-by-place",
+      "key": "scene-talk.narrate-returns-open.the-count-for-office-begins-ballot-by-ballot",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The count for {office} begins, place by place.",
+      "text": "The count for {office} begins, ballot by ballot.",
       "uses": [
         {
           "subject": "scene",
@@ -89896,6 +89304,1533 @@
       "elements": ["pastor-recruits-by-saying-someone-has-to-step-up"]
     },
     {
+      "key": "scene-talk.close-accept.understood-my-door-s-open-if-you-change-your-mind-about-cause",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Understood. My door's open if you change your mind about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "outcome": "refused",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (W3, restoring a liked line)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"],
+      "restoredFrom": "scene-talk.close-accept.understood-my-door-s-open-if-you-change-your-mind"
+    },
+    {
+      "key": "scene-talk.close-accept.alright-thanks-for-listening-about-cause",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Alright, thanks for listening about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "outcome": "refused",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (W3, restoring a liked line)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"],
+      "restoredFrom": "scene-talk.close-accept.all-right-thanks-for-listening"
+    },
+    {
+      "key": "scene-talk.open-greet.can-we-close-the-door-it-s-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Can we close the door? It's about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "bribe-offer",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "favor-asked",
+          "requiresFacts": ["bill", "favor-vote"],
+          "excludesFacts": ["read-public"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.open-greet.can-we-close-the-door"
+    },
+    {
+      "key": "scene-talk.open-greet.i-ll-keep-this-short-it-s-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I'll keep this short. It's about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "bribe-offer",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "favor-asked",
+          "requiresFacts": ["bill", "favor-vote"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.open-greet.i-ll-keep-this-short"
+    },
+    {
+      "key": "scene-talk.open-greet.i-wanted-to-thank-you-in-person-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I wanted to thank you in person about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "bribe-offer",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "favor-asked",
+          "requiresFacts": ["bill", "favor-vote"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.open-greet.i-wanted-to-thank-you-in-person"
+    },
+    {
+      "key": "scene-talk.close-accept.don-t-make-me-chase-you-about-office",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Don't make me chase you about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "key": "honor",
+          "after": "leave",
+          "outcome": "open",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.close-accept.don-t-make-me-chase-you"
+    },
+    {
+      "key": "scene-talk.close-accept.tomorrow-then-don-t-make-me-chase-you-about-office",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Tomorrow, then. Don't make me chase you about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "key": "honor",
+          "after": "leave",
+          "outcome": "open",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.close-accept.tomorrow-then-don-t-make-me-chase-you"
+    },
+    {
+      "key": "scene-talk.reply-agree.how-could-i-say-no-to-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "How could I say no to {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.reply-agree.how-could-i-say-no"
+    },
+    {
+      "key": "scene-talk.reply-agree.when-you-put-it-like-that-yes-to-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "When you put it like that, yes to {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.reply-agree.when-you-put-it-like-that-yes"
+    },
+    {
+      "key": "scene-talk.reply-ask.why-me-for-office-we-ve-never-met",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why me for {office}? We've never met.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.reply-ask.why-me-we-ve-never-met"
+    },
+    {
+      "key": "scene-talk.reply-leave.let-me-sleep-on-it-i-ll-call-you-about-office-tuesday",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "Let me sleep on it. I'll call you about {office} Tuesday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "appointment-offer",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "leave",
+        "key": "honor"
+      },
+      "elements": ["appointment-application-asks-your-committee"],
+      "restoredFrom": "scene-talk.reply-leave.let-me-sleep-on-it-i-ll-call-you-tuesday"
+    },
+    {
+      "key": "scene-talk.follow-bargain.meet-me-halfway-on-bill-and-we-have-a-deal",
+      "move": "follow-bargain",
+      "kind": "spoken",
+      "text": "Meet me halfway on {bill}, and we have a deal.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "carry-bill",
+          "step": "follow",
+          "move": "bargain",
+          "role": "asker",
+          "key": "favor-asked",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"],
+      "restoredFrom": "scene-talk.follow-bargain.meet-me-halfway-and-we-have-a-deal"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-wish-i-could-on-bill-but-i-can-t",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I wish I could on {bill}, but I can't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "carry-bill",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "key": "favor-asked",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"],
+      "restoredFrom": "scene-talk.reply-decline.i-wish-i-could-but-i-can-t"
+    },
+    {
+      "key": "scene-talk.reply-relent.alright-put-bill-on-the-calendar-i-d-rather-have-the-argument-in-the-open",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Alright. Put {bill} on the calendar. I'd rather have the argument in the open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "hearing-ask",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "key": "favor-asked",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["address-claim-leads-to-a-call-for-a-hearing"],
+      "restoredFrom": "scene-talk.reply-relent.all-right-put-it-on-the-calendar-i-d-rather-have-the-argument-in-the-open"
+    },
+    {
+      "key": "scene-talk.reply-relent.alright-you-ve-made-your-case-put-bill-on-the-calendar-i-d-rather-have-this-argu",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Alright, you've made your case. Put {bill} on the calendar. I'd rather have this argument out in the open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "hearing-ask",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "key": "favor-asked",
+          "after": "press",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["address-claim-leads-to-a-call-for-a-hearing"],
+      "restoredFrom": "scene-talk.reply-relent.alright-youve-made-your-case-put-it-on-the-calendar-id-rather-have-thi"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-ve-worn-me-down-i-ll-set-the-date-for-bill",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You've worn me down. I'll set the date for {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "hearing-ask",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "key": "favor-asked",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["address-claim-leads-to-a-call-for-a-hearing"],
+      "restoredFrom": "scene-talk.reply-relent.you-ve-worn-me-down-i-ll-set-the-date"
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-that-s-all-we-ask-on-bill",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all we ask on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "desk-visit",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "key": "desk-visit",
+          "outcome": "resolved",
+          "requiresFacts": ["against", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "thank",
+        "key": "desk-visit"
+      },
+      "elements": ["a-state-objection-survives-a-second-hearing"],
+      "restoredFrom": "scene-talk.close-thank.thank-you-that-s-all-we-ask"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-has-asked-for-time-about-the-budget-the-council-adopted",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} has asked for time about the budget the council adopted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "cut-heard",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-has-held-the-post-s-job-for-years-years",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} has held the {post}'s job for {years} years.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "cut-heard",
+          "requiresFacts": ["years", "post", "name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-wants-to-talk-about-the-budget-the-council-passed",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} wants to talk about the budget the council passed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "cut-heard",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-your-post-wants-to-talk-about-one-line-in-the-council-s-budget",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, your {post}, wants to talk about one line in the council's budget.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "cut-heard",
+          "requiresFacts": ["cut", "post", "name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"]
+    },
+    {
+      "key": "scene-talk.reply-leave.i-ll-call-you-about-cut-after-i-talk-to-the-council-chair",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "I'll call you about {cut} after I talk to the council chair.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "key": "cut-heard",
+          "after": "plea",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "leave",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"],
+      "restoredFrom": "scene-talk.reply-leave.i-ll-call-you-after-i-talk-to-the-council-chair"
+    },
+    {
+      "key": "scene-talk.reply-leave.let-me-sleep-on-it-before-i-answer-you-about-cut",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "Let me sleep on it before I answer you about {cut}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "key": "cut-heard",
+          "after": "plea",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "leave",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-tax-rate-vote-fails-and-cuts-follow"],
+      "restoredFrom": "scene-talk.reply-leave.let-me-sleep-on-it-before-i-answer"
+    },
+    {
+      "key": "scene-talk.reply-promise.this-is-not-the-end-for-office",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "This is not the end for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "family-loss",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "key": "loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": ["a-first-race-lost-then-governor"],
+      "restoredFrom": "scene-talk.reply-promise.this-is-not-the-end"
+    },
+    {
+      "key": "scene-talk.reply-promise.we-will-be-back-for-office",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "We will be back for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "family-loss",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "key": "loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": ["a-first-race-lost-then-governor"],
+      "restoredFrom": "scene-talk.reply-promise.we-will-be-back"
+    },
+    {
+      "key": "scene-talk.reply-tell.we-didn-t-win-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "We didn't win {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "family-loss",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "key": "loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": ["morning-after-the-loss-the-children-comfort-her"],
+      "restoredFrom": "scene-talk.reply-tell.we-didnt-win"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-everything-you-did-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for everything you did for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "family-loss",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "key": "loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": ["concession-thanks-the-ones-who-worked"],
+      "restoredFrom": "scene-talk.reply-thank.thank-you-for-everything"
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.you-came-up-short-this-time-against-winner",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "You came up short this time against {winner}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "key": "election-day",
+          "requiresFacts": ["lost", "winner"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "returns-mine",
+        "key": "election-day"
+      },
+      "elements": ["close-count-ends-in-a-concession"],
+      "restoredFrom": "scene-talk.narrate-returns-mine.you-came-up-short-this-time"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-m-honored-to-win-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'm honored to win {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "victory-night",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-opponent-thanked-by-office-not-name"],
+      "restoredFrom": "scene-talk.reply-answer.im-honored"
+    },
+    {
+      "key": "scene-talk.state-accept-terms.alright",
+      "move": "state-accept-terms",
+      "kind": "spoken",
+      "text": "Alright.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "step": "state",
+          "move": "accept-terms",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": []
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept-terms",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"],
+      "restoredFrom": "scene-talk.state-accept-terms.all-right"
+    },
+    {
+      "key": "scene-talk.state-request.they-taped-it-to-the-door-on-a-thursday-and-it-says-owed-i-ve-read-it-nine-times",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "They taped it to the door on a Thursday, and it says {owed}. I've read it nine times, and I still don't know who I'm supposed to call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "constituent-help.eviction",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "key": "favor-asked",
+          "requiresFacts": ["owed"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["notice-prompts-return-of-tips"],
+      "restoredFrom": "scene-talk.state-request.they-taped-it-to-the-door-on-a-thursday-i-ve-read-it-nine-times-and-i-still-don"
+    },
+    {
+      "key": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Here's what I'd do, and you won't like it. Wait a cycle. Run for {office} when you can win it, not when you want it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "mentor-advice",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": ["a-first-race-lost-then-governor"]
+    },
+    {
+      "key": "scene-talk.open-greet.got-a-second",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Got a second?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
+    },
+    {
+      "key": "scene-talk.open-greet.is-now-a-bad-time-to-talk-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Is now a bad time to talk about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.open-greet.is-now-a-bad-time"
+    },
+    {
+      "key": "scene-talk.open-greet.sorry-to-bother-you-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Sorry to bother you about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.open-greet.sorry-to-bother-you"
+    },
+    {
+      "key": "scene-talk.close-warn.i-won-t-forget-this-vote-on-bill",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "I won't forget this vote on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "warn",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.close-warn.i-won-t-forget-this"
+    },
+    {
+      "key": "scene-talk.close-warn.you-ll-need-friends-after-the-vote-on-bill-i-won-t-be-one",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "You'll need friends after the vote on {bill}. I won't be one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "warn",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.close-warn.you-ll-need-friends-after-this-vote-i-won-t-be-one"
+    },
+    {
+      "key": "scene-talk.follow-plea.i-could-lose-my-primary-over-bill",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "I could lose my primary over {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["primary-faced", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "plea",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.follow-plea.i-could-lose-my-primary-over-this"
+    },
+    {
+      "key": "scene-talk.follow-threaten.you-know-how-this-works-on-bill",
+      "move": "follow-threaten",
+      "kind": "spoken",
+      "text": "You know how this works on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "follow",
+          "move": "threaten",
+          "role": "asker",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "threaten",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.follow-threaten.you-know-how-this-works"
+    },
+    {
+      "key": "scene-talk.reply-deflect.people-say-a-lot-of-things-about-bill",
+      "move": "reply-deflect",
+      "kind": "spoken",
+      "text": "People say a lot of things about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "reply",
+          "move": "deflect",
+          "role": "asked",
+          "key": "vote-wanted",
+          "after": "confront",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "deflect",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.reply-deflect.people-say-a-lot-of-things"
+    },
+    {
+      "key": "scene-talk.reply-withdraw.i-know-i-told-you-yes-on-bill-but-i-can-t-this-time",
+      "move": "reply-withdraw",
+      "kind": "spoken",
+      "text": "I know I told you yes on {bill}, but I can't this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "confirm-vote",
+          "step": "reply",
+          "move": "withdraw",
+          "role": "asked",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "withdraw",
+        "key": "vote-wanted"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.reply-withdraw.i-know-i-told-you-yes-but-i-can-t-this-time"
+    },
+    {
+      "key": "scene-talk.follow-answer.we-have-it-on-the-record-at-outlet-i-m-just-giving-you-a-chance-to-respond",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "We have it on the record at {outlet}. I'm just giving you a chance to respond.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "key": "routine",
+          "after": "confront",
+          "requiresFacts": ["outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.follow-answer.we-have-it-on-the-record-i-m-just-giving-you-a-chance-to-respond"
+    },
+    {
+      "key": "scene-talk.follow-press.your-vote-on-bill-is-public-your-reasons-don-t-have-to-be-a-secret",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Your vote on {bill} is public. Your reasons don't have to be a secret.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "key": "routine",
+          "after": "refuse",
+          "requiresFacts": ["acted", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.follow-press.your-vote-is-public-your-reasons-don-t-have-to-be-a-secret"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-needed-for-outlet-thanks",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I needed for {outlet}. Thanks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "key": "routine",
+          "requiresFacts": ["outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.follow-thank.that-s-all-i-needed-thanks"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-a-reporter-for-outlet-catches-you-on-your-way-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, a reporter for {outlet}, catches you on your way out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "routine",
+          "requiresFacts": ["name", "outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.there-s-a-knock-at-your-door-it-s-name-a-reporter-for-outlet",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "There's a knock at your door. It's {name}, a reporter for {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "key": "routine",
+          "requiresFacts": ["name", "outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"]
+    },
+    {
+      "key": "scene-talk.open-greet.do-you-have-a-moment-for-a-couple-of-questions-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Do you have a moment for a couple of questions about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "routine",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.open-greet.do-you-have-a-moment-for-a-couple-of-questions"
+    },
+    {
+      "key": "scene-talk.open-greet.mind-if-i-ask-you-a-few-things-about-bill",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Mind if I ask you a few things about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "key": "routine",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "greet",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.open-greet.mind-if-i-ask-you-a-few-things"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-d-tell-them-i-listened-on-bill-and-i-still-disagree",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'd tell them I listened on {bill}, and I still disagree.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-answer.i-d-tell-them-i-listened-and-i-still-disagree"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-m-voting-for-bill-and-you-can-quote-me",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'm voting for {bill}, and you can quote me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["vote-held"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-answer.i-m-voting-for-it-and-you-can-quote-me"
+    },
+    {
+      "key": "scene-talk.reply-answer.read-bill-before-you-judge-it",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Read {bill} before you judge it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-answer.read-the-bill-before-you-judge-it"
+    },
+    {
+      "key": "scene-talk.reply-answer.then-let-me-answer-it-on-the-record-for-outlet",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then let me answer it on the record for {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-answer.then-let-me-answer-it-on-the-record"
+    },
+    {
+      "key": "scene-talk.reply-deflect.i-ll-have-something-to-say-about-bill-after-the-vote",
+      "move": "reply-deflect",
+      "kind": "spoken",
+      "text": "I'll have something to say about {bill} after the vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "deflect",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["vote-held"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "deflect",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-deflect.i-ll-have-something-to-say-after-the-vote"
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-m-not-doing-this-in-a-hallway-for-outlet",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I'm not doing this in a hallway for {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "press-comment",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": ["outlet"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line, batch 1)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "refuse",
+        "key": "routine"
+      },
+      "elements": ["concession-does-not-dispute-the-count"],
+      "restoredFrom": "scene-talk.reply-refuse.i-m-not-doing-this-in-a-hallway"
+    },
+    {
+      "key": "scene-talk.follow-accept.done-my-people-will-call-yours-about-bill",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Done. My people will call yours about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask.large",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["gift-biggest", "donor-bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line with an insert)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.follow-accept.done-my-people-will-call-yours"
+    },
+    {
+      "key": "scene-talk.follow-accept.fine-i-ll-send-you-a-list-tomorrow-on-bill",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fine. I'll send you a list tomorrow, on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask.large",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["gift-biggest", "donor-bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (restoring a liked line with an insert)",
+      "date": "2026-11-27",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"],
+      "restoredFrom": "scene-talk.follow-accept.fine-i-ll-send-you-a-list-tomorrow"
+    },
+    {
       "key": "scene-talk.state-deliver-news.line-is-down-cut-and-i-came-to-hear-what-you-mean-to-do-about-it",
       "move": "state-deliver-news",
       "kind": "spoken",
@@ -89935,32 +90870,6 @@
           "move": "deliver-news",
           "role": "asker",
           "requiresFacts": ["cut", "line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "deliver-news",
-        "key": "cut-heard"
-      },
-      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
-      "bearing": "braced"
-    },
-    {
-      "key": "scene-talk.state-deliver-news.that-s-percent-percent-of-line-gone-i-run-it-and-i-don-t-see-how-it-keeps-going",
-      "move": "state-deliver-news",
-      "kind": "spoken",
-      "text": "That's {percent} percent of {line} gone. I run it, and I don't see how it keeps going.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "state",
-          "move": "deliver-news",
-          "role": "asker",
-          "requiresFacts": ["percent", "line"]
         }
       ],
       "origin": "authored",
@@ -90030,31 +90939,6 @@
       "move": "reply-agree",
       "kind": "spoken",
       "text": "Understood. I'll bring an amendment on {line} to the council.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "after": "deliver-news",
-          "requiresFacts": ["line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "agree",
-        "key": "cut-heard"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.i-hear-you-i-ll-take-the-cut-to-line-back-to-the-council",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I hear you. I'll take the cut to {line} back to the council.",
       "uses": [
         {
           "subject": "scene",
@@ -90492,32 +91376,6 @@
       "elements": ["a-department-head-says-the-cut-leaves-a-line-short"]
     },
     {
-      "key": "scene-talk.follow-answer.with-percent-percent-gone-from-line-the-work-that-waits-is-maintenance-and-it-adds-up",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "With {percent} percent gone from {line}, the work that waits is maintenance, and it adds up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "after": "ask",
-          "requiresFacts": ["percent", "line"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "answer",
-        "key": "cut-heard"
-      },
-      "elements": ["budget-hearing-story"]
-    },
-    {
       "key": "scene-talk.follow-answer.it-stops-us-doing-the-work-line-pays-for-we-d-cover-emergencies-and-drop-the-rest",
       "move": "follow-answer",
       "kind": "spoken",
@@ -90593,32 +91451,6 @@
         "move": "agree",
         "key": "cut-heard"
       }
-    },
-    {
-      "key": "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "I hear you, but the cut of {cut} stands.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "cut-argument",
-          "key": "cut-heard",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "after": "answer",
-          "requiresFacts": ["cut"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (cut-argument, Past and Day One's gap)",
-      "date": "2026-11-29",
-      "tag": {
-        "move": "refuse",
-        "key": "cut-heard"
-      },
-      "bearing": "firm"
     },
     {
       "key": "scene-talk.reply-bargain.then-we-ll-put-part-of-line-back-and-look-again-in-the-spring",
@@ -94115,33 +94947,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is {lead} votes enough that nobody will argue with it?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-          "requiresFacts": ["lead"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
       "move": "reply-boast",
       "kind": "spoken",
@@ -94223,33 +95028,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It's enough that nobody in {place} has a reason to argue. Say it plainly and let the count do the rest.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
       "move": "follow-warn",
       "kind": "spoken",
@@ -94272,60 +95050,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "warn",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-to-place-and-i-won-t-say-more-than-the-count-does",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly to {place}, and I won't say more than the count does.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-in-place-counted-and-that-i-ll-work-for-the",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'm telling the room every vote in {place} counted, and that I'll work for the ones who didn't give me theirs.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
@@ -95673,33 +96397,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-in-place-that-backed-me-came-out-and-the-oth",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll say it plainly: the places in {place} that backed me came out, and the others will get my time too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-best-place-and-leave-the-score-out-of-it",
       "move": "reply-apologize",
       "kind": "spoken",
@@ -96545,33 +97242,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-will-land-it-s-generous-and-it-says-something-about-how-you-ll-serve-place",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That will land. It's generous, and it says something about how you'll serve {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-start-with-the-other-candidates-they-stood-up-in-front-of-place-and",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-answer.it-s-more-than-okay-a-winner-who-thanks-the-other-candidate-by-name-is-remembere",
       "move": "follow-answer",
       "kind": "spoken",
@@ -96849,60 +97519,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-the-right-size-for-it-in-place-a-start-and-not-a-finish",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's the right size for it in {place}. A start, and not a finish.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.a-win-we-earned-and-a-start-not-a-finish-place-has-a-lot-of-work-ahead",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-in-place",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's honest, and it'll get quoted tomorrow in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-say-the-work-starts-tomorrow-and-that-lead-votes-is-where-i-begin-n",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
       "move": "follow-answer",
       "kind": "spoken",
@@ -96979,60 +97595,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-tell.then-i-ll-thank-the-people-of-place-who-voted-and-let-the-count-speak",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Then I'll thank the people of {place} who voted, and let the count speak.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-apologize.fair-enough-i-ll-call-it-a-win-in-place-and-leave-the-verdict-to-someone-else",
-      "move": "reply-apologize",
-      "kind": "spoken",
-      "text": "Fair enough. I'll call it a win in {place} and leave the verdict to someone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "apologize",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "contrite",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "apologize",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
@@ -98479,244 +99041,6 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
-      "move": "continue-worry",
-      "kind": "spoken",
-      "text": "Half of that room ran against you or backed {opponent}. I keep thinking about the first meeting of {office}, when they're all at the table.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "worry",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "answer",
-          "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "worry",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "tell",
-          "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "worry",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "worry",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "They'll be at the table, and so will I. I won't treat the people in {place} who voted the other way as the enemy.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
-          "beat": "worry",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.say-it-exactly-like-that-at-the-table-and-they-ll-hear-it-people-remember-who-di",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Say it exactly like that at the table, and they'll hear it. People remember who didn't gloat, {opponent} included.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
-          "beat": "worry",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-promise.i-ll-sit-down-with-opponent-within-the-first-month-before-i-take-a-single-vote-o",
-      "move": "reply-promise",
-      "kind": "spoken",
-      "text": "I'll sit down with {opponent} within the first month, before I take a single vote on {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
-          "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.good-that-one-meeting-will-cost-you-an-hour-and-buy-you-a-year-with-opponent",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Good. That one meeting will cost you an hour and buy you a year with {opponent}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-promise.i-ll-sit-down-with-opponent-within-the-first-month-before-i-take-a-single-vote-o",
-          "beat": "worry",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.i-know-i-m-more-nervous-about-that-table-than-about-today-everyone-in-place-who",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I know. I'm more nervous about that table than about today. Everyone in {place} who lost is going to be in that room.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
-          "beat": "worry",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-comfort.everybody-who-s-about-to-sit-on-office-is-nervous-about-it-the-ones-who-say-so-o",
-      "move": "follow-comfort",
-      "kind": "spoken",
-      "text": "Everybody who's about to sit on {office} is nervous about it. The ones who say so out loud do better.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "comfort",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-know-i-m-more-nervous-about-that-table-than-about-today-everyone-in-place-who",
-          "beat": "worry",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
       "move": "continue-worry",
       "kind": "spoken",
@@ -98761,68 +99085,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "worry",
-        "key": "honor"
-      },
-      "elements": [
-        "victory-one-resident-story-as-the-center",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "They'll expect a lot, and some of it I can't give them. I'll say so, and I'll start with what I can do for {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
-          "beat": "worry",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "honor"
-      },
-      "elements": [
-        "victory-one-resident-story-as-the-center",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.that-s-the-honest-answer-and-it-s-rarer-than-you-d-think-in-office-start-with-wh",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "That's the honest answer, and it's rarer than you'd think in {office}. Start with what you can finish.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
-          "beat": "worry",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
         "key": "honor"
       },
       "elements": [
@@ -98951,264 +99213,6 @@
       },
       "elements": [
         "victory-one-resident-story-as-the-center",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
-      "move": "continue-suggest",
-      "kind": "spoken",
-      "text": "Call {opponent} before the papers do it for you. It costs one minute, and it buys you a year of being the one who called.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "answer",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "tell",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "beat": "worry>suggest",
-          "requiresFacts": ["opponent"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "beat": "condition>suggest",
-          "requiresFacts": ["opponent"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "beat": "story>suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "suggest",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.i-ll-call-opponent-as-soon-as-i-step-off-the-stage-it-s-the-right-thing-to-do",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I'll call {opponent} as soon as I step off the stage. It's the right thing to do.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.good-say-thank-you-for-the-race-and-ask-about-office-people-will-hear-it-from-bo",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Good. Say thank you for the race, and ask about {office}. People will hear it from both of you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-agree.i-ll-call-opponent-as-soon-as-i-step-off-the-stage-it-s-the-right-thing-to-do",
-          "beat": "suggest",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-ask.what-do-i-say-to-opponent-i-don-t-want-to-sound-like-i-m-gloating",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "What do I say to {opponent}? I don't want to sound like I'm gloating.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.thank-opponent-for-running-say-it-was-a-hard-race-and-leave-the-count-out-of-it",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Thank {opponent} for running, say it was a hard race, and leave the count out of it. They know it already.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.what-do-i-say-to-opponent-i-don-t-want-to-sound-like-i-m-gloating",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-decline.not-yet-opponent-should-have-the-night-to-take-it-in-before-i-call",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Not yet. {opponent} should have the night to take it in before I call.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "decline",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.fair-enough-tomorrow-works-too-as-long-as-opponent-doesn-t-hear-it-from-someone",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Fair enough. Tomorrow works too, as long as {opponent} doesn't hear it from someone else first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-decline.not-yet-opponent-should-have-the-night-to-take-it-in-before-i-call",
-          "beat": "suggest",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
         "victory-night-situation"
       ]
     },
@@ -100260,7 +100264,7 @@
       "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not.",
+      "text": "I can keep the screen off in here tonight. The count for {office} is public, though, so some of them will see it before you get to them. Don't make them wait long.",
       "uses": [
         {
           "subject": "scene",
@@ -100270,14 +100274,13 @@
           "purpose": "concession-call",
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
-          "beat": "condition",
-          "requiresFacts": ["office"]
+          "beat": "condition"
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "tag": {
         "move": "accept",
         "key": "loss"
@@ -100763,7 +100766,7 @@
       "key": "scene-talk.narrate-returns-open.the-polls-are-closed-and-the-clerks-have-started-counting-the-race-for-office-th",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "The polls are closed, and the clerks have started counting the race for {office}. The first places report soon.",
+      "text": "The polls are closed, and the clerks have started counting the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100774,35 +100777,6 @@
           "role": "narrator",
           "requiresFacts": ["office"],
           "excludesFacts": ["daytime"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-open.the-race-for-office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-a",
-      "move": "narrate-returns-open",
-      "kind": "spoken",
-      "text": "The race for {office} is on the screen now, and each place reports as its ballots are counted.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-open",
-          "role": "narrator",
-          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -104813,66 +104787,6 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.go-opponent-will-be-watching-how-the-winner-of-office-behaves-and-so-will-everyo",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Go. {opponent} will be watching how the winner of {office} behaves, and so will everyone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent", "office"],
-          "onlyWhen": ["won"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.close-thank.you-won-office-be-generous-to-opponent-and-the-rest-will-take-care-of-itself",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "You won {office}. Be generous to {opponent}, and the rest will take care of itself.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["office", "opponent"],
-          "onlyWhen": ["won"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.close-thank.get-some-rest-losing-office-to-opponent-by-margin-is-hard-and-i-m-here-for-whate",
       "move": "close-thank",
       "kind": "spoken",
@@ -106398,93 +106312,6 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-i-ll-come-on-day-and-i-ll-see-for-myself",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "All right, I'll come on {day}, and I'll see for myself.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "favor-asked"
-      },
-      "bearing": "firm",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
       "key": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining",
       "move": "reply-decline",
       "kind": "spoken",
@@ -106569,93 +106396,6 @@
         "key": "favor-asked"
       },
       "bearing": "guarded",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I'd still rather not come on {day}. I hope that's all right.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["day"],
-          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-03",
-      "tag": {
-        "move": "decline",
-        "key": "favor-asked"
-      },
-      "bearing": "steady",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
@@ -106857,73 +106597,6 @@
         "key": "favor-asked"
       },
       "bearing": "calm",
-      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-s-all-right-the-party-party-won-t-push-you-on-it",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's all right. The {party} Party won't push you on it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "invite-meeting",
-          "key": "favor-asked",
-          "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {

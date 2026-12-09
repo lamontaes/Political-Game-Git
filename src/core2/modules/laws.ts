@@ -32,7 +32,6 @@ import {
   PUBLIC_PAY_REVIEW,
   TEACHER_FLOOR_AMOUNT,
 } from "../public-pay-floor";
-import federalAnswers from "../data/legislature/federal-answers.json" with { type: "json" };
 import socialSecurity from "../data/laws/social-security-ages.json" with { type: "json" };
 import {
   socialSecurityAgesFrom,
@@ -94,13 +93,12 @@ export {
 // import ring.
 export { LAWS_MODULE_ID } from "./laws-reads";
 import { LAWS_MODULE_ID } from "./laws-reads";
+import { setOpeningQuestionRows } from "./laws-reads";
 import {
   CHAIN_ID,
-  LOCAL_POWER_PREFIX,
   lawChain,
   lawInForce,
   lawRows,
-  minimumWageHistoryRows,
   seriesRows,
 } from "./laws-reads";
 export {
@@ -119,8 +117,6 @@ export {
 
 /** The count of laws enacted in play, across every series: their order. */
 const ORDER_ID = "enactment-order";
-/** The calibration date the starting policy answers are read as of. */
-const ANSWERS_AS_OF = "2024-07-01";
 
 /** The record kind of a law a body passed, as the one history reader tells it. */
 export const LAW_ENACTED = "law.enacted";
@@ -295,7 +291,7 @@ export function openLaws(core: CoreState): LawChain {
   state.table("chain").put({ id: CHAIN_ID, ...chain } as unknown as ModuleRow);
   const calendar = api.moduleCalendar(LAWS_MODULE_ID);
   const today = api.state.date;
-  for (const row of startingLawRows(chain)) {
+  for (const row of startingLawRows(chain, api.state.seed, today)) {
     state.table("laws").put(row as unknown as ModuleRow);
     if (row.effectiveDate > today)
       calendar.schedule({
@@ -306,18 +302,8 @@ export function openLaws(core: CoreState): LawChain {
         sourceRecordIds: [row.id],
       });
   }
-  for (const row of startingCalibrationRows(chain, api.state.seed))
+  for (const row of startingCalibrationRows(chain, api.state.seed, today))
     state.table("calibrations").put(row as unknown as ModuleRow);
-  // The opening property and local sales taxes are the world's, set at game start.
-  api.stopgap("SG-GOV-world-property-tax-rate");
-  api.stopgap("SG-GOV-world-local-sales-tax");
-  // The minimum wage's dated changes since 2000, before the starting rows
-  // (owner's history ruling; OPUS-WEB reads the law at past dates).
-  for (const row of minimumWageHistoryRows(chain.stateKey, [
-    ...state.table("laws").rows(),
-  ] as unknown as LawRowInput[]))
-    if (!state.table("laws").get(row.id))
-      state.table("laws").put(row as unknown as ModuleRow);
   // Social Security's retirement ages are federal law (owner, Oct 12).
   for (const row of socialSecurityRows(today))
     if (!state.table("laws").get(row.id))
@@ -337,132 +323,66 @@ export function openLaws(core: CoreState): LawChain {
         if (!target.get(row.id)) target.put(row as unknown as ModuleRow);
     }
   }
-  // The state's researched answers to the policy questions are its law in
-  // force at the opening (audit 3; BOARD "next" item 4).
-  const federal = chain.levels.find((l) => l.level === "federal");
-  for (const [question, entry] of Object.entries(POLICY_QUESTIONS)) {
-    // A question about federal law is answered for the nation, at the
-    // federal level; every other question is answered for the state, or, where
-    // the state gives no answer and the research answers it for the nation
-    // ("US": a federal statute the research says applies in every place), at
-    // the federal level.
-    const isFederal = question.startsWith(FEDERAL_QUESTION_PREFIX);
-    // In a world whose day one is the century's, the law in force is what the century's
-    // bodies left: a federal question Congress's, every other the state legislature's (CTO
-    // line 6935086070 on #9747; History's family 4). No federal law reaches a state question
-    // there, as the century's Congress votes only the federal ones (stopgap
-    // SG-HIST-century-federal-mandates).
-    if (federal) {
-      const place = isFederal ? federal.jurisdiction : chain.stateKey;
-      const enacted = centuryLaw(api.state.seed, place, question);
-      if (enacted !== undefined) {
-        // stopgapId: SG-HIST-century-federal-mandates
-        api.stopgap("SG-HIST-century-federal-mandates");
-        const since = enacted ? `${enacted.year}-01-01` : CENTURY_LAW_START;
-        const row: LawRowInput = {
-          id: `law:${place}:${isFederal ? "federal" : "state"}:${question}:general:starting`,
-          jurisdiction: place,
-          level: isFederal ? "federal" : "state",
-          series: question,
-          tier: "general",
-          value: enacted?.value ?? 0,
-          effectiveDate: since < today ? since : today,
-          endDate: null,
-          source: enacted
-            ? `The century's session of ${enacted.year} (${enacted.id}): ${enacted.chambers.map((c) => `${c.yes}-${c.no}`).join(", ")}${enacted.overridden ? ", over the executive's veto" : ""}`
-            : "The century's sessions: no session enacted it",
-          retrieved: today,
-          estimate: false,
-          ...(enacted ? { terms: { centuryRecordId: enacted.id } } : {}),
-        };
-        if (!state.table("laws").get(row.id))
-          state.table("laws").put(row as unknown as ModuleRow);
-        continue;
-      }
-    }
-    const known = (jurisdiction: string) => {
-      const answer = entry.answers[jurisdiction]?.answer;
-      return answer === "yes" || answer === "no";
-    };
-    const nationLevel =
-      federal && (isFederal || !known(chain.stateKey)) ? federal : undefined;
-    const level =
-      isFederal || nationLevel ? nationLevel : { jurisdiction: chain.stateKey };
-    if (!level || !known(level.jurisdiction)) continue;
-    const answer = entry.answers[level.jurisdiction]!;
-    const atFederal = level === federal;
-    const row: LawRowInput = {
-      id: `law:${level.jurisdiction}:${atFederal ? "federal" : "state"}:${question}:general:starting`,
-      jurisdiction: level.jurisdiction,
-      level: atFederal ? "federal" : "state",
-      series: question,
-      tier: "general",
-      value: answer.answer === "yes" ? 1 : 0,
-      // In force by the research's calibration date, so outcome research
-      // reading the real law at that date sees it (OPUS-WEB, Oct 12); when
-      // it was enacted, by whom, is the law's history (`enactmentOf`).
-      effectiveDate: today < ANSWERS_AS_OF ? today : ANSWERS_AS_OF,
-      endDate: null,
-      source:
-        answer.source ?? entry.source ?? "data/research/laws/starting-law-2026",
-      retrieved: ANSWERS_AS_OF,
-      estimate: answer.estimated !== undefined,
-      // The statute the answer rests on, which Issues shows beside it.
-      ...(answer.cite || answer.lawTerms?.length
-        ? {
-            terms: {
-              ...(answer.cite ? { cite: answer.cite } : {}),
-              ...(answer.lawTerms?.length ? { lawTerms: answer.lawTerms } : {}),
-            },
-          }
-        : {}),
-    };
+  for (const row of openingQuestionRows(api.state.seed, chain, today, (id) =>
+    api.stopgap(id),
+  ))
     if (!state.table("laws").get(row.id))
       state.table("laws").put(row as unknown as ModuleRow);
-    // A federal answer is loaded beside the state's own law. Whether
-    // it preempts is decided only by resolveLawInForce from the sourced
-    // question rule, equally for starting laws and later enactments.
-    const mandate = entry.answers.US;
-    if (
-      federal &&
-      !isFederal &&
-      level !== federal &&
-      (mandate?.answer === "yes" || mandate?.answer === "no")
-    ) {
-      const mandateRow: LawRowInput = {
-        id: `law:${federal.jurisdiction}:federal:${question}:general:mandate`,
-        jurisdiction: federal.jurisdiction,
-        level: "federal",
-        series: question,
-        tier: "general",
-        value: mandate.answer === "yes" ? 1 : 0,
-        effectiveDate:
-          mandate.operativeAt ??
-          (today < ANSWERS_AS_OF ? today : ANSWERS_AS_OF),
-        endDate: null,
-        source:
-          mandate.source ??
-          entry.source ??
-          "data/research/laws/starting-law-2026",
-        retrieved: ANSWERS_AS_OF,
-        estimate: false,
-        ...(mandate.cite || mandate.lawTerms?.length
-          ? {
-              terms: {
-                ...(mandate.cite ? { cite: mandate.cite } : {}),
-                ...(mandate.lawTerms?.length
-                  ? { lawTerms: mandate.lawTerms }
-                  : {}),
-              },
-            }
-          : {}),
-      };
-      if (!state.table("laws").get(mandateRow.id))
-        state.table("laws").put(mandateRow as unknown as ModuleRow);
-    }
-  }
   return chain;
 }
+
+/**
+ * The law in force on each policy question as a chain opens: what the
+ * century's bodies left (owner, Dec 7, 2026: "It's all simulated by the
+ * game"), a federal question Congress's, every other the state legislature's.
+ * No federal law reaches a state question, as the century's Congress votes
+ * only the federal ones (stopgap SG-HIST-century-federal-mandates). The laws
+ * engine writes these rows for the town's chain and hands the same builder to
+ * the reader, so a state read from outside opens with its own century's law.
+ */
+export function openingQuestionRows(
+  seed: string,
+  chain: LawChain,
+  today: string,
+  stopgap: (id: string) => void = () => {},
+): LawRowInput[] {
+  const rows: LawRowInput[] = [];
+  const federal = chain.levels.find((l) => l.level === "federal");
+  if (!federal) return rows;
+  for (const question of Object.keys(POLICY_QUESTIONS)) {
+    const isFederal = question.startsWith(FEDERAL_QUESTION_PREFIX);
+    const place = isFederal ? federal.jurisdiction : chain.stateKey;
+    const enacted = centuryLaw(seed, place, question);
+    if (enacted === undefined) {
+      // A legislature elected without party labels sits no century session,
+      // so its state opens with no law of its own on any question.
+      // stopgapId: SG-HIST-century-nonpartisan-chambers
+      stopgap("SG-HIST-century-nonpartisan-chambers");
+      continue;
+    }
+    // stopgapId: SG-HIST-century-federal-mandates
+    stopgap("SG-HIST-century-federal-mandates");
+    const since = enacted ? `${enacted.year}-01-01` : CENTURY_LAW_START;
+    rows.push({
+      id: `law:${place}:${isFederal ? "federal" : "state"}:${question}:general:starting`,
+      jurisdiction: place,
+      level: isFederal ? "federal" : "state",
+      series: question,
+      tier: "general",
+      value: enacted?.value ?? 0,
+      effectiveDate: since < today ? since : today,
+      endDate: null,
+      source: enacted
+        ? `The century's session of ${enacted.year} (${enacted.id}): ${enacted.chambers.map((c) => `${c.yes}-${c.no}`).join(", ")}${enacted.overridden ? ", over the executive's veto" : ""}`
+        : "The century's sessions: no session enacted it",
+      retrieved: today,
+      estimate: false,
+      ...(enacted ? { terms: { centuryRecordId: enacted.id } } : {}),
+    });
+  }
+  return rows;
+}
+setOpeningQuestionRows(openingQuestionRows);
 
 /**
  * Questions on federal law (answered once for the nation). Seven of them have
@@ -472,6 +392,24 @@ export function openLaws(core: CoreState): LawChain {
  * the members' stock trading ban. stopgapId: SG-LAWS-federal-position-no-reader
  */
 const FEDERAL_QUESTION_PREFIX = "us-federal-positions:";
+
+/**
+ * The law a state (or the nation, for a federal question) opens with on a
+ * policy question: 1 where a century session enacted it, 0 where none did,
+ * undefined where the state's legislature sat no century session. The same
+ * answer openLaws writes as the opening row, for an engine that needs another
+ * state's opening law or needs it before the laws table holds it (the town's
+ * lender opens with the town).
+ */
+export function openingQuestionLaw(
+  seed: string,
+  place: string,
+  question: string,
+): 0 | 1 | undefined {
+  const enacted = centuryLaw(seed, place, question);
+  if (enacted === undefined) return undefined;
+  return enacted?.value === 1 ? 1 : 0;
+}
 
 /** The day a question no century session enacted has stood unenacted since: the first session's year. */
 const CENTURY_LAW_START = "1926-01-01";
@@ -645,33 +583,6 @@ export function lastEnactment(
   return latest;
 }
 
-/**
- * Whether the town's state gives its places this power by name. The state's
- * own law decides: a `local-power:<question>` row in force (1 grants, 0 bars);
- * with none, the researched starting grant (`localGrant`, with its statute in
- * `localGrantCite`, for the levels it names) is the law in force.
- */
-export function localPowerGranted(
-  api: CoreAPI,
-  question: string,
-  level: "county" | "city",
-  date: string = api.state.date,
-): boolean {
-  const series = `${LOCAL_POWER_PREFIX}${question}`;
-  const row = seriesRows(api, series).length
-    ? lawInForce(api, series, date).levels.find(
-        (entry) => entry.level === "state",
-      )?.row
-    : undefined;
-  if (row && row.value !== null) return row.value === 1;
-  const start = POLICY_QUESTIONS[question]?.answers[lawChain(api).stateKey];
-  return (
-    start?.localGrant === true &&
-    (start.localGrantLevels === undefined ||
-      start.localGrantLevels.includes(level))
-  );
-}
-
 /** Why a change to a policy question has nothing to change, and the law row that says so. */
 export interface SettledQuestion {
   /** The row the change would repeat or cut across. */
@@ -726,13 +637,7 @@ export function questionSettled(
   return same ? { lawId: latest.id, why: "restates-in-force" } : null;
 }
 
-const FEDERAL_ANSWERS = (
-  federalAnswers as unknown as {
-    questions: Record<string, { answer: string }>;
-  }
-).questions;
-
-/** A government's own answer in force on a policy question: its latest enacted row, else its recorded starting answer. */
+/** A government's own answer in force on a policy question: its latest enacted row, else what the world's century left it. */
 export function answerIn(
   api: CoreAPI,
   stateKey: string,
@@ -744,11 +649,13 @@ export function answerIn(
     .filter((r) => enacted || r.effectiveDate <= api.state.date)
     .sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate));
   if (rows[0]) return rows[0].value === 1 ? 1 : -1;
-  const answer =
-    stateKey === "US"
-      ? FEDERAL_ANSWERS[policySeriesAtLevel(question, "federal")]?.answer
-      : POLICY_QUESTIONS[question]?.answers[stateKey]?.answer;
-  return answer === "yes" ? 1 : answer === "no" ? -1 : null;
+  const law = centuryLaw(
+    api.state.seed,
+    stateKey,
+    stateKey === "US" ? policySeriesAtLevel(question, "federal") : question,
+  );
+  if (law === undefined) return null;
+  return law?.value === 1 ? 1 : -1;
 }
 
 /** A jurisdiction's own latest enacted row on a question, whether or not it has taken effect yet. */

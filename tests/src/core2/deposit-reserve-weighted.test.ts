@@ -13,7 +13,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { depositsHeld } from "../../../src/core2/accounts";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
@@ -71,7 +71,7 @@ function compare(where: string, seed: string, key: string, scale: number) {
 }
 
 it("Opelika, Alabama at its Census size banks about the sample's share of its flows", () => {
-  const reference = publishedPlaceReferencePopulation("0157048")!.value;
+  const reference = placeReferencePopulation("0157048", "op1")!.value;
   compare(
     `Opelika, Alabama (0157048), census ${reference}, seed op1`,
     "op1",
@@ -92,7 +92,7 @@ it("a drawn Census-size town banks about the sample's share of its flows", () =>
     );
     const geoid = corePlaceByKey(draw.key)?.sourceGeoid;
     const reference = geoid
-      ? publishedPlaceReferencePopulation(geoid)?.value
+      ? placeReferencePopulation(geoid, draw.seed)?.value
       : null;
     if (reference && reference > SAMPLE && reference <= LARGEST) {
       compare(

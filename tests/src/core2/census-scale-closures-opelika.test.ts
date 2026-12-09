@@ -10,7 +10,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import {
   SAMPLE,
@@ -58,7 +58,7 @@ interface Town {
  */
 function* towns(purpose: string, tried: string[]): Generator<Town> {
   if (pinned) {
-    const reference = publishedPlaceReferencePopulation(pinned.key)!.value;
+    const reference = placeReferencePopulation(pinned.key, base)!.value;
     yield {
       key: pinned.key,
       seed: base,
@@ -74,7 +74,7 @@ function* towns(purpose: string, tried: string[]): Generator<Town> {
     );
     const geoid = corePlaceByKey(draw.key)?.sourceGeoid;
     const reference = geoid
-      ? publishedPlaceReferencePopulation(geoid)?.value
+      ? placeReferencePopulation(geoid, draw.seed)?.value
       : null;
     if (reference && reference > SAMPLE && reference <= LARGEST)
       yield {

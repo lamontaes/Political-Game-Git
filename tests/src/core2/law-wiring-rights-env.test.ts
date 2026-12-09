@@ -10,6 +10,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
+import questionPowers from "../../../data/research/powers-catalog/question-powers.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { countyNonattainment } from "../../../src/core2/business-operating-rules";
@@ -89,8 +90,24 @@ function candidates(): string[] {
   });
 }
 
+/** Which levels' own law answers each policy question (a level not listed has none). */
+const ANSWERING = questionPowers.questions as Record<
+  string,
+  { levels?: readonly string[] }
+>;
+
 function setLaw(core: CoreState, api: CoreAPI, series: string, value: number) {
-  for (const level of lawChain(api).levels)
+  const answering = ANSWERING[series]?.levels;
+  for (const level of lawChain(api).levels) {
+    // A county or town is given the law only where it may answer the
+    // question: no local body in play can pass a state-only question.
+    const local = level.level !== "federal" && level.level !== "state";
+    if (
+      local &&
+      answering &&
+      !answering.includes(level.level === "township" ? "city" : level.level)
+    )
+      continue;
     enactLaw(api, {
       jurisdiction: level.jurisdiction,
       level: level.level,
@@ -100,6 +117,7 @@ function setLaw(core: CoreState, api: CoreAPI, series: string, value: number) {
       measureId: `fixture:rights-env:${series}:${value}:${core.date}`,
       citation: "Controlled law case after the native generated start.",
     });
+  }
 }
 
 const step = (core: CoreState, days: number) =>
@@ -198,7 +216,6 @@ function lacking(core: CoreState, api: CoreAPI): string[] {
 function draw(placeKey: string, tried: string[]) {
   const { core } = buildBenchWorld(seed, gameStartDate(), {
     twoLevel: true,
-    settings: { history: "today" },
     placeKey,
   });
   const api = coreAPI(core);
@@ -269,7 +286,7 @@ interface Chain {
   readonly reached: string;
 }
 
-it("names, for each law, the record, the journal entry and who it reached (just like today: needs the state's real rights and environment laws)", () => {
+it("names, for each law, the record, the journal entry and who it reached", () => {
   setBookkeeping(false);
   const tried: string[] = [];
   const posts: Post[] = [];
@@ -540,7 +557,7 @@ it("names, for each law, the record, the journal entry and who it reached (just 
   }
 }, 1_200_000);
 
-it("moves the outcome web's measures after their lags and ends every record on repeal (just like today: needs the state's real rights and environment laws)", () => {
+it("moves the outcome web's measures after their lags and ends every record on repeal", () => {
   setBookkeeping(false);
   const tried: string[] = [];
   try {

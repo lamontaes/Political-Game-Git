@@ -1,17 +1,14 @@
 // @vitest-environment node
-/** The world's own opening property tax, never a real place's rate; direct enactment fixture is not a vote. */
+/** The world's opening property tax is an estimate any law replaces; direct enactment fixture is not a vote. */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import starting from "../../../src/core2/data/laws/starting-law.json";
+import centuryAmounts from "../../../src/core2/data/laws/century-amounts.json";
 import { provisionFor } from "../../../src/core2/bill-catalog";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import {
-  type LawRowInput,
-  worldPropertyTaxPercent,
-} from "../../../src/core2/laws-starting";
+import type { LawRowInput } from "../../../src/core2/laws-starting";
 import {
   bodyJurisdiction,
   bodyReach,
@@ -31,7 +28,7 @@ import { coreAPI } from "../../../src/core2/state";
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(replay, "starting-law-repeal-routes");
 const series = "property-tax";
-it(`the opening property tax is the world's own, not county law: ${place.name}, replay ${replay}`, () => {
+it(`the opening combined tax on a home is an estimate, not county law: ${place.name}, replay ${replay}`, () => {
   setBookkeeping(false);
   try {
     const world = buildBenchWorld(place.seed, gameStartDate(), {
@@ -45,24 +42,30 @@ it(`the opening property tax is the world's own, not county law: ${place.name}, 
         .moduleState(LAWS_MODULE_ID)
         .table("laws")
         .query("bySeriesOnly", [series]),
-      "A combined survey rate is not an enacted county statute",
+      "A combined opening rate is not an enacted county statute",
     ).toEqual([]);
     const facts = api
       .moduleState(LAWS_MODULE_ID)
       .table("calibrations")
       .query("bySeriesOnly", [series]) as unknown as LawRowInput[];
     const current = lawInForce(api, series);
-    expect(
-      Object.keys(starting),
-      "No real property-tax or survey table is in the game",
-    ).toEqual(["id", "about", "built", "jurisdictions"]);
-    const county = chain.countyGeoids[0];
-    const expected = worldPropertyTaxPercent(
-      api.state.seed,
-      county ? `county:${county}` : chain.stateKey,
-    );
-    expect(current.value).toBe(expected);
-    expect(facts).toHaveLength(1);
+    // The world's own opening rate on a home, for the county the town lies
+    // in (the town where it has none), inside the band its draw is held to.
+    const where =
+      chain.levels.find((l) => l.level === "county") ??
+      chain.levels.find((l) => l.level === "city");
+    expect(facts.length).toBe(1);
+    expect(facts[0]!.jurisdiction).toBe(where!.jurisdiction);
+    const band = (
+      centuryAmounts as unknown as {
+        openingLocalTaxes: {
+          propertyTaxPercentOfValue: { spread: [number, number] };
+        };
+      }
+    ).openingLocalTaxes.propertyTaxPercentOfValue.spread;
+    expect(current.value).toBe(facts[0]!.value);
+    expect(current.value!).toBeGreaterThanOrEqual(band[0]);
+    expect(current.value!).toBeLessThanOrEqual(band[1]);
     expect(current.governing?.estimate).toBe(true);
     expect(current.governing?.id.startsWith("estimate:")).toBe(true);
     expect(current.governing?.source).toBeTruthy();
@@ -74,7 +77,7 @@ it(`the opening property tax is the world's own, not county law: ${place.name}, 
         api
           .moduleCalendar(LAWS_MODULE_ID)
           .get(
-            `effect:law:${fact.jurisdiction}:${fact.level}:${series}:${fact.tier}:2026-01-01`,
+            `effect:law:${fact.jurisdiction}:${fact.level}:${series}:${fact.tier}:${fact.effectiveDate}`,
           ),
       ).toBeUndefined();
     }

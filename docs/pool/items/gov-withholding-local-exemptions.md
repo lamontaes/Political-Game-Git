@@ -34,9 +34,9 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/budgets.ts, src/core2/tax-withholding.ts, src/core2/data/laws/starting-law.json, tests/src/core2/tax-withholding.test.ts, src/core2/data/stopgaps/world.json
+**Files.** src/core2/modules/budgets.ts, src/core2/tax-withholding.ts, tests/src/core2/tax-withholding.test.ts, src/core2/data/stopgaps/world.json
 
-**Notes.** Oct 20 (pool feeder): split from gov-stopgap-budgets-assumed-data. CTO call recommended: pre-tax deductions are not built (game, not spreadsheet); the row is narrowed to name them.
+**Notes.** Oct 20 (pool feeder): split from gov-stopgap-budgets-assumed-data. CTO call recommended: pre-tax deductions are not built (game, not spreadsheet); the row is narrowed to name them. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 **Notes (Fable's check, Nov 10).** This item also covers what is left of gov-standin-withholding-residence (proposed drop): the working town's local tax withheld on its own base, with the local law rows' exemptions and adjustments, and SG-WORLD-withholding-local-base resolved.
 

@@ -19,7 +19,7 @@ import {
 } from "../../../src/core2/electorate-places";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { ageInYears } from "../../../src/core2/kernel/dates";
-import { neighborsKnown } from "../../../src/core2/opening-ties";
+import { neighborsKnownOf } from "../../../src/core2/opening-ties";
 import { yearsInPlaceOf } from "../../../src/core2/opening-tenure";
 import { parameter as p } from "../../../src/core2/parameters";
 import { fillInPerson } from "../../../src/core2/state";
@@ -102,11 +102,7 @@ it(`the county's sample is weighted to its eligible voters and its people have t
   );
   if (chosen) {
     const expected = Math.round(
-      neighborsKnown(chosen.yearsInPlace!, {
-        cap: p("neighborsKnownCap"),
-        years: p("neighborsKnownYears"),
-        one: 1,
-      }),
+      neighborsKnownOf(core, chosen.traits, chosen.yearsInPlace!),
     );
     const person = fillInPerson(core, chosen.id);
     expect(person.knownIds.size, where).toBeGreaterThanOrEqual(expected);

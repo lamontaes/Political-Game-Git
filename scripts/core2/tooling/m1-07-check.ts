@@ -8,11 +8,9 @@
  * (1) every government the world has (federal, state, county, city or
  *     township) adopted a budget in the year, on the day its fiscal year
  *     starts, with an adoption event on record and who adopted it: federal
- *     October 1 (the Treasury statement's fiscal year ends September 30,
- *     data/research/money/federal-budget-fy2025.json), a state on the start
- *     NASBO's Budget Processes in the States records
- *     (data/research/money/government-budgets-2026.json), a county or city on
- *     the fiscal year of the Census 2024 unit nearest it in population
+ *     October 1 (31 U.S.C. 1102), a state on the start its row in
+ *     data/research/money/public-budget-bases.json records, a county or city
+ *     on the fiscal year of the Census 2024 unit nearest it in population
  *     (src/core2/data/budgets/local-fiscal-years.json);
  * (2) federal money reached named residents and the town, and so did the
  *     state's: at least one journal entry from the federal treasury, and one
@@ -22,46 +20,22 @@
  * (3) every dollar balances: every journal entry a treasury was part of nets
  *     to zero, and each treasury's balance at the end is its balance at the
  *     start plus what the journal moved through it;
- * (4) spending and taxes per resident: the budget in force at the end of the
- *     year for the state, and for the county and city together, has taxes and
- *     spending per resident inside the range the 50 states and D.C. recorded
- *     (Census Annual Survey of State and Local Government Finances, fiscal
- *     2022, data/research/money/state-local-finances-2022.json, carried to the
- *     opening year by the same factor the budgets use,
- *     data/research/money/public-budget-bases.json calibration), and what the
- *     state's and the local treasuries really paid out in the year per
- *     resident (journal, to anyone but another government) is inside the
- *     spending range. An island area, which the Census table does not cover,
- *     is held to its own published all-funds spending per resident (the median
- *     of those that publish, where its own is not published): the state-level
- *     budget in force within 15 percent of it, and what the treasury really
- *     paid out within twice it. A territory's taxes (none recorded
- *     separately from its spending) are listed as not applicable, with the
- *     reason; any other mandatory work left undone is listed as unchecked and
- *     fails the run. Every level the world has (federal, state, county, city)
- *     also reports its own taxes and spending per resident, the federal one
- *     beside the Treasury's FY2025 receipts and outlays over the nation's
- *     people, and fails only when its budget at the end of the year differs
- *     from its own opening budget by more than the world's spread
- *     (budgetWorldLineSpreadShare);
+ * (4) every level the world has (federal, state, county, city) reports its own
+ *     taxes and spending per resident, and fails only when its budget at the
+ *     end of the year differs from its own opening budget by more than the
+ *     world's spread (budgetWorldLineSpreadShare). Every opening budget is made
+ *     by the world (src/core2/budget-world-base.ts), so no published figure is
+ *     held against it (owner, Dec 7, 2026: "no real figures in my game").
  * Exits nonzero naming each failed clause and each unchecked one.
  */
 import { setJournalTrace } from "../../../src/core2/journal-state";
 import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
-import nasbo from "../../../data/research/money/government-budgets-2026.json" with { type: "json" };
-import federalBudget from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
-import finances from "../../../data/research/money/state-local-finances-2022.json" with { type: "json" };
 import {
   budgetsOf,
   governments,
   localFiscalYearStart,
 } from "../../../src/core2/modules/budgets";
 import { buildPlayedWorld, monthsAfter, playYear } from "./m1-played-year";
-import {
-  coverageOf,
-  exitCodeOf,
-  territorySpendingPerResident,
-} from "./m1-07-coverage";
 
 const world = buildPlayedWorld();
 const { api, core } = world;
@@ -126,24 +100,14 @@ try {
 
 // (1) Every level adopts on its real calendar.
 const stateKey = govs.find((g) => g.level === "state")?.id ?? "";
-const federalEnd = /September 30/.test(
-  JSON.stringify(federalBudget.source.receiptsAndOutlays.title),
-)
-  ? "09-30"
-  : undefined;
-const federalStart = federalEnd ? "10-01" : undefined;
-const nasboStart = (
-  nasbo.places as unknown as Record<
-    string,
-    { fiscalYear?: { startsOn?: string } }
-  >
-)[stateKey]?.fiscalYear?.startsOn;
+// The federal fiscal year starts October 1 (31 U.S.C. 1102).
+const federalStart = "10-01";
 const basesStart = (
   budgetBases.places as unknown as Record<string, { fiscalYearStart: string }>
 )[stateKey]?.fiscalYearStart;
 function expectedStart(gov: (typeof govs)[number]): string | undefined {
   if (gov.level === "federal") return federalStart;
-  if (gov.level === "state") return nasboStart ?? basesStart;
+  if (gov.level === "state") return basesStart;
   return localFiscalYearStart(
     stateKey,
     gov.level === "county" ? "county" : "municipal",
@@ -238,36 +202,11 @@ for (const gov of govs) {
     );
 }
 
-// (4) Spending and taxes per resident against the Census range.
-const factor = budgetBases.calibration.factor;
-type Level = "state" | "local";
-const perResident: Record<Level, Record<"taxes" | "expenditure", number[]>> = {
-  state: { taxes: [], expenditure: [] },
-  local: { taxes: [], expenditure: [] },
-};
-for (const [key, row] of Object.entries(
-  finances.places as unknown as Record<
-    string,
-    {
-      population2023: number;
-      dollars: Record<Level, Record<"taxes" | "expenditure", number>>;
-    }
-  >,
-)) {
-  if (key === "US") continue;
-  for (const level of ["state", "local"] as const)
-    for (const what of ["taxes", "expenditure"] as const)
-      // D.C. is one government in the table: it has no state-alone or local-alone figure to put in a range.
-      if (row.dollars[level][what] > 0)
-        perResident[level][what].push(
-          (row.dollars[level][what] * factor) / row.population2023,
-        );
-}
-const bounds = (level: Level, what: "taxes" | "expenditure") =>
-  [
-    Math.min(...perResident[level][what]),
-    Math.max(...perResident[level][what]),
-  ] as const;
+// (4) Every level on its own: the federal government, the state, the county
+// and the city each report their taxes and spending per resident. A level
+// fails only when its budget in force at the end of the year differs from its
+// own opening budget by more than the world's spread parameter, as taxes
+// doubled would (owner, Nov 8: ranges are not targets).
 const TAX_LINES = [
   "individualIncomeTax",
   "corporateIncomeTax",
@@ -280,174 +219,28 @@ const sum = (record: Readonly<Record<string, number>>, keys?: string[]) =>
   Object.entries(record)
     .filter(([key]) => !keys || keys.includes(key))
     .reduce((n, [, v]) => n + v, 0);
-const coverage = coverageOf(
-  stateKey,
-  finances.places as Record<string, unknown>,
-  budgetBases.places as never,
-);
-const inForce = (id: string) =>
-  budgetsOf(api, id)
-    .filter((row) => row.startsOn <= end)
-    .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
-    .at(-1);
-// What each treasury really paid out in the year, to anyone but another government.
-const paidOut = (gov: (typeof govs)[number]): number => {
-  let total = 0;
-  for (const entry of entries) {
-    const own = entry.postings
-      .filter((p) => p.owner === gov.organizationId && p.deltaMinor < 0)
-      .reduce((n, p) => n - p.deltaMinor, 0);
-    if (!own) continue;
-    const toGovernments = entry.postings
-      .filter((p) => treasuryOf.has(p.owner) && p.deltaMinor > 0)
-      .reduce((n, p) => n + p.deltaMinor, 0);
-    total += Math.max(0, own - toGovernments);
-  }
-  return total;
-};
 const perResidentFigures: Record<string, unknown> = {};
-const within = (
-  label: string,
-  value: number,
-  [low, high]: readonly [number, number],
-  lowerToo = true,
-) => {
-  if (value > high || (lowerToo && value < low))
-    fail(
-      `${label}: ${value.toFixed(0)} dollars per resident is outside the recorded range [${lowerToo ? low.toFixed(0) : 0}, ${high.toFixed(0)}] (Census fiscal 2022 state and local finances, by state)`,
-    );
-};
-// Clauses that do not apply, with why; never mixed with mandatory work left undone.
-const notApplicable: string[] = [
-  "federal: one budget, no cross-section of governments in the repo to hold its per-resident figures to",
-];
 const unchecked: string[] = [];
-if (coverage === "territory") {
-  notApplicable.push(
-    `${stateKey}: taxes per resident (no territory tax figure is recorded apart from its all-funds spending)`,
-  );
-  const expected = territorySpendingPerResident(
-    stateKey,
-    budgetBases.places as never,
-  );
-  const state = govs.find((g) => g.level === "state")!;
-  const stateBudget = inForce(state.id);
-  if (!(expected > 0) || !stateBudget || !(state.residents > 0))
-    unchecked.push(
-      `${stateKey}: spending per resident (no published territory figure, budget in force or residents to compare)`,
-    );
-  else {
-    const spending = sum(stateBudget.spendingMinor) / 100 / state.residents;
-    const actual = paidOut(state) / 100 / state.residents;
-    if (spending < expected * 0.85 || spending > expected * 1.15)
-      fail(
-        `territory spending (budget): ${spending.toFixed(0)} dollars per resident is outside 15 percent of the published ${expected.toFixed(0)} (ESTIMATED island-area all-funds spending, FY2025)`,
-      );
-    if (actual > expected * 2)
-      fail(
-        `territory spending paid (journal): ${actual.toFixed(0)} dollars per resident is over twice the published ${expected.toFixed(0)}`,
-      );
-    perResidentFigures.territory = {
-      spendingBudget: Math.round(spending),
-      spendingPaidJournal: Math.round(actual),
-      publishedSpendingPerResident: Math.round(expected),
-    };
-  }
-} else if (coverage === "none")
-  unchecked.push(
-    `${stateKey}: not in the Census state and local finances table and no island-area figure recorded`,
-  );
-else {
-  const state = govs.find((g) => g.level === "state")!;
-  const stateBudget = inForce(state.id);
-  if (stateBudget && state.residents > 0) {
-    const taxes =
-      sum(stateBudget.revenueMinor, TAX_LINES) / 100 / state.residents;
-    const spending = sum(stateBudget.spendingMinor) / 100 / state.residents;
-    const actual = paidOut(state) / 100 / state.residents;
-    within("state taxes (budget)", taxes, bounds("state", "taxes"));
-    within("state spending (budget)", spending, bounds("state", "expenditure"));
-    within(
-      "state spending paid (journal)",
-      actual,
-      bounds("state", "expenditure"),
-    );
-    perResidentFigures.state = {
-      taxesBudget: Math.round(taxes),
-      spendingBudget: Math.round(spending),
-      spendingPaidJournal: Math.round(actual),
-      taxesRange: bounds("state", "taxes").map(Math.round),
-      spendingRange: bounds("state", "expenditure").map(Math.round),
-    };
-  }
-  const locals = govs.filter((g) => g.level === "county" || g.level === "city");
-  if (locals.length) {
-    // The county and the city overlap in residents, so their per-resident figures add to a local government's.
-    let taxes = 0,
-      spending = 0,
-      actual = 0,
-      all = true;
-    for (const gov of locals) {
-      const budget = inForce(gov.id);
-      if (!budget || gov.residents <= 0) {
-        all = false;
-        continue;
-      }
-      taxes += sum(budget.revenueMinor, TAX_LINES) / 100 / gov.residents;
-      spending += sum(budget.spendingMinor) / 100 / gov.residents;
-      actual += paidOut(gov) / 100 / gov.residents;
-    }
-    const both = all && locals.length === 2;
-    // With only one of the two local governments in the world, the other's share is not modeled: only the upper bound holds.
-    within("local taxes (budget)", taxes, bounds("local", "taxes"), both);
-    within(
-      "local spending (budget)",
-      spending,
-      bounds("local", "expenditure"),
-      both,
-    );
-    within(
-      "local spending paid (journal)",
-      actual,
-      bounds("local", "expenditure"),
-      false,
-    );
-    perResidentFigures.local = {
-      governments: locals.map((g) => g.id),
-      taxesBudget: Math.round(taxes),
-      spendingBudget: Math.round(spending),
-      spendingPaidJournal: Math.round(actual),
-      lowerBoundHeld: both,
-      taxesRange: bounds("local", "taxes").map(Math.round),
-      spendingRange: bounds("local", "expenditure").map(Math.round),
-    };
-  }
-}
-
-// (4b) Every level on its own: the federal government, the state, the county
-// and the city each report their taxes and spending per resident beside the
-// published figure and the world's spread. A level fails only when its budget
-// in force at the end of the year differs from its own opening budget by more
-// than the world's spread parameter, as taxes doubled would (owner, Nov 8:
-// ranges are not targets; a published figure the world leaves is a report,
-// never a failure). The county's and the city's own figures have no separate
-// published row: the Census table holds their sum, which is reported with
-// them.
 const spread = core.data.parameters.budgetWorldLineSpreadShare?.value ?? 0.06;
-const usPopulation =
-  (finances.places as unknown as Record<string, { population2023: number }>).US
-    ?.population2023 ?? 0;
-const publishedFederal =
-  usPopulation > 0
-    ? {
-        taxesPerResident: Math.round(
-          federalBudget.receiptsTotal / usPopulation,
-        ),
-        spendingPerResident: Math.round(
-          federalBudget.outlaysTotal / usPopulation,
-        ),
-      }
-    : undefined;
+// The nation's residents, as the budgets count them: every place's residents in its row.
+const usPopulation = Object.values(
+  budgetBases.places as unknown as Record<
+    string,
+    {
+      population2024?: number;
+      puertoRicoPopulation2025?: number;
+      islandAreaPopulation2020?: number;
+    }
+  >,
+).reduce(
+  (n, place) =>
+    n +
+    (place.population2024 ??
+      place.puertoRicoPopulation2025 ??
+      place.islandAreaPopulation2020 ??
+      0),
+  0,
+);
 const levelFigures: Record<string, unknown> = {};
 for (const gov of govs) {
   const rows = budgetsOf(api, gov.id)
@@ -482,17 +275,9 @@ for (const gov of govs) {
     taxesPerResident: Math.round(last.taxes),
     spendingPerResident: Math.round(last.spending),
     spreadShare: spread,
-    ...(gov.level === "federal" && publishedFederal
-      ? { published: publishedFederal }
-      : {}),
   };
 }
 perResidentFigures.everyLevel = levelFigures;
-// The federal level is now checked, no longer left out.
-const federalNote = notApplicable.findIndex((text) =>
-  text.startsWith("federal:"),
-);
-if (federalNote >= 0) notApplicable.splice(federalNote, 1);
 
 console.log(
   JSON.stringify({
@@ -502,10 +287,8 @@ console.log(
     start: world.start,
     state: stateKey,
     calendarSources: {
-      federal: `fiscal year ends ${federalEnd}`,
-      state: nasboStart
-        ? "NASBO Budget Processes (2021)"
-        : "public-budget-bases",
+      federal: "31 U.S.C. 1102",
+      state: "public-budget-bases",
       local: "Census 2024 unit files, local-fiscal-years.json",
     },
     adopted,
@@ -535,7 +318,6 @@ console.log(
       ]),
     ),
     perResident: perResidentFigures,
-    notApplicable,
     unchecked,
   }),
 );
@@ -546,5 +328,5 @@ if (failures.length || unchecked.length) {
       ...unchecked.map((text) => `unchecked mandatory clause: ${text}`),
     ].join("\n"),
   );
-  process.exit(exitCodeOf(failures, unchecked));
+  process.exit(1);
 }

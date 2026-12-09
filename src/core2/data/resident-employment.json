@@ -103,84 +103,9 @@
       "nationalEmployedParameter": "employment-age-75-employed"
     }
   ],
-  "countyAgeRows": [
-    {
-      "id": "acs-age-16",
-      "minimumAgeParameter": "employment-age-16-minimumAge",
-      "maximumAgeParameter": "employment-age-20-minimumAge"
-    },
-    {
-      "id": "acs-age-20",
-      "minimumAgeParameter": "employment-age-20-minimumAge",
-      "maximumAgeParameter": "employmentCountyAge22"
-    },
-    {
-      "id": "acs-age-22",
-      "minimumAgeParameter": "employmentCountyAge22",
-      "maximumAgeParameter": "employment-age-25-minimumAge"
-    },
-    {
-      "id": "acs-age-25",
-      "minimumAgeParameter": "employment-age-25-minimumAge",
-      "maximumAgeParameter": "employment-age-30-minimumAge"
-    },
-    {
-      "id": "acs-age-30",
-      "minimumAgeParameter": "employment-age-30-minimumAge",
-      "maximumAgeParameter": "employment-age-35-minimumAge"
-    },
-    {
-      "id": "acs-age-35",
-      "minimumAgeParameter": "employment-age-35-minimumAge",
-      "maximumAgeParameter": "employment-age-45-minimumAge"
-    },
-    {
-      "id": "acs-age-45",
-      "minimumAgeParameter": "employment-age-45-minimumAge",
-      "maximumAgeParameter": "employment-age-55-minimumAge"
-    },
-    {
-      "id": "acs-age-55",
-      "minimumAgeParameter": "employment-age-55-minimumAge",
-      "maximumAgeParameter": "employment-age-60-minimumAge"
-    },
-    {
-      "id": "acs-age-60",
-      "minimumAgeParameter": "employment-age-60-minimumAge",
-      "maximumAgeParameter": "employmentCountyAge62"
-    },
-    {
-      "id": "acs-age-62",
-      "minimumAgeParameter": "employmentCountyAge62",
-      "maximumAgeParameter": "employment-age-65-minimumAge"
-    },
-    {
-      "id": "acs-age-65",
-      "minimumAgeParameter": "employment-age-65-minimumAge",
-      "maximumAgeParameter": "employment-age-70-minimumAge"
-    },
-    {
-      "id": "acs-age-70",
-      "minimumAgeParameter": "employment-age-70-minimumAge",
-      "maximumAgeParameter": "employment-age-75-minimumAge"
-    },
-    {
-      "id": "acs-age-75",
-      "minimumAgeParameter": "employment-age-75-minimumAge"
-    }
-  ],
-  "countyCounts": {},
-  "countySource": {
-    "tag": "SOURCED",
-    "citation": "U.S. Census Bureau, 2020-2024 ACS 5-year table B23001, county rows: see resident-employment-counties.json (https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat).",
-    "asOf": "2024-12-31"
-  },
   "missingCountyScaleParameter": "openingMissingCountyEmploymentScale",
   "stopgapId": "SG-P8-resident-employment-proxy",
   "coverage": {
-    "acsEstimateStatus": "Every U.S. county and Puerto Rico municipio has its ACS 2020-2024 B23001 age rows in resident-employment-counties.json (3,222 rows, read from the key-free static table). Guam, the U.S. Virgin Islands, American Samoa and the Northern Mariana Islands have no ACS five-year table; their island-wide rows come from the 2020 Island Areas Censuses table PCT47 and are keyed by their state-equivalent codes (60, 66, 69, 78) in the same file. A county whose own cell for an age is empty still uses the explicit tunable proxy.",
-    "nationalApplicability": "National civilian noninstitutional age-cohort proxy does not establish local or territorial employment. Population-to-workplace and source-vintage application remain estimates.",
-    "olderAgeDenominator": "B23001 age 65+ has no distinct Armed Forces subtotal. Those observed rates use total age residents, not a claimed civilian-only denominator. Younger civilian totals subtract the actually reported sex-specific Armed Forces estimates."
-  },
-  "countyInputContract": "countyCounts[GEOID][ageRow.id] must contain valid source estimate strings civilianPopulation and employed. civilianPopulation is the pooled-sex age total minus the table reported armed-forces subtotal. Missing/suppressed cells are not zero; omit them and expose fallback. Older bins have no armed-forces branch in B23001. Metadata alone supplies no population/employed counts."
+    "nationalApplicability": "The nation's measured age pattern of employment (CPS 2019) is the relationship; the level is the world's own employment on its first day (worldEmploymentFactor). No place has a table of its own (owner, Dec 7, 2026: no real figures in the game)."
+  }
 }

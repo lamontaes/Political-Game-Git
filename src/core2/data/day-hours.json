@@ -1,0 +1,27 @@
+{
+  "about": "How long each of a person's own acts takes, by the act's effortParameter key (day-hours.ts actHours). An act's length is a share of the person's open day (the day less their sleep, their job's hours averaged over its week, and their own and their home's upkeep), leaned by their temperament toward the act's own kinds over the kinds named in overKinds, plus, for care, hours for the need of the person cared for. The shares and weights are strengths in parameters.json; nothing here is a survey's hours.",
+  "traitWeightParameter": "actLengthTraitWeight",
+  "traitStopgapId": "SG-TRAITS-act-length-weight",
+  "acts": {
+    "restHours": {
+      "openDayShareParameter": "restOpenDayShare",
+      "overKinds": ["engage", "commit"]
+    },
+    "socialHours": {
+      "openDayShareParameter": "socialOpenDayShare",
+      "overKinds": ["withdraw", "stay-quiet"]
+    },
+    "civicHours": {
+      "openDayShareParameter": "civicOpenDayShare",
+      "overKinds": ["withdraw", "stay-quiet"]
+    },
+    "lookupHours": {
+      "openDayShareParameter": "lookupOpenDayShare",
+      "overKinds": ["delay", "bend-rules"]
+    },
+    "careHours": {
+      "needHoursParameter": "careHoursAtFullNeed",
+      "overKinds": ["self-interest", "withdraw"]
+    }
+  }
+}
