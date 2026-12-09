@@ -31,6 +31,7 @@ import {
 } from "./offices-reads";
 import { isPublicFigure } from "./past-public";
 import { reachedBy } from "./modules/laws";
+import { SCANDAL_REPORTED } from "./modules/corruption";
 import { lawChain, LAWS_MODULE_ID } from "./modules/laws";
 import { stancesOf, viewOf, VIEWS_SPEAKER_KEY } from "./modules/views-reads";
 import { VIEWS_MODULE_ID } from "./modules/views-constants";
@@ -1247,6 +1248,17 @@ export function runDesk(
     if (
       (item.kind === "justice.charged" || item.kind === "press.exposed") &&
       item.subjectIds.some((id) => servesLocally(api, id))
+    )
+      return followers.length + ctx.countedFollowers(outlet);
+    // A report that an official living in town took a bribe (the corruption
+    // engine names the official it was offered to) is the town's business in
+    // the same way: it reached the wire and went unprinted behind laws and
+    // town halls, so nobody who knew the official read it (Meeteetse,
+    // Wyoming, and four more of eight drawn towns, seed f54fcb0fe1c46cd2).
+    if (
+      item.kind === SCANDAL_REPORTED &&
+      typeof item.facts?.officialId === "string" &&
+      inTown(item.facts.officialId)
     )
       return followers.length + ctx.countedFollowers(outlet);
     // The month's police log and the school year's results are the whole

@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -17,6 +18,7 @@ import {
   storiesHeard,
   storyOfReadEvent,
 } from "../../../src/core2/modules/news";
+import { followersOf, outletsHere } from "../../../src/core2/modules/press";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { variantArc, variantFamilies } from "../../../src/director/arc-variant";
@@ -90,6 +92,10 @@ const ADVICE_PINS = [
     start: "2025-11-10",
   },
 ] as const;
+/** Places drawn for the accusation before the test fails, naming each. */
+const ACCUSATION_DRAWS = 8;
+/** Days the player lives in town before the bribe, meeting people. */
+const SETTLE_DAYS = 120;
 const DAY_PATTERN =
   /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/;
 
@@ -113,19 +119,24 @@ function partyHasVeteran(core: CoreState): boolean {
 }
 
 describe("the political asks: a bribe in the press and a party that asks you to run", () => {
-  // Pinned to Adams, Massachusetts (seed f54fcb0fe1c46cd2, draw 2): the place
-  // where a reported bribe is printed and read inside the window and a reader
-  // who knows the official asks them (nothing here draws).
-  const accusationSeed = "f54fcb0fe1c46cd2";
-  it(`the accusation: a reader of the paper's story asks whether the reported bribe is true (Adams, Massachusetts, seed ${accusationSeed}:2)`, () => {
+  // Drawn from all 56 (drawn-place-tests). The scene needs a reader who knows
+  // the player and does not live with them (the row casts someone apart), and
+  // at the start a person knows only their household, so the player lives
+  // their first months in town before the bribe, as a player would, and a
+  // place where they still know no adult in town outside their home who
+  // follows a local outlet is passed over by name. It was pinned to Adams,
+  // Massachusetts until each world's history became its own (Dec 9, 2026),
+  // when no one tied to the player there offered a bribe any more.
+  const accusationSeed =
+    process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
+  it(`the accusation: a reader of the paper's story asks whether the reported bribe is true (seed ${accusationSeed})`, () => {
     setBookkeeping(false);
     const tried: string[] = [];
-    for (const attempt of [2]) {
-      const place = drawPlace(
-        `${accusationSeed}:${attempt}`,
-        "dead-kinds-accusation",
-      );
-      const where = `${place.name} (${place.key}), seed ${accusationSeed}:${attempt}`;
+    for (let attempt = 0; attempt < ACCUSATION_DRAWS; attempt += 1) {
+      const drawSeed =
+        attempt === 0 ? accusationSeed : `${accusationSeed}:${attempt}`;
+      const place = drawPlace(drawSeed, "dead-kinds-accusation");
+      const where = `${place.name} (${place.key}), seed ${drawSeed}`;
       const { core, director, playerId } = buildBenchWorld(
         place.seed,
         gameStartDate(),
@@ -136,14 +147,35 @@ describe("the political asks: a bribe in the press and a party that asks you to 
       core.focusPersonIds.add(me);
       director.watch(core, me);
       const book = director.ledger.people.get(me)!;
-      // The player's day starts, so the director reads them as the controlled person.
-      advancePlayerV1(core, {
-        controlledPersonId: me,
-        through: {
-          date: addDays(makeIsoDate(core.date), 1) as never,
-          minuteOfDay: P.zero,
-        },
+      // The player lives their first months in town, meeting people.
+      playThrough(
+        core,
+        director,
+        me,
+        addDays(makeIsoDate(core.date), SETTLE_DAYS),
+        () => false,
+      );
+      const self = core.people.get(me)!;
+      const outlets = new Set(
+        outletsHere(api)
+          .filter((outlet) => outlet.tier !== "national")
+          .flatMap((outlet) => followersOf(api, outlet.id)),
+      );
+      const readers = [...self.knownIds].filter((id) => {
+        const person = core.people.get(id);
+        return (
+          person?.alive === true &&
+          person.placeId === self.placeId &&
+          person.householdId !== self.householdId &&
+          outlets.has(id)
+        );
       });
+      if (!readers.length) {
+        tried.push(
+          `${where}: after ${SETTLE_DAYS} days the player knows no one outside their home who follows a local outlet`,
+        );
+        continue;
+      }
       // Briber candidates are people the player has a tie with (a tie that can
       // sour), the closest first.
       const tied = [...(core.relationshipsByPerson.get(me) ?? [])]
@@ -322,7 +354,12 @@ describe("the political asks: a bribe in the press and a party that asks you to 
           return true;
         },
       );
-      if (found) return;
+      if (found) {
+        process.stdout.write(
+          `accusation at ${where}; passed over: ${tried.join("; ") || "none"}\n`,
+        );
+        return;
+      }
       tried.push(
         `${where}: no accusation scene after ${reported}${skipped.length ? ` (${skipped.join("; ")})` : ""}`,
       );
@@ -330,7 +367,7 @@ describe("the political asks: a bribe in the press and a party that asks you to 
     throw new Error(
       `no accusation scene: ${tried.join("; ")} (seed ${accusationSeed})`,
     );
-  }, 55_000);
+  }, 1_200_000);
 
   it(`the advice: a seated officeholder of the party weighs in the day after a party asks the player to run (pinned: ${ADVICE_PINS.map((pin) => `${pin.name} ${pin.start}`).join("; ")})`, () => {
     setBookkeeping(false);
