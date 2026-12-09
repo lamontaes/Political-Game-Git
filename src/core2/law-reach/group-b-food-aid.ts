@@ -171,7 +171,20 @@ export function runFoodAid(
       const base = dollars * cents;
       const monthly = Math.round(base * line.level);
       if (head.named) {
-        want.set(`${gov.id}|${head.id}`, monthly);
+        // A stopped head is out of the assistance unit, so the rest's benefit
+        // is paid to the unit's eldest member still in it.
+        const payee = stopped.includes(head.id)
+          ? (facts.residents
+              .filter(
+                (r) =>
+                  r.householdId === head.householdId &&
+                  r.named &&
+                  !stopped.includes(r.id),
+              )
+              .sort((a, b) => b.age - a.age || a.id.localeCompare(b.id))[0]
+              ?.id ?? head.id)
+          : head.id;
+        want.set(`${gov.id}|${payee}`, monthly);
         // The maximum allotment is read here, where the household's benefit is set.
         recordApplied(api, {
           key: "snap-maximum",
