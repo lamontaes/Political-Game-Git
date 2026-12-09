@@ -5,10 +5,10 @@ area: elections
 kind: feature
 priority: 1
 size: L
-status: claimed
+status: in-pr
 standard: 2
 claimed-by: claude/project-thread-3rl6y0
-pr:
+pr: "#11613"
 after:
 blocked-on:
 lead: elections
