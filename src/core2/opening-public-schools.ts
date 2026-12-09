@@ -33,7 +33,7 @@ export interface PublicSchoolDistrictReceipt {
   unplacedWorkers: number;
   /** The town's residents' day's pay the district's teachers are paid from. */
   townEarningsDailyMinor: number;
-  /** The teachers that pay keeps, before the workers the opening couldn't place limit them. */
+  /** The teachers that pay keeps, before the workers the opening couldn't place and the town's children limit them. */
   teachersPaid: number;
 }
 
@@ -166,7 +166,9 @@ export function withPublicSchoolDistrict(input: CoreInput): {
         stableHash(`${data.version}:${input.seed}:${b.id}`),
       ),
     );
-  const teachers = candidates.slice(0, Math.min(wanted, unplaced));
+  // A district hires no more teachers than it has children to teach, so a
+  // town the records show with no school-age children hires none.
+  const teachers = candidates.slice(0, Math.min(wanted, unplaced, children));
   const townName = (input.placeMetadata?.placeName ?? "").split(",")[0]!.trim();
   const organizationId = `organization:public-schools:${town}`;
   const {
@@ -191,7 +193,7 @@ export function withPublicSchoolDistrict(input: CoreInput): {
       tag: "ESTIMATED",
       asOf: start,
       citation: data.citation,
-      estimatedFrom: `The town's residents' day's pay $${Math.round(earnings / p("minorPerDollar"))} × ${p("publicTeacherPayPerEarningsDollar")} public school pay per dollar earned / a teacher's day's pay $${Math.round(template.wageDailyMinor / p("minorPerDollar"))} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place; ${children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")}. Record shape copied from ${police.id}.`,
+      estimatedFrom: `The town's residents' day's pay $${Math.round(earnings / p("minorPerDollar"))} × ${p("publicTeacherPayPerEarningsDollar")} public school pay per dollar earned / a teacher's day's pay $${Math.round(template.wageDailyMinor / p("minorPerDollar"))} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place and to its ${children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")}. Record shape copied from ${police.id}.`,
     },
   };
   const jobs: JobInput[] = [];

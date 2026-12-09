@@ -50,7 +50,11 @@ describe(`the public school district in ${place.name}, ${place.state} (seed ${se
         ),
       );
     expect(receipt.teachers).toBe(
-      Math.min(receipt.teachersPaid, receipt.unplacedWorkers),
+      Math.min(
+        receipt.teachersPaid,
+        receipt.unplacedWorkers,
+        receipt.schoolAgeChildren,
+      ),
     );
     // A town the records show with no school-age children needs no teachers.
     if (!receipt.schoolAgeChildren) {
