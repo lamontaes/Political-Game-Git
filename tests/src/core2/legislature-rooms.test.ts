@@ -58,7 +58,7 @@ it("committees and caucuses are rooms of the sitting reader, and a day the playe
   const api = coreAPI(core);
   const seat = townSeats(api).find(
     (r) =>
-      r.office.level === "state" &&
+      r.office.kind === "legislature-upper" &&
       bodyOf(api, r.office.id) &&
       members(api, r.office.id).length >= 3 &&
       members(api, r.office.id).every((t) => t.personId),
