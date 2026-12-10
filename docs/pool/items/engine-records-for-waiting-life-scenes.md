@@ -19,7 +19,7 @@ source: added with npm run pool -- add
 
 **Rules.** Simulate it, don't ask (owner, Oct 24). No dice: a courtship or a homecoming follows from people's ties, traits and the law, never a roll. Sliding scales and causes. One rule, all 56 places. An effect is a read: the director's scene is the reader.
 
-**Done when.** For each record: a one-year buildBenchWorld run in a drawn place (place and seed printed) writes at least one, named by record id, and the director stages the waiting type from it (the reach report in src/director/reach.ts shows the type fired, citing that record).
+**Done when.** For each record: a one-year buildBenchWorld run in a drawn place (place and seed printed) writes at least one, named by record id, and the director stages the waiting type from it (the reach report in scripts/dialogue-batch/reach.ts shows the type fired, citing that record).
 
 **Files.** src/core2 (the owning engines), src/director/data/situation-types.json (the director lead adds each match)
 

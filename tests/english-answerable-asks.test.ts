@@ -8,7 +8,7 @@ import {
   answerableAsks,
   askClass,
   type FactPart,
-} from "../src/english/answerable-asks";
+} from "../scripts/english/answerable-asks";
 import bank from "../data/english/parts/scene-talk.json" with { type: "json" };
 import baseline from "./english-answerable-asks-baseline.json" with { type: "json" };
 import { buildTalks } from "./support/scene-talk-fixture";

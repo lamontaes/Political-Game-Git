@@ -131,7 +131,14 @@ describe("the executive's desk", () => {
         ageOnDate(core.people.get(row.holderId)!.birthDate, row.since),
         `${where} ${row.title}`,
       ).toBeGreaterThanOrEqual(18);
-      expect(row.reasons[0]!.candidateId).toBe(row.holderId);
+      // The appointer's first choice, or, where the council turned that one
+      // down, the next one it confirmed (appointments.ts nominateAndConfirm).
+      const ranked = row.reasons.findIndex(
+        (r) => r.candidateId === row.holderId,
+      );
+      expect(ranked, `${where} ${row.title}`).toBeGreaterThanOrEqual(0);
+      if (ranked > 0)
+        expect(row.confirmation?.confirmed, `${where} ${row.title}`).toBe(true);
       if (row.confirmation)
         expect(row.confirmation.yes).toBeGreaterThan(row.confirmation.no);
       // On the town government's payroll, or held unpaid where the post's budget line carries no wages.

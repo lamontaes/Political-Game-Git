@@ -33,4 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** gov-redistricting-engine-part-1-census-count-and-seats and gov-redistricting-engine-part-2-neighborhood-cvap-language.
 
-**Files.** src/districts/catalog.ts, src/districts/place-precinct-population.generated.json, src/core2/data/laws/reach-group-a.json
+**Files.** src/districts/catalog.ts, src/core2/data/laws/reach-group-a.json
+
+**Notes.** Dec 7: `src/districts/place-precinct-population.generated.json` (removed) was deleted because nothing read it (restore from aaad3897 if this work wants it back).

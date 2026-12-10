@@ -2087,25 +2087,43 @@ export function drawnResident(
  * A person drawn like a counted adult of the town aged between `ages` (inclusive): the first such
  * counted member of the place's counts is the template, and `salt` gives the same person each
  * time. Null when the counts hold no adult of that age (nobody is drawn). Nothing is stored until
- * the record is admitted.
+ * the record is admitted. `placeId` is where the person is to live: the counts also hold the
+ * places around the town, so the template is that place's own where it counts anyone of that
+ * age, and otherwise one from around it, who moves into the place (a tiny town whose few people
+ * are all its own officials still fills its posts).
  */
 export function drawnAdult(
   api: CoreAPI,
   salt: string,
   ages: readonly [number, number],
+  placeId?: string,
 ): ResidentHouseholdRecord | null {
   const store = residentsRuntime(api.state as CoreState)?.store;
   if (!store) return null;
-  for (const household of store.households) {
-    for (const member of store.countedMembers(household)) {
-      const birth = store.born[member];
-      if (birth === undefined) continue;
-      const age = ageOn(birth, api.state.date);
-      if (age < ages[0] || age > ages[1]) continue;
-      return drawnResident(api, household.id, store.ids[member]!, salt);
+  const template = (only: string | undefined) => {
+    for (const household of store.households) {
+      if (only !== undefined && household.placeId !== only) continue;
+      for (const member of store.countedMembers(household)) {
+        const birth = store.born[member];
+        if (birth === undefined) continue;
+        const age = ageOn(birth, api.state.date);
+        if (age < ages[0] || age > ages[1]) continue;
+        return { household: household.id, member: store.ids[member]! };
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  const like =
+    (placeId !== undefined && template(placeId)) || template(undefined);
+  if (!like) return null;
+  const record = drawnResident(api, like.household, like.member, salt);
+  if (!record || placeId === undefined || record.household.placeId === placeId)
+    return record;
+  return {
+    ...record,
+    household: { ...record.household, placeId: placeId as PlaceId },
+    people: record.people.map((p) => ({ ...p, placeId: placeId as PlaceId })),
+  };
 }
 
 /** Each state's or territory's people as the moves engine last read them from the country tier. */

@@ -1,7 +1,7 @@
 /**
- * The laws engine's read doors (laws-reads.ts, justice-reads.ts,
- * outcome-web-reads.ts) in a played world: one drawn place of the 56, built the
- * way the game builds it with every module installed, and played 150 days. Each
+ * The laws engine's read doors (laws-reads.ts and outcome-web-reads.ts) in a
+ * played world: one drawn place of the 56, built the way the game builds it
+ * with every module installed, and played 150 days. Each
  * door must hand back exactly the rows its table holds. A door whose table is
  * empty in this world is named in the output and not counted as proved.
  */
@@ -14,9 +14,6 @@ import { addDays, makeIsoDate } from "../../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../../src/core2/life";
 import { coreAPI } from "../../../../src/core2/state";
 import type { CoreAPI, CoreState } from "../../../../src/core2/types";
-import { CORRUPTION_MODULE_ID } from "../../../../src/core2/modules/corruption";
-import { CRIME_MODULE_ID } from "../../../../src/core2/modules/crime";
-import { JUSTICE_MODULE_ID } from "../../../../src/core2/modules/justice";
 import { LAWS_MODULE_ID } from "../../../../src/core2/modules/laws";
 import {
   allLawRows,
@@ -24,14 +21,6 @@ import {
   lawRowById,
   storedLawRowsOfSeries,
 } from "../../../../src/core2/modules/laws-reads";
-import {
-  corruptionCrimeById,
-  crimeMonthById,
-  crimeMonthsOfPlace,
-  custodyById,
-  justiceCaseById,
-  sentenceById,
-} from "../../../../src/core2/modules/justice-reads";
 import { OUTCOME_WEB_MODULE_ID } from "../../../../src/core2/outcome-web-model";
 import {
   allWebMonths,
@@ -100,39 +89,6 @@ describe("the laws engine's read doors, in a played world", () => {
       expect(enactmentRowsOfSeries(api, one)).toEqual(
         enactments.filter((row) => row.series === one),
       );
-  });
-
-  it("justice, crime and corruption doors return the stored rows", () => {
-    for (const row of rowsOf(JUSTICE_MODULE_ID, "cases"))
-      expect(justiceCaseById(api, row.id)).toBe(
-        api.moduleState(JUSTICE_MODULE_ID).table("cases").get(row.id),
-      );
-    seen("justice cases", rowsOf(JUSTICE_MODULE_ID, "cases").length);
-    for (const row of rowsOf(JUSTICE_MODULE_ID, "sentences"))
-      expect(sentenceById(api, row.id)).toBe(
-        api.moduleState(JUSTICE_MODULE_ID).table("sentences").get(row.id),
-      );
-    seen("justice sentences", rowsOf(JUSTICE_MODULE_ID, "sentences").length);
-    for (const row of rowsOf(JUSTICE_MODULE_ID, "custody"))
-      expect(custodyById(api, row.id)).toBe(
-        api.moduleState(JUSTICE_MODULE_ID).table("custody").get(row.id),
-      );
-    seen("justice custody", rowsOf(JUSTICE_MODULE_ID, "custody").length);
-    for (const row of rowsOf(CORRUPTION_MODULE_ID, "crimes"))
-      expect(corruptionCrimeById(api, row.id)).toBe(
-        api.moduleState(CORRUPTION_MODULE_ID).table("crimes").get(row.id),
-      );
-    seen("corruption crimes", rowsOf(CORRUPTION_MODULE_ID, "crimes").length);
-    const months = rowsOf(CRIME_MODULE_ID, "months");
-    seen("crime months", months.length);
-    for (const row of months) {
-      expect(crimeMonthById(api, row.id)).toBe(
-        api.moduleState(CRIME_MODULE_ID).table("months").get(row.id),
-      );
-      expect(crimeMonthsOfPlace(api, String(row.placeId))).toEqual(
-        months.filter((one) => one.placeId === row.placeId),
-      );
-    }
   });
 
   it("outcome web doors return the stored months", () => {

@@ -18,7 +18,7 @@ import {
   type LinePair,
   type LineRule,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import { follows, tableOf } from "../../../src/english/reply-follows";
 
 const piece = (key: string, text: string, move: string): RulePiece => ({
