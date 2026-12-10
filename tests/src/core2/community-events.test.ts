@@ -59,13 +59,16 @@ it("the table's rules give dates with no roll: a fixed date, a season's Saturday
 for (const type of ["hamlet", "town", "city"]) {
   it(`a played year of a drawn ${type} holds the table's events for its type: the held ones at open, the rest written on their dates (seed ${seed})`, () => {
     setBookkeeping(false);
+    // A place's type follows its size in the world it is drawn for (its own
+    // town century), so the draw and the world share one seed.
+    const worldSeed = `${seed}:community-events-${type}`;
     const place = drawPlace(
       seed,
       `community-events-${type}`,
-      (key) => communityPlaceType(key) === type,
+      (key) => communityPlaceType(key, worldSeed) === type,
     );
-    const where = `${place.name} (${place.key}), seed ${place.seed}, ${type}`;
-    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+    const where = `${place.name} (${place.key}), world seed ${worldSeed}, ${type}`;
+    const { core } = buildBenchWorld(worldSeed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
     });

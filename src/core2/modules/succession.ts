@@ -26,7 +26,12 @@ import { partySide } from "../party-sides";
 import { boardAppointer } from "../board-appointer";
 import { campaignParameter } from "../campaign-data";
 import { NATIVITY_FACT } from "./health";
-import { OFFICES_MODULE_ID, vacateSeat, type TermRow } from "./offices";
+import {
+  OFFICES_MODULE_ID,
+  termOnSeat,
+  vacateSeat,
+  type TermRow,
+} from "./offices";
 import {
   OFFICIALS_MODULE_ID,
   holderOf,
@@ -115,15 +120,6 @@ export const SUCCESSION_MODULE: CoreModule = {
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(SUCCESSION_MODULE_ID).table(name);
 
-function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  const term = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [seatId, "serving"])[0] as unknown as
-    TermRow | undefined;
-  return term ? holderOf(api, term) : null;
-}
-
 /** Why someone in the line can't serve today, or null when they can. */
 function cannotServe(api: CoreAPI, personId: string | null): string | null {
   if (!personId) return "no one holds it";
@@ -173,7 +169,8 @@ function nominate(
     readonly chambers: readonly string[];
   },
 ) {
-  const president = servingTerm(api, PRESIDENT_SEAT);
+  const serving = termOnSeat(api, PRESIDENT_SEAT);
+  const president = serving && holderOf(api, serving);
   if (!president?.personId) return null;
   const side = partySide(president.party);
   const party = president.party ?? null;
@@ -380,7 +377,8 @@ function holderIn(
   entry: LineEntry,
 ): { personId: string | null; party: string | null; seat: TermRow | null } {
   if (entry.kind === "office") {
-    const term = servingTerm(api, `seat:US:${entry.key}`);
+    const serving = termOnSeat(api, `seat:US:${entry.key}`);
+    const term = serving && holderOf(api, serving);
     return {
       personId: term?.personId ?? null,
       party: term?.party ?? null,

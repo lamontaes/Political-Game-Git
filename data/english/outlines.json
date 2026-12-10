@@ -1,6 +1,6 @@
 {
   "version": "outlines-v1",
-  "about": "One outline row per kind of text, read by the one planner (src/english/outline-planner.ts; words composer, units 3 and 6; the Story lead's brief, Nov 24, 2026). A row names its sections in order; each section offers shapes, and a shape is an order of moves, each worded from data/english/parts/outline.json. A move ending in '?' may be left out. A section's `when` facts must hold for it to be said; `joins` keeps it in the paragraph before; `camera` is where the picture is while it is said. Shapes are picked by the speaker's recorded traits (`pull`) among those whose `needs` hold; no shape is forced on every point (owner, Nov 23: 'this is all following the same grammatical pattern'). An address's `occasion` section says what the day is: the inaugural's oath or the election that hired the speaker, a yearly address's report of the state of the union or the state (the move `report`, whose pieces each kind's writer gates on the facts the plan holds: its kind of address, the year's story, the mood). The rows hold no sentence. `shortWhenSpent` names the slots a spent budget says by their short form (said-as.json slotAgain) instead of skipping the piece (Story Speeches and the CTO, Dec 2: \"the country\" for the nation's name); a slot is named only where its short form reads right in every kind of text. A row's `shortForms` gives its own short form for a spent slot, and the one it says where the slot's words end on a word (Story Speeches, Dec 2: the State of the State says \"the state\" after its budget of the state's name; a mayor's address says \"the town\", or \"the county\", \"the parish\" or \"the borough\" where the place is one).",
+  "about": "One outline row per kind of text, read by the one planner (src/english/outline-planner.ts; words composer, units 3 and 6; the Story lead's brief, Nov 24, 2026). A row names its sections in order; each section offers shapes, and a shape is an order of moves, each worded from data/english/parts/outline.json. A move ending in '?' may be left out. A section's `when` facts must hold for it to be said; `joins` keeps it in the paragraph before; `camera` is where the picture is while it is said. Shapes are picked by the speaker's recorded traits (`pull`) among those whose `needs` hold; no shape is forced on every point (owner, Nov 23: 'this is all following the same grammatical pattern'). An address's `occasion` section says what the day is: the inaugural's oath or the election that hired the speaker, a yearly address's report of the state of the union or the state (the move `report`, whose pieces each kind's writer gates on the facts the plan holds: its kind of address, the year's story, the mood). The rows hold no sentence. `shortWhenSpent` names the slots a spent budget says by their short form (said-as.json slotAgain) instead of skipping the piece (Story Speeches and the CTO, Dec 2: \"the country\" for the nation's name); a slot is named only where its short form reads right in every kind of text. A row's `shortForms` gives its own short form for a spent slot, and the one it says where the slot's words end on a word (Story Speeches, Dec 2: the State of the State says \"the state\" after its budget of the state's name; a mayor's address says \"the county\", \"the parish\" or \"the borough\" where the place is one, and skips the piece otherwise, since \"the town\" was no word for it).",
   "source": "docs/research/first-evening-2026-11-24.md",
   "shortWhenSpent": ["nation"],
   "kinds": {
@@ -522,7 +522,8 @@
       },
       "shortForms": {
         "realm-name": {
-          "said": "the state"
+          "said": "the state",
+          "fullAt": ["blessing", "long-view"]
         }
       },
       "sections": [
@@ -889,37 +890,8 @@
         },
         {
           "name": "body",
-          "shapes": ["next-then-voice", "voice-alone"]
-        }
-      ]
-    },
-    "news-roll-call-headline": {
-      "surface": "dialogue",
-      "sections": [
-        {
-          "name": "headline",
-          "required": true,
-          "shapes": ["headline"]
-        }
-      ]
-    },
-    "news-roll-call": {
-      "surface": "dialogue",
-      "budgets": {
-        "*": 2,
-        "sponsor": 1,
-        "voted-against": 1
-      },
-      "sections": [
-        {
-          "name": "lede",
-          "required": true,
-          "shapes": ["lede"]
-        },
-        {
-          "name": "body",
           "joins": true,
-          "shapes": ["margin-then-who-then-effect", "margin"]
+          "shapes": ["next-then-voice", "voice-alone"]
         }
       ]
     },
@@ -941,7 +913,6 @@
       },
       "shortForms": {
         "realm-name": {
-          "said": "the town",
           "endings": {
             "County": "the county",
             "Parish": "the parish",
@@ -1187,7 +1158,6 @@
       },
       "shortForms": {
         "realm-name": {
-          "said": "the town",
           "endings": {
             "County": "the county",
             "Parish": "the parish",
@@ -1432,6 +1402,61 @@
           "shapes": ["chapter-open-moved"]
         }
       ]
+    },
+    "floor-speech": {
+      "surface": "dialogue",
+      "budgets": {
+        "*": 3,
+        "presiding": 1,
+        "realm-name": 1,
+        "to": 1,
+        "theme-short": 1
+      },
+      "sections": [
+        {
+          "name": "greeting",
+          "required": true,
+          "camera": "salutation",
+          "shapes": ["greeting"]
+        },
+        {
+          "name": "theme",
+          "required": true,
+          "joins": true,
+          "camera": "country",
+          "shapes": [
+            "today-then-stand",
+            "stand-with-reason",
+            "question-then-answer",
+            "contrast-then-stand",
+            "stand-alone"
+          ],
+          "develop": ["stand-reason", "pledge"],
+          "least": {
+            "value": 2,
+            "tag": "TUNABLE",
+            "spread": [2, 3],
+            "checkedAgainst": "A House one-minute addresses the chair, makes one point and yields (CRS RL30135; src/director/data/speech-outlines.json `floor-speech`, 2 to 6 sentences): the point is two or three sentences, not an address's paragraph."
+          }
+        },
+        {
+          "name": "close",
+          "required": true,
+          "camera": "close",
+          "shapes": ["send-off-alone"]
+        }
+      ],
+      "terse": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-practical",
+        "personality-v1:facet-meticulous",
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-skeptical"
+      ],
+      "leastSentences": {
+        "value": 3,
+        "about": "TUNABLE: the shortest floor speech the planner tells: the chair addressed, the one point and the ask for the vote (a House one-minute, CRS RL30135; 2 to 6 sentences in src/director/data/speech-outlines.json `floor-speech`)."
+      }
     }
   },
   "shapes": {
@@ -1668,9 +1693,6 @@
     "voice-alone": {
       "moves": ["voice"]
     },
-    "margin": {
-      "moves": ["margin"]
-    },
     "said-then-mine": {
       "moves": ["stance", "said", "mine"],
       "needs": ["about"],
@@ -1732,9 +1754,6 @@
     "disaster-placed": {
       "moves": ["disaster", "disaster-meaning?", "disaster-help?"]
     },
-    "margin-then-who-then-effect": {
-      "moves": ["margin", "who?", "why?", "effect?"]
-    },
     "history-told": {
       "moves": ["history", "history-meaning?"]
     },
@@ -1749,6 +1768,10 @@
     },
     "families-told": {
       "moves": ["families", "families-turn?"]
+    },
+    "stand-alone": {
+      "moves": ["stand"],
+      "fallback": true
     }
   },
   "weights": {
@@ -1849,7 +1872,8 @@
           "state-of-the-union",
           "state-of-the-state",
           "town-address",
-          "campaign-speech"
+          "campaign-speech",
+          "floor-speech"
         ],
         "refusesWhen": "\\b(this|the) year\\b",
         "unless": [

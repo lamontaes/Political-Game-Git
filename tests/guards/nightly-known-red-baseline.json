@@ -1,6 +1,7 @@
 [
   "scripts/dialogue-batch/batch-three.test.ts",
   "scripts/law-wiring/check-levels.test.ts",
+  "tests/levers-and-powers-catalog.test.ts",
   "tests/src/bench/campaign-team.test.ts",
   "tests/src/bench/dev-acceptance.test.ts",
   "tests/src/bench/dev-run-year.test.ts",
@@ -66,7 +67,5 @@
   "tests/src/director/scene-says-past-its-opener.test.ts",
   "tests/src/director/talk-silence-heard.test.ts",
   "tests/src/director/tie-history-scenes.test.ts",
-  "tests/src/director/time-of-day.test.ts",
-  "tests/src/english/opening-speech-ties.test.ts",
-  "tests/levers-and-powers-catalog.test.ts"
+  "tests/src/director/time-of-day.test.ts"
 ]

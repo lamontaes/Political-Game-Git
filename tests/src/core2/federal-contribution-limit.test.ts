@@ -32,6 +32,7 @@ it(
         twoLevel: true,
       });
       const api = coreAPI(world.core);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const contests = api
         .moduleState("core2-elections-v1" as never)
         .table("contests")
@@ -44,13 +45,16 @@ it(
         (c) => c.family === "usHouse" || c.officeId.endsWith(":us-senate"),
       );
       expect(federalContest, "a federal contest in the opening").toBeDefined();
+      // The world opens with the limit its own century's Congresses set, in its own dollars.
       const start = lawInForce(api, SERIES);
-      expect(start.value).toBe(3500);
-      expect(
-        start.levels.find((l) => l.level === "federal")?.row?.terms,
-      ).toBeDefined();
+      const opening = start.levels.find((l) => l.level === "federal")?.row;
+      expect(opening?.value, where).toBeGreaterThan(0);
+      expect(opening?.terms?.centuryRecordIds, where).toContain(
+        "century:amount:US:campaign-contribution-limit",
+      );
       const before = contributionLimit(api, federalContest!.id);
-      expect(before.minor).toBe(350_000);
+      expect(before.minor, where).toBe(opening!.value! * 100);
+      expect(before.law?.id, where).toBe(opening!.id);
       const federal = lawChain(api).levels.find((l) => l.level === "federal")!;
       // Congress lowers it to a thousand dollars an election.
       enactLaw(api, {
@@ -65,7 +69,7 @@ it(
       });
       advanceCore(world.core, addDays(makeIsoDate(api.state.date), 3));
       const after = contributionLimit(api, federalContest!.id);
-      expect(after.minor).toBe(100_000);
+      expect(after.minor, where).toBe(100_000);
       expect(
         billCatalog(api, "federal", "US")
           .flatMap((s) => s.topics.flatMap((t) => t.policies))

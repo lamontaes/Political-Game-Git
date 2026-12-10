@@ -6,12 +6,12 @@
  * the state's law gives the power, with no hand call; the declaration cites a
  * disaster record from the disasters engine and the state's researched power,
  * and the state's budget line moves by its share of the non-federal cost of
- * the aid FEMA obligated, recorded with the declaration. A random place from
- * all 56 whose county has a disaster with aid to come.
+ * the federal aid the world's disaster record gives, recorded with the
+ * declaration. A random place from all 56 whose county's exposure builds a
+ * disaster within the horizon.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -20,10 +20,7 @@ import {
   BUDGETS_MODULE_ID,
   governments,
 } from "../../../src/core2/modules/budgets";
-import {
-  federalAidFor,
-  townDisasters,
-} from "../../../src/core2/modules/disasters";
+import { federalAidFor } from "../../../src/core2/modules/disasters";
 import {
   declareEmergency,
   emergencyPower,
@@ -32,37 +29,39 @@ import {
 import { memberKey } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+} from "../../support/town-disasters";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const MONTHS = 18;
 
 it("moves the state's budget line by the declaration's share of the non-federal cost", () => {
   const tried: string[] = [];
-  for (let draw = 0; draw < 30; draw += 1) {
-    const place = drawPlace(`${seed}:${draw}`, "declare-emergency");
+  for (let draw = 0, skip = 0; draw < 12; draw += 1) {
+    const town = drawStruckTown(seed, "declare-emergency", {
+      months: MONTHS,
+      maxDraws: 2000,
+      skip,
+    });
+    skip = town.draw + 1;
+    const place = town.place;
     const world = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
     });
-    tried.push(`${place.name} (${place.key})`);
+    tried.push(town.where);
     const core = world.core;
     const api = coreAPI(core);
-    const horizon = addDays(makeIsoDate(core.date), 700);
-    const ahead = townDisasters(api)
-      .filter(
-        (row) =>
-          row.begins > core.date &&
-          row.begins < horizon &&
-          federalAidFor(api, row.number) > 0,
-      )
-      .sort((a, b) => a.begins.localeCompare(b.begins))[0];
-    const governor = townSeats(api).find(
-      (s) => s.office.kind === "governor",
-    )?.holder;
-    if (!ahead || !governor || !emergencyPower(api)) continue;
-    const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
+    const sittingGovernor = () =>
+      townSeats(api).find((s) => s.office.kind === "governor")?.holder;
+    if (!sittingGovernor() || !emergencyPower(api)) continue;
+    const ahead = playToTownDisaster(core, MONTHS + 3, town.where);
+    const where = town.where;
     // The governor is not the player here: the engine answers the disaster
     // the day it is recorded (world-governor-declares-emergency-in-play).
-    expect(memberKey(governor), where).not.toBe(core.playerId);
+    expect(memberKey(sittingGovernor()!), where).not.toBe(core.playerId);
     const state = governments(api).find((g) => g.level === "state")!;
     const spending = (): number =>
       (
@@ -77,9 +76,18 @@ it("moves the state's budget line by the declaration's share of the non-federal 
       )
         .filter((row) => row.id.startsWith(`budget:${state.id}:`))
         .reduce((sum, row) => sum + (row.spendingMinor.otherPrograms ?? 0), 0);
-    advanceCore(core, addDays(makeIsoDate(ahead.begins), -1));
+    const eve = addDays(makeIsoDate(ahead.begins), -1);
+    if (eve > core.date) advanceCore(core, eve);
     const before = spending();
     advanceCore(core, addDays(makeIsoDate(ahead.begins), 1));
+    // The aid the world's record gives on the day it begins.
+    if (federalAidFor(api, ahead.number) <= 0) {
+      tried.push(`${where}: disaster ${ahead.number} damaged no owned home`);
+      continue;
+    }
+    // Whoever holds the office on the day it begins (an election may have
+    // seated another since the world opened).
+    const governor = sittingGovernor()!;
     const hazard = [...core.durableLog.values()].find(
       (row) =>
         row.kind === "hazard.disaster" &&
@@ -128,5 +136,7 @@ it("moves the state's budget line by the declaration's share of the non-federal 
     );
     return;
   }
-  throw new Error(`No drawn state had a disaster to come: ${tried.join("; ")}`);
+  throw new Error(
+    `No drawn town had a governor's disaster to answer: ${tried.join("; ")}`,
+  );
 }, 3_600_000);

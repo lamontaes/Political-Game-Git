@@ -1,37 +1,15 @@
 {
   "version": "speech-outlines-v1",
-  "about": "One outline row per kind of speech, read by the one planner every speech goes through (src/director/speech-outline.ts; words composer, unit 3, docs/design/words-composer.md). A row says the sections in order, which are required, how many points and asks the theme carries, whether the asks are numbered, and whether the speech may tell the past year as the speaker's own record. Sections: `salutation` (the people acknowledged, one sentence of its own), `occasion` (why we are here; `oath` in an inaugural), `creed` (what the speaker believes, and unity with those who voted otherwise), `history` (the day in the long story), `theme` (the theme's point, one paragraph in order: its context from the world's records, what that has meant for people, the year's claim where the speaker governed it, the speaker's stand, then the ask, plainly for or against, to the level that can act; a theme makes `points` of them at most and `leastPoints` at least, or the speech is not given), `people` (the people met), `states` (the turn to the states, with no federal ask), `call` (what the speaker asks of the people), `hope`, `families`, `close`. A section in `asides` is said only when the speaker's traits pull for it (opening-address.json `asides`). The rows hold no sentence: the words are the opening-speech bank's. ESTIMATED from the pages read in docs/research/speech-structure-2026-11-12.md: real inaugurals give no numbered ask list and no last-year record (Bush 2001, Biden 2021); a State of the Union moves each point context, stand, ask and numbers its asks (Biden 2022); a State of the State and a State of the City do the same at their level (Polis 2024, Ginther 2024); speech courses keep one theme with about three points.",
+  "about": "One planning row per kind of speech, read by the one planner every speech goes through (src/director/speech-outline.ts; words composer, unit 3, docs/design/words-composer.md): how many points and asks the theme carries (a theme makes `points` of them at most and `leastPoints` at least, or the speech is not given), whether the asks are numbered, whether the speech may tell the past year as the speaker's own record, and the minute of the day it is given. A row's sections, their order and their words are the kind's row in data/english/outlines.json, told by the one outline planner (src/english/outline-planner.ts). ESTIMATED from the pages read in docs/research/speech-structure-2026-11-12.md: real inaugurals give no numbered ask list and no last-year record (Bush 2001, Biden 2021); a State of the Union moves each point context, stand, ask and numbers its asks (Biden 2022); a State of the State and a State of the City do the same at their level (Polis 2024, Ginther 2024); speech courses keep one theme with about three points.",
   "tag": "ESTIMATED",
   "source": "docs/research/speech-structure-2026-11-12.md",
   "kinds": {
     "inaugural": {
-      "bank": "inaugural",
-      "register": "inaugural",
       "level": "federal",
-      "sections": [
-        "salutation",
-        "occasion",
-        "creed",
-        "history",
-        "theme",
-        "people",
-        "states",
-        "call",
-        "hope",
-        "families",
-        "close"
-      ],
-      "required": ["salutation", "theme", "close"],
-      "asides": ["history", "people", "call", "hope"],
       "points": 3,
       "asks": 2,
       "numberedAsks": false,
       "ownRecord": false,
-      "sentences": {
-        "value": 18,
-        "spread": "12 to 26",
-        "note": "Real inaugurals run about 1,400 to 2,400 words; the game's paragraph-per-Continue address keeps the shape at a third of that."
-      },
       "leastPoints": 1,
       "minute": {
         "value": 720,
@@ -41,30 +19,11 @@
       }
     },
     "state-of-the-union": {
-      "bank": "state-of-the-union",
-      "register": "state-of-the-union",
       "level": "federal",
-      "sections": [
-        "salutation",
-        "occasion",
-        "theme",
-        "people",
-        "states",
-        "call",
-        "hope",
-        "close"
-      ],
-      "required": ["salutation", "theme", "close"],
-      "asides": ["people", "call", "hope"],
       "points": 3,
       "asks": 3,
       "numberedAsks": true,
       "ownRecord": true,
-      "sentences": {
-        "value": 20,
-        "spread": "14 to 30",
-        "note": "A State of the Union runs 5,000 to 7,000 words; the game keeps its order at a small share of that."
-      },
       "leastPoints": 1,
       "minute": {
         "value": 1260,
@@ -75,21 +34,11 @@
       }
     },
     "state-of-the-state": {
-      "bank": "state-of-the-state",
-      "register": "state-of-the-state",
       "level": "state",
-      "sections": ["salutation", "occasion", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
       "points": 3,
       "asks": 2,
       "numberedAsks": false,
       "ownRecord": true,
-      "sentences": {
-        "value": 12,
-        "spread": "8 to 18",
-        "note": "Shorter than the President's: a governor's address is about a third as long as a State of the Union (Polis 2024)."
-      },
       "leastPoints": 1,
       "minute": {
         "value": 720,
@@ -100,21 +49,11 @@
       }
     },
     "town-address": {
-      "bank": "town-address",
-      "register": "town-address",
       "level": "city",
-      "sections": ["salutation", "occasion", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
       "points": 3,
       "asks": 2,
       "numberedAsks": false,
       "ownRecord": true,
-      "sentences": {
-        "value": 10,
-        "spread": "6 to 16",
-        "note": "A State of the City gives three or four points (Ginther 2024)."
-      },
       "leastPoints": 1,
       "minute": {
         "value": 1110,
@@ -124,94 +63,20 @@
         "note": "The minute of the day the address is given, which decides whether its close may say good night (rule 141: a scene's time words come from the event's own hour)."
       }
     },
-    "campaign": {
-      "bank": "campaign-speech",
-      "register": "campaign",
+    "campaign-speech": {
       "level": null,
-      "sections": ["salutation", "occasion", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
       "points": 2,
       "asks": 1,
       "numberedAsks": false,
       "ownRecord": false,
-      "sentences": {
-        "value": 6,
-        "spread": "4 to 10",
-        "note": "A stump speech is short and repeated at every stop (Wikipedia, Stump speech): the place greeted, the office sought and the theme, two points from what the candidate runs on (campaign-stances.ts candidatePlatform), the ask for the vote."
-      },
       "leastPoints": 1
     },
-    "floor": {
-      "bank": "floor-speech",
-      "register": "floor",
+    "floor-speech": {
       "level": null,
-      "sections": ["salutation", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
       "points": 1,
       "asks": 1,
       "numberedAsks": false,
       "ownRecord": false,
-      "sentences": {
-        "value": 4,
-        "spread": "2 to 6",
-        "note": "A House one-minute addresses the chair, makes one point and yields (CRS RL30135): a member's floor speech on the measure before the body makes its one point and asks the members for their vote."
-      },
-      "leastPoints": 1
-    },
-    "victory": {
-      "bank": null,
-      "register": "election-night",
-      "level": null,
-      "sections": ["salutation", "creed", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
-      "points": 1,
-      "asks": 0,
-      "numberedAsks": false,
-      "ownRecord": false,
-      "sentences": {
-        "value": 5,
-        "spread": "3 to 8",
-        "note": "Thanks, what the win is for, unity with those who voted otherwise, close."
-      },
-      "leastPoints": 1
-    },
-    "concession": {
-      "bank": null,
-      "register": "election-night",
-      "level": null,
-      "sections": ["salutation", "creed", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
-      "points": 1,
-      "asks": 0,
-      "numberedAsks": false,
-      "ownRecord": false,
-      "sentences": {
-        "value": 4,
-        "spread": "2 to 7",
-        "note": "Defeat and congratulations, thanks, a call to unite, the cause carried on (Wikipedia, Concession (politics))."
-      },
-      "leastPoints": 1
-    },
-    "swearing-in": {
-      "bank": null,
-      "register": "inaugural",
-      "level": null,
-      "sections": ["salutation", "occasion", "theme", "close"],
-      "required": ["salutation", "close"],
-      "asides": [],
-      "points": 1,
-      "asks": 0,
-      "numberedAsks": false,
-      "ownRecord": false,
-      "sentences": {
-        "value": 5,
-        "spread": "3 to 8",
-        "note": "An inaugural at small scale: thanks, the oath's meaning, one charge, close."
-      },
       "leastPoints": 1
     }
   },
@@ -368,56 +233,6 @@
       "personality-v1:facet-mediating"
     ]
   },
-  "pointShapes": {
-    "about": "The shapes a speech's point may take (owner, Nov 8: \"almost all of them feel the exact same\"; Nov 14: \"they all follow the very same format\", so a shape that only reorders another's moves, as figure-first did context-first's, was deleted on Nov 17; the words lead, Nov 12: \"A point has several shapes\"). Each lists its moves in order; `figure` stands for the figure's sentences (context, what it has meant, the speaker's own record, and the sentence that ties it to the question), said only where the question's row lets the speaker's side use a measure. A condition comes before its answer (the words lead, Nov 14, rule 44): no shape puts how it stands, the figure or the question after the ask. A speech's points take the shapes in the order the speaker's traits pull hardest (`pull`, the summed facets), one shape per point, so no two points of a speech share one; ties go by the shape's name. No roll. The figure's tie names no question, so the ask after it names the question once. The question-first shape asks the audience about how things stand (\"Is it fair that ...?\"), so it names no question and says no separate today sentence. Where a belief goes is `beliefJoins`, one join to a point, in order.",
-    "shapes": {
-      "context-first": {
-        "typical": {
-          "value": 0.297,
-          "tag": "ESTIMATED",
-          "spread": "0.1 to 0.3 either way by place",
-          "note": "The average of this shape's summed facets over 2,920 people drawn in three places; a speaker's pull is read against it, so a shape whose facets run high in everyone does not lead for half the speakers."
-        },
-        "moves": ["today", "figure", "ask"],
-        "pull": [
-          "personality-v1:facet-analytical",
-          "personality-v1:facet-studious",
-          "personality-v1:facet-practical",
-          "personality-v1:facet-guarded"
-        ]
-      },
-      "question-first": {
-        "typical": {
-          "value": -0.22,
-          "tag": "ESTIMATED",
-          "spread": "0.1 to 0.3 either way by place",
-          "note": "The average of this shape's summed facets over 2,920 people drawn in three places; a speaker's pull is read against it, so a shape whose facets run high in everyone does not lead for half the speakers."
-        },
-        "moves": ["question", "figure", "ask"],
-        "pull": [
-          "personality-v1:facet-dramatic",
-          "personality-v1:facet-charming",
-          "personality-v1:facet-excitable",
-          "personality-v1:facet-imaginative"
-        ]
-      },
-      "plain-first": {
-        "typical": {
-          "value": -0.228,
-          "tag": "ESTIMATED",
-          "spread": "0.1 to 0.3 either way by place",
-          "note": "The average of this shape's summed facets over 2,920 people drawn in three places; a speaker's pull is read against it, so a shape whose facets run high in everyone does not lead for half the speakers."
-        },
-        "moves": ["today", "ask"],
-        "pull": [
-          "personality-v1:facet-blunt",
-          "personality-v1:facet-assertive",
-          "personality-v1:facet-informal",
-          "personality-v1:facet-argumentative"
-        ]
-      }
-    }
-  },
   "themeNames": {
     "about": "A speech's theme said as people say it, by the question family (the principle both sides argue from). TUNABLE wording, checked by reading the composed addresses.",
     "transit": "how people get around",
@@ -533,7 +348,7 @@
     ]
   },
   "themeShort": {
-    "about": "A theme said short, for a frame that names it after the speech has said it in full (a close): at most themeShortWords words (src/director/speech-closes-fit.test.ts). TUNABLE wording, checked by reading the closes.",
+    "about": "A theme said short, for a frame that names it after the speech has said it in full (a close). TUNABLE wording, checked by reading the closes.",
     "transit": "getting around",
     "taxes": "taxes",
     "health": "health care",
@@ -563,7 +378,6 @@
     "nation-full": "the United States"
   },
   "todaySlots": ["", "-second", "-third"],
-  "todaySlotsAbout": "The slot endings of the first, second and third wordings of how a question stands today ({today}, {today-second}, {today-third}); a slot name holds no digit, so the bank test's no-figure check reads its text. A fourth wording is not offered: the bank says three.",
   "pastWords": [
     "went",
     "rose",
@@ -586,10 +400,6 @@
     "shrank",
     "got"
   ],
-  "themeShortNoOn": {
-    "about": "Themes whose short name does not read after \"On\" (the words lead, Nov 14, round 4): a close for one of them says no theme tag. A tag (\"On X, ...\") is said at most once in an address, so a close that follows a meaning line says none either.",
-    "themes": ["safety-net"]
-  },
   "themeShortPlural": {
     "about": "Themes whose short name is plural (\"hard times\", \"taxes\"): the fact theme-short-plural is set with them, so a line whose verb agrees with {theme-short} is written for one number or the other (the pre-grade of Nov 24: \"If hard times matters\").",
     "themes": [
@@ -602,12 +412,6 @@
       "guns",
       "elections"
     ]
-  },
-  "themeShortWords": {
-    "value": 3,
-    "tag": "TUNABLE",
-    "spread": "2 to 4",
-    "note": "The most words a theme takes in a close frame; a longer name breaks the frame (\"On how we keep people safe and treat them fairly, ... has waited long enough\")."
   },
   "measureWords": {
     "about": "What a body passes, by the form its measures take (src/core2/legislature-bill-form.ts formKindOf): a legislature or Congress passes bills for acts, a town, township or county body ordinances (line rule body-named-as-place-names-it).",

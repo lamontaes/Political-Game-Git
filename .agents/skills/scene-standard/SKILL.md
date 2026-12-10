@@ -12,6 +12,8 @@ description: >
 
 # Scenes to the Wildermyth standard
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **Look first:** run the `look-first` search before building, fixing, filing or asking; a found ruling is built and cited, never asked again.
 
 Owner, Oct 24: scenes "that come out of what is actually happening in the world, narrated into a moment, played out with real dialogue and choices, the outcome back into the game." Owner, Oct 26, after a full year of play: "the biggest problem [is] words and scenes." These rules come from Wildermyth's own event files (studied Oct 26; summary in `docs/design/references/wildermyth-patterns.md`) and from what failed on screen that day.

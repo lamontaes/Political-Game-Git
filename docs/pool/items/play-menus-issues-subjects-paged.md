@@ -19,7 +19,7 @@ claimed-at: 2026-10-29T23:33:20.089Z
 
 **Rules.** Screen to mock: the cards follow the Oct 14 Issues mock and the shared kit parts (rail, plate, pager), never a one-off renderer. Replace, never layer: the column layout for Issues is deleted. One rule, all 56 places: subjects and cards come from the law records of the drawn place, never a named state.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, a browser check opens every subject on the Issues rail and finds its cards with the panel not scrolling, collects every card on every page, opens a law's page, and passes; screenshots beside the mock and the old screen land in `docs/play-first/shots/play-menus-issues/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, a browser check opens every subject on the Issues rail and finds its cards with the panel not scrolling, collects every card on every page, opens a law's page, and passes; screenshots beside the mock and the old screen land in `docs/play-first/shots/play-menus-issues/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 

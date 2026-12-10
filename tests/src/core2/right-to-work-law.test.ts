@@ -11,7 +11,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { enactLaw, lawChain, yesLevels } from "../../../src/core2/modules/laws";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { rightToWorkRow } from "../../../src/core2/law-reach/group-a-union";
-import { membershipPoints } from "../../../src/core2/right-to-work-dues";
+import { membershipChange } from "../../../src/core2/right-to-work-dues";
 import { reachParameter } from "../../../src/core2/law-reach/group-a-records";
 
 const question = "us-policy-positions:labor-workforce.right-to-work";
@@ -87,7 +87,7 @@ it("lowers union dues as membership falls after the law, and raises them back on
         expect(playedRepeal.lawId, where).not.toMatch(/^law:.*test:rtw:/);
         expect(yesLevels(api, question).length > 0, where).toBe(false);
         if (playedRepeal.baseline === 0)
-          expect(playedRepeal.startPoints, where).toBeLessThan(0);
+          expect(playedRepeal.startShare, where).toBeLessThan(0);
         const atPlayedRepeal = new Map(
           dues().map((f) => [f.id, f.amountMinor]),
         );
@@ -118,11 +118,11 @@ it("lowers union dues as membership falls after the law, and raises them back on
       }
       const row = rightToWorkRow(api);
       expect(row, `${where}: no row`).not.toBeNull();
-      const points = membershipPoints(row!, core.date);
+      const points = membershipChange(row!, core.date);
       if (row!.baseline === 0) {
         expect(points, where).toBeLessThan(0);
         expect(points, where).toBeGreaterThan(
-          -reachParameter("rightToWorkMembershipPoints"),
+          -reachParameter("rightToWorkMembershipShare"),
         );
         for (const flow of dues())
           expect(flow.amountMinor, `${where}: ${flow.id}`).toBeLessThan(

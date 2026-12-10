@@ -3,7 +3,7 @@
   "source": {
     "tag": "SOURCED",
     "asOf": "2026-10-12",
-    "citation": "FDIC Summary of Deposits, June 30, 2026 (county branch deposits); FDIC call reports, June 30, 2026 (small-bank shapes); BEA CAINC1 2024 county population."
+    "citation": "FDIC call reports, June 30, 2026 (small-bank shapes); the bank's deposits are the banked share of the cash the world's own households and businesses hold (parameter creditDepositShareOfCash)."
   },
   "bankKind": "bank",
   "bankNamePattern": "{place} Community Bank",

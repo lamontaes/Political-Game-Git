@@ -55,7 +55,7 @@ function randomPlace(salt: string) {
   return pick(places, `${salt}:place`);
 }
 const councilOf = (placeKey: string) =>
-  localOfficesForPlace(placeKey).find((o) => o.kind === "council");
+  localOfficesForPlace(placeKey, seed).find((o) => o.kind === "council");
 
 describe("council election method", () => {
   it("adds up for every active municipal government; a council with no record is estimated at large", () => {

@@ -10,7 +10,8 @@ import { ENCOUNTERS } from "../../../src/core2/encounters";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { parameter } from "../../../src/core2/parameters";
 import { buildPopulation } from "../../../src/core2/population";
-import { resolveOperation } from "../../../src/core2/state";
+import { coreAPI, resolveOperation } from "../../../src/core2/state";
+import { actHours } from "../../../src/core2/day-hours";
 import type { CoreModule } from "../../../src/core2/types";
 import research from "../../../data/research/people/contact-frequency-by-tie.json" with { type: "json" };
 
@@ -124,7 +125,15 @@ describe(`meeting people over ${DAYS} days in ${input.placeMetadata?.placeName} 
   });
 
   it("grows at least one tie closer than when it began", () => {
-    const first = levelFromHours(p, p("socialHours"));
+    // One visit's worth of time together, at the player's own visit length.
+    const first = levelFromHours(
+      p,
+      actHours(
+        coreAPI(core),
+        core.people.get(player.id)!,
+        core.data.actions.find((row) => row.effect === "contact")!,
+      ),
+    );
     const grown = [...(core.relationshipsByPerson.get(player.id) ?? [])]
       .map((id) => core.relationships.get(id)!)
       .filter((row) => row.kind !== CLOSENESS.familyKind && row.level > first);
@@ -156,7 +165,12 @@ describe(`meeting people over ${DAYS} days in ${input.placeMetadata?.placeName} 
     const gss = research.sources.find(
       (row) => row.id === "gss-social-evening",
     )!;
-    const perYear = CLOSENESS.visitsPerYearByCategory.values;
+    // Visits a year for each GSS answer: almost daily as five a week, once or
+    // twice (or several times) a week as two a week, several times a month as
+    // two and a half a month, about once a month as twelve a year, several
+    // times a year as four, about once a year as one, never as none. A
+    // reading of the survey's categories for this band, never a game value.
+    const perYear = [260, 104, 30, 12, 4, 1, 0];
     // The answer at a given share of people with such relatives.
     const quantile = (row: { percent: number[] }, share: number) => {
       const total = row.percent.reduce((sum, value) => sum + value, 0);

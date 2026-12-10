@@ -6,6 +6,18 @@ import type { CoreAPI, CoreState } from "./types";
 
 export const SCHOOL_MODULE_ID = "core2-school-days-v1";
 
+/** The outcomes the engine decides (and, for spending, records), by name. */
+export const SCHOOL_MEASURE = {
+  math: "school.math-proficient-pct",
+  reading: "school.reading-proficient-pct",
+  graduation: "school.graduation-pct",
+  spending: "school.spending-per-student",
+  /** Of a graduating class, the share who enroll in college; the engine's own record, not an outcome the web keeps. */
+  enrollment: "school.college-enrollment-pct",
+  /** The web's college completion outcome: the engine multiplies each enrolled graduate's completion rate by its factor. */
+  college: "school.college-completion-pct",
+} as const;
+
 /** One place's measure for one school year (percent for a share, dollars for spending). */
 export interface SchoolMeasureRow {
   readonly id: string;

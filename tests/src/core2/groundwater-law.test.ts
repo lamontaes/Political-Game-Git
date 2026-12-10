@@ -15,14 +15,15 @@ import {
   lawInForce,
 } from "../../../src/core2/modules/laws";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import { limitOutsideSales } from "../../../src/core2/residents-economy";
 import type { CoreState } from "../../../src/core2/types";
 
 const question =
   "us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal";
 /**
- * Draws are screened against the state's researched starting answer, the row
+ * Draws are screened against the state's answer as the world's own century
+ * left it, the row
  * the laws engine puts in force at the opening (modules/laws.ts), before any
  * is opened; at most OPENED screened places are opened. In measured runs 3 of
  * 9 opened places had no farm selling outside, so 12 all passed over comes
@@ -30,8 +31,8 @@ const question =
  */
 const DRAWS = 2000;
 const OPENED = 12;
-const startsWithLimit = (stateKey: string): boolean =>
-  POLICY_QUESTIONS[question]?.answers[stateKey]?.answer === "yes";
+const startsWithLimit = (worldSeed: string, stateKey: string): boolean =>
+  centuryLaw(worldSeed, stateKey, question)?.value === 1;
 
 /** The town's open farms that sell outside it, as the world opens. */
 function farmsSellingOutside(core: CoreState, town: string): string[] {
@@ -65,7 +66,7 @@ it("reads withdrawal law at farm production and removes its limit on repeal", ()
       if (opened >= OPENED) break;
       const draw =
         named ?? drawPlace(`${base}:${attempt}`, "session-a-groundwater");
-      if (!named && !startsWithLimit(draw.state)) continue;
+      if (!named && !startsWithLimit(draw.seed, draw.state)) continue;
       opened += 1;
       const where = `${draw.name} (${draw.key}), seed ${draw.seed}`;
       const { core } = buildBenchWorld(draw.seed, gameStartDate(), {

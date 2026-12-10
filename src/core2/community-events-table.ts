@@ -6,7 +6,7 @@
  */
 import table from "./data/world/community-events.json" with { type: "json" };
 import { corePlaceByKey } from "./place-lookup";
-import { publishedPlaceReferencePopulation } from "./gov-rules/place-population";
+import { placeReferencePopulation } from "./gov-rules/place-population";
 
 export interface CommunityEvent {
   readonly id: string;
@@ -29,12 +29,12 @@ export function communityPlaceTypeForPopulation(population: number): string {
 }
 
 /**
- * The type of a place by key. A place the Census holds no count for reads as
- * the smallest type (an estimate, never unknown).
+ * The type of a place by key, from the size its own century grew it to in this
+ * world (seed). A place with no town of its own reads as the smallest type.
  */
-export function communityPlaceType(placeKey: string): string {
+export function communityPlaceType(placeKey: string, seed: string): string {
   const geoid = corePlaceByKey(placeKey)?.sourceGeoid;
-  const known = geoid ? publishedPlaceReferencePopulation(geoid) : null;
+  const known = geoid ? placeReferencePopulation(geoid, seed) : null;
   return communityPlaceTypeForPopulation(known?.value ?? 0);
 }
 
