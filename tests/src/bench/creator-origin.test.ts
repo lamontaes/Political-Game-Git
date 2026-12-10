@@ -86,8 +86,11 @@ it("a chosen look's family shares its origin", () => {
     const members = core.households.get(player.householdId)!.memberIds;
     const seen: string[] = [];
     let blood = 0;
-    const originOf = (id: string) => core.people.get(id)!.looks!.origin!;
-    const parents = parentsOf(core, me);
+    // A parent who lives elsewhere may be a counted resident, kept by id with
+    // no record of their own yet: their origin is not on file, and the family
+    // is worked out from the parents who are (`oneOfParents`).
+    const originOf = (id: string) => core.people.get(id)?.looks?.origin;
+    const parents = parentsOf(core, me).filter((id) => originOf(id));
     // One of the player's parents carries the chosen origin, so the player is
     // still a child of one parent; the other may keep the drawn one.
     totalParents += parents.length;
@@ -105,7 +108,7 @@ it("a chosen look's family shares its origin", () => {
       if (["sibling", "child"].includes(relation)) {
         blood += 1;
         // Each is one of their own parents' origins (the player's among them).
-        const own = parentsOf(core, id).map(originOf);
+        const own = parentsOf(core, id).map(originOf).filter(Boolean);
         expect(own, `${where}: ${relation} ${id}`).toContain(mine);
       }
       const looks = looksOf(core, id)!;
