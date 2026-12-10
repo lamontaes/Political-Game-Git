@@ -4,9 +4,9 @@
 // Usage: BENCH_PORT=3121 BENCH_BROWSER=... node tests/src/bench/donors.browser.mjs <before|after>
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../../src/bench/trail-act.mjs";
+import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const mode = process.argv[2] ?? "after";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const out = "docs/reports/donors-2026-10-25";

@@ -44,13 +44,13 @@ import {
   type PartUse,
   type SceneMove,
   type SceneSpot,
-} from "./scene-talk-words";
+} from "../../src/english/scene-talk-words";
 import {
   follows,
   REPLY_FOLLOWS,
   type ReplyFollowsTable,
-} from "./reply-follows";
-import { hash53 } from "./judged";
+} from "../../src/english/reply-follows";
+import { hash53 } from "../../src/english/judged";
 
 /** A scene: the purpose it plays, the purpose it is a variant of and the situation key. */
 export interface ReplyScene extends SceneSpot {

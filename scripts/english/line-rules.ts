@@ -24,16 +24,19 @@
  *
  * Pure: no files, no world. `scripts/words/run-rules.ts` reads the banks.
  */
-import { gradedBad, type PartGradeLedger } from "./english-grades";
+import {
+  gradedBad,
+  type PartGradeLedger,
+} from "../../src/english/english-grades";
 import {
   verdictId,
   verdictOf,
   type JudgedStore,
   type JudgedStores,
-} from "./judged";
+} from "../../src/english/judged";
 import type { ReplyFollowsReport } from "./reply-pairs";
 import { spotTags } from "./spot-tags";
-import { useSpotId } from "./spot-id";
+import { useSpotId } from "../../src/english/spot-id";
 
 /**
  * `rewrite`: the lines the rule flags keep playing and go on the rewrite queue

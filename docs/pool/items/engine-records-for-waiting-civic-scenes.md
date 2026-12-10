@@ -19,7 +19,7 @@ source: added with npm run pool -- add
 
 **Rules.** Simulate it, don't ask (owner, Oct 24). No dice. Sliding scales and causes: an incident follows from a hazard or crime record, never a monthly chance. One rule, all 56 places.
 
-**Done when.** For each record: a one-year buildBenchWorld run in a drawn place (place and seed printed) writes at least one, named by record id, and the reach report (src/director/reach.ts) shows its waiting type fired from it.
+**Done when.** For each record: a one-year buildBenchWorld run in a drawn place (place and seed printed) writes at least one, named by record id, and the reach report (scripts/dialogue-batch/reach.ts) shows its waiting type fired from it.
 
 **Files.** src/core2/modules/public-safety.ts, src/core2/modules/legislature.ts, src/core2/modules/housing.ts, src/director/data/situation-types.json
 

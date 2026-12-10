@@ -7,7 +7,7 @@ import {
   replyPairs,
   type ReplyFlow,
   type ReplyScene,
-} from "../../../src/english/reply-pairs";
+} from "../../../scripts/english/reply-pairs";
 import { talkReplyFlow, talkScenes } from "../../../src/director/scene-talk";
 import { tableOf } from "../../../src/english/reply-follows";
 import { idsHash } from "../../../src/english/judged";

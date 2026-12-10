@@ -364,21 +364,6 @@
     "area": "director"
   },
   {
-    "id": "SG-PEOPLE-address-register",
-    "kind": "hand-written-bank",
-    "file": "src/director/opening-story.ts",
-    "line": 1,
-    "whatItFakes": "The register card the President's opening address composes under: election night's public-address card stands in for a President's address.",
-    "why": "The engine has no register card for a State of the Union or an inaugural address yet (docs/coordination/words.md); the mined sentences need a public-address card to compose. Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer.",
-    "addedBy": "director/opening-story",
-    "addedAt": "2026-10-14",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A President's-address register card in src/english/speech-registers.ts (OPUS-PEOPLE).",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T3",
-    "area": "director"
-  },
-  {
     "id": "SG-PEOPLE-newscast-register",
     "kind": "hand-written-bank",
     "file": "src/director/opening-story.ts",

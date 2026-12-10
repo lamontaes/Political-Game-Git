@@ -41,8 +41,6 @@ const BANK_KIND: Readonly<Record<string, string>> = {
   "outline-call": "speeches",
   "outline-theme": "speeches",
   "outline-local": "speeches",
-  "opening-speech": "speeches",
-  "speech-stages": "speeches",
   outline: "speeches",
   "outline-news": "news",
   news: "news",
