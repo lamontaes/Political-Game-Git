@@ -66,7 +66,7 @@ for (const n of [1, 2]) {
     const collectorBefore = collectors.map((o) => balance(o.id));
     const usps = placeStateKey(home.placeId)!.slice(3);
     const owed = Math.round(
-      (home.valueMinor * stateEffectiveRate(usps)) /
+      (home.valueMinor * stateEffectiveRate(api.state.seed, usps)) /
         api.parameter("macroMonthsPerYear"),
     );
     const richest = Math.max(...members.map(balance));

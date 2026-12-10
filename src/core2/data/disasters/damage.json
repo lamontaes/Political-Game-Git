@@ -1,0 +1,166 @@
+{
+  "about": "How a disaster the world makes does its damage (src/core2/national-disaster-record.ts, read by src/core2/modules/disasters.ts for the town and src/core2/modules/national-events.ts for the rest of the country). Each row is the strength of a relationship: how many homes a hazard damages for each resident of the places it reaches, how much of a damaged home's value its repairs cost, and how many dollars of household aid and of public repair cost follow each dollar of home damage. The world's own homes, residents and the law in force set every amount; FEMA's records (OpenFEMA DisasterDeclarationsSummaries v2, HousingAssistanceOwners and Renters, PublicAssistanceFundedProjectsSummaries v1, declarations since 2020) were read once to size these strengths and are not kept (owner, Dec 7, 2026: no real figures in the game).",
+  "incidentTypes": {
+    "flood": "Flood",
+    "storm": "Severe Storm",
+    "wildfire": "Fire"
+  },
+  "hazards": {
+    "flood": {
+      "damagedHomesPerResident": {
+        "role": "coefficient",
+        "value": 0.01291,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures (homes FEMA inspected as damaged) for flood, mudslide, dam or levee and coastal-storm declarations since 2020, per resident of the town (Census Vintage 2025 place estimate).",
+        "estimatedFrom": "The mean over 2,395 town rows that match one Census place of their state by name. The mean, not the median, so the damage a hazard does over the years matches."
+      },
+      "repairShareOfValue": {
+        "role": "coefficient",
+        "value": 0.01563,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: the damage FEMA inspected per damaged home in flood declarations since 2020 ($4,405), over the national median value of owner-occupied homes (ACS 2018-2022 five-year, table B25077, $281,900).",
+        "estimatedFrom": "Inspected damage summed over 346,183 damaged homes in flood declarations, over the median home value of the same years."
+      },
+      "householdAidPerRepairDollar": {
+        "role": "coefficient",
+        "value": 1.476,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: Individuals and Households Program aid approved per dollar of inspected damage in flood declarations since 2020 (the aid also pays rent and other needs, so it can pass the damage).",
+        "estimatedFrom": "Approved aid summed over the same flood rows, over their inspected damage."
+      },
+      "publicCostPerRepairDollar": {
+        "role": "coefficient",
+        "value": 1.737,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: federal Public Assistance obligated to county and town governments in flood declarations since 2020, per dollar of inspected home damage in the same counties, divided by the 75 percent federal share (Stafford Act, 42 U.S.C. 5172(b)(1)) to give the eligible public cost.",
+        "estimatedFrom": "1.303 federal dollars per dollar of home damage over county-disasters that have both, over 0.75."
+      },
+      "countyShareOfPublicCost": {
+        "role": "coefficient",
+        "value": 0.4708,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: the county government's part of the Public Assistance obligated to the county and its town governments in flood declarations since 2020.",
+        "estimatedFrom": "County obligations over county and town obligations, summed over flood county-disasters."
+      },
+      "declarationLagDays": {
+        "role": "coefficient",
+        "value": 53,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA DisasterDeclarationsSummaries v2: days from the incident's start to the declaration, flood declarations since 2000.",
+        "estimatedFrom": "The median over 306 flood declarations."
+      }
+    },
+    "storm": {
+      "damagedHomesPerResident": {
+        "role": "coefficient",
+        "value": 0.02529,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures (homes FEMA inspected as damaged) for severe storm, tornado, wind, hurricane, typhoon and tropical storm declarations since 2020, per resident of the town (Census Vintage 2025 place estimate).",
+        "estimatedFrom": "The mean over 6,835 town rows that match one Census place of their state by name. The mean, not the median, so the damage a hazard does over the years matches."
+      },
+      "repairShareOfValue": {
+        "role": "coefficient",
+        "value": 0.02083,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: the damage FEMA inspected per damaged home in storm declarations since 2020 ($5,871), over the national median value of owner-occupied homes (ACS 2018-2022 five-year, table B25077, $281,900).",
+        "estimatedFrom": "Inspected damage summed over 1,240,078 damaged homes in storm declarations, over the median home value of the same years."
+      },
+      "householdAidPerRepairDollar": {
+        "role": "coefficient",
+        "value": 1.322,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: Individuals and Households Program aid approved per dollar of inspected damage in storm declarations since 2020 (the aid also pays rent and other needs, so it can pass the damage).",
+        "estimatedFrom": "Approved aid summed over the same storm rows, over their inspected damage."
+      },
+      "publicCostPerRepairDollar": {
+        "role": "coefficient",
+        "value": 1.439,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: federal Public Assistance obligated to county and town governments in storm declarations since 2020, per dollar of inspected home damage in the same counties, divided by the 75 percent federal share (Stafford Act, 42 U.S.C. 5172(b)(1)) to give the eligible public cost.",
+        "estimatedFrom": "1.079 federal dollars per dollar of home damage over county-disasters that have both, over 0.75."
+      },
+      "countyShareOfPublicCost": {
+        "role": "coefficient",
+        "value": 0.5305,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: the county government's part of the Public Assistance obligated to the county and its town governments in storm declarations since 2020.",
+        "estimatedFrom": "County obligations over county and town obligations, summed over storm county-disasters."
+      },
+      "declarationLagDays": {
+        "role": "coefficient",
+        "value": 27,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA DisasterDeclarationsSummaries v2: days from the incident's start to the declaration, storm declarations since 2000.",
+        "estimatedFrom": "The median over 1,349 storm declarations."
+      }
+    },
+    "wildfire": {
+      "damagedHomesPerResident": {
+        "role": "coefficient",
+        "value": 0.005887,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures (homes FEMA inspected as damaged) for fire declarations since 2020, per resident of the town (Census Vintage 2025 place estimate).",
+        "estimatedFrom": "The mean over 424 town rows that match one Census place of their state by name. The mean, not the median, so the damage a hazard does over the years matches."
+      },
+      "repairShareOfValue": {
+        "role": "coefficient",
+        "value": 0.3421,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: the damage FEMA inspected per damaged home in fire declarations since 2020 ($96,438), over the national median value of owner-occupied homes (ACS 2018-2022 five-year, table B25077, $281,900).",
+        "estimatedFrom": "Inspected damage summed over 25,076 damaged homes in fire declarations, over the median home value of the same years."
+      },
+      "householdAidPerRepairDollar": {
+        "role": "coefficient",
+        "value": 0.1557,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA household figures: Individuals and Households Program aid approved per dollar of inspected damage in fire declarations since 2020 (a home a fire takes is often past the program's cap).",
+        "estimatedFrom": "Approved aid summed over the same fire rows, over their inspected damage."
+      },
+      "publicCostPerRepairDollar": {
+        "role": "coefficient",
+        "value": 0.1828,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: federal Public Assistance obligated to county and town governments in fire declarations since 2020, per dollar of inspected home damage in the same counties, divided by the 75 percent federal share (Stafford Act, 42 U.S.C. 5172(b)(1)) to give the eligible public cost.",
+        "estimatedFrom": "0.1371 federal dollars per dollar of home damage over county-disasters that have both, over 0.75."
+      },
+      "countyShareOfPublicCost": {
+        "role": "coefficient",
+        "value": 0.7296,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA PublicAssistanceFundedProjectsSummaries v1: the county government's part of the Public Assistance obligated to the county and its town governments in fire declarations since 2020.",
+        "estimatedFrom": "County obligations over county and town obligations, summed over fire county-disasters."
+      },
+      "declarationLagDays": {
+        "role": "coefficient",
+        "value": 1,
+        "tag": "ESTIMATED",
+        "citation": "FEMA OpenFEMA DisasterDeclarationsSummaries v2: days from the incident's start to the declaration, fire declarations since 2000 (most are fire-management declarations made while the fire burns).",
+        "estimatedFrom": "The median over 1,462 fire declarations."
+      }
+    }
+  },
+  "countyReachExposure": {
+    "role": "coefficient",
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "citation": "How much of a whole disaster a county's own exposure must hold for a disaster that begins in another county of its state to reach it too: a county nearer to its next disaster than to its last is struck with its neighbors. Half is the rounding point, so over the years each county is struck as often as its own exposure says.",
+    "estimatedFrom": "The rounding point; no source sizes it."
+  },
+  "intensity": {
+    "about": "How hard one disaster hits, against its hazard's mean damage per resident (src/core2/modules/climate.ts hazardIntensity, read by the town's disasters and the rest of the country's). It comes from the struck county's own hazard record: a disaster in the season its county's record says the hazard strikes most, and in a county the hazard strikes more often than the country's other counties, is a stronger one. Each is a sliding power of the record's own share (no step), and the two together are divided by their mean over every disaster the record makes, so the hazard's damage over the years keeps its mean. The two strengths are the powers.",
+    "seasonConcentration": {
+      "role": "coefficient",
+      "value": 1.5,
+      "tag": "ESTIMATED",
+      "citation": "NOAA Hurricane Research Division, Tropical Cyclone FAQ: the Atlantic hurricane season's activity is concentrated from mid-August to late October, the months that bring most of its major hurricanes; Roth Tran and Wilson 2023 (FRBSF Working Paper 2020-34), p. 7 and p. 24 to 26, for the damage percentiles the power is fitted to (src/core2/data/disasters/severity.json, regional-shock.json).",
+      "estimatedFrom": "Fitted with countyProneness so the disasters the hazard record makes, weighted by how often each county's record makes them in each season, put about 8 percent above the severity ramp's low end (FEMA's 90th percentile of homes damaged per resident), about 4.5 percent above its high end (the 95th percentile), and their 99th percentile at about 0.33 homes damaged per resident (regional-shock.json worstDamagedHomesPerResident, the 99th percentile). Real figures only check the fit; the power is the strength of the season's share on the damage."
+    },
+    "countyProneness": {
+      "role": "coefficient",
+      "value": 3.5,
+      "tag": "ESTIMATED",
+      "citation": "Roth Tran and Wilson 2023 (FRBSF Working Paper 2020-34), p. 7 and p. 24 to 26: damages per capita are heavily skewed, the 95th and 99th percentiles far above the 90th; the power is fitted to those percentiles as measured on FEMA's household figures (src/core2/data/disasters/severity.json, regional-shock.json).",
+      "estimatedFrom": "Fitted with seasonConcentration (see its estimatedFrom) over the hazard record (src/core2/data/climate/hazard-history.json): the county's disasters of the hazard over the mean of the counties the hazard has struck, to this power."
+    }
+  }
+}

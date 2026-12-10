@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { heldByGrades } from "../../src/english/english-grades";
+import { gradedBad } from "../../src/english/english-grades";
 
 /**
  * The owner's voice-note grades of batches 11 to 19 (owner, Oct 24: "take
@@ -78,10 +78,10 @@ describe("the owner's voice-note grades, batches 11 to 19", () => {
         expect(counts, key).toBeDefined();
         if (row.grade === "good") {
           expect(counts!.good, key).toBeGreaterThan(0);
-          expect(heldByGrades(key), key).toBe(false);
+          expect(gradedBad(key), key).toBe(false);
         } else {
           expect(counts!.bad, key).toBeGreaterThan(0);
-          expect(heldByGrades(key), key).toBe(true);
+          expect(gradedBad(key), key).toBe(true);
         }
       }
   });

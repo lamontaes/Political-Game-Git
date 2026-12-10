@@ -33,7 +33,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/housing-homeless.ts, src/core2/data/housing/shelter-beds.json, data/research/world/hud-hic-2025-beds-by-city.json, src/core2/data/stopgaps/world.json
+**Files.** src/core2/housing-homeless.ts, data/research/world/hud-hic-2025-beds-by-city.json, src/core2/data/stopgaps/world.json
 
 **Notes.** TODO
 

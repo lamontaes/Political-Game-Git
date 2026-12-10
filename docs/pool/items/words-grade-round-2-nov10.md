@@ -21,4 +21,4 @@ source: CTO, Nov 10 5:48 p.m. (step 1), after #8204 merged eight more of the own
 
 **Time box.** 1 hour for one session.
 
-**Files.** data/english/parts/conversation.json, data/english/pulled.json
+**Files.** data/english/parts/conversation.json, data/english/awaiting-verdicts.json

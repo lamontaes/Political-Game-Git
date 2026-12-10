@@ -690,11 +690,19 @@ describe("counted owners use the same model", () => {
     const book = books(core);
     expect(core.people.has("owner")).toBe(false);
     advanceCore(core, "2021-01-15");
-    // This fixture exercises a locally owned firm; the opening's national
-    // outside-firm share otherwise assigns its only shop to the outside account.
+    // This fixture exercises a locally owned firm whose owner holds no job
+    // in it, so the opening names no owner: the fixture names the counted one.
     const owners = api.moduleState("business").table("owners");
     owners.put({
-      ...owners.get(shop)!,
+      id: shop,
+      isOwner: true,
+      since: core.date,
+      salesThrough: book.salesReceivedMinor,
+      wagesThrough: book.wagesPaidMinor,
+      operatingThrough: book.operatingPaidMinor,
+      retainedMinor: 0,
+      netThrough: 0,
+      ...owners.get(shop),
       ownerId: "owner",
       basis: "founder",
     });

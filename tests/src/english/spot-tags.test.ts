@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { withoutPulledUses } from "../../../src/english/bank-parts";
 import type { PartGradeLedger } from "../../../src/english/english-grades";
 import type { JudgedStores } from "../../../src/english/judged";
 import {
   pieceVerdictId,
-  pulledFileOf,
   ruleFlags,
   runRules,
   spotSubjects,
@@ -12,13 +10,13 @@ import {
   usesWithTags,
   type LineRule,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import { useSpotId } from "../../../src/english/spot-id";
 import {
   spotTags,
   spotTagsOf,
   typesByPurpose,
-} from "../../../src/english/spot-tags";
+} from "../../../scripts/english/spot-tags";
 
 const NO_GRADES: PartGradeLedger = {
   schema: "english-part-grades/1",
@@ -223,7 +221,10 @@ describe("a verdict on a line in its spot", () => {
     ]);
   });
 
-  it("a no in one spot takes the line out of that spot only, and play keeps it where it fits", () => {
+  // Before Dec 2 a "no" in one spot left the line in and dropped that use at
+  // play time. Now the run names the spot, for the line's writer to delete
+  // that use or change the line ("No, don't block. Remove. Change.").
+  it("a no in one spot names that spot and nothing else", () => {
     const stores = saying([{ piece: drive, spot: useSpotId(stranger) }]);
     const rule = spotRule("enforced");
     expect(ruleFlags(rule, drive, stores)).toBe(false);
@@ -234,22 +235,13 @@ describe("a verdict on a line in its spot", () => {
       {},
       stores,
     );
-    expect(result.pulled).toEqual({});
-    expect(result.pulledUses).toEqual({ "k.drive": [useSpotId(stranger)] });
-    expect(result.totals.spotsMadeSilent).toBe(0);
-    const file = pulledFileOf(result);
-    const map = new Map(
-      Object.entries(file.pulledUses ?? {}).map(([k, v]) => [k, new Set(v)]),
-    );
-    expect(
-      withoutPulledUses({ key: "k.drive", uses: [aunt, stranger] }, map),
-    ).toEqual([{ key: "k.drive", uses: [aunt] }]);
-    expect(
-      withoutPulledUses({ key: "k.other", uses: [stranger] }, map),
-    ).toEqual([{ key: "k.other", uses: [stranger] }]);
+    expect(result.broken).toEqual({});
+    expect(result.brokenUses).toEqual({ "k.drive": [useSpotId(stranger)] });
+    expect(result.totals.brokenUses).toBe(1);
+    expect(result.totals.spotsAllBroken).toBe(0);
   });
 
-  it("a no in every spot it is said pulls the whole line", () => {
+  it("a no in every spot it is said breaks the whole line", () => {
     const stores = saying([
       { piece: drive, spot: useSpotId(aunt) },
       { piece: drive, spot: useSpotId(stranger) },
@@ -261,11 +253,11 @@ describe("a verdict on a line in its spot", () => {
       {},
       stores,
     );
-    expect(result.pulled).toEqual({ "k.drive": ["fits"] });
-    expect(result.pulledUses).toEqual({});
+    expect(result.broken).toEqual({ "k.drive": ["fits"] });
+    expect(result.brokenUses).toEqual({});
   });
 
-  it("the only line in a spot waits, still playing", () => {
+  it("names the only line in a spot, and the spot, when its one use breaks the rule", () => {
     const stores = saying([{ piece: drive, spot: useSpotId(stranger) }]);
     const result = runRules(
       [spotRule("enforced")],
@@ -274,11 +266,12 @@ describe("a verdict on a line in its spot", () => {
       {},
       stores,
     );
-    expect(result.pulledUses).toEqual({});
-    expect(result.waiting).toEqual({ "k.drive": ["fits"] });
+    expect(result.brokenUses).toEqual({ "k.drive": [useSpotId(stranger)] });
+    expect(result.rewrite).toEqual({});
+    expect(result.totals.spotsAllBroken).toBe(1);
   });
 
-  it("a sample rule lists the line and pulls no use", () => {
+  it("a sample rule lists the line and names no use", () => {
     const stores = saying([{ piece: drive, spot: useSpotId(stranger) }]);
     const result = runRules(
       [spotRule("sample")],
@@ -287,9 +280,8 @@ describe("a verdict on a line in its spot", () => {
       {},
       stores,
     );
-    expect(result.pulledUses).toEqual({});
+    expect(result.brokenUses).toEqual({});
     expect(result.sample).toEqual({ "k.drive": ["fits"] });
-    expect(pulledFileOf(result).pulledUses).toBeUndefined();
   });
 
   it("never takes a line he graded good out of any spot", () => {
@@ -305,7 +297,7 @@ describe("a verdict on a line in its spot", () => {
       {},
       stores,
     );
-    expect(result.pulledUses).toEqual({});
+    expect(result.brokenUses).toEqual({});
     expect(result.conflicts).toEqual([{ key: "k.drive", rule: "fits" }]);
   });
 
@@ -349,14 +341,14 @@ describe("a verdict on a line in its spot", () => {
       byLine("yes"),
     );
     expect(waiting.awaitingVerdict).toEqual({ fits: 2 });
-    const pulled = runRules(
+    const broken = runRules(
       [spotRule("enforced")],
       [drive, other, auntOther],
       NO_GRADES,
       {},
       byLine("no"),
     );
-    expect(pulled.pulled).toEqual({ "k.drive": ["fits"] });
-    expect(pulled.pulledUses).toEqual({});
+    expect(broken.broken).toEqual({ "k.drive": ["fits"] });
+    expect(broken.brokenUses).toEqual({});
   });
 });

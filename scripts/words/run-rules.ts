@@ -1,8 +1,13 @@
 /**
  * Runs the owner's rules (`data/english/line-rules.json`) over every bank
- * line and writes `data/english/pulled.json`, the list the game reads.
+ * line. Nothing is taken out of play (owner, Dec 2: "No, don't block.
+ * Remove. Change. This is how we get bloat."): a line that breaks an enforced
+ * rule, or that he graded bad, is named here and in the English guard until
+ * its bank's writer deletes or changes it. The only file the run writes is
+ * `data/english/awaiting-verdicts.json`, the backlog of lines no judge has
+ * read yet.
  *
- *   npm run words:rules                      writes the list, prints the report
+ *   npm run words:rules                      prints the report, fails on a broken line
  *   npm run words:rules -- --report out.md   also writes the report as Markdown
  *
  * After a grading, `apply-grades.ts` then this command is the whole update:
@@ -19,18 +24,19 @@ import {
   replyFollowsReport as replyFollowsReportOf,
   replyPairs,
   type ReplyFollowsReport,
-} from "../../src/english/reply-pairs";
+} from "../english/reply-pairs";
 import {
   REPLY_FOLLOWS,
   REPLY_RULE,
   REPLY_STORE,
-  REPLY_STORE_TABLE,
 } from "../../src/english/reply-follows";
 import { verdictId, type JudgedStores } from "../../src/english/judged";
-import { playable } from "../../src/english/bank-parts";
 import type { BankPart } from "../../src/english/scene-talk-words";
 import { readStore, readStores, textsOf } from "./verdicts";
-import type { PartGradeLedger } from "../../src/english/english-grades";
+import {
+  gradedBad,
+  type PartGradeLedger,
+} from "../../src/english/english-grades";
 import {
   gradeNotesOf,
   readingOf,
@@ -38,25 +44,54 @@ import {
   type NotesNotRulesFile,
   type ReadingReport,
   type RulingsReadFile,
-} from "../../src/english/rulings-read";
+} from "../english/rulings-read";
 import {
   awaitingAfter,
   judgesExchanges,
   PAIRS_COUNTED,
-  pulledFileOf,
   runRules,
   usesWithTags,
   type PlaceReports,
   type LinePair,
   type LineRule,
   type LineRulesFile,
-  type PulledFile,
   type RulePiece,
   type RunResult,
-} from "../../src/english/line-rules";
+} from "../english/line-rules";
 
 export const RULES_FILE = "data/english/line-rules.json";
-export const PULLED_FILE = "data/english/pulled.json";
+export const AWAITING_FILE = "data/english/awaiting-verdicts.json";
+
+/**
+ * The one file this run writes: how many lines each `judged` rule still has no
+ * verdict on. Nothing in play reads it; the English guard holds a new or
+ * changed line to it, so the backlog only falls. The lines a rule breaks are
+ * not a file: they are build failures the line's writer deletes or changes
+ * (owner, Dec 2).
+ */
+export interface AwaitingFile {
+  readonly schema: "english-awaiting-verdicts/1";
+  readonly about: string;
+  /** Per `judged` rule past `awaiting-test`, lines waiting for a verdict. */
+  readonly awaitingVerdict: Readonly<Record<string, number>>;
+}
+
+const AWAITING_ABOUT = [
+  "Per judged rule, how many lines have no verdict in their current words.",
+  "Written by npm run words:rules; the English guard holds a new or changed",
+  "line to it, so the backlog only falls. No line is filtered in play",
+  "(owner, Dec 2).",
+].join(" ");
+
+export function awaitingFileOf(
+  awaitingVerdict: Readonly<Record<string, number>>,
+): AwaitingFile {
+  return {
+    schema: "english-awaiting-verdicts/1",
+    about: AWAITING_ABOUT,
+    awaitingVerdict,
+  };
+}
 export const LEDGER_FILE = "data/english/part-grades.json";
 export const PARTS_DIR = "data/english/parts";
 export const GRADES_DIR = "data/english/grades";
@@ -64,12 +99,11 @@ export const RULINGS_FILE = "data/english/rulings-read.json";
 export const NOTES_FILE = "data/english/notes-not-rules.json";
 export const SCENE_TALK_FILE = "data/english/parts/scene-talk.json";
 
-/** The scene-talk bank's pieces play may say. */
-export function playableParts(): BankPart[] {
-  const bank = JSON.parse(readFileSync(SCENE_TALK_FILE, "utf8")) as {
-    parts: BankPart[];
-  };
-  return bank.parts.filter(playable);
+/** The scene-talk bank's pieces: every one of them plays. */
+export function sceneTalkParts(): BankPart[] {
+  return (
+    JSON.parse(readFileSync(SCENE_TALK_FILE, "utf8")) as { parts: BankPart[] }
+  ).parts;
 }
 
 /** Every bank piece, in file order. */
@@ -124,7 +158,7 @@ export function replyFollowsReport(
     purpose: string;
     move: string;
   }[] = [];
-  const parts = playableParts();
+  const parts = sceneTalkParts();
   const pairs = distinctPairs(
     replyPairs(parts, {
       scenes: talkScenes(),
@@ -150,26 +184,24 @@ export function replyFollowsReport(
 
 /**
  * The pairs the exchange rules judge: every (line before, line) the picker can
- * offer, both with the pairs those rules barred kept out (what plays now) and
- * with them left in (so a barred pair stays judged and stays barred).
+ * offer. One table decides which pairs play can produce (`REPLY_FOLLOWS`);
+ * nothing is barred beside it (owner, Dec 2).
  */
 export function exchangePairs(): LinePair[] {
-  const parts = playableParts();
   const seen = new Set<string>();
   const out: LinePair[] = [];
-  for (const verdicts of [REPLY_FOLLOWS, REPLY_STORE_TABLE])
-    for (const pair of distinctPairs(
-      replyPairs(parts, {
-        scenes: talkScenes(),
-        flow: talkReplyFlow,
-        verdicts,
-      }),
-    )) {
-      const id = `${pair.before}\u0000${pair.reply}`;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      out.push({ before: pair.before, reply: pair.reply });
-    }
+  for (const pair of distinctPairs(
+    replyPairs(sceneTalkParts(), {
+      scenes: talkScenes(),
+      flow: talkReplyFlow,
+      verdicts: REPLY_FOLLOWS,
+    }),
+  )) {
+    const id = `${pair.before}\u0000${pair.reply}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ before: pair.before, reply: pair.reply });
+  }
   return out;
 }
 
@@ -194,23 +226,26 @@ export function readReading(rules: readonly LineRule[]): ReadingReport {
   );
 }
 
-/** The waiting-for-a-verdict counts in the committed `pulled.json`, if it has them. */
+/** The waiting-for-a-verdict counts in the committed file, if it has them. */
 export function committedAwaiting(
-  file = PULLED_FILE,
+  file = AWAITING_FILE,
 ): Readonly<Record<string, number>> | undefined {
   if (!existsSync(file)) return undefined;
-  return (JSON.parse(readFileSync(file, "utf8")) as Partial<PulledFile>)
+  return (JSON.parse(readFileSync(file, "utf8")) as Partial<AwaitingFile>)
     .awaitingVerdict;
 }
 
 /**
- * A fresh run over the files on disk. `pulledFile` is what the run writes:
+ * A fresh run over the files on disk. `awaitingFile` is what the run writes:
  * its waiting-for-a-verdict counts never rise above the committed ones, and
- * `rose` names each rule whose fresh count would.
+ * `rose` names each rule whose fresh count would. `brokenLines` is what fails
+ * the build: each line still in a bank that breaks an enforced rule or that
+ * he graded bad, with the words that say why.
  */
 export function freshRun(): {
   readonly result: RunResult;
-  readonly pulledFile: PulledFile;
+  readonly awaitingFile: AwaitingFile;
+  readonly brokenLines: string[];
   readonly rose: ReturnType<typeof awaitingAfter>["rose"];
   readonly rules: LineRule[];
   readonly pieces: RulePiece[];
@@ -233,12 +268,41 @@ export function freshRun(): {
   );
   return {
     result,
-    pulledFile: pulledFileOf(result, counts),
+    awaitingFile: awaitingFileOf(counts),
+    brokenLines: brokenLines(rules, pieces, result, readLedger()),
     rose,
     rules,
     pieces,
     stores,
   };
+}
+
+/**
+ * Every line still in a bank that has to be deleted or changed, one message
+ * each: it breaks an enforced rule (in every place it is said, or in some of
+ * them), or he graded it bad or fix and never good. The English guard and
+ * this command both fail on these.
+ */
+export function brokenLines(
+  rules: readonly LineRule[],
+  pieces: readonly RulePiece[],
+  result: RunResult,
+  ledger: PartGradeLedger,
+): string[] {
+  const says = new Map(rules.map((rule) => [rule.id, rule.says]));
+  const out: string[] = [];
+  for (const [key, ids] of Object.entries(result.broken))
+    for (const id of ids) out.push(`${key} breaks rule ${id}: ${says.get(id)}`);
+  for (const [key, spots] of Object.entries(result.brokenUses))
+    out.push(
+      `${key} breaks a rule where it is said: ${spots.join(", ")}. Delete those uses or change the line.`,
+    );
+  for (const piece of pieces)
+    if (gradedBad(piece.key, ledger))
+      out.push(
+        `${piece.key} is a line he graded bad or fix and never good: delete it from its bank or change it.`,
+      );
+  return out.sort();
 }
 
 /** The message for a rule with more lines waiting for a verdict than committed. */
@@ -291,7 +355,7 @@ function readingSections(reading: ReadingReport): string[] {
 const short = (text: string, max = 80) =>
   text.length > max ? `${text.slice(0, max - 1)}...` : text;
 
-/** The report: each rule, what it said, what it pulled, then the totals and conflicts. */
+/** The report: each rule, what it said, what it breaks, then the totals and conflicts. */
 export function reportOf(
   rules: readonly LineRule[],
   pieces: readonly RulePiece[],
@@ -318,10 +382,10 @@ export function reportOf(
       rule.says,
       "",
       `Notes behind it: ${rule.from.length}${rule.research ? `, research ${rule.research.length}` : ""}. ` +
-        `Lines it flags: ${row.flagged}. Pulled: ${row.pulled}. Waiting: ${row.waiting}.`,
+        `Lines it flags: ${row.flagged}. Of them it holds against: ${row.counted}.`,
     );
     if (row.verdicts && judgesExchanges(rule)) {
-      const barredHere = Object.values(result.barred).reduce(
+      const judgedNoHere = Object.values(result.judgedNoAfter).reduce(
         (sum, row) =>
           sum +
           Object.values(row).filter((at) => at.startsWith(`${rule.id}:`))
@@ -330,12 +394,12 @@ export function reportOf(
       );
       lines.push(
         "",
-        `Each line judged after each line it answers (alone when it answers none). Judged: ${row.verdicts.judged}. Judged bad: ${row.verdicts.bad}. Waiting for a verdict: ${row.verdicts.waiting}; they play. Pairs barred: ${barredHere}.`,
+        `Each line judged after each line it answers (alone when it answers none). Judged: ${row.verdicts.judged}. Judged bad: ${row.verdicts.bad}. Waiting for a verdict: ${row.verdicts.waiting}. Pairs it judged wrong after some line, for a rewrite: ${judgedNoHere}.`,
       );
     } else if (row.verdicts)
       lines.push(
         "",
-        `Lines judged: ${row.verdicts.judged}. Judged bad: ${row.verdicts.bad}. Waiting for a verdict: ${row.verdicts.waiting}; they play.`,
+        `Lines judged: ${row.verdicts.judged}. Judged bad: ${row.verdicts.bad}. Waiting for a verdict: ${row.verdicts.waiting}.`,
       );
     else if (rule.test.kind === "composed")
       lines.push(
@@ -351,7 +415,7 @@ export function reportOf(
       const r = row.report;
       lines.push(
         "",
-        `Pairs play can offer: ${r.pairs}. Judged: ${r.judged}, of which "no": ${r.no} (replies with at least one "no": ${r.repliesWithNo}). Not yet judged: ${r.unjudged}; they play as before.`,
+        `Pairs play can offer: ${r.pairs}. Judged: ${r.judged}, of which "no": ${r.no} (replies with at least one "no": ${r.repliesWithNo}). Not yet judged: ${r.unjudged}.`,
         `Lines no reply follows, where a new reply is needed: ${Object.keys(r.noReplyFollows).length}.`,
         ...Object.entries(r.noReplyFollows)
           .slice(0, 5)
@@ -369,10 +433,10 @@ export function reportOf(
   lines.push(
     "## Totals",
     "",
-    `- Pieces: ${t.pieces}. Held by the grades before the run: ${t.heldByGrades}.`,
-    `- Playable before the rules: ${t.playableBefore}. After: ${t.playableAfter}.`,
-    `- Pulled: ${t.pulled}. Waiting for a rewrite: ${t.waiting}. Flagged by a sample rule: ${t.sample}.`,
-    `- Spots: ${t.spots}. Spots with one line: ${t.spotsWithOneLine}. Spots left with only waiting lines: ${t.spotsLeftWithOnlyWaiting}. Spots made silent: ${t.spotsMadeSilent}.`,
+    `- Pieces: ${t.pieces}. Lines he graded bad that are still in a bank: ${t.gradedBad}.`,
+    `- Lines that break an enforced rule: ${t.broken}. Lines broken in some of their spots only: ${t.brokenUses}.`,
+    `- Waiting for a rewrite: ${t.rewrite}. Flagged by a sample rule: ${t.sample}.`,
+    `- Spots: ${t.spots}. Spots with one line: ${t.spotsWithOneLine}. Spots whose every line breaks an enforced rule: ${t.spotsAllBroken}.`,
     "",
     "## Conflicts (an enforced rule flags a line he graded good)",
     "",
@@ -389,13 +453,21 @@ export function reportOf(
 }
 
 function main() {
-  const { result, pulledFile, rose, rules, pieces } = freshRun();
-  writeFileSync(PULLED_FILE, `${JSON.stringify(pulledFile, null, 2)}\n`);
-  execSync(`npx prettier --write ${PULLED_FILE}`, { stdio: "ignore" });
+  const { result, awaitingFile, brokenLines, rose, rules, pieces } = freshRun();
+  writeFileSync(AWAITING_FILE, `${JSON.stringify(awaitingFile, null, 2)}\n`);
+  execSync(`npx prettier --write ${AWAITING_FILE}`, { stdio: "ignore" });
   const report = reportOf(rules, pieces, result, readReading(rules));
   console.log(report);
   for (const row of rose) console.error(roseMessage(row));
   if (rose.length) process.exitCode = 1;
+  for (const line of brokenLines) console.error(line);
+  if (brokenLines.length) {
+    const keys = new Set(brokenLines.map((line) => line.split(" ")[0])).size;
+    console.error(
+      `${keys} line${keys === 1 ? "" : "s"} must be deleted from its bank or changed (owner, Dec 2: "No, don't block. Remove. Change.").`,
+    );
+    process.exitCode = 1;
+  }
   const at = process.argv.indexOf("--report");
   if (at >= 0 && process.argv[at + 1]) {
     writeFileSync(process.argv[at + 1]!, report);

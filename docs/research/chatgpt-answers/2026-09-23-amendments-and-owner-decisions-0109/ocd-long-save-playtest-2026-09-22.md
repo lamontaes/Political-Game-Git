@@ -6,9 +6,9 @@ An adult ordinary-life save in Santa Fe could not be played on the assigned main
 
 At origin/main SHA `47b0e304e87fa75d1d146d9ac681b4c46c9dbb50`, the player surface provides new-life setup, save, continue, and open flows (`src/player/PlayerGame.tsx:408`). It accepts a birthday, state, and hometown through the creator. Source inspection found Santa Fe, New Mexico in the generated national places (`src/simulation/national-places.generated.ts:1`). These are source findings, not observations from a player session.
 
-Ordinary time progression passes through `passOrdinaryDays` (`src/presentation/ordinary-life.ts:330`).
+Ordinary time progression passes through `passOrdinaryDays` (`src/presentation/ordinary-life.ts:330` (removed)).
 
-Browser save writes go through `BrowserWorldRepository.save` (`src/presentation/browser-world-repository.ts:484`). Reopening a saved life goes through its load method (`src/presentation/browser-world-repository.ts:611`).
+Browser save writes go through `BrowserWorldRepository.save` (`src/presentation/browser-world-repository.ts:484` (removed)). Reopening a saved life goes through its load method (`src/presentation/browser-world-repository.ts:611` (removed)).
 
 ## Planned reproduction and result
 

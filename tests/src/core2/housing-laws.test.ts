@@ -35,13 +35,12 @@ beforeAll(() => {
   setBookkeeping(false);
   world = buildBenchWorld(draw.seed, gameStartDate(), {
     twoLevel: true,
-    settings: { history: "today" },
     placeKey: draw.key,
   });
 }, 120_000);
 
 describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
-  it("reads the law at construction decisions during an ordinary played year (just like today: needs the state's real housing and land-use laws)", () => {
+  it("reads the law at construction decisions during an ordinary played year", () => {
     const { core } = world;
     const api = coreAPI(core);
     const observations: unknown[] = [];
@@ -115,7 +114,7 @@ describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
     );
   }, 180_000);
 
-  it("caps both tiers at renewal and preserves a counted tenant's rent when filled in (controlled edge case) (just like today: needs the state's real housing and land-use laws)", () => {
+  it("caps both tiers at renewal and preserves a counted tenant's rent when filled in (controlled edge case)", () => {
     // A controlled renewal stress case, not claimed as the ordinary year's
     // proof. It needs a town with a renewed tenant in both tiers (a full
     // household's lease and a counted household's rent flow), so places are
@@ -140,7 +139,6 @@ describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
           ? world
           : buildBenchWorld(place.seed, gameStartDate(), {
               twoLevel: true,
-              settings: { history: "today" },
               placeKey: place.key,
             });
       const core = w.core,
@@ -162,11 +160,16 @@ describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
       // set-aside rent follows income instead, and a household without a
       // home pays none).
       const renewed = api.moduleState("housing").table("renewals");
+      // Tenants in the town, where the law just enacted governs: a world that
+      // ran its century also houses officeholders elsewhere (a member of
+      // Congress at home in their own state), under that state's laws.
+      const town = lawChain(api).townPlaceId;
       const lease = [...core.finance.contracts.values()].find(
         (r) =>
           r.id.startsWith("lease:") &&
           !r.endedAt &&
           r.amountMinor > 0 &&
+          core.households.get(r.householdId ?? "")?.placeId === town &&
           renewed.get(r.id),
       );
       const flow = [...rt.flows.values()].find(
@@ -174,6 +177,7 @@ describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
           r.id.startsWith("rent:") &&
           !r.endedAt &&
           r.amountMinor > 0 &&
+          r.placeId === town &&
           renewed.get(r.id),
       );
       if (!lease || !flow) {
@@ -232,14 +236,20 @@ describe(`housing laws, ${draw.name}, seed ${draw.seed}`, () => {
     const leaseHouse = core.households.get(
       core.finance.contracts.get(lease.id)!.householdId!,
     )!;
+    // Another member may hold a stance on the law from elsewhere (a printed
+    // story of a town vote on it in the year before); one learned it from
+    // this renewal's notice.
+    const notice = `event:housing.rent-renewal:${lease.id}:`;
     const notified = leaseHouse.memberIds
       .map((id) => stancesOf(api, id).find((st) => st.topic === RENT))
-      .filter((st) => st !== undefined);
+      .filter(
+        (st) =>
+          st !== undefined &&
+          st.causes.some((cause) => cause.learnedFrom?.includes(notice)),
+      );
     expect(notified.length, `${where}: nobody learned of the saving`).toBe(1);
     expect(notified[0]!.desiredChange, where).toBe("enact");
-    expect(notified[0]!.causes.at(-1)?.learnedFrom, where).toContain(
-      `event:housing.rent-renewal:${lease.id}:`,
-    );
+    expect(notified[0]!.causes.at(-1)?.learnedFrom, where).toContain(notice);
     const householdId = flow.id.slice("rent:".length);
     const counted = rt.households.get(householdId)!;
     const paidRent = flow.amountMinor;

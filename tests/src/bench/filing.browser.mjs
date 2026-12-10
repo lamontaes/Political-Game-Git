@@ -181,13 +181,13 @@ try {
     "a hover card covers the choices",
   );
   await page.screenshot({
-    path: "docs/play-first/shots/play-clerk-choices-designed/counter-1440x900.png",
+    path: "test-results/proof/play-clerk-choices-designed/counter-1440x900.png",
   });
   await page.mouse.move(10, 10);
   await pick.click();
   await page.waitForTimeout(600);
   await page.screenshot({
-    path: "docs/play-first/shots/sitting-oct28/29-counter-no-panels.png",
+    path: "test-results/proof/sitting-oct28/29-counter-no-panels.png",
   });
   await page.locator("#talk-leave").click();
   await page.locator("#talk").waitFor({ state: "hidden", timeout: 10000 });
