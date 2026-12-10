@@ -111120,10 +111120,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-folds-outlet-under-one-arm-and-walks-straight-over-to-you",
+      "key": "scene-talk.narrate-narrate.taken.name-sees-you-and-walks-straight-over-to-ask-about",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} catches sight of you after the {outlet} report and walks straight over.",
+      "text": "{name} sees you and walks straight over to ask about the story in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111136,15 +111136,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-waits-until-the-others-clear-out-holding-a-copy-of-outlet-folded-to",
+      "key": "scene-talk.narrate-narrate.taken.name-waits-until-the-others-clear-out-then-brings-up",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} waits until the others clear out, ready to ask about the {outlet} story.",
+      "text": "{name} waits until the others clear out, then brings up the story in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111157,15 +111157,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-stops-you-on-the-way-out-tapping-the-story-in-outlet",
+      "key": "scene-talk.narrate-narrate.taken.name-stops-you-on-the-way-out-and-brings-up",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} stops you on the way out and brings up the {outlet} report.",
+      "text": "{name} stops you on the way out and brings up the report in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111178,15 +111178,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.the-story-in-outlet-has-barely-been-out-an-hour-when-name-catches-up-wit",
+      "key": "scene-talk.narrate-narrate.taken.the-story-in-outlet-is-out-and-name-is-the",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "The {outlet} story has barely been out an hour when {name} catches up with you.",
+      "text": "The story in {outlet} is out, and {name} is the first to stop you about it.",
       "uses": [
         {
           "subject": "scene",
@@ -111199,15 +111199,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-steps-into-your-path-holding-outlet-and-asks-for-a-word",
+      "key": "scene-talk.narrate-narrate.taken.name-steps-into-your-path-and-asks-if-you-saw",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} steps into your path and asks if you saw the {outlet} story.",
+      "text": "{name} steps into your path and asks if you saw the story in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111220,7 +111220,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -111245,7 +111245,7 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-has-the-paper-folded-in-one-hand-and-waits-until-the-others-have-go",
+      "key": "scene-talk.narrate-narrate.taken.name-has-the-paper-folded-in-one-hand-and-waits",
       "move": "narrate-narrate",
       "kind": "narration",
       "text": "{name} has the paper folded in one hand and waits until the others have gone.",
@@ -111256,19 +111256,19 @@
           "move": "narrate",
           "role": "narrator",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": []
+          "requiresFacts": ["outlet-newspaper"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-catches-you-before-anyone-else-can-hear-holding-a-folded-copy-of-th",
+      "key": "scene-talk.narrate-narrate.taken.name-catches-you-out-of-earshot-of-the-others-holding",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} catches you before anyone else can hear, holding a folded copy of the paper.",
+      "text": "{name} catches you out of earshot of the others, holding a folded copy of the paper.",
       "uses": [
         {
           "subject": "scene",
@@ -111276,19 +111276,19 @@
           "move": "narrate",
           "role": "narrator",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": []
+          "requiresFacts": ["outlet-newspaper"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.narrate-narrate.taken.name-walks-straight-over-to-you-with-a-folded-copy-of-the-paper",
+      "key": "scene-talk.narrate-narrate.taken.name-comes-over-with-the-paper-open-to-the-story",
       "move": "narrate-narrate",
       "kind": "narration",
-      "text": "{name} walks straight over to you with a folded copy of the paper.",
+      "text": "{name} comes over with the paper open to the story about you.",
       "uses": [
         {
           "subject": "scene",
@@ -111296,11 +111296,11 @@
           "move": "narrate",
           "role": "narrator",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": []
+          "requiresFacts": ["outlet-newspaper"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -111325,10 +111325,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.have-you-got-a-minute-i-just-read-what-outlet-ran-about-you",
+      "key": "scene-talk.open-greet.taken.have-you-got-a-minute-i-just-saw-the-story",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "Have you got a minute? I just saw what {outlet} ran about you.",
+      "text": "Have you got a minute? I just saw the story about you in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111341,15 +111341,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.i-d-rather-say-this-to-your-face-than-talk-behind-your-back-it-s-about-t",
+      "key": "scene-talk.open-greet.taken.i-d-rather-say-this-to-your-face-than-talk",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "I'd rather say this to your face than talk behind your back. It's about the {outlet} story.",
+      "text": "I'd rather say this to your face than talk behind your back. It's about the story in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111362,15 +111362,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.hold-on-a-second-i-read-outlet-this-morning-and-i-want-to-hear-it-from-y",
+      "key": "scene-talk.open-greet.taken.hold-on-a-second-i-saw-the-report-in-outlet",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "Hold on a second. I saw the {outlet} report, and I want to hear it from you.",
+      "text": "Hold on a second. I saw the report in {outlet}, and I want to hear it from you.",
       "uses": [
         {
           "subject": "scene",
@@ -111383,15 +111383,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.i-won-t-waste-your-time-this-is-about-what-outlet-printed-about-the-paym",
+      "key": "scene-talk.open-greet.taken.i-won-t-keep-you-long-this-is-about-the",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "I won't waste your time. This is about what {outlet} reported on the payment.",
+      "text": "I won't keep you long. This is about the payment story in {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111404,15 +111404,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.have-you-got-a-minute-everybody-in-place-is-talking-about-what-the-paper",
+      "key": "scene-talk.open-greet.taken.have-you-got-a-minute-everybody-in-place-is-talking",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "Have you got a minute? Everybody in {place} is talking about what the paper printed.",
+      "text": "Have you got a minute? Everybody in {place} is talking about the story on you.",
       "uses": [
         {
           "subject": "scene",
@@ -111424,15 +111424,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.i-d-rather-ask-you-directly-than-hear-it-secondhand-around-place",
+      "key": "scene-talk.open-greet.taken.i-d-rather-ask-you-about-the-bribe-story-myself",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "I'd rather ask you directly than hear it secondhand around {place}.",
+      "text": "I'd rather ask you about the bribe story myself than hear it secondhand around {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -111444,15 +111444,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.i-won-t-waste-your-time-this-is-about-the-money-people-in-place-are-read",
+      "key": "scene-talk.open-greet.taken.can-we-talk-it-s-about-the-money-everyone-in",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "I won't waste your time. This is about the money people in {place} are reading about.",
+      "text": "Can we talk? It's about the money everyone in {place} keeps bringing up.",
       "uses": [
         {
           "subject": "scene",
@@ -111464,15 +111464,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.open-greet.taken.hold-on-before-this-goes-any-further-in-place-i-want-to-hear-your-side-o",
+      "key": "scene-talk.open-greet.taken.hold-on-before-the-talk-around-place-goes-any-further",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "Hold on. Before this goes any further in {place}, I want to hear your side of it.",
+      "text": "Hold on. Before the talk around {place} goes any further, I want to hear your side.",
       "uses": [
         {
           "subject": "scene",
@@ -111484,15 +111484,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-says-money-changed-hands-over-contract-did-you-take-it",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-says-money-changed-hands-over-contract",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} says money changed hands over {contract}. Did you take it?",
+      "text": "The story in {outlet} says money changed hands over {contract}. Did you take it?",
       "uses": [
         {
           "subject": "scene",
@@ -111505,15 +111505,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.i-read-what-outlet-printed-about-contract-tell-me-straight-whether-you-t",
+      "key": "scene-talk.state-confront.taken.i-saw-the-story-in-outlet-about-contract-tell-me",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "I saw what {outlet} reported about {contract}. Tell me straight whether you took that money.",
+      "text": "I saw the story in {outlet} about {contract}. Tell me straight whether you took money over it.",
       "uses": [
         {
           "subject": "scene",
@@ -111526,15 +111526,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-has-your-name-tied-to-a-payoff-on-contract-is-any-of-it-true",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-ties-your-name-to-a-payoff",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} has your name tied to a payoff on {contract}. Is any of it true?",
+      "text": "The story in {outlet} ties your name to a payoff on {contract}. Is any of it true?",
       "uses": [
         {
           "subject": "scene",
@@ -111547,15 +111547,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.according-to-outlet-you-took-cash-to-steer-contract-i-want-to-hear-your-",
+      "key": "scene-talk.state-confront.taken.you-took-cash-to-steer-contract-that-s-what-outlet",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "According to {outlet}, you took cash to steer {contract}. I want to hear your answer.",
+      "text": "You took cash to steer {contract}? That's what {outlet} says, and I want your answer.",
       "uses": [
         {
           "subject": "scene",
@@ -111568,15 +111568,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-says-you-took-money-over-bill-did-you-take-it",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-says-you-took-money-for-your",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} says you took money over {bill}. Did you take it?",
+      "text": "The story in {outlet} says you took money for your vote on {bill}. Did you?",
       "uses": [
         {
           "subject": "scene",
@@ -111589,15 +111589,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.i-read-what-outlet-printed-about-bill-tell-me-straight-whether-money-cha",
+      "key": "scene-talk.state-confront.taken.i-saw-the-story-in-outlet-about-bill-tell-me",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "I saw what {outlet} reported about {bill}. Tell me straight whether money changed hands.",
+      "text": "I saw the story in {outlet} about {bill}. Tell me straight whether money changed hands.",
       "uses": [
         {
           "subject": "scene",
@@ -111610,15 +111610,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-is-linking-your-vote-on-bill-to-a-payoff-is-it-true",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-links-your-vote-on-bill-to",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} is linking your vote on {bill} to a payoff. Is it true?",
+      "text": "The story in {outlet} links your vote on {bill} to a payoff. Is it true?",
       "uses": [
         {
           "subject": "scene",
@@ -111631,15 +111631,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.according-to-outlet-somebody-paid-you-over-bill-i-want-to-hear-it-from-y",
+      "key": "scene-talk.state-confront.taken.somebody-paid-you-for-your-vote-on-bill-that-s",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "According to {outlet}, somebody paid you over {bill}. I want to hear it from you.",
+      "text": "Somebody paid you for your vote on {bill}? That's what {outlet} says, and I want to hear it from you.",
       "uses": [
         {
           "subject": "scene",
@@ -111652,15 +111652,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-says-the-money-changed-hands-did-you-take-it",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-says-money-changed-hands-did-you",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} says the money changed hands. Did you take it?",
+      "text": "The story in {outlet} says money changed hands. Did you take it?",
       "uses": [
         {
           "subject": "scene",
@@ -111673,15 +111673,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.i-read-every-word-outlet-printed-tell-me-straight-did-you-take-that-mone",
+      "key": "scene-talk.state-confront.taken.i-went-through-the-whole-story-in-outlet-tell-me",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "I followed every bit of what {outlet} reported. Tell me straight: did you take that money?",
+      "text": "I went through the whole story in {outlet}. Tell me straight: did you take any money?",
       "uses": [
         {
           "subject": "scene",
@@ -111694,15 +111694,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.outlet-put-your-name-on-a-bribe-report-is-any-of-it-true",
+      "key": "scene-talk.state-confront.taken.your-name-is-all-over-the-bribe-story-in-outlet",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "{outlet} put your name on a bribe report. Is any of it true?",
+      "text": "Your name is all over the bribe story in {outlet}. Is any of it true?",
       "uses": [
         {
           "subject": "scene",
@@ -111715,15 +111715,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.this-isn-t-a-rumor-anymore-outlet-says-a-payment-was-taken-what-did-you-",
+      "key": "scene-talk.state-confront.taken.this-isn-t-a-rumor-anymore-the-story-in-outlet",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "This isn't a rumor anymore—{outlet} says a payment was taken. What did you have to do with it?",
+      "text": "This isn't a rumor anymore. The story in {outlet} says a payment was taken, and I want to know what you had to do with it.",
       "uses": [
         {
           "subject": "scene",
@@ -111736,15 +111736,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.i-m-looking-at-what-outlet-ran-about-the-payoff-did-you-actually-take-it",
+      "key": "scene-talk.state-confront.taken.the-story-in-outlet-is-about-a-payoff-with-your",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "I'm looking at what {outlet} ran about the payoff. Did you actually take it?",
+      "text": "The story in {outlet} is about a payoff with your name in it. Did you actually take it?",
       "uses": [
         {
           "subject": "scene",
@@ -111757,7 +111757,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -111822,10 +111822,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.the-paper-says-the-money-changed-hands-right-here-in-place-did-you-take-",
+      "key": "scene-talk.state-confront.taken.the-story-says-you-took-money-from-somebody-in-place",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "The paper says the money changed hands right here in {place}. Did you take it?",
+      "text": "The story says you took money from somebody in {place}. Did you?",
       "uses": [
         {
           "subject": "scene",
@@ -111837,15 +111837,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.this-isn-t-just-rumor-around-place-anymore-they-say-a-payment-was-taken-",
+      "key": "scene-talk.state-confront.taken.people-around-place-aren-t-calling-it-a-rumor-anymore",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "This isn't just rumor around {place} anymore—they say a payment was taken. Did you take it?",
+      "text": "People around {place} aren't calling it a rumor anymore. Did you take that payment?",
       "uses": [
         {
           "subject": "scene",
@@ -111857,15 +111857,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.i-backed-you-in-place-so-i-m-asking-you-straight-did-you-take-that-money",
+      "key": "scene-talk.state-confront.taken.this-isn-t-personal-people-in-place-just-want-to",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "I backed you in {place}, so I'm asking you straight: did you take that money?",
+      "text": "This isn't personal. People in {place} just want to know, and so do I: did you take that money?",
       "uses": [
         {
           "subject": "scene",
@@ -111877,15 +111877,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.people-in-place-are-reading-that-you-took-a-bribe-tell-me-whether-it-s-t",
+      "key": "scene-talk.state-confront.taken.folks-around-place-are-saying-you-took-a-bribe-tell",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "People in {place} are reading that you took a bribe. Tell me whether it's true.",
+      "text": "Folks around {place} are saying you took a bribe. Tell me whether it's true.",
       "uses": [
         {
           "subject": "scene",
@@ -111897,15 +111897,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.state-confront.taken.the-report-says-you-took-money-for-an-official-decision-in-place-is-that",
+      "key": "scene-talk.state-confront.taken.the-story-says-you-took-money-to-do-somebody-a",
       "move": "state-confront",
       "kind": "spoken",
-      "text": "The report says you took money for an official decision in {place}. Is that true?",
+      "text": "The story says you took money to do somebody a favor in office. People in {place} deserve to know: did you?",
       "uses": [
         {
           "subject": "scene",
@@ -111917,15 +111917,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.what-outlet-printed-isn-t-the-whole-story-let-me-tell-you-how-it-actuall",
+      "key": "scene-talk.reply-tell.taken.the-story-in-outlet-leaves-out-most-of-it-let",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "What {outlet} reported isn't the whole story. Let me tell you how it actually happened.",
+      "text": "The story in {outlet} leaves out most of it. Let me tell you how it actually happened.",
       "uses": [
         {
           "subject": "scene",
@@ -111938,15 +111938,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.i-m-not-going-to-hide-behind-what-outlet-wrote-i-ll-tell-you-straight-ho",
+      "key": "scene-talk.reply-tell.taken.i-m-not-going-to-hide-from-the-story-in",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm not going to hide from what {outlet} ran. I'll tell you straight how it went.",
+      "text": "I'm not going to hide from the story in {outlet}. I'll tell you straight how it went.",
       "uses": [
         {
           "subject": "scene",
@@ -111959,15 +111959,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.you-deserve-to-hear-the-real-version-from-me-not-just-what-outlet-put-in",
+      "key": "scene-talk.reply-tell.taken.you-deserve-to-hear-it-from-me-not-only-from",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "You deserve to hear the real version from me, not just what {outlet} put out.",
+      "text": "You deserve to hear it from me, not only from {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111980,12 +111980,12 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.it-started-as-one-thing-and-turned-into-another-whatever-outlet-says-let",
+      "key": "scene-talk.reply-tell.taken.it-started-as-one-thing-and-turned-into-another-whatever",
       "move": "reply-tell",
       "kind": "spoken",
       "text": "It started as one thing and turned into another, whatever {outlet} says. Let me explain.",
@@ -112001,7 +112001,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112027,10 +112027,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.it-wasn-t-as-simple-as-a-payoff-on-contract-and-i-m-not-going-to-dress-i",
+      "key": "scene-talk.reply-tell.taken.it-was-a-payoff-on-contract-and-i-m-not",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "It wasn't as simple as a payoff on {contract}, and I'm not going to dress it up.",
+      "text": "It was a payoff on {contract}, and I'm not going to dress it up.",
       "uses": [
         {
           "subject": "scene",
@@ -112043,7 +112043,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112069,10 +112069,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.i-ll-tell-you-exactly-how-it-happened-in-place-and-i-m-not-going-to-dres",
+      "key": "scene-talk.reply-tell.taken.i-ll-tell-you-how-it-happened-from-the-first",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'll tell you exactly how it happened in {place}, and I'm not going to dress it up.",
+      "text": "I'll tell you how it happened, from the first offer to the money, before {place} hears another version.",
       "uses": [
         {
           "subject": "scene",
@@ -112084,15 +112084,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.it-s-not-the-way-the-paper-printed-it-around-place-let-me-tell-you-how-i",
+      "key": "scene-talk.reply-tell.taken.it-didn-t-happen-quite-the-way-people-around-place",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "It's not the way the paper printed it around {place}. Let me tell you how it went.",
+      "text": "It didn't happen quite the way people around {place} are telling it, but I did take the money. Let me tell you how it went.",
       "uses": [
         {
           "subject": "scene",
@@ -112104,15 +112104,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.you-should-hear-the-whole-thing-from-me-not-from-gossip-in-place",
+      "key": "scene-talk.reply-tell.taken.you-should-hear-the-whole-thing-from-me-not-from",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "You should hear the whole thing from me, not from gossip in {place}.",
+      "text": "You should hear the whole thing from me, not from whatever people are saying around {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -112124,35 +112124,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.it-started-as-one-thing-in-place-and-got-out-of-hand-let-me-explain",
+      "key": "scene-talk.reply-tell.taken.alright-i-took-it-i-ll-tell-you-who-came",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "It started as one thing in {place} and got out of hand. Let me explain.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-tell.taken.alright-i-took-it-i-ll-tell-you-who-came-to-me-in-place-and-what-they-wa",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Alright, I took it. I'll tell you who came to me in {place} and what they wanted.",
+      "text": "Alright, I took it. I'll tell you who came to me and what they wanted for it, and {place} can judge me on that.",
       "uses": [
         {
           "subject": "scene",
@@ -112165,15 +112145,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.fine-i-took-the-money-and-i-m-ready-to-put-the-whole-thing-on-the-record",
+      "key": "scene-talk.reply-tell.taken.fine-i-took-the-money-and-before-place-hears-any",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Fine—I took the money, and I'm ready to put the whole thing on the record in {place}.",
+      "text": "Fine, I took the money, and before {place} hears any more of it, I'll put the whole thing on the record.",
       "uses": [
         {
           "subject": "scene",
@@ -112186,7 +112166,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112212,10 +112192,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.i-took-it-and-i-m-not-going-to-keep-lying-about-it-in-place-here-is-what",
+      "key": "scene-talk.reply-tell.taken.i-took-it-and-i-m-done-lying-to-people",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I took it, and I'm not going to keep lying about it in {place}. Here is what happened.",
+      "text": "I took it, and I'm done lying to people in {place} about it. Here is what happened.",
       "uses": [
         {
           "subject": "scene",
@@ -112228,12 +112208,12 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-m-sorry-you-had-to-read-about-it-in-outlet-i-should-have-walked-away-b",
+      "key": "scene-talk.reply-apologize.taken.i-m-sorry-you-had-to-hear-about-it-from",
       "move": "reply-apologize",
       "kind": "spoken",
       "text": "I'm sorry you had to hear about it from {outlet}. I should have walked away before any money moved.",
@@ -112249,12 +112229,12 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-messed-up-and-i-m-sorry-outlet-is-how-you-found-out-i-ll-answer-for-it",
+      "key": "scene-talk.reply-apologize.taken.i-messed-up-and-i-m-sorry-outlet-is-how",
       "move": "reply-apologize",
       "kind": "spoken",
       "text": "I messed up, and I'm sorry {outlet} is how you found out. I'll answer for it.",
@@ -112270,15 +112250,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-m-sorry-reading-my-name-in-outlet-like-that-is-on-me-and-i-know-i-let-",
+      "key": "scene-talk.reply-apologize.taken.i-m-sorry-my-name-is-in-outlet-because-of",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "I'm sorry. Hearing my name on {outlet} like that is on me, and I know I let you down.",
+      "text": "I'm sorry. My name is in {outlet} because of what I did, and I know I let you down.",
       "uses": [
         {
           "subject": "scene",
@@ -112291,7 +112271,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112316,10 +112296,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-m-sorry-you-had-to-hear-about-it-this-way-in-place-i-got-into-somethin",
+      "key": "scene-talk.reply-apologize.taken.i-m-sorry-you-had-to-hear-it-this-way",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "I'm sorry you had to hear about it this way in {place}. I got into something I couldn't get out of.",
+      "text": "I'm sorry you had to hear it this way. I got into something I couldn't get out of, and {place} deserved better.",
       "uses": [
         {
           "subject": "scene",
@@ -112331,15 +112311,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-made-a-bad-call-in-place-i-m-sorry-for-it-and-i-m-ready-to-answer-for-",
+      "key": "scene-talk.reply-apologize.taken.i-made-a-bad-call-when-i-took-that-money",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "I made a bad call in {place}, I'm sorry for it, and I'm ready to answer for it.",
+      "text": "I made a bad call when I took that money. I'm sorry, and I'll answer to {place} for it.",
       "uses": [
         {
           "subject": "scene",
@@ -112351,15 +112331,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-m-sorry-people-in-place-trusted-me-with-this-seat-and-i-blew-that-trus",
+      "key": "scene-talk.reply-apologize.taken.i-m-sorry-people-in-place-trusted-me-and-i",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "I'm sorry. People in {place} trusted me with this seat, and I blew that trust.",
+      "text": "I'm sorry. People in {place} trusted me, and I blew that trust.",
       "uses": [
         {
           "subject": "scene",
@@ -112371,15 +112351,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.i-know-sorry-doesn-t-fix-what-i-broke-in-place-i-took-it-and-i-ll-face-w",
+      "key": "scene-talk.reply-apologize.taken.i-know-sorry-doesn-t-fix-the-trust-i-broke",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "I know sorry doesn't fix what I broke in {place}. I took it, and I'll face what comes next.",
+      "text": "I know sorry doesn't fix the trust I broke in {place}. I took the money, and I'll face what comes next.",
       "uses": [
         {
           "subject": "scene",
@@ -112392,15 +112372,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.you-have-every-right-to-be-angry-in-place-i-m-sorry-i-didn-t-own-up-to-i",
+      "key": "scene-talk.reply-apologize.taken.you-have-every-right-to-be-angry-and-so-does",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "You have every right to be angry in {place}. I'm sorry I didn't own up to it sooner.",
+      "text": "You have every right to be angry, and so does everyone in {place}. I'm sorry I didn't own up sooner.",
       "uses": [
         {
           "subject": "scene",
@@ -112413,7 +112393,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112439,31 +112419,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-apologize.taken.there-s-no-defending-what-i-did-in-place-i-m-sorry-and-i-ll-take-the-con",
-      "move": "reply-apologize",
-      "kind": "spoken",
-      "text": "There's no defending what I did in {place}. I'm sorry, and I'll take the consequences.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "apologize",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "press",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.whoever-fed-that-to-outlet-got-it-wrong-i-never-took-a-dime",
+      "key": "scene-talk.reply-deny.taken.whoever-gave-outlet-that-tip-got-it-wrong-i-never",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "Whoever fed that to {outlet} got it wrong. I never took a dime.",
+      "text": "Whoever gave {outlet} that tip got it wrong. I never took a dime.",
       "uses": [
         {
           "subject": "scene",
@@ -112472,19 +112431,90 @@
           "role": "asked",
           "purpose": "conflict-accuse.taken",
           "key": "bribe-reported",
-          "requiresFacts": ["outlet"]
+          "requiresFacts": ["outlet"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.i-had-nothing-to-do-with-any-payment-no-matter-what-outlet-printed",
+      "key": "scene-talk.reply-deny.taken.i-had-nothing-to-do-with-any-payment-no-matter",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "I had nothing to do with any payment, no matter what {outlet} reported.",
+      "text": "I had nothing to do with any payment, no matter what {outlet} says.",
       "uses": [
         {
           "subject": "scene",
@@ -112493,19 +112523,90 @@
           "role": "asked",
           "purpose": "conflict-accuse.taken",
           "key": "bribe-reported",
-          "requiresFacts": ["outlet"]
+          "requiresFacts": ["outlet"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.outlet-printed-a-bad-tip-nobody-can-show-i-touched-a-cent-of-that-money",
+      "key": "scene-talk.reply-deny.taken.the-story-in-outlet-ran-on-a-bad-tip-nobody",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "{outlet} ran with a bad tip. Nobody can show I touched a cent of that money.",
+      "text": "The story in {outlet} ran on a bad tip. Nobody can show I touched a cent of that money.",
       "uses": [
         {
           "subject": "scene",
@@ -112514,19 +112615,90 @@
           "role": "asked",
           "purpose": "conflict-accuse.taken",
           "key": "bribe-reported",
-          "requiresFacts": ["outlet"]
+          "requiresFacts": ["outlet"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.no-i-didn-t-take-it-and-outlet-is-going-to-have-to-print-a-correction",
+      "key": "scene-talk.reply-deny.taken.no-i-didn-t-take-it-and-outlet-is-going",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "No—I didn't take it, and {outlet} is going to have to run a correction.",
+      "text": "No, I didn't take it, and {outlet} is going to need to run a correction.",
       "uses": [
         {
           "subject": "scene",
@@ -112535,19 +112707,90 @@
           "role": "asked",
           "purpose": "conflict-accuse.taken",
           "key": "bribe-reported",
-          "requiresFacts": ["outlet"]
+          "requiresFacts": ["outlet"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "key": "bribe-reported",
+          "requiresFacts": ["outlet"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.i-had-nothing-to-do-with-any-payment-in-place-whoever-told-the-paper-tha",
+      "key": "scene-talk.reply-deny.taken.i-had-nothing-to-do-with-any-payment-whoever-is",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "I had nothing to do with any payment in {place}. Whoever told the paper that is wrong.",
+      "text": "I had nothing to do with any payment. Whoever is telling that around {place} is wrong.",
       "uses": [
         {
           "subject": "scene",
@@ -112555,19 +112798,83 @@
           "move": "deny",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.no-nobody-in-place-can-show-that-i-touched-a-dime-of-that-money",
+      "key": "scene-talk.reply-deny.taken.no-it-wasn-t-me-and-i-ll-say-that",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "No. Nobody in {place} can show that I touched a dime of that money.",
+      "text": "No. It wasn't me, and I'll say that to anyone in {place} who asks.",
       "uses": [
         {
           "subject": "scene",
@@ -112575,19 +112882,83 @@
           "move": "deny",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.i-never-took-a-bribe-in-place-and-i-m-not-going-to-admit-to-something-i-",
+      "key": "scene-talk.reply-deny.taken.i-never-took-a-bribe-and-i-won-t-admit",
       "move": "reply-deny",
       "kind": "spoken",
-      "text": "I never took a bribe in {place}, and I'm not going to admit to something I didn't do.",
+      "text": "I never took a bribe, and I won't admit to something I didn't do just to quiet {place} down.",
       "uses": [
         {
           "subject": "scene",
@@ -112595,11 +112966,75 @@
           "move": "deny",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -112615,16 +113050,80 @@
           "move": "deny",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place"],
+          "after": "confront"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.that-s-not-good-enough-for-people-in-place-tell-me-what-really-happened"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.taken",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran-the-story",
+      "key": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran",
       "move": "follow-ask",
       "kind": "spoken",
       "text": "Then why didn't you say so before {outlet} ran the story?",
@@ -112641,15 +113140,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.and-who-else-knew-before-outlet-printed-it",
+      "key": "scene-talk.follow-ask.taken.and-who-else-knew-about-the-money-before-outlet-ran",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "And who else knew before {outlet} broke the story?",
+      "text": "And who else knew about the money before {outlet} ran the story?",
       "uses": [
         {
           "subject": "scene",
@@ -112663,15 +113162,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.who-else-in-place-knew-about-the-money",
+      "key": "scene-talk.follow-ask.taken.who-else-knew-about-the-money-before-the-story-came",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Who else in {place} knew about the money?",
+      "text": "Who else knew about the money before the story came out in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -112684,15 +113183,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-in-place-before-the-story-broke",
+      "key": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-before-the-story",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Then why didn't you come clean in {place} before the story broke?",
+      "text": "Then why didn't you come clean before the story was all over {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -112705,15 +113204,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.and-where-did-the-money-go-once-it-changed-hands-in-place",
+      "key": "scene-talk.follow-ask.taken.where-did-that-money-go-once-you-had-it-did",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "And where did the money go once it changed hands in {place}?",
+      "text": "Where did that money go once you had it? Did anybody else in {place} get a cut?",
       "uses": [
         {
           "subject": "scene",
@@ -112726,15 +113225,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-ask.taken.what-did-they-expect-back-from-you-in-place-for-that-payment",
+      "key": "scene-talk.follow-ask.taken.what-were-they-paying-you-to-push-through-in-place",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What did they expect back from you in {place} for that payment?",
+      "text": "What were they paying you to push through in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -112747,12 +113246,12 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.alright-that-took-more-nerve-than-i-expected-and-i-d-rather-hear-it-from",
+      "key": "scene-talk.follow-accept.taken.alright-that-took-more-nerve-than-i-expected-and-i",
       "move": "follow-accept",
       "kind": "spoken",
       "text": "Alright. That took more nerve than I expected, and I'd rather hear it from you than from gossip around {place}.",
@@ -112768,15 +113267,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.at-least-you-didn-t-lie-to-my-face-people-in-place-deserve-the-same-stra",
+      "key": "scene-talk.follow-accept.taken.at-least-you-re-telling-me-now-people-in-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "At least you didn't lie to my face. People in {place} deserve the same straight answer.",
+      "text": "At least you're telling me now. People in {place} deserve the same straight answer.",
       "uses": [
         {
           "subject": "scene",
@@ -112789,15 +113288,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.alright-i-needed-to-hear-it-straight-from-you-not-from-half-of-place",
+      "key": "scene-talk.follow-accept.taken.alright-i-needed-to-hear-it-from-you-not-from",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright—I needed to hear it straight from you, not from half of {place}.",
+      "text": "Alright. I needed to hear it from you, not from half of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -112810,15 +113309,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.i-can-t-say-i-m-happy-about-it-not-for-place-but-thank-you-for-being-str",
+      "key": "scene-talk.follow-accept.taken.i-can-t-say-i-m-happy-about-it-first",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I can't say I'm happy about it, not for {place}, but thank you for being straight with me.",
+      "text": "I can't say I'm happy about it, {first}, but thank you for telling me the truth.",
       "uses": [
         {
           "subject": "scene",
@@ -112826,41 +113325,19 @@
           "move": "accept",
           "role": "asker",
           "purpose": "conflict-accuse.taken",
-          "after": "tell",
-          "requiresFacts": ["place"]
+          "after": "tell"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.owning-up-to-it-doesn-t-undo-the-damage-in-place-but-i-hear-you",
+      "key": "scene-talk.follow-accept.taken.owning-up-doesn-t-undo-the-damage-to-place-but",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Owning up to it doesn't undo the damage in {place}, but I hear you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "conflict-accuse.taken",
-          "after": "apologize",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.follow-accept.taken.alright-saying-you-re-sorry-is-a-start-even-if-folks-in-place-won-t-forg",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright. Saying you're sorry is a start, even if folks in {place} won't forget it fast.",
+      "text": "Owning up doesn't undo the damage to {place}, but at least I heard it from you.",
       "uses": [
         {
           "subject": "scene",
@@ -112873,15 +113350,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.at-least-you-re-not-denying-it-while-all-of-place-reads-the-paper",
+      "key": "scene-talk.follow-accept.taken.alright-saying-you-re-sorry-is-a-start-even-if",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "At least you're not denying it while all of {place} reads the paper.",
+      "text": "Alright. Saying you're sorry is a start, even if folks in {place} won't forget this anytime soon.",
       "uses": [
         {
           "subject": "scene",
@@ -112894,15 +113371,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-accept.taken.i-hear-you-it-s-going-to-take-a-long-time-to-earn-that-trust-back-in-pla",
+      "key": "scene-talk.follow-accept.taken.at-least-you-re-owning-it-now-while-all-of",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I hear you. It's going to take a long time to earn that trust back in {place}.",
+      "text": "At least you're owning it now, while all of {place} talks about it.",
       "uses": [
         {
           "subject": "scene",
@@ -112915,15 +113392,36 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.outlet-printed-dates-and-names-look-me-in-the-eye-and-tell-me-they-made-",
+      "key": "scene-talk.follow-accept.taken.it-s-going-to-take-you-a-long-time-to",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "It's going to take you a long time to earn back the trust of people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.taken",
+          "after": "apologize",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["townsperson-confronts-official-over-reported-bribe"]
+    },
+    {
+      "key": "scene-talk.follow-press.taken.the-story-in-outlet-names-the-people-involved-look-me",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "{outlet} reported dates and names. Look me in the eye and tell me they made it all up.",
+      "text": "The story in {outlet} names the people involved. Look me in the eye and tell me the reporter made it all up.",
       "uses": [
         {
           "subject": "scene",
@@ -112937,15 +113435,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.you-expect-me-to-believe-outlet-ran-a-bribe-story-out-of-thin-air",
+      "key": "scene-talk.follow-press.taken.you-expect-me-to-believe-the-story-in-outlet-came",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You expect me to believe {outlet} ran a bribe story out of thin air?",
+      "text": "You expect me to believe the story in {outlet} came out of thin air?",
       "uses": [
         {
           "subject": "scene",
@@ -112959,15 +113457,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.outlet-doesn-t-print-a-charge-like-that-without-checking-a-record-try-ag",
+      "key": "scene-talk.follow-press.taken.nobody-puts-out-a-story-like-the-one-in-outlet",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "{outlet} doesn't run a charge like that without checking a record. Try again.",
+      "text": "Nobody puts out a story like the one in {outlet} without checking the facts. Try again.",
       "uses": [
         {
           "subject": "scene",
@@ -112981,15 +113479,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.half-of-place-has-already-read-that-story-don-t-stand-here-and-tell-me-n",
+      "key": "scene-talk.follow-press.taken.half-of-place-has-already-seen-that-story-don-t",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Half of {place} has already read that story. Don't stand here and tell me nothing happened.",
+      "text": "Half of {place} has already seen that story. Don't stand here and tell me nothing happened.",
       "uses": [
         {
           "subject": "scene",
@@ -113002,15 +113500,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.they-printed-a-date-and-a-payment-right-here-in-place-say-it-s-wrong-and",
+      "key": "scene-talk.follow-press.taken.the-story-in-outlet-names-a-date-and-an-amount",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "They printed a date and a payment right here in {place}. Say it's wrong and mean it.",
+      "text": "The story in {outlet} names a date and an amount. Say it's wrong and mean it.",
       "uses": [
         {
           "subject": "scene",
@@ -113019,11 +113517,11 @@
           "role": "asker",
           "purpose": "conflict-accuse.taken",
           "after": "deny",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["outlet"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -113049,10 +113547,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.i-ve-seen-enough-in-place-to-know-when-someone-is-dodging-give-me-the-tr",
+      "key": "scene-talk.follow-press.taken.i-ve-known-you-too-long-to-fall-for-that",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "I've seen enough in {place} to know when someone is dodging. Give me the truth.",
+      "text": "I've known you too long to fall for that. Tell me the truth before I hear it around {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -113065,15 +113563,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.sorry-doesn-t-tell-me-who-else-in-place-had-a-hand-in-it",
+      "key": "scene-talk.follow-press.taken.sorry-doesn-t-tell-me-how-it-happened-i-want",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Sorry doesn't tell me who else in {place} had a hand in it.",
+      "text": "Sorry doesn't tell me how it happened. I want the whole story before {place} makes one up.",
       "uses": [
         {
           "subject": "scene",
@@ -113086,15 +113584,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.that-s-only-half-of-it-people-in-place-still-need-to-know-what-you-promi",
+      "key": "scene-talk.follow-press.taken.sorry-is-only-half-of-it-people-in-place-will",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "That's only half of it. People in {place} still need to know what you promised them.",
+      "text": "Sorry is only half of it. People in {place} will want to know what really happened.",
       "uses": [
         {
           "subject": "scene",
@@ -113107,15 +113605,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.saying-you-re-sorry-is-easy-once-it-s-in-print-around-place-tell-me-the-",
+      "key": "scene-talk.follow-press.taken.saying-you-re-sorry-is-easy-once-all-of-place",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Saying you're sorry is easy once it's in print around {place}. Tell me the rest.",
+      "text": "Saying you're sorry is easy once all of {place} has the story. Tell me the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -113128,15 +113626,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.follow-press.taken.an-apology-doesn-t-clear-the-air-in-place-if-you-re-still-holding-detail",
+      "key": "scene-talk.follow-press.taken.an-apology-won-t-clear-the-air-in-place-while",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "An apology doesn't clear the air in {place} if you're still holding details back.",
+      "text": "An apology won't clear the air in {place} while you're still holding details back.",
       "uses": [
         {
           "subject": "scene",
@@ -113149,7 +113647,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -113174,10 +113672,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-accept.taken.i-ll-hold-on-to-what-you-told-me-for-now-while-people-in-place-make-up",
+      "key": "scene-talk.close-accept.taken.i-ll-take-you-at-your-word-for-now-and",
       "move": "close-accept",
       "kind": "spoken",
-      "text": "I'll hold on to what you told me, for now, while people in {place} make up their minds.",
+      "text": "I'll take you at your word for now, and people in {place} can make up their own minds.",
       "uses": [
         {
           "subject": "scene",
@@ -113189,7 +113687,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -113214,10 +113712,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-warn.taken.people-in-place-aren-t-going-to-let-this-drop-and-neither-will-the-prose",
+      "key": "scene-talk.close-warn.taken.people-in-place-aren-t-going-to-let-this-drop",
       "move": "close-warn",
       "kind": "spoken",
-      "text": "People in {place} aren't going to let this drop, and neither will the prosecutor.",
+      "text": "People in {place} aren't going to let this drop, and I won't either.",
       "uses": [
         {
           "subject": "scene",
@@ -113229,7 +113727,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -113254,10 +113752,10 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-warn.taken.this-isn-t-going-away-in-place-just-because-you-walked-off",
+      "key": "scene-talk.close-warn.taken.this-isn-t-going-away-in-place-just-because-you",
       "move": "close-warn",
       "kind": "spoken",
-      "text": "This isn't going away in {place} just because you walked off.",
+      "text": "This isn't going away in {place} just because you say it didn't happen.",
       "uses": [
         {
           "subject": "scene",
@@ -113269,27 +113767,26 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-thank.taken.thank-you-for-being-straight-with-me-that-still-counts-for-something-in-",
+      "key": "scene-talk.close-thank.taken.thank-you-for-being-straight-with-me-first-that-still",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Thank you for being straight with me. That still counts for something in {place}.",
+      "text": "Thank you for being straight with me, {first}. That still counts for something.",
       "uses": [
         {
           "subject": "scene",
           "step": "close",
           "move": "thank",
           "role": "asker",
-          "purpose": "conflict-accuse.taken",
-          "requiresFacts": ["place"]
+          "purpose": "conflict-accuse.taken"
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
@@ -113354,7 +113851,7 @@
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-react.taken.name-folds-the-paper-back-up-and-walks-off-without-another-word",
+      "key": "scene-talk.close-react.taken.name-folds-the-paper-back-up-and-walks-off-without",
       "move": "close-react",
       "kind": "spoken",
       "text": "{name} folds the paper back up and walks off without another word.",
@@ -113365,19 +113862,19 @@
           "move": "react",
           "role": "asker",
           "purpose": "conflict-accuse.taken",
-          "requiresFacts": []
+          "requiresFacts": ["outlet-newspaper"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.close-react.taken.name-shakes-their-head-slowly-and-turns-back-toward-the-street",
+      "key": "scene-talk.close-react.taken.name-looks-at-you-for-a-long-moment-then-turns",
       "move": "close-react",
       "kind": "spoken",
-      "text": "{name} shakes their head slowly and turns back toward the street.",
+      "text": "{name} looks at you for a long moment, then turns to go.",
       "uses": [
         {
           "subject": "scene",
@@ -113389,15 +113886,15 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.i-thought-i-could-keep-it-quiet-and-fix-it-before-it-hit-place-i-was-wro",
+      "key": "scene-talk.reply-tell.taken.i-thought-i-could-keep-it-quiet-and-make-it",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I thought I could keep it quiet and fix it before it hit {place}. I was wrong.",
+      "text": "I thought I could keep it quiet and make it right before anyone in {place} found out. I was wrong.",
       "uses": [
         {
           "subject": "scene",
@@ -113405,7 +113902,7 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran-the-story",
+          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran",
           "requiresFacts": ["place"]
         },
         {
@@ -113414,20 +113911,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-in-place-before-the-story-broke",
+          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-before-the-story",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.i-hoped-nobody-in-place-would-find-out-if-i-backed-off-and-i-misjudged-i",
+      "key": "scene-talk.reply-tell.taken.i-hoped-i-could-quietly-undo-it-before-it-got",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I hoped nobody in {place} would find out if I backed off, and I misjudged it.",
+      "text": "I hoped I could quietly undo it before it got out in {place}. It got out anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -113435,7 +113932,7 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran-the-story",
+          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran",
           "requiresFacts": ["place"]
         },
         {
@@ -113444,80 +113941,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-in-place-before-the-story-broke",
+          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-before-the-story",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.because-there-was-nothing-to-come-clean-about-in-place-until-the-paper-p",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "Because there was nothing to come clean about in {place} until the paper printed it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran-the-story",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-in-place-before-the-story-broke",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.i-didn-t-say-anything-in-place-because-no-bribe-ever-happened",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "I didn't say anything in {place} because no bribe ever happened.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-say-so-before-outlet-ran-the-story",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.then-why-didn-t-you-come-clean-in-place-before-the-story-broke",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-tell.taken.nobody-else-in-place-was-in-the-room-with-me-it-was-on-me",
+      "key": "scene-talk.reply-tell.taken.nobody-else-in-place-was-in-on-it-it-was",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Nobody else in {place} was in the room with me. It was on me.",
+      "text": "Nobody else in {place} was in on it. It was on me.",
       "uses": [
         {
           "subject": "scene",
@@ -113525,7 +113962,7 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-who-else-knew-before-outlet-printed-it",
+          "after": "scene-talk.follow-ask.taken.and-who-else-knew-about-the-money-before-outlet-ran",
           "requiresFacts": ["place"]
         },
         {
@@ -113534,20 +113971,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.who-else-in-place-knew-about-the-money",
+          "after": "scene-talk.follow-ask.taken.who-else-knew-about-the-money-before-the-story-came",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.only-the-person-who-brought-the-envelope-to-me-in-place-nobody-else-knew",
+      "key": "scene-talk.reply-tell.taken.only-the-person-who-brought-me-the-envelope-nobody-else",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Only the person who brought the envelope to me in {place}; nobody else knew.",
+      "text": "Only the person who brought me the envelope. Nobody else in {place} knew.",
       "uses": [
         {
           "subject": "scene",
@@ -113555,7 +113992,7 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-who-else-knew-before-outlet-printed-it",
+          "after": "scene-talk.follow-ask.taken.and-who-else-knew-about-the-money-before-outlet-ran",
           "requiresFacts": ["place"]
         },
         {
@@ -113564,80 +114001,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.who-else-in-place-knew-about-the-money",
+          "after": "scene-talk.follow-ask.taken.who-else-knew-about-the-money-before-the-story-came",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.there-wasn-t-any-payoff-in-place-so-there-s-nobody-else-to-name",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "There wasn't any payoff in {place}, so there's nobody else to name.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-who-else-knew-before-outlet-printed-it",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.who-else-in-place-knew-about-the-money",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.nobody-in-place-handed-me-cash-and-i-m-not-going-to-invent-a-name-to-sat",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "Nobody in {place} handed me cash, and I'm not going to invent a name to satisfy you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-who-else-knew-before-outlet-printed-it",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.who-else-in-place-knew-about-the-money",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-tell.taken.the-money-went-straight-into-my-own-pocket-and-nobody-else-in-place-touc",
+      "key": "scene-talk.reply-tell.taken.it-went-into-my-own-pocket-nobody-else-around-place",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "The money went straight into my own pocket, and nobody else in {place} touched it.",
+      "text": "It went into my own pocket. Nobody else around {place} saw a dime of it.",
       "uses": [
         {
           "subject": "scene",
@@ -113645,20 +114022,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-where-did-the-money-go-once-it-changed-hands-in-place",
+          "after": "scene-talk.follow-ask.taken.where-did-that-money-go-once-you-had-it-did",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.it-went-into-my-own-accounts-here-in-place-and-i-haven-t-touched-it-sinc",
+      "key": "scene-talk.reply-tell.taken.it-s-sitting-in-my-own-account-i-haven-t",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "It went into my own accounts here in {place}, and I haven't touched it since.",
+      "text": "It's sitting in my own account. I haven't spent a dime of it in {place} or anywhere else.",
       "uses": [
         {
           "subject": "scene",
@@ -113666,62 +114043,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-where-did-the-money-go-once-it-changed-hands-in-place",
+          "after": "scene-talk.follow-ask.taken.where-did-that-money-go-once-you-had-it-did",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-deny.taken.i-can-t-tell-you-where-money-went-when-it-never-came-to-me-in-place",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "I can't tell you where money went when it never came to me in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-where-did-the-money-go-once-it-changed-hands-in-place",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.no-money-changed-hands-in-place-so-there-s-nothing-to-trace",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "No money changed hands in {place}, so there's nothing to trace.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.and-where-did-the-money-go-once-it-changed-hands-in-place",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-tell.taken.they-wanted-me-to-look-their-way-on-town-business-in-place-and-i-should-",
+      "key": "scene-talk.reply-tell.taken.they-wanted-me-to-steer-a-decision-in-place-their",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "They wanted me to look their way on town business in {place}, and I should have walked out right then.",
+      "text": "They wanted me to steer a decision in {place} their way, and I should have walked out right then.",
       "uses": [
         {
           "subject": "scene",
@@ -113729,20 +114064,20 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.what-did-they-expect-back-from-you-in-place-for-that-payment",
+          "after": "scene-talk.follow-ask.taken.what-were-they-paying-you-to-push-through-in-place",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     },
     {
-      "key": "scene-talk.reply-tell.taken.they-asked-for-my-support-on-a-deal-in-place-and-i-took-the-envelope-any",
+      "key": "scene-talk.reply-tell.taken.they-wanted-my-support-on-a-deal-in-place-and",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "They asked for my support on a deal in {place}, and I took the envelope anyway.",
+      "text": "They wanted my support on a deal in {place}, and I took the envelope anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -113750,54 +114085,12 @@
           "move": "tell",
           "role": "asked",
           "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.what-did-they-expect-back-from-you-in-place-for-that-payment",
+          "after": "scene-talk.follow-ask.taken.what-were-they-paying-you-to-push-through-in-place",
           "requiresFacts": ["place"]
         }
       ],
       "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.nobody-bought-my-vote-or-my-office-in-place-because-i-never-took-a-payme",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "Nobody bought my vote or my office in {place}, because I never took a payment.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.what-did-they-expect-back-from-you-in-place-for-that-payment",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
-      "date": "2026-12-10",
-      "elements": ["townsperson-confronts-official-over-reported-bribe"]
-    },
-    {
-      "key": "scene-talk.reply-deny.taken.i-didn-t-promise-anyone-a-favor-in-place-and-no-money-came-my-way",
-      "move": "reply-deny",
-      "kind": "spoken",
-      "text": "I didn't promise anyone a favor in {place}, and no money came my way.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deny",
-          "role": "asked",
-          "purpose": "conflict-accuse.taken",
-          "after": "scene-talk.follow-ask.taken.what-did-they-expect-back-from-you-in-place-for-that-payment",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Scenes (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["townsperson-confronts-official-over-reported-bribe"]
     }
