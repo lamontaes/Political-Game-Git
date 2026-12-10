@@ -20,18 +20,23 @@ const KEYS = [
   "us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
 ];
 
+/** How many places a run draws, at most, to find one with a sales tax in force. */
+const ATTEMPTS = 6;
+
 describe(`sales tax counted reach (seed ${seed})`, () => {
   it("never stands for more people than the town's counted residents, and writes no reach where no sales tax is in force", () => {
     // Whether the place taxes sales is read from its own law record (a rate
-    // above zero at a city, county, township or state level, not set aside),
-    // before the rows are looked at: a place with the tax must write counted
-    // reach rows, and a place with none (a gross receipts tax instead) must
-    // write none. No place is passed over for what it wrote.
-    const places = [
-      { name: "Prescott, Michigan", key: "2666300", seed: "a91c03e7d2b84f10" },
-      drawPlace(`${seed}:0`, "purchase-tax-reach"),
-    ];
-    for (const place of places) {
+    // above zero at a city, county, township or state level, not set aside):
+    // a place with the tax must write counted reach rows held to the town's
+    // counted people, and a place with none (a gross receipts tax instead)
+    // must write none. Each world sets its own sales tax, so places are drawn
+    // until one has it in force over counted people (the bound is the bug this
+    // test exists for); every place drawn before it is named, with why it was
+    // passed over.
+    const passedOver: string[] = [];
+    let found: string | null = null;
+    for (let attempt = 0; attempt < ATTEMPTS && !found; attempt += 1) {
+      const place = drawPlace(`${seed}:${attempt}`, "purchase-tax-reach");
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const world = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
@@ -76,16 +81,32 @@ describe(`sales tax counted reach (seed ${seed})`, () => {
       process.stdout.write(
         `purchase-tax-counted-reach: ${where}: sales tax in force ${taxed}, ${witnessed} counted reach rows\n`,
       );
-      if (taxed)
+      if (taxed && whole > 0) {
         expect(
           witnessed,
-          `${where}: a sales tax is in force, counted sales-tax reach rows`,
+          `${where}: a sales tax is in force over ${whole} counted people, counted sales-tax reach rows`,
         ).toBeGreaterThan(0);
-      else
+        found = where;
+      } else {
+        // No tax, or a town whose residents are all full people (no counted
+        // group to stand for): no counted reach rows, and the bound is not
+        // tried here.
         expect(
           witnessed,
-          `${where}: no sales tax in force, so no counted reach rows`,
+          `${where}: ${taxed ? "no counted residents" : "no sales tax in force"}, so no counted reach rows`,
         ).toBe(0);
+        passedOver.push(
+          `${where}: ${taxed ? "sales tax in force but no counted residents (every resident is a full person)" : "no sales tax in force"}`,
+        );
+      }
     }
+    if (passedOver.length)
+      process.stdout.write(
+        `purchase-tax-counted-reach: passed over ${passedOver.join("; ")}\n`,
+      );
+    expect(
+      found,
+      `no place with a sales tax in force over counted people in ${ATTEMPTS} draws; passed over ${passedOver.join("; ")}`,
+    ).not.toBeNull();
   }, 900_000);
 });
