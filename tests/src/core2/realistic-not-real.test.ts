@@ -105,7 +105,7 @@ import type { CoreState } from "../../../src/core2/types";
 
 /** Audit rows still copied, by the pool item that fixes each. */
 export const NOT_YET: Readonly<Record<string, readonly number[]>> = {
-  "world-disasters-from-conditions": [41],
+  "world-hazard-levels-own": [41],
 };
 // Drawn, each with its own two-world test: row 6 in housing-world.test.ts,
 // rows 39 and 40 in outcome-bases-world.test.ts, row 50 in
