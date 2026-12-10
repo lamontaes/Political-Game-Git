@@ -19,7 +19,6 @@
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { placeStateKey } from "../place-map";
 import {
-  awaitedRateOf,
   derivedOf,
   engineMeasure,
   engineOwned,
@@ -29,6 +28,7 @@ import {
   keptOutcome,
   LAW_PREFIX,
   linkEffect,
+  engineOpening,
   OUTCOME_WEB_MODULE_ID,
   moderatorScale,
   openingOf,
@@ -705,6 +705,9 @@ function madeOpening(
       const minor = metrics()?.medianHourlyMinor ?? 0;
       return minor > 0 ? minor / MINOR_PER_DOLLAR : null;
     }
+    case "school":
+    case "death-cause":
+      return engineOpening(api, placeId, outcome);
     default:
       return null;
   }
@@ -714,23 +717,16 @@ function madeOpening(
  * A kept outcome's opening level in a place: what the world's records make
  * it (madeOpening); an index of 100 at the place's own opening where no
  * engine keeps the outcome (or none has a record here yet, a stand-in the
- * engine's first record replaces); zero for a level that counts only what its
- * causes add; or, for the few rates an engine still starts from, the
- * published rate (SG-WEB-absolute-rates-await-engines).
+ * engine's first record replaces); or zero for a level that counts only what
+ * its causes add.
  */
 function openingLevel(
   api: CoreAPI,
   placeId: string,
-  stateKey: string,
   outcome: string,
   values: Readonly<Record<string, number>>,
 ): { value: number; standIn: boolean } {
   const opening = openingOf(outcome);
-  if (opening === "awaited") {
-    // stopgapId: SG-WEB-absolute-rates-await-engines
-    api.stopgap("SG-WEB-absolute-rates-await-engines");
-    return { value: awaitedRateOf(outcome, stateKey).value, standIn: false };
-  }
   if (opening === "zero") return { value: 0, standIn: false };
   if (opening === "index")
     return { value: SETTINGS.indexStart, standIn: false };
@@ -806,7 +802,7 @@ function recordMonth(api: CoreAPI, placeId: string, state: WebState): WebMonth {
   // else an index of 100 at the place's own opening (openingLevel).
   for (const outcome of KEPT_OUTCOMES) {
     if (bases[outcome] !== undefined) continue;
-    const made = openingLevel(api, placeId, state.stateKey, outcome, r.values);
+    const made = openingLevel(api, placeId, outcome, r.values);
     bases[outcome] = made.value;
     if (made.standIn) standIns.add(outcome);
     newBaseline = true;
