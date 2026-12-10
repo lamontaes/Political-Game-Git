@@ -79,7 +79,7 @@ missing half is deliberate and recorded.
 
 ### The journal drops what it cannot name
 
-`src/presentation/world39-journal.ts` is the only presentation consumer of
+`src/presentation/world39-journal.ts` (removed) is the only presentation consumer of
 the policy catalog. For a belief, a public position or a campaign
 commitment whose proposition the world does not hold, it does `continue`.
 Not a sentence — a skip. A recorded fact about the player's own convictions

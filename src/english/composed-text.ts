@@ -60,6 +60,22 @@ export interface ComposedText {
   readonly ownPlaces?: readonly string[];
   /** Composed from the world's records outside the window, not met in play. */
   readonly proof?: boolean;
+  /** A staged scene's talk, as the read loop measured its tree. */
+  readonly scene?: SceneShape;
+}
+
+/** How a scene's talk could go: its purpose, its stakes and its shortest way to an end. */
+export interface SceneShape {
+  readonly typeKey: string;
+  readonly purpose: string;
+  /** The beats its purpose may open, by its stakes (purpose-arcs.json `beats.stakes`). */
+  readonly stakes: number;
+  /** The fewest replies on any path from its first line to an end. */
+  readonly fewestReplies: number;
+  /** The replies on the path played. */
+  readonly playedReplies: number;
+  /** The close said at the end of the path played, if one was. */
+  readonly close?: string;
 }
 
 /** A person the world could name: their full and given names and their role, if they hold one. */

@@ -17,7 +17,7 @@ Enumerate every distinct effect supported by research, including secondary effec
 
 Check federal, state, county, city/township, D.C. and territory authority as applicable. Research which may act and undo the law. Trace floors, ceilings, permitted ranges, full preemption and home-rule constraints through existing authority and law machinery. An unsupported level is an explicit legal limit, not automatically an implementation gap. Verify repeal and effective-date behavior without erasing historical records.
 
-For variable nonlegal effects, trace the existing per-world size draw, evidence range, stable identity and saved continuation. Exact legal amounts and dates retain their sourced jurisdiction values. Do not replace researched variation with a universal midpoint or redraw values each turn. Keep research estimates distinct from actor decision rules and causal proof.
+For variable nonlegal effects, trace the existing per-world size draw, evidence range, stable identity and saved continuation. Legal amounts and dates are the ones the world's own law in force holds, set by its bodies in the history from 1925 (owner, Nov 16), never a real jurisdiction's value copied in (owner, Dec 6: a real benefit or tax formula is replaced by what the world makes). Do not replace researched variation with a universal midpoint or redraw values each turn. Keep research estimates distinct from actor decision rules and causal proof.
 
 ## The chain is the acceptance (owner, Oct 14, 2026)
 

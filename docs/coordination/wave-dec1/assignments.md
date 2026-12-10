@@ -43,7 +43,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 **Rules for all six:**
 
-- New lines are added to the banks. Never delete or edit a bank line (owner, Nov 25), and choosing between old and new is the engine's job.
+- A failed line is changed in place or deleted, and its replacement replaces it (owner, standing since day one; Dec 2: "No, don't block. Remove. Change. This is how we get bloat."). When the fault is the engine's, fix the engine too (Nov 25). The earlier line here ("never delete or edit a bank line") was the CTO's misreading and is withdrawn.
 - Many writers append to `data/english/parts/scene-talk.json`. Only append, never reorder or reformat, and the CTO merges banks by key.
 - Words land in batches after the sameness gate, the pre-grade and a played check at three drawn places (owner, Nov 26).
 - **Who pre-grades whose batch** (the skill says a session that didn't write the lines): Story Home grades Story Filing's batches, Story Filing grades Story Campaign's, Story Campaign grades Story Night's, Story Night grades Story Speeches', and Story Speeches grades Story Home's. Story lead checks each grade before a batch's PR is marked ready. Post "<grader>: graded <writer> batch <n>" with the verdicts.
@@ -202,7 +202,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 5. Screens (Ultra): the look, wave 2
 
-**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with their `RULINGS-nov5.md`. A screen with no mock follows the look of the set.
+**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with the menu rulings in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). A screen with no mock follows the look of the set.
 
 **Work, in order:**
 

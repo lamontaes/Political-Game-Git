@@ -44,7 +44,6 @@ import playerOffices from "../data/offices/player-offices.json" with { type: "js
 import {
   centuryLegislatures,
   centuryOf,
-  historyMode,
   type CenturyCongress,
   type CenturyFounding,
   type CenturyParty,
@@ -87,8 +86,10 @@ import {
   vacancyById,
   seatById,
   servingTermsOnSeat,
+  termOnSeat,
   termsOfPerson,
   officeById,
+  incompatibleOffices,
   termById,
   townOffices,
 } from "./offices";
@@ -99,6 +100,7 @@ import {
   ballot,
   filingOfficeFor,
   filingRulesFor,
+  oneOfficeRule,
   petitionCirculating,
   petitionOf,
   raceAhead,
@@ -116,6 +118,7 @@ export {
   filingRequirements,
   filingRulesFor,
   isLocalFamily,
+  minimumAgeForOffice,
   petitionCirculating,
   petitionOf,
   raceAhead,
@@ -142,23 +145,22 @@ export {
   centuryParties,
   centuryOf,
   centurySignedLean,
+  centuryStateShare,
   centuryPresidency,
   centuryRace,
   centuryRecordVotes,
   centurySeatParty,
   centurySeatRace,
   senateClassNext,
-  historyMode,
   presidencyPartyTerms,
   runCentury,
   runLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
   type Century,
   type CenturyCongress,
   type CenturyPresidency,
   type CenturySeat,
   type CenturySeatRace,
-  type HistoryMode,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
 
@@ -302,6 +304,7 @@ export interface RequirementCheck {
     | "party-member"
     | "term-limit"
     | "one-seat-per-body"
+    | "one-office-per-ballot"
     | "district-residency";
   readonly met: boolean;
   readonly required: string;
@@ -610,8 +613,7 @@ const centuryIds = new WeakMap<CoreState, Map<string, HistoryRow>>();
  * The century the world ran from 1925 is the nation's history: every
  * presidency, and by its kind each Congress, each party's stance by year, the
  * parties founded, each seat as the century left it and the races each seat
- * kept, read by the one history reader (src/core2/past-history.ts). A world
- * that opened on today's real record ran no century and has none. The races
+ * kept, read by the one history reader (src/core2/past-history.ts). The races
  * the elections engine holds are history too (`election.contest`).
  */
 const CENTURY_HISTORY: HistorySource = {
@@ -622,9 +624,7 @@ const CENTURY_HISTORY: HistorySource = {
       ...(ask.kinds?.includes(CONTEST_HELD)
         ? contestRows(core, ask.about)
         : []),
-      ...(historyMode(core.seed) === "century"
-        ? centuryRows(core, ask.kinds)
-        : []),
+      ...centuryRows(core, ask.kinds),
     ];
   },
   row(core, id) {
@@ -635,7 +635,6 @@ const CENTURY_HISTORY: HistorySource = {
         .get(id) as unknown as ContestRow | undefined;
       if (contest) return contestHistory(core, contest);
     }
-    if (historyMode(core.seed) !== "century") return undefined;
     let ids = centuryIds.get(core);
     if (!ids) {
       ids = new Map(
@@ -855,12 +854,10 @@ function playerServiceRecord(api: CoreAPI, playerId: string): string | null {
     if (campaign) return campaign.id;
   }
   if (api.state.modules.has(PARTIES_MODULE_ID)) {
-    const partyId = partyTie(api, playerId)?.partyId;
-    const meeting = partyId
-      ? partyMeetings(api, partyId).find((m) =>
-          m.attendeeIds.includes(playerId),
-        )
-      : undefined;
+    // Any party's meeting they came to: one with no party may come as a guest.
+    const meeting = partiesHere(api)
+      .flatMap((party) => partyMeetings(api, party.id))
+      .find((m) => m.attendeeIds.includes(playerId));
     if (meeting) return meeting.id;
   }
   return null;
@@ -1232,8 +1229,8 @@ export function localResidencePlaces(
  * The contests of a body's seats elected together on one contest's day, in
  * seat order: the same office, the same election day, the same district (none
  * at all for an at-large seat; a multi-member district's members share it), no
- * special election and no primary. One contest alone where the seat is up by
- * itself.
+ * special election, and the same primary day (none for a body with no primary).
+ * One contest alone where the seat is up by itself.
  */
 export function atLargeGroup(
   api: CoreAPI,
@@ -1242,7 +1239,8 @@ export function atLargeGroup(
   const districtOf = (row: ContestRow) =>
     (seatById(api, row.seatId) as { district?: string | null } | undefined)
       ?.district ?? null;
-  const together = (row: ContestRow) => !row.special && !row.primaryDate;
+  const together = (row: ContestRow) =>
+    !row.special && (row.primaryDate ?? null) === (contest.primaryDate ?? null);
   if (!together(contest)) return [contest];
   const district = districtOf(contest);
   const group = (
@@ -1914,6 +1912,19 @@ export function checkEligibility(
       actual: "holds another seat on this body",
       source: "A person never holds two seats on one body (owner, Nov 27)",
     });
+  // One office on a ballot where the place's law says so (E6, Dec 3): a
+  // person already standing in another race on the same election day is
+  // refused the second, with the law's section as the source, and the
+  // places that allow it take both (`one-office-per-ballot.json`).
+  const otherRace = otherRaceOnBallot(api, personId, contest);
+  if (otherRace)
+    checks.push({
+      rule: "one-office-per-ballot",
+      met: false,
+      required: "one office on a ballot",
+      actual: otherRace.contest.title,
+      source: otherRace.source,
+    });
   // A legislative term limit in force (law-reach, group A).
   if (termLimitReached(api, personId, contest.officeId))
     checks.push({
@@ -1924,6 +1935,69 @@ export function checkEligibility(
       source: "legislative term limit in force",
     });
   return checks;
+}
+
+/** The level a bar on two offices reads: a city, town or place seat is municipal. */
+function ballotLevel(level: string): string {
+  return level === "city" || level === "town" || level === "place"
+    ? "municipal"
+    : level;
+}
+
+/**
+ * The other race a person already stands in on the same election day, where
+ * the place's law bars standing for two offices on one ballot
+ * (`one-office-per-ballot.json`, E6) and the two offices are not a pair it
+ * lets one person stand for together, or, where the law bars only offices that
+ * cannot be held together, the two cannot be (`incompatibleOffices`, the one
+ * rule). A candidacy announced but not filed, and a withdrawn or short one,
+ * do not count (`standing`). Null where the law allows it or the person
+ * stands in no other race that day.
+ */
+function otherRaceOnBallot(
+  api: CoreAPI,
+  personId: string,
+  contest: ContestRow,
+): { readonly contest: ContestRow; readonly source: string } | null {
+  const stateKey = town(api).stateKey;
+  const row = oneOfficeRule(stateKey);
+  if (row.rule === "allowed") return null;
+  const kindOf = (c: ContestRow) =>
+    c.officeId.slice(c.officeId.lastIndexOf(":") + 1);
+  const covered = (c: ContestRow) =>
+    !row.coversLevels || row.coversLevels.includes(ballotLevel(c.level));
+  const together = (a: string, b: string) =>
+    (row.allowedTogether ?? []).some(
+      ([x, y]) =>
+        (a.startsWith(x === "*" ? "" : x) &&
+          b.startsWith(y === "*" ? "" : y)) ||
+        (b.startsWith(x === "*" ? "" : x) && a.startsWith(y === "*" ? "" : y)),
+    );
+  if (!covered(contest)) return null;
+  for (const filing of filingsOfPerson(api, personId)) {
+    if (filing.contestId === contest.id || !standing(filing)) continue;
+    const other = table(api, "contests").get(filing.contestId) as unknown as
+      ContestRow | undefined;
+    if (
+      !other ||
+      other.electionDate !== contest.electionDate ||
+      !covered(other) ||
+      (row.sameLevelOnly &&
+        ballotLevel(other.level) !== ballotLevel(contest.level)) ||
+      together(kindOf(contest), kindOf(other))
+    )
+      continue;
+    if (row.rule === "barred-if-incompatible") {
+      const a = officeById(api, contest.officeId) as unknown as
+        OfficeInput | undefined;
+      const b = officeById(api, other.officeId) as unknown as
+        OfficeInput | undefined;
+      const law = a && b ? incompatibleOffices(a, b, stateKey) : null;
+      if (!law) continue;
+    }
+    return { contest: other, source: row.citation };
+  }
+  return null;
 }
 
 /**
@@ -2611,34 +2685,38 @@ export function keepPetitionCheck(
   const contest = table(api, "contests").get(
     filing.contestId,
   ) as unknown as ContestRow;
-  api.emit({
-    id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
-    date: api.state.date,
-    kind: PETITION_CHECKED_EVENT,
-    personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
-    placeId: town(api).townPlaceId,
-    source: {
-      tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
-      citation: petition.rule.source,
-      asOf: api.state.date,
-      ...(petition.rule.scale
-        ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
-        : {}),
-    },
-    publicRecord: true,
-    news: true,
-    facts: {
-      filingId: filing.id,
-      petitionId: petition.id,
-      contestId: contest.id,
-      office: contest.title,
-      status,
-      signatures: String(petition.signed),
-      valid: String(check.valid),
-      needed: String(petition.needed),
-      filedWith: filing.filedWith,
-    },
-  });
+  // Where the law asks no signatures the clerk takes the filing at the
+  // counter and there is nothing to check, so no check is kept (the Journal
+  // had told "0 good names, 0 needed" and the press a check of nothing).
+  if (petition.needed > 0)
+    api.emit({
+      id: `${PETITION_CHECKED_EVENT}:${filing.id}`,
+      date: api.state.date,
+      kind: PETITION_CHECKED_EVENT,
+      personIds: api.state.people.has(filing.personId) ? [filing.personId] : [],
+      placeId: town(api).townPlaceId,
+      source: {
+        tag: petition.rule.scale ? "ESTIMATED" : "SOURCED",
+        citation: petition.rule.source,
+        asOf: api.state.date,
+        ...(petition.rule.scale
+          ? { estimatedFrom: SCALED_PETITION_ESTIMATE }
+          : {}),
+      },
+      publicRecord: true,
+      news: true,
+      facts: {
+        filingId: filing.id,
+        petitionId: petition.id,
+        contestId: contest.id,
+        office: contest.title,
+        status,
+        signatures: String(petition.signed),
+        valid: String(check.valid),
+        needed: String(petition.needed),
+        filedWith: filing.filedWith,
+      },
+    });
   // Keep results, not their history (owner, Oct 7, Nov 5, Nov 8): once the
   // clerk has checked a petition, its check keeps what counted (the valid
   // count and the names struck), and no reader asks for its signatures again
@@ -2657,18 +2735,13 @@ export function keepPetitionCheck(
   return status;
 }
 
-/** The term serving on a seat today, or null. */
-function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  return (servingTermsOnSeat(api, seatId)[0] ?? null) as TermRow | null;
-}
-
 /**
  * Point a contest not yet held at the term serving on its seat now: a holder
  * who left, an appointee or a special election's winner is the incumbent.
  */
 export function syncIncumbent(api: CoreAPI, contest: ContestRow): ContestRow {
   if (contest.electionDate < api.state.date) return contest;
-  const serving = servingTerm(api, contest.seatId);
+  const serving = termOnSeat(api, contest.seatId);
   if (!serving || serving.id === contest.incumbentTermId) return contest;
   const next = { ...contest, incumbentTermId: serving.id };
   table(api, "contests").put(next as unknown as ModuleRow);

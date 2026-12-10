@@ -3,9 +3,9 @@
  * words (words-live-news-worded): a headline or a first sentence composed
  * from the record it was printed from, citing that record, never a record
  * kind or a field. Two played worlds (buildBenchWorld, every module): a place
- * drawn from all 56 run for a year, and a place drawn from Ohio's run into
- * January 2026, when the state's scheduled minimum wage takes effect. Seed
- * from GOLDEN_PATH_SEED (random when unset), printed with the place.
+ * drawn from all 56 run for a year, and a drawn place whose state changes its
+ * minimum wage in play. Seed from GOLDEN_PATH_SEED (random when unset),
+ * printed with the place.
  */
 import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,11 @@ import type { EntityId } from "../../../src/core2/kernel/brands";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { CRIME_MODULE_ID } from "../../../src/core2/modules/crime";
-import { lawChain, lawInForce } from "../../../src/core2/modules/laws";
+import {
+  enactLaw,
+  lawChain,
+  lawInForce,
+} from "../../../src/core2/modules/laws";
 import {
   LEGISLATURE_MODULE_ID,
   type BillRow,
@@ -30,7 +34,7 @@ import {
   schoolResultKind,
 } from "../../../src/core2/modules/press";
 import pressBriefs from "../../../src/core2/data/press/briefs.json" with { type: "json" };
-import { placeLocalities } from "../../../src/core2/places";
+import { minimumWageTarget } from "../../../src/core2/question-wages";
 import {
   SCHOOL_MODULE_ID,
   type SchoolMeasureRow,
@@ -496,37 +500,62 @@ describe("printed stories in News", () => {
     }
   }, 900_000);
 
-  it("words Ohio's minimum wage change from the law in force before and after", () => {
+  it("words a state's minimum wage change from the law in force before and after", () => {
     setBookkeeping(false);
-    const hash = createHash("sha256").update(`${seed}:ohio`).digest("hex");
-    const localities = [...placeLocalities("US-OH")].sort((a, b) =>
-      a.key.localeCompare(b.key),
-    );
-    const town =
-      localities[parseInt(hash.slice(8, 16), 16) % localities.length]!;
-    const where = `${town.displayName} (${town.key}), seed ${seed}`;
+    const hash = createHash("sha256").update(`${seed}:wage`).digest("hex");
+    const town = drawPlace(hash, "printed-words-wage");
+    const where = `${town.name} (${town.key}), seed ${town.seed}`;
     process.stdout.write(`printed-words draw: ${where}\n`);
-    console.log(`printed-words ohio: ${where}`);
-    const world = buildBenchWorld(hash, gameStartDate(), {
+    console.log(`printed-words wage: ${where}`);
+    const world = buildBenchWorld(town.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: town.key,
     });
     const core = world.core;
     const api = coreAPI(core);
-    advanceCore(core, makeIsoDate("2026-01-02"));
+    const stateKey = lawChain(api).stateKey;
+    // The state raises its wage in play, a week out, from whatever its own
+    // history left in force. Where its history left no wage, the state first
+    // sets one at the raise's standard, so the story read is a change from one
+    // amount to another.
+    const inForce = lawInForce(api, "minimum-wage").value as number | null;
+    const floor = inForce ?? minimumWageTarget(api, "state");
+    if (inForce === null)
+      enactLaw(api, {
+        jurisdiction: stateKey,
+        level: "state",
+        series: "minimum-wage",
+        value: floor,
+        unit: "minor/hour",
+        effectiveDate: addDays(makeIsoDate(core.date), 3),
+        measureId: "PRINTED-WORDS-WAGE-FIRST",
+        citation: "A state's first wage for the wording test",
+      });
+    enactLaw(api, {
+      jurisdiction: stateKey,
+      level: "state",
+      series: "minimum-wage",
+      value: Math.round(floor * 1.25),
+      unit: "minor/hour",
+      effectiveDate: addDays(makeIsoDate(core.date), 7),
+      measureId: "PRINTED-WORDS-WAGE",
+      citation: "A state wage change for the wording test",
+    });
+    advanceCore(core, addDays(makeIsoDate(core.date), 9));
     const changes = [...core.durableLog.values()].filter(
       (row) =>
         row.kind === "law-took-effect" &&
         (row as { facts?: Record<string, string> }).facts?.series ===
           "minimum-wage" &&
         (row as { facts?: Record<string, string> }).facts?.jurisdiction ===
-          "US-OH",
+          stateKey &&
+        row.id.endsWith(":PRINTED-WORDS-WAGE"),
     ) as unknown as {
       id: string;
       date: string;
       facts: Record<string, string>;
     }[];
-    // The state's scheduled wage for 2026 takes effect in every Ohio world.
+    // The raise enacted above takes effect in play.
     expect(changes.length, where).toBeGreaterThan(0);
     const dollars = (minor: number) => `$${(minor / 100).toFixed(2)}`;
     for (const change of changes) {
@@ -548,7 +577,7 @@ describe("printed stories in News", () => {
       const after = lawInForce(api, "minimum-wage", change.date)
         .value as number;
       console.log(
-        `printed-words ohio: ${change.id} (${dollars(before)} to ${dollars(after)}): ${worded?.headline} / ${worded?.lede}`,
+        `printed-words wage: ${change.id} (${dollars(before)} to ${dollars(after)}): ${worded?.headline} / ${worded?.lede}`,
       );
       expect(worded?.sourceRecordIds, where).toContain(change.id as EntityId);
       const text = `${worded?.headline ?? ""} ${worded?.lede ?? ""}`;

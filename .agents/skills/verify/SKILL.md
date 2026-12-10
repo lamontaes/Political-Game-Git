@@ -14,6 +14,8 @@ description: >
 
 # Verify
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The CTO's rules of Nov 16 (#9747, skill `done-proof`): done means seen in the running game, and every pull request says how it was verified. This skill is the fast, runnable half of that: one command for the checks a builder runs, and one flag for the screenshot. Claude Code runs a project skill named `verify` before each commit on its own, so the default run is kept to the fast set.
 
 ## Run it
@@ -69,6 +71,7 @@ One line each: what happened, its cause, and what to do.
 - Nov 27 (Screens, #10704): the smoke test's new click found `Escape` with the Calendar open closes the sheet and does not open Options. Cause: one sheet at a time. Close it with `sheet-close` and wait for `sheet` to be hidden first. Dry-run a smoke block's clicks on the bench in Chromium from the smoke's own state (New world, opening playing) before CI does; only a check on the developer's own routes (a 403) cannot be seen there.
 - Nov 27 (Screens, #10704): the packaged app's smoke test has run on every pull request that changes a file under `desktop/` (`desktop-package.yml`, `pull_request` on `desktop/**`), on Mac and Windows. Read its "Play the packaged app (macOS)" step on the pull request for the packaged proof; Electron is not installed in a cloud session, so it cannot be run there.
 - Nov 27 (Offices): `npm run release:check -- --mode pr` stopped in a cloud session with "Could not run 'git rev-parse --verify <sha>^{commit}'", and after fetching that one commit with "Cannot relate compared branch point … to rollout cutoff". Cause: the clone is shallow, so the check cannot find the release cutoff's ancestry. `git fetch --unshallow --filter=blob:none origin main` (34 s, no file contents) fixes it and the check then passes.
+- Dec 1 (Board mock, #10576): a test moved with `git mv` failed in CI on its old import paths though it passed locally. Cause: `git mv` stages the file as it was; the import rewrite made after it stayed unstaged, so `git commit` without `-a` carried the old text. After a move and an edit, `git add` the moved file and check `git show HEAD:<path>` before pushing.
 
 ## More in this folder
 

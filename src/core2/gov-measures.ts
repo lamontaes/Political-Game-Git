@@ -157,8 +157,9 @@ export function govMeasure(api: CoreAPI, measure: string): number | null {
       return now && before ? ((now - before) / before) * 100 : null;
     }
     case "labor.minimum-wage-gap-to-15": {
-      const now = lawInForce(api, "minimum-wage", date).value;
-      return now === null ? null : Math.max(0, 15 - now / 100);
+      // A world whose history set no wage law has no floor: the whole $15 short.
+      const now = lawInForce(api, "minimum-wage", date).value ?? 0;
+      return Math.max(0, 15 - now / 100);
     }
     case "election.incumbent-vote": {
       // The latest contested race an incumbent stood in.

@@ -36,8 +36,8 @@ merged-at: 2026-11-12T21:51:21.479Z
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/tax-withholding.ts, tests/src/core2/tax-withholding.test.ts, src/core2/data/laws/starting-law.json, src/core2/country-law.ts, src/core2/country-model.ts
+**Files.** src/core2/tax-withholding.ts, tests/src/core2/tax-withholding.test.ts, src/core2/country-law.ts, src/core2/country-model.ts
 
-**Notes.** Which states index their brackets is a research question for the starting law (kind research may be split out). Retirement income and other aid in the tier already keep up with prices.
+**Notes.** Which states index their brackets is a research question for the starting law (kind research may be split out). Retirement income and other aid in the tier already keep up with prices. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` (removed) was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 Claimed by next for opus-5251 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 06:18 UTC) on branch claude/pool-money-tax-brackets-and-benefits-not-indexed-to-prices.

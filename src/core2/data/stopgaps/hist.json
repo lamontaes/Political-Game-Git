@@ -64,17 +64,6 @@
     "status": "open"
   },
   {
-    "id": "SG-HIST-past-arrest-age-only",
-    "kind": "partial-model",
-    "file": "src/core2/past-justice.ts",
-    "whatItFakes": "An arrest before the start comes from age alone, from 13 to 23, at the national share: the person's sex, traits, place, schooling and household do not weigh, no arrest after 23 is written, every conviction is a felony a year after the arrest, and every prison term is two years.",
-    "why": "Gap sheet, Nov 12, row 4: a past never held an arrest. The national cumulative shares (Brame et al. 2012; Shannon et al. 2017) were the published figures read.",
-    "addedBy": "opus-lr (Life records builder)",
-    "addedAt": "2026-11-12",
-    "replacement": "Arrest by sex and race-blind household income from Brame et al. (2014, Crime & Delinquency 60(3)), weighed by the person's traits through the shared trait table, with misdemeanor convictions and sentence lengths from BJS Felony Sentences in State Courts.",
-    "status": "open"
-  },
-  {
     "id": "SG-HIST-player-past-arrest",
     "kind": "owner-decision",
     "file": "src/core2/past-justice.ts",
@@ -114,8 +103,8 @@
     "kind": "partial-model",
     "file": "src/core2/past-health.ts",
     "line": 82,
-    "whatItFakes": "A person's hospital stays before the start come from their age alone (the NHIS share by age band, less childbirth stays): their traits, their health record's conditions, their work and their place do not weigh, and every stay is told as one kind of event, a serious illness or injury, without which.",
-    "why": "The life record, part 6 (pool item core-life-record-part-6-the-past-holds-what-happened-between-people) built the event from the one published table read (NHIS 2018 Table P-10a); the health engine's conditions describe a fatal illness's risk, not a survived stay's.",
+    "whatItFakes": "A person's hospital stays before the start come from a pull every adult carries and the adult conditions they held each year (the health engine's condition pack, read with today's household income fifth and traits for every past year): their work, their place and the kind of condition do not weigh, and every stay is told as one kind of event, a serious illness or injury, without which.",
+    "why": "The life record, part 6 (pool item core-life-record-part-6-the-past-holds-what-happened-between-people) built the event from a published table, replaced Dec 8, 2026 by the person's own conditions at fitted strengths (no published share is read); the health engine's conditions describe a fatal illness's risk, not a survived stay's.",
     "addedBy": "opus-5234 (core-life-record-part-6)",
     "addedAt": "2026-11-11",
     "replacement": "The share of stays by age, sex and condition (HCUP National Inpatient Sample by diagnosis), weighed by the person's health record and traits, with injuries told apart from illnesses. Read Nov 26, 2026 (Past and day one, map row 16, #10377): the health engine (modules/health.ts) has no survived stay to run. It books one onset per life, a serious illness that ends in death, when strain from the opening day crosses the person's own memoryless line (the lookback reaches back one illness course), and it assigns conditions on its first day, after pasts are opened; so its hazard and line cannot give a living person's earlier stays, and the death hazard has no source for stays. past-health.ts already has the engine's shape (a pull against a seeded line) and differs only in its rate table, so it is not a second rule so much as a rate with no engine counterpart. The replacement needs a survived-stay rule added to the health engine first (a CTO or owner call: keep stays as generated history, add them to play, or drop them); past-health.ts then reads it. Its cost is 2 ms of a 16.8 s build.",
@@ -130,6 +119,17 @@
     "addedBy": "Account lead T45 (Claude)",
     "addedAt": "2026-11-14",
     "replacement": "A coarse count of the households that left the town before the start, with their rents and homes, from the moves engine's leaving rate, so the past town holds the people who left as well as those who stayed.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-housing-past-shelter-need",
+    "kind": "partial-model",
+    "file": "src/core2/housing-past.ts",
+    "whatItFakes": "The past's need for shelter beds is the day-one renters whose income, carried back by the nation's pay, fell short of their rent that year; the past evicts nobody, so its homeless are the renters who could not pay, not households the town removed.",
+    "why": "The past runs housing on today's households with no eviction pass (SG-HIST-housing-past-todays-households), and the CTO's ruling (Dec 8, 2026) asks for day one's beds from the century's own homelessness.",
+    "addedBy": "F5 labor thread (claude/project-thread-0s4qy8)",
+    "addedAt": "2026-12-08",
+    "replacement": "The past's own evictions and homelessness, counted by the housing engine's eviction path run on the past's households.",
     "status": "open"
   },
   {
@@ -257,7 +257,7 @@
     "id": "SG-HIST-century-law-sessions",
     "kind": "partial-model",
     "file": "src/core2/electorate-century-laws.ts",
-    "whatItFakes": "Each Congress and each state legislature the century elects sits one session after its November, and every policy question comes up in it: no bill is drafted, no committee or leader holds one back, and members stand at their party's typical position moved by their seat, not as people with their own records. The played state's last regular sitting before day one is no longer one of these: it runs through the real bill engine (src/core2/past-sessions.ts). What stays faked is every earlier session of the played state, Congress, and every other state.",
+    "whatItFakes": "Each Congress and each state legislature the century elects sits one session after its November, and every policy question and every amount the century sets (the minimum wage, the unemployment maximum and weeks) comes up in it: no bill is drafted, no committee or leader holds one back, and members stand at their party's typical position moved by their seat, not as people with their own records. The played state's last regular sitting before day one is no longer one of these: it runs through the real bill engine (src/core2/past-sessions.ts). What stays faked is every earlier session of the played state, Congress, and every other state.",
     "why": "The century runs a hundred years of every body before day one; the bill engine runs one played body's bills, and the century's members are results until someone opens them.",
     "addedBy": "History lane (claude/history-laws)",
     "addedAt": "2026-11-17",
@@ -268,11 +268,22 @@
     "id": "SG-HIST-century-federal-mandates",
     "kind": "missing-mechanic",
     "file": "src/core2/modules/laws.ts",
-    "whatItFakes": "In a century world no federal law reaches a state policy question: the century's Congress votes only the federal questions, so a state's own law stands alone on day one.",
-    "why": "Which federal statutes preempt a state's law on a question is the research's real record; the century's Congress has not yet been given those questions to vote.",
+    "whatItFakes": "No federal law reaches a state policy question: the century's Congress votes only the federal questions, so a state's own law stands alone on day one.",
+    "why": "No real federal statute is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the century's Congress has not yet been given the state questions to vote.",
     "addedBy": "History lane (claude/history-laws)",
     "addedAt": "2026-11-17",
     "replacement": "The century's Congress votes the state questions federal law can reach, by the question's preemption rule, and its enactments load beside each state's law.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-nonpartisan-chambers",
+    "kind": "missing-mechanic",
+    "file": "src/core2/modules/laws.ts",
+    "whatItFakes": "A state whose legislature is elected without party labels (Nebraska, American Samoa) opens with no law of its own on any policy question: the century seats only chambers elected on the two national sides, so no session of that state ever sits.",
+    "why": "No real state's law is read (owner, Dec 7, 2026: \"It's all simulated by the game\"), and the century has no nonpartisan chamber yet to enact one.",
+    "addedBy": "claude/real-figures-3-starting-law",
+    "addedAt": "2026-12-07",
+    "replacement": "The century seats nonpartisan chambers (members with leans and no party side) and sits their sessions through the same session vote, so every state's law on day one is its own history's.",
     "status": "open"
   },
   {
@@ -372,6 +383,94 @@
     "addedBy": "History lane (claude/history-party-competes)",
     "addedAt": "2026-11-18",
     "replacement": "The founded party's nominees in House and legislative races where its voters are, its electors where it leads a state, and a contingent election among three (the electoral college and the century's seats read the party's own side, not R or D).",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-federal-tax-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's Congress sets the federal income, corporate and estate tax rates and the estate exemption by how its members stand on raising the federal minimum wage, read as how far each wants income moved toward working people, because the catalog has no federal tax question.",
+    "why": "No real federal tax law is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the federal policy questions have none on taxes.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains federal tax questions (a higher top rate, a corporate rate, the estate tax), each with its party stances, and the century's Congress votes the tax amounts on them.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-sales-tax-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets its sales tax rate by how its members stand on a balanced operating budget, read as wanting the revenue to balance it, because the catalog has no sales tax question.",
+    "why": "No real state's sales tax is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the state policy questions have none on a sales tax rate.",
+    "addedBy": "claude/real-figures-3c-taxes",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains a state sales tax question with its party stances, and the century's legislatures vote the rate on it.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-local-tax-authority-question",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-local.ts",
+    "whatItFakes": "A state lets its places tax income where its century's sessions broadened local authority (home rule), because the catalog has no question on local income-tax authority.",
+    "why": "No real state's grant of local income-tax authority is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the state policy questions have none on it.",
+    "addedBy": "claude/real-figures-3d-local",
+    "addedAt": "2026-12-07",
+    "replacement": "The catalog gains a question on letting places tax income, with its party stances, and the century's legislatures vote it.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-payroll-benefit-question",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's Congress sets the Social Security and federal unemployment tax rates and the SSI federal benefit rate by how its members stand on raising the federal minimum wage, and the Medicare tax rate by how they stand on Medicare negotiating drug prices; a state's legislature sets its unemployment tax rate by how its members stand on widening Medicaid, the question its unemployment benefit amounts are read on. The catalog has no question on any of them.",
+    "why": "No real figure is read (owner, Dec 7, 2026: \"No real figures in my game\"). The policy questions have none on payroll taxes or SSI.",
+    "replacement": "The catalog gains questions on Social Security, Medicare and unemployment taxes and on aid to the aged poor, each with its party stances, and the century's bodies vote the amounts on them.",
+    "kind": "approximation",
+    "addedBy": "claude/real-figures-3e1-benefits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-contribution-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "The century's bodies set the most one person may give a campaign by how their members stand on officials and money: Congress on banning members' stock trades, a legislature on barring former officials from lobbying; and a state limits gifts at all only where its law bars former officials from lobbying, because the catalog has no campaign finance question.",
+    "why": "No real state's or the nation's contribution limit is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on campaign gifts.",
+    "replacement": "The catalog gains a campaign finance question (whether to limit gifts, and how far) at each level, with its party stances, and the century's sessions vote the limits on it.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-aid-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets its child care help's income limit by how its members stand on universal preschool, and its home energy help's limit by how they stand on widening Medicaid, because the catalog has no child care or energy help question.",
+    "why": "No real state's program limits are read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on these programs.",
+    "replacement": "The catalog gains child care and home energy help questions with their party stances, and the century's legislatures vote each program's limit on its own question.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-meeting-notice-question",
+    "kind": "approximation",
+    "file": "src/core2/data/laws/century-amounts.json",
+    "whatItFakes": "A state's legislature sets the hours of public notice a meeting needs by how its members stand on barring former officials from lobbying, read as wanting officials held to account, because the catalog has no open meetings question.",
+    "why": "No real state's open meetings law is read (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have none on public notice.",
+    "replacement": "The catalog gains an open meetings question with its party stances, and the century's legislatures vote the notice hours on it.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-executive-term-limit-question",
+    "kind": "approximation",
+    "file": "src/core2/laws-starting-rules.ts",
+    "whatItFakes": "A state limits its governor's terms where the century left its legislative term limits question in force, because the catalog has no question on the governor's terms.",
+    "why": "No real state's constitution is read for the governor's limit (owner, Dec 7, 2026: \"No real figures in my game\"), and the policy questions have one on legislators' terms only.",
+    "replacement": "The catalog gains a question on the governor's terms with its party stances, and the century's sessions decide it (and how many terms) on its own.",
+    "addedBy": "claude/real-figures-3e2-limits",
+    "addedAt": "2026-12-07",
     "status": "open"
   }
 ]

@@ -34,6 +34,7 @@ import outlineJournalBank from "../../data/english/parts/outline-journal.json" w
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
+import { connectsBack } from "./composed-checks";
 import { joinPieces } from "./english-composition";
 import { SAID_AS_DATA } from "./said-as";
 import {
@@ -52,6 +53,12 @@ interface SectionRow {
   readonly required?: boolean;
   /** Facts that must all hold for the section to be said. */
   readonly when?: readonly string[];
+  /**
+   * Facts any one of which leaves the section unsaid, required or not: a
+   * town head's occasion reports on the year, and a term not yet a year old
+   * has none behind it (SL11).
+   */
+  readonly skipWhen?: readonly string[];
   /** The section goes on in the paragraph before it instead of opening one. */
   readonly joins?: boolean;
   /** Where the picture is while the section is said (an address's camera); the caller reads it. */
@@ -102,8 +109,10 @@ interface OutlineRow {
     Record<
       string,
       {
-        readonly said: string;
+        readonly said?: string;
         readonly endings?: Readonly<Record<string, string>>;
+        /** The moves that say the slot in full though its budget is spent: a close blesses the state by its name, never "God bless the state." */
+        readonly fullAt?: readonly string[];
       }
     >
   >;
@@ -157,7 +166,41 @@ const OUTLINES = outlineData as unknown as {
     readonly pieceBase: { readonly value: number };
     readonly specificFloor: { readonly value: number };
   };
+  readonly gates?: { readonly rows: readonly GateRow[] };
 };
+
+/** A fact of a text's record that rules pieces out by their words (outlines.json `gates`). */
+interface GateRow {
+  readonly fact: string;
+  readonly subjects: readonly string[];
+  readonly move?: string;
+  readonly keepsWhen?: string;
+  readonly refusesWhen?: string;
+  readonly unless?: readonly string[];
+}
+
+const GATES = (OUTLINES.gates?.rows ?? []).map((row) => ({
+  ...row,
+  keeps: row.keepsWhen ? new RegExp(row.keepsWhen) : undefined,
+  refuses: row.refusesWhen ? new RegExp(row.refusesWhen, "i") : undefined,
+  ahead: row.unless?.length ? new RegExp(row.unless.join("|"), "i") : undefined,
+}));
+
+/** The gates' facts that rule a piece out where it is said in a kind of text. */
+function gatedBy(
+  kind: string,
+  part: { readonly move: string; readonly text: string },
+): readonly string[] {
+  return GATES.filter(
+    (gate) =>
+      gate.subjects.includes(kind) &&
+      (!gate.move || gate.move === part.move) &&
+      ((gate.keeps && !gate.keeps.test(part.text)) ||
+        (gate.refuses &&
+          gate.refuses.test(part.text) &&
+          !gate.ahead?.test(part.text))),
+  ).map((gate) => gate.fact);
+}
 
 /** Where a piece is said: the outline kind (`subject`) and the facts it needs there. */
 interface TellingUse {
@@ -287,11 +330,30 @@ export function outlineRow(kind: string): OutlineRow {
 export function partsOf(
   kind: string,
 ): readonly (TellingPart & { readonly use: TellingUse })[] {
-  return PARTS.flatMap((part) => {
+  const known = PARTS_OF.get(kind);
+  if (known) return known;
+  const parts = PARTS.flatMap((part) => {
     const use = part.uses.find((row) => row.subject === kind);
-    return use ? [{ ...part, use }] : [];
+    if (!use) return [];
+    const gated = gatedBy(kind, part);
+    return [
+      {
+        ...part,
+        use: gated.length
+          ? { ...use, excludesFacts: [...(use.excludesFacts ?? []), ...gated] }
+          : use,
+      },
+    ];
   });
+  PARTS_OF.set(kind, parts);
+  return parts;
 }
+
+/** Each kind's pieces as `partsOf` reads them, read once. */
+const PARTS_OF = new Map<
+  string,
+  readonly (TellingPart & { readonly use: TellingUse })[]
+>();
 
 /** The slots a piece's text says. */
 const slotsOf = (text: string) =>
@@ -331,6 +393,7 @@ function shortWhereSpent(
   kind: string,
   facts: TellingFacts,
   spent: ReadonlyMap<string, number>,
+  move: string,
 ): TellingFacts {
   let out: Record<string, TellingFacts[string]> | null = null;
   const own = outlineRow(kind).shortForms ?? {};
@@ -342,6 +405,7 @@ function shortWhereSpent(
     const fact = facts[slot];
     if (!fact?.text) continue;
     const form = own[slot];
+    if (form?.fullAt?.includes(move)) continue;
     const ending = Object.entries(form?.endings ?? {}).find(([word]) =>
       new RegExp(`\\b${word}$`).test(fact.text.trim()),
     );
@@ -534,7 +598,9 @@ function wordMove(
   shortened: Readonly<Record<string, string>>;
 } | null {
   // A slot whose budget is spent is said short where it has a short form.
-  const said = shortWhereSpent(input.kind, input.facts, spent);
+  const said = shortWhereSpent(input.kind, input.facts, spent, move);
+  const fullHere = (slot: string) =>
+    !!outlineRow(input.kind).shortForms?.[slot]?.fullAt?.includes(move);
   const fitting = partsOf(input.kind).filter(
     (part) =>
       part.move === move &&
@@ -543,6 +609,7 @@ function wordMove(
       !(part.use.excludesFacts ?? []).some((fact) => !!input.facts[fact]) &&
       slotsOf(part.text).every(
         (slot) =>
+          fullHere(slot) ||
           (spent.get(saidOf(said, slot)) ?? 0) < budgetOf(input.kind, slot),
       ),
   );
@@ -763,6 +830,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     if (section.point && !own) continue;
     const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
+    if ((section.skipWhen ?? []).some((fact) => !!here[fact])) continue;
     if (!holds(here, section.when)) {
       if (section.required) return null;
       continue;
@@ -913,8 +981,18 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     // the Constitution to... healthcare"): a section that opens a new
     // paragraph after another leads with a bridge where the row has them and
     // a bridge piece follows the sentence before (its `after` names that
-    // sentence's move). With none that fits, the section opens as it would.
-    if (opens && last && row.bridges?.includes(section.name)) {
+    // sentence's move). With none that fits, the section opens as it would
+    // and the caller is told of the unbridged jump. An opening that already
+    // ties back to the sentence before (composed-checks' `connectsBack`, the
+    // read loop's own measure) needs none (the owner, Dec 2: "that's a
+    // jarring transition").
+    if (
+      opens &&
+      last &&
+      row.bridges?.includes(section.name) &&
+      told[0] &&
+      !connectsBack(told[0].text, last.text)
+    ) {
       const spending = new Map(spent);
       const bridge = wordMove(
         knownHere,
@@ -946,7 +1024,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
           },
           ...told,
         ];
-      }
+      } else input.onMiss?.(section.name, "bridge", last.move);
     }
     if (opens) paragraph += 1;
     for (const sentence of told)

@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -20,11 +20,15 @@ import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
-import { pager } from "./ui/pager.mjs";
+import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
+  changesOf,
+  comingByDay,
+  didDays,
   filterLaws,
+  inForceByDay,
   issueFilterScreen,
   levelChoices,
 } from "./ui/issue-filter.mjs";
@@ -65,7 +69,6 @@ import { lockLabel, lockToggle } from "./ui/lock.mjs";
 import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
-import { recordScreen } from "./ui/screen.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass, tvSet } from "./ui/tv-set.mjs";
@@ -83,6 +86,7 @@ const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
 const leanWord = (label) =>
   controls.leanWords?.[label === "not-sure" ? "notSure" : label] ?? "";
 import { newsBoard } from "./ui/news-board.mjs";
+import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
 import { peopleScreen } from "./ui/people-screen.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
@@ -169,6 +173,8 @@ let clockAt;
 const today = () => clockAt?.date ?? me.date;
 let talk;
 let openTab;
+// The tab whose screen the sheet body holds now (undefined while the sheet is closed or empty).
+let sheetBodyTab;
 let busy = false;
 
 // What the moved screen builders reach in this page (scripts/screens/split-client.mjs).
@@ -364,6 +370,24 @@ function plain(value) {
   });
   return unnamed ? null : named;
 }
+/**
+ * The rows of a section that grows with the world (the people a law reached) stand in a box inside
+ * the page that gives rows back until the sheet fits and ends on a whole row, never a page that
+ * scrolls the sheet (owner, Oct 29: "The main menu shouldn't really be scrolling. It should be
+ * things inside."; `fitPagers` fits it with the sheet's other lists).
+ */
+function boxedList(nodes) {
+  return pager({
+    items: nodes,
+    render: (node) => node,
+    rows: Math.max(200, viewHeight() - 288),
+    columns: 1,
+    rowHeight: 1,
+    gap: 0,
+    growRows: true,
+    className: "law-rows",
+  });
+}
 /** One labeled line; a value that can't be put in a reader's words hides the line. */
 function row(label, value) {
   return factRow(termLabel(label), plain(value));
@@ -546,9 +570,6 @@ $("talk").addEventListener(
  * That night's news at home, as a toast top right: it stays until the player opens
  * or closes it, and the story stays in News either way.
  */
-/** A story's headline as every news surface says it: its headline, else its lede, else the newscast's first line. */
-const storyHeadline = (story) =>
-  story.headline ?? story.lede ?? story.broadcast?.[0]?.text ?? "";
 /**
  * A story's photo: the painted place its own record is about (the room of the
  * body that acted, the business, the home), chosen on the server; none when
@@ -897,7 +918,11 @@ async function renderJournalNote() {
         .flatMap((chapter) => chapter.lines)
         .find((earlier) => earlier.id === newest.link.earlierId)
     : undefined;
-  $("journal-line").textContent = lead?.text ? `${lead.text} ${line}` : line;
+  // The line that stands first in the pop-up stands alone, so it is shown without the words that
+  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
+  $("journal-line").textContent = lead?.text
+    ? `${lead.plain ?? lead.text} ${line}`
+    : (newest?.plain ?? line);
   // A new line is a toast: it holds, fades and goes, or goes at once on its close.
   if (!line) hideToast($("journal-note"));
   else if (line !== shownJournalLine) {
@@ -1702,6 +1727,9 @@ function atThePolls(scene) {
       scene = value;
       setBackdrop(scene.backdrop);
       drawHere(scene);
+      // A mark redraws the paper: it stays scrolled where the voter was.
+      const scrolled =
+        $("ballot").querySelector(".ballot-sheet")?.scrollTop ?? 0;
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
@@ -1737,6 +1765,8 @@ function atThePolls(scene) {
           },
         }),
       );
+      const sheet = $("ballot").querySelector(".ballot-sheet");
+      if (sheet) sheet.scrollTop = scrolled;
     };
     const finish = () => {
       show("ballot", false);
@@ -1903,6 +1933,11 @@ async function talkTo(otherId, momentId) {
   const opened = await post(
     `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}`,
   );
+  // A scene that waited for the two of you to meet plays in place of the talk.
+  if (opened?.sceneMomentId) {
+    await showStory(opened.sceneMomentId);
+    return;
+  }
   renderTalk(opened);
   // Nothing to say opens no box (the server answers none): the room is handed
   // back, as after a talk's end.
@@ -2604,18 +2639,65 @@ function markLife(node) {
 }
 /**
  * A card never runs past its panel (owner's menu rule; CTO, Nov 18). The life
- * story sits under the bust; when it does not fit there it moves to the card's
- * second column, which has the room, and stays under the bust when the panel
- * holds it either way.
+ * story sits under the bust; when it is longer than the room there it moves to
+ * the card's second column, which has more, and stays under the bust when it
+ * fits. Either way a story longer than its section scrolls inside it.
  */
 function fitLifeStory(facts) {
   const life = facts.querySelector('[data-life="1"]');
   if (!life || life.closest(".mx3col")) return;
-  const panel = $("person").getBoundingClientRect();
-  if (life.getBoundingClientRect().bottom <= panel.bottom - 8) return;
+  // The card is bounded by its panel, so the story scrolls inside its own section when it is
+  // longer than the room under the bust: it goes to the second column instead, which has more.
+  const body = life.querySelector(".secbody");
+  if (!body || body.scrollHeight <= body.clientHeight + 1) return;
   const columns = facts.querySelectorAll(".mx3col");
   const target = columns[columns.length - 1];
   if (target) target.append(life);
+}
+/**
+ * A story that scrolls in its section ends on its last whole line, the way a list ends on its last
+ * whole row (the CTO's Dec 2 ruling): the box is cut back to the foot of the last line it shows
+ * whole, so no line is half under the box's edge. The lists' `wholeRowsWithin` is not used here: a
+ * story's rows are its sentences, which wrap over several lines, and cutting back to a whole one
+ * shrank the card by up to 150 pixels where a line is 21. The box is measured from its own lines,
+ * so a late face or a resize asks again.
+ */
+function endStoryOnWholeLine(facts) {
+  const body = facts.querySelector('[data-life="1"] .secbody');
+  if (!body) return;
+  body.style.maxHeight = "";
+  body.scrollTop = 0;
+  const layoutRoom = body.clientHeight;
+  if (body.scrollHeight <= layoutRoom + 1) return;
+  // Lines are measured on screen and the box is sized in its own pixels: the ratio is the page's
+  // scale above 1440 by 900.
+  const scale = body.getBoundingClientRect().height / body.offsetHeight || 1;
+  const top = body.getBoundingClientRect().top + body.clientTop * scale;
+  const lines = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.nodeValue.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    for (const line of range.getClientRects())
+      if (line.height > 4 * scale)
+        lines.push([(line.top - top) / scale, (line.bottom - top) / scale]);
+  }
+  // The foot moves up to the top of any line it would cut; a line shares its row with taller
+  // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
+  let foot = layoutRoom;
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const [from, to] of lines)
+      if (from < foot - 0.5 && to > foot + 2.5) {
+        foot = from;
+        moved = true;
+      }
+  }
+  // Nothing whole fits (a very short box): leave the box as the card made it.
+  if (foot < 40 || foot >= layoutRoom) return;
+  const height = parseFloat(getComputedStyle(body).height);
+  body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
 async function showPerson(person) {
   const request = ++personRequest;
@@ -2629,6 +2711,14 @@ async function showPerson(person) {
   show("person", true);
   fitLifeStory($("person-facts"));
   $("game").classList.add("person-open");
+  // The story's face loads just after a card opens and changes where its lines wrap, so the story is
+  // fitted again once the faces are in (the wait fitPagersNow makes for the lists).
+  document.fonts?.ready.then(() =>
+    requestAnimationFrame(() => {
+      fitLifeStory($("person-facts"));
+      endStoryOnWholeLine($("person-facts"));
+    }),
+  );
   $("person-close").focus();
 }
 $("person-close").addEventListener("click", closePerson);
@@ -2659,6 +2749,8 @@ async function visit(organizationId) {
   $("card-place").textContent = v.name;
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
+  // Someone here was waited on by a scene: it plays now.
+  if (v.sceneMomentId) await showStory(v.sceneMomentId);
 }
 
 // ---- Go home from a place: the trip back, then the room the day has you in ----
@@ -2715,8 +2807,11 @@ async function officeParts(...args) {
 /** The simulation's estimate beside a clicked section, every figure a record
  * the server read: the statute it amends with the values before and after,
  * the budget line and its amount, and the bill's own cost estimate. */
-function billEstimate(paper, section) {
+function billEstimate(paper, section, law = false) {
   const words = controls.bill ?? {};
+  // Law in force: the left cell is what stood before it, the right what stands now.
+  const todayLabel = (law ? words.before : words.today) ?? "";
+  const newLabel = (law ? words.afterLaw : words.proposed) ?? "";
   const est = section.estimate;
   const lines = [];
   if (est.statute) lines.push(`${words.amends ?? ""} ${est.statute}`);
@@ -2742,25 +2837,25 @@ function billEstimate(paper, section) {
             .replace("{home}", moneyWords(Number(minor)))
         : level;
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: est.charge.first
         ? feeToday(est.charge)
         : home(before, est.charge.beforePerHomeMonthMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: home(after, est.charge.newPerHomeMonthMinor),
     };
   } else if (before && after)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: before,
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: after,
     };
   else if (est.line && est.ofMinor != null && est.lineNewMinor != null)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: roundedMoney(est.ofMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: roundedMoney(est.lineNewMinor),
     };
   else if (after) lines.push(`${words.to ?? ""} ${after}`);
@@ -3179,10 +3274,20 @@ const sheets = {
               labels.pay,
               `${moneyWords(job.wageDailyMinor)} ${labels.daily}`,
             ),
-            row(
-              labels.hours,
-              `${Number(job.hoursDaily.toFixed(1))} ${labels.daily}`,
-            ),
+            ...(job.week
+              ? [
+                  row(
+                    labels.hours,
+                    labels.weekHours
+                      .replace(
+                        "{hours}",
+                        String(Math.round(job.week.weeklyMinutes / 60)),
+                      )
+                      .replace("{from}", timeWords(job.week.startMinute))
+                      .replace("{to}", timeWords(job.week.endMinute)),
+                  ),
+                ]
+              : []),
             // Leaving is the holder's own press. A post held by office, or a
             // business you own, has its own way out and shows no button.
             ...(job.leave === null
@@ -3233,14 +3338,6 @@ const sheets = {
                           labels.pay,
                           `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
                         ),
-                        ...(o.hoursDaily !== null
-                          ? [
-                              row(
-                                labels.hours,
-                                `${Number(o.hoursDaily.toFixed(1))} ${labels.daily}`,
-                              ),
-                            ]
-                          : []),
                         (() => {
                           const apply = makeButton({
                             textContent: o.applied
@@ -3306,23 +3403,34 @@ const sheets = {
       // Only the living can be carried on as.
       .filter((p) => p.alive !== false)
       .filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i);
-    // The one who died, then each living person they can carry on as: a name
-    // opens that life.
-    return recordScreen({
-      sections: [
+    // The one who died heads the list of each living person they can carry on as; a name
+    // opens that person's card, and Play opens that life.
+    let request = 0;
+    return rosterScreen({
+      title: `${me.card.name} †`,
+      className: "handoff",
+      groups: [
         {
-          items: [
-            { fact: [me.card.name, "†"] },
-            {
-              people: people.map((p) => ({
-                name: p.name,
-                note: p.why,
-                onOpen: () => playAs(p.id),
-              })),
-            },
-          ],
+          entries: people.map((p) => ({
+            key: p.id,
+            label: p.name,
+            aside: p.why,
+          })),
         },
       ],
+      render: async (entry) => {
+        const mine = ++request;
+        const built = await personCardNode(
+          { personId: entry.key, name: entry.label },
+          () => mine === request,
+        );
+        const play = makeButton({
+          className: "action primary",
+          textContent: controls.handoff.play,
+        });
+        play.addEventListener("click", () => playAs(entry.key));
+        return [...(built ? [built.node] : []), buttonRow(play)];
+      },
     });
   },
   // How the place is doing (owner, Nov 5, ruling 23: "Keep it, call it Metrics"): plain numbers,
@@ -4291,6 +4399,15 @@ const sheets = {
           )
             .replace("{required}", cannotFile.required)
             .replace("{actual}", cannotFile.actual)
+            // The day an unmet minimum age is met, from the clerk's own check
+            // (`cannotFile.metOn`, always set when that rule fails); the other
+            // rules' lines have no slot for it.
+            .replace(
+              "{day}",
+              cannotFile.metOn
+                ? dateWords(cannotFile.metOn, { year: today() })
+                : "",
+            )
         : null;
       const fileButton = makeButton({ textContent: labels.fileForIt });
       fileButton.dataset.testid = "file-for-it";
@@ -5076,6 +5193,7 @@ const sheets = {
           $("sheet-body").replaceChildren(node);
           // A government page with only its main column (a town with only a mayor) is as wide
           // as what it holds; one with a side column takes the window.
+          $("sheet").style.minHeight = "";
           $("sheet").classList.toggle(
             "fits",
             node.classList.contains("single"),
@@ -5406,19 +5524,17 @@ const sheets = {
           (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
           text ?? "",
         );
-      const nodes = did.flatMap((d) => {
+      // Each day is said once on the page: one In force, Coming or Changed already names is left out.
+      const days = didDays(law, changes, did);
+      const nodes = did.flatMap((d, i) => {
+        const day = days[i];
         const head = row(
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            // The law in force already says its start date under "In force": said once.
-            ...(!d.replacedOn &&
-            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
-              d.effectiveDate
-              ? []
-              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
-            ...(d.replacedOn
-              ? [fill(w.until, { date: dateWords(d.replacedOn) })]
+            ...(day.from ? [fill(w.from, { date: dateWords(day.from) })] : []),
+            ...(day.until
+              ? [fill(w.until, { date: dateWords(day.until) })]
               : []),
           ].join(" · "),
         );
@@ -5450,13 +5566,13 @@ const sheets = {
                 ),
               ]
             : []),
-          ...d.named.map((p) =>
+          ...d.named.map((p, n) =>
             row(
               p.name,
               [
                 roundedMoney(p.amountMinor),
-                ...(p.endedOn
-                  ? [fill(w.stopped, { date: dateWords(p.endedOn) })]
+                ...(day.stopped[n]
+                  ? [fill(w.stopped, { date: dateWords(day.stopped[n]) })]
                   : []),
               ].join(" · "),
             ),
@@ -5466,26 +5582,18 @@ const sheets = {
             .map((o) => row(o.name, roundedMoney(o.amountMinor))),
         ];
       });
-      return [stripSection(5, w.title, ...nodes)];
+      return [stripSection(5, w.title, boxedList(nodes))];
     };
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
-      const held = law.levels.filter((l) => l.row);
-      const oneDay =
-        held.length > 1 &&
-        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
-        held[0].row.effectiveDate;
-      const inForce = [
-        ...held.flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them.
+      const inForce = inForceByDay(law).flatMap(([day, levels]) => [
+        ...levels.map((l) =>
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate && !oneDay
-            ? [row(labels.since, dateWords(l.row.effectiveDate))]
-            : []),
-        ]),
-        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
-      ];
+        ),
+        ...(day ? [row(labels.since, dateWords(day))] : []),
+      ]);
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5512,42 +5620,39 @@ const sheets = {
             }),
         )
       ).filter(Boolean);
-      const coming = law.pending.map((pending) =>
+      // Phases that start the same day are one row, so a date is said once.
+      const coming = comingByDay(law).map(([day, phases]) =>
         row(
-          setBy(pending.level),
-          `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
+          dateWords(day),
+          phases
+            .map(
+              (pending) =>
+                `${setBy(pending.level)} ${lawText(law, pending.value, pending.unit)}`,
+            )
+            .join(" · "),
         ),
       );
       // A change names the measure that made it by its paper's title, never its id, and what it set
       // at which level; changes on one day are one row, so a date is said once.
       const changeParts = await Promise.all(
-        [...changes.took, ...changes.ahead]
-          // A law that took effect at the value it already had changed nothing, and the law in
-          // force already says when it began under "In force".
-          .filter(
-            (c) =>
-              c.series === law.series &&
-              !(c.was != null && c.was === c.value) &&
-              !law.levels.some(
-                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
-              ),
-          )
-          .map(async (change) => {
-            const paper = change.measure
-              ? await api(
-                  `/api/bill?billId=${encodeURIComponent(change.measure)}`,
-                ).catch(() => null)
-              : null;
-            return {
-              date: change.date,
-              text: [
-                paper?.title,
-                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
-              ]
-                .filter(Boolean)
-                .join(" · "),
-            };
-          }),
+        // A law that took effect at the value it already had changed nothing, the law in force
+        // already says when it began under "In force", and "Coming" already dates what is ahead.
+        changesOf(law, changes).map(async (change) => {
+          const paper = change.measure
+            ? await api(
+                `/api/bill?billId=${encodeURIComponent(change.measure)}`,
+              ).catch(() => null)
+            : null;
+          return {
+            date: change.date,
+            text: [
+              paper?.title,
+              `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        }),
       );
       const byDate = new Map();
       for (const part of changeParts)
@@ -5706,6 +5811,15 @@ async function openSheet(tab) {
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
+  // A tab switched to shows nothing of the tab it left while it loads: what stayed on the page would
+  // still be clickable under the new tab's name. The panel keeps its size, so it does not jump.
+  if (sheetBodyTab && sheetBodyTab !== tab) {
+    const box = $("sheet").getBoundingClientRect();
+    $("sheet").style.minHeight = `${box.height / uiScale()}px`;
+    $("sheet").style.minWidth = `${box.width / uiScale()}px`;
+    $("sheet-body").replaceChildren();
+    sheetBodyTab = undefined;
+  }
   if (tab !== "news") newsShowing = null;
   if (tab === "news") {
     markNews(true);
@@ -5803,6 +5917,7 @@ async function openSheet(tab) {
       tab === "news",
   );
   $("sheet-body").replaceChildren(...body);
+  sheetBodyTab = tab;
   $("sheet-body").classList.remove("place-view", "compact", "tight");
   $("sheet-body").classList.toggle(
     "cols",
@@ -5811,13 +5926,15 @@ async function openSheet(tab) {
   // A screen is as tall as what it holds (owner, Oct 27: "so much dead space");
   // the calendar, the people web and two-column readers fill the window.
   // A screen that ends under its content fits; one that flows in columns or
-  // lays its sections out in a grid (Politics, Budgets) takes the window.
+  // lays its sections out side by side (Politics, Budgets) takes the window.
+  $("sheet").style.minHeight = "";
+  $("sheet").style.minWidth = "";
   $("sheet").classList.toggle(
     "fits",
     !["calendar", "people", "watch", "bills"].includes(tab) &&
       !$("sheet-body").classList.contains("cols") &&
       !$("sheet-body").querySelector(
-        ".screen-grid, .split-screen:not(.single.government-screen)",
+        ".split-screen:not(.single.government-screen)",
       ),
   );
   // Bills end under their content, up to the window's height (CTO, Nov 24: the panel fits its content).
@@ -5844,18 +5961,62 @@ function fitPagers(root) {
   fitPagersNow(root);
 }
 /**
- * A list that still scrolls takes the room a whole row, or a cap, could not use (owner, Nov 23: no
- * scroller "when there's ample dead space"): a sheet that ends under its content stops at its
- * tallest height, so the list's box grows by what is left of it instead of leaving a gap under it.
+ * A list that still scrolls takes the whole rows the room holds, and no more (owner, Nov 23: no
+ * scroller "when there's ample dead space"; the CTO's Dec 2 ruling: whole rows, and the panel fits
+ * the rows it shows): the box grows by what room is left, cut back to the last whole row, so the
+ * panel ends under that row with no blank beneath it.
  */
 function growIntoRoom(box) {
   const sheet = $("sheet");
   const tallest = parseFloat(getComputedStyle(sheet).maxHeight);
   if (!Number.isFinite(tallest)) return;
   const hidden = box.scrollHeight - box.clientHeight;
-  const room = tallest - sheet.getBoundingClientRect().height / uiScale();
-  if (hidden <= 1 || room <= 1) return;
-  box.style.maxHeight = `${box.clientHeight + Math.min(hidden, Math.floor(room))}px`;
+  // The sheet's own room, and the room its column leaves under it where the column beside is taller
+  // (Government's members beside a long side): growing there never makes the sheet taller.
+  const body = box.closest(".split-body");
+  const part = box.closest(".split-main, .split-side");
+  const slack =
+    body && part
+      ? (Math.min(
+          body.getBoundingClientRect().bottom,
+          $("sheet-body").getBoundingClientRect().bottom,
+        ) -
+          part.getBoundingClientRect().bottom) /
+        uiScale()
+      : 0;
+  const room =
+    Math.max(0, tallest - sheet.getBoundingClientRect().height / uiScale()) +
+    Math.max(0, slack);
+  if (hidden <= 1) return;
+  let next = box.clientHeight + Math.max(0, Math.min(hidden, Math.floor(room)));
+  // Rows are taken whole: the foot of the box never cuts one, and a box that scrolls ends on the
+  // last row it shows, so no blank sits under it, even when that gives a row back to the panel. A
+  // list the room holds entire is left whole. The panel is then as tall as those rows.
+  if (next < box.scrollHeight - 1) {
+    const whole = wholeRowsWithin(box, next);
+    if (whole.height > 0) next = whole.height;
+  }
+  // The room above is an estimate, and it undercounts a roster screen: the race page stands beside a
+  // taller list of races, so the page can grow into the list's height without making the sheet taller,
+  // but only a split screen's slack was counted. Each further whole row is tried instead, and kept
+  // while the sheet still holds it with nothing scrolling (Dec 5: a race of four candidates stood at
+  // one on a 720-pixel window, with two that fit).
+  if (next < box.scrollHeight - 1) {
+    const part = box.closest(".split-side, .split-main, .roster-page");
+    const screen = box.closest(".split-screen");
+    const holds = () =>
+      sheet.getBoundingClientRect().height / uiScale() <= tallest + 0.5 &&
+      ![part, screen, $("sheet-body")].some(
+        (node) => node && node.scrollHeight > node.clientHeight + 1,
+      );
+    for (const edge of wholeRowEdges(box)) {
+      if (edge <= next + 0.5) continue;
+      box.style.maxHeight = `${Math.ceil(edge)}px`;
+      if (!holds()) break;
+      next = edge;
+    }
+  }
+  box.style.maxHeight = `${Math.ceil(next)}px`;
 }
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
@@ -5864,6 +6025,8 @@ function fitPagersNow(root, waits = 30) {
       if (waits > 0) fitPagersNow(root, waits - 1);
       return;
     }
+    // A fit starts from the sheet as its content leaves it; a list that still scrolls asks again below.
+    $("sheet").style.minHeight = "";
     const over = (node) => node && node.scrollHeight > node.clientHeight + 1;
     for (const box of root.querySelectorAll(".pager")) {
       if (!box.setRows) continue;
@@ -5937,6 +6100,7 @@ void controlsReady.then(() => {
 });
 function closeSheet() {
   openTab = undefined;
+  sheetBodyTab = undefined;
   newsShowing = null;
   show("tip", false);
   for (const b of document.querySelectorAll("[data-tab]"))
@@ -5945,6 +6109,10 @@ function closeSheet() {
   $("game").classList.remove("sheet-open");
 }
 $("sheet-close").addEventListener("click", closeSheet);
+// A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
+$("sheet-body").addEventListener("roster-page", (event) =>
+  fitPagers(event.target),
+);
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
   if (checkbox) checkbox.checked = Boolean(document.fullscreenElement);
@@ -5952,6 +6120,9 @@ document.addEventListener("fullscreenchange", () => {
 
 fitUiScale();
 window.addEventListener("resize", fitUiScale);
+window.addEventListener("resize", () => {
+  if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
+});
 
 // A dock that comes into view under a resting pointer (the click that began the
 // life, a scene that ends, a sheet that closes) shows no hover light until the

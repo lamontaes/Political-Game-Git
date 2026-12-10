@@ -1,5 +1,5 @@
 // @vitest-environment node
-/** Opening law provenance is read through the same law answer used by the game. */
+/** Opening law provenance (the world's own century) is read through the same law answer used by the game. */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -12,6 +12,7 @@ import {
   LAWS_MODULE_ID,
 } from "../../../src/core2/modules/laws";
 import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
+import { centuryLaw } from "../../../src/core2/modules/elections";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 import { coreAPI } from "../../../src/core2/state";
 
@@ -41,28 +42,28 @@ it(`opening laws keep each jurisdiction's source: ${place.name}, replay ${replay
     const answers = lawHere(api);
     const checked: { id: string; source: string; cite?: unknown }[] = [];
     const state = lawChain(api).stateKey;
-    for (const [question, entry] of Object.entries(POLICY_QUESTIONS)) {
+    for (const question of Object.keys(POLICY_QUESTIONS)) {
       for (const jurisdiction of [state, "US"]) {
         if (
           question.startsWith("us-federal-positions:") &&
           jurisdiction !== "US"
         )
           continue;
-        const answer = entry.answers[jurisdiction];
-        if (answer?.answer !== "yes" && answer?.answer !== "no") continue;
+        const enacted = centuryLaw(place.seed, jurisdiction, question);
+        if (enacted === undefined) continue;
         const row = rows.find(
           (r) => r.series === question && r.jurisdiction === jurisdiction,
         )!;
         expect(row, `${question}, ${jurisdiction}`).toBeDefined();
-        expect(row.source, row.id).toBe(
-          answer.source ??
-            entry.source ??
-            "data/research/laws/starting-law-2026",
-        );
-        expect(row.terms?.cite, row.id).toEqual(answer.cite);
-        expect(row.terms?.lawTerms, row.id).toEqual(
-          answer.lawTerms?.length ? answer.lawTerms : undefined,
-        );
+        // The opening law is what the world's century left: the session that
+        // enacted it, or none.
+        if (enacted) {
+          expect(row.source, row.id).toContain(enacted.id);
+          expect(row.terms?.centuryRecordId, row.id).toBe(enacted.id);
+        } else
+          expect(row.source, row.id).toBe(
+            "The century's sessions: no session enacted it",
+          );
         const resolved = answers.find((a) => a.series === question)!;
         expect(resolved, row.id).toBeDefined();
         // A future operative law is exposed in pending; an opening law is

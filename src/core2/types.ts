@@ -785,10 +785,8 @@ export interface WorkData {
   classificationPatterns: readonly { prefix: string; patternId: string }[];
   attendanceAction: ActionDefinition;
   absenceAction: ActionDefinition;
-  sleepReserveParameter: string;
   commitmentUrgencyParameter: string;
   routineRetentionWeeksParameter: string;
-  discretionaryDurationParameters?: Readonly<Record<string, string>>;
   activityAgeRows: readonly {
     id: string;
     minimumAgeParameter: string;
@@ -1163,6 +1161,21 @@ export interface CoreModule {
     organizationId: string;
     followerIds: readonly string[];
     countedFollowers: number;
+  } | null;
+  /**
+   * What the world's tellers add to the President's address on the day it is
+   * given (the story director composes what was said): the facts the one
+   * `joint-address` record carries and the people who watched it with the
+   * player. The federal engine writes the record; a teller adds to it, so an
+   * address is one record whichever engine tells it (Reader R1b, Dec 2).
+   */
+  addressTelling?(
+    core: CoreState,
+    presidentId: string,
+    recordId: string,
+  ): {
+    readonly facts: Readonly<Record<string, string>>;
+    readonly witnessIds: readonly string[];
   } | null;
   /**
    * The engine's own opening records, run once by the world builder right
@@ -1831,6 +1844,16 @@ export interface CoreAPI {
   rerateJob(jobId: string, hourlyMinor: number, source: Source): void;
   /** New daily hours for a job from today: its shifts shrink or grow in proportion, open pay periods keep what was earned, and the next payday pays the new hours. */
   rehourJob(jobId: string, hoursDaily: number, source: Source): void;
+  /** A named job takes a new week of shifts; its hours and day's wage follow from it. */
+  reweekJob(
+    jobId: string,
+    week: {
+      readonly anchorDate: IsoDate;
+      readonly periodDays: number;
+      readonly slots: readonly WorkScheduleSlot[];
+    },
+    source: Source,
+  ): void;
   /**
    * v19: a public pay authority draws its wages from a government's cash
    * (its treasury) on each payday; what the treasury can't cover, the

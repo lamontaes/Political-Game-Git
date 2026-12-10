@@ -17,6 +17,7 @@ import {
 } from "./office-day-federal-parts";
 import { placeStateKey } from "./place-map";
 import type { CoreAPI } from "./types";
+import { fieldsOf } from "./module-fields";
 import type { ModuleRow } from "./module-data";
 import { makeIsoDate, weekdayOf } from "./kernel/dates";
 import { closenessBetween } from "./closeness";
@@ -621,20 +622,30 @@ export function deliverAddress(
     }
   const address = jointAddress(Number(api.state.date.slice(0, 4)));
   const day = makeIsoDate(api.state.date);
+  const id = `joint-address:${api.state.date}`;
+  // The address is this one record. The world's tellers add what was said and
+  // who watched it with the player (the story director composes it), so no
+  // second record of the same address is written (Reader R1b, Dec 2).
+  const told = fieldsOf(api.state as CoreState, "addressTelling")
+    .map((tell) => tell(api.state as CoreState, presidentId, id))
+    .find((telling) => telling);
   api.emit({
-    id: `joint-address:${api.state.date}`,
+    id,
     date: day,
     kind: "joint-address",
     personIds: [presidentId],
+    ...(told?.witnessIds.length ? { witnessIds: [...told.witnessIds] } : {}),
     placeId: lawChain(api).townPlaceId,
     source: { tag: address.tag, citation: address.sourceUrl, asOf: day },
     publicRecord: true,
     news: true,
-    facts: Object.fromEntries(
-      statements.map((s) => [s.question, String(s.position)]),
-    ),
+    facts: {
+      ...Object.fromEntries(
+        statements.map((s) => [s.question, String(s.position)]),
+      ),
+      ...told?.facts,
+    },
   });
-  const id = `joint-address:${api.state.date}`;
   officeHost.keep(api, {
     personId: presidentId,
     kind: "joint-address",

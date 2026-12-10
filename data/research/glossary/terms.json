@@ -561,8 +561,8 @@
       "semanticKey": "endorsement",
       "term": "Endorsement",
       "shortDefinition": "A public word from a person or group that they back a candidate.",
-      "explanation": "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept. People give one because they agree with the platform, because they are close to the candidate, or they decline because they disagree on a question, prefer a rival, or would rather not back anyone. A yes reaches the people who trust the one who gave it: a group's members, or a person's circle. Some of a group's members then give their time to the campaign.",
-      "contextNote": "The game keeps who was asked, who said yes and the reason, so the news, your rival and the next scene with that person can say it.",
+      "explanation": "An endorsement is a public backing: a person or a group says they support a candidate. People give one for their own reasons. You can ask someone for theirs, and a group can give its own.",
+      "contextNote": "The game keeps who was asked, what they answered, and why, so the news and your next talk with that person can say it.",
       "relatedKeys": ["primary", "filing-deadline"],
       "source": {
         "note": "Written for this game from what its campaign, party and press records carry; no wording reused.",

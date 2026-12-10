@@ -30,7 +30,7 @@ import {
 } from "../../../src/core2/modules/jobs";
 import { OUTSIDE_MARKET_KIND } from "../../../src/core2/opening-outside-market";
 import { countedJobsOf } from "../../../src/core2/residents-economy";
-import { publishedTownWorkplaceWeights } from "../../../src/core2/town-employment-mix";
+import { townWorkplaceWeights } from "../../../src/core2/town-employment-mix";
 import { TOWN_WORKPLACES } from "../../../src/core2/town-workplaces";
 import type { EntityId } from "../../../src/core2/kernel/brands";
 
@@ -85,7 +85,7 @@ it("opens a town with the county's kinds of work and openings a player can be of
         );
       if (staffed) kinds.add(kind);
     }
-    const county = publishedTownWorkplaceWeights(town as EntityId);
+    const county = townWorkplaceWeights(town as EntityId, core);
     const countyHealth = [...HEALTH].some((key) => (county.get(key) ?? 0) > 0);
     expect(
       kinds.size,

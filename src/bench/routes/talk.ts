@@ -11,6 +11,8 @@ import {
   noteSceneHeard,
 } from "../../director/conversation";
 import { parameter } from "../../core2/parameters";
+import { makeIsoDate } from "../../core2/kernel/dates";
+import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
 import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
@@ -72,6 +74,25 @@ export const talkRoutes: readonly Route[] = [
         state.player.packet,
         openingDay ? minuteOfDay : undefined,
       );
+      // A scene that waited for the two of them to be in one place (a
+      // mentor's advice) plays now, in place of the talk: the player met them
+      // (director-a-waiting-scene-is-never-played, fix 3). A talk a scene
+      // opens about its own moment is that scene's, never another's.
+      const met =
+        !occasionId && state.director && minuteOfDay !== undefined
+          ? state.director.meetWaiting(
+              state.player.personId as PersonId,
+              [otherId as PersonId],
+              {
+                date: makeIsoDate(requireCore().date),
+                minuteOfDay,
+              },
+            )
+          : undefined;
+      if (met) {
+        send(200, { sceneMomentId: met });
+        return;
+      }
       state.conversation = openConversation(
         requireCore(),
         state.player.personId,

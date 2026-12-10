@@ -57,6 +57,7 @@ import {
 import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
+import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
 import { dayParts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
@@ -82,6 +83,7 @@ import {
 } from "../english/question-names";
 import { BRIBE_TYPES, bribeReads } from "./bribe-facts";
 import { floorDebateFacts } from "./floor-debate-facts";
+import { raceMargin } from "./race-margin";
 import { raceReadFacts, raceTurnoutFacts } from "./race-turnout-facts";
 import { DONOR_ASK_TYPE, donorAskFacts, donorReads } from "./donor-ask-facts";
 import { voteAskFacts } from "./vote-ask-facts";
@@ -92,7 +94,12 @@ import {
   storyTopicName,
 } from "../english/policy-names";
 import { amountSubjectAt, dollars } from "../english/bill-sections";
-import { lateSaid, moneySaid, monthsOfRentDays } from "../english/count-words";
+import {
+  lateSaid,
+  moneySaid,
+  monthsOfRentDays,
+  votesSaid,
+} from "../english/count-words";
 import { NOTICE_SERVED_EVENT } from "../core2/modules/housing";
 import { dwellingTenure } from "../core2/housing-reads";
 import {
@@ -264,6 +271,7 @@ import {
   outgoingHolder,
   swornOffice,
   titleInSentence,
+  type SwornOffice,
 } from "./swearing-in";
 
 /** How a rival's message reached the one who passed word of it on, by the message record's kind: the word each opener is placed by (`how-canvass`, `how-message`); a world candidate's campaign sends only these (the player's own bought ads and mail are never a rival's word). */
@@ -642,6 +650,29 @@ export function lawFactsOfCause(
   return facts;
 }
 
+/**
+ * Where an oath is taken, as the swearing-in's lines read it (owner, Dec 3,
+ * Story B's SB1: a real oath names the office's level and its state's
+ * constitution): `level-city`, `level-township`, `level-county`,
+ * `level-state` or `level-federal` for the level of government the office sits
+ * in (the level its row in the offices engine holds), and `state`
+ * for the state's name as a sentence says it ("Ohio", "the District of
+ * Columbia"), absent for the presidency, which belongs to no one state.
+ */
+export function swornLevelFacts(
+  sworn: Pick<SwornOffice, "level" | "officeId" | "stateUsps">,
+  causeId: string,
+): Record<string, Fact> {
+  const ids = [causeId, sworn.officeId];
+  const state = sworn.stateUsps ? coreStateName(sworn.stateUsps) : null;
+  return {
+    [`level-${sworn.level}`]: { text: "yes", sourceRecordIds: ids },
+    ...(state
+      ? { state: { text: stateInSentence(state), sourceRecordIds: ids } }
+      : {}),
+  };
+}
+
 /** One purpose scene of a moment, worded from its records. */
 function composeBinding(
   core: Readonly<CoreState>,
@@ -696,6 +727,17 @@ function composeBinding(
       sourceRecordIds: [askerId],
     },
     first: { text: asked.givenName, sourceRecordIds: [askedId] },
+    // Which record called the scene (`cause-<kind>`): one kind of scene can
+    // have several causes (the mentor's advice: a work mentorship, or the
+    // party's ask), and a line says the one that fired (Story Filing, Dec 2).
+    ...(record?.kind
+      ? {
+          [`cause-${record.kind}`]: {
+            text: "yes",
+            sourceRecordIds: [moment.causeId],
+          },
+        }
+      : {}),
   };
   const town = corePlaceByJurisdictionId(asked.placeId as never);
   if (town)
@@ -2118,6 +2160,12 @@ function composeBinding(
       };
       if (ahead === P.one)
         facts["lead-one"] = { text: "yes", sourceRecordIds: [moment.causeId] };
+      // The same count the way people round it ("by about 600 votes"), under
+      // the key election night and the family's loss already use.
+      facts.margin = {
+        text: votesSaid(ahead),
+        sourceRecordIds: [moment.causeId],
+      };
     }
     // A tie at the top, settled the way the state's law says (the elections
     // engine's tie record): by a drawing, or by the board or legislature
@@ -2148,6 +2196,37 @@ function composeBinding(
     }
   }
 
+  // The loser's side of the same count: how far behind the first finisher
+  // they ended, from the same totals, under the same key as the winner's.
+  if (
+    said.totals &&
+    said.winnerId &&
+    said.winnerId !== askedId &&
+    record?.kind === "election-result"
+  ) {
+    const counted = JSON.parse(said.totals) as Record<string, number>;
+    const own = counted[askedId];
+    const best = Math.max(P.zero, ...Object.values(counted));
+    // Left out by the count: the winner of one seat is not the loser of the
+    // race's other seats.
+    const left = (JSON.parse(said.outIds ?? "[]") as string[]).includes(
+      askedId,
+    );
+    if (left && own !== undefined && best - own > P.zero)
+      facts.margin = {
+        text: votesSaid(best - own),
+        sourceRecordIds: [moment.causeId],
+      };
+  }
+  // How wide the race was, whoever it was told to: one fact for the value the
+  // one margin function gives (close, middle, wide, or alone for a race with
+  // no rival), so a line says a race was close only when it was.
+  if (record?.kind === "election-result" && said.totals)
+    facts[`margin-${raceMargin(core, moment.causeId, askedId)}`] = {
+      text: "yes",
+      sourceRecordIds: [moment.causeId],
+    };
+
   if (record?.kind === "budget-line-changed")
     cutFacts(core, facts, said, moment.causeId, askerId);
   if (record?.kind === "bill-presented")
@@ -2166,6 +2245,24 @@ function composeBinding(
       text: said.party.replace(/\s+party$/i, ""),
       sourceRecordIds: [moment.causeId],
     };
+
+  // A party's meeting invitation (parties' party-meeting-invited): the party
+  // by its name, the meeting's day as a person says it, and, for a player
+  // with no party who leans its way, that they would come as a guest.
+  if (record?.kind === "party-meeting-invited") {
+    if (typeof said.party === "string")
+      facts.party = {
+        text: said.party.replace(/\s+party$/i, ""),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (typeof said.meetingDate === "string")
+      facts.day = {
+        text: spokenDate(said.meetingDate, core.date),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (said.member === "no")
+      facts.guest = { text: "yes", sourceRecordIds: [moment.causeId] };
+  }
 
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
@@ -2226,6 +2323,7 @@ function composeBinding(
   if (sworn) {
     const ids = [moment.causeId, sworn.officeId];
     facts.office = { text: titleInSentence(sworn.title), sourceRecordIds: ids };
+    Object.assign(facts, swornLevelFacts(sworn, moment.causeId));
     if (sworn.givesAddress) {
       facts.address = { text: "", sourceRecordIds: ids };
       const stand = inauguralStand(core, askedId);
@@ -3647,6 +3745,9 @@ export function endingStrainHours(
     : row.value;
 }
 
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
  * (the index of each reply chosen, from the first). The reply is a record of
@@ -3810,6 +3911,27 @@ export function replyInScene(
     },
   });
   entry.replies = [...(entry.replies ?? []), id];
+  // Talking with someone in a scene is meeting them (CTO, Dec 3, on SL14:
+  // "the same door as meetAtMeeting, so it's one rule"): the player and the
+  // other side of the scene know each other by name, and the first tie holds
+  // the scene's time together, an exchange's minutes for each reply said. A
+  // party's chair met at the welcome is then someone the player knows.
+  // A scene played by letter or phone is not in one place, so it meets no
+  // one (the settings situation-types.json describes as between two apart).
+  const otherId = scene.askerId === personId ? scene.askedId : scene.askerId;
+  const settingKind = entry.bindings.find(
+    (row) => row.typeKey === scene.typeKey,
+  )?.setting.kind;
+  if (otherId !== personId && !APART_SETTINGS.has(settingKind ?? ""))
+    meetAtMeeting(
+      coreAPI(core),
+      personId,
+      [otherId],
+      core.people.get(personId)!.placeId,
+      `${id}:met`,
+      ENCOUNTERS.causes.metInTalk,
+      (conversationRules.minutesPerExchange * path.length) / P.minutesPerHour,
+    );
   // A yes to come to a meeting with a friend: the player is marked to attend
   // it (the calendar's own mark) and the friend is written onto it, so the
   // meeting's record says who came (promises.ts settles the promise on it).

@@ -15,6 +15,7 @@
 import type { MacroParameter } from "./macro-model";
 import type { CoreAPI } from "./types";
 import { carriersOf } from "./module-fields";
+import { bandBirths, bandDeaths, COUNTRY_FIFTHS } from "./country-vital";
 
 export const COUNTRY_SECTORS = [
   "construction",
@@ -36,7 +37,7 @@ export const COUNTRY_AGE_BANDS = [
   "45-64",
   "65-plus",
 ] as const;
-export const COUNTRY_FIFTHS = 5;
+export { COUNTRY_FIFTHS } from "./country-vital";
 const PUBLIC: CountrySector = "government";
 const HOMES: CountrySector = "construction";
 const OLDEST = COUNTRY_AGE_BANDS.length - 1;
@@ -96,8 +97,10 @@ export interface CountryRules {
   moveIncomeElasticity: number;
   movePushElasticity: number;
   moveJobsPullPerPoint: number;
-  birthsPerAdultYear: readonly number[];
-  deathsPerYear: readonly number[];
+  /** Births a year per adult, by age band and income fifth, from the birth relationship (`bandBirths`). */
+  birthsPerAdultYear: readonly (readonly number[])[];
+  /** Deaths a year per person, by age band and income fifth, from the mortality age curve (`bandDeaths`). */
+  deathsPerYear: readonly (readonly number[])[];
   yearsAsChild: number;
   yearsInBand: readonly number[];
   /** Of people arriving from abroad, the share who are children and the share in each adult age band; together they are everyone. */
@@ -175,8 +178,8 @@ export function countryRules(p: MacroParameter): CountryRules {
     moveIncomeElasticity: p("countryMoveIncomeElasticity"),
     movePushElasticity: p("countryMovePushElasticity"),
     moveJobsPullPerPoint: p("countryMoveJobsPullPerPoint"),
-    birthsPerAdultYear: bands("countryBirthsPerAdultYear"),
-    deathsPerYear: bands("countryDeathsPerYear"),
+    birthsPerAdultYear: bandBirths(p),
+    deathsPerYear: bandDeaths(p),
     yearsAsChild: p("countryYearsAsChild"),
     yearsInBand: bands("countryYearsInBand"),
     // Whoever arrives from abroad and is not an adult is a child, so the shares are everyone.
@@ -247,7 +250,7 @@ export interface CountryState {
   /** Its prices against the nation's at the opening (1 is the nation), and its own prices since. */
   priceLevel: number;
   prices: number;
-  /** Unfilled openings, and how tight its job market is and has usually been. */
+  /** Unfilled openings, and how tight its job market is and has usually been (at the opening, the openings for each person looking it opened with). */
   openings: number;
   tightness: number;
   usualTightness: number | null;
@@ -933,7 +936,7 @@ function moves(
   return { moved, left, arrived };
 }
 
-/** Births, coming of age, aging into the next band, and deaths, at each band's yearly rate. */
+/** Births, coming of age, aging into the next band, and deaths, at each band and fifth's yearly rate from causes. */
 function people(
   tier: CountryTier,
   rules: CountryRules,
@@ -955,8 +958,10 @@ function people(
     let born = 0,
       workersGone = 0;
     state.cells.forEach((cell, index) => {
-      born += (cell.people * rules.birthsPerAdultYear[cell.band]!) / months;
-      const dying = rules.deathsPerYear[cell.band]! / months;
+      born +=
+        (cell.people * rules.birthsPerAdultYear[cell.band]![cell.fifth]!) /
+        months;
+      const dying = rules.deathsPerYear[cell.band]![cell.fifth]! / months;
       const years = rules.yearsInBand[cell.band]!;
       const aging = cell.band < OLDEST && years > 0 ? 1 / years / months : 0;
       const next =
@@ -1116,6 +1121,31 @@ export function openCountry(
       whatMoved: [],
     };
   });
+  // How many openings a state opens with for each person looking. With the same matching
+  // everywhere, a person looking finds work faster where fewer are out of work, and the openings
+  // for each of them follow the finding rate (the matching weight): a state with fewer out of
+  // work than the nation opens tighter, one with more opens slacker. Employers in every state are
+  // used to the nation's market, so pay there moves from the first month by how far its own
+  // market is from it, until they come to treat their own as usual.
+  let looking = 0,
+    inWork = 0;
+  for (const state of states)
+    for (const cell of state.cells) {
+      looking += cell.seekers;
+      inWork += cell.workers;
+    }
+  const findingOdds = (out: number, working: number) =>
+    out > 0 && working > 0 ? working / out : 1;
+  const nationOdds = findingOdds(looking, inWork);
+  for (const state of states) {
+    const odds = findingOdds(
+      sum(state.cells.map((cell) => cell.seekers)),
+      sum(state.cells.map((cell) => cell.workers)),
+    );
+    state.tightness =
+      rules.openingsPerSeeker *
+      (odds / nationOdds) ** (1 / (1 - rules.matchSeekerWeight));
+  }
   // The benefits the opening's federal budget pays each state's households: the cells' own
   // benefits are what those lines pay, and follow them from then on.
   for (const state of states)
@@ -1827,7 +1857,9 @@ function matchWorkers(
   const seekersBefore = sum(state.cells.map((cell) => cell.seekers));
   const workersBefore = sum(state.cells.map((cell) => cell.workers));
   const seekers = seekersBefore + ended;
-  if (first) state.openings = seekersBefore * rules.openingsPerSeeker;
+  // At the opening, `tightness` holds the openings for each person looking the state opened with.
+  const openedPerSeeker = state.tightness;
+  if (first) state.openings = seekersBefore * openedPerSeeker;
   // Fitted in the first month and fixed from then on: as many find work as came to look for it
   // (those let go, moved in, come of age), so the share looking starts where the state has it.
   const steadyHires = Math.max(
@@ -1860,16 +1892,21 @@ function matchWorkers(
   );
   state.openings -= hires;
   const tightness = seekers > 0 ? state.openings / seekers : state.tightness;
-  state.usualTightness ??= tightness;
+  // What employers have been used to: the market the state would have at the nation's share out of work.
+  state.usualTightness ??=
+    openedPerSeeker > 0
+      ? (tightness * rules.openingsPerSeeker) / openedPerSeeker
+      : tightness;
   // Pay rises with the price rises people expect and with what a worker makes, faster where
-  // workers are harder to find than employers there have been used to.
+  // workers are harder to find than employers there have been used to. A market with nobody
+  // looking or no opening standing (the rest of a state a played part has taken whole) has no
+  // tightness to read, and puts no pressure on pay either way.
+  const pressure =
+    tightness > 0 && state.usualTightness > 0
+      ? rules.payPerLogTightness * Math.log(tightness / state.usualTightness)
+      : 0;
   const payGrowthYear =
-    state.expectedInflation +
-    rules.productivityGrowthYear +
-    rules.payPerLogTightness *
-      Math.log(
-        Math.max(tightness, TINY) / Math.max(state.usualTightness, TINY),
-      );
+    state.expectedInflation + rules.productivityGrowthYear + pressure;
   state.cells.forEach((cell, at) => {
     const lost = workersBefore > 0 ? (ended * cell.workers) / workersBefore : 0;
     const looking = cell.seekers + lost;

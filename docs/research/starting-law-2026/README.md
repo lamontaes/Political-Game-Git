@@ -8,8 +8,8 @@ date it took effect, and a source URL.
 
 Nothing here is read by the game. After Claude CTO approves a batch in the
 03 PROJECT LANES doc, its rows move into the question's area shard under
-`data/research/laws/starting-law-2026/`. The shared
-`data/research/laws/starting-law-2026/index.ts` loader merges those shards in
+`data/research/laws/starting-law-2026/` (removed). The shared
+`data/research/laws/starting-law-2026/index.ts` (removed) loader merges those shards in
 the original question order; runtime readers and tests use that one loader.
 
 - A place under `unknown` stays out of the game file: unknown, never "no".

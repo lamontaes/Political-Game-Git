@@ -21,6 +21,8 @@
 /tests/src/core2/condition-pack.ts @lamontaes
 /src/core2/gov-rules/place-population.ts @lamontaes
 /tests/src/core2/gov-rules/place-population.ts @lamontaes
+/src/core2/town-century.ts @lamontaes
+/tests/src/core2/town-century.ts @lamontaes
 /src/core2/group-quarters-types.ts @lamontaes
 /tests/src/core2/group-quarters-types.ts @lamontaes
 /src/core2/household-shape.ts @lamontaes
@@ -64,8 +66,6 @@
 /tests/src/core2/stopgaps.ts @lamontaes
 /src/core2/stopgap-families.ts @lamontaes
 /tests/src/core2/stopgap-families.ts @lamontaes
-/src/core2/stopgaps-folder.ts @lamontaes
-/tests/src/core2/stopgaps-folder.ts @lamontaes
 /src/core2/seeded.ts @lamontaes
 /tests/src/core2/seeded.ts @lamontaes
 /src/core2/module-*.ts @lamontaes
@@ -82,6 +82,8 @@
 /tests/src/core2/decision-detail.ts @lamontaes
 /src/core2/choice.ts @lamontaes
 /tests/src/core2/choice.ts @lamontaes
+/src/core2/act-hours.ts @lamontaes
+/tests/src/core2/act-hours.ts @lamontaes
 /src/core2/compact-choice.ts @lamontaes
 /tests/src/core2/compact-choice.ts @lamontaes
 /src/core2/data.ts @lamontaes
@@ -191,6 +193,7 @@
 /tests/src/core2/at-large-standing.test.ts @lamontaes
 /tests/src/core2/announce-way.test.ts @lamontaes
 /tests/src/core2/multi-member-district.test.ts @lamontaes
+/tests/src/core2/primary-pairs.test.ts @lamontaes
 /tests/src/core2/ballot-dead-candidate.test.ts @lamontaes
 /tests/src/core2/ballot-measures.test.ts @lamontaes
 /tests/src/core2/ballot-order.test.ts @lamontaes
@@ -202,6 +205,9 @@
 /tests/src/core2/candidacy-open-seat.test.ts @lamontaes
 /tests/src/core2/candidacy.test.ts @lamontaes
 /tests/src/core2/carry-ask-played.test.ts @lamontaes
+/tests/src/core2/century-amounts.test.ts @lamontaes
+/tests/src/core2/century-benefits.test.ts @lamontaes
+/tests/src/core2/century-board-seats.test.ts @lamontaes
 /tests/src/core2/civic-inputs.test.ts @lamontaes
 /tests/src/core2/civic-joint-use.test.ts @lamontaes
 /tests/src/core2/civic-roles.test.ts @lamontaes
@@ -213,6 +219,7 @@
 /tests/src/core2/council-method.test.ts @lamontaes
 /tests/src/core2/county-race-county-votes.test.ts @lamontaes
 /tests/src/core2/century-county-electorate.test.ts @lamontaes
+/tests/src/core2/played-world-reads-no-real-records.test.ts @lamontaes
 /tests/src/core2/county-seat-residency.test.ts @lamontaes
 /tests/src/core2/debate-questions-local-first.test.ts @lamontaes
 /tests/src/core2/donor-meeting.test.ts @lamontaes
@@ -262,17 +269,20 @@
 /tests/src/core2/modules/voter-registration.test.ts @lamontaes
 /tests/src/core2/modules/voting.traits.test.ts @lamontaes
 /tests/src/core2/modules/witness-life.test.ts @lamontaes
+/tests/src/core2/one-office-per-ballot.test.ts @lamontaes
 /tests/src/core2/one-seat-per-body.test.ts @lamontaes
 /tests/src/core2/open-seat-when-holder-runs-elsewhere.test.ts @lamontaes
 /tests/src/core2/outlet-endorsement.test.ts @lamontaes
 /tests/src/core2/outside-races-field.test.ts @lamontaes
 /tests/src/core2/parties.test.ts @lamontaes
 /tests/src/core2/party-ask-before-weighing.test.ts @lamontaes
+/tests/src/core2/party-asks-leaner.test.ts @lamontaes
 /tests/src/core2/party-chair.test.ts @lamontaes
 /tests/src/core2/party-filing.test.ts @lamontaes
 /tests/src/core2/party-mentor.test.ts @lamontaes
 /tests/src/core2/party-strength.test.ts @lamontaes
 /tests/src/core2/petition-filing.test.ts @lamontaes
+/tests/src/core2/petition-none-asked-no-check.test.ts @lamontaes
 /tests/src/core2/petition-signature-retention.test.ts @lamontaes
 /tests/src/core2/petition-statewide.test.ts @lamontaes
 /tests/src/core2/petition-target.test.ts @lamontaes
@@ -299,6 +309,7 @@
 /tests/src/core2/town-returns-retention.test.ts @lamontaes
 /tests/src/core2/town-term-start.test.ts @lamontaes
 /tests/src/core2/two-level-elections.test.ts @lamontaes
+/tests/src/core2/unseen-group-ask.test.ts @lamontaes
 /tests/src/core2/vacancy-offered-to-player.test.ts @lamontaes
 /tests/src/core2/views-lean.test.ts @lamontaes
 /tests/src/core2/voter-groups.test.ts @lamontaes
@@ -344,6 +355,7 @@
 /tests/src/core2/congress-budget-line-bill.test.ts @lamontaes
 /tests/src/core2/congress-budget-roll-record.test.ts @lamontaes
 /tests/src/core2/congress-federal-readers.test.ts @lamontaes
+/tests/src/core2/congress-cosponsors.test.ts @lamontaes
 /tests/src/core2/congress-committees.test.ts @lamontaes
 /tests/src/core2/congress-federal-routes.test.ts @lamontaes
 /tests/src/core2/congress-senate-floor-trade.test.ts @lamontaes
@@ -549,6 +561,7 @@
 /tests/src/core2/small-town-treasury-payroll.test.ts @lamontaes
 /tests/src/core2/territory-budget.test.ts @lamontaes
 /tests/src/core2/territory-deposits.test.ts @lamontaes
+/tests/src/core2/town-buys.test.ts @lamontaes
 /tests/src/core2/town-government-rows.test.ts @lamontaes
 /tests/src/core2/town-payers-corporate-tax.test.ts @lamontaes
 /tests/src/core2/treasury-cut-cash-limited.test.ts @lamontaes
@@ -644,7 +657,6 @@
 /tests/src/core2/federal-mandate-levels.test.ts @lamontaes
 /tests/src/core2/federal-rule-reversal.test.ts @lamontaes
 /tests/src/core2/federal-snap-cash-scope.test.ts @lamontaes
-/tests/src/core2/federal-stay-share.test.ts @lamontaes
 /tests/src/core2/fill-in-older-workers.test.ts @lamontaes
 /tests/src/core2/fiscal-law-level-review.test.ts @lamontaes
 /tests/src/core2/governor-priorities.test.ts @lamontaes
@@ -665,7 +677,6 @@
 /tests/src/core2/income-tax-schedule.test.ts @lamontaes
 /tests/src/core2/law-amendment-terms.test.ts @lamontaes
 /tests/src/core2/law-carried-back-everywhere.test.ts @lamontaes
-/tests/src/core2/law-cites-no-build-notes.test.ts @lamontaes
 /tests/src/core2/law-enacted-over-scheduled.test.ts @lamontaes
 /tests/src/core2/law-reach-aging.test.ts @lamontaes
 /tests/src/core2/law-reach-balance.test.ts @lamontaes
@@ -699,13 +710,13 @@
 /tests/src/core2/law-wiring-taxes.test.ts @lamontaes
 /tests/src/core2/law-wiring-youth-cannabis.test.ts @lamontaes
 /tests/src/core2/laws.test.ts @lamontaes
+/tests/src/core2/laws-starting-rules.test.ts @lamontaes
 /tests/src/core2/lobbying-departure.test.ts @lamontaes
 /tests/src/core2/local-income-tax-grant.test.ts @lamontaes
 /tests/src/core2/local-minimum-wage-bars.test.ts @lamontaes
 /tests/src/core2/local-power-bar.test.ts @lamontaes
 /tests/src/core2/medicare-line-medical-debt.test.ts @lamontaes
 /tests/src/core2/metrics-labor-force.test.ts @lamontaes
-/tests/src/core2/minimum-wage-history.test.ts @lamontaes
 /tests/src/core2/modules/public-action-counted.test.ts @lamontaes
 /tests/src/core2/modules/public-action-movement.test.ts @lamontaes
 /tests/src/core2/modules/public-action-rally.test.ts @lamontaes
@@ -739,7 +750,6 @@
 /tests/src/core2/ssi-payment.test.ts @lamontaes
 /tests/src/core2/starting-law-repeal-routes.test.ts @lamontaes
 /tests/src/core2/starting-local-grants.test.ts @lamontaes
-/tests/src/core2/starting-policy-law.test.ts @lamontaes
 /tests/src/core2/state-bar-sets-aside-town-law.test.ts @lamontaes
 /tests/src/core2/state-contribution-limit.test.ts @lamontaes
 /tests/src/core2/state-death-tax-own-level.test.ts @lamontaes
@@ -774,10 +784,14 @@
 /tests/src/core2/shared-time.ts @lamontaes
 /src/core2/work-closeness.ts @lamontaes
 /tests/src/core2/work-closeness.ts @lamontaes
+/src/core2/labor-facts.ts @lamontaes
+/tests/src/core2/labor-facts.ts @lamontaes
 /src/core2/country-law.ts @lamontaes
 /tests/src/core2/country-law.ts @lamontaes
 /src/core2/country-model.ts @lamontaes
 /tests/src/core2/country-model.ts @lamontaes
+/src/core2/country-vital.ts @lamontaes
+/tests/src/core2/country-vital.ts @lamontaes
 /src/core2/country-opening.ts @lamontaes
 /tests/src/core2/country-opening.ts @lamontaes
 /src/core2/modules/jobs.ts @lamontaes
@@ -808,6 +822,8 @@
 /tests/src/core2/opening-employment.ts @lamontaes
 /src/core2/opening-town-jobs.ts @lamontaes
 /tests/src/core2/opening-town-jobs.ts @lamontaes
+/src/core2/opening-job-tenure.ts @lamontaes
+/tests/src/core2/opening-job-tenure.ts @lamontaes
 /src/core2/opening-staffing.ts @lamontaes
 /tests/src/core2/opening-staffing.ts @lamontaes
 /src/core2/opening-payroll-calendar.ts @lamontaes
@@ -852,18 +868,16 @@
 /tests/src/core2/macro-model.ts @lamontaes
 /src/core2/macro-reads.ts @lamontaes
 /tests/src/core2/macro-reads.ts @lamontaes
+/src/core2/world-opening-scale.ts @lamontaes
+/tests/src/core2/world-opening-scale.ts @lamontaes
 /src/core2/regional-model.ts @lamontaes
 /tests/src/core2/regional-model.ts @lamontaes
-/src/core2/regional-reads.ts @lamontaes
-/tests/src/core2/regional-reads.ts @lamontaes
 /src/core2/credit-deposits.ts @lamontaes
 /tests/src/core2/credit-deposits.ts @lamontaes
 /src/core2/credit-reads.ts @lamontaes
 /tests/src/core2/credit-reads.ts @lamontaes
 /src/core2/prices-reads.ts @lamontaes
 /tests/src/core2/prices-reads.ts @lamontaes
-/src/core2/commuting-shares.ts @lamontaes
-/tests/src/core2/commuting-shares.ts @lamontaes
 /src/core2/cost-of-living.ts @lamontaes
 /tests/src/core2/cost-of-living.ts @lamontaes
 /src/core2/living-cost-split.ts @lamontaes
@@ -877,7 +891,6 @@
 /tests/src/core2/cannabis-sales-law.test.ts @lamontaes
 /tests/src/core2/civic-inputs-clerk-staff.test.ts @lamontaes
 /tests/src/core2/closure-counted-seeker-finite.test.ts @lamontaes
-/tests/src/core2/commuting-shares.test.ts @lamontaes
 /tests/src/core2/country-model.test.ts @lamontaes
 /tests/src/core2/country-town-part.test.ts @lamontaes
 /tests/src/core2/credit-audit.test.ts @lamontaes
@@ -890,6 +903,7 @@
 /tests/src/core2/fill-in-tenure.test.ts @lamontaes
 /tests/src/core2/firm-buffer.test.ts @lamontaes
 /tests/src/core2/jobless-gap-own-normal-rate.test.ts @lamontaes
+/tests/src/core2/jobs-player-week.test.ts @lamontaes
 /tests/src/core2/jobs.test.ts @lamontaes
 /tests/src/core2/macro-mortgage-history.test.ts @lamontaes
 /tests/src/core2/macro-world-past.test.ts @lamontaes
@@ -901,13 +915,11 @@
 /tests/src/core2/public-work-pay.test.ts @lamontaes
 /tests/src/core2/realistic-not-real.test.ts @lamontaes
 /tests/src/core2/regional.test.ts @lamontaes
-/tests/src/core2/resident-employment-counties.test.ts @lamontaes
 /tests/src/core2/retirement-onset-law.test.ts @lamontaes
 /tests/src/core2/staff-aide-attendance-cause.test.ts @lamontaes
 /tests/src/core2/town-jobs-real-work.test.ts @lamontaes
 /tests/src/core2/trade-area.test.ts @lamontaes
 /tests/src/core2/unemployment-base-period.test.ts @lamontaes
-/tests/src/core2/unemployment-basis.test.ts @lamontaes
 /tests/src/core2/unemployment-state-fund.test.ts @lamontaes
 /tests/src/core2/unfilled-opening-pay.test.ts @lamontaes
 /tests/src/core2/wholesale-outside-buyers.test.ts @lamontaes
@@ -1024,6 +1036,8 @@
 /tests/src/core2/school-*.ts @lamontaes
 /src/core2/private-tuition-reenroll.ts @lamontaes
 /tests/src/core2/private-tuition-reenroll.ts @lamontaes
+/src/core2/private-tuition-reads.ts @lamontaes
+/tests/src/core2/private-tuition-reads.ts @lamontaes
 /src/core2/residents*.ts @lamontaes
 /tests/src/core2/residents*.ts @lamontaes
 /src/core2/population.ts @lamontaes
@@ -1040,6 +1054,8 @@
 /tests/src/core2/mind-*.ts @lamontaes
 /src/core2/closeness.ts @lamontaes
 /tests/src/core2/closeness.ts @lamontaes
+/src/core2/care-need.ts @lamontaes
+/tests/src/core2/care-need.ts @lamontaes
 /src/core2/family-origin.ts @lamontaes
 /tests/src/core2/family-origin.ts @lamontaes
 /src/core2/encounters.ts @lamontaes
@@ -1291,6 +1307,10 @@
 /tests/src/core2/retirement-claims-runtime.ts @lamontaes
 /src/core2/resident-schooling.ts @lamontaes
 /tests/src/core2/resident-schooling.ts @lamontaes
+/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.ts @lamontaes
+/tests/src/core2/day-hours.test.ts @lamontaes
+/tests/src/core2/college-from-causes.test.ts @lamontaes
 
 # Homes and the housing market (homes)
 /src/core2/modules/housing.ts @lamontaes
@@ -1376,8 +1396,6 @@
 /tests/src/core2/player-*.ts @lamontaes
 /src/core2/opening-*.ts @lamontaes
 /tests/src/core2/opening-*.ts @lamontaes
-/src/core2/place-race-origin.generated.ts @lamontaes
-/tests/src/core2/place-race-origin.generated.ts @lamontaes
 /src/core2/modules/national-events.ts @lamontaes
 /tests/src/core2/modules/national-events.ts @lamontaes
 /src/core2/national-disaster-event.ts @lamontaes
@@ -1418,7 +1436,6 @@
 /tests/src/core2/game-start.test.ts @lamontaes
 /tests/src/core2/group-quarters-turnover.test.ts @lamontaes
 /tests/src/core2/housemates-known.test.ts @lamontaes
-/tests/src/core2/island-employment.test.ts @lamontaes
 /tests/src/core2/life-contact-frequency.test.ts @lamontaes
 /tests/src/core2/life.test.ts @lamontaes
 /tests/src/core2/market-entry-opening-staff.test.ts @lamontaes
@@ -1480,6 +1497,8 @@
 /tests/src/core2/law-knowledge.test.ts @lamontaes
 /tests/src/core2/modules/news.traits.test.ts @lamontaes
 /tests/src/core2/modules/press.traits.test.ts @lamontaes
+/tests/src/core2/address-one-record.test.ts @lamontaes
+/tests/src/core2/address-news-next-day.test.ts @lamontaes
 /tests/src/core2/national-reads.test.ts @lamontaes
 /tests/src/core2/news-followed-delivery.test.ts @lamontaes
 /tests/src/core2/outcome-news.test.ts @lamontaes
@@ -1501,8 +1520,6 @@
 # Screens and the UI kit (screens)
 /src/bench/** @lamontaes
 /tests/src/bench/** @lamontaes
-/src/release/** @lamontaes
-/tests/src/release/** @lamontaes
 /desktop/** @lamontaes
 
 # Courts, police, crime and corruption (justice)
@@ -1512,20 +1529,22 @@
 /tests/src/core2/modules/public-safety.ts @lamontaes
 /src/core2/modules/crime.ts @lamontaes
 /tests/src/core2/modules/crime.ts @lamontaes
+/src/core2/crime-offending.ts @lamontaes
+/tests/src/core2/crime-offending.ts @lamontaes
 /src/core2/modules/police-patrol.ts @lamontaes
 /tests/src/core2/modules/police-patrol.ts @lamontaes
+/src/core2/patrol-reads.ts @lamontaes
+/tests/src/core2/patrol-reads.ts @lamontaes
 /src/core2/modules/corruption.ts @lamontaes
 /tests/src/core2/modules/corruption.ts @lamontaes
-/src/core2/modules/justice-reads.ts @lamontaes
-/tests/src/core2/modules/justice-reads.ts @lamontaes
 /src/core2/modules/federal-courts.ts @lamontaes
 /tests/src/core2/modules/federal-courts.ts @lamontaes
 /src/core2/justice-*.ts @lamontaes
 /tests/src/core2/justice-*.ts @lamontaes
-/src/core2/low-level-offenses.ts @lamontaes
-/tests/src/core2/low-level-offenses.ts @lamontaes
 /src/core2/firearm-ownership.ts @lamontaes
 /tests/src/core2/firearm-ownership.ts @lamontaes
+/src/core2/firearm-reads.ts @lamontaes
+/tests/src/core2/firearm-reads.ts @lamontaes
 /src/core2/public-safety.ts @lamontaes
 /tests/src/core2/public-safety.ts @lamontaes
 /tests/src/core2/modules/crime.test.ts @lamontaes
@@ -1535,6 +1554,10 @@
 /tests/src/core2/pending-bribe-not-reported.test.ts @lamontaes
 /tests/src/core2/law-wiring-justice.test.ts @lamontaes
 /tests/src/core2/law-wiring-crime-web.test.ts @lamontaes
+/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/police-clearance.ts @lamontaes
+/tests/src/core2/crime-reporting-calibration.test.ts @lamontaes
+/tests/src/core2/firearm-ownership.test.ts @lamontaes
 
 # Owner-protected: the instructions, the workflows and the checks that judge every change (CTO, Nov 17, on issue 9747)
 /AGENTS.md @lamontaes

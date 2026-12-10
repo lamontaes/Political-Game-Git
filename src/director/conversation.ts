@@ -46,7 +46,7 @@ import {
   addressPoints,
   type AddressPoint,
 } from "./opening-facts";
-import { OPENING_ADDRESS_EVENT, macroMonths } from "./opening-story";
+import { isPresidentAddress, macroMonths } from "./opening-story";
 import { stableHash } from "../core2/kernel/ids";
 import { CALIBRATION, type CalibrationTable } from "../english/calibration";
 import {
@@ -101,6 +101,7 @@ import {
   bringItUp,
   changesKnownTo,
   resultsKnownTo,
+  tellStorySaid,
 } from "./bring-it-up";
 import { raceMargin } from "./race-margin";
 import {
@@ -5827,7 +5828,7 @@ function mainTopic(
       storiesHeard(coreAPI(core as CoreState), holderId).some(
         (row) =>
           row.id === subject.aboutId &&
-          row.facts.recordKind === OPENING_ADDRESS_EVENT,
+          isPresidentAddress(row.facts.recordKind),
       )
     )
       return;
@@ -5991,8 +5992,7 @@ function raiseBroughtNews(
     !!toldStory &&
     watchedTogether(core, playerId, otherId) &&
     storiesHeard(coreAPI(core), otherId).some(
-      (row) =>
-        row.id === toldStory && row.facts.recordKind === OPENING_ADDRESS_EVENT,
+      (row) => row.id === toldStory && isPresidentAddress(row.facts.recordKind),
     );
   // The speaker's own hard news (an eviction, a lost job, a death) leads
   // their talk, so the newest change they know of is not brought up ahead of
@@ -6277,6 +6277,30 @@ function openConversationNow(
   // The leading subject first; when it cannot be said (no wording fits its
   // facts), where they stand, if they would say it, rather than nothing.
   const opened = raisedBrought || (main ? open(main) : false);
+  // A printed story the talk opened on is told to the player as news said, as the newest change is
+  // (the story's own record, no blame). A room only looked at tells nothing.
+  if (
+    opened &&
+    main &&
+    !raisedBrought &&
+    !conversation.look &&
+    main.subject.kind === "news" &&
+    main.subject.id.startsWith("news:")
+  ) {
+    const said = conversation.lines.some(
+      (line) =>
+        line.speakerId === otherId && line.subjectId.endsWith(main.subject.id),
+    );
+    const toldEventId = said
+      ? tellStorySaid(
+          core as CoreState,
+          otherId,
+          playerId,
+          main.subject.id.slice("news:".length),
+        )
+      : null;
+    if (toldEventId) conversation.recorded.push(toldEventId);
+  }
   // A scene's talk keeps to its occasion: if nothing can be said about it,
   // the talk doesn't turn to small talk instead.
   if (

@@ -1,10 +1,10 @@
 /**
  * A scheduled law row that a repeal enacted over it never governs, so no
  * "law took effect" record is made for it (pool item
- * laws-took-effect-for-row-not-in-force). The recorded world: Aberdeen, Ohio
- * (3900142), whose state wage ended by statute on April 28, 2025 and whose
- * starting law holds rows dated January 1, 2026; and a place drawn from all
- * 56 where a scheduled row is overridden by a statute.
+ * laws-took-effect-for-row-not-in-force), in a place drawn from all 56 where a
+ * scheduled row is overridden by a statute. (The recorded Aberdeen, Ohio world
+ * read real 2025 and 2026 wage rows; a world's wages are its own century's now,
+ * owner, Dec 7, 2026: "No real figures in my game".)
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -14,41 +14,11 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import {
-  enactLaw,
-  lawInForce,
-  LAWS_MODULE_ID,
-} from "../../../src/core2/modules/laws";
+import { enactLaw, LAWS_MODULE_ID } from "../../../src/core2/modules/laws";
 import type { ModuleRow } from "../../../src/core2/module-data";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-
-it(`no took-effect record for a scheduled row a repeal overrides, Aberdeen Ohio (seed ${seed})`, () => {
-  setBookkeeping(false);
-  try {
-    const { core } = buildBenchWorld("ce3235656174370b:ohio", gameStartDate(), {
-      twoLevel: true,
-      placeKey: "3900142",
-    });
-    const api = coreAPI(core);
-    advanceCore(core, makeIsoDate("2026-01-03"));
-    const wage = lawInForce(api, "minimum-wage", "2026-01-02");
-    const state = wage.levels.find((l) => l.level === "state")?.row;
-    // The state wage is the repeal, not the January 2026 rows.
-    expect(state?.value, "the state level in force on 2026-01-02").toBe(0);
-    const events = [...core.eventIds].filter((id) =>
-      id.startsWith(
-        "law-took-effect:law:US-OH:state:minimum-wage:general:2026-01-01",
-      ),
-    );
-    expect(events, "took-effect records for the overridden 2026 rows").toEqual(
-      [],
-    );
-  } finally {
-    setBookkeeping(true);
-  }
-}, 1_500_000);
 
 it(`a statute enacted over a scheduled row leaves no took-effect record for the row (seed ${seed})`, () => {
   setBookkeeping(false);

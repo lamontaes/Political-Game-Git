@@ -17,20 +17,20 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   authorizationMeasure,
-  countedFacts,
-  fullFacts,
-  inGroup,
-  MARRIED_WOMEN,
-  MOTHERS,
-  OLDER_WORK,
   participationShift,
   UNDOCUMENTED,
   US_BORN,
 } from "../../../src/core2/jobs-web";
 import {
+  countedFacts,
+  fullFacts,
+  inGroup,
   JOBS_MODULE_ID,
   laborGroupShares,
-} from "../../../src/core2/modules/jobs";
+  MARRIED_WOMEN,
+  MOTHERS,
+  OLDER_WORK,
+} from "../../../src/core2/labor-facts";
 import {
   OUTCOME_WEB_MODULE_ID,
   type WebMonth,

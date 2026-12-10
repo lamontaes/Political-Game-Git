@@ -17,7 +17,7 @@ claimed-at: 2026-10-22T05:20:03.057Z
 
 **Rules.** American English everywhere: the sweep stays strict, and only fetched source data is exempt, with its file named. Persisted identifiers keep their spelling.
 
-**Done when.** `npm run spelling` lists nothing and `tests/american-english-sweep.test.ts` and the second English test pass on clean main (test output in the pull request), with the two bill names reading "broader local government power" and "more local government power".
+**Done when.** `npm run spelling` lists nothing and `tests/american-english-sweep.test.ts` (removed) and the second English test pass on clean main (test output in the pull request), with the two bill names reading "broader local government power" and "more local government power".
 
 **Files.** tests/american-english-sweep.test.ts, data/english/bill-sections.json, data/english/question-names.json
 

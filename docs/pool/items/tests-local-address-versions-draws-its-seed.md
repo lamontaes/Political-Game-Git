@@ -32,6 +32,8 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** tests/src/director/local-address-versions.test.ts, data/english/parts/opening-speech.json
+**Files.** tests/src/director/local-address-versions.test.ts, data/english/parts/outline.json
 
 **Notes.** Filed Nov 14 from PR 1 of the town-level jobs, pay and prices work. The Words lead reads the greeting bank.
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

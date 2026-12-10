@@ -144,8 +144,7 @@ it("shows how the town, the player, their household, a business and an office op
   );
   // The town's U.S. House seat. Its last share is its own race in the century before day one,
   // cited by that race's record (CTO line 6939219670 on #9747: "a holder's last share is their
-  // own century race's count, cited as century:"); offices-past-results.test.ts checks the
-  // real result moved by the world's drift under "just like today".
+  // own century race's count, cited as century:").
   const houseSeat = office.choices.office.find((c) =>
     c.id.includes(":us-house:"),
   );

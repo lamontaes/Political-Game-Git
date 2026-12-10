@@ -12,6 +12,7 @@ import filingOffice from "../../data/research/elections/filing-office.json" with
 import filingRequirementResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
 import federalQualifications from "./data/elections/federal-qualifications.json" with { type: "json" };
 import fallbackData from "./data/elections/filing-fallbacks.json" with { type: "json" };
+import oneOfficeRules from "./data/elections/one-office-per-ballot.json" with { type: "json" };
 import petitionRules from "./data/elections/petition-rules.json" with { type: "json" };
 import type { OfficeFamily } from "./elections-calendar";
 import { describesByRule, ruleOfficeBody } from "./filing-rule-office";
@@ -90,6 +91,23 @@ export function readRequirements(
       places: Record<string, Record<string, ReadRequirements>>;
     }
   ).places[stateKey]?.[family];
+}
+
+/**
+ * The minimum age one office asks, where its own law sets one (a state's upper
+ * chamber beside its lower chamber's, a Northern Marianas Mayor beside its
+ * council's), else the family row's. The clerk reads it for a filing and the
+ * seating reads it for a holder: one age per office.
+ */
+export function minimumAgeForOffice(
+  stateKey: string,
+  family: OfficeFamily,
+  officeKind: string,
+): number {
+  return (
+    readRequirements(stateKey, family)?.minimumAgeByOffice?.[officeKind] ??
+    filingRequirements(stateKey, family).minimumAge
+  );
 }
 
 /** What one place requires to file for one family of offices. */
@@ -201,7 +219,7 @@ function sideRow(
 /**
  * The signatures one side's petition must hold: the place's read count; none
  * where its row says the law asks none (signatures "where the place requires
- * them", owner, Oct 6, prior-rulings/elections.md R5, restored by the Oct 28
+ * them", owner, Oct 6, OWNER-DECISIONS.md (earlier rulings: elections) R5, restored by the Oct 28
  * ruling that filing is a petition); where its row gives a formula, the
  * place's rule in `petition-rules.json`, computed for the race's own
  * electorate (owner, Nov 14: a race needs the number its own law sets).
@@ -239,8 +257,8 @@ function petitionRule(
   // Where the law's petition is only a way around a filing fee (Minnesota's
   // "petition in lieu of fee by ordinance"; Kansas, Michigan, Texas and
   // others), the fee files the candidate and no petition is required: the
-  // place asks signatures only of those who choose that route (prior-rulings
-  // elections R5, "where the place requires them";
+  // place asks signatures only of those who choose that route (OWNER-DECISIONS.md,
+  // earlier rulings: elections, R5, "where the place requires them";
   // elections-petition-larger-than-the-town).
   if (
     typeof read !== "number" &&
@@ -272,10 +290,10 @@ export function filingRulesFor(
       : undefined) ?? contest.family;
   const kind = contest.officeId.slice(contest.officeId.lastIndexOf(":") + 1);
   const familyRules = filingRequirements(town(api).stateKey, family, side);
-  const ownAge = readRequirements(town(api).stateKey, family)
-    ?.minimumAgeByOffice?.[kind];
-  const stateRules =
-    ownAge === undefined ? familyRules : { ...familyRules, minimumAge: ownAge };
+  const stateRules = {
+    ...familyRules,
+    minimumAge: minimumAgeForOffice(town(api).stateKey, family, kind),
+  };
   // A Senate or presidential candidate meets the Constitution's age, which a
   // state's age for its own statewide offices cannot lower.
   const federal = (
@@ -364,6 +382,32 @@ export function filingOfficeFor(
   return filingRulesFor(api, contest, side);
 }
 
+/** One place's law on one person standing for two offices at one election. */
+export interface OneOfficeRow {
+  readonly rule: "barred" | "allowed" | "barred-if-incompatible";
+  /** Office-kind pairs a barred place lets one person stand for together ("*" is any kind). */
+  readonly allowedTogether?: readonly (readonly [string, string])[];
+  /** The levels the bar covers (federal, state, county, municipal); every level where left out. */
+  readonly coversLevels?: readonly string[];
+  /** The bar is on two offices of one level only. */
+  readonly sameLevelOnly?: boolean;
+  readonly citation: string;
+  readonly tag: "SOURCED" | "ESTIMATED";
+}
+
+/**
+ * What the place's law says about one person standing for two offices on
+ * one ballot: the state's own row, else the fallback row (an ESTIMATED
+ * row from the read ones, `one-office-per-ballot.json`).
+ */
+export function oneOfficeRule(stateKey: string): OneOfficeRow {
+  const data = oneOfficeRules as unknown as {
+    states: Record<string, OneOfficeRow>;
+    fallback: OneOfficeRow;
+  };
+  return data.states[stateKey.slice(3)] ?? data.fallback;
+}
+
 /**
  * Whether a candidacy's campaign works today: it stands in its race
  * (`standing`), or it was announced and waits for its filing window.
@@ -434,7 +478,12 @@ export function petitionOf(api: CoreAPI, filingId: string): PetitionRow | null {
   );
 }
 
-/** Whether a filing's petition is out and has not been checked yet. */
+/**
+ * Whether a filing's petition is out and has not been checked yet. A petition
+ * the law asks no signatures for (`needed` zero) has nothing out to sign: the
+ * clerk takes the filing at the counter, so no door, event or circle asks
+ * anyone for a name, an announced candidacy included.
+ */
 export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   const petition = petitionOf(api, filingId);
   const filing = table(api, "filings").get(filingId) as unknown as
@@ -442,6 +491,7 @@ export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   // An announced candidacy gathers signatures ahead of its filing.
   return Boolean(
     petition &&
+    petition.needed > 0 &&
     !petition.check &&
     (filing?.status === "petitioning" || filing?.status === "announced") &&
     api.state.date <= petition.due,

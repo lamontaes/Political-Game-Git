@@ -72,7 +72,6 @@ import { fieldsOf } from "../module-fields";
 import {
   enactLaw,
   repealLaw,
-  calibrationRows,
   lastEnactment,
   lawChain,
   lawInForce,
@@ -90,7 +89,13 @@ import {
   type EnactedAuthority,
 } from "../laws-in-force";
 import type { LawRowInput } from "../laws-in-force";
-import { awaitingVacancy, OFFICES_MODULE_ID, type TermRow } from "./offices";
+import {
+  awaitingVacancy,
+  OFFICES_MODULE_ID,
+  servingTermsOfOffice,
+  termOnSeat,
+  type TermRow,
+} from "./offices";
 import { lastVoteOn, recordVote, type VoteRecordRow } from "./record";
 import { viewOn } from "./views";
 import { carriesRevenue, revenueGivenUp } from "../budgets-treasury";
@@ -141,7 +146,12 @@ import { decisionFromScores, scoreOffers } from "../choice";
 import { decisionKinds } from "../trait-decision-table";
 import { discretionaryHours } from "./work";
 import { COMMITTEES, committeeForSection } from "../legislature-committees";
-import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
+import {
+  addDays,
+  addDaysText,
+  daysBetweenText,
+  makeIsoDate,
+} from "../kernel/dates";
 import {
   bodyNumbering,
   designation,
@@ -1715,18 +1725,9 @@ function executivePriorities(
       (o.level !== "state" || o.jurisdiction === gov.id),
   );
   if (!office) return null;
-  const holder = (
-    offices.table("seats").query("byOffice", [office.id]) as unknown as {
-      id: string;
-    }[]
-  )
-    .flatMap(
-      (seat) =>
-        offices
-          .table("terms")
-          .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[],
-    )
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  const holder = [...servingTermsOfOffice(api, office.id)].sort((a, b) =>
+    a.id.localeCompare(b.id),
+  )[0];
   const base = budgetCarry(api, gov, fy);
   if (!holder || !base) return null;
   const key = memberKey(holder);
@@ -1898,7 +1899,15 @@ export function provisionStance(
         };
   const map = provision.series ? seriesQuestion[provision.series] : undefined;
   if (!map || !provision.series) return null;
-  const current = currentAmount(api, provision.series, level, jurisdiction);
+  // A township or county body may keep no row of its own for a rate the
+  // town is billed by (a property tax rate the county levies): the change is
+  // weighed against the rate the town's people live under, not against none.
+  const own = currentAmount(api, provision.series, level, jurisdiction);
+  const current =
+    own ??
+    (level === "city" && jurisdiction
+      ? currentAmount(api, provision.series, level)
+      : null);
   const direction = current === null ? 1 : Math.sign(provision.value - current);
   return direction === 0
     ? null
@@ -2026,20 +2035,20 @@ export function authorityFor(api: CoreAPI, provision: Provision): Authority {
     // The state's grant of local income-tax authority is the row in force
     // today (a later row withdraws what an earlier one granted, by a state
     // bill from the catalog's law:local-income-tax-authority); a local sales
-    // tax reads the same research's recorded local authority. Its average
-    // rate is a calibration fact, not a statute to be enacted or repealed.
-    const rows =
+    // tax stands on the state's own: a place may levy one beside a state
+    // sales tax in force today.
+    const rows = lawInForce(
+      api,
       provision.series === "income-tax"
-        ? lawInForce(api, "local-income-tax-authority")
-            .levels.filter((l) => l.level === "state" && l.row)
-            .map((l) => l.row!)
-        : calibrationRows(api, "local-sales-tax-average").filter(
-            (r) => r.jurisdiction === chain.stateKey,
-          );
+        ? "local-income-tax-authority"
+        : "sales-tax",
+    )
+      .levels.filter((l) => l.level === "state" && l.row && !l.setAside)
+      .map((l) => l.row!);
     const allowed =
       provision.series === "income-tax"
         ? rows.some((r) => r.value === 1)
-        : rows.length > 0;
+        : rows.some((r) => (r.value ?? 0) > 0);
     return allowed
       ? {
           allowed: true,
@@ -2181,7 +2190,7 @@ export function beyondPower(
           ? {
               levels: ["state"],
               source:
-                "A state's law decides whether its cities, towns and counties may make their own rule on a question (data/research/laws/starting-law-2026, each question's preempts)",
+                "A state's law decides whether its cities, towns and counties may make their own rule on a question",
             }
           : undefined))
       : provision.kind === "policy-question" && provision.question
@@ -2459,7 +2468,23 @@ export function billSections(
         : p.kind === "policy-question"
           ? p.question
           : undefined;
-    const inForce = billValueInForce(api, p, billJurisdiction(api, bill));
+    const jurisdiction = billJurisdiction(api, bill);
+    // A card read after the bill became law shows the law it replaced: while
+    // the row in force is this bill's own (each dated step of a phase-in is
+    // one), read the day before it took effect.
+    let inForce = billValueInForce(api, p, jurisdiction);
+    for (
+      let steps = 0;
+      inForce.row?.terms?.enactedByBill === bill.id &&
+      steps <= bill.provisions.length;
+      steps += 1
+    )
+      inForce = billValueInForce(
+        api,
+        p,
+        jurisdiction,
+        addDaysText(inForce.row.effectiveDate, -1),
+      );
     const row = inForce.row;
     const earlier = series ? madeBy.get(series) : undefined;
     const schedules = row?.terms?.schedules;
@@ -2710,30 +2735,46 @@ function requireSection(provisions: readonly Provision[]): void {
 }
 
 /**
- * Whom the sponsor asks to sign on: members of the body who know the sponsor (closeness on record),
- * the closest and most for the bill first, a few at most. Each answers in their own scene
- * (`askToSignOn`), from where they stand on the bill and their tie to the sponsor. Read for the
- * player's own bills only (SG-LEGISLATURE-cosponsors-player-bills): other members' bills carry none.
+ * Whom a sponsor turns to for names on a bill: members of the body who know the sponsor (closeness
+ * on record), the closest and most for the bill first, a few at most, each with where they stand on
+ * the bill. One rule for every sponsor: the player's colleagues answer in their own scene
+ * (`askToSignOn`); any other member's colleagues sign when they back the bill (`signedOn`).
  */
-function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
-  const player =
-    snapshotExplicitControlV1(api.state).personId ??
-    (api.state as CoreState).playerId;
-  if (!player || bill.sponsorId !== player) return [];
+function signOnCandidates(
+  api: CoreAPI,
+  bill: BillRow,
+): readonly { readonly key: string; readonly total: number }[] {
   return members(api, bill.bodyOfficeId)
     .map((member) => memberKey(member))
     .filter((key) => key !== bill.sponsorId && api.state.people.get(key)?.alive)
     .map((key) => ({
       key,
-      total: memberPosition(api, bill.id, key).total,
       close: closenessBetween(api.state as CoreState, key, bill.sponsorId),
     }))
     .filter((row) => row.close > 0)
+    .map((row) => ({
+      ...row,
+      total: memberPosition(api, bill.id, row.key).total,
+    }))
     .sort(
       (a, b) =>
         b.close - a.close || b.total - a.total || a.key.localeCompare(b.key),
     )
-    .slice(0, campaignParameter("cosponsorsMax"))
+    .slice(0, campaignParameter("cosponsorsMax"));
+}
+
+/**
+ * The colleagues who put their names on a bill its sponsor (not the player) filed: the ones who
+ * know them and back it. The played person is never signed on without being asked: their name goes
+ * on a bill only through the ask the sponsor makes of them.
+ */
+function signedOn(
+  api: CoreAPI,
+  bill: BillRow,
+  playerId: string | undefined,
+): readonly string[] {
+  return signOnCandidates(api, bill)
+    .filter((row) => row.total > 0 && row.key !== playerId)
     .map((row) => row.key);
 }
 
@@ -2744,7 +2785,7 @@ function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
  */
 function askToSignOn(api: CoreAPI, bill: BillRow): void {
   const section = bill.provisions[0];
-  for (const askedId of signOnCandidates(api, bill)) {
+  for (const { key: askedId } of signOnCandidates(api, bill)) {
     const id = `sign-on:${bill.id}:${askedId}`;
     if (api.state.durableLog.get(id)) continue;
     api.emit({
@@ -2848,10 +2889,16 @@ export function draftBill(
   };
   let titled = { ...bill, title: billTitle(bill) };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  // stopgapId: SG-LEGISLATURE-cosponsors-player-bills
-  titled = { ...titled, cosponsors: [] };
+  const playerId =
+    snapshotExplicitControlV1(api.state).personId ??
+    (api.state as CoreState).playerId;
+  const own = titled.sponsorId === playerId;
+  titled = {
+    ...titled,
+    cosponsors: own ? [] : signedOn(api, titled, playerId),
+  };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  askToSignOn(api, titled);
+  if (own) askToSignOn(api, titled);
   // A local body drafting under the state's grant of home rule is in that
   // law's reach; a screen's check of what a body may do records nothing.
   const level = bodyLevel(api, input.bodyOfficeId);
@@ -3253,11 +3300,7 @@ export function servingTerms(
       }[]
     ).map((seat, index) => [seat.id, index] as const),
   );
-  return (
-    offices
-      .table("terms")
-      .query("byOfficeStatus", [officeId, "serving"]) as unknown as TermRow[]
-  )
+  return servingTermsOfOffice(api, officeId)
     .filter((term) => order.has(term.seatId))
     .sort((a, b) => order.get(a.seatId)! - order.get(b.seatId)!);
 }
@@ -3421,7 +3464,6 @@ function worldSeatParty(
 function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
   // Who holds each seat of Congress in this world (realistic, not real).
   const congress = worldRoster(api.state.seed).congress;
-  const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
   const row = chamberRow(chamber)!;
   const out: TermRow[] = [];
   for (const [state, seats] of Object.entries(congress))
@@ -3437,15 +3479,7 @@ function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
         const seatId = `seat:${state}:${row.kindPrefix}:${senate ? index : seat.padStart(2, "0")}`;
         // The offices engine files a state's single House seat as "at-large".
         const real = [seatId, atLarge(seatId)]
-          .map(
-            (id) =>
-              (
-                terms.query("bySeatStatus", [
-                  id,
-                  "serving",
-                ]) as unknown as TermRow[]
-              )[0],
-          )
+          .map((id) => termOnSeat(api, id))
           .find(Boolean);
         if (real) {
           out.push(holderOf(api, real));
@@ -3593,11 +3627,7 @@ const tieRules = (
 function tieBreaker(api: CoreAPI, chamber: string): string | null {
   const offices = api.moduleState(OFFICES_MODULE_ID);
   const serving = (seatId: string) => {
-    const term = (
-      offices
-        .table("terms")
-        .query("bySeatStatus", [seatId, "serving"]) as unknown as TermRow[]
-    )[0];
+    const term = termOnSeat(api, seatId);
     return term ? holderOf(api, term) : undefined;
   };
   if (chamber === FEDERAL_SENATE) {
@@ -6561,21 +6591,7 @@ export function executiveOf(
       elected: boolean;
     }[]
   ).find((o) => o.elected && headsExecutive(o.kind));
-  const seated = office
-    ? (
-        offices.table("seats").query("byOffice", [office.id]) as unknown as {
-          id: string;
-        }[]
-      ).flatMap(
-        (seat) =>
-          offices
-            .table("terms")
-            .query("bySeatStatus", [
-              seat.id,
-              "serving",
-            ]) as unknown as TermRow[],
-      )[0]
-    : undefined;
+  const seated = office ? servingTermsOfOffice(api, office.id)[0] : undefined;
   return {
     office,
     term: seated && held ? holderOf(api, seated) : seated,
