@@ -8164,6 +8164,13 @@
     "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
     "role": "coefficient"
   },
+  "payHoursPerPricePoint": {
+    "value": 8.9412,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How many hours of the nation's average pay one point of the price index cost in the month the game's price-point data were measured against (src/core2/data/living-costs/basket.json, src/core2/data/prices/goods.json, src/core2/data/housing/construction.json): the bridge that turns a price in points into hours of this world's own pay on its first day (src/core2/world-opening-scale.ts `dollarsOfPriceUnits`). A relationship between prices and pay, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from July 2024, the month the price points were measured against: the CPI-U (BLS series CUUR0000SA0) over average hourly earnings of all private employees that month (35.07 dollars, BLS series CES0500000003). The game carries the ratio only (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+  },
   "scfCalibrationAverageHourlyEarnings": {
     "value": 32.34,
     "tag": "SOURCED",

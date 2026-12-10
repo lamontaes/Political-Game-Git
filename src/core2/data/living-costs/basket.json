@@ -2,7 +2,7 @@
   "source": {
     "tag": "ESTIMATED",
     "asOf": "2026-12-07",
-    "citation": "A relationship, not a price: what a household of each size spends a year on each everyday category, in points of the consumer price index. BLS Consumer Expenditure Survey, calendar year 2024, mean annual spending by consumer unit size (Table 1400, https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2024.xlsx; five or more people in the last column), each mean divided by the CPI-U for July 2024, the middle of the survey year (313.569, BLS series CUUR0000SA0). A household in this world spends these points times its own price index on its first day (src/core2/reference/living-costs-data.ts).",
+    "citation": "A relationship, not a price: what a household of each size spends a year on each everyday category, in points of the consumer price index. BLS Consumer Expenditure Survey, calendar year 2024, mean annual spending by consumer unit size (Table 1400, https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2024.xlsx; five or more people in the last column), each mean divided by the CPI-U for July 2024, the middle of the survey year (BLS series CUUR0000SA0). A household in this world spends these points in hours of its own pay on its first day (payHoursPerPricePoint, src/core2/reference/living-costs-data.ts).",
     "estimatedFrom": "Computed once offline from the CES dollar tables the game no longer carries (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\"). The regional columns are not carried: a region spending more is a level, not a relationship."
   },
   "categories": {
