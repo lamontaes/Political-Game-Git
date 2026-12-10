@@ -11417,36 +11417,6 @@
       ]
     },
     {
-      "key": "journal.life-line-came-of-age.eighteen-came-around",
-      "move": "life-line-came-of-age",
-      "kind": "spoken",
-      "text": "Eighteen came around.",
-      "uses": [
-        {
-          "move": "life-line-came-of-age",
-          "subject": "life",
-          "role": "line",
-          "choice": "came-of-age",
-          "journal": [
-            {
-              "kindPrefix": "life:came-of-age",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell"
-      },
-      "elements": [
-        "first-vote-at-eighteen",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
       "key": "journal.school-line-started.i-started-classes-at",
       "move": "school-line-started",
       "kind": "spoken",
@@ -11981,33 +11951,6 @@
       "elements": ["ordinary-american-memoir-milestones"]
     },
     {
-      "key": "journal.moved-other-away.left-for-another-town",
-      "move": "moved-other-away",
-      "kind": "spoken",
-      "text": "{relation} left for another town.",
-      "uses": [
-        {
-          "move": "moved-other-away",
-          "subject": "moved",
-          "role": "other",
-          "choice": "away",
-          "journal": [
-            {
-              "kindPrefix": "event:person.moved-away",
-              "field": "otherLine"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell"
-      },
-      "elements": ["ordinary-american-memoir-milestones"]
-    },
-    {
       "key": "journal.moved-other-away.moved-somewhere-new",
       "move": "moved-other-away",
       "kind": "spoken",
@@ -12033,68 +11976,6 @@
         "move": "tell"
       },
       "elements": ["ordinary-american-memoir-milestones"]
-    },
-    {
-      "key": "journal.health-line-ill.i-fell-sick",
-      "move": "health-line-ill",
-      "kind": "spoken",
-      "text": "I fell sick.",
-      "uses": [
-        {
-          "move": "health-line-ill",
-          "subject": "health",
-          "role": "line",
-          "choice": "ill",
-          "journal": [
-            {
-              "kindPrefix": "event:health.serious-illness",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "threat"
-      },
-      "elements": [
-        "pattern-c24-sick-in-office",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
-      "key": "journal.health-line-ill.i-took-ill",
-      "move": "health-line-ill",
-      "kind": "spoken",
-      "text": "I took ill.",
-      "uses": [
-        {
-          "move": "health-line-ill",
-          "subject": "health",
-          "role": "line",
-          "choice": "ill",
-          "journal": [
-            {
-              "kindPrefix": "event:health.serious-illness",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "threat"
-      },
-      "elements": [
-        "pattern-c24-sick-in-office",
-        "ordinary-american-memoir-milestones"
-      ]
     },
     {
       "key": "journal.health-line-ill.illness-hit-me",
