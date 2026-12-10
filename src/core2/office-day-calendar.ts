@@ -1,20 +1,20 @@
 /**
  * When a local body meets (office play, OFFICE-LOCAL): a town council, a
- * township board or a county board sits on its own regular rule. A place's
- * recorded rule is used where one is read; every other body takes the
- * median interval for its type and size
- * (`data/research/local-government/council-meeting-intervals.json`), on the
- * tunable weekday and at the hour its kind of body sits. Nothing is drawn:
- * the same body meets on the same days in every world.
+ * township board or a county board sits on its own regular rule. How often it
+ * meets rises with the people it serves, on one sliding curve for every body
+ * (meetingsPerYearAtTenThousand, meetingsPopulationElasticity): the more
+ * people, the more business reaches the body and the more often it sits, up
+ * to once a week. The people are this world's own. Nothing is drawn: the same
+ * body meets on the same days in every world with the same people.
  *
- * A weekly body meets every week; a body meeting about twice a month meets
- * on the first and third such weekday; a monthly body on the first.
+ * A body whose meetings fall a week or less apart meets every week; one
+ * meeting two weeks or less apart meets on the first and third such weekday;
+ * every other body on the first.
  *
  * The world-legislating engine schedules the meetings where members file
  * their own ordinances from this same rule, so a body has one set of meeting
  * dates.
  */
-import intervals from "../../data/research/local-government/council-meeting-intervals.json" with { type: "json" };
 import bases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "./data/office-day/parameters.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
@@ -29,20 +29,34 @@ export function officeDayParameter(key: string): number {
   return row.value;
 }
 
-const INTERVALS = intervals as unknown as {
-  bands: readonly { id: string; minPopulation: number }[];
-  medianIntervalDays: Record<string, Record<string, number>>;
-};
 const COUNTY_PEOPLE = (
   bases as unknown as { countyPopulation2024: Record<string, number> }
 ).countyPopulation2024;
 
-/** The research's body type for each local office kind that meets as a body. */
-const BODY_TYPES: Readonly<Record<string, string>> = {
-  council: "city-council",
-  "township-board": "town-or-township-board",
-  "county-board": "county-board",
-};
+/** The local office kinds that meet as a body. */
+const BODY_KINDS: ReadonlySet<string> = new Set([
+  "council",
+  "township-board",
+  "county-board",
+]);
+
+/**
+ * Days between a body's regular meetings for the people it serves: meetings
+ * a year rise with population to the elasticity's power from the count at
+ * ten thousand people, at least one a month and at most one a week.
+ */
+export function meetingIntervalDays(people: number): number {
+  const perYear = Math.min(
+    52,
+    Math.max(
+      12,
+      officeDayParameter("meetingsPerYearAtTenThousand") *
+        (Math.max(1, people) / 10_000) **
+          officeDayParameter("meetingsPopulationElasticity"),
+    ),
+  );
+  return Math.round(365 / perYear);
+}
 
 export interface MeetingRule {
   readonly officeId: string;
@@ -83,13 +97,9 @@ export function meetingRuleOf(
   office: MeetingOffice | undefined,
   countyGeoid?: string,
 ): MeetingRule | null {
-  const type = office ? BODY_TYPES[office.kind] : undefined;
-  if (!office || !type || office.seats < 2) return null;
+  if (!office || !BODY_KINDS.has(office.kind) || office.seats < 2) return null;
   const people = bodyPopulation(api, office.kind, countyGeoid);
-  const band = [...INTERVALS.bands]
-    .reverse()
-    .find((b) => people >= b.minPopulation)!;
-  const intervalDays = INTERVALS.medianIntervalDays[type]![band.id]!;
+  const intervalDays = meetingIntervalDays(people);
   const county = office.kind === "county-board";
   return {
     officeId: office.id,
@@ -103,8 +113,9 @@ export function meetingRuleOf(
     source: {
       tag: "ESTIMATED",
       asOf: api.state.date,
-      citation: `${type} of ${people} people (band ${band.id}): a regular meeting every ${intervalDays} days, the band's median (council-meeting-intervals.json)`,
-      estimatedFrom: "council-meeting-intervals.json medianIntervalDays",
+      citation: `A body serving ${people} people meets about every ${intervalDays} days: its meetings rise with the people it serves (meetingsPerYearAtTenThousand, meetingsPopulationElasticity)`,
+      estimatedFrom:
+        "office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity",
     },
   };
 }
