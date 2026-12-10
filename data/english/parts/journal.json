@@ -11357,36 +11357,6 @@
       "elements": ["money-and-prices-recorded-in-the-entry"]
     },
     {
-      "key": "journal.life-line-came-of-age.eighteen-arrived",
-      "move": "life-line-came-of-age",
-      "kind": "spoken",
-      "text": "Eighteen arrived.",
-      "uses": [
-        {
-          "move": "life-line-came-of-age",
-          "subject": "life",
-          "role": "line",
-          "choice": "came-of-age",
-          "journal": [
-            {
-              "kindPrefix": "life:came-of-age",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell"
-      },
-      "elements": [
-        "first-vote-at-eighteen",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
       "key": "journal.life-line-came-of-age.i-reached-eighteen",
       "move": "life-line-came-of-age",
       "kind": "spoken",
@@ -11659,99 +11629,10 @@
       "elements": ["ordinary-american-memoir-milestones"]
     },
     {
-      "key": "journal.money-line-short.wages-went-unpaid",
-      "move": "money-line-short",
-      "kind": "spoken",
-      "text": "Wages went unpaid.",
-      "uses": [
-        {
-          "move": "money-line-short",
-          "subject": "money",
-          "role": "line",
-          "choice": "short",
-          "journal": [
-            {
-              "kindPrefix": "unpaid-wages",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell"
-      },
-      "elements": ["ordinary-american-memoir-milestones"]
-    },
-    {
-      "key": "journal.death-line-died.death-took",
-      "move": "death-line-died",
-      "kind": "spoken",
-      "text": "Death took {other}.",
-      "uses": [
-        {
-          "move": "death-line-died",
-          "subject": "death",
-          "role": "line",
-          "choice": "died",
-          "journal": [
-            {
-              "kindPrefix": "event:life.death",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "loss"
-      },
-      "elements": [
-        "father-dies-and-a-sibling-becomes-the-earner",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
       "key": "journal.death-line-died.passed-on",
       "move": "death-line-died",
       "kind": "spoken",
       "text": "{other} passed on.",
-      "uses": [
-        {
-          "move": "death-line-died",
-          "subject": "death",
-          "role": "line",
-          "choice": "died",
-          "journal": [
-            {
-              "kindPrefix": "event:life.death",
-              "field": "line"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "loss"
-      },
-      "elements": [
-        "father-dies-and-a-sibling-becomes-the-earner",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
-      "key": "journal.death-line-died.s-life-came-to-an-end",
-      "move": "death-line-died",
-      "kind": "spoken",
-      "text": "{other}'s life came to an end.",
       "uses": [
         {
           "move": "death-line-died",
@@ -11989,10 +11870,10 @@
       ]
     },
     {
-      "key": "journal.home-parent-apart-parent-apart.lived-at-another-address",
+      "key": "journal.home-parent-apart-parent-apart.lived-in-another-house",
       "move": "home-parent-apart-parent-apart",
       "kind": "spoken",
-      "text": "{named} lived at another address.",
+      "text": "{named} lived in another house.",
       "uses": [
         {
           "move": "home-parent-apart-parent-apart",
@@ -12247,37 +12128,6 @@
       ]
     },
     {
-      "key": "journal.health-other-ill.became-seriously-ill",
-      "move": "health-other-ill",
-      "kind": "spoken",
-      "text": "{relation} became seriously ill.",
-      "uses": [
-        {
-          "move": "health-other-ill",
-          "subject": "health",
-          "role": "other",
-          "choice": "ill",
-          "journal": [
-            {
-              "kindPrefix": "event:health.serious-illness",
-              "field": "otherLine"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "threat"
-      },
-      "elements": [
-        "pattern-c24-sick-in-office",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
       "key": "journal.health-other-ill.came-down-sick",
       "move": "health-other-ill",
       "kind": "spoken",
@@ -12313,37 +12163,6 @@
       "move": "health-other-ill",
       "kind": "spoken",
       "text": "{relation} took sick.",
-      "uses": [
-        {
-          "move": "health-other-ill",
-          "subject": "health",
-          "role": "other",
-          "choice": "ill",
-          "journal": [
-            {
-              "kindPrefix": "event:health.serious-illness",
-              "field": "otherLine"
-            }
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Lines (Neon)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "threat"
-      },
-      "elements": [
-        "pattern-c24-sick-in-office",
-        "ordinary-american-memoir-milestones"
-      ]
-    },
-    {
-      "key": "journal.health-other-ill.a-serious-illness-struck",
-      "move": "health-other-ill",
-      "kind": "spoken",
-      "text": "A serious illness struck {relation}.",
       "uses": [
         {
           "move": "health-other-ill",
