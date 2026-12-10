@@ -168,7 +168,7 @@ export function generateBoard(
         [board.traits.risk]: trait(),
         [board.traits.deliberation]: trait(),
       },
-      // What a family at the seat's pay keeps in checking and savings (SCF),
+      // What the seat's pay leaves over a household's living cost (starting-cash.ts),
       // as every other named official is given, not an empty wallet.
       liquidMinor: Math.round(
         medianTransactionBalance(board.memberPay.annualDollars, {

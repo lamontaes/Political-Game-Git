@@ -4779,6 +4779,18 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/scf-transaction-accounts-2022.json",
+      "now": "src/core2/starting-cash.ts: a household opens with a cushion of days of its own living cost plus months of what its own pay leaves over that cost (household-cost.ts and its jobs)",
+      "when": "2026-12-10",
+      "why": "Owner, Dec 7: no real figures in the game. The survey balances survive only as a calibration note on openingSurplusMonths and a check in tests."
+    },
+    {
+      "old": "scripts/research/export-scf-transaction-accounts.py",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-10",
+      "why": "It only wrote the survey table that starting-cash.ts no longer reads (owner, Dec 7: no real figures in the game)."
     }
   ]
 }

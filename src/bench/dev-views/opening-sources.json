@@ -135,7 +135,7 @@
     },
     "person.cash": {
       "made": "generation",
-      "by": "src/core2/starting-cash.ts: SCF 2022 transaction accounts by income, times each household's own savings draw on the world's seeded unit (src/core2/household-balance-draw.ts)"
+      "by": "src/core2/starting-cash.ts: the household's cushion of days of its own living cost plus months of what its pay leaves over that cost, times each household's own savings draw on the world's seeded unit (src/core2/household-balance-draw.ts)"
     },
     "person.job": {
       "made": "generation",

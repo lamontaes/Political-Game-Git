@@ -10,9 +10,9 @@
  * household at their pay spends when that is more: the basket leaves housing,
  * vehicles and insurance to other writers, and an official has none, so a
  * well-paid one would otherwise save most of their pay (a year of the played
- * world grew the median away-home owner's cash tenfold). The cash is what the
- * Survey of Consumer Finances says a family at their pay keeps in checking
- * and savings.
+ * world grew the median away-home owner's cash tenfold). The cash is what
+ * their pay leaves over that cost for the months a household's flow carries
+ * into day one (starting-cash.ts).
  */
 import { householdDailyCostMinor } from "./household-cost";
 import { hudStateRentRow } from "./hud-rents";
@@ -36,20 +36,22 @@ export function officialHousehold(
   personId: string,
 ): OfficialHousehold {
   const p = (key: string) => api.parameter(key);
+  const livingCostDailyMinor = householdDailyCostMinor({
+    seed: api.state.seed,
+    startedAt: api.state.startedAt,
+    size: p("one"),
+    rent: hudStateRentRow(stateKey, api.state.seed, api.state.startedAt),
+    annualPayMinor,
+    parameter: p,
+  });
   return {
-    livingCostDailyMinor: householdDailyCostMinor({
-      seed: api.state.seed,
-      startedAt: api.state.startedAt,
-      size: p("one"),
-      rent: hudStateRentRow(stateKey, api.state.seed, api.state.startedAt),
-      annualPayMinor,
-      parameter: p,
-    }),
+    livingCostDailyMinor,
     savingsMinor: Math.round(
-      medianTransactionBalance(annualPayMinor / p("minorPerDollar"), {
-        seed: api.state.seed,
-        startedAt: api.state.startedAt,
-      }) *
+      medianTransactionBalance(
+        annualPayMinor / p("minorPerDollar"),
+        { seed: api.state.seed, startedAt: api.state.startedAt },
+        { dailyCostMinor: livingCostDailyMinor },
+      ) *
         p("minorPerDollar") *
         // This official's own savings around the median at their pay
         // (generation of who they are, drawn once from the seed and their id).
@@ -63,7 +65,7 @@ export function officialHousehold(
 
 /**
  * Gives someone with no household cost of their own a one-person household:
- * the cost above and the savings a family at their pay keeps, paid in from
+ * the cost above and the savings their pay leaves over it, paid in from
  * the outside government that employs them. False when they already had a cost.
  */
 export function giveLivingCost(
@@ -98,8 +100,8 @@ export function giveLivingCost(
       source: {
         tag: "ESTIMATED",
         asOf: api.state.date,
-        citation: `What a family at ${input.annualMinor} a year keeps in checking and savings (SCF 2022).`,
-        estimatedFrom: "scf-transaction-accounts-2022",
+        citation: `What ${input.annualMinor} a year leaves over the household's living cost, carried into day one (starting-cash.ts).`,
+        estimatedFrom: "the official's pay and living cost in this world",
       },
     });
   }
