@@ -347,6 +347,66 @@
   ],
   "replaced": [
     {
+      "old": "tests/src/director/speech-closes-fit.test.ts",
+      "now": "tests/src/director/speech-outline.test.ts",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted composer's closes."
+    },
+    {
+      "old": "tests/src/english/opening-speech-ties.test.ts",
+      "now": "nothing stands in its place: the bank it tied is gone",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted bank."
+    },
+    {
+      "old": "tests/src/english/english-opening-speech.test.ts",
+      "now": "tests/src/director/speech-outline.test.ts (every planned kind has a told row with greeting first and close last)",
+      "when": "2026-12-07",
+      "why": "Slim-down: tested the deleted bank."
+    },
+    {
+      "old": "src/director/data/speech-outlines.json pointShapes, themeShortNoOn, themeShortWords, todaySlotsAbout and kinds.*.sentences",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: read only by composeBlocks; the outline rows in data/english/outlines.json say the same sections."
+    },
+    {
+      "old": "src/director/opening-story.ts composeBlocks",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: the fallback composer behind local-address.ts and the floor speech; floor speeches got their own outline row, so nothing falls back."
+    },
+    {
+      "old": "scripts/english-corpus/opening-speech-bank.ts",
+      "now": "nothing stands in its place: it built data/english/parts/opening-speech.json, deleted with it",
+      "when": "2026-12-07",
+      "why": "Slim-down: the bank it wrote is gone."
+    },
+    {
+      "old": "src/english/speech-stage-words.ts",
+      "now": "src/director/speech-builder.ts, which reads the campaign-speech telling through stumpDraft",
+      "when": "2026-12-07",
+      "why": "Slim-down: read only the deleted speech-stages bank."
+    },
+    {
+      "old": "src/english/english-opening-speech.ts",
+      "now": "src/director/address-telling.ts (tellingOfPlan, toldSentences): every speech kind is told by the outline planner (src/english/outline-planner.ts) from its row in data/english/outlines.json",
+      "when": "2026-12-07",
+      "why": "Slim-down: the fallback composer's piece reader; its one caller, composeBlocks, is gone."
+    },
+    {
+      "old": "data/english/parts/speech-stages.json",
+      "now": "the outline banks data/english/parts/outline*.json, through stumpDraft in src/director/local-speeches.ts",
+      "when": "2026-12-07",
+      "why": "Slim-down: the player's stump speech is drawn from the campaign-speech outline row; nothing else read this bank."
+    },
+    {
+      "old": "data/english/parts/opening-speech.json",
+      "now": "the outline banks data/english/parts/outline*.json, picked by each piece's uses[].subject",
+      "when": "2026-12-07",
+      "why": "Slim-down: the old speech composer's bank. Every speech kind now has an outline row; nothing read it but composeBlocks and the player stump stages."
+    },
+    {
       "old": "src/core2/data/moves/destinations.json",
       "now": "src/core2/modules/counted-moves.ts destinationWeights: a leaver with no relative elsewhere goes to the state the one destination weighing ranks highest for their pay and tenure (moves.ts destinationFor)",
       "when": "2026-11-17",
@@ -3765,6 +3825,150 @@
       "now": "moved word for word into docs/coordination/OWNER-DECISIONS.md (restore from 85c57b54)",
       "when": "2026-12-07",
       "why": "Rulings kept outside the one rulings log; each is now in OWNER-DECISIONS.md at its date, and the area digests are its last section. Owner, Dec 6: \"Yes, gather the rulings\", and delete what is not needed."
+    },
+    {
+      "old": "src/release",
+      "now": "nothing; scripts/release/build-identity.ts is the live build stamp (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/districts/query.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/finance-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/regional-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/modules/justice-reads.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/commuting-shares.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/districts/place-precinct-population.generated.json",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/candidacy/benchmarks.json",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/elections/electoral-calibration.generated.json",
+      "now": "nothing; the game reads data/source/electoral-calibration-2024/corpus.json (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; nothing in the game read it (no caller in src/ or data/ outside tests and scripts)."
+    },
+    {
+      "old": "src/core2/data/time-use-reference.json",
+      "now": "data/research/core/time-use-reference.json",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/core2/stopgaps-folder.ts",
+      "now": "scripts/core2/stopgaps-folder.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/reach.ts",
+      "now": "scripts/dialogue-batch/reach.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/answerable-asks.ts",
+      "now": "scripts/english/answerable-asks.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/line-rules.ts",
+      "now": "scripts/english/line-rules.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/reply-pairs.ts",
+      "now": "scripts/english/reply-pairs.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/rulings-read.ts",
+      "now": "scripts/english/rulings-read.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/situation-casting.ts",
+      "now": "scripts/english/situation-casting.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/english/spot-tags.ts",
+      "now": "scripts/english/spot-tags.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/director/address-sentences.ts",
+      "now": "tests/support/address-sentences.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/bill-tally.ts",
+      "now": "tests/support/bill-tally.ts",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/campaign-trail.mjs",
+      "now": "tests/support/campaign-trail.mjs",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "src/bench/trail-act.mjs",
+      "now": "tests/support/trail-act.mjs",
+      "when": "2026-12-07",
+      "why": "Owner, Nov 26: \"I only want game logic in these files\"; only tests or scripts read it, so it left src/."
+    },
+    {
+      "old": "tests/src/core2/commuting-shares.test.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; the test of a file nothing in the game read, deleted with it."
+    },
+    {
+      "old": "tests/src/districts/query.test.ts",
+      "now": "nothing (restore from aaad3897)",
+      "when": "2026-12-07",
+      "why": "Owner, Dec 7: \"Delete stuff. There's no need to keep stuff when it's not needed\"; the test of a file nothing in the game read, deleted with it."
     },
     {
       "old": "src/bench/ui/screen.mjs",

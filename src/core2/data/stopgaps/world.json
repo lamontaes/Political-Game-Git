@@ -867,7 +867,9 @@
     "addedBy": "fixer, Merger 2's send-back of PR 5792",
     "addedAt": "2026-10-27",
     "replacement": "Correct the counted renters' income to the place's sourced ratio (world-counted-renter-income-puerto-rico-third), then remove the pin so the case meets the HUD bound.",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-09",
+    "resolvedBy": "fix-main-red-real-figures: the test no longer compares a town to the HUD rate (owner, Dec 7, 2026: \"No real figures in my game\"), so the pin it held is gone"
   },
   {
     "id": "SG-WORLD-jobs-public-pay-growth",
