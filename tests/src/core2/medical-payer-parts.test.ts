@@ -24,7 +24,13 @@ import type { MedicalBillRow } from "../../../src/core2/medical-bills";
 
 const PLACE = "3984294";
 const SEED = "ilt-west-union";
-const DAYS = 95;
+/**
+ * Days played in each world. The clinic is paid on the month's turn (about
+ * days 31 and 61 from the start), so 45 days hold one whole month of bills
+ * and receipts: the same checks as 95 days, at about half the play, which
+ * keeps the file inside its 180-second limit.
+ */
+const DAYS = 45;
 
 function clinicReceipts(cut: boolean) {
   setBookkeeping(false);
@@ -82,7 +88,7 @@ describe("a seller is paid each payer's part", { timeout: 180_000 }, () => {
     expect(control.parts.medicaid).toBeGreaterThan(0);
     expect(control.parts.medicare).toBeGreaterThan(0);
     expect(control.parts.insurer).toBeGreaterThan(0);
-    // Its receipts in 95 days are well above the patient's share and Medicaid's part alone.
+    // Its receipts in 45 days are well above the patient's share and Medicaid's part alone.
     expect(control.sales).toBeGreaterThan(
       (control.parts.patient + control.parts.medicaid) * 3,
     );
