@@ -5897,7 +5897,7 @@
       "key": "outline-theme.stand.i-oppose-a-per-mile-road-fee-because-drivers-in-shouldn-t-have-t",
       "move": "stand",
       "kind": "spoken",
-      "text": "I oppose a per-mile road fee because drivers in {realm-name} shouldn't have the state tracking how far they go just to send them a bill.",
+      "text": "I oppose a per-mile road fee because drivers in {realm-name} shouldn't have the government tracking how far they go just to send them a bill.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -5926,7 +5926,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
     },
@@ -6153,10 +6153,10 @@
       "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
     },
     {
-      "key": "outline-theme.stand.every-paycheck-stretches-a-little-further-across-when-the-state-",
+      "key": "outline-theme.stand.every-paycheck-stretches-a-little-further-across-when-nobody-tax",
       "move": "stand",
       "kind": "spoken",
-      "text": "Every paycheck stretches a little further across {realm-name} when the state stops taking a cut out of a family's weekly trip to the market.",
+      "text": "Every paycheck stretches a little further across {realm-name} when nobody taxes a family's weekly trip to the grocery store.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6185,15 +6185,15 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
     },
     {
-      "key": "outline-theme.stand.i-m-for-exempting-groceries-from-sales-tax-so-shoppers-in-stop-d",
+      "key": "outline-theme.stand.i-m-for-exempting-groceries-from-sales-tax-so-families-in-aren-t",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm for exempting groceries from sales tax so shoppers in {realm-name} stop driving across the line just to buy food without the markup.",
+      "text": "I'm for exempting groceries from sales tax so families in {realm-name} aren't taxed just for buying food.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6222,7 +6222,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
     },
@@ -6267,7 +6267,7 @@
       "key": "outline-theme.stand.no-household-in-should-pay-tax-just-to-put-dinner-on-the-table-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "No household in {realm-name} should pay tax just to put dinner on the table, and I'll vote to take the sales tax off groceries.",
+      "text": "No household in {realm-name} should pay tax just to put dinner on the table, and I'll keep pushing until the sales tax comes off groceries.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6296,7 +6296,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
     },
