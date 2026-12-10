@@ -1547,24 +1547,57 @@ function summaryOf(
     readonly born?: { year: string; place: string | null } | null;
     /** The office held before this one, from a President's record: its kind and state. */
     readonly before?: { kind: string; state: string; year: string } | null;
+    /** Every office they have held, from their term records (`officesHeld`). */
+    readonly held?: readonly HeldOffice[];
   },
 ): string[] {
   const you =
     teller.form === "you" ? ".you" : teller.form === "first" ? ".first" : "";
   const line = (key: string, slots: Record<string, string>) =>
     screenLine("person-history", `person-history.summary.${key}${you}`, slots);
-  const office = now.office
-    ? line(
-        now.office.terms > 1 && now.office.wonAgain
-          ? "office.run"
-          : "office.one",
-        {
-          office: now.office.office,
-          seat: now.office.seat,
-          year: now.office.since.slice(0, 4),
-        },
-      )
+  // The office they hold, said with the place it serves where the bank has the
+  // line for it (owner, Nov 23, P17 and P23: "Why is there no information
+  // about where?"), else as before.
+  const officeKey =
+    now.office && now.office.terms > 1 && now.office.wonAgain
+      ? "office.run"
+      : "office.one";
+  const officeSlots = now.office
+    ? {
+        office: now.office.office,
+        seat: now.office.seat,
+        year: now.office.since.slice(0, 4),
+      }
     : null;
+  const servedFrom = now.office
+    ? now.held?.find(
+        (held) =>
+          held.to === null && inSentence(held.office) === now.office!.office,
+      )?.place
+    : null;
+  const office = officeSlots
+    ? ((servedFrom
+        ? line(`${officeKey}.place`, { ...officeSlots, place: servedFrom })
+        : null) ?? line(officeKey, officeSlots))
+    : null;
+  // The offices they held before and left, each with its place and years, from
+  // their term records, oldest first.
+  const earlier = (now.held ?? [])
+    .filter((held) => held.to !== null && held.place)
+    .map((held) =>
+      held.to === held.from
+        ? line("held.year", {
+            seat: inSentence(held.office),
+            place: held.place!,
+            year: String(held.from),
+          })
+        : line("held.years", {
+            seat: inSentence(held.office),
+            place: held.place!,
+            from: String(held.from),
+            to: String(held.to),
+          }),
+    );
   // Their job, from the same record the journal reads (`personWorkOf`): told
   // beside an office they hold too, never in place of it.
   const work = now.work?.outside
@@ -1600,7 +1633,7 @@ function summaryOf(
         year: now.before.year,
       })
     : null;
-  return [office, work, role, before, born].filter(
+  return [office, work, role, ...earlier, before, born].filter(
     (text): text is string => !!text,
   );
 }
@@ -1849,12 +1882,14 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
       pronounSetOfGender(holder?.looks?.gender ?? term.identity.gender),
   );
   const run = officeRunOf(lines, office?.title);
+  const held = officesHeld(core, everyTerm.filter(sameHolder(term)) as never);
   return {
     personId: id,
     name,
     // Who they are now and where they come from, under the name.
     summary: summaryOf(teller, {
       office: run,
+      held,
       born: term.identity.birthDate
         ? { year: term.identity.birthDate.slice(0, 4), place: null }
         : null,
@@ -1869,8 +1904,10 @@ function officialCard(core: CoreState, viewerId: string, id: string) {
     home: term.identity.homeState
       ? jurisdictionName(term.identity.homeState)
       : null,
-    offices: officesHeld(core, everyTerm.filter(sameHolder(term)) as never),
-    family: holder ? familyOf(core, holder) : [],
+    offices: held,
+    // A stranger knows an officeholder's partner, as the public does, and no
+    // more of the family (owner, Nov 7, row 54: only the people you'd know of).
+    family: holder ? familyOf(core, holder).filter((kin) => kin.partner) : [],
     placeName: government,
     school: null,
     work: office?.title
@@ -1960,6 +1997,15 @@ function jurisdictionName(jurisdiction: string | undefined): string | null {
   return name ? stateInSentence(name) : null;
 }
 
+/** One office a person has held: its title, the place it serves and its years (`to` null while they serve). */
+interface HeldOffice {
+  readonly officeId: string;
+  readonly office: string;
+  readonly place: string | null;
+  readonly from: number;
+  readonly to: number | null;
+}
+
 /**
  * The offices a person has held, one row for each office they served in, from
  * their term records: its title, the place it serves, the year the run began
@@ -1973,7 +2019,7 @@ function officesHeld(
     TermRow,
     "officeId" | "startDate" | "serviceStart" | "endDate" | "status"
   >[],
-) {
+): HeldOffice[] {
   const api = coreAPI(core);
   const runs = new Map<
     string,
@@ -2043,6 +2089,7 @@ function familyOf(core: CoreState, person: PersonState | undefined) {
               personId: id,
               name: `${kin.givenName} ${kin.familyName}`,
               relation: relationWord(core, id, fact.relation),
+              partner: fact.relation === "partner",
               recordId: fact.factId,
             },
           ]
@@ -2186,8 +2233,10 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
               : "",
         }
       : null;
+  const held = officesHeld(core, termsOfPerson(coreAPI(core), otherId));
   const summaryNow = {
     office: run,
+    held,
     // Their work, as the story already tells it of anyone.
     work: job
       ? isOutsideMarket(core.organizations.get(job.organizationId) ?? {})
@@ -2231,8 +2280,18 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     // Where they live, when the viewer knows it, and what they have held and
     // who their family is, each from its record.
     home: homePlace,
-    offices: officesHeld(core, termsOfPerson(coreAPI(core), otherId)),
-    family: familyOf(core, other),
+    offices: held,
+    // Only the people the viewer would know of (owner, Nov 7, row 54): a
+    // family, housemate, coworker or friend knows the whole family; anyone
+    // knows an officeholder's partner, as the public does.
+    family: familyOf(core, other).filter(
+      (kin) =>
+        family ||
+        housemate ||
+        coworker ||
+        tie ||
+        (kin.partner && servingOffices(core, otherId).length > 0),
+    ),
     // Where family, housemates and coworkers live, by their record.
     placeName:
       (family || housemate || coworker) &&

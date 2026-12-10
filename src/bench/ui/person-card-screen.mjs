@@ -35,35 +35,13 @@ export async function personCardNode(
   const heading = (key, theyKey) =>
     pronoun ? fill(labels[key]) : labels[theyKey ?? key];
   const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const role = [c.relation && capital(c.relation), known?.party]
+  const role = [
+    c.relation && capital(c.relation),
+    known?.party,
+    c.age !== null && c.age !== undefined ? `${labels.age} ${c.age}` : null,
+  ]
     .filter((part) => part !== null && part !== undefined && part !== "")
     .join(" · ");
-  // Who they are, from their records: age, home, work and each office held with
-  // its place and years (owner, Nov 23, P17, P23, P26). Each fact once; the
-  // story under it is told apart.
-  const yearsOf = (office) =>
-    office.to === null
-      ? `${labels.since}\u00a0${office.from}`
-      : office.to === office.from
-        ? String(office.from)
-        : `${office.from}\u2013${office.to}`;
-  const officeTitles = new Set((c.offices ?? []).map((o) => o.office));
-  const factRows = [
-    ...(c.age !== null && c.age !== undefined
-      ? [{ label: labels.age, value: String(c.age) }]
-      : []),
-    ...(c.home ? [{ label: labels.place, value: c.home }] : []),
-    ...(c.work?.title && !officeTitles.has(c.work.title)
-      ? [
-          {
-            label: labels.work,
-            value: [c.work.title, c.work.employer]
-              .filter(Boolean)
-              .join(" \u00b7 "),
-          },
-        ]
-      : []),
-  ];
   const sharedLines = (c.shared ?? [])
     .filter((s) => labels.sharedWords?.[s.kind])
     .map((s) =>
@@ -125,20 +103,15 @@ export async function personCardNode(
     })),
   ]);
   const firstColumn = [
-    ...(factRows.length || c.offices?.length
+    // Who they are, told from their records: the offices they have held with
+    // where and when, their work and where they were born (owner, Nov 7, row
+    // 54: the card in your words, never a sheet of facts; Nov 23, P17, P23).
+    ...(c.summary?.length
       ? [
           stripSection(
             1,
             heading("whoIs", "whoAre"),
-            dotRows(factRows),
-            // Each office is a line of its own, wrapping as a phrase.
-            ...(c.offices ?? []).map((office) =>
-              introText(
-                [capital(office.office), office.place, yearsOf(office)]
-                  .filter(Boolean)
-                  .join(" \u00b7 "),
-              ),
-            ),
+            introText(c.summary.join(" ")),
           ),
         ]
       : []),
