@@ -1454,10 +1454,10 @@
       }
     },
     {
-      "key": "news.election-result.name-came-up-short-in-the-race-for-office",
+      "key": "news.election-result.opponent-defeated-name-in-the-race-for-office",
       "move": "election-result",
       "kind": "spoken",
-      "text": "{name} came up short in the race for {office}.",
+      "text": "{opponent} defeated {name} in the race for {office}.",
       "uses": [
         {
           "move": "election-result",
@@ -1469,12 +1469,13 @@
         }
       ],
       "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
+      "author": "Story A, for the loss in a single-seat race",
+      "date": "2026-12-04",
       "tag": {
         "move": "announce-result",
         "key": "loss"
-      }
+      },
+      "elements": ["election-night-lede-all-precincts-in"]
     },
     {
       "key": "news.election-result.the-seats-open-seats-on-the-body-went-to-winners-and-name-lost-the-race",
@@ -1523,10 +1524,10 @@
       "elements": ["election-night-lede-all-precincts-in"]
     },
     {
-      "key": "news.election-result.opponent-took-the-race-for-office-from-name",
+      "key": "news.election-result.name-lost-to-opponent-in-the-race-for-office",
       "move": "election-result",
       "kind": "spoken",
-      "text": "{opponent} took the race for {office} from {name}.",
+      "text": "{name} lost to {opponent} in the race for {office}.",
       "uses": [
         {
           "move": "election-result",
@@ -1538,12 +1539,13 @@
         }
       ],
       "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
+      "author": "Story A, for the loss in a single-seat race",
+      "date": "2026-12-04",
       "tag": {
         "move": "announce-result",
         "key": "loss"
-      }
+      },
+      "elements": ["election-night-lede-all-precincts-in"]
     },
     {
       "key": "news.election-result.name-won-the-race-for-office-over-opponent",
@@ -1569,10 +1571,10 @@
       }
     },
     {
-      "key": "news.election-result.opponent-won-the-race-for-office-with-name-behind",
+      "key": "news.election-result.the-race-for-office-went-to-opponent-and-name-lost-it",
       "move": "election-result",
       "kind": "spoken",
-      "text": "{opponent} won the race for {office}, with {name} behind.",
+      "text": "The race for {office} went to {opponent}, and {name} lost it.",
       "uses": [
         {
           "move": "election-result",
@@ -1584,12 +1586,13 @@
         }
       ],
       "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
+      "author": "Story A, for the loss in a single-seat race",
+      "date": "2026-12-04",
       "tag": {
         "move": "announce-result",
         "key": "loss"
-      }
+      },
+      "elements": ["election-night-lede-all-precincts-in"]
     },
     {
       "key": "news.council-vote.members-voted-count",
