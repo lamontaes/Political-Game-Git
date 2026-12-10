@@ -375,7 +375,7 @@ None of the three was checked against the file until the fourth reading.
   the wrong fix.
 - "The string does not exist." **Mine, and false.** I ran
   `git grep "Skip to Monday"`, got nothing, and believed it. The string is
-  _composed_ — `skipToLabel` at `src/presentation/time-target-label.ts:18`
+  _composed_ — `skipToLabel` at `src/presentation/time-target-label.ts:18` (removed)
   returns `` `Skip to ${describeTimeTarget(moment)}` `` — so a literal search
   for it finds nothing however many times it reaches the screen. **That is
   instance 4 of this very list, committed while writing the list.**
@@ -536,7 +536,7 @@ seven are `p29-g-apartment.spec.ts:25:5` cases, classified in the case list as
 _(artwork)_ — among the 23 that "need owner-private artwork and can never pass
 on a runner". At least one of them is not failing for that reason. The runner's
 error is `Name the state, then a town. Lexington and Kentucky are not assumed.`
-at `src/presentation/new-game-geography.ts:312`, reached from
+at `src/presentation/new-game-geography.ts:312` (removed), reached from
 `chooseCreatorLocation` at `tests/e2e/support/creator.ts:78`. That is the
 production guard working correctly and a test helper failing to name a state —
 a fixable test-side defect, not a missing private asset. Not reclassified here:
@@ -852,7 +852,7 @@ with exactly one real failure. It is worth reading because of how ordinary it
 is, and because of what made it hard to see coming.
 
 `unit (2, 6)` failed on one test out of 1197 in that shard:
-`src/presentation/campaign-projection.test.ts` line 125. The other shard that
+`src/presentation/campaign-projection.test.ts` (removed) line 125. The other shard that
 had reported, and the `repository` job, were both green.
 
 **Two commits from the same piece of work disagree, and they merged together.**
@@ -866,7 +866,7 @@ read the rule.
 - `71623c23`, a later pass in the same lane, rewrote that very note. Its own
   commit message says it found producers "by grep rather than by reading the
   call graph", and it updated the test suites under `src/simulation/` that the
-  grep reached. The failing assertion lives under `src/presentation/`.
+  grep reached. The failing assertion lives under `src/presentation/` (removed).
 
 So the producer now says "The game does not know how many seats Kentucky's
 chamber formally has, and it will not guess a number", and a test three

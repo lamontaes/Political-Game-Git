@@ -1,5 +1,6 @@
 /** Source-only proposed real attendance/journal regressions; author did not execute. */
 import { describe, expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { DEFAULT_DATA } from "../../../src/core2/data";
 import { parameter as p } from "../../../src/core2/parameters";
 import { advanceDate } from "../../../src/core2/calendar";
@@ -221,8 +222,7 @@ function fixture(
     offer = {
       definition: action,
       targetId: commitment,
-      availableHours:
-        p("hoursPerDay") - p(core.data.work!.sleepReserveParameter),
+      availableHours: p("hoursPerDay") - sleepHoursOf(core, worker),
       effortHours: p("one"),
     },
     decision = chooseAct(core, worker, [offer]);
@@ -503,8 +503,7 @@ describe("proposed recorded-payday actual cash writer (UNEXECUTED by author)", (
         {
           definition: action,
           targetId: commitment,
-          availableHours:
-            p("hoursPerDay") - p(f.core.data.work!.sleepReserveParameter),
+          availableHours: p("hoursPerDay") - sleepHoursOf(f.core, worker),
           effortHours: p("one"),
         },
       ]);

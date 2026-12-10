@@ -21,6 +21,6 @@ merged-at:
 
 **Done when.** `npm run words:rules` on the branch leaves `pulled` empty in data/english/pulled.json; english-parts-banks and the English guards pass; the filing and address scene tests pass on seed 11.
 
-**Files.** data/english/parts/opening-speech.json, data/english/parts/scene-talk.json, data/english/pulled.json
+**Files.** data/english/parts/opening-speech.json, data/english/parts/scene-talk.json, data/english/awaiting-verdicts.json
 
 **Notes.** Not seen in the game (2026-11-11, second-session-2): seed 11 draws (Yigo, Guam for the kinds test), seed 11, main b7e99500: words:rules leaves pulled empty and the banks pass, but opening-address.test.ts and opening-address-kinds.test.ts each fail one test at seed 11 so the address scene tests do not pass

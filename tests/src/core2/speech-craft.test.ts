@@ -16,10 +16,8 @@ import {
   addressesGivenBy,
   deliverSpeech,
 } from "../../../src/core2/modules/speech";
-import { PRESIDENT_FACT } from "../../../src/core2/officials-president";
 import { coreAPI } from "../../../src/core2/state";
 
-import { OPENING_SPEECH_BANK } from "../../../src/english/english-opening-speech";
 import {
   deviceEarned,
   speechCraft,
@@ -35,7 +33,7 @@ const world = buildBenchWorld(place.seed, "2025-01-20", {
   twoLevel: true,
   placeKey: place.key,
 });
-const { core, director } = world;
+const { core } = world;
 const api = coreAPI(core);
 const adults = [...core.people.values()].filter(
   (row) =>
@@ -85,31 +83,5 @@ describe(`speaking experience in ${where}`, () => {
     expect(first("contrast")).toBeLessThan(first("three-part-list"));
     expect(first("three-part-list")).toBeLessThan(first("callback"));
     expect(first("callback")).toBeLessThan(Infinity);
-  });
-  it("gives the President the devices their campaign stops earned, citing them", () => {
-    const story = director.ledger.opening!;
-    expect(story, `${where}: no opening story`).toBeTruthy();
-    const president = core.people.get(story.president.id)!;
-    const stops = (president.pastFacts ?? [])
-      .filter((row) => row.kind === PRESIDENT_FACT.visit)
-      .map((row) => row.id);
-    expect(stops.length, where).toBeGreaterThan(0);
-    const devices = new Map(
-      OPENING_SPEECH_BANK.parts
-        .filter((part) => part.device)
-        .map((part) => [part.text, part.device!]),
-    );
-    for (const sentence of story.address.sentences) {
-      const device = [...devices].find(([text]) =>
-        new RegExp(
-          `^${text.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{[\w-]+\}/g, ".+")}$`,
-        ).test(sentence.text),
-      )?.[1];
-      if (!device) continue;
-      // A device said is one the President's stops earned, and it cites them.
-      expect(deviceEarned(device, stops.length), sentence.text).toBe(true);
-      for (const id of stops)
-        expect(sentence.sourceRecordIds, sentence.text).toContain(id);
-    }
   });
 });

@@ -10,7 +10,7 @@ It carries out the speed rulings already in force: a country's year in under two
 
 1. **Nothing runs or is kept every day by default.** Each engine step and each record names its cadence: on an event (the day something changed, found from an index or a dated calendar entry), monthly, or yearly.
 2. **Old records fold into summaries automatically**, keeping only what play reads. A table that keeps a row per event names the fold that bounds it and the window each of its readers reads. A table that keeps a row per thing (a person, a seat, a household) says so.
-3. **Anything that must run or be kept daily is written into one register**, `docs/design/daily-register.md`. Each entry says what it is, why it must be daily, what the player sees from it, and its cost per year. It is approved by name by the coordinator (Fable B) or the CTO, on the pull request that adds it.
+3. **Anything that must run or be kept daily is written into one register**, `docs/design/daily-register.md`. Each entry says what it is, why it must be daily, what the player sees from it, and its cost per year. It is approved by name by the CTO, on the pull request that adds it.
 4. **The guard** (`npm run guards -- daily-register`) builds a world and fails when an engine has a daily step (`onDay` or `onAfterDay` on a module or an office kit) or a kept table that the register does not list, or when an entry that is not approved by name is not one of the entries main held on Nov 11.
 5. **The entries main held on Nov 11 are marked "not yet approved".** They are the speed lead's list of cuts: each cut moves a step to its real cadence or folds a table, and its pull request removes the entry or brings it for approval. The baseline of unapproved entries only shrinks.
 
@@ -22,4 +22,4 @@ It carries out the speed rulings already in force: a country's year in under two
 
 ## Who approves
 
-The coordinator (Fable B) or the CTO approves a daily entry by name on its pull request, and the entry records who and when. Nobody approves their own entry. A table that keeps a row per thing, or that names its fold, needs no approval, only the line that says so.
+The CTO approves a daily entry by name on its pull request, and the entry records who and when. Nobody approves their own entry. A table that keeps a row per thing, or that names its fold, needs no approval, only the line that says so.

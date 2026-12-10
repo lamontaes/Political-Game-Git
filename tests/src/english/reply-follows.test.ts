@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { playable } from "../../../src/english/bank-parts";
 import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
 import {
   factsSetBy,
@@ -13,7 +12,7 @@ import {
   tableOf,
   type ReplyFollowsTable,
 } from "../../../src/english/reply-follows";
-import { replyPairs } from "../../../src/english/reply-pairs";
+import { replyPairs } from "../../../scripts/english/reply-pairs";
 import { talkReplyFlow, talkScenes } from "../../../src/director/scene-talk";
 import {
   buildTalks,
@@ -23,9 +22,8 @@ import {
   type ObservedPair,
 } from "../../support/scene-talk-fixture";
 
-const parts = (sceneBank as unknown as { parts: BankPart[] }).parts.filter(
-  playable,
-);
+// Every part in the bank: nothing is filtered at play time (owner, Dec 2).
+const parts = (sceneBank as unknown as { parts: BankPart[] }).parts;
 const NONE: ReplyFollowsTable = new Map();
 
 /**
@@ -244,7 +242,7 @@ describe("a reply that does not follow is not offered after that line", () => {
       const table = tableOf({ [pair.reply]: [pair.before] });
       const own = rivalsOf(pair, parts, table);
       // The beat's own other replies are rivals; where there are none, the
-      // check holds nothing against the picker serving the barred one.
+      // check holds nothing against the picker serving the judged one.
       if (own.length) continue;
       // The same question asked as the old check asked it, with no beat:
       // the plain replies, which the picker never offers inside the beat.
@@ -255,10 +253,10 @@ describe("a reply that does not follow is not offered after that line", () => {
       );
       if (outside.length) plainOnly += 1;
       // A reply written for this same beat, planted in the bank, is a rival.
-      const barred = parts.find((part) => part.key === pair.reply)!;
+      const judgedNo = parts.find((part) => part.key === pair.reply)!;
       const rival: BankPart = {
-        ...barred,
-        key: `${barred.key}.planted`,
+        ...judgedNo,
+        key: `${judgedNo.key}.planted`,
       };
       expect(
         rivalsOf(pair, [...parts, rival], table).map((part) => part.key),

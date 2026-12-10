@@ -13,7 +13,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   centuryLaw,
   centuryLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { sessionQuestions } from "../../../src/core2/electorate-century-laws";
 import { campaignParameter } from "../../../src/core2/campaign-data";
@@ -96,7 +96,7 @@ describe("the century's bodies leave day one's law in force", () => {
     for (let i = 0; i < 4; i += 1) {
       const place = drawPlace(`${RUN}:worlds:${i}`, "history-laws");
       named.push(`${place.name} (${place.key}), world seed ${place.seed}`);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const seats = centuryLegislatures(place.seed, gameStartDate());
       const states = [...new Set([...seats.values()].map((s) => s.stateKey))];
       const inForce: string[] = [];

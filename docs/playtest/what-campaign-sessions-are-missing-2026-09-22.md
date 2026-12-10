@@ -122,7 +122,7 @@ performs anything.
 Adding the two fields to the type and booking the journey the same way is
 mechanical. **What to put in them is not, and that is the boundary.**
 
-`SCENE_VENUES` in `src/presentation/scene-venues.ts` holds exactly two journey
+`SCENE_VENUES` in `src/presentation/scene-venues.ts` (removed) holds exactly two journey
 keys in the whole game — `ordinary-life:to-meeting-room` and
 `office-to-east-end` — and neither goes to a campaign venue. The table's own
 comment says why that matters:

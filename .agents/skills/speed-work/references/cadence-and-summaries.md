@@ -24,7 +24,7 @@ Say which kind it is, in the register's table list:
 
 ## Writing a register entry
 
-One line per entry in the matching section, with these columns: the id the guard prints, the cadence, why it must be daily or why it grows, what the player sees from it, the cost per year (seconds from a CPU profile of an election year, or rows added per year from `speed:year --out`), and the approval (`approved: <Fable B or CTO>, <date>, #<pr>`). The guard prints the line to paste for any step or table it does not find.
+One line per entry in the matching section, with these columns: the id the guard prints, the cadence, why it must be daily or why it grows, what the player sees from it, the cost per year (seconds from a CPU profile of an election year, or rows added per year from `speed:year --out`), and the approval (`approved: CTO, <date>, #<pr>`). The guard prints the line to paste for any step or table it does not find.
 
 - The cost comes from a profile of year 4 (`scripts/speed-years/profile-year.ts`), read by inclusive time under the module's `onDay` or `onAfterDay`. Say which place and seed.
 - Nobody approves their own entry. Ask the coordinator or the CTO on the pull request; say why it must be daily in one sentence.

@@ -14,7 +14,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   centuryLegislatures,
   centuryOf,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import {
   legislativePlace,
@@ -147,8 +147,8 @@ describe("the century elects day one's state legislatures", () => {
     const a = drawPlace(`${RUN}:a`, "history-legislatures");
     const b = drawPlace(`${RUN}:b`, "history-legislatures");
     const where = `${a.name} (${a.key}), world seed ${a.seed}, and ${b.name} (${b.key}), world seed ${b.seed}`;
-    setHistoryMode(a.seed, "century", gameStartDate(), a.state);
-    setHistoryMode(b.seed, "century", gameStartDate(), b.state);
+    setCenturyOpening(a.seed, gameStartDate(), a.state);
+    setCenturyOpening(b.seed, gameStartDate(), b.state);
     // CTO line 6937011121, condition 2: no two races anyone can open print one winning share,
     // across Congress, the statewide offices and every legislature, in both worlds.
     for (const world of [a, b]) {
@@ -208,7 +208,7 @@ describe("the century elects day one's state legislatures", () => {
       );
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const seats = [
         ...centuryLegislatures(place.seed, gameStartDate()).values(),
       ];

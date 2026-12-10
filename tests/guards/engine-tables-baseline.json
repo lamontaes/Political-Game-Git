@@ -59,9 +59,6 @@
     "src/bench/scene.ts": {
       "homes": 1
     },
-    "src/core2/board-appointer.ts": {
-      "offices": 1
-    },
     "src/core2/campaign-day.ts": {
       "bodies": 1
     },
@@ -81,7 +78,7 @@
       "offices": 1
     },
     "src/core2/justice-law.ts": {
-      "offices": 3
+      "offices": 1
     },
     "src/core2/justice-pretrial.ts": {
       "dynamic": 1
@@ -128,14 +125,13 @@
     "src/core2/modules/legislature.ts": {
       "budgets": 2,
       "elections": 2,
-      "offices": 14
+      "offices": 13
     },
     "src/core2/modules/meetings.ts": {
       "elections": 4
     },
     "src/core2/modules/national-opinion.ts": {
-      "jobs-businesses": 2,
-      "offices": 2
+      "jobs-businesses": 2
     },
     "src/core2/modules/outcome-web.ts": {
       "clock-places": 1,
@@ -251,9 +247,12 @@
       "elections": 1
     },
     "src/director/journal.ts": {
-      "bodies": 2,
-      "laws": 2,
+      "bodies": 1,
       "offices": 2
+    },
+    "src/director/law-names.ts": {
+      "bodies": 1,
+      "laws": 2
     },
     "src/director/life-news.ts": {
       "jobs-businesses": 1
@@ -289,7 +288,7 @@
       "governing": 2
     },
     "src/director/who-they-are.ts": {
-      "governing": 2,
+      "governing": 1,
       "offices": 2
     }
   },

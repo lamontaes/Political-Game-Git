@@ -604,6 +604,15 @@ function review(api: CoreAPI): void {
   }
 }
 
+/** Read-only view of a seated state or federal official's pay row from the one payroll. */
+export function officialPayOf(
+  api: CoreAPI,
+  personId: string,
+): Readonly<PayRow> | undefined {
+  if (!api.state.modules.has(OFFICIAL_PAY_MODULE_ID)) return undefined;
+  return table(api, "pay").get(personId) as unknown as PayRow | undefined;
+}
+
 const seenOfficials = new WeakMap<object, number>();
 
 export const OFFICIAL_PAY_MODULE: CoreModule = {

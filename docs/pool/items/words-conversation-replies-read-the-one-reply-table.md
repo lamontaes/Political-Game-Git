@@ -21,7 +21,7 @@ checked: opus 2026-11-14
 
 **What.** Where the player sees it: a talk at home or in town (talk:home, talk:town). A reply the reviewers judged "no" after a line (it does not follow it, or an exchange rule barred it there) can still be said right after that line in these talks, because only scene talk reads the verdicts. One way of keeping a reply from a line, not two. Seen: a talk at home where the person's answer follows the line it answers.
 
-**Cause.** Found in code: on branch claude/words-conversation-engine-carry (#9067), `wordConversationMove` (src/english/conversation-words.ts, line 145) picks a wording by subject, part and choice and reads no reply table; scene talk's picker reads `REPLY_FOLLOWS` (src/english/reply-follows.ts) in `scoredFits` (src/english/scene-talk-words.ts). The pair builder `replyPairs` (src/english/reply-pairs.ts) lists only scene talk's pairs, so the exchange rules (`exchangeSubjects`, src/english/line-rules.ts) never see a conversation's pairs.
+**Cause.** Found in code: on branch claude/words-conversation-engine-carry (#9067), `wordConversationMove` (src/english/conversation-words.ts, line 145) picks a wording by subject, part and choice and reads no reply table; scene talk's picker reads `REPLY_FOLLOWS` (src/english/reply-follows.ts) in `scoredFits` (src/english/scene-talk-words.ts). The pair builder `replyPairs` (scripts/english/reply-pairs.ts) lists only scene talk's pairs, so the exchange rules (`exchangeSubjects`, scripts/english/line-rules.ts) never see a conversation's pairs.
 
 **Fix.** After #9067 folds: (1) `wordConversationMove` takes the piece said just before (the line answered) and drops a wording `follows(part, before)` says no to, the way `scoredFits` does, keeping all when every wording is dropped; (2) a pair builder lists the (line before, reply) pairs the conversation's subject tables can produce, and `exchangePairs` (scripts/words/run-rules.ts) adds them, so sheets and the run cover both. No new table and no new store.
 
@@ -33,4 +33,4 @@ checked: opus 2026-11-14
 
 **Waits on.** #9067 (the conversation engine) folded into the train.
 
-**Files.** src/english/conversation-words.ts, src/english/reply-follows.ts, src/english/reply-pairs.ts, scripts/words/run-rules.ts
+**Files.** src/english/conversation-words.ts, src/english/reply-follows.ts, scripts/english/reply-pairs.ts, scripts/words/run-rules.ts

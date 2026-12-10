@@ -1,5 +1,5 @@
 /**
- * The offices doors (OF2, OF3 of docs/coordination/refactor/offices-2026-11-27.md): an office, a seat,
+ * The offices doors (OF2, OF3 of docs/coordination/refactor/offices-2026-11-27.md (removed)): an office, a seat,
  * a term or a vacancy by id, a seat's office, a person's terms, the open vacancies, and one "who holds"
  * door over the offices engine's terms and the officials engine's seated rows. In a played world of a
  * place drawn from all 56, each door answers what the table it replaces answers, and reading them
