@@ -404,27 +404,31 @@ const lapsesTable = (api: CoreAPI) =>
  * same rule for full and counted holders.
  */
 function unpaidHolders(api: CoreAPI): Set<string | null> {
-  const core = api.state as CoreState;
-  const today = makeIsoDate(core.date);
-  stopgap("SG-HEALTH-coverage-calendar-plan-year");
-  const currentYear = today.slice(0, 4);
-  const lapses = lapsesTable(api);
   const out = new Set<string | null>();
-  for (const row of lapses.rows() as unknown as UnpaidLapseRow[]) {
-    if (!row.closed) {
-      out.add(row.id);
-      continue;
-    }
-    if (
-      row.lapsedAt.slice(0, 4) === currentYear &&
-      !holderJobStartedAfter(core, row.id, row.lapsedAt)
-    ) {
-      out.add(row.id);
-    } else {
-      lapses.remove(row.id);
-    }
-  }
+  for (const row of lapsesTable(api).rows() as unknown as UnpaidLapseRow[])
+    if (lapseBars(api, row)) out.add(row.id);
   return out;
+}
+
+/** Whether a kept lapse still bars its holder today: an open row, or a lapse this plan year with no new job since. */
+function lapseBars(api: CoreAPI, row: UnpaidLapseRow): boolean {
+  if (!row.closed) return true;
+  const core = api.state as CoreState;
+  stopgap("SG-HEALTH-coverage-calendar-plan-year");
+  return (
+    row.lapsedAt.slice(0, 4) === makeIsoDate(core.date).slice(0, 4) &&
+    !holderJobStartedAfter(core, row.id, row.lapsedAt)
+  );
+}
+
+/**
+ * The daily review drops the lapses that no longer bar anyone (an earlier plan year, or a new job
+ * since), so the kept table stays small; a reader (dev mode's view) changes nothing.
+ */
+function pruneLapses(api: CoreAPI): void {
+  const lapses = lapsesTable(api);
+  for (const row of lapses.rows() as unknown as UnpaidLapseRow[])
+    if (!lapseBars(api, row)) lapses.remove(row.id);
 }
 
 /**
@@ -940,6 +944,7 @@ function putPlans(
 /** Writes today's coverage records: a changed plan ends the old record and starts a new one. */
 function review(api: CoreAPI): void {
   const today = makeIsoDate(api.state.date);
+  pruneLapses(api);
   const have = new Map(current(api).map((row) => [row.personId, row]));
   const rate = setRate(api);
   const holders = holdersToday(
