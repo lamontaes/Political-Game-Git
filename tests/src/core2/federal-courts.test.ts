@@ -1,9 +1,12 @@
 /**
- * The federal courts as a flow and a stock (Nation, Nov 8): with no law
- * changed, the Bureau of Prisons' stock by group is explained by the
- * Commission's admissions, mean sentences and the derived stay share, so it
- * stays within a tenth of the Bureau's table (a cause check, not a target);
- * once Congress's reduce-mandatory-minimums law is in force, the people
+ * The federal courts as a flow and a stock (Nation, Nov 8): the nation's own
+ * offending brings federal cases, the case engine sentences them in each
+ * statute's range, and the stock rests where that flow does. The Bureau of
+ * Prisons' stock by offense is a check here, never a value the game reads:
+ * the world's whole federal stock sits within a sixth of the Bureau's total
+ * and each group within half to double its own, and the Commission's yearly
+ * admissions by group are what the world's opening admits. Once Congress's
+ * reduce-mandatory-minimums law is in force, the people
  * sentenced under it serve shorter sentences and the drug stock falls. The
  * law is entered by hand (edge case): a bill's route to it is the
  * legislature's. Played in a place drawn from all 56 on a seed nobody chose.
@@ -22,10 +25,33 @@ import {
 } from "../../../src/core2/modules/federal-courts";
 import { coreAPI } from "../../../src/core2/state";
 import bop from "../../../data/research/justice/bop-federal-offenses-2026.json";
+import ussc from "../../../data/research/justice/ussc-federal-sentencing-fy2025.json";
+import groups from "../../../src/core2/data/justice/federal-groups.json";
+
+/** The Bureau's stock for a group's offense categories (a check, not read by the game). */
+const bopStock = (group: string) =>
+  (groups as Record<string, { bop: string[] }>)[group]!.bop.reduce(
+    (n, id) => n + (bop.offenses.find((o) => o.id === id)?.inmates ?? 0),
+    0,
+  );
+/** The Commission's fiscal 2025 prison admissions for a group (immigration less time served). */
+const usscAdmitted = (group: string) =>
+  (groups as Record<string, { ussc: string[] }>)[group]!.ussc.reduce(
+    (n, id) => n + (ussc.offenses.find((o) => o.id === id)?.imprisoned ?? 0),
+    0,
+  ) - (group === "Immigration" ? 14528 : 0);
+const GROUPS = [
+  "Drug",
+  "Weapons",
+  "Immigration",
+  "SexOffenses",
+  "Fraud",
+  "Robbery",
+] as const;
 
 const seed = process.env.NATION_SEED ?? randomBytes(8).toString("hex");
 
-it("the federal stock follows admissions, sentences and the stay share, and the reduce law shortens it", () => {
+it("the federal stock rests where the world's own cases put it, and the reduce law shortens it", () => {
   const place = drawPlace(seed, "federal-courts");
   const world = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
@@ -44,16 +70,31 @@ it("the federal stock follows admissions, sentences and the stay share, and the 
   const where = `${place.name}, seed ${seed}`;
   const drug0 = federalCourtsFor(api, "Drug");
   expect(drug0, `${where}: federal courts row`).toBeDefined();
-  const opening = bop.offenses.find((o) => o.id === "drug")!.inmates;
-  expect(Math.abs(drug0!.stock - opening) / opening).toBeLessThan(0.1);
-  for (const group of [
-    "Weapons",
-    "Immigration",
-    "SexOffenses",
-    "Fraud",
-    "Robbery",
-  ])
-    expect(federalCourtsFor(api, group)?.stock, group).toBeGreaterThan(0);
+  let stock = 0,
+    published = 0;
+  for (const group of GROUPS) {
+    const row = federalCourtsFor(api, group);
+    expect(row?.stock, `${where}: ${group}`).toBeGreaterThan(0);
+    const ratio = row!.stock / bopStock(group);
+    expect(
+      ratio,
+      `${where}: ${group} stock against the Bureau's`,
+    ).toBeGreaterThan(0.5);
+    expect(ratio, `${where}: ${group} stock against the Bureau's`).toBeLessThan(
+      2,
+    );
+    const yearly = row!.admitted * 12;
+    expect(
+      Math.abs(yearly / usscAdmitted(group) - 1),
+      `${where}: ${group} admissions against the Commission's`,
+    ).toBeLessThan(0.1);
+    stock += row!.stock;
+    published += bopStock(group);
+  }
+  expect(
+    Math.abs(stock / published - 1),
+    `${where}: the whole stock`,
+  ).toBeLessThan(1 / 6);
   expect(drug0!.sentenceFactor).toBe(1);
   // Congress enacts the reduction; it takes effect at once.
   enactLaw(api, {

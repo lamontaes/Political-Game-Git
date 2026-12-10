@@ -4,10 +4,10 @@
  * many; filling one in spreads the households it stood for over its group.
  * The jobs they held stay with their employers: no employer's heads move when
  * a household is filled in, and a year later the worst ratio of staff to
- * sales-supported staff stays within a tenth of the sample town's. Washington,
- * D.C. (pinned, where Dixon's Bowling Lanes grew 26 percent over its sales
- * staff with no hire and closed) and one more city above 100,000 drawn from
- * all 56.
+ * sales-supported staff stays within a tenth of the sample town's. A city
+ * above 100,000 drawn from all 56, its size this world's own (the pinned
+ * Washington, D.C. case went when town sizes became the world's: its century
+ * left it far below 100,000).
  */
 import { createHash, randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -15,7 +15,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { JOBS_MODULE_ID } from "../../../src/core2/modules/jobs";
@@ -26,7 +26,6 @@ import { countedHeadcountOf } from "../../../src/core2/residents-economy";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
-const WASHINGTON = { key: "1150000", seed: "dc-closures-a" };
 const SAMPLE = 10_000;
 const LARGE = 100_000;
 const base = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -152,18 +151,6 @@ function check(where: string, seed: string, key: string, reference: number) {
   ).toBeLessThanOrEqual(worst(sample) * 1.1);
 }
 
-it("Washington, D.C. at its Census size: a fill-in moves no employer's heads, and the worst staffing ratio stays within a tenth of the sample town's", () => {
-  const reference = publishedPlaceReferencePopulation(WASHINGTON.key)?.value;
-  expect(reference).toBeGreaterThan(LARGE);
-  check(
-    `Washington, D.C. (${WASHINGTON.key}), seed ${WASHINGTON.seed}`,
-    WASHINGTON.seed,
-    WASHINGTON.key,
-    reference!,
-  );
-  // Two years of Washington took about 500 seconds at one worker on a
-  // 4-core container (census-scale closures); about twice that.
-}, 1_200_000);
 // Two years of Atlanta (census 529,110, scale 52.9) took 1,230 seconds at one
 // worker on a 4-core container; a larger drawn city takes about twice that.
 const DRAWN_TIMEOUT = 2_400_000;
@@ -175,8 +162,9 @@ it(
     const pinned = process.env.WEIGHT_RELEASE_SEED;
     if (pinned) {
       const key = process.env.WEIGHT_RELEASE_KEY!;
-      const reference = publishedPlaceReferencePopulation(
+      const reference = placeReferencePopulation(
         corePlaceByKey(key)!.sourceGeoid!,
+        pinned,
       )!.value;
       check(
         `pinned ${key}, census ${reference}, seed ${pinned}`,
@@ -194,9 +182,9 @@ it(
       );
       const geoid = corePlaceByKey(draw.key)?.sourceGeoid;
       const reference = geoid
-        ? publishedPlaceReferencePopulation(geoid)?.value
+        ? placeReferencePopulation(geoid, draw.seed)?.value
         : null;
-      if (!reference || reference <= LARGE || draw.key === WASHINGTON.key) {
+      if (!reference || reference <= LARGE) {
         tried.push(`${draw.name}: ${reference ?? "no population"}`);
         continue;
       }

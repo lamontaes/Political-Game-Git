@@ -61,9 +61,10 @@ it(`Congress drafts the one wage rule under its own label: ${place.name}, replay
       ],
     });
     expect(statesLabel.authority.some((a) => !a.allowed)).toBe(true);
-    let before = lawInForce(api, "minimum-wage").levels.find(
-      (l) => l.level === "federal",
-    )!.row!;
+    // The nation's floor at the opening: the world's century's, or none at all.
+    let before: number =
+      lawInForce(api, "minimum-wage").levels.find((l) => l.level === "federal")
+        ?.row?.value ?? 0;
     // Controlled stronger state floor proves the 29 USC 218(a) savings rule.
     // This is not a claim that the drawn state actually pays this rate.
     const stronger = enactLaw(api, {
@@ -78,11 +79,12 @@ it(`Congress drafts the one wage rule under its own label: ${place.name}, replay
     });
     const records: string[] = [];
     // A world whose history already has Congress saying yes to the rule opens
-    // with the question standing and the raised floor in force on the opening
-    // day (the century's session passed it before day one). An enactment then
-    // restates what is in force and changes nothing, so that world starts by
-    // repealing it: the floor must fall back below the raised one, and that
-    // lower floor is what the enactments after it must raise.
+    // with the question standing (the century's session passed it before day
+    // one). The floor in force is the amount the century's own sessions set,
+    // not a raise laid on a separate base, so repealing the standing rule
+    // leaves the floor where the century left it; an enactment restates what
+    // is in force, so that world starts by repealing it, and the floor after
+    // that repeal is what the enactments after it must raise.
     const standsAtOpening = legacy().inForce === 1;
     const sequence = [
       ...(standsAtOpening ? [[canonical, "repeal"] as const] : []),
@@ -118,18 +120,18 @@ it(`Congress drafts the one wage rule under its own label: ${place.name}, replay
       expect(legacy().inForce).toBe(operation === "enact" ? 1 : 0);
       expect(legacy().inForceRecordId).toBeTruthy();
       const answer = lawInForce(api, "minimum-wage");
-      const federal = answer.levels.find((l) => l.level === "federal")!.row!;
-      if (operation === "enact")
-        expect(federal.value).toBeGreaterThan(before.value!);
+      const federal = answer.levels.find((l) => l.level === "federal")?.row;
+      const now = federal?.value ?? 0;
+      if (operation === "enact") expect(now).toBeGreaterThan(before);
       else if (standsAtOpening && index === 0) {
-        expect(federal.value).toBeLessThan(before.value!);
-        before = federal;
-      } else expect(federal.value).toBe(before.value);
+        expect(now).toBeLessThanOrEqual(before);
+        before = now;
+      } else expect(now).toBe(before);
       expect(answer.value).toBe(5000);
       expect(
         answer.levels.find((l) => l.row?.id === stronger.id)?.setAside,
       ).toBeUndefined();
-      records.push(legacy().inForceRecordId!, federal.id);
+      records.push(legacy().inForceRecordId!, ...(federal ? [federal.id] : []));
     }
     const duplicate = api
       .moduleState(LAWS_MODULE_ID)
@@ -144,7 +146,7 @@ it(`Congress drafts the one wage rule under its own label: ${place.name}, replay
         replay,
         worldSeed: place.seed,
         body: FEDERAL_HOUSE,
-        priorFederal: before.id,
+        priorFederal: before,
         questionStoodAtOpening: standsAtOpening,
         records,
         higherStateFixture: stronger.id,

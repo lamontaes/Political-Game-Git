@@ -368,7 +368,7 @@ describe("the consumer-loan cap reaches the small-dollar lender", () => {
       try {
         for (let i = 0; i < (REPLAY ? 1 : DRAWS); i += 1) {
           const drawn = REPLAY ?? drawPlace(seed, `law-wiring-lenders:${i}`);
-          const terms = smallDollarTerms(drawn.state);
+          const terms = smallDollarTerms(drawn.seed, drawn.state);
           if (!terms) {
             passed.push(`${drawn.name}, ${drawn.state}: state ends them`);
             continue;
@@ -778,7 +778,7 @@ describe("the consumer-loan cap reaches the small-dollar lender", () => {
           // world: a lender opens only from the starting answer, never from
           // the law in force (SG-WORLD-small-dollar-one-lender), so the claim
           // here is the bank's alone.
-          if (smallDollarTerms(drawn.state)) continue;
+          if (smallDollarTerms(drawn.seed, drawn.state)) continue;
           const lawWorld = build(drawn);
           const control = build(drawn);
           const where = `${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed})`;

@@ -83,6 +83,7 @@ import {
 } from "../english/question-names";
 import { BRIBE_TYPES, bribeReads } from "./bribe-facts";
 import { floorDebateFacts } from "./floor-debate-facts";
+import { raceMargin } from "./race-margin";
 import { raceReadFacts, raceTurnoutFacts } from "./race-turnout-facts";
 import { DONOR_ASK_TYPE, donorAskFacts, donorReads } from "./donor-ask-facts";
 import { voteAskFacts } from "./vote-ask-facts";
@@ -93,7 +94,12 @@ import {
   storyTopicName,
 } from "../english/policy-names";
 import { amountSubjectAt, dollars } from "../english/bill-sections";
-import { lateSaid, moneySaid, monthsOfRentDays } from "../english/count-words";
+import {
+  lateSaid,
+  moneySaid,
+  monthsOfRentDays,
+  votesSaid,
+} from "../english/count-words";
 import { NOTICE_SERVED_EVENT } from "../core2/modules/housing";
 import { dwellingTenure } from "../core2/housing-reads";
 import {
@@ -265,6 +271,7 @@ import {
   outgoingHolder,
   swornOffice,
   titleInSentence,
+  type SwornOffice,
 } from "./swearing-in";
 
 /** How a rival's message reached the one who passed word of it on, by the message record's kind: the word each opener is placed by (`how-canvass`, `how-message`); a world candidate's campaign sends only these (the player's own bought ads and mail are never a rival's word). */
@@ -641,6 +648,29 @@ export function lawFactsOfCause(
       );
   }
   return facts;
+}
+
+/**
+ * Where an oath is taken, as the swearing-in's lines read it (owner, Dec 3,
+ * Story B's SB1: a real oath names the office's level and its state's
+ * constitution): `level-city`, `level-township`, `level-county`,
+ * `level-state` or `level-federal` for the level of government the office sits
+ * in (the level its row in the offices engine holds), and `state`
+ * for the state's name as a sentence says it ("Ohio", "the District of
+ * Columbia"), absent for the presidency, which belongs to no one state.
+ */
+export function swornLevelFacts(
+  sworn: Pick<SwornOffice, "level" | "officeId" | "stateUsps">,
+  causeId: string,
+): Record<string, Fact> {
+  const ids = [causeId, sworn.officeId];
+  const state = sworn.stateUsps ? coreStateName(sworn.stateUsps) : null;
+  return {
+    [`level-${sworn.level}`]: { text: "yes", sourceRecordIds: ids },
+    ...(state
+      ? { state: { text: stateInSentence(state), sourceRecordIds: ids } }
+      : {}),
+  };
 }
 
 /** One purpose scene of a moment, worded from its records. */
@@ -2130,6 +2160,12 @@ function composeBinding(
       };
       if (ahead === P.one)
         facts["lead-one"] = { text: "yes", sourceRecordIds: [moment.causeId] };
+      // The same count the way people round it ("by about 600 votes"), under
+      // the key election night and the family's loss already use.
+      facts.margin = {
+        text: votesSaid(ahead),
+        sourceRecordIds: [moment.causeId],
+      };
     }
     // A tie at the top, settled the way the state's law says (the elections
     // engine's tie record): by a drawing, or by the board or legislature
@@ -2159,6 +2195,37 @@ function composeBinding(
         };
     }
   }
+
+  // The loser's side of the same count: how far behind the first finisher
+  // they ended, from the same totals, under the same key as the winner's.
+  if (
+    said.totals &&
+    said.winnerId &&
+    said.winnerId !== askedId &&
+    record?.kind === "election-result"
+  ) {
+    const counted = JSON.parse(said.totals) as Record<string, number>;
+    const own = counted[askedId];
+    const best = Math.max(P.zero, ...Object.values(counted));
+    // Left out by the count: the winner of one seat is not the loser of the
+    // race's other seats.
+    const left = (JSON.parse(said.outIds ?? "[]") as string[]).includes(
+      askedId,
+    );
+    if (left && own !== undefined && best - own > P.zero)
+      facts.margin = {
+        text: votesSaid(best - own),
+        sourceRecordIds: [moment.causeId],
+      };
+  }
+  // How wide the race was, whoever it was told to: one fact for the value the
+  // one margin function gives (close, middle, wide, or alone for a race with
+  // no rival), so a line says a race was close only when it was.
+  if (record?.kind === "election-result" && said.totals)
+    facts[`margin-${raceMargin(core, moment.causeId, askedId)}`] = {
+      text: "yes",
+      sourceRecordIds: [moment.causeId],
+    };
 
   if (record?.kind === "budget-line-changed")
     cutFacts(core, facts, said, moment.causeId, askerId);
@@ -2256,6 +2323,7 @@ function composeBinding(
   if (sworn) {
     const ids = [moment.causeId, sworn.officeId];
     facts.office = { text: titleInSentence(sworn.title), sourceRecordIds: ids };
+    Object.assign(facts, swornLevelFacts(sworn, moment.causeId));
     if (sworn.givesAddress) {
       facts.address = { text: "", sourceRecordIds: ids };
       const stand = inauguralStand(core, askedId);

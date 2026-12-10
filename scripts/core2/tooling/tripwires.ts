@@ -1,7 +1,4 @@
-import {
-  STOPGAP_FOLDER,
-  readStopgapFolder,
-} from "../../../src/core2/stopgaps-folder";
+import { STOPGAP_FOLDER, readStopgapFolder } from "../stopgaps-folder";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";

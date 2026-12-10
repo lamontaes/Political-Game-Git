@@ -38,6 +38,8 @@ Shown by `npx vitest run tests/src/english/bill-paper-words.test.ts` on the cut.
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/bill-paper.json, data/english/parts/opening-speech.json, tests/src/english/bill-paper-words.test.ts, tests/english-parts-banks.test.ts
+**Files.** data/english/parts/bill-paper.json, data/english/parts/outline.json, tests/src/english/bill-paper-words.test.ts, tests/english-parts-banks.test.ts
 
 **Notes.** Nov 19 (Story): filed with the cut, as the CTO asked on #9750 at 04:53Z.
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

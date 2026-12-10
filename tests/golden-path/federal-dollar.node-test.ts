@@ -44,7 +44,6 @@ import {
 } from "../../src/core2/modules/budgets";
 import { residentsRuntime } from "../../src/core2/modules/residents";
 import { purchaseTaxes } from "../../src/core2/modules/purchase-tax";
-import federalBase from "../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
 
 const OPENING_DATE = gameStartDate();
 const seed = process.env.PLAYED_WORLD_SEED ?? randomBytes(20).toString("hex");
@@ -59,9 +58,6 @@ const end = addDays(makeIsoDate(start), 450);
 const LINE = "socialSecurity";
 /** One line in twenty up: a change a player could pass, big enough to read. */
 const RAISE_SHARE = 0.05;
-const outlays = (federalBase as unknown as { outlays: Record<string, number> })
-  .outlays;
-const lineChangeMinor = Math.round(outlays[LINE]! * 100 * RAISE_SHARE);
 
 type Row = Record<string, unknown>;
 const table = (
@@ -75,12 +71,13 @@ const table = (
 const total = (record: Readonly<Record<string, number>>) =>
   Object.values(record).reduce((a, b) => a + b, 0);
 
-/** One played world for a game year. `changes` is the federal budget line the
- * player passes in dev mode (re-asserted daily until Congress votes, so the
- * president's own February request cannot overwrite it); `{}` holds the year's
- * budget at its base. */
+/** One played world for a game year. `raise` is the share the player raises
+ * the federal budget line by in dev mode, of the line this world opened with
+ * (its own federal spending, no published statement), re-asserted daily until
+ * Congress votes, so the president's own February request cannot overwrite it;
+ * 0 holds the year's budget at its base. */
 function play(
-  changes: Readonly<Record<string, number>>,
+  raise: number,
   /** Stop at once (returning null) if Congress has voted the base budget in. */
   bailUnlessChanged = false,
 ) {
@@ -91,6 +88,19 @@ function play(
   const core = world.core;
   const api = coreAPI(core);
   const federal = governments(api).find((row) => row.level === "federal")!;
+  const openingLine =
+    budgetsOf(api, federal.id)
+      .slice()
+      .sort((a, b) => a.fiscalYear - b.fiscalYear)
+      .at(0)?.spendingMinor[LINE] ?? 0;
+  assert.ok(
+    openingLine > 0,
+    `the world's federal budget opened with no ${LINE} line`,
+  );
+  const lineChangeMinor = Math.round(openingLine * raise);
+  const changes: Record<string, number> = raise
+    ? { [LINE]: lineChangeMinor }
+    : {};
   const voted = () =>
     budgetsOf(api, federal.id).some((row) => row.startsOn > OPENING_DATE);
   const began = performance.now();
@@ -128,6 +138,7 @@ function play(
     core,
     api,
     federal,
+    lineChangeMinor,
     seconds: Math.round((performance.now() - began) / 1000),
   };
 }
@@ -246,7 +257,7 @@ describe(`the federal dollar's chain (seed ${seed})`, () => {
     const tried: string[] = [];
     for (let attempt = 0; attempt < 10 && !passed; attempt += 1) {
       place = drawPlace(`${seed}:${attempt}`, "federal-dollar");
-      const run = play({ [LINE]: lineChangeMinor }, true);
+      const run = play(RAISE_SHARE, true);
       tried.push(`${place.key}: ${run ? "passed" : "not passed"}`);
       if (!run) continue;
       withChange = run;
@@ -257,7 +268,7 @@ describe(`the federal dollar's chain (seed ${seed})`, () => {
       passed,
       `Congress passed the line in none of: ${tried.join("; ")}`,
     );
-    atBase = play({});
+    atBase = play(0);
     control = chainOf(atBase);
     console.log(
       JSON.stringify({
@@ -265,7 +276,7 @@ describe(`the federal dollar's chain (seed ${seed})`, () => {
           seed,
           place: `${withChange.world.place.displayName} (${place.key})`,
           line: LINE,
-          lineChangeMinor,
+          lineChangeMinor: withChange.lineChangeMinor,
           passedByCongress: passed,
           withChangeSeconds: withChange.seconds,
           atBaseSeconds: atBase.seconds,

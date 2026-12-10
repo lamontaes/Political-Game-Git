@@ -5,7 +5,7 @@ area: play
 kind: bug
 priority: 3
 size: S
-status: merged
+status: done
 standard: 2
 claimed-by: claude/pt-carryover-n8-p12
 pr: #10317
@@ -17,6 +17,8 @@ effort: medium
 root: none
 source: Carryover screens, Nov 23 sitting (N8-P12)
 merged-at: 2026-11-24T06:47:14.660Z
+seen-by: Screens
+seen-at: 2026-12-05T16:00:14.873Z
 ---
 
 **What.** The owner, Nov 8: News and Day glow when the game loads, for no reason. Carried as N8-P12.
@@ -37,3 +39,5 @@ Seen: Nov 23, a drawn place, 1440x900: nothing on the dock has a glow class, an 
 **Files.** src/bench/play.css, src/bench/play.mjs
 
 **Notes.**
+
+Seen in the game (2026-12-05, Screens): Red Chute, Louisiana, seed 7829c7ff-9258-40c8-a922-58eb4766d4a1, main 3805450f214: Recorded by Reader from Screens (S31, #10703 comment 7440059933), read-only, on main 3805450f214, 1440 by 900, in a new game with the Place field left empty; Screens did not build this item. Screens parked the pointer on a dock button during loading and left it there until the dock appeared. With the pointer on News at Red Chute, Louisiana (seed 7829c7ff-9258-40c8-a922-58eb4766d4a1) and at Nantucket, Massachusetts (seed 1c22d17b-9b5b-435a-a4e2-d316bdfe23c5), the News ring reads hover true with its resting shadow, identical to the Politics ring beside it; after a 1 px pointer move it takes the gold light. With the pointer on Day at Mineralwells, West Virginia (seed b98dab6e-906e-415c-a349-de400bde3ebb), Day has the plain button shadow at rest and takes the gold glow after the move. Limit, in Screens' words: the November 8 report was about whichever button sat under the click that began the life, and Screens' pointer spots (News ring at 46, 632; Day at 322, 846) were placed, not taken from a real click path, because the Begin button sits elsewhere. Pictures under test-results/proof/s31/ (l4-dock-resting.png), out of Git.

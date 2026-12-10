@@ -226,11 +226,14 @@ export interface CountedCaseRow {
   readonly noncitizens: number;
   /** The law ending cash bail, when in force at filing; empty otherwise. */
   readonly bailLawId: string;
-  /** The web month and police staffing a minor-offense arrest was read from. */
-  readonly webRecordId?: string;
+  /** The patrol month row and police staffing a minor-offense arrest was made from. */
+  readonly patrolRecordId?: string;
   readonly officersPer1000?: number;
   /** The crime engine's month record whose reported crimes the arrests followed. */
   readonly crimeRecordId?: string;
+  /** The evidence behind the arrests, 0 to 1 (the police time each cleared case got), and what the defendants hold each, in minor units. */
+  readonly evidence?: number;
+  readonly cashPerDefendant?: number;
   /** Bail each counted group posted, held in the court's escrow until the case is decided. */
   readonly bailHeld?: Readonly<Record<string, number>>;
   readonly bailTreasuryId?: string;
@@ -1799,6 +1802,25 @@ export function countedCustodyServing(
     "counted",
     "serving",
   ]) as unknown as CountedCustodyRow[];
+}
+
+/**
+ * Counted people the courts sent to prison, by the town's custody rows: those
+ * serving now and those released (a felony on their record either way).
+ */
+export function countedPrisonTerms(api: CoreAPI): {
+  serving: number;
+  released: number;
+} {
+  const out = { serving: 0, released: 0 };
+  if (!api.state.modules.has(JUSTICE_MODULE_ID)) return out;
+  for (const status of ["serving", "released"] as const)
+    for (const row of table(api, "custody").query("byKindStatus", [
+      "counted",
+      status,
+    ]) as unknown as CountedCustodyRow[])
+      if (row.facility === "prison") out[status] += row.count;
+  return out;
 }
 
 /**
