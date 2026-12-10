@@ -10,7 +10,7 @@
  */
 import { storyDelivered } from "./modules/news";
 import data from "./data/electorate/parameters.json" with { type: "json" };
-import { nationalParty, partySide } from "./appointments";
+import { nationalParty, partySide } from "./party-sides";
 // The national party of a side, for the century's count (electorate-century.ts).
 export { nationalParty, partySide };
 import { approvalGapPoints } from "./modules/national-opinion";
@@ -20,8 +20,13 @@ import {
   felonyDisenfranchisedShare,
 } from "./law-reach/group-a-voting";
 import { CAMPAIGNS_MODULE_ID } from "./modules/campaigns";
-import { OFFICES_MODULE_ID, type TermRow } from "./modules/offices";
-import { crimeChange } from "./modules/crime";
+import {
+  OFFICES_MODULE_ID,
+  type TermRow,
+  servingTermsOnSeat,
+  termsOfPerson,
+} from "./modules/offices";
+import { crimeChange } from "./laws-in-force";
 import { OUTCOME_WEB_MODULE_ID, placeOutcome } from "./modules/outcome-web";
 import { recordAppeal } from "./modules/record";
 import type { CoreAPI, PersonState } from "./types";
@@ -60,6 +65,18 @@ export interface CandidateInputs {
   readonly party: string | null;
   /** -1 the Democratic family, +1 Republican, 0 otherwise. */
   readonly side: number;
+  /**
+   * Where the party stands on the voters' lean scale (-1 to 1), for a party that is not one of
+   * the two national sides (History 9b: a party founded in a world's history). Read only where
+   * set: a voter's party appeal is then how near their lean is (`1 - |lean - position|`, which
+   * for a party standing at -1 or 1 is exactly `lean * side`), never a second scale.
+   */
+  readonly position?: number;
+  /**
+   * How much of a voter's party appeal a party at `position` holds, 0 to 1 (1 where absent): a
+   * party few have taken on as their own holds less of it than the old national sides do.
+   */
+  readonly pull?: number;
   readonly incumbent: boolean;
   /** Has held elected office (another seat, or this one before). */
   readonly experienced: boolean;
@@ -313,13 +330,7 @@ export function electorateChange(api: CoreAPI): {
 export function presidentSide(api: CoreAPI): number {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return 0;
   const term = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("bySeatStatus", [
-        "seat:US:president",
-        "serving",
-      ]) as unknown as TermRow[]
+    servingTermsOnSeat(api, "seat:US:president") as unknown as TermRow[]
   )[0];
   return partySide(term?.party ?? null);
 }
@@ -400,14 +411,7 @@ function townConditions(api: CoreAPI, placeId: string) {
 /** Whether a person has held elected office before. */
 function heldOffice(api: CoreAPI, personId: string): boolean {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return false;
-  return (
-    (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .query("byPerson", [personId]) as unknown as TermRow[]
-    ).length > 0
-  );
+  return (termsOfPerson(api, personId) as unknown as TermRow[]).length > 0;
 }
 
 /**

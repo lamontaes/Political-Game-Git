@@ -28,8 +28,10 @@ root: none
 
 **Rules.** Everything comes from the simulation: no amount is set from a real figure after day one. An effect is a read: the engine that pays reads the law row the body enacted.
 
-**Done when.** A second session, in a drawn place, Town, State (seed printed), enacts a state legislators' pay act in dev mode and reads the next payday's paycheck at the enacted salary; and `src/core2/official-salary-law.test.ts`, `src/core2/teacher-floor-amount-law.test.ts` and `src/core2/amounts-read-the-law.test.ts` pass in that drawn place.
+**Done when.** A second session, in a drawn place, Town, State (seed printed), enacts a state legislators' pay act in dev mode and reads the next payday's paycheck at the enacted salary; and `tests/src/core2/official-salary-law.test.ts`, `tests/src/core2/teacher-floor-amount-law.test.ts` and `tests/src/core2/amounts-read-the-law.test.ts` pass in that drawn place.
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/official-pay.ts, src/core2/public-pay-floor.ts, src/core2/town-pay.ts, src/core2/wage-floor.ts, src/core2/modules/jobs.ts, src/core2/coarse-place.ts, src/core2/population.ts, src/core2/paid-leave.ts, src/core2/office-day-pay.ts, src/core2/modules/office-day.ts, src/core2/budgets-treasury.ts, src/core2/modules/laws.ts, src/core2/reference/town-pay.generated.ts, src/core2/data/stopgaps/laws.json, the eight readers of the income fifth, and the four new tests (`thresholds-follow-the-world.test.ts` too)
+**Files.** src/core2/modules/official-pay.ts, src/core2/public-pay-floor.ts, src/core2/town-pay.ts, src/core2/wage-floor.ts, src/core2/modules/jobs.ts, src/core2/coarse-place.ts, src/core2/population.ts, src/core2/paid-leave.ts, src/core2/office-day-pay.ts, src/core2/modules/office-day.ts, src/core2/budgets-treasury.ts, src/core2/modules/laws.ts, src/core2/reference/town-pay-shape.ts, src/core2/data/stopgaps/laws.json, the eight readers of the income fifth, and the four new tests (`thresholds-follow-the-world.test.ts` too)
+
+**Notes.** Dec 7 (F5, real figures): the OEWS area wage table is deleted; pay by occupation is the occupation pay shape times the world's own average pay.

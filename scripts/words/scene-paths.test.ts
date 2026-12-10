@@ -11,7 +11,7 @@ import type {
   TreeNode,
 } from "../../src/director/scene-talk";
 import { verdictId } from "../../src/english/judged";
-import type { LineRule, RulePiece } from "../../src/english/line-rules";
+import type { LineRule, RulePiece } from "../english/line-rules";
 import { scenePaths } from "./scene-paths";
 
 const piece = (key: string, text: string, move: string): RulePiece => ({

@@ -30,14 +30,11 @@ import defenseContracts from "../../data/research/federal/defense-contracts-by-s
 import { GOV_MEASURES } from "./gov-measure-keys";
 import type { CoreAPI, CoreState } from "./types";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
-import {
-  ELECTIONS_MODULE_ID,
-  ballot,
-  isLocalFamily,
-  type ContestRow,
-} from "./modules/elections";
+import type { ContestRow } from "./modules/elections";
+import { ELECTIONS_MODULE_ID, ballot, isLocalFamily } from "./elections-reads";
 import { VOTING_MODULE_ID, resultOf, type ResultRow } from "./modules/voting";
-import { OFFICES_MODULE_ID, type TermRow } from "./modules/offices";
+import type { TermRow } from "./modules/offices";
+import { OFFICES_MODULE_ID } from "./offices-reads";
 import {
   BUDGETS_MODULE_ID,
   baseBudget,
@@ -49,7 +46,8 @@ import {
 import { townShare } from "./law-reach/group-b-money";
 import { parameter } from "./parameters";
 import { treasuryParameter } from "./budgets-treasury";
-import { countryOpened, countryStates } from "./modules/macro";
+import { countryOpened } from "./macro-reads";
+import { allCountryStates } from "./macro-reads";
 
 export { GOV_MEASURES };
 
@@ -159,8 +157,9 @@ export function govMeasure(api: CoreAPI, measure: string): number | null {
       return now && before ? ((now - before) / before) * 100 : null;
     }
     case "labor.minimum-wage-gap-to-15": {
-      const now = lawInForce(api, "minimum-wage", date).value;
-      return now === null ? null : Math.max(0, 15 - now / 100);
+      // A world whose history set no wage law has no floor: the whole $15 short.
+      const now = lawInForce(api, "minimum-wage", date).value ?? 0;
+      return Math.max(0, 15 - now / 100);
     }
     case "election.incumbent-vote": {
       // The latest contested race an incumbent stood in.
@@ -397,7 +396,7 @@ export function defenseBoostPct(
 function nationalOutputMinor(api: CoreAPI): number | null {
   if (!countryOpened(api)) return null;
   let sold = 0;
-  for (const state of countryStates(api))
+  for (const state of allCountryStates(api))
     for (const row of state.sectors) sold += row.sales;
   return sold > 0
     ? sold * treasuryParameter("monthsPerYear") * parameter("minorPerDollar")

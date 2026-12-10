@@ -8,10 +8,11 @@
  * Read-only views spend no game time and write nothing. Words come from the
  * English engine; this returns record data and ids only.
  */
+import { historyOf } from "../core2/past";
 import type { GovernmentLevel } from "../core2/government-level";
 import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
-import { moneySince, watchMoney } from "../core2/tooling/money-watch";
-import { ownUpkeep, reserveHours } from "../core2/free-block";
+import { moneySince, watchMoney } from "./dev-money-watch";
+import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
@@ -29,6 +30,7 @@ import {
 } from "../core2/life";
 import { STOPGAPS } from "../core2/stopgaps";
 import {
+  LAW_STATUTE,
   considerBribe,
   bribeRefusal,
   CORRUPTION_MODULE_ID,
@@ -38,12 +40,17 @@ import {
   LAWS_MODULE_ID,
   reachOn,
 } from "../core2/modules/laws";
-import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
-import type { LawRowInput } from "../core2/laws-starting";
-import { POLICY_QUESTIONS } from "../core2/policy-answers";
-import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-records";
+import {
+  inForceOn,
+  inTownChain,
+  LAW_SERIES,
+  lawRowIsLater,
+} from "../core2/laws-in-force";
+import type { LawRowInput } from "../core2/laws-in-force";
+import { POLICY_QUESTIONS } from "../core2/modules/laws";
+import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
 import { GROUP_B_KEYS } from "../core2/law-reach/group-b";
-import { jobsAt } from "../core2/law-reach/group-b-money";
+import { jobsAt } from "../core2/laws-in-force";
 import { organizationName } from "../core2/past";
 import { lawReach } from "../core2/law-reach/applied";
 import {
@@ -59,6 +66,7 @@ import {
 import { PAID_LEAVE_PREMIUM } from "../core2/modules/laws";
 import { DEBT_LIMIT } from "../core2/budgets-treasury";
 import {
+  BILL_INTRODUCED,
   billEnding,
   billJurisdiction,
   bodyOf,
@@ -87,13 +95,21 @@ import {
   members,
   memberKey,
 } from "../core2/modules/legislature";
-import { isOutsideOffice, OFFICES_MODULE_ID } from "../core2/modules/offices";
+import {
+  isOutsideOffice,
+  OFFICES_MODULE_ID,
+  allOffices,
+  officeById,
+  openVacancies,
+} from "../core2/modules/offices";
 import { governmentOfJurisdiction } from "../core2/modules/budgets";
 import { budgetInForce } from "../core2/budgets-treasury";
 import {
   ELECTIONS_MODULE_ID,
   petitionOf,
   playerContests,
+  checkEligibility,
+  contestOf,
 } from "../core2/modules/elections";
 import {
   campaignFor,
@@ -114,6 +130,8 @@ import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { EntityId } from "../core2/kernel/brands";
 import { isDemoted, residentsRuntime } from "../core2/modules/residents";
 import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
+import { fileForOffice, joinPartyAs } from "./government";
+import { partiesHere, partyTie } from "../core2/elections-reads";
 import { leaveJobAs } from "./openings";
 import {
   beginSeriousIllness,
@@ -134,6 +152,18 @@ import { newsItems } from "./calendar";
 import { personWorkOf } from "../core2/person-work";
 import { CIRCUMSTANCES } from "../director/circumstance";
 import { causeMatches, SITUATION_LIBRARY } from "../director/scheduling";
+import {
+  allLawRows,
+  lawRowById,
+  storedLawRowsOfSeries,
+} from "../core2/modules/laws-reads";
+import {
+  allBills,
+  billById,
+  memberChoiceOn,
+} from "../core2/modules/bodies-reads";
+import { allCreditLoans } from "../core2/credit-reads";
+import { placePriceRules } from "../core2/prices-reads";
 
 /** The mark every dev-mode write carries. */
 /** The events a run can stop on, each as the record kinds the game logs when it happens. */
@@ -161,6 +191,20 @@ const SCENE_RECIPES: Readonly<Record<string, string>> = {
   // An offer comes only to a player who applied (owner, Nov 16): apply for the
   // town's openings each day, the Openings screen's own call, until one calls.
   "job-offered": "apply",
+  // The player's own acts, through the doors the play screens use: a filing is the Races screen's
+  // file, a party's welcome is the Parties screen's join.
+  "candidate-filed": "file",
+  "party-joined": "join-party",
+};
+
+/**
+ * Types whose cause is a race's result against the player. The count writes it, never dev mode (a
+ * forced loss would be a record no count made): the player files for a seat through the Races
+ * screen's own call and the world runs to the count, so the scene comes only if the votes lose it.
+ */
+const COUNT_RECIPES: Readonly<Record<string, string>> = {
+  "race-lost": "contest",
+  "family-loss": "contest",
 };
 
 export const DEV_MODE = "dev-mode";
@@ -323,16 +367,26 @@ function healthCase(core: CoreState, personId: string) {
   );
 }
 
+/** The ids of every record of one kind in play, as the log recorded them, from the nation's history. */
+function playedOfKind(core: CoreState, kind: string): string[] {
+  return historyOf(
+    core,
+    { nation: true },
+    { kinds: [kind], from: "played" },
+  ).map((event) => event.id);
+}
+
 /** Every dev-mode record the world carries: law rows and change records. */
 export function devModeMarks(core: CoreState): readonly string[] {
   const out: string[] = [];
-  for (const row of core.durableLog.values())
-    if (row.kind === DEV_MODE_RECORD) out.push(row.id);
+  for (const row of historyOf(
+    core,
+    { nation: true },
+    { kinds: [DEV_MODE_RECORD], from: "played" },
+  ))
+    out.push(row.id);
   if (has(core, LAWS_MODULE_ID))
-    for (const row of coreAPI(core)
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as LawRowInput[])
+    for (const row of allLawRows(coreAPI(core)) as unknown as LawRowInput[])
       if (row.terms?.provenance === DEV_MODE) out.push(row.id);
   return out;
 }
@@ -358,6 +412,27 @@ const BILL_CATALOG_SERIES: readonly string[] = (
   ),
 );
 
+/** Each law amount's unit as the bill catalog writes it: a world whose century left a law unset still knows its unit. */
+const BILL_CATALOG_UNITS: ReadonlyMap<string, string> = new Map(
+  (
+    billCatalogData as unknown as {
+      subjects: {
+        topics: {
+          policies: { kind: string; series?: string; unit?: string }[];
+        }[];
+      }[];
+    }
+  ).subjects.flatMap((subject) =>
+    subject.topics.flatMap((topic) =>
+      topic.policies.flatMap((policy) =>
+        policy.kind === "law-amount" && policy.series && policy.unit
+          ? [[policy.series, policy.unit] as const]
+          : [],
+      ),
+    ),
+  ),
+);
+
 /** Every law series the law data knows: in force here, or in a catalog. */
 export function lawSeriesCatalog(api: CoreAPI): readonly string[] {
   const out = new Set<string>([
@@ -374,10 +449,7 @@ export function lawSeriesCatalog(api: CoreAPI): readonly string[] {
     ...Object.keys(REACH_A_POLICIES),
     ...GROUP_B_KEYS.filter((key) => !key.startsWith("budget-line:")),
   ]);
-  for (const row of api
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .rows() as unknown as LawRowInput[])
+  for (const row of allLawRows(api) as unknown as LawRowInput[])
     out.add(row.series);
   return [...out].sort();
 }
@@ -406,21 +478,17 @@ function seatsHeldOpen(
   roster: readonly { readonly seatId: string }[],
 ): number {
   const kinds = new Set(roster.map((term) => term.seatId.split(":")[2]));
-  const vacancies = api.moduleState(OFFICES_MODULE_ID).table("vacancies");
-  return (["open", "awaiting-election"] as const)
-    .flatMap(
-      (status) =>
-        vacancies.query("byStatus", [status]) as unknown as {
-          officeId: string;
-          seatId: string;
-          unheld?: unknown;
-        }[],
-    )
-    .filter(
-      (row) =>
-        row.officeId === chamber ||
-        (row.unheld !== undefined && kinds.has(row.seatId.split(":")[2])),
-    ).length;
+  return (
+    openVacancies(api, ["open", "awaiting-election"]) as unknown as {
+      officeId: string;
+      seatId: string;
+      unheld?: unknown;
+    }[]
+  ).filter(
+    (row) =>
+      row.officeId === chamber ||
+      (row.unheld !== undefined && kinds.has(row.seatId.split(":")[2])),
+  ).length;
 }
 
 function wholeMoney(unit: string | undefined, value: number): void {
@@ -528,8 +596,12 @@ export class DevMode {
 
   /** Every dev-mode change so far, oldest first. */
   marks(): readonly DevMark[] {
-    return [...this.core.durableLog.values()]
-      .filter((row) => row.kind === DEV_MODE_RECORD)
+    return historyOf(
+      this.core,
+      { nation: true },
+      { kinds: [DEV_MODE_RECORD], from: "played" },
+    )
+      .flatMap((event) => this.core.durableLog.get(event.id as never) ?? [])
       .map((row) => {
         const facts = (row.facts ?? {}) as Record<string, string>;
         return {
@@ -553,7 +625,6 @@ export class DevMode {
   laws() {
     const api = this.api;
     const chain = lawChain(api);
-    const table = api.moduleState(LAWS_MODULE_ID).table("laws");
     const date = this.core.date;
     return {
       date,
@@ -569,10 +640,11 @@ export class DevMode {
           doctrine: LAW_SERIES[series] ?? null,
           combined: answer?.value ?? null,
           levels: chain.levels.map(({ level, jurisdiction }) => {
-            const rows = table.query("bySeries", [
-              jurisdiction,
+            const rows = storedLawRowsOfSeries(
+              api,
               series,
-            ]) as unknown as LawRowInput[];
+              jurisdiction,
+            ) as unknown as LawRowInput[];
             const row = levelRow(rows, date);
             return {
               level,
@@ -639,11 +711,9 @@ export class DevMode {
     const unit =
       input.unit ??
       (
-        api
-          .moduleState(LAWS_MODULE_ID)
-          .table("laws")
-          .query("bySeriesOnly", [input.series]) as unknown as LawRowInput[]
+        storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
+      BILL_CATALOG_UNITS.get(input.series) ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
     const measureId = `${DEV_MODE}-${this.sequence + 1}`;
@@ -686,17 +756,27 @@ export class DevMode {
   private replacedBy(row: LawRowInput): LawRowInput[] {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
-    return (
-      this.api
-        .moduleState(LAWS_MODULE_ID)
-        .table("laws")
-        .query("bySeriesOnly", [row.series]) as unknown as LawRowInput[]
+    const inForce = (
+      storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
         other.id !== row.id &&
         other.jurisdiction === row.jurisdiction &&
         other.level === row.level &&
         inForceOn(other, before),
+    );
+    // A later act replaces an older one without ending it, so only the row
+    // each tier actually read the day before is the one this row took over.
+    const tierOf = (other: LawRowInput): string =>
+      `${other.tier ?? ""}|${JSON.stringify(other.terms?.counties ?? null)}`;
+    return inForce.filter(
+      (other) =>
+        !inForce.some(
+          (later) =>
+            later !== other &&
+            tierOf(later) === tierOf(other) &&
+            lawRowIsLater(later, other),
+        ),
     );
   }
 
@@ -755,16 +835,10 @@ export class DevMode {
    */
   billOutcome(billId: string) {
     const api = this.api;
-    const bill = api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const rows = has(this.core, LAWS_MODULE_ID)
-      ? (api
-          .moduleState(LAWS_MODULE_ID)
-          .table("laws")
-          .rows() as unknown as LawRowInput[])
+      ? (allLawRows(api) as unknown as LawRowInput[])
       : [];
     const laws = rows.filter((row) =>
       // The bill's own id where the law row keeps it; else the body's designation.
@@ -1030,14 +1104,18 @@ export class DevMode {
   bodies() {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return [];
     const api = this.api;
-    const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
-    const choices = api.moduleState(LEGISLATURE_MODULE_ID).table("choices");
+    // Every bill as the legislature's history tells it (`bill.introduced`),
+    // each opened by its id.
     return (
       (
-        api
-          .moduleState(LEGISLATURE_MODULE_ID)
-          .table("bills")
-          .rows() as unknown as {
+        historyOf(
+          this.core,
+          { nation: true },
+          { kinds: [BILL_INTRODUCED] },
+        ).flatMap((event) => {
+          const bill = billById(api, event.id);
+          return bill ? [bill] : [];
+        }) as unknown as {
           id: string;
           number: string;
           bodyOfficeId: string;
@@ -1062,7 +1140,7 @@ export class DevMode {
         .map(({ bill, open }) => ({
           open,
           ...bill,
-          office: offices.get(bill.bodyOfficeId) ?? null,
+          office: officeById(api, bill.bodyOfficeId) ?? null,
           members: members(api, bill.bodyOfficeId).map((term) => {
             const key = memberKey(term);
             return {
@@ -1072,7 +1150,7 @@ export class DevMode {
               familyName: term.identity.familyName,
               vote:
                 (
-                  choices.get(`${bill.id}|${key}`) as
+                  memberChoiceOn(api, bill.id, key) as
                     { vote?: string } | undefined
                 )?.vote ?? null,
             };
@@ -1085,10 +1163,10 @@ export class DevMode {
   lawmakingBodies() {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return [];
     const api = this.api;
-    const offices = api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .rows() as unknown as { id: string; kind: string }[];
+    const offices = allOffices(api) as unknown as {
+      id: string;
+      kind: string;
+    }[];
     const ids = [
       ...offices.filter((o) => bodyRow(o.kind)).map((o) => o.id),
       FEDERAL_HOUSE,
@@ -1139,10 +1217,8 @@ export class DevMode {
     let provisions: Provision[];
     let sponsorId = input.sponsorId;
     if (input.billId) {
-      const shown = this.api
-        .moduleState(LEGISLATURE_MODULE_ID)
-        .table("bills")
-        .get(input.billId) as unknown as BillRow | undefined;
+      const shown = billById(this.api, input.billId) as unknown as
+        BillRow | undefined;
       if (!shown) throw new Error("No such bill.");
       provisions = shown.provisions.map((p) => ({ ...p }));
       const roster = members(this.api, input.bodyOfficeId);
@@ -1181,11 +1257,9 @@ export class DevMode {
       wholeMoney(
         input.unit ??
           (
-            this.api
-              .moduleState(LAWS_MODULE_ID)
-              .table("laws")
-              .query("bySeriesOnly", [series]) as unknown as LawRowInput[]
-          ).find((row) => row.unit)?.unit,
+            storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
+          ).find((row) => row.unit)?.unit ??
+          BILL_CATALOG_UNITS.get(series),
         value,
       );
       // A policy question (a yes or no the law answers) is a section of its own kind.
@@ -1240,8 +1314,7 @@ export class DevMode {
     } = {},
   ) {
     const api = this.api;
-    const table = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-    const bill = table.get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const tallies: {
       chamber: string;
@@ -1285,12 +1358,11 @@ export class DevMode {
       // stands as named: dev mode never overwrites the player's press (Account lead, Nov 16).
       const player = this.player?.personId ?? (api.state as CoreState).playerId;
       const pressed = player
-        ? (api
-            .moduleState(LEGISLATURE_MODULE_ID)
-            .table("choices")
-            .get(
-              `${billId}|${player}${override ? "|override" : ""}`,
-            ) as unknown as { vote?: string } | undefined)
+        ? (memberChoiceOn(
+            api,
+            billId,
+            `${player}${override ? "|override" : ""}`,
+          ) as unknown as { vote?: string } | undefined)
         : undefined;
       const named: Readonly<Record<string, "yes" | "no" | "abstain">> = {
         ...(options.votes ?? {}),
@@ -1526,6 +1598,7 @@ export class DevMode {
       // runs the world until an engine writes the record naming the player; `moment` runs it until the
       // director's own ledger holds a moment that `causeMatches` reads as one of the type's causes.
       const recipe =
+        COUNT_RECIPES[type.key] ??
         causeRecords.map((kind) => SCENE_RECIPES[kind]).find(Boolean) ??
         (tagged.length
           ? "wait"
@@ -1536,7 +1609,7 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : recipe === "wait" || recipe === "moment" || recipe === "apply"
+        : ["wait", "moment", "apply", "file", "contest"].includes(recipe)
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1667,14 +1740,93 @@ export class DevMode {
       if (!this.director) throw new Error("There is no director to stage it.");
       this.director.preferSetting(input.typeKey, input.where);
     }
+    // Where the player's list of staged scenes stands, so the scene this brings about is told from
+    // the ones before it, and the player's own clock plays it (see `reachScene`).
+    const since =
+      this.director?.ledger.people.get(player?.id as PersonId)?.schedule
+        .length ?? 0;
+    const reached = <T extends object>(out: T) => ({
+      ...out,
+      ...this.reachScene(scene.key, since),
+    });
     if (scene.recipe === "moment") {
       if (!player) throw new Error("There is no player to run the world for.");
-      const ran = this.runUntil({ scene: scene.key, cap: input.cap ?? 366 });
-      return {
+      const ran = this.runUntil({
+        scene: scene.key,
+        cap: input.cap ?? 366,
+        onPlayerClock: true,
+      });
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
+      });
+    }
+    if (scene.recipe === "join-party") {
+      // The Parties screen's own join: the player signs with a party they are not in, and its chair
+      // greets them at the party's office (the record the welcome is told from).
+      if (!player) throw new Error("There is no player to run the world for.");
+      const held = partyTie(this.api, player.id)?.partyId;
+      const parties = partiesHere(this.api);
+      const party = parties.find((row) => row.id !== held) ?? parties[0];
+      if (!party) throw new Error("No party here to join.");
+      const view = joinPartyAs(this.core, player.id, party.id);
+      return reached({
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        joined: view?.member?.name ?? party.name,
+      });
+    }
+    if (scene.recipe === "file" || scene.recipe === "contest") {
+      // The Races screen's own file: the first race the player may file for and the clerk takes. None
+      // open to them today, the world runs on their clock until one is. A race's result (`contest`) is
+      // then the count's own, so the scene comes only if the votes lose it.
+      if (!player) throw new Error("There is no player to run the world for.");
+      const cap = input.cap ?? 400;
+      let days = 0;
+      let filing: { contestId: string; status: string } | undefined;
+      while (!filing && days < cap) {
+        for (const contest of playerContests(this.api)) {
+          try {
+            const row = fileForOffice(this.core, player.id, contest.id);
+            if (
+              ["on-ballot", "announced", "petitioning"].includes(row.status)
+            ) {
+              filing = { contestId: contest.id, status: row.status };
+              break;
+            }
+          } catch {
+            // A seat they may not file for today (the clerk's bar): the next one.
+          }
+        }
+        if (filing) break;
+        for (let week = 0; week < 7 && days < cap; week++, days++)
+          this.playerDay("", since);
+      }
+      if (!filing)
+        throw new Error(
+          "No race opens to the player in the time given: they are too young, live apart or the filing windows are shut.",
+        );
+      if (scene.recipe === "file") {
+        return reached({
+          recipe: scene.recipe,
+          personId: player.id,
+          causeRecords: scene.causeRecords,
+          filed: filing,
+        });
+      }
+      let open = false;
+      for (let run = 0; run < cap && !open; run++)
+        open = this.playerDay(scene.key, since);
+      return {
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        filed: filing,
+        opened: open,
+        ...(open ? {} : this.notOpened(scene.key, since)),
       };
     }
     if (scene.recipe === "apply") {
@@ -1697,17 +1849,18 @@ export class DevMode {
           person: player.id,
           scene: scene.key,
           days: 1,
+          onPlayerClock: true,
         });
         days += ran.days;
         if (ran.reason === "event") break;
       }
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         applied,
         ran: { ...ran!, from, days },
-      };
+      });
     }
     if (scene.recipe === "wait") {
       // The cause is a record an engine writes on its own schedule: run the world until one names the
@@ -1720,13 +1873,14 @@ export class DevMode {
         person: player.id,
         scene: scene.key,
         cap: input.cap ?? 366,
+        onPlayerClock: true,
       });
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
-      };
+      });
     }
     const circle = player
       ? [...player.familyIds, ...player.knownIds].filter(
@@ -1743,7 +1897,7 @@ export class DevMode {
       !input.personId &&
       CIRCUMSTANCES.rows.some(
         (row) =>
-          row.typeKey === input.typeKey && row.receive.counterpart === "apart",
+          row.typeKey === input.typeKey && row.receive?.counterpart === "apart",
       );
     if (fromApart && player) {
       const apart = circle
@@ -1812,11 +1966,107 @@ export class DevMode {
           : this.forceIllness(personId);
     // An illness is the player's own where the type is about them, or one at home's where the type is
     // about the one who comes to them (a care visit), so the scene follows from it.
-    return {
+    return reached({
       ...out,
       recipe: scene.recipe,
       personId,
       causeRecords: scene.causeRecords,
+    });
+  }
+
+  /**
+   * One day of the player's own clock for a forced scene, the same clock a met scene is reached on
+   * (`BenchPlayer.advance`), so the stop the director leaves for the scene is reached and not left
+   * behind a released clock. A stop for another scene is answered (passed over, as dev mode's own runs
+   * pass the player's stops); a stop for a scene of `typeKey` staged since `since` is left open as the
+   * clock's packet, for the play screen to play. True when that stop is open. With no one on the
+   * clock (a bench with no player) the world takes the day on its own clock and nothing opens.
+   */
+  private playerDay(typeKey: string, since: number): boolean {
+    const player = this.player;
+    const book = player?.personId
+      ? this.director?.ledger.people.get(player.personId as PersonId)
+      : undefined;
+    if (!player?.personId || !book) {
+      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      return false;
+    }
+    const ours = () =>
+      new Set(
+        book.schedule
+          .slice(since)
+          .filter(
+            (row) =>
+              (row.outcome === "scene-waiting" ||
+                row.outcome === "scene-now") &&
+              row.bindings.some((bound) => bound.typeKey === typeKey),
+          )
+          .map((row) => row.momentId),
+      );
+    const opens = (packet: typeof player.packet) =>
+      packet?.kind === "stop" &&
+      packet.stop.modules.some((stop) => ours().has(stop.recordId));
+    if (opens(player.packet)) return true;
+    if (player.pollingPlace) player.leavePolls();
+    let packet =
+      player.packet?.kind === "stop"
+        ? player.resume({ kind: "stop", pauseId: player.packet.pauseId }).packet
+        : player.advance("day").packet;
+    // A held stop (a meeting to sit) keeps the clock: nothing here can answer it, so it is left.
+    for (
+      let guard = 0;
+      guard < 20 && packet.kind === "stop" && !opens(packet);
+      guard++
+    ) {
+      if (packet.stop.modules.some((stop) => stop.hold)) break;
+      this.passedScenes.push(
+        ...packet.stop.modules.map((stop) => stop.recordId),
+      );
+      packet = player.resume({ kind: "stop", pauseId: packet.pauseId }).packet;
+    }
+    return opens(packet);
+  }
+
+  /** Scenes the player's clock passed on the way to a forced one, for the route to say. */
+  private passedScenes: string[] = [];
+
+  /** Why a forced scene did not open: the scene closed as a journal line (with its reason), or none was staged. */
+  private notOpened(typeKey: string, since: number) {
+    const book = this.director?.ledger.people.get(
+      this.player?.personId as PersonId,
+    );
+    const entry = book?.schedule
+      .slice(since)
+      .find((row) => row.bindings.some((bound) => bound.typeKey === typeKey));
+    return {
+      why: !entry
+        ? "none staged"
+        : entry.outcome === "journal-line"
+          ? `closed as a journal line: ${entry.closed ?? "no reason kept"}`
+          : `${entry.outcome}`,
+    };
+  }
+
+  /**
+   * After a scene's cause is brought about: the player's own clock goes a day at a time until the stop
+   * the director left for a scene of the type is open (`playerDay`), the way a met scene is reached.
+   * The stop is left open as the clock's packet. Says whether it opened, how many days it took, what
+   * scenes the clock passed on the way, and, when it did not open, why.
+   */
+  reachScene(typeKey: string, since: number, cap = 7) {
+    if (!this.player?.personId) return { opened: false, days: 0 };
+    this.passedScenes = [];
+    let days = 0;
+    let opened = false;
+    while (!opened && days < cap) {
+      opened = this.playerDay(typeKey, since);
+      days += 1;
+    }
+    return {
+      opened,
+      days,
+      ...(this.passedScenes.length ? { passed: [...this.passedScenes] } : {}),
+      ...(opened ? {} : this.notOpened(typeKey, since)),
     };
   }
 
@@ -1828,7 +2078,7 @@ export class DevMode {
   smallDollarLoans() {
     if (!has(this.core, "credit")) return [];
     return (
-      this.api.moduleState("credit").table("loans").rows() as unknown as {
+      allCreditLoans(this.api) as unknown as {
         id: string;
         kind: string;
         askedMinor?: number;
@@ -1979,10 +2229,7 @@ export class DevMode {
   /** Who has a say on a bill: the members of each chamber it passes through and the executive who signs it. */
   billDeciders(billId: string) {
     const api = this.api;
-    const bill = api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const out: { personId: string; name: string; body: string }[] = [];
     for (const chamber of chambersOf(api, bill)) {
@@ -2099,10 +2346,7 @@ export class DevMode {
    * "what members told you" have something to read. The sponsor is the one who learns.
    */
   learnStakes(billId: string, memberId?: string) {
-    const bill = this.api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(this.api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error(`No bill ${billId}.`);
     const told = (
       memberId
@@ -2323,6 +2567,11 @@ export class DevMode {
     where?: "mine" | "anywhere";
     /** Stop only on this bill (its passing or failing) or this law row (its taking effect). */
     subject?: string;
+    /**
+     * Play each day on the player's own clock (`playerDay`) and stop as soon as the stop for a scene of
+     * `scene` is open, as a forced scene is reached; the dev clock, which releases the player, otherwise.
+     */
+    onPlayerClock?: boolean;
   }) {
     const cap = Math.max(1, Math.min(input.cap ?? 366, 3660));
     const limit = Math.min(input.days ?? cap, cap);
@@ -2338,7 +2587,20 @@ export class DevMode {
       input.event !== "may-file"
     )
       throw new Error("Unknown event.");
-    const mayFile = () => playerContests(this.api).length > 0;
+    // The seats the player's own character may file for today: the races whose window is open and
+    // that the clerk's own check (`checkEligibility`: age, residency, one filing) takes from them, so a
+    // run never stops on a seat they are too young for.
+    const fileable = () => {
+      const personId = this.player?.personId ?? this.core.playerId;
+      return playerContests(this.api).filter(
+        (contest) =>
+          !personId ||
+          checkEligibility(this.api, personId, contest.id).every(
+            (check) => check.met,
+          ),
+      );
+    };
+    const mayFile = () => fileable().length > 0;
     const sceneType = input.scene
       ? SITUATION_LIBRARY.types.find((t) => t.key === input.scene)
       : undefined;
@@ -2358,16 +2620,14 @@ export class DevMode {
     };
     const count = () =>
       (kinds ?? []).reduce(
-        (n, kind) => n + (this.core.logByKind.get(kind)?.size ?? 0),
+        (n, kind) => n + playedOfKind(this.core, kind).length,
         0,
       );
     const sceneCount = () =>
       this.director?.ledger.people.get(this.player?.personId ?? "")?.moments
         .length ?? 0;
     const seen = new Set(
-      (kinds ?? []).flatMap((kind) => [
-        ...(this.core.logByKind.get(kind) ?? []),
-      ]),
+      (kinds ?? []).flatMap((kind) => playedOfKind(this.core, kind)),
     );
     const mine = input.where !== "anywhere";
     const chain = has(this.core, LAWS_MODULE_ID) ? lawChain(this.api) : null;
@@ -2398,16 +2658,11 @@ export class DevMode {
         has(this.core, OFFICES_MODULE_ID)
       ) {
         const contest = has(this.core, ELECTIONS_MODULE_ID)
-          ? (this.api
-              .moduleState(ELECTIONS_MODULE_ID)
-              .table("contests")
-              .get(facts.contestId) as { officeId?: string } | undefined)
+          ? (contestOf(this.api, facts.contestId) as
+              { officeId?: string } | undefined)
           : undefined;
         const office = contest?.officeId
-          ? this.api
-              .moduleState(OFFICES_MODULE_ID)
-              .table("offices")
-              .get(contest.officeId)
+          ? officeById(this.api, contest.officeId)
           : undefined;
         if (office) return !isOutsideOffice(this.api, office);
       }
@@ -2425,10 +2680,7 @@ export class DevMode {
         : null;
     const billRows = () =>
       billEvent && has(this.core, LEGISLATURE_MODULE_ID)
-        ? (this.api
-            .moduleState(LEGISLATURE_MODULE_ID)
-            .table("bills")
-            .rows() as unknown as BillRow[])
+        ? (allBills(this.api) as unknown as BillRow[])
         : [];
     const statusBefore = new Map(billRows().map((b) => [b.id, b.status]));
     const billsEnded = () => {
@@ -2451,6 +2703,9 @@ export class DevMode {
       return out;
     };
     const sceneBefore = sceneCount();
+    const scheduleBefore =
+      this.director?.ledger.people.get(this.player?.personId as PersonId)
+        ?.schedule.length ?? 0;
     const before = count();
     const from = this.core.date;
     let days = 0;
@@ -2474,8 +2729,14 @@ export class DevMode {
       };
     while (days < limit) {
       if (input.defeat?.length) this.voteDown(input.defeat, defeated);
-      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      const open = input.onPlayerClock
+        ? this.playerDay(input.scene ?? "", scheduleBefore)
+        : (this.advance(addDays(makeIsoDate(this.core.date), 1)), false);
       days += 1;
+      if (open) {
+        reason = "event";
+        break;
+      }
       if (sceneType) {
         const found = causeMoment();
         if (found) {
@@ -2486,7 +2747,7 @@ export class DevMode {
       }
       if (input.event === "may-file" && mayFile()) {
         reason = "event";
-        records = playerContests(this.api).map((c) => c.id);
+        records = fileable().map((c) => c.id);
         break;
       }
       if (input.event === "scene" && sceneCount() > sceneBefore) {
@@ -2501,9 +2762,7 @@ export class DevMode {
           break;
         }
       } else if (kinds && count() > before) {
-        const all = kinds.flatMap((kind) => [
-          ...(this.core.logByKind.get(kind) ?? []),
-        ]);
+        const all = kinds.flatMap((kind) => playedOfKind(this.core, kind));
         const fresh = all.filter((id) => !seen.has(id) && wanted(id));
         // An event somewhere else, or another person's, is passed over; this run waits for the one asked for.
         for (const id of all) seen.add(id);
@@ -2531,8 +2790,7 @@ export class DevMode {
   private voteDown(series: readonly string[], done: Set<string>) {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return;
     const api = this.api;
-    const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-    for (const bill of bills.rows() as unknown as BillRow[]) {
+    for (const bill of allBills(api) as unknown as BillRow[]) {
       if (bill.status !== "drafted" || done.has(bill.id)) continue;
       if (
         !bill.provisions.some((p) =>
@@ -2644,9 +2902,13 @@ export class DevMode {
         .map((id) => core.cashJournal.detailedReceipts.get(id))
         .filter((row) => row !== undefined),
       director: this.director?.ledger.people.get(personId) ?? null,
-      records: [...(core.logByPerson.get(personId) ?? [])]
+      records: historyOf(
+        core,
+        { person: personId as PersonId },
+        { from: "played" },
+      )
         .slice(-100)
-        .map((id) => core.durableLog.get(id))
+        .map((event) => core.durableLog.get(event.id as never))
         .filter((row) => row !== undefined),
       pending: this.pending.get(personId) ?? null,
       laws: this.lawsOn(personId, person.householdId),
@@ -2675,11 +2937,11 @@ export class DevMode {
    */
   private lawsOn(personId: string, householdId: string) {
     const api = this.api;
-    const laws = has(this.core, LAWS_MODULE_ID)
-      ? api.moduleState(LAWS_MODULE_ID).table("laws")
-      : null;
+    const hasLaws = has(this.core, LAWS_MODULE_ID);
     const reached = reachOn(api, personId).map((row) => {
-      const law = laws?.get(row.lawId) as unknown as LawRowInput | undefined;
+      const law = (hasLaws
+        ? lawRowById(api, row.lawId)
+        : undefined) as unknown as LawRowInput | undefined;
       return {
         ...row,
         law: law
@@ -2777,9 +3039,7 @@ export class DevMode {
           )
         : [],
       budgets: budgetView(this.core, this.player?.personId ?? "").governments,
-      prices: has(this.core, "place-prices")
-        ? api.moduleState("place-prices").table("rules").rows()
-        : [],
+      prices: placePriceRules(api),
       news: newsItems(this.core)
         .filter((row) => row.date >= from)
         .slice(0, 200),
@@ -2791,21 +3051,28 @@ export class DevMode {
   /**
    * Laws other states' legislatures changed, by the year they passed: how many
    * and in how many states, with the law rows (each keeps what carried it onto
-   * its session's agenda). Read from the laws engine's rows.
+   * its session's agenda). Read from the laws engine's history.
    */
   otherStatesByYear() {
     if (!has(this.core, "core2-laws-v1")) return [];
     const byYear = new Map<string, { ids: string[]; states: Set<string> }>();
-    for (const row of this.api
-      .moduleState("core2-laws-v1")
-      .table("laws")
-      .rows() as unknown as {
+    // The law rows as the laws engine's history tells them (`law.statute`),
+    // each opened by its id.
+    const rows = historyOf(
+      this.core,
+      { nation: true },
+      { kinds: [LAW_STATUTE] },
+    ).flatMap((event) => {
+      const row = lawRowById(this.api, event.facts?.lawId ?? "");
+      return row ? [row] : [];
+    }) as unknown as {
       id: string;
       jurisdiction: string;
       /** The day the row was written: the day it passed. */
       retrieved?: string;
       terms?: { session?: unknown };
-    }[]) {
+    }[];
+    for (const row of rows) {
       if (typeof row.terms?.session !== "string" || row.jurisdiction === "US")
         continue;
       const year = String(row.retrieved ?? "").slice(0, 4);

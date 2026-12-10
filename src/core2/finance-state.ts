@@ -1,4 +1,3 @@
-import { refreshOfficeStaff } from "./civic-inputs";
 import { verifyCurrentWorkPayrollGroup } from "./work-payroll-cash";
 import {
   countedWagesEarned,
@@ -6,9 +5,14 @@ import {
   supplierBillsOwedTo,
 } from "./modules/residents";
 /** Conserving finance writers. Estimates never credit the authoritative cash ledger. */
-import { countedJobsOf } from "./residents-economy";
+import { countedJobsOf } from "./modules/residents";
 import { admitEverydayPurchase, isEverydayPurchase } from "./cost-of-living";
-import { ageOnDate, makeIsoDate, daysBetweenText } from "./kernel/dates";
+import {
+  ageOnDate,
+  makeIsoDate,
+  daysBetweenText,
+  lastDayOfMonth,
+} from "./kernel/dates";
 import { projectSalesReceiptBudgetPool } from "./finance-sales-budgets";
 import { webFactorFor } from "./outcome-web-reach";
 import { traceWebPriceLaws } from "./modules/outcome-web";
@@ -47,6 +51,7 @@ import type {
   PersonState,
   Source,
 } from "./types";
+import { endClosedEmployerJob } from "./job-lifecycle";
 
 export function emptyFinanceRuntime(at: string): FinanceRuntime {
   return {
@@ -287,9 +292,7 @@ export function financeNextDate(
   const day = billingDay ?? date.getUTCDate();
   const year = date.getUTCFullYear(),
     month = date.getUTCMonth() + months;
-  const last = new Date(
-    Date.UTC(year, month + p("one"), p("zero")),
-  ).getUTCDate();
+  const last = lastDayOfMonth(year, month + p("one"));
   const next = new Date(Date.UTC(year, month, Math.min(day, last)))
     .toISOString()
     .split("T")[p("zero")]!;
@@ -1826,34 +1829,8 @@ function windDownEmployer(
   book.closingReasonKey = reasonKey;
   closure.creditLines = closeCreditLines(core, api, closure);
   removeIndex(core.finance.reviewsDueAt, book.nextReviewedAt, organizationId);
-  for (const jobId of endedJobIds) {
-    const job = core.jobs.get(jobId)!;
-    job.endsAt = core.date;
-    refreshOfficeStaff(core, job.organizationId);
-    const actor = core.people.get(job.personId)!;
-    if (actor.jobId === jobId) delete actor.jobId;
-    for (const commitmentId of core.work.commitmentsByPerson.get(actor.id) ??
-      []) {
-      const commitment = core.work.commitments.get(commitmentId)!;
-      if (commitment.jobId !== jobId) continue;
-      commitment.endsAt = core.date;
-      const residues = core.work.byPeriodResidue.get(commitment.periodDays);
-      for (const [residue, ids] of residues ?? []) {
-        ids.delete(commitmentId);
-        if (!ids.size) residues!.delete(residue);
-      }
-      if (residues && !residues.size)
-        core.work.byPeriodResidue.delete(commitment.periodDays);
-      actor.goals.delete(`work:${commitment.id}`);
-    }
-    api.observe(actor.id, {
-      key: `job:${jobId}:status`,
-      value: "ended",
-      learnedAt: core.date,
-      sourceId: sourceReceiptId,
-      access: "self",
-    });
-  }
+  for (const jobId of endedJobIds)
+    endClosedEmployerJob(core, api, jobId, sourceReceiptId);
   for (const id of core.finance.contractsByBusiness.get(organizationId) ?? []) {
     const row = core.finance.contracts.get(id)!;
     row.endedAt = core.date;

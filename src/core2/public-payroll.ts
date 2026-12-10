@@ -7,7 +7,7 @@
  */
 import { inCustody } from "./modules/justice";
 import { outsideLaborForce } from "./gov-rules/place-population";
-import { addDays, makeIsoDate } from "./kernel/dates";
+import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import { governmentPayrollTerms } from "./opening-payroll-calendar";
 import type { WorkPayrollCalendarInput } from "./work-pay-period";
 import { WORK_PATTERNS, type Weekday } from "./work-patterns";
@@ -19,8 +19,8 @@ import type {
   WorkCommitmentInput,
   WorkScheduleSlot,
 } from "./types";
-import { lawInForce } from "./modules/laws";
-import { publicPayFloorHourly } from "./public-pay-floor";
+import { lawInForce } from "./modules/laws-reads";
+import { publicPayFloorHourly } from "./laws-in-force";
 
 /** Hours a day in a public post's full-time week. */
 function postHoursPerDay(api: CoreAPI): number {
@@ -45,6 +45,22 @@ export function lineHourlyMinor(
     : Math.min(hourlyMinor, Math.floor(maxDailyMinor / postHoursPerDay(api)));
 }
 
+/**
+ * Whether a person can hold a public post today: alive, not in custody, and not
+ * living in a room outside the civilian labor force (an institution or
+ * barracks), by the jobs engine's rule. An appointer weighs only such people,
+ * so the post it fills is one the payroll can hold.
+ */
+export function canHoldPublicPost(api: CoreAPI, personId: string): boolean {
+  const c = api.state as CoreState;
+  const person = c.people.get(personId as PersonId);
+  return (
+    !!person?.alive &&
+    !inCustody(api, personId as PersonId) &&
+    !outsideLaborForce(c.households.get(person.householdId)?.quarters)
+  );
+}
+
 /** Puts a person on a government's payroll today; returns the job id, or null if the person or employer cannot take the post. */
 export function startPublicJob(
   api: CoreAPI,
@@ -62,16 +78,12 @@ export function startPublicJob(
   },
 ): string | null {
   const c = api.state as CoreState;
-  const person = c.people.get(input.personId);
-  // Nobody in custody or in a room outside the civilian labor force (an
-  // institution or barracks) holds a public post, by the jobs engine's rule.
   if (
-    !person?.alive ||
-    inCustody(api, input.personId) ||
-    outsideLaborForce(c.households.get(person.householdId)?.quarters) ||
+    !canHoldPublicPost(api, input.personId) ||
     !c.organizations.has(input.employerId)
   )
     return null;
+  const person = c.people.get(input.personId as PersonId)!;
   // A person who holds a post again after leaving it starts a new job under a
   // new id; a job still open for the post is theirs as it stands.
   const base = `job:public:${input.post}:${input.personId}`;
@@ -308,8 +320,7 @@ function publicOfficeBasis(api: CoreAPI, employerId: string): Basis {
   const pattern = WORK_PATTERNS["public-office"];
   const shift = pattern.shifts[0]!;
   const startsAt = addDays(makeIsoDate(api.state.date), 1);
-  const weekday = (offset: number) =>
-    new Date(`${addDays(startsAt, offset)}T12:00:00Z`).getUTCDay();
+  const weekday = (offset: number) => weekdayOf(addDays(startsAt, offset));
   const days = api.parameter("daysPerWeek");
   const slots: WorkScheduleSlot[] = [];
   for (let offset = 0; offset < days; offset += 1)

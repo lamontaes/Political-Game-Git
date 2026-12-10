@@ -11,19 +11,21 @@
  *
  * Realistic, not real (owner, Oct 27): every world opens on its own 2024. One
  * national swing and each state's own move every place's two-party share,
- * each state's votes cast move by the world's turnout, and the town's citizen
- * share is drawn around its survey figure, all once per world from its seed.
+ * each state's votes cast move by the world's turnout, all once per world
+ * from its seed. The town's adults and its citizen share come from its own
+ * century (`town-century.ts`).
  * The eligible voters stay the people who live there, so a world's turnout
  * differs from the published one.
  */
 import { shareValue } from "./shares";
+import { seededUnit } from "./seeded";
 import COUNTY_PRESIDENTIAL from "./data/county-presidential-2024.json" with { type: "json" };
-import PLACE_CITIZENSHIP from "./data/place-citizenship-2024.json" with { type: "json" };
+import { placePopulation } from "./gov-rules/place-population";
+import { stateTownsSummary, townCentury } from "./town-century";
 import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import delegates from "../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import { nationalParty, partySide } from "./appointments";
 import partyCounts from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
-import { bookkeeping } from "./bookkeeping";
 import { campaignParameter } from "./campaign-data";
 import {
   LEGISLATIVE_RESULTS_CITATION,
@@ -34,13 +36,12 @@ import { parameter } from "./parameters";
 import { corePlaceByKey, corePlaceStateIdentities } from "./place-lookup";
 import { placeCountyPopulationShares, placeStateKey } from "./place-map";
 import { lazyValue, readJsonData } from "./reference/lazy-data";
-import { worldOffsetUnit, worldRate } from "./world-draw";
+import { worldOffsetUnit } from "./world-draw";
 import {
   centuryCongressRoster,
   centuryDistrictLean,
   centuryStateShare,
   centuryLegislatureRoster,
-  historyMode,
 } from "./electorate-century";
 
 /** A place counted coarsely: how many may vote there and where it leans. */
@@ -173,51 +174,35 @@ export function cpsRegistered(usps: string, band?: string): number | null {
   return registered === undefined ? null : registered / 100;
 }
 
-/** Shares already worked out, per place, state and seed (play only). */
-const citizenShares = new Map<string, number>();
-
 /**
- * The town's citizen share of adults: its ACS 2020-2024 count, blended with
- * its state's CPS share so a small place's noisy sample leans on its state.
+ * The town's citizen share of adults, as its own century left it: who
+ * arrived from abroad, who was born there and who naturalized
+ * (`town-century.ts`). Outside a town, its state's towns together.
  */
 export function citizenShareOf(
   placeKey: string | undefined,
   usps: string,
   seed: string,
 ): number {
-  // In play the tables and registry never change, so each share is worked
-  // out once; bookkeeping recomputes it, as `parameter` re-reads its registry.
-  const play = !bookkeeping();
-  const key = play ? JSON.stringify([placeKey ?? null, usps, seed]) : "";
-  if (play) {
-    const known = citizenShares.get(key);
-    if (known !== undefined) return known;
-  }
-  // This world's share, drawn around the survey's (realistic, not real).
-  const share = worldRate(
-    publishedCitizenShareOf(placeKey, usps),
-    seed,
-    `citizenship:${placeKey ?? usps}`,
-    "worldCitizenShareSpreadShare",
-  );
-  if (play) citizenShares.set(key, share);
-  return share;
+  const geoid = placeKey ? corePlaceByKey(placeKey)?.sourceGeoid : undefined;
+  if (geoid && placePopulation(geoid, seed) !== null)
+    return townCentury(geoid, seed).adultCitizenShare;
+  return stateTownsSummary(`US-${usps}`, seed)?.adultCitizenShare ?? 1;
 }
 
-/** The survey's citizen share of the town's adults (calibration only). */
-export function publishedCitizenShareOf(
-  placeKey: string | undefined,
+/**
+ * The town's eligible voters: its adults at its citizen share, both from its
+ * own century. Null where the place is no town.
+ */
+export function townEligibleVoters(
+  placeKey: string,
   usps: string,
-): number {
-  const state = cpsTurnout(usps)?.citizenShare ?? 1;
-  const own = placeKey
-    ? (
-        PLACE_CITIZENSHIP.byPlace as unknown as Record<string, [number, number]>
-      )[placeKey]
-    : undefined;
-  if (!own) return state;
-  const prior = parameter("citizenShareStatePriorAdults");
-  return (own[0] + prior * state) / (own[1] + prior);
+  seed: string,
+): number | null {
+  const geoid = corePlaceByKey(placeKey)?.sourceGeoid;
+  if (!geoid || placePopulation(geoid, seed) === null) return null;
+  const town = townCentury(geoid, seed);
+  return town.adults * citizenShareOf(placeKey, usps, seed);
 }
 
 /**
@@ -353,10 +338,9 @@ export function statePlaces(
   territoryEligible?: number,
 ): readonly ElectoratePlace[] {
   const published = publishedStatePlaces(usps, seed, territoryEligible);
-  // In a world whose day one is the century's, the state stands where the century's last count
-  // left it: every place moves by one shift, keeping how its places differ from each other.
-  const target =
-    historyMode(seed) === "century" ? centuryStateShare(seed, usps) : undefined;
+  // The state stands where the century's last count left it: every place moves by one shift,
+  // keeping how its places differ from each other.
+  const target = centuryStateShare(seed, usps);
   if (target === undefined || !published.length) return published;
   const key = `${seed}|${usps}|${territoryEligible ?? ""}`;
   const hit = centuryPlaceCache.get(key);
@@ -484,15 +468,15 @@ export function stateRightShare(usps: string, seed: string): number | null {
  * winner carried, so that the same holder standing again with the opening's
  * inputs lands on 2024. A seat no one contested in 2024 leans like its
  * state's typical district toward the winner by the typical margin, sized as
- * the state's average district. In a world whose day one is the century's, it
- * stands where the century left it (`fromCentury`).
+ * the state's average district. It stands where the century left it
+ * (`fromCentury`).
  */
 export function housePlace(
   usps: string,
   code: string,
   seed: string,
 ): ElectoratePlace | null {
-  const key = `${seed}|${historyMode(seed)}|${usps}-${code}`;
+  const key = `${seed}|${usps}-${code}`;
   if (!houseCache.has(key))
     houseCache.set(
       key,
@@ -677,6 +661,55 @@ export function countyPlaceOfWorld(world: {
   return countyOf(world)?.jurisdictionId ?? null;
 }
 
+/**
+ * The party holding each seat of a by-party town body on day one, from the
+ * town's own lean (`rightShare`, its county's row in the same count the state
+ * places read; the state's where the world records no county). The body splits
+ * as the town's voters do: the right party takes the seats in the proportion
+ * the lean says, rounded to whole seats, so the mix slides with the lean and no
+ * seat flips at a line. Which seat each party holds is a seeded order of the
+ * seats (who exists, not what anyone decides). The roster's own names for the
+ * two sides, as `heldInWorld` names them. Null for every seat where no lean is
+ * known.
+ */
+export function townBodyParties(
+  seed: string,
+  rightShare: number | null,
+  seatIds: readonly string[],
+): (string | null)[] {
+  if (rightShare === null) return seatIds.map(() => null);
+  const right = Math.round(rightShare * seatIds.length);
+  const order = seatIds
+    .map((id, index) => ({
+      index,
+      key: seededUnit(seed, `${id}:town-party-order`),
+    }))
+    .sort((x, y) => x.key - y.key || x.index - y.index);
+  const parties: (string | null)[] = seatIds.map(() => null);
+  order.forEach(({ index }, rank) => {
+    parties[index] = rosterLabel(rank < right ? 1 : -1);
+  });
+  return parties;
+}
+
+/** The right-party share of the county a town lies in, else its state's; null where neither is read. */
+export function townRightShare(input: {
+  seed: string;
+  placeMetadata?: Readonly<Record<string, unknown>>;
+}): number | null {
+  const placeKey = input.placeMetadata?.placeKey as string | undefined;
+  const usps = placeStateKey(placeKey ?? "")?.slice(3);
+  if (!usps) return null;
+  const countyId = countyPlaceIdOf(
+    input.placeMetadata?.countyNames as string | undefined,
+    usps,
+  );
+  const county = countyId
+    ? statePlaces(usps, input.seed).find((row) => row.id === countyId)
+    : undefined;
+  return county?.rightShare ?? stateRightShare(usps, input.seed);
+}
+
 /** A state's 2024 Republican two-party share for president, as published. */
 function publishedStateRight(usps: string): number | null {
   const state = CAL.presidentialByState.find((s) => s.stateUsps === usps);
@@ -849,12 +882,10 @@ export function congressSeatKeys(stateKey: string): readonly string[] {
 /**
  * This world's roster of the legislatures and Congress: each seat's holder by
  * `worldSeatParty`'s rule, and each chamber's party counts moved by its seats
- * that changed hands. Built once per world. Congress is the century's (electorate-century.ts)
- * unless the world chose today's real record.
+ * that changed hands. Built once per world. Congress is the century's (electorate-century.ts).
  */
 export function worldRoster(seed: string): typeof ROSTER {
-  // One roster per world and per where its day one comes from (the century or today's record).
-  const cacheKey = `${seed}|${historyMode(seed)}`;
+  const cacheKey = seed;
   const known = rosters.get(cacheKey);
   if (known) return known;
   const fromCentury = centuryCongressRoster(seed);

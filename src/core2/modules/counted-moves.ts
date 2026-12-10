@@ -19,6 +19,7 @@
  * state's counts.
  */
 import { taxIndexOf } from "../tax-index";
+import { householdStatusRow } from "../housing-reads";
 import { placeStateKey } from "../place-map";
 import { createStableId, stableHash } from "../kernel/ids";
 import moveRows from "../data/moves/parameters.json" with { type: "json" };
@@ -31,8 +32,8 @@ import {
   countryAbroadArrivals,
   countryFlowsIn,
   countryStateMonth,
-  countryStates,
 } from "./macro";
+import { latestMacroMonthId } from "../macro-reads";
 import { regionalLevel, regionalRegistered } from "./regional";
 import type { LawInForceAnswer } from "../laws-in-force";
 import { ageOn, type CountedHousehold } from "../counted-groups";
@@ -46,6 +47,7 @@ import { webFactorFor, type Subject } from "../outcome-web-reach";
 import {
   admitCountedHousehold,
   countedParameter,
+  bringUnplacedPay,
   departCountedHousehold,
   householdIncome,
   residentsRuntime,
@@ -55,6 +57,8 @@ import {
 import type { ResidentHouseholdRecord } from "../residents";
 import type { ModuleRow } from "../module-data";
 import { registerWorldMapPart } from "../snapshot";
+import { coreAPI } from "../state";
+import type { HistoryRow, HistorySource } from "../past";
 import type {
   CoreAPI,
   CoreModule,
@@ -66,8 +70,13 @@ import type {
   PlaceId,
   Source,
 } from "../types";
-
-export const COUNTED_MOVES_MODULE_ID = "core2-counted-moves-v1";
+import {
+  COUNTED_MOVES_MODULE_ID,
+  TABLE,
+  countedMoves,
+} from "../counted-moves-reads";
+export { COUNTED_MOVES_MODULE_ID, countedMoves } from "../counted-moves-reads";
+import { allCountryStates } from "../macro-reads";
 
 /** The living members of a counted household who keep their own records: people returned to the counts earlier. */
 function returnedMembersOf(
@@ -84,7 +93,6 @@ function returnedMembersOf(
   return out;
 }
 
-const TABLE = "moves";
 const PULLS_TABLE = "pulls";
 
 /** Where newcomers from outside the country are from, in an arrival's key. */
@@ -103,7 +111,6 @@ const STATES = (
       string,
       {
         usps: string;
-        rppPct: Record<string, number>;
         perCapitaIncome: number | null;
         population: number;
       }
@@ -173,6 +180,8 @@ export interface Runtime {
   serial: number;
   /** After-tax real income by state and wage, for this month (cleared each month). */
   netCache: Map<string, number>;
+  /** Each state's price level this month (nation = 100), read once from the country tier. */
+  priceCache: Map<string, number>;
 }
 const runtimes = new WeakMap<CoreState, Runtime>();
 registerWorldMapPart("core2-counted-moves", runtimes);
@@ -182,11 +191,29 @@ const orderHashes = new WeakMap<
   { seed: string; byId: Map<string, string> }
 >();
 
-/** A state's regional price level (nation = 100), latest year. */
-function priceLevel(fips: string): number {
-  const rpp = STATES[fips]?.rppPct ?? {};
-  const year = Object.keys(rpp).sort().pop();
-  return year ? rpp[year]! : 100;
+/**
+ * A state's price level (nation = 100) in this world now: the country tier's
+ * own prices for the state (its opening level times how far its prices have
+ * moved since) against the people-weighted mean of the states'. A world
+ * without the national economy has no state prices of its own: the nation's.
+ */
+function priceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
+  if (!rt.priceCache.size) {
+    const states = allCountryStates(api);
+    const of = (state: (typeof states)[number]) =>
+      state.priceLevel * state.prices;
+    let people = 0,
+      weighted = 0;
+    for (const state of states) {
+      const adults = state.cells.reduce((sum, cell) => sum + cell.people, 0);
+      people += adults;
+      weighted += of(state) * adults;
+    }
+    if (weighted > 0)
+      for (const state of states)
+        rt.priceCache.set(state.fips, (100 * of(state) * people) / weighted);
+  }
+  return rt.priceCache.get(fips) ?? 100;
 }
 
 /**
@@ -194,13 +221,13 @@ function priceLevel(fips: string): number {
  * toward housing by what a renter spends on it over what every household does
  * (BEA's housing component of the regional price parities).
  */
-function renterPriceLevel(fips: string): number {
+function renterPriceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
   const row = (
     rppHousing as unknown as {
       byFips: Record<string, { allItems: number; housing: number }>;
     }
   ).byFips[fips];
-  const all = priceLevel(fips);
+  const all = priceLevel(api, rt, fips);
   if (!row) return all;
   const tilt =
     countedParameter("countedMovesRenterHousingWeight") -
@@ -228,13 +255,14 @@ function stateIncomeTax(
       usps === rt.townState
         ? lawInForce(api, "income-tax")
         : stateLawInForce(api, `US-${usps}`, "income-tax");
-  // A world without the laws module reads the research's starting law by the
+  // A world without the laws module reads the law it opened with by the
   // same rule, on today's date (never a table of its own).
   else
-    answer = startingLawReader(core.date, core.startedAt)(
-      `US-${usps}`,
-      "income-tax",
-    );
+    answer = startingLawReader(
+      core.seed,
+      core.date,
+      core.startedAt,
+    )(`US-${usps}`, "income-tax");
   const lines = withholdingFor({
     paidMinor: Math.round(wages * 100),
     periodDays: 365,
@@ -255,12 +283,9 @@ function stateIncomeTax(
 export function stateUnemployment(api: CoreAPI): Map<string, number> {
   const out = new Map<string, number>();
   if (!api.state.modules.has("macro")) return out;
-  const latest = (
-    api.moduleState("macro").table("state").get("macro:state") as
-      { latestMonth?: string } | undefined
-  )?.latestMonth;
+  const latest = latestMacroMonthId(api);
   if (!latest) return out;
-  for (const state of countryStates(api)) {
+  for (const state of allCountryStates(api)) {
     const row = countryStateMonth(api, state.fips, latest);
     if (row) out.set(state.usps, row.unemploymentPct);
   }
@@ -280,7 +305,12 @@ function netIncome(
   if (value === undefined) {
     value =
       Math.max(1, wages - stateIncomeTax(api, rt, usps, wages)) /
-      ((renter ? renterPriceLevel : priceLevel)(FIPS_OF.get(usps) ?? "") / 100);
+      ((renter ? renterPriceLevel : priceLevel)(
+        api,
+        rt,
+        FIPS_OF.get(usps) ?? "",
+      ) /
+        100);
     rt.netCache.set(key, value);
   }
   return value;
@@ -386,6 +416,7 @@ export function runtimeOf(api: CoreAPI): Runtime | undefined {
     roomRelease: new Map(),
     serial: 0,
     netCache: new Map(),
+    priceCache: new Map(),
   };
   viewStates(api, rt);
   rt.restShare = openingRestShare(core, rt.townState);
@@ -434,7 +465,6 @@ function holdsOf(
 }
 
 /** The housing engine's module id (kept here so the moves engine does not import housing). */
-const HOUSING_MODULE = "housing";
 /** How the housing engine's eviction case ids begin (`eviction:<lease>:<date>`). */
 const EVICTION_CASE_PREFIX = "eviction:";
 
@@ -448,9 +478,8 @@ const EVICTION_CASE_PREFIX = "eviction:";
  * rate of leaving for as long as it is without a home.
  */
 function pushesOf(api: CoreAPI, h: CountedHousehold): Record<string, number> {
-  if (h.tenure !== "none" || !api.state.modules.has(HOUSING_MODULE)) return {};
-  const status = api.moduleState(HOUSING_MODULE).table("statuses").get(h.id) as
-    { caseId?: string } | undefined;
+  if (h.tenure !== "none") return {};
+  const status = householdStatusRow(api, h.id);
   if (!status?.caseId?.startsWith(EVICTION_CASE_PREFIX)) return {};
   // stopgapId: SG-WORLD-counted-evicted-push-rate
   return { evicted: MOVES.movesEvictedPull!.value };
@@ -755,6 +784,7 @@ function month(api: CoreAPI): void {
   const date = api.state.date;
   const adultAge = api.parameter("votingAge");
   rt.netCache.clear();
+  rt.priceCache.clear();
   // This month's states and movers, from the country tier.
   viewStates(api, rt);
   if (!rt.states.size) return;
@@ -1506,7 +1536,18 @@ function arrivals(
           (band < 0 || byBand[b]! > byBand[band]!)
         )
           band = b;
-      const shapes = band < 0 ? here.all : here.byBand[band]!;
+      const allShapes = band < 0 ? here.all : here.byBand[band]!;
+      // Prefer a household whose members are all in age bands still due, so
+      // an arrival does not deepen an already over-drawn age band.
+      const fitting = allShapes.filter((h) =>
+        store
+          .countedMembers(h)
+          .every(
+            (m) =>
+              byBand[coarseIndex(ageOn(store.born[m]!, date), adultAge)]! > 0,
+          ),
+      );
+      const shapes = fitting.length ? fitting : allShapes;
       // The origin most due at that age, else at any age.
       let origin: string | undefined;
       let most = 0;
@@ -1562,6 +1603,8 @@ function arrivals(
       // Working-age newcomers share the place's unplaced workers at its rate.
       rates ??= unplacedRates(residents, date);
       h.unplacedWorkers = jobShare(residents, h, rates, date);
+      // The pay of those workers joins the place's pool, as the leavers' came off it.
+      bringUnplacedPay(core, record.household.id);
       rt.serial++;
       api
         .moduleState(COUNTED_MOVES_MODULE_ID)
@@ -1597,11 +1640,12 @@ function arrivals(
 }
 
 /**
- * Each counted place's working-age people without an open job, as a share in
- * points, against the counted places' together (working-age people
- * weighted): above zero where work is scarcer than in the places around it.
+ * Each counted place's working-age people without work (neither an open job
+ * row nor a share of the household's unplaced workers), as a share in points,
+ * against the counted places' together (working-age people weighted): above
+ * zero where work is scarcer than in the places around it.
  */
-function withoutWorkPoints(
+export function withoutWorkPoints(
   residents: ResidentsRuntime,
   date: string,
 ): Map<PlaceId, number> {
@@ -1613,16 +1657,24 @@ function withoutWorkPoints(
   for (const h of store.liveHouseholds()) {
     if (h.quarters) continue;
     const weight = store.weightOf(h);
+    const held = new Set(
+      h.jobs.filter((j) => j.endsAt === undefined).map((j) => j.personId),
+    );
     let n = 0;
+    let free = 0;
     for (const m of store.countedMembers(h)) {
       const a = ageOn(store.born[m]!, date);
-      if (a >= from && a < below) n++;
+      if (a >= from && a < below) {
+        n++;
+        if (!held.has(store.ids[m]!)) free++;
+      }
     }
     if (!n) continue;
+    const withoutWork = free - (h.unplacedWorkers ?? 0);
     working.set(h.placeId, (working.get(h.placeId) ?? 0) + n * weight);
     without.set(
       h.placeId,
-      (without.get(h.placeId) ?? 0) + openWorkers(residents, h, date) * weight,
+      (without.get(h.placeId) ?? 0) + withoutWork * weight,
     );
   }
   let all = 0,
@@ -2035,25 +2087,43 @@ export function drawnResident(
  * A person drawn like a counted adult of the town aged between `ages` (inclusive): the first such
  * counted member of the place's counts is the template, and `salt` gives the same person each
  * time. Null when the counts hold no adult of that age (nobody is drawn). Nothing is stored until
- * the record is admitted.
+ * the record is admitted. `placeId` is where the person is to live: the counts also hold the
+ * places around the town, so the template is that place's own where it counts anyone of that
+ * age, and otherwise one from around it, who moves into the place (a tiny town whose few people
+ * are all its own officials still fills its posts).
  */
 export function drawnAdult(
   api: CoreAPI,
   salt: string,
   ages: readonly [number, number],
+  placeId?: string,
 ): ResidentHouseholdRecord | null {
   const store = residentsRuntime(api.state as CoreState)?.store;
   if (!store) return null;
-  for (const household of store.households) {
-    for (const member of store.countedMembers(household)) {
-      const birth = store.born[member];
-      if (birth === undefined) continue;
-      const age = ageOn(birth, api.state.date);
-      if (age < ages[0] || age > ages[1]) continue;
-      return drawnResident(api, household.id, store.ids[member]!, salt);
+  const template = (only: string | undefined) => {
+    for (const household of store.households) {
+      if (only !== undefined && household.placeId !== only) continue;
+      for (const member of store.countedMembers(household)) {
+        const birth = store.born[member];
+        if (birth === undefined) continue;
+        const age = ageOn(birth, api.state.date);
+        if (age < ages[0] || age > ages[1]) continue;
+        return { household: household.id, member: store.ids[member]! };
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  const like =
+    (placeId !== undefined && template(placeId)) || template(undefined);
+  if (!like) return null;
+  const record = drawnResident(api, like.household, like.member, salt);
+  if (!record || placeId === undefined || record.household.placeId === placeId)
+    return record;
+  return {
+    ...record,
+    household: { ...record.household, placeId: placeId as PlaceId },
+    people: record.people.map((p) => ({ ...p, placeId: placeId as PlaceId })),
+  };
 }
 
 /** Each state's or territory's people as the moves engine last read them from the country tier. */
@@ -2077,20 +2147,6 @@ export function countedPull(
     .table(PULLS_TABLE)
     .get(groupId) as unknown as
     { moversPerMonth: number; byCause: Record<string, number> } | undefined;
-}
-
-/** The moves recorded so far, oldest first. */
-export function countedMoves(api: CoreAPI): readonly MoveRecord[] {
-  return (
-    api
-      .moduleState(COUNTED_MOVES_MODULE_ID)
-      .table(TABLE)
-      .rows() as unknown as MoveRecord[]
-  )
-    .slice()
-    .sort((a, b) =>
-      a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1,
-    );
 }
 
 /** The coarse people of a state or territory by age band (for proof and reach). */
@@ -2122,8 +2178,46 @@ export function takeCoarsePerson(
   return true;
 }
 
+/** A counted household's move, as the one history reader tells it: at the place it left, or the place it came to. */
+function moveHistory(row: MoveRecord): HistoryRow {
+  return {
+    id: row.id,
+    date: row.date as HistoryRow["date"],
+    life: "move",
+    what: row.direction,
+    record: `counted-move:${row.direction}`,
+    from: "played",
+    personIds: [],
+    withIds: [],
+    placeId: (row.direction === "in"
+      ? row.toPlace
+      : row.fromPlace) as HistoryRow["placeId"],
+    facts: {
+      householdId: row.householdId,
+      direction: row.direction,
+      fromPlace: row.fromPlace,
+      toPlace: row.toPlace,
+      people: String(row.people),
+    },
+  };
+}
+
+/**
+ * The counted households' moves in and out are a place's history, read by
+ * kind (`counted-move:in`, `counted-move:out`).
+ */
+const MOVES_HISTORY: HistorySource = {
+  id: COUNTED_MOVES_MODULE_ID,
+  rows(core, scope, ask) {
+    if (!("place" in scope || "state" in scope || "nation" in scope)) return [];
+    if (!ask.kinds?.some((kind) => kind.startsWith("counted-move:"))) return [];
+    return countedMoves(coreAPI(core)).map(moveHistory);
+  },
+};
+
 export const COUNTED_MOVES_MODULE: CoreModule = {
   id: COUNTED_MOVES_MODULE_ID,
+  history: MOVES_HISTORY,
   state: {
     schemaVersion: 1,
     tables: { [TABLE]: {}, [PULLS_TABLE]: {} },

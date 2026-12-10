@@ -1,15 +1,16 @@
 /**
  * The town's households before anyone in them is written out: each one's shape
- * from the town's Census household mix, and its members' ages from the
- * invented-person age table. Drawn from the world's seed, so the same
+ * from the town's household mix and its members' ages from the town's own
+ * people, both as this world's century left them (town-century.ts), inside
+ * the invented-person age table's window for each role. Drawn from the world's seed, so the same
  * household comes back every time. Ported from the old engine's town residents.
  */
 import { shareValue } from "./shares";
 import {
-  inventedPersonAge,
+  inventedPersonAgeBounds,
   inventedPersonBirthDate,
   type InventedPersonRole,
-} from "./gov-rules/invented-person-age";
+} from "./person-invented-age";
 import { birthCohortGivenName } from "./gov-rules/given-name-cohorts";
 import { DEFAULT_CORPUS_VERSION } from "./gov-rules/names-data";
 import {
@@ -24,6 +25,8 @@ import {
 } from "./household-mix";
 import type { EntityId, IsoDate } from "./kernel/brands";
 import { SeededRng } from "./kernel/rng";
+import { corePlaceByJurisdictionId } from "./place-lookup";
+import { townAgeDraw, townCentury } from "./town-century";
 
 export const TOWN_RESIDENTS_VERSION = "town-residents-v1";
 
@@ -31,6 +34,9 @@ export const TOWN_RESIDENTS_VERSION = "town-residents-v1";
 export interface TownWorld {
   readonly seed: string;
   readonly startedAt: IsoDate | string;
+  /** The world whose century the town's households are drawn from, where it
+   * differs from the seed of the draws themselves (core2/population.ts). */
+  readonly worldSeed?: string;
 }
 
 /** A resident as the town writes them out: a name, an identity, a birthday and a home. */
@@ -74,8 +80,12 @@ export function townHouseholdRng(seed: string, town: EntityId, index: number) {
   return new SeededRng(seed).fork(townHouseholdKey(town, index));
 }
 
-function pickShape(rng: SeededRng, town: EntityId): HouseholdShape {
-  const { shares } = householdMixForJurisdiction(town);
+function pickShape(
+  rng: SeededRng,
+  town: EntityId,
+  seed: string,
+): HouseholdShape {
+  const { shares } = householdMixForJurisdiction(town, seed);
   let point = rng.next();
   for (const [shape, share] of shares) {
     point -= share;
@@ -88,22 +98,37 @@ function pickShape(rng: SeededRng, town: EntityId): HouseholdShape {
  * Household `index` of the town: its shape and its members' ages. Cheap.
  * `shape` sets the household's shape instead of drawing it from the town's
  * mix (the opening's household for the player's cohort, core2/population.ts).
+ * `worldSeed` names the world whose century the shape and ages come from,
+ * where the draws use a seed of their own.
  */
 export function townHouseholdSkeleton(
   seed: string,
   town: EntityId,
   index: number,
   shape?: HouseholdShape,
+  worldSeed: string = seed,
 ): TownHouseholdSkeleton {
   const rng = townHouseholdRng(seed, town, index);
-  shape ??= pickShape(rng.fork("shape"), town);
+  shape ??= pickShape(rng.fork("shape"), town, worldSeed);
+  // Ages are drawn from the town's own people as its century left them,
+  // inside each role's window (generation of who exists).
+  const geoid = corePlaceByJurisdictionId(town)?.sourceGeoid;
+  const century = geoid ? townCentury(geoid, worldSeed) : null;
+  const ageIn = (draw: SeededRng, youngest: number, oldest: number) =>
+    century
+      ? townAgeDraw(century, draw.next(), draw.next(), youngest, oldest)
+      : draw.integer(youngest, oldest + 1);
   const members: SkeletonMember[] = [];
   const push = (age: number) => {
     members.push({ age, role: "adult" });
     return age;
   };
-  const adult = (n: number, role: InventedPersonRole) =>
-    push(inventedPersonAge(rng.fork(`age:${n}`), role));
+  const adult = (n: number, role: InventedPersonRole) => {
+    const bounds = inventedPersonAgeBounds(role);
+    return push(
+      ageIn(rng.fork(`age:${n}`), bounds.minimum, bounds.maximumExclusive - 1),
+    );
+  };
   if (shape === "alone") adult(0, "household-adult-alone");
   else if (shape === "housemates") {
     adult(0, "household-housemate");
@@ -126,9 +151,11 @@ export function townHouseholdSkeleton(
       const youngest = Math.max(0, head - 45);
       for (let c = 0; c < children; c += 1)
         members.push({
-          age: rng
-            .fork(`child-age:${c}`)
-            .integer(youngest, Math.min(17, head - 20) + 1),
+          age: ageIn(
+            rng.fork(`child-age:${c}`),
+            youngest,
+            Math.min(17, head - 20),
+          ),
           role: "child",
         });
     }
@@ -167,7 +194,7 @@ export function townHouseholdPeople(
   return namedMembers(
     world,
     town,
-    townHouseholdSkeleton(world.seed, town, index, shape),
+    townHouseholdSkeleton(world.seed, town, index, shape, world.worldSeed),
     corpusVersion,
   );
 }

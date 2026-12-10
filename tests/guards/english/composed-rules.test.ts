@@ -14,7 +14,7 @@ import {
   type ComposedSample,
   type ComposedText,
 } from "../../../src/english/composed-text";
-import type { LineRulesFile } from "../../../src/english/line-rules";
+import type { LineRulesFile } from "../../../scripts/english/line-rules";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
 import checksData from "../../../data/english/composed-checks.json";
 import baseline from "./composed-baseline.json";
@@ -96,11 +96,153 @@ const talk = (
   extra: Partial<ComposedText> = {},
 ) => text("talk:home", lines, { speakerId, listenerId: PLAYER, ...extra });
 
+/** A text with the replies offered on each screen, by screen. */
+const offering = (
+  own: ComposedText,
+  offered: readonly (readonly string[])[],
+): ComposedText => ({
+  ...own,
+  screens: own.screens.map((screen, at) => ({
+    ...screen,
+    offered: offered[at] ?? [],
+  })),
+});
+/** A scene's tree as the read loop measured it. */
+const shaped = (stakes: number, fewestReplies: number, close?: string) => ({
+  scene: {
+    typeKey: "party-recruit",
+    purpose: "ask-to-run",
+    stakes,
+    fewestReplies,
+    playedReplies: fewestReplies,
+    ...(close ? { close } : {}),
+  },
+});
+const boxes = (count: number) =>
+  Array.from({ length: count }, (_, at) => [
+    `Box ${at + 1} says the council's work goes on.`,
+  ]);
+
 /** For each check: a sample whose last text must break it, and one whose last text must not. */
 const FIXTURES: Record<
   string,
   { catches: ComposedSample; spares: ComposedSample; breaksAt?: number[] }
 > = {
+  "scene-goes-on-when-it-matters": {
+    catches: sampleOf(
+      text(
+        "scene",
+        [["The party needs someone on the ballot. Will you run?"]],
+        {
+          ...shaped(3, 1),
+        },
+      ),
+    ),
+    spares: sampleOf(
+      text(
+        "scene",
+        [["The party needs someone on the ballot. Will you run?"]],
+        {
+          ...shaped(3, 2),
+        },
+      ),
+      text("scene", [["Got a minute for the bake sale?"]], {
+        ...shaped(1, 1),
+      }),
+    ),
+  },
+  "reply-as-long-as-graded-good": {
+    catches: sampleOf(
+      offering(text("scene", [["Will you run?"]]), [["No.", "Why me?"]]),
+      text("scene", [["Then it's settled."]], { ...shaped(3, 2, "See you.") }),
+    ),
+    spares: sampleOf(
+      offering(
+        text("scene", [["Will you run?"]], {
+          ...shaped(3, 2, "I won't forget this."),
+        }),
+        [["Why me?", "Let me talk it over with my family first."]],
+      ),
+    ),
+  },
+  "no-bare-yes-or-no": {
+    catches: sampleOf(
+      offering(text("scene", [["Will you run?"]]), [["Yes.", "Why me?"]]),
+      text("talk:home", [[["sis", "No."]]]),
+    ),
+    spares: sampleOf(
+      offering(text("scene", [["Will you run?"]]), [
+        ["Yes, if the county party backs me."],
+      ]),
+    ),
+  },
+  "sentence-connects": {
+    catches: sampleOf(
+      text("scene", [
+        [
+          [
+            "sis",
+            "They loved you up there. What do you need from us this week?",
+          ],
+        ],
+      ]),
+    ),
+    spares: sampleOf(
+      text("scene", [
+        [["sis", "The council meets Tuesday. I'll be at that meeting."]],
+      ]),
+      text("scene", [[["sis", "Do you want the seat? Then file for it."]]]),
+      text("scene", [
+        [
+          [
+            "sis",
+            "No. A law-abiding adult shouldn't need a permission slip to protect their family.",
+          ],
+        ],
+      ]),
+      text("scene", [
+        [
+          "A stamp comes down hard on the first page. Arthur slides the folder back across the counter.",
+        ],
+      ]),
+      text("scene", [
+        [["sis", "The filing fee is due Friday. The fee covers the ballot."]],
+      ]),
+    ),
+  },
+  "speaker-said-first": {
+    catches: sampleOf(
+      text(
+        "scene",
+        [
+          [
+            [
+              "sis",
+              "Maybe you tell one small story about Sam, and let the room supply the rest.",
+            ],
+          ],
+        ],
+        { speakerId: "sis" },
+      ),
+    ),
+    spares: sampleOf(
+      text("narration", [["Nora catches you on the porch after supper."]]),
+      text(
+        "scene",
+        [[["sis", "Maybe you tell one small story about Sam at the service."]]],
+        { speakerId: "sis" },
+      ),
+      text(
+        "scene",
+        [[["dad", "I'm Owen Rivers, from the county party. Got a minute?"]]],
+        { speakerId: "dad" },
+      ),
+    ),
+  },
+  "address-parts-in-range": {
+    catches: sampleOf(text("speech:president", boxes(5))),
+    spares: sampleOf(text("speech:president", boxes(12))),
+  },
   "no-capital-after-comma": {
     catches: sampleOf(
       text("speech:governor", [
@@ -506,6 +648,18 @@ const FIXTURES: Record<
       ]),
     ),
   },
+  "narration-not-opening-on-the-clock-or-date": {
+    catches: sampleOf(
+      text("scene", [["It's January 2025. Washington has a new President."]]),
+      text("scene", [["Late in the morning on January 21st, you knock."]]),
+    ),
+    spares: sampleOf(
+      text("scene", [
+        ["It's the evening of January 20. The news replays the noon speech."],
+      ]),
+      text("scene", [["Late in the morning, you knock."]]),
+    ),
+  },
   "no-catalog-name-in-speech": {
     catches: sampleOf(
       talk("sis", [
@@ -595,9 +749,13 @@ describe("composed rules: the registry and the rule rows", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("a composed rule reports and pulls no bank line: it is a sample with a note", () => {
+  it("a composed rule reports and pulls no bank line: it is a sample with a note, or enforced over the reply sets", () => {
     for (const rule of composed) {
-      expect(rule.status, rule.id).toBe("sample");
+      // no-non-replies is enforced where composed-reply-sets.test.ts reads
+      // every reply play can offer; the others report.
+      expect(rule.status, rule.id).toBe(
+        rule.id === "no-non-replies" ? "enforced" : "sample",
+      );
       expect(rule.note ?? "", rule.id).not.toBe("");
     }
   });

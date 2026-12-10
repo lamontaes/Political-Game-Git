@@ -18,9 +18,6 @@ export default tseslint.config(
       "desktop/private-controller/node_modules/**",
       "desktop/node_modules/**",
       "test-results/**",
-      // Proof receipts: each squad's verbatim evidence, kept as captured.
-      "docs/codex/effect-batches/**",
-      "docs/codex/law-audit/**",
     ],
   },
   eslint.configs.recommended,
@@ -35,6 +32,22 @@ export default tseslint.config(
     files: ["scripts/law-consequence-modules/generate-manifest.mjs"],
     languageOptions: {
       globals: {
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+  },
+  {
+    files: [
+      "scripts/cleanup/*.mjs",
+      "scripts/guards/no-doc-proof-images*.mjs",
+      "scripts/heavy/suite-times.mjs",
+      "scripts/move-tests.node-test.mjs",
+    ],
+    languageOptions: {
+      globals: {
+        Buffer: "readonly",
+        URL: "readonly",
         console: "readonly",
         process: "readonly",
       },

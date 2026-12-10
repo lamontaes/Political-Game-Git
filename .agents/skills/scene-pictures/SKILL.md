@@ -11,6 +11,8 @@ description: >
 
 # Giving a scene its picture
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **The rule (owner, Nov 14, 2026; `.agents/rules/scene-pictures.md`).** Every scene type is mapped to a picture in the one list. A scene with no fitting picture ships anyway on its fallback, with a line in the generated "pictures wanted" list. A missing picture never holds work back: pictures are generated later, and this step generates none and adds no image files.
 
 ## Where the list is

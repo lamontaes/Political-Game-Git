@@ -4,20 +4,18 @@
     "bill-paper": 3,
     "bring-it-up": 40,
     "calendar": 18,
-    "campaign-standing": 61,
+    "campaign-standing": 66,
     "choice-names": 60,
     "conversation": 1720,
-    "headlines": 387,
-    "journal": 336,
+    "headlines": 310,
+    "journal": 154,
     "meeting": 8,
-    "news": 695,
-    "newscast": 37,
+    "news": 563,
+    "newscast": 36,
     "notice": 1,
-    "opening-speech": 2231,
     "person-history": 611,
-    "scene-talk": 2571,
-    "scene-words": 444,
-    "speech-stages": 26
+    "scene-talk": 2611,
+    "scene-words": 444
   },
   "saysNothing": [],
   "unreachedConversation": [],
@@ -26,16 +24,13 @@
   "codeLines": {
     "src/bench/printed-words.ts": 2,
     "src/bench/progress.ts": 13,
-    "src/bench/start-life.mjs": 1,
-    "src/bench/verify.mjs": 3,
     "src/director/scene-talk.ts": 1,
     "src/english/composed-checks.ts": 1,
     "src/english/english-composition.ts": 2,
-    "src/english/grounded-english.ts": 2,
-    "src/english/speech-registers.ts": 1
+    "src/english/grounded-english.ts": 2
   },
   "dataHeldLines": {
-    "src/bench/data/controls.json": 624,
+    "src/bench/data/controls.json": 611,
     "src/bench/data/whole-figures.json": 3,
     "src/director/data/local-address.json": 1
   }

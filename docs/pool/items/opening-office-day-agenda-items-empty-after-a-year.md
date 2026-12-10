@@ -34,3 +34,5 @@ root: day-one-in-motion
 **Waits on.** Nothing.
 
 **Files.** src/core2/modules/office-day.ts; src/core2/player-warm-up.ts
+
+**Notes.** Evidence, Reader, R30, Dec 5, from Elections' E30: at La Plata, Maryland (2445750, world seed 5451adbe8e6dea9ce0c07a0c46f066e4d84fbd8a990bd45a0766b410a8372156) the council meeting of January 20, 2026 (meeting:office:gus2025:128034:council:2026-01-20) opens with a blank agenda, one year after the opening, after a talk had invited the player to it. Whether this table is why was not traced. The invitation itself is office-meeting-invitation-goes-out-for-an-empty-agenda-la-plata.

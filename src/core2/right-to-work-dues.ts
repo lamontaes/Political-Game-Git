@@ -2,7 +2,7 @@
  * Union dues under a right-to-work law, as the engine that sets them: a
  * right-to-work law ends the fees a union could require of the workers it
  * represents, so fewer pay it and the local's dues fall as membership does
- * (about four points of union membership over five years, Fortin, Lemieux and
+ * (a share of the local's members over five years, Fortin, Lemieux and
  * Lloyd, NBER 30098), phased in month by month; where the law is repealed
  * they rise by the same. Union locals live on the dues their members pay
  * (membership-dues.ts, one standing flow from the place's pooled cash to the
@@ -12,15 +12,20 @@
  * stopgapId: SG-GOV-REACH-A-union-dues
  */
 import { daysBetweenText as daysBetween } from "./kernel/dates";
-import { worldUnionRatePct } from "./union-rate";
+import {
+  medianDailyMinor,
+  RIGHT_TO_WORK_QUESTION,
+  unionMembersFromPayroll,
+} from "./union-rate";
 import type { CoreAPI, CoreState } from "./types";
-import { lawChain, lawInForce } from "./modules/laws";
-import { residentsRuntime } from "./modules/residents";
-import { setResidentFlowAmount } from "./residents-economy";
+import { lawChain, lawInForce } from "./modules/laws-reads";
+import { residentsRuntime } from "./residents-reads";
+import { setResidentFlowAmount } from "./resident-flows";
 import { lawApplied } from "./law-reach/applied";
-import { reachParameter, REACH_A_MODULE_ID } from "./law-reach/group-a-records";
+import { reachParameter } from "./law-reach/group-a-reads";
+import { REACH_A_MODULE_ID } from "./law-reach/group-a-records-constants";
 
-export const RTW_KEY = "us-policy-positions:labor-workforce.right-to-work";
+export const RTW_KEY = RIGHT_TO_WORK_QUESTION;
 
 export interface RtwRow {
   readonly id: string;
@@ -28,29 +33,24 @@ export interface RtwRow {
   readonly baseline: 0 | 1;
   readonly applied: 0 | 1;
   readonly changedOn: string;
-  /** The effect on membership, in points, the day the last change began. */
-  readonly startPoints: number;
+  /** The effect on membership, as a share of the local's members, the day the last change began. */
+  readonly startShare: number;
   readonly lawId: string;
   /** Each local's dues before any change from this law. */
   readonly baseMinor: Readonly<Record<string, number>>;
 }
 
-/** The law's effect on union membership in points, `date` days into its phase-in. */
-export function membershipPoints(row: RtwRow, date: string): number {
+/** The law's effect on union membership, as a share of the local's members, `date` days into its phase-in. */
+export function membershipChange(row: RtwRow, date: string): number {
   const target =
-    -reachParameter("rightToWorkMembershipPoints") *
+    -reachParameter("rightToWorkMembershipShare") *
     (row.applied - row.baseline);
   const done = Math.min(
     1,
     daysBetween(row.changedOn, date) /
       (reachParameter("rightToWorkPhaseYears") * 365),
   );
-  return row.startPoints + (target - row.startPoints) * done;
-}
-
-function localRate(api: CoreAPI): number {
-  const core = api.state as CoreState;
-  return worldUnionRatePct(core.seed, core.placeMetadata?.housingState);
+  return row.startShare + (target - row.startShare) * done;
 }
 
 /** Whether a level of the town's chain has the right-to-work law in force today. */
@@ -68,33 +68,42 @@ function duesFlows(api: CoreAPI) {
   );
 }
 
-/** The town's working people who belong to a union, from the state's membership rate. */
+/** The town's union members, as many as its locals' own payrolls need (`unionMembersFromPayroll`). */
 function duesPayers(api: CoreAPI): number {
   const core = api.state as CoreState;
   const town = lawChain(api).townPlaceId;
-  const inTown = (organizationId: string) =>
-    core.organizations.get(organizationId)?.placeId === town;
-  let employed = 0;
-  for (const job of core.jobs.values())
-    if (job.endsAt === undefined && inTown(job.organizationId)) employed += 1;
+  const wages: number[] = [];
+  const payroll = new Map<string, number>();
+  const count = (job: {
+    organizationId: string;
+    endsAt?: string;
+    wageDailyMinor: number;
+  }) => {
+    if (job.endsAt !== undefined) return;
+    if (core.organizations.get(job.organizationId)?.placeId !== town) return;
+    wages.push(job.wageDailyMinor);
+    payroll.set(
+      job.organizationId,
+      (payroll.get(job.organizationId) ?? 0) + job.wageDailyMinor,
+    );
+  };
+  for (const job of core.jobs.values()) count(job);
   const rt = residentsRuntime(core);
   for (const job of rt?.jobs.values() ?? [])
-    if (
-      !core.jobs.has(job.id) &&
-      job.endsAt === undefined &&
-      inTown(job.organizationId)
-    )
-      employed += 1;
-  return Math.round((employed * localRate(api)) / 100);
+    if (!core.jobs.has(job.id)) count(job);
+  const median = medianDailyMinor(wages);
+  return duesFlows(api).reduce(
+    (sum, flow) =>
+      sum +
+      unionMembersFromPayroll(payroll.get(String(flow.payeeId)) ?? 0, median),
+    0,
+  );
 }
 
 /** Set each local's dues to the membership the law has brought it to. */
 export function setUnionDues(api: CoreAPI, row: RtwRow): RtwRow {
   const core = api.state as CoreState;
-  const factor = Math.max(
-    0,
-    1 + membershipPoints(row, core.date) / localRate(api),
-  );
+  const factor = Math.max(0, 1 + membershipChange(row, core.date));
   const base: Record<string, number> = { ...row.baseMinor };
   const standing = rightToWorkStands(api);
   const flows = duesFlows(api);

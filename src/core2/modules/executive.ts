@@ -1,5 +1,6 @@
-import { heldSinceRecord, pastWorkOf, PAST_WORK_SPELL } from "../past-work";
-import { workedToday } from "../job-lifecycle";
+import { PAST_WORK_SPELL } from "../past";
+import { historyOf } from "../past";
+import { workedToday } from "./jobs";
 import { snapshotExplicitControlV1 } from "../player-control-state-v1";
 /**
  * The executive's desk (M3-05; BOARD "features the old engine had":
@@ -23,7 +24,7 @@ import { snapshotExplicitControlV1 } from "../player-control-state-v1";
  *   executive can revoke; it reaches people through the same law effects as a
  *   statute. Only orders an engine can carry are offered.
  */
-import { policyAuthority } from "../policy-authority";
+import { policyAuthority } from "./laws";
 import research from "../../../data/research/executive/executive-powers-2026.json" with { type: "json" };
 import relatedWork from "../../../data/research/executive/post-related-work.json" with { type: "json" };
 import { PROFILE_FACT_KINDS } from "../opening-profile";
@@ -58,16 +59,24 @@ import type {
 } from "../types";
 import type { ModuleRow } from "../module-data";
 import { answerIn, enactLaw, lawChain, lawInForce } from "./laws";
-import { OFFICES_MODULE_ID, townSeats, type TermRow } from "./offices";
+import {
+  officesInJurisdiction,
+  servingTermsOf,
+  termById,
+  termOnSeat,
+  townSeats,
+  type TermRow,
+} from "./offices";
 import {
   appointerWeighing,
   nominateAndConfirm,
-  partySide,
   type Appointment,
   type NominationReasons,
 } from "../appointments";
+import { partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
-import { personLean } from "../campaign-views";
+import { personLean } from "./campaigns";
+import { appointeeHourlyMinor } from "../town-labor-pay";
 import { campaignParameter } from "../campaign-data";
 import { viewOn } from "./views";
 import { leanOf, mayorVeto, memberKey, members } from "./legislature";
@@ -91,7 +100,7 @@ import {
   treasuryParameter,
 } from "../budgets-treasury";
 import { giveLivingCost, spendLivingCost } from "../official-living";
-import { startPublicJob } from "../public-payroll";
+import { canHoldPublicPost, startPublicJob } from "../public-payroll";
 import { filingFamilyApplies, filingRequirements } from "./elections";
 import {
   describesByRule,
@@ -101,6 +110,26 @@ import {
 import { localClerkFor } from "./candidacy";
 import { pairKey } from "../kernel/ids";
 import { headsLocalExecutive } from "../offices-executives";
+export { reviewBoardTerms } from "../central-bank-appointments";
+export type { GenderIdentityKey } from "../gov-rules/types";
+export { nominateAndConfirm } from "../appointments";
+export { partyName } from "../party-sides";
+export { inflationLeans } from "../central-bank-board";
+export type {
+  BoardCandidate,
+  BoardMember,
+  BoardVacancy,
+} from "../central-bank-board";
+export type { BoardAppointer } from "../central-bank-appointments";
+export { placeGovernmentOrganizations } from "../gov-rules/local-governments";
+export { municipiosForPlace } from "../gov-rules/county-governing-body-rules";
+export { openOfficialPay } from "./official-pay";
+export { openCases } from "./constituent-cases";
+export { giveLivingCost, spendLivingCost } from "../official-living";
+export { isRealOfficeholderName } from "../officials-names";
+export { payPostFromOutside } from "./official-pay";
+export { outsideGovernment } from "../outside-governments";
+export { placeLocalGovernmentUnits } from "../gov-rules/local-governments";
 
 export const EXECUTIVE_MODULE_ID = "core2-executive-v1";
 
@@ -153,7 +182,7 @@ export interface AppointmentRow {
   readonly since: string;
 }
 
-export const EXECUTIVE_MODULE: CoreModule = {
+const EXECUTIVE_MODULE: CoreModule = {
   id: EXECUTIVE_MODULE_ID,
   state: {
     schemaVersion: 1,
@@ -274,8 +303,7 @@ function keepAppointeeHousehold(
     personId,
     stateKey,
     annualMinor:
-      campaignParameter("appointeeHourlyMinor") *
-      treasuryParameter("fullTimeHoursPerYear"),
+      appointeeHourlyMinor(api) * treasuryParameter("fullTimeHoursPerYear"),
     governmentKey: stateKey,
   });
   if (!given) return;
@@ -461,7 +489,7 @@ function councilSides(api: CoreAPI): number[] {
     BOARD_KINDS.includes(s.office.kind),
   );
   return council
-    ? members(api, council.office.id).map((t) => partySide(t.party))
+    ? members(api, council.office.id).map((t) => leanOf(api, memberKey(t)))
     : [];
 }
 
@@ -495,12 +523,14 @@ export function postRecord(
   let relatedYears = 0;
   let workYears = 0;
   const recordIds: string[] = [];
-  for (const row of pastWorkOf(core, person.id))
-    if (
-      row.kind === PAST_WORK_SPELL &&
-      row.facts.endedAt &&
-      String(row.facts.endedAt) <= date
-    )
+  // The work spells of the simulated past, from the one history reader.
+  const spells = historyOf(
+    core,
+    { person: person.id },
+    { kinds: [PAST_WORK_SPELL], from: "past" },
+  );
+  for (const row of spells)
+    if (row.facts?.endedAt && String(row.facts.endedAt) <= date)
       workYears += yearsBetween(
         String(row.facts.startedAt),
         String(row.facts.endedAt),
@@ -508,8 +538,11 @@ export function postRecord(
   for (const id of core.work.commitmentsByPerson.get(person.id) ?? []) {
     const commitment = core.work.commitments.get(id);
     if (!commitment || commitment.startsAt > date) continue;
-    const since = heldSinceRecord(core, person.id, commitment.jobId);
-    const started = since ? String(since.facts.startedAt) : undefined;
+    // The record of the job held on day one, with when they started it.
+    const since = commitment.jobId
+      ? spells.find((row) => row.facts?.jobId === commitment.jobId)
+      : undefined;
+    const started = since ? String(since.facts?.startedAt) : undefined;
     const from =
       started && started < commitment.startsAt
         ? started
@@ -531,9 +564,11 @@ export function postRecord(
   const schooling = schoolingOn(api, person.id, date);
   const schooled = schooling === "college" || schooling === "some-college";
   if (schooled) {
-    const fact = person.pastFacts?.find(
-      (row) => row.kind === PROFILE_FACT_KINDS.education,
-    );
+    const fact = historyOf(
+      core,
+      { person: person.id },
+      { kinds: [PROFILE_FACT_KINDS.education], from: "built" },
+    )[0];
     recordIds.push(fact?.id ?? `${person.id}:${PROFILE_FACT_KINDS.education}`);
   }
   return { relatedYears, workYears, schooling, recordIds };
@@ -647,6 +682,9 @@ function townPostInput(
         !holding.has(p.id) &&
         !seated.has(p.id) &&
         (!chosenId || p.id === chosenId) &&
+        // Nobody in prison or another institution is weighed for a post
+        // they could not hold (`startPublicJob`'s rule).
+        canHoldPublicPost(api, p.id) &&
         !workedToday(api.state as CoreState, p),
     );
   const relationships = (api.state as CoreState).relationships;
@@ -665,6 +703,7 @@ function townPostInput(
           api,
           `town:${town}:${spec.key}:${date}:${n}`,
           CABINET_AGE,
+          town,
         );
         const resident = record?.people[0];
         return record && resident ? [{ record, resident }] : [];
@@ -827,7 +866,7 @@ function fillTownPost(
       employerId: employer,
       post,
       title: spec.title,
-      hourlyMinor: campaignParameter("appointeeHourlyMinor"),
+      hourlyMinor: appointeeHourlyMinor(api),
       maxDailyMinor: postPayCapDaily(api, employer, post, toFill),
       // A county that runs the place has no jobs of its own to follow: its heads follow the town's pay calendar.
       scheduleFromPlaceId: town,
@@ -1071,7 +1110,7 @@ function seatCabinetPerson(
       employerId: employer,
       post,
       title: spec.title,
-      hourlyMinor: campaignParameter("appointeeHourlyMinor"),
+      hourlyMinor: appointeeHourlyMinor(api),
       maxDailyMinor,
       scheduleFromPlaceId: lawChain(api).townPlaceId,
       citation: `Appointment ${input.appointmentId}`,
@@ -1104,20 +1143,12 @@ function appointStateCabinet(
   )?.holder;
   if (!governor) return;
   const side = partySide(governor.party);
-  const senate = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .query("byJurisdiction", [state]) as unknown as {
-      id: string;
-      kind: string;
-    }[]
-  ).find(
+  const senate = officesInJurisdiction(api, state).find(
     (o) =>
       o.kind === "legislature-upper" || o.kind === "legislature-unicameral",
   );
   const senateSides = senate
-    ? members(api, senate.id).map((t) => partySide(t.party))
+    ? members(api, senate.id).map((t) => leanOf(api, memberKey(t)))
     : [];
   const date = api.state.date;
   for (const spec of posts) {
@@ -1377,7 +1408,7 @@ function seatDrawnOfficer(
       employerId: employer,
       post,
       title: spec.title,
-      hourlyMinor: campaignParameter("appointeeHourlyMinor"),
+      hourlyMinor: appointeeHourlyMinor(api),
       maxDailyMinor: postPayCapDaily(api, employer, post, 1),
       scheduleFromPlaceId: lawChain(api).townPlaceId,
       citation: `Appointment ${id}`,
@@ -1535,7 +1566,6 @@ function stateNominationInput(
   spec: { readonly key: string; readonly confirmedBy: string },
 ) {
   const state = lawChain(api).stateKey;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   // Anyone who holds an appointed post now, in this state or any other
   // government (a federal cabinet officer), this post's own holder among them:
   // naming the person who holds it already is not filling it.
@@ -1557,11 +1587,7 @@ function stateNominationInput(
         // who serves now as a state or federal official, could not take it.
         livesInState(person.placeId, state) &&
         officialOf(api, person.id)?.ended !== null &&
-        !(
-          offices
-            .table("terms")
-            .query("byPerson", [person.id]) as unknown as TermRow[]
-        ).some((t) => t.status === "serving") &&
+        servingTermsOf(api, person.id).length === 0 &&
         !workedToday(api.state as CoreState, person),
     )
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -1574,13 +1600,7 @@ function stateNominationInput(
     throw new Error(
       "The nominee must be a living adult who holds no other office.",
     );
-  const senate = (
-    offices.table("offices").query("byJurisdiction", [state]) as unknown as {
-      id: string;
-      kind: string;
-      title: string;
-    }[]
-  ).find(
+  const senate = officesInJurisdiction(api, state).find(
     (o) =>
       o.kind === "legislature-upper" || o.kind === "legislature-unicameral",
   );
@@ -1622,7 +1642,9 @@ function stateNominationInput(
       confirmingBody: confirmation
         ? {
             name: senate!.title,
-            sides: members(api, senate!.id).map((t) => partySide(t.party)),
+            sides: members(api, senate!.id).map((t) =>
+              leanOf(api, memberKey(t)),
+            ),
           }
         : null,
       tolerance: campaignParameter("confirmationTolerance"),
@@ -1770,7 +1792,7 @@ export function appointStatePost(
         employerId: gov.organizationId,
         post: `state:${spec.key}`,
         title: spec.title,
-        hourlyMinor: campaignParameter("appointeeHourlyMinor"),
+        hourlyMinor: appointeeHourlyMinor(api),
         citation: `Appointment ${row.id}`,
       });
   if (!jobId) return null;
@@ -1838,11 +1860,7 @@ export function issueOrder(
     throw new Error(`This office can't order ${input.order} here.`);
   const state = lawChain(api).stateKey;
   const authority = policyAuthority(api, ORDERABLE[input.order]!, "state");
-  const tomorrow = new Date(
-    Date.parse(`${api.state.date}T00:00:00Z`) + 86_400_000,
-  )
-    .toISOString()
-    .slice(0, 10);
+  const tomorrow = addDays(makeIsoDate(api.state.date), 1);
   const measureId = `order:${state}:${input.order}:${api.state.date}`;
   // stopgapId: SG-GOV-executive-powers-research
   api.stopgap("SG-GOV-executive-powers-research");
@@ -1882,16 +1900,7 @@ const FEDERAL_ORDERS = (
 
 /** The person who holds the president's seat today, if the seat is held. */
 export function sittingPresidentId(api: CoreAPI): string | null {
-  return (
-    (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .query("bySeatStatus", ["seat:US:president", "serving"]) as unknown as {
-        personId: string;
-      }[]
-    )[0]?.personId ?? null
-  );
+  return termOnSeat(api, "seat:US:president")?.personId ?? null;
 }
 
 /** The federal orders a President may issue that an engine reads (the keys). */
@@ -1918,11 +1927,7 @@ export function issueFederalOrder(
   // Only the person who holds the president's seat issues or revokes a federal order.
   if (input.executiveId !== sittingPresidentId(api))
     throw new Error("Only the sitting President issues a federal order.");
-  const tomorrow = new Date(
-    Date.parse(`${api.state.date}T00:00:00Z`) + 86_400_000,
-  )
-    .toISOString()
-    .slice(0, 10);
+  const tomorrow = addDays(makeIsoDate(api.state.date), 1);
   const measureId = `order:US:${input.order}:${api.state.date}`;
   // stopgapId: SG-NATION-federal-axis-proxy
   api.stopgap("SG-NATION-federal-axis-proxy");
@@ -2290,7 +2295,14 @@ export function answerEmergencyOffer(
 export function emergencyPower(
   api: CoreAPI,
 ): { readonly basis: string; readonly confidence: string } | null {
-  const raw = RESEARCH.places[lawChain(api).stateKey]?.canOrder ?? [];
+  return emergencyPowerIn(lawChain(api).stateKey);
+}
+
+/** A state's researched power to declare an emergency, by its state key; null where it has none. */
+export function emergencyPowerIn(
+  stateKey: string,
+): { readonly basis: string; readonly confidence: string } | null {
+  const raw = RESEARCH.places[stateKey]?.canOrder ?? [];
   const found = Array.isArray(raw)
     ? raw.find((r) => (r as { key: string }).key === "emergency-declaration")
     : undefined;
@@ -2436,11 +2448,7 @@ function deskReview(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const state = lawChain(api).stateKey;
   const cabinet = appointmentsIn(api, state);
   const before = cabinet[0]
-    ? (api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .get(cabinet[0].appointedBy.slice("official:".length)) as unknown as
-        TermRow | undefined)
+    ? termById(api, cabinet[0].appointedBy.slice("official:".length))
     : undefined;
   const worldSeed = (
     table(api, "review").get("seed") as unknown as

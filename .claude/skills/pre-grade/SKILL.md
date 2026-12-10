@@ -12,6 +12,8 @@ description: >
 
 # Pre-grade: grade the way he grades
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and complaints and see what you think I would say." His approved plan of Nov 23: his ear is the gate; a separate session pre-grades a played life as him, and only what passes goes to him.
 
 **Why this skill exists.** On Nov 24 the pre-grade scored 8 of 8 on its plants in every chunk and passed every line he failed that morning, among them "You were born in 2007, and nobody asked you first.", "So the President wants a higher top income tax rate. I'm glad she said it out loud." and four work replies that gave one answer. The plants were lines that fail on their face, and the read went one line at a time by piece id, so it never saw a reply set, a line after the line before it, or the same opener in every life. Owner, Nov 24: "we're going against rules that I've had for months."
@@ -35,7 +37,7 @@ The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and compl
 
 ## The score
 
-- **Agreement with his grades is the only score.** After he answers a grading page, compare line by line: for each line he graded, did the pre-grade agree? Post the count and every miss, quoted, on #9750. Each miss joins `references/owner-grades.md` as a plant the same day.
+- **Agreement with his grades is the only score.** After he answers a grading page, compare line by line: for each line he graded, did the pre-grade agree? Post the count and every miss, quoted, on the crew thread, #10703. Each miss joins `references/owner-grades.md` as a plant the same day.
 - **A pass rate** (lines passed of lines read) measures the writer, not the grader.
 - **The regression, run before any new grading after a change to plants or method:** have fresh blind readers grade the Nov 24 Desk packet, scored on their raw verdicts (the merged head a880050828, d8fe230a50 plus one diary fix; its round-8 pre-grade is `docs/story/first-evening-pregrade-8.md` (new) on branch `story/first-evening-pregrade`). It must fail 1.3, 1.5, 1.7, 1.16, 1.18, the work replies 1.24 to 1.26 with their answer 1.28 as a set, and the "It's January 2025" line, pass 1.14, and mark 1.13 and 1.17 okay. A grader that misses one is not used until it passes.
 
@@ -55,3 +57,6 @@ The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and compl
 - Nov 24: round 8 reported agreement as 221 of 254 lines between the blind readers and the pre-grader. That is agreement with itself, not with him; only his grades score the grader.
 - Nov 24: the blind reader failed line 1.16 only for its opening "So". His reason was different: no person says the policy's name ("They'd be like, finally, someone wants to tax the rich"). Grade the reason he would give, not the first fault you find.
 - Nov 12: a reply that reads fine alone ("Oh, I see. I'll check on you again at the morning") was "the same bullshit I talked about yesterday with the just non-replies." Read replies against the line before.
+- Nov 27 (Past and Day One, the split's word batches): plants must be whole verbatim stretches in the packet's own layout, interleaved between the real lives, shown with the same kind of seed and no head sha, and a pass plant must be a real stretch (a line and what it answers), not a stub. A plant that is one loading step ("Appointing the cabinet") or a line with nothing before it ("You hang your coat by the door.") cannot be scored, and a plant that really does repeat in the real lives fails for a true reason. Seven of eight pass plants failed, but only one was a fair plant, so say the pass plants were not scoreable rather than that the readers are strict; and the skill's regression (fail 1.18 and the work set, pass 1.14) was not met, so the read is a filter and never a qualified grader.
+- Nov 27: the plants share lines with the real lives, so a reader's "comes back in place 4" is a repeat in a plant. Drop a fail whose only reason is a repeat in a mixed-in place; keep repeats inside one life and across the real lives.
+- Nov 27: the packet script prints its own notes (`Kind: policy; the President: X`, an empty `()` after a speaker, "nobody in the household has anything to say"). They are not game text. List them as not graded so the readers' fails on them do not count, and ask Story whether the empty `()` shows on a card as played.

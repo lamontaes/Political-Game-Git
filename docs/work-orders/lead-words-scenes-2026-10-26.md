@@ -86,7 +86,7 @@ Review the researchers' and the opening-address builder's lines for `scene-stand
 
 ## 6. The opening address as a speech (`play-first-09-opening-speech-per-world`, reopened: "That's not a speech")
 
-- **Specific.** `src/english/english-opening-speech.ts` and `data/english/parts/opening-speech.json`: the address has a speech's shape (an opening, a theme, the world's own record used as argument, a promise, a close), not one sentence per number; the mined fragment that produced "I was in Pennsylvania." is removed.
+- **Specific.** `src/english/english-opening-speech.ts` (removed) and `data/english/parts/opening-speech.json` (removed): the address has a speech's shape (an opening, a theme, the world's own record used as argument, a promise, a close), not one sentence per number; the mined fragment that produced "I was in Pennsylvania." is removed.
 - **Measurable.** Two drawn places produce addresses of different length and order, each citing at least three of its world's records, and no sentence of the form "<stat> is <number>." stands alone; a test fails on two identical sequences; screenshots of both.
 - **Attainable.** Pieces authored to patterns from real inaugural and state-of-the-union addresses (research allowed), marked `origin: authored`.
 - **Realistic.** Opus lead; helper B's speech-shape notes.
@@ -94,6 +94,6 @@ Review the researchers' and the opening-address builder's lines for `scene-stand
 
 ## Helper briefs
 
-- **Helper A, run 1 (Sonnet, 20:20 UTC, done):** #6104's send-back, the Words review's count stages in `data/english/parts/campaign-standing.json` and `src/bench/campaign.ts`; check `src/bench/race-words.test.ts`; box 2 hours. Lead reviewed the diff; head 3f3881dbe4.
+- **Helper A, run 1 (Sonnet, 20:20 UTC, done):** #6104's send-back, the Words review's count stages in `data/english/parts/campaign-standing.json` and `src/bench/campaign.ts`; check `tests/src/bench/race-words.test.ts`; box 2 hours. Lead reviewed the diff; head 3f3881dbe4.
 - **Helper A, run 2 (Sonnet, 21:00 UTC, done):** #6112's send-back, the unconditional vote in `src/director/journal-bill-names.test.ts` (removed); box 2 hours. The lead replaced its forced `castMemberVote` with the engine's recorded vote before posting (ea6326dc15).
 - **Helper B (Sonnet, read-only, 21:35 UTC):** research notes for deliverables 2, 5 and 6, in `docs/research/words-scenes-2026-10-26.md` on branch `words/research-scenes-oct26`. Covers three things: what a local candidate's months between filing and election day hold, as real calendars and coverage show them (interview requests, candidate forums and debates, endorsements, volunteers, donors, rallies); how election day and election night go for a local candidate (canvassing, voting, the returns as local TV and papers cover them, concession and victory remarks); and the shape of real inaugural and state-of-the-union addresses (sections, how numbers are used as argument, openings and closings). Patterns and shapes only, no copied text, each with its fetched source. Box 2 hours; output only that one file; no code.

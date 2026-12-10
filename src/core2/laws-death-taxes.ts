@@ -6,7 +6,7 @@
  * the law row in force for that jurisdiction on the day, so a bill that
  * changes the exemption or the rate changes what the next estate pays.
  */
-import { LAWS_MODULE_ID } from "./modules/laws";
+import { LAWS_MODULE_ID } from "./modules/laws-reads";
 import type { LawRowInput } from "./laws-starting";
 import type { CoreAPI } from "./types";
 
@@ -22,7 +22,7 @@ export const GOVERNMENT_HEIR = "government";
 
 /**
  * What a state's statute says of a government that takes an estate, kept on
- * its inheritance-tax row (data/research/money/death-taxes-2026.json).
+ * its inheritance-tax row (data/research/money/death-taxes-2026.json (removed)).
  */
 interface GovernmentHeirTerm {
   readonly exempt: boolean;

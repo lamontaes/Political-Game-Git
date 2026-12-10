@@ -5,14 +5,13 @@
  * may name a place only from these facts, and the opening's screens read the
  * home state and the office before. No campaign runs: who the President is
  * was drawn once from the world's seed, and which states were contested is
- * the century's 2024 map (century.ts), or the real one under "today".
+ * the century's 2024 map (century.ts).
  */
-import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import { coreStateName } from "./place-lookup";
 import { OFFICIALS_DATA, uniform } from "./officials-roster";
-import { partySide } from "./appointments";
+import { partySide } from "./party-sides";
 import type { CoreState, PersonInput, Source } from "./types";
-import { centuryRace, worldSwing } from "./modules/elections";
+import { centuryRace } from "./modules/elections";
 import { gameStartDate } from "./game-start";
 
 type PastFact = NonNullable<PersonInput["pastFacts"]>[number];
@@ -29,56 +28,28 @@ interface PresidentData {
 const DATA = (OFFICIALS_DATA as unknown as { president: PresidentData })
   .president;
 
-const MAP = (
-  calibration as unknown as {
-    presidentialByState: {
-      stateUsps: string;
-      democraticTwoPartyShare: number | null;
-    }[];
-  }
-).presidentialByState
-  .filter((row) => row.democraticTwoPartyShare !== null)
-  .map((row) => ({
-    usps: row.stateUsps,
-    share: row.democraticTwoPartyShare!,
-  }))
-  .sort((a, b) => a.usps.localeCompare(b.usps));
-
 /**
  * This world's 2024 map, each state's Democratic two-party share: the century's own count of
- * that election (century.ts), or under "today" the real map moved by the world's swing.
+ * that election (century.ts); none where the century did not hold it.
  */
 function worldMap(
   seed: string,
   date: string = gameStartDate(),
 ): readonly { usps: string; share: number }[] {
   const century = centuryRace(seed, date, ELECTION_YEAR);
-  if (century)
-    return century.states
-      .map((row) => ({
-        usps: row.stateKey.slice(3),
-        share: 1 - row.republicanShare,
-      }))
-      .sort((a, b) => a.usps.localeCompare(b.usps));
-  return MAP.map((row) => ({
-    usps: row.usps,
-    share: Math.max(0, Math.min(1, row.share - worldSwing(seed, row.usps))),
-  }));
+  return (century?.states ?? [])
+    .map((row) => ({
+      usps: row.stateKey.slice(3),
+      share: 1 - row.republicanShare,
+    }))
+    .sort((a, b) => a.usps.localeCompare(b.usps));
 }
 
 /** The election whose map the President's record reads. */
 const ELECTION_YEAR = 2024;
 
-const REAL_MAP_SOURCE =
-  "Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024 (data/source/electoral-calibration-2024).";
 const CENTURY_MAP_SOURCE =
   "The century's count of the 2024 presidential election (src/core2/century.ts), state by state.";
-/** Where the map comes from in this world. */
-function mapSource(seed: string, date: string = gameStartDate()): string {
-  return centuryRace(seed, date, ELECTION_YEAR)
-    ? CENTURY_MAP_SOURCE
-    : REAL_MAP_SOURCE;
-}
 
 /** Past-fact kinds the President's record uses. */
 export const PRESIDENT_FACT = {
@@ -160,7 +131,7 @@ export function presidentRecord(input: {
     input.party,
     input.date,
   );
-  const mapCitation = mapSource(input.seed, input.date);
+  const mapCitation = CENTURY_MAP_SOURCE;
   const homeKey = `US-${home.usps}`;
   const facts: PastFact[] = [
     {

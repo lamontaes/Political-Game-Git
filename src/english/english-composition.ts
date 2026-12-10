@@ -1,10 +1,5 @@
 import { tagEngineText } from "./runtime-text-origin";
 import { calibratedVariants, type CalibrationTable } from "./calibration";
-import {
-  heldByGrades,
-  PART_GRADES,
-  type PartGradeLedger,
-} from "./english-grades";
 import type { EntityId } from "../core2/kernel/brands";
 
 /** The lines of a relationship a speaker reads the listener on. */
@@ -56,7 +51,7 @@ import {
  * through him. He approved the last seven, for the story director's moves, on
  * October 8, 2026 (docs/design/story-director.md, answer 2).
  */
-export const SPEECH_ACTS = [
+const SPEECH_ACTS = [
   "greet",
   "ask",
   "answer",
@@ -95,7 +90,7 @@ export type LinePart = (typeof LINE_PARTS)[number];
  * relationship lines. Bands, never numbers, as `relationship-standing.ts`
  * reads them.
  */
-export interface RelationshipCondition {
+interface RelationshipCondition {
   readonly dimension: RelationshipDimension;
   readonly bands: readonly StandingBand[];
   /** When set, the reading must (or must not) be on the adverse side. */
@@ -120,7 +115,7 @@ export type LinePartVariant = AuthoredEnglishVariant & {
   readonly setsFacts?: readonly string[];
 };
 
-export interface LinePartBank {
+interface LinePartBank {
   /** A required part that cannot be worded refuses the whole line. */
   readonly required?: boolean;
   readonly variants: readonly LinePartVariant[];
@@ -137,7 +132,7 @@ export interface ComposedLineBank {
 }
 
 /** A recorded mood. The simulation records none yet, so callers omit it. */
-export interface RecordedMood {
+interface RecordedMood {
   readonly key: string;
   readonly sourceRecordIds: readonly EntityId[];
 }
@@ -169,8 +164,6 @@ export interface CompositionContext {
    * recorded means none earned.
    */
   readonly addressesGiven?: number;
-  /** The owner's grades; a part they held back is not chosen. */
-  readonly partGrades?: PartGradeLedger;
   /**
    * The speaker's trait levels (-2 to 2). With the calibration table
    * (`calibration.ts`) they move how long a line the speaker favors; they
@@ -184,7 +177,7 @@ export interface CompositionContext {
   readonly calibration?: CalibrationTable;
 }
 
-export interface ComposedPart {
+interface ComposedPart {
   readonly part: LinePart;
   /** `bank:part:variant`, the key a reviewer's feedback points at. */
   readonly partKey: string;
@@ -216,26 +209,6 @@ export function partKey(
   return `${bank.key}:${part}:${variantKey}`;
 }
 
-/** Tag a saved event with the part keys of the line it records. */
-export const LINE_PARTS_TAG_PREFIX = "english.line-parts.v1:";
-
-export function linePartsTag(parts: readonly ComposedPart[]): string {
-  return `${LINE_PARTS_TAG_PREFIX}${JSON.stringify(parts.map((part) => part.partKey))}`;
-}
-
-export function linePartsOf(tags: readonly string[]): readonly string[] | null {
-  const tag = tags.find((entry) => entry.startsWith(LINE_PARTS_TAG_PREFIX));
-  if (!tag) return null;
-  try {
-    const keys = JSON.parse(tag.slice(LINE_PARTS_TAG_PREFIX.length));
-    return Array.isArray(keys) && keys.every((key) => typeof key === "string")
-      ? keys
-      : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Saying no takes work (Pomerantz 1984; Heritage 1984). Declining and putting
  * off an answer carry a reason, and a speaker who is not at odds with the
@@ -243,8 +216,8 @@ export function linePartsOf(tags: readonly string[]): readonly string[] | null {
  * reason. These are rules of how people talk, not draws: whether a line
  * softens follows the recorded relationship.
  */
-export const REASONED_ACTS: readonly SpeechAct[] = ["decline", "undecided"];
-export const SOFTENED_ACTS: readonly SpeechAct[] = [
+const REASONED_ACTS: readonly SpeechAct[] = ["decline", "undecided"];
+const SOFTENED_ACTS: readonly SpeechAct[] = [
   "decline",
   "undecided",
   "suggest-another-way",
@@ -255,7 +228,7 @@ export const SOFTENED_ACTS: readonly SpeechAct[] = [
  * start lower case after nothing, so the engine capitalizes the first; each
  * leaves the core to follow in lower case.
  */
-export const SLOW_OPENER_BANK: LinePartBank = {
+const SLOW_OPENER_BANK: LinePartBank = {
   variants: [
     { key: "well", kind: "template", text: "well," },
     { key: "oh", kind: "template", text: "oh," },
@@ -315,17 +288,6 @@ export function composeGroundedLine(
         reasons.push(`${part}/${variant.key}: ${blocked.join(", ")}`);
       return blocked.length === 0;
     });
-    // Prefer parts the owner has not held back, then parts this speaker has
-    // not used with the player lately. A held or recent part is said only
-    // when nothing else can say the line, because a conversation that
-    // cannot word its reply cannot go on.
-    const unheld = conditioned.filter(
-      (variant) =>
-        !heldByGrades(
-          `${bankKey}:${part}:${variant.key}`,
-          context.partGrades ?? PART_GRADES,
-        ),
-    );
     // A wording never said comes first; when every fitting one has been
     // said, the one said longest ago (no dice: the record decides).
     const saidAt = (variant: LinePartVariant) =>
@@ -343,10 +305,10 @@ export function composeGroundedLine(
         .sort((a, b) => a - b)
         .map((at) => said.filter((variant) => saidAt(variant) === at));
     };
+    // Prefer a wording this speaker has not used with the player lately; a
+    // recent one is said only when nothing else can say the line, because a
+    // conversation that cannot word its reply cannot go on.
     const tiers = [
-      unheld.filter(isFresh),
-      ...byAge(unheld),
-      unheld,
       conditioned.filter(isFresh),
       ...byAge(conditioned),
       conditioned,
@@ -522,6 +484,30 @@ export const SENTENCE_WORDS: ReadonlySet<string> = new Set([
   // passenger rail, my answer is no"; the opening evening, Nov 19).
   "On",
 ]);
+
+/**
+ * One sentence from pieces already filled, in order: the one rule every
+ * sentence made of several pieces is said by (the outline planner's joined
+ * clauses, and an address's record re-saying its sentences,
+ * src/director/address-render.ts `sentenceText`). Each piece after a full
+ * stop, and the first, begins with a capital; a piece after one that ends on
+ * a comma (a clause) goes on in lower case where its first word takes a
+ * capital only at a sentence's start; a comma left before a closing mark goes.
+ */
+export function joinPieces(filled: readonly string[]): string {
+  let text = "";
+  for (const piece of filled) {
+    const first = /^[^\s,]+/.exec(piece)?.[0] ?? "";
+    const said =
+      !text || /[.!?]["”]?$/.test(text)
+        ? piece.charAt(0).toUpperCase() + piece.slice(1)
+        : /,$/.test(text) && SENTENCE_WORDS.has(first)
+          ? piece.charAt(0).toLowerCase() + piece.slice(1)
+          : piece;
+    text = text ? `${text} ${said}` : said;
+  }
+  return text.replace(/,+(?=[.!?;:)"”])/g, "");
+}
 
 /** A joined clause's first word in the case a clause after a comma takes. */
 function clauseStart(text: string): string {

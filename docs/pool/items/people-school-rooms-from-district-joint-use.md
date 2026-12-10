@@ -24,7 +24,7 @@ checked: account lead 2026-11-14
 
 **Cause.** Found in code: `src/core2/data/civic-inputs.json` gave the `public-meeting-place` affordance (read by `knownPublicTargets` in `src/core2/modules/life.ts`) to the rules `school-meeting-inquiry`, `campus-meeting-inquiry` and `recorded-association` with no record that a room was open; `enrichCivicInputs` in `src/core2/civic-inputs.ts` stamped every listing with the stopgap id.
 
-**Fix.** Each school district gets a joint use agreement fact when the world is built, at the share of districts that had one in its Census region (CDC SHPPS 2012, `data/research/core/shpps-2012-joint-use.json`; territories take the national share). A high school is a meeting place only when its district (the first seven digits of its NCES id) has one; its facts say which. Colleges become institutions to inquire at, never a meeting place (no record says a room of theirs is open). An association's hall is its building on record (a town workplace with its own staff), so it stays a meeting place for its own members and staff only (`knownPublicTargets` in `src/core2/modules/life.ts`). The stopgap row, its marker and the stamped id are deleted.
+**Fix.** Each school district gets a joint use agreement fact when the world is built, at the share of districts that had one in its Census region (CDC SHPPS 2012, `data/research/core/shpps-2012-joint-use.json` (removed); territories take the national share). A high school is a meeting place only when its district (the first seven digits of its NCES id) has one; its facts say which. Colleges become institutions to inquire at, never a meeting place (no record says a room of theirs is open). An association's hall is its building on record (a town workplace with its own staff), so it stays a meeting place for its own members and staff only (`knownPublicTargets` in `src/core2/modules/life.ts`). The stopgap row, its marker and the stamped id are deleted.
 
 **Time box.** 4 hours for one opus session.
 
@@ -34,6 +34,6 @@ checked: account lead 2026-11-14
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/civic-inputs.ts, src/core2/data/civic-inputs.json, src/core2/modules/life.ts, src/core2/data/stopgaps/p8.json, src/core2/civic-inputs.test.ts, src/core2/civic-joint-use.test.ts (new)
+**Files.** src/core2/civic-inputs.ts, src/core2/data/civic-inputs.json, src/core2/modules/life.ts, src/core2/data/stopgaps/p8.json, tests/src/core2/civic-inputs.test.ts, tests/src/core2/civic-joint-use.test.ts (new)
 
-**Notes.** Pinned test src/core2/civic-joint-use.test.ts (seed joint-use-1: 10,518 districts, 61.2% with an agreement, inside the survey's 57.5% to 65.5%; Alexander City AL a yes district, Adamsville AL a no district).
+**Notes.** Pinned test tests/src/core2/civic-joint-use.test.ts (seed joint-use-1: 10,518 districts, 61.2% with an agreement, inside the survey's 57.5% to 65.5%; Alexander City AL a yes district, Adamsville AL a no district).

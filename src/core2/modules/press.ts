@@ -1,8 +1,9 @@
 /**
  * The press (BOARD "next" item 1, campaign interviews). The town's local
- * outlets (newspapers, television stations and news radio) are records sized
- * from its state's real counts, and each adult follows the kinds of outlet
- * people their age follow, the most dutiful and deliberate first.
+ * outlets (newspapers, television stations and news radio) are as many as
+ * its market's own readers and advertisers keep, and each adult follows a
+ * kind by their own age and habit of keeping up, the most dutiful and
+ * deliberate first.
  *
  * A candidate asks an outlet for an interview, or in the weeks before a
  * general election an outlet asks the candidates on the ballot, the most
@@ -14,9 +15,9 @@
  * decide for themselves, with a recorded cause, and the story is a public
  * record the news carries.
  */
-import news from "../../../data/research/press/local-news-2026.json" with { type: "json" };
 import bases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "../data/press/parameters.json" with { type: "json" };
+import countyPoints from "../data/places/county-points.json" with { type: "json" };
 import briefs from "../data/press/briefs.json" with { type: "json" };
 import nationalJson from "../data/press/national.json" with { type: "json" };
 import endorsing from "../data/press/endorsements.json" with { type: "json" };
@@ -29,7 +30,7 @@ import {
   daysBetweenText,
   makeIsoDate,
 } from "../kernel/dates";
-import { spendLivingCost } from "../official-living";
+import { spendLivingCost } from "./executive";
 import { keepsWhy } from "../why-kept";
 import {
   decisionLean,
@@ -53,7 +54,7 @@ import {
   countedResidentsOf,
   engagementOf,
   NATIONAL_ENGAGEMENT,
-} from "../electorate";
+} from "./campaigns";
 import {
   announcedIn,
   ballot,
@@ -62,6 +63,10 @@ import {
   standing,
   type ContestRow,
   type FilingRow,
+  contestOf as electionsContestOf,
+  filingOf,
+  filingsOfPerson,
+  allContests,
 } from "./elections";
 import {
   CAMPAIGNS_MODULE_ID,
@@ -71,33 +76,29 @@ import {
   townShareOfRace,
   makeStatements,
   touchImpression,
-  registerAdOutlet,
   parsePlatform,
   contestPositions,
   outletWeighsRace,
   type CampaignRow,
   type ImpressionRow,
 } from "./campaigns";
-import { promisesOf, votesOf } from "./record";
-import { partySide } from "../appointments";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./speech";
+import { partySide } from "./offices";
 import {
-  CORRUPTION_MODULE_ID,
-  crimeRecord,
-  wantedFacts,
-  type CrimeRecord,
-} from "./corruption";
+  deliverSpeech,
+  promisesOf,
+  SPEECH_MODULE_ID,
+  votesCast,
+} from "./people";
+import { CORRUPTION_MODULE_ID } from "./laws";
+import { crimeRecord } from "./justice";
+import { wantedFacts, type CrimeRecord } from "../laws-in-force";
+import { awardsOn } from "./budgets";
 import {
-  awardsOn,
   CONTRACTS_MODULE_ID,
   OWNER_RELATION,
   type ContractAwardRow,
-} from "./contracts";
-import {
-  candidateStance,
-  stanceReader,
-  type StanceReader,
-} from "../campaign-stances";
+} from "../budgets-treasury";
+import { candidateStance, stanceReader, type StanceReader } from "./campaigns";
 import { OFFICES_MODULE_ID, type TermRow } from "./offices";
 import { JOBS_MODULE_ID, registerEmployer } from "./jobs";
 import {
@@ -106,7 +107,7 @@ import {
   giveOutsideSuppliers,
   ownerOf,
 } from "./business";
-import { publicOffset, questionAxis } from "../campaign-views";
+import { publicOffset, questionAxis } from "./campaigns";
 import { PLATFORM_QUESTIONS, type Stance } from "../campaign-data";
 import {
   hireStaffMember,
@@ -121,12 +122,13 @@ import {
   VIEWS_MODULE_ID,
   countedNewsGroups,
   countedNewsConcern,
+  type CountedNewsAudience,
   type Stance as ViewStance,
 } from "./views";
 import { electorateSides } from "./voting";
-import { residentCounts, residentsRuntime } from "./residents";
+import { householdIncome, residentCounts, residentsRuntime } from "./residents";
 import { openingEmployerCashBufferPrior } from "../opening-capital";
-import { employerTaxShareOfWage } from "./employer-taxes";
+import { employerTaxShareOfWage } from "./budgets";
 import {
   adBudgetMonthMinor,
   installOutletMoney,
@@ -136,7 +138,7 @@ import {
   payMarket,
   payWiderAudience,
 } from "../press-money";
-import { countedJobHeads, countedJobsOf } from "../residents-economy";
+import { countedJobHeads, countedJobsOf } from "./residents";
 import { pressStaffChanged } from "../press-conflict";
 import {
   isPolicyTopic,
@@ -144,7 +146,7 @@ import {
   type WireItem,
   type WireLevel,
 } from "../press-topics";
-import { CRIME_EVENT, CRIME_MODULE_ID } from "./crime";
+import { CRIME_EVENT, CRIME_MODULE_ID } from "../laws-in-force";
 import {
   familyRelation,
   SCHOOL_MEASURE,
@@ -161,7 +163,6 @@ import {
   slantOf,
   usualSpace,
   type DeskContext,
-  type DeskOutlet,
   type PrintedStory,
 } from "../press-desk";
 // The press desk's own story record, read by the director through this entry.
@@ -169,12 +170,11 @@ export { PRESS_STORY_EVENT } from "../press-desk";
 /** A story a paper ran on an official's hidden act: a bribe taken, or a vote for a firm they or their family own. */
 export const PRESS_EXPOSED = "press.exposed";
 import { newsKey, storiesHeard, type Story } from "./news";
-import { registerCountedNewsSource } from "./news-listeners";
-import { worldLevel } from "../world-draw";
+import type { CountedNewsModule } from "./news-listeners";
 
 export const PRESS_MODULE_ID = "core2-press-v1";
 /** The change a speech against an outlet asks of its hearers. */
-export const DISTRUST = "distrust";
+const DISTRUST = "distrust";
 
 export type LocalKind = "newspaper" | "television" | "radio";
 export type NationalKind = "cable" | "magazine" | "online" | "national-paper";
@@ -206,8 +206,8 @@ export function outletMedium(
 
 interface NationalKindRow {
   readonly kind: NationalKind;
-  readonly followShare: number;
-  readonly audienceLeans: readonly number[];
+  /** Which way each of the kind's outlets' audience leans: -1 left, +1 right. */
+  readonly sides: readonly number[];
   readonly reporters: number;
   readonly nameWords: readonly string[];
   readonly namePrefix?: string;
@@ -234,7 +234,7 @@ export interface OutletRow {
   readonly placeId: string;
   /** A town's own outlet, or one of the national tier its people follow. */
   readonly tier?: "local" | "national";
-  /** For a national outlet: its kind's real audience lean (Pew 2020). */
+  /** For a national outlet: the mean lean of the town's adults on its side at the opening. */
   readonly audienceLean?: number;
   /** Its owner: a person who holds it, and whose views and ties read into it. */
   readonly ownerId: string | null;
@@ -260,6 +260,16 @@ export interface OutletRow {
   readonly raceCredit?: Readonly<Record<string, number>>;
   /** How far each level's stories have built up at this outlet (`levelRoom`). */
   readonly storyCredit?: Readonly<Partial<Record<WireLevel, number>>>;
+  /** For a local outlet: the day its next issue is due (`issueDays` after the last). */
+  readonly nextIssue?: string;
+  /** The day of its last issue, and the calendar row it ran from (forgotten at the next). */
+  readonly lastIssue?: string;
+  readonly issueKey?: string;
+  /** The week's allowance its issues have spent: each reporter's stories and the briefs column. */
+  readonly weekFiled?: Readonly<Record<string, number>>;
+  readonly weekBriefs?: number;
+  /** Whether the next issue is the week's first (the week's meetings brief runs once). */
+  readonly newWeek?: boolean;
 }
 
 /**
@@ -339,21 +349,6 @@ export function pressParameter(key: string): number {
   return row.value;
 }
 
-export interface PlaceNews {
-  readonly newspapers: number;
-  readonly tvStations: number;
-  readonly radioStations: number;
-  readonly tvMarkets: number;
-}
-type Band = "18-29" | "30-49" | "50-64" | "65+";
-type HabitKey = "localTv" | "localNewspapers" | "localRadio";
-const NEWS = news as unknown as {
-  places: Record<string, PlaceNews>;
-  habits: {
-    national: Record<HabitKey, number>;
-    byAge: Record<Band, Record<HabitKey, number>>;
-  };
-};
 const BASES = bases as unknown as {
   places: Record<
     string,
@@ -365,62 +360,322 @@ const BASES = bases as unknown as {
   >;
   countyPopulation2024: Record<string, number>;
 };
-const HABIT: Record<LocalKind, HabitKey> = {
-  newspaper: "localNewspapers",
-  television: "localTv",
-  radio: "localRadio",
-};
+
+const LOCAL_KINDS: ReadonlySet<string> = new Set(KINDS);
+const logistic = (x: number): number => 1 / (1 + Math.exp(-x));
 
 /**
- * The local outlets of each kind a state's published counts give a town, not
- * yet rounded (Medill 2024, FCC 2025; the state split is estimated):
- * calibration for the world's draw and its checks, never read by play.
+ * How likely an adult of this age, keeping up with the news this closely
+ * (`habitScore`), is to follow a kind of outlet: the kind's follow strength,
+ * moved by each decade of age (a local kind's) and by the habit. Every
+ * audience in the world is its own people read through this, never a
+ * published share.
  */
-export function publishedOutletLevels(
-  counts: PlaceNews | undefined,
-  countyShare: number,
-): Record<LocalKind, number> {
-  return counts
-    ? {
-        newspaper: counts.newspapers * countyShare,
-        television: counts.tvStations / Math.max(1, counts.tvMarkets),
-        radio:
-          counts.radioStations * pressParameter("newsRadioShare") * countyShare,
-      }
-    : { newspaper: 0, television: 0, radio: 0 };
+export function followLikelihood(
+  kind: OutletKind,
+  age: number,
+  habit: number,
+): number {
+  const decades =
+    (age - pressParameter("followAgeCenter")) /
+    pressParameter("yearsPerDecade");
+  const ageWeight = LOCAL_KINDS.has(kind)
+    ? pressParameter(`followAgeLogOddsPerDecade:${kind}`)
+    : 0;
+  return logistic(
+    pressParameter(`followLogOdds:${kind}`) +
+      ageWeight * decades +
+      pressParameter("followHabitLogOdds") * habit,
+  );
+}
+
+/** The town's adults, full and counted, and how many of them would follow each kind of outlet. */
+interface TownFollowing {
+  readonly date: string;
+  /** Full and counted adults in town. */
+  readonly adults: number;
+  /** Full and counted people in town, of every age. */
+  readonly people: number;
+  /** The counted adults alone. */
+  readonly countedAdults: number;
+  /** For each kind, the adults (full and counted) likely to follow it. */
+  readonly followers: ReadonlyMap<OutletKind, number>;
+  /** For each kind, the counted adults likely to follow it. */
+  readonly countedFollowers: ReadonlyMap<OutletKind, number>;
+}
+const followingCache = new WeakMap<object, TownFollowing>();
+
+/**
+ * The town's adults and how many would follow each kind of outlet, by one
+ * rule for both tiers: a full adult at their own habit, a counted adult (no
+ * record of their own engagement, so at the nation's, habit 0) times the
+ * households they stand for. Read at most once a week.
+ */
+function townFollowing(api: CoreAPI): TownFollowing {
+  const held = followingCache.get(api.state);
+  if (
+    held &&
+    held.date <= api.state.date &&
+    api.state.date < addDays(makeIsoDate(held.date), 7)
+  )
+    return held;
+  const core = api.state as CoreState;
+  const town = lawChain(api).townPlaceId;
+  const date = api.state.date;
+  const adultAge = api.parameter("votingAge");
+  const followers = new Map<OutletKind, number>();
+  const counted = new Map<OutletKind, number>();
+  let adults = 0,
+    countedAdults = 0,
+    people = 0;
+  for (const id of core.peopleByPlace.get(town) ?? []) {
+    const p = core.people.get(id);
+    if (!p?.alive) continue;
+    people += 1;
+    const age = ageOn(p, date);
+    if (age < adultAge) continue;
+    adults += 1;
+    const habit = habitOf(api, p);
+    for (const kind of ALL_KINDS)
+      followers.set(
+        kind,
+        (followers.get(kind) ?? 0) + followLikelihood(kind, age, habit),
+      );
+  }
+  for (const resident of countedResidentsOf(core, town)) {
+    if (core.people.has(resident.id)) continue;
+    people += resident.weight;
+    const age = ageOn(resident, date);
+    if (age < adultAge) continue;
+    adults += resident.weight;
+    countedAdults += resident.weight;
+    for (const kind of ALL_KINDS) {
+      const mass = resident.weight * followLikelihood(kind, age, 0);
+      followers.set(kind, (followers.get(kind) ?? 0) + mass);
+      counted.set(kind, (counted.get(kind) ?? 0) + mass);
+    }
+  }
+  // A world that counts none of the town's people keeps its full people as
+  // the town's sample: they stand for its whole recorded population.
+  const fullPeople = core.peopleByPlace.get(town)?.size ?? 0;
+  const population = Number(core.placeMetadata.referencePopulation) || 0;
+  if (countedAdults === 0 && fullPeople > 0 && population > fullPeople) {
+    const factor = population / fullPeople;
+    adults *= factor;
+    people *= factor;
+    for (const [kind, n] of followers) followers.set(kind, n * factor);
+  }
+  const reading: TownFollowing = {
+    date,
+    adults,
+    people,
+    countedAdults,
+    followers,
+    countedFollowers: counted,
+  };
+  followingCache.set(api.state, reading);
+  return reading;
 }
 
 /**
- * How many outlets of each kind this world's town has: the published level
- * moved by the world's own draw, rounded, and never below one where the
- * published count is at least one (owner, Oct 27: realistic, not real).
+ * The adults of a kind's market: its people (`marketPeopleOf`) at the town's
+ * own share of adults, never fewer than the town's own.
  */
-export function worldOutletCounts(
-  seed: string,
-  counts: PlaceNews | undefined,
-  countyShare: number,
-): Record<LocalKind, number> {
-  const published = publishedOutletLevels(counts, countyShare);
-  const draw = (kind: LocalKind) => {
-    const level = Math.round(
-      worldLevel(
-        published[kind],
-        seed,
-        `press-world:${kind}`,
-        "pressWorldOutletSpreadShare",
-      ),
-    );
-    return Math.round(published[kind]) >= 1 ? Math.max(1, level) : level;
+function marketAdults(api: CoreAPI, kind: LocalKind = "newspaper"): number {
+  const town = townFollowing(api);
+  const share = town.people > 0 ? town.adults / town.people : 0;
+  return Math.max(marketPeopleOf(api, kind) * share, town.adults);
+}
+
+/**
+ * The yearly household income per adult where the town's counted households
+ * live, by the world's own records of their pay, retirement and assistance.
+ * Read at most once a month.
+ */
+function incomePerAdultYearMinor(api: CoreAPI): number {
+  const held = incomeCache.get(api.state);
+  if (held && held.month === api.state.date.slice(0, 7)) return held.minor;
+  const core = api.state as CoreState;
+  const rt = residentsRuntime(core);
+  const town = lawChain(api).townPlaceId;
+  const adultAge = api.parameter("votingAge");
+  const at = makeIsoDate(core.date);
+  // The town's own households, or, where it counts none, the market's.
+  const tally = (here: (placeId: string) => boolean) => {
+    let income = 0,
+      adults = 0;
+    if (!rt) return { income, adults };
+    for (const h of rt.store.liveHouseholds()) {
+      if (!here(h.placeId)) continue;
+      const weight = rt.store.weightOf(h);
+      income += householdIncome(rt, h) * weight;
+      for (const m of rt.store.countedMembers(h))
+        if (ageInYears(rt.store.born[m]!, at) >= adultAge) adults += weight;
+    }
+    return { income, adults };
+  };
+  let read = tally((placeId) => placeId === town);
+  if (!(read.adults > 0)) read = tally(() => true);
+  // A world that counts no households reads its full adults' own pay.
+  if (!(read.adults > 0)) read = fullTownPay(api, town);
+  const minor = read.adults > 0 ? read.income / read.adults : 0;
+  incomeCache.set(api.state, { month: api.state.date.slice(0, 7), minor });
+  return minor;
+}
+const incomeCache = new WeakMap<object, { month: string; minor: number }>();
+
+/** The town's full adults and what their open jobs pay them in a year, at each job's scheduled hours. */
+function fullTownPay(
+  api: CoreAPI,
+  town: string,
+): { income: number; adults: number } {
+  const core = api.state as CoreState;
+  const adultAge = api.parameter("votingAge");
+  let income = 0,
+    adults = 0;
+  for (const id of core.peopleByPlace.get(town) ?? []) {
+    const p = core.people.get(id);
+    if (!p?.alive || ageOn(p, core.date) < adultAge) continue;
+    adults += 1;
+    for (const commitmentId of core.work.commitmentsByPerson.get(id) ?? []) {
+      const commitment = core.work.commitments.get(commitmentId);
+      if (!commitment || commitment.endsAt !== undefined) continue;
+      income +=
+        ((commitment.hourlyMinor * commitment.expectedWeeklyMinutes) / 60) *
+        pressParameter("weeksPerYear");
+    }
+  }
+  return { income, adults };
+}
+
+/** What a paper charges a reader in a year: its price strength on the yearly income per adult where it sells, never below a weekly copy's cost. */
+export function subscriptionYearMinor(api: CoreAPI): number {
+  // No paper sells a year of weekly copies for less than printing and
+  // delivering them cost it at its margin: where incomes are low the price
+  // stands at that floor and the paper's readers are fewer, not free.
+  return Math.max(
+    pressParameter("newspaperPriceShareOfIncome") *
+      incomePerAdultYearMinor(api),
+    weeklyCopyYearMinor() / (1 - pressParameter("newspaperMarginShare")),
+  );
+}
+
+/**
+ * The part of the town's businesses' advertising bought from local news: its
+ * strength for each local outlet an average adult follows, over the kinds
+ * given (the kinds open, or at the opening every local kind).
+ */
+export function localNewsShareOfAds(
+  api: CoreAPI,
+  kinds: readonly LocalKind[],
+): number {
+  const town = townFollowing(api);
+  if (!(town.adults > 0)) return 0;
+  const follows = kinds.reduce(
+    (sum, kind) => sum + (town.followers.get(kind) ?? 0),
+    0,
+  );
+  return Math.min(
+    1,
+    (pressParameter("localNewsAdsPerAudienceShare") * follows) / town.adults,
+  );
+}
+
+/** The local kinds with an outlet open in town. */
+function openLocalKinds(api: CoreAPI): LocalKind[] {
+  return KINDS.filter((kind) => openOfKind(api, kind) > 0);
+}
+
+/** What a newspaper's newsroom job costs a year: a reporter's pay and the employer's taxes on it. */
+function newsroomJobCostYearMinor(api: CoreAPI): number {
+  const pay = pressParameter("reporterAnnualPayMinor");
+  return pay * (1 + employerTaxShareOfWage(api, pay));
+}
+
+/**
+ * What one reader's copy of one issue a week costs a paper in a year: the
+ * printing, delivery, sales and administration that go with each copy it
+ * prints (`newspaperCopyCostReporterHours`, in hours of a reporter's pay),
+ * each week of the year. A paper's costs beyond its newsroom follow the
+ * copies it prints, so a small weekly costs far less than a daily.
+ */
+function weeklyCopyYearMinor(): number {
+  const hourly =
+    pressParameter("reporterAnnualPayMinor") /
+    pressParameter("fullTimeHoursPerYear");
+  return (
+    pressParameter("newspaperCopyCostReporterHours") *
+    hourly *
+    pressParameter("weeksPerYear")
+  );
+}
+
+/**
+ * How many outlets of each kind the town's market keeps: what the market's
+ * readers and advertisers would pay that kind in a year (the town's own
+ * readers at its paper's price and its businesses' local news advertising,
+ * at the market's adults over the town's; a television station's market is
+ * everyone its signal reaches), over what the smallest outlet of the kind
+ * costs, and no more than the handful that cover politics. A market that
+ * cannot pay for one has none.
+ */
+export function worldOutletCounts(api: CoreAPI): Record<LocalKind, number> {
+  const town = townFollowing(api);
+  const none = { newspaper: 0, television: 0, radio: 0 };
+  if (!(town.adults > 0)) return none;
+  const core = api.state as CoreState;
+  const readers = (kind: LocalKind) => town.followers.get(kind) ?? 0;
+  const allReaders = KINDS.reduce((sum, kind) => sum + readers(kind), 0);
+  const deps = outletMoneyDeps(api, [...KINDS]);
+  let ads = 0;
+  for (const id of core.finance.businessesByPlace.get(
+    lawChain(api).townPlaceId,
+  ) ?? [])
+    ads += adBudgetMonthMinor(api, id, deps) * pressParameter("monthsPerYear");
+  // The smallest outlet's cost: a paper's floor newsroom at a newsroom job's
+  // whole cost and its margin; a station's town bureau (its head and
+  // reporters) at their pay, taxes and margin, the cost the game charges a
+  // station until its whole-cost model (SG-PEOPLE-press-bureau-shortfall).
+  const pay = pressParameter("reporterAnnualPayMinor");
+  const station =
+    (1 + pressParameter("reportersPerStation")) *
+    pay *
+    (1 +
+      employerTaxShareOfWage(api, pay) +
+      pressParameter("bureauMarginShare"));
+  const cap = pressParameter("maxOutletsPerKind");
+  const count = (kind: LocalKind) => {
+    const scale = marketAdults(api, kind) / town.adults;
+    const money =
+      scale *
+      (readers(kind) * (kind === "newspaper" ? subscriptionYearMinor(api) : 0) +
+        (allReaders > 0 ? (ads * readers(kind)) / allReaders : 0));
+    if (kind !== "newspaper")
+      return Math.min(cap, Math.floor(money / Math.max(1, station)));
+    // The smallest paper: its floor newsroom, and a weekly issue's copies for
+    // its share of the market's readers, paid from its revenue at its margin.
+    // The papers share the readers, so what the market keeps after printing
+    // every reader's weekly copy pays the papers' newsrooms.
+    const kept =
+      (1 - pressParameter("newspaperMarginShare")) * money -
+      scale * readers(kind) * weeklyCopyYearMinor();
+    const newsroom =
+      pressParameter("newspaperNewsroomFloor") * newsroomJobCostYearMinor(api);
+    return Math.min(cap, Math.max(0, Math.floor(kept / Math.max(1, newsroom))));
   };
   return {
-    newspaper: draw("newspaper"),
-    television: draw("television"),
-    radio: draw("radio"),
+    newspaper: count("newspaper"),
+    television: count("television"),
+    radio: count("radio"),
   };
 }
 
-export const PRESS_MODULE: CoreModule = {
+const PRESS_MODULE: CoreModule & CountedNewsModule = {
   id: PRESS_MODULE_ID,
+  // The outlet that sells ad time: the campaign engine reads it off this module.
+  adOutlet,
+  // A plain field: news reads it off the installed module.
+  countedNewsAudience,
   state: {
     schemaVersion: 1,
     tables: {
@@ -477,6 +732,7 @@ export const PRESS_MODULE: CoreModule = {
     if (work.kind === "press-dig") checkClaim(api, work);
     else if (work.kind === "press-run") runExposure(api, work);
     else if (work.kind === "press-invite") inviteDay(api, work);
+    else if (work.kind === "press-issue") pressIssue(api, work);
     else pressWeek(api, work);
   },
   eventKinds: ["*"],
@@ -528,9 +784,6 @@ const table = (api: CoreAPI, name: string) =>
   api.moduleState(PRESS_MODULE_ID).table(name);
 const ageOn = (p: Readonly<Pick<PersonState, "birthDate">>, date: string) =>
   ageInYears(p.birthDate, date);
-const bandOf = (age: number): Band =>
-  age < 30 ? "18-29" : age < 50 ? "30-49" : age < 65 ? "50-64" : "65+";
-
 /**
  * What an outlet's own open jobs are paid in a year: each full job at its work
  * schedule's weekly hours, and each counted job at its daily wage times the
@@ -585,43 +838,39 @@ function countedReadersOf(api: CoreAPI, outlet: OutletRow): number {
   );
 }
 
-/** A paper's revenue per reader a year: the national amount per adult over the share of adults who follow local newspapers. */
-function revenuePerReaderYearMinor(): number {
+/** A paper's revenue per reader a year at its town: its price, and its share of the town's businesses' local news advertising per follower of the town's open outlets. */
+function revenuePerReaderYearMinor(api: CoreAPI, outlet: OutletRow): number {
+  const core = api.state as CoreState;
+  const local = outletsHere(api).filter((o) => o.tier !== "national");
+  const total = local.reduce((n, o) => n + countedAudience(api, o), 0);
+  let ads = 0;
+  if (total > 0)
+    for (const id of core.finance.businessesByPlace.get(outlet.placeId) ?? [])
+      if (!local.some((o) => o.organizationId === id))
+        ads += adBudgetMonthMinor(api, id) * pressParameter("monthsPerYear");
   return (
-    pressParameter("newspaperRevenuePerAdultYear") /
-    NEWS.habits.national.localNewspapers
+    (outlet.kind === "newspaper" ? subscriptionYearMinor(api) : 0) +
+    (total > 0 ? ads / total : 0)
   );
 }
 
 /**
  * What an outlet can expect to take in a year: its readers' subscriptions and
- * its share of the town's businesses' ads at their cash today. No wider
- * audience tops it up: a paper that takes in less than its people cost shows
- * the loss, and its owner weighs closing it.
+ * its share of the town's businesses' ads at their cash today, and for a
+ * paper its market's readers beyond the town at the same price and ads per
+ * reader. No wider audience tops it up: a paper that takes in less than its
+ * people cost shows the loss, and its owner weighs closing it.
  */
 function expectedRevenueYearMinor(api: CoreAPI, outlet: OutletRow): number {
   const core = api.state as CoreState;
   const months = pressParameter("monthsPerYear");
-  const local = outletsHere(api).filter((o) => o.tier !== "national");
-  const audience = (o: OutletRow) => countedAudience(api, o);
-  const total = local.reduce((n, o) => n + audience(o), 0);
-  const subscriptions =
-    outlet.kind === "newspaper"
-      ? audience(outlet) *
-        revenuePerReaderYearMinor() *
-        pressParameter("newspaperCirculationShare")
-      : 0;
-  let ads = 0;
-  if (total > 0)
-    for (const id of core.finance.businessesByPlace.get(outlet.placeId) ?? [])
-      if (!local.some((o) => o.organizationId === id))
-        ads += adBudgetMonthMinor(api, id) * months;
   const town =
-    subscriptions + (total > 0 ? (ads * audience(outlet)) / total : 0);
-  // A paper's market readers pay the national revenue per reader.
+    countedAudience(api, outlet) * revenuePerReaderYearMinor(api, outlet);
+  // A paper's market readers pay what its town's readers pay.
   if (outlet.kind === "newspaper")
     return Math.round(
-      town + marketReadersOf(api, outlet) * revenuePerReaderYearMinor(),
+      town +
+        marketReadersOf(api, outlet) * revenuePerReaderYearMinor(api, outlet),
     );
   // A station's wider audience makes up its people's cost
   // (SG-PEOPLE-press-bureau-shortfall), until its whole-cost model.
@@ -633,18 +882,22 @@ function expectedRevenueYearMinor(api: CoreAPI, outlet: OutletRow): number {
 
 /**
  * The adults beyond the town whom an outlet reaches, counted and not
- * simulated: a newspaper's county adults less the town's, at the town's own
- * reading habits by age, shared among the papers as the town's readers are.
+ * simulated: a newspaper's market adults less the town's, at the town's own
+ * share of adults who follow papers, shared among the papers as the town's
+ * readers are.
  */
 export function marketReadersOf(api: CoreAPI, outlet: OutletRow): number {
   // Only newspapers are paid by their market; a station's wider audience still
   // makes up its people's cost.
   if (outlet.kind !== "newspaper") return 0;
-  const town = townReading(api, outlet);
-  if (!town) return 0;
+  const town = townFollowing(api);
+  if (!(town.adults > 0)) return 0;
   const own = openOfKind(api, outlet.kind);
-  const beyond = Math.max(0, marketAdultsOf(api, outlet, town) - town.adults);
-  return (beyond * (town.readers / town.adults)) / Math.max(1, own);
+  const beyond = Math.max(0, marketAdults(api) - town.adults);
+  return (
+    (beyond * ((town.followers.get(outlet.kind) ?? 0) / town.adults)) /
+    Math.max(1, own)
+  );
 }
 
 /** How many outlets of a kind are open: a closed one's readers go to the rest. */
@@ -656,98 +909,162 @@ function openOfKind(api: CoreAPI, kind: string): number {
   ).length;
 }
 
-/** The town's adults, all its people, and the adults who read an outlet's kind, by the habits of their age. */
-function townReading(
-  api: CoreAPI,
-  outlet: OutletRow,
-): { adults: number; people: number; readers: number } | null {
-  const adultAge = api.parameter("votingAge");
-  let adults = 0,
-    people = 0,
-    readers = 0;
-  for (const row of countsThisMonth(api)) {
-    if (row.placeId !== outlet.placeId) continue;
-    for (const [bandKey, count] of Object.entries(row.byAgeBand ?? {})) {
-      const low = Number(bandKey.split("-")[0]);
-      if (!Number.isFinite(low)) continue;
-      people += count;
-      if (low < adultAge) continue;
-      adults += count;
-      readers +=
-        count *
-        (NEWS.habits.byAge[bandOf(low)]?.[HABIT[outlet.kind as LocalKind]] ??
-          0);
-    }
-  }
-  return adults > 0 && people > 0 ? { adults, people, readers } : null;
-}
-
 /**
- * The people in a newspaper's market: its county. A county the population
- * data does not list (Puerto Rico's municipios, the island areas) is the
- * state's people over the state's published newspapers, the average area one
- * serves. Throws where no population is known, so a missing market never
- * quietly becomes the town alone.
+ * The people in the town's market, its county: the world's own counted people
+ * in every place its residents live (the town and its county as the world
+ * grew them), or, in a world that counts none beyond the town, the county's
+ * recorded population (the population the world opened with), never fewer
+ * than the town's. A place with no county is in its territory's market.
  */
-export function marketPeople(
-  stateKey: string,
-  countyGeoid: string | undefined,
-): number {
-  // The state's people, or an island area's or Puerto Rico's own count.
-  const base = BASES.places[stateKey];
-  const state =
-    base?.population2024 ??
-    base?.puertoRicoPopulation2025 ??
-    base?.islandAreaPopulation2020 ??
-    0;
-  const county =
-    (countyGeoid ? BASES.countyPopulation2024[countyGeoid] : 0) ?? 0;
-  if (county > 0) return county;
-  const papers = NEWS.places[stateKey]?.newspapers ?? 0;
-  if (!(state > 0) || !(papers > 0))
-    throw new Error(`No population for ${stateKey}'s newspaper market`);
-  return state / papers;
+export function marketPeople(api: CoreAPI): number {
+  let counted = 0;
+  for (const row of countsThisMonth(api)) counted += row.people;
+  const town = Math.max(
+    Number(api.state.placeMetadata.referencePopulation) ||
+      api.state.people.size,
+    townFollowing(api).people,
+  );
+  const chain = lawChain(api);
+  const county = chain.countyGeoids[0];
+  if (!county) {
+    // A place with no county of record (an island area's towns) is in its
+    // territory's market: one paper serves the island, not each town.
+    const base = BASES.places[chain.stateKey];
+    const territory =
+      base?.population2024 ??
+      base?.puertoRicoPopulation2025 ??
+      base?.islandAreaPopulation2020 ??
+      0;
+    return Math.max(territory, counted, town);
+  }
+  if (counted > town) return counted;
+  const recorded = BASES.countyPopulation2024[county] ?? 0;
+  return Math.max(recorded, counted, town);
 }
 
-/** The adults of an outlet's market: its people at the town's share of adults. */
-function marketAdultsOf(
-  api: CoreAPI,
-  outlet: OutletRow,
-  town: { adults: number; people: number },
+const POINTS = (
+  countyPoints as unknown as {
+    points: Record<string, readonly [number, number]>;
+  }
+).points;
+const signalCache = new WeakMap<object, number>();
+
+/** Miles between two points on the map (latitude, longitude), on a round earth. */
+function milesBetween(
+  a: readonly [number, number],
+  b: readonly [number, number],
 ): number {
-  const chain = lawChain(api);
-  return (
-    marketPeople(chain.stateKey, chain.countyGeoids[0]) *
-    (town.adults / town.people)
-  );
+  const rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad;
+  const dLon = (b[1] - a[1]) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * pressParameter("earthRadiusMiles") * Math.asin(Math.sqrt(h));
 }
 
 /**
- * The newsroom jobs a newspaper keeps for its market, shared among the
- * papers there: the national jobs per adult (Pew 2020), scaled by how much
- * the market reads relative to the nation so the newsroom follows circulation
- * as revenue does, but never below the floor.
+ * The people a television station's signal reaches from the town's county:
+ * every county whose interior point on the map lies within the signal's
+ * reach (`televisionSignalMiles`), the town's own included, at its recorded
+ * population, and never fewer than the world counts in the town's market
+ * (`marketPeople`). A county the map gives no point reaches no one beyond
+ * its market.
+ */
+function signalPeople(api: CoreAPI): number {
+  // The counties in reach do not move: they are summed once a world.
+  let reached = signalCache.get(api.state);
+  if (reached === undefined) {
+    const county = lawChain(api).countyGeoids[0];
+    const here = county ? POINTS[county] : undefined;
+    reached = 0;
+    if (here) {
+      const reach = pressParameter("televisionSignalMiles");
+      for (const [geoid, point] of Object.entries(POINTS))
+        if (milesBetween(here, point) <= reach)
+          reached += BASES.countyPopulation2024[geoid] ?? 0;
+    }
+    signalCache.set(api.state, reached);
+  }
+  return Math.max(marketPeople(api), reached);
+}
+
+/**
+ * The people a kind of local outlet's market holds: a television station's,
+ * everyone its signal reaches (`signalPeople`); a paper's or a news radio
+ * station's, the town's county (`marketPeople`).
+ */
+function marketPeopleOf(api: CoreAPI, kind: LocalKind): number {
+  return kind === "television" ? signalPeople(api) : marketPeople(api);
+}
+
+/**
+ * The newsroom jobs a paper keeps: what its own yearly revenue pays at its
+ * margin after its print run (the copies of its issues for a year), a job's
+ * cost each, but never below the floor (its editor and one reporter).
  */
 export function newsroomJobsOf(
-  marketAdults: number,
-  papers: number,
-  readingRatio = 1,
+  revenueYearMinor: number,
+  jobCostYearMinor: number,
+  printYearMinor = 0,
 ): number {
   return Math.max(
     pressParameter("newspaperNewsroomFloor"),
-    (marketAdults * readingRatio) /
-      pressParameter("adultsPerNewspaperNewsroomWorker") /
-      Math.max(1, papers),
+    ((1 - pressParameter("newspaperMarginShare")) * revenueYearMinor -
+      printYearMinor) /
+      Math.max(1, jobCostYearMinor),
   );
 }
 
+/** The copies a paper prints of each issue: one for each of its readers in town and in its market beyond. */
+function paperCopies(api: CoreAPI, outlet: OutletRow): number {
+  return countedAudience(api, outlet) + marketReadersOf(api, outlet);
+}
+
+const paidIssuesCache = new WeakMap<object, Map<string, number>>();
+
 /**
- * What a newspaper pays each year outside the town: the newsroom beyond its
- * town bureau (its market's newsroom jobs less the bureau's people, at a
- * reporter's pay and the employer's payroll tax; these workers live outside
- * the town and are not simulated) and the rest of its cost with each
- * newsroom job (printing, delivery, sales, administration). A station has no
- * whole-cost model yet and pays its town bureau alone.
+ * The issues a week a paper's money pays for: what its revenue keeps at its
+ * margin beyond its floor newsroom, over a week's copies for its readers for
+ * a year; never fewer than one. Read at most once a month for each paper.
+ */
+function paidIssuesPerWeek(api: CoreAPI, outlet: OutletRow): number {
+  const key = `${outlet.id}:${api.state.date.slice(0, 7)}`;
+  let held = paidIssuesCache.get(api.state);
+  if (!held) paidIssuesCache.set(api.state, (held = new Map()));
+  const cached = held.get(key);
+  if (cached !== undefined) return cached;
+  const kept =
+    (1 - pressParameter("newspaperMarginShare")) *
+      expectedRevenueYearMinor(api, outlet) -
+    pressParameter("newspaperNewsroomFloor") * newsroomJobCostYearMinor(api);
+  const weekly = paperCopies(api, outlet) * weeklyCopyYearMinor();
+  const issues = Math.max(1, weekly > 0 ? kept / weekly : 1);
+  held.set(key, issues);
+  return issues;
+}
+
+/**
+ * The issues a week a local outlet prints: as many as its week's space fills
+ * (its space over the stories an issue holds), and for a paper no more than
+ * its money pays for (`paidIssuesPerWeek`); between one a week and one a day.
+ */
+function issuesPerWeek(api: CoreAPI, outlet: OutletRow): number {
+  const week = api.parameter("daysPerWeek");
+  const space = weekSpace(api, outlet) / pressParameter("storiesPerIssue");
+  const paid =
+    outlet.kind === "newspaper" ? paidIssuesPerWeek(api, outlet) : week;
+  return Math.min(week, Math.max(1, Math.min(space, paid)));
+}
+
+/**
+ * What a newspaper pays each year outside the town: its print run (a copy of
+ * each issue it prints for each of its readers, `weeklyCopyYearMinor`: the
+ * printing, delivery, sales and administration that follow its copies) and
+ * the newsroom beyond its town bureau (the jobs its revenue pays after the
+ * print run, less the bureau's people, at a reporter's pay and the employer's
+ * payroll tax; these workers live outside the town and are not simulated). A
+ * station has no whole-cost model yet and pays its town bureau alone.
  */
 export function outsideNewsroomYearMinor(
   api: CoreAPI,
@@ -756,27 +1073,29 @@ export function outsideNewsroomYearMinor(
 ): number {
   // A station's cost stays its town bureau's pay until its whole-cost model.
   if (outlet.kind !== "newspaper") return 0;
-  const town = townReading(api, outlet);
-  if (!town) return 0;
-  const own = openOfKind(api, outlet.kind);
+  const print =
+    issuesPerWeek(api, outlet) *
+    paperCopies(api, outlet) *
+    weeklyCopyYearMinor();
   const jobs = newsroomJobsOf(
-    marketAdultsOf(api, outlet, town),
-    own,
-    town.readers / town.adults / NEWS.habits.national.localNewspapers,
+    expectedRevenueYearMinor(api, outlet),
+    newsroomJobCostYearMinor(api),
+    print,
   );
-  const pay = pressParameter("reporterAnnualPayMinor");
-  const other =
-    jobs * pressParameter("newspaperOtherCostPerNewsroomJobYearMinor");
   return Math.round(
-    Math.max(0, jobs - bureauPeople) *
-      pay *
-      (1 + employerTaxShareOfWage(api, pay)) +
-      other,
+    Math.max(0, jobs - bureauPeople) * newsroomJobCostYearMinor(api) + print,
   );
 }
 
-/** What the money side reads of the press: its outlets, their audiences and costs. */
-function outletMoneyDeps(api: CoreAPI): OutletMoneyDeps {
+/**
+ * What the money side reads of the press: its outlets, their audiences and
+ * costs. The kinds whose followers count toward the local news share of ads
+ * are the kinds open, or the ones given (every local kind at the opening).
+ */
+function outletMoneyDeps(
+  api: CoreAPI,
+  adKinds?: readonly LocalKind[],
+): OutletMoneyDeps {
   // A closed outlet is paid by no one.
   const local = () =>
     outletsHere(api).filter(
@@ -789,8 +1108,13 @@ function outletMoneyDeps(api: CoreAPI): OutletMoneyDeps {
     townPlaceId: () => lawChain(api).townPlaceId,
     outlets: local,
     followers: (id) => followersOf(api, id),
-    marketMonthlyPerReaderMinor: () =>
-      revenuePerReaderYearMinor() / pressParameter("monthsPerYear"),
+    marketMonthlyPerReaderMinor: (id) => {
+      const outlet = local().find((o) => o.id === id);
+      return outlet
+        ? revenuePerReaderYearMinor(api, outlet) /
+            pressParameter("monthsPerYear")
+        : 0;
+    },
     monthlyCostMinor: (id) => {
       const outlet = local().find((o) => o.id === id);
       return outlet ? outletMonthlyCostMinor(api, outlet) : 0;
@@ -803,14 +1127,14 @@ function outletMoneyDeps(api: CoreAPI): OutletMoneyDeps {
       const outlet = local().find((o) => o.id === id);
       return outlet ? countedReadersOf(api, outlet) : 0;
     },
-    subscriptionYearMinor:
-      revenuePerReaderYearMinor() * pressParameter("newspaperCirculationShare"),
+    subscriptionYearMinor: () => subscriptionYearMinor(api),
     adShareOfCosts: pressParameter("advertisingShareOfCosts"),
-    localNewsShareOfAds: pressParameter("localNewsShareOfAdvertising"),
+    localNewsShareOfAds: () =>
+      localNewsShareOfAds(api, adKinds ?? openLocalKinds(api)),
     source: {
       tag: "ESTIMATED",
       citation:
-        "src/core2/data/press/parameters.json: a paper's circulation revenue per reader (Pew newspapers fact sheet 2022); businesses' advertising share of costs (IRS SOI 2022 Table 2.1) and the local news share of it (Pew 2022)",
+        "src/core2/data/press/parameters.json: a paper's price on its readers' incomes (newspaperPriceShareOfIncome); businesses' advertising share of costs (IRS SOI 2022 Table 2.1) and the local news part of it by how much local news the town follows (localNewsAdsPerAudienceShare)",
       asOf: api.state.date,
       estimatedFrom: "subscriptions and advertising",
     },
@@ -818,71 +1142,70 @@ function outletMoneyDeps(api: CoreAPI): OutletMoneyDeps {
 }
 
 /**
- * Register the press and record the town's outlets: its county's share of the
- * state's newspapers and news radio, and the television stations of one of
- * the state's markets, each kind capped at the handful that cover politics.
- * Each outlet gets its people (a head and its reporters, named and on its
- * payroll), its lean from its head and its audience, and its revenue from its
- * audience's spending.
+ * Register the press and record the town's outlets: as many of each kind as
+ * its market's readers and advertisers keep (`worldOutletCounts`), each kind
+ * capped at the handful that cover politics. Each outlet gets its people (a
+ * head and its reporters, named and on its payroll), its lean from its head
+ * and its audience, and its revenue from its audience's spending.
  */
-export function openPress(core: CoreState): readonly OutletRow[] {
-  registerAdOutlet(adOutlet);
-  if (core.modules.has(PRESS_MODULE_ID)) return outletsHere(coreAPI(core));
-  registerModule(core, PRESS_MODULE);
-  const api = coreAPI(core);
-  const chain = lawChain(api);
-  const counts = NEWS.places[chain.stateKey];
-  const town = chain.townPlaceId;
+interface OutletSpec {
+  readonly kind: OutletKind;
+  readonly index: number;
+  readonly id: string;
+  readonly organizationId: string;
+  readonly name: string;
+  readonly basedAt: string;
+  readonly ownerLivesAt?: string;
+  readonly reporters: number;
+  readonly tier: "local" | "national";
+  readonly audienceLean?: number;
+  readonly audiencePeople?: number;
+}
+
+/**
+ * How far a national outlet's audience leans: the mean lean of the town's
+ * adults on its side (-1 left, +1 right), who are the ones it draws
+ * (selective exposure: Stroud 2011). Zero where the town has nobody there.
+ */
+function sideLean(api: CoreAPI, town: string, side: number): number {
+  const adultAge = api.parameter("votingAge");
+  let sum = 0,
+    count = 0;
+  for (const id of api.state.peopleByPlace.get(town) ?? []) {
+    const p = api.state.people.get(id);
+    if (!p?.alive || ageOn(p, api.state.date) < adultAge) continue;
+    const lean = leanOf(api, id);
+    if (Math.sign(lean) !== Math.sign(side)) continue;
+    sum += lean;
+    count += 1;
+  }
+  return count ? sum / count : 0;
+}
+
+/** The outlets a world opens with: the town's own, as many as its market keeps, then the national tier its people can follow. */
+function planOutlets(
+  core: CoreState,
+  api: CoreAPI,
+  chain: ReturnType<typeof lawChain>,
+  town: string,
+): OutletSpec[] {
   const townPeople =
     Number(api.state.placeMetadata.referencePopulation) || core.people.size;
-  const statePeople =
-    BASES.places[chain.stateKey]?.population2024 ?? townPeople;
-  const county = chain.countyGeoids[0];
-  const countyPeople =
-    (county ? BASES.countyPopulation2024[county] : undefined) ?? townPeople;
-  const share = Math.min(1, countyPeople / Math.max(1, statePeople));
   const cap = pressParameter("maxOutletsPerKind");
-  const wanted = worldOutletCounts(core.seed, counts, share);
-  const source = {
-    tag: "ESTIMATED" as const,
-    citation:
-      "data/research/press/local-news-2026.json (Medill 2024 and FCC 2025 totals, state split estimated)",
-    asOf: api.state.date,
-    estimatedFrom: "local-news-2026",
-  };
-  const staffSource = {
-    tag: "ESTIMATED" as const,
-    citation:
-      "src/core2/data/press/staff.json: an outlet's head and reporters, named at the opening, paid the BLS median for their occupation",
-    asOf: api.state.date,
-    estimatedFrom: "press-staff",
-  };
+  const wanted = worldOutletCounts(api);
   const names = new Set<string>();
-  const opened: OutletRow[] = [];
   // The town's own outlets, then the national tier its people can follow.
-  interface Spec {
-    readonly kind: OutletKind;
-    readonly index: number;
-    readonly id: string;
-    readonly organizationId: string;
-    readonly name: string;
-    readonly basedAt: string;
-    readonly ownerLivesAt?: string;
-    readonly reporters: number;
-    readonly tier: "local" | "national";
-    readonly audienceLean?: number;
-    readonly audiencePeople?: number;
-  }
-  const specs: Spec[] = [];
-  // The people each outlet serves: a station its market's (the state's people
-  // over its markets), a paper or a radio station its county's, shared with
-  // the county's other outlets of its kind. Never fewer than the town's.
+  const specs: OutletSpec[] = [];
+  // The people each outlet serves: a paper's or a radio station's, its
+  // market's, shared with the market's other outlets of its kind; a
+  // television station's, everyone its signal reaches, since every station
+  // reaches all of them. Never fewer than the town's.
   const served = (kind: LocalKind): number =>
     Math.max(
       townPeople,
       kind === "television"
-        ? statePeople / Math.max(1, counts?.tvMarkets ?? 1)
-        : countyPeople / Math.max(1, Math.min(cap, wanted[kind])),
+        ? marketPeopleOf(api, kind)
+        : marketPeopleOf(api, kind) / Math.max(1, Math.min(cap, wanted[kind])),
     );
   for (const kind of KINDS)
     for (let index = 0; index < Math.min(cap, wanted[kind]); index += 1) {
@@ -916,7 +1239,8 @@ export function openPress(core: CoreState): readonly OutletRow[] {
       });
     }
   for (const row of NATIONAL.kinds)
-    row.audienceLeans.forEach((audienceLean, index) => {
+    row.sides.forEach((side, index) => {
+      const audienceLean = sideLean(api, town, side);
       const id = `outlet:${row.kind}:${index}:national`;
       const name = nationalOutletName({
         seed: core.seed,
@@ -940,116 +1264,141 @@ export function openPress(core: CoreState): readonly OutletRow[] {
         audienceLean,
       });
     });
+  return specs;
+}
+
+/** One outlet's firm, its owner, head and reporters (who know one another from the first day) and its row. */
+function openOutlet(
+  core: CoreState,
+  api: CoreAPI,
+  chain: ReturnType<typeof lawChain>,
+  town: string,
+  spec: OutletSpec,
+): OutletRow {
+  const source = {
+    tag: "ESTIMATED" as const,
+    citation:
+      "The outlets the town's market keeps from its own readers and advertisers (press worldOutletCounts)",
+    asOf: api.state.date,
+    estimatedFrom: "world outlet counts",
+  };
+  const staffSource = {
+    tag: "ESTIMATED" as const,
+    citation:
+      "src/core2/data/press/staff.json: an outlet's head and reporters, named at the opening, paid the BLS median for their occupation",
+    asOf: api.state.date,
+    estimatedFrom: "press-staff",
+  };
   const [ownerRole, headRole, reporterRole] = [
     STAFF_ROLES.find((r) => r.id === "owner")!,
     STAFF_ROLES.find((r) => r.id === "head")!,
     STAFF_ROLES.find((r) => r.id === "reporter")!,
   ];
-  for (const spec of specs) {
-    const { id, organizationId, basedAt } = spec;
-    if (!api.state.organizations.has(organizationId)) {
-      // A local outlet opens with the cash a small firm holds against its
-      // payroll (JPMorgan Chase Institute's buffer days, at this firm's
-      // stable startup rank), as the town's generated firms do; otherwise its
-      // second payday falls before its first month's revenue arrives.
-      const payrollMinor =
-        (headRole.payParameter ? pressParameter(headRole.payParameter) : 0) +
-        (reporterRole.payParameter
-          ? spec.reporters * pressParameter(reporterRole.payParameter)
-          : 0);
-      const bufferDays =
-        spec.tier === "local"
-          ? openingEmployerCashBufferPrior(
-              core.seed,
-              organizationId,
-              "all-small-businesses",
-            ).bufferDays
-          : 0;
-      api.addOrganization({
-        id: organizationId,
-        placeId: basedAt,
-        name: spec.name,
-        kind: "media",
-        liquidMinor: Math.round(
-          (bufferDays * payrollMinor) / pressParameter("daysPerYear"),
-        ),
-        source:
-          spec.tier === "local"
-            ? {
-                tag: "ESTIMATED",
-                citation:
-                  "JPMorgan Chase Institute, Cash Is King (2016): a small firm's cash buffer in days of outflows, at this outlet's stable startup rank (src/core2/opening-capital.ts), times its planned payroll per day",
-                asOf: api.state.date,
-                estimatedFrom: "opening employer cash buffer prior",
-              }
-            : source,
-      });
-    }
-    const hire = (
-      role: (typeof STAFF_ROLES)[number],
-      i: number,
-      livesAt?: string,
-    ) => {
-      const row = hireStaffMember(api, {
-        outletId: id,
-        organizationId,
-        role,
-        index: i,
-        townPlaceId: town,
-        stateKey: spec.tier === "local" ? chain.stateKey : basedAt,
-        ...(livesAt ? { livesAt } : {}),
-        parameter: pressParameter,
-        source: staffSource,
-      });
-      table(api, "staff").put(row as unknown as ModuleRow);
-      return row.id;
-    };
-    const staffHome = spec.tier === "local" ? undefined : basedAt;
-    // A station covers a market: its news director works at the station in
-    // the market's city (the state, here); its reporter is the one on the
-    // town. A local paper's editor works in town.
-    const headHome =
-      spec.tier === "local" && spec.kind !== "newspaper"
-        ? chain.stateKey
-        : staffHome;
-    const ownerId = hire(ownerRole, 0, spec.ownerLivesAt);
-    const headId = hire(headRole, 0, headHome);
-    const reporterIds = Array.from({ length: spec.reporters }, (_, i) =>
-      hire(reporterRole, i, staffHome),
-    );
-    // Owner, head and reporters know one another from the first day.
-    const people = [ownerId, headId, ...reporterIds];
-    for (const one of people)
-      for (const other of people)
-        if (one < other)
-          api.meet(one, other, {
-            placeId: basedAt,
-            sourceId: organizationId,
-            cause: "coworker",
-            hours: pressParameter("coworkerHoursAtOpening"),
-          });
-    opened.push({
-      id,
-      organizationId,
-      kind: spec.kind,
-      index: spec.index,
+  const { id, organizationId, basedAt } = spec;
+  if (!api.state.organizations.has(organizationId)) {
+    // A local outlet opens with the cash a small firm holds against its
+    // payroll (JPMorgan Chase Institute's buffer days, at this firm's
+    // stable startup rank), as the town's generated firms do; otherwise its
+    // second payday falls before its first month's revenue arrives.
+    const payrollMinor =
+      (headRole.payParameter ? pressParameter(headRole.payParameter) : 0) +
+      (reporterRole.payParameter
+        ? spec.reporters * pressParameter(reporterRole.payParameter)
+        : 0);
+    const bufferDays =
+      spec.tier === "local"
+        ? openingEmployerCashBufferPrior(
+            core.seed,
+            organizationId,
+            "all-small-businesses",
+          ).bufferDays
+        : 0;
+    api.addOrganization({
+      id: organizationId,
       placeId: basedAt,
-      tier: spec.tier,
-      ...(spec.audienceLean === undefined
-        ? {}
-        : { audienceLean: spec.audienceLean }),
-      ...(spec.audiencePeople === undefined
-        ? {}
-        : { audiencePeople: spec.audiencePeople }),
-      ownerId,
-      headId,
-      reporterIds,
-      lean: 0,
-      audienceRevenueMinor: 0,
+      name: spec.name,
+      kind: "media",
+      liquidMinor: Math.round(
+        (bufferDays * payrollMinor) / pressParameter("daysPerYear"),
+      ),
+      source:
+        spec.tier === "local"
+          ? {
+              tag: "ESTIMATED",
+              citation:
+                "JPMorgan Chase Institute, Cash Is King (2016): a small firm's cash buffer in days of outflows, at this outlet's stable startup rank (src/core2/opening-capital.ts), times its planned payroll per day",
+              asOf: api.state.date,
+              estimatedFrom: "opening employer cash buffer prior",
+            }
+          : source,
     });
   }
-  // An outlet's lean: its owner's, its head's, and its kind's audience's as
-  // a whole.
+  const hire = (
+    role: (typeof STAFF_ROLES)[number],
+    i: number,
+    livesAt?: string,
+  ) => {
+    const row = hireStaffMember(api, {
+      outletId: id,
+      organizationId,
+      role,
+      index: i,
+      townPlaceId: town,
+      stateKey: spec.tier === "local" ? chain.stateKey : basedAt,
+      ...(livesAt ? { livesAt } : {}),
+      parameter: pressParameter,
+      source: staffSource,
+    });
+    table(api, "staff").put(row as unknown as ModuleRow);
+    return row.id;
+  };
+  const staffHome = spec.tier === "local" ? undefined : basedAt;
+  // A station covers a market: its news director works at the station in
+  // the market's city (the state, here); its reporter is the one on the
+  // town. A local paper's editor works in town.
+  const headHome =
+    spec.tier === "local" && spec.kind !== "newspaper"
+      ? chain.stateKey
+      : staffHome;
+  const ownerId = hire(ownerRole, 0, spec.ownerLivesAt);
+  const headId = hire(headRole, 0, headHome);
+  const reporterIds = Array.from({ length: spec.reporters }, (_, i) =>
+    hire(reporterRole, i, staffHome),
+  );
+  // Owner, head and reporters know one another from the first day.
+  const people = [ownerId, headId, ...reporterIds];
+  for (const one of people)
+    for (const other of people)
+      if (one < other)
+        api.meet(one, other, {
+          placeId: basedAt,
+          sourceId: organizationId,
+          cause: "coworker",
+          hours: pressParameter("coworkerHoursAtOpening"),
+        });
+  return {
+    id,
+    organizationId,
+    kind: spec.kind,
+    index: spec.index,
+    placeId: basedAt,
+    tier: spec.tier,
+    ...(spec.audienceLean === undefined
+      ? {}
+      : { audienceLean: spec.audienceLean }),
+    ...(spec.audiencePeople === undefined
+      ? {}
+      : { audiencePeople: spec.audiencePeople }),
+    ownerId,
+    headId,
+    reporterIds,
+    lean: 0,
+    audienceRevenueMinor: 0,
+  };
+}
+
+/** An outlet's lean: its owner's, its head's, and its kind's audience's as a whole. */
+function settleOutletLeans(api: CoreAPI, opened: readonly OutletRow[]): void {
   const headWeight = pressParameter("outletLeanHeadWeight");
   const ownerWeight = pressParameter("outletLeanOwnerWeight");
   for (const outlet of opened) {
@@ -1071,6 +1420,17 @@ export function openPress(core: CoreState): readonly OutletRow[] {
         (1 - ownerWeight - headWeight) * audienceLean,
     } as unknown as ModuleRow);
   }
+}
+
+export function openPress(core: CoreState): readonly OutletRow[] {
+  if (core.modules.has(PRESS_MODULE_ID)) return outletsHere(coreAPI(core));
+  registerModule(core, PRESS_MODULE);
+  const api = coreAPI(core);
+  const chain = lawChain(api);
+  const town = chain.townPlaceId;
+  const specs = planOutlets(core, api, chain, town);
+  const opened = specs.map((spec) => openOutlet(core, api, chain, town, spec));
+  settleOutletLeans(api, opened);
   followCache.delete(api.state);
   pressStaffChanged(api);
   // Revenue: its readers' subscriptions and the town's businesses' ads, each
@@ -1092,6 +1452,8 @@ export function openPress(core: CoreState): readonly OutletRow[] {
       ofRecord: true,
     } as unknown as ModuleRow);
   scheduleWeek(api, api.state.date);
+  for (const outlet of outletsHere(api))
+    if (outlet.tier !== "national") scheduleIssue(api, outlet);
   pressStaffChanged(api);
   return outletsHere(api);
 }
@@ -1175,28 +1537,14 @@ function enrollPressEmployers(api: CoreAPI): void {
 }
 
 /**
- * How many of the town's adults, counted and full, follow an outlet: its
- * kind's share of each age band (Pew 2024), split evenly among the kind's
- * outlets.
+ * How many of the town's adults, counted and full, follow an outlet: the
+ * counted adults likely to follow its kind (`townFollowing`) split evenly
+ * among the kind's open outlets, and its full followers.
  */
 function countedAudience(api: CoreAPI, outlet: OutletRow): number {
-  const town = outlet.placeId;
   const own = openOfKind(api, outlet.kind);
-  const adultAge = api.parameter("votingAge");
-  let total = 0;
-  for (const row of countsThisMonth(api)) {
-    if (row.placeId !== town) continue;
-    for (const [bandKey, people] of Object.entries(row.byAgeBand ?? {})) {
-      const low = Number(bandKey.split("-")[0]);
-      if (!Number.isFinite(low) || low < adultAge) continue;
-      total +=
-        people *
-        (NEWS.habits.byAge[bandOf(low)]?.[HABIT[outlet.kind as LocalKind]] ??
-          0);
-    }
-  }
-  total += followersOf(api, outlet.id).length * own;
-  return total / Math.max(1, own);
+  const counted = townFollowing(api).countedFollowers.get(outlet.kind) ?? 0;
+  return counted / Math.max(1, own) + followersOf(api, outlet.id).length;
 }
 
 export function outletsHere(api: CoreAPI): readonly OutletRow[] {
@@ -1204,6 +1552,20 @@ export function outletsHere(api: CoreAPI): readonly OutletRow[] {
   return (table(api, "outlets").rows() as unknown as OutletRow[])
     .slice()
     .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * The people who write the town's news: each outlet's head and reporters. A
+ * campaign does not ask them for money or evenings, as the press that covers
+ * a race does not work for it.
+ */
+export function newsroomHere(api: CoreAPI): ReadonlySet<string> {
+  const people = new Set<string>();
+  for (const outlet of outletsHere(api)) {
+    if (outlet.headId) people.add(outlet.headId);
+    for (const id of outlet.reporterIds ?? []) people.add(id);
+  }
+  return people;
 }
 
 /**
@@ -1340,43 +1702,34 @@ function habitOf(api: CoreAPI, p: PersonState) {
 }
 
 /**
- * The town's full adults who follow a kind of local news: in each age band,
- * the share that follows that kind (Pew 2024), its most dutiful and
- * deliberate members first.
+ * The town's full adults who follow a kind of news: as many as the town's
+ * full adults are likely to follow it (`followLikelihood`, from each one's
+ * age and habit), the likeliest first, so the most dutiful and deliberate
+ * keep up and the young and disengaged drop it first.
  */
 function audienceOfKind(api: CoreAPI, kind: OutletKind): readonly string[] {
   const town = lawChain(api).townPlaceId;
   const date = api.state.date;
   const adultAge = api.parameter("votingAge");
-  const bands = new Map<Band, PersonState[]>();
+  const scored: { p: PersonState; likely: number; habit: number }[] = [];
+  let expected = 0;
   for (const id of api.state.peopleByPlace.get(town) ?? []) {
     const p = api.state.people.get(id);
     if (!p?.alive) continue;
     const age = ageOn(p, date);
     if (age < adultAge) continue;
-    const band = bandOf(age);
-    const list = bands.get(band) ?? [];
-    list.push(p);
-    bands.set(band, list);
+    const habit = habitOf(api, p);
+    const likely = followLikelihood(kind, age, habit);
+    expected += likely;
+    scored.push({ p, likely, habit });
   }
-  const habit = (p: PersonState) => habitOf(api, p);
-  const followers: PersonState[] = [];
-  const national = NATIONAL.kinds.find((row) => row.kind === kind);
-  for (const [band, people] of bands) {
-    const share = national
-      ? national.followShare
-      : (NEWS.habits.byAge[band]?.[HABIT[kind as LocalKind]] ?? 0);
-    followers.push(
-      ...people
-        .slice()
-        .sort((a, b) => habit(b) - habit(a) || a.id.localeCompare(b.id))
-        .slice(0, Math.round(share * people.length)),
-    );
-  }
+  const followers = scored
+    .sort((a, b) => b.likely - a.likely || a.p.id.localeCompare(b.p.id))
+    .slice(0, Math.round(expected));
   // The ones who follow most closely first: an ad's or a story's first
   // contacts.
-  followers.sort((a, b) => habit(b) - habit(a) || a.id.localeCompare(b.id));
-  return followers.map((p) => p.id);
+  followers.sort((a, b) => b.habit - a.habit || a.p.id.localeCompare(b.p.id));
+  return followers.map((row) => row.p.id);
 }
 
 /**
@@ -1531,57 +1884,19 @@ function adOutlet(api: CoreAPI): {
 }
 
 /**
- * The town's counted adults by age band, counted once a week: the count walks
- * every counted resident, and a campaign asks for an outlet's audience many
- * times a day while the adults change slowly (the same week the followers of
- * an outlet are held, `countedFollowersOf`).
- */
-function townAdultsByBand(api: CoreAPI): ReadonlyMap<Band, number> {
-  const held = adultsCache.get(api.state);
-  if (
-    held &&
-    held.date <= api.state.date &&
-    api.state.date < addDays(makeIsoDate(held.date), 7)
-  )
-    return held.adults;
-  const town = lawChain(api).townPlaceId;
-  const date = api.state.date;
-  const adultAge = api.parameter("votingAge");
-  const adults = new Map<Band, number>();
-  for (const voter of countedResidentsOf(api.state as CoreState, town)) {
-    const age = ageOn(voter, date);
-    if (age < adultAge) continue;
-    const band = bandOf(age);
-    adults.set(band, (adults.get(band) ?? 0) + voter.weight);
-  }
-  adultsCache.set(api.state, { date, adults });
-  return adults;
-}
-const adultsCache = new WeakMap<
-  object,
-  { date: string; adults: ReadonlyMap<Band, number> }
->();
-
-/**
  * The counted adults in town who follow an outlet: the same rule as the full
- * people (in each age band the share that follows its kind, Pew 2024), times
- * each counted household's weight, and the outlet's slice of its kind's
- * followers is the slice the full people's choice gives it (selective
- * exposure), so one rule reads both tiers.
+ * people (`followLikelihood`, at each counted adult's age), times each counted
+ * household's weight, and the outlet's slice of its kind's followers is the
+ * slice the full people's choice gives it (selective exposure), so one rule
+ * reads both tiers.
  */
 export function countedFollowers(api: CoreAPI, outletId: string): number {
   const outlet = table(api, "outlets").get(outletId) as unknown as
     OutletRow | undefined;
   if (!outlet) return 0;
-  const national = NATIONAL.kinds.find((row) => row.kind === outlet.kind);
-  const adults = townAdultsByBand(api);
-  let ofKind = 0;
-  for (const [band, count] of adults) {
-    const share = national
-      ? national.followShare
-      : (NEWS.habits.byAge[band]?.[HABIT[outlet.kind as LocalKind]] ?? 0);
-    ofKind += Math.round(share * count);
-  }
+  const ofKind = Math.round(
+    townFollowing(api).countedFollowers.get(outlet.kind) ?? 0,
+  );
   const same = outletsHere(api).filter((o) => o.kind === outlet.kind);
   const all = same.reduce((sum, o) => sum + followersOf(api, o.id).length, 0);
   const slice = all
@@ -1591,10 +1906,7 @@ export function countedFollowers(api: CoreAPI, outletId: string): number {
 }
 
 function contestOf(api: CoreAPI, contestId: string): ContestRow {
-  return api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("contests")
-    .get(contestId) as unknown as ContestRow;
+  return electionsContestOf(api, contestId) as unknown as ContestRow;
 }
 
 /**
@@ -1960,7 +2272,7 @@ export function lastVoteOn(
   personId: string,
   question: string,
 ): { readonly id: string; readonly position: number } | null {
-  const vote = votesOf(api, personId)
+  const vote = votesCast(api.state as CoreState, personId)
     .filter((entry) => entry.stance.question === question)
     .at(-1);
   return vote ? { id: vote.id, position: vote.stance.position } : null;
@@ -2061,27 +2373,7 @@ export function interviewQuestions(
     if (!reader) readers.set(key, (reader = stanceReader(api, id, party)));
     return reader;
   };
-  for (const p of promisesOf(api, personId))
-    if (p.status === "broken")
-      add(p.promise.stance.question, pressParameter("brokenPromiseNewsWeight"));
-  // The seat's record: the race's incumbent, or an officeholder between races.
-  const holds = filing
-    ? isIncumbent(api, contestOf(api, filing.contestId), personId)
-    : servingTerms(api, personId).length > 0;
-  if (holds)
-    for (const vote of votesOf(api, personId).slice(
-      -pressParameter("recordVotesConsidered"),
-    ))
-      add(vote.stance.question, pressParameter("recordVoteNewsWeight"));
-  // The candidate's party: a recorded vote against their party's side.
-  const side = partySide(speaker.party);
-  if (side)
-    for (const v of votesOf(api, personId))
-      if (
-        Math.sign(v.stance.position) ===
-        -side * Math.sign(questionAxis(v.stance.question))
-      )
-        add(v.stance.question, pressParameter("partyBreakNewsWeight"));
+  scoreFromRecord(api, speaker, add);
   const own = platformOf(api, speaker);
   const rivals = filing
     ? ballot(api, filing.contestId).filter((f) => f.id !== filing.id)
@@ -2100,33 +2392,8 @@ export function interviewQuestions(
       statedPosition(api, speaker, own, q, speakerReader),
     ]),
   );
-  // The asking outlet's readers: how far the candidate stands from the side
-  // the outlet's line takes, on what its followers care about.
-  if (outlet) {
-    const followers = followersOf(api, outlet.id);
-    // Each follower's lean, read once for every question.
-    const leans = questions.length
-      ? followers.map((id) => leanOf(api, id))
-      : [];
-    for (const q of questions) {
-      const care = leans.length
-        ? leans.reduce(
-            (s, lean) => s + Math.abs((lean / 2) * questionAxis(q)),
-            0,
-          ) / leans.length
-        : 0;
-      const line = Math.sign((outlet.lean / 2) * questionAxis(q));
-      add(
-        q,
-        (pressParameter("outletReadersNewsWeight") *
-          care *
-          Math.abs(
-            line - standingOn(api, speaker, q, speakerReader).position,
-          )) /
-          2,
-      );
-    }
-  }
+  if (outlet)
+    scoreOutletReaders(api, speaker, speakerReader, questions, outlet, add);
   // The asking reporter's own causes on a policy question.
   const reporterId = outlet?.reporterIds
     ? reporterFor(
@@ -2175,7 +2442,81 @@ export function interviewQuestions(
     for (const [q] of score)
       if (!seat.has(q))
         score.set(q, pressParameter("townConcernNewsWeight") * concern(q));
-  // Asked before, on the record: less to learn from asking again.
+  scoreAskedBefore(api, personId, score);
+  return [...score]
+    .filter(([, v]) => v > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, pressParameter("questionsPerInterview"))
+    .map(([q]) => q);
+}
+
+/** What the seat's own record makes news: broken promises, the votes cast, and votes against the party's side. */
+function scoreFromRecord(
+  api: CoreAPI,
+  speaker: Speaker,
+  add: (q: string | undefined, weight: number) => void,
+): void {
+  const filing = speaker.filing;
+  const personId = speaker.personId;
+  for (const p of promisesOf(api, personId))
+    if (p.status === "broken")
+      add(p.promise.stance.question, pressParameter("brokenPromiseNewsWeight"));
+  // The seat's record: the race's incumbent, or an officeholder between races.
+  const holds = filing
+    ? isIncumbent(api, contestOf(api, filing.contestId), personId)
+    : servingTerms(api, personId).length > 0;
+  if (holds)
+    for (const vote of votesCast(api.state as CoreState, personId).slice(
+      -pressParameter("recordVotesConsidered"),
+    ))
+      add(vote.stance.question, pressParameter("recordVoteNewsWeight"));
+  // The candidate's party: a recorded vote against their party's side.
+  const side = partySide(speaker.party);
+  if (side)
+    for (const v of votesCast(api.state as CoreState, personId))
+      if (
+        Math.sign(v.stance.position) ===
+        -side * Math.sign(questionAxis(v.stance.question))
+      )
+        add(v.stance.question, pressParameter("partyBreakNewsWeight"));
+}
+
+/** The asking outlet's readers: how far the candidate stands from the side the outlet's line takes, on what its followers care about. */
+function scoreOutletReaders(
+  api: CoreAPI,
+  speaker: Speaker,
+  speakerReader: StanceReader,
+  questions: readonly string[],
+  outlet: Pick<OutletRow, "id" | "lean">,
+  add: (q: string | undefined, weight: number) => void,
+): void {
+  const followers = followersOf(api, outlet.id);
+  // Each follower's lean, read once for every question.
+  const leans = questions.length ? followers.map((id) => leanOf(api, id)) : [];
+  for (const q of questions) {
+    const care = leans.length
+      ? leans.reduce(
+          (s, lean) => s + Math.abs((lean / 2) * questionAxis(q)),
+          0,
+        ) / leans.length
+      : 0;
+    const line = Math.sign((outlet.lean / 2) * questionAxis(q));
+    add(
+      q,
+      (pressParameter("outletReadersNewsWeight") *
+        care *
+        Math.abs(line - standingOn(api, speaker, q, speakerReader).position)) /
+        2,
+    );
+  }
+}
+
+/** Asked before, on the record: less to learn from asking again. */
+function scoreAskedBefore(
+  api: CoreAPI,
+  personId: string,
+  score: Map<string, number>,
+): void {
   const asked = new Map<string, number>();
   for (const row of table(api, "interviews").query("byCandidate", [
     personId,
@@ -2185,11 +2526,6 @@ export function interviewQuestions(
   for (const [q, times] of asked)
     if (score.has(q))
       score.set(q, score.get(q)! - pressParameter("askedAgainPenalty") * times);
-  return [...score]
-    .filter(([, v]) => v > 0)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, pressParameter("questionsPerInterview"))
-    .map(([q]) => q);
 }
 
 /**
@@ -2334,10 +2670,7 @@ function arrange(
   outletId: string,
   askedBy: InterviewRow["askedBy"],
 ): InterviewRow {
-  const filing = api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .get(filingId) as unknown as FilingRow;
+  const filing = filingOf(api, filingId) as unknown as FilingRow;
   if (!filing) throw new Error(`No filing ${filingId}`);
   return arrangeWith(api, asSpeaker(filing), outletId, askedBy);
 }
@@ -2530,10 +2863,7 @@ export function answerInterview(
 /** Who an interview row is with: the filing's candidate, else the officeholder. */
 function speakerOf(api: CoreAPI, row: InterviewRow): Speaker {
   if (row.filingId) {
-    const filing = api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("filings")
-      .get(row.filingId) as unknown as FilingRow;
+    const filing = filingOf(api, row.filingId) as unknown as FilingRow;
     return asSpeaker(filing);
   }
   return (
@@ -2570,30 +2900,7 @@ function publish(
   );
   const reporterId =
     row.reporterId ?? reporterFor(api, outlet, row.candidateId, row.contestId);
-  // The interview is time together: a reporter and a candidate who never
-  // met now have, and those who had grow closer.
-  if (reporterId && api.state.people.has(row.candidateId)) {
-    const hours = pressParameter("interviewHours");
-    if (
-      !api.meet(reporterId, row.candidateId, {
-        placeId: lawChain(api).townPlaceId,
-        sourceId: row.id,
-        cause: "interview",
-        hours,
-      })
-    )
-      api.relationship(
-        reporterId,
-        row.candidateId,
-        "contact",
-        hours,
-        undefined,
-        {
-          cause: "interview",
-          sourceId: row.id,
-        },
-      );
-  }
+  meetAtInterview(api, row, reporterId);
   // How it reads in print: the outlet's line, the reporter's and publisher's
   // ties to the candidate and the candidate's ad money at the outlet.
   const said = statements[0];
@@ -2669,8 +2976,48 @@ function publish(
     storyId,
   };
   record(api, done);
-  // A position the candidate's own votes contradict: the reporter may check
-  // the record and print what they find, weeks later.
+  scheduleDigs(api, row, answers, reporterId);
+  emitPublished(api, row, answers, statements.length, storyId);
+  return done;
+}
+
+/** The interview is time together: a reporter and a candidate who never met now have, and those who had grow closer. */
+function meetAtInterview(
+  api: CoreAPI,
+  row: InterviewRow,
+  reporterId: string | null | undefined,
+): void {
+  if (reporterId && api.state.people.has(row.candidateId)) {
+    const hours = pressParameter("interviewHours");
+    if (
+      !api.meet(reporterId, row.candidateId, {
+        placeId: lawChain(api).townPlaceId,
+        sourceId: row.id,
+        cause: "interview",
+        hours,
+      })
+    )
+      api.relationship(
+        reporterId,
+        row.candidateId,
+        "contact",
+        hours,
+        undefined,
+        {
+          cause: "interview",
+          sourceId: row.id,
+        },
+      );
+  }
+}
+
+/** A position the candidate's own votes contradict: the reporter may check the record and print what they find, weeks later. */
+function scheduleDigs(
+  api: CoreAPI,
+  row: InterviewRow,
+  answers: readonly InterviewAnswer[],
+  reporterId: string | null | undefined,
+): void {
   answers.forEach((answer, index) => {
     if (
       answer.position === null ||
@@ -2696,6 +3043,16 @@ function publish(
       sourceRecordIds: [row.id, String(index)],
     });
   });
+}
+
+/** The interview's published record, which the director reads to stage it. */
+function emitPublished(
+  api: CoreAPI,
+  row: InterviewRow,
+  answers: readonly InterviewAnswer[],
+  answered: number,
+  storyId: string | null,
+): void {
   api.emit({
     id: `interview-published:${row.id}`,
     date: api.state.date,
@@ -2712,8 +3069,8 @@ function publish(
       outletId: row.outletId,
       candidateId: row.candidateId,
       ...(row.contestId ? { contestId: row.contestId } : {}),
-      answered: String(statements.length),
-      declined: String(answers.length - statements.length),
+      answered: String(answered),
+      declined: String(answers.length - answered),
       // That the candidate sat for it: the sitting is the interview's scene,
       // so the director stages no second one after it.
       ...(api.state.durableLog.has(`${INTERVIEW_ACCEPTED_EVENT}:${row.id}`)
@@ -2722,7 +3079,6 @@ function publish(
       ...(storyId ? { storyId } : {}),
     },
   });
-  return done;
 }
 
 /**
@@ -2761,7 +3117,7 @@ function checkClaim(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     date: api.state.date,
   } as unknown as ModuleRow);
   if (!dug) return;
-  const vote = votesOf(api, row.candidateId).find(
+  const vote = votesCast(api.state as CoreState, row.candidateId).find(
     (v) => v.id === answer.recordId,
   );
   const ctx = deskContext(api);
@@ -2833,7 +3189,7 @@ export function candidateAnswers(
   const platform = platformOf(api, who);
   // An officeholder known only by their record weighs it with no lean.
   const person = api.state.people.get(personId) ?? { traits: {} };
-  const votes = votesOf(api, personId);
+  const votes = votesCast(api.state as CoreState, personId);
   const round = (x: number) => Math.round(x * 1000) / 1000;
   return questions.map((question): InterviewAnswer => {
     const stated = platform.find((s) => s.question === question);
@@ -2988,6 +3344,8 @@ export function deskContext(api: CoreAPI): DeskContext {
       (table(api, "stories").query("byWire", [wireId]) as unknown[]).length > 0,
     save: (story) => table(api, "stories").put(story as unknown as ModuleRow),
     countedFollowers: (outlet) => countedFollowersOf(api, outlet as OutletRow),
+    levelShare: (outlet, level) =>
+      levelAudienceShare(api, outlet as OutletRow, level),
     paperOfRecord: (outlet) =>
       outlet.tier !== "national" && townOutlet(api)?.id === outlet.id,
   };
@@ -3009,10 +3367,10 @@ function adMoneyAt(
   )
     return 0;
   let spent = 0;
-  for (const filing of api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[]) {
+  for (const filing of filingsOfPerson(
+    api,
+    personId,
+  ) as unknown as FilingRow[]) {
     const contest = contestOf(api, filing.contestId);
     if (!contest || contest.electionDate < api.state.date) continue;
     spent +=
@@ -3579,24 +3937,20 @@ function countedFollowersNow(api: CoreAPI, outlet: OutletRow): number {
     );
   const row = NATIONAL.kinds.find((k) => k.kind === outlet.kind);
   if (!row) return 0;
-  let adults = 0;
-  for (const counts of countsThisMonth(api))
-    if (
-      counts.placeId === outlet.placeId ||
-      counts.placeId === lawChain(api).townPlaceId
-    )
-      adults += counts.adults;
-  return (adults * row.followShare) / Math.max(1, row.audienceLeans.length);
+  return (
+    (townFollowing(api).countedFollowers.get(outlet.kind) ?? 0) /
+    Math.max(1, row.sides.length)
+  );
 }
 
 /** The candidates on the ballot against a person in their open races. */
 function rivalsOf(api: CoreAPI, personId: string): readonly string[] {
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return [];
   const out = new Set<string>();
-  for (const filing of api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[]) {
+  for (const filing of filingsOfPerson(
+    api,
+    personId,
+  ) as unknown as FilingRow[]) {
     if (!standing(filing)) continue;
     const contest = contestOf(api, filing.contestId);
     if (!contest || contest.electionDate < api.state.date) continue;
@@ -4242,8 +4596,29 @@ export function storiesPrinted(
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
+/** One interview row by its id, or undefined (the door the screens read an interview's questions through). */
+export function interviewOf(
+  api: CoreAPI,
+  interviewId: string,
+): InterviewRow | undefined {
+  if (!api.state.modules.has(PRESS_MODULE_ID)) return undefined;
+  return table(api, "interviews").get(interviewId) as unknown as
+    InterviewRow | undefined;
+}
+
+/** The stories the desk printed from one wire item, by the wire item's id. */
+export function storiesOfWire(
+  api: CoreAPI,
+  wireId: string,
+): readonly PrintedStory[] {
+  if (!api.state.modules.has(PRESS_MODULE_ID)) return [];
+  return table(api, "stories").query("byWire", [
+    wireId,
+  ]) as unknown as PrintedStory[];
+}
+
 /** A town outlet's people: its head and reporters, with their roles. */
-export function staffOf(api: CoreAPI, outletId: string): readonly StaffRow[] {
+export function deskOf(api: CoreAPI, outletId: string): readonly StaffRow[] {
   if (!api.state.modules.has(PRESS_MODULE_ID)) return [];
   return table(api, "staff").query("byOutlet", [
     outletId,
@@ -4291,7 +4666,7 @@ function whyLeft(api: CoreAPI, row: StaffRow): string {
 export function refreshPressStaff(api: CoreAPI): void {
   const core = api.state as CoreState;
   for (const outlet of outletsHere(api)) {
-    const rows = [...staffOf(api, outlet.id)];
+    const rows = [...deskOf(api, outlet.id)];
     for (const row of rows) {
       if (row.role === "owner" || row.leftOn) continue;
       const person = core.people.get(row.id);
@@ -4335,7 +4710,7 @@ export function refreshPressStaff(api: CoreAPI): void {
           : core.date,
       } as unknown as ModuleRow);
     }
-    const active = staffOf(api, outlet.id).filter((row) => !row.leftOn);
+    const active = deskOf(api, outlet.id).filter((row) => !row.leftOn);
     const heads = active.filter((row) => row.role === "head");
     const headId =
       heads.find((row) => row.id === outlet.headId)?.id ?? heads[0]?.id ?? null;
@@ -4371,7 +4746,7 @@ export function reassessSharedMarkets(api: CoreAPI): void {
     const cost = outsideNewsroomYearMinor(
       api,
       outlet,
-      staffOf(api, outlet.id).filter((s) => !s.leftOn).length,
+      deskOf(api, outlet.id).filter((s) => !s.leftOn).length,
     );
     book.anchorAnnualDemandMinor = book.annualDemandMinor = demand;
     book.capacityMinor = demand;
@@ -4438,25 +4813,132 @@ const LEVELS: readonly WireLevel[] = ["town", "county", "state", "nation"];
  * builds up a story now and then, and the rest of the week goes to the
  * county's, the state's and the nation's records on the wire. No dice.
  */
-function levelRoom(api: CoreAPI, outlet: OutletRow): Map<WireLevel, number> {
+function levelRoom(
+  api: CoreAPI,
+  outlet: OutletRow,
+  days: number = api.parameter("daysPerWeek"),
+): Map<WireLevel, number> {
   const room = new Map<WireLevel, number>();
   if (!outlet.audiencePeople) return room;
-  const reporters = outlet.reporterIds.filter(
-    (id) => api.state.people.get(id)?.alive,
-  ).length;
-  const space =
-    reporters * pressParameter("storiesPerReporterWeek") +
-    pressParameter("briefsPerOutletWeek");
+  const space = weekSpace(api, outlet);
+  // An issue adds the share of the week it covers.
+  const added = (space * days) / api.parameter("daysPerWeek");
   for (const level of LEVELS)
     room.set(
       level,
       Math.min(
         space,
         (outlet.storyCredit?.[level] ?? 0) +
-          levelAudienceShare(api, outlet, level) * space,
+          levelAudienceShare(api, outlet, level) * added,
       ),
     );
   return room;
+}
+
+/** What an outlet's week holds: its living reporters' stories and its briefs. */
+function weekSpace(api: CoreAPI, outlet: OutletRow): number {
+  const reporters = outlet.reporterIds.filter(
+    (id) => api.state.people.get(id)?.alive,
+  ).length;
+  return (
+    reporters * pressParameter("storiesPerReporterWeek") +
+    pressParameter("briefsPerOutletWeek")
+  );
+}
+
+/**
+ * Days between a local outlet's issues, from its own record: a week over the
+ * issues it prints (`issuesPerWeek`: what its week's space fills, and for a
+ * paper what its money pays for). A national outlet sits weekly.
+ */
+export function issueDays(api: CoreAPI, outlet: OutletRow): number {
+  // stopgapId: SG-PEOPLE-press-stories-per-issue
+  const week = api.parameter("daysPerWeek");
+  if (outlet.tier === "national") return week;
+  return Math.max(1, Math.round(week / issuesPerWeek(api, outlet)));
+}
+
+/** The calendar row of a local outlet's next issue, and the day it is due on its row. */
+function scheduleIssue(api: CoreAPI, outlet: OutletRow): void {
+  const date = addDays(makeIsoDate(api.state.date), issueDays(api, outlet));
+  const key = `press-issue:${outlet.id}:${date}`;
+  const calendar = api.moduleCalendar(PRESS_MODULE_ID);
+  if (!calendar.get(key))
+    calendar.schedule({
+      key,
+      date,
+      kind: "press-issue",
+      source: {
+        tag: "ESTIMATED",
+        citation:
+          "A local newsroom prints an issue each time its week's space fills one",
+        asOf: api.state.date,
+        estimatedFrom: "storiesPerIssue",
+      },
+      sourceRecordIds: [outlet.id],
+    });
+  table(api, "outlets").put({
+    ...outlet,
+    nextIssue: date,
+  } as unknown as ModuleRow);
+}
+
+/**
+ * A local outlet's issue: its desk sits when a wire item it has not printed
+ * has landed since its last issue, or at the week's first issue, then the
+ * next issue is scheduled. A night's count runs in the first issue after it
+ * (`runDesk`'s breaking set); the week's allowance is spent down across issues.
+ */
+function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
+  const outlet = table(api, "outlets").get(
+    work.sourceRecordIds[0]!,
+  ) as unknown as OutletRow | undefined;
+  if (!outlet) return;
+  const calendar = api.moduleCalendar(PRESS_MODULE_ID);
+  // The previous issue's finished row goes: a day's issue is not kept.
+  if (outlet.issueKey && outlet.issueKey !== work.key) {
+    const done = calendar.get(outlet.issueKey);
+    if (done && done.status === "completed") calendar.forget(outlet.issueKey);
+  }
+  const today = api.state.date;
+  // An issue prints the days before it: what lands on its own day is the
+  // next morning's news (the night's count runs the morning after).
+  const wire = freshWire(api).filter((item) => item.date < today);
+  const ctx = deskContext(api);
+  const since = outlet.lastIssue ?? "";
+  const filing =
+    (outlet.newWeek ?? true) ||
+    wire.some((item) => item.date >= since && !ctx.printed(item.id, outlet.id));
+  let row: OutletRow = { ...outlet, issueKey: work.key };
+  if (filing) {
+    const elapsed = since
+      ? Math.min(api.parameter("daysPerWeek"), daysBetweenText(since, today))
+      : api.parameter("daysPerWeek");
+    const room = levelRoom(api, outlet, elapsed);
+    const spent = {
+      stories: { ...outlet.weekFiled },
+      briefs: outlet.weekBriefs ?? 0,
+      newWeek: outlet.newWeek ?? true,
+    };
+    runDesk(
+      api,
+      { ...ctx, levelRoom: () => room, weekSpent: () => spent },
+      outlet,
+      wire,
+    );
+    // The desk wrote the outlet's own row while it sat (its race credit), so
+    // the issue's changes go on the row as it stands now.
+    row = {
+      ...(table(api, "outlets").get(outlet.id) as unknown as OutletRow),
+      issueKey: work.key,
+      lastIssue: today,
+      storyCredit: Object.fromEntries(room),
+      weekFiled: spent.stories,
+      weekBriefs: spent.briefs,
+      newWeek: false,
+    };
+  }
+  scheduleIssue(api, row);
 }
 
 function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
@@ -4474,44 +4956,61 @@ function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   policeLog(api);
   milestones(api);
   letters(api);
-  // The week's stories: each reporter files from the fresh wire.
+  fileWeeksStories(api);
+  if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return;
+  const contests = contestsInView(api);
+  const playerId = (api.state as CoreState).playerId;
+  refuseLapsedInvitations(api, playerId);
+  if (!contests.length) return;
+  const invitedThisWeek = askCandidatesThisWeek(api, contests, playerId);
+  putInvitationsToPlayer(api, playerId, invitedThisWeek);
+  weighRaces(api, contests);
+}
+
+/**
+ * The national outlets sit weekly: each reporter files the week's stories from
+ * the fresh wire, and the wire's old items then go. A local outlet sits at its
+ * own issues (`pressIssue`), and its week starts again here.
+ */
+// stopgapId: SG-PEOPLE-press-national-outlets-sit-weekly
+function fileWeeksStories(api: CoreAPI): void {
   const wire = freshWire(api);
   // A national outlet covers the nation and the town's own state; a town's
   // council is not its beat.
   const wider = wire.filter((i) => i.level === "nation" || i.level === "state");
-  const rooms = new Map<string, Map<WireLevel, number>>(
-    outletsHere(api).map((outlet) => [outlet.id, levelRoom(api, outlet)]),
-  );
-  const ctx = {
-    ...deskContext(api),
-    levelRoom: (o: DeskOutlet) => rooms.get(o.id)!,
-  };
+  const ctx = deskContext(api);
   for (const outlet of outletsHere(api)) {
-    const beat = outlet.tier === "national" ? wider : wire;
-    runDesk(api, ctx, outlet, beat);
-    // What each level has left carries to next week.
-    if (outlet.audiencePeople)
+    if (outlet.tier !== "national") {
+      // The week's allowance renews for a local outlet's issues.
       table(api, "outlets").put({
-        ...(table(api, "outlets").get(outlet.id) as unknown as OutletRow),
-        storyCredit: Object.fromEntries(rooms.get(outlet.id)!),
+        ...outlet,
+        weekFiled: {},
+        weekBriefs: 0,
+        newWeek: true,
       } as unknown as ModuleRow);
-    if (outlet.kind === "magazine") writeProfile(api, ctx, outlet, beat);
+      continue;
+    }
+    runDesk(api, ctx, outlet, wider);
+    if (outlet.kind === "magazine") writeProfile(api, ctx, outlet, wider);
   }
   forgetOldWire(api);
-  if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return;
+}
+
+/** The races whose vote falls within the weeks an invitation looks ahead. */
+function contestsInView(api: CoreAPI): ContestRow[] {
   const horizon = addDays(
     makeIsoDate(api.state.date),
     7 * pressParameter("invitationWeeks"),
   );
-  const contests = (
-    api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("contests")
-      .rows() as unknown as ContestRow[]
-  ).filter(
+  return (allContests(api) as unknown as ContestRow[]).filter(
     (c) => c.electionDate >= api.state.date && c.electionDate <= horizon,
   );
-  const playerId = (api.state as CoreState).playerId;
+}
+
+function refuseLapsedInvitations(
+  api: CoreAPI,
+  playerId: string | undefined,
+): void {
   // An invitation the player let pass until the race was over is a refusal.
   if (playerId)
     for (const row of interviewsFor(api, playerId))
@@ -4521,7 +5020,14 @@ function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
         contestOf(api, row.contestId).electionDate < api.state.date
       )
         refuse(api, row);
-  if (!contests.length) return;
+}
+
+/** Each outlet asks the candidates whose turn came this week; returns the player's invitations by candidate. */
+function askCandidatesThisWeek(
+  api: CoreAPI,
+  contests: readonly ContestRow[],
+  playerId: string | undefined,
+): Map<string, InterviewRow[]> {
   const filings = contests
     .flatMap((c) => [...ballot(api, c.id), ...announcedIn(api, c.id)])
     .map((f) => ({ f, worth: newsworthiness(api, f) }));
@@ -4610,6 +5116,14 @@ function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       else publish(api, weighed, candidateAnswers(api, row.questions, f));
     }
   }
+  return invitedThisWeek;
+}
+
+function putInvitationsToPlayer(
+  api: CoreAPI,
+  playerId: string | undefined,
+  invitedThisWeek: ReadonlyMap<string, InterviewRow[]>,
+): void {
   // Those still waiting on the player's answer reach them as one call.
   if (playerId) {
     const open = (invitedThisWeek.get(playerId) ?? []).filter(
@@ -4619,6 +5133,9 @@ function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     );
     if (open.length) invited(api, open);
   }
+}
+
+function weighRaces(api: CoreAPI, contests: readonly ContestRow[]): void {
   // Each outlet weighs the races on its beat once its interviews in a race
   // are settled, or in the last week before the vote however they stand
   // (the final edition before it): an editorial board hears the candidates
@@ -4710,7 +5227,7 @@ function snubbed(
 }
 
 /** The kind of an outlet's invitation to a candidate to sit for an interview. */
-export const INTERVIEW_INVITED_EVENT = "interview-invited";
+const INTERVIEW_INVITED_EVENT = "interview-invited";
 /**
  * The kind of the record that a candidate said yes to an outlet's invitation:
  * the sitting is waiting. It names the candidate and the reporter who will
@@ -4720,6 +5237,8 @@ export const INTERVIEW_INVITED_EVENT = "interview-invited";
 export const INTERVIEW_ACCEPTED_EVENT = "interview-accepted";
 // The replies that accept or turn down an ask live with every engine that reads them.
 import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
+export { livedQuestion } from "../outcome-news";
+export { monthEvent } from "../outcome-news";
 export { ACCEPTING_MOVES, REFUSING_MOVES };
 
 /**
@@ -4864,10 +5383,7 @@ export function platformAnswers(
   questions: readonly string[],
 ): readonly InterviewAnswer[] {
   const filing = filingId
-    ? (api
-        .moduleState(ELECTIONS_MODULE_ID)
-        .table("filings")
-        .get(filingId) as unknown as FilingRow | undefined)
+    ? (filingOf(api, filingId) as unknown as FilingRow | undefined)
     : undefined;
   const platform = filing ? platformOf(api, filing) : [];
   return questions.map((question): InterviewAnswer => {
@@ -4904,10 +5420,7 @@ export function standsOnRecord(
   questions: readonly string[],
 ): readonly StandOnRecord[] {
   const filing = filingId
-    ? (api
-        .moduleState(ELECTIONS_MODULE_ID)
-        .table("filings")
-        .get(filingId) as unknown as FilingRow | undefined)
+    ? (filingOf(api, filingId) as unknown as FilingRow | undefined)
     : undefined;
   const reader = filing
     ? stanceReader(api, filing.personId, filing.party ?? null)
@@ -5163,8 +5676,28 @@ export function attackOutlet(
   return id;
 }
 
+type CountedNewsGroup = ReturnType<typeof countedNewsGroups>[number];
+
+/** Each outlet's followers in the counted groups, kept by the day's group list. */
+interface AudienceWeights {
+  readonly weighted: readonly {
+    readonly group: CountedNewsGroup;
+    readonly followers: number;
+    readonly allFollowers: number;
+  }[];
+  readonly total: number;
+}
+const audienceWeights = new WeakMap<
+  readonly CountedNewsGroup[],
+  Map<string, AudienceWeights>
+>();
+
 /** The audience already counted by the desk, distributed across its groups. */
-registerCountedNewsSource((api, storyId, namedReaders) => {
+function countedNewsAudience(
+  api: CoreAPI,
+  storyId: string,
+  namedReaders: number,
+): readonly CountedNewsAudience[] {
   const printed = printedStoryOf(api, storyId);
   if (
     !printed ||
@@ -5186,29 +5719,40 @@ registerCountedNewsSource((api, storyId, namedReaders) => {
     1,
     outletsHere(api).filter((o) => o.kind === outlet.kind).length,
   );
-  const groups = countedNewsGroups(api).filter(
-    (group) =>
-      group.placeId === outlet.placeId || (national && group.placeId === town),
-  );
-  const followers = (count: number, byAge: ReadonlyMap<number, number>) =>
-    national
-      ? (count * national.followShare) /
-        Math.max(1, national.audienceLeans.length)
-      : [...byAge].reduce(
-          (sum, [age, mass]) =>
-            sum +
-            mass *
-              (NEWS.habits.byAge[bandOf(age)]?.[
-                HABIT[outlet.kind as LocalKind]
-              ] ?? 0),
-          0,
-        ) / own;
-  const weighted = groups.map((group) => ({
-    group,
-    followers: followers(group.count, group.byAge),
-    allFollowers: followers(group.audienceCount, group.audienceByAge),
-  }));
-  const total = weighted.reduce((sum, row) => sum + row.allFollowers, 0);
+  const allGroups = countedNewsGroups(api);
+  // The groups' followers of an outlet are the same for every story it
+  // prints while the groups are (countedNewsGroups keeps one list a day).
+  const held =
+    audienceWeights.get(allGroups) ?? new Map<string, AudienceWeights>();
+  audienceWeights.set(allGroups, held);
+  const key = `${outlet.id}|${outlet.kind}|${outlet.placeId}|${outlet.tier}|${own}|${town}`;
+  let weights = held.get(key);
+  if (!weights) {
+    const groups = allGroups.filter(
+      (group) =>
+        group.placeId === outlet.placeId ||
+        (national && group.placeId === town),
+    );
+    // Each counted group's adults by the same rule as the full people, at
+    // each age and the nation's habit (`followLikelihood`).
+    const followers = (_count: number, byAge: ReadonlyMap<number, number>) =>
+      [...byAge].reduce(
+        (sum, [age, mass]) =>
+          sum + mass * followLikelihood(outlet.kind, age, 0),
+        0,
+      ) / (national ? Math.max(1, national.sides.length) : own);
+    const weighted = groups.map((group) => ({
+      group,
+      followers: followers(group.count, group.byAge),
+      allFollowers: followers(group.audienceCount, group.audienceByAge),
+    }));
+    weights = {
+      weighted,
+      total: weighted.reduce((sum, row) => sum + row.allFollowers, 0),
+    };
+    held.set(key, weights);
+  }
+  const { weighted, total } = weights;
   if (total <= 0) return [];
   const delivered =
     (printed.receivedCounted * namedReaders) / printed.receivedNamed;
@@ -5218,7 +5762,7 @@ registerCountedNewsSource((api, storyId, namedReaders) => {
       group,
       reached: (delivered * followers) / total,
     }));
-});
+}
 
 /*
  * What a paper found when it exposed an official (`press.exposed`),

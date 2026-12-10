@@ -4,7 +4,8 @@
  *
  * - eviction steps: every field read from a place's statute text
  *   (data/research/world/eviction-statute-reads-2026.json) is the value in
- *   the place's row of src/core2/data/housing/housing.json, every read is
+ *   the place's eviction steps the housing engine reads (EVICTION_STEPS,
+ *   from data/research/housing/eviction-steps-2026.json), every read is
  *   the law in force on the game's opening day (a later change is kept as a
  *   dated laterLaw row the engine does not read yet), and a row is "high"
  *   confidence exactly when all four of its steps were read.
@@ -14,29 +15,35 @@
  * - foreclosure: foreclosure.json's national and state average days to
  *   complete are ATTOM's latest published figures, and its statute fields
  *   match the reads (data/research/world/foreclosure-reads-2026.json).
- * - shelter beds: each state's beds per 10,000 in shelter-beds.json is its
- *   HUD 2025 HIC year-round beds over its population, and its city rows sum
- *   to its total (data/research/world/hud-hic-2025-beds-by-city.json).
+ * - shelter beds (calibration only; the game's beds grow from its own
+ *   homelessness): each state's year-round beds over its population is the
+ *   rate its file records, and its city rows sum to its total
+ *   (data/research/world/hud-hic-2025-beds-by-city.json).
  * - mortgages: the county rows of ACS B25038 and B25027 sum to their
- *   state, the states to the nation, and the nation's shares are the ones
- *   housing.json's mortgage section reads
- *   (data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json).
+ *   state and the states to the nation
+ *   (data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json,
+ *   calibration only: the game reads no ACS mortgage share).
  * - eviction filings: housingEvictionFilingRate's value is the Eviction
  *   Lab's 2018 national filing rate and its spread the lowest to the
  *   highest state rate (data/research/housing/eviction-filings-2026.json),
  *   and every state row's rate is its filings over its renting households.
+ * - home kinds: refitting ACS B25032's county counts
+ *   (data/research/housing/acs-2024-units-in-structure.json), each kind's
+ *   log odds against a house by the log of the county's households, gives
+ *   the housingKind* coefficients the housing engine reads.
  *
  * Run: node --import tsx scripts/research/housing-check.ts
  */
 import housing from "../../src/core2/data/housing/housing.json" with { type: "json" };
+import { EVICTION_STEPS } from "../../src/core2/modules/housing";
 import foreclosureData from "../../src/core2/data/housing/foreclosure.json" with { type: "json" };
-import shelterData from "../../src/core2/data/housing/shelter-beds.json" with { type: "json" };
 import evictionReads from "../../data/research/world/eviction-statute-reads-2026.json" with { type: "json" };
 import prIndex from "../../data/research/world/fhfa-hpi-pr-2026q2.json" with { type: "json" };
 import foreclosureReads from "../../data/research/world/foreclosure-reads-2026.json" with { type: "json" };
 import hic from "../../data/research/world/hud-hic-2025-beds-by-city.json" with { type: "json" };
 import acs from "../../data/research/world/acs-2024-owner-mortgage-moved-in-by-county.json" with { type: "json" };
 import evictionFilings from "../../data/research/housing/eviction-filings-2026.json" with { type: "json" };
+import unitsInStructure from "../../data/research/housing/acs-2024-units-in-structure.json" with { type: "json" };
 import housingParameters from "../../src/core2/data/housing/parameters.json" with { type: "json" };
 
 const problems: string[] = [];
@@ -66,7 +73,7 @@ interface EvictionPlace {
 }
 
 function checkEviction(): void {
-  const rows = housing.eviction as unknown as Record<
+  const rows = EVICTION_STEPS as unknown as Record<
     string,
     Record<string, unknown> & { confidence: string; estimatedFields: string[] }
   >;
@@ -80,7 +87,7 @@ function checkEviction(): void {
   for (const [usps, place] of Object.entries(places)) {
     const row = rows[usps];
     if (!row) {
-      fail(`eviction: ${usps} has no row in housing.json`);
+      fail(`eviction: ${usps} has no eviction steps`);
       continue;
     }
     for (const read of place.readOct23) {
@@ -88,7 +95,7 @@ function checkEviction(): void {
         fail(`eviction: ${usps} ${read.field} lacks a quote, URL or statute`);
       if (row[read.field] !== read.value)
         fail(
-          `eviction: ${usps} ${read.field} is ${String(row[read.field])} in housing.json, read ${String(read.value)}`,
+          `eviction: ${usps} ${read.field} is ${String(row[read.field])} in the eviction steps, read ${String(read.value)}`,
         );
       if (row.estimatedFields.includes(read.field))
         fail(`eviction: ${usps} ${read.field} read but still estimated`);
@@ -202,11 +209,9 @@ function checkShelterBeds(): void {
       cities?: [string, string[], number, ...number[]][];
     }
   >;
-  const rates = shelterData.bedsPer10k as Record<string, number>;
   let cities = 0;
   for (const [usps, row] of Object.entries(states)) {
     if (row.yearRoundBeds === null) {
-      if (usps in rates) fail(`shelter: ${usps} has a rate but no HIC rows`);
       continue;
     }
     const sum =
@@ -217,15 +222,11 @@ function checkShelterBeds(): void {
       fail(`shelter: ${usps} cities sum to ${sum}, total ${row.yearRoundBeds}`);
     const rate =
       Math.round((row.yearRoundBeds / row.population!) * 10_000 * 100) / 100;
-    if (rate !== row.bedsPer10k || rates[usps] !== rate)
-      fail(
-        `shelter: ${usps} rate ${rates[usps]} in shelter-beds.json, HIC ${rate}`,
-      );
+    if (rate !== row.bedsPer10k)
+      fail(`shelter: ${usps} rate ${row.bedsPer10k} in the HIC file, ${rate}`);
   }
-  if (shelterData.nationalBedsPer10k !== hic.national.bedsPer10k)
-    fail("shelter: national rate differs from the HIC");
   console.log(
-    `shelter beds: ${Object.keys(rates).length} places' rates match the 2025 HIC; ${cities} city rows for a builder's beds-by-place.`,
+    `shelter beds: the 2025 HIC state rows add up; ${cities} city rows to calibrate the world's beds against.`,
   );
 }
 
@@ -250,28 +251,8 @@ function checkMortgages(): void {
   );
   if (covered.join() !== nation.join())
     fail("mortgages: the states do not sum to the nation");
-  const owners = nation[0]!;
-  const moved = housing.mortgage.movedIn
-    .slice()
-    .sort((a, b) => b.fromYear - a.fromYear);
-  moved.forEach((period, i) => {
-    const share = Math.round((nation[1 + i]! / owners) * 10_000) / 10_000;
-    if (share !== period.share)
-      fail(
-        `mortgages: moved-in ${period.fromYear} share ${period.share}, ACS ${share}`,
-      );
-  });
-  housing.mortgage.ageBands.forEach((band, i) => {
-    const m = nation[7 + i]!,
-      f = nation[14 + i]!;
-    const share = Math.round((m / (m + f)) * 10_000) / 10_000;
-    if (share !== band.mortgagedShare)
-      fail(
-        `mortgages: age ${band.minAge} share ${band.mortgagedShare}, ACS ${share}`,
-      );
-  });
   console.log(
-    `mortgages: ${Object.keys(acs.counties).length} counties sum to ${Object.keys(states).length} states and the nation; the national shares housing.json reads match.`,
+    `mortgages: ${Object.keys(acs.counties).length} counties sum to ${Object.keys(states).length} states and the nation (calibration only: the game reads no ACS mortgage share).`,
   );
 }
 
@@ -318,8 +299,69 @@ function checkEvictionFilings(): void {
   );
 }
 
+/**
+ * Refits each kind's log odds against a house by the log of a county's
+ * households: weighted least squares over counties of at least 200
+ * households, each weighted by its houses and homes of that kind in the
+ * tenure, rounded as the parameters are (base to 0.01, slope to 0.001).
+ */
+function checkHomeKinds(): void {
+  const counties = Object.values(
+    unitsInStructure.counties as Record<
+      string,
+      { own: number[]; rent: number[] }
+    >,
+  );
+  const parameters = housingParameters as Record<string, { value: number }>;
+  const kinds = ["Rowhouse", "Apartment", "MobileHome"] as const;
+  let fits = 0;
+  for (const tenure of ["own", "rent"] as const)
+    kinds.forEach((kind, i) => {
+      let sw = 0,
+        sx = 0,
+        sy = 0,
+        sxx = 0,
+        sxy = 0;
+      for (const county of counties) {
+        const homes = county[tenure];
+        const households =
+          county.own.reduce((n, v) => n + v, 0) +
+          county.rent.reduce((n, v) => n + v, 0);
+        const house = homes[0]!,
+          other = homes[i + 1]!;
+        if (households < 200 || house <= 0 || other <= 0) continue;
+        const x = Math.log(households),
+          y = Math.log(other / house),
+          w = house + other;
+        sw += w;
+        sx += w * x;
+        sy += w * y;
+        sxx += w * x * x;
+        sxy += w * x * y;
+      }
+      const slope = (sw * sxy - sx * sy) / (sw * sxx - sx * sx);
+      const base = (sy - slope * sx) / sw;
+      const name = `housingKind${tenure === "own" ? "Own" : "Rent"}${kind}`;
+      const read = {
+        base: parameters[`${name}Base`]?.value,
+        slope: parameters[`${name}PerLogHouseholds`]?.value,
+      };
+      if (read.base !== Math.round(base * 100) / 100)
+        fail(`home kinds: ${name}Base ${read.base}, refit ${base}`);
+      if (read.slope !== Math.round(slope * 1000) / 1000)
+        fail(
+          `home kinds: ${name}PerLogHouseholds ${read.slope}, refit ${slope}`,
+        );
+      fits++;
+    });
+  console.log(
+    `home kinds: ${fits} log-odds fits over ${counties.length} counties match the housingKind coefficients.`,
+  );
+}
+
 checkEviction();
 checkEvictionFilings();
+checkHomeKinds();
 checkPuertoRicoIndex();
 checkForeclosure();
 checkShelterBeds();

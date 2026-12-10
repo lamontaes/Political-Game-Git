@@ -7,28 +7,17 @@
  */
 import sentencing from "../../data/research/justice/sentencing-ranges-2026.json" with { type: "json" };
 import disposition from "../../data/research/justice/time-to-disposition-2026.json" with { type: "json" };
-import prisonVoting from "../../data/research/justice/prison-voting-2026.json" with { type: "json" };
-import rows from "./data/justice/parameters.json" with { type: "json" };
-import type { Parameter } from "./parameters";
 import type { CoreAPI, PersonId, Source } from "./types";
-import { lawChain } from "./modules/laws";
+import { lawChain } from "./modules/laws-reads";
 import { appointmentsIn, EXECUTIVE_MODULE_ID } from "./modules/executive";
 import {
   OFFICES_MODULE_ID,
   servingTermsOf,
-  type TermRow,
-} from "./modules/offices";
-import type { OfficeInput } from "./offices-local";
-
-const PARAMETERS = rows as Readonly<Record<string, Parameter>>;
-
-/** A justice parameter, marking its stopgap when it carries one. */
-export function justiceParameter(api: CoreAPI, key: string): number {
-  const row = PARAMETERS[key];
-  if (!row) return api.parameter(key);
-  if (row.stopgapId) api.stopgap(row.stopgapId);
-  return row.value;
-}
+  servingTermsOfOffice,
+} from "./offices-reads";
+import type { OfficeInput } from "./modules/offices";
+import { justiceParameter } from "./justice-parameters";
+export { incarceratedMayVote, justiceParameter } from "./justice-parameters";
 
 export interface ProsecutorOffice {
   /** The office that prosecutes, or a stand-in id where the data names none. */
@@ -42,23 +31,6 @@ export interface ProsecutorOffice {
 
 const offices = (api: CoreAPI) =>
   api.moduleState(OFFICES_MODULE_ID).table("offices");
-const terms = (api: CoreAPI) =>
-  api.moduleState(OFFICES_MODULE_ID).table("terms");
-
-/** The term serving in the office's seat, read by the seat's own index. */
-function servingTerm(api: CoreAPI, officeId: string): TermRow | undefined {
-  for (const seat of api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("seats")
-    .query("byOffice", [officeId])) {
-    const [term] = terms(api).query("bySeatStatus", [
-      seat.id,
-      "serving",
-    ]) as unknown as TermRow[];
-    if (term) return term;
-  }
-  return undefined;
-}
 
 /** The cabinet post that prosecutes where no county prosecutor or elected attorney general does. */
 const APPOINTED_PROSECUTOR_POST = "attorney-general";
@@ -87,7 +59,7 @@ export function prosecutorFor(api: CoreAPI): ProsecutorOffice {
     : undefined;
   const office = county ?? general;
   if (office) {
-    const term = servingTerm(api, office.id);
+    const [term] = servingTermsOfOffice(api, office.id);
     return {
       officeId: office.id,
       level: office === county ? "county" : "state",
@@ -231,6 +203,51 @@ const SENTENCING = sentencing as unknown as {
 const BRIBERY_OFFENSE = "crime:bribery";
 
 /**
+ * The first-offense sentence range, in months, for an offense in the state:
+ * the grade and range of the place's own statute (`crime:robbery`,
+ * `crime:burglary`, `crime:assault`, `crime:vandalism`, `crime:bribery`), or,
+ * where that statute could not be read, the mean of the places read (marked
+ * ESTIMATED FROM AVERAGE in the research). Null for an offense no statute row
+ * covers.
+ */
+export function offenseRange(
+  api: CoreAPI,
+  stateKey: string,
+  offenseKey: string,
+): {
+  minMonths: number;
+  maxMonths: number;
+  read: boolean;
+  source: Source;
+} | null {
+  const place = SENTENCING.places[stateKey];
+  const offense = place?.offenses[offenseKey];
+  const resolved =
+    offense?.class && place?.classes[offense.class]
+      ? place.classes[offense.class]!
+      : offense;
+  const average = SENTENCING.estimateAverages[offenseKey];
+  if (!average && !resolved) return null;
+  const minMonths = resolved?.minMonths ?? average!.minMonths;
+  // A life maximum is read as the averaged maximum.
+  const maxMonths = resolved?.maxMonths ?? average?.maxMonths ?? minMonths;
+  const read = offense?.basis === "SOURCED";
+  return {
+    minMonths,
+    maxMonths: Math.max(minMonths, maxMonths),
+    read,
+    source: {
+      tag: read ? "SOURCED" : "ESTIMATED",
+      citation: `data/research/justice/sentencing-ranges-2026.json ${stateKey} ${offenseKey}${offense?.citation ? ` (${offense.citation})` : ""}`,
+      asOf: api.state.date,
+      ...(read
+        ? {}
+        : { estimatedFrom: "ESTIMATED FROM AVERAGE of the places read" }),
+    },
+  };
+}
+
+/**
  * The first-offense sentence range, in months, for bribing or taking a bribe
  * as a public official in the state: the grade and range of the place's own
  * bribery statute, or, where that statute could not be read, the mean of the
@@ -240,28 +257,15 @@ export function briberyRange(
   api: CoreAPI,
   stateKey: string,
 ): { minMonths: number; maxMonths: number; source: Source } {
-  const place = SENTENCING.places[stateKey];
-  const offense = place?.offenses[BRIBERY_OFFENSE];
-  const resolved =
-    offense?.class && place?.classes[offense.class]
-      ? place.classes[offense.class]!
-      : offense;
-  const average = SENTENCING.estimateAverages[BRIBERY_OFFENSE]!;
-  const minMonths = resolved?.minMonths ?? average.minMonths;
-  // A life maximum is read as the averaged maximum.
-  const maxMonths = resolved?.maxMonths ?? average.maxMonths;
-  const read = offense?.basis === "SOURCED";
+  const range = offenseRange(api, stateKey, BRIBERY_OFFENSE)!;
   // stopgapId: SG-GOV-justice-bribery-grade
-  if (!read) api.stopgap("SG-GOV-justice-bribery-grade");
+  if (!range.read) api.stopgap("SG-GOV-justice-bribery-grade");
   return {
-    minMonths,
-    maxMonths: Math.max(minMonths, maxMonths),
-    source: {
-      tag: read ? "SOURCED" : "ESTIMATED",
-      citation: `data/research/justice/sentencing-ranges-2026.json ${stateKey} ${BRIBERY_OFFENSE}${offense?.citation ? ` (${offense.citation})` : ""}`,
-      asOf: api.state.date,
-      ...(read ? {} : { estimatedFrom: "SG-GOV-justice-bribery-grade" }),
-    },
+    minMonths: range.minMonths,
+    maxMonths: range.maxMonths,
+    source: range.read
+      ? range.source
+      : { ...range.source, estimatedFrom: "SG-GOV-justice-bribery-grade" },
   };
 }
 
@@ -285,41 +289,6 @@ export function convictionForfeitsOffice(
       asOf: api.state.date,
       estimatedFrom: "SG-GOV-justice-forfeiture-by-place",
     },
-  };
-}
-
-interface PrisonVotingRow {
-  readonly incarceratedMayVote: boolean;
-  readonly tag: "SOURCED" | "ESTIMATED";
-  readonly basis?: string;
-}
-const PRISON_VOTING = prisonVoting as unknown as {
-  readonly source: string;
-  readonly places: Readonly<Record<string, PrisonVotingRow>>;
-};
-
-/**
- * Whether a person serving a felony prison sentence in the state may vote.
- * Maine, Vermont, the District of Columbia and Puerto Rico let them; the
- * other places do not (data/research/justice/prison-voting-2026.json).
- */
-export function incarceratedMayVote(
-  api: CoreAPI,
-  stateKey: string,
-): { may: boolean; source: Source } {
-  const row = PRISON_VOTING.places[stateKey];
-  // A place with no row takes the rule of the 48 states that bar the vote.
-  const may = row?.incarceratedMayVote ?? false;
-  return {
-    may,
-    source: {
-      tag: row?.tag ?? "ESTIMATED",
-      citation: row?.basis ?? PRISON_VOTING.source,
-      asOf: api.state.date,
-      ...(row?.tag === "SOURCED"
-        ? {}
-        : { estimatedFrom: row?.basis ?? "the common rule of the states" }),
-    } as Source,
   };
 }
 

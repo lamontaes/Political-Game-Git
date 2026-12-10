@@ -45,7 +45,7 @@ def main() -> None:
     with VINTAGE_2025.open(newline="") as handle:
         # The game reads only the estimates universe; Urban Honolulu, the one
         # CDP the file carries as an exception, is left out of it
-        # (scripts/world/compile-place-population.ts).
+        # (no longer read by the game; towns grow in src/core2/town-century.ts).
         covered = {
             row["geoid7"]
             for row in csv.DictReader(handle)

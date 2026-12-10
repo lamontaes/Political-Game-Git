@@ -3,17 +3,17 @@
  * of the workers it represents, so fewer pay it. Union locals live on the
  * dues their members pay (membership-dues.ts, one standing flow from the
  * place's pooled cash to the local). Where a state adopts the law after the
- * opening, the local's dues fall as membership does: about four points of
- * union membership over five years (Fortin, Lemieux and Lloyd, NBER 30098),
+ * opening, the local's dues fall as membership does: about a third of its
+ * members over five years (Fortin, Lemieux and Lloyd, NBER 30098),
  * phased in month by month; where it repeals one that stood at the opening,
- * they rise by the same. A state whose law stood at the opening already has
- * its effect in the membership rate the dues were set from.
+ * they rise by the same. A law that stood at the opening already stands in
+ * the world's own locals, so it moves nothing until it changes.
  */
 import { daysBetweenText as daysBetween } from "../kernel/dates";
 import type { CoreAPI, Source } from "../types";
 import type { ModuleRow } from "../module-data";
 import {
-  membershipPoints,
+  membershipChange,
   setUnionDues,
   type RtwRow,
 } from "../right-to-work-dues";
@@ -68,7 +68,7 @@ function schedule(api: CoreAPI, row: RtwRow): void {
     asOf: api.state.date,
     citation: `${row.lawId}; Fortin, Lemieux and Lloyd, Right-to-Work Laws, Unionization, and Wage Setting (NBER Working Paper 30098, 2022)`,
     estimatedFrom:
-      "Union membership falls about four points over five years after a right-to-work law.",
+      "Union membership falls by about a third over five years after a right-to-work law.",
   };
   calendar.schedule({
     key,
@@ -94,7 +94,7 @@ export const rightToWork: PolicyHandler = (api, change) => {
       baseline,
       applied,
       changedOn: date,
-      startPoints: 0,
+      startShare: 0,
       lawId: change.lawId,
       baseMinor: {},
     });
@@ -107,7 +107,7 @@ export const rightToWork: PolicyHandler = (api, change) => {
     ...prior,
     applied,
     changedOn: date,
-    startPoints: membershipPoints(prior, date),
+    startShare: membershipChange(prior, date),
     lawId: change.lawId,
   });
   save(api, row, change.inForce);

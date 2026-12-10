@@ -23,10 +23,12 @@
  * asker's lines as the choices and the one asked answers from where they
  * stand (the arc's `asks`). One numbering and one ending decider serve both.
  */
+import { SAID_AS_DATA } from "../english/said-as";
 import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
 import { stableHash } from "../core2/kernel/ids";
+import { seatAgain } from "../english/journal-words";
 import type { CoreState, PersonId } from "../core2/types";
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
 import { variantArc, variantFamilies } from "./arc-variant";
@@ -36,6 +38,7 @@ import rulesFile from "./data/scene-talk-rules.json" with { type: "json" };
 import {
   factsSetBy,
   pieceAnswers,
+  pieceText,
   sceneMoveFits,
   sceneMovesWritten,
   wordSceneMove,
@@ -47,6 +50,11 @@ import {
 
 export type { SceneTalkStep };
 import type { Director } from "./ledger";
+import { composedLine, type Said } from "./talk-words";
+import { decisionLean } from "../core2/trait-decisions";
+import { movePairFactor, type CalibrationTable } from "../english/calibration";
+import { asksQuestion } from "../english/conversation-words";
+import { DEFAULT_DIRECTOR_DATA } from "./ledger";
 
 const zero = P.zero;
 const one = P.one;
@@ -111,6 +119,8 @@ interface PurposeArc {
   repeatable?: Record<string, string[]>;
   /** When an exchange resolves the purpose may go on instead of closing: played once. */
   continue?: { on: string; asker: string; replies: string[] }[];
+  /** This purpose's own beats (the shared `beats` table's `after` and `replies` rows), read first. */
+  beats?: Partial<Pick<BeatTable, "after" | "replies">>;
   /** Where the player does the asking: how the one asked answers, and how the player asks again. */
   asks?: {
     /** The answer of one already for it, of one a favor would carry, of one against. */
@@ -190,15 +200,107 @@ interface Arcs {
   follow: Record<string, string | string[]>;
   again: Record<string, string[]>;
   close: Record<"resolved" | "refused" | "open", string[]>;
+  beats: BeatTable;
+}
+
+/**
+ * The web inside a scene (purpose-arcs.json `beats`; owner, Dec 1): where a
+ * reply settles the purpose, the asker opens a next beat while the scene's
+ * stakes allow one, instead of closing.
+ */
+interface BeatTable {
+  /** The beat moves the asker may open, by the outcome of the reply that settled the purpose. */
+  after: Partial<Record<Outcome, string[]>>;
+  /** The player's replies to a beat, by its move. */
+  replies: Record<string, string[]>;
+  /** What a scene that ends after a beat keeps on its record, by the beat's move. */
+  leaves: Record<string, string>;
+  stakes: {
+    levels: Record<string, { value: number }>;
+    default: string;
+    purposes: Record<string, string>;
+  };
 }
 
 const ARCS = arcsFile as unknown as Arcs;
+
+/** How many beats a scene of this purpose may open, by its stakes (`beats.stakes`). */
+export function beatsAllowed(purpose: string): number {
+  const stakes = ARCS.beats.stakes;
+  const level = stakes.purposes[purpose] ?? stakes.default;
+  return stakes.levels[level]?.value ?? zero;
+}
+
+/** The beat moves an asker may open after a reply that settled the purpose with this outcome. */
+function beatMovesAfter(arc: PurposeArc, outcome: Outcome): string[] {
+  return arc.beats?.after?.[outcome] ?? ARCS.beats.after[outcome] ?? [];
+}
+
+/** The player's replies to a beat of this move. */
+function beatReplies(arc: PurposeArc, move: string): string[] {
+  return arc.beats?.replies?.[move] ?? ARCS.beats.replies[move] ?? [];
+}
+
+/** The beat a line on a path is said inside: the beats opened on it, joined (`PartUse.beat`). */
+function beatTag(beats: readonly string[]): { beat?: string } {
+  return beats.length ? { beat: beats.join(">") } : {};
+}
+
+/** What a scene that ends after a beat of this move keeps on its record. */
+export function beatLeaves(move: string): string | undefined {
+  const leaves = ARCS.beats.leaves[move];
+  return typeof leaves === "string" && move !== "note" ? leaves : undefined;
+}
 const RULES = rulesFile as unknown as {
   terminalFollow: string[];
   tree: { maxReplies: { value: number }; maxNodes: { value: number } };
   bluntGreeting: { value: number };
 };
 export type Outcome = "resolved" | "refused" | "open";
+
+/**
+ * The families of a home conversation the engine answers by the arcs file's own
+ * rows (`home` in purpose-arcs.json): what an answer to a reply on a day's own
+ * subject leaves out of what its telling just said.
+ */
+const HOME = (
+  arcsFile as unknown as {
+    home: {
+      dayBack: {
+        omitsTold: { kinds: readonly string[]; figures: readonly string[] };
+      };
+      replyMoves: {
+        default: string;
+        answerable: readonly string[];
+        notes: readonly string[];
+      } & Readonly<Record<string, unknown>>;
+      standsTold: readonly string[];
+      topics: {
+        openingOrder: readonly string[];
+        newsSubjects: readonly string[];
+      };
+      giveBack: {
+        kinds: readonly string[];
+        answers: Readonly<Record<string, unknown>>;
+        plain: Readonly<Record<string, unknown>>;
+        covers: Readonly<Record<string, unknown>>;
+      };
+      news: {
+        backSubject: string;
+        standSubject: string;
+        sides: readonly string[];
+        tellsStand: readonly string[];
+      };
+      ownView: {
+        why: string;
+        takes: readonly string[];
+        backSubject: string;
+        takeSubject: string;
+        takeCarries: readonly string[];
+      };
+    };
+  }
+).home;
 
 /** One line of a composed scene, with the features the grading bench records. */
 export interface SceneTalkLine {
@@ -237,6 +339,8 @@ export interface SceneTalkLine {
   invites: boolean;
   /** Why the English engine placed this wording here (dev mode's "why this reply"). */
   placed?: Placed;
+  /** A reply said inside a beat: the beats opened on its path (`PartUse.beat`). */
+  beat?: string;
 }
 
 export interface SceneTalkRound {
@@ -257,6 +361,12 @@ export interface TreeNode {
    * holds the fact `knows-truth` with its source) and "if not".
    */
   branches?: { label: string; knows: boolean; node: TreeNode }[];
+  /**
+   * The asker opened a next beat here (purpose-arcs.json `beats`): its move,
+   * and the reply and the asker's answer that had settled the purpose, which
+   * the purpose's named ending is read from.
+   */
+  beat?: { move: string; settledReply: string; settledAsker: string };
   end?: {
     outcome: Outcome;
     close?: SceneTalkLine;
@@ -267,6 +377,8 @@ export interface TreeNode {
       keeps: string;
       firmness?: string;
       settles?: "help" | "decline";
+      /** The last beat on the path, what it leaves on the record and whether the player took it up. */
+      beat?: { move: string; leaves: string; taken: boolean };
     };
   };
 }
@@ -322,6 +434,12 @@ export interface SceneTalk {
   depth: number;
   /** Pieces the bank lacks for a node: purpose, step, move and what it answers. */
   gaps: string[];
+  /**
+   * Beats the asker could open where the purpose settled but no line words
+   * (purpose, `beat`, move and the reply it would follow): the writers' list.
+   * Apart from `gaps`, so a scene with no beat lines yet plays as before.
+   */
+  beatGaps: string[];
   /** How many end nodes reach each named ending. */
   endingCounts: Record<string, number>;
 }
@@ -496,6 +614,114 @@ function candidatesFor(arc: PurposeArc, move: string): string[] {
 }
 
 /**
+ * The rows in the order a speaker's traits lean toward saying their moves,
+ * the most first; a tie goes to the stable hash of the row's key. Nothing is
+ * rolled. Every pick in the exchange (the asker's answer, an auto-reply, the
+ * reply the page follows first) is this one ordering.
+ */
+function byLean<T>(
+  core: Pick<CoreState, "data">,
+  rows: readonly T[],
+  moveOf: (row: T) => string,
+  traits: Readonly<Record<string, number>>,
+  keyOf: (row: T) => string,
+): T[] {
+  return [...rows].sort(
+    (a, b) =>
+      leanOf(core, moveOf(b), traits) - leanOf(core, moveOf(a), traits) ||
+      stableHash(keyOf(a)).localeCompare(stableHash(keyOf(b))),
+  );
+}
+
+/**
+ * The follow step: the other person's answer to a line. Each candidate move
+ * is worded by the caller's hook (the scene bank's `wordSceneMove` for a
+ * scene, the mined bank's composed line for a home talk), and the one the
+ * speaker's traits lean toward most is the answer, a tie to the stable hash
+ * of its key. Nothing is rolled. Null where no candidate can be worded.
+ */
+export function followStep<L>(
+  core: Pick<CoreState, "data">,
+  traits: Readonly<Record<string, number>>,
+  candidates: readonly string[],
+  word: (candidate: string) => L | null,
+  keyOf: (candidate: string) => string,
+): { candidate: string; line: L } | null {
+  const worded = candidates.flatMap((candidate) => {
+    const line = word(candidate);
+    return line ? [{ candidate, line }] : [];
+  });
+  const [best] = byLean(
+    core,
+    worded,
+    (row) => row.candidate,
+    traits,
+    (row) => keyOf(row.candidate),
+  );
+  return best ?? null;
+}
+
+/**
+ * A home talk's answer, through the same follow step a scene's answer goes
+ * through: the one candidate the family names (its subject), worded by the
+ * composed-line hook from the mined bank at the stage the family chose.
+ */
+function homeLine(
+  core: Readonly<CoreState>,
+  input: {
+    subject: string;
+    stage: string;
+    speakerId: PersonId;
+    facts: Readonly<Record<string, Fact>>;
+    momentKey: string;
+    saidParts: readonly string[];
+  },
+): Said | null {
+  const step = followStep(
+    core,
+    core.people.get(input.speakerId)?.traits ?? {},
+    [input.subject],
+    () =>
+      composedLine(
+        core,
+        input.speakerId,
+        input.subject,
+        input.facts,
+        input.stage,
+        input.momentKey,
+        input.saidParts,
+      ),
+    (candidate) => `${input.momentKey}:${candidate}`,
+  );
+  return step?.line ?? null;
+}
+
+/**
+ * A line a home talk says, composed from the mined bank and worded through the
+ * follow step: every home talk line is the engine's, by the same step a
+ * scene's answer is. The caller says who speaks, under which subject and at
+ * which stage, from what facts.
+ */
+export function composedHomeLine(
+  core: Readonly<CoreState>,
+  speakerId: PersonId,
+  subject: string,
+  facts: Readonly<Record<string, Fact>>,
+  stage: string,
+  momentKey: string,
+  saidParts: readonly string[] = [],
+): Said | null {
+  return homeLine(core, {
+    subject,
+    stage,
+    speakerId,
+    facts,
+    momentKey,
+    saidParts,
+  });
+}
+
+/**
  * How a person takes in what the player answered in an everyday talk, by this
  * engine's own rule (owner, Oct 29: one engine for every line, and calibration
  * reaches all of it): the `talk` purpose's answer moves for the move the
@@ -522,32 +748,31 @@ export function answerInTalk(
   const arc = ARCS.purposes.talk;
   if (!arc) return null;
   const traits = core.people.get(input.speakerId)?.traits ?? {};
-  const worded = candidatesFor(arc, input.replyMove).flatMap((candidate) => {
-    const line = wordSceneMove({
-      move: {
-        step: "follow",
-        move: candidate,
-        role: "asker",
-        purpose: "talk",
-        key: input.key,
-        after: input.replyMove,
-        afterPiece: input.answered,
-      },
-      facts: {},
-      seed: core.seed,
-      speakerId: input.speakerId,
-      traits,
-      momentKey: `${input.momentKey}:${candidate}`,
-      said: new Set(input.heard ?? []),
-    });
-    return line && !("unused" in line) ? [{ candidate, line }] : [];
-  });
-  const [best] = worded.sort(
-    (a, b) =>
-      leanOf(core, b.candidate, traits) - leanOf(core, a.candidate, traits) ||
-      stableHash(`${input.momentKey}:${a.candidate}`).localeCompare(
-        stableHash(`${input.momentKey}:${b.candidate}`),
-      ),
+  const best = followStep(
+    core,
+    traits,
+    candidatesFor(arc, input.replyMove),
+    (candidate) => {
+      const line = wordSceneMove({
+        move: {
+          step: "follow",
+          move: candidate,
+          role: "asker",
+          purpose: "talk",
+          key: input.key,
+          after: input.replyMove,
+          afterPiece: input.answered,
+        },
+        facts: {},
+        seed: core.seed,
+        speakerId: input.speakerId,
+        traits,
+        momentKey: `${input.momentKey}:${candidate}`,
+        said: new Set(input.heard ?? []),
+      });
+      return line && !("unused" in line) ? line : null;
+    },
+    (candidate) => `${input.momentKey}:${candidate}`,
   );
   if (!best) return null;
   return {
@@ -556,6 +781,972 @@ export function answerInTalk(
     pieceKey: best.line.pieceKey,
     closes: !!arc.closes?.includes(input.replyMove),
   };
+}
+
+/** Whether the answer back to a reply on this kind of day subject leaves out the figures its telling just said. */
+export function answerLeavesOutTold(kind: string): boolean {
+  return HOME.dayBack.omitsTold.kinds.includes(kind);
+}
+
+/**
+ * The facts an answer back is composed from: each figure the telling just said
+ * (`told`, the facts its wording used) is left out of them and marked
+ * `told-<fact>`, so the answer says what comes next, never the same figure
+ * again ("I owed about $1,000." "...about $1,000 still doesn't seem real."),
+ * and can still lean on it ("I go in soon.") without saying it.
+ */
+export function factsWithoutTold(
+  kind: string,
+  told: ReadonlySet<string>,
+  facts: Readonly<Record<string, Fact>>,
+): Record<string, Fact> {
+  const omits = answerLeavesOutTold(kind);
+  return Object.fromEntries(
+    Object.entries(facts).map(([key, fact]) =>
+      omits && told.has(key) && HOME.dayBack.omitsTold.figures.includes(key)
+        ? [`told-${key}`, fact]
+        : [key, fact],
+    ),
+  );
+}
+
+/**
+ * The other person's answer to the player's reply on a day's own subject: the
+ * words composed under `<kind>-back` by the reply's move, from the facts the
+ * telling left them (`factsWithoutTold`; `shape` adds what the talk alone
+ * knows, such as whether the speaker already named the player). Null where no
+ * wording fits.
+ */
+export function answerBack(
+  core: Readonly<CoreState>,
+  input: {
+    kind: string;
+    replyMove: string;
+    speakerId: PersonId;
+    momentKey: string;
+    /** The facts the day subject was told from. */
+    facts: Readonly<Record<string, Fact>>;
+    /** The facts the telling just said, which the answer leaves out. */
+    told: ReadonlySet<string>;
+    /** The talk's own additions to the facts, applied after the figures are left out. */
+    shape: (facts: Record<string, Fact>) => Record<string, Fact>;
+    /** The parts this speaker already said in the talk. */
+    saidParts: readonly string[];
+  },
+): Said | null {
+  return homeLine(core, {
+    subject: `${input.kind}-back`,
+    stage: input.replyMove,
+    speakerId: input.speakerId,
+    facts: input.shape(factsWithoutTold(input.kind, input.told, input.facts)),
+    momentKey: input.momentKey,
+    saidParts: input.saidParts,
+  });
+}
+
+/** The replies to where someone stands that the talk answers: asking why, and agreeing or disagreeing. */
+export function ownViewReplies(): readonly string[] {
+  return [HOME.ownView.why, ...HOME.ownView.takes];
+}
+
+/** Whether a reply to where someone stands says where the player stands (agree or disagree). */
+export function ownViewTakes(replyMove: string): boolean {
+  return HOME.ownView.takes.includes(replyMove);
+}
+
+/** Whether a reply to where someone stands asks them why. */
+export function ownViewWhy(replyMove: string): boolean {
+  return replyMove === HOME.ownView.why;
+}
+
+/**
+ * The other person's answer to the player's reply on where they stand: asked
+ * why, they answer from the reason on record (their work, or money in their
+ * town), composed under `backSubject`; agreed or disagreed with, they answer
+ * from the same reason under `takeSubject` by the reply's move, carrying the
+ * facts the talk already holds (`takeCarries`: a story that already says how
+ * it came out leaves no reply that waits to see). Null for any other reply
+ * and where no wording fits.
+ */
+export function answerOwnView(
+  core: Readonly<CoreState>,
+  input: {
+    replyMove: string;
+    speakerId: PersonId;
+    momentKey: string;
+    facts: Readonly<Record<string, Fact>>;
+    /** The facts the talk holds that a take carries on (the story's own). */
+    held: Readonly<Record<string, Fact>> | undefined;
+    /** The talk's own additions to the facts (whether the speaker already named the player). */
+    shape: (facts: Record<string, Fact>) => Record<string, Fact>;
+    saidParts: readonly string[];
+  },
+): { subject: string; line: Said } | null {
+  const { why, takes, backSubject, takeSubject, takeCarries } = HOME.ownView;
+  const asked = input.replyMove === why;
+  if (!asked && !takes.includes(input.replyMove)) return null;
+  const subject = asked ? backSubject : takeSubject;
+  const carried = asked
+    ? {}
+    : Object.fromEntries(
+        takeCarries.flatMap((name) =>
+          input.held?.[name] ? [[name, input.held[name]]] : [],
+        ),
+      );
+  const line = homeLine(core, {
+    subject,
+    stage: asked ? "default" : input.replyMove,
+    speakerId: input.speakerId,
+    facts: { ...input.shape({ ...input.facts }), ...carried },
+    momentKey: input.momentKey,
+    saidParts: input.saidParts,
+  });
+  return line ? { subject, line } : null;
+}
+
+/** The subject the other person's answer to a reply on news is composed under. */
+export function newsBackSubject(): string {
+  return HOME.news.backSubject;
+}
+
+/** Whether a reply on news takes a side on the story's question (for or against). */
+export function newsTakesSide(replyMove: string): boolean {
+  return HOME.news.sides.includes(replyMove);
+}
+
+/** Whether a reply to a printed story the neighbor asked about is followed by where the neighbor stands. */
+export function newsAnswerTellsStand(replyMove: string): boolean {
+  return HOME.news.tellsStand.includes(replyMove);
+}
+
+/**
+ * The marks an answer on news is composed from: what the reply said (a "who's
+ * behind it?" asked as a why is answered as a who), whether the teller already
+ * said the story's question (the answer then says "it" and gives what else the
+ * story holds), and a stand either way for the answers that fit both.
+ */
+export function newsSaidFacts(input: {
+  replyMove: string;
+  askedWho: boolean;
+  questionTold: boolean;
+  recordId: string;
+}): Record<string, Fact> {
+  const mark = (): Fact => ({ text: "yes", sourceRecordIds: [input.recordId] });
+  return {
+    [`said-${input.askedWho ? "who" : input.replyMove}`]: mark(),
+    [input.questionTold ? "about-said" : "about-unsaid"]: mark(),
+    ...(newsTakesSide(input.replyMove) ? { "said-side": mark() } : {}),
+  };
+}
+
+/**
+ * A line the other person says on news, composed from the facts the talk
+ * gives under the arcs file's own subject for it: `back` (their answer to the
+ * player's reply, or what the story was about) or `stand` (where they stand,
+ * said when the player had not seen it). Null where no wording fits.
+ */
+export function newsLine(
+  core: Readonly<CoreState>,
+  input: {
+    which: "back" | "stand";
+    speakerId: PersonId;
+    facts: Readonly<Record<string, Fact>>;
+    momentKey: string;
+    saidParts: readonly string[];
+  },
+): Said | null {
+  return homeLine(core, {
+    subject:
+      input.which === "back" ? HOME.news.backSubject : HOME.news.standSubject,
+    stage: "default",
+    speakerId: input.speakerId,
+    facts: input.facts,
+    momentKey: input.momentKey,
+    saidParts: input.saidParts,
+  });
+}
+
+/** The row of a give-back table for an asked kind (the table's own `about` note is not a kind). */
+function giveRow<T>(
+  table: Readonly<Record<string, unknown>>,
+  kind: string,
+): T | undefined {
+  return kind === "about" ? undefined : (table[kind] as T | undefined);
+}
+
+/** Whether the asker of this small question gives their own answer back after the player's. */
+export function asksGiveBack(kind: string): boolean {
+  return HOME.giveBack.kinds.includes(kind);
+}
+
+/** The stage of the asker's give-back for one of the player's moves, where the give-back answers that move as well as a plain answer. */
+export function giveBackStage(kind: string, move: string): string | undefined {
+  return giveRow<Record<string, string>>(HOME.giveBack.answers, kind)?.[move];
+}
+
+/** The moves that are the plain answer to this question, where it has no move named plain. */
+export function plainAnswersOf(kind: string): readonly string[] {
+  const row = giveRow<string[]>(HOME.giveBack.plain, kind);
+  return Array.isArray(row) ? row : [];
+}
+
+/** Whether the asker's give-back already told a subject of this raised kind. */
+export function giveBackCovers(kind: string, raisedKind: string): boolean {
+  const row = giveRow<string[]>(HOME.giveBack.covers, kind);
+  return Array.isArray(row) && row.includes(raisedKind);
+}
+
+/**
+ * The asker's own answer, given back after the player's: composed under
+ * `<kind>-give` at the stage the give-back chose, from the facts their own
+ * record gave. Null where no wording fits.
+ */
+export function giveBackLine(
+  core: Readonly<CoreState>,
+  input: {
+    kind: string;
+    stage: string;
+    speakerId: PersonId;
+    facts: Readonly<Record<string, Fact>>;
+    momentKey: string;
+    saidParts: readonly string[];
+  },
+): Said | null {
+  return homeLine(core, {
+    subject: `${input.kind}-give`,
+    stage: input.stage,
+    speakerId: input.speakerId,
+    facts: input.facts,
+    momentKey: input.momentKey,
+    saidParts: input.saidParts,
+  });
+}
+
+/**
+ * The move the player's answer to a line of this kind makes: "note" for one
+ * that only takes the line in ("Oh, okay."), which the talk does not answer;
+ * otherwise the move the arcs file's `home.replyMoves` names for the kind and
+ * the choice, or a plain answer.
+ */
+export function replyMoveOf(kind: string, choice: string): string {
+  const moves = HOME.replyMoves;
+  if (
+    moves.notes.some((note) => choice === note || choice.startsWith(`${note}:`))
+  )
+    return "note";
+  const own = moves[kind.replace(/-new$/, "")] as
+    Readonly<Record<string, string>> | undefined;
+  return own?.[choice] ?? moves.default;
+}
+
+/** Whether a talk answers a reply that makes this move, so a reply that ends on a question may be offered. */
+export function replyMoveAnswerable(move: string): boolean {
+  return HOME.replyMoves.answerable.includes(move);
+}
+
+/**
+ * How far the player's replies reach: above zero for someone who carries a
+ * talk on, below it for someone who keeps it short. The trait engine decides
+ * it (`conversation.reply-reach`); the calibration table reaches each reply's
+ * wording through its voice, so the same traits are not counted twice. The
+ * interview sitting orders its answers by it too.
+ */
+export function replyReach(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+): number {
+  const player = core.people.get(playerId);
+  return player
+    ? decisionLean(
+        core,
+        player,
+        "conversation.reply-reach",
+        "carry-on",
+        "keep-short",
+      )
+    : zero;
+}
+
+/**
+ * Whether a reply answers the line before it: after a question put to the
+ * player, and after news told with the teller's stand, the replies are the
+ * ones the rules name for the line's move (`answersTo`), never a bare "Wow."
+ * or "Really?" (owner, Nov 12: "the just non-replies"). Where the rules name
+ * none for the move, any reply may answer.
+ */
+export function replyAnswersAsk(input: {
+  putQuestion: boolean;
+  askedMove: string | undefined;
+  fitting: readonly string[] | undefined;
+  choiceKey: string;
+}): boolean {
+  const stand = HOME.standsTold.includes(input.askedMove ?? "");
+  return !(
+    (input.putQuestion || stand) &&
+    input.fitting &&
+    !input.fitting.includes(input.choiceKey)
+  );
+}
+
+/**
+ * Whether a worded reply is offered. A reply that ends on a question is
+ * offered only where the other person can answer it (`answerable`: it raises
+ * a subject they have, asks them to tell more, or makes a move the talk
+ * answers), and no reply to a question put to the player opens with a
+ * question of its own (owner, Oct 29).
+ */
+export function replyOffered(input: {
+  asksLast: boolean;
+  answerable: boolean;
+  putQuestion: boolean;
+  opensAsking: boolean;
+}): boolean {
+  return !(
+    (input.asksLast && !input.answerable) ||
+    (input.putQuestion && input.opensAsking)
+  );
+}
+
+/**
+ * What to do with a worded reply: offer it, or, where it ends on a question
+ * the other person cannot answer, say the same move again with a wording that
+ * asks nothing (a statement), or drop it. The retry is for a reply that
+ * raises no subject, and made once.
+ */
+export function replyVerdict(input: {
+  asksLast: boolean;
+  answerable: boolean;
+  putQuestion: boolean;
+  opensAsking: boolean;
+  statementsOnly: boolean;
+  raisesSubject: boolean;
+}): "offer" | "retry-as-statement" | "drop" {
+  if (replyOffered(input)) return "offer";
+  return !input.statementsOnly && !input.raisesSubject
+    ? "retry-as-statement"
+    : "drop";
+}
+
+/**
+ * Whether a reply has something to say. A question whose answer the talk
+ * already said, by either of them, is not offered ("McKenzie's Kitchen for me,
+ * 18 years now." then "How long have you worked there?"); nor is a question
+ * the other person has no answer to on record (a pressed question is always
+ * answered); turning the question back asks it and says nothing more; and a
+ * move that turns the question back says nothing without its subject.
+ */
+export function replyHasMatter(input: {
+  /** What the reply raises: nothing, the question just asked (turned back), or another subject. */
+  raised: "none" | "turned-back" | "other";
+  /** The raised subject's answer is already in an earlier line of the talk. */
+  alreadyAnswered: boolean;
+  /** The other person has an answer to the raised subject on record. */
+  otherHasAnswer: boolean;
+  /** The reply's own wording asks a question. */
+  asks: boolean;
+  /** The reply's move is one that turns the question back. */
+  raisesAsMove: boolean;
+}): boolean {
+  if (input.raised !== "none" && input.alreadyAnswered) return false;
+  if (input.raised === "other" && !input.otherHasAnswer) return false;
+  if (input.raised === "turned-back" && !input.asks) return false;
+  if (input.raised === "none" && input.raisesAsMove && input.asks) return false;
+  return true;
+}
+
+/**
+ * The subject a reply carries the talk on to, if its move may: a reply's
+ * second move follows from its first (owner, batch 6): turning the same
+ * question back ("I'm from here. And you?"), or asking about their work after
+ * naming yours, never an unrelated subject tacked on. The question just asked
+ * may be turned back; any other subject must be one the talk has not used.
+ */
+export function replyTarget<S extends { id: string; kind: string }>(input: {
+  raises: string;
+  follows: readonly string[];
+  last: S;
+  unused: readonly S[];
+  taken: ReadonlySet<string>;
+}): S | undefined {
+  if (!input.follows.includes(input.raises)) return undefined;
+  if (input.raises === input.last.kind) return input.last;
+  return input.unused.find(
+    (row) => row.kind === input.raises && !input.taken.has(row.id),
+  );
+}
+
+/**
+ * Whether the bank's reply for a move may be offered at all: what the player
+ * already told is not offered again, and asking for more ("What happened?") is
+ * offered only when the other person has it on record and in words (a question
+ * nobody can answer is not offered).
+ */
+export function replyAvailable(input: {
+  choiceKey: string;
+  /** The reply tells the player's own subject, which the talk already has. */
+  alreadyTold: boolean;
+  /** What the other person tells when this reply asks for more. */
+  tellKind: string | undefined;
+  tellable: (kind: string) => boolean;
+}): boolean {
+  if (input.choiceKey === "own" && input.alreadyTold) return false;
+  return !(input.tellKind && !input.tellable(input.tellKind));
+}
+
+/**
+ * The replies to try for a line, in order: each move said with the subject it
+ * carries the talk on to (the first pass only), then said plainly. The caller
+ * words each; a subject it takes is not offered again, so the target is read
+ * as each reply is reached.
+ */
+export function* replyCandidates<G extends { raises?: string }, S>(
+  groups: Iterable<readonly [string, G]>,
+  again: string,
+  available: (choiceKey: string) => boolean,
+  target: (raises: string) => S | undefined,
+): Generator<{ choiceKey: string; group: G; subject: S | undefined }> {
+  for (const [choiceKey, group] of groups) {
+    if (!available(choiceKey)) continue;
+    const subject = group.raises ? target(group.raises) : undefined;
+    if (subject && !again) yield { choiceKey, group, subject };
+    yield { choiceKey, group, subject: undefined };
+  }
+}
+
+/**
+ * Whether the scales show: only when the last line is the other person's
+ * question about the player's own record, and they do not already hold the
+ * true value (`knowsTruth`, read only when the rest holds). Otherwise nothing
+ * about the player's record is in play and the scales are dimmed.
+ */
+export function scalesShow(input: {
+  ownRecordAsked: boolean;
+  askedByOther: boolean;
+  knowsTruth: () => boolean;
+}): boolean {
+  return input.ownRecordAsked && input.askedByOther && !input.knowsTruth();
+}
+
+/**
+ * The scales' set: every true reply made false, each keeping its own move
+ * (what it raises or turns back) and swapping the answer for one of the false
+ * answers, taken in turn so the set holds them all. A false reply that would
+ * read the same as another already in the set is left out; with no true reply
+ * the set is one plain false answer.
+ */
+export function scalesSet<C, B>(
+  replies: readonly C[],
+  falseAnswers: readonly B[],
+  textOf: (answer: B, reply: C | undefined) => string,
+): { reply: C | undefined; answer: B }[] {
+  const out: { reply: C | undefined; answer: B }[] = [];
+  const seen = new Set<string>();
+  const sources: readonly (C | undefined)[] = replies.length
+    ? replies
+    : [undefined];
+  sources.forEach((reply, index) => {
+    for (let step = zero; step < falseAnswers.length; step += one) {
+      const answer = falseAnswers[(index + step) % falseAnswers.length]!;
+      const text = textOf(answer, reply);
+      if (seen.has(text)) continue;
+      seen.add(text);
+      out.push({ reply, answer });
+      break;
+    }
+  });
+  return out;
+}
+
+/**
+ * The subject a raised line is composed under, when the engine composes it:
+ * the address's point under its own kind; a printed story, told by its reader
+ * (what it is about and their stand), under `news-ask` unless it is first
+ * asked about ("Did you read about it?") by the outlet's medium; and any
+ * subject with a `<kind>-say` sentence in the bank (where they stand).
+ * Otherwise the line is worded plain from the bank (`null`).
+ */
+export function raiseComposedSubject(input: {
+  kind: string;
+  pointKind: string;
+  hasStory: boolean;
+  asksFirst: boolean;
+  hasSayBank: (subject: string) => boolean;
+}): string | null {
+  if (input.kind === input.pointKind) return input.pointKind;
+  if (input.kind === "news" && input.hasStory && !input.asksFirst)
+    return "news-ask";
+  return input.hasSayBank(`${input.kind}-say`) ? `${input.kind}-say` : null;
+}
+
+/**
+ * What a raised line is composed from, marked for what the talk has already
+ * done: a question the talk already named is said again as "it" (a frame that
+ * puts the name after "is" or "than" plays only as its first naming), and
+ * where they raised the talk's subject themselves a line that invites the
+ * player to ask them is not said (Words lead).
+ */
+export function raiseFacts(
+  facts: Readonly<Record<string, Fact>>,
+  input: { named: boolean; theyOpened: boolean; speakerId: PersonId },
+): Record<string, Fact> {
+  return {
+    ...facts,
+    ...(input.named && facts.about
+      ? {
+          "about-named": {
+            text: "yes",
+            sourceRecordIds: facts.about.sourceRecordIds,
+          },
+        }
+      : {}),
+    ...(input.theyOpened
+      ? { "they-opened": { text: "yes", sourceRecordIds: [input.speakerId] } }
+      : {}),
+  };
+}
+
+/**
+ * Whether the other person says goodbye when a talk ends. Not if they just
+ * said one. Nobody says goodbye right after their own question was answered
+ * ("Do you remember the school?" "Yes." "Okay, bye." is not a talk): the
+ * answer is where it stops, or the asker has gone on to something else.
+ * People who live together close a talk as housemates do, on the last line
+ * that says something, and so does a talk about hard news of their own life
+ * (a job lost, a death): never "Come back soon." to someone who just lost
+ * their home. A call is the exception to all three: it is closed by the
+ * person called, with the phone's own goodbye, or it hangs.
+ */
+export function goodbyeSaid(input: {
+  byPhone: boolean;
+  lastWasGoodbye: boolean;
+  /** Their last line asked a question, and the player's answer came after it. */
+  theirQuestionAnswered: boolean;
+  housemates: boolean;
+  hardNews: boolean;
+}): boolean {
+  if (input.lastWasGoodbye) return false;
+  if (!input.byPhone && input.theirQuestionAnswered) return false;
+  if (input.housemates && !input.byPhone) return false;
+  return !(input.hardNews && !input.byPhone);
+}
+
+/**
+ * Whether the other person greets the player when a talk opens. People who
+ * live together don't greet each other at home; a call is the exception, and
+ * opens as a call even to someone in the player's own house: the person
+ * answering says hello first (Words lead, Nov 14).
+ */
+export function greetsFirst(input: {
+  housemates: boolean;
+  byPhone: boolean;
+}): boolean {
+  return !input.housemates || input.byPhone;
+}
+
+/**
+ * The turns a greeting is said in: the hello is its own short turn ("Hi."
+ * then "Back again?"), so a composed greeting whose first piece is the
+ * opener (`.greet-open`) is said as two lines, the opener and the rest. On a
+ * call that has two turns the player says who it is after the hello (their
+ * own words, from the same facts), and the other person goes on.
+ */
+export function greetingTurns<
+  L extends { text: string; wording?: { parts: string[]; facts: string[] } },
+>(
+  greeting: L,
+  input: { byPhone: boolean; self: () => L | null },
+): { who: "other" | "player"; line: L }[] {
+  const parts = greeting.wording?.parts ?? [];
+  const split =
+    parts.length > one && parts[zero]!.includes(".greet-open")
+      ? /^(?<hello>.*?[.!?]) (?<rest>.+)$/s.exec(greeting.text)?.groups
+      : undefined;
+  const said: L[] =
+    split?.hello && split.rest && greeting.wording
+      ? [
+          {
+            ...greeting,
+            text: split.hello,
+            wording: { ...greeting.wording, parts: [parts[zero]!], facts: [] },
+          },
+          {
+            ...greeting,
+            text: split.rest,
+            wording: { ...greeting.wording, parts: parts.slice(one) },
+          },
+        ]
+      : [greeting];
+  const self = input.byPhone && said.length > one ? input.self() : null;
+  return said.flatMap((line, at) => [
+    { who: "other" as const, line },
+    ...(at === zero && self ? [{ who: "player" as const, line: self }] : []),
+  ]);
+}
+
+/**
+ * The topics a talk does not open again: each one the listener remembers
+ * (`rows`: the topic and when it was learned) that is still inside its wait
+ * (small talk a week, a day's own subject a few days; past it, it may come back
+ * with the day's new facts).
+ */
+export function topicsStillHeld(
+  rows: readonly { value: string; learnedAt: string }[],
+  input: {
+    waitOf: (topic: string) => number | undefined;
+    daysSince: (learnedAt: string) => number;
+  },
+): string[] {
+  return rows
+    .filter((row) => {
+      const wait = input.waitOf(row.value);
+      return wait === undefined || input.daysSince(row.learnedAt) < wait;
+    })
+    .map((row) => row.value);
+}
+
+/**
+ * A parting word that is not one already said in this talk ("Nice to see
+ * you." opening and closing it): each further wording of the same move is
+ * tried, up to the limit, and the last one that could be worded stands when
+ * every one repeats a line.
+ */
+export function firstUnsaid<L extends { text: string }>(
+  tries: number,
+  said: ReadonlySet<string>,
+  word: (attempt: number) => L | null,
+): L | null {
+  let line: L | null = null;
+  for (let attempt = zero; attempt < tries; attempt += one) {
+    const next = word(attempt);
+    if (!next) break;
+    line = next;
+    if (!said.has(next.text)) break;
+  }
+  return line;
+}
+
+/**
+ * Whether a talk that opened has said nothing: hello and goodbye with nothing
+ * between is not a talk (owner, Oct 24: "that should be going to the hi, have
+ * a good day. That makes no sense."), and neither is a hard-news opener with
+ * nothing after it. With nothing on record to say, nothing is said.
+ */
+export function talkSaidNothing(kinds: readonly string[]): boolean {
+  return kinds.every((kind) => kind === "greet" || kind === "family-open");
+}
+
+/**
+ * What the speaker calls the player in an answer, left out when an earlier
+ * line of the same talk already said it (rule 105: a name once per talk), so
+ * the answer picks a wording without it. `you` is what the speaker calls them.
+ */
+export function youUnlessSaid(input: {
+  lines: readonly { speakerId: string; text: string }[];
+  speakerId: string;
+  you: Fact;
+}): { you?: Fact } {
+  const said = input.lines.some(
+    (line) =>
+      line.speakerId === input.speakerId &&
+      new RegExp(`\\b${input.you.text}\\b`, "i").test(line.text),
+  );
+  return said ? {} : { you: input.you };
+}
+
+/**
+ * The one rule for a name in a talk (rule 105): facts a line is composed
+ * from, with the speaker's name for the player left out where the speaker
+ * already said it earlier in this talk. Every composer that places the name
+ * asks here, so no bank keeps its own count.
+ */
+export function nameOnceFacts(
+  facts: Readonly<Record<string, Fact>>,
+  input: {
+    lines: readonly { speakerId: string; text: string }[];
+    speakerId: string;
+    you: Fact;
+  },
+): Record<string, Fact> {
+  if (!facts.you || youUnlessSaid(input).you) return { ...facts };
+  const rest = { ...facts };
+  delete rest.you;
+  return rest;
+}
+
+/**
+ * Whether the talk already said what a question asks for: every fact the
+ * question's subject holds is in an earlier line, by either speaker, with its
+ * words said and its record cited. One reading of what was said, never a list
+ * of question kinds.
+ */
+export function factsAlreadySaid(
+  lines: readonly { text: string; sourceRecordIds: readonly string[] }[],
+  asked: Readonly<Record<string, Fact>>,
+): boolean {
+  const facts = Object.values(asked);
+  return (
+    facts.length > zero &&
+    facts.every((fact) =>
+      lines.some(
+        (line) =>
+          line.text.includes(fact.text) &&
+          fact.sourceRecordIds.some((id) => line.sourceRecordIds.includes(id)),
+      ),
+    )
+  );
+}
+
+/** The facts the talk has not said yet: each one whose words and record an earlier line (either speaker) does not carry. */
+export function factsNotYetSaid(
+  lines: readonly { text: string; sourceRecordIds: readonly string[] }[],
+  facts: Readonly<Record<string, Fact>>,
+): Record<string, Fact> {
+  return Object.fromEntries(
+    Object.entries(facts).filter(
+      ([, fact]) => !factsAlreadySaid(lines, { fact }),
+    ),
+  );
+}
+
+/**
+ * The reply step: the replies a talk offers for the line before them. Each
+ * candidate, up to the limit, is worded by the caller's hook (a scene words a
+ * move; a home talk words a move with the subject it carries on to); a line
+ * already offered or said is not offered again, by its piece or by its text
+ * (the caller's `seen` and what this step has offered), and a candidate the
+ * bank cannot word is reported as a gap. Candidates are read one at a time,
+ * and `onOffered` runs as each reply is taken, so what one reply takes (a
+ * subject) is not taken by the next. Then, where the caller gives `extra`, one
+ * more option drawn from the player's own life is added where a piece fits,
+ * never in place of the usual replies.
+ */
+export function replyStep<
+  C,
+  L extends { parts: readonly string[]; text: string },
+>(input: {
+  candidates: Iterable<C>;
+  limit: number;
+  word: (candidate: C) => L | null;
+  extra?: (candidate: C) => L | null;
+  seen: ReadonlySet<string>;
+  onGap?: (candidate: C) => void;
+  onOffered?: (line: L, candidate: C) => void;
+}): L[] {
+  const offeredKeys = new Set<string>();
+  const repeats = (reply: L) =>
+    repeatsOffer(input.seen, { text: reply.text, piece: reply.parts[zero] }) ||
+    offeredKeys.has(reply.text) ||
+    (!!reply.parts[zero] && offeredKeys.has(reply.parts[zero]!));
+  const take = (reply: L, candidate: C) => {
+    offeredKeys.add(reply.text);
+    if (reply.parts[zero]) offeredKeys.add(reply.parts[zero]!);
+    input.onOffered?.(reply, candidate);
+  };
+  const offered: L[] = [];
+  let tried = zero;
+  for (const candidate of input.candidates) {
+    if (tried >= input.limit) break;
+    tried += one;
+    const reply = input.word(candidate);
+    if (!reply) {
+      input.onGap?.(candidate);
+      continue;
+    }
+    if (repeats(reply)) continue;
+    take(reply, candidate);
+    offered.push(reply);
+  }
+  if (input.extra)
+    for (const candidate of input.candidates) {
+      if (offered.length >= input.limit + one) break;
+      const extra = input.extra(candidate);
+      if (!extra || repeats(extra)) continue;
+      take(extra, candidate);
+      offered.push(extra);
+      break;
+    }
+  return offered;
+}
+
+/**
+ * What a reply is made of: a head with an optional tail. A home talk fills the
+ * tail (the question the reply turns back, or the subject it raises); a scene
+ * passes none, since its arcs have none. The head is the answer itself, or,
+ * where the answer is a bare question turned back ("And you?") that is said
+ * after the plain answer, the plain answer, with the question as the tail. A
+ * reply that raises another subject says its line after the answer, unless
+ * the answer already asks. Null where a subject to raise cannot be worded.
+ */
+export function shapeReply<A extends { asks: boolean }, R = A>(input: {
+  answer: A;
+  /** The answer is a bare question turned back, said after the plain answer. */
+  afterPlain?: boolean;
+  /** The plain answer that goes before it, if the bank has one that asks nothing. */
+  plain?: A | null;
+  /** The reply raises another subject: its line, or null when it cannot be worded. */
+  raised?: { line: R | null };
+}): { head: A; tail: A | R | null } | null {
+  let head = input.answer;
+  let tail: A | R | null = null;
+  if (input.afterPlain && input.plain && !input.plain.asks) {
+    head = input.plain;
+    tail = input.answer;
+  }
+  if (input.raised) {
+    if (!input.raised.line) return null;
+    if (!input.answer.asks) tail = input.raised.line;
+  }
+  return { head, tail };
+}
+
+/**
+ * Whether a reply repeats one already offered: by its piece (the first piece
+ * of the line that says it) or by its text, both (the owner's rule that every
+ * reply differs). `seen` holds the pieces and texts offered so far.
+ */
+export function repeatsOffer(
+  seen: ReadonlySet<string>,
+  reply: { text: string; piece: string | undefined },
+): boolean {
+  return seen.has(reply.text) || (!!reply.piece && seen.has(reply.piece));
+}
+
+/**
+ * Fill the menu: the first pass offers every reply the bank words for the
+ * line (each move said plainly, and carried on to the subject it leads to).
+ * Where the menu is still short of what a turn offers, up to three more passes
+ * say each move again in another wording, so where a move's wordings collided
+ * ("Of course." said twice) another wording stands in for it, never an
+ * acknowledgment. `again` names the pass: empty for the first.
+ */
+export function fillMenu(input: {
+  wanted: number;
+  count: () => number;
+  offerPass: (again: string) => void;
+}): void {
+  input.offerPass("");
+  for (
+    let again = one;
+    again <= two + one && input.count() < input.wanted;
+    again += one
+  )
+    input.offerPass(`:more${again}`);
+}
+
+/**
+ * The first wording that can be said, trying each in order: a line the bank
+ * has for the move, else the plain way of saying it. Each try is made only
+ * when the one before could not be worded. Null where none can.
+ */
+export function firstWorded<L>(tries: readonly (() => L | null)[]): L | null {
+  for (const attempt of tries) {
+    const line = attempt();
+    if (line) return line;
+  }
+  return null;
+}
+
+/** What a talk opens with when no recorded event leads, in order: what they share, the player's work or home, the day's news, the address while it is recent, the quiet day last. */
+export function openingOrder(): readonly string[] {
+  return HOME.topics.openingOrder;
+}
+
+/** Whether a subject is news of a person's own life (a job lost, an eviction, a death): a reaction to one is never answered with small talk. */
+export function isNewsSubject(kind: string): boolean {
+  return HOME.topics.newsSubjects.includes(kind);
+}
+
+/** One reply a home talk may offer, as the menu reads it. */
+export interface MenuRow {
+  key: string;
+  move: string;
+  text: string;
+  raises?: string;
+  tail?: unknown;
+  wording?: { facts: readonly string[] };
+}
+
+/**
+ * The replies a home talk offers for the line before them, from every reply
+ * the bank words: ranked by the player's traits (someone who carries talk on
+ * sees the replies that raise or ask first, someone who keeps it short sees
+ * plain answers and acknowledgments first), then the owner's grade of each
+ * move after the other person's line; four of them, each a different move, a
+ * second wording of a move offered never one of them (owner, Oct 27: "four
+ * replies are four different answers"). Then, in order: one screen names a
+ * record once (a reply that carries the talk on stays before one that only
+ * answers); where someone stands is answered by agreeing, disagreeing or
+ * asking why; and a reply that only takes the line in is not offered.
+ */
+export function shapeMenu<T extends MenuRow>(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  pool: readonly T[],
+  input: {
+    kind: string;
+    previous?: string;
+    table: CalibrationTable;
+    namesOnceKinds: readonly string[] | undefined;
+    facts: Readonly<Record<string, Fact>>;
+  },
+): T[] {
+  const pair = (row: T) =>
+    movePairFactor(
+      input.previous,
+      replyMoveOf(input.kind, row.move),
+      input.table,
+    );
+  const reach = replyReach(core, playerId);
+  const carries = (row: T) => !!row.raises || !!row.tail || asksQuestion(row);
+  const brief = (row: T) => row.move.startsWith("ack:");
+  const place = (row: T) =>
+    reach >= zero
+      ? carries(row)
+        ? zero
+        : brief(row)
+          ? two
+          : one
+      : carries(row)
+        ? two
+        : brief(row)
+          ? one
+          : zero;
+  const ranked = pool
+    .map((row, at) => ({ row, at }))
+    .sort(
+      (a, b) =>
+        pair(b.row) - pair(a.row) || place(a.row) - place(b.row) || a.at - b.at,
+    )
+    .map(({ row }) => row);
+  const count = DEFAULT_DIRECTOR_DATA.parameters.directorChoicesPerTurn!.value;
+  const moves = new Set<string>();
+  let menu = ranked
+    .filter((row) => {
+      const move = row.move.startsWith("ack:") ? "ack" : row.move;
+      if (moves.has(move)) return false;
+      moves.add(move);
+      return true;
+    })
+    .slice(zero, count);
+  if (input.namesOnceKinds?.includes(input.kind)) {
+    const named = new Set<string>();
+    const kept = new Set<T>();
+    for (const row of [
+      ...menu.filter((choice) => choice.raises),
+      ...menu.filter((choice) => !choice.raises),
+    ]) {
+      const said = (row.wording?.facts ?? [])
+        .map((key) => input.facts[key]?.text)
+        .filter((text): text is string => !!text);
+      if (said.some((text) => named.has(text))) continue;
+      for (const text of said) named.add(text);
+      kept.add(row);
+    }
+    menu = menu.filter((row) => kept.has(row));
+  }
+  if (input.kind === "own-view")
+    menu = menu.filter((row) => ownViewReplies().includes(row.move));
+  return menu.filter((row) => replyMoveOf(input.kind, row.move) !== "note");
 }
 
 /** Where the exchange stands as a branch grows. */
@@ -567,6 +1758,10 @@ interface Path {
   led: boolean;
   id: string;
   continued: boolean;
+  /** The beat moves the asker has opened on this path, in order (purpose-arcs.json `beats`). */
+  beats: readonly string[];
+  /** Once a beat opened: how the reply before it settled the purpose, which every end past it keeps. */
+  settled?: Outcome;
   /** After a caught lie: the asker's answers come from the lie block. */
   caught?: boolean;
   /** Reply moves offered at earlier nodes on this path: not offered again. */
@@ -648,6 +1843,10 @@ export function composeSceneTalk(
   const gaps = new Set<string>();
   const gap = (step: string, move: string, after?: string) =>
     gaps.add(`${gapLabel}/${step}/${move}${after ? ` after ${after}` : ""}`);
+  const beatGaps = new Set<string>();
+  // How many beats this scene may open past the answer that settles it, by
+  // its stakes; a variant reads its family's.
+  const beatLimit = beatsAllowed(family ?? purpose);
   const maxRounds = ARCS.parameters.rounds.value;
   const maxReplies = RULES.tree.maxReplies.value;
   const maxNodes = RULES.tree.maxNodes.value;
@@ -675,6 +1874,9 @@ export function composeSceneTalk(
     }
     return found;
   };
+  // What each line said on a path, by its piece: an office said once is said
+  // short after (said-as.json slotAgain).
+  const textOfPiece = new Map<string, Set<string>>();
   const render = (
     use: FitUse,
     speakerId: PersonId,
@@ -683,15 +1885,33 @@ export function composeSceneTalk(
     said: ReadonlySet<string>,
     onlyTagged = false,
     given: typeof facts = facts,
+    // The lines said on the path, where `said` also holds options offered
+    // and not picked: only what was said counts as an office said in full.
+    spoken: ReadonlySet<string> = said,
   ): SceneTalkLine | null => {
-    const known = given === facts ? heard(said) : given;
+    const full = given === facts ? heard(said) : given;
+    const again = saidAgain(full, spoken, textOfPiece);
+    // Said to their face, the asker is called by their given name, as the
+    // one speaking to them would (#11305's rule, a person said by how the
+    // speaker knows them; Story Speeches, Dec 2: "How many hours a week can
+    // you give, Pat Rivera?").
+    const known =
+      speakerId !== cast.askerId && again.name && asker.givenName
+        ? {
+            ...again,
+            name: {
+              text: asker.givenName,
+              sourceRecordIds: again.name.sourceRecordIds,
+            },
+          }
+        : again;
     // The English engine picks and words the piece; the director only says
     // which move this is, who says it and what it answers.
     // A talk does not close two branches on the same words while another close
     // fits: the closes already said anywhere in this talk are shown (the
     // English engine leaves a shown piece out while an unseen one fits).
     const closing = use.step === "close";
-    const worded = wordSceneMove({
+    let worded = wordSceneMove({
       move: use,
       facts: known,
       seed: core.seed,
@@ -707,6 +1927,38 @@ export function composeSceneTalk(
           }
         : options,
     });
+    // A piece that says the slot as part of a name ("the {office} debate")
+    // keeps its full words: the short form fits only where it stands alone.
+    if (
+      known !== full &&
+      worded &&
+      "pieceKey" in worded &&
+      [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
+        saysAttributively(
+          (
+            options as { parts?: readonly { key: string; text: string }[] }
+          ).parts?.find((row) => row.key === key)?.text ?? pieceText(key),
+          known,
+          full,
+        ),
+      )
+    )
+      worded = wordSceneMove({
+        move: use,
+        facts: full,
+        seed: core.seed,
+        speakerId,
+        traits,
+        momentKey: `${scene}:${moment}`,
+        said,
+        tagged: onlyTagged,
+        options: closing
+          ? {
+              ...options,
+              shown: new Set([...(options?.shown ?? []), ...closesSaid]),
+            }
+          : options,
+      });
     if (worded && "pieceKey" in worded && closing)
       closesSaid.add(worded.pieceKey);
     if (!worded) return null;
@@ -714,6 +1966,11 @@ export function composeSceneTalk(
       unusedGap = worded.unused;
       return null;
     }
+    // Every wording a piece was said in is kept: a short one said on another
+    // branch never hides the full one.
+    let texts = textOfPiece.get(worded.pieceKey);
+    if (!texts) textOfPiece.set(worded.pieceKey, (texts = new Set()));
+    texts.add(worded.text);
     // A reaction is told, not said ("Ryan Wagner grumbles something and
     // heads for the door"): the narrator speaks it.
     const role = use.move === "react" ? "narrator" : use.role;
@@ -815,6 +2072,13 @@ export function composeSceneTalk(
         answers: string[];
         caught: boolean;
         believed: boolean;
+        /**
+         * The reply and the asker's answer that settled the purpose, once a
+         * beat opened past them, and how many replies the path held then.
+         */
+        settled?: { reply: string; asker: string; upTo: number };
+        /** The last beat opened on the path and the player's reply to it. */
+        beat?: { move: string; reply?: string };
       },
     ) => {
       // A narrator's beat is not the asker's move: the ending reads past it.
@@ -824,12 +2088,27 @@ export function composeSceneTalk(
           .filter((line) => line.role !== "narrator")
           .map((line) => line.move),
       ];
+      // A beat opened here: the purpose's ending is the one its settling
+      // reply reached, and what follows is the beat's.
+      const settled =
+        context.settled ??
+        (node.beat
+          ? {
+              reply: node.beat.settledReply,
+              asker: node.beat.settledAsker,
+              upTo: context.choices.length,
+            }
+          : undefined);
       for (const reply of node.replies)
         if (reply.next)
           resolveEndings(reply.next, {
             ...context,
             answers,
             choices: [...context.choices, reply.line.move],
+            ...(settled ? { settled } : {}),
+            ...(node.beat
+              ? { beat: { move: node.beat.move, reply: reply.line.move } }
+              : {}),
           });
       for (const branch of node.branches ?? [])
         resolveEndings(branch.node, {
@@ -847,10 +2126,30 @@ export function composeSceneTalk(
           gap("end", "dangling", `"${lastAsk.text.trim()}"`);
       }
       if (!node.end || !arc.endings) return;
-      const replies = asking ? answers : context.choices;
+      // Past a beat, the purpose's ending reads the replies up to its settling.
+      const replies = (asking ? answers : context.choices).slice(
+        zero,
+        context.settled?.upTo,
+      );
       const askerMove =
-        (asking ? context.choices : answers).at(-one) ?? arc.state;
-      const last = replies.at(-one);
+        context.settled?.asker ??
+        (asking ? context.choices : answers).at(-one) ??
+        arc.state;
+      const last = context.settled?.reply ?? replies.at(-one);
+      // The last beat on the path: what it leaves, and whether the player
+      // took it up (a refusing reply, or none, turns it down).
+      const beatOn = node.beat ? { move: node.beat.move } : context.beat;
+      const beatLeft = beatOn ? beatLeaves(beatOn.move) : undefined;
+      const beatEnd =
+        beatOn && beatLeft
+          ? {
+              move: beatOn.move,
+              leaves: beatLeft,
+              taken:
+                beatOn.reply !== undefined &&
+                outcomeOf(beatOn.reply) !== "refused",
+            }
+          : undefined;
       const found = arc.endings.find((row) => {
         const when = row.when;
         return (
@@ -870,6 +2169,7 @@ export function composeSceneTalk(
           keeps: found.keeps,
           ...(found.firmness ? { firmness: found.firmness } : {}),
           ...(found.settles ? { settles: found.settles } : {}),
+          ...(beatEnd ? { beat: beatEnd } : {}),
         };
         endingCounts[found.id] = (endingCounts[found.id] ?? zero) + one;
       } else
@@ -961,6 +2261,7 @@ export function composeSceneTalk(
         endings,
         depth: depthOf(root),
         gaps: [...gaps].sort(),
+        beatGaps: [...beatGaps].sort(),
         endingCounts,
       },
     };
@@ -1105,13 +2406,12 @@ export function composeSceneTalk(
       // Fewer than two answers is no choice: they answer at once instead.
       if (asked && node.replies.length >= two) {
         asked.round = one;
-        const [led] = [...node.replies].sort(
-          (a, b) =>
-            leanOf(core, b.line.move, askedTraits) -
-              leanOf(core, a.line.move, askedTraits) ||
-            stableHash(`${scene}:first:${a.line.move}`).localeCompare(
-              stableHash(`${scene}:first:${b.line.move}`),
-            ),
+        const [led] = byLean(
+          core,
+          node.replies,
+          (row) => row.line.move,
+          askedTraits,
+          (row) => `${scene}:first:${row.line.move}`,
         );
         if (led) led.line.chosen = true;
         return finish({
@@ -1286,13 +2586,12 @@ export function composeSceneTalk(
           delete next.end;
           next.replies = replies;
           count += replies.length;
-          const [ledAfter] = [...replies].sort(
-            (a, b) =>
-              leanOf(core, b.line.move, askedTraits) -
-                leanOf(core, a.line.move, askedTraits) ||
-              stableHash(`${scene}:after:${a.line.move}`).localeCompare(
-                stableHash(`${scene}:after:${b.line.move}`),
-              ),
+          const [ledAfter] = byLean(
+            core,
+            replies,
+            (row) => row.line.move,
+            askedTraits,
+            (row) => `${scene}:after:${row.line.move}`,
           );
           if (ledAfter) {
             ledAfter.line.chosen = true;
@@ -1373,13 +2672,12 @@ export function composeSceneTalk(
         }
         root.replies.push({ line: opener, next: node });
         count += one + node.replies.length;
-        const [ledThen] = [...node.replies].sort(
-          (a, b) =>
-            leanOf(core, b.line.move, askedTraits) -
-              leanOf(core, a.line.move, askedTraits) ||
-            stableHash(`${scene}:middle:${a.line.move}`).localeCompare(
-              stableHash(`${scene}:middle:${b.line.move}`),
-            ),
+        const [ledThen] = byLean(
+          core,
+          node.replies,
+          (row) => row.line.move,
+          askedTraits,
+          (row) => `${scene}:middle:${row.line.move}`,
         );
         if (ledThen) {
           ledThen.line.chosen = true;
@@ -1397,13 +2695,12 @@ export function composeSceneTalk(
       };
     if (!root.replies.length) root.end = { outcome: outcomeOf(first.move) };
     // The page follows the ask the player's traits lean toward most.
-    const [led] = [...root.replies].sort(
-      (a, b) =>
-        leanOf(core, b.line.move, askedTraits) -
-          leanOf(core, a.line.move, askedTraits) ||
-        stableHash(`${scene}:root:${a.line.move}`).localeCompare(
-          stableHash(`${scene}:root:${b.line.move}`),
-        ),
+    const [led] = byLean(
+      core,
+      root.replies,
+      (row) => row.line.move,
+      askedTraits,
+      (row) => `${scene}:root:${row.line.move}`,
     );
     if (led) led.line.chosen = true;
     return finish({
@@ -1497,9 +2794,12 @@ export function composeSceneTalk(
       said = addParts(said, reacted);
       // The asker answers the player's character, then states the purpose.
       const moves = candidatesFor(arc, openAuto.move);
-      const answers = (moves.length ? moves : ["answer"]).flatMap(
-        (candidate) => {
-          const line = render(
+      const best = followStep(
+        core,
+        askerTraits,
+        moves.length ? moves : ["answer"],
+        (candidate) =>
+          render(
             {
               step: "follow",
               move: candidate,
@@ -1514,17 +2814,8 @@ export function composeSceneTalk(
             askerTraits,
             `auto-answer:open:${candidate}`,
             said,
-          );
-          return line ? [{ candidate, line }] : [];
-        },
-      );
-      const [best] = [...answers].sort(
-        (a, b) =>
-          leanOf(core, b.candidate, askerTraits) -
-            leanOf(core, a.candidate, askerTraits) ||
-          stableHash(`${scene}:open:${a.candidate}`).localeCompare(
-            stableHash(`${scene}:open:${b.candidate}`),
           ),
+        (candidate) => `${scene}:open:${candidate}`,
       );
       if (best) {
         intro.push(best.line);
@@ -1586,6 +2877,7 @@ export function composeSceneTalk(
         move: hit.move,
         role: "asked",
         ...base,
+        ...beatTag(path.beats),
         after: last.move,
         ...(last.parts[zero] ? { afterPiece: last.parts[zero] } : {}),
       },
@@ -1599,14 +2891,18 @@ export function composeSceneTalk(
     lines.push(auto);
     current = { ...current, said: addParts(current.said, auto) };
     const answerMoves = candidatesFor(arc, hit.move);
-    const answers = (answerMoves.length ? answerMoves : ["answer"]).flatMap(
-      (candidate) => {
-        const answer = render(
+    const best = followStep(
+      core,
+      traitsOfAsker,
+      answerMoves.length ? answerMoves : ["answer"],
+      (candidate) =>
+        render(
           {
             step: "follow",
             move: candidate,
             role: "asker",
             ...base,
+            ...beatTag(path.beats),
             after: hit.move,
             ...(auto.parts[zero] ? { afterPiece: auto.parts[zero] } : {}),
           },
@@ -1614,25 +2910,16 @@ export function composeSceneTalk(
           traitsOfAsker,
           `auto-answer:${label}:${candidate}`,
           current.said,
-        );
-        return answer ? [{ candidate, answer }] : [];
-      },
-    );
-    const [best] = [...answers].sort(
-      (a, b) =>
-        leanOf(core, b.candidate, traitsOfAsker) -
-          leanOf(core, a.candidate, traitsOfAsker) ||
-        stableHash(`${scene}:${label}:auto:${a.candidate}`).localeCompare(
-          stableHash(`${scene}:${label}:auto:${b.candidate}`),
         ),
+      (candidate) => `${scene}:${label}:auto:${candidate}`,
     );
     if (best) {
-      lines.push(best.answer);
+      lines.push(best.line);
       current = {
         ...current,
-        said: addParts(current.said, best.answer),
-        askerMove: best.answer.move,
-        askerPiece: best.answer.parts[zero] ?? "",
+        said: addParts(current.said, best.line),
+        askerMove: best.line.move,
+        askerPiece: best.line.parts[zero] ?? "",
       };
     }
     return { lines, path: current };
@@ -1650,6 +2937,7 @@ export function composeSceneTalk(
       led: true,
       id: "root",
       continued: false,
+      beats: [],
       offered: new Set<string>(),
       offeredPieces: new Set<string>(),
     },
@@ -1678,8 +2966,6 @@ export function composeSceneTalk(
     rootPath = { ...rootPath, said: addParts(rootPath.said, rootBeat) };
   }
 
-  const lean = (line: SceneTalkLine) => leanOf(core, line.move, askedTraits);
-
   /** The close for an ending: a thanks or acceptance answer is itself the close. */
   const closeFor = (
     outcome: Outcome,
@@ -1690,30 +2976,37 @@ export function composeSceneTalk(
     if (lastAsker && RULES.terminalFollow.includes(lastAsker.move))
       return undefined;
     const known = given === facts ? heard(path.said) : given;
-    const moves = ARCS.close[outcome]
-      .filter((move) => move !== lastAsker?.move)
-      .filter((move) =>
-        sceneMoveFits(
-          { step: "close", move, role: "asker", ...base, outcome },
-          known,
-          options,
+    // Inside a beat, a close written for the beat comes first; the purpose's
+    // own closes serve where none is.
+    const tags = path.beats.length ? [beatTag(path.beats), {}] : [{}];
+    let line: SceneTalkLine | null = null;
+    for (const tag of tags) {
+      const moves = ARCS.close[outcome]
+        .filter((move) => move !== lastAsker?.move)
+        .filter((move) =>
+          sceneMoveFits(
+            { step: "close", move, role: "asker", ...base, outcome, ...tag },
+            known,
+            options,
+          ),
+        );
+      const [move] = [...moves].sort((a, b) =>
+        stableHash(`${scene}:${path.id}:close:${a}`).localeCompare(
+          stableHash(`${scene}:${path.id}:close:${b}`),
         ),
       );
-    const [move] = [...moves].sort((a, b) =>
-      stableHash(`${scene}:${path.id}:close:${a}`).localeCompare(
-        stableHash(`${scene}:${path.id}:close:${b}`),
-      ),
-    );
-    if (!move) return undefined;
-    const line = render(
-      { step: "close", move, role: "asker", ...base, outcome },
-      cast.askerId,
-      askerTraits,
-      `${path.id}:close`,
-      path.said,
-      false,
-      known,
-    );
+      if (!move) continue;
+      line = render(
+        { step: "close", move, role: "asker", ...base, outcome, ...tag },
+        cast.askerId,
+        askerTraits,
+        `${path.id}:close`,
+        path.said,
+        false,
+        known,
+      );
+      if (line) break;
+    }
     // The close never says again what was just said.
     return line && line.parts[zero] !== lastAsker?.parts[zero]
       ? line
@@ -1763,8 +3056,114 @@ export function composeSceneTalk(
   // The led path's chosen replies, in order, for the flat view.
   const ledChoices = new Map<TreeNode, TreeReply>();
 
-  /** The asker's close after a `leave`: a close piece that names it in `after`. */
-  /** The asker's close written for the player's last move (walking away, a lie told again). */
+  /**
+   * Opens a next beat on a node where the reply settled the purpose
+   * (purpose-arcs.json `beats`; owner, Dec 1: "like a web or like a tree with
+   * a ton of decisions"): the asker says a beat line after their answer (the
+   * one their traits lean toward among those written closest to the reply,
+   * none already said on the path, no beat twice), and the player's replies to
+   * it follow. False where no beat line fits: each beat that could have opened
+   * is listed as a beat gap, and the caller closes the talk as before.
+   */
+  const openBeat = (
+    node: TreeNode,
+    path: Path,
+    reply: SceneTalkLine,
+    lastAsker: SceneTalkLine,
+    outcome: Outcome,
+    round: number,
+  ): boolean => {
+    const moves = beatMovesAfter(arc, outcome).filter(
+      (move) =>
+        !path.beats.includes(move) && beatReplies(arc, move).length > zero,
+    );
+    const chainOf = (move: string) => [...path.beats, move].join(">");
+    const worded = moves.flatMap((move) => {
+      const line = render(
+        {
+          step: "continue",
+          move,
+          role: "asker",
+          ...base,
+          after: reply.move,
+          ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
+          ...beatTag([...path.beats, move]),
+        },
+        cast.askerId,
+        askerTraits,
+        `${path.id}:beat:${move}`,
+        path.said,
+      );
+      if (!line)
+        beatGaps.add(`${gapLabel}/beat/${chainOf(move)} after ${reply.move}`);
+      return line ? [{ candidate: move, line }] : [];
+    });
+    const unsaid = worded.filter(
+      (row) => !path.said.has(row.line.parts[zero] ?? ""),
+    );
+    // A beat opens only where the player can answer it: one of its replies
+    // can be worded inside it; otherwise its missing replies are listed.
+    const answerable = (row: (typeof unsaid)[number]) => {
+      const said = addParts(path.said, row.line);
+      const ok = beatReplies(arc, row.candidate).some(
+        (move) =>
+          !!render(
+            {
+              step: "reply",
+              move,
+              role: "asked",
+              ...base,
+              after: row.candidate,
+              ...(row.line.parts[zero]
+                ? { afterPiece: row.line.parts[zero] }
+                : {}),
+              ...beatTag([...path.beats, row.candidate]),
+            },
+            cast.askedId,
+            askedTraits,
+            `${path.id}:beat:${row.candidate}:reply:${move}`,
+            said,
+          ),
+      );
+      if (!ok)
+        beatGaps.add(
+          `${gapLabel}/beat-reply/${chainOf(row.candidate)} after ${row.candidate}`,
+        );
+      return ok;
+    };
+    const [best] = byLean(
+      core,
+      closest(unsaid, (row) => row.line, reply),
+      (row) => row.candidate,
+      askerTraits,
+      (row) => `${scene}:${path.id}:beat:${row.candidate}`,
+    ).filter(answerable);
+    if (!best) return false;
+    best.line.round = round;
+    node.lines.push(best.line);
+    node.beat = {
+      move: best.candidate,
+      settledReply: reply.move,
+      settledAsker: lastAsker.move,
+    };
+    queue.push({
+      node,
+      path: {
+        ...path,
+        said: addParts(path.said, best.line),
+        askerMove: best.line.move,
+        askerPiece: best.line.parts[zero] ?? "",
+        beats: [...path.beats, best.candidate],
+        settled: path.settled ?? outcome,
+      },
+      moves: beatReplies(arc, best.candidate),
+      outcome,
+      lastAsker: best.line,
+    });
+    return true;
+  };
+
+  /** The asker's close written for the player's last move (a lie told again): a close piece that names it in `after`. */
   const leaveClose = (
     path: Path,
     reply: SceneTalkLine,
@@ -1919,8 +3318,11 @@ export function composeSceneTalk(
     // this path is never offered again.
     const fresh = [...new Set(moves)];
     const seen = new Set([...path.said, ...path.offeredPieces]);
-    const offered = fresh.slice(zero, maxReplies).flatMap((move) => {
-      const reply = render(
+    // One reply line for a move, from the bank (or, tagged, the extra option
+    // drawn from the player's own life), worded against what the path said.
+    const inBeat = beatTag(path.beats);
+    const wordReply = (move: string, tagged: boolean) => {
+      const line = render(
         {
           step: "reply",
           move,
@@ -1928,54 +3330,27 @@ export function composeSceneTalk(
           ...base,
           after: path.askerMove,
           ...(path.askerPiece ? { afterPiece: path.askerPiece } : {}),
+          ...inBeat,
         },
         cast.askedId,
         askedTraits,
-        `${path.id}:reply:${move}`,
+        `${path.id}:${tagged ? "tagged" : "reply"}:${move}`,
         seen,
-        false,
+        tagged,
         heard(path.said),
+        path.said,
       );
-      if (!reply) {
-        gap("reply", move, path.askerMove);
-        return [];
-      }
-      // A line already offered or said on this path is not offered again.
-      if (seen.has(reply.parts[zero] ?? "")) return [];
-      reply.round = round;
-      return [reply];
+      return line && inBeat.beat ? { ...line, beat: inBeat.beat } : line;
+    };
+    const offered = replyStep({
+      candidates: fresh,
+      limit: maxReplies,
+      word: (move) => wordReply(move, false),
+      extra: (move) => wordReply(move, true),
+      seen,
+      onGap: (move) => gap("reply", move, path.askerMove),
     });
-    // One extra option from the player's own life, where a piece fits.
-    for (const move of fresh) {
-      if (offered.length >= maxReplies + one) break;
-      const extra = render(
-        {
-          step: "reply",
-          move,
-          role: "asked",
-          ...base,
-          after: path.askerMove,
-          ...(path.askerPiece ? { afterPiece: path.askerPiece } : {}),
-        },
-        cast.askedId,
-        askedTraits,
-        `${path.id}:tagged:${move}`,
-        seen,
-        true,
-        heard(path.said),
-      );
-      if (!extra || seen.has(extra.parts[zero] ?? "")) continue;
-      extra.round = round;
-      offered.push(extra);
-      break;
-    }
-    // At the opening a thin menu is a gap; deeper in, the asker closes the
-    // talk instead of offering two tired options (real exchanges end abruptly).
-    if (path.id === "root" && offered.length < three && offered.length >= two)
-      gap("menu", path.askerMove, `fewer than three replies at ${path.id}`);
-    // A question the asker just asked is always answerable: the menu stays
-    // open with what fits rather than the talk ending on it.
-    const asked = lastAsker?.asks ?? false;
+    for (const reply of offered) reply.round = round;
     // A confrontation or a threat is answered in kind (the menu
     // can mirror it), and a scene that asks, offers or tells a decision lets the
     // player ask back at the root.
@@ -2001,22 +3376,25 @@ export function composeSceneTalk(
       !offered.some((row) => row.move === "ask")
     )
       gap("menu", "ask", `root of a ${arc.state} has no ask reply`);
-    const fewest = path.id === "root" || !asked ? two : one;
-    if (offered.length < fewest) {
+    // A set holds as many replies as the arc has stances to give, up to four
+    // (owner, Nov 10: "it's also allowed to have less than 4 options
+    // sometimes"; no reply exists to say nothing, so a smaller set is whole):
+    // a scene is skipped only when none of its replies can be worded.
+    if (offered.length < one) {
       if (path.id === "root")
         return {
           kind: "skipped",
-          reason: `fewer than two replies of ${moves.join("/")} can be worded for ${purpose}`,
+          reason: `no reply of ${moves.join("/")} can be worded for ${purpose}`,
         };
       endNode(node, outcome, path, lastAsker);
       continue;
     }
-    const ranked = [...offered].sort(
-      (a, b) =>
-        lean(b) - lean(a) ||
-        stableHash(`${scene}:${path.id}:${a.move}`).localeCompare(
-          stableHash(`${scene}:${path.id}:${b.move}`),
-        ),
+    const ranked = byLean(
+      core,
+      offered,
+      (row) => row.move,
+      askedTraits,
+      (row) => `${scene}:${path.id}:${row.move}`,
     );
     const ledLine = path.led ? ranked[zero] : undefined;
     if (ledLine) ledLine.chosen = true;
@@ -2026,7 +3404,9 @@ export function composeSceneTalk(
       if (reply === ledLine) ledChoices.set(node, treeReply);
       // Past the node bound only the trait-led branch is kept.
       if (nodes >= maxNodes && reply !== ledLine) continue;
-      const replyOutcome = outcomeOf(reply.move);
+      // Inside a beat the purpose is already settled: every end past it
+      // keeps how it settled, whatever the beat's reply was.
+      const replyOutcome = path.settled ?? outcomeOf(reply.move);
       const next: TreeNode = { lines: [], replies: [] };
       nodes += one;
       treeReply.next = next;
@@ -2043,15 +3423,6 @@ export function composeSceneTalk(
         ]),
       };
 
-      // The way out: the player ends the talk; the asker closes (outcome open).
-      if (reply.move === "leave") {
-        const farewell =
-          leaveClose(childPath, reply) ??
-          closeFor("open", childPath, undefined);
-        next.end = { outcome: "open", ...closed(farewell) };
-        if (!farewell) gap("close", "leave", reply.parts[zero]);
-        continue;
-      }
       // A reply that does the thing asked in its own words ends the talk: one
       // closing line from the asker, worded without the facts the act ended
       // (Words lead, Nov 14: "a reply that names the act ends the talk and
@@ -2087,7 +3458,8 @@ export function composeSceneTalk(
       }
       // The asker's answer, the one their traits lean toward most. On the last round the
       // asker does not leave a question hanging.
-      const last = round >= maxRounds;
+      // Each beat opened on the path adds the exchange it asks for.
+      const last = round >= maxRounds + childPath.beats.length;
       // Once a caught lie is past, the talk goes back to the purpose's own answers.
       const caught = path.caught ? caughtCandidates(reply.move) : [];
       const candidates = caught.length
@@ -2102,6 +3474,7 @@ export function composeSceneTalk(
             ...base,
             after: reply.move,
             ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
+            ...inBeat,
           },
           cast.askerId,
           askerTraits,
@@ -2137,15 +3510,12 @@ export function composeSceneTalk(
           : round === one && open.length
             ? open
             : answers;
-      const [best] = [...pool].sort(
-        (a, b) =>
-          leanOf(core, b.candidate, askerTraits) -
-            leanOf(core, a.candidate, askerTraits) ||
-          stableHash(
-            `${scene}:${childPath.id}:follow:${a.candidate}`,
-          ).localeCompare(
-            stableHash(`${scene}:${childPath.id}:follow:${b.candidate}`),
-          ),
+      const [best] = byLean(
+        core,
+        pool,
+        (row) => row.candidate,
+        askerTraits,
+        (row) => `${scene}:${childPath.id}:follow:${row.candidate}`,
       );
       // On the last round a question would hang: the asker closes instead.
       const answer = last && best?.line.asks ? undefined : best?.line;
@@ -2205,6 +3575,7 @@ export function composeSceneTalk(
             move: cont.asker,
             role: "asker",
             ...base,
+            ...inBeat,
             after: reply.move,
             ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
           },
@@ -2244,6 +3615,18 @@ export function composeSceneTalk(
               : lastAnswer.move === "refuse" || lastAnswer.move === "threaten"
                 ? "refused"
                 : "open";
+        // The web inside a scene (owner, Dec 1): where the purpose settles,
+        // the asker opens a next beat while the scene's stakes allow one
+        // (a condition, a worry, a reason, a counter-offer, a suggestion or
+        // a story), instead of closing on the answer.
+        if (
+          !last &&
+          !asking &&
+          !childPath.caught &&
+          answered.beats.length < beatLimit &&
+          openBeat(next, answered, reply, lastAnswer, settledOutcome, round)
+        )
+          continue;
         endNode(next, settledOutcome, answered, lastAnswer);
         continue;
       }
@@ -2267,6 +3650,193 @@ export function composeSceneTalk(
     ledChoices,
     ledBranch,
   });
+}
+
+/** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
+const SLOT_AGAIN_ROW = (
+  SAID_AS_DATA as unknown as {
+    slotAgain: Record<string, unknown>;
+  }
+).slotAgain;
+const SLOT_AGAIN = Object.fromEntries(
+  Object.entries(SLOT_AGAIN_ROW).filter((row): row is [string, string] => {
+    const [slot, short] = row;
+    return slot !== "about" && typeof short === "string";
+  }),
+);
+/** A slot's short form that keeps the slot's own words ("{same}": a place keeps its name). */
+const SAME = "{same}";
+/** The phrases a slot said again drops, or says otherwise, where they end a sentence. */
+const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly after: readonly string[]; readonly say: string }[]
+  >
+>;
+/** The phrases a slot said again is said by wherever they stand ("the {slot} Party" is "the party"). */
+const PHRASES = (SLOT_AGAIN_ROW.phrases ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly for: readonly string[]; readonly say: string }[]
+  >
+>;
+const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
+/** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
+const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
+/** The words a slot is said as a title after ("as {office}"): the slot keeps its full words after them. */
+const WORDS_BEFORE = (SLOT_AGAIN_ROW.wordsBefore ?? []) as readonly string[];
+
+/**
+ * Whether a piece says a slot that is said short here as part of a longer
+ * name: an article right before it ("the {office} debate"), a word right
+ * after it ("{office} race"), or a title's word before it ("as {office}").
+ */
+export function saysAttributively(
+  template: string | undefined,
+  known: Readonly<Record<string, Fact>>,
+  full: Readonly<Record<string, Fact>>,
+): boolean {
+  if (!template) return false;
+  return Object.keys(SLOT_AGAIN).some(
+    (slot) =>
+      known[slot]?.text !== full[slot]?.text &&
+      new RegExp(
+        `\\b(?:[Tt]he|[Aa]n?|${WORDS_BEFORE.join("|")})\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
+      ).test(template),
+  );
+}
+
+/**
+ * The facts with each slot a line on this path has already said in full
+ * (its words in an earlier line's text) said short instead (the CTO, Dec 2:
+ * an office is said in full once in a scene, then "the seat"); the records it
+ * cites stay the same.
+ */
+function saidAgain(
+  facts: Readonly<Record<string, Fact>>,
+  said: ReadonlySet<string>,
+  textOfPiece: ReadonlyMap<string, ReadonlySet<string>>,
+): Readonly<Record<string, Fact>> {
+  const textsOf = (pieces: readonly string[]) =>
+    pieces.flatMap((piece) => [...(textOfPiece.get(piece) ?? [])]);
+  return shortAfterSaid(
+    facts,
+    textsOf([...said]),
+    textsOf([...said].filter((piece) => !NARRATED.test(piece))),
+  );
+}
+
+/** A narrator's piece: what the narrator said, which nobody in the talk has said yet. */
+const NARRATED = /\.narrate-/;
+
+/**
+ * The facts with each office or seat slot whose full words are already in one
+ * of the texts said (`said-as.json` slotAgain) said short instead, the
+ * records it cites the same. The one rule the scene composer and the filing
+ * counter's own lines both read.
+ */
+export function shortAfterSaid(
+  facts: Readonly<Record<string, Fact>>,
+  texts: readonly string[],
+  // What someone in the talk has said, not the narrator: a slot said by
+  // `phrases` is said in full by a speaker once ("Hi, it's Chris with the
+  // Democratic Party", though the narrator named the party).
+  spoken: readonly string[] = texts,
+): Readonly<Record<string, Fact>> {
+  let out: Record<string, Fact> | null = null;
+  for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
+    const fact = facts[slot];
+    if (!fact?.text) continue;
+    const short = shortFormOf(slot, again, fact);
+    const tails = TAILS[slot];
+    const phrases = PHRASES[slot];
+    const said = (text: string) =>
+      text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
+    if (!(phrases ? spoken : texts).some(said)) {
+      // Not said yet: a line that names it twice says it in full once, then
+      // short (Story Speeches, Dec 2: the issue twice in one line).
+      if (short !== fact.text) {
+        out ??= { ...facts };
+        out[slot] = { ...fact, repeat: short };
+      }
+      continue;
+    }
+    if (fact.text === short && !tails && !phrases) continue;
+    out ??= { ...facts };
+    const { bare, ...rest } = fact;
+    out[slot] = {
+      ...(short === fact.text ? fact : rest),
+      text: short,
+      ...(tails ? { tails } : {}),
+      ...(phrases ? { phrases } : {}),
+    };
+    void bare;
+  }
+  return out ?? facts;
+}
+
+/**
+ * The words a slot is said by once it has been said in full: a person by
+ * their surname or given name (the last or first word of their name, without
+ * the appositive that says what they are), an office by the seat words, else
+ * the row's own words.
+ */
+function shortFormOf(slot: string, again: string, fact: Fact): string {
+  if (again === SAME) return fact.text;
+  if (OFFICE_SLOTS.has(slot)) return seatAgain(fact.text) ?? again;
+  const name = (fact.bare ?? fact.text.split(",").at(zero)!.trim()).split(
+    /\s+/,
+  );
+  return again
+    .replace("{surname}", name.at(-one)!)
+    .replace("{given}", name.at(zero)!);
+}
+
+/**
+ * The purpose's own ending for a reply whose answer opened a beat: every end
+ * past the beat keeps the same one (it is read from the reply that settled
+ * the purpose), so the first named end below is it, without its beat.
+ */
+export function settledEnding(
+  node: TreeNode,
+):
+  | Omit<NonNullable<NonNullable<TreeNode["end"]>["ending"]>, "beat">
+  | undefined {
+  const ending = node.end?.ending;
+  if (ending) {
+    const { beat, ...own } = ending;
+    void beat;
+    return own;
+  }
+  for (const reply of node.replies) {
+    const found = reply.next
+      ? settledEnding(playedNode(reply.next))
+      : undefined;
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/**
+ * What the record of a reply carries, by the node it reaches (the one rule
+ * every writer of `scene.reply` reads: purpose-scene.ts `replyInScene`, the
+ * filing counter): where its answer opens a beat, the purpose settled on it
+ * and its ending is written here; an end past a beat carries only what the
+ * beat left; any other end carries its ending as before.
+ */
+export function replyRecordEnding(reached: TreeNode | null | undefined): {
+  ending?: ReturnType<typeof settledEnding>;
+  beat?: { move: string; leaves: string; taken: boolean };
+} {
+  if (!reached) return {};
+  const node = playedNode(reached);
+  const left = node.end?.ending?.beat;
+  if (node.beat) {
+    const ending = settledEnding(node);
+    return { ...(ending ? { ending } : {}), ...(left ? { beat: left } : {}) };
+  }
+  if (left) return { beat: left };
+  return node.end?.ending ? { ending: node.end.ending } : {};
 }
 
 /** A close, if there is one, as the field of an ending. */
@@ -2298,7 +3868,7 @@ export function lastAnswerAlong(
  * Every scene the director can word: each situation type with a purpose (and
  * each variant of its family), and each type with none under its key's
  * generic arc. The English engine's reply pairs
- * (`src/english/reply-pairs.ts`) are listed for these.
+ * (`scripts/english/reply-pairs.ts`) are listed for these.
  */
 export function talkScenes(): {
   purpose: string;
@@ -2354,6 +3924,7 @@ export function talkFlow(scene: { purpose: string; key: string }): {
     ...(arc.continue ?? [])
       .filter((row) => row.asker === move)
       .flatMap((row) => row.replies),
+    ...beatReplies(arc, move),
     ...(lie && move === lie.caught.move ? lie.caught.replies : []),
     ...(asks && move === arc.state ? askMoves : []),
     ...(asks && (move === asks.thanks || againMoves.includes(move))
@@ -2375,6 +3946,12 @@ export function talkFlow(scene: { purpose: string; key: string }): {
       ...(arc.continue ?? [])
         .filter((row) => row.on === move || row.on === "resolved")
         .map((row) => row.asker),
+      // A beat may open after any reply that settles the purpose.
+      ...(asks
+        ? []
+        : (["resolved", "refused", "open"] as const).flatMap((outcome) =>
+            beatMovesAfter(arc, outcome),
+          )),
       ...(asks && askMoves.includes(move) ? [asks.thanks, ...againMoves] : []),
       // The player's second turn after the asked answers an again move: the variants' `after`.
       ...(asks && (move === asks.no || asks.relent.includes(move))

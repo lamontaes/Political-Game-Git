@@ -20,8 +20,7 @@
  * independent. Nothing is rolled: who each person is was drawn once when the
  * world was made, and every vote follows from it.
  */
-import { stateStake } from "../budget-stakes";
-import calibration from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
+import { stateStake } from "../budgets-treasury";
 import senateClasses from "../../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import tenure from "../data/offices/tenure.json" with { type: "json" };
 import { coreAPI, fillInIdentity, registerModule } from "../state";
@@ -30,6 +29,7 @@ import {
   registerHuskIdentity,
   registerHuskPromoter,
   registerUnbuiltHolders,
+  recordBackgroundPerson,
 } from "../husk-promoters";
 import type { RecordedIdentity } from "../state";
 import type {
@@ -42,20 +42,18 @@ import type {
 import { makeIsoDate } from "../kernel/dates";
 import { openingTemperaments } from "../opening-personality";
 import type { ModuleRow } from "../module-data";
-import { publicOffset } from "../campaign-views";
+import { publicOffset } from "./campaigns";
 import { campaignParameter } from "../campaign-data";
 import {
-  centuryOf,
   centuryParties,
   centurySignedLean,
-  historyMode,
+  centuryStateShare,
   publishedSenateSeats,
   worldRoster,
-  worldSwing,
 } from "./elections";
-import { legislativeDistrictResult } from "../legislative-district-results";
 import { caseShift } from "./views";
-import { partyName, partySide } from "../appointments";
+import type { PartyPositions, PartyStand } from "./elections";
+import { partyName, partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
 import {
   drawOfficial,
@@ -70,10 +68,10 @@ import {
 } from "../officials-roster";
 import officialsData from "../data/officials/officials.json" with { type: "json" };
 import { nationalHomeState, recordPresident } from "../officials-president";
-import { researchedHolderParty } from "../offices-holder-parties";
 // The Elections family reads the researched holder party through this entry.
 export { researchedHolderParty } from "../offices-holder-parties";
-export { partySide } from "../appointments";
+export { partySide } from "../party-sides";
+export { drawOfficialIdentity } from "../officials-identity";
 import {
   electedWithGovernorOnTicket,
   isOutsideOffice,
@@ -82,7 +80,7 @@ import {
   vacateSeat,
   vacateUnheldSeat,
 } from "./offices";
-import { filingRequirements } from "./elections";
+import { filingRequirements, minimumAgeForOffice } from "./elections";
 import { VIEWS_DATA, stanceOn } from "./views";
 
 export const OFFICIALS_MODULE_ID = "core2-officials-v1";
@@ -169,6 +167,7 @@ export const OFFICIALS_MODULE: CoreModule = {
             stateKey: row.stateKey,
             officeKind: row.officeKind,
             cause: "death",
+            causeRecordId: event.id,
           });
       }
       return;
@@ -303,29 +302,6 @@ export function lastUnheldParty(api: CoreAPI, seatId: string): string | null {
 const weight = (key: keyof typeof OFFICIALS_DATA.weights) =>
   OFFICIALS_DATA.weights[key].value;
 
-const corpus = calibration as unknown as {
-  house: {
-    stateUsps: string;
-    districtCode: string;
-    democraticTwoPartyShare: number | null;
-  }[];
-  presidentialByState: {
-    stateUsps: string;
-    democraticTwoPartyShare: number | null;
-  }[];
-};
-const houseShare = new Map(
-  corpus.house.map((h) => [
-    `${h.stateUsps}-${h.districtCode}`,
-    h.democraticTwoPartyShare,
-  ]),
-);
-const stateShare = new Map(
-  corpus.presidentialByState.map((s) => [
-    s.stateUsps,
-    s.democraticTwoPartyShare,
-  ]),
-);
 const classes = (
   senateClasses as unknown as {
     states: Record<string, { party: string; nextElection: number }[]>;
@@ -338,34 +314,28 @@ const TENURE = (
 const source = (date: string): Source => ({
   tag: "ESTIMATED",
   citation:
-    "Fictional officeholder seated in the party that really holds the seat (Open States and congress-legislators rosters, 2026); views drawn from the party's real spread (Voteview, 119th Congress).",
+    "Fictional officeholder seated in the party the world's own century left holding the seat; views drawn from the party's spread, calibrated on Voteview (119th Congress).",
   asOf: date,
   estimatedFrom: "data/officials/officials.json",
 });
 
 /**
- * A state's lean, right positive: where the century's last count left it, in a world whose day one
- * is the century's; otherwise its 2024 presidential two-party vote, as this world's swing moved it.
+ * A state's lean, right positive: where the century's last count left it (a territory's is its last
+ * delegate race).
  */
 function stateLeanOf(stateKey: string, seed: string): number {
-  const century = centurySignedLean(seed, stateKey);
-  if (century !== undefined) return century;
-  const share = stateShare.get(stateKey.slice(3));
-  return share === null || share === undefined
-    ? 0
-    : 1 - 2 * (share - worldSwing(seed, stateKey.slice(3)));
+  const century = centuryStateShare(seed, stateKey.slice(3));
+  return century === undefined ? 0 : 2 * century - 1;
 }
 
-/** Where each side's party stands on day one, by side, in a world whose day one is the century's. */
-function partyPositionsOf(
-  seed: string,
-): Readonly<Record<number, number>> | undefined {
-  const parties = centuryParties(seed);
-  if (!parties) return undefined;
-  const out: Record<number, number> = {};
-  for (const party of parties) {
-    const at = party.positions.at(-1)?.position;
-    if (at !== undefined) out[party.side] = at;
+/** Where each side's party stands on day one and how widely its members spread, by side: the century's. */
+function partyPositionsOf(seed: string): PartyPositions {
+  const out: Record<number, PartyStand> = {};
+  for (const party of centuryParties(seed)) {
+    const at = party.positions.at(-1);
+    out[party.side] = at
+      ? { position: at.position, spread: at.spread }
+      : party.opening;
   }
   return out;
 }
@@ -377,7 +347,6 @@ function seatLean(
   bodyKind: BodyKind,
   district: string | null,
   party: string | null,
-  officeKind = "",
   seatId = "",
 ): { lean: number; source: string } {
   // A district the century counted stands where its last count left it.
@@ -396,32 +365,6 @@ function seatLean(
       source: "the century's last count in the district",
     };
   const state = stateLeanOf(stateKey, seed);
-  const swing = worldSwing(seed, stateKey.slice(3));
-  const chamber = /^legislature-(upper|lower|unicameral)$/.exec(
-    officeKind,
-  )?.[1];
-  if (bodyKind === "legislature" && district !== null && chamber) {
-    const own = legislativeDistrictResult(
-      stateKey.slice(3),
-      chamber as "upper" | "lower" | "unicameral",
-      district,
-    );
-    if (own)
-      return {
-        lean:
-          2 * (own.republican / (own.republican + own.democratic) + swing) - 1,
-        source: "2024 state legislative vote in the district (MEDSL)",
-      };
-  }
-  if (bodyKind === "us-house" && district !== null) {
-    const code = /^\d+$/.test(district) ? district.padStart(2, "0") : "00";
-    const share = houseShare.get(`${stateKey.slice(3)}-${code}`);
-    if (share !== null && share !== undefined)
-      return {
-        lean: 1 - 2 * (share - swing),
-        source: "2024 House vote (Clerk)",
-      };
-  }
   if (bodyKind === "us-house" || bodyKind === "legislature")
     // A district without a read result leans to its holder's party by the
     // typical margin (as the world's races read it).
@@ -435,16 +378,11 @@ function seatLean(
         ),
       ),
       source:
-        centurySignedLean(seed, stateKey) !== undefined
-          ? "the century's last count in the state and the typical seat margin"
-          : "state's 2024 presidential vote and the typical seat margin",
+        "the century's last count in the state and the typical seat margin",
     };
   return {
     lean: state,
-    source:
-      centurySignedLean(seed, stateKey) !== undefined
-        ? "the century's last count in the state"
-        : "state's 2024 presidential vote",
+    source: "the century's last count in the state",
   };
 }
 
@@ -544,12 +482,6 @@ function unrecordedParty(
       party: term.party,
       ...(term.partySource ? { partySource: term.partySource } : {}),
     };
-  const read = researchedHolderParty(
-    term.identity.homeState,
-    term.seatId,
-    term.reached,
-  );
-  if (read) return read;
   const governor = (
     api
       .moduleState(OFFICES_MODULE_ID)
@@ -575,20 +507,11 @@ function unrecordedParty(
   if (rostered) return { party: partyName(rostered), partySource: "roster" };
   // stopgapId: SG-OFFICIALS-unrecorded-party
   api.stopgap("SG-OFFICIALS-unrecorded-party");
-  // In a world whose day one is the century's, the side the century left the state leaning to.
-  if (historyMode(api.state.seed) === "century") {
-    const lean = centuryOf(api.state.seed, api.state.startedAt).leans[stateKey];
-    if (lean !== undefined)
-      return {
-        party: lean >= 0.5 ? "Republican" : "Democratic",
-        partySource:
-          "estimated: the side the century left the state leaning to",
-      };
-  }
+  // The side the century left the state leaning to.
   return {
     party:
-      stateLeanOf(stateKey, api.state.seed) > 0 ? "Republican" : "Democratic",
-    partySource: "estimated: the party that carried the state in 2024",
+      stateLeanOf(stateKey, api.state.seed) >= 0 ? "Republican" : "Democratic",
+    partySource: "estimated: the side the century left the state leaning to",
   };
 }
 
@@ -750,7 +673,11 @@ function stateAge(
 ): number {
   if (!spec.stateKey.startsWith("US-")) return 0;
   if (spec.bodyKind === "legislature")
-    return filingRequirements(spec.stateKey, "stateLegislative").minimumAge;
+    return minimumAgeForOffice(
+      spec.stateKey,
+      "stateLegislative",
+      spec.officeKind,
+    );
   return [
     "governor",
     "lieutenant-governor",
@@ -812,7 +739,6 @@ function drawAll(
         s.bodyKind,
         s.district,
         s.party,
-        s.officeKind,
         s.seatId,
       ),
     ]),
@@ -840,10 +766,6 @@ function drawAll(
   const seats = all.map((spec) => {
     const lean = leans.get(spec.key)!;
     const group = stats.get(groupOf(spec))!;
-    // The roster's caucus belongs to the opening's holder only.
-    const roster = opening
-      ? OFFICIALS_DATA.independents.caucus[spec.seatId]
-      : undefined;
     const identity = identities.get(spec.key)!;
     const personId = spec.term
       ? `official:${spec.term.id}`
@@ -859,9 +781,8 @@ function drawAll(
           : (signed(spec) - group.mean) / group.sd,
       districtLean: lean.lean,
       leader: roles.has(spec.key),
-      ...(roster ? { caucus: roster } : {}),
       temperament: temperamentOf(api.state as CoreState, personId, identity),
-      ...(positions ? { partyPositions: positions } : {}),
+      partyPositions: positions,
     });
     return {
       spec,
@@ -983,8 +904,7 @@ function recordHusk(
   identity: Omit<RecordedIdentity, "source">,
   asOf: string,
 ): void {
-  if (core.people.has(identity.id) || core.husks.has(identity.id)) return;
-  core.husks.set(identity.id, {
+  recordBackgroundPerson(core, {
     id: identity.id,
     givenName: identity.givenName,
     familyName: identity.familyName,
@@ -994,7 +914,7 @@ function recordHusk(
     birthDate: identity.birthDate,
     familyIds: [],
     source: source(asOf),
-  } as never);
+  });
 }
 
 /**
@@ -1404,7 +1324,20 @@ function officialSpec(api: CoreAPI, input: SeatInput): Spec {
       ? {}
       : {
           legalMinimumAge:
-            bodyKind === "us-senate" ? 30 : bodyKind === "us-house" ? 25 : 21,
+            bodyKind === "us-senate"
+              ? 30
+              : bodyKind === "us-house"
+                ? 25
+                : // A state chamber's own age (the clerk's), the tenure table's
+                  // minimum age at a first term else.
+                  Math.max(
+                    TENURE["minimumAgeAtFirstTerm"]!.value,
+                    stateAge({
+                      bodyKind,
+                      officeKind: input.officeKind,
+                      stateKey: input.stateKey,
+                    }),
+                  ),
         }),
   };
 }
@@ -1514,10 +1447,11 @@ registerUnbuiltHolders({
   holds: (core, personId) =>
     core.modules.has(OFFICIALS_MODULE_ID) &&
     unopenedTerm(coreAPI(core), personId) !== undefined,
-  died: (core, personId) => {
+  died: (core, personId, deathRecordId) => {
     const api = coreAPI(core);
     const term = unopenedTerm(api, personId);
-    if (term?.status === "serving") vacateSeat(api, term.seatId, "death");
+    if (term?.status === "serving")
+      vacateSeat(api, term.seatId, "death", undefined, deathRecordId);
   },
 });
 
@@ -1847,7 +1781,6 @@ function rankCandidates(
     facts.bodyKind,
     facts.seat.district,
     party,
-    facts.office.kind,
     contest.seatId,
   ).lean;
   // Anyone already running somewhere this year runs only there.
@@ -1917,7 +1850,7 @@ function rankCandidates(
       districtLean: seatLeanNow,
       leader: false,
       temperament: temperamentOf(api.state as CoreState, id, identity),
-      ...(positions ? { partyPositions: positions } : {}),
+      partyPositions: positions,
     });
     return { id, identity, drawn };
   });
@@ -2155,7 +2088,6 @@ function tookOffice(api: CoreAPI, personId: string, seatId: string): void {
     facts.bodyKind,
     facts.seat.district,
     party,
-    facts.office.kind,
     seatId,
   );
   const row: OfficialRow = {
@@ -2269,7 +2201,6 @@ export {
   expectedIdeal,
   memberSupportAt,
   ownStance,
-  partyKey,
   stanceLean,
 } from "../officials-roster";
 export { PRESIDENT_FACT } from "../officials-president";

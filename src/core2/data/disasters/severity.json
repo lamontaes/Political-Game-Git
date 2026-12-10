@@ -1,6 +1,6 @@
 {
-  "about": "The disasters engine's severity ramp (src/core2/modules/disasters.ts): a disaster's severity is 0 at or below the low cutoff and 1 at or above the high cutoff, rising in a straight line between them, from the homes FEMA inspected as damaged in the town per resident. Written by src/core2/tooling/build-disaster-severity.ts.",
-  "unit": "homes FEMA inspected as damaged per resident of the town",
+  "about": "The disasters engine's severity ramp (src/core2/modules/disasters.ts): a disaster's severity is 0 at or below the low cutoff and 1 at or above the high cutoff, rising in a straight line between them, from the homes FEMA inspected as damaged in the town per resident. The cutoffs are strengths, calibrated once from FEMA's 2020 to 2025 household figures (estimatedFrom); the game keeps no FEMA table, and a disaster's damaged homes per resident are the world's own (src/core2/data/disasters/damage.json).",
+  "unit": "homes damaged per resident of the town",
   "lowCutoff": {
     "value": 0.05263,
     "tag": "ESTIMATED",

@@ -23,6 +23,7 @@
  * `relationFacts`), family, a partner or a housemate: the first name says
  * enough there.
  */
+import { historyOf } from "../core2/past";
 import { officeSaid } from "./cause-facts";
 import { metRecords, relationFacts, type MetRecord } from "./relation-facts";
 import { P } from "../core2/parameters";
@@ -36,7 +37,7 @@ import {
 } from "../core2/modules/offices";
 import { EXECUTIVE_MODULE_ID } from "../core2/modules/executive";
 import { lawChain } from "../core2/modules/laws";
-import { STAFF_MODULE_ID } from "../core2/modules/staff";
+import { aidePostsOf } from "../core2/modules/staff";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { officeWords, sceneSaysWhat, whatSaid } from "../english/said-as";
 import { jobSaid } from "../english/journal-words";
@@ -145,7 +146,12 @@ function officeOf(
     }
   // An appointed post: the town clerk, a department head, a cabinet secretary.
   if (core.modules.has(EXECUTIVE_MODULE_ID)) {
-    for (const id of core.logByPerson.get(personId) ?? []) {
+    for (const appointed of historyOf(
+      core as CoreState,
+      { person: personId as PersonId },
+      { kinds: ["official-appointed"], from: "played" },
+    )) {
+      const id = appointed.id;
       const record = core.durableLog.get(id);
       if (record?.kind !== "official-appointed") continue;
       if (record.personIds[P.zero] !== personId) continue;
@@ -176,30 +182,16 @@ function officeSeats(core: Readonly<CoreState>, officeId: string): number {
   return office?.seats ?? P.one;
 }
 
-/** An aide of an official, by the staff engine's rows. */
-function staffOf(
+/** An aide of an official, by the staff engine's posts. */
+function aideOf(
   core: Readonly<CoreState>,
   otherId: PersonId,
 ): WhatTheyAre | null {
-  if (!core.modules.has(STAFF_MODULE_ID)) return null;
-  const rows = coreAPI(core as CoreState)
-    .moduleState(STAFF_MODULE_ID)
-    .table("staff")
-    .rows() as unknown as {
-    id: string;
-    personId: string;
-    officialId: string;
-    jobId?: string;
-  }[];
-  const other = core.people.get(otherId);
-  for (const row of rows) {
-    if (row.personId !== otherId) continue;
-    if (row.jobId !== undefined && other?.jobId !== row.jobId) continue;
+  const api = coreAPI(core as CoreState);
+  for (const row of aidePostsOf(api, otherId)) {
     const official = core.people.get(row.officialId as PersonId);
     if (!official) continue;
-    const words = officeWords(
-      officialOf(coreAPI(core as CoreState), row.officialId)?.officeKind,
-    );
+    const words = officeWords(officialOf(api, row.officialId)?.officeKind);
     const name = words
       ? `${words.before} ${official.givenName} ${official.familyName}`
       : `${official.givenName} ${official.familyName}`;
@@ -268,7 +260,7 @@ function kindOf(
 ): WhatTheyAre | null {
   const reads = [
     () => officeOf(core, otherId),
-    () => staffOf(core, otherId),
+    () => aideOf(core, otherId),
     () => constituentOf(core, playerId, otherId),
   ];
   for (const read of reads) {

@@ -2,7 +2,7 @@
 id: pt-person-card-layout
 impact: patch
 section: Fixed
-title: One person card
+title: A person's card says who they are from their records
 ---
 
-Every person's card now has the same layout: no bar under the portrait, the name level with the portrait, the story across the foot of the card, and age, home, work, each office held with its place and years, and family listed from their records.
+A person's card now says who they are from their records: their age, their home, their work, and each office they have held with its place and years. Their partner and children are listed with their people, and a stand on their public record is named by what it is about.

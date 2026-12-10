@@ -16,12 +16,11 @@
  * PEOPLE's views engine moving someone's views (until then views don't move).
  */
 import { placeStateKey } from "../place-map";
-import calibration from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import delegates from "../../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import nomination from "../../../data/research/elections/party-nomination-rules-2026.json" with { type: "json" };
 import parameters from "../data/campaigns/parameters.json" with { type: "json" };
-import { partySide } from "../appointments";
-import { worldRoster, worldSwing } from "../electorate-places";
+import { partySide } from "../party-sides";
+import { worldRoster } from "../electorate-places";
 import { centuryParties, centuryStateVote } from "../electorate-century";
 import { stanceLean } from "./officials";
 import { partyLean, partyPosition } from "../campaign-stances";
@@ -39,8 +38,8 @@ import { personLean } from "../campaign-views";
 import { campaignParameter, PLATFORM_QUESTIONS } from "../campaign-data";
 import { homeDistanceMiles } from "../home-distance";
 import { viewOn } from "./views";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./speech";
-import { MOVED_AWAY_EVENT } from "./moves";
+import { deliverSpeech, meetAtMeeting, SPEECH_MODULE_ID } from "./people";
+import { MOVED_AWAY_EVENT } from "../moved-away-event";
 import { closenessBetween } from "../closeness";
 import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
 import {
@@ -50,8 +49,13 @@ import {
 } from "../trait-decisions";
 import type { ModuleCalendarWork } from "../module-calendar";
 import { addDays, ageInYears, makeIsoDate } from "../kernel/dates";
-
-export const PARTIES_MODULE_ID = "core2-parties-v1";
+import { PARTIES_MODULE_ID, partiesHere, partyTie } from "../elections-reads";
+export {
+  PARTIES_MODULE_ID,
+  partiesHere,
+  partyMeetings,
+  partyTie,
+} from "../elections-reads";
 
 export interface PartyRow {
   readonly id: string;
@@ -154,20 +158,16 @@ function noPartyScore(
 }
 
 /**
- * In a world whose day one is the century's, a person takes their side's party when their own
- * lean reaches far enough toward where that party stands (`partyIdentityReach` of the way, on the
- * voters' scale), and has no party when they lean nowhere and think least (`noPartyReach`); so
- * how many take a party follows the world's own parties, never a fixed share (History family 9,
- * PR 9c; pins parties.ts:301, :340, :865). Undefined under "today".
+ * A person takes their side's party when their own lean reaches far enough toward where that
+ * party stands (`partyIdentityReach` of the way, on the voters' scale), and has no party when they
+ * lean nowhere and think least (`noPartyReach`); so how many take a party follows the world's own
+ * parties, never a fixed share (History family 9, PR 9c; pins parties.ts:301, :340, :865).
  */
-function centuryTies(seed: string):
-  | {
-      readonly identifies: (lean: number) => boolean;
-      readonly noPartyCut: number;
-    }
-  | undefined {
+function centuryTies(seed: string): {
+  readonly identifies: (lean: number) => boolean;
+  readonly noPartyCut: number;
+} {
   const parties = centuryParties(seed);
-  if (!parties) return undefined;
   const at: Record<number, number> = {};
   for (const party of parties) {
     const now = party.positions.at(-1)?.position;
@@ -187,62 +187,23 @@ function centuryTies(seed: string):
   };
 }
 
-/** The parties of one state, with their shares, from the 2024 ballot or the legislature. */
+/** The parties of one state, with their shares, from the century's count or the legislature. */
 export function stateParties(
   stateKey: string,
   seed: string,
 ): readonly { name: string; share: number; source: string }[] {
   const usps = stateKey.slice(3);
-  // In a world whose day one is the century's, the parties are the century's, each at its share
-  // of the state's last presidential count there (History family 9, PR 9c; CTO line 6935508228).
+  // The parties are the century's, each at its share of the state's last presidential count there
+  // (History family 9, PR 9c; CTO line 6935508228).
   const parties = centuryParties(seed);
   const counted = centuryStateVote(seed, stateKey);
-  if (parties && counted)
+  if (counted)
     return parties.map((party) => ({
       name: party.name,
       share:
         party.side > 0 ? counted.republicanShare : 1 - counted.republicanShare,
       source: `The century's count of ${counted.year} in the state (${counted.id})`,
     }));
-  const president = (
-    calibration as unknown as {
-      presidentialByState: {
-        stateUsps: string;
-        rawLabels: string[];
-        totalsByParty: Record<string, number>;
-      }[];
-    }
-  ).presidentialByState.find((r) => r.stateUsps === usps);
-  if (president) {
-    const total = Object.values(president.totalsByParty).reduce(
-      (a, b) => a + b,
-      0,
-    );
-    // This world's 2024: the two major parties' votes moved by its swing.
-    const twoParty =
-      (president.totalsByParty.democratic ?? 0) +
-      (president.totalsByParty.republican ?? 0);
-    const moved = worldSwing(seed, usps) * twoParty;
-    return president.rawLabels
-      .filter((label) => !NOT_PARTIES.test(label))
-      .map((label) => {
-        const key = label
-          .toLowerCase()
-          .replace(/[^a-z]+/g, "-")
-          .replace(/^-|-$/g, "");
-        return {
-          name: label,
-          share: total
-            ? Math.max(
-                0,
-                (president.totalsByParty[key] ?? 0) + partySide(label) * moved,
-              ) / total
-            : 0,
-          source:
-            "Clerk of the House, Statistics of the Presidential and Congressional Election of November 5, 2024 (data/source/electoral-calibration-2024)",
-        };
-      });
-  }
   // Who holds the state's chambers in this world (realistic, not real).
   const chambers = worldRoster(seed).places[stateKey] ?? {};
   const seats = new Map<string, number>();
@@ -361,69 +322,13 @@ export function openParties(core: CoreState): void {
         Math.abs(b.lean) - Math.abs(a.lean) || a.p.id.localeCompare(b.p.id),
     );
   const ties = api.moduleState(PARTIES_MODULE_ID).table("ties");
-  // A world whose day one is the century's: each adult by their own lean against the parties.
+  // Each adult by their own lean against the parties.
   const century = centuryTies(core.seed);
-  if (century)
-    for (const entry of adults) {
-      const party = century.identifies(entry.lean)
-        ? parties.find((p) => p.side === Math.sign(entry.lean))
-        : undefined;
-      if (party)
-        put(
-          ties,
-          entry.p,
-          "party",
-          party.id,
-          entry.lean,
-          core.date,
-          "near-party-position",
-        );
-      else {
-        const none =
-          noPartyScore(entry.lean, entry.p.traits) <= century.noPartyCut;
-        put(
-          ties,
-          entry.p,
-          none ? "no-party" : "independent",
-          null,
-          entry.lean,
-          core.date,
-          none ? "leans-nowhere" : "independent-minded",
-        );
-      }
-    }
-  // Under "today": the published shares, firmest leans first.
-  if (!century) {
-    const identifiers = Math.round(
-      adults.length * value("partyIdentifierShare"),
-    );
-    const totalShare = parties.reduce((a, p) => a + p.share, 0) || 1;
-    const quota = new Map(
-      parties.map((p) => [
-        p.id,
-        Math.round((identifiers * p.share) / totalShare),
-      ]),
-    );
-    const minor = parties
-      .filter((p) => p.side === 0)
-      .sort((a, b) => b.share - a.share);
-    let assigned = 0;
-    const rest: typeof adults = [];
-    for (const entry of adults) {
-      const side = Math.sign(entry.lean);
-      const party =
-        assigned < identifiers
-          ? (parties.find(
-              (p) =>
-                p.side === side && side !== 0 && (quota.get(p.id) ?? 0) > 0,
-            ) ?? minor.find((p) => (quota.get(p.id) ?? 0) > 0))
-          : undefined;
-      if (!party) {
-        rest.push(entry);
-        continue;
-      }
-      quota.set(party.id, quota.get(party.id)! - 1);
-      assigned += 1;
+  for (const entry of adults) {
+    const party = century.identifies(entry.lean)
+      ? parties.find((p) => p.side === Math.sign(entry.lean))
+      : undefined;
+    if (party)
       put(
         ties,
         entry.p,
@@ -431,28 +336,21 @@ export function openParties(core: CoreState): void {
         party.id,
         entry.lean,
         core.date,
-        party.side === side ? "lean-matches-party" : "minor-party",
+        "near-party-position",
+      );
+    else {
+      const none =
+        noPartyScore(entry.lean, entry.p.traits) <= century.noPartyCut;
+      put(
+        ties,
+        entry.p,
+        none ? "no-party" : "independent",
+        null,
+        entry.lean,
+        core.date,
+        none ? "leans-nowhere" : "independent-minded",
       );
     }
-    // Of the rest: those who lean nowhere have no party; careful thinkers call themselves independent.
-    const noParty = Math.round(adults.length * value("noPartyShare"));
-    rest
-      .sort(
-        (a, b) =>
-          noPartyScore(a.lean, a.p.traits) - noPartyScore(b.lean, b.p.traits) ||
-          a.p.id.localeCompare(b.p.id),
-      )
-      .forEach((entry, index) =>
-        put(
-          ties,
-          entry.p,
-          index < noParty ? "no-party" : "independent",
-          null,
-          entry.lean,
-          core.date,
-          index < noParty ? "leans-nowhere" : "independent-minded",
-        ),
-      );
   }
   // Each party's leader: the member whose traits lean most toward taking part.
   for (const party of parties) {
@@ -492,6 +390,7 @@ export function openParties(core: CoreState): void {
     if (leaderId)
       meetTheChair(
         api,
+        party.id,
         leaderId,
         members.filter((m) =>
           core.memberships.has(`${m.id}:${party.organizationId}`),
@@ -656,17 +555,26 @@ interface PlayerAttendsRow {
 /**
  * The player's party invites them to its next meeting, through its chair: one invitation a meeting,
  * when they join and when the meeting before it sets the day. A scene puts it to them, and their reply
- * is kept (`answerMeetingInvite`); a player with no party here is not invited.
+ * is kept (`answerMeetingInvite`). A player with no party is invited by the party their lean is on.
  */
 function invitePlayer(api: CoreAPI, date: string): void {
   const core = api.state as CoreState;
   const player = core.playerId ? core.people.get(core.playerId) : undefined;
   if (!player?.alive) return;
-  const partyId = partyTie(api, player.id)?.partyId;
+  const tie = partyTie(api, player.id);
+  const partyId = tie?.partyId;
+  // A member is invited by their own party; a player with no party, by the
+  // party their lean is on (a local committee's meeting is open to anyone
+  // who comes: story pattern A05, "a party member or lean to the party").
+  // Going decides nothing about joining; the party stays theirs to choose.
   const party = partyId
     ? partiesHere(api).find((p) => p.id === partyId)
-    : undefined;
-  if (!party || !partyMemberIds(api, party.id).includes(player.id)) return;
+    : partiesHere(api).find(
+        (p) => p.side !== 0 && p.side === Math.sign(ownLeanOf(api, player)),
+      );
+  if (!party) return;
+  const member = partyMemberIds(api, party.id).includes(player.id);
+  if (partyId && !member) return;
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");
   const id = `${party.id}:${date}`;
   if (attends.get(id)) return;
@@ -702,6 +610,8 @@ function invitePlayer(api: CoreAPI, date: string): void {
       party: party.name,
       meetingDate: date,
       askedId: player.id,
+      // Invited as a member, or as someone with no party who leans its way.
+      member: member ? "yes" : "no",
       ...(chairId ? { chairId } : {}),
     },
   });
@@ -726,24 +636,13 @@ function answerMeetingInvite(
   attends.put({ ...held, answer: yes ? "yes" : "no" } as unknown as ModuleRow);
 }
 
-/** Whether the player said yes to their party's meeting on this day. */
-function playerSaidYes(api: CoreAPI, playerId: string, date: string): boolean {
-  const partyId = partyTie(api, playerId)?.partyId;
-  if (!partyId) return false;
+/** Whether the player said yes to this party's meeting on this day. */
+function playerSaidYes(api: CoreAPI, partyId: string, date: string): boolean {
   const held = api
     .moduleState(PARTIES_MODULE_ID)
     .table("playerAttends")
     .get(`${partyId}:${date}`) as unknown as PlayerAttendsRow | undefined;
   return held?.answer === "yes";
-}
-
-export function partyTie(api: CoreAPI, personId: string): TieRow | null {
-  return (
-    (api
-      .moduleState(PARTIES_MODULE_ID)
-      .table("ties")
-      .get(personId) as unknown as TieRow | undefined) ?? null
-  );
 }
 
 /**
@@ -769,13 +668,6 @@ export function partyMemberIds(api: CoreAPI, partyId: string): string[] {
     .map((t) => t.personId);
 }
 
-export function partiesHere(api: CoreAPI): readonly PartyRow[] {
-  return api
-    .moduleState(PARTIES_MODULE_ID)
-    .table("parties")
-    .rows() as unknown as PartyRow[];
-}
-
 export interface PartyMeetingRow {
   readonly id: string;
   readonly partyId: string;
@@ -799,17 +691,26 @@ const ageOn = (p: Readonly<Pick<PersonState, "birthDate">>, date: string) =>
  */
 function meetTheChair(
   api: CoreAPI,
+  partyId: string,
   leaderId: PersonId,
   members: readonly Readonly<PersonState>[],
 ): PersonId[] {
   const core = api.state as CoreState;
-  const attendeeIds = members
+  // A player with no party who said yes to the invitation comes as well.
+  const player = core.playerId ? core.people.get(core.playerId) : undefined;
+  const room =
+    player?.alive &&
+    !members.some((m) => m.id === player.id) &&
+    playerSaidYes(api, partyId, core.date)
+      ? [...members, player]
+      : members;
+  const attendeeIds = room
     .filter(
       (m) =>
         m.id === leaderId ||
         // The player comes only by their own yes to the invitation, never by a lean.
         (m.id === core.playerId
-          ? playerSaidYes(api, m.id, core.date)
+          ? playerSaidYes(api, partyId, core.date)
           : leanedYes(
               core,
               m,
@@ -828,6 +729,22 @@ function meetTheChair(
         "contact",
         value("partyMeetingContactHours"),
       );
+  // The player in the room meets everyone there, by the one door every
+  // meeting uses (`meetAtMeeting`): the chair and the others know them by
+  // name after, and a tie holds the evening (CTO, Dec 2, 12:56: "a party
+  // meeting or a welcome records that the player met the people there").
+  const town = corePlaceByKey(core.placeMetadata.placeKey ?? "")?.context
+    .jurisdiction.id;
+  if (core.playerId && town && attendeeIds.includes(core.playerId as PersonId))
+    meetAtMeeting(
+      api,
+      core.playerId,
+      attendeeIds,
+      town,
+      `party-meeting:${partyId}:${core.date}`,
+      "party-meeting",
+      value("partyMeetingContactHours"),
+    );
   return attendeeIds;
 }
 
@@ -1227,7 +1144,7 @@ function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       party.leaderId && members.some((m) => m.id === party.leaderId)
         ? party.leaderId
         : chooseChair(api, party, "left the party")!.chosenId;
-    const attendeeIds = meetTheChair(api, leaderId, members);
+    const attendeeIds = meetTheChair(api, party.id, leaderId, members);
     // The leader addresses the room on what they feel most strongly about.
     const audienceIds = attendeeIds.filter((id) => id !== leaderId);
     const leader = core.people.get(leaderId)!;
@@ -1310,14 +1227,4 @@ export function partyStands(
     )
     .slice(0, limit)
     .map((entry) => ({ question: entry.question, favors: entry.position > 0 }));
-}
-
-export function partyMeetings(
-  api: CoreAPI,
-  partyId: string,
-): readonly PartyMeetingRow[] {
-  return api
-    .moduleState(PARTIES_MODULE_ID)
-    .table("meetings")
-    .query("byParty", [partyId]) as unknown as PartyMeetingRow[];
 }

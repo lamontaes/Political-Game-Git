@@ -16,14 +16,8 @@
  * household removed, holds no home (tenure "none"), and the same rule places
  * it, counts it and rents to it again from its counted record.
  */
-import { addDays, makeIsoDate } from "./kernel/dates";
-import shelterData from "./data/housing/shelter-beds.json" with { type: "json" };
-import {
-  currentCloseness,
-  levelFromHours,
-  openingClosenessHours,
-} from "./closeness";
-import { stopgap } from "./stopgaps";
+import { currentCloseness, levelFromHours } from "./closeness";
+import { openingClosenessHours } from "./opening-ties";
 import {
   householdCash,
   householdIncome,
@@ -42,16 +36,24 @@ import {
   type CountedStore,
 } from "./counted-groups";
 import { pairKey } from "./kernel/ids";
-import { housingWorldOffset } from "./housing-prices";
-import { parameter } from "./parameters";
-import { endResidentFlow } from "./residents-economy";
+import { endResidentFlow } from "./resident-flows";
 import { HOUSING_STATUS_EVENT } from "./housing-status-event";
 import type { ModuleRow } from "./module-data";
 import { webFactorFor } from "./outcome-web-reach";
+import { bedsAfter, putShelterBeds, shelterBeds } from "./housing-shelter-beds";
 import type { CoreAPI, CoreState, PersonId } from "./types";
+export {
+  HEALTH_STATUS_FACTORS,
+  housingHealthFactor,
+  nextDue,
+} from "./housing-reads";
+
+const HOUSING = "housing";
+const table = (api: CoreAPI, name: string) =>
+  api.moduleState(HOUSING).table(name);
+const core = (api: CoreAPI) => api.state as CoreState;
 
 export { HOUSING_STATUS_EVENT };
-const HOUSING = "housing";
 
 export type HousingStatus =
   "housed" | "doubled-up" | "sheltered" | "unsheltered";
@@ -72,10 +74,6 @@ export interface HousingStatusRow {
   readonly reasonRecordIds: readonly string[];
 }
 
-const table = (api: CoreAPI, name: string) =>
-  api.moduleState(HOUSING).table(name);
-const core = (api: CoreAPI) => api.state as CoreState;
-
 /** A person's housing today: housed unless their household's row says otherwise. */
 export function housingStatusOf(
   api: CoreAPI,
@@ -89,54 +87,6 @@ export function housingStatusOf(
     HousingStatusRow | undefined;
   return row?.status ?? "housed";
 }
-
-/**
- * What housing weighs on a household's health today, for the engines that
- * set the chance of a serious illness (health.ts for full people,
- * births-counted.ts for counted ones): the hazard factor of its housing
- * status, times the eviction factor for the days after its last removal
- * (Collinson et al. 2024), with the status and eviction day it read.
- */
-export function housingHealthFactor(
-  api: CoreAPI,
-  householdId: string,
-): { factor: number; status: HousingStatus; evictedOn?: string } {
-  const one = api.parameter("one");
-  if (!core(api).modules.has(HOUSING)) return { factor: one, status: "housed" };
-  const row = table(api, "statuses").get(householdId) as
-    HousingStatusRow | undefined;
-  const status: HousingStatus = row?.status ?? "housed";
-  let evictedOn: string | undefined;
-  for (const found of table(api, "cases").query("byHousehold", [
-    householdId,
-  ]) as unknown as { removedAt?: string }[])
-    if (found.removedAt && (!evictedOn || found.removedAt > evictedOn))
-      evictedOn = found.removedAt;
-  const date = core(api).date;
-  const evicted =
-    evictedOn !== undefined &&
-    evictedOn <= date &&
-    date <
-      addDays(
-        makeIsoDate(evictedOn),
-        api.parameter("healthEvictionEffectDays"),
-      );
-  return {
-    factor:
-      api.parameter(HEALTH_STATUS_FACTORS[status]) *
-      (evicted ? api.parameter("healthEvictionHazardFactor") : one),
-    status,
-    ...(evicted ? { evictedOn } : {}),
-  };
-}
-
-/** The health engine's hazard factor for each housing status (homelessness item 5). */
-export const HEALTH_STATUS_FACTORS: Readonly<Record<HousingStatus, string>> = {
-  housed: "one",
-  "doubled-up": "healthDoubledUpHazardFactor",
-  sheltered: "healthShelteredHazardFactor",
-  unsheltered: "healthUnshelteredHazardFactor",
-};
 
 /** A place's people by housing status, full and counted together. */
 export function housingStatusCounts(
@@ -196,52 +146,32 @@ function leftForElsewhere(
   );
 }
 
-/** Year-round shelter beds per 10,000 people: the state's (HUD HIC 2025), an island area with no Continuum of Care at the island-area median, else the nation's. */
-export function publishedShelterRateFor(usps: string): number {
-  return (
-    (shelterData.bedsPer10k as Record<string, number>)[usps] ??
-    (
-      shelterData.estimated as Record<
-        string,
-        { bedsPer10k: number } | undefined
-      >
-    )[usps]?.bedsPer10k ??
-    shelterData.nationalBedsPer10k
-  );
-}
-
-/** The state's shelter beds per 10,000 people in this world: the published rate moved once by the world's own offset (owner, Oct 27: realistic, not real). */
-export function shelterRateFor(usps: string, seed: string): number {
-  return (
-    publishedShelterRateFor(usps) *
-    (parameter("one") +
-      housingWorldOffset(
-        seed,
-        `shelter-beds:${usps}`,
-        "housingWorldShelterBedsSpreadShare",
-      ))
-  );
-}
-
-/** The place's year-round shelter beds: the state's beds per 10,000 (HUD HIC 2025) times its people. */
-export function shelterBeds(
-  api: CoreAPI,
-  placeId: string,
-  usps: string,
-): number {
-  // stopgapId: SG-WORLD-housing-shelter-beds-state-rate
-  stopgap("SG-WORLD-housing-shelter-beds-state-rate");
-  const rate = shelterRateFor(usps, api.state.seed);
-  // stopgapId: SG-WORLD-housing-shelter-territory
-  if (!(usps in shelterData.bedsPer10k))
-    stopgap("SG-WORLD-housing-shelter-territory");
-  const counts = housingStatusCounts(api, placeId);
-  const people =
-    counts.housed +
-    counts["doubled-up"] +
-    counts.sheltered +
-    counts.unsheltered;
-  return Math.floor((people * rate) / 10_000);
+/**
+ * The month's step: each place's beds move toward its people sheltered or on
+ * the street, by the rule its past ran (`bedsAfter`).
+ */
+export function reviewShelterBeds(api: CoreAPI): void {
+  const places = new Set<string>();
+  for (const row of table(api, "shelterBeds").rows() as unknown as {
+    id: string;
+  }[])
+    places.add(row.id);
+  for (const row of table(
+    api,
+    "statuses",
+  ).rows() as unknown as HousingStatusRow[])
+    places.add(row.placeId);
+  for (const placeId of [...places].sort()) {
+    const counts = housingStatusCounts(api, placeId);
+    const beds =
+      (table(api, "shelterBeds").get(placeId) as { beds: number } | undefined)
+        ?.beds ?? 0;
+    putShelterBeds(
+      api,
+      placeId,
+      bedsAfter(api, beds, counts.sheltered + counts.unsheltered, 1),
+    );
+  }
 }
 
 function setStatus(
@@ -615,7 +545,7 @@ export function placeRemovedHousehold(
         },
       });
   } else {
-    const beds = shelterBeds(api, placeId, input.usps);
+    const beds = shelterBeds(api, placeId);
     const used = housingStatusCounts(api, placeId).sheltered;
     row =
       used + memberIds.length <= beds
@@ -624,7 +554,7 @@ export function placeRemovedHousehold(
             status: "sheltered",
             shelterPlaceId: placeId,
             reasons: { bedsInPlace: beds, bedsTaken: used, cashMinor: cash },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           }
         : {
             ...base,
@@ -635,7 +565,7 @@ export function placeRemovedHousehold(
               noRelativeWithRoom: 1,
               cashMinor: cash,
             },
-            reasonRecordIds: [input.caseId, `shelter-beds:${input.usps}`],
+            reasonRecordIds: [input.caseId, `shelter-beds:${placeId}`],
           };
   }
   setStatus(api, row, "housed");
@@ -846,14 +776,4 @@ export function leaveCountedHome(api: CoreAPI, h: CountedHousehold): boolean {
   h.tenure = "none";
   regroupHousehold(rt, h, c.date);
   return rt.store.countedCount(h) > 0;
-}
-
-/** The first of next month, when a household that rents again pays. */
-export function nextDue(date: string): string {
-  return (
-    addDays(makeIsoDate(`${date.slice(0, "YYYY-MM".length)}-01`), 32).slice(
-      0,
-      "YYYY-MM".length,
-    ) + "-01"
-  );
 }

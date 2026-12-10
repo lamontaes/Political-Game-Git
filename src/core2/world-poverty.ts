@@ -12,12 +12,16 @@
 import thresholds from "./data/world-metrics/poverty-thresholds-2024.json" with { type: "json" };
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { ageOn, type HouseholdKind } from "./counted-groups";
-import { assistanceIncomeByHousehold } from "./law-reach/group-b-money";
-import { veteransIncomeByHousehold } from "./modules/laws";
-import type { ClaimRow } from "./jobs-benefits";
-import { reachParameter } from "./law-reach/group-b-people";
-import { householdIncome, residentsRuntime } from "./modules/residents";
-import { retirementClaims } from "./modules/retirement-claims";
+import { assistanceIncomeByHousehold } from "./modules/laws";
+import {
+  ssiIncomeByHousehold,
+  veteransIncomeByHousehold,
+} from "./modules/laws";
+import { openClaims } from "./jobs-reads";
+import { reachParameter } from "./law-reach/reach-parameters";
+import { householdIncome, residentsRuntime } from "./residents-reads";
+import { retirementClaims } from "./retirement-claims-runtime";
+import { awardYearMinor, jobYearMinor } from "./household-income";
 import { coreAPI } from "./state";
 import { sinceOpeningIndex } from "./tax-index";
 import type { CoreState } from "./types";
@@ -86,10 +90,7 @@ function claimIncome(core: CoreState): Map<string, number> {
   retirementClaimIncome(core, out);
   if (!core.modules.has("jobs")) return out;
   const rt = residentsRuntime(core);
-  for (const claim of coreAPI(core)
-    .moduleState("jobs")
-    .table("claims")
-    .query("open", [true]) as unknown as ClaimRow[]) {
+  for (const claim of openClaims(coreAPI(core))) {
     const named = core.people.get(claim.personId)?.householdId;
     const m =
       named === undefined ? rt?.store.countedMember(claim.personId) : undefined;
@@ -165,10 +166,14 @@ export function householdPoverty(core: CoreState): HouseholdPoverty[] {
     placeId: string,
     named: boolean,
     ages: readonly number[],
-    incomeMinor: number,
+    annualMinor: number,
     weight: number,
   ) => {
     if (!ages.length) return;
+    // A household's income is kept in whole minor units: a counted household's
+    // share of its place's workers' pay is a fraction of a worker, and a sum of
+    // fractions is not a whole number of cents.
+    const incomeMinor = Math.round(annualMinor);
     const children = ages.filter((a) => a < T.adultAgeFrom).length;
     const eldestAge = Math.max(...ages);
     const adults = ages.length - children;
@@ -198,30 +203,29 @@ export function householdPoverty(core: CoreState): HouseholdPoverty[] {
   for (const contract of core.finance.contracts.values()) {
     if (contract.endedAt || !contract.recipientIncome) continue;
     const id = contract.recipientIncome.householdId;
-    awards.set(
-      id,
-      (awards.get(id) ?? 0) +
-        (contract.amountMinor * 12) / Math.max(1, contract.periodMonths),
-    );
+    awards.set(id, (awards.get(id) ?? 0) + awardYearMinor(contract));
   }
   // The welfare line's cash assistance is public assistance, which the
   // Census counts in the income poverty status is computed from.
   const assistance = assistanceIncomeByHousehold(core);
-  // Veterans' payments, which the Census counts too.
+  // Veterans' payments and Supplemental Security Income, which the Census
+  // counts too (SSI by the same record for named and counted households).
   const veterans = veteransIncomeByHousehold(core);
+  const ssi = ssiIncomeByHousehold(core);
   for (const household of core.households.values()) {
     const ages: number[] = [];
     let income =
       (awards.get(household.id) ?? 0) +
       (assistance.get(household.id) ?? 0) +
       (veterans.get(household.id) ?? 0) +
+      (ssi.get(household.id) ?? 0) +
       (claims.get(household.id) ?? 0);
     for (const id of household.memberIds) {
       const person = core.people.get(id);
       if (!person?.alive) continue;
       ages.push(ageOnDate(makeIsoDate(person.birthDate), date));
       const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
-      if (job && job.endsAt === undefined) income += job.wageDailyMinor * 365;
+      if (job && job.endsAt === undefined) income += jobYearMinor(job);
     }
     add(household.id, household.placeId, true, ages, income, 1);
   }
@@ -241,7 +245,7 @@ export function householdPoverty(core: CoreState): HouseholdPoverty[] {
         h.placeId,
         false,
         ages,
-        householdIncome(rt, h) + (claims.get(h.id) ?? 0),
+        householdIncome(rt, h) + (claims.get(h.id) ?? 0) + (ssi.get(h.id) ?? 0),
         rt.store.weightOf(h),
       );
     }

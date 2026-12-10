@@ -1,4 +1,5 @@
-import { servingTermsOf } from "../core2/modules/offices";
+import { historyOf } from "../core2/past";
+import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
 import { roleWord } from "./card";
 import { hash as fnv, readRecipe } from "./appearance";
 import { ageOnDate } from "../core2/kernel/dates";
@@ -10,7 +11,7 @@ import {
 } from "./backdrop-places";
 import { backdropStaging } from "./staging";
 import { isOnShift } from "./shift";
-import type { CoreState, PersonState } from "../core2/types";
+import type { CoreState, PersonId, PersonState } from "../core2/types";
 import { coreAPI, fillInPerson } from "../core2/state";
 import { residentsRuntime } from "../core2/modules/residents";
 import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
@@ -111,13 +112,12 @@ const OFFICE_WORK = scenePlaces.officeWorkplaces as unknown as Record<
 
 /** The kinds of office a person is serving in now. */
 function servingOfficeKinds(core: CoreState, personId: string): string[] {
-  const state = core.modules.has(OFFICES)
-    ? coreAPI(core).moduleState(OFFICES)
-    : null;
-  return servingTermsOf(coreAPI(core), personId).map(
+  const api = coreAPI(core);
+  const known = core.modules.has(OFFICES);
+  return servingTermsOf(api, personId).map(
     (term) =>
       (
-        state?.table("offices").get(term.officeId) as
+        (known ? officeById(api, term.officeId) : undefined) as
           { kind?: string } | undefined
       )?.kind ?? "",
   );
@@ -455,9 +455,13 @@ function doing(
 ): { actionId: string; targetId?: string } | undefined {
   if (packet?.kind === "choice" && packet.choiceKind === "committed")
     return { actionId: "work-shift" };
-  const ids = [...(core.logByPerson.get(personId) ?? [])];
+  const ids = historyOf(
+    core,
+    { person: personId as PersonId },
+    { kinds: ["person.acted"], from: "played" },
+  ).map((event) => event.id);
   for (let i = ids.length - 1; i >= 0; i--) {
-    const row = core.durableLog.get(ids[i]!) as
+    const row = core.durableLog.get(ids[i]! as never) as
       | {
           kind: string;
           date: string;
@@ -587,7 +591,7 @@ export function backdropFile(
  * not filled in yet. The one reader of a workplace's staff for scenes and
  * the town's places.
  */
-export function staffOf(core: CoreState, organizationId: string) {
+export function workersAt(core: CoreState, organizationId: string) {
   const full = [...core.jobs.values()]
     .filter((row) => row.organizationId === organizationId && !row.endsAt)
     .map((row) => row.personId)
@@ -618,7 +622,7 @@ export function presentIds(
   if (why === "work-shift" || why === "attend-scheduled-work-date-segment") {
     const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
     if (!job) return [];
-    const staff = staffOf(core, job.organizationId);
+    const staff = workersAt(core, job.organizationId);
     const full = staff.full.filter((id) => id !== personId);
     // Two-level world: coworkers still in the counts are met here, so they
     // are filled in (OPUS-CORE's fillInPerson), up to the room's spots.
@@ -688,7 +692,7 @@ export function looksOf(core: CoreState, id: string): Looks | null {
       ...(look ? { look } : {}),
     };
   }
-  const term = coreAPI(core).moduleState(OFFICES).table("terms").get(id) as
+  const term = termById(coreAPI(core), id) as
     | {
         identity?: { birthDate: string; gender: string };
       }

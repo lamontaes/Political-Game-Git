@@ -16,27 +16,28 @@
  * Part 4: after a death, relatives grieve (grief.ts); grief pulls toward rest
  * and family and holds back organizing as it fades.
  */
-import { REMEMBERED_RECORD_KINDS, rememberEvent } from "../person-life";
 import {
-  addDays,
-  daysBetween,
-  makeIsoDate,
-  daysBetweenText,
-} from "../kernel/dates";
+  REMEMBERED_RECORD_KINDS,
+  builtFactsOf,
+  keptEventsOf,
+  lifeOf,
+  lifeWordsOf,
+  rememberEvent,
+} from "../person-life";
+import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import {
   CLOSENESS,
-  closenessBetween,
   homeTogether,
-  homeWorkIds,
   homeUpkeep,
   knownThroughRecords,
   metThrough,
-  openingClosenessHours,
   tieHoursLost,
 } from "../closeness";
+import { openingClosenessHours } from "../opening-ties";
 import type { ModuleRow } from "../module-data";
-import { careNeedOf } from "./health";
-import { GRIEF, griefToday, recordDeath } from "../grief";
+import { currentWorkIds } from "../work-reads";
+import { dependentNeed } from "../day-hours";
+import { GRIEF, griefToday, recordDeath, withGrief } from "../grief";
 import { ENCOUNTERS } from "../encounters";
 import { OPENING_KIN } from "../opening-kin";
 import {
@@ -64,10 +65,12 @@ import {
   pastServiceFor,
   prisonTermOf,
   wholePastOpened,
+  type HistorySource,
 } from "../past-module";
 import type {
   ActOffer,
   CoreAPI,
+  CoreEventInput,
   CoreState,
   OfferRound,
   PersonId,
@@ -89,7 +92,7 @@ import {
 /** The id a seat's holder is made under: `official:` and their term's id (officials.ts seatOfficial). */
 const OFFICIAL_PREFIX = "official:";
 import { departureRateFor, livesElsewhere, withinCountyRateFor } from "./moves";
-import { coreAPI } from "../state";
+import { coreAPI, openOpeningPeerTies } from "../state";
 import { pastViewShifts, setPastViewShifts } from "./views";
 import { pairKey } from "../kernel/ids";
 import { bookkeeping } from "../bookkeeping";
@@ -212,6 +215,9 @@ export {
 export {
   RECORD_MODULE_ID,
   promisesOf,
+  VOTE_CAST,
+  voteById,
+  votesCast,
   votesOf,
   type VoteRecordRow,
 } from "./record";
@@ -223,17 +229,23 @@ export { MOVED_AWAY_EVENT } from "./moves";
 // A business's staff in heads and the limit on its outside orders, for dev mode's Businesses.
 export { countedHeadcountOf, limitOutsideSales } from "../residents-economy";
 // A person's life as one list, for the screens that tell it (the card, the You screen).
+// The people family's face for its own tests and tools: a view reads a
+// person's past through historyOf (tests/guards/one-history.test.ts holds it).
 export { lifeOf, type LifeEvent } from "../person-life";
+
 export { heldDrivesOf } from "./drives";
 // A relative's letter and a missed family gathering, for the director's letter scene.
 export { FAMILY_CONTACT, FAMILY_GATHERING_MISSED } from "./kin-contact";
 export { FAMILY_QUARREL } from "./quarrel";
 // A housemate's call for help, for the director's rescue scene.
 export { HEALTH_RESCUED } from "./rescue";
-export { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "../school-measures";
+export {
+  SCHOOL_MEASURE,
+  SCHOOL_MODULE_ID,
+  type SchoolMeasureRow,
+} from "../school-measures";
 /** A person's school day, read through the people family's entry. */
 export { schoolDayOf } from "./school";
-export { SCHOOL_MEASURE } from "../school-outcomes";
 export { isNoncitizen, isUnauthorized } from "../citizenship";
 export { SPEECH_MODULE_ID, addressesGivenBy, deliverSpeech } from "./speech";
 export { ENCOUNTERS, meetAtMeeting, meetInTalk } from "../encounters";
@@ -322,7 +334,10 @@ function shareHomeTime(api: CoreAPI): void {
         // shorter of their home days, by whether they are family.
         const together = homeTogether(core as CoreState, a.id, b.id, family);
         // The work that kept each from home, by record, for the trace.
-        const work = [...homeWorkIds(core, a.id), ...homeWorkIds(core, b.id)];
+        const work = [
+          ...currentWorkIds(core, a.id),
+          ...currentWorkIds(core, b.id),
+        ];
         pairs.push({ a: a.id, b: b.id, family, ...together, work });
         api.relationship(
           a.id,
@@ -373,21 +388,8 @@ function dependents(
 ): { id: string; need: number }[] {
   const rows: { id: string; need: number }[] = [];
   const zero = api.parameter("zero");
-  const today = makeIsoDate(api.state.date);
   for (const id of actor.familyIds) {
-    const other = api.state.people.get(id);
-    if (!other?.alive || other.householdId !== actor.householdId) continue;
-    const years =
-      daysBetween(makeIsoDate(other.birthDate), today) /
-      api.parameter("daysPerMeanYear");
-    const childNeed =
-      api.parameter("one") - years / api.parameter("householdChildAgeYears");
-    // A child needs care by age. A grown relative needs it by health, and how
-    // much of it this person gives follows how close the two are.
-    const need =
-      childNeed > zero
-        ? childNeed
-        : careNeedOf(api.state, id) * closenessBetween(api.state, actor.id, id);
+    const need = dependentNeed(api, actor, id);
     if (need > zero) rows.push({ id, need });
   }
   return rows;
@@ -731,6 +733,7 @@ function writePast(core: CoreState, person: PersonState): void {
     departureRateFor,
     PEOPLE_MODULE_ID,
     withinCountyRateFor,
+    (other) => birthplaceToWrite(core, other),
   );
   schoolHistoryFor(core, [person]);
   pastWorkFor(core, [person], PEOPLE_MODULE_ID);
@@ -754,6 +757,33 @@ function writePast(core: CoreState, person: PersonState): void {
  * already says where they were born, so they keep it.
  */
 function bornWhere(core: CoreState, person: PersonState): void {
+  const placeId = birthplaceToWrite(core, person);
+  if (placeId === undefined) return;
+  // stopgapId: SG-PEOPLE-role-people-have-no-past (born in their state: the place they live stands for where)
+  if (placeId === person.placeId) stopgap("SG-PEOPLE-role-people-have-no-past");
+  person.pastFacts = [
+    ...(person.pastFacts ?? []),
+    {
+      id: `${person.id}:birthplace`,
+      date: makeIsoDate(person.birthDate),
+      kind: BIRTHPLACE_FACT,
+      summary: BIRTHPLACE_FACT,
+      source: birthplaceSource(core.date),
+      facts: { placeId },
+    },
+  ];
+}
+
+/**
+ * The place `bornWhere` would write as a person's birthplace, or undefined
+ * where they already have one: a pure read of the same seeded draw, so the
+ * moves rule can read a relative elsewhere whose past is not written yet as
+ * it will read them when they are opened.
+ */
+function birthplaceToWrite(
+  core: CoreState,
+  person: Readonly<PersonState>,
+): string | undefined {
   const facts = person.pastFacts ?? [];
   if (
     facts.some(
@@ -763,7 +793,7 @@ function bornWhere(core: CoreState, person: PersonState): void {
         row.kind === "identity:nativity",
     )
   )
-    return;
+    return undefined;
   const place = corePlaceByJurisdictionId(person.placeId as never);
   const stateKey = place?.stateJurisdictionKey;
   const outside = stateKey
@@ -776,20 +806,7 @@ function bornWhere(core: CoreState, person: PersonState): void {
         }),
       )
     : undefined;
-  // stopgapId: SG-PEOPLE-role-people-have-no-past (born in their state: the place they live stands for where)
-  if (!outside) stopgap("SG-PEOPLE-role-people-have-no-past");
-  const date = makeIsoDate(person.birthDate);
-  person.pastFacts = [
-    ...facts,
-    {
-      id: `${person.id}:birthplace`,
-      date,
-      kind: BIRTHPLACE_FACT,
-      summary: BIRTHPLACE_FACT,
-      source: birthplaceSource(core.date),
-      facts: { placeId: outside ?? person.placeId },
-    },
-  ];
+  return outside ?? person.placeId;
 }
 
 /**
@@ -809,8 +826,46 @@ export function openStartingCircle(core: CoreState): void {
   }
 }
 
+/**
+ * A person's life, as the one history reader tells it for a person
+ * (src/core2/past-history.ts): their whole past written first, once, so
+ * every reader cites the same records (a card, the loading story and the
+ * Journal read the same rows), then what they went through in order.
+ */
+const LIFE_HISTORY: HistorySource = {
+  id: "life",
+  life: true,
+  open: (core, personId) => openWholePast(core, personId),
+  // The records of play a person keeps that the log let go.
+  kept: (core, personId) => keptEventsOf(core, personId),
+  // A record read by kind is told in the words the person's own list tells it in.
+  words: (core, personId, record, from) =>
+    lifeWordsOf(core, personId, record as unknown as CoreEventInput, from),
+  rows(core, scope, ask) {
+    if (!("person" in scope)) return [];
+    // A read by kind takes only the facts the person was made with of those
+    // kinds; the records of the past and of play come from the records
+    // themselves, so a lookup never builds the whole life.
+    if (ask.kinds || ask.from === "built")
+      return builtFactsOf(core, scope.person, ask.kinds);
+    return lifeOf(core, scope.person).map((event) => ({
+      ...event,
+      personIds: [scope.person, ...event.withIds],
+    }));
+  },
+};
+
 export const PEOPLE_MODULE: PreStartModule = {
   id: PEOPLE_MODULE_ID,
+  history: LIFE_HISTORY,
+  // The acts grief bears on carry its reason because this engine is loaded.
+  dataFor: withGrief,
+  // Townspeople open tied to the classmates and coworkers the records name.
+  onOpen: (core) => {
+    const opening = coreAPI(core);
+    for (const actor of core.people.values())
+      openOpeningPeerTies(core, opening, actor);
+  },
   // One row per household, replaced each week: what its time at home was made of.
   state: { schemaVersion: 1, tables: { [HOME_TIME_TABLE]: {} } },
   preStart: { phase: "people", run: peopleHistory },

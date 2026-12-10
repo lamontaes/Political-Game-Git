@@ -20,7 +20,7 @@
  *
  *   node --import tsx scripts/credit/derive-student-loan-seed.ts
  * rewrites the studentLoan* rows at the end of src/core2/data/parameters.json;
- * src/core2/student-loan-seed.test.ts checks they equal what this gives.
+ * tests/src/core2/student-loan-seed.test.ts checks they equal what this gives.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -47,7 +47,7 @@ export const AGE_BANDS = {
 } as const;
 
 /** Each band's share of the balances in the age rows, rounded to four places. */
-export function balanceShares(source: Source): Record<string, number> {
+function balanceShares(source: Source): Record<string, number> {
   const rows = Object.entries(AGE_BANDS).map(([band, suffix]) => [
     suffix,
     Number(source.balanceByAgeTrillionUsd[band]),

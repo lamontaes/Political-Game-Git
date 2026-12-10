@@ -59,7 +59,6 @@ import {
   type PlanCareMonth,
 } from "../medical-bills";
 import { coreAPI, registerModule } from "../state";
-import { registerPlanReaders } from "../life-plan-readers";
 import { outsideAccountOf } from "../budgets-treasury";
 import { ageOnDate, makeIsoDate } from "../kernel/dates";
 import { gameStartDate } from "../game-start";
@@ -67,6 +66,7 @@ import { declareSnapshotCovered } from "../snapshot";
 import { registerJournalIdReader } from "../decision-detail";
 import { hasModuleState } from "../module-state";
 import { countedPayment } from "../counted-money";
+import { headcountOf } from "../counted-job-heads";
 import {
   countedJob,
   residentsRuntime,
@@ -76,6 +76,11 @@ import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, IsoDate, Source } from "../types";
 
 import { COVERAGE_MODULE_ID } from "../coverage-module-id";
+export { buildPopulation, inHousehold } from "../population";
+export { openHomelessCount } from "./homeless-count";
+export { RESTING_STRESS_MODULE } from "./resting-stress";
+export { RENEWAL_MODULE } from "./renewal";
+export { renewalData } from "../births-setup";
 
 export { COVERAGE_MODULE_ID };
 
@@ -307,25 +312,21 @@ export function planScores(
 }
 
 /**
- * Jobs per employer, full and counted alike: a counted job stands for as many
- * jobs as the households its record stands for.
+ * Each employer with an open job, full or counted, and its staff in heads by
+ * the one headcount reader (`headcountOf`).
  */
-export function staffOf(api: CoreAPI): Map<string, number> {
+export function staffByEmployer(api: CoreAPI): Map<string, number> {
   const core = api.state as CoreState;
-  const staff = new Map<string, number>();
-  const add = (organizationId: string, jobs: number) =>
-    staff.set(organizationId, (staff.get(organizationId) ?? 0) + jobs);
+  const employers = new Set<string>();
   for (const job of core.jobs.values())
-    if (job.endsAt === undefined) add(job.organizationId, 1);
+    if (job.endsAt === undefined) employers.add(job.organizationId);
   const rt = residentsRuntime(core);
   if (rt)
-    for (const h of rt.store.liveHouseholds()) {
-      const weight = rt.store.weightOf(h);
+    for (const h of rt.store.liveHouseholds())
       for (const job of h.jobs)
         if (job.endsAt === undefined && countedJob(core, job.id))
-          add(job.organizationId, weight);
-    }
-  return staff;
+          employers.add(job.organizationId);
+  return new Map([...employers].map((id) => [id, headcountOf(core, id)]));
 }
 
 /** Policyholders whose last premium went unpaid: they hold no policy this month. */
@@ -549,7 +550,8 @@ export function employerPlansToday(api: CoreAPI): EmployerPlansSummary | null {
   if (!api.state.modules.has(COVERAGE_MODULE_ID)) return null;
   const rate = planRateOf(api);
   if (!rate) return null;
-  return holdersToday(api, staffOf(api), unpaidHolders(api), rate).summary;
+  return holdersToday(api, staffByEmployer(api), unpaidHolders(api), rate)
+    .summary;
 }
 
 /** The day of the last review: the 1st, or the opening day in the opening month. */
@@ -805,7 +807,12 @@ function review(api: CoreAPI): void {
   const today = makeIsoDate(api.state.date);
   const have = new Map(current(api).map((row) => [row.personId, row]));
   const rate = setRate(api);
-  const holders = holdersToday(api, staffOf(api), unpaidHolders(api), rate);
+  const holders = holdersToday(
+    api,
+    staffByEmployer(api),
+    unpaidHolders(api),
+    rate,
+  );
   reviewCounted(api, holders.counted, rate, holders.reasons);
   putPlans(
     api,
@@ -929,7 +936,22 @@ function payPremiums(api: CoreAPI): void {
   }
 }
 
-export const COVERAGE_MODULE: CoreModule = {
+const COVERAGE_MODULE: CoreModule = {
+  // The views engine's life term reads who holds a plan (src/core2/life-plan-readers.ts).
+  planReaders: {
+    fullPlan: (core, householdId, personId) =>
+      (
+        table(coreAPI(core)).query("byHousehold", [
+          householdId,
+        ]) as unknown as CoverageRow[]
+      ).find((row) => row.personId === personId && row.to === null)?.plan,
+    countedCovered: (core, householdId, placeId) => {
+      const api = coreAPI(core);
+      return countedPlacesOf(api).has(placeId)
+        ? (countedCoverageOf(api, householdId)?.covered ?? 0)
+        : null;
+    },
+  },
   id: COVERAGE_MODULE_ID,
   state: {
     schemaVersion: 1,
@@ -963,25 +985,6 @@ export const COVERAGE_MODULE: CoreModule = {
 declareSnapshotCovered(COVERAGE_MODULE.id);
 // A row names the journal receipt of its last premium, an ended row too; the
 // journal's fold keeps every receipt a row names (decision-detail.ts).
-// The views engine's life term reads who holds a plan (src/core2/life-plan-readers.ts).
-registerPlanReaders({
-  fullPlan: (core, householdId, personId) =>
-    core.modules.has(COVERAGE_MODULE_ID)
-      ? (
-          table(coreAPI(core)).query("byHousehold", [
-            householdId,
-          ]) as unknown as CoverageRow[]
-        ).find((row) => row.personId === personId && row.to === null)?.plan
-      : null,
-  countedCovered: (core, householdId, placeId) => {
-    if (!core.modules.has(COVERAGE_MODULE_ID)) return null;
-    const api = coreAPI(core);
-    return countedPlacesOf(api).has(placeId)
-      ? (countedCoverageOf(api, householdId)?.covered ?? 0)
-      : null;
-  },
-});
-
 /** The places where the coverage engine keeps counted households' plans, kept for the month. */
 const countedPlaces = new WeakMap<
   object,

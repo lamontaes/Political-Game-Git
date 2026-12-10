@@ -7,17 +7,17 @@ import {
 import { bedroomsForHousehold, hudRentRowFor } from "./hud-rents";
 import type { EntityId } from "./kernel/brands";
 import { healthReport } from "./modules/health";
+import { dwellingTenure } from "./housing-reads";
 import { currentCloseness } from "./closeness";
 import { renewalParameter } from "./births-parameters";
 import { scoreOffers, decisionFromScores } from "./choice";
 import { decisionKinds } from "./trait-decision-table";
-import { OUTCOME_WEB_MODULE_ID } from "./modules/outcome-web";
+import { OUTCOME_WEB_MODULE_ID } from "./outcome-web-model";
 import { webFactorFor } from "./outcome-web-reach";
 import type { ActOffer, ActionDefinition, CoreAPI, PersonState } from "./types";
 
 export const BIRTHS_STOPGAP = "SG-M1-births-circumstances";
 /** The housing engine's module id (read by name: it does not import this one). */
-const HOUSING_MODULE = "housing";
 export interface BirthCouple {
   id: string;
   motherId: string;
@@ -28,12 +28,12 @@ export interface BirthCouple {
 
 const HUD_DOLLAR = 100;
 
-/** The place's HUD record: area median income and fair market rents (fixed tables, read once). */
+/** The place's fair market rents and income limits in this world, read once. */
 const hudRows = new Map<string, ReturnType<typeof hudRentRowFor>>();
-function placeHousing(placeId: string, seed: string) {
-  const key = `${seed}|${placeId}`;
+function placeHousing(placeId: string, seed: string, startedAt: string) {
+  const key = `${seed}|${startedAt}|${placeId}`;
   if (!hudRows.has(key))
-    hudRows.set(key, hudRentRowFor(placeId as EntityId, seed));
+    hudRows.set(key, hudRentRowFor(placeId as EntityId, seed, startedAt));
   return hudRows.get(key)!;
 }
 
@@ -88,14 +88,7 @@ function tenureOf(
   api: CoreAPI,
   householdId: string,
 ): "rent" | "own" | undefined {
-  if (!api.state.modules.has(HOUSING_MODULE)) return undefined;
-  const tenure = (
-    api
-      .moduleState(HOUSING_MODULE)
-      .table("dwellings")
-      .get(`dwelling:${householdId}`) as { tenure?: string } | undefined
-  )?.tenure;
-  return tenure === "rent" || tenure === "own" ? tenure : undefined;
+  return dwellingTenure(api, householdId)?.tenure;
 }
 
 /**
@@ -147,7 +140,7 @@ export function birthCircumstances(
     (sum, person) => sum + person.liquidMinor,
     p("zero"),
   );
-  const hud = placeHousing(mother.placeId, api.state.seed);
+  const hud = placeHousing(mother.placeId, api.state.seed, api.state.startedAt);
   // HUD's very-low limit is half the area median family income.
   const median =
     hud?.veryLow4 != null

@@ -1,7 +1,8 @@
 /** Actual policy-story delivery uses the views engine on weighted adults. */
 import { ageOnDate, dateAtAge, makeIsoDate } from "./kernel/dates";
 import { registerDerivedCache } from "./snapshot";
-import { residentsRuntime } from "./modules/residents";
+import type { CountedStore } from "./counted-groups";
+import { residentsRuntime } from "./residents-reads";
 import {
   countedEngagement,
   countedGroupViewOn,
@@ -47,6 +48,49 @@ const groupsCache = new WeakMap<
   }
 >();
 registerDerivedCache(groupsCache);
+
+/**
+ * How much each counted member follows politics, kept by member. It is fixed
+ * by who they are (their id, birth date and place, none of which changes for
+ * a member) and the place and age's average, so a group that is rebuilt reads
+ * it back instead of working it out for every member again. A member that
+ * has no value yet holds NaN.
+ */
+const keptEngagement = new WeakMap<
+  CoreState,
+  { store: CountedStore; values: Float64Array }
+>();
+registerDerivedCache(keptEngagement);
+export function engagementOfMember(
+  api: CoreAPI,
+  store: CountedStore,
+  member: number,
+  voter: Parameters<typeof countedEngagement>[1],
+): number {
+  // A restore clears the cache, and a store made again (a load, a rebuild)
+  // starts it over: a kept value is only read back for the store it came from.
+  let entry = keptEngagement.get(api.state as CoreState);
+  if (!entry || entry.store !== store || entry.values.length <= member) {
+    const grown = new Float64Array(
+      Math.max(
+        store.memberCount,
+        member + 1,
+        entry?.store === store ? entry.values.length * 2 : 0,
+      ),
+    ).fill(Number.NaN);
+    if (entry?.store === store) grown.set(entry.values);
+    keptEngagement.set(
+      api.state as CoreState,
+      (entry = { store, values: grown }),
+    );
+  }
+  const kept = entry.values;
+  const held = kept[member]!;
+  if (!Number.isNaN(held)) return held;
+  const value = countedEngagement(api, voter);
+  kept[member] = value;
+  return value;
+}
 const groupPersonId = (id: string) => `counted-news:${id}`;
 
 /** Read packed members only when their group changed or a birthday is due. */
@@ -115,6 +159,8 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
     let adultAt: string | undefined;
     const rows: { b: string; w: number; counted: boolean }[] = [];
     const traits: Record<string, number> = {};
+    const traitSums = new Float64Array(store.traitNames.length);
+    let traitsSeen = false;
     const byAge = new Map<number, number>();
     const audienceByAge = new Map<number, number>();
     for (const hix of group.households) {
@@ -149,11 +195,9 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
         count += weight;
         byAge.set(age, (byAge.get(age) ?? 0) + weight);
         lean += countedLean(api, voter) * weight;
-        engagement += countedEngagement(api, voter) * weight;
-        // Packed traits are inherited getters, so Object.entries is empty.
-        for (const kind of store.traitNames)
-          traits[kind] =
-            (traits[kind] ?? 0) + (voter.traits[kind] ?? 0) * weight;
+        engagement += engagementOfMember(api, store, m, voter) * weight;
+        store.addTraitsTo(traitSums, m, weight);
+        traitsSeen = true;
       }
     }
     if (audienceCount <= 0) {
@@ -166,7 +210,13 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
       });
       continue;
     }
-    for (const kind of Object.keys(traits)) traits[kind]! /= count || 1;
+    // Each trait's weighted sum, added member by member in the order the
+    // members are read, divided by the counted weight (as before: only a
+    // group with a counted adult has trait keys).
+    if (traitsSeen)
+      store.traitNames.forEach((kind, ix) => {
+        traits[kind] = traitSums[ix]! / (count || 1);
+      });
     const value: CountedNewsGroup = {
       id: groupPersonId(group.id),
       placeId: group.placeId,

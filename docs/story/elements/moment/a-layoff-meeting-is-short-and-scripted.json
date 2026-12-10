@@ -1,0 +1,32 @@
+{
+  "id": "a-layoff-meeting-is-short-and-scripted",
+  "kind": "moment",
+  "summary": "The meeting where a worker is told of a layoff is brief, planned in advance, and covers the reason, the notice and the next steps.",
+  "realLife": "Manager guides for layoff meetings say to prepare talking points and the reason in advance, keep the message calm and concise, hand over the notice and packet, and move to severance and next steps.",
+  "sources": [
+    "https://hr.cornell.edu/sites/default/files/2025-09/Managers%20Guide%20to%20Conducting%20a%20Layoff%20Notification%20Meeting.pdf",
+    "https://www.sbam.org/wp-content/uploads/2020/05/suggested_layoff_script.pdf",
+    "https://www.paycor.com/resource-center/articles/communicating-layoffs-to-employees/"
+  ],
+  "fits": ["work-community", "journal", "home"],
+  "slots": ["{the workplace}", "{the manager}"],
+  "gates": ["An employer has decided to lay off a worker."],
+  "weights": ["Manager's preparation", "Worker's tenure"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A layoff record on the employer and the worker's job record; the player may be the worker or the one who sets terms.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The notice is delivered by email or in a crowd, with no meeting.",
+      "pulledBy": "A large layoff.",
+      "writesBack": "A cold notice entry on the worker's record."
+    },
+    {
+      "turn": "another-way",
+      "what": "The meeting runs long as the worker argues for terms.",
+      "pulledBy": "A long-serving worker.",
+      "writesBack": "A negotiated-terms entry."
+    }
+  ]
+}
