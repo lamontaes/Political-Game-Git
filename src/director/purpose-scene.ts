@@ -242,9 +242,11 @@ import {
   townOutlet,
   PRESS_STORY_EVENT,
   PRESS_EXPOSED,
+  bribeFinding,
   exposedFinding,
 } from "../core2/modules/press";
 import { relationFacts, tieSide } from "./relation-facts";
+import { outletFacts } from "./conversation";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
 import { stakeOf } from "./family-stake";
 import { remarkOf } from "./remark";
@@ -762,7 +764,16 @@ function composeBinding(
     record?.kind === PRESS_EXPOSED
       ? exposedFinding(coreAPI(core as CoreState), said)
       : null;
-  const billId = said.billId ?? remark?.billId ?? exposed?.billId;
+  // A story someone read that reports a bribe an official took (news.ts reads
+  // a story that names the crime and the official): the same finding, so the
+  // reader asks about what the story says, the vote or the contract and who
+  // paid (Story, Dec 10: the accusation named only the place).
+  const reported =
+    record?.kind === NEWS_READ && said.crimeId && said.officialId
+      ? bribeFinding(coreAPI(core as CoreState), said.crimeId)
+      : null;
+  const finding = exposed ?? reported;
+  const billId = said.billId ?? remark?.billId ?? finding?.billId;
   const named =
     billId && core.modules.has(LEGISLATURE_MODULE_ID)
       ? billOf(coreAPI(core as CoreState), billId)
@@ -1039,24 +1050,29 @@ function composeBinding(
   const about =
     storyId && record?.topic ? (questionAbout(record.topic) ?? cause) : null;
   if (storyId && about) {
-    const story = core.modules.has(NEWS_MODULE_ID)
-      ? (coreAPI(core as CoreState)
-          .moduleState(NEWS_MODULE_ID)
-          .table("stories")
-          .get(storyId) as unknown as Story | undefined)
-      : undefined;
     const cited = [moment.causeId, storyId];
     facts.story = { text: about, sourceRecordIds: cited };
     // A story that a law took effect says so: the lines can name the change.
     if (said.lawId)
       facts["took-effect"] = { text: "yes", sourceRecordIds: cited };
-    const printer = story ? core.organizations.get(story.outletId) : undefined;
-    if (printer)
-      facts.outlet = {
-        text: organizationName(printer),
-        sourceRecordIds: [...cited, printer.id],
-      };
   }
+  // The outlet that printed a story someone read, as people say it (its
+  // name, whether it takes "the", and whether it is read, seen or heard),
+  // whatever the story is about: a report of a bribe has no question of its
+  // own, and the one who read it still names the paper.
+  const story =
+    storyId && core.modules.has(NEWS_MODULE_ID)
+      ? (coreAPI(core as CoreState)
+          .moduleState(NEWS_MODULE_ID)
+          .table("stories")
+          .get(storyId) as unknown as Story | undefined)
+      : undefined;
+  const printer = story ? core.organizations.get(story.outletId) : undefined;
+  if (story && printer)
+    Object.assign(
+      facts,
+      outletFacts(core, printer, [moment.causeId, story.id]),
+    );
   // Someone the player knows who has moved away (moves.ts, `person.moved-away`):
   // where they went, who went with them, and why when the records name a
   // reason (the rows of `departureWhy`, stopgapId:
@@ -1389,16 +1405,21 @@ function composeBinding(
     const runsOn = said.runsOn ? dayAhead(said.runsOn, core.date) : null;
     if (runsOn)
       facts["runs-on"] = { text: runsOn, sourceRecordIds: [moment.causeId] };
-    if (exposed.contractLine)
+  }
+  // What the finding names, the reporter's and the reader's alike: the award
+  // the money was for and who paid it.
+  if (finding) {
+    const cited = [moment.causeId, finding.recordId];
+    if (finding.contractLine)
       facts.contract = {
-        text: contractSaid(exposed.contractLine),
-        sourceRecordIds: [...cited, exposed.contractId ?? exposed.recordId],
+        text: contractSaid(finding.contractLine),
+        sourceRecordIds: [...cited, finding.contractId ?? finding.recordId],
       };
-    if (exposed.found === "bribe") {
+    if (finding.found === "bribe") {
       const wanted = facts.bill ?? facts.contract;
       if (wanted) facts.wanted = wanted;
     }
-    const briber = core.people.get((exposed.briberId ?? "") as PersonId);
+    const briber = core.people.get((finding.briberId ?? "") as PersonId);
     if (briber) {
       facts.briber = {
         text: sayPerson(briber),
@@ -1414,22 +1435,24 @@ function composeBinding(
         };
       // The tip came from the one who paid (press.ts leakToReporter): the
       // papers the reporter holds are theirs.
-      const tip = coreAPI(core as CoreState)
-        .moduleState(PRESS_MODULE_ID)
-        .table("tips")
-        .get(exposed.recordId) as unknown as
-        { readonly knowerId?: string } | undefined;
+      const tip = exposed
+        ? (coreAPI(core as CoreState)
+            .moduleState(PRESS_MODULE_ID)
+            .table("tips")
+            .get(exposed.recordId) as unknown as
+            { readonly knowerId?: string } | undefined)
+        : undefined;
       if (tip?.knowerId === briber.id)
         facts["leak-from-briber"] = { text: "yes", sourceRecordIds: cited };
     }
-    const firm = core.organizations.get(exposed.firmId ?? "");
+    const firm = core.organizations.get(finding.firmId ?? "");
     if (firm)
       facts.firm = {
         text: organizationName(firm),
         sourceRecordIds: [...cited, firm.id],
       };
-    const owner = core.people.get((exposed.ownerId ?? "") as PersonId);
-    if (exposed.ownFirm)
+    const owner = core.people.get((finding.ownerId ?? "") as PersonId);
+    if (finding.ownFirm)
       facts["firm-yours"] = { text: "yes", sourceRecordIds: cited };
     else if (owner) {
       facts.relative = {

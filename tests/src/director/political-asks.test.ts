@@ -19,6 +19,8 @@ import {
   storyOfReadEvent,
 } from "../../../src/core2/modules/news";
 import { followersOf, outletsHere } from "../../../src/core2/modules/press";
+import { contractsOf } from "../../../src/core2/modules/contracts";
+import { townGovernment } from "../../../src/core2/output-number-readers";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { variantArc, variantFamilies } from "../../../src/director/arc-variant";
@@ -195,6 +197,20 @@ describe("the political asks: a bribe in the press and a party that asks you to 
           (a, b) => b.liquidMinor - a.liquidMinor || a.id.localeCompare(b.id),
         )
         .slice(0, 80);
+      // The favor is the town's latest contract award, in the subject the
+      // contracts engine writes (`contract:<government>:<line>:<date>`), so
+      // the story names the work the money was for; a town that has awarded
+      // none keeps a stand-in subject, and the story names no contract.
+      const townGov = townGovernment(api, self.placeId);
+      const award = townGov
+        ? [...contractsOf(api, townGov.id)]
+            .sort(
+              (a, b) =>
+                a.awardedOn.localeCompare(b.awardedOn) ||
+                a.id.localeCompare(b.id),
+            )
+            .at(-1)
+        : undefined;
       let reported: string | undefined;
       let offers = 0;
       const takenIds = new Set<string>();
@@ -203,7 +219,9 @@ describe("the political asks: a bribe in the press and a party that asks you to 
           offererId: offerer.id,
           officialId: me,
           stakeMinor: 50000000,
-          subjectId: `fixture-contract:${offerer.id}`,
+          subjectId: award
+            ? `contract:${award.governmentId}:${award.line}:${award.awardedOn}`
+            : `fixture-contract:${offerer.id}`,
         });
         if (!record?.pending) continue;
         offers += 1;
