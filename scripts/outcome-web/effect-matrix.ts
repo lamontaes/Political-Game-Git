@@ -11,7 +11,7 @@
  * how unevenly) come from tests/src/core2/outcome-web-twins.test.ts, which writes
  * its findings to the same matrix under `twins`.
  */
-import { readStopgapFolder } from "../../src/core2/stopgaps-folder";
+import { readStopgapFolder } from "../core2/stopgaps-folder";
 import {
   existsSync,
   readdirSync,

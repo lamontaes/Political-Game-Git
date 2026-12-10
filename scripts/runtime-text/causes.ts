@@ -34,7 +34,7 @@ const CAUSE_RULES: readonly CauseRule[] = [
     id: "condition-name",
     testid: /^place-condition-/,
     cause:
-      "a place condition's name read from the outcome data (data/research/outcome-web/place-outcome-bases-2024.json)",
+      "a place condition's name read from the outcome data (src/core2/data/outcome-web/outcome-web.json)",
   },
   {
     id: "appearance-option-label",

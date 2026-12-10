@@ -2,13 +2,10 @@
 import type { CountryState } from "./country-model";
 import type { MacroMonth } from "./macro-model";
 import type { CoreAPI, CoreState } from "./types";
-import { default as macroParameters } from "./data/macro/parameters.json";
-import { default as countryParameters } from "./data/country/parameters.json";
-import type { Parameter } from "./parameters";
 import {
+  MACRO_PARAMETERS,
   type NationFigures,
   type MacroParameter,
-  checkBands,
 } from "./macro-model";
 
 /** The module's id, written here (the engine's own file names the same string) so a door reads the table without loading the engine. A door that named the wrong table fails `economy-reads.test.ts`, which reads each door in a played world. */
@@ -32,7 +29,7 @@ export function latestMacroMonthId(api: CoreAPI): string | undefined {
   )?.latestMonth;
 }
 
-/** The economy's month (`YYYY-MM`), from real history before the opening and the simulation since. */
+/** The economy's month (`YYYY-MM`), from the world's own century before the opening and the simulation since. */
 export function macroMonthAt(
   api: CoreAPI,
   month: string,
@@ -104,11 +101,7 @@ export function rateMeetingOf(
     { fromRatePct: number; toRatePct: number } | undefined;
 }
 
-/** The national economy's numbers: the central bank's and the published past's, and the country tier's (data/country). */
-export const MACRO_PARAMETERS = {
-  ...macroParameters,
-  ...countryParameters,
-} as unknown as Readonly<Record<string, Parameter>>;
+export { MACRO_PARAMETERS };
 
 export const STATE_ID = "macro:state";
 
@@ -149,14 +142,13 @@ export function countryOpened(api: CoreAPI): boolean {
   );
 }
 
-/** What the bench's national panel shows: each month against its band, each meeting with every vote's reasons. Read-only. */
+/** What the bench's national panel shows: each month, and each meeting with every vote's reasons. Read-only. */
 export function nationalPanel(api: CoreAPI) {
   const snap = store(api).snapshot();
   const months = snap.tables.months as unknown as MacroMonth[];
   const votes = snap.tables.votes as unknown as { meetingId: string }[];
   return {
     months,
-    bands: checkBands(months, params(api)),
     meetings: (snap.tables.meetings as unknown as { id: string }[]).map(
       (meeting) => ({
         ...meeting,

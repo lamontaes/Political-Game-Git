@@ -3,6 +3,7 @@ import { addDays, makeIsoDate, daysBetweenText } from "./kernel/dates";
 import { advanceDate, duePeople } from "./calendar";
 import type { DuePerson } from "./calendar";
 import { chooseAct } from "./choice";
+import { actHours, actLengthParameters } from "./day-hours";
 import { compactOriginalAnswer } from "./compact-choice";
 import { FinanceReadGuard } from "./budgets-treasury";
 import {
@@ -300,23 +301,22 @@ function publishChoice(
   )
     throw new Error("Controlled choice requires its original full score pass.");
   const reads = new FinanceReadGuard();
-  const parameters = reads.field(reads.field(core, "data"), "parameters");
   const durationKeys = offers.map((offer) => {
-    const definition = reads.field(offer, "definition"),
-      effect = reads.field(definition, "effect");
-    let key = reads.field(definition, "effortParameter");
-    if (!work) {
-      const dataWork = reads.field(reads.field(core, "data"), "work");
-      const overrides =
-        dataWork && reads.field(dataWork, "discretionaryDurationParameters");
-      const override = overrides && reads.field(overrides, effect);
-      if (override !== undefined) key = override;
-      const value = reads.field(reads.field(parameters, key), "value");
-      if (reads.field(offer, "effortHours") !== value)
-        throw new Error(
-          "Controlled duration no longer matches its actual owning parameter.",
-        );
-    }
+    const definition = reads.field(offer, "definition");
+    const key = reads.field(definition, "effortParameter");
+    if (
+      !work &&
+      reads.field(offer, "effortHours") !==
+        actHours(
+          s.api,
+          core.people.get(s.personId),
+          definition,
+          reads.field(offer, "targetId"),
+        )
+    )
+      throw new Error(
+        "Controlled duration no longer matches the person's own act length.",
+      );
     return key;
   });
   reads.verify();
@@ -355,7 +355,12 @@ function publishChoice(
   };
   capture(offers);
   capture(original);
-  for (const key of new Set(["hoursPerDay", "minutesPerHour", ...durationKeys]))
+  const parameters = reads.field(reads.field(core, "data"), "parameters");
+  for (const key of new Set([
+    "hoursPerDay",
+    "minutesPerHour",
+    ...durationKeys.flatMap((key) => actLengthParameters(key)),
+  ]))
     reads.field(reads.field(parameters, key), "value");
   const control = snapshotExplicitControlV1(core);
   const preflight = () => {

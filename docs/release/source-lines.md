@@ -7,7 +7,6 @@ What each data source and art source states about its own license, for the Credi
 | Source folder                | Line it states                                                                      | Where                                        |
 | ---------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
 | acs-county-citizenship       | none stated                                                                         |                                              |
-| acs-county-housing-commute   | none stated                                                                         |                                              |
 | acs-household-mix            | none stated                                                                         |                                              |
 | acs-pums                     | none stated                                                                         |                                              |
 | bea-regional                 | none stated                                                                         |                                              |

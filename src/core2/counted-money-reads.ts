@@ -349,7 +349,10 @@ export function claimMoved(
     [to, claim],
   ] as const) {
     const held = cache.get(group);
-    if (held !== undefined) cache.set(group, held + change);
+    if (held === undefined) continue;
+    // A group its last claim left holds none: no rounding residue to divide its fund by.
+    const next = held + change;
+    cache.set(group, Math.abs(next) < 1e-9 ? 0 : next);
   }
 }
 

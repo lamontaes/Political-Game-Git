@@ -22,7 +22,6 @@ const ROOTS = [
   "src/bench",
   "src/districts",
   "src/rules",
-  "src/release",
 ];
 
 export const files = execFileSync("git", ["ls-files", ...ROOTS], {

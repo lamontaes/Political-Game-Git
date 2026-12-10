@@ -14,17 +14,16 @@
 import { addDays, makeIsoDate, daysBetweenText } from "./kernel/dates";
 import type { ScoredOffer } from "./choice";
 import {
-  homeUpkeep,
   closenessAfter,
   halfLifeDays,
   hoursFromLevel,
   hoursLost,
 } from "./closeness";
 import { parameter } from "./parameters";
-import { plannedWorkMinutesOnDate } from "./work-reads";
-import { careNeedOf } from "./modules/health";
+import { plannedWorkMinutesOnDate, sleepHoursOf } from "./work-reads";
 import freeBlockJson from "./data/free-block.json" with { type: "json" };
 import { resolveOperation } from "./state";
+import { reserveHours } from "./act-hours";
 import type {
   ActOffer,
   CoreAPI,
@@ -103,59 +102,9 @@ function freeHours(
   return Math.max(
     api.parameter("zero"),
     api.parameter("hoursPerDay") -
-      api.parameter(data.sleepReserveParameter) -
+      sleepHoursOf(api.state, actor.id) -
       minutes / api.parameter("minutesPerHour"),
   );
-}
-
-/**
- * A person's own upkeep a day (personal care beyond the sleep the schedule
- * reserves, and meals), from their own record: a base, more for each year
- * past adulthood, and more as their own health asks for care (`careNeedOf`,
- * the health engine's read). ATUS fits only how strongly age and health count,
- * so the average adult lands near the survey's day; two people of different
- * age or health differ (CTO, #9747 05:40Z). The parts are returned for dev
- * mode's trace.
- */
-export function ownUpkeep(
-  api: CoreAPI,
-  actor: Readonly<PersonState>,
-): { base: number; age: number; careNeed: number; hours: number } {
-  const p = (key: string) => api.parameter(key);
-  const years =
-    daysBetweenText(actor.birthDate, api.state.date) / p("daysPerMeanYear");
-  const yearsGrown = Math.max(p("zero"), years - p("votingAge"));
-  const careNeed = careNeedOf(api.state, actor.id);
-  const base = p("ownUpkeepBaseHours");
-  return {
-    base,
-    age: years,
-    careNeed,
-    hours:
-      base +
-      p("ownUpkeepHoursPerYear") * yearsGrown +
-      p("ownUpkeepCareHours") * careNeed,
-  };
-}
-
-/**
- * The person's daily hours of what the game does not model as acts: their
- * own upkeep (`ownUpkeep`) and, for an adult, their share of their home's
- * upkeep (`homeUpkeep`). School, work and care for the people at home are
- * acts or commitments of their own, so they are not reserved here.
- */
-export function reserveHours(
-  api: CoreAPI,
-  actor: Readonly<PersonState>,
-): number {
-  const own = ownUpkeep(api, actor).hours;
-  const adult =
-    daysBetweenText(actor.birthDate, api.state.date) /
-      api.parameter("daysPerMeanYear") >=
-    api.parameter("votingAge");
-  return adult
-    ? own + homeUpkeep(api.state, actor.householdId).upkeepHoursPerAdult
-    : own;
 }
 
 interface Projection {

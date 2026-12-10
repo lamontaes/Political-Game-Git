@@ -2821,7 +2821,7 @@
       "tag": {
         "key": "honor",
         "endpoint": "political",
-        "registers": ["opening-speech", "scene-words"]
+        "registers": ["outline-local", "scene-words"]
       }
     },
     {

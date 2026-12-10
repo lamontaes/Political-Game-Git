@@ -1,3 +1,6 @@
+import { contestOf } from "../core2/modules/elections";
+import { coreAPI } from "../core2/state";
+import { raceTitle } from "./race-words";
 import { backdropFor, peopleHere } from "./scene";
 import type { CoreState } from "../core2/types";
 import type { PollingVisit } from "../director/polling-place";
@@ -25,6 +28,11 @@ export function pollingScene(core: CoreState, visit: PollingVisit) {
   };
   const cast = [visit.record.personId, ...visit.withIds].map(name);
   const backdrop = backdropFor(core, visit.place, POLLING_MINUTE);
+  // A race's paper names its district as every other screen does (raceTitle, from the contest row's
+  // own district), so three commissioner races on one ballot read as three districts, not three
+  // papers with one title.
+  const api = coreAPI(core);
+  const districtOf = (contestId: string) => contestOf(api, contestId)?.district;
   return {
     id: visit.record.id,
     situationKey: visit.situationKey,
@@ -36,6 +44,7 @@ export function pollingScene(core: CoreState, visit: PollingVisit) {
       const seen = contest.seatIds.filter((id) => id in visit.record.marked);
       return {
         ...contest,
+        title: raceTitle(contest.title, districtOf(contest.id)),
         seats: contest.seatIds.length,
         // The candidates marked so far, and whether every seat of the race is marked (a blank
         // closes the rest), for a race that fills one seat or several ("vote for three").

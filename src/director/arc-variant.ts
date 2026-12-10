@@ -30,7 +30,7 @@ import { P, parameter } from "../core2/parameters";
 import { closenessBetween } from "../core2/closeness";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { outletsHere } from "../core2/modules/press";
-import { careNeedOf } from "../core2/modules/health";
+import { careNeedOf } from "../core2/care-need";
 import { votesCast } from "../core2/modules/people";
 import {
   LEADERSHIP_MODULE_ID,
