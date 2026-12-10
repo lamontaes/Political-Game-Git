@@ -176,11 +176,8 @@
       "reason": "circumstance"
     },
     "vote-sought": {
-      "how": "event",
-      "kind": "vote-ahead",
-      "facts": {
-        "askerId": "person_20db1acaeb2996b6"
-      }
+      "how": "legislature",
+      "recipe": "sought"
     },
     "serve-sought": {
       "how": "event",

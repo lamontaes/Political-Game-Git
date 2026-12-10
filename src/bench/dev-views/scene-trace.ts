@@ -138,6 +138,8 @@ const view: DevView = {
       "no-committee": "Your chamber has no committee to hold a bill",
       "no-sitting":
         "Your chamber does not sit again within the run, so no count comes before a roll: try again when it is in session",
+      "no-ask":
+        "No colleague your bill needs could be won by asking, so your count asks no one: try another day",
       "no-player": "There is no player to bring it about for",
     },
     legislature:
