@@ -5727,6 +5727,1854 @@
       "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
+      "key": "outline-local.stand.parents-in-are-exhausted-trying-to-keep-kids-off-harmful-feeds-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents in {realm-name} are exhausted trying to keep kids off harmful feeds, and real age checks on social media give families much-needed backup.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.we-don-t-let-minors-walk-into-adult-venues-in-on-the-honor-syste",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We don't let minors walk into adult venues in {realm-name} on the honor system, and social media apps shouldn't get a pass either.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-requiring-age-verification-on-social-media-so-middle-sch",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for requiring age verification on social media so middle schoolers in {realm-name} aren't one click away from strangers and endless scrolling.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.social-media-companies-profit-from-keeping-young-eyes-glued-to-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Social media companies profit from keeping young eyes glued to screens, and it's time folks in {realm-name} backed real age gates.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.requiring-age-checks-before-opening-a-social-media-account-is-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Requiring age checks before opening a social media account is common sense for families raising children in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-a-platform-can-target-ads-to-every-kid-in-it-can-verify-their",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a platform can target ads to every kid in {realm-name}, it can verify their age before handing them an account.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.adults-in-shouldn-t-have-to-hand-a-photo-of-their-driver-s-licen",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Adults in {realm-name} shouldn't have to hand a photo of their driver's license to a website just to keep up with neighborhood news.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-mandatory-age-verification-for-social-media-because-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against mandatory age verification for social media because storing ID scans creates a gold mine for hackers targeting folks in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.parents-in-should-be-the-ones-deciding-what-their-kids-do-online",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents in {realm-name} should be the ones deciding what their kids do online, not a law that makes grown adults show an ID to use the sites they already use.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.age-checks-on-social-media-sound-protective-until-residents-of-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Age checks on social media sound protective until residents of {realm-name} realize they're giving up anonymous speech and personal privacy.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-oppose-forcing-social-media-sites-to-collect-ids-families-in-d",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose forcing social media sites to collect IDs; families in {realm-name} deserve better privacy rules, not another database of our faces.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.teens-can-get-around-an-age-check-in-minutes-with-a-borrowed-log",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Teens can get around an age check in minutes with a borrowed login, which leaves ordinary adults in {realm-name} carrying the privacy risk for nothing.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "parents-and-privacy-advocates-debate-social-media-age-checks"
+      ]
+    },
+    {
+      "key": "outline-local.stand.neighbors-in-ought-to-be-able-to-attend-a-rally-or-walk-to-the-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Neighbors in {realm-name} ought to be able to attend a rally or walk to the store without government cameras scanning their faces.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-back-restricting-government-facial-recognition-because-faulty",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I back restricting government facial recognition because faulty matches have already put innocent people in handcuffs in other places, and we shouldn't risk it in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.public-safety-in-depends-on-community-trust-and-secret-face-scan",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public safety in {realm-name} depends on community trust, and secret face-scanning cameras erode that trust fast.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.before-any-agency-serving-scans-a-single-face-residents-deserve-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before any agency serving {realm-name} scans a single face, residents deserve strict limits, real oversight, and a judge's warrant.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-curbing-government-facial-recognition-so-police-in-need",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for curbing government facial recognition so police in {realm-name} need a warrant before they run someone's face through it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.ordinary-folks-in-aren-t-suspects-and-government-agencies-should",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ordinary folks in {realm-name} aren't suspects, and government agencies shouldn't collect biometric scans of people who did nothing wrong.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.police-working-cases-in-need-modern-tools-to-identify-violent-of",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Police working cases in {realm-name} need modern tools to identify violent offenders and find missing kids, so I oppose banning facial recognition.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-stripping-facial-recognition-from-investigators-serv",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against stripping facial recognition from investigators serving {realm-name} when strict policies can prevent misuse without stalling cases.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-a-facial-recognition-match-helps-detectives-in-track-down-a-d",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a facial recognition match helps detectives in {realm-name} track down a dangerous suspect faster, we should regulate the tool carefully instead of banning it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.officers-in-already-have-to-build-real-evidence-before-any-arres",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Officers in {realm-name} already have to build real evidence before any arrest, and facial recognition is just a starting lead on hard investigations.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.throwing-away-facial-recognition-makes-it-harder-to-solve-hit-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Throwing away facial recognition makes it harder to solve hit-and-runs and violent assaults in {realm-name}, and I won't support that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.we-can-require-transparency-and-human-review-of-facial-recogniti",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We can require transparency and human review of facial recognition in {realm-name} without taking a proven investigative lead off the table.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.families-on-well-water-around-shouldn-t-wake-up-to-dry-taps-beca",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families on well water around {realm-name} shouldn't wake up to dry taps because a heavy pumper down the road drained the aquifer.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-limiting-groundwater-withdrawals-so-still-has-reliable-d",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for limiting groundwater withdrawals so {realm-name} still has reliable drinking water for our kids and grandkids.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.once-the-water-table-under-drops-too-far-drilling-deeper-wells-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Once the water table under {realm-name} drops too far, drilling deeper wells costs working families money they don't have.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.setting-fair-limits-on-groundwater-pumping-protects-local-homeow",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Setting fair limits on groundwater pumping protects local homeowners and small growers around {realm-name} from big industrial pumps draining their wells.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.wells-around-can-run-dry-when-pumping-outpaces-what-the-ground-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Wells around {realm-name} can run dry when pumping outpaces what the ground puts back, so I back limits on pumping before families lose their water.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.i-back-sensible-groundwater-limits-because-keeping-the-aquifer-u",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I back sensible groundwater limits because keeping the aquifer under {realm-name} from running dry matters more than letting big pumps run wide open.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.farmers-and-ranchers-around-rely-on-their-water-rights-to-put-fo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Farmers and ranchers around {realm-name} rely on their water rights to put food on the table, and top-down pumping caps put their livelihoods at risk.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.i-oppose-strict-groundwater-withdrawal-limits-because-growers-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose strict groundwater withdrawal limits because growers in and around {realm-name} already conserve water without regulators policing every well.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.when-a-drought-hits-cutting-off-irrigation-water-can-wipe-out-a-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a drought hits {realm-name}, cutting off irrigation water can wipe out a family farm in a single season.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.voluntary-conservation-and-smarter-irrigation-help-far-more-than",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voluntary conservation and smarter irrigation help {realm-name} far more than rigid pumping limits handed down from afar.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.families-who-farm-around-shouldn-t-lose-their-water-to-a-blanket",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families who farm around {realm-name} shouldn't lose their water to a blanket cap when the people who know our wells can manage them close to home.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-back-groundwater-limits-that-drive-up-costs-for-local-fa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't back groundwater limits that drive up costs for local farms and small businesses keeping {realm-name} afloat.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
+    },
+    {
+      "key": "outline-local.stand.once-the-farms-surrounding-get-turned-into-concrete-and-parking-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Once the farms surrounding {realm-name} get turned into concrete and parking lots, we never get that open land or local food back.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-protecting-farmland-around-so-retiring-growers-can-pass-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for protecting farmland around {realm-name} so retiring growers can pass their acres to young farmers instead of selling out to developers.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.keeping-working-farms-in-and-around-protects-our-drinking-water",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Keeping working farms in and around {realm-name} protects our drinking water, eases flooding, and keeps the open country people love around here.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.we-can-build-new-homes-inside-on-vacant-lots-without-bulldozing-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We can build new homes inside {realm-name} on vacant lots without bulldozing the best farmland around us.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-back-farmland-preservation-because-local-agriculture-supports-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I back farmland preservation because local agriculture supports feed shops, mechanics, and families right here in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.sprawl-strains-local-roads-and-schools-around-while-protecting-f",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Sprawl strains local roads and schools around {realm-name}, while protecting farmland keeps growth where our water and sewer lines already run.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.young-families-trying-to-stay-in-need-affordable-homes-and-locki",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Young families trying to stay in {realm-name} need affordable homes, and locking up nearby land from development only drives housing prices higher.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-oppose-restricting-farmland-development-because-landowners-nea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose restricting farmland development because landowners near {realm-name} deserve the freedom to sell their own acres when they retire.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.blocking-new-housing-and-businesses-on-the-edge-of-starves-our-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Blocking new housing and businesses on the edge of {realm-name} starves our community of jobs and the tax base that funds local services.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.for-many-older-farmers-around-their-land-is-their-whole-retireme",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "For many older farmers around {realm-name}, their land is their whole retirement savings, and government shouldn't slash its value with new bans.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-support-strict-farmland-zoning-around-because-voluntary",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't support strict farmland zoning around {realm-name}, because voluntary land trusts already protect farms without telling every landowner what they can do.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-makes-it-harder-to-build-new-homes-working-folks-get-priced",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When {realm-name} makes it harder to build new homes, working folks get priced out while only wealthy buyers can afford to move in.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "mayors-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": [
+        "farmers-and-builders-split-on-protecting-farmland-from-development"
+      ]
+    },
+    {
       "key": "outline-local.stand.roads-in-take-wear-from-every-car-that-rolls-over-them-so-a-per-",
       "move": "stand",
       "kind": "spoken",
@@ -7057,6 +8905,2238 @@
       "author": "Story",
       "date": "2026-12-10",
       "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-local.stand.ask-folks-in-what-they-pay-for-internet-and-what-they-get-for-it",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ask folks in {realm-name} what they pay for internet and what they get for it, and you'll see why I back public broadband.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-one-internet-provider-is-the-only-choice-in-bills-go-up-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When one internet provider is the only choice in {realm-name}, bills go up and service gets worse, and a public broadband network gives people another option.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-competitive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-student-and-remote-worker-in-needs-steady-internet-and-i-l",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every student and remote worker in {realm-name} needs steady internet, and I'll push to build a public internet option.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.wherever-private-carriers-decide-a-street-in-isn-t-worth-wiring",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Wherever private carriers decide a street in {realm-name} isn't worth wiring, public broadband can step in and connect every address.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.good-internet-keeps-young-families-and-small-businesses-in-which",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Good internet keeps young families and small businesses in {realm-name}, which is why public fiber is worth building.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-ambitious", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-public-broadband-in-so-residents-get-a-fair-steady-month",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for public broadband in {realm-name} so residents get a fair, steady monthly rate instead of surprise fees on the bill.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.building-a-public-internet-system-in-risks-tying-up-local-budget",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Building a public internet system in {realm-name} risks tying up local budgets for years before a single home connects.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-put-taxpayers-in-on-the-hook-for-public-broadband-when-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't put taxpayers in {realm-name} on the hook for public broadband when private providers can build those lines with their own money.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.renters-in-can-t-always-choose-their-own-internet-hookup-so-a-pr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Renters in {realm-name} can't always choose their own internet hookup, so a pricey public network could miss a lot of the people it's meant for.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.let-s-focus-dollars-on-core-services-and-let-private-internet-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let's focus local dollars in {realm-name} on core services and let private internet companies compete for our business.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-calm",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-public-broadband-because-shouldn-t-borrow-money-to-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against public broadband because {realm-name} shouldn't borrow money to build lines private companies could lay themselves.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-studious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.public-broadband-can-cost-a-lot-of-money-and-still-not-sign-up-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public broadband can cost a lot of money and still not sign up enough customers, and I don't want {realm-name} taking that risk.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-local.stand.teachers-in-shouldn-t-have-to-pay-for-classroom-supplies-themsel",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Teachers in {realm-name} shouldn't have to pay for classroom supplies themselves on a small salary, and raising their base pay is overdue.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-parent-in-knows-what-a-long-term-sub-costs-a-child-s-year-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every parent in {realm-name} knows what a long-term sub costs a child's year, so I'm for raising starting teacher pay.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-to-raise-the-minimum-teacher-salary-so-doesn-t-lose-go",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push to raise the minimum teacher salary so {realm-name} doesn't lose good teachers after their first few years.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-we-tell-kids-in-that-school-matters-we-ought-to-pay-the-peopl",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we tell kids in {realm-name} that school matters, we ought to pay the people running those classrooms enough to stay.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-good-teachers-can-earn-more-just-down-the-road-loses-them-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When good teachers can earn more just down the road, {realm-name} loses them, and a higher minimum salary helps keep them here.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-competitive",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.raising-the-minimum-teacher-salary-gives-young-educators-in-a-fa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Raising the minimum teacher salary gives young educators in {realm-name} a fair start, so fewer of them quit in their first years.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.forcing-a-higher-salary-floor-from-the-top-down-puts-real-pressu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Forcing a higher salary floor from the top down puts real pressure on small school budgets across {realm-name}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-guarded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-a-blanket-teacher-pay-mandate-because-local-voters-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against a blanket teacher pay mandate, because local voters and school boards should decide what {realm-name}'s schools can afford.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-teacher-pay-mandate-without-the-money-to-cover-it-won-t-do-rig",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A teacher pay mandate without the money to cover it won't do right by {realm-name}'s kids, so I won't back it.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-a-higher-teacher-pay-floor-comes-down-without-the-money-to-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a higher teacher pay floor comes down without the money to cover it, {realm-name} could be left to make up the difference, and I won't support that.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-d-rather-pay-more-wherever-a-school-struggles-to-fill-a-teachi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather {realm-name} pay more wherever a school struggles to fill a teaching job than raise the minimum salary for every teacher.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-studious",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.raising-the-teacher-salary-floor-the-same-amount-everywhere-igno",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Raising the teacher salary floor the same amount everywhere ignores how differently schools in {realm-name} and the places around us are funded.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-a-neighborhood-school-isn-t-the-right-fit-for-a-child-in-pare",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a neighborhood school isn't the right fit for a child in {realm-name}, parents shouldn't wait years for a turnaround when public funds could help with private tuition.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-backing-private-school-vouchers-because-working-parents-in-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm backing private school vouchers because working parents in {realm-name} pay school taxes too and deserve a say.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.giving-families-in-help-with-private-tuition-lets-parents-decide",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Giving families in {realm-name} help with private tuition lets parents decide where their child goes to school.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.some-kids-need-a-different-school-than-the-one-they-re-assigned",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some kids need a different school than the one they're assigned, and public money for private schooling helps families in {realm-name} pay for one that fits.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-school-choice-with-public-dollars-following-the-child-so",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for school choice, with public dollars following the child, so a family in {realm-name} can move a child out of a bad fit without going broke.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-comforting",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.letting-families-in-take-their-school-funding-to-a-private-schoo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Letting families in {realm-name} take their school funding to a private school means every school, public or private, has to work harder to keep its students.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-competitive",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-voucher-that-falls-short-of-private-tuition-doesn-t-help-worki",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A voucher that falls short of private tuition doesn't help working families in {realm-name}, and it mostly ends up helping families already paying for private school.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.public-schools-teach-most-of-the-kids-in-and-i-won-t-support-tak",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public schools teach most of the kids in {realm-name}, and I won't support taking money from their budgets to pay for private academies.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.private-schools-get-to-pick-their-students-while-public-schools",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Private schools get to pick their students while public schools in {realm-name} teach everyone, so public money should go to public schools.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-oppose-private-school-vouchers-because-taxpayers-shouldn-t-fun",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose private school vouchers because taxpayers in {realm-name} shouldn't fund two separate school systems at once.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.before-anyone-talks-about-vouchers-in-let-s-make-sure-our-public",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before anyone talks about vouchers in {realm-name}, let's make sure our public classrooms have every dollar and every teacher they need.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-persistent",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.once-public-money-goes-to-private-schools-in-taxpayers-lose-trac",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Once public money goes to private schools in {realm-name}, taxpayers lose track of how those dollars are spent.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-studious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-local.stand.talk-to-any-senior-in-leaving-the-pharmacy-with-sticker-shock-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Talk to any senior in {realm-name} leaving the pharmacy with sticker shock, and you'll know why Medicare should bargain on drug prices.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-informal", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.medicare-buys-medicine-for-millions-of-seniors-including-folks-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Medicare buys medicine for millions of seniors, including folks right here in {realm-name}, so it ought to bargain like any buyer.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-letting-medicare-bargain-down-prescription-costs-so-no-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for letting Medicare bargain down prescription costs so no retired neighbor in {realm-name} has to skip doses to stretch a refill.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.workers-in-pay-into-medicare-out-of-every-paycheck-so-medicare-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Workers in {realm-name} pay into Medicare out of every paycheck, so Medicare should be allowed to bargain over what it pays for drugs.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.brand-name-drugmakers-raise-prices-year-after-year-on-families-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Brand-name drugmakers raise prices year after year on families in {realm-name}, and Medicare bargaining is long overdue.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.letting-medicare-bargain-on-the-costliest-medicines-brings-real-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Letting Medicare bargain on the costliest medicines brings real relief to fixed-income households across {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-comforting"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.federal-price-setting-in-medicare-risks-slowing-down-the-researc",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Federal price setting in Medicare risks slowing down the research that brings new treatments to patients in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-washington-setting-medicare-drug-prices-because-spee",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against Washington setting Medicare drug prices, because speeding up generic approvals can lower costs in {realm-name} without cutting into research on new drugs.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-the-government-dictates-drug-prices-seniors-in-can-end-up-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the government dictates drug prices, seniors in {realm-name} can end up with narrower coverage and longer waits for new therapies.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.washington-can-lower-pharmacy-bills-in-by-stopping-patent-games",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Washington can lower pharmacy bills in {realm-name} by stopping patent games that hold back generics and reining in middlemen, not by setting Medicare drug prices.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-studious",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.having-medicare-set-drug-prices-may-sound-simple-but-families-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Having Medicare set drug prices may sound simple, but families in {realm-name} lose out if fewer new cures get developed.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-medicare-price-controls-that-could-shift-costs-onto",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against Medicare price controls that could shift costs onto the private plans working families in {realm-name} depend on.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
     }
   ]
 }

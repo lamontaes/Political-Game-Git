@@ -2,14 +2,7 @@
   "about": "Written by scripts/words/force-all-probe.mts --write-map, never by hand: how each situation type can be forced from dev mode's scene view, measured at one built world.",
   "types": {
     "return": {
-      "how": "event",
-      "kind": "justice.released",
-      "facts": {}
-    },
-    "news-arrives": {
-      "how": "event",
-      "kind": "housing.eviction",
-      "facts": {}
+      "how": "event"
     },
     "letter": {
       "how": "writer",
@@ -28,9 +21,7 @@
       "reason": "circumstance"
     },
     "celebration": {
-      "how": "event",
-      "kind": "family.married",
-      "facts": {}
+      "how": "event"
     },
     "diploma-home": {
       "how": "writer",
@@ -44,10 +35,6 @@
       "how": "writer",
       "reason": "circumstance"
     },
-    "funeral": {
-      "how": "writer",
-      "reason": "circumstance"
-    },
     "first-meeting": {
       "how": "writer",
       "reason": "circumstance"
@@ -56,33 +43,28 @@
       "how": "writer",
       "reason": "circumstance"
     },
-    "date": {
+    "last-day": {
       "how": "writer",
-      "reason": "journal-line"
+      "reason": "circumstance"
+    },
+    "date": {
+      "how": "event"
     },
     "proposal": {
-      "how": "event",
-      "kind": "family.engaged",
-      "facts": {}
+      "how": "event"
     },
     "move-in": {
-      "how": "event",
-      "kind": "family.move-in-asked",
-      "facts": {}
+      "how": "event"
     },
     "breakup": {
-      "how": "event",
-      "kind": "family.separated",
-      "facts": {}
+      "how": "event"
     },
     "betrayal": {
       "how": "writer",
       "reason": "circumstance"
     },
     "rescue": {
-      "how": "event",
-      "kind": "health.rescued",
-      "facts": {}
+      "how": "event"
     },
     "prison-visit": {
       "how": "writer",
@@ -92,17 +74,12 @@
       "how": "writer",
       "reason": "circumstance"
     },
-    "care": {
-      "how": "writer",
-      "reason": "circumstance"
-    },
     "advice": {
       "how": "writer",
       "reason": "circumstance"
     },
     "accusation": {
-      "how": "writer",
-      "reason": "circumstance"
+      "how": "event"
     },
     "warning": {
       "how": "writer",
@@ -117,51 +94,32 @@
       "reason": "no-cause"
     },
     "race-won": {
-      "how": "event",
-      "kind": "election-result",
-      "facts": {
-        "winnerId": "person_20db1acaeb2996b6"
-      }
-    },
-    "race-lost": {
-      "how": "writer",
-      "reason": "circumstance"
+      "how": "event"
     },
     "appointment": {
       "how": "writer",
       "reason": "journal-line"
     },
     "recall": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "press-interview": {
       "how": "legislature",
       "recipe": "introduced"
     },
     "scandal": {
-      "how": "event",
-      "kind": "press.exposed",
-      "facts": {}
+      "how": "event"
     },
     "constituent-stop": {
       "how": "writer",
       "reason": "circumstance"
     },
     "address": {
-      "how": "event",
-      "kind": "president.address",
-      "facts": {
-        "address:president": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "speech-afterward": {
       "how": "writer",
       "reason": "circumstance"
-    },
-    "filing": {
-      "how": "writer",
-      "reason": "no-event"
     },
     "vote-asked": {
       "how": "legislature",
@@ -176,18 +134,10 @@
       "reason": "circumstance"
     },
     "vote-sought": {
-      "how": "event",
-      "kind": "vote-ahead",
-      "facts": {
-        "askerId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "serve-sought": {
-      "how": "event",
-      "kind": "serve-asked",
-      "facts": {
-        "askerId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "vote-confirmed": {
       "how": "writer",
@@ -202,33 +152,20 @@
       "reason": "circumstance"
     },
     "bribe-offer": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "emergency-briefing": {
-      "how": "event",
-      "kind": "executive.emergency-offered",
-      "facts": {}
+      "how": "event"
     },
     "party-recruit": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
-    "party-welcome": {
-      "how": "writer",
-      "reason": "journal-line"
+    "party-meeting-invite": {
+      "how": "event"
     },
     "office-hours": {
       "how": "writer",
       "reason": "journal-line"
-    },
-    "family-filing": {
-      "how": "writer",
-      "reason": "no-event"
-    },
-    "family-loss": {
-      "how": "writer",
-      "reason": "circumstance"
     },
     "family-absence": {
       "how": "writer",
@@ -255,35 +192,28 @@
       "recipe": "held"
     },
     "new-baby": {
-      "how": "event",
-      "kind": "person-birth",
-      "facts": {
-        "motherId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "cause-invite": {
       "how": "writer",
       "reason": "circumstance"
     },
     "action-confront": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "town-hall-question": {
       "how": "writer",
       "reason": "journal-line"
     },
     "rally-word": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "lobby-remembers": {
       "how": "writer",
       "reason": "lived"
     },
     "bribe-pressed": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "office-doubt": {
       "how": "writer",
@@ -310,30 +240,19 @@
       "reason": "circumstance"
     },
     "interview-invite": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "interview-sitting": {
-      "how": "event",
-      "kind": "interview-accepted",
-      "facts": {
-        "invitedId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "debate-sitting": {
-      "how": "event",
-      "kind": "debate-accepted",
-      "facts": {
-        "invitedId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     },
     "debate-invite": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "endorsement-ask": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "volunteer-offer": {
       "how": "writer",
@@ -344,24 +263,17 @@
       "reason": "circumstance"
     },
     "job-offer": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "rival-word": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "event"
     },
     "petition-short": {
-      "how": "event",
-      "kind": "petition-short",
-      "facts": {
-        "invitedId": "person_20db1acaeb2996b6",
-        "tellerKind": "clerk"
-      }
+      "how": "event"
     },
     "budget-cut": {
       "how": "writer",
-      "reason": "journal-line"
+      "reason": "circumstance"
     },
     "notice-home": {
       "how": "writer",
@@ -372,15 +284,11 @@
       "reason": "circumstance"
     },
     "swearing-in": {
-      "how": "writer",
-      "reason": "journal-line"
+      "how": "legislature",
+      "recipe": "sworn"
     },
     "bill-sign-on": {
-      "how": "event",
-      "kind": "sign-on-asked",
-      "facts": {
-        "askerId": "person_20db1acaeb2996b6"
-      }
+      "how": "event"
     }
   }
 }
