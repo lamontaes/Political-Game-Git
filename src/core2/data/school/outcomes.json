@@ -1,6 +1,6 @@
 {
   "version": "core2-school-outcomes-v1",
-  "citation": "School outcomes are decided each year from the place's researched base (the web's 2024 state base) times the web's factor for each student's income fifth; who clears the line is each student's own standing.",
+  "citation": "School outcomes are decided each year from the cohort's own level (each student's chance from their standing at a fitted pull; no published share is stored or read) times the web's factor for each student's income fifth; who clears the line is each student's own standing.",
   "gradeAgeFirst": 5,
   "tested": {
     "math": 8,
@@ -18,7 +18,7 @@
     "traitWeightParameter": "schoolStandingTraitWeight"
   },
   "gradient": {
-    "about": "Proficient share of the eligible and the not-eligible for the National School Lunch Program (grade 8, one state's 2022 NAEP profile), and the national four-year graduation rate of economically disadvantaged students against all students. Only the ratio of the two groups is used: each place's fifths are scaled so the place's mean is its own base times the web's factor.",
+    "about": "Proficient share of the eligible and the not-eligible for the National School Lunch Program (grade 8, one state's 2022 NAEP profile), and the national four-year graduation rate of economically disadvantaged students against all students. Only the ratio of the two groups is used: each place's fifths are scaled so the place's mean is its cohort's own level times the web's factor.",
     "eligibleShareByIncomeFifth": [1, 1, 0.5, 0, 0],
     "eligibleShareEstimatedFrom": "About half of public school students are eligible for free or reduced-price lunch (NCES Condition of Education, public school students eligible for free or reduced-price lunch). The two lowest national household-income fifths are taken as eligible, the middle fifth as half eligible, the two highest as not.",
     "math": {

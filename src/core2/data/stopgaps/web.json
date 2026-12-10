@@ -1194,7 +1194,7 @@
     "status": "resolved",
     "resolvedAt": "2026-12-07",
     "resolvedBy": "owner-ruling-2026-12-07",
-    "resolution": "Owner, Dec 7: no real figures in the game; every number comes from the world's own simulation. Each kept outcome now opens at what the world makes it: an engine's own record where one is kept (poverty, turnout, homelessness, renter share, the labor shares, median pay), else an index of 100 at the place's own opening, or zero for a level that counts only its causes' additions. The published 2024 levels and their draw are deleted; the few rates an engine still starts from are SG-WEB-absolute-rates-await-engines."
+    "resolution": "Owner, Dec 7: no real figures in the game; every number comes from the world's own simulation. Each kept outcome now opens at what the world makes it: an engine's own record where one is kept (poverty, turnout, homelessness, renter share, the labor shares, median pay), else an index of 100 at the place's own opening, or zero for a level that counts only its causes' additions. The published 2024 levels and their draw are deleted; the seven rates an engine started from were SG-WEB-absolute-rates-await-engines, resolved Dec 9."
   },
   {
     "id": "SG-WEB-absolute-rates-await-engines",
@@ -1206,7 +1206,10 @@
     "addedBy": "Outcome web (Dec 7, real-figures job 4)",
     "addedAt": "2026-12-07",
     "replacement": "Each rate made by its engine from the world's own causes (police staffing from the town's budget lines, arrests from incidents, test scores and graduation from the schools engine, youth deaths from the health engine), read at the opening as the other kept outcomes are; then the file and this row are deleted.",
-    "status": "open"
+    "status": "resolved",
+    "resolvedAt": "2026-12-09",
+    "resolvedBy": "owner-ruling-2026-12-07",
+    "resolution": "Owner, Dec 7 and Dec 9: no real figures in the game. The seven rates open at what the world's own engines make: police officers per 1,000 and low-level arrests at the public-safety engine's month row (the officers the town's police lines pay for, and the minor arrests their paid hours make over the town's people, src/core2/public-safety.ts openingSafetyMonth); school math, reading and graduation at the school engine's cohort share, each student's chance from their own standing at a fitted pull (src/core2/school-outcomes.ts cohortShare, parameters schoolMathPull, schoolReadingPull, schoolGraduationPull), which the engine also decides from every year in place of a base; and youth firearm deaths and suicide at the death-cause engine's own hazards over the ages they count (src/core2/death-cause.ts deathCauseRate). data/research/outcome-web/place-outcome-bases-2024.json is deleted; its published levels survive only as the band in tests/src/core2/school-from-causes.test.ts."
   },
   {
     "id": "SG-WEB-unread-traffic-fatality-rate",
