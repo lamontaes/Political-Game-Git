@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 import { schoolsOf } from "../../../src/bench/words";
 import { piecesInput, piecesSource } from "../../support/core-pieces-fixture";
 import { createLifeCore } from "../../../src/core2/life";
+import { openPastModule } from "../../../src/core2/past-module";
 import {
   PERSON_MOVED_IN,
   SCHOOL_STARTED,
@@ -83,6 +84,9 @@ function world(parentBornIn: string): CoreInput {
 
 function run(input: CoreInput) {
   const core = createLifeCore(input);
+  // The history reader tells the pre-start run's records through the past
+  // module, which the game opens before the run (bench/world.ts).
+  openPastModule(core);
   runPreStart(core, preStartWindow(core, "1995-01-01", "quarter"));
   return core;
 }
