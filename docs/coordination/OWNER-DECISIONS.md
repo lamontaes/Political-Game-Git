@@ -2,6 +2,20 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 7 to 10, 2026: no real figures in the game, delete the real tables, the CTO is back (owner; Dec 7 to 9 are his direct asks as the transitional CTO quoted them in pull request bodies, and whether he typed each one or picked it from offered answers isn't recorded; Dec 10 is verbatim, recorded by the CTO)
+
+- **No real figures in the game** (Dec 7; quoted in #11592, #11596 and #11597): "No real figures in my game. Every number comes from the world's own simulation, run from 1925."
+  - On towns (#11598): "population, households, race, citizenship and ages per town come from the century growing the towns, and simulated disasters replace the real FEMA ones."
+  - On the economy (#11606): "Real pay, jobs, rent and home values come from the world... Delete real tables, don't gate them"
+- **Delete only what is unused, with proof** (Dec 7, #11570): "Kill everything the game doesn't use... Only delete what is actually unused. Before you delete anything, prove it has no caller in the game"
+- **Before merging** (Dec 7, #11558): "make PRs pass typecheck and the golden path before merging, and fix the broken pool check"
+- **Delete the rest** (Dec 9, #11625): "Delete the rest"
+  - The smaller tables (Dec 9, #11619): "The smaller ones: real 2026 office pay, campaign ad prices, 2024 moving rates, veteran counts and 2024 poverty thresholds. Each comes from the world's own economy and population. Delete the real tables."
+- **The CTO is back, and Claude Duet keeps main green** (Dec 10): "you are back to CTO. there were many things waiting on you" and "my duet account will keep main green. you can do the merging and stuff".
+  - The same morning, on the real figures still in the game: "mainly removing ALL real world references so th world actually sims on its history - something you assured me multiple times of".
+  - The CTO's reading, not his words: real 2024 results and other published tables stayed in because `tests/src/core2/realistic-not-real.test.ts` checks only that a world's numbers differ from the real ones, never that the world made them.
+  - Claude Duet is assigned the rest in the CTO's prompt: the seven open real-figures drafts, the tables still read, and a guard that tests the rule in `AGENTS.md` line 80.
+
 ## Dec 6, 2026: a standalone game, rates from the game world, delete what isn't needed, a transitional CTO (owner, verbatim; recorded by the transitional CTO)
 
 - **Rates and values come from the game world; real data only calibrates** (about 1 p.m. ET, on a tax rate an outside agent reported as coming from 2022 California): "I've said multiple times that I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration. So first, I want that 2022 thing removed. I want the note removed, because first of all, why was the note even on there?" And: "It needs to come from the game. It needs to be generated, set, simulated, whatever the hell, when you start the game. I don't know how many times I have to say that." This restates the Nov 16 rule in `AGENTS.md` ("Everything comes from the simulation").

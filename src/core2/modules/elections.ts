@@ -161,6 +161,7 @@ export {
   type CenturySeatRace,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
+export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 // Re-exported so past races size their ballots through this entry (families guard).
 export {
   centuryDistrictEligible,
