@@ -5727,10 +5727,10 @@
       "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
-      "key": "outline-local.stand.ask-anyone-in-what-they-pay-for-spotty-internet-and-you-ll-see-w",
+      "key": "outline-local.stand.ask-folks-in-what-they-pay-for-internet-and-what-they-get-for-it",
       "move": "stand",
       "kind": "spoken",
-      "text": "Ask anyone in {realm-name} what they pay for spotty internet, and you'll see why I back public broadband.",
+      "text": "Ask folks in {realm-name} what they pay for internet and what they get for it, and you'll see why I back public broadband.",
       "uses": [
         {
           "subject": "town-address",
@@ -5780,10 +5780,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.when-one-cable-company-owns-the-block-in-bills-climb-and-service",
+      "key": "outline-local.stand.when-one-provider-is-the-only-choice-in-bills-climb-and-service",
       "move": "stand",
       "kind": "spoken",
-      "text": "When one cable company owns the block in {realm-name}, bills climb and service slips; a public network breaks that grip.",
+      "text": "When one provider is the only choice in {realm-name}, bills climb and service slips, and a public network gives people another option.",
       "uses": [
         {
           "subject": "town-address",
@@ -5836,7 +5836,7 @@
       "key": "outline-local.stand.every-student-and-remote-worker-in-needs-steady-internet-and-i-l",
       "move": "stand",
       "kind": "spoken",
-      "text": "Every student and remote worker in {realm-name} needs steady internet, and I'll vote to build a public option.",
+      "text": "Every student and remote worker in {realm-name} needs steady internet, and I'll push to build a public internet option.",
       "uses": [
         {
           "subject": "town-address",
@@ -5886,10 +5886,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.private-carriers-skip-the-quiet-streets-of-so-i-favor-public-bro",
+      "key": "outline-local.stand.wherever-private-carriers-decide-a-street-in-isn-t-worth-wiring",
       "move": "stand",
       "kind": "spoken",
-      "text": "Private carriers skip the quiet streets of {realm-name}, so I favor public broadband that connects every address.",
+      "text": "Wherever private carriers decide a street in {realm-name} isn't worth wiring, public broadband can step in and connect every address.",
       "uses": [
         {
           "subject": "town-address",
@@ -5989,10 +5989,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-for-public-broadband-in-so-residents-get-fair-monthly-rates-",
+      "key": "outline-local.stand.i-m-for-public-broadband-in-so-residents-get-a-fair-steady-month",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm for public broadband in {realm-name} so residents get fair monthly rates instead of surprise fees every fall.",
+      "text": "I'm for public broadband in {realm-name} so residents get a fair, steady monthly rate instead of surprise fees on the bill.",
       "uses": [
         {
           "subject": "town-address",
@@ -6095,10 +6095,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-won-t-put-taxpayers-on-the-hook-for-public-broadband-when-priv",
+      "key": "outline-local.stand.i-won-t-put-taxpayers-in-on-the-hook-for-public-broadband-when-p",
       "move": "stand",
       "kind": "spoken",
-      "text": "I won't put taxpayers in {realm-name} on the hook for public broadband when private providers are already stringing fiber.",
+      "text": "I won't put taxpayers in {realm-name} on the hook for public broadband when private providers can build those lines with their own money.",
       "uses": [
         {
           "subject": "town-address",
@@ -6145,10 +6145,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.renters-in-can-t-always-switch-hookups-anyway-so-a-pricey-public",
+      "key": "outline-local.stand.renters-in-can-t-always-choose-their-own-internet-hookup-so-a-pr",
       "move": "stand",
       "kind": "spoken",
-      "text": "Renters in {realm-name} can't always switch hookups anyway, so a pricey public network could miss half the town.",
+      "text": "Renters in {realm-name} can't always choose their own internet hookup, so a pricey public network could miss a lot of the people it's meant for.",
       "uses": [
         {
           "subject": "town-address",
@@ -6251,10 +6251,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-voting-no-on-public-broadband-because-shouldn-t-borrow-money",
+      "key": "outline-local.stand.i-m-against-public-broadband-because-shouldn-t-borrow-money-to-b",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm voting no on public broadband because {realm-name} shouldn't borrow money to duplicate lines private crews are already laying.",
+      "text": "I'm against public broadband because {realm-name} shouldn't borrow money to build lines private companies could lay themselves.",
       "uses": [
         {
           "subject": "town-address",
@@ -6304,10 +6304,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.too-many-cities-sink-cash-into-broadband-studies-and-stall-out-a",
+      "key": "outline-local.stand.public-broadband-can-sink-a-lot-of-cash-and-still-stall-out-and",
       "move": "stand",
       "kind": "spoken",
-      "text": "Too many cities sink cash into broadband studies and stall out, and I don't want {realm-name} repeating that mistake.",
+      "text": "Public broadband can sink a lot of cash and still stall out, and I don't want {realm-name} taking that gamble.",
       "uses": [
         {
           "subject": "town-address",
@@ -6357,10 +6357,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.teachers-in-spend-their-own-cash-on-classroom-supplies-and-still",
+      "key": "outline-local.stand.teachers-in-shouldn-t-have-to-buy-classroom-supplies-out-of-a-th",
       "move": "stand",
       "kind": "spoken",
-      "text": "Teachers in {realm-name} spend their own cash on classroom supplies and still scrape by; raising their base pay is overdue.",
+      "text": "Teachers in {realm-name} shouldn't have to buy classroom supplies out of a thin paycheck, and raising their base pay is overdue.",
       "uses": [
         {
           "subject": "town-address",
@@ -6460,10 +6460,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-vote-to-lift-the-teacher-pay-floor-because-can-t-keep-losin",
+      "key": "outline-local.stand.i-ll-push-to-lift-the-teacher-pay-floor-so-doesn-t-lose-good-tea",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll vote to lift the teacher pay floor because {realm-name} can't keep losing experienced educators after three years.",
+      "text": "I'll push to lift the teacher pay floor so {realm-name} doesn't lose good teachers just as they hit their stride.",
       "uses": [
         {
           "subject": "town-address",
@@ -6563,10 +6563,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.neighboring-districts-poach-good-teachers-from-every-spring-and-",
+      "key": "outline-local.stand.when-good-teachers-can-earn-more-just-down-the-road-loses-them-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "Neighboring districts poach good teachers from {realm-name} every spring, and a higher minimum salary stops that bleed.",
+      "text": "When good teachers can earn more just down the road, {realm-name} loses them, and a higher minimum salary helps keep them here.",
       "uses": [
         {
           "subject": "town-address",
@@ -6716,10 +6716,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-against-a-blanket-teacher-pay-mandate-let-voters-and-school-",
+      "key": "outline-local.stand.i-m-against-a-blanket-teacher-pay-mandate-because-local-voters-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against a blanket teacher pay mandate; let voters and school boards in {realm-name} decide what their own budgets can carry.",
+      "text": "I'm against a blanket teacher pay mandate, because local voters and school boards should decide what {realm-name}'s schools can afford.",
       "uses": [
         {
           "subject": "town-address",
@@ -6769,10 +6769,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.raising-starting-pay-alone-won-t-fix-crowded-rooms-or-discipline",
+      "key": "outline-local.stand.a-teacher-pay-mandate-without-the-money-to-cover-it-won-t-do-rig",
       "move": "stand",
       "kind": "spoken",
-      "text": "Raising starting pay alone won't fix crowded rooms or discipline in {realm-name}, so I won't back an unfunded mandate.",
+      "text": "A teacher pay mandate without the money to cover it won't do right by {realm-name}'s kids, so I won't back it.",
       "uses": [
         {
           "subject": "town-address",
@@ -6819,10 +6819,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.if-the-state-sets-a-higher-teacher-floor-without-full-funding-pr",
+      "key": "outline-local.stand.if-a-higher-teacher-pay-floor-comes-down-without-the-money-to-co",
       "move": "stand",
       "kind": "spoken",
-      "text": "If the state sets a higher teacher floor without full funding, property taxes in {realm-name} will be the next thing to jump.",
+      "text": "If a higher teacher pay floor comes down without the money to cover it, {realm-name} could be left to make up the difference, and I won't support that.",
       "uses": [
         {
           "subject": "town-address",
@@ -6872,10 +6872,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-d-rather-help-reward-hard-to-fill-math-and-science-spots-than-",
+      "key": "outline-local.stand.i-d-rather-pay-more-wherever-a-school-struggles-to-fill-a-teachi",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'd rather help {realm-name} reward hard-to-fill math and science spots than mandate one pay scale for every post.",
+      "text": "I'd rather {realm-name} pay more wherever a school struggles to fill a teaching job than raise the minimum salary for every teacher.",
       "uses": [
         {
           "subject": "town-address",
@@ -6925,10 +6925,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.throwing-a-fixed-payroll-hike-at-every-district-in-ignores-how-d",
+      "key": "outline-local.stand.a-one-size-raise-in-the-teacher-salary-floor-ignores-how-differe",
       "move": "stand",
       "kind": "spoken",
-      "text": "Throwing a fixed payroll hike at every district in {realm-name} ignores how differently our local schools are funded.",
+      "text": "A one-size raise in the teacher salary floor ignores how differently schools in {realm-name} and the places around us are funded.",
       "uses": [
         {
           "subject": "town-address",
@@ -6978,10 +6978,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.if-a-neighborhood-school-isn-t-fitting-a-child-in-parents-should",
+      "key": "outline-local.stand.if-a-neighborhood-school-isn-t-the-right-fit-for-a-child-in-pare",
       "move": "stand",
       "kind": "spoken",
-      "text": "If a neighborhood school isn't fitting a child in {realm-name}, parents shouldn't be stuck waiting years for a turnaround.",
+      "text": "If a neighborhood school isn't the right fit for a child in {realm-name}, parents shouldn't wait years for a turnaround when public funds could help with private tuition.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7137,10 +7137,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-vote-for-school-choice-so-a-family-in-can-move-a-child-out-",
+      "key": "outline-local.stand.i-m-for-school-choice-with-public-dollars-following-the-child-so",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll vote for school choice so a family in {realm-name} can move a child out of a bad fit without going broke.",
+      "text": "I'm for school choice, with public dollars following the child, so a family in {realm-name} can move a child out of a bad fit without going broke.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7224,7 +7224,7 @@
       "key": "outline-local.stand.a-voucher-that-falls-short-of-private-tuition-doesn-t-help-worki",
       "move": "stand",
       "kind": "spoken",
-      "text": "A voucher that falls short of private tuition doesn't help working families in {realm-name}; it subsidizes folks already enrolled.",
+      "text": "A voucher that falls short of private tuition doesn't help working families in {realm-name}, and it mostly ends up helping families already paying for private school.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7260,10 +7260,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.public-schools-are-the-heart-of-small-towns-in-and-i-won-t-vote-",
+      "key": "outline-local.stand.public-schools-are-the-heart-of-and-i-won-t-support-siphoning-th",
       "move": "stand",
       "kind": "spoken",
-      "text": "Public schools are the heart of small towns in {realm-name}, and I won't vote to siphon their budgets to private academies.",
+      "text": "Public schools are the heart of {realm-name}, and I won't support siphoning their budgets off to private academies.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7383,10 +7383,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.before-anyone-talks-about-vouchers-in-let-s-fully-fund-our-publi",
+      "key": "outline-local.stand.before-anyone-talks-about-vouchers-in-let-s-make-sure-our-public",
       "move": "stand",
       "kind": "spoken",
-      "text": "Before anyone talks about vouchers in {realm-name}, let's fully fund our public classrooms and hire the teachers we're short.",
+      "text": "Before anyone talks about vouchers in {realm-name}, let's make sure our public classrooms have every dollar and every teacher they need.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7425,10 +7425,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.once-public-money-goes-to-private-schools-in-the-state-loses-tra",
+      "key": "outline-local.stand.once-public-money-goes-to-private-schools-in-taxpayers-lose-trac",
       "move": "stand",
       "kind": "spoken",
-      "text": "Once public money goes to private schools in {realm-name}, the state loses track of how those dollars are spent.",
+      "text": "Once public money goes to private schools in {realm-name}, taxpayers lose track of how those dollars are spent.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7545,10 +7545,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-for-letting-medicare-bargain-down-prescription-costs-so-reti",
+      "key": "outline-local.stand.i-m-for-letting-medicare-bargain-down-prescription-costs-so-no-r",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm for letting Medicare bargain down prescription costs so retired neighbors in {realm-name} stop skipping doses to stretch a refill.",
+      "text": "I'm for letting Medicare bargain down prescription costs so no retired neighbor in {realm-name} has to skip doses to stretch a refill.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7710,10 +7710,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.federal-price-setting-on-medicines-risks-slowing-down-the-resear",
+      "key": "outline-local.stand.federal-price-setting-in-medicare-risks-slowing-down-the-researc",
       "move": "stand",
       "kind": "spoken",
-      "text": "Federal price setting on medicines risks slowing down the research that brings new treatments to clinics in {realm-name}.",
+      "text": "Federal price setting in Medicare risks slowing down the research that brings new treatments to patients in {realm-name}.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7749,10 +7749,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-against-washington-setting-medicare-drug-prices-speeding-up-",
+      "key": "outline-local.stand.i-m-against-washington-setting-medicare-drug-prices-because-spee",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against Washington setting Medicare drug prices; speeding up generic approvals lowers costs in {realm-name} without choking innovation.",
+      "text": "I'm against Washington setting Medicare drug prices, because speeding up generic approvals can lower costs in {realm-name} without choking innovation.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7833,10 +7833,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.we-can-lower-pharmacy-bills-in-by-tackling-patent-delays-and-mid",
+      "key": "outline-local.stand.washington-can-lower-pharmacy-bills-in-by-stopping-patent-games",
       "move": "stand",
       "kind": "spoken",
-      "text": "We can lower pharmacy bills in {realm-name} by tackling patent delays and middlemen instead of putting federal officials in charge of prices.",
+      "text": "Washington can lower pharmacy bills in {realm-name} by stopping patent games that hold back generics and reining in middlemen, not by setting Medicare drug prices.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7917,10 +7917,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-won-t-vote-for-federal-drug-price-controls-that-shift-costs-on",
+      "key": "outline-local.stand.i-m-against-medicare-price-controls-that-could-shift-costs-onto",
       "move": "stand",
       "kind": "spoken",
-      "text": "I won't vote for federal drug price controls that shift costs onto private plans held by working families in {realm-name}.",
+      "text": "I'm against Medicare price controls that could shift costs onto the private plans working families in {realm-name} depend on.",
       "uses": [
         {
           "subject": "campaign-speech",

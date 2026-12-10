@@ -5697,10 +5697,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.kids-in-shouldn-t-sit-in-a-parking-lot-to-finish-homework-public",
+      "key": "outline-theme.stand.no-kid-in-should-have-to-sit-in-a-parking-lot-to-finish-homework",
       "move": "stand",
       "kind": "spoken",
-      "text": "Kids in {realm-name} shouldn't sit in a parking lot to finish homework; public broadband puts every home online.",
+      "text": "No kid in {realm-name} should have to sit in a parking lot to finish homework, and public broadband can put every home online.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -5812,10 +5812,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.private-fiber-and-wireless-crews-are-already-expanding-across-so",
+      "key": "outline-theme.stand.private-fiber-and-wireless-companies-can-expand-across-with-thei",
       "move": "stand",
       "kind": "spoken",
-      "text": "Private fiber and wireless crews are already expanding across {realm-name}, so taxpayers shouldn't shoulder a public network.",
+      "text": "Private fiber and wireless companies can expand across {realm-name} with their own money, so taxpayers shouldn't shoulder a public network.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -5843,10 +5843,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-oppose-building-public-broadband-in-because-towns-end-up-carry",
+      "key": "outline-theme.stand.i-oppose-building-public-broadband-in-because-taxpayers-end-up-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "I oppose building public broadband in {realm-name} because towns end up carrying the debt while technology moves on.",
+      "text": "I oppose building public broadband in {realm-name} because taxpayers end up carrying the debt while the technology moves on.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -5961,10 +5961,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-m-against-a-state-run-internet-network-targeted-grants-reach-u",
+      "key": "outline-theme.stand.i-m-against-a-government-run-internet-network-because-targeted-g",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against a state-run internet network; targeted grants reach unserved homes in {realm-name} faster and with less risk.",
+      "text": "I'm against a government-run internet network, because targeted grants can reach any home in {realm-name} still without service faster and with less risk.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6023,10 +6023,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.classrooms-across-have-empty-desks-at-the-front-of-the-room-and-",
+      "key": "outline-theme.stand.when-a-classroom-in-has-no-full-time-teacher-at-the-front-of-the",
       "move": "stand",
       "kind": "spoken",
-      "text": "Classrooms across {realm-name} have empty desks at the front of the room, and raising starting teacher pay fills them.",
+      "text": "When a classroom in {realm-name} has no full-time teacher at the front of the room, our kids lose, and raising starting teacher pay helps fill those jobs.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6054,10 +6054,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.you-used-to-be-able-to-raise-a-family-on-a-teacher-s-paycheck-in",
+      "key": "outline-theme.stand.anyone-who-teaches-in-ought-to-be-able-to-raise-a-family-on-that",
       "move": "stand",
       "kind": "spoken",
-      "text": "You used to be able to raise a family on a teacher's paycheck in {realm-name}, and I want to bring that back.",
+      "text": "Anyone who teaches in {realm-name} ought to be able to raise a family on that paycheck, and raising the minimum teacher salary is how we get there.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6110,10 +6110,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.principals-in-keep-watching-good-teachers-leave-for-better-pay-e",
+      "key": "outline-theme.stand.no-principal-in-should-have-to-watch-a-good-teacher-walk-out-for",
       "move": "stand",
       "kind": "spoken",
-      "text": "Principals in {realm-name} keep watching good teachers leave for better pay elsewhere, so I'm backing a higher pay floor.",
+      "text": "No principal in {realm-name} should have to watch a good teacher walk out for better pay, so I'm backing a higher pay floor.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6144,7 +6144,7 @@
       "key": "outline-theme.stand.paying-teachers-in-what-the-work-is-worth-isn-t-a-luxury-it-s-ho",
       "move": "stand",
       "kind": "spoken",
-      "text": "Paying teachers in {realm-name} what the work is worth isn't a luxury; it's how we keep steady adults with our kids.",
+      "text": "Paying teachers in {realm-name} what the work is worth isn't a luxury. It's how we keep steady, caring adults in front of our kids.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6172,10 +6172,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-single-statewide-pay-floor-treats-every-district-in-alike-even",
+      "key": "outline-theme.stand.a-single-teacher-pay-floor-for-all-of-treats-every-school-alike",
       "move": "stand",
       "kind": "spoken",
-      "text": "A single statewide pay floor treats every district in {realm-name} alike, even when small rural budgets can't absorb it.",
+      "text": "A single teacher pay floor for all of {realm-name} treats every school alike, even where tight budgets can't absorb it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6203,10 +6203,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.school-spending-in-has-climbed-for-years-while-reading-and-math-",
+      "key": "outline-theme.stand.more-money-alone-doesn-t-guarantee-better-reading-and-math-in-so",
       "move": "stand",
       "kind": "spoken",
-      "text": "School spending in {realm-name} has climbed for years while reading and math lagged, so a blanket pay mandate isn't my answer.",
+      "text": "More money alone doesn't guarantee better reading and math in {realm-name}, so a blanket teacher pay mandate isn't my answer.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6231,10 +6231,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.local-school-boards-in-know-their-classrooms-and-their-tax-base-",
+      "key": "outline-theme.stand.the-people-closest-to-our-schools-in-know-their-classrooms-and-b",
       "move": "stand",
       "kind": "spoken",
-      "text": "Local school boards in {realm-name} know their classrooms and their tax base best, and they should set teacher pay.",
+      "text": "The people closest to our schools in {realm-name} know their classrooms and budgets best, and they should set teacher pay, not a single mandated minimum.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6259,10 +6259,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-oppose-a-statewide-minimum-salary-because-districts-would-end-",
+      "key": "outline-theme.stand.i-oppose-a-mandated-minimum-teacher-salary-because-schools-in-co",
       "move": "stand",
       "kind": "spoken",
-      "text": "I oppose a statewide minimum salary because districts in {realm-name} would end up cutting aides or bus routes to cover payroll.",
+      "text": "I oppose a mandated minimum teacher salary because schools in {realm-name} could end up cutting aides or bus routes to cover payroll.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6290,10 +6290,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.rewarding-strong-teaching-matters-more-than-raising-every-starti",
+      "key": "outline-theme.stand.rewarding-strong-teaching-does-more-for-kids-in-than-raising-the",
       "move": "stand",
       "kind": "spoken",
-      "text": "Rewarding strong teaching matters more than raising every starting check in {realm-name} regardless of results.",
+      "text": "Rewarding strong teaching does more for kids in {realm-name} than raising the minimum teacher salary for everyone, regardless of results.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6321,10 +6321,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.before-locks-in-a-higher-salary-mandate-we-need-to-look-at-why-s",
+      "key": "outline-theme.stand.before-locks-in-a-higher-teacher-salary-mandate-we-need-to-make",
       "move": "stand",
       "kind": "spoken",
-      "text": "Before {realm-name} locks in a higher salary mandate, we need to look at why school dollars aren't reaching classrooms now.",
+      "text": "Before {realm-name} locks in a higher teacher salary mandate, we need to make sure the school dollars we already spend are reaching classrooms.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6386,7 +6386,7 @@
       "key": "outline-theme.stand.when-a-child-is-struggling-or-bullied-in-working-parents-deserve",
       "move": "stand",
       "kind": "spoken",
-      "text": "When a child is struggling or bullied in {realm-name}, working parents deserve the same option wealthy families already have.",
+      "text": "When a child is struggling or bullied in {realm-name}, working parents deserve help paying for the private school option wealthy families already have.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6588,10 +6588,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.in-rural-parts-of-there-isn-t-even-a-private-school-nearby-yet-l",
+      "key": "outline-theme.stand.for-families-who-live-far-from-any-private-school-in-vouchers-do",
       "move": "stand",
       "kind": "spoken",
-      "text": "In rural parts of {realm-name} there isn't even a private school nearby, yet local districts would still lose funding.",
+      "text": "For families who live far from any private school in {realm-name}, vouchers do nothing, yet public schools still lose funding.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6678,10 +6678,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.instead-of-draining-money-into-vouchers-should-fix-class-sizes-a",
+      "key": "outline-theme.stand.instead-of-pouring-money-into-vouchers-should-put-it-into-smalle",
       "move": "stand",
       "kind": "spoken",
-      "text": "Instead of draining money into vouchers, {realm-name} should fix class sizes and special education in our public schools.",
+      "text": "Instead of pouring money into vouchers, {realm-name} should put it into smaller classes and stronger special education in our public schools.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6709,10 +6709,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.seniors-across-shouldn-t-split-pills-at-the-kitchen-table-while-",
+      "key": "outline-theme.stand.seniors-across-shouldn-t-have-to-split-pills-at-the-kitchen-tabl",
       "move": "stand",
       "kind": "spoken",
-      "text": "Seniors across {nation} shouldn't split pills at the kitchen table while Medicare is barred from bargaining for lower drug prices.",
+      "text": "Seniors across {nation} shouldn't have to split pills at the kitchen table when Medicare could bargain for lower drug prices.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6751,10 +6751,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.if-the-veterans-administration-can-bargain-down-prescription-pri",
+      "key": "outline-theme.stand.if-other-government-health-programs-can-bargain-down-prescriptio",
       "move": "stand",
       "kind": "spoken",
-      "text": "If the Veterans Administration can bargain down prescription prices, Medicare ought to do the same for seniors across {nation}.",
+      "text": "If other government health programs can bargain down prescription prices, Medicare ought to do the same for seniors across {nation}.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6793,10 +6793,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-handful-of-brand-name-drugs-drive-most-medicare-pharmacy-bills",
+      "key": "outline-theme.stand.when-a-handful-of-brand-name-drugs-can-run-up-medicare-s-bill-an",
       "move": "stand",
       "kind": "spoken",
-      "text": "A handful of brand-name drugs drive most Medicare pharmacy bills in {nation}, and it's time we sat down and bargained.",
+      "text": "When a handful of brand-name drugs can run up Medicare's bill, and taxpayers across {nation} cover it, it's time Medicare sat down and bargained.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6832,10 +6832,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.people-across-pay-far-more-at-the-pharmacy-than-patients-abroad-",
+      "key": "outline-theme.stand.families-across-feel-every-drug-price-hike-at-the-pharmacy-count",
       "move": "stand",
       "kind": "spoken",
-      "text": "People across {nation} pay far more at the pharmacy than patients abroad for the exact same medicine, and that has to change.",
+      "text": "Families across {nation} feel every drug price hike at the pharmacy counter, and letting Medicare bargain is how we push those prices down.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6913,10 +6913,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.no-retired-worker-in-should-choose-between-heart-medicine-and-gr",
+      "key": "outline-theme.stand.no-retired-worker-in-should-have-to-choose-between-heart-medicin",
       "move": "stand",
       "kind": "spoken",
-      "text": "No retired worker in {nation} should choose between heart medicine and groceries when Medicare has the buying power to lower prices.",
+      "text": "No retired worker in {nation} should have to choose between heart medicine and groceries when Medicare has the buying power to lower prices.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6991,10 +6991,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-oppose-government-price-setting-in-medicare-faster-generic-com",
+      "key": "outline-theme.stand.i-oppose-government-price-setting-in-medicare-because-faster-gen",
       "move": "stand",
       "kind": "spoken",
-      "text": "I oppose government price setting in Medicare; faster generic competition brings pharmacy bills down across {nation} without stalling new drugs.",
+      "text": "I oppose government price setting in Medicare, because faster generic competition can bring pharmacy bills down across {nation} without stalling new drugs.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7117,10 +7117,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.we-should-clear-the-backlog-of-generic-drugs-and-rein-in-middlem",
+      "key": "outline-theme.stand.we-should-speed-up-generic-drug-approvals-and-rein-in-middlemen",
       "move": "stand",
       "kind": "spoken",
-      "text": "We should clear the backlog of generic drugs and rein in middlemen instead of letting federal officials set prices across {nation}.",
+      "text": "We should speed up generic drug approvals and rein in middlemen instead of letting federal officials set Medicare drug prices across {nation}.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7159,10 +7159,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-won-t-back-federal-drug-price-mandates-that-could-leave-senior",
+      "key": "outline-theme.stand.i-won-t-back-federal-price-setting-in-medicare-that-could-leave",
       "move": "stand",
       "kind": "spoken",
-      "text": "I won't back federal drug price mandates that could leave seniors in {nation} with fewer choices on their plan lists.",
+      "text": "I won't back federal price setting in Medicare that could leave seniors in {nation} with fewer medicines covered by their plans.",
       "uses": [
         {
           "subject": "inaugural",
