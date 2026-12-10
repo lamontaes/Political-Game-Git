@@ -22,7 +22,7 @@ root: design-director-on-core2
 
 **Cause.** Found in code: src/core2/modules/constituent-cases.ts problemOf (line 139) returns only looking-for-work or paid-under-minimum-wage (the Problem type, line 42); resolve (line 604) sends any other helped case to a workforce-office referral; the eviction and sick variants read the housing cases table and careNeedOf by household in src/director/arc-variant.ts (lines 415 and 459), not from a case.
 
-**Fix.** Add the problems behind-on-rent (an open housing notice on the person's household, the housing cases table) and caring-for-someone-ill (careNeedOf over the household, src/core2/modules/health.ts) to problemOf and Problem, with their entries in src/core2/data/constituent-cases/problem-questions.json. In resolve, make help do what the problem needs through the engine that owns it (the housing engine's counsel and rent assistance for rent, the health engine for care) and never send these two to the workforce office. Have the two variants play from the case row. Resolve the stand-in in src/director/data/stopgaps.json. Cost: the check runs at office hours over residents with open notices or cases only, not over everyone.
+**Fix.** Add the problems behind-on-rent (an open housing notice on the person's household, the housing cases table) and caring-for-someone-ill (careNeedOf over the household, src/core2/modules/health.ts) to problemOf and Problem, with their entries in src/core2/data/constituent-cases/problem-questions.json. In resolve, make help do what the problem needs through the engine that owns it (the housing engine's counsel and rent assistance for rent, the health engine for care) and never send these two to the workforce office. Have the two variants play from the case row. Resolve the stand-in in src/core2/data/stopgaps/story.json. Cost: the check runs at office hours over residents with open notices or cases only, not over everyone.
 
 **Time box.** 6 hours for one Opus session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
@@ -32,4 +32,4 @@ root: design-director-on-core2
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/constituent-cases.ts, src/core2/data/constituent-cases/problem-questions.json, src/director/arc-variant.ts, src/director/data/arc-variants.json, src/core2/modules/housing.ts, src/core2/modules/health.ts, src/director/data/stopgaps.json
+**Files.** src/core2/modules/constituent-cases.ts, src/core2/data/constituent-cases/problem-questions.json, src/director/arc-variant.ts, src/director/data/arc-variants.json, src/core2/modules/housing.ts, src/core2/modules/health.ts, src/core2/data/stopgaps/story.json

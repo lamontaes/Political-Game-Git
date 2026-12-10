@@ -18,6 +18,7 @@
  * test, the first council member with a job of their own).
  */
 import { expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { DevMode } from "../../../src/bench/dev-mode";
 import personDay from "../../../src/bench/dev-views/person-day";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -54,7 +55,7 @@ it("an official's sittings and post fill their day, once, and not a day they sta
   const api = coreAPI(core);
   const seat = townSeats(api).find(
     (r) =>
-      r.office.level === "state" &&
+      r.office.kind === "legislature-upper" &&
       bodyOf(api, r.office.id) &&
       members(api, r.office.id).length >= 3 &&
       members(api, r.office.id).every((t) => t.personId),
@@ -109,7 +110,7 @@ it("an official's sittings and post fill their day, once, and not a day they sta
   // Their day adds up: the office, their free time and the sleep the day
   // keeps back come to the day's hours, never more.
   const dayHours = api.parameter("hoursPerDay");
-  const sleep = api.parameter(core.data.work!.sleepReserveParameter);
+  const sleep = sleepHoursOf(core, senator);
   for (const [date, row] of day) {
     expect(
       (row.senator.work + row.senator.free) / hour +
@@ -137,7 +138,7 @@ it("an official's sittings and post fill their day, once, and not a day they sta
   expect(
     (council.work + council.free) / hour +
       left.get(`${COUNCIL_DAY}:${COUNCIL_MEMBER}`)! +
-      sleep,
+      sleepHoursOf(core, COUNCIL_MEMBER),
   ).toBeCloseTo(dayHours, 6);
   // Dev mode's Day view (dev-views/person-day.ts) shows the same day: on Friday the 14th, a
   // district day, the senator's minutes at work are the post's, and the

@@ -17,11 +17,11 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   authorizationMeasure,
-  fullFacts,
   participationShift,
   UNDOCUMENTED,
   US_BORN,
 } from "../../../src/core2/jobs-web";
+import { fullFacts } from "../../../src/core2/labor-facts";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { appliedOn } from "../../../src/core2/law-reach/applied";
 import { advanceCore } from "../../../src/core2/life";
@@ -55,7 +55,7 @@ function lowestLevel(api: CoreAPI) {
 
 describe("local immigration enforcement reaches workers' pull to work", () => {
   it(
-    `an unauthorized worker takes the undocumented effect and a citizen the U.S.-born one (seed ${seed}) (just like today: needs the state's real immigration laws)`,
+    `an unauthorized worker takes the undocumented effect and a citizen the U.S.-born one (seed ${seed})`,
     { timeout: 900_000 },
     () => {
       const bookkeeping = setBookkeeping(false);
@@ -66,7 +66,6 @@ describe("local immigration enforcement reaches workers' pull to work", () => {
           const build = () =>
             buildBenchWorld(drawn.seed, gameStartDate(), {
               twoLevel: true,
-              settings: { history: "today" },
               placeKey: drawn.key,
             }).core as CoreState;
           const lawWorld = build();

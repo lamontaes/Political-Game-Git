@@ -110,13 +110,7 @@ it(`every active opening law has a reversal bill: ${place.name}, replay ${replay
     const routes: unknown[] = [];
     const missing: unknown[] = [];
     for (const row of opening.filter((row) => active.has(row.id))) {
-      // Existing production route: the policy writes an authority enactment,
-      // read by the local-wage permission rule. Check both the policy row
-      // and that permission consumer; the old numeric row is historical.
-      const key =
-        row.series === "local-minimum-wage-authority"
-          ? "us-policy-positions:labor-workforce.local-minimum-wage-authority"
-          : row.series;
+      const key = row.series;
       const candidates = menus.filter((body) =>
         row.level === "federal"
           ? body.level === "federal"

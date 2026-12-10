@@ -141,7 +141,7 @@ const prices = (core: CoreState) =>
   new Map(
     [...core.finance.businesses].map(([id, book]) => [
       id,
-      book.price / book.anchorPrice,
+      { price: book.price / book.anchorPrice, kind: book.kindId },
     ]),
   );
 
@@ -149,9 +149,24 @@ describe(`prices and place services take the web's factor (${place.name}, seed $
   it("a business's own price follows the factor on household prices", () => {
     const a = play({}, 120, prices);
     const b = play({ "household.prices": 1.05 }, 120, prices);
+    // A dearer town can draw a new seller of the same kind, who splits that
+    // kind's buyers, and a seller who loses half its buyers cuts its price.
+    // That is competition, not the factor, so a business is compared only
+    // where its kind has the same number of sellers in both worlds (owner,
+    // Dec 8, 2026: "Yes, change and merge").
+    const sellers = (run: Map<string, { kind: string }>) => {
+      const count = new Map<string, number>();
+      for (const { kind } of run.values())
+        count.set(kind, (count.get(kind) ?? 0) + 1);
+      return count;
+    };
+    const before = sellers(a),
+      after = sellers(b);
     const ratios = [...b]
-      .filter(([id]) => a.has(id))
-      .map(([id, price]) => price / a.get(id)!);
+      .filter(
+        ([id, { kind }]) => a.has(id) && before.get(kind) === after.get(kind),
+      )
+      .map(([id, { price }]) => price / a.get(id)!.price);
     expect(ratios.length).toBeGreaterThan(0);
     const reviewed = ratios.filter((r) => Math.abs(r - 1) > 1e-9);
     expect(reviewed.length).toBeGreaterThan(0);
@@ -216,10 +231,22 @@ describe(`prices and place services take the web's factor (${place.name}, seed $
       value: 2,
       replacesFuelTax: true,
     } as const;
-    const flat = monthlyChange(rule, 1, 2, worldGoods(seed).goods, {});
-    const more = monthlyChange(rule, 1, 2, worldGoods(seed).goods, {
-      miles: 1.1,
-    });
+    const flat = monthlyChange(
+      rule,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {},
+    );
+    const more = monthlyChange(
+      rule,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {
+        miles: 1.1,
+      },
+    );
     expect(more.payMinor).toBeCloseTo(flat.payMinor * 1.1, 6);
     expect(more.refundMinor).toBeCloseTo(flat.refundMinor * 1.1, 6);
     // In a played stretch the same households are billed in proportion.
@@ -232,17 +259,41 @@ describe(`prices and place services take the web's factor (${place.name}, seed $
 
   it("a fare-free price takes the extra trips for free and refunds only the old trips", () => {
     const rule = { good: "transit-fare", kind: "price", value: 0 } as const;
-    const whole = monthlyChange(rule, 1, 2, worldGoods(seed).goods, {});
-    const more = monthlyChange(rule, 1, 2, worldGoods(seed).goods, {
-      trips: 1.4,
-    });
+    const whole = monthlyChange(
+      rule,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {},
+    );
+    const more = monthlyChange(
+      rule,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {
+        trips: 1.4,
+      },
+    );
     expect(more.refundMinor).toBe(whole.refundMinor);
     expect(more.payMinor).toBe(0);
     const offer = { good: "broadband", kind: "offer", value: 1000 } as const;
-    const flat = monthlyChange(offer, 1, 2, worldGoods(seed).goods, {});
-    const wider = monthlyChange(offer, 1, 2, worldGoods(seed).goods, {
-      subscribe: 1.05,
-    });
+    const flat = monthlyChange(
+      offer,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {},
+    );
+    const wider = monthlyChange(
+      offer,
+      1,
+      2,
+      worldGoods(seed, "2026-01-01").goods,
+      {
+        subscribe: 1.05,
+      },
+    );
     expect(wider.payMinor).toBeGreaterThan(flat.payMinor);
     expect(wider.refundMinor).toBe(flat.refundMinor);
   });

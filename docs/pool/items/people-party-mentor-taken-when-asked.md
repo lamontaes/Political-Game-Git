@@ -34,6 +34,6 @@ checked: account lead 2026-11-14
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/parties.ts, src/core2/modules/candidacy.ts, src/director/circumstance.ts, src/director/data/circumstances.json, src/director/data/stopgaps.json
+**Files.** src/core2/modules/parties.ts, src/core2/modules/candidacy.ts, src/director/circumstance.ts, src/director/data/circumstances.json, src/core2/data/stopgaps/words.json
 
 **Notes.**

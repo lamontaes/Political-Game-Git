@@ -26,14 +26,14 @@ import {
   type LineRule,
   type LineRulesFile,
   type RulePiece,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import {
   gradeNotesOf,
   readingOf,
   type GradeRow,
   type NotesNotRulesFile,
   type RulingsReadFile,
-} from "../../../src/english/rulings-read";
+} from "../../../scripts/english/rulings-read";
 
 const piece = (
   key: string,
@@ -289,7 +289,7 @@ describe("a judged rule reads its saved verdicts", () => {
   const said = () =>
     storesSaying("a", "A vague line.", [["b", "A fine line."]]);
 
-  it("an enforced rule pulls the line judged bad and counts lines judged, bad and waiting", () => {
+  it("an enforced rule breaks the line judged bad and counts lines judged, bad and waiting", () => {
     const run = runRules(
       [judged],
       [...lines(), piece("c", "Not judged yet.")],
@@ -297,7 +297,7 @@ describe("a judged rule reads its saved verdicts", () => {
       {},
       said(),
     );
-    expect(run.pulled).toEqual({ a: ["r1"] });
+    expect(run.broken).toEqual({ a: ["r1"] });
     expect(run.perRule.r1!.verdicts).toEqual({ judged: 2, bad: 1, waiting: 1 });
     expect(run.awaitingVerdict).toEqual({ r1: 1 });
     process.stdout.write(
@@ -305,7 +305,7 @@ describe("a judged rule reads its saved verdicts", () => {
     );
   });
 
-  it("a sample rule lists the line and pulls nothing", () => {
+  it("a sample rule lists the line and breaks nothing", () => {
     const run = runRules(
       [{ ...judged, status: "sample" }],
       lines(),
@@ -313,15 +313,15 @@ describe("a judged rule reads its saved verdicts", () => {
       {},
       said(),
     );
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.sample).toEqual({ a: ["r1"] });
   });
 
   it("a line nobody has judged passes, plays and is counted as waiting", () => {
     const run = runRules([judged], lines(), NO_GRADES, {}, new Map());
-    expect(run.pulled).toEqual({});
-    expect(run.waiting).toEqual({});
-    expect(run.totals.playableAfter).toBe(2);
+    expect(run.broken).toEqual({});
+    expect(run.rewrite).toEqual({});
+    expect(run.totals.broken).toBe(0);
     expect(run.perRule.r1!.verdicts).toEqual({ judged: 0, bad: 0, waiting: 2 });
   });
 
@@ -333,7 +333,7 @@ describe("a judged rule reads its saved verdicts", () => {
       {},
       said(),
     );
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.awaitingVerdict).toEqual({});
     expect(run.perRule.r1!.verdicts!.bad).toBe(1);
   });
@@ -346,11 +346,11 @@ describe("a judged rule reads its saved verdicts", () => {
       {},
       said(),
     );
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.perRule.r1!.verdicts).toEqual({ judged: 1, bad: 0, waiting: 1 });
   });
 
-  it("never pulls a line he graded good, and lists the conflict", () => {
+  it("never holds a line he graded good against a rule, and lists the conflict", () => {
     const ledger: PartGradeLedger = {
       ...NO_GRADES,
       parts: {
@@ -365,11 +365,13 @@ describe("a judged rule reads its saved verdicts", () => {
       },
     };
     const run = runRules([judged], lines(), ledger, {}, said());
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.conflicts).toEqual([{ key: "a", rule: "r1" }]);
   });
 
-  it("never leaves a spot with no line: the only line there waits", () => {
+  // The only line in its spot still breaks the rule, and the run says so:
+  // the spot needs a replacement written, not only a deletion (owner, Dec 2).
+  it("names the only line in a spot, and the spot, when it breaks a rule", () => {
     const run = runRules(
       [judged],
       [piece("a", "A vague line.")],
@@ -377,15 +379,15 @@ describe("a judged rule reads its saved verdicts", () => {
       {},
       storesSaying("a", "A vague line."),
     );
-    expect(run.pulled).toEqual({});
-    expect(run.waiting).toEqual({ a: ["r1"] });
-    expect(run.totals.spotsMadeSilent).toBe(0);
+    expect(run.broken).toEqual({ a: ["r1"] });
+    expect(run.rewrite).toEqual({});
+    expect(run.totals.spotsAllBroken).toBe(1);
   });
 
   it("a rule about a set or an exchange flags no single line (part 3 keys those)", () => {
     const set = rule({ test: { kind: "judged" }, judges: "set" });
     const run = runRules([set], lines(), NO_GRADES, {}, said());
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.perRule.r1!.verdicts).toBeUndefined();
   });
 });
@@ -402,25 +404,27 @@ describe("the count of lines waiting for a verdict only falls", () => {
 describe("the run", () => {
   const bad = rule({ test: { kind: "phrases", phrases: ["bad"] } });
 
-  it("pulls a flagged piece when its spot keeps a line that breaks nothing", () => {
+  it("names a flagged piece, whatever else its spot holds", () => {
     const run = runRules(
       [bad],
       [piece("a", "A bad line."), piece("b", "A fine line.")],
       NO_GRADES,
     );
-    expect(run.pulled).toEqual({ a: ["r1"] });
-    expect(run.waiting).toEqual({});
-    expect(run.totals.playableBefore).toBe(2);
-    expect(run.totals.playableAfter).toBe(1);
-    expect(run.totals.spotsMadeSilent).toBe(0);
+    expect(run.broken).toEqual({ a: ["r1"] });
+    expect(run.rewrite).toEqual({});
+    expect(run.totals.pieces).toBe(2);
+    expect(run.totals.broken).toBe(1);
+    expect(run.totals.spotsAllBroken).toBe(0);
   });
 
-  it("leaves a flagged piece waiting when pulling it would silence a spot", () => {
+  // Before Dec 2 the only line in a spot was left in and filtered. Now it is
+  // named like any other, and the spot is named too, because that spot needs a
+  // line written before the bad one goes.
+  it("names the only piece in a spot, and the spot, when it breaks a rule", () => {
     const run = runRules([bad], [piece("a", "A bad line.")], NO_GRADES);
-    expect(run.pulled).toEqual({});
-    expect(run.waiting).toEqual({ a: ["r1"] });
-    expect(run.totals.spotsLeftWithOnlyWaiting).toBe(1);
-    expect(run.totals.playableAfter).toBe(1);
+    expect(run.broken).toEqual({ a: ["r1"] });
+    expect(run.rewrite).toEqual({});
+    expect(run.totals.spotsAllBroken).toBe(1);
   });
 
   it("is the same whatever order the pieces come in", () => {
@@ -454,18 +458,18 @@ describe("the run", () => {
       ledger,
     );
     expect(gradedGood("a", ledger)).toBe(true);
-    expect(run.pulled).toEqual({});
-    expect(run.waiting).toEqual({});
+    expect(run.broken).toEqual({});
+    expect(run.rewrite).toEqual({});
     expect(run.conflicts).toEqual([{ key: "a", rule: "r1" }]);
   });
 
-  it("lists what a sample rule flags and pulls nothing for it", () => {
+  it("lists what a sample rule flags and breaks nothing for it", () => {
     const run = runRules(
       [{ ...bad, status: "sample" }],
       [piece("a", "A bad line."), piece("b", "A fine line.")],
       NO_GRADES,
     );
-    expect(run.pulled).toEqual({});
+    expect(run.broken).toEqual({});
     expect(run.sample).toEqual({ a: ["r1"] });
   });
 
@@ -475,10 +479,10 @@ describe("the run", () => {
       [piece("a", "A bad line."), piece("b", "A fine line.")],
       NO_GRADES,
     );
-    // An enforced rule would pull "a" here, because "b" serves the same spot.
-    expect(run.pulled).toEqual({});
-    expect(run.waiting).toEqual({ a: ["r1"] });
-    expect(run.totals.playableAfter).toBe(run.totals.playableBefore);
+    // An enforced rule would break "a" here and fail the build.
+    expect(run.broken).toEqual({});
+    expect(run.rewrite).toEqual({ a: ["r1"] });
+    expect(run.totals.broken).toBe(0);
   });
 
   it("identifies a spot by what the pickers match on", () => {

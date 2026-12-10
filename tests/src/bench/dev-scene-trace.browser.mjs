@@ -2,12 +2,13 @@
 // Dev mode's scene trace in a played life (src/bench/dev-views/scene-trace.ts): a new life at Sheridan
 // WY (5669845), seed 7, dev mode on, the Calendar's dev panels. The panel lists every scene the
 // director stages with its staged count, opens one scene's lines with the register's tie class, and
-// names the scene dev mode cannot cause. Run against a fresh bench:
+// names the scene dev mode cannot cause; forcing a scene names the board's verdict and opens the
+// board for that day with the room and every candidate. Run against a fresh bench:
 //   node tests/src/bench/dev-scene-trace.browser.mjs [screenshot.png]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { devModeOn } from "../../support/dev-setup.mjs";
-import { playOpening } from "../../support/start-life.mjs";
+import { startLife } from "../../support/start-life.mjs";
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? undefined,
@@ -23,17 +24,8 @@ try {
     url.searchParams.set("placeKey", "5669845");
     return route.continue({ url: url.toString() });
   });
-  const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
-  await ready;
-  const made = page.waitForResponse(
-    (r) => new URL(r.url()).pathname === "/api/newlife",
-    { timeout: 300000 },
-  );
-  await page.locator("#new-life").click();
-  await page.locator("#new-advanced").click();
-  await page.locator("#new-world").click();
-  await playOpening(page, (await (await made).json()).sceneMomentId ?? null);
+  // The one way a browser check starts a life: the card is waited for, then the opening is played.
+  await startLife(page, { fresh: true });
   await devModeOn(page);
   await page
     .locator('[data-tab="calendar"]')
@@ -78,7 +70,17 @@ try {
     .waitFor({ timeout: 120000 });
   const said = await back.locator("button").innerText();
   console.log(`return: ${said}`);
-  assert.match(said, /not a played scene; (Staged on the next day|Written)/);
+  assert.match(
+    said,
+    /not a played scene; The board (staged it|held it back|never weighed)/,
+  );
+  // The board for the forced day opens with the room and every candidate, the forced cause among them.
+  const board = panel.locator(".dev-scene-board");
+  await board.locator(".dev-board-room").waitFor();
+  console.log("Board:", await board.locator(".dev-board-room").innerText());
+  const rows = await board.locator(".dev-board-row").allInnerTexts();
+  for (const row of rows) console.log(" -", row.replace(/\n/g, " | "));
+  assert.ok(rows.some((row) => row.includes("dev-force:return:")));
   await panel.locator(".dev-scene-moments summary").click();
   console.log(
     "Staged:",

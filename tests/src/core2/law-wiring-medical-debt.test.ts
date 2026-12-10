@@ -726,7 +726,6 @@ function drawWorld(attempt: number) {
     build: () =>
       buildBenchWorld(drawn.seed, gameStartDate(), {
         twoLevel: true,
-        settings: { history: "today" },
         placeKey: drawn.key,
       }).core,
   };
@@ -740,7 +739,7 @@ const log = (line: string) =>
   process.stderr.write(`LOG medical-debt ${line}\n`);
 
 describe("medical bills and medical debt in a played world", () => {
-  it("the expansion's medical-debt link is researched and runs from the law (just like today: needs the state's real medical-debt and Medicaid laws)", () => {
+  it("the expansion's medical-debt link is researched and runs from the law", () => {
     const row = WEB_LINKS.find((link) => link.key === TWIN_LINK)!;
     expect(row.from).toBe(`law:${EXPAND}`);
     expect(row.to).toBe("finance.medical-debt-in-collections");
@@ -748,7 +747,7 @@ describe("medical bills and medical debt in a played world", () => {
   });
 
   it(
-    `(a) a household with a serious illness under way pays more for its month than a healthy one (MEDICAL_DEBT_SEED=${SEED}) (just like today: needs the state's real medical-debt and Medicaid laws)`,
+    `(a) a household with a serious illness under way pays more for its month than a healthy one (MEDICAL_DEBT_SEED=${SEED})`,
     { timeout: 7_200_000 },
     () =>
       traced(() => {
@@ -843,7 +842,7 @@ describe("medical bills and medical debt in a played world", () => {
   );
 
   it(
-    `(b) the expansion shrinks a low-income household's medical debt (MEDICAL_DEBT_SEED=${SEED}) (just like today: needs the state's real medical-debt and Medicaid laws)`,
+    `(b) the expansion shrinks a low-income household's medical debt (MEDICAL_DEBT_SEED=${SEED})`,
     { timeout: 3_600_000 },
     () =>
       traced(() => {
@@ -982,12 +981,22 @@ describe("medical bills and medical debt in a played world", () => {
             const billedIn = (rows: readonly MedicalBillRow[]) =>
               new Set(townFull(rows).map((row) => row.householdId));
             const twinBilled = billedIn(inTwin.rows);
+            // A household billed in the town in different months in the two
+            // worlds moved in or out in one of them: its bills, and so its
+            // debt, part by the move, not by its coverage.
+            const monthsIn = (rows: readonly MedicalBillRow[], id: string) =>
+              townFull(rows)
+                .filter((row) => row.householdId === id)
+                .map((row) => row.date)
+                .join(",");
             const matched = [...billedIn(withExpansion.rows)]
               .filter(
                 (id) =>
                   twinBilled.has(id) &&
                   withExpansion.debts.has(id) &&
-                  inTwin.debts.has(id),
+                  inTwin.debts.has(id) &&
+                  monthsIn(withExpansion.rows, id) ===
+                    monthsIn(inTwin.rows, id),
               )
               .sort();
             const expandedMedicaid = medicaidIn(withExpansion.rows);

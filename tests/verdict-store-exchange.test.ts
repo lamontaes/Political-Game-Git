@@ -9,7 +9,7 @@ import {
   type SubjectSource,
 } from "../scripts/words/verdicts";
 import { verdictId } from "../src/english/judged";
-import type { LineRule, RulePiece } from "../src/english/line-rules";
+import type { LineRule, RulePiece } from "../scripts/english/line-rules";
 
 /**
  * Words machine part 3 through the one store: a rule that judges a line with

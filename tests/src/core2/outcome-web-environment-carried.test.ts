@@ -10,7 +10,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { gameStartDate } from "../../../src/core2/game-start";
 import { linkCoverage, WEB_LINKS } from "../../../src/core2/outcome-web-model";
 import unwired from "../../../src/core2/data/outcome-web/unwired.json" with { type: "json" };
 
@@ -121,35 +120,17 @@ describe("environment, farm and water links and the engines that decide them", (
     expect(naming(/disaster-preparedness/)).toEqual([]);
   });
 
-  it("leaves the flood-zone limit unwired: the disasters engine replays recorded damage and no law passed in play reaches it", () => {
+  it("leaves the flood-zone limit unwired: the world's disasters size their damage from the hazard and no law passed in play reaches it", () => {
     const row = link("flood-zone-limits-to-damage");
     expect(row.carriedBy).toBeUndefined();
     expect(linkCoverage(row).wired).toBe(false);
     // No engine reads the flood-zone law.
     expect(naming(/restrict-building-in-flood-zones/)).toEqual([]);
-    // The disasters engine pays the damage FEMA recorded and rolls no new disaster...
+    // The disasters engine sizes a disaster's damage from the town's own
+    // residents and homes at the hazard's damage per resident, with nothing
+    // a flood-zone law could change.
     const disasters = read("src/core2/modules/disasters.ts");
-    expect(disasters).toMatch(/Nothing is rolled/);
-    expect(disasters).toMatch(/declarations\.byCounty/);
-    // ...and the records end before the earliest day a law passed from the start can act (start date plus the link's lag).
-    const declarations = JSON.parse(
-      read("src/core2/data/disasters/declarations.json"),
-    ) as {
-      byCounty: Record<string, [string, string, number, number, number][]>;
-    };
-    const lastIncident = Object.values(declarations.byCounty)
-      .flat()
-      .reduce((latest, rowOf) => (rowOf[0] > latest ? rowOf[0] : latest), "");
-    const start = gameStartDate();
-    const earliest = new Date(
-      Date.UTC(
-        Number(start.slice(0, 4)),
-        Number(start.slice(5, 7)) - 1 + row.lagMonths,
-        Number(start.slice(8, 10)),
-      ),
-    )
-      .toISOString()
-      .slice(0, 10);
-    expect(lastIncident < earliest).toBe(true);
+    expect(disasters).toMatch(/damagedHomesPerResident/);
+    expect(disasters).not.toMatch(/flood-zone/);
   });
 });

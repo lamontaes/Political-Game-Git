@@ -13,7 +13,7 @@ source: added with npm run pool -- add
 claimed-at: 2026-10-20T03:53:02.709Z
 ---
 
-**What.** Two speech builders existed. Kept `src/director/speech-builder.ts` (played on /play, stages from `data/english/parts/speech-stages.json`, matches the owner's Oct 15 ruling that speeches are built as the player gives them). Deleted `src/core2/speech-composition.ts` and its test: nothing imported it but its test, and its module was never installed. Deleted its four parameters (`speechOpeningParts`, `speechBodyParts`, `speechClosingParts`, `speechOffersPerStep`).
+**What.** Two speech builders existed. Kept `src/director/speech-builder.ts` (played on /play, stages from `data/english/parts/speech-stages.json` (removed), matches the owner's Oct 15 ruling that speeches are built as the player gives them). Deleted `src/core2/speech-composition.ts` and its test: nothing imported it but its test, and its module was never installed. Deleted its four parameters (`speechOpeningParts`, `speechBodyParts`, `speechClosingParts`, `speechOffersPerStep`).
 
 **Rules.** Replace, never layer. Owner rulings Oct 14 (speeches one of four parts at a time) and Oct 15 (built as given, stages) both stand in the kept builder.
 

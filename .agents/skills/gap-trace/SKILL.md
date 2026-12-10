@@ -11,6 +11,8 @@ description: >
 
 # Gap trace
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, Nov 12, 2026: "A, look at the code, see what, where, and why it's occurring. B, look at GitHub, see if there's anything open or in the pool that will fix it. C, look at my rulings. See if you can automatically answer it, and maybe you can have like a Sonnet sub-agent or something fix it. And if you go through all those and you can't fix it yourself, then it comes to me... if you see something and you can trace it, it's fixable, or I've ruled on it, etc. You don't even need to ask the CTO about it. You can just start fixing it and just let them know what you found and how you're fixing it."
 
 ## The steps
@@ -19,7 +21,7 @@ The owner, Nov 12, 2026: "A, look at the code, see what, where, and why it's occ
 
 **B. GitHub and the pool.** Search the open pull requests for the engine and function names and two words of what was seen: `gh api -X GET search/issues -f q='repo:lamontaes/Political-Game-Git is:pr is:open <terms>'`. Then `rg -i <terms> docs/pool/items`. Note the state of every match (open, claimed, in-pr, merged, done). A match gets evidence added to its Notes; never file a twin.
 
-**C. The rulings.** Run the `look-first` search: `docs/coordination/OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `prior-rulings/`, `docs/play-first/LAW.md`, then `docs/` and the design file for the area. If a ruling or a standing rule in `AGENTS.md` answers how it should work, build that and cite it with its date. A ruling that the code does the opposite of is a defect, not a question.
+**C. The rulings.** Run the `look-first` search: `docs/coordination/OWNER-DECISIONS.md`, `DECISION-REGISTER.md`, `docs/play-first/LAW.md`, then `docs/` and the design file for the area. If a ruling or a standing rule in `AGENTS.md` answers how it should work, build that and cite it with its date. A ruling that the code does the opposite of is a defect, not a question.
 
 ## Then
 

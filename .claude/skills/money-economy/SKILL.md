@@ -5,6 +5,8 @@ description: How to work on Our Civic Duty's national economy and dollars (macro
 
 # Money: the economy and the dollar
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The design is `docs/design/country-tier.md` (owner, Nov 8: no hard-coded baseline; ranges are checks, not targets; Nov 10: the clock has two speeds, results first). Run scripts from the repository root and, in a cloud session, with `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` set. A builder runs only the tests it wrote or changed; a checker runs the gate. No seeded roll or fixed percentage decides what a household, firm or treasury does (`no-dice`).
 
 Method that worked on Nov 8:

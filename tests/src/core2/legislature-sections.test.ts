@@ -6,7 +6,6 @@
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
@@ -25,34 +24,45 @@ import {
   openLegislature,
   shapedRate,
 } from "../../../src/core2/modules/legislature";
-import type { LawRowInput } from "../../../src/core2/laws-starting";
-import { searchCorePlaces } from "../../../src/core2/place-lookup";
+import {
+  openingAmountRows,
+  type LawRowInput,
+} from "../../../src/core2/laws-starting";
+import "../../../src/core2/electorate-century";
+import {
+  corePlaceStateIdentities,
+  searchCorePlaces,
+} from "../../../src/core2/place-lookup";
 import { withholdingFor } from "../../../src/core2/tax-withholding";
 import { openRecord } from "../../support/open-modules";
 
 const seed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`sections:${Date.now()}`).digest("hex");
-const rows = (
-  startingLaw as unknown as {
-    jurisdictions: Record<string, (LawRowInput & { series: string })[]>;
-  }
-).jurisdictions;
-const graduatedStates = Object.keys(rows)
+const START = "2026-01-05";
+/** Each state's opening law amounts, as this world's century left them. */
+const opening = new Map(
+  corePlaceStateIdentities()
+    .map((s) => s.jurisdictionKey)
+    .map((k) => [k, openingAmountRows(seed, k, START)] as const),
+);
+const incomeTax = (state: string): LawRowInput =>
+  opening.get(state)!.find((r) => r.series === "income-tax")!;
+const graduatedStates = [...opening.keys()]
   .filter((k) =>
-    rows[k]!.some(
-      (r) => r.series === "income-tax" && r.terms?.system === "graduated",
-    ),
+    opening
+      .get(k)!
+      .some(
+        (r) => r.series === "income-tax" && r.terms?.system === "graduated",
+      ),
   )
-  .filter((k) => k !== "US")
   .sort();
-/** Places whose starting income tax is "none": the schedule holds no rated bracket. */
-const noIncomeTaxStates = Object.keys(rows)
-  .filter((k) => k !== "US")
+/** Places whose opening income tax is "none": the schedule holds no rated bracket. */
+const noIncomeTaxStates = [...opening.keys()]
   .filter((k) => {
-    const row = rows[k]!.find(
-      (r) => r.series === "income-tax" && r.terms?.schedules,
-    );
+    const row = opening
+      .get(k)!
+      .find((r) => r.series === "income-tax" && r.terms?.schedules);
     const schedules = row?.terms?.schedules as
       Record<string, { brackets?: { rate: number }[] }> | undefined;
     return (
@@ -69,7 +79,7 @@ function pick<T>(list: readonly T[], salt: string): T {
 describe("a bill's sections", () => {
   it("a graduated tax keeps its schedule, scaled to the new top rate; a flat section sets one rate", () => {
     const state = pick(graduatedStates, "state");
-    const current = rows[state]!.find((r) => r.series === "income-tax")!;
+    const current = incomeTax(state);
     const top = current.value!;
     const shaped = shapedRate(current, {
       kind: "law-amount",
@@ -127,7 +137,7 @@ describe("a bill's sections", () => {
     const full = buildPopulation({
       seed,
       placeKey: key,
-      startedAt: "2026-01-05",
+      startedAt: START,
       minimumPeople: 250,
     });
     const player = [...full.people].sort((a, b) =>
@@ -226,9 +236,7 @@ describe("a bill's sections", () => {
     ).toBeGreaterThan(0);
     for (const salt of ["a", "b"]) {
       const state = pick(noIncomeTaxStates, `none:${salt}`);
-      const current = rows[state]!.find(
-        (r) => r.series === "income-tax" && r.terms?.schedules,
-      )!;
+      const current = incomeTax(state);
       const where = `${state} (seed ${seed}:${salt})`;
       const shaped = shapedRate(current, {
         kind: "law-amount",

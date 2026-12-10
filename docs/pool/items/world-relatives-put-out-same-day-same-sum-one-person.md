@@ -5,10 +5,10 @@ area: world
 kind: bug
 priority: 2
 size: M
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11465
 after:
 blocked-on:
 lead: world
@@ -17,6 +17,7 @@ model: opus
 effort: medium
 root: rc1-world-outside-town
 checked: account lead 2026-11-14
+merged-at: 2026-12-07T09:18:04.357Z
 ---
 
 **What.** In a played world nothing staged (the proof only advances days), three households of the player's relatives are put out on Feb 21, 2025, each owing 95,920 cents, and every household that was put out in the proof's runs held one person. A town's evictions that are the same sum on the same day and always single people read as one pattern copied, not as separate households whose money ran out. Seen: the relatives of the player in the eviction talk (Rachel, Jason and Antonio of one family name) all tell the same day and nearly the same figure ("I owed about $950", "about a month behind").

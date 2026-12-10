@@ -11,11 +11,14 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
+import {
+  enactLaw,
+  lawChain,
+  localPowerBarred,
+} from "../../../src/core2/modules/laws";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { draftBill } from "../../../src/core2/modules/legislature";
 import { policyAuthority } from "../../../src/core2/policy-authority";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import catalog from "../../../data/research/powers-catalog/catalog.json" with { type: "json" };
 import mapping from "../../../data/research/powers-catalog/question-powers.json" with { type: "json" };
 
@@ -46,7 +49,7 @@ describe("home rule reaches the council's decision", () => {
         ([key, row]) =>
           row.levels.includes("city") &&
           !row.gate &&
-          !POLICY_QUESTIONS[key]?.answers[state]?.preempts &&
+          !localPowerBarred(api, key) &&
           catalog.dials.some(
             (d) => d.id === row.dial && d.levels.city.may === "UNKNOWN",
           ),
