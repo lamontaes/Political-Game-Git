@@ -6198,7 +6198,7 @@
       "key": "outline-local.stand.neighbors-in-ought-to-be-able-to-attend-a-rally-or-walk-to-the-s",
       "move": "stand",
       "kind": "spoken",
-      "text": "Neighbors in {realm-name} ought to be able to attend a rally or walk to the store without city cameras scanning their faces.",
+      "text": "Neighbors in {realm-name} ought to be able to attend a rally or walk to the store without government cameras scanning their faces.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6234,10 +6234,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-back-restricting-government-facial-recognition-because-faulty-",
+      "key": "outline-local.stand.i-back-restricting-government-facial-recognition-because-faulty",
       "move": "stand",
       "kind": "spoken",
-      "text": "I back restricting government facial recognition because faulty matches have already put innocent people in handcuffs outside {realm-name}, and we shouldn't risk it here.",
+      "text": "I back restricting government facial recognition because faulty matches have already put innocent people in handcuffs in other places, and we shouldn't risk it in {realm-name}.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6266,7 +6266,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
@@ -6351,10 +6351,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-for-curbing-government-facial-recognition-so-technology-in-d",
+      "key": "outline-local.stand.i-m-for-curbing-government-facial-recognition-so-the-cameras-in",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm for curbing government facial recognition so technology in {realm-name} doesn't outrun basic constitutional privacy.",
+      "text": "I'm for curbing government facial recognition so the cameras in {realm-name} don't outrun the privacy the Constitution protects.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6383,7 +6383,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
@@ -6507,10 +6507,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.if-a-match-helps-detectives-in-track-down-a-dangerous-suspect-fa",
+      "key": "outline-local.stand.if-a-facial-recognition-match-helps-detectives-in-track-down-a-d",
       "move": "stand",
       "kind": "spoken",
-      "text": "If a match helps detectives in {realm-name} track down a dangerous suspect faster, we should regulate the tool carefully instead of banning it.",
+      "text": "If a facial recognition match helps detectives in {realm-name} track down a dangerous suspect faster, we should regulate the tool carefully instead of banning it.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6539,7 +6539,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
@@ -6588,7 +6588,7 @@
       "key": "outline-local.stand.throwing-away-facial-recognition-makes-it-harder-to-solve-hit-an",
       "move": "stand",
       "kind": "spoken",
-      "text": "Throwing away facial recognition makes it harder to solve hit-and-runs and violent assaults in {realm-name}, and I won't vote for that.",
+      "text": "Throwing away facial recognition makes it harder to solve hit-and-runs and violent assaults in {realm-name}, and I won't support that.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6617,17 +6617,17 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
       ]
     },
     {
-      "key": "outline-local.stand.we-can-require-transparency-and-human-review-in-without-taking-a",
+      "key": "outline-local.stand.we-can-require-transparency-and-human-review-of-facial-recogniti",
       "move": "stand",
       "kind": "spoken",
-      "text": "We can require transparency and human review in {realm-name} without taking a proven investigative lead off the table.",
+      "text": "We can require transparency and human review of facial recognition in {realm-name} without taking a proven investigative lead off the table.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6656,7 +6656,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
@@ -6666,7 +6666,7 @@
       "key": "outline-local.stand.families-on-well-water-around-shouldn-t-wake-up-to-dry-taps-beca",
       "move": "stand",
       "kind": "spoken",
-      "text": "Families on well water around {realm-name} shouldn't wake up to dry taps because heavy pumping drained the aquifer down the road.",
+      "text": "Families on well water around {realm-name} shouldn't wake up to dry taps because a heavy pumper down the road drained the aquifer.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6695,7 +6695,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -6737,10 +6737,10 @@
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
     {
-      "key": "outline-local.stand.once-an-underground-water-table-drops-too-far-near-drilling-deep",
+      "key": "outline-local.stand.once-the-water-table-under-drops-too-far-drilling-deeper-wells-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "Once an underground water table drops too far near {realm-name}, drilling deeper wells costs small households money they don't have.",
+      "text": "Once the water table under {realm-name} drops too far, drilling deeper wells costs working families money they don't have.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6769,7 +6769,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -6777,7 +6777,7 @@
       "key": "outline-local.stand.setting-fair-limits-on-groundwater-pumping-protects-local-homeow",
       "move": "stand",
       "kind": "spoken",
-      "text": "Setting fair limits on groundwater pumping protects local homeowners and small growers around {realm-name} from unchecked industrial drawdowns.",
+      "text": "Setting fair limits on groundwater pumping protects local homeowners and small growers around {realm-name} from big industrial pumps draining their wells.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6806,7 +6806,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -6848,10 +6848,10 @@
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
     {
-      "key": "outline-local.stand.i-back-sensible-groundwater-limits-because-keeping-our-wells-ste",
+      "key": "outline-local.stand.i-back-sensible-groundwater-limits-because-keeping-the-aquifer-u",
       "move": "stand",
       "kind": "spoken",
-      "text": "I back sensible groundwater limits because keeping our wells steady matters more to {realm-name} than letting big pumps run wide open.",
+      "text": "I back sensible groundwater limits because keeping the aquifer under {realm-name} from running dry matters more than letting big pumps run wide open.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6880,7 +6880,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -6922,10 +6922,10 @@
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
     {
-      "key": "outline-local.stand.i-oppose-strict-groundwater-withdrawal-limits-because-local-grow",
+      "key": "outline-local.stand.i-oppose-strict-groundwater-withdrawal-limits-because-growers-in",
       "move": "stand",
       "kind": "spoken",
-      "text": "I oppose strict groundwater withdrawal limits because local growers near {realm-name} already conserve water without state regulators policing every well.",
+      "text": "I oppose strict groundwater withdrawal limits because growers in and around {realm-name} already conserve water without regulators policing every well.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6954,7 +6954,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -7033,10 +7033,10 @@
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
     {
-      "key": "outline-local.stand.water-rights-tied-to-land-around-shouldn-t-be-taken-away-by-a-bl",
+      "key": "outline-local.stand.families-who-farm-around-shouldn-t-lose-their-water-to-a-blanket",
       "move": "stand",
       "kind": "spoken",
-      "text": "Water rights tied to land around {realm-name} shouldn't be taken away by a blanket cap when local districts can manage their own basins.",
+      "text": "Families who farm around {realm-name} shouldn't lose their water to a blanket cap when the people who know our wells can manage them close to home.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7065,7 +7065,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
@@ -7185,10 +7185,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.keeping-working-farms-outside-protects-our-drinking-water-eases-",
+      "key": "outline-local.stand.keeping-working-farms-in-and-around-protects-our-drinking-water",
       "move": "stand",
       "kind": "spoken",
-      "text": "Keeping working farms outside {realm-name} protects our drinking water, eases flooding, and keeps the rural character people love here.",
+      "text": "Keeping working farms in and around {realm-name} protects our drinking water, eases flooding, and keeps the open country people love around here.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7217,7 +7217,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "farmers-and-builders-split-on-protecting-farmland-from-development"
@@ -7227,7 +7227,7 @@
       "key": "outline-local.stand.we-can-build-new-homes-inside-on-vacant-lots-without-bulldozing-",
       "move": "stand",
       "kind": "spoken",
-      "text": "We can build new homes inside {realm-name} on vacant lots without bulldozing the best farmland in the county.",
+      "text": "We can build new homes inside {realm-name} on vacant lots without bulldozing the best farmland around us.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7497,10 +7497,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-won-t-vote-to-freeze-growth-around-voluntary-land-trusts-work-",
+      "key": "outline-local.stand.i-won-t-support-strict-farmland-zoning-around-because-voluntary",
       "move": "stand",
       "kind": "spoken",
-      "text": "I won't vote to freeze growth around {realm-name}; voluntary land trusts work fine without telling every landowner what they can do.",
+      "text": "I won't support strict farmland zoning around {realm-name}, because voluntary land trusts already protect farms without telling every landowner what they can do.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7529,7 +7529,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "farmers-and-builders-split-on-protecting-farmland-from-development"
