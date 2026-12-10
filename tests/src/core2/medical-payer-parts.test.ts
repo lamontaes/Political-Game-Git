@@ -3,7 +3,7 @@
  * patient's share, Medicaid's part (the treasuries), Medicare's whole part
  * (the federal treasury) and an employer plan's insurer's part (the outside
  * account where premiums went). West Union, Ohio (3984294, seed
- * ilt-west-union): Chen Family Clinic, 38 staff. Before, the clinic was paid
+ * ilt-west-union): the town's family clinic. Before, the clinic was paid
  * only the patient's share and Medicaid's part, about 28 percent of its
  * planned month; a state Medicaid cut now lowers its receipts, and a Medicare
  * line raise moves them only through patients who could not pay. Pinned place
@@ -47,9 +47,14 @@ function clinicReceipts(cut: boolean) {
       value: 0,
     });
   advanceCore(core, addDays(makeIsoDate(core.date), DAYS));
-  const clinic = [...c.organizations.values()].find(
-    (o) => o.name === "Chen Family Clinic",
-  )!;
+  // The town's clinic, found by what it is: its name is the world's.
+  const clinic = [...c.organizations.values()]
+    .filter(
+      (o) =>
+        o.placeId === world.placeId &&
+        c.finance.businesses.get(o.id)?.kindId === "clinic",
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))[0]!;
   const rows = coreAPI(core)
     .moduleState(COVERAGE_MODULE_ID)
     .table("medicalBills")
