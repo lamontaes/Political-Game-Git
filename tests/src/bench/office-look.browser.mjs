@@ -49,7 +49,7 @@ async function clearTheDay() {
   }
 }
 
-/** Build an Advanced world and return its seed, or "" when the list never showed. */
+/** Build an Advanced world and return its seed and place. */
 async function buildWorld() {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`${base}/play`);
@@ -62,20 +62,22 @@ async function buildWorld() {
   await page.locator("#new-advanced").click();
   await page.locator("#front-advanced:not([hidden])").waitFor();
   await page.locator("#advanced-build").click();
-  const seed = new URL((await built).url()).searchParams.get("seed") ?? "";
+  const response = await built;
+  const seed = new URL(response.url()).searchParams.get("seed") ?? "";
+  const place = (await response.json().catch(() => ({}))).placeName ?? "";
   await page.locator("#front-pick:not([hidden])").waitFor();
-  return seed;
+  return { seed, place };
 }
 
 async function picture(seat) {
   for (let draw = 1; draw <= DRAWS; draw += 1) {
-    const seed = await buildWorld();
+    const { seed, place } = await buildWorld();
     const row = page
       .locator(`#pick-list button[data-record*="${seat.record}"]`)
       .first();
     if (!(await row.count())) {
       console.log(
-        `office-look: ${seat.name}: passed over draw ${draw}, seed ${seed}: no ${seat.name} to step in as`,
+        `office-look: ${seat.name}: passed over draw ${draw}, ${place}, seed ${seed}: no ${seat.name} to step in as`,
       );
       continue;
     }
@@ -99,20 +101,16 @@ async function picture(seat) {
       .getByRole("button", { name: "Your office" });
     if (!(await tab.count())) {
       console.log(
-        `office-look: ${seat.name}: seed ${seed}, ${who}: Politics shows no Your office tab`,
+        `office-look: ${seat.name}: ${place}, seed ${seed}, ${who}: Politics shows no Your office tab`,
       );
       return;
     }
     await tab.first().click();
     await page.waitForTimeout(1200);
-    const place = await page
-      .locator("#card-place")
-      .innerText()
-      .catch(() => "");
     const file = `${SHOTS}/your-office-as-${seat.name}.png`;
     await page.screenshot({ path: file });
     console.log(
-      `office-look: ${seat.name}: seed ${seed}, ${place}, playing as ${who}: ${file}`,
+      `office-look: ${seat.name}: ${place}, seed ${seed}, playing as ${who}: ${file}`,
     );
     return;
   }
