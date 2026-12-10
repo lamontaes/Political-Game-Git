@@ -48,7 +48,9 @@ import {
   sessionQuestions,
   type CenturyLaw,
   type PartyPositions,
+  type PartyStand,
   type SessionChamber,
+  standOf,
 } from "./electorate-century-laws";
 import {
   congressSeatKeys,
@@ -290,7 +292,8 @@ export interface Century {
  * A party of the century: who exists in 1925 (the two national parties, founded before it), and
  * where it has stood since. Its position on the members' left-right scale (DW-NOMINATE's first
  * dimension, -1 to 1) is where the members it holds stand: the mean of its members' seats in
- * Congress, put on that scale by `centuryPartyLeanScale`. A party that wins moderate seats
+ * Congress, put on that scale by `centuryPartyLeanScale`, and its members spread around it as
+ * widely as those seats spread (`centuryMemberSpreadScale`). A party that wins moderate seats
  * moderates; one left with only its safest seats moves out. Never a target position.
  */
 export interface CenturyParty {
@@ -301,10 +304,13 @@ export interface CenturyParty {
   readonly side: number;
   /** The year it was founded; null for a party that existed before 1925. */
   readonly founded: number | null;
-  /** Its position after each even November, oldest first. */
+  /** Where it stood in 1925, from the seats it held before the century's first November. */
+  readonly opening: PartyStand;
+  /** Its position and its members' spread after each even November, oldest first. */
   readonly positions: readonly {
     readonly year: number;
     readonly position: number;
+    readonly spread: number;
   }[];
 }
 
@@ -370,7 +376,7 @@ export function foundingStep(
     weight += voter.weight;
     // A sliding scale, no threshold: a voter at their party's reach is wholly reached, one at
     // the center not at all, and between them the unreached part falls in a straight line.
-    const position = at[Math.sign(v)];
+    const position = at[Math.sign(v)]?.position;
     const reachesTo = position === undefined ? 0 : reach * Math.abs(position);
     const part =
       position === undefined
@@ -401,32 +407,17 @@ export function foundingStep(
   };
 }
 
-/** Where each side's party stands: the mean of its members' seats in Congress, on the members' scale. */
+/** Where each side's party stands: its members' seats in Congress, on the members' scale (`standOf`). */
 function partyPositionsNow(
   seats: ReadonlyMap<string, CenturySeat>,
   leans: Readonly<Record<string, number>>,
   districtLeans: Readonly<Record<string, number>>,
-): Record<number, number> {
-  const sums: Record<number, { total: number; n: number }> = {
-    [-1]: { total: 0, n: 0 },
-    [1]: { total: 0, n: 0 },
-  };
+): Record<number, PartyStand> {
+  const bySide: Record<number, number[]> = { [-1]: [], [1]: [] };
   for (const chamber of congressChambers(seats, leans, districtLeans))
-    for (const member of chamber.members) {
-      const row = sums[member.side];
-      if (!row) continue;
-      row.total += member.lean;
-      row.n += 1;
-    }
-  const scale = centuryParameter("centuryPartyLeanScale");
-  const out: Record<number, number> = {};
-  for (const side of [-1, 1]) {
-    const row = sums[side]!;
-    out[side] = row.n
-      ? Math.max(-1, Math.min(1, (row.total / row.n) * scale))
-      : side * 0;
-  }
-  return out;
+    for (const member of chamber.members)
+      bySide[member.side]?.push(member.lean);
+  return { [-1]: standOf(bySide[-1]!), [1]: standOf(bySide[1]!) };
 }
 
 /** Where each side's party stood after the last even November up to `year`. */
@@ -434,10 +425,11 @@ function partyPositionsAt(
   parties: readonly CenturyParty[],
   year: number,
 ): PartyPositions {
-  const out: Record<number, number> = {};
+  const out: Record<number, PartyStand> = {};
   for (const party of parties) {
-    let at: number | undefined;
-    for (const row of party.positions) if (row.year <= year) at = row.position;
+    let at: PartyStand | undefined = party.opening;
+    for (const row of party.positions)
+      if (row.year <= year) at = { position: row.position, spread: row.spread };
     if (at !== undefined) out[party.side] = at;
   }
   return out;
@@ -524,8 +516,8 @@ export function nearestParty(
 ): CenturyParty {
   const at = partyPositionsAt(parties, year);
   return parties.reduce((best, party) =>
-    Math.abs((at[party.side] ?? 0) - position) <
-    Math.abs((at[best.side] ?? 0) - position)
+    Math.abs((at[party.side]?.position ?? 0) - position) <
+    Math.abs((at[best.side]?.position ?? 0) - position)
       ? party
       : best,
   );
@@ -1889,12 +1881,15 @@ export function* runCentury(
   const laws = new Map<string, CenturyLaw>();
   const amounts = new Map<string, CenturyAmount>();
   const governorSides = new Map<string, { year: number; side: number }[]>();
+  // Each party stands, before the first November, where the seats it opens with put it.
+  const opened = partyPositionsNow(seats, leans, districtLeans);
   const parties = [-1, 1].map((side) => ({
     id: `party:${side > 0 ? "R" : "D"}`,
     name: nationalParty(side),
     side,
     founded: null,
-    positions: [] as { year: number; position: number }[],
+    opening: opened[side]!,
+    positions: [] as { year: number; position: number; spread: number }[],
   }));
   const foundings: CenturyFounding[] = [];
   const foundedShares = new Map<string, number[]>();
@@ -1962,7 +1957,7 @@ export function* runCentury(
     if (year % 2 === 0) {
       const now = partyPositionsNow(seats, leans, districtLeans);
       for (const party of parties)
-        party.positions.push({ year, position: now[party.side]! });
+        party.positions.push({ year, ...now[party.side]! });
       if (year % centuryParameter("presidentialTermYears") === 0) {
         const step = foundingStep(
           voters,
