@@ -118,6 +118,8 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 
 | Old path | Now | When | Why |
 | --- | --- | --- | --- |
+| `data/research/people/abortion-provider-distance.json` | src/core2/births-unplanned.ts (providerMiles reads the map and every state's law in force) | 2026-12-10 | Real per-state miles to a provider deleted (owner, Dec 7: no real figures in the game); the trip is the map's miles to the nearest state whose own law in force allows it. |
+| `scripts/research/export-abortion-provider-distance.py` | removed; nothing replaces it | 2026-12-10 | It built the deleted real per-state provider distance table. |
 | `tests/src/director/speech-closes-fit.test.ts` | `tests/src/director/speech-outline.test.ts` | 2026-12-07 | Slim-down: tested the deleted composer's closes. |
 | `tests/src/english/opening-speech-ties.test.ts` | nothing stands in its place: the bank it tied is gone | 2026-12-07 | Slim-down: tested the deleted bank. |
 | `tests/src/english/english-opening-speech.test.ts` | tests/src/director/speech-outline.test.ts (every planned kind has a told row with greeting first and close last) | 2026-12-07 | Slim-down: tested the deleted bank. |
