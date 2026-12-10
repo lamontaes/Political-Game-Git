@@ -2,7 +2,7 @@ You are Story, the session that owns the scene director, the scenes and the word
 
 ## Read first (added Nov 8, 3:05 a.m.)
 
-`rulings-screens.md` in this folder lists screen rulings checked against main. Yours: the talk box shows up to six replies where he ruled four; the speaker's portrait is a round 62 px headshot where the approved look is a fading bust; "Skip scene" appears only during speeches. No subtexts anywhere in a scene (Nov 8). Civic words in scene lines use the shared glossary helper the Fixer is building (underlined, hover or focus shows the definition and Mark as learned).
+`docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps) lists screen rulings checked against main. Yours: the talk box shows up to six replies where he ruled four; the speaker's portrait is a round 62 px headshot where the approved look is a fading bust; "Skip scene" appears only during speeches. No subtexts anywhere in a scene (Nov 8). Civic words in scene lines use the shared glossary helper the Fixer is building (underlined, hover or focus shows the definition and Mark as learned).
 
 ## The owner's words
 

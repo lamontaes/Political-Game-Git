@@ -90,7 +90,7 @@ The other voice notes (Oct 15 words orders parts 1 and 2, Oct 23 words lead, Oct
 - Oct 27, 3:17 p.m., S-bfcf: "the dev menu on the side. Why is that still showing up?"
 - Nov 4, 2:28 p.m., S-bfcf: "Look at the V4 UI package, and then we'll need to go through the menu screen. So you'll have to help me finally flesh out what I want to display on these screens and how to display it." Inline answer, which package that is: "Kit 13, in the game now". First menu: "Politics (Recommended)".
 - Nov 5, 12:52 p.m., S-bfcf: "let's start menu screens. let's get these solved once and for all. you have to help me figure out what i want these screens to communicate and sisplay and how to illustate it ;absed on my ui preferences"
-- Nov 5, 2:56 p.m., S-bfcf (after `RULINGS-nov5.md` was written): "Okay, now I'm not quite sure about the menu icons. What do you think? What of the different ways to show menus? What do you think? Especially for a game like mine, where screen real estate is important." See the rail, below.
+- Nov 5, 2:56 p.m., S-bfcf (after `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings) was written): "Okay, now I'm not quite sure about the menu icons. What do you think? What of the different ways to show menus? What do you think? Especially for a game like mine, where screen real estate is important." See the rail, below.
 
 **What the screens may show (knowledge).**
 
@@ -117,7 +117,7 @@ The other voice notes (Oct 15 words orders parts 1 and 2, Oct 23 words lead, Oct
 - Oct 20, 12:25 a.m., S-bfcf, inline answers: News "Own rail button (Recommended)"; Options "Esc key + title screen (Recommended)"; Who you are "Click your portrait (Recommended)". (also in OWNER-DECISIONS)
 - Oct 24, VN24: "And Monday, January 20th, 2025, why is that not on the same line?" → The date never wraps; it is one line, with the time under it.
 - Nov 5, 2:46 p.m., S-bfcf, inline answer on which general piece comes first: "Rail and player card (Recommended)".
-- Nov 5, 2:51 p.m., S-bfcf: "Okay, same thing with the player card. ... I don't like there just being a circle around there and then it's still the same blank background." (in `RULINGS-nov5.md`)
+- Nov 5, 2:51 p.m., S-bfcf: "Okay, same thing with the player card. ... I don't like there just being a circle around there and then it's still the same blank background." (in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings))
 - Nov 5, 2:56 p.m., S-bfcf: "Okay, now I'm not quite sure about the menu icons. What do you think? What of the different ways to show menus? What do you think? Especially for a game like mine, where screen real estate is important." Inline answers: show "Row on the player card (Recommended), Fan from your portrait, Dim during scenes" to compare; redraw icons: "Redo all of them". → **The rail's shape is open again as of 2:56 p.m. today.** The vertical rail is not settled until he has compared a row on the card, a fan from the portrait and dimming during scenes. Every icon gets redrawn.
 
 ---
@@ -234,7 +234,7 @@ The other voice notes (Oct 15 words orders parts 1 and 2, Oct 23 words lead, Oct
 
 - Sept 11, LEDGER (on the place card in the creator): "It should be Lexington, Kentucky, Fayette County, population, and then voter and demographic breakdown, something like that."
 - Sept 12, LEDGER: "Voter breakdown. I think registered party affiliation, voting age population, maybe income. Yeah, maybe have little things to, like little tabs or whatever, but that's the main things I think." → For a place: party registration, voting-age population and income, each labeled.
-- Nov 5, 12:55 p.m., S-bfcf, inline answer: "New tab in Politics (Recommended)". (in `RULINGS-nov5.md`)
+- Nov 5, 12:55 p.m., S-bfcf, inline answer: "New tab in Politics (Recommended)". (in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings))
 
 **Elections and the campaign board.**
 
@@ -244,7 +244,7 @@ The other voice notes (Oct 15 words orders parts 1 and 2, Oct 23 words lead, Oct
 - Oct 5, 8:39 p.m., S-01d8, inline answer on an office you're too young for: "The office, with the rule in words (Recommended)" ("Governor of Nevada: you must be 25; you're 19. Eligible December 2031."). → Show every office with its rule in plain words; nothing grayed or hidden.
 - Oct 8, 9:30 p.m., S-bfcf: "It says offices you could run for. I don't like that. You should have to go to the clerk's office." → **Replaces Sept 29's "start with offices you can run for"** as a filing list. Nov 5's always-there Elections tab shows races; filing stays at the clerk.
 - Oct 12, 1:07 a.m., S-bfcf, inline answer: "I imagine you going to the clerks office and then the scene starts and it starts with someone saying hi what are you here for ... maybe it opens like an endgame not menu but like overlay interface that allows you to choose your office and stuff and then you'll do that you know that'll include the tutorial, but I have to see it first but once you do that, I imagine like the getting petition and signatures and stuff it'll come from an interface" → The clerk scene opens an overlay for choosing the office; petition work comes from its own screen.
-- Nov 5, 12:55 p.m., S-bfcf, inline answer: "Elections tab, always there (Recommended)". (in `RULINGS-nov5.md`)
+- Nov 5, 12:55 p.m., S-bfcf, inline answer: "Elections tab, always there (Recommended)". (in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings))
 - (Also in OWNER-DECISIONS: Oct 20, the Campaigns tab shows standing and polls only, campaign acts are scenes.)
 
 **Your office.**
@@ -304,7 +304,7 @@ The other voice notes (Oct 15 words orders parts 1 and 2, Oct 23 words lead, Oct
 - Oct 6, 6:35 p.m., S-bfcf: "wtf are the setting? i didnt approve these." → Settings need his approval like any screen.
 - Oct 14, 8:29 p.m., S-bfcf: "Options look good." (The Oct 14 mock: version, Quit to title, sound and window settings when they exist, nothing else.)
 - Oct 20, 12:25 a.m., S-bfcf, inline answer: "Esc key + title screen (Recommended)". (also in OWNER-DECISIONS)
-- Nov 5: color-blind mode is one global setting (in `RULINGS-nov5.md`).
+- Nov 5: color-blind mode is one global setting (in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings)).
 
 ---
 

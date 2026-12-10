@@ -2,7 +2,7 @@
 
 Read-only, from main 7ecc777d5 (Oct 30, 02:51 UTC). The three maps were traced at 7a1daea4b. On main, every line in legislature.ts past about 1690 is 8 higher (draftBill 1932, positionOn 2728, learnStake 2842, offerDeal 3122, chamberVote 3421, recordPromises 4118, castMemberVote 4842, whipCount 5442).
 
-**Reading line:** I read OWNER-DECISIONS on main through Oct 30 03:05; DECISION-REGISTER lines 226-236, 284 and the OCD-PRESS-001/002 sections around 950-956; prior-rulings/elections.md R3 (23-26) and R18 (122-126); LAW.md lines 14, 18 and 102. I searched docs/ for "expert", "cosponsor" and "whip", and searched every pool item on main.
+**Reading line:** I read OWNER-DECISIONS on main through Oct 30 03:05; DECISION-REGISTER lines 226-236, 284 and the OCD-PRESS-001/002 sections around 950-956; OWNER-DECISIONS.md (earlier rulings: elections) R3 (23-26) and R18 (122-126); LAW.md lines 14, 18 and 102. I searched docs/ for "expert", "cosponsor" and "whip", and searched every pool item on main.
 
 ## What main changed since the maps
 
@@ -12,7 +12,7 @@ Read-only, from main 7ecc777d5 (Oct 30, 02:51 UTC). The three maps were traced a
 - **Your office's look belongs to the CTO.** Menu looks moved to the CTO on Oct 29, 22:45 (CREW.md lane row; OWNER-DECISIONS line 27). "Your office reads like the mocks" is the CTO's screen; phase B only supplies its data.
 - **No meters.** No meter or bar may show how anyone feels about the player; bars that count recorded votes or money are allowed (OWNER-DECISIONS line 22).
 - **Fold rule.** Every engine that keeps a row per event needs a fold rule (OWNER-DECISIONS lines 16-17), so the promise table needs one.
-- **No promise button.** R18 (prior-rulings/elections.md:122-126): "Anything a person says can bind them. There is no 'make a promise' button," and the journal is the ledger. Co-sponsoring and promising happen in a talk's replies.
+- **No promise button.** R18 (OWNER-DECISIONS.md (earlier rulings: elections)): "Anything a person says can bind them. There is no 'make a promise' button," and the journal is the ledger. Co-sponsoring and promising happen in a talk's replies.
 - **Six M3 items already exist** (lead: governing): gov-m3-01-fiscal-note-at-drafting, gov-m3-01-city-attorney-warning-on-the-bill, gov-m3-01-phase-in-by-dated-steps, gov-m3-02-two-stakes-in-a-played-world, gov-m3-02-amend-and-endorsement-deals, gov-m3-02-deals-in-the-journal. The plan uses them; no twins.
 - **One existing item conflicts with the Oct 29 ruling.** gov-m3-02-two-stakes-in-a-played-world's done-when shows "the member's own recorded position" on the office panel. OWNER-DECISIONS line 89 bars that, so it is rewritten in Unit 13.
 - **Nobody else is editing these files.** No branch outside `governing/*` touches legislature.ts, world-legislating.ts, record.ts, staff.ts, office-day.ts or office-day-acts.ts (diff of the 40 newest remote branches against main).

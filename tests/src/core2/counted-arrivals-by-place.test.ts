@@ -35,8 +35,11 @@ import { advanceCore } from "../../../src/core2/life";
 import {
   COUNTED_MOVES_MODULE_ID,
   runtimeOf,
+  withoutWorkPoints,
 } from "../../../src/core2/modules/counted-moves";
+import { ageOn } from "../../../src/core2/counted-groups";
 import {
+  countedParameter,
   residentsRuntime,
   townPlaceOf,
 } from "../../../src/core2/modules/residents";
@@ -134,3 +137,84 @@ describe.each(["a", "b", "c"])("arrivals by place (draw %s)", (draw) => {
     }
   }, 1_800_000);
 });
+
+it("withoutWorkPoints counts working-age members working outside a recorded employer as employed in a drawn place", () => {
+  const from = countedParameter("countedWorkingAgeFrom");
+  const below = countedParameter("countedWorkingAgeBelow");
+  const passedOver: string[] = [];
+  for (let draw = 0; draw < 12; draw += 1) {
+    const seed = draw === 0 ? `${base}:ww` : `${base}:ww:${draw}`;
+    const place = drawPlace(seed, "without-work-unplaced");
+    const where = `${place.name} (${place.key}), seed ${seed}`;
+    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const residents = residentsRuntime(core)!;
+    const store = residents.store;
+    const town = townPlaceOf(core)!;
+    const workingAgeOf = (h: (typeof store.households)[number]) => {
+      let n = 0;
+      for (const m of store.countedMembers(h)) {
+        const a = ageOn(store.born[m]!, core.date);
+        if (a >= from && a < below) n++;
+      }
+      return n;
+    };
+    const outsideWithUnplaced = [
+      ...new Set(
+        [...store.liveHouseholds()]
+          .filter(
+            (h) =>
+              !h.quarters &&
+              h.placeId !== town &&
+              (h.unplacedWorkers ?? 0) > 0 &&
+              h.jobs.filter((j) => j.endsAt === undefined).length === 0,
+          )
+          .map((h) => h.placeId),
+      ),
+    ];
+    if (!outsideWithUnplaced.length) {
+      passedOver.push(`${where} (no outside place with unplacedWorkers)`);
+      continue;
+    }
+    const countyPlace = outsideWithUnplaced[0]!;
+    // Give every household in countyPlace full outside-employer employment
+    // (unplacedWorkers == working-age members, 0 recorded h.jobs) and leave
+    // the town with at least one working-age member without work.
+    for (const h of store.liveHouseholds()) {
+      if (h.quarters || h.placeId !== countyPlace) continue;
+      h.unplacedWorkers = workingAgeOf(h);
+    }
+    const pts = withoutWorkPoints(residents, core.date);
+    const countyPts = pts.get(countyPlace);
+    const townPts = pts.get(town);
+    expect(
+      countyPts,
+      `${where}: county place missing from withoutWorkPoints`,
+    ).toBeDefined();
+    expect(
+      townPts,
+      `${where}: town missing from withoutWorkPoints`,
+    ).toBeDefined();
+    // Every working-age member in countyPlace works via unplacedWorkers, so its
+    // share without work is 0 — never above the pooled mean or above a place with
+    // open workers. On main (ignoring unplacedWorkers), countyPlace reads 100%
+    // without work (countyPts > 0, townPts << 0).
+    expect(
+      countyPts!,
+      `${where}: fully employed county place ${countyPlace} should not read above pooled mean`,
+    ).toBeLessThanOrEqual(0);
+    expect(
+      countyPts!,
+      `${where}: fully employed county place ${countyPlace} should not exceed town ${town}`,
+    ).toBeLessThanOrEqual(townPts!);
+    console.log(
+      `without-work-unplaced passed in ${where}; county ${countyPlace} pts=${countyPts!.toFixed(4)}, town ${town} pts=${townPts!.toFixed(4)}; passed over: ${passedOver.length ? passedOver.join("; ") : "none"}`,
+    );
+    return;
+  }
+  throw new Error(
+    `No drawn place had an outside counted place with unplacedWorkers; passed over: ${passedOver.join("; ")}`,
+  );
+}, 300_000);

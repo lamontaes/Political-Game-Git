@@ -76,10 +76,19 @@ describe(`the game starts on Inauguration Day (${place}, seed ${seed})`, () => {
   });
 
   it("resolves the law in force on the start date", () => {
-    for (const series of ["minimum-wage", "income-tax", "medicaid-match"]) {
+    for (const series of ["income-tax", "medicaid-match"]) {
       const answer = lawInForce(api, series);
       expect(answer.value, `${series} in ${place}`).not.toBeNull();
       expect(answer.governing?.effectiveDate <= start).toBe(true);
+    }
+    // The minimum wage is what the world's own century left: none where no session set one.
+    const wage = lawInForce(api, "minimum-wage");
+    if (wage.value !== null) {
+      expect(wage.governing?.effectiveDate <= start).toBe(true);
+      expect(
+        wage.governing?.terms?.centuryRecordIds,
+        `minimum-wage in ${place}`,
+      ).toBeDefined();
     }
     // A state without a phase recorded on the start date still has a law.
     if (!/^US-(AS|GU|MP|PR|VI)$/.test(stateKey))

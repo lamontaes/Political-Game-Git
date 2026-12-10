@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import bases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
-import federal from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
+import worldBase from "../../../src/core2/data/budgets/world-base.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { budgetView, lineName } from "../../../src/bench/budget";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -23,24 +22,30 @@ it("draws its pinned place from the fixed seed", () => {
 });
 
 describe("every budget line has the name its source table gives it", () => {
-  it("lists any line key in the source data with no name", () => {
+  it("lists any line key the world's base writes with no name", () => {
+    // The lines a law's tax writes (src/core2/budget-world-base.ts), and every
+    // other revenue and spending line each level's row in world-base.json keeps.
     const keys = new Set<string>([
-      ...Object.keys(federal.receipts),
-      ...Object.keys(federal.outlays),
+      "individualIncomeTax",
+      "payrollTaxes",
+      "generalSalesTax",
+      "propertyTax",
+      "corporateIncomeTax",
     ]);
     for (const row of Object.values(
-      bases.places as Record<
+      worldBase.levels as Record<
         string,
-        Record<
-          string,
-          { revenue: Record<string, number>; spending: Record<string, number> }
-        >
+        {
+          otherRevenueShareOfWages: Record<string, number>;
+          spendingMix: Record<string, number>;
+        }
       >,
     ))
-      for (const level of ["state", "local"])
-        for (const part of ["revenue", "spending"] as const)
-          for (const key of Object.keys(row[level]?.[part] ?? {}))
-            keys.add(key);
+      for (const key of [
+        ...Object.keys(row.otherRevenueShareOfWages),
+        ...Object.keys(row.spendingMix),
+      ])
+        keys.add(key);
     expect([...keys].filter((key) => !lineName(key))).toEqual([]);
   });
   it(`names every line the screen shows for the town (${place.name}, seed ${seed})`, () => {

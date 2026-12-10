@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { finishTalk } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const shots =
   process.env.DEBATE_SHOTS ?? "docs/reports/four-screens-2026-10-27";

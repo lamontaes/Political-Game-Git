@@ -79,6 +79,8 @@
   --date-cell: 38px;
   /* Issues: the space between the Level and In force bars. */
   --issues-gap: 18px;
+  /* The ballot's panel at most this tall, so a long ballot scrolls inside it. */
+  --ballot-max-h: calc(var(--vh) * 0.86);
   /* A week's row in the calendar's month: room for two things named on a day. */
   --month-row: 96px;
   /* A thing named on its day in the calendar's month. */
@@ -1028,7 +1030,7 @@ input:focus-visible {
   text-transform: uppercase;
   color: var(--gold);
 }
-.row:not(.narrative, .campaign, .race, .calendar-entry) > :last-child:not(b) {
+.row:not(.campaign, .race, .calendar-entry) > :last-child:not(b) {
   text-align: right;
 }
 
@@ -1111,7 +1113,6 @@ input:focus-visible {
 .reply,
 .action,
 .tab,
-.nav-item,
 .item,
 .ring,
 .lie-scales,
@@ -1135,7 +1136,6 @@ input:focus-visible {
 }
 .reply:hover:not(:disabled),
 .tab:hover,
-.nav-item:hover .nl,
 .item:hover:not(:disabled) b,
 .term:hover {
   color: var(--c-white);
@@ -1523,14 +1523,6 @@ input[type="range"]::-moz-range-thumb {
 #front.loading > .title {
   white-space: nowrap;
 }
-/* The title's build version, bottom right (#4014). */
-.title-version {
-  display: block;
-  text-align: right;
-  margin-top: 10px;
-  color: var(--text-3);
-  font: 400 var(--t-label) var(--ui);
-}
 #front-main .item b {
   display: inline;
 }
@@ -1644,20 +1636,10 @@ input[type="range"]::-moz-range-thumb {
   padding: 8px 0;
   border-bottom: 1px solid rgba(214, 189, 132, 0.2);
 }
-.summary-value {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  color: var(--text);
-}
 .summary-name {
   font: 700 var(--t-ui) var(--name);
   font-variant: small-caps;
   letter-spacing: 0.06em;
-}
-.summary-edit {
-  color: var(--gold);
-  font: 600 var(--t-label) var(--ui);
 }
 #front h2.label {
   margin: 12px 0 6px;
@@ -1684,20 +1666,17 @@ input[type="range"]::-moz-range-thumb {
    game's own scroller: a thin gold bar, never the system's. */
 #sheet-body,
 #person-facts,
-#ballot-races,
 .pick-list {
   scrollbar-width: thin;
   scrollbar-color: rgba(214, 189, 132, 0.55) transparent;
 }
 #sheet-body::-webkit-scrollbar,
 #person-facts::-webkit-scrollbar,
-#ballot-races::-webkit-scrollbar,
 .pick-list::-webkit-scrollbar {
   width: 6px;
 }
 #sheet-body::-webkit-scrollbar-thumb,
 #person-facts::-webkit-scrollbar-thumb,
-#ballot-races::-webkit-scrollbar-thumb,
 .pick-list::-webkit-scrollbar-thumb {
   background: rgba(214, 189, 132, 0.55);
   border-radius: var(--radius-3);
@@ -2186,29 +2165,6 @@ body:not(.dev) .dev-only {
 }
 
 /* ---- Menus: the rail on the left, the open screen beside it ---- */
-.nav-item {
-  display: block;
-  width: 100%;
-  /* Every menu entry one height. */
-  min-height: 50px;
-  padding: 8px 18px;
-}
-.nav-item .nl {
-  display: block;
-  font: 800 var(--t-label) var(--name);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.nav-item.active {
-  background: var(--raised);
-  box-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-.nav-item.active .nl {
-  color: var(--c-white);
-}
 #sheet {
   left: calc(var(--gutter) + 98px);
   right: var(--gutter);
@@ -2265,20 +2221,6 @@ body:not(.dev) .dev-only {
    only the list's own box and the page scroll in it. */
 #game #sheet.options-sheet:has(.roster-screen.patch-notes) {
   height: calc(var(--vh) - 2 * var(--gutter));
-}
-
-.option-setting {
-  display: grid;
-  grid-template-columns: minmax(100px, 1fr) 2fr;
-  gap: 16px;
-  align-items: center;
-  margin: 18px 0;
-}
-.option-setting > span:first-child {
-  color: var(--gold);
-}
-.option-setting input {
-  justify-self: start;
 }
 .option-status:empty {
   display: none;
@@ -2339,11 +2281,6 @@ body:not(.dev) .dev-only {
   display: block;
   margin: 8px 0;
 }
-#sheet-body .narrative {
-  display: block;
-  font: 500 var(--t-ui)/1.4 var(--speech);
-}
-#sheet-body .narrative > b:first-child,
 #sheet-body .campaign > b:first-child {
   display: block;
   max-width: none;
@@ -2598,7 +2535,8 @@ body:not(.dev) .dev-only {
    figure on a plate of its own at the left; at the right the name and what they are to
    you, small fact plates, how close you are, then a tab rail over one plate that holds
    their life told in sentences, their record or who they know. The card is as tall as
-   what it holds and never scrolls; a long history pages by chapter. */
+   what it holds, up to its panel; a story longer than its section scrolls inside that section,
+   never as a page and never with arrows (owner, Oct 29 and Nov 8). */
 .dossier {
   left: 50%;
   top: 50%;
@@ -2609,41 +2547,6 @@ body:not(.dev) .dev-only {
   grid-template-columns: minmax(220px, 36%) minmax(0, 1fr);
   column-gap: 26px;
   padding: 26px 30px 28px;
-}
-.dossier #person-media {
-  border: 1px solid rgba(156, 131, 80, 0.6);
-  border-radius: var(--radius-3);
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 42%,
-      rgba(214, 189, 132, 0.16),
-      rgba(0, 0, 0, 0) 70%
-    ),
-    linear-gradient(rgba(58, 54, 49, 0.55), rgba(16, 15, 14, 0.85));
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.55),
-    inset 0 0 40px rgba(0, 0, 0, 0.55),
-    0 3px 8px rgba(0, 0, 0, 0.35);
-}
-.dossier #person-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    url("/ui/kit13/corner-tl.svg"), url("/ui/kit13/corner-tr.svg"),
-    url("/ui/kit13/corner-bl.svg"), url("/ui/kit13/corner-br.svg");
-  background-position:
-    left top,
-    right top,
-    left bottom,
-    right bottom;
-  background-repeat: no-repeat;
-  background-size: 13px 13px;
-}
-.dossier #person-media .screen-portrait {
-  inset: 14px 0 0;
-  height: calc(100% - 14px);
 }
 .dossier-main {
   display: flex;
@@ -2660,28 +2563,28 @@ body:not(.dev) .dev-only {
   font-size: var(--t-fluid-26-38-0026);
   line-height: 1.1;
 }
-#person-role {
-  margin: -8px 0 0;
-  color: var(--text-2);
-}
-#person-role:empty {
-  display: none;
-}
 /* Who they are now and where they come from, under the name (owner, Nov 1). */
-#person-summary {
-  margin: 0;
-  color: var(--text);
-  line-height: 1.4;
-}
-#person-summary:empty {
-  display: none;
-}
 #person-facts {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+/* The card is bounded by its panel, as the People card is (owner on People, Nov 16): a long story
+   scrolls inside its own column and the name and bust stay put. The menu itself never scrolls
+   as a page (owner, Oct 29 and Nov 8). */
+#person-facts {
+  overflow: hidden;
+}
+#person .mx3left > .mxbust {
+  flex-shrink: 0;
+}
+#person-facts > .strip-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
 }
 #person-facts .screen-lede {
   margin: 0;
@@ -2691,13 +2594,6 @@ body:not(.dev) .dev-only {
 }
 #person-facts .tab-rail {
   margin: 0;
-}
-#person-facts .person-tab {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 #game.person-open #news-surface,
 #game.person-open #filing-note {
@@ -2949,12 +2845,6 @@ body:not(.dev) .dev-only {
 #election-day-lines p {
   margin: 0 0 10px;
 }
-#ballot-races {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow-y: auto;
-}
 #ballot .race + .race {
   margin-top: 18px;
 }
@@ -2968,156 +2858,16 @@ body:not(.dev) .dev-only {
   gap: 6px;
 }
 
-/* The record screen (ui/screen.mjs): every screen of one person's or one place's records. */
-.record-title {
-  font: 600 var(--t-h1) var(--name);
-  margin: 16px 0;
-}
+/* The line a screen shows when it has nothing to list. */
 .record-empty {
   font: var(--t-h3) var(--speech);
 }
-.record-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 64px;
-  margin-top: 28px;
-}
-.record-stats strong {
-  display: block;
-  font: 600 var(--t-fluid-18-30-002) var(--name);
-  margin-top: 8px;
-  overflow-wrap: anywhere;
-}
-.record-picture {
-  float: left;
-  width: 40%;
-  max-height: 260px;
-  object-fit: cover;
-  margin: 0 28px 20px 0;
-}
-.record-fact,
-.record-figure {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(214, 189, 132, 0.2);
-}
-.record-figure strong {
-  font: 500 var(--t-h2) var(--ui);
-}
 
-/* The large side figure of the character screen and the person card. */
-.screen-media {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.screen-media img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-}
-.screen-backdrop {
-  object-fit: cover;
-}
-.screen-portrait {
-  object-fit: contain;
-  object-position: center bottom;
-}
-.screen-heading .name {
-  margin: 0;
-  font-size: var(--t-fluid-24-40-0025);
-}
-.screen-meta,
-.record-note {
-  color: var(--text-2);
-}
-.screen-meta {
-  margin: 8px 0 16px;
-}
-/* What you're like, as a short paragraph under your name. */
-#sheet-body .screen-lede {
-  font: 400 var(--t-h3)/1.45 var(--speech);
-  max-width: 46ch;
-  margin: 0 0 26px;
-}
-/* The record sections of a record screen in a grid, two across. */
-/* Sections side by side, as many across as the panel holds, so a screen
-   with several bodies shows them all at once (owner, Oct 28, point 22). */
-.screen-grid {
-  flex: 1;
-  min-height: 0;
-  columns: 4 340px;
-  column-gap: 28px;
-  column-fill: auto;
-}
-#sheet-body:has(.screen-grid) {
-  display: flex;
-  flex-direction: column;
-}
-/* A section longer than the room left in a column goes on in the next one,
-   row by row, so the columns fill and no fourth column falls off the box;
-   a row, and a title with its first row, never split. */
-.screen-grid > * {
-  break-inside: auto;
-}
-.screen-grid .record-section > * {
-  break-inside: avoid;
-}
-.screen-grid .record-section > .label:first-child {
-  break-after: avoid;
-}
 .record-section p {
   margin: 6px 0;
 }
-.record-feature {
-  font: 500 var(--t-h3) var(--speech);
-}
-.record-people {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 6px 24px;
-  grid-template-columns: 1fr;
-}
-.record-people li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.record-note {
-  font-size: var(--t-label);
-}
-.record-views {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 24px;
-}
-.record-views h4 {
-  margin: 0 0 4px;
-  font: 600 var(--t-label) var(--ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.view-plate .narrative {
-  margin: 0;
-  font: 400 var(--t-ui)/1.4 var(--speech);
-}
-.record-views {
-  gap: 10px;
-}
 .record-value {
   overflow-wrap: anywhere;
-}
-@media (max-width: 950px) {
-  .record-people {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  }
 }
 /* A headshot: the person's bust, placed inside the frame by ui/face.mjs. Never in a circle or a
    box (owner, Nov 5): it sits in soft, even light and fades at its edges, as the approved bust does. */
@@ -3262,7 +3012,7 @@ body:not(.dev) .dev-only {
   scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
 }
 /* Politics layouts retain the existing Kit 13 panel frame. */
-#sheet-body:has(.government-picker, .entries-rows, .screen-grid) {
+#sheet-body:has(.government-picker) {
   max-width: none;
 }
 .government-picker {
@@ -3278,10 +3028,6 @@ body:not(.dev) .dev-only {
   display: block;
   margin: -10px 0 22px;
   border-color: rgba(214, 189, 132, 0.55);
-}
-.record-place {
-  font: var(--t-h3) var(--speech);
-  margin: 0 0 20px;
 }
 .record-section.wide .record-section {
   max-width: 1000px;
@@ -3312,125 +3058,9 @@ body:not(.dev) .dev-only {
 .record-value {
   text-align: right;
 }
-/* A person in a list (ui/list-row.mjs): face, the name that opens their card, office, party. */
-.person-row {
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 1px 0;
-}
-.person-row .member-name {
-  flex: 1;
-}
-/* A line that belongs to the row above it: under the name, indented past the face. */
-.person-row-sub {
-  flex-basis: 100%;
-  margin: -10px 0 4px 46px;
-  font-size: var(--t-label);
-}
-.record-total {
-  display: block;
-  font: 600 var(--t-h1) var(--name);
-  margin: 12px 0 25px;
-}
-.record-warning {
-  color: var(--red);
-  font: 600 var(--t-label) var(--ui);
-  margin: 0 0 8px;
-}
-.screen-grid > .wide {
-  grid-column: 1 / -1;
-}
-.record-count {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 8px 0 16px;
-}
-.record-count .record-total {
-  margin: 0;
-}
-/* The list screen (ui/list-screen.mjs): every searchable list of entries. */
-details.entry summary {
-  cursor: pointer;
-  list-style: none;
-}
-details.entry summary::-webkit-details-marker {
-  display: none;
-}
-.entry-value {
-  font: var(--t-h2) var(--speech);
-}
-details.entry[open] {
-  margin-bottom: 28px;
-}
-#sheet-body:has(.money-section) {
-  max-width: none;
-}
-.money-section {
-  margin: 20px 0 36px;
-  max-width: 960px;
-}
-.money-section h3 {
-  font: 600 var(--t-h3) var(--name);
-  color: var(--gold);
-  margin: 0 0 18px;
-}
-.cash-total {
-  display: block;
-  font: 600 var(--t-fluid-36-64-004) var(--name);
-  color: var(--text-strong);
-  margin-top: 12px;
-}
-.money-home p {
-  font: var(--t-h3) var(--speech);
-}
-.property-image {
-  float: left;
-  width: 35%;
-  max-height: 220px;
-  object-fit: cover;
-  margin: 0 30px 20px 0;
-}
 #game.sheet-open #news-surface,
 #game.sheet-open #filing-note {
   visibility: hidden;
-}
-
-/* A pictured card: the room, its name, who is there, why it is listed. */
-.entry-go {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  padding: 6px;
-  margin: 0;
-  background: none;
-  border: none;
-  box-shadow: none;
-  text-align: left;
-  cursor: pointer;
-}
-.entry-go::after {
-  display: none;
-}
-.entry-info {
-  text-align: left;
-}
-.entries-cards .entry h3,
-.entries-cards .entry p,
-.entries-cards .entry .entry-note,
-.entry-picture {
-  width: 100%;
-  aspect-ratio: 5 / 2;
-  object-fit: cover;
-  border: 2px solid var(--brass);
-}
-.entry-go:hover .entry-picture,
-.entry-go:focus-visible .entry-picture {
-  border-color: var(--gold);
-}
-@media (max-width: 1100px) {
 }
 
 /* A line marked as a gap shows it took (play-mark-gap). */
@@ -3442,7 +3072,6 @@ details.entry[open] {
 #game:has(#talk:not([hidden])) .me .time {
   display: none;
 }
-/* The races at the filing counter, as a menu beside the talk (ui/menu.mjs). */
 /* The speech's lines and replies inside a screen read as the talk box's do. */
 .talk-sheet .reply {
   text-align: left;
@@ -3645,11 +3274,6 @@ details.entry[open] {
 .number-box {
   width: 90px;
 }
-/* The seat's draft form: what to change, the amount, Draft, side by side. */
-.row.seat-draft {
-  justify-content: flex-start;
-}
-
 /* A story's picture, in the News menu's page. */
 .story-image {
   display: block;
@@ -3680,14 +3304,6 @@ details.entry[open] {
 }
 /* A place in its own view (owner, Oct 28, point 28): the picture large across
    the top, what you do there and who works there under it, then Go. */
-.place-view .record-picture {
-  float: none;
-  width: 100%;
-  max-height: 380px;
-  aspect-ratio: 16 / 7;
-  margin: 0 0 14px;
-  border: 2px solid var(--brass);
-}
 .place-view .acts {
   margin: 0 0 6px;
 }
@@ -3749,32 +3365,6 @@ details.entry[open] {
   grid-template-columns: minmax(0, 1fr);
 }
 /* One law's page: its name over the plates. */
-.law-page .split-controls .heading {
-  margin: 0;
-  font-size: var(--t-fluid-24-34-0024);
-}
-.issue-cards .entry {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-.issue-cards .entry h3 {
-  font: 600 var(--t-ui)/1.2 var(--ui);
-  color: var(--text-strong);
-  margin: 0 0 4px;
-}
-.issue-cards .entry .entry-value {
-  display: block;
-  font: 500 var(--t-h3)/1.15 var(--speech);
-  color: var(--gold);
-  overflow-wrap: break-word;
-  margin: 2px 0 4px;
-}
-.issue-cards .entry .entry-line {
-  font: var(--t-label) var(--ui);
-  color: var(--text-2);
-  margin: 0;
-}
 .split-side {
   min-height: 0;
   overflow: hidden;
@@ -4101,7 +3691,9 @@ details.entry[open] {
   border-radius: 0;
   box-shadow: none;
 }
-.plate .plate:not(.fact-plate) {
+/* The class twice keeps the weight the removed :not(.fact-plate) gave this rule, so a
+   later two-class rule (.split-side .plate) still loses to it. */
+.plate .plate.plate {
   margin: 12px 0 0;
   padding: 0;
   background: none;
@@ -4119,17 +3711,6 @@ details.entry[open] {
 .plate .tab-rail {
   margin: 0 0 10px;
 }
-.fact-plate {
-  margin: 0;
-  padding: 10px 14px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.fact-plate .label {
-  margin: 0;
-}
 /* Rounded brass chips under a name: a party, a tie. */
 .chips {
   display: flex;
@@ -4144,21 +3725,6 @@ details.entry[open] {
   border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.28);
 }
-/* The journal, to its mock: one cream page of story, paged by chapter under it. */
-#sheet-body:has(.journal-screen) {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-}
-.journal-screen {
-  flex: 1;
-  padding: 14px 0 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-}
-
 /* Travel, to its mock (pl-travel): groups of picture tiles at the left, the chosen
    place's picture, hours, who is there and what you can do at the right. */
 #sheet-body:has(.travel-screen) {
@@ -4340,10 +3906,6 @@ details.entry[open] {
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
   margin: 2px 0 10px;
 }
-.money-cash {
-  display: flex;
-  flex-direction: column;
-}
 /* Columns side by side: each amount over its column, the month under it. */
 /* A ring of the parts of a whole, the whole in its middle, the key beside it. */
 /* The kit's chart colors, in order: muted, never navy. */
@@ -4367,45 +3929,8 @@ details.entry[open] {
   color: var(--text-2);
 }
 
-/* Campaigns: the coming ballot as race cards on a plate; a race's own page
-   with who is running as face cards and where they stand. */
-.race-cards .entry {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-.race-cards .entry h3 {
-  font: 600 var(--t-ui)/1.2 var(--ui);
-  color: var(--text-strong);
-  margin: 0 0 4px;
-}
-.race-cards .entry .entry-value {
-  display: block;
-  font: 500 var(--t-read)/1.2 var(--speech);
-  color: var(--gold);
-  margin: 0 0 4px;
-}
-.race-cards .entry p {
-  font: var(--t-label)/1.3 var(--ui);
-  color: var(--text-2);
-  margin: 0;
-}
-.race-page .split-controls .heading {
-  margin: 0;
-  font-size: var(--t-fluid-22-32-0022);
-}
-.race-page .plate .plate {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 /* Budget (on framed plates): the government, its year and total
    in the name type; three plates in a row; the rings' keys carry amounts. */
-.budget-title {
-  font: 800 var(--t-fluid-18-24-0018) / 1.2 var(--name);
-  color: var(--text-strong);
-}
 .budget-adopted {
   margin: -6px 0 2px;
   color: var(--text-2);
@@ -4459,33 +3984,12 @@ details.entry[open] {
 .patch-notes .split-body {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 }
-.release-date {
-  margin: 0 0 10px;
-  color: var(--text-2);
-  font: var(--t-label)/1.3 var(--ui);
-}
-.note-cards .entry h3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font: 600 var(--t-label)/1.3 var(--ui);
-  color: var(--text-strong);
-  margin: 0;
-}
-.note-cards .entry span {
-  display: none;
-}
 .member-line b {
   font-weight: inherit;
 }
 
 .office-paged .pager-grid > * {
   align-self: center;
-}
-
-/* A short window gives the budgets ring less room. */
-@media (max-height: 780px) {
 }
 
 /* A short window gives each record section less padding. */
@@ -4497,12 +4001,6 @@ details.entry[open] {
 
 /* A short window: the lede sits tighter, and a side column of plates that does not fit is a
    bounded box of its own that scrolls inside (never the menu as a page). */
-@media (max-height: 780px) {
-  #sheet-body .screen-lede {
-    font-size: var(--t-read);
-    margin-bottom: 14px;
-  }
-}
 .split-side {
   max-height: calc(var(--vh) - 290px);
   overflow-y: auto;
@@ -4514,16 +4012,6 @@ details.entry[open] {
 #sheet-body.compact .record-section.plate {
   padding-block: 4px;
   margin-block: 6px;
-}
-#sheet-body.compact .screen-lede {
-  font-size: var(--t-read);
-  margin-bottom: 8px;
-}
-#sheet-body.tight .screen-lede {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* The calendar's kinds, each its own color, named and hidden by the key above the month
@@ -4815,7 +4303,8 @@ details.entry[open] {
 
 /* The person card as a strip screen: no side figure, the screen carries its own bust and name. */
 #person.dossier {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: auto;
   max-height: calc(var(--vh) - 2 * var(--gutter));
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
@@ -5795,17 +5284,40 @@ details.entry[open] {
   transform: translateX(-50%);
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
 }
+/* A long ballot (a county's offices, several commissioners) stays inside the
+   window: the paper scrolls in its own column and "What I know about them"
+   stays beside it, as the mock sets them. */
+#ballot {
+  max-height: var(--ballot-max-h);
+}
 .ballot-paper {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 28px;
+  flex: 1 1 auto;
+  min-height: 0;
   font-family: var(--ui);
 }
+.ballot-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ballot-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--brass-lo);
+}
 .ballot-sheet {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-lo) transparent;
   font-family: var(--ui);
 }
 .ballot-race {
@@ -5940,6 +5452,10 @@ details.entry[open] {
 .ballot-know.strip-screen {
   display: block;
   width: auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-lo) transparent;
 }
 
 .roster-screen.guide .sec {

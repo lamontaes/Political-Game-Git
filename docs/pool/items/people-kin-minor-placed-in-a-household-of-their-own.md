@@ -5,10 +5,10 @@ area: people
 kind: bug
 priority: 3
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11382
 after:
 blocked-on:
 root: rc1-world-outside-town
@@ -16,6 +16,7 @@ lead: money
 model: sonnet
 effort: medium
 source: "found by T54 building world-kin-households-open-with-no-cash (#9465), Nov 15"
+merged-at: 2026-12-04T17:48:03.419Z
 ---
 
 **What.** A few of the relatives the opening places around the town are teenagers living alone: a household of one 13 to 17 year old, with no adult, in a county place. Nobody pays their rent or keeps them, and the opening's cash rule gives a household with no adult nothing, so they open with $0 and a living cost. A real 15 year old lives with a parent, a grandparent or another guardian. Seen: in dev mode, the county's counted households list a household whose only member is under 18.
@@ -33,3 +34,5 @@ source: "found by T54 building world-kin-households-open-with-no-cash (#9465), N
 **Waits on.** Nothing.
 
 **Files.** src/core2/opening-kin.ts
+
+**Notes.** Second-session check recorded by Reader, Dec 5 (R36), kept at `merged`: Screens' S22, #10703 comment 7434946353, main `04df21db908`. Screens read dev mode's people, person and household routes in the bench (no dev route lists households, and the county's counted-households view this item's `Seen:` line names does not exist), with no screen opened and no screenshot. Result as Screens posted it: in six drawn places (Frankfort, SD, seed `3fc6f9cc-1359-4253-b4ea-1f0fd7cf0651`; Central, LA; Rena Lara, MS; Leilani Estates, HI; Talala, OK; Marion, TX; Johnstown, NE had no one under 18 and was passed over) no household has only members under 18, and at the item's own place, Bastrop, LA (984 people, 892 households), none does and the item's own child, person_129566aa93583898, sits in `household_f7c479d98876000c` with an adult. Two limits: the read went through routes with no screen, and Bastrop's 892 households are not the item's 21,802 relatives' households (Screens could not say how the two relate; the item's five household ids do not exist in the bench's own opening). Not run: `pool -- seen`, held until the CTO says whether a route read with no screen counts as seen (deputy CTO, overnight row 85, in #11527).
