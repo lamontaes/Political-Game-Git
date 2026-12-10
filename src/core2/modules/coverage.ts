@@ -74,7 +74,15 @@ import {
   unplacedPayPerWorker,
 } from "./residents";
 import type { ModuleRow } from "../module-data";
-import type { CoreAPI, CoreModule, CoreState, IsoDate, Source } from "../types";
+import type {
+  CoreAPI,
+  CoreModule,
+  CoreState,
+  IsoDate,
+  PersonId,
+  Source,
+  WorkCommitmentInput,
+} from "../types";
 
 import { COVERAGE_MODULE_ID } from "../coverage-module-id";
 export { buildPopulation, inHousehold } from "../population";
@@ -340,8 +348,14 @@ function holderJobStartedAfter(
 ): boolean {
   const person = core.people.get(holderId);
   if (person) {
-    const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
-    return Boolean(job && job.startedAt > since);
+    if (!person.jobId) return false;
+    // A job's start is its work commitment's (a filled-in worker keeps the
+    // tenure their records gave them, so a job held since before is not new).
+    for (const id of core.work.commitmentsByPerson.get(holderId as PersonId) ??
+      [])
+      if (startedAfter(core.work.commitments.get(id), person.jobId, since))
+        return true;
+    return false;
   }
   const rt = residentsRuntime(core);
   if (!rt) return false;
@@ -354,11 +368,22 @@ function holderJobStartedAfter(
       job.endsAt === undefined &&
       countedJob(core, job.id) &&
       job.personId === holderId &&
-      job.startedAt > since
+      home.workCommitments.some((row) => startedAfter(row, job.id, since))
     )
       return true;
   }
   return false;
+}
+
+/** True when `row` is a commitment to `jobId` the person first held after `since`. */
+function startedAfter(
+  row: WorkCommitmentInput | undefined,
+  jobId: string,
+  since: IsoDate,
+): boolean {
+  return (
+    !!row && row.jobId === jobId && (row.heldSince ?? row.startsAt) > since
+  );
 }
 
 interface UnpaidLapseRow {

@@ -529,10 +529,21 @@ it(`a counted policy that lapses for an unpaid premium stays lapsed in the same 
     }
     const rt = residentsRuntime(core);
     const startedNewJobAfter = (holderId: string, since: string) => {
+      // A job starts when its work commitment does (a job held since before
+      // a filled-in worker's commitment is not new).
+      const started = (
+        row:
+          { jobId: string; startsAt: string; heldSince?: string } | undefined,
+        jobId: string,
+      ) =>
+        !!row && row.jobId === jobId && (row.heldSince ?? row.startsAt) > since;
       const p = core.people.get(holderId as never);
       if (p) {
-        const job = p.jobId ? core.jobs.get(p.jobId) : undefined;
-        return Boolean(job && job.startedAt > since);
+        const jobId = p.jobId;
+        if (!jobId) return false;
+        return [...(core.work.commitmentsByPerson.get(p.id) ?? [])].some((id) =>
+          started(core.work.commitments.get(id), jobId),
+        );
       }
       if (!rt) return false;
       const m = rt.store.countedMember(holderId);
@@ -544,7 +555,7 @@ it(`a counted policy that lapses for an unpaid premium stays lapsed in the same 
           job.endsAt === undefined &&
           countedJob(core, job.id) &&
           job.personId === holderId &&
-          job.startedAt > since,
+          h.workCommitments.some((row) => started(row, job.id)),
         ),
       );
     };
