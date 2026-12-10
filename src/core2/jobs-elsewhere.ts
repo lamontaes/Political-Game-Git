@@ -13,10 +13,13 @@
  * same facts as the pre-start spell's. Their relatives in town witness each.
  *
  * Who is working on day one is generation of who exists: each person's own
- * seeded line read against the CPS 2024 employment and participation rates
- * for their age, so the rates hold over everyone and nobody's line is a draw
- * of what they do. The opening's place along each pull is seeded the same
- * way, as the moves engine spreads the town's.
+ * seeded line read against this world's employment for their age on its first
+ * day, the share the opening employs the town's residents of that age at
+ * (`residentEmploymentRate`), and the labor force that employment makes at the
+ * world's own opening unemployment (`worldOpeningScale`), so the shares hold
+ * over everyone and nobody's line is a draw of what they do. The opening's
+ * place along each pull is seeded the same way, as the moves engine spreads
+ * the town's.
  *
  * No firm is kept outside the town, so no employer is named
  * (SG-LIVES-work-no-employer); people out of the labor force stay out until
@@ -25,9 +28,10 @@
  */
 import { placeStateKey } from "./place-map";
 import jobRows from "./data/jobs/parameters.json" with { type: "json" };
-import epop from "../../data/research/labor/cps-2024-employment-by-age.json" with { type: "json" };
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { SeededRng } from "./kernel/rng";
+import { residentEmploymentRate } from "./opening-employment";
+import { worldOpeningScale } from "./world-opening-scale";
 import {} from "./places";
 import {
   findPerQuarter,
@@ -55,12 +59,6 @@ const OUT_OF_LABOR_FORCE_STOPGAP = "SG-LIVES-work-out-of-labor-force";
 const STATE_ROW = "lives-work:state";
 /** The nation's first-review rate, kept in the state row under this key. */
 const NATIONAL_KEY = "national";
-
-const CPS = epop as unknown as {
-  ageBands: readonly string[];
-  employedPctByAge: Readonly<Record<string, number>>;
-  laborForcePctByAge: Readonly<Record<string, number>>;
-};
 
 type Status = "employed" | "looking" | "out" | "retired";
 
@@ -103,12 +101,27 @@ export function forgetWorkElsewhere(api: CoreAPI, personId: PersonId): void {
   table(api).remove(personId);
 }
 
-function bandOf(age: number): string | undefined {
-  for (const band of CPS.ageBands) {
-    const [low, high] = band.replace("+", "-").split("-");
-    if (age >= Number(low) && (!high || age <= Number(high))) return band;
-  }
-  return undefined;
+/**
+ * The share of people of an age at work in this world on its first day, and
+ * the share in its labor force: the opening's own employment by age
+ * (`residentEmploymentRate`, the one engine the town's residents are employed
+ * by), over the share of the labor force the world's opening month employs.
+ */
+export function worldWorkSharesAt(
+  api: CoreAPI,
+  age: number,
+): { employed: number; inForce: number } {
+  const core = api.state as CoreState;
+  const world = { seed: core.seed, startedAt: core.startedAt };
+  const employed = residentEmploymentRate(age, world)?.rate ?? 0;
+  const hundred = api.parameter("percent");
+  const unemployed =
+    worldOpeningScale(world.seed, world.startedAt).unemploymentPct / hundred;
+  const inForce = Math.min(
+    api.parameter("one"),
+    employed / Math.max(api.parameter("one") - unemployed, Number.EPSILON),
+  );
+  return { employed, inForce };
 }
 
 /** The state a person living elsewhere lives in, as a USPS code. */
@@ -232,7 +245,7 @@ export function regionalConditions(
   return workConditions(api).of(uspsOf(placeId));
 }
 
-/** Working, looking, out or retired at an age, from the person's own seeded line against CPS 2024 for that age. */
+/** Working, looking, out or retired at an age, from the person's own seeded line against this world's work at that age. */
 function statusAt(
   api: CoreAPI,
   person: Readonly<PersonState>,
@@ -240,10 +253,7 @@ function statusAt(
 ): Status {
   const rng = new SeededRng(api.state.seed).fork(`lives-work:${person.id}`);
   const line = rng.next();
-  const band = bandOf(age);
-  const hundred = api.parameter("percent");
-  const employed = band ? CPS.employedPctByAge[band]! / hundred : 0;
-  const inForce = band ? CPS.laborForcePctByAge[band]! / hundred : 0;
+  const { employed, inForce } = worldWorkSharesAt(api, age);
   const status: Status =
     line < employed
       ? "employed"
@@ -272,7 +282,7 @@ export function openingWorkStatus(
   );
 }
 
-/** Day one: working, looking or out, from the person's own seeded line against CPS 2024 for their age. */
+/** Day one: working, looking or out, from the person's own seeded line against this world's work at their age. */
 function opening(
   api: CoreAPI,
   person: Readonly<PersonState>,
@@ -371,10 +381,17 @@ export function reviewWorkElsewhere(api: CoreAPI): void {
   const month =
     p("daysPerMeanYear") / p("monthsPerYear") / p("pastWorkDaysPerQuarter");
   const retireAge = jobsParameter(api, "jobsEarliestRetirementAge");
+  // The pull to retire: how fast this world's labor force thins past the
+  // earliest retirement age, over the span the parameter gives.
+  const retireSpan = jobsParameter(api, "livesRetirementBandSpanYears");
   const retireYearly =
     Math.log(
-      CPS.laborForcePctByAge["55-64"]! / CPS.laborForcePctByAge["65+"]!,
-    ) / jobsParameter(api, "livesRetirementBandSpanYears");
+      worldWorkSharesAt(api, retireAge).inForce /
+        Math.max(
+          worldWorkSharesAt(api, retireAge + retireSpan).inForce,
+          Number.EPSILON,
+        ),
+    ) / retireSpan;
   for (const person of people) {
     const age = ageOnDate(
       makeIsoDate(person.birthDate),

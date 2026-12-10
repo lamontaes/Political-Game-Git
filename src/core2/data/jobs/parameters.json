@@ -557,8 +557,8 @@
   "livesRetirementBandSpanYears": {
     "value": 10,
     "tag": "ESTIMATED",
-    "citation": "The years between the CPS 2024 participation bands 55-64 and 65+ (data/research/labor/cps-2024-employment-by-age.json): someone living elsewhere at or past the earliest retirement age builds a pull to retire each year of ln(participation at 55-64 / participation at 65+) over this span, about 0.12 a year (65.9% to 19.5%).",
-    "estimatedFrom": "The midpoint of 55-64 (about 60) to the median age of the 65+ labor force's exit (about 70).",
+    "citation": "The years over which the labor force thins past the earliest retirement age: someone living elsewhere at or past that age builds a pull to retire each year of ln(this world's labor force share at the earliest retirement age / its share this many years later) over this span, both read from the world's own employment by age on its first day (residentEmploymentRate in src/core2/opening-employment.ts, at the world's opening unemployment), about 0.11 a year in a world that employs as the calibration year did.",
+    "estimatedFrom": "From the earliest retirement age (62) to about the median age of the older labor force's exit (about 72), a decade, the span between the midpoint of the 55 to 64 band and about 70 that BLS CPS participation by age gives.",
     "spread": {
       "low": 7,
       "high": 12,
