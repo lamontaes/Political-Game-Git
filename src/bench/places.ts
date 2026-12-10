@@ -9,7 +9,7 @@ import { upcomingMeeting } from "../core2/modules/office-day";
 import { workSpansOnDateV1 } from "../core2/work-spans-v1";
 import { organizationName } from "../director/words";
 import { backdropStaging } from "./staging";
-import { backdropFor, orgPlace, staffOf, peopleHere } from "./scene";
+import { backdropFor, orgPlace, workersAt, peopleHere } from "./scene";
 import { isOnShift } from "./shift";
 import { hasBackdrop } from "./backdrop-places";
 import type { PlayerPacketV1 } from "../core2/modules/world";
@@ -196,7 +196,7 @@ export function townPlaces(
       if (PAYER_RECORD_CLASSIFICATIONS.has(org.classification ?? "")) return [];
       const place = orgPlace(core, org.id);
       if (!place || !hasBackdrop(place)) return [];
-      const { full, counted } = staffOf(core, org.id);
+      const { full, counted } = workersAt(core, org.id);
       const known = full.filter((id) => player.knownIds.has(id));
       const actions = offers
         .filter((offer) => offer.targetId === org.id)
@@ -346,7 +346,7 @@ export function visitPlace(
   const place = orgPlace(core, organizationId);
   if (!org || !place || !hasBackdrop(place))
     throw new Error("That place has no picture.");
-  const { full, counted } = staffOf(core, organizationId);
+  const { full, counted } = workersAt(core, organizationId);
   // Two-level world: staff still in the counts are met here, so they are
   // filled in (OPUS-CORE's fillInPerson), up to the room's spots.
   const room = (backdropStaging(place)?.spots.length ?? 1) - 1;

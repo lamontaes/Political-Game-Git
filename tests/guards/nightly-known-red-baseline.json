@@ -67,6 +67,5 @@
   "tests/src/director/scene-says-past-its-opener.test.ts",
   "tests/src/director/talk-silence-heard.test.ts",
   "tests/src/director/tie-history-scenes.test.ts",
-  "tests/src/director/time-of-day.test.ts",
-  "tests/src/english/opening-speech-ties.test.ts"
+  "tests/src/director/time-of-day.test.ts"
 ]

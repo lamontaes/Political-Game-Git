@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  MIDDLE_CAUSES,
   conditionHazard,
-  startingConditionAssignments,
+  conditionsHeld,
 } from "../../../src/core2/condition-pack";
 import { MULTIPLIER_ONE } from "../../../src/core2/health-hazard";
 import { doubledAgeYearHazard } from "../../../src/core2/health-mortality-table";
@@ -116,14 +117,18 @@ describe("P10 health producer: personal resilience lines", () => {
         p("minutesPerHour") *
         p("secondsPerMinute") *
         p("millisecondsPerSecond"));
-    const assignments = startingConditionAssignments(
-      population.people.map((person) => ({
-        personId: person.id as EntityId,
-        placeKey: person.placeId,
-        age: exact(person.birthDate),
-        category: "equal-mixture" as const,
-        monthlyHouseholdIncomeMinor: null,
-      })),
+    // Each person's conditions by the one rule, at middle causes (this
+    // check reads no income or traits).
+    const assignments = new Map(
+      population.people.map((person) => [
+        person.id as EntityId,
+        conditionsHeld(
+          seed,
+          person.id as EntityId,
+          exact(person.birthDate),
+          MIDDLE_CAUSES,
+        ),
+      ]),
     );
     const scale = p("resilienceBaseRateScale");
     let table = p("zero");
@@ -139,15 +144,10 @@ describe("P10 health producer: personal resilience lines", () => {
             (FIXED_SCALE + FIXED_SCALE),
         ) / MULTIPLIER_ONE;
       let multiplier = p("one");
-      for (const key of assignments.get(person.id as EntityId) ?? []) {
-        const micros = conditionHazard(
-          seed,
-          person.id as EntityId,
-          key,
-          exact(person.birthDate),
-        ).micros;
+      for (const held of assignments.get(person.id as EntityId) ?? []) {
+        const micros = conditionHazard(held, exact(person.birthDate)).micros;
         // A recorded condition never lowers a person's mortality strain.
-        expect(micros, `${key} for ${person.id}`).toBeGreaterThanOrEqual(
+        expect(micros, `${held.key} for ${person.id}`).toBeGreaterThanOrEqual(
           MULTIPLIER_ONE,
         );
         multiplier *= micros / MULTIPLIER_ONE;

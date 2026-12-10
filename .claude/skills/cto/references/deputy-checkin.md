@@ -82,7 +82,7 @@ Merge a wave PR with a squash merge when all of these hold:
 How to check:
 
 - **A PR that supersedes a Story PR:** compare by piece key. The new PR's adds, removes and changes against main must equal the Story PR's against its own merge base. Use the merge base, not main: a key main deleted since stays deleted in the merge.
-- **A PR that touches `.github/`, `scripts/guards/` or `scripts/ci/`** waits until its own guards have run.
+- **A PR that touches `.github/`, `scripts/guards/` or `scripts/ci/` (removed)** waits until its own guards have run.
 - **A test change** (a skip, a pin, a wider limit) needs an approval comment on #10377 (the guard's `crewIssue`) whose first line starts `CTO:` and names the PR.
 - **Every PR that touches anything outside the docs** needs `docs/release/changes/<id>.md`, and skills count. For a skills-only change that is `impact: none` (Dec 3: two skills PRs without one turned main's release check red).
 - **If a merge or a close is refused,** don't route around it. Post it for the Mac.

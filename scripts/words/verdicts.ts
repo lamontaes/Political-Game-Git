@@ -38,7 +38,7 @@ import {
   spotSubjects,
   type LineRule,
   type RulePiece,
-} from "../../src/english/line-rules";
+} from "../english/line-rules";
 import type { PartGradeLedger } from "../../src/english/english-grades";
 
 export const JUDGED_DIR = "data/english/judged";

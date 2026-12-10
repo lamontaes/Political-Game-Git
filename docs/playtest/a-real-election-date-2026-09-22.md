@@ -33,7 +33,7 @@ the shape `state-executive-term-rules.ts` already established:
   because no state's legislative election calendar has been read into this
   repository. A sourced term length must not launder into a sourced calendar.
 
-Six tests in `src/presentation/a-real-election-date.test.ts` hold that, the
+Six tests in `src/presentation/a-real-election-date.test.ts` (removed) hold that, the
 last of them specifically that no chamber ever reports a sourced calendar.
 
 ## Why it is not wired in

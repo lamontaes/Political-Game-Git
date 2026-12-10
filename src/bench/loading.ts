@@ -274,7 +274,7 @@ export function loadingTelling(
  * The party in the White House on a day, and whether it had held it a term or
  * more before that (the party's straight terms, never said as a count), from
  * the nation's history: the presidency whose term spans the day. Nothing where
- * the world ran no century ("today" history) or the day falls outside it.
+ * the day falls outside the century.
  */
 function presidencyParty(
   core: CoreState,

@@ -44,7 +44,6 @@ import playerOffices from "../data/offices/player-offices.json" with { type: "js
 import {
   centuryLegislatures,
   centuryOf,
-  historyMode,
   type CenturyCongress,
   type CenturyFounding,
   type CenturyParty,
@@ -87,6 +86,7 @@ import {
   vacancyById,
   seatById,
   servingTermsOnSeat,
+  termOnSeat,
   termsOfPerson,
   officeById,
   incompatibleOffices,
@@ -145,23 +145,22 @@ export {
   centuryParties,
   centuryOf,
   centurySignedLean,
+  centuryStateShare,
   centuryPresidency,
   centuryRace,
   centuryRecordVotes,
   centurySeatParty,
   centurySeatRace,
   senateClassNext,
-  historyMode,
   presidencyPartyTerms,
   runCentury,
   runLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
   type Century,
   type CenturyCongress,
   type CenturyPresidency,
   type CenturySeat,
   type CenturySeatRace,
-  type HistoryMode,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
 
@@ -614,8 +613,7 @@ const centuryIds = new WeakMap<CoreState, Map<string, HistoryRow>>();
  * The century the world ran from 1925 is the nation's history: every
  * presidency, and by its kind each Congress, each party's stance by year, the
  * parties founded, each seat as the century left it and the races each seat
- * kept, read by the one history reader (src/core2/past-history.ts). A world
- * that opened on today's real record ran no century and has none. The races
+ * kept, read by the one history reader (src/core2/past-history.ts). The races
  * the elections engine holds are history too (`election.contest`).
  */
 const CENTURY_HISTORY: HistorySource = {
@@ -626,9 +624,7 @@ const CENTURY_HISTORY: HistorySource = {
       ...(ask.kinds?.includes(CONTEST_HELD)
         ? contestRows(core, ask.about)
         : []),
-      ...(historyMode(core.seed) === "century"
-        ? centuryRows(core, ask.kinds)
-        : []),
+      ...centuryRows(core, ask.kinds),
     ];
   },
   row(core, id) {
@@ -639,7 +635,6 @@ const CENTURY_HISTORY: HistorySource = {
         .get(id) as unknown as ContestRow | undefined;
       if (contest) return contestHistory(core, contest);
     }
-    if (historyMode(core.seed) !== "century") return undefined;
     let ids = centuryIds.get(core);
     if (!ids) {
       ids = new Map(
@@ -2740,18 +2735,13 @@ export function keepPetitionCheck(
   return status;
 }
 
-/** The term serving on a seat today, or null. */
-function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  return (servingTermsOnSeat(api, seatId)[0] ?? null) as TermRow | null;
-}
-
 /**
  * Point a contest not yet held at the term serving on its seat now: a holder
  * who left, an appointee or a special election's winner is the incumbent.
  */
 export function syncIncumbent(api: CoreAPI, contest: ContestRow): ContestRow {
   if (contest.electionDate < api.state.date) return contest;
-  const serving = servingTerm(api, contest.seatId);
+  const serving = termOnSeat(api, contest.seatId);
   if (!serving || serving.id === contest.incumbentTermId) return contest;
   const next = { ...contest, incumbentTermId: serving.id };
   table(api, "contests").put(next as unknown as ModuleRow);

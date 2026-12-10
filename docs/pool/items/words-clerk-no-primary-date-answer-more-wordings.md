@@ -38,6 +38,6 @@ branch:
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/scene-talk.json, data/english/pulled.json, data/english/judged/*.json
+**Files.** data/english/parts/scene-talk.json, data/english/awaiting-verdicts.json, data/english/judged/*.json
 
 **Notes.** Written by W5 (2026-11-11). Not built, at Fable B's word. The counter's shot script used for the filing-clerk item is described in #8750's body.

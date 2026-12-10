@@ -33,7 +33,7 @@ it("every elected county office's century seat is counted on its county's electo
     const place = drawPlace(`${seed}:${i}`, "century-county-electorate");
     const where = `${place.name ?? place.key} (${place.key}), seed ${place.seed}`;
     const usps = placeStateKey(place.key)?.slice(3);
-    const county = localOfficesForPlace(place.key).filter(
+    const county = localOfficesForPlace(place.key, place.seed).filter(
       (o) =>
         o.elected &&
         o.level === "county" &&

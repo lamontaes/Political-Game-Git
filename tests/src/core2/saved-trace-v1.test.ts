@@ -1,5 +1,6 @@
 /** Twenty additive actual-writer cases. SOURCE ONLY; author has not executed them. */
 import { describe, expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { advanceDate } from "../../../src/core2/calendar";
 import { chooseAct } from "../../../src/core2/choice";
 import { DEFAULT_DATA, extendData } from "../../../src/core2/data";
@@ -192,7 +193,7 @@ function attendance(core: CoreState): WorkAttendanceInput {
     offer = {
       definition: cfg.attendanceAction,
       targetId: commitment.id,
-      availableHours: p("hoursPerDay") - p(cfg.sleepReserveParameter),
+      availableHours: p("hoursPerDay") - sleepHoursOf(core, "worker"),
       effortHours: p("one"),
     },
     decision = chooseAct(core, "worker", [offer]);

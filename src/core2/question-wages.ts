@@ -16,8 +16,10 @@ import {
 import { reachParameter } from "./modules/justice";
 import { appliedOn, lawNoLongerApplies } from "./law-reach/applied";
 import { enactLaw, lawChain, lawInForce, yesLevels } from "./modules/laws";
+import { latestMacroMonth } from "./macro-reads";
+import { worldOpeningScale } from "./world-opening-scale";
 import type { CoreAPI } from "./types";
-import { lawRowById, storedLawRowsOfSeries } from "./modules/laws-reads";
+import { storedLawRowsOfSeries } from "./modules/laws-reads";
 
 export const FEDERAL_KEY =
   "us-federal-positions:labor-commerce.raise-federal-minimum-wage";
@@ -170,25 +172,16 @@ export function holdFederalWage(
   const federal = lawChain(api).levels.find((l) => l.level === "federal");
   if (!federal) return;
   const standing = yesLevels(api, FEDERAL_KEY).length > 0;
-  // The opening's researched answer is the federal floor already in force; a
-  // century's session that passed the raise left its amount as law, which
-  // nothing else writes.
-  const centurys =
-    (
-      lawRowById(api, change.lawId) as
-        { terms?: { centuryRecordId?: string } } | undefined
-    )?.terms?.centuryRecordId !== undefined;
-  if (standing && change.lawId.endsWith(":starting") && !centurys) return;
+  // The opening's answer describes the law in force: the century's sessions set the floor they
+  // left (`centuryAmount`), so a yes at the opening is no new raise.
+  if (standing && change.lawId.endsWith(":starting")) return;
   if (standing)
     setLevelWage(
       api,
       FEDERAL_KEY,
       federal,
-      reachParameter("federalMinimumWageTargetMinor"),
+      minimumWageTarget(api, "federal"),
       change.lawId,
-      // A century's session passed the raise before day one, so it is law on
-      // the opening day itself and the warm-up has the pay raised before play.
-      centurys ? api.state.date : undefined,
     );
   else restoreWages(api, FEDERAL_KEY, change.lawId);
 }
@@ -221,7 +214,7 @@ export function holdRaisedWage(
     // describes the law in force, not a new raise (audit, Maine and South
     // Dakota: a $15 wage took effect the day after the opening with no bill).
     if (level.lawId.endsWith(":starting")) continue;
-    // The $15 standard, or where the floor in force already meets it, the
+    // The raise's standard, or where the floor in force already meets it, the
     // next step above that floor: a raise always raises.
     const floor = governingWage(api, level.jurisdiction);
     const step =
@@ -232,10 +225,31 @@ export function holdRaisedWage(
       api,
       RAISE_KEY,
       level,
-      Math.max(reachParameter("stateMinimumWageTargetMinor"), step),
+      Math.max(minimumWageTarget(api, "state"), step),
       level.lawId,
     );
   }
+}
+
+/**
+ * The floor a raise in play writes at a level: a share of the world's own average hourly pay this
+ * month (or on its first day, before its economy keeps a month), to the nearest quarter. The
+ * share is the relationship research gives; the dollars are the world's (owner, Dec 7, 2026:
+ * "No real figures in my game").
+ */
+export function minimumWageTarget(
+  api: CoreAPI,
+  level: "federal" | "state",
+): number {
+  const hourly =
+    latestMacroMonth(api)?.hourlyEarnings ??
+    worldOpeningScale(api.state.seed, api.state.startedAt).hourlyEarnings;
+  const share = reachParameter(
+    level === "federal"
+      ? "federalMinimumWageTargetShare"
+      : "stateMinimumWageTargetShare",
+  );
+  return Math.round((hourly * share * 100) / 25) * 25;
 }
 
 /**
