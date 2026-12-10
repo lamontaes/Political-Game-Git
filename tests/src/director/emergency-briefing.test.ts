@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   leaveHoldsToCharacter,
@@ -16,15 +17,23 @@ import {
   EMERGENCY_OFFERED,
   EXECUTIVE_MODULE_ID,
   emergencyBriefingPosts,
+  emergencyPowerIn,
   pendingEmergencyOffers,
 } from "../../../src/core2/modules/executive";
 import { advanceCore } from "../../../src/core2/life";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { memberKey } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
+import { stateOffices } from "../../../src/core2/offices-state";
+import { placeStateKey } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import type { ScheduleEntry } from "../../../src/director/scheduling";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+  type DrawnTown,
+} from "../../support/town-disasters";
 import {
   purposeScene,
   replyInScene,
@@ -35,22 +44,57 @@ import {
 // executive engine keeps the offer and writes the emergency-offered record, the director stages the
 // emergency-briefing scene from it with the heads of the departments the disaster touches in the
 // room, and the player's answer in the scene is read by the executive engine (the same declaration
-// the engine writes for any other governor). Pinned: Frankfort, Kentucky (a governor, the emergency
-// power and FEMA disaster 4860, the February 24, 2025 storms, with federal aid on record), seed below.
-// The disaster is the disasters engine's own record, reached by playing the days to it.
-const PLACE = "2128900";
-const SEED = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9";
-const where = `Frankfort, Kentucky (${PLACE}), seed ${SEED}`;
+// the engine writes for any other governor). Draw and wait: a place from all 56 whose county's
+// exposure builds a disaster that begins within the world's first four weeks, under a governor with
+// the emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
+const MONTHS = 2;
+/** The days a governor is played day by day before the disaster: the draw keeps a town whose disaster begins within them. */
+const WITHIN_DAYS = 28;
+
+let picked: DrawnTown | undefined;
+/** The drawn town, kept for every case: the first struck town whose state's governor holds the power. */
+function town(): DrawnTown {
+  if (picked) return picked;
+  for (let draw = 0, skip = 0; draw < 12; draw += 1) {
+    const found = drawStruckTown(seed, "emergency-briefing", {
+      months: MONTHS,
+      maxDraws: 8000,
+      skip,
+      accept: (_county, _hazard, _month, begins) =>
+        begins <= addDays(gameStartDate(), WITHIN_DAYS),
+    });
+    skip = found.draw + 1;
+    // The state's own offices (the ones the offices engine opens a world
+    // with) hold a governor, and its executive research the power; read
+    // without building the world, which a place with no governor would
+    // build for nothing.
+    const stateKey = placeStateKey(found.place.key) ?? "";
+    if (
+      stateOffices(stateKey, "", gameStartDate()).some(
+        (row) => row.office.kind === "governor",
+      ) &&
+      emergencyPowerIn(stateKey)
+    )
+      return (picked = found);
+  }
+  throw new Error(
+    `no struck town under a governor with the power (seed ${seed})`,
+  );
+}
 
 /**
- * The world played to the day the disasters engine records disaster `number` (a February 2025 storm), with or without the player
- * governing: the game's own path, nothing inserted.
+ * The world played to the day the disasters engine records its first disaster
+ * in the town, with or without the player governing: the game's own path,
+ * nothing inserted.
  */
-function worldAtDisaster(playerIsGovernor: boolean, number: string) {
+function worldAtDisaster(playerIsGovernor: boolean) {
+  const drawn = town();
+  const where = drawn.where;
   setBookkeeping(false);
-  const world = buildBenchWorld(SEED, gameStartDate(), {
+  const world = buildBenchWorld(drawn.place.seed, gameStartDate(), {
     twoLevel: true,
-    placeKey: PLACE,
+    placeKey: drawn.place.key,
   });
   const core = world.core as CoreState;
   const api = coreAPI(core);
@@ -58,10 +102,7 @@ function worldAtDisaster(playerIsGovernor: boolean, number: string) {
     (s) => s.office.kind === "governor",
   )?.holder;
   expect(governor, `${where}: no governor`).toBeTruthy();
-  const hazards = () =>
-    [...(core.logByKind.get("hazard.disaster") ?? [])].filter(
-      (id) => core.durableLog.get(id)?.facts?.disasterNumber === number,
-    );
+  const hazards = () => [...(core.logByKind.get("hazard.disaster") ?? [])];
   const player = new BenchPlayer(core, world.director);
   if (playerIsGovernor) {
     // The governor is the player; control binds when the clock next advances.
@@ -80,7 +121,8 @@ function worldAtDisaster(playerIsGovernor: boolean, number: string) {
       else player.advance("day");
     }
   } else {
-    advanceCore(core, addDays(makeIsoDate(core.date), 28));
+    const disaster = playToTownDisaster(core, MONTHS + 1, where);
+    advanceCore(core, makeIsoDate(disaster.begins));
   }
   const hazardId = hazards()[0];
   expect(
@@ -89,6 +131,7 @@ function worldAtDisaster(playerIsGovernor: boolean, number: string) {
   ).toBeTruthy();
   const hazard = core.durableLog.get(hazardId!)!;
   return {
+    where,
     world,
     core,
     api,
@@ -99,10 +142,10 @@ function worldAtDisaster(playerIsGovernor: boolean, number: string) {
   };
 }
 
-describe(`the governor's briefing room (${where})`, () => {
+describe(`the governor's briefing room (seed ${seed})`, () => {
   it("is staged for the player governor with the lead department's head, and the player's answer declares", () => {
-    const { world, core, api, player, governor, hazardId, hazard } =
-      worldAtDisaster(true, "4860");
+    const { where, world, core, api, player, governor, hazardId, hazard } =
+      worldAtDisaster(true);
     const governorId = memberKey(governor);
     // The offer waits on the governor and its record names them; nothing is declared for them.
     const offerId = `emergency-offer:${hazardId}`;
@@ -209,7 +252,7 @@ describe(`the governor's briefing room (${where})`, () => {
   }, 120_000);
 
   it("is not staged where the player is not the governor: the engine declares as before", () => {
-    const { core, api, hazardId } = worldAtDisaster(false, "3624");
+    const { where, core, api, hazardId } = worldAtDisaster(false);
     expect(
       core.durableLog.get(`emergency-offered:${hazardId}`),
       where,
@@ -226,8 +269,8 @@ describe(`the governor's briefing room (${where})`, () => {
 
   // Longer than a minute for the game's own 30 played days of a governor's state (the window closes on its own date).
   it("leaves an offer the governor never answers theirs for 30 days, meets them again, then lapses with nothing declared", () => {
-    const { world, core, api, player, governor, hazardId, hazard } =
-      worldAtDisaster(true, "4860");
+    const { where, world, core, api, player, governor, hazardId, hazard } =
+      worldAtDisaster(true);
     const governorId = memberKey(governor);
     const playerId = player.personId!;
     const closes = addDays(makeIsoDate(hazard.date), 30);

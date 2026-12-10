@@ -4,7 +4,7 @@ The rule that follows: a dev control never writes a result directly. It drives t
 
 Found on main (Nov 8, read by the CTO, not run):
 
-- Dev mode lives on a separate page (`src/bench/dev.html`, `dev.mjs`, `dev-api.ts`, `dev-mode.ts`) that builds its own New world. In the game there is only the faint dev ring (a toggle with no visible state) and a "Play" button beside state and federal members.
+- Dev mode lives on a separate page (`src/bench/dev.html` (removed), `dev.mjs`, `dev-api.ts`, `dev-mode.ts`) that builds its own New world. In the game there is only the faint dev ring (a toggle with no visible state) and a "Play" button beside state and federal members.
 - What it has: `setLaw` (calls `enactLaw` directly, so effects run, but no bill, sponsor, vote or signature); `choose` (a person's next decision, only from `availableActs`); `vote`, `holdVote`, `sign` (real `castMemberVote`, `holdVote`, `executiveDecision`, but only on bills that already exist, 30 newest); `advance` to a date; `trace`; a person view (money, job, views, health, drives, relationships, last 100 records); watch and saved experiments. Every write leaves a `dev-mode-change` record.
 - Missing: introduce a bill at any body (`draftBill`, `reviseBill` exist in `src/core2/modules/legislature.ts`); pass at a chosen margin; overrides; run until an event; force a bribe (`considerBribe` in `src/core2/modules/corruption.ts`; the director has a `bribe-offer` scene); force a scene (91 situation types in `src/director/data/situation-types.json`, all scheduled through `scheduleMoment` in `src/director/scheduling.ts`); a view of what a person remembers (`src/core2/knowledge-retention.ts`: events lived through stay until a retention window passes unless a held drive keeps them; the player keeps everything).
 - The one law of 89 still "partly" wired (`docs/reports/law-wiring-table.md`): cap consumer loan rates. Its effect lags 12 months, and in the checker's one lender town the world's legislature repealed the cap after 7 months, so no run saw it.
@@ -45,7 +45,7 @@ CTO calls on its open questions:
 ## Added Nov 8, 2:20 a.m.
 
 - **No subtexts** (owner, verbatim, on the dev mode person mock): "remove all those subtexts. I'm seeing make her decide. Only what the game offers her today. Remove all of those submenus. Kept. That's why she holds the tax at 35 mils... Fades about October too. Those, I already said I don't like those." No caption or explaining line under a heading, control, memory or item. The memory view lists what a person remembers, nothing under each.
-- **The look:** the conditionally approved dev mode mocks are in `docs/mocks/2026-11-08-front/` on branch `docs/night-2026-11-08` (fr-dev-run, fr-dev-bill, fr-dev-person, fr-dev-scene, fr-dev-trace, fr-options), as they land there tonight; build to them, without their subtext lines.
+- **The look:** the conditionally approved dev mode mocks are in `docs/mocks/2026-11-08-front/` on branch `docs/night-2026-11-08` (removed) (fr-dev-run, fr-dev-bill, fr-dev-person, fr-dev-scene, fr-dev-trace, fr-options), as they land there tonight; build to them, without their subtext lines.
 - **Rules every session follows** (read them): `docs/coordination/night-2026-11-08/README.md`, section "Rules for every session", on the same branch; tonight's rulings in `OWNER-DECISIONS.md` (Nov 7 to 8) there. Dev mode merges first at the merge desk.
 
 ## Added Nov 8, 3:05 a.m. (from `OWNER-DECISIONS.md` (Nov 8 night sweeps))

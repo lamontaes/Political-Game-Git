@@ -10,7 +10,8 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
-import { checkBands, type MacroMonth } from "../../../src/core2/macro-model";
+import { type MacroMonth } from "../../../src/core2/macro-model";
+import { checkBands } from "./macro-bands";
 
 // An optional seed replays the draw; callers cannot select a favorable place.
 const [output, replaySeed] = process.argv.slice(2);

@@ -8,7 +8,7 @@ import { gameStartDate } from "../../../../src/core2/game-start";
 import { advanceCore } from "../../../../src/core2/life";
 import { parameter } from "../../../../src/core2/parameters";
 import workData from "../../../../src/core2/data/work.json" with { type: "json" };
-import { careNeedOf } from "../../../../src/core2/modules/health";
+import { careNeedOf } from "../../../../src/core2/care-need";
 import type { ActionDefinition, ActOffer } from "../../../../src/core2/types";
 
 // Whether someone goes to a shift is decided mostly by their health, a

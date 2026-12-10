@@ -12,191 +12,23 @@ import {
   isNoncitizen as isNoncitizenOf,
   isUnauthorized,
 } from "./modules/people";
-import { ageOn, MemberState, type CountedStore } from "./counted-groups";
 import { citizenShareOf } from "./modules/voting";
 import { lawChain } from "./modules/laws-reads";
 import { firstHeldPretrial } from "./modules/justice";
 import { carriedLink } from "./outcome-web-model";
 import { completedMonthsBetween, makeIsoDate } from "./kernel/dates";
-import type { HouseholdKind } from "./counted-groups";
-import { parameter } from "./parameters";
 import { webDayCache, webFactorFor, type Subject } from "./outcome-web-reach";
+import {
+  MARRIED_WOMEN,
+  MOTHERS,
+  OLDER_WORK,
+  type LaborFacts,
+} from "./labor-facts";
 import { stopgap } from "./stopgaps";
 import type { CoreAPI, CoreState } from "./types";
 
-export const MOTHERS = "labor.mothers-participation";
-export const MARRIED_WOMEN = "labor.married-women-participation";
-export const OLDER_WORK = "labor.older-employment";
-export const LOW_WAGE_JOBS = "labor.low-wage-jobs";
 export const UNDOCUMENTED = "labor.undocumented-employment";
 export const US_BORN = "labor.us-born-employment";
-
-export interface LaborFacts {
-  readonly age: number;
-  readonly sex?: "female" | "male";
-  readonly householdKind?: HouseholdKind;
-  readonly incomeFifth?: number;
-  readonly mother: boolean;
-  readonly partnered: boolean;
-  /** The person's id, for what is seeded on who they are (work authorization). */
-  readonly id?: string;
-}
-
-interface Relative {
-  readonly age: number;
-  readonly partner?: boolean;
-  readonly child?: boolean;
-}
-
-/** The groups a person's records put them in, from their relatives' ages and links. */
-export function factsOf(
-  age: number,
-  sex: "female" | "male" | undefined,
-  relatives: readonly Relative[],
-  p: (key: string) => number,
-  householdKind?: HouseholdKind,
-  incomeFifth?: number,
-): LaborFacts {
-  const gap = parameter("minimumParentAgeAtBirth");
-  const mother =
-    sex === "female" &&
-    relatives.some(
-      (r) =>
-        r.age < p("jobsMotherYoungChildYears") &&
-        (r.child ?? age - r.age >= gap),
-    );
-  const partnered =
-    sex === "female" &&
-    age >= p("jobsAdultAge") &&
-    relatives.some(
-      (r) =>
-        r.partner ??
-        (r.age >= p("jobsAdultAge") && Math.abs(age - r.age) < gap),
-    );
-  return { age, sex, householdKind, incomeFifth, mother, partnered };
-}
-
-/** Full people's partner and child links, indexed once per link count. */
-const LINKS = new WeakMap<
-  CoreState,
-  {
-    size: number;
-    partners: Map<string, string[]>;
-    children: Map<string, string[]>;
-  }
->();
-function linksOf(c: CoreState) {
-  let index = LINKS.get(c);
-  if (!index || index.size !== c.familyLinks.size) {
-    index = {
-      size: c.familyLinks.size,
-      partners: new Map(),
-      children: new Map(),
-    };
-    const add = (map: Map<string, string[]>, id: string, other: string) =>
-      map.set(id, [...(map.get(id) ?? []), other]);
-    for (const link of c.familyLinks.values()) {
-      const [a, b] = link.personIds;
-      if (link.kind === "partner") {
-        add(index.partners, a, b);
-        add(index.partners, b, a);
-      } else add(index.children, a, b);
-    }
-    LINKS.set(c, index);
-  }
-  return index;
-}
-
-/** A full person's groups, from the family links and the household they live in. */
-export function fullFacts(
-  api: CoreAPI,
-  personId: string,
-  p: (key: string) => number,
-): LaborFacts | undefined {
-  const c = api.state as CoreState;
-  const person = c.people.get(personId);
-  if (!person) return undefined;
-  const age = ageOn(person.birthDate, c.date);
-  const links = linksOf(c);
-  const relatives: Relative[] = [];
-  for (const id of links.children.get(personId) ?? []) {
-    const child = c.people.get(id);
-    if (child?.alive)
-      relatives.push({
-        age: ageOn(child.birthDate, c.date),
-        child: true,
-        partner: false,
-      });
-  }
-  for (const id of links.partners.get(personId) ?? [])
-    if (c.people.get(id)?.alive)
-      relatives.push({ age: 99, child: false, partner: true });
-  const members = c.households.get(person.householdId)?.memberIds ?? [];
-  let adults = 0,
-    kids = 0;
-  for (const id of members) {
-    const member = c.people.get(id);
-    if (!member?.alive) continue;
-    if (ageOn(member.birthDate, c.date) < p("jobsAdultAge")) kids++;
-    else adults++;
-  }
-  const kind: HouseholdKind = kids
-    ? "with-children"
-    : adults > 1
-      ? "adults"
-      : "one-adult";
-  const gender = person.looks?.gender;
-  return {
-    ...factsOf(
-      age,
-      gender === "female" || gender === "male" ? gender : undefined,
-      relatives,
-      p,
-      kind,
-    ),
-    id: personId,
-  };
-}
-
-/**
- * A counted member's groups. The counts keep family pairs without their kind
- * and no marital status, so a partner is an adult relative close in age and a
- * child a relative at least the youngest parent age younger.
- */
-export function countedFacts(
-  api: CoreAPI,
-  store: CountedStore,
-  member: number,
-  p: (key: string) => number,
-): LaborFacts {
-  stopgap("SG-LABOR-counted-partner-proxy");
-  const date = api.state.date;
-  const h = store.households[store.household[member]!]!;
-  const relatives: Relative[] = [];
-  const kin = h.kin;
-  for (let i = 0; i < kin.length; i += 2) {
-    const other =
-      kin[i] === member ? kin[i + 1]! : kin[i + 1] === member ? kin[i]! : -1;
-    if (other < 0) continue;
-    const state = store.state[other]!;
-    if (state === MemberState.Dead || state === MemberState.Moved) continue;
-    relatives.push({ age: ageOn(store.born[other]!, date) });
-  }
-  const gender = store.strings[store.genderIx[member]!];
-  const group = store.groups[h.group];
-  return {
-    ...factsOf(
-      ageOn(store.born[member]!, date),
-      gender === "female" || gender === "male" ? gender : undefined,
-      relatives,
-      p,
-      group?.kind,
-      // A group-quarters room's income is no household's: no fifth.
-      group?.quarters ? undefined : group?.incomeBand,
-    ),
-    id: store.ids[member]!,
-  };
-}
 
 /**
  * Whether the web moves a measure at a place today: an enforcement law in
@@ -359,20 +191,6 @@ export function participationShift(
   // The band's shift is shared by the people alike in it (cached); a person's
   // own record is not.
   return bandShift(api, placeId, facts, p) + detentionShift(api, facts.id);
-}
-
-/** Whether a person's groups put them in the group a participation outcome keeps. */
-export function inGroup(
-  measure: string,
-  facts: LaborFacts,
-  p: (key: string) => number,
-): boolean {
-  if (measure === MOTHERS) return facts.mother;
-  if (measure === MARRIED_WOMEN) return facts.partnered;
-  return (
-    facts.age >= p("jobsEarliestRetirementAge") &&
-    facts.age < p("jobsFullRetirementAge")
-  );
 }
 
 /** The links this family cannot yet wire, marked where the jobs engine runs. */

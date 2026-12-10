@@ -24,8 +24,8 @@ import { buildBenchWorld } from "../../../src/bench/world";
 // 6d12556a; Brookfield Center CT, Grenloch NJ and Beatty NV read
 // "state-gives-no-local-minimum-wage"). The place below is the old loop's
 // 25th draw at seed pin-bill-amendment, Fulton, Illinois, in a state whose
-// row grants the authority (law:US-IL local-minimum-wage-authority, value 1);
-// its council of five drafts the ordinance.
+// century's law in that world grants the authority; its council of five
+// drafts the ordinance.
 // Limit: the case took 38 s, run beside two other test files (Nov 16, Train 544056f5); its limit is about twice that, 80 s.
 const seed = "pin-bill-amendment";
 const PLACE = {

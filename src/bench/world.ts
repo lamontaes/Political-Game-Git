@@ -35,13 +35,14 @@ import {
 } from "../core2/past-sessions";
 import type { EntityId } from "../core2/kernel/brands";
 import { coreAPI, registerModule } from "../core2/state";
+import { giveControlledJobFullWeek } from "../core2/modules/jobs";
 import { openStartingCircle } from "../core2/modules/people";
 import { openOffices } from "../core2/modules/offices";
 import {
   openElections,
   runCentury,
   runLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../core2/modules/elections";
 import { openCampaigns } from "../core2/modules/campaigns";
 import { openParties } from "../core2/modules/campaigns";
@@ -404,7 +405,7 @@ type BuildOptions = {
    * (a woman drawn with a husband is not made a man beside him).
    */
   playerGender?: string;
-  /** A custom world (M6-04): what the player changed from real data. */
+  /** A custom world (M6-04): the settings the player changed. */
   settings?: WorldSettings;
   /**
    * Days the world is built before its start date and run forward to it (src/core2/player-warm-up.ts), so
@@ -569,10 +570,9 @@ function* benchWorldStages(
   options.onPlace?.(place);
   const settings = options.settings ?? {};
   checkWorldSettings(settings);
-  // Day one from the century or from today's real record (CTO line 6935086070 on #9747, point 5).
-  setHistoryMode(
+  // Day one is what the century from 1925 left (owner, Dec 7: "It's all simulated by the game").
+  setCenturyOpening(
     seed,
-    settings.history ?? "century",
     startDate,
     placeStateKey(place.key) ?? undefined,
     // The played state's last sitting before day one runs through the real bill engine (row 14).
@@ -901,6 +901,8 @@ function* benchWorldStages(
   // Last, so everyone the opening seated has a health coverage record on day one
   // (people who arrive later get theirs on the next 1st); the household pays its premium.
   openCoverage(core);
+  // The job the player starts with is a full-time week like any they take.
+  if (playerId) giveControlledJobFullWeek(coreAPI(core), playerId);
   if (warmUp) {
     yield "warmup";
     director.whileWarming(() => warmUpOpening(core, startDate, playerId));
