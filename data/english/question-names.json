@@ -1277,7 +1277,7 @@
       "todayMore": {
         "without": {
           "for": [
-            "The federal floor under pay has sat still for years while rent and groceries kept climbing.",
+            "The federal minimum wage has sat still for years while rent and groceries kept climbing.",
             "A full-time worker at the federal minimum still falls short of a living."
           ],
           "against": [
@@ -1288,11 +1288,11 @@
         "with": {
           "for": [
             "Full-time work at the federal minimum now pays more than it did.",
-            "The federal floor under pay has finally moved up."
+            "The federal minimum wage went up."
           ],
           "against": [
             "The federal minimum is higher now, and some small shops have stopped hiring.",
-            "A higher federal floor has cost some young people their first job."
+            "A higher federal minimum wage has cost some young people their first job."
           ]
         }
       },
@@ -1605,7 +1605,7 @@
     },
     "us-policy-positions:labor-workforce.right-to-work": {
       "about": "right-to-work rules",
-      "said": "right-to-work",
+      "said": "making union dues optional",
       "to": "ban required union dues",
       "for": "ban required union dues",
       "against": "say no to right-to-work rules",
@@ -3038,7 +3038,7 @@
     },
     "us-policy-positions:government-operations.broaden-local-authority": {
       "about": "more local government power",
-      "said": "local control",
+      "said": "home rule",
       "to": "give local governments more authority",
       "for": "give local governments more authority",
       "against": "say no to more local government power",
@@ -4994,7 +4994,7 @@
     },
     "budget-line:naturalResources": {
       "about": "more spending on land and water",
-      "said": "spending on land and water",
+      "said": "land and water protection",
       "to": "do more to care for our creeks and woods",
       "for": "do more to care for our creeks and woods",
       "against": "leave the care of the land to the people who own it",
@@ -5187,7 +5187,7 @@
     },
     "budget-line:welfareAndMedicaid": {
       "about": "more assistance spending",
-      "said": "assistance spending",
+      "said": "help for families in need",
       "to": "get families in need what they qualify for sooner",
       "for": "get families in need what they qualify for sooner",
       "against": "tie more of our aid to getting back to work",

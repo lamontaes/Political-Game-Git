@@ -1,10 +1,12 @@
 /**
  * The player leaves their job by their own press (Leave this job; owner, Nov 14). In the played world
- * at a place pinned below: the player takes a job offered through the jobs engine, works it, then
+ * at a drawn place: the player holds a job from the start, or applies for the openings in town by their
+ * own press (Apply) and takes the job offered through the jobs engine; works it, then
  * quits through `quitJob`, the call the bench's Leave this job button makes. Shown: the household's
  * cash and the employer's staffing before and after, that the pay stops, that the employer opens the
- * role again, and that the director reads the end as a job left (never a lost one).
+ * role again, and that the director reads the end as a job left (never a lost one) and stages no talk.
  */
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -15,9 +17,12 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
-import { purposeScene } from "../../../src/director/purpose-scene";
 import { personCard } from "../../../src/bench/card";
-import { leaveJobAs } from "../../../src/bench/openings";
+import {
+  applyForOpeningAs,
+  leaveJobAs,
+  openingsView,
+} from "../../../src/bench/openings";
 import {
   acceptJobOffer,
   jobLeaveBlock,
@@ -25,34 +30,87 @@ import {
   JOBS_MODULE_ID,
 } from "../../../src/core2/modules/jobs";
 
-// Pinned in this file (pinned-tests): the place is drawn from this seed, the same every run.
-// Marlborough, New Hampshire (place key 3345380) for this seed: 12 on staff, a job offered by April.
-const SEED = "quit-job-3";
+// Drawn (drawn-place-tests): places are drawn from this run's seed until the player holds a job from the
+// start that a worker leaves (not a business they own or a public post) or is offered one within
+// three months; every place passed over is named. QUIT_JOB_SEED=<seed> replays a run.
+const SEED = process.env.QUIT_JOB_SEED || randomBytes(8).toString("hex");
+/** How many places a run draws, at most, to find a player with a job to leave. */
+const ATTEMPTS = 3;
+/**
+ * How long a place is played for an offer before it is passed over: three months. With the player
+ * applying, offers came in the first or second month at each place drawn (Dec 10); three places at
+ * this wait plus the rest of the test fit the limit.
+ */
+const OFFER_WEEKS = 12;
 
 describe(
-  "the player leaves a job by their own press",
+  `the player leaves a job by their own press (seed ${SEED})`,
   { timeout: 300_000 },
   () => {
     it("ends the pay, opens the role again and is read as a job left", () => {
       setBookkeeping(false);
-      const place = drawPlace(SEED, "player-quits-job");
-      const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
-        twoLevel: true,
-        placeKey: place.key,
-      });
+      const passedOver: string[] = [];
+      let found: {
+        place: ReturnType<typeof drawPlace>;
+        world: ReturnType<typeof buildBenchWorld>;
+      } | null = null;
+      for (let attempt = 0; attempt < ATTEMPTS && !found; attempt += 1) {
+        const place = drawPlace(`${SEED}:${attempt}`, "player-quits-job");
+        const world = buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+        const api = coreAPI(world.core);
+        const playerId = world.core.playerId!;
+        const working = () => Boolean(world.core.people.get(playerId)?.jobId);
+        // A business the player owns or a public post is not left by this press. The business
+        // module names its owners in the first days, so a job held from the start is read a week in.
+        if (working())
+          advanceCore(world.core, addDays(makeIsoDate(world.core.date), 7));
+        const held = working() ? jobLeaveBlock(api, playerId) : null;
+        const offered = () => jobOffersFor(api, playerId).length > 0;
+        // An employer offers the player a job they applied for, or one where someone they know
+        // speaks for them (owner, Nov 16: "I didn't even apply for one"): each month the player
+        // applies for every opening in town, as the Apply button does.
+        if (!working())
+          for (let weeks = 0; weeks < OFFER_WEEKS && !offered(); weeks += 4) {
+            for (const opening of openingsView(world.core, playerId).openings)
+              if (!opening.applied)
+                applyForOpeningAs(world.core, opening.recordId);
+            advanceCore(world.core, addDays(makeIsoDate(world.core.date), 28));
+          }
+        if (held)
+          passedOver.push(
+            `${place.name} (${place.key}), seed ${place.seed}: the player's job is ${held === "owner" ? "a business they own" : "a public post"}`,
+          );
+        else if (working() || offered()) found = { place, world };
+        else
+          passedOver.push(
+            `${place.name} (${place.key}), seed ${place.seed}: no offer by ${world.core.date}`,
+          );
+      }
+      if (passedOver.length)
+        console.log(`quit-job: passed over ${passedOver.join("; ")}`);
+      expect(
+        found,
+        `no player with a job to leave in ${ATTEMPTS} draws (seed ${SEED}); passed over ${passedOver.join("; ")}`,
+      ).not.toBeNull();
+      const { place, world } = found!;
+      const { core, director } = world;
       const api = coreAPI(core);
       const playerId = core.playerId!;
-      for (let weeks = 0; weeks < 52; weeks += 4) {
-        if (jobOffersFor(api, playerId).length) break;
-        advanceCore(core, addDays(makeIsoDate(core.date), 28));
-      }
-      const offer = jobOffersFor(api, playerId)[0];
-      console.log(`quit-job: ${place.name} (${place.key}), offer ${offer?.id}`);
-      expect(
-        offer,
-        `no offer at ${place.name} (${place.key}), seed ${SEED}`,
-      ).toBeDefined();
-      expect(acceptJobOffer(api, offer!.id)).toBe(true);
+      // A job held from the start was made by the same engine's hire; one offered is taken here,
+      // and the taking is checked.
+      if (!core.people.get(playerId)!.jobId) {
+        const offer = jobOffersFor(api, playerId)[0]!;
+        console.log(
+          `quit-job: ${place.name} (${place.key}), offer ${offer.id}`,
+        );
+        expect(acceptJobOffer(api, offer.id)).toBe(true);
+      } else
+        console.log(
+          `quit-job: ${place.name} (${place.key}), working from the start`,
+        );
       const player = core.people.get(playerId)!;
       const jobId = player.jobId!;
       // Work it a month.
@@ -135,8 +193,9 @@ describe(
       const after = state();
       expect(after.staff).toBe(before.staff - 1);
       expect(after.need).toBeGreaterThan(before.need!);
-      // The day after, as the bench plays it: the director reads a job left (a farewell with the former
-      // coworkers at the workplace), never a job lost.
+      // The day after, as the bench plays it: the director reads a job left, never a job lost, and
+      // stages no talk from it: jobs happen in the background (owner, Nov 24: "they just need to
+      // happen in the background so your character can get money").
       play(3);
       const book = director.ledger.people.get(playerId)!;
       const moments = [...book.momentsById.values()].map((m) => m.label);
@@ -145,19 +204,16 @@ describe(
       );
       expect(moments).toContain("money:job-left");
       expect(moments).not.toContain("money:job-ended");
-      // The farewell with the former coworkers is staged from that moment and composes.
-      const entry = book.schedule.find((row) =>
-        row.bindings.some((b) => b.typeKey === "last-day"),
-      );
-      expect(entry, "the farewell is on the schedule").toBeDefined();
-      const scene = purposeScene(core, director, playerId, entry!, {
-        typeKey: "last-day",
-      });
-      expect(scene?.kind).toBe("composed");
-      if (scene?.kind === "composed")
-        console.log(
-          `quit-job: farewell\n${scene.scene.talk.lines.map((l) => `  ${l.speaker}: ${l.text}`).join("\n")}\n  replies: ${scene.scene.talk.tree.replies.map((r) => r.line.text).join(" | ")}`,
-        );
+      const left = [...book.momentsById.values()].find(
+        (m) => m.label === "money:job-left",
+      )!;
+      // The Journal tells it (a line with no one cast), and no talk is staged.
+      expect(
+        book.schedule
+          .filter((row) => row.momentId === left.id)
+          .flatMap((row) => row.bindings.map((b) => b.typeKey)),
+        "no talk is staged from the job left",
+      ).toEqual([]);
       // Pay stops: no shift is worked at the job after the day it ended, and its work commitment ends
       // that day. (Pay for days already worked is still owed and paid in arrears, as for any leaver.)
       const pressedOn = pressed;

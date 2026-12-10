@@ -17,8 +17,6 @@ import type { SituationType } from "../director/scheduling";
 export const OWN_RECIPES: readonly string[] = [
   "death",
   "illness",
-  "layoff",
-  "quit",
   "file",
   "join-party",
   "contest",

@@ -1,42 +1,7 @@
 {
-  "about": "Who the state and federal officials outside the town are, and what weighs on their votes. Read by src/core2/officials-roster.ts and src/core2/modules/officials.ts. Every number is tagged SOURCED, ESTIMATED (with its source and spread) or TUNABLE (with the spread it's checked against). Officials are fictional people seated in the party that really holds each seat.",
+  "about": "Who the state and federal officials outside the town are, and what weighs on their votes. Read by src/core2/officials-roster.ts and src/core2/modules/officials.ts. Every number is tagged SOURCED, ESTIMATED (with its source and spread) or TUNABLE (with the spread it's checked against). Officials are fictional people seated in the party the world's own history seated in each seat.",
   "ideology": {
-    "about": "Each member's own left-right position (their ideal point) on the DW-NOMINATE first dimension, which runs from -1 (left) to +1 (right): the party's mean and spread in the 119th Congress. A member's draw follows their district: within a party, members from districts that lean further their party's way sit further out (Voteview: within-party correlation of first-dimension scores with district presidential vote about 0.4 to 0.6).",
-    "source": "Voteview, HS119_members.csv (Lewis, Poole, Rosenthal, Boche, Rudkin and Sonnet, Voteview: Congressional Roll-Call Votes Database, 2026), retrieved 2026-10-12: House Democrats mean -0.386 sd 0.114 (n 222), House Republicans 0.524 sd 0.160 (n 227), Senate Democrats -0.367 sd 0.106 (n 45), Senate Republicans 0.555 sd 0.168 (n 57); independents -0.546, -0.170 (Senate) and 0.152 (House).",
-    "tag": "SOURCED",
-    "parties": {
-      "democratic": {
-        "us-house": {
-          "mean": -0.386,
-          "sd": 0.114
-        },
-        "us-senate": {
-          "mean": -0.367,
-          "sd": 0.106
-        }
-      },
-      "republican": {
-        "us-house": {
-          "mean": 0.524,
-          "sd": 0.16
-        },
-        "us-senate": {
-          "mean": 0.555,
-          "sd": 0.168
-        }
-      },
-      "other": {
-        "us-house": {
-          "mean": -0.188,
-          "sd": 0.3
-        },
-        "us-senate": {
-          "mean": -0.188,
-          "sd": 0.3
-        }
-      }
-    },
-    "otherSource": "Independents and third parties: the mean of the three independents in the 119th Congress (-0.546, -0.170, 0.152), spread across that range; their side is then set by where their state or district leans (the same district pull as party members). An independent the roster records caucusing with a party draws from that party's spread instead: each of the 119th Congress's independents sits within their caucus's range.",
+    "about": "Each member's own left-right position (their ideal point) on the DW-NOMINATE first dimension, which runs from -1 (left) to +1 (right). Where each party stands and how widely its members spread come from the world's own history: the seats the century's party holds in Congress (electorate-century-laws.ts standOf, with centuryPartyLeanScale and centuryMemberSpreadScale in data/history/century.json). A member's draw follows their district: within a party, members from districts that lean further their party's way sit further out. An independent sits where their own seat leans, on the same scale.",
     "districtPull": {
       "value": 0.5,
       "tag": "ESTIMATED",
@@ -90,22 +55,7 @@
     }
   },
   "independents": {
-    "about": "Whom each independent member of Congress caucuses with, from the public roster's caucus field. A state legislator who is independent caucuses with the party closest to their own views, unless they sit between the parties, in which case they caucus with no one.",
-    "source": "https://unitedstates.github.io/congress-legislators/legislators-current.json (public domain, CC0), retrieved 2026-10-12: both independent senators caucus with the Democrats; the independent House member left the Republican party on 2026-03-09 and caucuses with the Republicans.",
-    "tag": "SOURCED",
-    "caucus": {
-      "seat:US-ME:us-senate:0": {
-        "caucus": "Democratic"
-      },
-      "seat:US-VT:us-senate:1": {
-        "caucus": "Democratic"
-      },
-      "seat:US-CA:us-house:03": {
-        "caucus": "Republican",
-        "formerParty": "Republican",
-        "leftPartyOn": "2026-03-09"
-      }
-    },
+    "about": "Whom an independent caucuses with: the party closest to their own views, unless they sit between the parties, in which case they caucus with no one.",
     "betweenBand": {
       "value": 0.25,
       "tag": "TUNABLE",

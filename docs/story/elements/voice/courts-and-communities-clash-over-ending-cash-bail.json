@@ -1,0 +1,38 @@
+{
+  "id": "courts-and-communities-clash-over-ending-cash-bail",
+  "kind": "voice",
+  "summary": "Courts, families, and prosecutors clash over ending cash bail before trial.",
+  "realLife": "Hawaii State Senate Judiciary Committee testimony on SB 1539 (Mar 2019), U.S. Commission on Civil Rights report on cash bail (Jan 2022), Sakira Cook congressional testimony on pretrial detention (Feb 2021), and White House Executive Order on cashless bail (Aug 2025). Supporters argued pretrial release should turn on public safety rather than a defendant's wallet, noting that days in jail over a small bond cost working people their jobs and housing; critics warned ending cash bail puts repeat offenders back on the street without a financial stake in returning to court.",
+  "sources": [
+    "Hawaii State Senate Judiciary Committee testimony on SB 1539 pretrial bail reform (Mar 2019)",
+    "U.S. Commission on Civil Rights, The Civil Rights Implications of Cash Bail (Jan 2022)",
+    "Sakira Cook, Leadership Conference on Civil and Human Rights, congressional testimony on pretrial detention (Feb 2021)",
+    "White House Executive Order on cashless bail and pretrial public safety (Aug 2025)"
+  ],
+  "inGame": "A candidate or governor takes a stand for or against ending cash bail.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.end-cash-bail"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent argues ending cash bail puts repeat offenders back on the street before trial.",
+      "pulledBy": "stance-against on end-cash-bail",
+      "writesBack": "Voters weigh neighborhood safety and court appearance."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker argues judges should hold people who pose a real danger, not working folks who cannot afford a small bond.",
+      "pulledBy": "stance-for on end-cash-bail",
+      "writesBack": "Voters weigh pretrial fairness and jail costs."
+    }
+  ],
+  "issues": ["question:us-policy-positions:justice-public-safety.end-cash-bail"]
+}
