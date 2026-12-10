@@ -100,7 +100,7 @@ import {
   treasuryParameter,
 } from "../budgets-treasury";
 import { giveLivingCost, spendLivingCost } from "../official-living";
-import { startPublicJob } from "../public-payroll";
+import { canHoldPublicPost, startPublicJob } from "../public-payroll";
 import { filingFamilyApplies, filingRequirements } from "./elections";
 import {
   describesByRule,
@@ -682,6 +682,9 @@ function townPostInput(
         !holding.has(p.id) &&
         !seated.has(p.id) &&
         (!chosenId || p.id === chosenId) &&
+        // Nobody in prison or another institution is weighed for a post
+        // they could not hold (`startPublicJob`'s rule).
+        canHoldPublicPost(api, p.id) &&
         !workedToday(api.state as CoreState, p),
     );
   const relationships = (api.state as CoreState).relationships;
@@ -700,6 +703,7 @@ function townPostInput(
           api,
           `town:${town}:${spec.key}:${date}:${n}`,
           CABINET_AGE,
+          town,
         );
         const resident = record?.people[0];
         return record && resident ? [{ record, resident }] : [];

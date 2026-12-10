@@ -1231,6 +1231,11 @@ function recordsOf(
       facts: {
         personId,
         startedAt: plan.current.since,
+        // The day the job truly began where the run's first day dates the record
+        // (the reader tells it on that day); the years before the run keep their grain.
+        ...(how === "before-the-run" && !before
+          ? { beganOn: plan.current.since }
+          : {}),
         how,
         hourlyMinor: Math.round(plan.current.hourlyMinor),
         organizationId: plan.current.organizationId,

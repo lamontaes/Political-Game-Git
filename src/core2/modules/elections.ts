@@ -167,6 +167,7 @@ export {
   centuryStateEligible,
   centuryStateTurnout,
 } from "../electorate-century";
+export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 
 export interface ContestRow extends ElectionDates {
   readonly id: string;
