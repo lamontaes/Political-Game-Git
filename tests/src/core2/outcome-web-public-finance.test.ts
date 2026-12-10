@@ -336,10 +336,11 @@ describe(`the SNAP work requirement is the benefit's, not the web's (seed ${seed
         // A larger unit: the others keep theirs, and the household's month is
         // the allotment for one fewer, never more than the twin pays it (the
         // smallest households' minimum benefit can leave it the same). A
-        // smaller unit whose income now leaves it no benefit is not paid.
-        const now = shifted.paidHouseholds.get(household);
-        const without = twin.paidHouseholds.get(household);
-        if (now === undefined || without === undefined) continue;
+        // smaller unit whose income now leaves it no benefit is not paid. A
+        // household one world does not pay is paid 0 there, so a law that
+        // pays a household the twin pays nothing fails here.
+        const now = shifted.paidHouseholds.get(household) ?? 0;
+        const without = twin.paidHouseholds.get(household) ?? 0;
         expect(
           now,
           `${where}: ${household} is paid more with ${stop.recipientId} stopped than without the law`,
