@@ -700,6 +700,7 @@ function townPostInput(
           api,
           `town:${town}:${spec.key}:${date}:${n}`,
           CABINET_AGE,
+          town,
         );
         const resident = record?.people[0];
         return record && resident ? [{ record, resident }] : [];

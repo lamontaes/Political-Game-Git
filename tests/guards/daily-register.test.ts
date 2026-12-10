@@ -6,6 +6,9 @@ import { drawPlace } from "../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { worldRecords } from "../../src/core2/snapshot";
+import { coreAPI } from "../../src/core2/state";
+import { ensureReachA } from "../../src/core2/law-reach/group-a-records";
+import { reachTable } from "../../src/core2/law-reach/group-b-store";
 import baseline from "./daily-register-baseline.json";
 
 /**
@@ -59,6 +62,12 @@ describe("the daily register", () => {
     placeKey: place.key,
   });
   const core = world.core;
+  // The law reach engines register the first time one of their laws acts in
+  // a world, and since each world's laws are its own (Dec 9, 2026) a drawn
+  // world may open with neither: their steps and tables are the game's all
+  // the same, so the guard registers them before it reads what is there.
+  ensureReachA(coreAPI(core));
+  reachTable(coreAPI(core), "people");
   const steps: string[] = [];
   for (const module of core.modules.values()) {
     if (module.onDay) steps.push(`${module.id}.onDay`);
