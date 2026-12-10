@@ -212,12 +212,8 @@ The housemate's word on the address, and the player's replies.
 
 A story's lede and body (`kind: "written"`).
 
-- **Kinds:**
-  - `news-address` and `news-address-headline` (the inaugural's story);
-  - `news-roll-call` and `news-roll-call-headline` (a vote).
-- **Their facts** are built in `src/bench/printed-words.ts` (the address builder and the rollCall builder):
-  - for the address: `name`, `surname`, `date`, `about`, `president-for` / `president-against`, `quote`;
-  - for a vote: `body`, `law`, `count`, `date`, `purpose`, `by-one`, `lone-vote`, `no-dissent`.
+- **Kinds:** `news-address` and `news-address-headline` (the inaugural's story), told by `composeNewsStory` in `src/english/english-newscast.ts`.
+- **Their facts** are built by the address builder in `src/bench/printed-words.ts`: `name`, `surname`, `date`, `about`, `president-for` / `president-against`, `quote`.
 - **No headline repeats its lede.**
 - **Then:** the story kinds the packet shows most (a business opens, break-ins, the jobless rate, a council vote). They're worded from `news.json` and `headlines.json` today and move onto the planner. The Story lead will add their kinds to `outlines.json` as you reach them.
 

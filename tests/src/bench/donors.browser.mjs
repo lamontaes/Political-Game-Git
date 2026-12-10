@@ -4,9 +4,9 @@
 // Usage: BENCH_PORT=3121 BENCH_BROWSER=... node tests/src/bench/donors.browser.mjs <before|after>
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../../src/bench/trail-act.mjs";
+import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const mode = process.argv[2] ?? "after";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const out = "docs/reports/donors-2026-10-25";
@@ -60,7 +60,7 @@ try {
     .click();
   await page.locator(".campaign-board").first().waitFor();
   const raisedBefore = dollarsIn(
-    await page.locator(".campaign-board .money-figure").first().innerText(),
+    await page.locator(".campaign-head .money-figure").first().innerText(),
   );
   console.log("Raised before:", raisedBefore);
   await page.screenshot({ path: `${out}/${mode}-1-campaigns.png` });
@@ -111,7 +111,7 @@ try {
       .click();
     await page.locator(".campaign-board").first().waitFor();
     const raisedAfter = dollarsIn(
-      await page.locator(".campaign-board .money-figure").first().innerText(),
+      await page.locator(".campaign-head .money-figure").first().innerText(),
     );
     if (Number.isNaN(raisedAfter))
       console.log(
@@ -134,10 +134,7 @@ try {
       console.log(
         "Before: the screen after the call reads:",
         (
-          await page
-            .locator(".campaign-board .money-figure")
-            .first()
-            .innerText()
+          await page.locator(".campaign-head .money-figure").first().innerText()
         ).slice(0, 300),
       );
     }

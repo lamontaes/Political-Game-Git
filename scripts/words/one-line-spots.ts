@@ -17,7 +17,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { spotsOf } from "../../src/english/line-rules";
+import { spotsOf } from "../english/line-rules";
 import type { TreeNode } from "../../src/director/scene-talk";
 import { readBankPieces } from "./run-rules";
 

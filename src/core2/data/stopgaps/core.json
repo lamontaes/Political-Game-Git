@@ -236,11 +236,11 @@
     "kind": "behavior",
     "file": "src/core2/modules/disasters.ts",
     "line": 449,
-    "whatItFakes": "Disasters happen only where and when FEMA declared one for the town's county or state (since 2000), as a public news event on the incident's start date. Federal Public Assistance obligated to the county's own government and the town's government (disasters declared since 2020) is paid in full on the declaration date from the U.S. Treasury outside account the game already keeps for Social Security. FEMA housing assistance approved for the town's households (Individuals and Households Program, owners and renters, disasters since 2020) is paid to the town's counted residents on the declaration date, scaled by the world's people over the Census estimate (a town without an estimate takes the whole amount); no single household is chosen, and 36% of household rows don't match a county or town by name. A government kept outside the world receives nothing. The town's households also pay, on the declaration date, for repairing the damage FEMA inspected in owners' homes (scaled the same way), to the town's open builders by their staff or to builders outside the town; the news event carries how many homes FEMA found damaged. Damage to rented homes falls on no landlord, and repairs are paid at once from what households have rather than over months or by insurance. No damage to businesses, public buildings or people; no other applicants (schools, utilities, nonprofits; 13% of assistance rows don't match a county); no new disasters after the records end.",
-    "why": "The core owns disasters and hazards (BOARD); under no-dice a rate can't decide when one strikes, and the owner hasn't ruled on what should cause new ones.",
+    "whatItFakes": "The town's disasters are the world's own (the county's exposure to flood, storm and wildfire builds from its hazard record and the warming; one begins the day a whole one builds up). Their federal aid comes from the U.S. Treasury outside account the game keeps for Social Security, in full on the declaration date, to the county's own government and the town's government only. Each damaged owner's home is repaired at once from what its household has, paid to the town's open builders by their staff or to builders outside the town. No damage to businesses, public buildings or people; no other applicants (schools, utilities, nonprofits); no insurance; aid and repairs are not spread over months. A government kept outside the world receives nothing.",
+    "why": "The core owns disasters and hazards (BOARD); the federal disaster agency, insurers and the other public applicants are not kept as their own records.",
     "addedBy": "OPUS-CORE",
     "addedAt": "2026-10-13",
-    "replacement": "The owner's ruling on what causes a disaster in play; damage to businesses, public buildings and people (from NOAA storm episodes), and household aid and repairs reaching the named households that lost homes, with insurance and repairs over time; assistance paid over its real obligation dates to every applicant; a federal FEMA account of its own.",
+    "replacement": "Damage to businesses, public buildings and people from the same exposure; insurance and repairs over time; assistance paid over its obligation dates to every applicant; a federal disaster account of its own.",
     "status": "open"
   },
   {
@@ -558,11 +558,11 @@
     "kind": "missing-engine",
     "file": "src/core2/modules/crime.ts",
     "line": 498,
-    "whatItFakes": "Crimes happen to households with no offender: nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
+    "whatItFakes": "Offending is the place's pool: its people 12 and older, weighted by the arrest strength of their age and the hardship of their income fifth, make the month's count of each kind, but nobody decides to offend, so a victimization has no perpetrator, motive or relationship to the victim.",
     "why": "A full crime engine (offenders deciding to offend, police, courts) comes later; the web needs only victimization records.",
     "addedBy": "effect-web-crime",
     "addedAt": "2026-10-20",
-    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances, so the national rate is a check on its total.",
+    "replacement": "An offending engine where people decide to offend from their own traits, money and circumstances through the one chooser (the one crime system, owner Nov 2026), with the published victimization rates as the check on its total in tests.",
     "status": "open"
   },
   {
@@ -570,11 +570,11 @@
     "kind": "missing-engine",
     "file": "src/core2/modules/crime.ts",
     "line": 500,
-    "whatItFakes": "Arrests follow the crimes this engine records and the police were told of (public safety reads its month record), at each offense's FBI clearance rate and the police the town's lines fund, as counted cases the justice engine files; no officer decides an arrest, so a reported crime is cleared as a share of the month, not one by one.",
+    "whatItFakes": "Arrests follow the crimes this engine records and the police were told of (public safety reads its month record), cleared by the police hours the town's lines pay for each crime reported that month (1 - exp(-strength x hours per report)), as counted cases the justice engine files; no officer decides an arrest, so a reported crime is cleared as a share of the month, not one by one.",
     "why": "FBI clearance rates by offense type (UCR) apply only to crimes known to police and would need police and court engines to say who is arrested and charged; applying a rate alone would only be a number.",
     "addedBy": "effect-web-crime",
     "addedAt": "2026-10-20",
-    "replacement": "Police behavior that clears reported crimes one by one from the records (an officer, a lead, the victim's report), with the FBI clearance rates as the check on their totals.",
+    "replacement": "Police behavior that clears reported crimes one by one from the records (an officer, a lead, the victim's report), with the FBI clearance rates as the check on their totals in tests.",
     "status": "open"
   },
   {
