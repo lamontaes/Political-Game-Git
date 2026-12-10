@@ -3,7 +3,7 @@
 Built by `python3 scripts/source/lodes-commuting.py` from the Census LEHD LODES8
 origin-destination files (all jobs, JT00; main and aux) and each state's block
 crosswalk (`stplc` is the 7-digit state and place code). Public domain (U.S.
-Census Bureau). Read by `src/core2/commuting-shares.ts`.
+Census Bureau). Read by `src/core2/commuting-shares.ts` (removed).
 
 - Vintage: the latest year LODES publishes per state, recorded under
   `source.vintageByState` (2023 for most; Alaska 2016, Michigan 2021).

@@ -11,7 +11,7 @@ import {
   type BallotRow,
 } from "../../src/core2/modules/voting";
 import { committeeRecords } from "../../src/core2/modules/legislature";
-import { billTally } from "../../src/bench/bill-tally";
+import { billTally } from "../support/bill-tally";
 import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { BenchPlayer } from "../../src/bench/player";
