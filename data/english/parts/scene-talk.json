@@ -90153,7 +90153,7 @@
       "key": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Here's what I'd do, and you won't like it. Wait a cycle. Run for {office} when you can win it, not when you want it.",
+      "text": "Here's what I'd do, and you won't like it. Wait a cycle. Run for {office} when you can win, not just when you want to.",
       "uses": [
         {
           "subject": "scene",
@@ -90167,8 +90167,8 @@
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (restoring a liked line, batch 1)",
-      "date": "2026-11-27",
+      "author": "Story",
+      "date": "2026-12-10",
       "tag": {
         "move": "tell",
         "key": "routine"
@@ -111118,6 +111118,2582 @@
       },
       "bearing": "firm",
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-pulls-up-a-chair-after-hearing-the-party-asked-you-to-run-for-offic",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} pulls up a chair after hearing the party asked you to run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-catches-you-before-you-give-the-party-your-answer",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} catches you before you give the party your answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.word-of-the-party-s-ask-has-reached-name-who",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "Word of the party's ask has reached {name}, who asks for five minutes alone with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-waves-you-over-to-talk-through-the-party-s",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} waves you over to talk through the party's push to get you on the ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-pulls-you-aside-for-a-quiet-word-about-what-a-campaign-takes",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} pulls you aside for a quiet word about what a campaign takes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-asks-for-a-few-minutes-to-talk-through-running",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} asks for a few minutes to talk through running for {office} before you decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-catches-up-with-you-to-offer-some-blunt-advice",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} catches up with you to offer some blunt advice about running.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-sits-down-across-from-you-with-some-advice-about",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} sits down across from you with some advice about running.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The party is looking for a name on the ballot for {office}. Make sure you run because you can win, not just to fill a line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-know-what-you-re",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Before you tell the party yes, know what you're signing up for. A first race for {office} takes every evening you have.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I heard the party asked you to run for {office}. I'd wait one cycle and build a base before jumping in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.you-have-a-real-shot-in-the-race-for-office",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You have a real shot in the race for {office} if you do the groundwork in {place}, but nobody else is going to knock on doors for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Don't file for {office} until the people closest to you are behind you and you have a plan.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "If you want to run for {office}, there's no need to jump at the first opening. Build up a list of supporters in {place} first so you aren't starting cold.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.what-should-i-know-about-running-for-office-that-nobody",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I know about running for {office} that nobody tells you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.if-i-don-t-run-for-office-now-won-t",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I don't run for {office} now, won't someone else take the seat and keep it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.how-much-does-the-party-actually-help-with-a-campaign",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How much does the party actually help with a campaign for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.honestly-do-you-think-i-m-ready-to-run-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Honestly, do you think I'm ready to run for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.if-i-wait-for-the-perfect-time-to-run-for-office-i-ll-be-waiting-forever",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If I wait for the perfect time to run for {office}, I'll be waiting forever.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.if-i-sit-this-one-out-whoever-wins-the-race",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If I sit this one out, whoever wins the race for {office} runs as the incumbent next time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-know-it-s-a-steep-climb-and-i-d",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I know it's a steep climb, and I'd still rather take my shot in the race for {office} now than sit it out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-know-what-you-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.follow-press.mentor.wanting-to-win-isn-t-a-campaign-plan-you-ll"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.follow-press.mentor.i-ve-watched-eager-candidates-in-place-burn-out-before"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.waiting-a-cycle-sounds-safe-but-i-m-ready-to",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Waiting a cycle sounds safe, but I'm ready to ask people in {place} for their vote now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-appreciate-you-being-straight-with-me-about-the-race",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I appreciate you being straight with me about the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.that-s-the-most-useful-advice-anyone-has-given-me",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's the most useful advice anyone has given me about running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.thanks-for-leveling-with-me-i-needed-to-hear-the",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for leveling with me. I needed to hear the hard part of running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-m-glad-i-talked-to-you-first-you-ve",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'm glad I talked to you first. You've given me a lot to weigh about running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-m-leaning-toward-running-for-office-and-i-wanted",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm leaning toward running for {office}, and I wanted to hear you out before I tell the party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-m-still-on-the-fence-about-running-for-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm still on the fence about running for {office}, and I don't want to string the party along.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.start-with-the-people-who-already-know-your-name-in",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with the people who already know your name in {place}, and don't count on the party to carry you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.what-should-i-know-about-running-for-office-that-nobody",
+          "requiresFacts": ["cause-party-asked", "office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.so-if-you-were-the-one-running-for-office-what",
+          "requiresFacts": ["cause-party-asked", "office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "People who run before they're known in {place} usually lose, and a loss can follow you into the next race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.if-i-don-t-run-for-office-now-won-t",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.the-party-can-vouch-for-you-and-share-its-lists",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The party can vouch for you and share its lists, but it won't knock on doors in {place} for you. You still have to do that yourself, street by street.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.how-much-does-the-party-actually-help-with-a-campaign",
+          "requiresFacts": ["cause-party-asked", "office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.the-biggest-mistake-in-a-race-for-office-is-thinking",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The biggest mistake in a race for {office} is thinking a good speech replaces knocking on doors and raising money.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.what-should-i-know-about-running-for-office-that-nobody",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.mentor.what-s-the-one-mistake-first-time-candidates-for-office-always-make",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-the",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Maybe you pull it off. Or maybe you lose the race for {office} badly, and people in {place} remember it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.wanting-to-win-isn-t-a-campaign-plan-you-ll",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Wanting to win isn't a campaign plan. You'll need to know where your votes in {place} are coming from.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.i-ve-watched-eager-candidates-in-place-burn-out-before",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I've watched eager candidates in {place} burn out before election day.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.alright-if-you-re-set-on-running-for-office-run",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. If you're set on running for {office}, run hard and call me when it gets rough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.i-can-t-fault-your-nerve-if-you-file-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I can't fault your nerve. If you file for {office}, don't do it halfway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.fair-enough-you-know-place-well-enough-to-make-your",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. You know {place} well enough to make your own call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.if-you-decide-to-file-for-office-call-me-and-i-ll-make-a-few-introductio",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "If you decide to file for {office}, call me and I'll make a few introductions in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.take-a-few-days-to-think-it-over-and-if",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Take a few days to think it over, and if you run for {office}, I'll help you put together your first list of supporters.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.you-have-my-number-whether-you-run-for-office-now",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You have my number. Whether you run for {office} now or later, I'll take your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.who-in-place-have-you-told-that-you-re-thinking",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who in {place} have you told that you're thinking about running?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.what-would-it-take-for-you-to-decide-whether-to",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would it take for you to decide whether to run for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-knock-on-doors",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who in {place} is actually going to knock on doors with you if you file?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.good-keep-it-quiet-around-place-until-you-re-sure",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Keep it quiet around {place} until you're sure.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.mentor.just-my-family-so-far-nobody-else-in-place-knows",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.that-s-a-good-start-call-me-before-you-tell",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a good start. Call me before you tell anyone else you're running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.mentor.a-few-close-friends-in-place-and-none-of-them",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.glad-to-hear-it-hold-on-to-them-because-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Glad to hear it. Hold on to them, because you'll need every one of them in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.mentor.a-handful-of-people-in-place-already-offered-to-help",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.that-s-fair-but-i-still-don-t-want-to",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "That's fair, but I still don't want to sit out the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.waiting-might-be-smart-but-someone-else-will-run-for",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Waiting might be smart, but someone else will run for {office} if I don't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-d-rather-learn-by-running-for-office-than-wonder",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'd rather learn by running for {office} than wonder later whether I could have won.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.that-clears-up-a-lot-about-what-running-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That clears up a lot about what running for {office} takes. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.start-with-the-people-who-already-know-your-name-in",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.the-party-can-vouch-for-you-and-share-its-lists",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.the-biggest-mistake-in-a-race-for-office-is-thinking",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.somebody-might-but-a-bad-loss-now-makes-your-next",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.you-re-closer-than-most-first-timers-what-you-don",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.not-yet-but-you-could-be-by-the-time-the",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-needed-an-honest-read-on-running-for-office-and",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I needed an honest read on running for {office}, and you gave me one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.start-with-the-people-who-already-know-your-name-in",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.people-who-run-before-they-re-known-in-place-usually",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.the-party-can-vouch-for-you-and-share-its-lists",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.the-biggest-mistake-in-a-race-for-office-is-thinking",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.somebody-might-but-a-bad-loss-now-makes-your-next",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.you-re-closer-than-most-first-timers-what-you-don",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.not-yet-but-you-could-be-by-the-time-the",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.alright-i-ll-take-that-to-heart-before-i-file",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Alright. I'll take that to heart before I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-m-still-leaning-toward-running-for-office-even-knowing-how-much-work-i",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm still leaning toward running for {office}, even knowing how much work it is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-ll-sleep-on-it-before-i-tell-the-party",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll sleep on it before I tell the party whether I'll run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.so-if-you-were-the-one-running-for-office-what",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "So if you were the one running for {office}, what would your first move be?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.what-s-the-one-mistake-first-time-candidates-for-office-always-make",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's the one mistake first-time candidates for {office} always make?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.if-i-do-file-for-office-will-you-back-me-or-sit-this-one-out",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I do file for {office}, will you back me or sit this one out?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.you-might-be-right-but-i-m-still-willing-to",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You might be right, but I'm still willing to take my chances in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-know-what-you-re",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-the",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.wanting-to-win-isn-t-a-campaign-plan-you-ll",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.i-ve-watched-eager-candidates-in-place-burn-out-before",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.playing-it-safe-never-won-anybody-a-race-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Playing it safe never won anybody a race in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-know-what-you-re",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-the",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.wanting-to-win-isn-t-a-campaign-plan-you-ll",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.i-ve-watched-eager-candidates-in-place-burn-out-before",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-respect-your-caution-but-i-m-not-sitting-out",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect your caution, but I'm not sitting out the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.i-heard-the-party-asked-you-to-run-for-office",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.here-s-what-i-d-do-and-you-won-t-like-it-wait-a-cycle-run-for-office-w",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.if-you-want-to-run-for-office-there-s-no",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.don-t-file-for-office-until-the-people-closest-to",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-know-what-you-re",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-the",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.wanting-to-win-isn-t-a-campaign-plan-you-ll",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.mentor.i-ve-watched-eager-candidates-in-place-burn-out-before",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.fair-point-i-won-t-jump-into-the-race-for",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Fair point. I won't jump into the race for {office} without a real plan.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.you-re-hard-to-argue-with-thanks-for-pushing-back",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "You're hard to argue with. Thanks for pushing back before I run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.alright-you-ve-made-your-point-i-ll-think-hard",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Alright, you've made your point. I'll think hard about whether to run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.just-my-family-so-far-nobody-else-in-place-knows",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Just my family so far. Nobody else in {place} knows I'm thinking about running.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-have-you-told-that-you-re-thinking",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.a-few-close-friends-in-place-and-none-of-them",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "A few close friends in {place}, and none of them tried to talk me out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-have-you-told-that-you-re-thinking",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.knowing-i-d-have-real-help-in-place-i-can",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Knowing I'd have real help in {place}. I can't run for {office} alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.what-would-it-take-for-you-to-decide-whether-to",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.hearing-from-a-few-more-people-i-trust-then-i",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Hearing from a few more people I trust. Then I'll decide about running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.what-would-it-take-for-you-to-decide-whether-to",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.a-handful-of-people-in-place-already-offered-to-help",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "A handful of people in {place} already offered to help if I file.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-knock-on-doors",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.nobody-yet-i-d-have-to-find-people-in-place",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Nobody yet. I'd have to find people in {place}, and I could use your help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-knock-on-doors",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-ve-already-started-listing-who-i-d-call-first",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've already started listing who I'd call first in {place} if I run.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-knock-on-doors",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-know-a-campaign-takes-a-real-team-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know a campaign takes a real team in {place}, and I'm ready to build one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-knock-on-doors",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-m-not-going-to-wait-for-everyone-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not going to wait for everyone in {place} to sign off before I run.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.what-would-it-take-for-you-to-decide-whether-to",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.if-i-ask-ten-people-in-place-whether-to-run",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If I ask ten people in {place} whether to run, I'll get ten reasons to wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.mentor.what-would-it-take-for-you-to-decide-whether-to",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.having-you-in-my-corner-would-mean-a-lot-if",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Having you in my corner would mean a lot if I run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-ll-take-you-up-on-that-if-i-file",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'll take you up on that if I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.thank-you-knowing-i-can-call-you-makes-the-race",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you. Knowing I can call you makes the race for {office} feel less daunting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-promise.mentor.if-you-decide-to-file-for-office-call-me-and-i-ll-make-a-few-introductio",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-promise.mentor.you-have-my-number-whether-you-run-for-office-now",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-accept.mentor.alright-think-it-over-and-call-me-before-you-file",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Alright. Think it over, and call me before you file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-accept.mentor.that-s-my-advice-whether-you-run-for-office-is",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "That's my advice. Whether you run for {office} is your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-thank.mentor.i-m-glad-we-talked-before-you-tell-the-party",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "I'm glad we talked before you tell the party whether you'll run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-thank.mentor.call-me-once-you-ve-made-up-your-mind-about",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Call me once you've made up your mind about running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-warn.mentor.if-the-race-for-office-gets-rough-my-number-hasn",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "If the race for {office} gets rough, my number hasn't changed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-warn.mentor.if-you-file-for-office-people-will-remember-how-you",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "If you file for {office}, people will remember how you ran long after it's over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.somebody-might-but-a-bad-loss-now-makes-your-next",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Somebody might. But a bad loss now makes your next run for {office} a lot harder.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.mentor.if-i-don-t-run-for-office-now-won-t"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.you-re-closer-than-most-first-timers-what-you-don",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You're closer than most first-timers. What you don't have yet is enough people in {place} who'd vote for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-ask.mentor.honestly-do-you-think-i-m-ready-to-run-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.not-yet-but-you-could-be-by-the-time-the",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Not yet, but you could be by the time the next cycle comes around if you start meeting people in {place} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-ask.mentor.honestly-do-you-think-i-m-ready-to-run-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.if-you-file-for-office-and-run-a-real-campaign",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "If you file for {office} and run a real campaign, you'll have my support.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.mentor.if-i-do-file-for-office-will-you-back-me-or-sit-this-one-out"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.i-ll-back-you-if-you-file-for-office-but",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll back you if you file for {office}, but I won't do the work for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.mentor.if-i-do-file-for-office-will-you-back-me-or-sit-this-one-out"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.glad-you-asked-let-s-sit-down-and-figure-out",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Glad you asked. Let's sit down and figure out who in {place} might knock on doors with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-answer.mentor.nobody-yet-i-d-have-to-find-people-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.you-d-have-mine-let-s-sit-down-and-map",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "You'd have mine. Let's sit down and map out {place} together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-answer.mentor.knowing-i-d-have-real-help-in-place-i-can"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.good-it-s-better-to-decide-slowly-than-to-file",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. It's better to decide slowly than to file for {office} and regret it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-answer.mentor.hearing-from-a-few-more-people-i-trust-then-i"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.that-means-a-lot-i-ll-tell-you-whether-i",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That means a lot. I'll tell you whether I'm running for {office} before I give the party my answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.if-you-file-for-office-and-run-a-real-campaign",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.i-ll-back-you-if-you-file-for-office-but",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.thank-you-i-wouldn-t-want-to-run-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you. I wouldn't want to run for {office} without you in my corner.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.if-you-file-for-office-and-run-a-real-campaign",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.mentor.i-ll-back-you-if-you-file-for-office-but",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
     }
   ]
 }
