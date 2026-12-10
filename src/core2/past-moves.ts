@@ -504,6 +504,7 @@ function withinRecords(
     let count = 0;
     let line = lineOf(count);
     const grainedYears = new Set<string>();
+    const movedOn = new Set<string>();
     let pull = 0;
     for (let age = grown; ; age += 1) {
       const from = addDays(born, Math.round(age * daysPerYear));
@@ -533,6 +534,10 @@ function withinRecords(
           if (grainedYears.has(date.slice(0, 4))) continue;
           grainedYears.add(date.slice(0, 4));
         }
+        // A day holds one move: a seeded line short enough that the next
+        // move would land on the day of the last one is that same move.
+        if (movedOn.has(date)) continue;
+        movedOn.add(date);
         // The county is the one they lived in on the move's own day: a year
         // counted from a birthday by mean years can start a day before an
         // arrival told on that birthday, and a move after they came is in
