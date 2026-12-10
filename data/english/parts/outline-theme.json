@@ -5633,6 +5633,1569 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.stand.fast-internet-is-a-basic-utility-now-and-should-build-public-fib",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Fast internet is a basic utility now, and {realm-name} should build public fiber where private lines stop short.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.too-many-families-in-are-stuck-with-one-cable-bill-and-no-real-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Too many families in {realm-name} are stuck with one cable bill and no real choice, so I back public broadband.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.kids-in-shouldn-t-sit-in-a-parking-lot-to-finish-homework-public",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Kids in {realm-name} shouldn't sit in a parking lot to finish homework; public broadband puts every home online.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-nurturing"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.small-shops-across-lose-business-when-the-connection-drops-and-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Small shops across {realm-name} lose business when the connection drops, and a public network gives them dependable service.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-work-centered",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-built-public-roads-and-water-lines-across-and-public-internet",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We built public roads and water lines across {realm-name}, and public internet belongs in that same promise.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-support-public-broadband-so-rural-corners-of-stop-waiting-on-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I support public broadband so rural corners of {realm-name} stop waiting on a private company to decide they're profitable.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-persistent", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.private-fiber-and-wireless-crews-are-already-expanding-across-so",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Private fiber and wireless crews are already expanding across {realm-name}, so taxpayers shouldn't shoulder a public network.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-oppose-building-public-broadband-in-because-towns-end-up-carry",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose building public broadband in {realm-name} because towns end up carrying the debt while technology moves on.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.government-in-has-enough-trouble-paving-roads-without-trying-to-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Government in {realm-name} has enough trouble paving roads without trying to run an internet company on top of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-informal"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.before-spends-millions-laying-public-fiber-we-should-let-competi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before {realm-name} spends millions laying public fiber, we should let competing providers build it with their own money.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.public-broadband-sounds-neat-on-paper-yet-taxpayers-would-still-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public broadband sounds neat on paper, yet taxpayers in {realm-name} would still foot the bill if subscribers don't sign up.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-a-state-run-internet-network-targeted-grants-reach-u",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against a state-run internet network; targeted grants reach unserved homes in {realm-name} faster and with less risk.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.public-broadband",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-studious",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["municipal-broadband-versus-private-fiber"],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.public-broadband"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.no-public-school-teacher-in-should-have-to-work-a-second-job-at-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No public school teacher in {realm-name} should have to work a second job at night just to cover groceries.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-nurturing"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.classrooms-across-have-empty-desks-at-the-front-of-the-room-and-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Classrooms across {realm-name} have empty desks at the front of the room, and raising starting teacher pay fills them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.you-used-to-be-able-to-raise-a-family-on-a-teacher-s-paycheck-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "You used to be able to raise a family on a teacher's paycheck in {realm-name}, and I want to bring that back.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-wants-sharp-young-graduates-choosing-the-classroom-we-have-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If {realm-name} wants sharp young graduates choosing the classroom, we have to lift the minimum teacher salary.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.principals-in-keep-watching-good-teachers-leave-for-better-pay-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Principals in {realm-name} keep watching good teachers leave for better pay elsewhere, so I'm backing a higher pay floor.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.paying-teachers-in-what-the-work-is-worth-isn-t-a-luxury-it-s-ho",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Paying teachers in {realm-name} what the work is worth isn't a luxury; it's how we keep steady adults with our kids.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-single-statewide-pay-floor-treats-every-district-in-alike-even",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A single statewide pay floor treats every district in {realm-name} alike, even when small rural budgets can't absorb it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.school-spending-in-has-climbed-for-years-while-reading-and-math-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "School spending in {realm-name} has climbed for years while reading and math lagged, so a blanket pay mandate isn't my answer.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.local-school-boards-in-know-their-classrooms-and-their-tax-base-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local school boards in {realm-name} know their classrooms and their tax base best, and they should set teacher pay.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-oppose-a-statewide-minimum-salary-because-districts-would-end-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose a statewide minimum salary because districts in {realm-name} would end up cutting aides or bus routes to cover payroll.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-work-centered",
+        "personality-v1:facet-studious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.rewarding-strong-teaching-matters-more-than-raising-every-starti",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Rewarding strong teaching matters more than raising every starting check in {realm-name} regardless of results.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-competitive",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.before-locks-in-a-higher-salary-mandate-we-need-to-look-at-why-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before {realm-name} locks in a higher salary mandate, we need to look at why school dollars aren't reaching classrooms now.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.raise-teacher-minimum-salary",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["teachers-testify-on-second-jobs-and-starting-pay"],
+      "issues": [
+        "question:us-policy-positions:education.raise-teacher-minimum-salary"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-child-s-chance-in-shouldn-t-depend-on-a-zip-code-so-i-back-let",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A child's chance in {realm-name} shouldn't depend on a zip code, so I back letting families use school funds for private tuition.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-a-child-is-struggling-or-bullied-in-working-parents-deserve",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a child is struggling or bullied in {realm-name}, working parents deserve the same option wealthy families already have.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-nurturing", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.school-money-in-should-follow-the-student-not-stay-locked-to-a-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "School money in {realm-name} should follow the student, not stay locked to a building that isn't working for them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.parents-across-know-their-own-kids-better-than-any-bureaucracy-d",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents across {realm-name} know their own kids better than any bureaucracy does, and I support giving them real school choice.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.competition-pushes-every-classroom-in-to-do-better-which-is-why-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Competition pushes every classroom in {realm-name} to do better, which is why I favor public scholarships for private schools.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-competitive",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-m-for-private-school-scholarships-so-families-in-can-pick-the-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for private school scholarships so families in {realm-name} can pick the classroom, tutoring, or small setting their child needs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.public-tax-dollars-in-belong-in-neighborhood-public-schools-that",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public tax dollars in {realm-name} belong in neighborhood public schools that open their doors to every child.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.private-schools-can-turn-away-kids-with-disabilities-or-raise-tu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Private schools can turn away kids with disabilities or raise tuition anyway, so I oppose vouchers in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.in-rural-parts-of-there-isn-t-even-a-private-school-nearby-yet-l",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In rural parts of {realm-name} there isn't even a private school nearby, yet local districts would still lose funding.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.vouchers-write-an-open-ended-check-for-families-already-paying-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Vouchers write an open-ended check for families already paying private tuition while squeezing public classrooms in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-sending-public-money-to-private-schools-in-when-they",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against sending public money to private schools in {realm-name} when they don't answer to the same public oversight.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.instead-of-draining-money-into-vouchers-should-fix-class-sizes-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Instead of draining money into vouchers, {realm-name} should fix class sizes and special education in our public schools.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.public-funds-for-private-schooling",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["parents-and-districts-split-on-private-school-vouchers"],
+      "issues": [
+        "question:us-policy-positions:education.public-funds-for-private-schooling"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.seniors-across-shouldn-t-split-pills-at-the-kitchen-table-while-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Seniors across {nation} shouldn't split pills at the kitchen table while Medicare is barred from bargaining for lower drug prices.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-nurturing"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-the-veterans-administration-can-bargain-down-prescription-pri",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If the Veterans Administration can bargain down prescription prices, Medicare ought to do the same for seniors across {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-handful-of-brand-name-drugs-drive-most-medicare-pharmacy-bills",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A handful of brand-name drugs drive most Medicare pharmacy bills in {nation}, and it's time we sat down and bargained.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-analytical"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-across-pay-far-more-at-the-pharmacy-than-patients-abroad-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People across {nation} pay far more at the pharmacy than patients abroad for the exact same medicine, and that has to change.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.letting-medicare-bargain-on-drug-prices-saves-seniors-money-at-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Letting Medicare bargain on drug prices saves seniors money at the counter and protects taxpayers across {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-duty-bound"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.no-retired-worker-in-should-choose-between-heart-medicine-and-gr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No retired worker in {nation} should choose between heart medicine and groceries when Medicare has the buying power to lower prices.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-comforting"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.letting-washington-set-medicine-prices-risks-drying-up-research-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Letting Washington set medicine prices risks drying up research into the next generation of cures for families across {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-guarded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-oppose-government-price-setting-in-medicare-faster-generic-com",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose government price setting in Medicare; faster generic competition brings pharmacy bills down across {nation} without stalling new drugs.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.price-controls-sound-simple-yet-they-push-drugmakers-to-launch-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Price controls sound simple, yet they push drugmakers to launch new medicines at steeper prices for everyone else in {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-studious"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.patients-across-count-on-new-treatments-for-cancer-and-heart-dis",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Patients across {nation} count on new treatments for cancer and heart disease, and heavy-handed federal pricing puts that pipeline at risk.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-should-clear-the-backlog-of-generic-drugs-and-rein-in-middlem",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We should clear the backlog of generic drugs and rein in middlemen instead of letting federal officials set prices across {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": [
+        "personality-v1:facet-work-centered",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-won-t-back-federal-drug-price-mandates-that-could-leave-senior",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't back federal drug price mandates that could leave seniors in {nation} with fewer choices on their plan lists.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-federal-positions:health.medicare-drug-price-negotiation",
+            "nation"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["seniors-and-economists-clash-on-medicare-drug-bargaining"],
+      "issues": [
+        "question:us-federal-positions:health.medicare-drug-price-negotiation"
+      ]
     }
   ]
 }
