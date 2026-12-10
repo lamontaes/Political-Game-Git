@@ -1,0 +1,190 @@
+{
+  "id": "service-charge-recovery",
+  "about": "How much of each dollar a government spends on a budget line comes back to it as charges for the service the line pays for (tuition, hospital bills, tolls, park fees, sewer and trash bills), for state governments and for local governments. A government's mix of charges is its own spending on each line times these strengths (src/core2/budgets-service-charges.ts): a government that spends more on its parks charges more of its fees for parks. Nothing here is a level the world shows; each figure is the cited strength of the relationship.",
+  "tag": "SOURCED",
+  "unit": "dollars charged per dollar of the line's spending",
+  "source": {
+    "title": "2022 State and Local Government Finances, state by level of estimate (public-use format file), United States rows",
+    "publisher": "U.S. Census Bureau, 2022 Census of Governments: Finance",
+    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
+    "file": "data/source/government-finances/census-tables/22statetypepu.txt",
+    "documentation": "data/source/government-finances/census-tables/2022-public-use-technical-documentation.pdf",
+    "sha256": "c6b7e9dbbe6db22b946ee5d278d62e56950073856a550eb9b7f862f515cebd26"
+  },
+  "lineFunctions": {
+    "schools": ["12"],
+    "higherEducation": ["16", "18"],
+    "healthAndHospitals": ["32", "36"],
+    "highways": ["44", "45"],
+    "parks": ["61"],
+    "housing": ["50"],
+    "naturalResources": ["59"],
+    "otherPrograms": [
+      "01",
+      "03",
+      "21",
+      "22",
+      "52",
+      "60",
+      "66",
+      "80",
+      "81",
+      "85",
+      "87",
+      "89"
+    ]
+  },
+  "script": "scripts/research/export-service-charge-recovery.py",
+  "levels": {
+    "state": {
+      "education": [
+        {
+          "line": "schools",
+          "charges": ["A09", "A10", "A12"],
+          "perDollar": 0.003176
+        },
+        {
+          "line": "higherEducation",
+          "charges": ["A16", "A18"],
+          "perDollar": 0.402504
+        },
+        {
+          "line": "otherPrograms",
+          "charges": ["A21"],
+          "perDollar": 0.006776
+        }
+      ],
+      "hospitals": [
+        {
+          "line": "healthAndHospitals",
+          "charges": ["A36"],
+          "perDollar": 0.508003
+        }
+      ],
+      "highways-and-tolls": [
+        {
+          "line": "highways",
+          "charges": ["A44", "A45"],
+          "perDollar": 0.106164
+        }
+      ],
+      "airports-ports-and-parking": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A01", "A60", "A87"],
+          "perDollar": 0.035071
+        }
+      ],
+      "parks-and-recreation": [
+        {
+          "line": "parks",
+          "charges": ["A61"],
+          "perDollar": 0.279022
+        }
+      ],
+      "sewerage-and-solid-waste": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A80", "A81"],
+          "perDollar": 0.009631
+        }
+      ],
+      "housing-and-community-development": [
+        {
+          "line": "housing",
+          "charges": ["A50"],
+          "perDollar": 0.078465
+        }
+      ],
+      "natural-resources": [
+        {
+          "line": "naturalResources",
+          "charges": ["A59"],
+          "perDollar": 0.116314
+        }
+      ],
+      "other-charges": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A03", "A89"],
+          "perDollar": 0.18
+        }
+      ]
+    },
+    "local": {
+      "education": [
+        {
+          "line": "schools",
+          "charges": ["A09", "A10", "A12"],
+          "perDollar": 0.013708
+        },
+        {
+          "line": "higherEducation",
+          "charges": ["A16", "A18"],
+          "perDollar": 0.166414
+        },
+        {
+          "line": "otherPrograms",
+          "charges": ["A21"],
+          "perDollar": 0.0
+        }
+      ],
+      "hospitals": [
+        {
+          "line": "healthAndHospitals",
+          "charges": ["A36"],
+          "perDollar": 0.559811
+        }
+      ],
+      "highways-and-tolls": [
+        {
+          "line": "highways",
+          "charges": ["A44", "A45"],
+          "perDollar": 0.123784
+        }
+      ],
+      "airports-ports-and-parking": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A01", "A60", "A87"],
+          "perDollar": 0.102466
+        }
+      ],
+      "parks-and-recreation": [
+        {
+          "line": "parks",
+          "charges": ["A61"],
+          "perDollar": 0.225131
+        }
+      ],
+      "sewerage-and-solid-waste": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A80", "A81"],
+          "perDollar": 0.306652
+        }
+      ],
+      "housing-and-community-development": [
+        {
+          "line": "housing",
+          "charges": ["A50"],
+          "perDollar": 0.124722
+        }
+      ],
+      "natural-resources": [
+        {
+          "line": "naturalResources",
+          "charges": ["A59"],
+          "perDollar": 0.204596
+        }
+      ],
+      "other-charges": [
+        {
+          "line": "otherPrograms",
+          "charges": ["A03", "A89"],
+          "perDollar": 0.23898
+        }
+      ]
+    }
+  }
+}

@@ -297,8 +297,8 @@ const ENGINE_READERS: Readonly<
     const line = schoolsLineAboveBase(api, placeId);
     return line ? { value: line.pct, recordId: line.recordId } : null;
   },
-  // The federal defense line above its base, as the extra contracts the town's
-  // state draws; the web keeps one state key, the town's.
+  // The federal defense line above its base, as the extra defense money the
+  // town's state draws by its government jobs; the web keeps one state key, the town's.
   "defense-boost-pct": (api, placeId) =>
     api.state.placeMetadata?.housingTown === placeId
       ? defenseBoostPct(

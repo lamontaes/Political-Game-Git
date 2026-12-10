@@ -4773,6 +4773,36 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/treasury-opening-cash.json",
+      "now": "src/core2/modules/budgets.ts",
+      "when": "2026-12-10",
+      "why": "Each treasury now opens holding what its own monthly close keeps (openTreasury), from the world's opening budget and payroll, not copied fund balances."
+    },
+    {
+      "old": "data/research/money/service-charges-2022.json",
+      "now": "src/core2/data/budgets/service-charge-recovery.json",
+      "when": "2026-12-10",
+      "why": "A government's charges by service now follow its own spending in force, line by line, times how much of a dollar spent on each service comes back as charges (one national strength per service), not each state's copied mix."
+    },
+    {
+      "old": "scripts/research/export-service-charges-2022.py",
+      "now": "scripts/research/export-service-charge-recovery.py",
+      "when": "2026-12-10",
+      "why": "The export now writes the national strength by which a line's spending moves its service's charges, not each state's charges mix."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "src/core2/gov-measures.ts",
+      "when": "2026-12-10",
+      "why": "A state's extra defense money now follows its share of the nation's government jobs in the country tier, over its own output there (defenseBoostPct), not copied fiscal 2024 contracts and BEA output."
+    },
+    {
+      "old": "tests/src/bench/savings-estimate.browser.mjs",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-10",
+      "why": "Budgets no longer marks Savings as an estimate: day one's cash is what the treasury's own close keeps, made by the world."
     }
   ]
 }

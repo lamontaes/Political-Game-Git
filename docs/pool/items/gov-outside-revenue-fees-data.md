@@ -17,8 +17,8 @@ claimed-at: 2026-10-15T22:24:46.229Z
 
 **Rules.** Research before building; one rule, all 56 places; estimate, never UNKNOWN (territories carry the nation's shares tagged ESTIMATED with the spread of the 50 states).
 
-**Done when.** `data/research/money/service-charges-2022.json` covers all 56 places, each tagged SOURCED or ESTIMATED, shares summing to one, totals within a few percent of Census Table 1; a test draws a place and checks it.
+**Done when.** `data/research/money/service-charges-2022.json` (removed) covers all 56 places, each tagged SOURCED or ESTIMATED, shares summing to one, totals within a few percent of Census Table 1; a test draws a place and checks it.
 
-**Files.** scripts/research/export-service-charges-2022.py, data/research/money/service-charges-2022.json, data/source/government-finances/census-tables/
+**Files.** scripts/research/export-service-charge-recovery.py, src/core2/data/budgets/service-charge-recovery.json, data/source/government-finances/census-tables/
 
 **Notes.** Built Oct 15. Feeds `gov-outside-revenue-fees-wiring`.

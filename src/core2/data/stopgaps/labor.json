@@ -115,7 +115,7 @@
     "replacement": "A federal spending engine recording each state's defense contract awards, read as federal.defense-boost-pct.",
     "status": "resolved",
     "resolvedAt": "2026-10-29",
-    "resolution": "The budgets module records the federal national defense line, and defenseBoostPct (src/core2/gov-measures.ts) reads it above its base, as a share, times the state's fiscal 2024 defense contracts per resident over its output per resident (data/research/federal/defense-contracts-by-state-fy2024.json), read by the web as federal.defense-boost-pct (reader defense-boost-pct, src/core2/modules/outcome-web.ts). The link runs, and the jobs engine's pay level (payLevel in src/core2/modules/jobs.ts) multiplies by its labor.median-earnings factor when it prices an opening and when it raises a worker, shown in law-wiring-labor-web.test.ts."
+    "resolution": "The budgets module records the federal national defense line, and defenseBoostPct (src/core2/gov-measures.ts) reads it above its base, in dollars, times the state's share of the nation's government jobs in the country tier, over a year of what the state's sectors sold there (Dec 10: the copied fiscal 2024 contracts table, data/research/federal/defense-contracts-by-state-fy2024.json (removed), is gone), read by the web as federal.defense-boost-pct (reader defense-boost-pct, src/core2/modules/outcome-web.ts). The link runs, and the jobs engine's pay level (payLevel in src/core2/modules/jobs.ts) multiplies by its labor.median-earnings factor when it prices an opening and when it raises a worker, shown in law-wiring-labor-web.test.ts."
   },
   {
     "id": "SG-LABOR-low-wage-unreviewed",
