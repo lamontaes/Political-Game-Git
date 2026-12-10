@@ -111378,10 +111378,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.not-for-the-filing-it-s-in-and-nothing-more-is-asked-of-you-for-office",
+      "key": "scene-talk.follow-answer.not-to-get-on-the-ballot-your-filing-for-office-is-in-and-that-s-what-puts-your",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Not for the filing. It's in, and nothing more is asked of you for {office}.",
+      "text": "Not to get on the ballot. Your filing for {office} is in, and that's what puts your name there.",
       "uses": [
         {
           "subject": "scene",
@@ -111398,7 +111398,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, the repeat filing)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "answer",
         "key": "filed"
@@ -111467,10 +111467,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.that-s-how-it-s-set-for-office-here-i-keep-the-filings-and-the-voters-decide-the",
+      "key": "scene-talk.follow-refuse.that-s-the-rule-for-office-here-i-keep-the-filings-and-the-voters-decide-the-res",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "That's how it's set for {office} here. I keep the filings, and the voters decide the rest on {vote-day}.",
+      "text": "That's the rule for {office} here. I keep the filings, and the voters decide the rest on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -111492,7 +111492,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, the repeat filing)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "refuse",
         "key": "filed"
@@ -111577,34 +111577,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-understand-the-rules-are-the-rules-and-i-ll-work-inside-them-for-office",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I understand. The rules are the rules, and I'll work inside them for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "after": "refuse",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"],
-          "excludesFacts": ["first-filing", "signatures", "one-signature"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB5, the repeat filing)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.follow-thank.then-the-papers-for-office-are-in-order-and-the-rest-is-up-to-you",
       "move": "follow-thank",
       "kind": "spoken",
@@ -111661,10 +111633,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.no-you-don-t-have-to-i-ask-so-i-know-how-much-to-explain-and-your-papers-for-off",
+      "key": "scene-talk.follow-refuse.you-don-t-have-to-answer-i-ask-so-i-know-how-much-to-explain-and-your-papers-for",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "No, you don't have to. I ask so I know how much to explain, and your papers for {office} go in regardless. Tell me if you've run before.",
+      "text": "You don't have to answer. I ask so I know how much to explain, and your papers for {office} go in regardless. But I'd like to know if you've run before.",
       "uses": [
         {
           "subject": "scene",
@@ -111681,7 +111653,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, the repeat filing)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "refuse",
         "key": "filed"
@@ -111689,10 +111661,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-yes-i-ve-run-before-so-the-walk-through-for-office-can-be-short",
+      "key": "scene-talk.reply-agree.alright-yes-i-ve-run-before-so-you-can-skip-the-basics-for-office",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Yes, I've run before, so the walk-through for {office} can be short.",
+      "text": "Alright. Yes, I've run before, so you can skip the basics for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -111709,7 +111681,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, the second answer)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "agree",
         "key": "filed"
@@ -111717,10 +111689,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.that-s-up-to-you-and-nothing-about-your-filing-for-office-changes-if-you-ve-run",
+      "key": "scene-talk.follow-refuse.your-filing-for-office-stands-either-way-if-you-ve-run-before-i-ll-skip-the-basi",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "That's up to you, and nothing about your filing for {office} changes. If you've run before I'll skip the basics, and if not I'll go through them.",
+      "text": "Your filing for {office} stands either way. If you've run before, I'll skip the basics, and if not, I'll go through them.",
       "uses": [
         {
           "subject": "scene",
@@ -111737,7 +111709,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, second round)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "refuse",
         "key": "filed"
@@ -111745,10 +111717,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.not-much-honestly-filing-for-office-doesn-t-depend-on-it-but-a-first-time-candid",
+      "key": "scene-talk.follow-refuse.filing-for-office-doesn-t-depend-on-it-but-a-first-time-candidate-gets-a-longer",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "Not much, honestly. Filing for {office} doesn't depend on it. But a first-time candidate gets a longer walk-through from me, so I'd like to know.",
+      "text": "Filing for {office} doesn't depend on it. But a first-time candidate gets a longer walk-through from me, so I'd like to know.",
       "uses": [
         {
           "subject": "scene",
@@ -111765,7 +111737,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, second round)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "refuse",
         "key": "filed"
@@ -111800,10 +111772,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.good-then-vote-day-is-the-date-i-m-working-toward",
+      "key": "scene-talk.reply-agree.then-vote-day-is-the-date-i-m-working-toward",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Good. Then {vote-day} is the date I'm working toward.",
+      "text": "Then {vote-day} is the date I'm working toward.",
       "uses": [
         {
           "subject": "scene",
@@ -111819,7 +111791,7 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "Story B (SB5, second round)",
-      "date": "2026-12-04",
+      "date": "2026-12-10",
       "tag": {
         "move": "agree",
         "key": "filed"
@@ -111854,10 +111826,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.that-s-the-voters-job-not-mine-i-check-the-requirements-and-anyone-who-meets-the",
+      "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-the-voters-sort",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "That's the voters' job, not mine. I check the requirements, and anyone who meets them for {office} is on the ballot on {vote-day}.",
+      "text": "The requirements for {office} are the only test I apply. Past that, the voters sort it out on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
