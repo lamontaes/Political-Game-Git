@@ -11,9 +11,10 @@ import {
   BUSINESS_MODULE_ID,
   DEFAULT_BUSINESS_BOOKS_DATA,
   businessBooksView,
-  businessesIn,
   sectorOfKind,
+  type BusinessMonthCharge,
 } from "../core2/modules/business";
+import { headcountOf } from "../core2/counted-job-heads";
 import { JOBS_MODULE_ID } from "../core2/modules/jobs";
 import { residentsRuntime } from "../core2/modules/residents";
 
@@ -22,7 +23,7 @@ export interface IndustryBusiness {
   /** The business's own name, from its organization record. */
   readonly name: string;
   readonly placeId: string;
-  /** Named jobs held now plus counted headcount, the rule businessesIn uses. */
+  /** Named jobs held now plus counted headcount (`headcountOf`). */
   readonly staff: number;
   /** Since the opening, from the books. */
   readonly salesMinor: number;
@@ -66,21 +67,6 @@ export interface IndustryTally {
 
 type CountrySector = NonNullable<ReturnType<typeof sectorOfKind>>;
 
-/** Staff by business, from the business engine's own count (businessesIn), one place at a time. */
-function staffReader(
-  api: CoreAPI,
-): (organizationId: string, placeId: string) => number {
-  const byPlace = new Map<string, Map<string, number>>();
-  return (organizationId, placeId) => {
-    let staff = byPlace.get(placeId);
-    if (!staff) {
-      staff = new Map(businessesIn(api, placeId).map((b) => [b.id, b.staff]));
-      byPlace.set(placeId, staff);
-    }
-    return staff.get(organizationId) ?? 0;
-  };
-}
-
 /** What each seller's buyers beyond its town pay a year now, from the open outside-sales flows. */
 function outsideSalesReader(c: CoreState): Map<string, number> {
   const out = new Map<string, number>();
@@ -99,7 +85,6 @@ function outsideSalesReader(c: CoreState): Map<string, number> {
 export function industryTally(api: CoreAPI, placeId?: string): IndustryTally {
   const c = api.state as CoreState;
   const byKind = new Map<string, IndustryBusiness[]>();
-  const staffOf = staffReader(api);
   const outsideOf = outsideSalesReader(c);
   for (const book of c.finance.businesses.values()) {
     const at = c.organizations.get(book.organizationId)?.placeId;
@@ -110,7 +95,7 @@ export function industryTally(api: CoreAPI, placeId?: string): IndustryTally {
       organizationId: book.organizationId,
       name: c.organizations.get(book.organizationId)?.name ?? "",
       placeId: at,
-      staff: book.closedAt ? 0 : staffOf(book.organizationId, at),
+      staff: book.closedAt ? 0 : headcountOf(c, book.organizationId),
       salesMinor: view.salesMinor,
       wagesPaidMinor: view.wagesPaidMinor,
       operatingCostsMinor: view.operatingCostsMinor,
@@ -177,7 +162,14 @@ export interface IndustryBusinessMonth {
   readonly salesMinor: number;
   readonly payrollMinor: number;
   readonly costsMinor: number;
-  readonly complianceMinor: number;
+  /**
+   * What the month paid under laws and taxes, by kind, with the law rows behind each and whether the
+   * staffing and closing decisions weighed it (the trading row's charges; wages, supplies and outside
+   * costs are the other columns).
+   */
+  readonly charges: readonly BusinessMonthCharge[];
+  /** Staff at the month's end, as the trading row keeps it. */
+  readonly staff?: number;
   readonly lossMonths: number;
   /** People hired, and let go (layoffs, staff cuts, a closing), by the jobs engine's change records. */
   readonly hired: number;
@@ -207,6 +199,8 @@ const rowsOf = (api: CoreAPI, moduleId: string, name: string): Row[] =>
 
 const LET_GO = new Set(["layoff", "staff-shed", "closure"]);
 const LEFT = new Set(["quit", "left-work"]);
+/** The month's costs that are not paid under a law or tax: their own columns. */
+const NOT_LAW = new Set(["wages", "supplies", "outside-costs"]);
 
 /** One business month by month, from the records the business and jobs engines keep. */
 export function industryBusiness(
@@ -238,7 +232,10 @@ export function industryBusiness(
       salesMinor: Number(row.salesMinor),
       payrollMinor: Number(row.payrollMinor),
       costsMinor: Number(row.costsMinor),
-      complianceMinor: Number(row.complianceMinor),
+      charges: ((row.charges ?? []) as BusinessMonthCharge[]).filter(
+        (charge) => !NOT_LAW.has(charge.kind) && charge.minor !== 0,
+      ),
+      ...(row.staff === undefined ? {} : { staff: Number(row.staff) }),
       lossMonths: Number(row.lossMonths),
       hired: heads((kind) => kind === "hire"),
       letGo: heads((kind) => LET_GO.has(kind)),
@@ -266,8 +263,7 @@ export function industryBusiness(
     name: c.organizations.get(organizationId)?.name ?? "",
     kindId: book.kindId,
     ...(placeId ? { placeId } : {}),
-    staff:
-      book.closedAt || !placeId ? 0 : staffReader(api)(organizationId, placeId),
+    staff: book.closedAt || !placeId ? 0 : headcountOf(c, organizationId),
     ...(book.closedAt ? { closedAt: book.closedAt } : {}),
     months,
     recordIds,

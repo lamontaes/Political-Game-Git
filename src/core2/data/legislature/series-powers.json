@@ -71,7 +71,7 @@
     },
     "local-income-tax-authority": {
       "levels": ["state"],
-      "source": "State law decides whether its cities, towns and counties may tax income; 16 states allow it (data/research/laws/local-starting-law/local-income-tax.json)"
+      "source": "State law decides whether its cities, towns and counties may tax income; 16 states allow it (data/research/laws/local-starting-law/local-income-tax.json (removed))"
     },
     "social-security-earliest-claim-age": {
       "levels": ["federal"],
@@ -119,7 +119,7 @@
     },
     "meeting-notice-hours": {
       "levels": ["state"],
-      "source": "State open-meetings acts: the notice a local public body must give before a regular meeting (research draft data/research/laws/open-meetings-and-records-2026.json; a place with no statutory number uses the median of those that have one)"
+      "source": "State open-meetings acts: the notice a local public body must give before a regular meeting (research draft data/research/laws/open-meetings-and-records-2026.json (removed); a place with no statutory number uses the median of those that have one)"
     },
     "fee-level:parks-and-recreation": {
       "levels": ["state", "local"],
@@ -357,7 +357,7 @@
     },
     "us-policy-positions:labor-workforce.ban-the-box-public-hiring": {
       "levels": ["state"],
-      "source": "State statutes and governors' executive orders on state-agency hiring (NELP Ban the Box guide, October 2021; data/research/executive/ban-the-box-public-hiring-2025-01.json)"
+      "source": "State statutes and governors' executive orders on state-agency hiring (NELP Ban the Box guide, October 2021)"
     }
   },
   "questionsAbout": "Which levels of government may answer each policy question, ESTIMATED by OPUS-GOV from where such laws are enacted in practice (the cited statutes; NCSL and NLC surveys). A local body also needs the state not to have preempted it (authorityFor). A level not listed has no power to pass the question."

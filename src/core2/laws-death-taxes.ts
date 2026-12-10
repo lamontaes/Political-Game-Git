@@ -22,7 +22,7 @@ export const GOVERNMENT_HEIR = "government";
 
 /**
  * What a state's statute says of a government that takes an estate, kept on
- * its inheritance-tax row (data/research/money/death-taxes-2026.json).
+ * its inheritance-tax row (data/research/money/death-taxes-2026.json (removed)).
  */
 interface GovernmentHeirTerm {
   readonly exempt: boolean;

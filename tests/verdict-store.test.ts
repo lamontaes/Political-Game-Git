@@ -13,7 +13,7 @@ import {
 import { readRules } from "../scripts/words/run-rules";
 import { idsHash, verdictId, type JudgedFile } from "../src/english/judged";
 import { REPLY_FOLLOWS_RUBRIC, REPLY_RULE } from "../src/english/reply-follows";
-import type { LineRule, RulePiece } from "../src/english/line-rules";
+import type { LineRule, RulePiece } from "../scripts/english/line-rules";
 
 /**
  * The one store every rule a reviewer judges uses (`scripts/words/verdicts.ts`):

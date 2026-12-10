@@ -32,6 +32,9 @@ import type {
   Source,
 } from "../../../src/core2/types";
 
+/** A resting stress at the PSS-10 norm (Klein et al. 2016: 12.57 of 40), a test value only: play reads each person's own. */
+const PSS_NORM = 12.57 / 40;
+
 const startedAt = "2021-01-01";
 const nextDay = "2021-01-02";
 const home = "place:life-fixture-home";
@@ -458,8 +461,7 @@ describe("shared actor chooser and committed effects", () => {
       startedAt,
     });
     const stressed =
-      p("stressBaseline") +
-      eventInputs.events.affectStimulus.stressImpulse * p("two");
+      PSS_NORM + eventInputs.events.affectStimulus.stressImpulse * p("two");
     let turned = p("zero");
     for (const subject of subjects) {
       const decide = (stress: number) => {
@@ -474,7 +476,7 @@ describe("shared actor chooser and committed effects", () => {
         return chooseAct(core, actorId, availableActs(core, actorId)).selected!
           .definition.effect;
       };
-      const calm = decide(p("stressBaseline"));
+      const calm = decide(PSS_NORM);
       const strained = decide(stressed);
       // Stress never pushes anyone from rest into work.
       expect(calm === "recover" && strained === SHIFT_EFFECT).toBe(false);
@@ -519,19 +521,18 @@ describe("shared actor chooser and committed effects", () => {
       expect(core.people.get(actorId)).toEqual(before);
       return decision;
     };
-    const calm = decide(p("moodBaseline"), p("stressBaseline"));
+    const calm = decide(p("moodBaseline"), PSS_NORM);
     const stressed = decide(
       p("moodBaseline"),
-      p("stressBaseline") +
-        eventInputs.events.affectStimulus.stressImpulse * p("two"),
+      PSS_NORM + eventInputs.events.affectStimulus.stressImpulse * p("two"),
     );
     const goodMood = decide(
       -eventInputs.events.affectStimulus.moodImpulse * p("two"),
-      p("stressBaseline"),
+      PSS_NORM,
     );
     const lowMood = decide(
       eventInputs.events.affectStimulus.moodImpulse * p("two"),
-      p("stressBaseline"),
+      PSS_NORM,
     );
     expect(calm.selected!.definition.effect).toBe(SHIFT_EFFECT);
     expect(stressed.selected!.definition.effect).toBe("recover");

@@ -32,6 +32,8 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** src/director/speech-builder.ts, src/english/speech-stage-words.ts, src/bench/handler.ts, src/director/local-speeches.ts
+**Files.** src/director/speech-builder.ts, src/bench/handler.ts, src/director/local-speeches.ts
 
 **Notes.** Evidence (M5, Nov 15, speech reader): `scripts/words/speech-sheets.ts` at three pinned places (Rainelle WV 5466652, Midway UT 4949820, Breathedsville MD 2409400) composed six speeches the player builds in steps; a fresh reviewer read each whole under speech-has-a-core and failed all six: every core step is one short line, a stance with its reason held back or a line of biography, so the speech is four short lines. Every address and two of three campaign speeches from `planSpeech` passed. Report: /mnt/project-files/words-lead/speeches/m5-reader/report.md.
+
+Dec 7 (slim-down, branch cleanup/retire-old-speech-composer): the campaign half is built. `speech-builder.ts` now offers each stage from the campaign-speech outline telling (`stumpDraft` in local-speeches.ts: openers from the greeting and occasion sections, one choice per stand from the theme section, closers from the close section), so every part is the planner's; `speech-stage-words.ts`, the `speech-stages` bank and SG-WORDS-player-speech-not-planned are deleted. Still open: the floor half (no screen offers a seated player the floor on a pending ordinance), and the Done when has not been seen in the game.

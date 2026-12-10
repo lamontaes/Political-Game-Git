@@ -10,7 +10,7 @@
   "requestedBy": "filed by Build 12 · Public Budgets",
   "sourcesChecked": [
     {
-      "source": "data/research/money/government-budgets-2026.json",
+      "source": "NASBO state budget tables (once data/research/money/government-budgets-2026.json, deleted Dec 7, 2026)",
       "whatItDidNotSettle": "NASBO's tables carry general fund and rainy-day balances, not pensions."
     },
     {

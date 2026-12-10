@@ -15,9 +15,9 @@ vi.mock("../../../src/core2/offices-local", async (importOriginal) => {
   const real = await importOriginal<typeof OfficesLocal>();
   return {
     ...real,
-    localOfficesForPlace: (key: string) =>
+    localOfficesForPlace: (key: string, seed: string) =>
       real
-        .localOfficesForPlace(key)
+        .localOfficesForPlace(key, seed)
         .map((o) => (o.kind === "council" ? { ...o, byParty: true } : o)),
   };
 });

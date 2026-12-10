@@ -3,7 +3,9 @@
  * withholding (a full worker's, a counted group's) names the tax rows it took
  * and the dollars, against the series "income-tax" and, when the policy
  * questions "adopt an income tax" or "graduated income tax" are law at that
- * level, against those questions too.
+ * level, against those questions too. A question's act passed in play reaches only the
+ * paychecks its own tax row took (the row's measure names that act): where the level already
+ * had a tax, the act wrote none and reached no one.
  */
 import { lawApplied } from "./law-reach/applied";
 import { lawInForce } from "./modules/laws-reads";
@@ -21,6 +23,8 @@ const ENGINE = "core2-budgets-v1";
 interface QuestionLaw {
   readonly id: string;
   readonly level: string;
+  /** The question's law was passed in play (not in force since before the game). */
+  readonly enacted: boolean;
 }
 interface Questions {
   readonly date: string;
@@ -36,7 +40,13 @@ function questions(api: CoreAPI): Questions {
   const read = (key: string): QuestionLaw | null => {
     const answer = lawInForce(api, key);
     const row = answer.governing;
-    return answer.value === 1 && row ? { id: row.id, level: row.level } : null;
+    return answer.value === 1 && row
+      ? {
+          id: row.id,
+          level: row.level,
+          enacted: row.terms?.enactedBy !== undefined,
+        }
+      : null;
   };
   const next = {
     date: api.state.date,
@@ -59,12 +69,20 @@ export function recordIncomeTaxApplied(
     readonly count: number;
     readonly lines: readonly (Pick<
       WithholdingLine,
-      "level" | "tax" | "lawId" | "graduated"
+      "level" | "tax" | "lawId" | "graduated" | "enactedBy"
     > & { readonly minor: number })[];
   },
 ): void {
   const q = questions(api);
   const income = input.lines.filter((l) => l.tax === "income" && l.minor > 0);
+  /** The question's law governs this line: at its level, and, for an act passed in play, the row it wrote. */
+  const governs = (
+    law: QuestionLaw | null,
+    line: (typeof income)[number],
+  ): law is QuestionLaw =>
+    !!law &&
+    law.level === line.level &&
+    (!law.enacted || (line.enactedBy?.endsWith(`:${law.id}`) ?? false));
   for (const [index, line] of income.entries()) {
     // The most local tax (the last line) is the target's own row; the levels
     // above it each get a row beside it, so no law replaces another's.
@@ -84,14 +102,14 @@ export function recordIncomeTaxApplied(
       lawId: line.lawId,
       what: "income-tax-withheld",
     });
-    if (q.adopt && q.adopt.level === line.level)
+    if (governs(q.adopt, line))
       lawApplied(api, {
         ...base,
         key: ADOPT,
         lawId: q.adopt.id,
         what: "income-tax-withheld",
       });
-    if (q.graduated && q.graduated.level === line.level && line.graduated)
+    if (governs(q.graduated, line) && line.graduated)
       lawApplied(api, {
         ...base,
         key: GRADUATED,

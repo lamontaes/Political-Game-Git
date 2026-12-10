@@ -5635,7 +5635,7 @@
       "reason": "Matching identifier outside its declaration: .agents/skills/done-proof/references/labor-market-proof.md, .claude/skills/done-proof/references/labor-market-proof.md"
     },
     {
-      "file": "src/core2/jobs-web.ts",
+      "file": "src/core2/labor-facts.ts",
       "name": "factsOf",
       "reason": "Matching identifier outside its declaration: desktop/scripts/check-release-feed.mjs, desktop/tests/release-feed.test.mjs, scripts/words/scene-paths.ts, src/bench/play.mjs, src/core2/counted-groups.ts, src/core2/counted-news-views.ts, tests/src/core2/housing-counted-buy.test.ts, src/core2/housing-counted-buy.ts"
     },
@@ -6747,7 +6747,7 @@
     {
       "file": "scripts/dev-tests/law-pass.ts",
       "name": "scripts/dev-tests/law-pass.ts",
-      "reason": "Named outside itself by docs/coordination/night-2026-11-08/rulings-devmode-tester-speed.md"
+      "reason": "Named outside itself by docs/coordination/OWNER-DECISIONS.md (Nov 8 night sweeps)"
     },
     {
       "file": "scripts/dev-tests/law-run.ts",

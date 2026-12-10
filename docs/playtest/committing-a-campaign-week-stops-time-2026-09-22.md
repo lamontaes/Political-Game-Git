@@ -45,12 +45,12 @@ And every later entry then says:
 
 So the first session is unperformable, which blocks the rest, and a confirmed
 commitment is exactly what time refuses to step over. `advanceOrdinaryDays`
-in `src/presentation/ordinary-life.ts` releases only a **tentative** activity
+in `src/presentation/ordinary-life.ts` (removed) releases only a **tentative** activity
 at the boundary — its comment says confirmed commitments and travel fall
 through unchanged — so the advance stops at 10:00 AM and returns, every time,
 with nothing changed.
 
-The refusal itself is `src/presentation/venue-activity.ts:144`:
+The refusal itself is `src/presentation/venue-activity.ts:144` (removed):
 
 ```ts
 const origin = openingLifeLocation(world, personId);

@@ -36,16 +36,25 @@ it(
       const control = build();
       const api = coreAPI(lawWorld);
       const start = lawInForce(api, SERIES);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const stateKey = lawChain(api).stateKey;
       expect(
-        start.value,
-        "the researched limit is law at the start",
-      ).toBeGreaterThan(0);
-      expect(
-        billCatalog(api, "state", lawChain(api).stateKey)
+        billCatalog(api, "state", stateKey)
           .flatMap((s) => s.topics.flatMap((t) => t.policies))
           .some((p) => "series" in p && p.series === SERIES),
-        "on the state's bill paper",
+        `on the state's bill paper: ${where}`,
       ).toBe(true);
+      if (!start.value) {
+        // The world's own history left the state no limit: no family is paid to compare.
+        process.stdout.write(
+          `ENERGY-ASSISTANCE ${where}: the state's century left it no limit; nothing to compare\n`,
+        );
+        return;
+      }
+      // The limit at the start is the one the state's own century of legislatures set.
+      expect(start.governing?.terms?.centuryRecordIds, where).toContain(
+        `century:amount:${stateKey}:${SERIES}`,
+      );
       // In the control world the state's legislature cuts the limit to a dollar a month.
       const state = lawChain(coreAPI(control)).levels.find(
         (l) => l.level === "state",

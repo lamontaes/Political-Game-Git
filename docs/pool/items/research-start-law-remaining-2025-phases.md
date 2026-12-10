@@ -33,6 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Its four parts: research-start-law-remaining-2025-phases-part-1-local-taxes, research-start-law-remaining-2025-phases-part-2-minimum-wage-tiers, research-start-law-remaining-2025-phases-part-3-corporate-and-unemployment, research-start-law-remaining-2025-phases-part-4-territories.
 
-**Files.** scripts/research/build-starting-law.py, scripts/research/check-start-law-2025.ts, src/core2/data/laws/starting-law.json, src/core2/modules/laws.ts, src/core2/data/stopgaps/gov.json, data/research/laws/local-starting-law/local-income-tax.json
+**Files.** src/core2/modules/laws.ts, src/core2/data/stopgaps/gov.json
 
-**Notes.** TODO Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10): it sources January 2025 values for local taxes, wages, corporate tax and unemployment the opening carries back from 2026; no one reads the difference.
+**Notes.** TODO Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10): it sources January 2025 values for local taxes, wages, corporate tax and unemployment the opening carries back from 2026; no one reads the difference. Dec 8 (real figures 3f): `scripts/research/build-starting-law.py` (removed), `scripts/research/check-start-law-2025.ts` (removed), `src/core2/data/laws/starting-law.json` (removed), `data/research/laws/local-starting-law/local-income-tax.json` (removed) were deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so they are gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).

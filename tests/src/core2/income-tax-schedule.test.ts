@@ -18,7 +18,8 @@ import {
 } from "../../../src/core2/law-reach/group-b-people";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { withholdingFor } from "../../../src/core2/tax-withholding";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
+import { openingAmountRows } from "../../../src/core2/laws-starting";
+import "../../../src/core2/electorate-century";
 
 it("keeps a starting schedule repealed through reviews and restores it once without overwriting another act", () => {
   const draw = drawPlace(
@@ -160,24 +161,24 @@ it("keeps a starting schedule repealed through reviews and restores it once with
 });
 
 it("keeps a territory's own income tax in place of the federal one when its legislature flattens it", () => {
-  // A place drawn from all 56 whose starting income tax stands in place of
-  // the federal one (26 U.S.C. 931 to 933), read from the law data.
-  const jurisdictions = startingLaw.jurisdictions as unknown as Record<
-    string,
-    readonly { series?: string; terms?: { replacesFederal?: boolean } }[]
-  >;
-  const replaces = (state: string) =>
-    (jurisdictions[state] ?? []).some(
+  // A place drawn from all 56 whose opening income tax stands in place of
+  // the federal one (26 U.S.C. 931 to 933), read from the world's opening law.
+  const replaces = (state: string, seed: string) =>
+    openingAmountRows(seed, state, "2026-01-05").some(
       (row) =>
-        row.series === "income-tax" && row.terms?.replacesFederal === true,
+        row.series === "income-tax" &&
+        (row.terms as { replacesFederal?: boolean } | undefined)
+          ?.replacesFederal === true,
     );
   const base = randomBytes(16).toString("hex");
   let draw = drawPlace(base, "territory-income-tax");
-  for (let n = 1; n < 400 && !replaces(draw.state); n++)
+  // Which places replace it is a place fact, the same in every world: test it at one seed.
+  for (let n = 1; n < 400 && !replaces(draw.state, base); n++)
     draw = drawPlace(`${base}:${n}`, "territory-income-tax");
-  expect(replaces(draw.state), `no territory in 400 draws (${base})`).toBe(
-    true,
-  );
+  expect(
+    replaces(draw.state, draw.seed),
+    `no territory in 400 draws (${base})`,
+  ).toBe(true);
   const where = `${draw.name} (${draw.key}), seed ${draw.seed}`;
   const core = createLifeCore(
     {

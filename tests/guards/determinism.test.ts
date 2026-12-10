@@ -5,7 +5,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 /**
- * Determinism holds (core audit K11, docs/coordination/refactor/core-2026-11-26.md,
+ * Determinism holds (core audit K11, docs/coordination/refactor/core-2026-11-26.md (removed),
  * Nov 26: "Determinism holds... Keep it, with a guard"). The same seed makes
  * the same world; that is what lets every structure change in this repository
  * be held to an identical fixed-seed records digest. So game code reads no

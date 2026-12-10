@@ -2,10 +2,10 @@
  * The health laws reach people's death risk through the outcome web on the
  * web's own lags, in a played world with nothing laid on the web by hand.
  * Every law the web runs into a death outcome or the uninsured share (a child
- * access law, a handgun purchase age, an abortion ban, the Medicaid expansion
- * and its work requirement, harm reduction, cannabis sales) changes in the
- * town on the second day, at every level: a law the place had when the
- * research's base levels were measured is repealed, and a law it lacked is
+ * access law, a handgun purchase age, an abortion ban, the Medicaid
+ * expansion, harm reduction, cannabis sales) changes in the
+ * town on the second day, at every level: a law the place had when the web
+ * opened is repealed, and a law it lacked is
  * enacted, so every link can run in every place. The bench world then
  * plays day by day, and its legislatures may change a law again. Each link
  * the web runs from those laws moves a web month only while the law as it
@@ -24,10 +24,11 @@
  * and the month each link first moved in the treated world shows no effect in
  * the control wherever its law then stood at the base.
  *
- * The two links into the uninsured share run on their lags here; the web's
- * graduation link reads that share (no person's employer plan does: a job
- * lost already ends one), so this test checks only that they run. Played in a place drawn from all 56 on a seed
- * nobody chose.
+ * A law link another engine carries is not the web's to run, so it is left
+ * out: the Medicaid expansion and its work requirement reach the uninsured
+ * share through the law reach's coverage records, which the coverage engine's
+ * bills read (coverage.json `waiting`, `carriedBy`). Played in a place drawn from
+ * all 56 on a seed nobody chose.
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -51,12 +52,13 @@ import {
 import {
   lawValue,
   OUTCOME_WEB_MODULE_ID,
+  webLawBase,
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
 import { RENEWAL_MODULE_ID } from "../../../src/core2/modules/renewal";
 import { countedHouseholdsByPlace } from "../../../src/core2/modules/residents";
 import {
-  CALIBRATED_AT,
+  linkCoverage,
   moderatorScale,
   WEB_LINKS,
 } from "../../../src/core2/outcome-web-model";
@@ -88,14 +90,18 @@ const FIFTHS = [0, 1, 2, 3, 4] as const;
 const isLaw = (from: string) => from.startsWith("law:");
 const seriesOf = (row: (typeof WEB_LINKS)[number]) =>
   row.from.replace(/^law:/, "");
-/** The law links into the death outcomes and the uninsured share. */
+/** The law links the web runs into the death outcomes and the uninsured share. */
 const FAMILY = WEB_LINKS.filter(
-  (row) => isLaw(row.from) && (row.to in DEATHS || row.to === UNINSURED),
+  (row) =>
+    isLaw(row.from) &&
+    (row.to in DEATHS || row.to === UNINSURED) &&
+    linkCoverage(row).wired,
 );
 const LAWS = [...new Set(FAMILY.map(seriesOf))];
 /** Every link the web runs from those laws, into any outcome. */
 const LAW_LINKS = WEB_LINKS.filter(
-  (row) => isLaw(row.from) && LAWS.includes(seriesOf(row)),
+  (row) =>
+    isLaw(row.from) && LAWS.includes(seriesOf(row)) && linkCoverage(row).wired,
 );
 const MUST_RUN = FAMILY.filter(
   (row) =>
@@ -180,7 +186,7 @@ function play(drawSeed: string, change = true) {
   const api = coreAPI(core);
   const town = lawChain(api).townPlaceId;
   const atBase = Object.fromEntries(
-    LAWS.map((series) => [series, lawValue(api, series, CALIBRATED_AT, true)]),
+    LAWS.map((series) => [series, lawValue(api, series, core.date)]),
   ) as Record<string, number>;
   const changeTo = Object.fromEntries(
     LAWS.map((series) => [series, atBase[series] === 1 ? 0 : 1]),
@@ -318,7 +324,8 @@ function expectation(api: CoreAPI, atBase: Readonly<Record<string, number>>) {
     const base = atBase[series]!;
     // Before the calibration date a law stands as it did then.
     const back = monthsAfter(date, -row.lagMonths);
-    const lagged = back < CALIBRATED_AT ? CALIBRATED_AT : back;
+    const lawBase = webLawBase(api)!;
+    const lagged = back < lawBase ? lawBase : back;
     const then = lawValue(api, series, lagged);
     const now = lawValue(api, series, date);
     const moderator = row.moderator;

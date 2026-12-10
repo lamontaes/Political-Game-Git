@@ -289,7 +289,6 @@
       }
     ]
   },
-  "sleepReserveParameter": "workSleepReserveHours",
   "commitmentUrgencyParameter": "workCommitmentUrgency",
   "routineRetentionWeeksParameter": "workRoutineRetentionWeeks",
   "primaryActivityCrosswalk": [
@@ -328,9 +327,6 @@
     "Inherited rotating/cycle calendars are imported only at opening. Same recorded-role timetable copied to added workers does not establish observed roster staggering or realistic company headcounts.",
     "Attendance is chosen independently for each dated portion of a scheduled shift. workedDays/missedDays/plannedDays count calendar-date segments or diary participation, never completed whole shifts. Overnight continuation and shift-wide absence contracts need a finer occurrence model."
   ],
-  "discretionaryDurationParameters": {
-    "recover": "restDayHours"
-  },
   "activityAgeRows": [
     {
       "id": "atus-age-15",

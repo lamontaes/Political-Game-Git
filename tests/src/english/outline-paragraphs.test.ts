@@ -68,7 +68,7 @@ const PIECES = [
     text: `We owe {nation} a ${move} look at the budget.`,
     uses: [{ subject: SHORT_KIND, role: "test", requiresFacts: ["nation"] }],
   })),
-  ...["first", "again"].map((move) => ({
+  ...["first", "again", "close"].map((move) => ({
     key: `short-realm-test.${move}`,
     move: `realm-${move}`,
     text: `Families in {realm-name} want a ${move} look at the budget.`,
@@ -122,9 +122,10 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
             "realm-name": {
               said: "the town",
               endings: { County: "the county" },
+              fullAt: ["realm-close"],
             },
           },
-          sections: ["first", "again"].map((move) => ({
+          sections: ["first", "again", "close"].map((move) => ({
             name: move,
             shapes: [`realm-${move}`],
           })),
@@ -140,6 +141,7 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
         "short-third": { moves: ["short-third"] },
         "realm-first": { moves: ["realm-first"] },
         "realm-again": { moves: ["realm-again"] },
+        "realm-close": { moves: ["realm-close"] },
       },
     },
   };
@@ -273,14 +275,16 @@ describe("a kind's own short form", () => {
       sourceRecordIds: ["test:text"],
       knower: "person:paragraph-test" as never,
     })!.sentences.map((row) => row.text);
-  it("says the kind's short form, or the one its words end on", () => {
+  it("says the kind's short form, or the one its words end on, but the name in full at a move that keeps it", () => {
     expect(realm("Millbrook")).toEqual([
       "Families in Millbrook want a first look at the budget.",
       "Families in the town want a again look at the budget.",
+      "Families in Millbrook want a close look at the budget.",
     ]);
     expect(realm("Washington County")).toEqual([
       "Families in Washington County want a first look at the budget.",
       "Families in the county want a again look at the budget.",
+      "Families in Washington County want a close look at the budget.",
     ]);
   });
 });

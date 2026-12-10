@@ -1088,6 +1088,13 @@
       "reason": "A log, tally or running total of what happens after day 0; a real place keeps no such record to inspect on an ordinary day."
     },
     {
+      "table": "core2-patrol-v1.hiring",
+      "level": "town (people and places)",
+      "call": "flow-only",
+      "filledBy": "day 31",
+      "reason": "The part of an opening a police department's monthly hiring toward its line has yet to post: carried from one month's hiring to the next, so it begins at the first month's run."
+    },
+    {
       "table": "core2-press-v1.adBuys",
       "level": "town (people and places)",
       "call": "stock",

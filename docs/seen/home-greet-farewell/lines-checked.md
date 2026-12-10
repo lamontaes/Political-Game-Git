@@ -1,6 +1,6 @@
 # Hellos and goodbyes: every line, checked
 
-Each line of the subjects this item touches in `data/english/parts/conversation.json`, whoever wrote it: the insert it carries (a fixed reply of one to three words needs none), the owner's grade on it (`data/english/grades/*` and `data/english/part-grades.json`, by key, and by text for a bad grade), the line rules that flag it (`npm run words:rules`) and whether `data/english/pulled.json` pulls it. A line passes when it is pulled, or when it plays with an insert, as a short reply, as a joined part of a line whose core carries the insert, or as a line he graded good; with no bad grade and no rule flag but a sample rule's (a sample rule never pulls: his notes disagree, and the line goes in his next sample).
+Each line of the subjects this item touches in `data/english/parts/conversation.json`, whoever wrote it: the insert it carries (a fixed reply of one to three words needs none), the owner's grade on it (`data/english/grades/*` and `data/english/part-grades.json`, by key, and by text for a bad grade), and the line rules that flag it (`npm run words:rules`). A line passes when it breaks an enforced rule, which deletes or changes it (owner, Dec 2), or when it plays with an insert, as a short reply, as a joined part of a line whose core carries the insert, or as a line he graded good; with no bad grade and no rule flag but a sample rule's (a sample rule never fails the build: his notes disagree, and the line goes in his next sample).
 
 144 lines; 144 pass; 0 to check.
 

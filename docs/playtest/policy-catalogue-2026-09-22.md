@@ -68,7 +68,7 @@ words, at `PlayerGame.tsx` `transit-withheld` and `tax-withheld`:
 
 > Tax work opens when you hold an office with power to propose taxes.
 
-`politicsIssueAccess` in `src/presentation/politics-issues.ts` is deliberate
+`politicsIssueAccess` in `src/presentation/politics-issues.ts` (removed) is deliberate
 about it and says why: the public budget is for everyone, and transit and tax
 are an office's configuration tools. That is the fails-soft rule working.
 
@@ -153,7 +153,7 @@ content to have a view about, and there is no button that would record one.
 
 ## The journal is the one screen that would show it, and it says nothing
 
-`src/presentation/world39-journal.ts` is the only file in the presentation or
+`src/presentation/world39-journal.ts` (removed) is the only file in the presentation or
 player layers that reads the policy catalog at all. It builds journal entries
 for beliefs, public positions and campaign commitments, and each loop does the
 same thing when the proposition is missing:

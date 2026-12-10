@@ -601,5 +601,23 @@
       "unit": "share of the earlier offer's pay, after the nation's hourly earnings",
       "citation": "The real raise that makes an employer whose earlier offer a person turned down or let lapse ask again with the same job: what pay must rise beyond the nation's hourly earnings before the offer is a new one rather than the same call. Set near the premium job switchers earn over stayers each year (the Federal Reserve Bank of Atlanta's Wage Growth Tracker, 2024: about 1 to 2 points a year on a 4 to 5 percent base) compounded over the months a raise takes to build, so a cents-an-hour drift never counts. Checked against played years in which one employer phoned a jobless 17-year-old three times for the same job (Ninnekah, Oklahoma, seed 3dac8ffb3f3c)."
     }
+  },
+  "jobsPlayerWorkdayStartMinute": {
+    "value": 540,
+    "tag": "SOURCED",
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine in the morning, in minutes after midnight.",
+    "role": "law"
+  },
+  "jobsPlayerWorkdayMinutes": {
+    "value": 480,
+    "tag": "SOURCED",
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine to five is eight hours.",
+    "role": "law"
+  },
+  "jobsPlayerWorkdaysPerWeek": {
+    "value": 5,
+    "tag": "SOURCED",
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Monday to Friday: the last weekday worked, Sunday being zero.",
+    "role": "law"
   }
 }
