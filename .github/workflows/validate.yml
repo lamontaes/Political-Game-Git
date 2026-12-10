@@ -341,11 +341,36 @@ jobs:
           echo "The bench did not start."
           exit 1
 
+      - name: Make the pictures folder
+        run: mkdir -p "$RUNNER_TEMP/ui-look-shots"
+
       - name: Open every menu at 1440x900
         env:
           # The baseline only shrinks; a pull request body with a "CTO line:" lets it grow.
           UI_LOOK_GROWTH_APPROVED: ${{ contains(github.event.pull_request.body, 'CTO line:') }}
+          # A picture of each menu and deeper screen, uploaded below so a reviewer can see the
+          # screens at the head (CTO, Dec 10). It changes no pass or fail.
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
         run: npm run ui-look
+
+      # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
+      # nothing, and a stop here never fails the job.
+      - name: Picture Your office from a seat
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: node tests/src/bench/office-look.browser.mjs
+
+      - name: Upload the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-look-shots
+          path: ${{ runner.temp }}/ui-look-shots
+          retention-days: 7
+          if-no-files-found: ignore
 
   # Every test file and golden-path command must still load (npm run tests:load).
   # The unit job loads only the files a change touched, so a break in how any

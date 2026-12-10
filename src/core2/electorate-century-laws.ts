@@ -308,7 +308,12 @@ function idealShare(
   );
 }
 
-/** The share the member at a given rank would set, counting from the most willing (`raise`) or the least. */
+/**
+ * The share the member at a given rank would set, counting from the most willing (`raise`) or the
+ * least. A member's support is linear in their lean (`lawSession`), so the share they would set
+ * only rises or only falls along the leans, which come sorted (`memberLeans`): the member at the
+ * rank is found by their place in the chamber, without working out and sorting every member's.
+ */
 function shareAtRank(
   leans: readonly number[],
   row: AmountSeries,
@@ -317,10 +322,19 @@ function shareAtRank(
   raise: boolean,
   federal: boolean,
 ): number {
-  const shares = leans
-    .map((lean) => idealShare(lean, row, question, federal))
-    .sort((a, b) => (raise ? b - a : a - b));
-  return shares[Math.min(shares.length - 1, rank)]!;
+  const last = leans.length - 1;
+  const at = Math.min(last, rank);
+  const rising =
+    idealShare(leans[0]!, row, question, federal) <=
+    idealShare(leans[last]!, row, question, federal);
+  // The rank counted from the smallest share, then the member who sets it.
+  const fromSmallest = raise ? last - at : at;
+  return idealShare(
+    leans[rising ? fromSmallest : last - fromSmallest]!,
+    row,
+    question,
+    federal,
+  );
 }
 
 /**
