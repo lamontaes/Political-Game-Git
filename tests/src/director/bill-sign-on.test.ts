@@ -398,8 +398,8 @@ describe("asking colleagues to sign on", () => {
         if (!core.durableLog.get(id)) continue;
         livePlayer(core, player, addDays(makeIsoDate(core.date), 2));
         const found = staged().find((row) => row.causeId === id);
-        // The player's own ask is not held by a season count: the record
-        // limits it (scheduling.ts pressedByPlayer), so the second ask plays.
+        // The player's own ask is limited by the record (a sitting a day with the same person, the
+        // repeat window), so the second ask plays.
         expect(found, `${where}: the second ask is staged`).toBeTruthy();
         const { entry, unit } = found!;
         const result = purposeScene(core, director, player, entry, {

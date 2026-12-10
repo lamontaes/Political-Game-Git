@@ -57,7 +57,7 @@ const FRIENDS_TYPE = "becoming-friends";
 /**
  * The first gate a card or a candidate failed, in the order they are read:
  * a type that yields to another bound for the same cause, a race already
- * decided, a kind the player filtered out, a season full, nothing changed
+ * decided, a kind the player filtered out, nothing changed
  * since the same scene, nothing the game can settle to ask, a cast the
  * type's receive rule refuses, a sitting already staged today that took the
  * cause in, an office stop the player switched off; then, on the day's board,
@@ -69,7 +69,6 @@ export type BoardCut =
   | "yields"
   | "contest-passed"
   | "not-allowed"
-  | "season-cap"
   | "nothing-changed"
   | "nothing-to-ask"
   | "not-received"
@@ -228,23 +227,6 @@ export function scheduleMoment(
     : staged;
   const eachCause = (row: SceneBinding) =>
     library.types.find((type) => type.key === row.typeKey)?.eachCause ?? false;
-  // One type cannot take a season: past its cap of scenes in the season's
-  // window, its causes go to the journal (the plan of Oct 28, section 3: the
-  // floor vote fired 121 times in one played year).
-  const seasonStart = addDays(
-    makeIsoDate(moment.date),
-    -library.scheduling.seasonCap.days,
-  );
-  const inSeason = new Map<string, number>();
-  for (const entry of book.schedule)
-    if (
-      entry.date > seasonStart &&
-      entry.date <= moment.date &&
-      entry.momentId !== moment.id &&
-      entry.outcome !== "journal-line"
-    )
-      for (const typeKey of new Set(entry.bindings.map((row) => row.typeKey)))
-        inSeason.set(typeKey, (inSeason.get(typeKey) ?? zero) + one);
   // A cast the type's receive rule refuses goes to the journal: nobody who
   // lives with the person comes to the house, and a seat scene reaches only
   // someone in office.
@@ -333,41 +315,19 @@ export function scheduleMoment(
     !eachCause(row) &&
     row.typeKey !== LETTER_TYPE &&
     !!stagedCauses.get(castOf(row))?.has(factsKey(moment.causeId));
-  // A scene the player pressed for themselves (their own ask to a colleague
-  // to sign on, to vote, to serve) is not counted against a season: each one
-  // is a record of the player's own act, already limited by what is on the
-  // record (one sitting a day with the same person, the same bill asked of
-  // the same person once in the repeat window, a person who said no knows it
-  // and says so). A door on the player's canvass is the circumstance
-  // producer's pick of the day and stays under the cap.
-  const pressedByPlayer = (row: SceneBinding) => {
-    const type = library.types.find((t) => t.key === row.typeKey);
-    return (
-      !!type?.playerAsks &&
-      type.causes.every(
-        (cause) => cause.match?.label?.startsWith("cause:event:") ?? false,
-      )
-    );
-  };
   // A friend asks only for what the game can settle now (the Words lead,
   // Nov 15; owner's ruling: a colleague asks only for what the game can do):
   // the next posted town meeting the player may come to. With none, the
   // scene is not staged rather than dropped at its request.
   const nothingToAsk = (row: SceneBinding) =>
     row.typeKey === FRIENDS_TYPE && !nextMeetingFacts(core).meeting;
-  const seasonFull = (row: SceneBinding) =>
-    !pressedByPlayer(row) &&
-    !library.types.find((type) => type.key === row.typeKey)?.openDecision &&
-    (inSeason.get(row.typeKey) ?? zero) >= library.scheduling.seasonCap.value;
   const heldBack = wanted.flatMap(
     (row): NonNullable<ScheduleEntry["heldBack"]> =>
-      seasonFull(row)
-        ? [{ typeKey: row.typeKey, reason: "season-cap" }]
-        : sameLetter(row) || sameRecordAgain(row)
-          ? [{ typeKey: row.typeKey, reason: "nothing-changed" }]
-          : nothingToAsk(row)
-            ? [{ typeKey: row.typeKey, reason: "nothing-to-ask" }]
-            : [],
+      sameLetter(row) || sameRecordAgain(row)
+        ? [{ typeKey: row.typeKey, reason: "nothing-changed" }]
+        : nothingToAsk(row)
+          ? [{ typeKey: row.typeKey, reason: "nothing-to-ask" }]
+          : [],
   );
   // The card's own gates and weights (card-facts.ts), read against the one
   // who comes: the type's asker, else the first role the person is not in.
