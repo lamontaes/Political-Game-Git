@@ -5780,10 +5780,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.when-one-provider-is-the-only-choice-in-bills-climb-and-service",
+      "key": "outline-local.stand.when-one-internet-provider-is-the-only-choice-in-bills-go-up-and",
       "move": "stand",
       "kind": "spoken",
-      "text": "When one provider is the only choice in {realm-name}, bills climb and service slips, and a public network gives people another option.",
+      "text": "When one internet provider is the only choice in {realm-name}, bills go up and service gets worse, and a public broadband network gives people another option.",
       "uses": [
         {
           "subject": "town-address",
@@ -6304,10 +6304,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.public-broadband-can-sink-a-lot-of-cash-and-still-stall-out-and",
+      "key": "outline-local.stand.public-broadband-can-cost-a-lot-of-money-and-still-not-sign-up-e",
       "move": "stand",
       "kind": "spoken",
-      "text": "Public broadband can sink a lot of cash and still stall out, and I don't want {realm-name} taking that gamble.",
+      "text": "Public broadband can cost a lot of money and still not sign up enough customers, and I don't want {realm-name} taking that risk.",
       "uses": [
         {
           "subject": "town-address",
@@ -6357,10 +6357,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.teachers-in-shouldn-t-have-to-buy-classroom-supplies-out-of-a-th",
+      "key": "outline-local.stand.teachers-in-shouldn-t-have-to-pay-for-classroom-supplies-themsel",
       "move": "stand",
       "kind": "spoken",
-      "text": "Teachers in {realm-name} shouldn't have to buy classroom supplies out of a thin paycheck, and raising their base pay is overdue.",
+      "text": "Teachers in {realm-name} shouldn't have to pay for classroom supplies themselves on a small salary, and raising their base pay is overdue.",
       "uses": [
         {
           "subject": "town-address",
@@ -6460,10 +6460,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-push-to-lift-the-teacher-pay-floor-so-doesn-t-lose-good-tea",
+      "key": "outline-local.stand.i-ll-push-to-raise-the-minimum-teacher-salary-so-doesn-t-lose-go",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll push to lift the teacher pay floor so {realm-name} doesn't lose good teachers just as they hit their stride.",
+      "text": "I'll push to raise the minimum teacher salary so {realm-name} doesn't lose good teachers after their first few years.",
       "uses": [
         {
           "subject": "town-address",
@@ -6619,7 +6619,7 @@
       "key": "outline-local.stand.raising-the-minimum-teacher-salary-gives-young-educators-in-a-fa",
       "move": "stand",
       "kind": "spoken",
-      "text": "Raising the minimum teacher salary gives young educators in {realm-name} a fair start instead of pushing them out the door.",
+      "text": "Raising the minimum teacher salary gives young educators in {realm-name} a fair start, so fewer of them quit in their first years.",
       "uses": [
         {
           "subject": "town-address",
@@ -6925,10 +6925,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-one-size-raise-in-the-teacher-salary-floor-ignores-how-differe",
+      "key": "outline-local.stand.raising-the-teacher-salary-floor-the-same-amount-everywhere-igno",
       "move": "stand",
       "kind": "spoken",
-      "text": "A one-size raise in the teacher salary floor ignores how differently schools in {realm-name} and the places around us are funded.",
+      "text": "Raising the teacher salary floor the same amount everywhere ignores how differently schools in {realm-name} and the places around us are funded.",
       "uses": [
         {
           "subject": "town-address",
@@ -7059,10 +7059,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.giving-families-in-help-with-private-tuition-puts-parents-back-i",
+      "key": "outline-local.stand.giving-families-in-help-with-private-tuition-lets-parents-decide",
       "move": "stand",
       "kind": "spoken",
-      "text": "Giving families in {realm-name} help with private tuition puts parents back in the driver's seat on their child's education.",
+      "text": "Giving families in {realm-name} help with private tuition lets parents decide where their child goes to school.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7098,10 +7098,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.not-every-kid-learns-the-same-way-and-public-money-for-private-s",
+      "key": "outline-local.stand.some-kids-need-a-different-school-than-the-one-they-re-assigned",
       "move": "stand",
       "kind": "spoken",
-      "text": "Not every kid learns the same way, and public money for private schooling opens doors across {realm-name}.",
+      "text": "Some kids need a different school than the one they're assigned, and public money for private schooling helps families in {realm-name} pay for one that fits.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7179,10 +7179,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.healthy-competition-lifts-all-schools-in-and-letting-funding-fol",
+      "key": "outline-local.stand.letting-families-in-take-their-school-funding-to-a-private-schoo",
       "move": "stand",
       "kind": "spoken",
-      "text": "Healthy competition lifts all schools in {realm-name}, and letting funding follow the student is how we get there.",
+      "text": "Letting families in {realm-name} take their school funding to a private school means every school, public or private, has to work harder to keep its students.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7260,10 +7260,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.public-schools-are-the-heart-of-and-i-won-t-support-siphoning-th",
+      "key": "outline-local.stand.public-schools-teach-most-of-the-kids-in-and-i-won-t-support-tak",
       "move": "stand",
       "kind": "spoken",
-      "text": "Public schools are the heart of {realm-name}, and I won't support siphoning their budgets off to private academies.",
+      "text": "Public schools teach most of the kids in {realm-name}, and I won't support taking money from their budgets to pay for private academies.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7299,10 +7299,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.private-schools-get-to-pick-their-students-while-public-schools-",
+      "key": "outline-local.stand.private-schools-get-to-pick-their-students-while-public-schools",
       "move": "stand",
       "kind": "spoken",
-      "text": "Private schools get to pick their students while public schools in {realm-name} teach everyone, so public dollars should stay public.",
+      "text": "Private schools get to pick their students while public schools in {realm-name} teach everyone, so public money should go to public schools.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7587,10 +7587,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.taxpayers-in-fund-medicare-every-paycheck-and-we-shouldn-t-tie-i",
+      "key": "outline-local.stand.workers-in-pay-into-medicare-out-of-every-paycheck-so-medicare-s",
       "move": "stand",
       "kind": "spoken",
-      "text": "Taxpayers in {realm-name} fund Medicare every paycheck, and we shouldn't tie its hands at the pharmacy counter.",
+      "text": "Workers in {realm-name} pay into Medicare out of every paycheck, so Medicare should be allowed to bargain over what it pays for drugs.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7752,7 +7752,7 @@
       "key": "outline-local.stand.i-m-against-washington-setting-medicare-drug-prices-because-spee",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against Washington setting Medicare drug prices, because speeding up generic approvals can lower costs in {realm-name} without choking innovation.",
+      "text": "I'm against Washington setting Medicare drug prices, because speeding up generic approvals can lower costs in {realm-name} without cutting into research on new drugs.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7875,10 +7875,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.price-controls-in-medicare-sound-easy-on-the-stump-yet-families-",
+      "key": "outline-local.stand.having-medicare-set-drug-prices-may-sound-simple-but-families-in",
       "move": "stand",
       "kind": "spoken",
-      "text": "Price controls in Medicare sound easy on the stump, yet families in {realm-name} pay the price if fewer new cures get developed.",
+      "text": "Having Medicare set drug prices may sound simple, but families in {realm-name} lose out if fewer new cures get developed.",
       "uses": [
         {
           "subject": "campaign-speech",

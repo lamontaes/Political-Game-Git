@@ -5756,10 +5756,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.we-built-public-roads-and-water-lines-across-and-public-internet",
+      "key": "outline-theme.stand.we-built-public-roads-and-water-lines-across-and-internet-servic",
       "move": "stand",
       "kind": "spoken",
-      "text": "We built public roads and water lines across {realm-name}, and public internet belongs in that same promise.",
+      "text": "We built public roads and water lines across {realm-name}, and internet service should be built the same way.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6141,10 +6141,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.paying-teachers-in-what-the-work-is-worth-isn-t-a-luxury-it-s-ho",
+      "key": "outline-theme.stand.raising-the-minimum-teacher-salary-in-keeps-new-teachers-from-qu",
       "move": "stand",
       "kind": "spoken",
-      "text": "Paying teachers in {realm-name} what the work is worth isn't a luxury. It's how we keep steady, caring adults in front of our kids.",
+      "text": "Raising the minimum teacher salary in {realm-name} keeps new teachers from quitting in their first few years, so they stay long enough to become experienced ones.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6352,10 +6352,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-child-s-chance-in-shouldn-t-depend-on-a-zip-code-so-i-back-let",
+      "key": "outline-theme.stand.a-child-in-shouldn-t-be-stuck-in-a-struggling-school-just-becaus",
       "move": "stand",
       "kind": "spoken",
-      "text": "A child's chance in {realm-name} shouldn't depend on a zip code, so I back letting families use school funds for private tuition.",
+      "text": "A child in {realm-name} shouldn't be stuck in a struggling school just because of where the family lives, so I back letting families use school funds for private tuition.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6411,10 +6411,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.school-money-in-should-follow-the-student-not-stay-locked-to-a-b",
+      "key": "outline-theme.stand.families-in-should-be-able-to-take-their-child-s-school-money-to",
       "move": "stand",
       "kind": "spoken",
-      "text": "School money in {realm-name} should follow the student, not stay locked to a building that isn't working for them.",
+      "text": "Families in {realm-name} should be able to take their child's school money to a private school that works for them, instead of leaving it with a school that doesn't.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6529,10 +6529,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.public-tax-dollars-in-belong-in-neighborhood-public-schools-that",
+      "key": "outline-theme.stand.public-tax-dollars-in-should-stay-in-public-schools-that-take-ev",
       "move": "stand",
       "kind": "spoken",
-      "text": "Public tax dollars in {realm-name} belong in neighborhood public schools that open their doors to every child.",
+      "text": "Public tax dollars in {realm-name} should stay in public schools that take every child, not pay for private tuition.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6557,10 +6557,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.private-schools-can-turn-away-kids-with-disabilities-or-raise-tu",
+      "key": "outline-theme.stand.private-schools-can-turn-away-kids-with-disabilities-or-charge-m",
       "move": "stand",
       "kind": "spoken",
-      "text": "Private schools can turn away kids with disabilities or raise tuition anyway, so I oppose vouchers in {realm-name}.",
+      "text": "Private schools can turn away kids with disabilities or charge more than the voucher covers, so I oppose vouchers in {realm-name}.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6616,10 +6616,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.vouchers-write-an-open-ended-check-for-families-already-paying-p",
+      "key": "outline-theme.stand.vouchers-often-go-to-families-who-were-already-paying-private-tu",
       "move": "stand",
       "kind": "spoken",
-      "text": "Vouchers write an open-ended check for families already paying private tuition while squeezing public classrooms in {realm-name}.",
+      "text": "Vouchers often go to families who were already paying private tuition, while public classrooms in {realm-name} end up with less money.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -6709,10 +6709,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.seniors-across-shouldn-t-have-to-split-pills-at-the-kitchen-tabl",
+      "key": "outline-theme.stand.seniors-across-shouldn-t-have-to-split-pills-to-make-a-prescript",
       "move": "stand",
       "kind": "spoken",
-      "text": "Seniors across {nation} shouldn't have to split pills at the kitchen table when Medicare could bargain for lower drug prices.",
+      "text": "Seniors across {nation} shouldn't have to split pills to make a prescription last when Medicare could bargain for lower drug prices.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6952,10 +6952,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.letting-washington-set-medicine-prices-risks-drying-up-research-",
+      "key": "outline-theme.stand.letting-medicare-set-drug-prices-could-mean-drugmakers-spend-les",
       "move": "stand",
       "kind": "spoken",
-      "text": "Letting Washington set medicine prices risks drying up research into the next generation of cures for families across {nation}.",
+      "text": "Letting Medicare set drug prices could mean drugmakers spend less on research into new cures that families across {nation} are waiting on.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7078,7 +7078,7 @@
       "key": "outline-theme.stand.patients-across-count-on-new-treatments-for-cancer-and-heart-dis",
       "move": "stand",
       "kind": "spoken",
-      "text": "Patients across {nation} count on new treatments for cancer and heart disease, and heavy-handed federal pricing puts that pipeline at risk.",
+      "text": "Patients across {nation} count on new treatments for cancer and heart disease, and having Medicare set drug prices could mean fewer of those treatments get developed.",
       "uses": [
         {
           "subject": "inaugural",
