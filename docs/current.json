@@ -4673,6 +4673,12 @@
       "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
     },
     {
+      "old": "data/research/outcome-web/place-outcome-bases-2024.json",
+      "now": "src/core2/school-outcomes.ts, src/core2/death-cause.ts and src/core2/public-safety.ts: the school, police, arrest and youth firearm rates open at what each engine's own records make",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published levels survive only as a check in tests."
+    },
+    {
       "old": "data/budgets/treasury-spending.json",
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
