@@ -121,6 +121,13 @@
       "source": "How the mean of a party's members' seats in Congress (their districts' and states' signed leans, -1 to 1) maps onto the members' left-right scale (DW-NOMINATE's first dimension): a party's position is that mean times this. Fitted once so the 2024 map's House seats put the parties near the 119th Congress's House means (Democrats -0.386, Republicans 0.524, Voteview HS119): the seats Democrats hold average about a third of the way left of even and Republicans' about a quarter right, so the one scale that fits both is about 1.6. A strength, not a target: each world's parties stand where their own seats put them. To be sourced from Voteview's party means by Congress against the districts each party held (research item history-party-position-scale).",
       "spread": [1.1, 2.2]
     },
+    "centuryMemberSpreadScale": {
+      "value": 0.8,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "source": "How the spread of a party's members' seats in Congress (the standard deviation of their districts' and states' signed leans, -1 to 1) maps onto the spread of the members themselves on the left-right scale (DW-NOMINATE's first dimension): a party's members spread around its position by that standard deviation times this. Members follow their seats only in part (within-party correlation of first-dimension scores with district presidential vote about 0.4 to 0.6, Bafumi and Herron 2010, APSR 104(3)), so the scale is below centuryPartyLeanScale. Fitted once so that drawn worlds' day-one seats (a pooled seat-lean spread of about 0.16 to 0.19 within each party) put the members' spread near the 119th Congress's within-party standard deviations (Voteview HS119: Democrats about 0.11, Republicans about 0.16): about 0.8. A strength, not a target: each world's members spread as widely as the seats their party holds. To be sourced from Voteview's within-party spreads by Congress against the districts each party held (research item history-party-position-scale).",
+      "spread": [0.6, 1.0]
+    },
     "centuryCampaignMeansLogSpread": {
       "value": 1.0,
       "tag": "TUNABLE",
