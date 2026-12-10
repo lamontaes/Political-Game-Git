@@ -29,6 +29,18 @@ for (const seed of ["news-reader-a", "news-reader-b"]) {
         none,
       ]);
     });
+    it("does not print a lede that stands in for the headline when it is all the story holds", () => {
+      const lede = `${place.name}: the race for council member is decided.`;
+      // No headline of its own: the page prints the lede as the headline, so the body has nothing left.
+      expect(storyText({ lede }, none), ctx).toEqual([none]);
+      expect(storyText({ lede, paragraphs: [lede] }, none), ctx).toEqual([
+        none,
+      ]);
+      expect(
+        storyText({ lede, broadcast: [{ text: lede }] }, none),
+        ctx,
+      ).toEqual([none]);
+    });
     it("does not print a first paragraph that only repeats the headline (the lede stands in for one)", () => {
       const lede = `${place.name}: the race for council member is decided.`;
       expect(
