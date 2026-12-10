@@ -282,6 +282,29 @@
         "lead": "OPUS-GOV"
       }
     },
+    "justice.low-level-arrests": {
+      "id": "justice.low-level-arrests",
+      "owner": "core2-public-safety-v1",
+      "unit": "rate",
+      "level": "place",
+      "denominator": "1,000 residents a year",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The engine's own records in the played world."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "web": {
+        "record": "public-safety months.lowLevelRatePer1000 (minor arrests per 1,000 residents a year: each category's strength times the police hours the town's lines paid that month times the town's minor-offending weight per resident; the opening month's row holds the rate the line's officers make at the staff's hours a head)",
+        "module": "core2-public-safety-v1",
+        "table": "months",
+        "field": "lowLevelRatePer1000",
+        "unitScale": 1,
+        "ownsOutcome": false,
+        "lead": "OPUS-GOV"
+      }
+    },
     "police.officers-per-1000": {
       "id": "police.officers-per-1000",
       "owner": "core2-public-safety-v1",
