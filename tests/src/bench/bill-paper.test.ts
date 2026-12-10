@@ -3,7 +3,6 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { placeStateKey } from "../../../src/core2/place-map";
 import {
   LEGISLATURE_MODULE_ID,
@@ -16,7 +15,12 @@ import {
 import { policyAuthority } from "../../../src/core2/policy-authority";
 import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
-import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
+import {
+  enactLaw,
+  lawChain,
+  LOCAL_WAGE_AUTHORITY_QUESTION,
+  openingQuestionLaw,
+} from "../../../src/core2/modules/laws";
 import { spokenDesignation } from "../../../src/english/bill-names";
 import { billPaper, seatAct, seatView } from "../../../src/bench/legislature";
 
@@ -30,24 +34,18 @@ const seed =
   process.env.GOLDEN_PATH_SEED ??
   randomBytes(8).toString("hex");
 // A wage bill is drafted only where the state lets its places set a wage: the
-// states whose law in force grants local minimum-wage authority (the starting
-// law's rows), read from the records, not named here.
-const GRANTS_LOCAL_WAGE = new Set(
-  Object.entries(
-    (
-      startingLaw as unknown as {
-        jurisdictions: Record<string, { series: string; value: unknown }[]>;
-      }
-    ).jurisdictions,
-  )
-    .filter(([, rows]) =>
-      rows.some((r) => r.series === "local-minimum-wage-authority" && r.value),
-    )
-    .map(([state]) => state),
-);
-const grantsLocalWage = (key: string) =>
-  GRANTS_LOCAL_WAGE.has(placeStateKey(key) ?? "");
-const place = drawPlace(seed, "bill-paper", grantsLocalWage);
+// states whose law in force in the world grants local minimum-wage authority
+// (what its own century left on the question), read from the records, not
+// named here.
+const grantsLocalWageIn =
+  (worldSeed: string) =>
+  (key: string): boolean =>
+    openingQuestionLaw(
+      worldSeed,
+      placeStateKey(key) ?? "",
+      LOCAL_WAGE_AUTHORITY_QUESTION,
+    ) === 1;
+const place = drawPlace(seed, "bill-paper", grantsLocalWageIn(seed));
 /** The amount, in minor units, the spending bill sets for its budget line. */
 const BUDGET_LINE_AMOUNT_MINOR = 10000;
 /** The weeks in a year that `employerCosts` pays a job's scheduled hours for. */
@@ -73,7 +71,11 @@ describe(`a bill on paper (${place.name}, seed ${seed})`, () => {
       | undefined;
     for (let i = 0; i < 10 && !found; i += 1) {
       const draw = i
-        ? drawPlace(`${seed}:${i}`, "bill-paper", grantsLocalWage)
+        ? drawPlace(
+            `${seed}:${i}`,
+            "bill-paper",
+            grantsLocalWageIn(drawPlace(`${seed}:${i}`, "bill-paper").seed),
+          )
         : { name: place.name, key: place.key, seed };
       const world = buildBenchWorld(draw.seed, gameStartDate(), {
         twoLevel: true,
@@ -131,11 +133,18 @@ describe(`a bill on paper (${place.name}, seed ${seed})`, () => {
     expect(paper.whip.length, bill.id).toBeGreaterThan(0);
     // The estimate names the law record the section amends, with the values
     // the record gives before and after.
+    // Where the world's century left no floor at any level, the bill amends no law and says so.
     const estimate = paper.sections[0]!.estimate;
-    expect(
-      estimate.statute ?? estimate.lawId,
-      `${bill.id} names the law it changes`,
-    ).toBeTruthy();
+    if (wageNow > 0)
+      expect(
+        estimate.statute ?? estimate.lawId,
+        `${bill.id} names the law it changes`,
+      ).toBeTruthy();
+    else
+      expect(
+        estimate.statute ?? estimate.lawId ?? null,
+        `${bill.id} names no law where none was in force`,
+      ).toBeNull();
     expect(estimate.afterValue, bill.id).toBe(wageNow + 200);
     // The fiscal note at drafting (DECISION-REGISTER, "How laws reach
     // people", Sept 26: every bill gets a fiscal note when drafted). The
@@ -292,7 +301,7 @@ describe(`a bill on paper (${place.name}, seed ${seed})`, () => {
       const draw = drawPlace(
         `${seed}:amend:${i}`,
         "bill-paper",
-        grantsLocalWage,
+        grantsLocalWageIn(drawPlace(`${seed}:amend:${i}`, "bill-paper").seed),
       );
       const where = `${draw.name} (${draw.key}), place seed ${draw.seed}`;
       const world = buildBenchWorld(draw.seed, gameStartDate(), {

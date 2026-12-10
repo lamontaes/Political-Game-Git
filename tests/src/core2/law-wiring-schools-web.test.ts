@@ -50,12 +50,12 @@ import {
 } from "../../../src/core2/school-measures";
 import {
   movedInSince,
-  SCHOOL_MEASURE,
   schoolStartYear,
   studentsByPlace,
   type SchoolGroupRow,
   type SchoolResultRow,
 } from "../../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { coreAPI } from "../../../src/core2/state";
 
@@ -331,14 +331,18 @@ describe("the other school links stay unread, each with the engine that would re
     expect(higher.to).toBe("school.college-completion-pct");
     expect(linkCoverage(higher).wired).toBe(true);
     // The school engine decides a graduate's completion and multiplies the
-    // graduate's rate by the web's factor, in the one file that names it.
+    // graduate's rate by the web's factor. The measure's name lives in one
+    // file, the engine's records (school-measures.ts, kept apart so the web
+    // reads it without a cycle), and the engine reads the web by that name.
     const naming = sources("src/core2")
       .filter((path) =>
         readFileSync(path, "utf8").includes("school.college-completion-pct"),
       )
       .map((path) => path.replaceAll("\\", "/"));
-    expect(naming).toEqual(["src/core2/school-outcomes.ts"]);
-    expect(readFileSync(naming[0]!, "utf8")).toContain("webReach(");
+    expect(naming).toEqual(["src/core2/school-measures.ts"]);
+    expect(readFileSync("src/core2/school-outcomes.ts", "utf8")).toContain(
+      "webReach(api, placeId, SCHOOL_MEASURE.college",
+    );
     // The waiting stopgaps are resolved; what is left is registered.
     const stop = row("SG-SCHOOL-college-completion");
     expect(stop.status).toBe("resolved");

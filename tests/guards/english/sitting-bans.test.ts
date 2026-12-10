@@ -5,7 +5,7 @@ import {
   ruleFlags,
   textAsPiece,
   type LineRule,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 
 /**
  * The owner's pattern bans (owner, Oct 15 to Oct 28; the words and director

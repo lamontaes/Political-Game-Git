@@ -103,7 +103,9 @@ describe("the player's first local race is the place's council or its equivalent
         drawn += 1;
         drawnBy.set(stateKey, (drawnBy.get(stateKey) ?? 0) + 1);
         const where = `${locality.displayName} (${locality.key})`;
-        const kinds = localOfficesForPlace(locality.key).map((o) => o.kind);
+        const kinds = localOfficesForPlace(locality.key, seed).map(
+          (o) => o.kind,
+        );
         if (!kinds.length) {
           stateKinds ??= stateOffices(stateKey, "", date).map(
             (entry) => entry.office.kind,

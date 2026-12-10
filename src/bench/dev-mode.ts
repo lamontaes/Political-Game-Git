@@ -12,7 +12,7 @@ import { historyOf } from "../core2/past";
 import type { GovernmentLevel } from "../core2/government-level";
 import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
 import { moneySince, watchMoney } from "./dev-money-watch";
-import { ownUpkeep, reserveHours } from "../core2/free-block";
+import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
@@ -40,7 +40,12 @@ import {
   LAWS_MODULE_ID,
   reachOn,
 } from "../core2/modules/laws";
-import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
+import {
+  inForceOn,
+  inTownChain,
+  LAW_SERIES,
+  lawRowIsLater,
+} from "../core2/laws-in-force";
 import type { LawRowInput } from "../core2/laws-in-force";
 import { POLICY_QUESTIONS } from "../core2/modules/laws";
 import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
@@ -400,6 +405,27 @@ const BILL_CATALOG_SERIES: readonly string[] = (
   ),
 );
 
+/** Each law amount's unit as the bill catalog writes it: a world whose century left a law unset still knows its unit. */
+const BILL_CATALOG_UNITS: ReadonlyMap<string, string> = new Map(
+  (
+    billCatalogData as unknown as {
+      subjects: {
+        topics: {
+          policies: { kind: string; series?: string; unit?: string }[];
+        }[];
+      }[];
+    }
+  ).subjects.flatMap((subject) =>
+    subject.topics.flatMap((topic) =>
+      topic.policies.flatMap((policy) =>
+        policy.kind === "law-amount" && policy.series && policy.unit
+          ? [[policy.series, policy.unit] as const]
+          : [],
+      ),
+    ),
+  ),
+);
+
 /** Every law series the law data knows: in force here, or in a catalog. */
 export function lawSeriesCatalog(api: CoreAPI): readonly string[] {
   const out = new Set<string>([
@@ -680,6 +706,7 @@ export class DevMode {
       (
         storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
+      BILL_CATALOG_UNITS.get(input.series) ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
     const measureId = `${DEV_MODE}-${this.sequence + 1}`;
@@ -722,7 +749,7 @@ export class DevMode {
   private replacedBy(row: LawRowInput): LawRowInput[] {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
-    return (
+    const inForce = (
       storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
@@ -730,6 +757,19 @@ export class DevMode {
         other.jurisdiction === row.jurisdiction &&
         other.level === row.level &&
         inForceOn(other, before),
+    );
+    // A later act replaces an older one without ending it, so only the row
+    // each tier actually read the day before is the one this row took over.
+    const tierOf = (other: LawRowInput): string =>
+      `${other.tier ?? ""}|${JSON.stringify(other.terms?.counties ?? null)}`;
+    return inForce.filter(
+      (other) =>
+        !inForce.some(
+          (later) =>
+            later !== other &&
+            tierOf(later) === tierOf(other) &&
+            lawRowIsLater(later, other),
+        ),
     );
   }
 
@@ -1211,7 +1251,8 @@ export class DevMode {
         input.unit ??
           (
             storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
-          ).find((row) => row.unit)?.unit,
+          ).find((row) => row.unit)?.unit ??
+          BILL_CATALOG_UNITS.get(series),
         value,
       );
       // A policy question (a yes or no the law answers) is a section of its own kind.

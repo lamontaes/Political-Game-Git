@@ -19,7 +19,7 @@ Source key (repo `lamontaes/Political-Game-Git`, main, read Nov 5):
 - **Decisions** = `docs/coordination/OWNER-DECISIONS.md`
 - **Register** = `docs/coordination/DECISION-REGISTER.md`
 - **Lane law** = `docs/play-first/LAW.md`; **Order** = `docs/play-first/ORDER.md`
-- **Oct 14 mocks** = `docs/ui/mocks/screens-2026-10-14/README.md` and `shots/`
+- **Oct 14 mocks** = `docs/ui/mocks/screens-2026-10-14/README.md` (removed) and `shots/`
 - **Oct 26 sitting** = `docs/coordination/playtest/2026-10-26-1.md`, his words in `cto-notes/playtest/2026-10-26-1.md` on the Mac
 - **Oct 27 sitting** = `docs/coordination/playtest/2026-10-27-1-log.md` (his words) and `-1.md`
 - **Oct 28 sitting** = `docs/coordination/playtest/2026-10-28-1.md`

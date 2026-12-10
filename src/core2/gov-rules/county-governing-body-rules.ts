@@ -177,6 +177,7 @@ const PLACE_COUNTIES = acsPlaces.placeCounties as unknown as Readonly<
 >;
 
 /** Puerto Rico's municipios by GEOID: ACS 2020-2024 residents. */
+// stopgapId: SG-PEOPLE-municipio-population-real
 const MUNICIPIO_POPULATION = acsPlaces.puertoRicoMunicipios as Readonly<
   Record<string, number>
 >;

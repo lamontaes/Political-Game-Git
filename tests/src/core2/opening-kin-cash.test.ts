@@ -36,7 +36,7 @@ it("every relatives' household with an adult opens with the survey's balance at 
     placeKey: PLACE,
   });
   const detail = `Bastrop LA (${PLACE}), world ${drawn.seed}`;
-  const earnings = placeEarningsOf(PLACE, drawn.seed)!;
+  const earnings = placeEarningsOf(PLACE, drawn.seed, startedAt);
   expect(earnings, `${detail}: the town's earnings`).toBeGreaterThan(0);
   const households = new Map<string, typeof opening.people>();
   for (const person of opening.people) {
@@ -63,6 +63,7 @@ it("every relatives' household with an adult opens with the survey's balance at 
       0,
       adults.length,
       drawn.seed,
+      startedAt,
       householdBalanceDraw(drawn.seed, id),
       Math.max(
         ...adults.map((person) =>

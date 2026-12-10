@@ -1,9 +1,9 @@
 /**
  * A change to a law's amount (the minimum wage, a tax rate) reaches the paper:
  * the desk sizes its readers' care by how far the amount in force moved.
- * Ohio's state wage ended on April 28, 2025 (the in-force wage fell from
- * $10.70 to $7.25), in a played world from the opening; and a state wage
- * raised in a drawn place from all 56.
+ * A state wage raised in a drawn place from all 56. (The recorded Ohio world
+ * read the real 2025 end of its state wage; a world's wages are its own
+ * century's now, owner, Dec 7, 2026: "No real figures in my game".)
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -15,7 +15,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { enactLaw, lawInForce } from "../../../src/core2/modules/laws";
 import { outletsHere, storiesPrinted } from "../../../src/core2/modules/press";
-import { placeLocalities } from "../../../src/core2/places";
+import { minimumWageTarget } from "../../../src/core2/question-wages";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -31,36 +31,6 @@ function wageStories(api: ReturnType<typeof coreAPI>) {
 }
 
 describe(`an amount law in the paper (seed ${seed})`, () => {
-  it("prints the end of Ohio's state minimum wage, sized by how far the wage in force fell", () => {
-    setBookkeeping(false);
-    try {
-      const locality = [...placeLocalities("US-OH")].sort((a, b) =>
-        a.key.localeCompare(b.key),
-      )[0]!;
-      const where = `${locality.displayName} (${locality.key}), seed ${seed}:ohio`;
-      const { core } = buildBenchWorld(`${seed}:ohio`, gameStartDate(), {
-        twoLevel: true,
-        placeKey: locality.key,
-      });
-      const api = coreAPI(core);
-      advanceCore(core, makeIsoDate("2025-06-01"));
-      const stories = wageStories(api);
-      expect(stories.length, `${where}: wage stories printed`).toBeGreaterThan(
-        0,
-      );
-      for (const story of stories) {
-        // Before the wage law, the reader care was 0 (the series is no policy topic).
-        expect(
-          story.pick!.readerCare,
-          `${where}: ${story.wireId}`,
-        ).toBeGreaterThan(0);
-        expect(story.pick!.readerCare, where).toBeLessThanOrEqual(1);
-      }
-    } finally {
-      setBookkeeping(true);
-    }
-  }, 1_500_000);
-
   it("prints a state wage raised in a drawn place", () => {
     setBookkeeping(false);
     try {
@@ -84,7 +54,10 @@ describe(`an amount law in the paper (seed ${seed})`, () => {
           tried.push(`${where}: no state wage level or no reporter`);
           continue;
         }
-        const wage = lawInForce(api, "minimum-wage").value ?? 725;
+        // Half again the floor in force, or the state standard where the world left none.
+        const wage =
+          lawInForce(api, "minimum-wage").value ??
+          minimumWageTarget(api, "state");
         const row = enactLaw(api, {
           jurisdiction,
           level: "state",

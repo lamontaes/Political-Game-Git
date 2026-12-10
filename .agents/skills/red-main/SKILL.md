@@ -76,7 +76,7 @@ A red is not named until you have the failing test, the drawn place, the seed an
 
 - **The hourly full run (CTO, Nov 8: reds were found by accident, because a PR's checks run only the test files it changes).** About once an hour, at the first break between other pieces of work after an hour has passed (never a sleep loop or a timer), in your own checkout at the newest `origin/main`: run the full unit suite and `npm run guards`, one process, alone (`speed-work` (heavy-runs part)). For each red post one line on the crew thread, #10703, that starts "Dev Tester: red on main", naming the test, the commit that broke it (bisect to it) and the owning session, and message the coordinator the same line so it reaches the owner and the owner's fix goes to the front of the desk's line. Name the main commit of each run in your PR bodies.
 
-A red from the words machine (`npm run words:rules`, `tests/guards/english`) names a line or a rule. A rule a program can judge pulls the failing line (`data/english/pulled.json`); the rewrite is the Story session's, so a red-main fixer lists the line and does not edit `data/english/parts/` (owner, Nov 10, "Split by role"). A red in a rule is fixed in the rule's test, not by weakening the rule.
+A red from the words machine (`npm run words:rules`, `tests/guards/english`) names a line or a rule. A rule a program can judge fails the build by naming the line (`npm run words:rules`); the line is deleted or changed, never filtered in play (owner, Dec 2: "No, don't block. Remove. Change."). That is the Story session's, so a red-main fixer lists the line and does not edit `data/english/parts/` (owner, Nov 10, "Split by role"). A red in a rule is fixed in the rule's test, not by weakening the rule.
 
 ## 6. Keep the record
 
