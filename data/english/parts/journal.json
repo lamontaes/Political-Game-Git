@@ -11355,6 +11355,1781 @@
         "move": "tell"
       },
       "elements": ["money-and-prices-recorded-in-the-entry"]
+    },
+    {
+      "key": "journal.life-line-came-of-age.eighteen-arrived",
+      "move": "life-line-came-of-age",
+      "kind": "spoken",
+      "text": "Eighteen arrived.",
+      "uses": [
+        {
+          "move": "life-line-came-of-age",
+          "subject": "life",
+          "role": "line",
+          "choice": "came-of-age",
+          "journal": [
+            {
+              "kindPrefix": "life:came-of-age",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.life-line-came-of-age.i-reached-eighteen",
+      "move": "life-line-came-of-age",
+      "kind": "spoken",
+      "text": "I reached eighteen.",
+      "uses": [
+        {
+          "move": "life-line-came-of-age",
+          "subject": "life",
+          "role": "line",
+          "choice": "came-of-age",
+          "journal": [
+            {
+              "kindPrefix": "life:came-of-age",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.life-line-came-of-age.i-hit-eighteen",
+      "move": "life-line-came-of-age",
+      "kind": "spoken",
+      "text": "I hit eighteen.",
+      "uses": [
+        {
+          "move": "life-line-came-of-age",
+          "subject": "life",
+          "role": "line",
+          "choice": "came-of-age",
+          "journal": [
+            {
+              "kindPrefix": "life:came-of-age",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.life-line-came-of-age.eighteen-came-around",
+      "move": "life-line-came-of-age",
+      "kind": "spoken",
+      "text": "Eighteen came around.",
+      "uses": [
+        {
+          "move": "life-line-came-of-age",
+          "subject": "life",
+          "role": "line",
+          "choice": "came-of-age",
+          "journal": [
+            {
+              "kindPrefix": "life:came-of-age",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.life-line-came-of-age.that-made-eighteen",
+      "move": "life-line-came-of-age",
+      "kind": "spoken",
+      "text": "That made eighteen.",
+      "uses": [
+        {
+          "move": "life-line-came-of-age",
+          "subject": "life",
+          "role": "line",
+          "choice": "came-of-age",
+          "journal": [
+            {
+              "kindPrefix": "life:came-of-age",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.school-line-started.i-started-classes-at",
+      "move": "school-line-started",
+      "kind": "spoken",
+      "text": "I started classes at {school}.",
+      "uses": [
+        {
+          "move": "school-line-started",
+          "subject": "school",
+          "role": "line",
+          "choice": "started",
+          "journal": [
+            {
+              "kindPrefix": "school:",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "first-day-of-school-in-a-homemade-dress",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.school-line-started.my-school-days-began-at",
+      "move": "school-line-started",
+      "kind": "spoken",
+      "text": "My school days began at {school}.",
+      "uses": [
+        {
+          "move": "school-line-started",
+          "subject": "school",
+          "role": "line",
+          "choice": "started",
+          "journal": [
+            {
+              "kindPrefix": "school:",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "first-day-of-school-in-a-homemade-dress",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.school-line-started.i-attended",
+      "move": "school-line-started",
+      "kind": "spoken",
+      "text": "I attended {school}.",
+      "uses": [
+        {
+          "move": "school-line-started",
+          "subject": "school",
+          "role": "line",
+          "choice": "started",
+          "journal": [
+            {
+              "kindPrefix": "school:",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "first-day-of-school-in-a-homemade-dress",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.school-line-started.i-walked-through-the-doors-of",
+      "move": "school-line-started",
+      "kind": "spoken",
+      "text": "I took my classes at {school}.",
+      "uses": [
+        {
+          "move": "school-line-started",
+          "subject": "school",
+          "role": "line",
+          "choice": "started",
+          "journal": [
+            {
+              "kindPrefix": "school:",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "first-day-of-school-in-a-homemade-dress",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.school-line-started.i-spent-my-school-days-at",
+      "move": "school-line-started",
+      "kind": "spoken",
+      "text": "I spent my school days at {school}.",
+      "uses": [
+        {
+          "move": "school-line-started",
+          "subject": "school",
+          "role": "line",
+          "choice": "started",
+          "journal": [
+            {
+              "kindPrefix": "school:",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "first-day-of-school-in-a-homemade-dress",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.money-line-short.no-pay-came",
+      "move": "money-line-short",
+      "kind": "spoken",
+      "text": "No pay came.",
+      "uses": [
+        {
+          "move": "money-line-short",
+          "subject": "money",
+          "role": "line",
+          "choice": "short",
+          "journal": [
+            {
+              "kindPrefix": "unpaid-wages",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.money-line-short.i-worked-unpaid",
+      "move": "money-line-short",
+      "kind": "spoken",
+      "text": "I worked unpaid.",
+      "uses": [
+        {
+          "move": "money-line-short",
+          "subject": "money",
+          "role": "line",
+          "choice": "short",
+          "journal": [
+            {
+              "kindPrefix": "unpaid-wages",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.money-line-short.my-check-missed",
+      "move": "money-line-short",
+      "kind": "spoken",
+      "text": "My check missed.",
+      "uses": [
+        {
+          "move": "money-line-short",
+          "subject": "money",
+          "role": "line",
+          "choice": "short",
+          "journal": [
+            {
+              "kindPrefix": "unpaid-wages",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.money-line-short.nothing-came-in",
+      "move": "money-line-short",
+      "kind": "spoken",
+      "text": "Nothing came in.",
+      "uses": [
+        {
+          "move": "money-line-short",
+          "subject": "money",
+          "role": "line",
+          "choice": "short",
+          "journal": [
+            {
+              "kindPrefix": "unpaid-wages",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.money-line-short.pay-fell-through",
+      "move": "money-line-short",
+      "kind": "spoken",
+      "text": "Pay fell through.",
+      "uses": [
+        {
+          "move": "money-line-short",
+          "subject": "money",
+          "role": "line",
+          "choice": "short",
+          "journal": [
+            {
+              "kindPrefix": "unpaid-wages",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.death-line-died.was-gone",
+      "move": "death-line-died",
+      "kind": "spoken",
+      "text": "{other} was gone.",
+      "uses": [
+        {
+          "move": "death-line-died",
+          "subject": "death",
+          "role": "line",
+          "choice": "died",
+          "journal": [
+            {
+              "kindPrefix": "event:life.death",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "father-dies-and-a-sibling-becomes-the-earner",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.death-line-died.we-buried",
+      "move": "death-line-died",
+      "kind": "spoken",
+      "text": "We buried {other}.",
+      "uses": [
+        {
+          "move": "death-line-died",
+          "subject": "death",
+          "role": "line",
+          "choice": "died",
+          "journal": [
+            {
+              "kindPrefix": "event:life.death",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "father-dies-and-a-sibling-becomes-the-earner",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.death-line-died.we-lost",
+      "move": "death-line-died",
+      "kind": "spoken",
+      "text": "We lost {other}.",
+      "uses": [
+        {
+          "move": "death-line-died",
+          "subject": "death",
+          "role": "line",
+          "choice": "died",
+          "journal": [
+            {
+              "kindPrefix": "event:life.death",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "father-dies-and-a-sibling-becomes-the-earner",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.death-line-died.left-us",
+      "move": "death-line-died",
+      "kind": "spoken",
+      "text": "{other} left us.",
+      "uses": [
+        {
+          "move": "death-line-died",
+          "subject": "death",
+          "role": "line",
+          "choice": "died",
+          "journal": [
+            {
+              "kindPrefix": "event:life.death",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "father-dies-and-a-sibling-becomes-the-earner",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.death-line-died.that-was-when-died",
+      "move": "death-line-died",
+      "kind": "spoken",
+      "text": "That was when {other} died.",
+      "uses": [
+        {
+          "move": "death-line-died",
+          "subject": "death",
+          "role": "line",
+          "choice": "died",
+          "journal": [
+            {
+              "kindPrefix": "event:life.death",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "father-dies-and-a-sibling-becomes-the-earner",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-met-met.i-crossed-paths-with-in",
+      "move": "home-met-met",
+      "kind": "spoken",
+      "text": "I crossed paths with {other} in {place}.",
+      "uses": [
+        {
+          "move": "home-met-met",
+          "subject": "home",
+          "role": "met",
+          "choice": "met",
+          "journal": [
+            {
+              "kindPrefix": "household:partners-met",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "partners-met-at-school",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-met-met.i-got-to-know-in",
+      "move": "home-met-met",
+      "kind": "spoken",
+      "text": "I got to know {other} in {place}.",
+      "uses": [
+        {
+          "move": "home-met-met",
+          "subject": "home",
+          "role": "met",
+          "choice": "met",
+          "journal": [
+            {
+              "kindPrefix": "household:partners-met",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "partners-met-at-school",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-met-met.is-where-i-first-met",
+      "move": "home-met-met",
+      "kind": "spoken",
+      "text": "{place} is where I first met {other}.",
+      "uses": [
+        {
+          "move": "home-met-met",
+          "subject": "home",
+          "role": "met",
+          "choice": "met",
+          "journal": [
+            {
+              "kindPrefix": "household:partners-met",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "partners-met-at-school",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-met-met.my-path-crossed-s-in",
+      "move": "home-met-met",
+      "kind": "spoken",
+      "text": "My path crossed {other}'s in {place}.",
+      "uses": [
+        {
+          "move": "home-met-met",
+          "subject": "home",
+          "role": "met",
+          "choice": "met",
+          "journal": [
+            {
+              "kindPrefix": "household:partners-met",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "partners-met-at-school",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-met-met.i-met-while-living-in",
+      "move": "home-met-met",
+      "kind": "spoken",
+      "text": "I met {other} while living in {place}.",
+      "uses": [
+        {
+          "move": "home-met-met",
+          "subject": "home",
+          "role": "met",
+          "choice": "met",
+          "journal": [
+            {
+              "kindPrefix": "household:partners-met",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "partners-met-at-school",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-parent-apart-parent-apart.lived-away-from-our-house",
+      "move": "home-parent-apart-parent-apart",
+      "kind": "spoken",
+      "text": "{named} lived away from our house.",
+      "uses": [
+        {
+          "move": "home-parent-apart-parent-apart",
+          "subject": "home",
+          "role": "parent-apart",
+          "choice": "parent-apart",
+          "journal": [
+            {
+              "kindPrefix": "household:parent-apart",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "parents-divorce-and-the-child-is-told-late",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-parent-apart-parent-apart.kept-a-place-of-their-own",
+      "move": "home-parent-apart-parent-apart",
+      "kind": "spoken",
+      "text": "{named} kept a place of their own.",
+      "uses": [
+        {
+          "move": "home-parent-apart-parent-apart",
+          "subject": "home",
+          "role": "parent-apart",
+          "choice": "parent-apart",
+          "journal": [
+            {
+              "kindPrefix": "household:parent-apart",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "parents-divorce-and-the-child-is-told-late",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-parent-apart-parent-apart.did-not-live-under-our-roof",
+      "move": "home-parent-apart-parent-apart",
+      "kind": "spoken",
+      "text": "{named} did not live under our roof.",
+      "uses": [
+        {
+          "move": "home-parent-apart-parent-apart",
+          "subject": "home",
+          "role": "parent-apart",
+          "choice": "parent-apart",
+          "journal": [
+            {
+              "kindPrefix": "household:parent-apart",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "parents-divorce-and-the-child-is-told-late",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-parent-apart-parent-apart.had-a-separate-place",
+      "move": "home-parent-apart-parent-apart",
+      "kind": "spoken",
+      "text": "{named} had a separate place.",
+      "uses": [
+        {
+          "move": "home-parent-apart-parent-apart",
+          "subject": "home",
+          "role": "parent-apart",
+          "choice": "parent-apart",
+          "journal": [
+            {
+              "kindPrefix": "household:parent-apart",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "parents-divorce-and-the-child-is-told-late",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-parent-apart-parent-apart.lived-at-another-address",
+      "move": "home-parent-apart-parent-apart",
+      "kind": "spoken",
+      "text": "{named} lived at another address.",
+      "uses": [
+        {
+          "move": "home-parent-apart-parent-apart",
+          "subject": "home",
+          "role": "parent-apart",
+          "choice": "parent-apart",
+          "journal": [
+            {
+              "kindPrefix": "household:parent-apart",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "parents-divorce-and-the-child-is-told-late",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.moved-other-away.packed-up-and-left",
+      "move": "moved-other-away",
+      "kind": "spoken",
+      "text": "{relation} packed up and left.",
+      "uses": [
+        {
+          "move": "moved-other-away",
+          "subject": "moved",
+          "role": "other",
+          "choice": "away",
+          "journal": [
+            {
+              "kindPrefix": "event:person.moved-away",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.moved-other-away.went-to-live-somewhere-else",
+      "move": "moved-other-away",
+      "kind": "spoken",
+      "text": "{relation} went to live somewhere else.",
+      "uses": [
+        {
+          "move": "moved-other-away",
+          "subject": "moved",
+          "role": "other",
+          "choice": "away",
+          "journal": [
+            {
+              "kindPrefix": "event:person.moved-away",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.moved-other-away.settled-away-from-here",
+      "move": "moved-other-away",
+      "kind": "spoken",
+      "text": "{relation} settled away from here.",
+      "uses": [
+        {
+          "move": "moved-other-away",
+          "subject": "moved",
+          "role": "other",
+          "choice": "away",
+          "journal": [
+            {
+              "kindPrefix": "event:person.moved-away",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.moved-other-away.left-for-another-town",
+      "move": "moved-other-away",
+      "kind": "spoken",
+      "text": "{relation} left for another town.",
+      "uses": [
+        {
+          "move": "moved-other-away",
+          "subject": "moved",
+          "role": "other",
+          "choice": "away",
+          "journal": [
+            {
+              "kindPrefix": "event:person.moved-away",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.moved-other-away.moved-on-from-here",
+      "move": "moved-other-away",
+      "kind": "spoken",
+      "text": "{relation} moved on from here.",
+      "uses": [
+        {
+          "move": "moved-other-away",
+          "subject": "moved",
+          "role": "other",
+          "choice": "away",
+          "journal": [
+            {
+              "kindPrefix": "event:person.moved-away",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.health-line-ill.i-fell-ill",
+      "move": "health-line-ill",
+      "kind": "spoken",
+      "text": "I stayed sick.",
+      "uses": [
+        {
+          "move": "health-line-ill",
+          "subject": "health",
+          "role": "line",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-line-ill.i-fell-sick",
+      "move": "health-line-ill",
+      "kind": "spoken",
+      "text": "I fell sick.",
+      "uses": [
+        {
+          "move": "health-line-ill",
+          "subject": "health",
+          "role": "line",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-line-ill.i-took-ill",
+      "move": "health-line-ill",
+      "kind": "spoken",
+      "text": "I took ill.",
+      "uses": [
+        {
+          "move": "health-line-ill",
+          "subject": "health",
+          "role": "line",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-line-ill.illness-hit-me",
+      "move": "health-line-ill",
+      "kind": "spoken",
+      "text": "Illness hit me.",
+      "uses": [
+        {
+          "move": "health-line-ill",
+          "subject": "health",
+          "role": "line",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-line-ill.i-felt-unwell",
+      "move": "health-line-ill",
+      "kind": "spoken",
+      "text": "I felt unwell.",
+      "uses": [
+        {
+          "move": "health-line-ill",
+          "subject": "health",
+          "role": "line",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-other-ill.fell-ill",
+      "move": "health-other-ill",
+      "kind": "spoken",
+      "text": "{relation} got sick for a while.",
+      "uses": [
+        {
+          "move": "health-other-ill",
+          "subject": "health",
+          "role": "other",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-other-ill.came-down-sick",
+      "move": "health-other-ill",
+      "kind": "spoken",
+      "text": "{relation} came down sick.",
+      "uses": [
+        {
+          "move": "health-other-ill",
+          "subject": "health",
+          "role": "other",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-other-ill.took-sick",
+      "move": "health-other-ill",
+      "kind": "spoken",
+      "text": "{relation} took sick.",
+      "uses": [
+        {
+          "move": "health-other-ill",
+          "subject": "health",
+          "role": "other",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-other-ill.had-a-rough-spell-of-illness",
+      "move": "health-other-ill",
+      "kind": "spoken",
+      "text": "{relation} had a rough spell of illness.",
+      "uses": [
+        {
+          "move": "health-other-ill",
+          "subject": "health",
+          "role": "other",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.health-other-ill.was-laid-up-sick",
+      "move": "health-other-ill",
+      "kind": "spoken",
+      "text": "{relation} was laid up sick.",
+      "uses": [
+        {
+          "move": "health-other-ill",
+          "subject": "health",
+          "role": "other",
+          "choice": "ill",
+          "journal": [
+            {
+              "kindPrefix": "event:health.serious-illness",
+              "field": "otherLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "pattern-c24-sick-in-office",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-deathIllness.had-been-leading-up-to-it",
+      "move": "memoir-deathIllness",
+      "kind": "spoken",
+      "text": "{name} had been {after_illness} leading up to it.",
+      "uses": [
+        {
+          "move": "memoir-deathIllness",
+          "subject": "memoir",
+          "role": "deathIllness",
+          "choice": "deathIllness",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "deathIllness"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "births-and-deaths-in-the-family-set-down-plainly",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-deathIllness.before-passing-had-been",
+      "move": "memoir-deathIllness",
+      "kind": "spoken",
+      "text": "Before passing, {name} had been {after_illness}.",
+      "uses": [
+        {
+          "move": "memoir-deathIllness",
+          "subject": "memoir",
+          "role": "deathIllness",
+          "choice": "deathIllness",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "deathIllness"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "births-and-deaths-in-the-family-set-down-plainly",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-deathIllness.had-spent-that-stretch",
+      "move": "memoir-deathIllness",
+      "kind": "spoken",
+      "text": "{name} had spent that stretch {after_illness}.",
+      "uses": [
+        {
+          "move": "memoir-deathIllness",
+          "subject": "memoir",
+          "role": "deathIllness",
+          "choice": "deathIllness",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "deathIllness"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "births-and-deaths-in-the-family-set-down-plainly",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-deathIllness.in-those-last-months-had-been",
+      "move": "memoir-deathIllness",
+      "kind": "spoken",
+      "text": "In those last months, {name} had been {after_illness}.",
+      "uses": [
+        {
+          "move": "memoir-deathIllness",
+          "subject": "memoir",
+          "role": "deathIllness",
+          "choice": "deathIllness",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "deathIllness"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "births-and-deaths-in-the-family-set-down-plainly",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-deathIllness.by-then-had-been",
+      "move": "memoir-deathIllness",
+      "kind": "spoken",
+      "text": "By then, {name} had been {after_illness}.",
+      "uses": [
+        {
+          "move": "memoir-deathIllness",
+          "subject": "memoir",
+          "role": "deathIllness",
+          "choice": "deathIllness",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "deathIllness"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "births-and-deaths-in-the-family-set-down-plainly",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.home-raised-by-raised-by.looked-after-me-growing-up",
+      "move": "home-raised-by-raised-by",
+      "kind": "spoken",
+      "text": "{named} watched over me growing up.",
+      "uses": [
+        {
+          "move": "home-raised-by-raised-by",
+          "subject": "home",
+          "role": "raised-by",
+          "choice": "raised-by",
+          "journal": [
+            {
+              "kindPrefix": "household:raised-by",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.home-raised-by-raised-by.i-grew-up-under-s-roof",
+      "move": "home-raised-by-raised-by",
+      "kind": "spoken",
+      "text": "I grew up under {named}'s roof.",
+      "uses": [
+        {
+          "move": "home-raised-by-raised-by",
+          "subject": "home",
+          "role": "raised-by",
+          "choice": "raised-by",
+          "journal": [
+            {
+              "kindPrefix": "household:raised-by",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.home-raised-by-raised-by.saw-me-through-childhood",
+      "move": "home-raised-by-raised-by",
+      "kind": "spoken",
+      "text": "{named} saw me through childhood.",
+      "uses": [
+        {
+          "move": "home-raised-by-raised-by",
+          "subject": "home",
+          "role": "raised-by",
+          "choice": "raised-by",
+          "journal": [
+            {
+              "kindPrefix": "household:raised-by",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.home-raised-by-raised-by.it-was-who-raised-me",
+      "move": "home-raised-by-raised-by",
+      "kind": "spoken",
+      "text": "It was {named} who raised me.",
+      "uses": [
+        {
+          "move": "home-raised-by-raised-by",
+          "subject": "home",
+          "role": "raised-by",
+          "choice": "raised-by",
+          "journal": [
+            {
+              "kindPrefix": "household:raised-by",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.home-raised-by-raised-by.took-care-of-raising-me",
+      "move": "home-raised-by-raised-by",
+      "kind": "spoken",
+      "text": "{named} took care of raising me.",
+      "uses": [
+        {
+          "move": "home-raised-by-raised-by",
+          "subject": "home",
+          "role": "raised-by",
+          "choice": "raised-by",
+          "journal": [
+            {
+              "kindPrefix": "household:raised-by",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["ordinary-american-memoir-milestones"]
+    },
+    {
+      "key": "journal.memoir-meantRival.we-stood-opposed",
+      "move": "memoir-meantRival",
+      "kind": "spoken",
+      "text": "We stood opposed.",
+      "uses": [
+        {
+          "move": "memoir-meantRival",
+          "subject": "memoir",
+          "role": "meantRival",
+          "choice": "meantRival",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "meantRival"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a29-a-friend-files-for-the-same-seat",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-meantRival.we-ran-opposed",
+      "move": "memoir-meantRival",
+      "kind": "spoken",
+      "text": "We ran opposed.",
+      "uses": [
+        {
+          "move": "memoir-meantRival",
+          "subject": "memoir",
+          "role": "meantRival",
+          "choice": "meantRival",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "meantRival"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a29-a-friend-files-for-the-same-seat",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-meantRival.we-clashed-often",
+      "move": "memoir-meantRival",
+      "kind": "spoken",
+      "text": "We clashed often.",
+      "uses": [
+        {
+          "move": "memoir-meantRival",
+          "subject": "memoir",
+          "role": "meantRival",
+          "choice": "meantRival",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "meantRival"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a29-a-friend-files-for-the-same-seat",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-meantRival.we-stayed-rivals",
+      "move": "memoir-meantRival",
+      "kind": "spoken",
+      "text": "We stayed rivals.",
+      "uses": [
+        {
+          "move": "memoir-meantRival",
+          "subject": "memoir",
+          "role": "meantRival",
+          "choice": "meantRival",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "meantRival"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a29-a-friend-files-for-the-same-seat",
+        "ordinary-american-memoir-milestones"
+      ]
+    },
+    {
+      "key": "journal.memoir-meantRival.we-competed-hard",
+      "move": "memoir-meantRival",
+      "kind": "spoken",
+      "text": "We competed hard.",
+      "uses": [
+        {
+          "move": "memoir-meantRival",
+          "subject": "memoir",
+          "role": "meantRival",
+          "choice": "meantRival",
+          "journal": [
+            {
+              "kindPrefix": "memoir:",
+              "field": "meantRival"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a29-a-friend-files-for-the-same-seat",
+        "ordinary-american-memoir-milestones"
+      ]
     }
   ]
 }
