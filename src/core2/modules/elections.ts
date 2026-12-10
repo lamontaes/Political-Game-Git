@@ -161,13 +161,13 @@ export {
   type CenturySeatRace,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
+export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 // Re-exported so past races size their ballots through this entry (families guard).
 export {
   centuryDistrictEligible,
   centuryStateEligible,
   centuryStateTurnout,
 } from "../electorate-century";
-export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 
 export interface ContestRow extends ElectionDates {
   readonly id: string;
@@ -2791,12 +2791,11 @@ export {
   countyOf,
   countyPlaceIdOf,
   countyPlaceOfWorld,
-  citizenShareOf,
+  cpsAgeBand,
+  cpsTurnout,
   statePlaces,
   townBodyParties,
   townRightShare,
-  voterAgeBand,
-  worldTurnout,
 } from "../electorate-places";
 export {
   BALLOT_MEASURES_MODULE_ID,

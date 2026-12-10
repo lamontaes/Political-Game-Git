@@ -55,6 +55,7 @@ import {
   congressSeatKeys,
   congressStateKeys,
   rosterLabel,
+  placeGrowth,
   worldCountySizes,
   townEligibleVoters,
 } from "./electorate-places";
@@ -238,8 +239,16 @@ export interface CenturySeat {
    * results, its races not kept; a race is counted for it only when someone opens it.
    */
   readonly hidden?: boolean;
-  /** A local seat's own electorate: the town's or county's eligible voters. */
+  /** A local seat's own electorate on day one: the town's or county's eligible voters. */
   readonly eligible?: number;
+  /**
+   * A local seat's place's people each year from 1925 over day one's (`placeGrowth`): its race in
+   * a year is counted among that year's voters, not day one's.
+   */
+  readonly growth?: {
+    readonly firstYear: number;
+    readonly shares: readonly number[];
+  };
   /** The holder's side now (+1 Republican, -1 Democratic). */
   side: number;
   /** The named-only holder: the same id for every term one person won. */
@@ -1361,10 +1370,18 @@ function openingLocal(
         (place) => place.id === `county:${countyGeoid}`,
       )?.eligible
     : undefined;
+  // How the town's and the county's people grew from 1925 to day one.
+  const townGrowth = placeGrowth(seed, usps, placeKey) ?? undefined;
+  const countyGrowth =
+    (countyGeoid && county
+      ? placeGrowth(seed, usps, placeKey, `county:${countyGeoid}`)
+      : null) ?? undefined;
   for (const office of localOfficesForPlace(placeKey, seed)) {
     if (!office.elected) continue;
     const officeKey = office.id.slice("office:".length);
     const whole = office.level === "county" ? (county ?? town) : town;
+    const growth =
+      office.level === "county" && county ? countyGrowth : townGrowth;
     if (!whole || whole <= 0) continue;
     const termYears = office.termYears ?? 4;
     for (let index = 0; index < office.seats; index += 1) {
@@ -1401,6 +1418,7 @@ function openingLocal(
         eligible: ward
           ? whole / Math.max(1, office.wardSeats ?? office.seats)
           : whole,
+        ...(growth ? { growth } : {}),
         side: districtLeans[key]! >= 0.5 ? 1 : -1,
         holderId: `century:member:${key}:${first}`,
         firstWon: first,
@@ -1581,7 +1599,7 @@ function congressElections(
     if (stateEligible <= 0) continue;
     const eligible =
       seat.chamber === "local"
-        ? (seat.eligible ?? 0)
+        ? localEligible(seat, year)
         : house
           ? districtEligible(seed, seats, seat, stateEligible)
           : stateEligible;
@@ -1653,6 +1671,18 @@ function congressElections(
       hiddenVoters,
       results,
     );
+}
+
+/** A local seat's eligible voters in a year: day one's, times its place's people that year over day one's. */
+function localEligible(seat: CenturySeat, year: number): number {
+  const whole = seat.eligible ?? 0;
+  const growth = seat.growth;
+  if (!growth?.shares.length) return whole;
+  const at = Math.max(
+    0,
+    Math.min(growth.shares.length - 1, year - growth.firstYear),
+  );
+  return whole * (growth.shares[at] ?? 1);
 }
 
 /** The played town's local races over the century, by seed: elections held, holders who ran again, holders who won. */
