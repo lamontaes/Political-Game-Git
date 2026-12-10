@@ -1435,7 +1435,7 @@ function resolveDue(api: CoreAPI, month: string, tally: Tally): void {
       // decided is convicted at the released defendant's rate times one plus
       // the link's size.
       const heldShare = c.count > 0 ? c.detained / c.count : 0;
-      const detention = sizeIn(DETENTION_LINK, lawChain(api).stateKey);
+      const detention = sizeIn(DETENTION_LINK);
       convicted = Math.min(
         count,
         count * verdict.share * (1 + detention * heldShare),

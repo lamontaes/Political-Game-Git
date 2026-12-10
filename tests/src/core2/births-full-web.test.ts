@@ -128,16 +128,7 @@ function play(place: DrawnPlace, points: number) {
     day = addDays(day, 1);
     advanceCore(core, day);
     if (!points) continue;
-    delta ||=
-      sizeIn(
-        link,
-        (
-          api
-            .moduleState(OUTCOME_WEB_MODULE_ID)
-            .table("state")
-            .rows()[0] as unknown as { stateKey: string }
-        ).stateKey,
-      ) * -points;
+    delta ||= sizeIn(link) * -points;
     // The web writes its month on the 3rd, and writes it again whenever a law
     // takes effect, which drops a shift laid earlier; from the 3rd on, the
     // twin lays the shift again in any of the month's rows without it, so the
@@ -245,7 +236,7 @@ describe(`full couples and the outcome web (seed ${seed})`, () => {
       const needed = (plan: Plan) =>
         plan.weight > 0
           ? (-Math.min(...plan.margins) + CLEARANCE) /
-            (base.weight * Math.abs(sizeIn(link, "")) * plan.weight * 0.8)
+            (base.weight * Math.abs(sizeIn(link)) * plan.weight * 0.8)
           : Infinity;
       const nearest = after(base.plans)
         .filter((plan) => !plan.agreed)
