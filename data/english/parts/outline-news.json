@@ -1374,10 +1374,10 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-speaking-from-the-inaugural-stand-the-president-said",
+      "key": "outline-news.voice.in-the-inaugural-address-the-president-said",
       "move": "voice",
       "kind": "written",
-      "text": "Speaking from the inaugural stand, the president said: “{quote}”",
+      "text": "In the inaugural address, the president said: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
@@ -1394,10 +1394,10 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.next.news-address-turning-into-law-will-require-votes-in-both-chambers-and-the-spe",
+      "key": "outline-news.next.turning-into-law-will-take-votes-in-both-chambers-of-congress",
       "move": "next",
       "kind": "written",
-      "text": "Turning {about} into law will require votes in both chambers, and the speech offered no schedule.",
+      "text": "Turning {about} into law will take votes in both chambers of Congress.",
       "uses": [
         {
           "subject": "news-address",
@@ -1414,10 +1414,10 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-any-move-on-now-rests-with-congress-which-has-yet-to-schedule-a-",
+      "key": "outline-news.next.whether-becomes-law-is-now-up-to-congress",
       "move": "next",
       "kind": "written",
-      "text": "Any move on {about} now rests with Congress, which has yet to schedule a floor vote.",
+      "text": "Whether {about} becomes law is now up to Congress.",
       "uses": [
         {
           "subject": "news-address",
@@ -1434,10 +1434,10 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-the-address-pressed-for-without-spelling-out-how-the-white-house",
+      "key": "outline-news.next.the-address-made-the-case-for-which-is-not-yet-law",
       "move": "next",
       "kind": "written",
-      "text": "The address pressed for {about} without spelling out how the White House plans to win over skeptical lawmakers.",
+      "text": "The address made the case for {about}, which is not yet law.",
       "uses": [
         {
           "subject": "news-address",
@@ -1454,10 +1454,10 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-whether-moves-past-committee-will-depend-on-negotiations-on-capi",
+      "key": "outline-news.next.before-could-take-effect-congress-would-still-have-to-pass-it",
       "move": "next",
       "kind": "written",
-      "text": "Whether {about} moves past committee will depend on negotiations on Capitol Hill in the coming weeks.",
+      "text": "Before {about} could take effect, Congress would still have to pass it.",
       "uses": [
         {
           "subject": "news-address",
@@ -1494,10 +1494,10 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-the-speech-left-the-current-law-untouched-with-signaling-no-new-",
+      "key": "outline-news.next.spoke-in-support-of-the-current-law",
       "move": "next",
       "kind": "written",
-      "text": "The speech left the current law untouched, with {surname} signaling no new changes ahead.",
+      "text": "{surname} spoke in support of the current law.",
       "uses": [
         {
           "subject": "news-address",
@@ -1534,10 +1534,10 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-with-the-measure-already-in-effect-s-address-pointed-to-staying-",
+      "key": "outline-news.next.s-address-backed-the-measure-which-is-already-in-effect",
       "move": "next",
       "kind": "written",
-      "text": "With the measure already in effect, {surname}'s address pointed to staying the course.",
+      "text": "{surname}'s address backed the measure, which is already in effect.",
       "uses": [
         {
           "subject": "news-address",
