@@ -1,0 +1,37 @@
+{
+  "id": "townsperson-confronts-official-over-reported-bribe",
+  "kind": "situation",
+  "summary": "A local resident or colleague who read the paper's report of a bribe confronts the official face to face.",
+  "realLife": "After local papers report a cash handoff or contract kickback, residents who voted for the official and colleagues who served with them confront the official directly, demanding the truth, an explanation, or accountability while the official explains, apologizes, or denies it.",
+  "sources": [
+    "Honolulu Civil Beat, 'We Asked Hawaiʻi Lawmakers: Did You Take $35,000 In A Paper Bag?', Jan. 18, 2026: https://www.civilbeat.org/2026/01/we-asked-hawai%CA%BBi-lawmakers-did-you-take-35000-in-a-paper-bag/",
+    "Tri-City Voice (San Leandro, CA), 'Feds charge San Leandro Councilman in bribery investigation', Nov. 11, 2025: https://tricityvoice.com/feds-charge-san-leandro-councilman-in-bribery-investigation/",
+    "Vernon Reporter (Viroqua, WI), 'As some residents ask Mayor Browne to step down, closed session produces pledge for cooperation', Nov. 10, 2026: https://vernonreporter.com/long-night-of-public-testimony-and-closed-session-leaves-viroqua-city-hall-at-crossroads/"
+  ],
+  "issues": ["none"],
+  "fits": ["office", "campaign", "work-community"],
+  "slots": ["name", "outlet", "contract", "bill", "place"],
+  "gates": [],
+  "weights": {
+    "bribe-taken": 1.2
+  },
+  "inGame": "news.read on a bribe-reported press story, circumstance:bribe-accused, conflict-accuse.taken",
+  "usedBy": ["conflict-accuse.taken"],
+  "turns": [
+    {
+      "turn": "The official admits taking the money and explains how it happened",
+      "pull": "reply tell",
+      "writes": "disclosed or follow-up question"
+    },
+    {
+      "turn": "The official apologizes and owns up to the mistake",
+      "pull": "reply apologize",
+      "writes": "owned-up or half-owned"
+    },
+    {
+      "turn": "The official denies taking any money and challenges the paper's story",
+      "pull": "reply deny",
+      "writes": "denied and relationship-strained"
+    }
+  ]
+}
