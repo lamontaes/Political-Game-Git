@@ -1,6 +1,8 @@
 {
   "about": "Control names for the play screen: what each choice button does and the label for what ended a skip, named like any other control. They are not lines anyone says; the English engine's words replace them when it has them.",
   "creator": {
+    "nothingToReset": "Nothing has been changed yet.",
+    "nothingToUndo": "There is no change to undo yet.",
     "people": "people",
     "about": "about",
     "countyLine": "in {county}",
@@ -9,10 +11,27 @@
     "missingGender": "Choose a gender to continue.",
     "missingName": "Type a first and last name to continue.",
     "missingPlace": "Choose where you are from to continue.",
+    "lock": "Lock {row}",
+    "rows": {
+      "gender": "Gender",
+      "name": "Name",
+      "birthday": "Birthday",
+      "town": "Town"
+    },
     "lookTabs": {
       "everyday": "Everyday",
       "formal": "Formal"
     }
+  },
+  "choiceMenu": {
+    "find": "Search"
+  },
+  "datePicker": {
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "decade": "{decade}s",
+    "pick": "Pick a day"
   },
   "debate": {
     "title": "Debate invitation",
@@ -169,7 +188,6 @@
     "school": "School",
     "history": "History",
     "knows": "Knows",
-    "noColleagues": "Knows no one in office yet",
     "tieWords": {
       "coworker": "Works with",
       "contact": "Knows",
@@ -453,7 +471,6 @@
     "leave": "Leave",
     "version": "Version",
     "fullScreen": "Full screen",
-    "fullScreenUnavailable": "Full screen is unavailable.",
     "devMode": "Dev mode",
     "quitToTitle": "Quit to title",
     "colorBlind": "Color-blind colors",
@@ -564,6 +581,66 @@
     "fromApplicant": "Applied"
   },
   "officeStops": {
+    "stateActs": {
+      "floor-session": "attend the floor session",
+      "committee": "sit in committee",
+      "caucus": "meet with your caucus",
+      "district-office": "work the district office",
+      "interim-committee": "sit in an interim committee",
+      "state-of-the-state": "deliver the State of the State",
+      "executive-order": "sign an executive order",
+      "appointment": "make an appointment",
+      "budget-proposal": "send a budget proposal",
+      "legislative-leaders": "meet the legislative leaders",
+      "clemency": "rule on a clemency request"
+    },
+    "stateActDetail": {
+      "attend:yes": "attended",
+      "attend:no": "stayed away",
+      "office-hours:yes": "held office hours",
+      "office-hours:no": "did not hold office hours",
+      "clemency:yes": "granted clemency",
+      "clemency:no": "turned down clemency",
+      "order:yes": "signed the order",
+      "order:revoke": "revoked the order",
+      "order:no": "set the order aside",
+      "appointment:yes": "made the appointment",
+      "appointment:no": "left the post open",
+      "address": "gave the address",
+      "budget": "sent the budget"
+    },
+    "townActs": {
+      "attend": "attend the meeting",
+      "item-veto": "veto items in a bill"
+    },
+    "townActDetail": {
+      "attend": {
+        "0": "nothing was on the agenda",
+        "attend:items": "items were on the agenda"
+      },
+      "speak": {
+        "for": "spoke for an item",
+        "against": "spoke against an item"
+      },
+      "sign": {
+        "sign:yes": "signed"
+      },
+      "veto": {
+        "veto:yes": "vetoed"
+      },
+      "item-veto": {
+        "item-veto:yes": "struck items from the bill"
+      },
+      "office-hours": {
+        "before-start": "before taking office"
+      },
+      "town-hall": {
+        "before-start": "before taking office"
+      },
+      "state-of-the-city": {
+        "before-start": "before taking office"
+      }
+    },
     "aYear": "a year",
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
@@ -654,6 +731,9 @@
     "bill": "The bill",
     "vote": "The vote",
     "estimate": "What it would do",
+    "estimateDone": "Effect",
+    "before": "Before",
+    "afterLaw": "After",
     "noFigure": "No dollar figure on record for this section.",
     "amends": "Amends",
     "from": "from",
@@ -693,22 +773,6 @@
     "federal": "Federal"
   },
   "travel": {
-    "why": "Why it's listed",
-    "reasons": {
-      "work": "You work here",
-      "family": "Someone in your family works here",
-      "study": "Someone in your home goes to school here",
-      "studySelf": "You go to school here",
-      "known": "Someone you know works here",
-      "action": "Something to do now",
-      "serve": "You serve in office",
-      "member": "Your party's office",
-      "seat": "Your office",
-      "ownMeeting": "Your board meets today",
-      "meeting": "Its board meets today",
-      "filing": "You can file to run for office here",
-      "large": "One of the town's biggest workplaces"
-    },
     "memberHere": "Your party's office",
     "filing": "Filing office",
     "go": "Go to",
@@ -722,10 +786,11 @@
     "groupFiling": "Where you file",
     "groupTrail": "Campaign",
     "openLabel": "Open",
-    "whoIsThere": "Who's there",
+    "peopleOfInterest": "People of interest",
     "whatICanDo": "What I can do there"
   },
   "time": {
+    "stopped": "Something is waiting for you. Press Continue first.",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",
@@ -821,6 +886,7 @@
     "pay": "Pay",
     "hours": "Hours",
     "daily": "per day",
+    "weekHours": "{hours} hours a week, {from} to {to}",
     "noJob": "No current job",
     "workAndSchool": "Work and school",
     "openings": "Open in town",
@@ -837,7 +903,6 @@
     "seat": "seat",
     "yourMembers": "Your members",
     "leaders": "Leaders",
-    "notChosenHere": "Not chosen by this place's voters",
     "votes": "Votes",
     "yes": "Yes",
     "no": "No",
@@ -847,7 +912,6 @@
     "adopted": "Adopted",
     "elected": "Elected",
     "takesOffice": "Takes office",
-    "searchIssues": "Search issues",
     "issueFilter": {
       "level": "Level",
       "force": "In force",
@@ -1099,7 +1163,7 @@
     "voteAgainstResult": "it failed",
     "votePassedResult": "it passed",
     "cantFileResidency": "You can't file for this race. It serves {required}, and your address is in {actual}.",
-    "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}.",
+    "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}. You reach it on {day}.",
     "cantFile": "You can't file for this race.",
     "countyOffice": "County office",
     "refusal": {
@@ -1130,6 +1194,7 @@
     "live": "Live"
   },
   "talkBox": {
+    "noLie": "There is nothing false you could say here.",
     "continue": "Continue",
     "skipScene": "Skip scene",
     "markGap": "Mark gap"
@@ -1414,10 +1479,34 @@
     "front-pick": "Play as",
     "cr-screen": "Start a life"
   },
+  "campaignLog": {
+    "title": "Log",
+    "reached": "{n} reached",
+    "asked": "{n} asked",
+    "yes": "{n} said yes",
+    "warmer": "+{n}",
+    "cooler": "\u2212{n}",
+    "acts": {
+      "door": "Doors",
+      "volunteer-door": "Volunteers",
+      "speech": "Speech",
+      "interview": "Interview",
+      "town-hall": "Forum",
+      "debate": "Debate",
+      "ad": "Ad",
+      "attack-ad": "Attack",
+      "donation-ask": "Calls",
+      "constituent-case": "Casework",
+      "mail": "Mail",
+      "event": "Event",
+      "endorsement-ask": "Endorsements",
+      "poll": "Poll"
+    }
+  },
   "campaignBoard": {
     "title": "Campaign",
     "money": "The money",
-    "trail": "Go out on the trail",
+    "trail": "More",
     "raised": "Raised",
     "spent": "Spent",
     "volunteers": "Volunteers",
@@ -1438,11 +1527,13 @@
     "endorsements": "Endorsements",
     "go": "Go",
     "howLong": "How long",
+    "hall": "Hall",
     "notToday": "Not today",
     "groupOut": "Out and about",
     "groupAsk": "Ask",
     "groupMoney": "Money",
     "groupSpeak": "Speak",
+    "platform": "Platform",
     "debate": "Debate",
     "speech": "Give a speech"
   },

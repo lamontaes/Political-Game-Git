@@ -33,7 +33,6 @@ import {
 import { parameter as p } from "./parameters";
 import type { Source } from "./types";
 import nationalDistributions from "../../data/research/upbringing/national-childhood-distributions.json" with { type: "json" };
-import censusFamilyEstimate from "../../data/research/family-shape/census-two-parent-share.json" with { type: "json" };
 
 type FamilyMoney = "secure" | "strained" | "severe-scarcity";
 type UpbringingPeriod = "early-childhood" | "adolescence";
@@ -44,16 +43,6 @@ const MONEY_SIDE: Record<FamilyMoney, number> = {
   strained: 0,
   "severe-scarcity": -1,
 };
-
-/**
- * ESTIMATED FROM AVERAGE: the share of U.S. children living with two parents,
- * Census Bureau, America's Families and Living Arrangements, CPS ASEC 2023
- * (Table C2), about 71 percent. It only pulls a small recorded sample toward
- * the national share; a large sample speaks for itself.
- */
-const CENSUS_TWO_PARENT_SHARE = censusFamilyEstimate.twoParentShare;
-/** How many recorded families the national share counts as. */
-const CENSUS_PRIOR_FAMILIES = censusFamilyEstimate.priorFamilyCount;
 
 /** Selects a stable, source-weighted estimate rather than making an outcome draw. */
 function weightedObservation<T>(
@@ -276,44 +265,18 @@ export function openingFamilyIndex(draft: OpeningDraft): OpeningFamilyIndex {
 }
 
 /**
- * The recorded two-parent share of a sample, shrunk toward the Census share
- * in proportion to how few families it holds.
- */
-function shrunkTwoParentShare(
-  samples: readonly RecordedFamilySample[],
-): number {
-  const twoParent = samples.filter((row) => row.secondParent === 1).length;
-  return (
-    (twoParent + CENSUS_PRIOR_FAMILIES * CENSUS_TWO_PARENT_SHARE) /
-    (samples.length + CENSUS_PRIOR_FAMILIES)
-  );
-}
-
-/**
- * A pick among the town's own recorded families, never an invented one. The
- * two-parent and one-parent families are weighted so the pool carries the
- * shrunk share; within each group every family weighs the same.
+ * A pick among the town's own recorded families, never an invented one: each
+ * recorded family weighs the same, so the families the world made carry their
+ * own share of two-parent and one-parent homes.
  */
 function pickRecordedFamily(
   samples: readonly RecordedFamilySample[],
-  share: number,
   position: number,
 ): RecordedFamilySample | undefined {
   if (!samples.length) return undefined;
-  const two = samples.filter((row) => row.secondParent === 1).length;
-  const one = samples.length - two;
-  const weight = (row: RecordedFamilySample) =>
-    two === 0 || one === 0
-      ? 1 / samples.length
-      : row.secondParent === 1
-        ? share / two
-        : (1 - share) / one;
-  let total = 0;
-  for (const row of samples) {
-    total += weight(row);
-    if (position < total) return row;
-  }
-  return samples.at(-1);
+  return samples[
+    Math.min(samples.length - 1, Math.floor(position * samples.length))
+  ];
 }
 
 interface Upbringing {
@@ -355,7 +318,6 @@ function upbringingOf(
     recordedPattern ??
     pickRecordedFamily(
       peers,
-      shrunkTwoParentShare(peers),
       hashPosition(person.generationKey) / 0x1_0000_0000,
     ) ??
     null;

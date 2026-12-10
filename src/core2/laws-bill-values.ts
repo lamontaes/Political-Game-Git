@@ -6,7 +6,7 @@ import {
   isFeeLevelSeries,
 } from "./fee-levels";
 import type { LawRowInput } from "./laws-starting";
-import { lawChain, lawInForce } from "./modules/laws";
+import { lawChain, lawInForce } from "./modules/laws-reads";
 import { budgetInForce, governmentOfJurisdiction } from "./modules/budgets";
 
 export interface BillSubject {
@@ -41,11 +41,16 @@ export function billLevelJurisdiction(
       : chain.levels.at(-1)!.jurisdiction;
 }
 
-/** Both drafting views read this value and its source record. */
+/**
+ * Both drafting views read this value and its source record: the law in force
+ * today, or on `asOf` (the card of a bill already enacted reads the law the
+ * bill replaced, the day before its own row took effect).
+ */
 export function billValueInForce(
   api: CoreAPI,
   subject: BillSubject,
   jurisdiction: string,
+  asOf?: string,
 ): BillValue {
   if (subject.kind === "budget-line") {
     const government = governmentOfJurisdiction(api, jurisdiction);
@@ -63,7 +68,7 @@ export function billValueInForce(
   const series =
     subject.kind === "policy-question" ? subject.question : subject.series;
   if (!series) return { value: null, unit: null, recordId: null, row: null };
-  const answer = lawInForce(api, series);
+  const answer = lawInForce(api, series, asOf);
   let at = answer.levels.findIndex((row) => row.jurisdiction === jurisdiction);
   // A federal law may carry a particular state's matching rate. That state
   // is the law's target; Congress still drafts against the federal level.

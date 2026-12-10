@@ -48,7 +48,7 @@ import {
   type TermRow,
 } from "./offices";
 import { governments } from "./budgets";
-import { payOfficialPaycheck } from "./official-pay";
+import { officialPayOf, payOfficialPaycheck } from "./official-pay";
 export { SALARY_SERIES } from "./official-pay";
 export { LOCAL_SEAT_PAY_SERIES } from "../office-day-pay";
 import { startPublicJob } from "../public-payroll";
@@ -56,11 +56,11 @@ import { chargeOfficeHours } from "./work";
 import { campaignParameter } from "../campaign-data";
 import { seatPay, localSeatPaySeries, seatPayRow } from "../office-day-pay";
 import {
-  localOfficeKit,
+  localOfficeFields,
   type OfficeActHost,
   type Prepared,
 } from "../office-day-acts";
-import { officeActKits, registerOfficeActs } from "../office-day-registry";
+import { carriersOf } from "../module-fields";
 import {
   billOf,
   bodyReach,
@@ -184,6 +184,28 @@ export interface OfficeActRow {
 }
 
 /**
+ * Short keys written into `OfficeActRow.detail` by the town office day:
+ * never JSON and never free English. Screens words these keys alongside
+ * the state act keys.
+ */
+export const TOWN_ACT_DETAILS = [
+  "before-start",
+  "0",
+  "attend:items",
+  "yes",
+  "no",
+  "abstain",
+  "for",
+  "against",
+  "stop-off",
+  "sign:yes",
+  "veto:yes",
+  "item-veto:yes",
+] as const;
+
+export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
+
+/**
  * An official's act in office as history (`office-act`, the kind the state
  * office's log keeps for its own acts): a vote, a signing, a veto, a town
  * hall, an interview, by the act's own id.
@@ -240,6 +262,31 @@ const OFFICE_DAY_HISTORY: HistorySource = {
   },
 };
 
+/**
+ * What a level's kit may use from the engine: the offices a person holds,
+ * keeping an act on the record, what the player prepared, and whether an
+ * act was already taken this year.
+ */
+export const officeHost: OfficeActHost = {
+  officesOf: (api, personId) =>
+    servingTermsOf(api, personId).map((term) => term.officeId),
+  keep: (api, row) => keepAct(api, row),
+  prepared: (api, personId, actId) => preparedFor(api, personId, actId),
+  clearPrepared: (api, personId, actId) =>
+    table(api, "prepared").remove(`${personId}|${actId}`),
+  given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
+  lastGiven: (api, personId, kind, recordId) =>
+    officeActsOf(api, personId)
+      .filter(
+        (row) =>
+          row.kind === kind &&
+          (recordId === undefined || row.recordId === recordId),
+      )
+      .map((row) => row.date)
+      .sort()
+      .at(-1),
+};
+
 export const OFFICE_DAY_MODULE: CoreModule = {
   id: OFFICE_DAY_MODULE_ID,
   /**
@@ -290,21 +337,20 @@ export const OFFICE_DAY_MODULE: CoreModule = {
   },
   onCalendarWork: officeDayCalendar,
   onAfterDay(api) {
-    for (const kit of officeActKits()) kit.onAfterDay?.(api);
+    for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))
+      module.onOfficeAfterDay!(api);
   },
   needEvaluators: {
     // The duty of the seat a person holds: the most that any level's kit says
     // has come due, zero for someone who holds none.
     "office-duty": (api, actor) =>
-      officeActKits().reduce(
-        (most, kit) => Math.max(most, kit.duty?.(api, actor.id) ?? 0),
+      carriersOf(api.state as CoreState, "duty").reduce(
+        (most, module) => Math.max(most, module.duty!(api, actor.id) ?? 0),
         api.parameter("zero"),
       ),
   },
-  // Filled from every registered level's kit when the engine opens.
-  offerProviders: {},
-  effectHandlers: {},
-  reasonProviders: {},
+  // The local level's acts: offers, effects and reasons, the monthly address, the duty and the rows in the core's data.
+  ...localOfficeFields(officeHost),
   onDay(api) {
     // A job starts or ends before a day's work, so the roster is read here
     // and the office jobs change in the next day's calendar work: when the
@@ -318,9 +364,14 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     }
     if (payday) {
       payStipends(api);
-      for (const kit of officeActKits()) kit.onMonth?.(api);
+      // The other levels' months, then the local one: the order the acts registered in.
+      const months = carriersOf(api.state as CoreState, "onMonth");
+      for (const module of months)
+        if (module !== OFFICE_DAY_MODULE) module.onMonth!(api);
+      OFFICE_DAY_MODULE.onMonth!(api);
     }
-    for (const kit of officeActKits()) kit.onDay?.(api);
+    for (const module of carriersOf(api.state as CoreState, "onOfficeDay"))
+      module.onOfficeDay!(api);
     return undefined;
   },
   // What the office day adds to the legislature: the player's own vote, the desk's arrival, the budget meeting, the committee that waits for a meeting and the meetings' agenda.
@@ -363,52 +414,8 @@ const playerOf = (api: CoreAPI) =>
   snapshotExplicitControlV1(api.state).personId ??
   (api.state as CoreState).playerId;
 
-/**
- * What a level's kit may use from the engine: the offices a person holds,
- * keeping an act on the record, what the player prepared, and whether an
- * act was already taken this year.
- */
-export const officeHost: OfficeActHost = {
-  officesOf: (api, personId) =>
-    servingTermsOf(api, personId).map((term) => term.officeId),
-  keep: (api, row) => keepAct(api, row),
-  prepared: (api, personId, actId) => preparedFor(api, personId, actId),
-  clearPrepared: (api, personId, actId) =>
-    table(api, "prepared").remove(`${personId}|${actId}`),
-  given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
-  lastGiven: (api, personId, kind, recordId) =>
-    officeActsOf(api, personId)
-      .filter(
-        (row) =>
-          row.kind === kind &&
-          (recordId === undefined || row.recordId === recordId),
-      )
-      .map((row) => row.date)
-      .sort()
-      .at(-1),
-};
-registerOfficeActs(localOfficeKit(officeHost));
-
 export function openOfficeDay(core: CoreState, worldSeed: string): void {
-  const providers = OFFICE_DAY_MODULE.offerProviders as Record<string, unknown>;
-  const handlers = OFFICE_DAY_MODULE.effectHandlers as Record<string, unknown>;
-  const reasons = OFFICE_DAY_MODULE.reasonProviders as Record<string, unknown>;
-  for (const kit of officeActKits()) {
-    Object.assign(reasons, kit.reasonProviders ?? {});
-    Object.assign(providers, kit.providers ?? {});
-    Object.assign(handlers, kit.handlers ?? {});
-  }
   if (core.modules.has(OFFICE_DAY_MODULE_ID)) return;
-  // The acts read their hours from the core's data, which is fixed when the
-  // core is made: a world that opens the office day is built on
-  // officeDayData, the one builder the played world uses.
-  const missing = officeActKits()
-    .flatMap((kit) => Object.keys(kit.parameters ?? {}))
-    .filter((key) => !(key in core.data.parameters));
-  if (missing.length)
-    throw new Error(
-      `The office day opened on a world built without officeDayData (missing ${missing.join(", ")}).`,
-    );
   registerModule(core, OFFICE_DAY_MODULE);
   const api = coreAPI(core);
   table(api, "world").put({
@@ -472,7 +479,7 @@ export function openingActs(api: CoreAPI): void {
           how: "own-choice",
           recordId: `${kind}:before-start`,
           position: null,
-          detail: "before the start",
+          detail: "before-start",
         },
         date,
       );
@@ -501,7 +508,7 @@ export function openingActs(api: CoreAPI): void {
         how: "own-choice",
         recordId: `state-of-the-city:${year - 1}`,
         position: null,
-        detail: "before the start",
+        detail: "before-start",
       },
       date,
     );
@@ -951,8 +958,8 @@ export function leaveMeeting(api: CoreAPI, meetingIdValue: string): void {
     how: "did",
     recordId: row.id,
     position: null,
-    // How many items were before the body when they came.
-    detail: String(row.agenda.length),
+    // Whether any items were before the body when they came ("0" keeps office.ts's empty-meeting check).
+    detail: row.agenda.length > 0 ? "attend:items" : "0",
   });
   releaseHeld(api, row.id);
 }
@@ -982,17 +989,22 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   if (!seated && row.audience !== player) return;
   if (snapshotExplicitControlV1(api.state).personId !== player) return;
   const stops = stopsOf(api, player);
-  const ownBill = row.agenda.some((id) => billOf(api, id).sponsorId === player);
+  const hasVote = row.agenda.some(
+    (id) => !row.takenUp.includes(id) && billOf(api, id)?.status === "drafted",
+  );
+  const ownBill = row.agenda.some(
+    (id) => billOf(api, id)?.sponsorId === player,
+  );
   // A seat could decide a vote of a body this small (the seat count is the
   // body's own record); how the others lean is not read here, since the
   // player would learn the count from it.
   // stopgapId: SG-OFFICE-deciding-seats
   const deciding =
-    row.agenda.length > 0 && body.length <= officeDayParameter("decidingSeats");
+    hasVote && body.length <= officeDayParameter("decidingSeats");
   const present =
     !seated ||
-    stops["every-meeting"] === true ||
-    (ownBill && stops["own-bill-vote"] === true) ||
+    (hasVote && stops["every-meeting"] === true) ||
+    (ownBill && hasVote && stops["own-bill-vote"] === true) ||
     (deciding && stops["deciding-vote"] === true);
   if (!present) return;
   // A meeting whose hour the player's clock has passed can no longer hold
@@ -1636,7 +1648,7 @@ function deskOwnChoice(api: CoreAPI, billId: string): void {
     how: "own-choice",
     recordId: billId,
     position: lean,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
   });
   executiveDecision(api, billId, sign);
 }
@@ -1683,7 +1695,7 @@ export function decideDesk(
     how: "did",
     recordId: billId,
     position: null,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
     ...(reason
       ? { reason: reason.key, reasonRecordIds: [...reason.recordIds] }
       : {}),
@@ -1723,7 +1735,7 @@ export function decideDeskItems(
     how: "did",
     recordId: billId,
     position: null,
-    detail: JSON.stringify(itemIndices),
+    detail: "item-veto:yes",
   });
   releaseHeld(api, deskStopId(billId));
   return decided;
@@ -2020,9 +2032,39 @@ function payStipends(api: CoreAPI): void {
 
 /** The office jobs a person holds now. */
 export function officeJobsOf(api: CoreAPI, personId: string): OfficeJobRow[] {
-  return table(api, "officeJobs").query("byPerson", [
+  const local = table(api, "officeJobs").query("byPerson", [
     personId,
   ]) as unknown as OfficeJobRow[];
+  const pay = officialPayOf(api, personId);
+  if (!pay) return local;
+  const seen = new Set(local.map((row) => row.officeId));
+  const extra: OfficeJobRow[] = [];
+  const jobs = (api.state as CoreState).jobs;
+  const payJob = jobs.get(pay.jobId);
+  const fullTime = pay.jobId.startsWith("job:office:");
+  const weeklyHours = payJob ? Math.round(payJob.hoursDaily * 5) : 0;
+  for (const term of servingTermsOf(api, personId)) {
+    const office = officeById(api, term.officeId);
+    if (!office || seen.has(office.id)) continue;
+    if (office.level !== "state" && office.level !== "federal") continue;
+    seen.add(office.id);
+    extra.push({
+      id: term.id,
+      personId,
+      officeId: office.id,
+      seatId: term.seatId,
+      title: office.title,
+      annualMinor: pay.annualMinor,
+      weeklyHours,
+      fullTime,
+      payerId: pay.payerId,
+      jobId: pay.jobId,
+      paidFrom: pay.paidFrom,
+      endedOn: pay.endedOn,
+      citation: pay.citation,
+    });
+  }
+  return extra.length ? [...local, ...extra] : local;
 }
 
 // ---- What the player prepares for an act -------------------------------

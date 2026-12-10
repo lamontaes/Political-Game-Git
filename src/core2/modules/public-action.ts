@@ -38,17 +38,20 @@ import {
   INTEREST_GROUPS_MODULE_ID,
   foundMovement,
   movementGroupId,
-} from "./elections";
-import { groupDraw, joinsGroup } from "./elections";
+  groupDraw,
+  interestGroupOf,
+  joinsGroup,
+} from "./interest-groups";
 import { leanedYes } from "../trait-decisions";
 import { makeCase } from "./speech";
-import { townSeats } from "./offices";
+import { townSeats } from "../offices-reads";
 import { currentCloseness } from "../closeness";
 import { placeTermRead, termReadPlaces, type AreaRead } from "./laws";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 import type { ModuleRow } from "../module-data";
 import { ageOnDate } from "../kernel/dates";
 import { allCountedSeekers, allSeekers } from "../jobs-reads";
+import { sleepHoursFor } from "../work-reads";
 import data from "../data/public-action/actions.json" with { type: "json" };
 
 export const PUBLIC_ACTION_MODULE_ID = "core2-public-action-v1";
@@ -344,14 +347,17 @@ export function joinCase(
   return {
     toward: Math.min(1, level) * pull,
     touches: rule.touches !== "residents",
-    cost: strikes ? 0 : Math.min(1, weeklyMinutes / wakingWeekMinutes(api)),
+    cost: strikes
+      ? 0
+      : Math.min(1, weeklyMinutes / wakingWeekMinutes(api, weeklyMinutes)),
   };
 }
 
-/** The minutes a week a person is awake: the day's hours less the sleep the work engine keeps back, times seven. */
-function wakingWeekMinutes(api: CoreAPI): number {
-  const work = api.state.data.work;
-  const sleep = work ? api.parameter(work.sleepReserveParameter) : 0;
+/** The minutes a week a person is awake: the day's hours less the sleep their week of work allows (`sleepHoursFor`), times seven. */
+function wakingWeekMinutes(api: CoreAPI, weeklyWorkMinutes: number): number {
+  const sleep = api.state.data.work
+    ? sleepHoursFor(api.state.data.parameters, weeklyWorkMinutes)
+    : 0;
   return (
     (api.parameter("hoursPerDay") - sleep) *
     api.parameter("minutesPerHour") *
@@ -769,10 +775,10 @@ function standMovement(
 ): void {
   const core = api.state as CoreState;
   if (!core.modules.has(INTEREST_GROUPS_MODULE_ID)) return;
-  const standing = api
-    .moduleState(INTEREST_GROUPS_MODULE_ID)
-    .table("groups")
-    .get(movementGroupId(action.placeId, question));
+  const standing = interestGroupOf(
+    api,
+    movementGroupId(action.placeId, question),
+  );
   const organizerId = standing
     ? undefined
     : organizerOf(api, action, participants);

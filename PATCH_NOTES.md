@@ -296,6 +296,105 @@ Repaired after an independent audit, before review:
 - A promise can only be conditioned on something the game can actually settle.
   One condition on the list could never come true and is gone.
 
+## PRE-ALPHA 0.115.2
+
+_Released December 1, 2026._
+
+### Improved
+
+- **A department head's visit about a budget cut now weighs the cut by how much
+  of the line it took.** A sliver off a budget line, the cut a passed budget
+  bill or the adopted budget makes, is a small moment for the department head
+  and a deep cut a whole one, on a sliding scale, instead of every cut weighing
+  the same.
+
+### Fixed
+
+- **After a lost race, someone from home or the party calls, even when nobody
+  worked the campaign.** When you lose a race and nobody volunteered or gave
+  money to your campaign, the call about the loss now comes from an adult in
+  your household, or failing that from the chair of the party you ran with.
+  Before, a small council race with no volunteers had no one to cast, so the
+  scene never played.
+
+- **A department head argues a budget cut with the mayor in words again.** When
+  a mayor cuts a budget line, the head of the department it pays for now comes
+  to say what the cut means. They name the line, the dollars and the share cut,
+  and how long they have held the post. The mayor can agree to take it back to
+  the council, refuse, offer half back, or ask what the department would stop
+  doing, and the head answers each. Before, the scene had no words at all, so it
+  never played.
+
+- **People out of work find their next job at a realistic pace, so a town's
+  out-of-work rate no longer climbs all through the first year.** People out of
+  work find their next job at different speeds: a household days from the rent
+  searches up to twice as hard as one with a year of money, so a town's
+  out-of-work rate no longer climbs through the first year at the larger and
+  middle-sized towns (Lake Arrowhead, Maine now ends its first year near 6
+  percent instead of 10). A search that reached its mark with no regional job to
+  take it keeps its progress. check-changes: this change loosens no check.
+
+- **A business that has closed no longer keeps job openings posted.** A business
+  that has closed no longer keeps work posted: its openings are withdrawn, so a
+  town's open-position count stops including jobs at firms that are gone and the
+  weekly matching stops trying to fill them. check-changes: this change loosens
+  no check.
+
+- **A world candidate's evening at the doors is kept as a message even when the
+  people who opened were counted residents.** When a world candidate (not the
+  player) walks the doors and the households that open are the town's counted
+  residents, the evening's message is now kept with those residents counted
+  beside any named people who heard it. Before, a message was kept only when a
+  named person witnessed it, so a candidate whose doors opened only to counted
+  residents left no message for a rival to hear of.
+
+- **A sitting member of a body can no longer run for a second seat on it.** A
+  person never holds two seats on one body. A sitting council or board member
+  may file only for their own seat, for re-election; where a body's seats are
+  elected at large, the seats up on one day are one race, so a member whose seat
+  is in it stands in it. Before, a member serving one seat could file for a
+  different seat of the same body and win it too. The filing counter no longer
+  offers such a race, and the clerk's check refuses it for everyone, officials
+  and the player alike.
+
+- **Guam's villages and the Northern Marianas' municipalities now have a
+  government, a budget and a payer for their council and mayor** A town in Guam
+  or the Northern Marianas opened with no government of its own: the budgets
+  engine looked its units up by the place's Census code, which an island place's
+  key is not, so its council and mayor had no payer and no office job, and its
+  departments no treasury. The town's own record now names its units, the
+  municipality opens with a government and a budget in force (the area's own
+  local aid a resident over the residents of every village the municipality
+  governs, taken as its revenue and spent on its administration, a registered
+  estimate, so its treasury meets its payroll), and its council and mayor are
+  paid from that treasury. Every mainland place opens exactly as before.
+
+- **A relative's move into the county names the children who came with them the
+  same way whichever card is opened first.** When two parents who live elsewhere
+  share a young child, the move record of the one whose card was opened first no
+  longer depends on whether the other's was opened: both read the other's
+  arrival from the same rule, and the child comes with the parent who arrived
+  first (ties by id). Before, the first card opened named no children and the
+  second named them, so one world wrote two different histories.
+
+- **A rival's name no longer breaks before an apostrophe in a talk.** In the
+  call after a lost race, a line like "the morning papers won't wait for Heather
+  Newman's statement" used to carry the rival's job inside the possessive
+  ("Heather Newman, a member of the Smyrna Town Council,'s statement"). It now
+  says the name alone there.
+
+### Changed
+
+- **A scene's reply set no longer offers a reply that leaves, deflects or
+  stalls; leaving is the screen's own Leave control.** The leave, deflect and
+  stall replies are gone from every scene with a purpose, from the arcs, the arc
+  variants, the situation roles, the veto, charge and acquittal answers, and the
+  recall answers. A reply set holds as many replies as its arc has stances for,
+  one to four, and a scene is skipped only when none of its replies can be
+  worded. At the same scene-talk fixture, the scenes composed stay at 162 and 60
+  and the skipped stay at 89; no reply of those three moves is offered where
+  885, 146 and 73 were.
+
 ## PRE-ALPHA 0.115.1
 
 _Released November 28, 2026._

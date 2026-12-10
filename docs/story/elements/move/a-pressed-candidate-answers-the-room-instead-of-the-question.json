@@ -1,0 +1,31 @@
+{
+  "id": "a-pressed-candidate-answers-the-room-instead-of-the-question",
+  "kind": "move",
+  "summary": "A candidate who has been challenged turns to the crowd, points to their own record or turnout, and says the room can decide.",
+  "realLife": "A candidate attacked for skipping forums answered with his own count of appearances at events and said the others had been absent. Another pressed on stage kept citing energy and momentum instead of answering.",
+  "sources": [
+    "https://adn.com/politics/the-trail/2018/09/21/campaign-notebook-begich-and-walker-blast-dunleavy-for-absences-from-forums-dunleavy-fires-back",
+    "https://www.wlrn.org/government-politics/2026-09-21/gop-lt-gov-candidate-bryan-avila-avoids-comment-on-claim-trumps-gone-too-far-on-deportations"
+  ],
+  "fits": ["campaign", "speeches", "news"],
+  "slots": ["{opponent}", "{crowd}", "{place}"],
+  "gates": ["A candidate has been challenged in public by a rival."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the challenge as a recorded moment and the candidate's own appearance record.",
+  "turns": [
+    {
+      "turn": "room-sides-with-them",
+      "what": "The crowd cheers and the challenge loses force.",
+      "pulledBy": "The candidate has local standing and the room is friendly.",
+      "writesBack": "Their standing in the crowd rises."
+    },
+    {
+      "turn": "room-wants-an-answer",
+      "what": "The crowd grows impatient with the deflection.",
+      "pulledBy": "The question is one the crowd cares about.",
+      "writesBack": "The rival's point carries and the paper reports it."
+    }
+  ]
+}

@@ -33,6 +33,8 @@ checked:
 
 **Waits on.** Nothing.
 
-**Files.** src/director/speech-outline.ts, data/english/parts/opening-speech.json, src/director/speech-outline.test.ts
+**Files.** src/director/speech-outline.ts, data/english/parts/outline.json, tests/src/director/speech-outline.test.ts
 
 **Notes.** Filed by the Speeches builder (D) from the Words lead's round 6 read of #9074.
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

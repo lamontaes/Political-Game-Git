@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:31:35.112Z
 
 **Rules.** Screen to mock: the screen uses the shared kit parts (plate, tray, tab rail, member card, pager, split screen), never a one-off renderer. No hand-written player text: how your views fit a party is said in the controls' words, never a figure. Replace, never layer: the grid of party rows is deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, the parties-map browser check finds the map, its legend and officeholder face cards, and the party browser check joins a party from the Parties tab and sees the membership with how the views fit in words, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-parties-rail-roster/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, the parties-map browser check finds the map, its legend and officeholder face cards, and the party browser check joins a party from the Parties tab and sees the membership with how the views fit in words, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-parties-rail-roster/` (removed).
 
 **Time box.** 1 hour, Opus (CTO).
 
@@ -27,6 +27,6 @@ claimed-at: 2026-10-30T02:31:35.112Z
 
 **Screenshot.** Parties at 1440 by 900 from a drawn place.
 
-**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/data/controls.json, src/bench/parties-map.browser.mjs, src/bench/party.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/data/controls.json, src/bench/parties-map.browser.mjs, tests/src/bench/party.browser.mjs
 
 **Notes.** Filed by the CTO, Oct 30 02:50, the seventh screen of the menu redesign. Read: OWNER-DECISIONS Oct 29 22:45 and 23:00; searched the pool: parties screen, join party (no twin).

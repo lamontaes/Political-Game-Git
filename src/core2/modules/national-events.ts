@@ -1,78 +1,101 @@
 /**
  * What happens in the rest of the country, as results (Nation, Nov 8, 2026).
- * Natural hazards come from real recorded history keyed by place and season,
- * as world generation and not dice (owner, Oct 9, 1:55 p.m.,
- * docs/design/list-pick-inventory.md; CTO, Nov 8, 12:21 on #7365). FEMA's
- * declarations are the record, through October 9, 2026 (owner, Oct 16: both
- * FEMA's records and the world's own conditions; after the records end the
- * game keeps making its own weather). While the world's dates fall inside the
- * record, a game month has the real disasters of that month on their real
- * days, in the state each reached, with the counties it declared. After it, a
- * month's disasters come from the climate's hazard levels (the effect map's
- * `stateHazardRate`: each state's recorded declarations by hazard and season,
- * moved only by the warming, which moves only with the carbon laws): each
- * state and hazard keeps its exposure, the expected disasters so far, and a
- * disaster happens the month it has built up a whole one. Nothing is drawn
- * and nothing is typed; the same laws give the same disasters, and a world
- * with other laws differs by its exposures. The disaster's detail is a
- * recorded disaster of that state and hazard taken in turn
- * (SG-NATION-hazard-replay). Each disaster is one
- * result row on its day and a public `national.disaster` record for
+ * Every disaster is the world's own, at every date: no real declaration is
+ * replayed (owner, Dec 7, 2026: "simulated disasters replace the real FEMA
+ * ones"). Each county keeps its exposure to each hazard, the disasters its
+ * hazard record gives month by month (the effect map's `hazardRate`: how
+ * often the hazard has struck it by season, its geography, moved only by the
+ * warming, which moves only with the carbon laws). A world opens with each
+ * state and hazard's counties a fraction of a disaster along, its own (the
+ * generation of the world's start, from its seed). A disaster begins in a
+ * state the month one of its counties has built up a whole one more than has
+ * struck it, on the day it crossed; it reaches every county of the state whose
+ * own exposure then holds at least `countyReachExposure` of one, and each
+ * county it reaches has had one more. Nothing is drawn and nothing is typed;
+ * the same laws give the same disasters, and a world with other laws differs
+ * by its exposures. The homes it damaged are the struck counties' people (the
+ * world's regions) times the hazard's homes damaged per resident, each county's
+ * times how hard it hits there (`hazardIntensity`, its hazard record for the
+ * month), moved by the warming (src/core2/data/disasters/damage.json). Each disaster is one result
+ * row on its day and a public `national.disaster` record for
  * national:<state>. The town's own disaster stays the disasters engine's
- * (`hazard.disaster`). Damage, aid, a declaration, the counties and the
- * households are built on open from the engines that hold the housing stock,
- * building codes and budgets in force (stopgap
- * SG-NATION-disaster-damage-from-causes).
+ * (`hazard.disaster`). Its aid is built on open from the world's own homes and
+ * the federal cost share in force.
  */
 import { NATIONAL_DISASTER } from "../national-disaster-event";
-import declarations from "../data/disasters/declarations.json" with { type: "json" };
-import assistance from "../data/disasters/assistance.json" with { type: "json" };
-import households from "../data/disasters/households.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
-import { registerModule } from "../state";
 import { seededUnit } from "../seeded";
-import { hazardOfIncident, stateHazardRate, type Hazard } from "./climate";
+import {
+  countiesWithHazards,
+  hazardFactor,
+  hazardIntensity,
+  recordedHazardRate,
+} from "./climate";
+import { lawInForce, LAWS_MODULE_ID } from "./laws-reads";
+import { ownedHomes } from "../housing-reads";
+import { COUNTY_REGION, REGIONS } from "../regional-model";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 
 import {
+  COUNTY_REACH_EXPOSURE,
+  crossingDay,
+  DISASTER_HAZARDS,
   NATIONAL_EVENTS_MODULE_ID,
   STATE_POPULATION,
   disasterJobsLossShare,
-  recordedFor,
-  recordedHistory,
+  federalPublicShare,
+  hazardDamage,
+  incidentTypeOf,
   type NationalEventRow,
-  type Recorded,
 } from "../national-disaster-record";
 export { NATIONAL_DISASTER, NATIONAL_EVENTS_MODULE_ID, disasterJobsLossShare };
 export type { NationalEventRow };
 const RUN_KIND = "national-events";
 const DUE_KIND = "national-event-due";
+const STATES_SHARE_DISASTER_COSTS =
+  "us-federal-positions:emergencies.states-share-disaster-costs";
+const COUNTY_PEOPLE_STOPGAP = "SG-NATION-county-people-from-region";
+const HOME_VALUE_STOPGAP = "SG-NATION-disaster-home-value-from-town";
+const INTENSITY_STOPGAP = "SG-NATION-disaster-intensity";
 const monthOf = (date: string) => date.slice(0, "YYYY-MM".length);
 /** The month after the one a date falls in. */
 const monthAfter = (date: string) =>
   addDays(makeIsoDate(`${monthOf(date)}-01`), 32).slice(0, "YYYY-MM".length);
-/** What a national disaster did, read from FEMA's record when someone opens it (never kept). */
+/** What a national disaster did, built from the world when someone opens it (never kept). */
 export interface NationalDisasterDetail {
   readonly disasterNumber: number;
   readonly title: string;
   readonly incidentType: string;
-  /** The FEMA county codes declared in the state. */
+  /** The county codes it reached in the state. */
   readonly counties: readonly string[];
-  /** Federal Public Assistance obligated to the counties' governments and towns, cents. */
+  /** Federal aid for the public repair cost, to the counties' governments and towns, cents. */
   readonly publicAssistanceMinor: number;
-  /** Individuals and Households Program assistance approved for the households, cents. */
+  /** Aid to the households whose homes it damaged, cents. */
   readonly householdAssistanceMinor: number;
-  /** Homes FEMA inspected as damaged. */
+  /** Homes it damaged. */
   readonly homesDamaged: number;
 }
 
 /**
- * The detail of a national disaster, built on open from FEMA's record: the
- * counties it declared and, summed over them, the federal aid obligated and
- * the household aid and damaged homes FEMA recorded. Nothing here is kept,
- * and nothing is paid (stopgap SG-NATION-disaster-damage-from-causes: for a
- * disaster past the record the damage should come from the housing stock,
- * building codes and budgets in force).
+ * What a home is worth in the world: the mean value of the owned homes the
+ * housing engine holds in the played town today (other states' homes are not
+ * kept; stopgap SG-NATION-disaster-home-value-from-town). Zero where the
+ * world keeps no owned home.
+ */
+function worldHomeValueMinor(api: CoreAPI): number {
+  const homes = ownedHomes(api);
+  if (!homes.length) return 0;
+  api.stopgap(HOME_VALUE_STOPGAP);
+  return homes.reduce((n, home) => n + home.valueMinor, 0) / homes.length;
+}
+
+/**
+ * The detail of a national disaster, built on open from the world: the
+ * counties it reached and the homes it damaged (on its row), each home's
+ * repairs a share of what a home is worth in the world, the households' aid
+ * and the public repair cost per dollar of that damage, and the federal share
+ * of the public cost under the law in force. Nothing here is kept, and
+ * nothing is paid here (the outside budgets engine books the aid).
  */
 export function nationalDisasterDetail(
   api: CoreAPI,
@@ -85,39 +108,29 @@ export function nationalDisasterDetail(
     .table("events")
     .get(eventId) as unknown as NationalEventRow | undefined;
   if (!row) return undefined;
-  const recorded = recordedFor(row.stateKey, row.disasterNumber);
-  const counties = recorded?.countyCodes ?? [];
-  const aid = assistance.byCountyDisaster as unknown as Record<
-    string,
-    { county: number; towns: Record<string, number> }
-  >;
-  const homes = households.byCountyDisaster as unknown as Record<
-    string,
-    Record<string, [number, number, number]>
-  >;
-  let publicAssistanceMinor = 0;
-  let householdAssistanceMinor = 0;
-  let homesDamaged = 0;
-  for (const code of counties) {
-    const key = `${code}|${row.disasterNumber}`;
-    const a = aid[key];
-    if (a)
-      publicAssistanceMinor +=
-        a.county + Object.values(a.towns).reduce((n, v) => n + v, 0);
-    for (const t of Object.values(homes[key] ?? {})) {
-      householdAssistanceMinor += t[0];
-      homesDamaged += t[2];
-    }
-  }
+  const damage = hazardDamage(row.hazard);
+  const repairs = damage
+    ? row.damagedHomes *
+      (row.homeValueMinor ?? worldHomeValueMinor(api)) *
+      damage.repairShareOfValue.value
+    : 0;
+  const statesShare =
+    api.state.modules.has(LAWS_MODULE_ID) &&
+    lawInForce(api, STATES_SHARE_DISASTER_COSTS).value === 1;
   return {
     disasterNumber: row.disasterNumber,
-    title:
-      (declarations.titles as Record<string, string>)[row.disasterNumber] ?? "",
+    title: row.incidentType,
     incidentType: row.incidentType,
-    counties,
-    publicAssistanceMinor,
-    householdAssistanceMinor,
-    homesDamaged,
+    counties: row.countyCodes,
+    publicAssistanceMinor: Math.round(
+      repairs *
+        (damage?.publicCostPerRepairDollar.value ?? 0) *
+        federalPublicShare(api, statesShare),
+    ),
+    householdAssistanceMinor: Math.round(
+      repairs * (damage?.householdAidPerRepairDollar.value ?? 0),
+    ),
+    homesDamaged: row.damagedHomes,
   };
 }
 
@@ -133,34 +146,39 @@ export function nationalEvents(api: CoreAPI): readonly NationalEventRow[] {
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }
 
-let templateLists: Map<string, Recorded[]> | undefined;
-/** FEMA's recorded disasters of a state and hazard, oldest first: the detail a generated disaster takes in turn. */
-function templatesFor(stateKey: string, hazard: Hazard): Recorded[] {
-  if (!templateLists) {
-    templateLists = new Map();
-    for (const month of [...recordedHistory().keys()].sort())
-      for (const one of recordedHistory().get(month)!) {
-        const kind = hazardOfIncident(one.incidentType);
-        if (!kind) continue;
-        const key = `${one.stateKey}|${kind}`;
-        templateLists.set(key, [...(templateLists.get(key) ?? []), one]);
-      }
-  }
-  return templateLists.get(`${stateKey}|${hazard}`) ?? [];
+/**
+ * The people of a county in the world: its region's people shared evenly over
+ * the region's counties (the world keeps people by region, not by county;
+ * stopgap SG-NATION-county-people-from-region).
+ */
+const REGION_BY_ID = new Map(REGIONS.map((region) => [region.id, region]));
+function countyPeople(county: string): number {
+  const region = REGION_BY_ID.get(
+    (COUNTY_REGION as Record<string, string>)[county] ?? "",
+  );
+  return region && region.counties.length
+    ? region.population / region.counties.length
+    : 0;
 }
 
-/** The hazards a generated disaster comes from (heat and drought have no recorded history yet). */
-const GENERATED_HAZARDS: readonly Hazard[] = ["flood", "storm", "wildfire"];
+/** The people of a state in the world: its regions' people. */
+function statePeople(usps: string): number {
+  return REGIONS.filter((region) => region.stateUsps === usps).reduce(
+    (n, region) => n + region.population,
+    0,
+  );
+}
 
 interface Exposure {
   readonly id: string;
   readonly stateKey: string;
-  readonly hazard: Hazard;
-  /** Disasters expected so far, summed month by month from the climate's rates. */
-  readonly expected: number;
-  /** Disasters that have happened of them. */
-  readonly fired: number;
+  readonly hazard: DisasterHazardName;
+  /** Each county's disasters expected so far, summed month by month from the climate's rates, and the disasters that have reached it. */
+  readonly counties: Readonly<Record<string, readonly [number, number]>>;
+  /** Disasters that have begun in the state from this hazard. */
+  readonly made: number;
 }
+type DisasterHazardName = (typeof DISASTER_HAZARDS)[number];
 
 const lastDayOf = (month: string) =>
   Number(
@@ -177,83 +195,166 @@ function putEvent(api: CoreAPI, row: NationalEventRow, citation: string): void {
     key: `${DUE_KIND}:${row.id}`,
     date: row.date,
     kind: DUE_KIND,
-    source: { tag: "SOURCED", asOf: api.state.date, citation },
+    source: {
+      tag: "ESTIMATED",
+      asOf: api.state.date,
+      citation,
+      estimatedFrom:
+        "The state's counties' hazard exposure, built month by month from their hazard records and the climate's level.",
+    },
     sourceRecordIds: [row.id],
   });
 }
 
-/** The month's calendar: the disasters the world's own hazard levels give (owner, Nov 16: "disasters come from each world's own risks"). */
-function generateMonth(api: CoreAPI, month: string): void {
-  generateFromLevels(api, month, lastDayOf(month));
+/** The world's next disaster number (the disasters it has made so far, plus one). */
+function nextNumber(api: CoreAPI): number {
+  const state = table(api, "state");
+  const row = state.get("national-events:state") as unknown as
+    { id: string; openedAt: string; made?: number } | undefined;
+  const made = (row?.made ?? 0) + 1;
+  state.put({
+    ...(row ?? { id: "national-events:state" }),
+    made,
+  } as unknown as { id: string });
+  return made;
 }
 
 /**
- * Each state's exposure to each hazard grows by the
- * disasters its counties' recorded declarations give this month, moved by the
- * climate's level for the hazard (`stateHazardRate`, counties declared per
- * disaster at the state's recorded mean). A disaster happens the month the
- * exposure first holds one more whole disaster than have happened.
+ * The month's calendar: the disasters the world's own hazard levels give
+ * (owner, Nov 16: "disasters come from each world's own risks"). Each
+ * county's exposure grows by its `hazardRate` for the month; a disaster begins
+ * in the state on the day its first county crossed a whole one more than has
+ * reached it, and reaches every county of the state holding at least
+ * `countyReachExposure` of one.
  */
-function generateFromLevels(api: CoreAPI, month: string, last: number): void {
+function generateMonth(api: CoreAPI, month: string): void {
   const today = api.state.date;
+  const last = lastDayOf(month);
   const exposures = table(api, "exposure");
   const monthNumber = Number(month.slice(5, 7));
   const states = [...new Set(Object.keys(STATE_POPULATION))].sort();
-  for (const stateKey of states)
-    for (const hazard of GENERATED_HAZARDS) {
-      const list = templatesFor(stateKey, hazard);
-      if (!list.length) continue;
-      const perDisaster =
-        list.reduce((n, one) => n + one.counties, 0) / list.length;
-      const rate =
-        stateHazardRate(
-          api,
-          stateKey.slice("US-".length),
-          hazard,
-          monthNumber,
-        ) / perDisaster;
+  for (const stateKey of states) {
+    const usps = stateKey.slice("US-".length);
+    const counties = countiesWithHazards(usps);
+    if (!counties.length) continue;
+    for (const hazard of DISASTER_HAZARDS) {
+      const factor = hazardFactor(api, hazard);
       const id = `exposure:${stateKey}:${hazard}`;
-      // A world opens with a fraction of a disaster already built up in each
-      // state and hazard, its own (the generation of the world's start, from
-      // its seed); the exposure then grows only with the climate's levels.
+      // A world opens with the state's counties a fraction of a disaster
+      // along, its own (the generation of the world's start, from its seed);
+      // the exposure then grows only with the climate's levels.
+      const start = seededUnit(
+        api.state.seed,
+        `exposure-start:${stateKey}:${hazard}`,
+      );
       const row = (exposures.get(id) as unknown as Exposure | undefined) ?? {
         id,
         stateKey,
         hazard,
-        expected: seededUnit(
-          api.state.seed,
-          `exposure-start:${stateKey}:${hazard}`,
-        ),
-        fired: 0,
+        counties: {},
+        made: 0,
       };
-      const expected = row.expected + rate;
-      const due = Math.floor(expected) - row.fired;
-      for (let i = 0; i < due; i++) {
-        const k = row.fired + i;
-        const one = list[k % list.length]!;
-        const date = `${month}-${String(Math.min(one.day, last)).padStart(2, "0")}`;
-        if (date <= today) continue;
-        putEvent(
-          api,
-          {
-            id: `national-event:disaster:${month}:${stateKey}:${hazard}:${k}`,
-            kind: "disaster",
-            date,
+      const next: Record<string, [number, number]> = {};
+      let firstDay = Infinity;
+      for (const county of counties) {
+        // The county's `hazardRate`: its record's rate times the climate's level.
+        const rate = recordedHazardRate(county, hazard, monthNumber) * factor;
+        const [before, fired] =
+          row.counties[county] ?? (rate > 0 ? [start, 0] : [0, 0]);
+        if (rate <= 0 && !row.counties[county]) continue;
+        const expected = before + rate;
+        next[county] = [expected, fired];
+        if (expected - fired >= 1)
+          firstDay = Math.min(
+            firstDay,
+            crossingDay(before, rate, fired + 1, last),
+          );
+      }
+      let made = row.made;
+      if (firstDay !== Infinity) {
+        const reached = Object.keys(next)
+          .filter(
+            (county) =>
+              next[county]![0] - next[county]![1] >= COUNTY_REACH_EXPOSURE,
+          )
+          .sort();
+        for (const county of reached) next[county]![1] += 1;
+        made += 1;
+        const date = `${month}-${String(firstDay).padStart(2, "0")}`;
+        if (date > today)
+          putDisaster(api, {
             stateKey,
-            counties: one.counties,
-            incidentType: one.incidentType,
-            disasterNumber: one.number,
+            usps,
             hazard,
-          },
-          `The climate's ${hazard} level in ${stateKey}: exposure ${expected.toFixed(3)} disasters, ${row.fired + due} have happened (detail: FEMA's recorded disaster ${one.number}).`,
-        );
+            month,
+            date,
+            reached,
+            k: made,
+          });
       }
       exposures.put({
         ...row,
-        expected,
-        fired: row.fired + Math.max(0, due),
+        counties: next,
+        made,
       } as unknown as { id: string });
     }
+  }
+}
+
+/** A disaster's row: the counties it reached, their people, and the homes it damaged. */
+function putDisaster(
+  api: CoreAPI,
+  at: {
+    stateKey: string;
+    usps: string;
+    hazard: DisasterHazardName;
+    month: string;
+    date: string;
+    reached: readonly string[];
+    k: number;
+  },
+): void {
+  api.stopgap(COUNTY_PEOPLE_STOPGAP);
+  api.stopgap(INTENSITY_STOPGAP);
+  const struckPopulation = at.reached.reduce(
+    (n, county) => n + countyPeople(county),
+    0,
+  );
+  // Each county it reached takes the hazard's damage per resident times how
+  // hard it hits there (its own hazard record for the month), by the warming.
+  const perResident =
+    (hazardDamage(at.hazard)?.damagedHomesPerResident.value ?? 0) *
+    hazardFactor(api, at.hazard);
+  const monthNumber = Number(at.month.slice(5, 7));
+  const damagedHomes = Math.round(
+    at.reached.reduce(
+      (n, county) =>
+        n +
+        countyPeople(county) *
+          perResident *
+          hazardIntensity(county, at.hazard, monthNumber),
+      0,
+    ),
+  );
+  const disasterNumber = nextNumber(api);
+  putEvent(
+    api,
+    {
+      id: `national-event:disaster:${at.month}:${at.stateKey}:${at.hazard}:${at.k}`,
+      kind: "disaster",
+      date: at.date,
+      stateKey: at.stateKey,
+      counties: at.reached.length,
+      incidentType: incidentTypeOf(at.hazard),
+      disasterNumber,
+      hazard: at.hazard,
+      countyCodes: at.reached,
+      struckPopulation: Math.round(struckPopulation),
+      statePopulation: Math.round(statePeople(at.usps)),
+      damagedHomes,
+    },
+    `The climate's ${at.hazard} level in ${at.stateKey}: ${at.reached.length} counties' exposure built up a whole disaster; ${damagedHomes} homes damaged of ${Math.round(struckPopulation)} people struck.`,
+  );
 }
 
 function emitDue(api: CoreAPI, id: string): void {
@@ -261,6 +362,11 @@ function emitDue(api: CoreAPI, id: string): void {
     NationalEventRow | undefined;
   if (!row) return;
   const today = api.state.date;
+  // The homes it damaged are valued the day it begins.
+  table(api, "events").put({
+    ...row,
+    homeValueMinor: Math.round(worldHomeValueMinor(api)),
+  } as unknown as { id: string });
   api.emit({
     id: row.id,
     date: today,
@@ -271,18 +377,18 @@ function emitDue(api: CoreAPI, id: string): void {
     // The national press reports it (the wire reads it at the nation level).
     news: true,
     source: {
-      tag: "SOURCED",
+      tag: "ESTIMATED",
       asOf: today,
-      citation: row.hazard
-        ? `The climate's ${row.hazard} level: a ${row.incidentType} disaster in ${row.stateKey}.`
-        : `FEMA's declarations: a recorded ${row.incidentType} disaster in ${row.stateKey} (owner, Oct 16, 2026).`,
+      citation: `The climate's ${row.hazard} level: a ${row.incidentType} disaster in ${row.stateKey}.`,
+      estimatedFrom: `${row.counties} counties' exposure to ${row.hazard} crossed a whole disaster; ${row.damagedHomes} homes damaged of ${row.struckPopulation} people there.`,
     },
     facts: {
       stateKey: row.stateKey,
       incidentType: row.incidentType,
       counties: String(row.counties),
       disasterNumber: String(row.disasterNumber),
-      ...(row.hazard ? { hazard: row.hazard } : {}),
+      hazard: row.hazard,
+      damagedHomes: String(row.damagedHomes),
     },
   });
 }
@@ -298,15 +404,16 @@ function schedule(api: CoreAPI): void {
     date: next,
     kind: RUN_KIND,
     source: {
-      tag: "SOURCED",
+      tag: "ESTIMATED",
       asOf: api.state.date,
-      citation: "FEMA's disaster declarations record.",
+      citation: "The climate's hazard levels and each county's hazard record.",
+      estimatedFrom: "Next month's run of the counties' hazard exposure.",
     },
     sourceRecordIds: ["national-events:state"],
   });
 }
 
-const NATIONAL_EVENTS_MODULE: CoreModule = {
+export const NATIONAL_EVENTS_MODULE: CoreModule = {
   id: NATIONAL_EVENTS_MODULE_ID,
   state: {
     schemaVersion: 1,
@@ -333,9 +440,3 @@ const NATIONAL_EVENTS_MODULE: CoreModule = {
     }
   },
 };
-
-/** Install the engine in a world. */
-export function openNationalEvents(core: CoreState): void {
-  if (!core.modules.has(NATIONAL_EVENTS_MODULE_ID))
-    registerModule(core, NATIONAL_EVENTS_MODULE);
-}

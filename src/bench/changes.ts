@@ -2,11 +2,11 @@
 // it reached, from the law-reach records. Read-only.
 import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
-import { reachedBy } from "../core2/law-reach/host";
+import { reachedBy } from "../core2/modules/laws";
 import { LAW_STATUTE, LAWS_MODULE_ID } from "../core2/modules/laws";
-import type { LawRowInput } from "../core2/laws-starting";
+import type { LawRowInput } from "../core2/laws-in-force";
 import type { CoreState } from "../core2/types";
-import { allLawRows, lawRowById } from "../core2/modules/laws-reads";
+import { allLawRows, lawChain, lawRowById } from "../core2/modules/laws-reads";
 
 // Engineering page size for the names shown per law, not a model value.
 const NAMED = 4;
@@ -33,8 +33,19 @@ function enactedAhead(core: CoreState) {
     }));
 }
 
+/**
+ * Only the laws that govern the player's place count as theirs: the nation-wide history also holds
+ * every other state's laws, which a law's page must not list as changes to the player's own.
+ */
 export function lawChanges(core: CoreState, personId: string) {
-  return { ahead: enactedAhead(core), took: lawsTook(core, personId) };
+  if (!core.modules.has(LAWS_MODULE_ID)) return { ahead: [], took: [] };
+  const here = new Set(
+    lawChain(coreAPI(core)).levels.map((level) => level.jurisdiction),
+  );
+  return {
+    ahead: enactedAhead(core).filter((c) => here.has(c.jurisdiction)),
+    took: lawsTook(core, personId).filter((c) => here.has(c.jurisdiction)),
+  };
 }
 
 function lawsTook(core: CoreState, personId: string) {

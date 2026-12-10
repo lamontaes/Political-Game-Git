@@ -61,42 +61,6 @@
   "maxWords": 30,
   "parts": [
     {
-      "key": "outline-call.charge.inaugural-most-of-what-i-have-to-say-today-is-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Most of what I have to say today is about {theme-name}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        }
-      ],
-      "after": ["hired", "oath", "report"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-practical",
-        "personality-v1:facet-meticulous"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-call.charge.inaugural-i-didn-t-run-to-keep-a-chair-warm-i-ran-because-of",
       "move": "charge",
       "kind": "spoken",
@@ -999,41 +963,6 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-call.charge.inaugural-when-i-asked-people-what-kept-them-up-at-night-they-told-me-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "When I asked people what kept them up at night, they told me about {theme-name}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"]
-        }
-      ],
-      "after": ["hired", "oath", "report"],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-tender-hearted"
-      ],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-call.charge.inaugural-i-came-here-to-get-one-thing-moving-first-and-that-s",
       "move": "charge",
       "kind": "spoken",
@@ -1338,44 +1267,6 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "elements": ["ask-of-listeners-comes-last"]
-    },
-    {
-      "key": "outline-call.charge.spoken-let-s-spend-the-first-stretch-of-this-term-where-the-trouble-is",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Let's spend the first stretch of this term where the trouble is: {theme-name}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["theme-name", "about"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["hired", "oath", "report"],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-analytical"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
     },
     {
       "key": "outline-call.call.spoken-i-won-t-pretend-everyone-backs-meet-the-doubters-halfway-and-listen-to",
@@ -1741,36 +1632,6 @@
         }
       ],
       "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["hard-year-names-the-trouble-first", "diagnosis-before-acts"]
-    },
-    {
-      "key": "outline-call.run.spoken-for-everything-on-the-shelf-has-cost-a-little-more-than-it-should-and",
-      "move": "run",
-      "kind": "spoken",
-      "text": "For {run-span}, everything on the shelf has cost a little more than it should, and families have felt it.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "run",
-          "tie": "record",
-          "requiresFacts": ["run-hard", "run-prices-ahead", "run-span"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-sincere"
-      ],
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
@@ -3656,43 +3517,6 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-call.disaster.spoken-people-the-hit-are-still-dealing-with-insurance-repairs-and-paperwork",
-      "move": "disaster",
-      "kind": "spoken",
-      "text": "People the {the-disaster} hit are still dealing with insurance, repairs and paperwork.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "disaster",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
       "key": "outline-call.disaster.spoken-many-towns-are-still-rebuilding-after-the-and-they-need-a-government-t",
       "move": "disaster",
       "kind": "spoken",
@@ -3886,13 +3710,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -3902,6 +3719,29 @@
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
+      "elements": ["parallel-run-of-to-those-addresses"]
+    },
+    {
+      "key": "outline-call.address-to.state-of-the-state-to-the-voters-in-who-backed-someone-else",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the voters in {realm-name} who backed someone else: you'll get the same hearing from my office as anyone, over {term-left}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "the CTO",
+      "date": "2026-12-09",
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
@@ -4111,13 +3951,13 @@
       "key": "outline-call.greeting.state-of-the-state-spoken-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}.",
+      "text": "Members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4204,13 +4044,6 @@
       "uses": [
         {
           "subject": "state-of-the-union",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
           "role": "blessing",
           "tie": "frame",
           "requiresFacts": [],
@@ -4850,13 +4683,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -4869,28 +4695,27 @@
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
-      "key": "outline-call.report.state-of-the-union-wages-in-this-country-have-been-climbing-for",
-      "move": "report",
+      "key": "outline-call.address-to.state-of-the-state-to-the-people-of-who-voted-for-the-other-party",
+      "move": "address-to",
       "kind": "spoken",
-      "text": "Wages in this country have been climbing for {run-span}.",
+      "text": "To the people of {realm-name} who voted for the other party: the next {term-left} are yours as much as mine.",
       "uses": [
         {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-pay-ahead", "run-span"],
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
           "excludesFacts": []
         }
       ],
-      "after": ["greeting"],
       "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-meticulous"
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
       ],
       "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
+      "author": "the CTO",
+      "date": "2026-12-09",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "outline-call.report.state-of-the-union-working-people-in-this-country-earn-more-today-than-ago",
@@ -5052,27 +4877,6 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-of-the-union-this-year-the-worst-disaster-to-hit-the-country-was-the",
-      "move": "report",
-      "kind": "spoken",
-      "text": "This year the worst disaster to hit the country was the {the-disaster}.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.report.state-of-the-union-families-across-the-country-are-still-recovering-from-the",
       "move": "report",
       "kind": "spoken",
@@ -5100,13 +4904,13 @@
       "key": "outline-call.greeting.state-of-the-state-thank-you-for-having-me-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Thank you for having me, members of the {body-word}.",
+      "text": "Thank you for having me, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -5189,13 +4993,13 @@
       "key": "outline-call.greeting.state-of-the-state-members-of-the-it-s-good-to-see-you",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}: it's good to see you.",
+      "text": "Members of the {realm-bare} {body-word}: it's good to see you.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -5525,13 +5329,13 @@
       "key": "outline-call.greeting.state-of-the-state-welcome-back-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Welcome back, members of the {body-word}.",
+      "text": "Welcome back, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -5784,16 +5588,16 @@
       "elements": ["ask-of-listeners-comes-last"]
     },
     {
-      "key": "outline-call.send-off.state-of-the-union-i-ll-write-to-the-chairs-of-the-committees-that-handle-this",
+      "key": "outline-call.send-off.state-of-the-union-within-the-week-i-ll-write-to-the-chairs-of-the-committees-t",
       "move": "send-off",
       "kind": "spoken",
-      "text": "I'll write to the chairs of the committees that would take up a bill to {to} this week.",
+      "text": "Within the week I'll write to the chairs of the committees that handle {said}.",
       "uses": [
         {
           "subject": "state-of-the-union",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
+          "requiresFacts": ["said", "told-theme"],
           "excludesFacts": []
         }
       ],
@@ -5810,13 +5614,13 @@
       "key": "outline-call.send-off.state-of-the-union-tomorrow-i-ll-ask-the-leaders-of-both-parties-in-congress-fo",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Tomorrow I'll ask the leaders of both parties in Congress for time to talk about whether to {to}.",
+      "text": "Tomorrow I'll ask the leaders of both parties in Congress for time to talk about {said}.",
       "uses": [
         {
           "subject": "state-of-the-union",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
+          "requiresFacts": ["said", "told-theme"],
           "excludesFacts": []
         }
       ],
@@ -5987,26 +5791,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-im-hopeful-about-realmname-and-id-like-to-say-why",
-      "move": "report",
-      "kind": "spoken",
-      "text": "I'm hopeful about {realm-name}, and I'd like to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "kind-hopeful"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-call.report.state-of-the-state-hope-is-an-easy-thing-to-ask-for-in-realmname",
       "move": "report",
       "kind": "spoken",
@@ -6017,26 +5801,6 @@
           "role": "report",
           "tie": "record",
           "requiresFacts": ["realm-name", "kind-hopeful"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
-      "key": "outline-call.report.state-of-the-state-realmname-is-in-a-hard-stretch-and-im-going-to",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{realm-name} is in a hard stretch, and I'm going to say so plainly.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "kind-crisis"],
           "excludesFacts": []
         }
       ],
@@ -6241,26 +6005,6 @@
           "role": "report",
           "tie": "record",
           "requiresFacts": ["realm-name", "belief"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
-      "key": "outline-call.report.state-of-the-state-realmname-has-a-law-on-the-books-that-this-years",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{realm-name} has a law on the books that this year's work comes back to.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "law-in-force"],
           "excludesFacts": []
         }
       ],
@@ -6535,26 +6279,6 @@
       "date": "2026-11-24",
       "after": ["greeting"],
       "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.sotu-nation-spent-the-year-answering-thedisaster-and-the-answer-isnt",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{nation} spent the year answering {the-disaster}, and the answer isn't finished.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"],
-      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "outline-call.report.sotu-these-have-been-hard-years-for-a-lot-of-people",
@@ -7112,26 +6836,6 @@
       "elements": ["point-opens-calling-back"]
     },
     {
-      "key": "outline-call.bridge.people-in-nation-have-had-runspan-of-things-going-their",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "People in {nation} have had {run-span} of things going their way, and I want to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-span", "nation"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["report", "charge"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
       "key": "outline-call.bridge.look-at-what-nation-did-over-runspan-and-you-will",
       "move": "bridge",
       "kind": "spoken",
@@ -7532,26 +7236,6 @@
       "elements": ["point-opens-calling-back"]
     },
     {
-      "key": "outline-call.bridge.people-in-realmname-had-more-to-work-with-this-year",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "People in {realm-name} had more to work with this year, and I want to say why.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["pay-better", "realm-name"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["report", "charge"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
       "key": "outline-call.bridge.money-went-further-for-people-in-realmname-this-year-and",
       "move": "bridge",
       "kind": "spoken",
@@ -7847,39 +7531,6 @@
       "move": "bridge",
       "kind": "spoken",
       "text": "Nothing about {theme-short} got easier this year, and I'd rather say so.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        }
-      ],
-      "after": [
-        "run",
-        "run-meaning",
-        "disaster",
-        "disaster-meaning",
-        "disaster-help"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
-      "key": "outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "What worries me most is {theme-short}, and I'll tell you why.",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -11666,26 +11317,6 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.oath.w2-the-oath-i-took-covers-the-people-in-nation-who",
-      "move": "oath",
-      "kind": "spoken",
-      "text": "The oath I took covers the people in {nation} who voted for me and the people who did not, in exactly the same words.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "oath",
-          "tie": "record",
-          "requiresFacts": ["took-oath", "nation", "elected-last-fall"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
       "key": "outline-call.oath.w2-the-oath-uses-plain-verbs-preserve-protect-and-defend-and",
       "move": "oath",
       "kind": "spoken",
@@ -11731,10 +11362,10 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.oath.w2-i-intend-to-be-judged-on-the-oath-for-every",
+      "key": "outline-call.oath.w2-i-took-the-oath-today-and-i-will-keep-it-every-day-of-the-ne",
       "move": "oath",
       "kind": "spoken",
-      "text": "I intend to be judged on the oath for every day of the next {term-left}, and on nothing softer.",
+      "text": "I took the oath today, and I will keep it every day of the next {term-left}.",
       "uses": [
         {
           "subject": "inaugural",
@@ -12163,26 +11794,6 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.report.w2-a-good-part-of-what-went-wrong-in-nation-this",
-      "move": "report",
-      "kind": "spoken",
-      "text": "A good part of what went wrong in {nation} this year is mine to own, and I own it.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "run-own"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
       "key": "outline-call.report.w2-the-year-went-sharply-for-nation-and-it-went-sharpest",
       "move": "report",
       "kind": "spoken",
@@ -12233,26 +11844,6 @@
           "role": "report",
           "tie": "record",
           "requiresFacts": ["nation", "context-years"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.report.w2-having-held-office-before-i-know-how-slowly-a-country",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Having held office before, I know how slowly a country like {nation} turns, and I would rather say it plainly.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "prior-office"],
           "excludesFacts": []
         }
       ],
@@ -12359,10 +11950,10 @@
       "date": "2026-11-24"
     },
     {
-      "key": "outline-call.send-off.w2-whatever-tomorrow-brings-nation-i-intend-to-meet-it-with",
+      "key": "outline-call.send-off.w2-whatever-tomorrow-brings-nation-i-ll-meet-it-with",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Whatever tomorrow brings {nation}, I intend to meet it with all of you.",
+      "text": "Whatever tomorrow brings {nation}, I'll meet it with all of you.",
       "uses": [
         {
           "subject": "state-of-the-union",

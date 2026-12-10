@@ -45,7 +45,7 @@ import {
 import { revenueGivenUp } from "../budgets-treasury";
 import { townConcernShare } from "./meetings";
 import { sessionPlaceKeys, sessionYear } from "../state-session-calendar";
-import { stateActEffectiveDate } from "./laws";
+import { openingQuestionLaw, stateActEffectiveDate } from "./laws";
 import { lawRowById } from "./laws-reads";
 import { leaderOf, presidingOfficer } from "./leadership";
 import { officialOf, officialStance } from "./officials";
@@ -59,7 +59,12 @@ import type {
 } from "../types";
 import { nextMeetingOf } from "../office-day-calendar";
 import { officeById } from "./offices";
-import { SITTING_SHARED_HOURS, type SittingDay } from "../sitting-closeness";
+import {
+  sittingHours,
+  sittingKnownTo,
+  sittingTogether,
+  type SittingDay,
+} from "../sitting-closeness";
 import {
   addDays,
   makeIsoDate,
@@ -93,7 +98,7 @@ import executiveSittings from "../data/legislature/executive-sittings.json" with
 import localExecutiveRules from "../../../data/research/gov/local-executive-introduction-2026.json" with { type: "json" };
 import { placeStateKey } from "../place-map";
 import { seededUnit } from "../seeded";
-import { countryStateMonth, countryStates } from "./macro";
+import { countryStateMonth } from "./macro";
 import type { OfficeLevel } from "./offices";
 import { partySide } from "./offices";
 import { decisionLean, termOfLean } from "../trait-decisions";
@@ -125,6 +130,7 @@ import {
   type Provision,
   type Sitting,
 } from "./legislature";
+import { allCountryStates } from "../macro-reads";
 
 /**
  * A local body's member filings can be held for the player's meeting: the
@@ -256,7 +262,16 @@ export const WORLD_LEGISLATING_MODULE: CoreModule = {
   // The chambers' and town bodies' calendars and seats, and the hours their
   // members have shared sitting together (read when two members' closeness is asked).
   sittingCalendar: SITTING_CALENDAR,
-  sharedHours: SITTING_SHARED_HOURS,
+  // Function declarations, so the field is whole while sitting-closeness.ts is still loading; the kind
+  // is the one its own half-life read uses (COLLEAGUE_KIND there).
+  sharedHours: {
+    hours: sittingHours,
+    known: {
+      kind: "coworker",
+      knownTo: sittingKnownTo,
+      together: sittingTogether,
+    },
+  },
   id: WORLD_LEGISLATING_MODULE_ID,
   // The hours a town body's meetings take from its members' days.
   officeTime: townMeetingHoursToday,
@@ -521,8 +536,8 @@ const BORDERS = (
  * How the states that border a state stand on a change to a question: the
  * share with the law the change would make, less the share with the law it
  * would unmake, from -1 to 1 (0 for a body that is not a state's, or a
- * question the neighbors' research does not answer). A neighbor's law is its
- * researched starting law: only the town's state legislates in a played
+ * question no neighbor's legislature has voted). A neighbor's law is what the
+ * world's own century left it: only the town's state legislates in a played
  * world, so no neighbor's own acts are recorded.
  */
 export function neighborPull(
@@ -534,17 +549,16 @@ export function neighborPull(
   const neighbors = (
     BORDERS[jurisdiction.replace(/^US-/, "")]?.borders ?? []
   ).map((usps) => `US-${usps}`);
-  const answers = POLICY_QUESTIONS[question]?.answers;
-  if (!neighbors.length || !answers) return 0;
+  if (!neighbors.length || !POLICY_QUESTIONS[question]) return 0;
   let net = 0,
     counted = 0;
   for (const state of neighbors) {
-    const answer = answers[state]?.answer;
-    if (answer !== "yes" && answer !== "no") continue;
+    const law = openingQuestionLaw(api.state.seed, state, question);
+    if (law === undefined) continue;
     // stopgapId: SG-LAWS-neighbor-law-starting
     api.stopgap("SG-LAWS-neighbor-law-starting");
     counted += 1;
-    net += (answer === "yes" ? 1 : -1) * direction;
+    net += (law === 1 ? 1 : -1) * direction;
   }
   return counted ? net / counted : 0;
 }
@@ -1900,7 +1914,7 @@ function stateFigures(
   jurisdiction: string,
 ): Record<string, number> | null {
   if (!api.state.modules.has("macro")) return null;
-  const state = countryStates(api).find((row) => row.key === jurisdiction);
+  const state = allCountryStates(api).find((row) => row.key === jurisdiction);
   const month = api.moduleState("macro").table("state").get("macro:state") as
     { latestMonth?: string } | undefined;
   const now =

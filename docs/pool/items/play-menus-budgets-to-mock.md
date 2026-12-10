@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:46:20.621Z
 
 **Rules.** Screen to mock: the screen follows the Nov 5 menu look and the shared kit parts (plate, plate row, the one chart part), never a one-off renderer. One engine per mechanic: one helper writes a record's capitalized name (`properName`), and the duplicate `readable` is deleted. No hand-written player text: every label comes from the controls words and every amount is rounded.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, Budgets shows the government's year and total in large type, the revenue and spending as rings with each of the largest lines' amounts and the rest as Other, and the treasury's books, with every amount rounded and nothing scrolling; the words test proves "COUNTY OF CARBON" reads "County of Carbon"; screenshots beside the mock land in `docs/play-first/shots/play-menus-budgets-to-mock/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, Budgets shows the government's year and total in large type, the revenue and spending as rings with each of the largest lines' amounts and the rest as Other, and the treasury's books, with every amount rounded and nothing scrolling; the words test proves "COUNTY OF CARBON" reads "County of Carbon"; screenshots beside the mock land in `docs/play-first/shots/play-menus-budgets-to-mock/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 
@@ -27,7 +27,7 @@ claimed-at: 2026-10-30T02:46:20.621Z
 
 **Screenshot.** Budgets at 1440 by 900 from a drawn place, beside the mock.
 
-**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/chart.mjs, src/bench/ui/plate.mjs, src/bench/data/controls.json, src/director/words.ts, src/bench/government.ts, src/bench/government-bodies.ts, src/bench/budgets.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/chart.mjs, src/bench/ui/plate.mjs, src/bench/data/controls.json, src/director/words.ts, src/bench/government.ts, src/bench/government-bodies.ts, tests/src/bench/budgets.browser.mjs
 
 **Notes.** Filed by the CTO, Oct 30 03:25, the eighth screen of the menu redesign. Review: words (src/director/words.ts). Read: OWNER-DECISIONS Oct 29 22:45 and 23:00 (bars that count records are not the no-meter ruling); searched the pool: budget screen, properName (no twin).
 

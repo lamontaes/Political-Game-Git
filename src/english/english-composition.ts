@@ -1,10 +1,5 @@
 import { tagEngineText } from "./runtime-text-origin";
 import { calibratedVariants, type CalibrationTable } from "./calibration";
-import {
-  heldByGrades,
-  PART_GRADES,
-  type PartGradeLedger,
-} from "./english-grades";
 import type { EntityId } from "../core2/kernel/brands";
 
 /** The lines of a relationship a speaker reads the listener on. */
@@ -169,8 +164,6 @@ export interface CompositionContext {
    * recorded means none earned.
    */
   readonly addressesGiven?: number;
-  /** The owner's grades; a part they held back is not chosen. */
-  readonly partGrades?: PartGradeLedger;
   /**
    * The speaker's trait levels (-2 to 2). With the calibration table
    * (`calibration.ts`) they move how long a line the speaker favors; they
@@ -295,17 +288,6 @@ export function composeGroundedLine(
         reasons.push(`${part}/${variant.key}: ${blocked.join(", ")}`);
       return blocked.length === 0;
     });
-    // Prefer parts the owner has not held back, then parts this speaker has
-    // not used with the player lately. A held or recent part is said only
-    // when nothing else can say the line, because a conversation that
-    // cannot word its reply cannot go on.
-    const unheld = conditioned.filter(
-      (variant) =>
-        !heldByGrades(
-          `${bankKey}:${part}:${variant.key}`,
-          context.partGrades ?? PART_GRADES,
-        ),
-    );
     // A wording never said comes first; when every fitting one has been
     // said, the one said longest ago (no dice: the record decides).
     const saidAt = (variant: LinePartVariant) =>
@@ -323,10 +305,10 @@ export function composeGroundedLine(
         .sort((a, b) => a - b)
         .map((at) => said.filter((variant) => saidAt(variant) === at));
     };
+    // Prefer a wording this speaker has not used with the player lately; a
+    // recent one is said only when nothing else can say the line, because a
+    // conversation that cannot word its reply cannot go on.
     const tiers = [
-      unheld.filter(isFresh),
-      ...byAge(unheld),
-      unheld,
       conditioned.filter(isFresh),
       ...byAge(conditioned),
       conditioned,
@@ -502,6 +484,30 @@ export const SENTENCE_WORDS: ReadonlySet<string> = new Set([
   // passenger rail, my answer is no"; the opening evening, Nov 19).
   "On",
 ]);
+
+/**
+ * One sentence from pieces already filled, in order: the one rule every
+ * sentence made of several pieces is said by (the outline planner's joined
+ * clauses, and an address's record re-saying its sentences,
+ * src/director/address-render.ts `sentenceText`). Each piece after a full
+ * stop, and the first, begins with a capital; a piece after one that ends on
+ * a comma (a clause) goes on in lower case where its first word takes a
+ * capital only at a sentence's start; a comma left before a closing mark goes.
+ */
+export function joinPieces(filled: readonly string[]): string {
+  let text = "";
+  for (const piece of filled) {
+    const first = /^[^\s,]+/.exec(piece)?.[0] ?? "";
+    const said =
+      !text || /[.!?]["”]?$/.test(text)
+        ? piece.charAt(0).toUpperCase() + piece.slice(1)
+        : /,$/.test(text) && SENTENCE_WORDS.has(first)
+          ? piece.charAt(0).toLowerCase() + piece.slice(1)
+          : piece;
+    text = text ? `${text} ${said}` : said;
+  }
+  return text.replace(/,+(?=[.!?;:)"”])/g, "");
+}
 
 /** A joined clause's first word in the case a clause after a comma takes. */
 function clauseStart(text: string): string {

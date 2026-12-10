@@ -16,7 +16,7 @@
 import { OUTCOME_MONTH_KIND } from "./outcome-news-constants";
 import briefs from "./data/press/briefs.json" with { type: "json" };
 import { addDays, makeIsoDate } from "./kernel/dates";
-import { questionAxis } from "./modules/campaigns";
+import { questionAxis } from "./campaign-views";
 import { closenessBetween, feelingBetween, grudgeBetween } from "./closeness";
 import { isPolicyTopic, type WireItem, type WireLevel } from "./press-topics";
 import type { CoreAPI, CoreState, PersonId } from "./types";
@@ -28,20 +28,20 @@ import {
   servingTermsOf,
   termById,
   termsOfPerson,
-} from "./modules/offices";
+} from "./offices-reads";
 import { isPublicFigure } from "./past-public";
 import { reachedBy } from "./modules/laws";
 import { lawChain, LAWS_MODULE_ID } from "./modules/laws";
-import {
-  stancesOf,
-  viewOf,
-  VIEWS_MODULE_ID,
-  VIEWS_SPEAKER_KEY,
-} from "./modules/views";
-import { residentsRuntime } from "./modules/residents";
+import { stancesOf, viewOf, VIEWS_SPEAKER_KEY } from "./modules/views-reads";
+import { VIEWS_MODULE_ID } from "./modules/views-constants";
+import { residentsRuntime } from "./residents-reads";
 import { onContestRoll, VOTING_MODULE_ID } from "./modules/voting";
-import { BALLOT_MEASURES_MODULE_ID, measureVoteOf } from "./modules/elections";
+import {
+  BALLOT_MEASURES_MODULE_ID,
+  measureVoteOf,
+} from "./modules/ballot-measures-reads";
 import { lawRowById } from "./modules/laws-reads";
+import { billById } from "./modules/bodies-reads";
 
 /**
  * The facts that name the counted household a record happened to and its
@@ -66,6 +66,9 @@ const RACE_KINDS: ReadonlySet<string> = new Set([
 const nationalCarries = (item: WireItem): boolean =>
   !RACE_KINDS.has(item.kind) ||
   (item.kind === "campaign-endorsed" && item.level === "nation");
+/** The fact an address record carries its speaker under (written by the director, `ADDRESS_FACT.speaker`). */
+const ADDRESS_SPEAKER_FACT = "address:speaker";
+
 const raceTold = (item: WireItem): string | null =>
   RACE_KINDS.has(item.kind) && item.facts?.contestId
     ? `${item.kind}:${item.facts.contestId}`
@@ -219,6 +222,11 @@ export interface DeskContext {
    * notice runs. Absent, every outlet is.
    */
   readonly paperOfRecord?: (outlet: DeskOutlet) => boolean;
+  /**
+   * The share of an outlet's audience a level's people make up
+   * (`levelAudienceShare`). Absent, every level is all of it.
+   */
+  readonly levelShare?: (outlet: DeskOutlet, level: WireLevel) => number;
   readonly save: (story: PrintedStory) => void;
   /**
    * The stories of each level an outlet has room for this week, which the
@@ -227,6 +235,17 @@ export interface DeskContext {
    * Absent, every level has all the outlet's space.
    */
   readonly levelRoom?: (outlet: DeskOutlet) => Map<WireLevel, number>;
+  /**
+   * What an outlet has already filed in the week its issues spend down: each
+   * reporter's stories and the briefs column, and whether this issue is the
+   * week's first (the week's meetings brief runs once a week). Absent, a
+   * sitting has the whole week's allowance and is the week's first.
+   */
+  readonly weekSpent?: (outlet: DeskOutlet) => {
+    readonly stories: Record<string, number>;
+    briefs: number;
+    readonly newWeek: boolean;
+  };
 }
 
 const clamp = (x: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, x));
@@ -561,7 +580,7 @@ function recordNamed(
   const billId = item.facts?.billId;
   const bill =
     billId && api.state.modules.has(LEGISLATURE_MODULE_ID)
-      ? (api.moduleState(LEGISLATURE_MODULE_ID).table("bills").get(billId) as
+      ? (billById(api, billId) as
           | {
               readonly number?: string;
               readonly sponsorId?: string;
@@ -687,10 +706,8 @@ export function archiveItem(
 function isBudgetBill(api: CoreAPI, item: WireItem): boolean {
   const billId = item.facts?.billId;
   if (!billId || !api.state.modules.has(LEGISLATURE_MODULE_ID)) return false;
-  const bill = api
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as { kind?: string } | undefined;
+  const bill = billById(api, billId) as unknown as
+    { kind?: string } | undefined;
   return bill?.kind === "budget";
 }
 
@@ -771,8 +788,12 @@ interface DeskScoring {
   readonly bills: Set<string>;
   readonly racesTold: Set<string>;
   readonly out: PrintedStory[];
-  readonly hasRoom: (item: Pick<WireItem, "level">) => boolean;
+  readonly hasRoom: (
+    item: Pick<WireItem, "level"> & { id?: string },
+  ) => boolean;
   readonly spend: (item: Pick<WireItem, "level">) => void;
+  /** The night's news: a count of the town's voters that outlet's readers vote in, which runs in the first issue after it. */
+  readonly breaking: ReadonlySet<string>;
 }
 
 /** One reporter files their stories from the week's rows, the best of what is left. */
@@ -781,9 +802,20 @@ function fileReporterStories(
   ctx: DeskContext,
   outlet: DeskOutlet,
   reporterId: string,
-  { p, base, taken, bills, racesTold, out, hasRoom, spend }: DeskScoring,
+  {
+    p,
+    base,
+    taken,
+    bills,
+    racesTold,
+    out,
+    hasRoom,
+    spend,
+    breaking,
+  }: DeskScoring,
 ): void {
   if (!api.state.people.get(reporterId)?.alive) return;
+  const racesSeen = new Set<string>();
   // Briefs are the column's, never a reporter's story.
   const scored = base
     .filter((row) => !taken.has(row.item.id) && !BRIEF_KINDS.has(row.item.kind))
@@ -801,33 +833,44 @@ function fileReporterStories(
             p("storyDriveWeight") * drive),
       };
     })
-    .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item))
+    .sort(
+      (a, b) =>
+        Number(breaking.has(b.item.id)) - Number(breaking.has(a.item.id)) ||
+        b.score - a.score ||
+        tieOrder(a.item, b.item),
+    )
     // One gift story and one endorsement story a race, the best of its
     // week's records, before any slot is spent on the rest.
-    .filter((row, at, all) => {
+    // (The first row of each race in that order is its best.)
+    .filter((row) => {
       const race = raceTold(row.item);
-      return (
-        !race ||
-        (!racesTold.has(race) &&
-          all.findIndex((other) => raceTold(other.item) === race) === at)
-      );
+      if (!race) return true;
+      if (racesSeen.has(race)) return false;
+      racesSeen.add(race);
+      return !racesTold.has(race);
     });
+  const spent = ctx.weekSpent?.(outlet);
+  // The week's count, less what this reporter's earlier issues of the week
+  // filed (an outlet that sits every few days spends one allowance down; a
+  // weekly sitting has all of it).
   const count = Math.min(
     p(
       outlet.tier === "national"
         ? "nationalStoriesPerReporterWeek"
         : "storiesPerReporterWeek",
-    ),
+    ) - (spent?.stories[reporterId] ?? 0),
     scored.length,
   );
   let rank = 0;
   for (const row of scored) {
-    if (rank >= count) break;
+    // The night's news is filed whatever the week's count has left.
+    if (rank >= count && !breaking.has(row.item.id)) break;
     if (taken.has(row.item.id)) continue;
     // The space a level's stories have at this outlet: the rest of the
     // week goes to the levels its audience is more of.
     if (!hasRoom(row.item)) continue;
     rank += 1;
+    if (spent) spent.stories[reporterId] = (spent.stories[reporterId] ?? 0) + 1;
     // A local body's sitting is covered whole: the reporter who files one
     // of its votes files the others it took that day, one story a bill, as
     // a paper reports a meeting's actions (a county board member's
@@ -910,12 +953,14 @@ function fileBriefsColumn(
           p("storyRenownWeight") * row.renown),
     }))
     .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item));
-  const space = p("briefsPerOutletWeek");
+  const spent = ctx.weekSpent?.(outlet);
+  const space = p("briefsPerOutletWeek") - (spent?.briefs ?? 0);
   let rank = 0;
   for (const row of column) {
     if (rank >= space) break;
     if (!hasRoom(row.item)) continue;
     rank += 1;
+    if (spent) spent.briefs += 1;
     taken.add(row.item.id);
     spend(row.item);
     out.push(
@@ -943,7 +988,11 @@ function fileBriefsColumn(
   const bodies = [
     ...new Set(sat.flatMap((item) => item.facts?.officeId ?? [])),
   ];
-  if (bodies.length && hasRoom({ level: "town" })) {
+  if (
+    bodies.length &&
+    (ctx.weekSpent?.(outlet).newWeek ?? true) &&
+    hasRoom({ level: "town" })
+  ) {
     const proximity = p(PROXIMITY.town);
     spend({ level: "town" });
     out.push(
@@ -1075,10 +1124,19 @@ export function runDesk(
 ): PrintedStory[] {
   const p = ctx.parameter;
   const since = addDays(makeIsoDate(api.state.date), -p("storyFreshDays"));
+  // A race that fills several seats at once is one count told once: the
+  // seats of a race this outlet has printed are not open again (told on one
+  // issue, the others would run on each issue after it).
+  const seatsTold = new Set(
+    wire
+      .filter((item) => item.facts?.race && ctx.printed(item.id, outlet.id))
+      .map((item) => item.facts!.race),
+  );
   const open = wire.filter(
     (item) =>
       item.date >= since &&
       !ctx.printed(item.id, outlet.id) &&
+      !(item.kind === "election-result" && seatsTold.has(item.facts?.race)) &&
       !(outlet.tier === "national" && !nationalCarries(item)) &&
       // A legal notice runs in the town's paper of record only.
       !(item.kind === NOTICE_KIND && ctx.paperOfRecord?.(outlet) === false),
@@ -1095,14 +1153,16 @@ export function runDesk(
   const routine = open.filter(
     (item) => item.kind === MEETING_KIND && !(Number(item.facts?.items) > 0),
   );
+  // The days each chamber voted, read once from the wire rather than once
+  // for every sitting.
+  const votedDays = new Set(
+    wire
+      .filter(sittingVote)
+      .map((vote) => `${vote.date}|${vote.facts!.chamber}`),
+  );
   const toldByVotes = (item: WireItem) =>
     item.kind === MEETING_KIND &&
-    wire.some(
-      (vote) =>
-        sittingVote(vote) &&
-        vote.date === item.date &&
-        vote.facts?.chamber === item.facts?.officeId,
-    );
+    votedDays.has(`${item.date}|${item.facts?.officeId}`);
   const told = new Set([
     ...routine.map((item) => item.id),
     ...open.filter(toldByVotes).map((item) => item.id),
@@ -1168,7 +1228,17 @@ export function runDesk(
       return (id) => inTown(id);
     return null;
   };
+  // What an item involves is read once a sitting: the base scores and the
+  // breaking list read the same answer.
+  const involvement = new Map<string, number>();
   const involved = (item: WireItem): number => {
+    const known = involvement.get(item.id);
+    if (known !== undefined) return known;
+    const count = involvedCount(item);
+    involvement.set(item.id, count);
+    return count;
+  };
+  const involvedCount = (item: WireItem): number => {
     // A charge against, or an exposure of, someone serving in a local office
     // is the town's business: it involves every follower, named or counted,
     // as a law in force does, so it is not outranked by every law and town
@@ -1190,6 +1260,18 @@ export function runDesk(
     // Mentor, Kentucky, Oct 29; a county board member's in Mimbres, New
     // Mexico, seed 2f279bff0762b7f00275).
     if (sittingVote(item))
+      return followers.length + ctx.countedFollowers(outlet);
+    // An address an official gives a nation, a state or a town (the
+    // President's, a governor's, a mayor's, a board chair's) is the business
+    // of every follower of a local outlet, named or counted, as a town body's
+    // vote is (the test is that the record carries its speaker, not a level
+    // or a place): it printed days late behind town halls and laws, six for a
+    // governor's and fourteen for a mayor's (Marietta, Ohio, seed
+    // 1117fda4-bda6-451d-b6af-caf93261e250), and the President's first
+    // address to Congress waited for the next week's first issue (Tumalo,
+    // Oregon, March 4, 2025, seed road-1: printed March 10). The record
+    // carries its speaker (the director writes it, `address:speaker`).
+    if (item.facts?.[ADDRESS_SPEAKER_FACT] && outlet.tier !== "national")
       return followers.length + ctx.countedFollowers(outlet);
     // A budget the executive signs or vetoes binds the whole town as much as
     // a law in force: every follower, named or counted, is involved.
@@ -1299,8 +1381,30 @@ export function runDesk(
   );
   const out: PrintedStory[] = [];
   const room = ctx.levelRoom?.(outlet);
-  const hasRoom = (item: Pick<WireItem, "level">) =>
-    !room || (room.get(item.level) ?? 1) >= 1;
+  // The night's news is never refused for space: a count of the voters this
+  // outlet's readers are among, or an address their own government's head
+  // gave them, runs in the first issue after it, ahead of what
+  // it already held, and still spends the room (a real paper does not push
+  // the result into later weeks). An address is its audience's own
+  // government's only where that government holds all of the outlet's
+  // audience (a village mayor's is not a market station's viewers'): there
+  // it waits for room like any other story of its level.
+  const ownGovernment = (item: WireItem) =>
+    (ctx.levelShare?.(outlet, item.level) ?? 1) >= 1;
+  const breaking = new Set(
+    open
+      .filter(
+        (item) =>
+          (item.kind === "election-result" ||
+            (!!item.facts?.[ADDRESS_SPEAKER_FACT] && ownGovernment(item))) &&
+          involved(item) > 0,
+      )
+      .map((item) => item.id),
+  );
+  const hasRoom = (item: Pick<WireItem, "level"> & { id?: string }) =>
+    (item.id !== undefined && breaking.has(item.id)) ||
+    !room ||
+    (room.get(item.level) ?? 1) >= 1;
   const spend = (item: Pick<WireItem, "level">) => {
     if (room?.has(item.level)) room.set(item.level, room.get(item.level)! - 1);
   };
@@ -1313,6 +1417,7 @@ export function runDesk(
     out,
     hasRoom,
     spend,
+    breaking,
   };
   for (const reporterId of outlet.reporterIds)
     fileReporterStories(api, ctx, outlet, reporterId, scoring);

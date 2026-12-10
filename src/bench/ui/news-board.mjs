@@ -8,13 +8,7 @@ import { makeButton } from "./button.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
 import { pickRow } from "./list-row.mjs";
 import { dateWords } from "../../english/plain-words.mjs";
-
-/** A story's printed text: its written paragraphs, else its lede when it is not the headline again. */
-const told = (story) =>
-  story.paragraphs ??
-  (story.lede && story.headline && story.lede !== story.headline
-    ? [story.lede]
-    : []);
+import { editionDate, storyText } from "./newspaper.mjs";
 
 export function newsBoard({
   outlets,
@@ -23,6 +17,8 @@ export function newsBoard({
   headlineOf,
   photoOf,
   chosenKey,
+  /** A story the page opens on (the toast's Open), by id; else the fullest. */
+  chosenStoryId,
   onChoose,
   followsAny = true,
   actionOf,
@@ -30,7 +26,7 @@ export function newsBoard({
   onFollow,
 }) {
   let chosen = outlets.has(chosenKey) ? chosenKey : outlets.keys().next().value;
-  let opened = null;
+  let opened = chosenStoryId ?? null;
   const holder = el("div", { className: "news-board" });
   const tabs = tabBar({
     attr: "outlet",
@@ -47,6 +43,8 @@ export function newsBoard({
       },
     })),
   });
+  // A tab shrunk to fit its row shows the paper's full name on hover.
+  for (const tab of tabs.querySelectorAll(".tab")) tab.title = tab.textContent;
   // The control reads the record's answer, which the screen refreshes after each press.
   const followControl = (key) => {
     const on = followed.get(key);
@@ -62,13 +60,14 @@ export function newsBoard({
     const stories = outlet.stories;
     // Every story is a headline in the list at the left and opens at the right when clicked
     // (owner, Nov 16: "News stories open on click"). The page opens on its fullest story.
-    const lead = stories.includes(opened)
-      ? opened
-      : stories.reduce(
-          (best, story) =>
-            best && told(best).length >= told(story).length ? best : story,
-          undefined,
-        );
+    const told = (story) => storyText(story, "");
+    const lead =
+      stories.find((story) => story.id === opened) ??
+      stories.reduce(
+        (best, story) =>
+          best && told(best).length >= told(story).length ? best : story,
+        undefined,
+      );
     // The day the story ran, as a paper says it ("February 21"); the year
     // only when it is another year. A clipping keeps its own day.
     const when = (story) =>
@@ -83,7 +82,7 @@ export function newsBoard({
       row.dataset.key = story.id;
       row.setAttribute("aria-pressed", String(story === lead));
       row.addEventListener("click", () => {
-        opened = story;
+        opened = story.id;
         draw();
       });
       return row;
@@ -112,7 +111,7 @@ export function newsBoard({
           el(
             "div",
             { className: "news-text" },
-            ...told(lead).map((text) =>
+            ...storyText(lead, labels.noStoryText).map((text) =>
               el("p", { className: "intro", textContent: text }),
             ),
           ),
@@ -145,7 +144,7 @@ export function newsBoard({
           ? [el("h2", { textContent: outlet.name })]
           : []),
         el("span", {
-          textContent: dateWords(date, { weekday: true }),
+          textContent: dateWords(editionDate(stories, date), { weekday: true }),
         }),
         // Follow or stop following this paper or station (an outlet the press engine keeps).
         ...(followed?.has(chosen) ? [followControl(chosen)] : []),

@@ -15,7 +15,7 @@
  *
  * - A newspaper serves its county, wider than the town. The county's adults
  *   beyond the town are counted, not simulated people: each month they pay
- *   the paper the national revenue per reader (advertising included) times the
+ *   the paper what a town reader pays it (its price and its ads per reader) times the
  *   readers they stand for, from the town's outside customers' account (the
  *   one that pays the town's outside sales). That amount follows the market's
  *   size, its reading habits and the price per reader, never the paper's cost.
@@ -31,7 +31,7 @@
 import { transfer } from "./accounts";
 import { setLivingCostSplit, setOutsideCostSplit } from "./living-cost-split";
 import { netCash } from "./modules/business";
-import { payerLivingCostMinor, residentsRuntime } from "./modules/residents";
+import { payerLivingCostMinor, residentsRuntime } from "./residents-reads";
 import type { ModuleRow } from "./module-data";
 import type { CoreAPI, CoreState, PlaceId, Source } from "./types";
 
@@ -48,15 +48,15 @@ export interface OutletMoneyDeps {
   readonly followers: (outletId: string) => readonly string[];
   /** The counted adults who follow the outlet. */
   readonly countedFollowers: (outletId: string) => number;
-  /** What a paper's subscription brings in per reader per year. */
-  readonly subscriptionYearMinor: number;
+  /** What a paper's subscription brings in per reader per year: its price on its readers' incomes, read when paid. */
+  readonly subscriptionYearMinor: () => number;
   /** Share of a business's costs spent on advertising. */
   readonly adShareOfCosts: number;
   /** Share of advertising bought from local news outlets. */
-  readonly localNewsShareOfAds: number;
+  readonly localNewsShareOfAds: () => number;
   /** The adults beyond the town in a newspaper's county whom it reaches (the county's adults less the town's, at the town's reading habits); counted, not simulated. Zero for a station. */
   readonly marketReaders: (outletId: string) => number;
-  /** What a reader beyond the town pays a newspaper each month (the national revenue per reader). */
+  /** What a reader beyond the town pays a newspaper each month (what a town reader pays it, subscription and ads). */
   readonly marketMonthlyPerReaderMinor: (outletId: string) => number;
   /** What each outlet's people here cost in a month. */
   readonly monthlyCostMinor: (outletId: string) => number;
@@ -214,7 +214,7 @@ export function adBudgetMonthMinor(
     0,
     Math.min(1, netCash(core, businessId) / Math.max(1, cushion)),
   );
-  return costs * deps.adShareOfCosts * deps.localNewsShareOfAds * willing;
+  return costs * deps.adShareOfCosts * deps.localNewsShareOfAds() * willing;
 }
 
 const adsThisMonth = new WeakMap<
@@ -238,7 +238,6 @@ function adsSpent(core: CoreState): Map<string, number> {
 export function installOutletMoney(api: CoreAPI, deps: OutletMoneyDeps): void {
   const core = api.state as CoreState;
   depsOf.set(core, deps);
-  const subscription = deps.subscriptionYearMinor / MONTHS;
   setLivingCostSplit(
     core,
     {
@@ -261,7 +260,7 @@ export function installOutletMoney(api: CoreAPI, deps: OutletMoneyDeps): void {
           return living > 0
             ? [...readers].map(([organizationId, n]) => ({
                 organizationId,
-                share: (n * subscription) / living,
+                share: (n * deps.subscriptionYearMinor()) / MONTHS / living,
               }))
             : [];
         }
@@ -274,7 +273,8 @@ export function installOutletMoney(api: CoreAPI, deps: OutletMoneyDeps): void {
         if (!(day.countedLiving > 0)) return [];
         return [...day.countedReaders].map(([organizationId, n]) => ({
           organizationId,
-          share: (n * subscription) / day.countedLiving!,
+          share:
+            (n * deps.subscriptionYearMinor()) / MONTHS / day.countedLiving!,
         }));
       },
       paid(_placeId, organizationId, minor, payerId) {
@@ -407,7 +407,7 @@ export function payWiderAudience(
 
 /**
  * Each month the county's adults beyond the town pay each newspaper the
- * national revenue per reader times the readers they stand for, from the
+ * revenue per town reader times the readers they stand for, from the
  * town's outside customers' account.
  */
 export function payMarket(

@@ -17,6 +17,7 @@ import {
 } from "../core2/modules/campaigns";
 import {
   ELECTIONS_MODULE_ID,
+  atLargeGroup,
   ballot,
   contestOf,
   filingsOfPerson,
@@ -36,6 +37,7 @@ import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
+import { nameList } from "./race-words";
 import {
   electionResults,
   governorRacesTonight,
@@ -134,9 +136,16 @@ export function electionDay(
   };
   say("morning", place ? { place: fact(place) } : {});
   if (own) {
-    const rival = ballot(api, own.contest.id).find(
-      (row) => row.personId !== personId,
-    );
+    // "Against" one name is true only of a one-seat race with one other
+    // name on its ballot; a race for several seats or many names has no
+    // single rival to name (Whitehall: nine names, one "against").
+    const others = atLargeGroup(api, own.contest)
+      .flatMap((seat) => ballot(api, seat.id))
+      .filter((row) => row.personId !== personId);
+    const rival =
+      atLargeGroup(api, own.contest).length === 1 && others.length === 1
+        ? others[0]
+        : undefined;
     const rivalName = rival ? nameOf(api, rival.personId) : null;
     say("ballot", {
       candidate: fact("yes", own.filing.id),
@@ -352,6 +361,9 @@ export function electionNight(core: CoreState, personId: string) {
   const winnerName = result.winnerId ? nameOf(api, result.winnerId) : null;
   const callLines: Line[] = [];
   const winner = winnerName ? fact(winnerName, recordId) : null;
+  // More than one seat in the race: the bank's pieces for it read how many and who (S50).
+  const seatedNames = race.winners.map((row) => fact(row.name, row.id));
+  const several = seatedNames.length > 1;
   const call = winner
     ? electionDayLine(
         race.unopposed ? "returns-unopposed" : "returns-call",
@@ -359,6 +371,16 @@ export function electionNight(core: CoreState, personId: string) {
           winner,
           office,
           cast: fact(count(race.electorate), recordId),
+          ...(several
+            ? {
+                seats: fact(count(seatedNames.length), recordId),
+                winners: fact(
+                  nameList(seatedNames.map((row) => row.text)),
+                  recordId,
+                ),
+                several: fact("yes", recordId),
+              }
+            : {}),
         },
         moment("call"),
       )

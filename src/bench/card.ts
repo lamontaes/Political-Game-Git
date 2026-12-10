@@ -17,7 +17,7 @@ import {
   daysBetween,
   makeIsoDate,
 } from "../core2/kernel/dates";
-import { reachOn } from "../core2/law-reach/host";
+import { reachOn } from "../core2/modules/laws";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import { currentCloseness, lastMetOnRow } from "../core2/closeness";
 import {
@@ -200,6 +200,8 @@ export function personCard(core: CoreState, personId: string) {
     alive: person.alive,
     home: household && {
       householdId: household.id,
+      // How the town drew the home (housemates, a couple...), where it did.
+      shape: household.shape,
       members: household.memberIds
         .filter((id) => id !== personId)
         .map((id) => ({
@@ -232,7 +234,9 @@ export function personCard(core: CoreState, personId: string) {
           }
         : { title: jobTitleSaid(core, job), employer }),
       wageDailyMinor: job.wageDailyMinor,
-      hoursDaily: job.hoursDaily,
+      // The week the job's own commitment runs: its hours and the day's start and end,
+      // read from the record (the Jobs screen words them).
+      week: workWeekOf(core, job),
       // Whether this job can be left by the holder's own press, or why not
       // (the jobs engine's read; the Jobs screen words it).
       leave: jobLeaveBlock(coreAPI(core), person.id),
@@ -2194,5 +2198,18 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     publicKnowledge: publicKnowledge && withSince(publicKnowledge, run),
     // Their bust for the talk box: the same face the People map draws.
     face,
+  };
+}
+
+/** The hours a job's commitment runs in a week and the day's first start and last end, in minutes. */
+function workWeekOf(core: CoreState, job: { id: string }) {
+  const commitment = core.work.commitments.get(`work-commitment:${job.id}`);
+  if (!commitment || !commitment.slots.length) return null;
+  const starts = commitment.slots.map((slot) => slot.startMinute);
+  const ends = commitment.slots.map((slot) => slot.startMinute + slot.minutes);
+  return {
+    weeklyMinutes: commitment.expectedWeeklyMinutes,
+    startMinute: Math.min(...starts),
+    endMinute: Math.max(...ends),
   };
 }

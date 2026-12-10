@@ -232,6 +232,65 @@ export function offerValues(
   };
 }
 
+/**
+ * The least this official would take: the bribe at which what it means to
+ * them (its share of itself plus a month of their living costs and the cash
+ * they hold), their money pressure, the tie and their temperament just meet
+ * the pull of refusing. Null when no amount would (the bribe's own pull tops
+ * out below what holds them back). An official who would take anything asks
+ * at least a day of their own living costs.
+ */
+export function officialPrice(
+  api: CoreAPI,
+  official: Readonly<PersonState>,
+  tie: number,
+): number | null {
+  const month = official.livingCostDailyMinor * c(api, "daysPerMonth");
+  const cushion = month + official.liquidMinor + api.parameter("one");
+  const weight = c(api, "corruptionNeedWeight");
+  const values = takeValues(api, official, api.parameter("zero"), tie);
+  const temperament =
+    decide(api, official.id, "take", {}, `price:${official.id}`).values
+      .temperament ?? api.parameter("zero");
+  const short =
+    c(api, "corruptionTakeHonestPull") -
+    values.pressure! -
+    values.tie! -
+    temperament;
+  if (short >= weight) return null;
+  if (short <= api.parameter("zero"))
+    return Math.max(api.parameter("one"), official.livingCostDailyMinor);
+  return Math.ceil((short * cushion) / (weight - short));
+}
+
+/**
+ * What the offerer puts on the table, from both sides' own records: the
+ * official's price (the bribes the offerer has heard they took, or what their
+ * own pressure and temperament ask), raised toward what the favor is worth to
+ * the offerer by the bargaining share, never past that worth or the cash the
+ * offerer holds. An official with no price is offered the favor's worth.
+ */
+export function bribeAmount(
+  api: CoreAPI,
+  offerer: Readonly<PersonState>,
+  official: Readonly<PersonState>,
+  stakeMinor: number,
+  tie: number,
+  knownAmounts: readonly number[],
+): number {
+  const price = knownAmounts.length
+    ? knownAmounts.reduce((a, b) => a + b, 0) / knownAmounts.length
+    : officialPrice(api, official, tie);
+  const ask =
+    price === null || price >= stakeMinor
+      ? stakeMinor
+      : price + (stakeMinor - price) * c(api, "bribeBargainShare");
+  return Math.max(
+    api.parameter("zero"),
+    Math.min(offerer.liquidMinor, Math.round(ask)),
+  );
+}
+
 /** In words, why this official cannot be bribed for this subject; null when they can (or nothing knows the subject). */
 export function bribeRefusal(
   api: CoreAPI,
@@ -254,18 +313,22 @@ export function considerBribe(api: CoreAPI, ask: BribeAsk): CrimeRecord | null {
   if (!offerer?.alive || !official?.alive) return null;
   // An official with no say over the subject cannot sell it: no offer, no record, no money.
   if (bribeRefusal(api, ask)) return null;
-  const amount = Math.min(
-    offerer.liquidMinor,
-    Math.round(ask.stakeMinor * c(api, "bribeShareOfStake")),
-  );
-  if (amount <= api.parameter("zero")) return null;
   const tie = closeness(api, ask.offererId, ask.officialId);
   // What the offerer has learned of this official: bribes they are known to
   // have taken, from the offerer's own knowledge records.
-  const heardOf = crimesKnownTo(api, ask.offererId)
-    .filter((row) => row.taken && row.officialId === ask.officialId)
-    .map((row) => row.id)
-    .sort();
+  const known = crimesKnownTo(api, ask.offererId).filter(
+    (row) => row.taken && row.officialId === ask.officialId,
+  );
+  const heardOf = known.map((row) => row.id).sort();
+  const amount = bribeAmount(
+    api,
+    offerer,
+    official,
+    ask.stakeMinor,
+    tie,
+    known.map((row) => row.amountMinor),
+  );
+  if (amount <= api.parameter("zero")) return null;
   const offer = decide(
     api,
     ask.offererId,
@@ -683,8 +746,7 @@ export const corruptionModule: CoreModule = {
     if (facts.typeKey !== "bribe-offer" || !facts.ending) return;
     const crimeId = (facts.causeId ?? "").slice(`${BRIBE_OFFERED}:`.length);
     if (facts.ending === "took-it") takePendingBribe(api, crimeId);
-    else if (facts.ending !== "put-off" && facts.ending !== "left-there")
-      refusePendingBribe(api, crimeId);
+    else if (facts.ending !== "left-there") refusePendingBribe(api, crimeId);
   },
   relationshipKinds: ["*"],
   // stopgapId: SG-P15-bribe-falling-out-rare

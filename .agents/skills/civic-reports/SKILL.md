@@ -9,6 +9,8 @@ description: >
 
 # Civic reports
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **Look first (owner, Oct 27):** run `look-first` before building, fixing, filing or asking; a found ruling is built and cited, never asked again.
 
 **Play first (owner, Oct 24):** every status report leads with how far he can play now toward the one acceptance. **Only done counts (owner, Nov 3):** a report counts an item as done only when a second session has seen it in the running game (`done-proof` (seen-in-game part)); everything else is "merged, not yet seen" or "in review".
@@ -111,3 +113,4 @@ establish something, the report says it was not checked.
 ## Gotchas
 
 - Nov 26, 2026 (#10643): `npm run report:check` reads everything before the first heading as the lead (under 120 words, no code, no file path), so a pull request body that follows the template with its sections as bold paragraphs fails. Keep line 1 `Pool item: <id>` and line 3 the gate line in plain words, then give every template section a `##` heading.
+- Dec 3, 2026 (Story lead, #10703): `report:check` refuses a pull request number in the lead, and a queue's form ("<session>: <item> up as #N") asks for one; putting the form in a heading left the post with no lead. Open with the plain lead ("<session>: **<item> is up.**" and what it means), then a `## Up as` section whose first line is the queue's form with the number.

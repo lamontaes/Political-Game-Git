@@ -2,17 +2,17 @@
  * Veterans' benefits paid in town from the federal veterans line (pool item
  * laws-veterans-line-pays-the-towns-veterans). The past's service pass
  * (`serviceOf`, src/core2/past-work.ts) already says which full residents
- * served; the counted residents are counted by the same ACS veteran share
- * for their age. The treasury's monthly close pays each veteran the average
+ * served; a counted member served when the same generation made them one
+ * (`servedAtGeneration`), so the town's veterans are the world's own. The treasury's monthly close pays each veteran the average
  * benefit times the share of veterans who draw one, times the veterans line
  * in force over its base, as SSI is paid. The money counts against the line,
  * so the close pays only the rest to veterans elsewhere, and a bill that
  * changed the line has the change written on its own record.
  */
 import type { CoreAPI, CoreState } from "../types";
-import { lawChain } from "../modules/laws";
-import { residentsRuntime } from "../modules/residents";
-import { serviceOf, veteranShare } from "../past";
+import { lawChain } from "../modules/laws-reads";
+import { residentsRuntime } from "../residents-reads";
+import { servedAtGeneration, serviceOf } from "../past-work";
 import { reachParameter, townFacts } from "./group-b-people";
 import { getRow, putRow, REACH_B_MODULE_ID } from "./group-b-store";
 import {
@@ -46,6 +46,30 @@ export function veteransIncomeByHousehold(
   for (const [id, monthly] of Object.entries(row?.monthlyByHousehold ?? {}))
     out.set(id, monthly * reachParameter("monthsPerYear"));
   return out;
+}
+
+/** Whether a counted member served, read once per world from the same generation as a named person's. */
+const countedCache = new WeakMap<CoreState, Map<string, boolean>>();
+function countedServed(core: CoreState, personId: string): boolean {
+  let byPerson = countedCache.get(core);
+  if (!byPerson) countedCache.set(core, (byPerson = new Map()));
+  const hit = byPerson.get(personId);
+  if (hit !== undefined) return hit;
+  const store = residentsRuntime(core)?.store;
+  const m = store?.countedMember(personId as never);
+  const gender =
+    store && m !== undefined ? store.strings[store.genderIx[m]!] : undefined;
+  const yes =
+    store !== undefined &&
+    m !== undefined &&
+    servedAtGeneration(core, {
+      id: personId,
+      birthDate: store.born[m]!,
+      placeId: store.strings[store.placeIx[m]!]!,
+      ...(gender ? { looks: { gender } } : {}),
+    });
+  byPerson.set(personId, yes);
+  return yes;
 }
 
 /** Whether a full resident served, read once per world from the past's service pass. */
@@ -114,14 +138,11 @@ export function payVeterans(api: CoreAPI): {
         });
         continue;
       }
-      // A counted row carries no sex: the veteran share is the mean of the
-      // two at its age (ACS B21001).
-      const share =
-        (veteranShare(town, "male", r.age) +
-          veteranShare(town, "female", r.age)) /
-        2;
-      countedVeterans += share * (r.scale ?? 1);
-      add(r.householdId, monthly * share);
+      // A counted member is a veteran when the past generated them one, as
+      // a named person is: the world's own veterans, never a published share.
+      if (!countedServed(core, r.id)) continue;
+      countedVeterans += r.scale ?? 1;
+      add(r.householdId, monthly);
     }
   }
   putRow(api, "taken", {

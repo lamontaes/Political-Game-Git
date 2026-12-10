@@ -12,7 +12,7 @@ import { historyOf } from "../core2/past";
 import type { GovernmentLevel } from "../core2/government-level";
 import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
 import { moneySince, watchMoney } from "./dev-money-watch";
-import { ownUpkeep, reserveHours } from "../core2/free-block";
+import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
@@ -40,12 +40,17 @@ import {
   LAWS_MODULE_ID,
   reachOn,
 } from "../core2/modules/laws";
-import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
-import type { LawRowInput } from "../core2/laws-starting";
-import { POLICY_QUESTIONS } from "../core2/policy-answers";
-import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-records";
+import {
+  inForceOn,
+  inTownChain,
+  LAW_SERIES,
+  lawRowIsLater,
+} from "../core2/laws-in-force";
+import type { LawRowInput } from "../core2/laws-in-force";
+import { POLICY_QUESTIONS } from "../core2/modules/laws";
+import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
 import { GROUP_B_KEYS } from "../core2/law-reach/group-b";
-import { jobsAt } from "../core2/law-reach/group-b-money";
+import { jobsAt } from "../core2/laws-in-force";
 import { organizationName } from "../core2/past";
 import { lawReach } from "../core2/law-reach/applied";
 import {
@@ -103,6 +108,7 @@ import {
   ELECTIONS_MODULE_ID,
   petitionOf,
   playerContests,
+  checkEligibility,
   contestOf,
 } from "../core2/modules/elections";
 import {
@@ -124,6 +130,8 @@ import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { EntityId } from "../core2/kernel/brands";
 import { isDemoted, residentsRuntime } from "../core2/modules/residents";
 import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
+import { fileForOffice, joinPartyAs } from "./government";
+import { partiesHere, partyTie } from "../core2/elections-reads";
 import { leaveJobAs } from "./openings";
 import {
   beginSeriousIllness,
@@ -154,6 +162,8 @@ import {
   billById,
   memberChoiceOn,
 } from "../core2/modules/bodies-reads";
+import { allCreditLoans } from "../core2/credit-reads";
+import { placePriceRules } from "../core2/prices-reads";
 
 /** The mark every dev-mode write carries. */
 /** The events a run can stop on, each as the record kinds the game logs when it happens. */
@@ -181,6 +191,20 @@ const SCENE_RECIPES: Readonly<Record<string, string>> = {
   // An offer comes only to a player who applied (owner, Nov 16): apply for the
   // town's openings each day, the Openings screen's own call, until one calls.
   "job-offered": "apply",
+  // The player's own acts, through the doors the play screens use: a filing is the Races screen's
+  // file, a party's welcome is the Parties screen's join.
+  "candidate-filed": "file",
+  "party-joined": "join-party",
+};
+
+/**
+ * Types whose cause is a race's result against the player. The count writes it, never dev mode (a
+ * forced loss would be a record no count made): the player files for a seat through the Races
+ * screen's own call and the world runs to the count, so the scene comes only if the votes lose it.
+ */
+const COUNT_RECIPES: Readonly<Record<string, string>> = {
+  "race-lost": "contest",
+  "family-loss": "contest",
 };
 
 export const DEV_MODE = "dev-mode";
@@ -384,6 +408,27 @@ const BILL_CATALOG_SERIES: readonly string[] = (
         : policy.kind === "policy-question" && policy.question
           ? [policy.question]
           : [],
+    ),
+  ),
+);
+
+/** Each law amount's unit as the bill catalog writes it: a world whose century left a law unset still knows its unit. */
+const BILL_CATALOG_UNITS: ReadonlyMap<string, string> = new Map(
+  (
+    billCatalogData as unknown as {
+      subjects: {
+        topics: {
+          policies: { kind: string; series?: string; unit?: string }[];
+        }[];
+      }[];
+    }
+  ).subjects.flatMap((subject) =>
+    subject.topics.flatMap((topic) =>
+      topic.policies.flatMap((policy) =>
+        policy.kind === "law-amount" && policy.series && policy.unit
+          ? [[policy.series, policy.unit] as const]
+          : [],
+      ),
     ),
   ),
 );
@@ -668,6 +713,7 @@ export class DevMode {
       (
         storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
+      BILL_CATALOG_UNITS.get(input.series) ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
     const measureId = `${DEV_MODE}-${this.sequence + 1}`;
@@ -710,7 +756,7 @@ export class DevMode {
   private replacedBy(row: LawRowInput): LawRowInput[] {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
-    return (
+    const inForce = (
       storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
@@ -718,6 +764,19 @@ export class DevMode {
         other.jurisdiction === row.jurisdiction &&
         other.level === row.level &&
         inForceOn(other, before),
+    );
+    // A later act replaces an older one without ending it, so only the row
+    // each tier actually read the day before is the one this row took over.
+    const tierOf = (other: LawRowInput): string =>
+      `${other.tier ?? ""}|${JSON.stringify(other.terms?.counties ?? null)}`;
+    return inForce.filter(
+      (other) =>
+        !inForce.some(
+          (later) =>
+            later !== other &&
+            tierOf(later) === tierOf(other) &&
+            lawRowIsLater(later, other),
+        ),
     );
   }
 
@@ -1199,7 +1258,8 @@ export class DevMode {
         input.unit ??
           (
             storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
-          ).find((row) => row.unit)?.unit,
+          ).find((row) => row.unit)?.unit ??
+          BILL_CATALOG_UNITS.get(series),
         value,
       );
       // A policy question (a yes or no the law answers) is a section of its own kind.
@@ -1538,6 +1598,7 @@ export class DevMode {
       // runs the world until an engine writes the record naming the player; `moment` runs it until the
       // director's own ledger holds a moment that `causeMatches` reads as one of the type's causes.
       const recipe =
+        COUNT_RECIPES[type.key] ??
         causeRecords.map((kind) => SCENE_RECIPES[kind]).find(Boolean) ??
         (tagged.length
           ? "wait"
@@ -1548,7 +1609,7 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : recipe === "wait" || recipe === "moment" || recipe === "apply"
+        : ["wait", "moment", "apply", "file", "contest"].includes(recipe)
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1679,14 +1740,93 @@ export class DevMode {
       if (!this.director) throw new Error("There is no director to stage it.");
       this.director.preferSetting(input.typeKey, input.where);
     }
+    // Where the player's list of staged scenes stands, so the scene this brings about is told from
+    // the ones before it, and the player's own clock plays it (see `reachScene`).
+    const since =
+      this.director?.ledger.people.get(player?.id as PersonId)?.schedule
+        .length ?? 0;
+    const reached = <T extends object>(out: T) => ({
+      ...out,
+      ...this.reachScene(scene.key, since),
+    });
     if (scene.recipe === "moment") {
       if (!player) throw new Error("There is no player to run the world for.");
-      const ran = this.runUntil({ scene: scene.key, cap: input.cap ?? 366 });
-      return {
+      const ran = this.runUntil({
+        scene: scene.key,
+        cap: input.cap ?? 366,
+        onPlayerClock: true,
+      });
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
+      });
+    }
+    if (scene.recipe === "join-party") {
+      // The Parties screen's own join: the player signs with a party they are not in, and its chair
+      // greets them at the party's office (the record the welcome is told from).
+      if (!player) throw new Error("There is no player to run the world for.");
+      const held = partyTie(this.api, player.id)?.partyId;
+      const parties = partiesHere(this.api);
+      const party = parties.find((row) => row.id !== held) ?? parties[0];
+      if (!party) throw new Error("No party here to join.");
+      const view = joinPartyAs(this.core, player.id, party.id);
+      return reached({
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        joined: view?.member?.name ?? party.name,
+      });
+    }
+    if (scene.recipe === "file" || scene.recipe === "contest") {
+      // The Races screen's own file: the first race the player may file for and the clerk takes. None
+      // open to them today, the world runs on their clock until one is. A race's result (`contest`) is
+      // then the count's own, so the scene comes only if the votes lose it.
+      if (!player) throw new Error("There is no player to run the world for.");
+      const cap = input.cap ?? 400;
+      let days = 0;
+      let filing: { contestId: string; status: string } | undefined;
+      while (!filing && days < cap) {
+        for (const contest of playerContests(this.api)) {
+          try {
+            const row = fileForOffice(this.core, player.id, contest.id);
+            if (
+              ["on-ballot", "announced", "petitioning"].includes(row.status)
+            ) {
+              filing = { contestId: contest.id, status: row.status };
+              break;
+            }
+          } catch {
+            // A seat they may not file for today (the clerk's bar): the next one.
+          }
+        }
+        if (filing) break;
+        for (let week = 0; week < 7 && days < cap; week++, days++)
+          this.playerDay("", since);
+      }
+      if (!filing)
+        throw new Error(
+          "No race opens to the player in the time given: they are too young, live apart or the filing windows are shut.",
+        );
+      if (scene.recipe === "file") {
+        return reached({
+          recipe: scene.recipe,
+          personId: player.id,
+          causeRecords: scene.causeRecords,
+          filed: filing,
+        });
+      }
+      let open = false;
+      for (let run = 0; run < cap && !open; run++)
+        open = this.playerDay(scene.key, since);
+      return {
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        filed: filing,
+        opened: open,
+        ...(open ? {} : this.notOpened(scene.key, since)),
       };
     }
     if (scene.recipe === "apply") {
@@ -1709,17 +1849,18 @@ export class DevMode {
           person: player.id,
           scene: scene.key,
           days: 1,
+          onPlayerClock: true,
         });
         days += ran.days;
         if (ran.reason === "event") break;
       }
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         applied,
         ran: { ...ran!, from, days },
-      };
+      });
     }
     if (scene.recipe === "wait") {
       // The cause is a record an engine writes on its own schedule: run the world until one names the
@@ -1732,13 +1873,14 @@ export class DevMode {
         person: player.id,
         scene: scene.key,
         cap: input.cap ?? 366,
+        onPlayerClock: true,
       });
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
-      };
+      });
     }
     const circle = player
       ? [...player.familyIds, ...player.knownIds].filter(
@@ -1824,11 +1966,107 @@ export class DevMode {
           : this.forceIllness(personId);
     // An illness is the player's own where the type is about them, or one at home's where the type is
     // about the one who comes to them (a care visit), so the scene follows from it.
-    return {
+    return reached({
       ...out,
       recipe: scene.recipe,
       personId,
       causeRecords: scene.causeRecords,
+    });
+  }
+
+  /**
+   * One day of the player's own clock for a forced scene, the same clock a met scene is reached on
+   * (`BenchPlayer.advance`), so the stop the director leaves for the scene is reached and not left
+   * behind a released clock. A stop for another scene is answered (passed over, as dev mode's own runs
+   * pass the player's stops); a stop for a scene of `typeKey` staged since `since` is left open as the
+   * clock's packet, for the play screen to play. True when that stop is open. With no one on the
+   * clock (a bench with no player) the world takes the day on its own clock and nothing opens.
+   */
+  private playerDay(typeKey: string, since: number): boolean {
+    const player = this.player;
+    const book = player?.personId
+      ? this.director?.ledger.people.get(player.personId as PersonId)
+      : undefined;
+    if (!player?.personId || !book) {
+      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      return false;
+    }
+    const ours = () =>
+      new Set(
+        book.schedule
+          .slice(since)
+          .filter(
+            (row) =>
+              (row.outcome === "scene-waiting" ||
+                row.outcome === "scene-now") &&
+              row.bindings.some((bound) => bound.typeKey === typeKey),
+          )
+          .map((row) => row.momentId),
+      );
+    const opens = (packet: typeof player.packet) =>
+      packet?.kind === "stop" &&
+      packet.stop.modules.some((stop) => ours().has(stop.recordId));
+    if (opens(player.packet)) return true;
+    if (player.pollingPlace) player.leavePolls();
+    let packet =
+      player.packet?.kind === "stop"
+        ? player.resume({ kind: "stop", pauseId: player.packet.pauseId }).packet
+        : player.advance("day").packet;
+    // A held stop (a meeting to sit) keeps the clock: nothing here can answer it, so it is left.
+    for (
+      let guard = 0;
+      guard < 20 && packet.kind === "stop" && !opens(packet);
+      guard++
+    ) {
+      if (packet.stop.modules.some((stop) => stop.hold)) break;
+      this.passedScenes.push(
+        ...packet.stop.modules.map((stop) => stop.recordId),
+      );
+      packet = player.resume({ kind: "stop", pauseId: packet.pauseId }).packet;
+    }
+    return opens(packet);
+  }
+
+  /** Scenes the player's clock passed on the way to a forced one, for the route to say. */
+  private passedScenes: string[] = [];
+
+  /** Why a forced scene did not open: the scene closed as a journal line (with its reason), or none was staged. */
+  private notOpened(typeKey: string, since: number) {
+    const book = this.director?.ledger.people.get(
+      this.player?.personId as PersonId,
+    );
+    const entry = book?.schedule
+      .slice(since)
+      .find((row) => row.bindings.some((bound) => bound.typeKey === typeKey));
+    return {
+      why: !entry
+        ? "none staged"
+        : entry.outcome === "journal-line"
+          ? `closed as a journal line: ${entry.closed ?? "no reason kept"}`
+          : `${entry.outcome}`,
+    };
+  }
+
+  /**
+   * After a scene's cause is brought about: the player's own clock goes a day at a time until the stop
+   * the director left for a scene of the type is open (`playerDay`), the way a met scene is reached.
+   * The stop is left open as the clock's packet. Says whether it opened, how many days it took, what
+   * scenes the clock passed on the way, and, when it did not open, why.
+   */
+  reachScene(typeKey: string, since: number, cap = 7) {
+    if (!this.player?.personId) return { opened: false, days: 0 };
+    this.passedScenes = [];
+    let days = 0;
+    let opened = false;
+    while (!opened && days < cap) {
+      opened = this.playerDay(typeKey, since);
+      days += 1;
+    }
+    return {
+      opened,
+      days,
+      ...(this.passedScenes.length ? { passed: [...this.passedScenes] } : {}),
+      ...(opened ? {} : this.notOpened(typeKey, since)),
     };
   }
 
@@ -1840,7 +2078,7 @@ export class DevMode {
   smallDollarLoans() {
     if (!has(this.core, "credit")) return [];
     return (
-      this.api.moduleState("credit").table("loans").rows() as unknown as {
+      allCreditLoans(this.api) as unknown as {
         id: string;
         kind: string;
         askedMinor?: number;
@@ -2329,6 +2567,11 @@ export class DevMode {
     where?: "mine" | "anywhere";
     /** Stop only on this bill (its passing or failing) or this law row (its taking effect). */
     subject?: string;
+    /**
+     * Play each day on the player's own clock (`playerDay`) and stop as soon as the stop for a scene of
+     * `scene` is open, as a forced scene is reached; the dev clock, which releases the player, otherwise.
+     */
+    onPlayerClock?: boolean;
   }) {
     const cap = Math.max(1, Math.min(input.cap ?? 366, 3660));
     const limit = Math.min(input.days ?? cap, cap);
@@ -2344,7 +2587,20 @@ export class DevMode {
       input.event !== "may-file"
     )
       throw new Error("Unknown event.");
-    const mayFile = () => playerContests(this.api).length > 0;
+    // The seats the player's own character may file for today: the races whose window is open and
+    // that the clerk's own check (`checkEligibility`: age, residency, one filing) takes from them, so a
+    // run never stops on a seat they are too young for.
+    const fileable = () => {
+      const personId = this.player?.personId ?? this.core.playerId;
+      return playerContests(this.api).filter(
+        (contest) =>
+          !personId ||
+          checkEligibility(this.api, personId, contest.id).every(
+            (check) => check.met,
+          ),
+      );
+    };
+    const mayFile = () => fileable().length > 0;
     const sceneType = input.scene
       ? SITUATION_LIBRARY.types.find((t) => t.key === input.scene)
       : undefined;
@@ -2447,6 +2703,9 @@ export class DevMode {
       return out;
     };
     const sceneBefore = sceneCount();
+    const scheduleBefore =
+      this.director?.ledger.people.get(this.player?.personId as PersonId)
+        ?.schedule.length ?? 0;
     const before = count();
     const from = this.core.date;
     let days = 0;
@@ -2470,8 +2729,14 @@ export class DevMode {
       };
     while (days < limit) {
       if (input.defeat?.length) this.voteDown(input.defeat, defeated);
-      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      const open = input.onPlayerClock
+        ? this.playerDay(input.scene ?? "", scheduleBefore)
+        : (this.advance(addDays(makeIsoDate(this.core.date), 1)), false);
       days += 1;
+      if (open) {
+        reason = "event";
+        break;
+      }
       if (sceneType) {
         const found = causeMoment();
         if (found) {
@@ -2482,7 +2747,7 @@ export class DevMode {
       }
       if (input.event === "may-file" && mayFile()) {
         reason = "event";
-        records = playerContests(this.api).map((c) => c.id);
+        records = fileable().map((c) => c.id);
         break;
       }
       if (input.event === "scene" && sceneCount() > sceneBefore) {
@@ -2774,9 +3039,7 @@ export class DevMode {
           )
         : [],
       budgets: budgetView(this.core, this.player?.personId ?? "").governments,
-      prices: has(this.core, "place-prices")
-        ? api.moduleState("place-prices").table("rules").rows()
-        : [],
+      prices: placePriceRules(api),
       news: newsItems(this.core)
         .filter((row) => row.date >= from)
         .slice(0, 200),

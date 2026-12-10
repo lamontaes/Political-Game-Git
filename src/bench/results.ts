@@ -12,6 +12,7 @@ import {
   atLargeGroup,
   type ContestRow,
   type FilingRow,
+  contestOf,
   filingsInContest,
 } from "../core2/modules/elections";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
@@ -98,6 +99,14 @@ export function electionResults(core: CoreState, playerId: string) {
       atLargeGroup(api, contest).some(
         (seat) => resultOf(api, seat.id)?.winnerId === playerId,
       );
+    // Everyone the count seated in this race, in votes order: one name for one seat, every seat's
+    // winner for an at-large race (S50: the call named one of three).
+    const seated = new Set(
+      atLargeGroup(api, contest).flatMap((seat) => {
+        const id = resultOf(api, seat.id)?.winnerId;
+        return id ? [id] : [];
+      }),
+    );
     out.push({
       contestId: contest.id,
       title: raceTitle(contest.title, contest.district),
@@ -118,6 +127,11 @@ export function electionResults(core: CoreState, playerId: string) {
       /** One name on the ballot: nobody ran against them. */
       unopposed: Object.keys(result.totals).length === 1,
       winner: result.winnerId ? name(result.winnerId) : null,
+      /** Everyone the count seated in the race, most votes first. */
+      winners: Object.entries(result.totals)
+        .filter(([id]) => seated.has(id))
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([id]) => ({ id, name: name(id) })),
       takesOffice: result.takesOffice,
       /** Every ballot cast in the race: the town's and the rest of its electorate's. */
       electorate: result.electorate,
@@ -170,7 +184,6 @@ const ELECTION_RESULT = "election-result";
  * in the order the log kept them, each race once.
  */
 function racesCounted(core: CoreState, personId?: string): ContestRow[] {
-  const contests = coreAPI(core).moduleState(ELECTIONS).table("contests");
   const out = new Map<string, ContestRow>();
   for (const event of historyOf(
     core,
@@ -179,7 +192,7 @@ function racesCounted(core: CoreState, personId?: string): ContestRow[] {
   )) {
     const id = event.facts?.contestId;
     const contest = id
-      ? (contests.get(id) as unknown as ContestRow | undefined)
+      ? (contestOf(coreAPI(core), id) as unknown as ContestRow | undefined)
       : undefined;
     if (contest && !out.has(contest.id)) out.set(contest.id, contest);
   }

@@ -7,28 +7,61 @@ import { makeButton, buttonRow } from "./button.mjs";
 import {
   stripBoard,
   stripSection,
-  moneyFigure,
   dotRows,
   introText,
+  nameLink,
   deskBill,
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
-import { speechCard, debateCard } from "./campaign-acts.mjs";
+import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
+import { pager } from "./pager.mjs";
+import { factRow } from "./list-row.mjs";
+import { campaignPage } from "./campaign-head.mjs";
 
-export async function campaignParts(ctx) {
+/**
+ * A sentence with each candidate's name in it opening their card (owner, Dec 1, P40: "it won't let
+ * me click his name"). A candidate said again by first name opens the card too, unless two share it.
+ */
+export function namesOpening(text, candidates, open) {
+  candidates = candidates.filter((c) => !c.you);
+  const firsts = candidates.map((c) => c.name.split(" ")[0]);
+  const found = new Map();
+  for (const [at, c] of candidates.entries()) {
+    found.set(c.name, c.candidateId);
+    if (firsts.filter((f) => f === firsts[at]).length === 1)
+      found.set(firsts[at], c.candidateId);
+  }
+  const names = [...found.keys()].sort((a, b) => b.length - a.length);
+  if (!names.length) return [text];
+  // Whole words only: a short first name never links the start of "Board".
+  const pattern = new RegExp(
+    `(?<![\\p{L}])(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`,
+    "u",
+  );
+  return text
+    .split(pattern)
+    .map((part) =>
+      found.has(part) ? nameLink(part, () => open(found.get(part))) : part,
+    );
+}
+
+export async function campaignParts(ctx, keep = null) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = [];
   for (const {
     filing,
     contest,
     campaign,
+    stands,
     pollSample,
     pollPrice,
     petition,
     outings,
     standing,
+    causes,
     debates,
     team,
+    log,
     pictures,
     runningMate,
   } of v.campaigns) {
@@ -111,7 +144,8 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
       }
       if (moment) await ctx.showStory(moment.recordId);
-      if (!result.scene && !moment) ctx.reopenTrail(filing.id);
+      if (!result.scene && !moment)
+        ctx.reopenTrail(filing.id, ctx.controls.campaignOutings[outing]);
     };
     const act = async (kind, extra = {}) => {
       ctx.campaignLines = [];
@@ -158,7 +192,12 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene);
         return;
       }
-      ctx.reopenTrail(filing.id);
+      ctx.reopenTrail(
+        filing.id,
+        kind === "contribute"
+          ? ctx.controls.campaignContribute.give
+          : ctx.controls.campaignActs[kind],
+      );
     };
     const venue = select({
       options: (v.venues ?? []).map((place) => ({
@@ -178,13 +217,16 @@ export async function campaignParts(ctx) {
     // controls beside the list.
     const T = ctx.controls.campaignBoard;
     const go = (onClick) => ({ label: T.go, onClick });
+    // Why an outing is out of reach today, in the words the trail already has.
+    const whyWords = (choice) =>
+      choice.why
+        ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
+            .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
+            .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
+        : "";
     const entries = [
       ...(outings ?? []).map((choice) => {
-        const why = choice.why
-          ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
-              .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
-              .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
-          : "";
+        const why = whyWords(choice);
         return {
           group: T.groupOut,
           title: ctx.controls.campaignOutings[choice.outing],
@@ -195,6 +237,10 @@ export async function campaignParts(ctx) {
                 label: T.howLong,
                 value: `${choice.hours} ${ctx.controls.campaignOutings.hours}`,
               },
+              // What the hall costs, before the event or forum is booked.
+              ...(choice.hallMinor !== undefined
+                ? [{ label: T.hall, value: moneyWords(choice.hallMinor) }]
+                : []),
               // What the doors ask for now: signatures while the petition is
               // short of its target, votes after it and in a race with none.
               ...(choice.outing === "doors"
@@ -320,13 +366,13 @@ export async function campaignParts(ctx) {
               venue,
               onBegin: async () => {
                 ctx.speechState = await ctx.post("/api/campaign/speech/begin");
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onPick: async (choice) => {
                 ctx.speechState = await ctx.post(
                   `/api/campaign/speech/pick?${new URLSearchParams({ key: choice.key })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onGive: async () => {
                 const result = await ctx.post(
@@ -341,6 +387,16 @@ export async function campaignParts(ctx) {
               },
             }),
           ],
+        }),
+      },
+      // The player's own platform (owner, Dec 1): each question the seat takes up, for or
+      // against, set here and nowhere else; pressing the side already taken takes it off.
+      {
+        group: T.groupSpeak,
+        title: T.platform,
+        picture: pictures?.speech,
+        load: async () => ({
+          nodes: [platformCard({ ctx, filing, campaign, stands })],
         }),
       },
       // A debate the outlet invited the candidates to: one position (or a pass) on each question it asks.
@@ -361,7 +417,10 @@ export async function campaignParts(ctx) {
                     debateId: debate.id,
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
               // No: the debate is held without the player's answers.
               onDecline: async () => {
@@ -371,7 +430,10 @@ export async function campaignParts(ctx) {
                     answers: "[]",
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
             }),
           ],
@@ -381,8 +443,10 @@ export async function campaignParts(ctx) {
     const trail = [
       ...travelScreen({
         entries,
+        // The act that was open stays open after a step of its own (a speech's opener, a point).
+        selectedTitle: keep?.filingId === filing.id ? keep.title : undefined,
         // The only list under a trail tile is why the act is out of reach today.
-        labels: { whoIsThere: "", whatICanDo: T.notToday },
+        labels: { peopleOfInterest: "", whatICanDo: T.notToday },
       }),
       ...(ctx.campaignResult ? [line(ctx.campaignResult)] : []),
       ...ctx.campaignLines.map((text) => line(text)),
@@ -392,29 +456,73 @@ export async function campaignParts(ctx) {
     // Its card in Travel shows the street the trail starts on, as each act's tile shows its place.
     const part = { filing, contest, trail, picture: pictures?.doors };
     const labelsC = ctx.controls.campaignBoard ?? {};
-    const out = makeButton({ textContent: labelsC.trail });
-    out.addEventListener("click", () => ctx.trailView(part));
-    part.tab = stripBoard({
+    // One click per act (owner, Dec 1, P47 and P51: "I shouldn't have to click that every time"):
+    // each outing and each ask is a button on the board itself, doing what its tile's Go does. An
+    // outing that is out of reach today stays on the board, disabled, and says why on hover. What
+    // needs a form (money in, mail, circulators) and the speech and debates stay under the one
+    // "More" button, which opens the trail's tiles.
+    const more = makeButton({ textContent: labelsC.trail });
+    more.addEventListener("click", () => ctx.trailView(part));
+    const outButtons = (outings ?? []).map((choice) => {
+      const b = makeButton({
+        textContent: ctx.controls.campaignOutings[choice.outing],
+        disabled: !choice.available,
+        reason: choice.available ? "" : whyWords(choice) || labelsC.notToday,
+      });
+      b.dataset.testid = `board-${choice.outing}`;
+      if (choice.available)
+        b.addEventListener("click", () =>
+          goOut(choice.outing, choice.outletId),
+        );
+      return b;
+    });
+    const askButtons = ["volunteer", "endorsement", "ad", "poll"].map(
+      (kind) => {
+        const b = makeButton({ textContent: ctx.controls.campaignActs[kind] });
+        b.dataset.testid = `board-${kind}`;
+        b.addEventListener("click", () =>
+          act(
+            kind,
+            kind === "ad"
+              ? { amountMinor: "5000" }
+              : kind === "poll"
+                ? { sampleSize: String(pollSample) }
+                : {},
+          ),
+        );
+        return b;
+      },
+    );
+    // The race across the top (the 2026-11-04 campaign board mock): its office, the day it is
+    // decided and the money raised, so the board says which race it is before anything else.
+    const board = stripBoard({
       className: "campaign-board",
       columns: [
         [
           stripSection(
             1,
             ctx.controls.raceStanding.title,
-            ...(standing ?? []).map((text) => introText(text)),
+            ...(standing ?? []).map((text) =>
+              introText(
+                ...namesOpening(text, causes ?? [], (personId) => {
+                  ctx.closeSheet();
+                  ctx.showPerson({ personId });
+                }),
+              ),
+            ),
           ),
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
         [
+          ...(outButtons.length
+            ? [stripSection(1, labelsC.groupOut, buttonRow(...outButtons))]
+            : []),
+          stripSection(2, labelsC.groupAsk, buttonRow(...askButtons)),
           stripSection(
             2,
             labelsC.money,
-            moneyFigure(moneyWords(campaign.raisedMinor)),
             dotRows([
-              {
-                label: labelsC.raised,
-                value: moneyWords(campaign.raisedMinor),
-              },
+              // Raised stands in the header strip, large.
               { label: labelsC.spent, value: moneyWords(campaign.spentMinor) },
               { label: labelsC.volunteers, value: String(campaign.volunteers) },
               { label: labelsC.doors, value: String(campaign.doors) },
@@ -476,9 +584,72 @@ export async function campaignParts(ctx) {
                 ),
               ]
             : []),
-          buttonRow(out),
+          // The log: each day's acts and what they did, from the campaign's records.
+          ...(log?.length
+            ? [
+                stripSection(
+                  5,
+                  ctx.controls.campaignLog.title,
+                  pager({
+                    items: log.map((entry) => ({
+                      label: dateWords(entry.date),
+                      value: [
+                        ctx.controls.campaignLog.acts[entry.act] ?? "",
+                        (entry.yes === undefined
+                          ? ctx.controls.campaignLog.reached
+                          : ctx.controls.campaignLog.asked
+                        ).replace("{n}", entry.reached),
+                        entry.yes === undefined
+                          ? ""
+                          : ctx.controls.campaignLog.yes.replace(
+                              "{n}",
+                              entry.yes,
+                            ),
+                        entry.warmer
+                          ? ctx.controls.campaignLog.warmer.replace(
+                              "{n}",
+                              entry.warmer,
+                            )
+                          : "",
+                        entry.cooler
+                          ? ctx.controls.campaignLog.cooler.replace(
+                              "{n}",
+                              entry.cooler,
+                            )
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" \u00b7 "),
+                    })),
+                    render: (entry) => dotRows([entry]),
+                    rows: 5,
+                    columns: 1,
+                    rowHeight: 32,
+                    gap: 4,
+                    growRows: true,
+                    wholeRows: true,
+                    className: "campaign-log",
+                  }),
+                ),
+              ]
+            : []),
+          buttonRow(more),
         ],
       ],
+    });
+    part.tab = campaignPage({
+      title: contest?.title ?? "",
+      facts: contest?.electionDate
+        ? [
+            factRow(
+              ctx.controls.localRaces.electionDay,
+              dateWords(contest.electionDate),
+            ),
+          ]
+        : [],
+      raisedLabel: labelsC.raised,
+      raised: moneyWords(campaign.raisedMinor),
+      board,
     });
     parts.push(part);
   }

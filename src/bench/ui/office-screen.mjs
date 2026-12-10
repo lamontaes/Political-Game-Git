@@ -14,13 +14,45 @@ import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
 
+/**
+ * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
+ * keeps (`actions`, served from the choice bank), and for a state officeholder's day the controls
+ * file's phrase (`stateActs`; a town act the bank does not name, `townActs`; kept lowercase so the
+ * line register counts no sentence there), said with a capital. An act with none reads no name.
+ */
+export function actHeading(kind, actions, stateActs, townActs) {
+  const named = actions?.[kind];
+  if (named) return named;
+  const phrase = stateActs?.[kind] ?? townActs?.[kind] ?? "";
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
+/**
+ * What an act's row says under its heading. A vote reads Yes, No or Abstained; a state officeholder's act
+ * keeps a short engine key (`attend:yes`, `office-hours:no`), said from the controls file's phrase with a
+ * capital, and reads nothing where no phrase is kept for a key, never the key (any other text it keeps);
+ * a town act's short key (`sign:yes`, `for`) is said from `townActDetail`, looked up by the act's kind
+ * and its key together, since `0` or `yes` mean different things for different kinds; every other act
+ * keeps its own text.
+ */
+export function actValue(act, words) {
+  if (act.kind === "vote") return words.votes?.[act.detail] ?? act.detail;
+  const town = words.townActDetail?.[act.kind]?.[act.detail];
+  if (town !== undefined) return town.charAt(0).toUpperCase() + town.slice(1);
+  if (!words.stateActs?.[act.kind]) return act.detail;
+  const phrase =
+    words.stateActDetail?.[act.detail] ??
+    (/^[a-z]+(:[a-z]+)?$/.test(act.detail) ? "" : act.detail);
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length)
     return { seat: [], stops: [], budget: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
-  const paged = (items, { rows, columns, rowHeight, className }) =>
+  const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
     pager({
       items,
       render: (node) => node,
@@ -29,6 +61,7 @@ export async function officeParts(ctx) {
       rowHeight,
       gap: 8,
       className,
+      growRows,
     });
   // What stops you: one On and Off switch per kind of vote this seat has. Off, you are away from
   // that kind of vote: the record has you absent, a bill on your desk waits, nothing is cast for you.
@@ -185,6 +218,7 @@ export async function officeParts(ctx) {
                       columns: 1,
                       rowHeight: 116,
                       className: "office-paged",
+                      growRows: true,
                     },
                   ),
                 ]
@@ -200,13 +234,19 @@ export async function officeParts(ctx) {
             paged(
               v.acts.map((a) =>
                 ctx.row(
-                  `${dateWords(a.date)} · ${ctx.controls.actions?.[a.kind] ?? ""}`,
+                  `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
-              { rows: 4, columns: 1, rowHeight: 48, className: "office-paged" },
+              {
+                rows: 4,
+                columns: 1,
+                rowHeight: 48,
+                className: "office-paged",
+                growRows: true,
+              },
             ),
           ),
         ]

@@ -12,9 +12,18 @@ import { noteEntryCause } from "../state";
 import { townOutsideOf } from "../opening-outside-market";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./laws";
 import { lawApplied } from "../law-reach/applied";
-import { carriedLink } from "./outcome-web";
+import { carriedLink } from "../outcome-web-model";
 import { chooseAct } from "../choice";
-import { countedHouseholdSavings, countedPayment } from "./health";
+import { countedHouseholdSavings } from "../counted-money-moves";
+import { openingJobStart } from "../opening-employment";
+import { countedPayment } from "../counted-money";
+import { addResidentFlow } from "../resident-flows";
+import {
+  outputLostPerYear,
+  weightedPayrollMinor,
+  purchaseShareOf,
+  shiftPurchaseShare,
+} from "../resident-outside-sales";
 import { depositsHeld, withdrawSavings } from "./budgets";
 import businessData from "../data/business/business.json" with { type: "json" };
 import businessParameters from "../data/business/parameters.json" with { type: "json" };
@@ -27,6 +36,7 @@ import type {
   ActOffer,
   CoreAPI,
   CoreState,
+  JobInput,
   PersonState,
   Source,
 } from "../types";
@@ -35,30 +45,21 @@ import type {
   PreStartModule,
   PreStartWindow,
 } from "../pre-start";
-import bdsRates from "../data/business/bds-rates.json" with { type: "json" };
-import ownership from "../data/business/ownership.json" with { type: "json" };
 import openingFinance from "../data/opening-finance.json" with { type: "json" };
-import regions from "../data/regional/regions.json" with { type: "json" };
-import { DEFAULT_BUSINESS_BOOKS_DATA, worldBookRatio } from "../business-books";
-import { worldRate } from "../world-draw";
+import { DEFAULT_BUSINESS_BOOKS_DATA, bookRatio } from "../business-books";
 import { businessName, businessNameContext } from "../business-names";
 import type { BusinessBooksState } from "../budgets-treasury";
 import {
-  addResidentFlow,
+  countedJobsOf,
   businessScaleOf,
-  outputLostPerYear,
-  weightedPayrollMinor,
-  purchaseShareOf,
-  shiftPurchaseShare,
-} from "./health";
-import { countedHeadcountOf } from "./people";
-import { countedJobsOf } from "./residents";
+  countedHeadcountOf,
+} from "../counted-job-heads";
 import {
   residentFacts,
   countedFundOf,
   residentsRuntime,
   supplierBillsOwed,
-} from "./residents";
+} from "../residents-reads";
 import { foundingLoanLimit, lendForFounding } from "./credit";
 import { registerEmployer, strongestPulls } from "./jobs";
 import { transferCash } from "../budgets-treasury";
@@ -235,51 +236,74 @@ function option(share: number, reasons: Record<string, number>): ActOffer {
 
 const OUTSIDE_FIRM = "outside-firm";
 
-/** The published share of the state's employment in multi-establishment firms (Census): calibration for the world's draw and its checks. */
-export function publishedOutsideOwnedShare(api: CoreAPI): number {
-  const usps = core(api).placeMetadata?.housingState ?? "";
+/**
+ * A business's best-paid current worker, the opening's would-be owner: a full
+ * worker first (oldest on a tie), else the best-paid counted worker, filled
+ * in when the player meets them.
+ */
+function bestPaidWorker(c: CoreState, id: string): JobInput | undefined {
+  const staff = [...(c.finance.jobsByOrganization.get(id) ?? [])]
+    .map((jobId) => c.jobs.get(jobId)!)
+    .filter((job) => job.endsAt === undefined && c.people.get(job.personId))
+    .sort(
+      (a, b) =>
+        (b.hourlyMinor ?? 0) - (a.hourlyMinor ?? 0) ||
+        c.people
+          .get(a.personId)!
+          .birthDate.localeCompare(c.people.get(b.personId)!.birthDate) ||
+        a.id.localeCompare(b.id),
+    );
   return (
-    (ownership.byState as Record<string, number>)[usps] ?? ownership.national
-  );
-}
-
-/** This world's share of jobs in outside-owned firms: the published share moved by the world's own draw (owner, Oct 27: realistic, not real). */
-export function outsideOwnedShare(api: CoreAPI): number {
-  return worldRate(
-    publishedOutsideOwnedShare(api),
-    core(api).seed,
-    "business-world:outside-owned",
-    "businessWorldOutsideOwnedSpreadShare",
+    staff[0] ??
+    countedJobsOf(c, id).sort(
+      (a, b) =>
+        (b.hourlyMinor ?? 0) - (a.hourlyMinor ?? 0) || a.id.localeCompare(b.id),
+    )[0]
   );
 }
 
 /**
- * The opening's businesses that belong to firms based outside the town: the
- * largest by staff, in order, until their share of the town's jobs reaches
- * the state's share of employment in multi-establishment firms (Census).
- * Their parent is the place's outside account.
+ * The opening's businesses that belong to firms based outside the town, by
+ * the founding rule the business engine uses in play: a founder opens as
+ * small as their money reaches, but no business opens when even one worker's
+ * share of what it costs to start (a few months of its costs,
+ * `businessStartupMonthsOfCosts`) is beyond the founder's reach (their cash,
+ * nothing for a counted worker, plus what a lender advances on their pay,
+ * `businessFounderLoanIncomeMultiple`). A business its best-paid worker could
+ * not have started that way belongs to a firm based elsewhere, whose parent is
+ * the place's outside account. The share of jobs this leaves outside is the
+ * world's own, from its firms' books and its people's pay.
  */
 function outsideOwned(api: CoreAPI): Map<string, string> {
-  const c = core(api);
-  const share = outsideOwnedShare(api);
-  const sized = [...c.finance.businesses.entries()]
-    .filter(([, book]) => !book.closedAt)
-    .map(([id]) => ({
-      id,
-      placeId: c.organizations.get(id)?.placeId,
-      staff: staffNow(c, id),
-    }))
-    .sort((a, b) => b.staff - a.staff || a.id.localeCompare(b.id));
-  const total = sized.reduce((n, row) => n + row.staff, 0);
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
   const out = new Map<string, string>();
-  let taken = 0;
-  for (const row of sized) {
-    // Stop where one more would overshoot the share by more than it falls short.
-    if (taken + row.staff / 2 > share * total) break;
-    const parent = townOutsideOf(c.organizations.values(), row.placeId)?.id;
+  for (const [id, book] of c.finance.businesses) {
+    if (book.closedAt) continue;
+    const parent = townOutsideOf(
+      c.organizations.values(),
+      c.organizations.get(id)?.placeId,
+    )?.id;
     if (!parent) continue;
-    out.set(row.id, parent);
-    taken += row.staff;
+    // The books hold one row for each job, full or counted.
+    const rows =
+      [...(c.finance.jobsByOrganization.get(id) ?? [])].filter(
+        (jobId) => c.jobs.get(jobId)?.endsAt === undefined,
+      ).length + countedJobsOf(c, id).length;
+    if (!rows) continue;
+    const startupPerWorker =
+      ((book.annualPayrollMinor + book.annualOtherCostsMinor) *
+        p("businessStartupMonthsOfCosts")) /
+      p("macroMonthsPerYear") /
+      rows;
+    const owner = bestPaidWorker(c, id);
+    const cash = owner ? (c.people.get(owner.personId)?.liquidMinor ?? 0) : 0;
+    const reach =
+      Math.max(0, cash) +
+      (owner?.wageDailyMinor ?? 0) *
+        p("jobsDaysPerYear") *
+        p("businessFounderLoanIncomeMultiple");
+    if (startupPerWorker > reach) out.set(id, parent);
   }
   return out;
 }
@@ -310,33 +334,14 @@ function open(api: CoreAPI): void {
         });
       continue;
     }
-    const staff = [...(c.finance.jobsByOrganization.get(id) ?? [])]
-      .map((jobId) => c.jobs.get(jobId)!)
-      .filter((job) => job.endsAt === undefined && c.people.get(job.personId))
-      .sort(
-        (a, b) =>
-          (b.hourlyMinor ?? 0) - (a.hourlyMinor ?? 0) ||
-          c.people
-            .get(a.personId)!
-            .birthDate.localeCompare(c.people.get(b.personId)!.birthDate) ||
-          a.id.localeCompare(b.id),
-      );
-    if (!staff.length) {
-      // No full worker: the best-paid counted worker owns it, filled in when the player meets them.
-      const counted = countedJobsOf(c, id).sort(
-        (a, b) =>
-          (b.hourlyMinor ?? 0) - (a.hourlyMinor ?? 0) ||
-          a.id.localeCompare(b.id),
-      )[0];
-      if (counted) staff.push(counted);
-    }
-    if (!staff.length) continue;
+    const owner = bestPaidWorker(c, id);
+    if (!owner) continue;
     store(api)
       .table("owners")
       .put({
         id,
         isOwner: true,
-        ownerId: staff[0]!.personId,
+        ownerId: owner.personId,
         since: c.date,
         basis: "highest-paid-worker",
         salesThrough: book.salesReceivedMinor,
@@ -1882,8 +1887,7 @@ function annualOutflowsMinor(
   );
   return kind
     ? book.annualDemandMinor *
-        (api.parameter("one") -
-          worldBookRatio(core(api).seed, kind, "margin", api.parameter))
+        (api.parameter("one") - bookRatio(kind, "margin", api.parameter))
     : 0;
 }
 
@@ -1945,7 +1949,7 @@ function prospectMonthly(api: CoreAPI, market: Market): number {
   if (!kind) return 0;
   return (
     ((market.demandMinor / (market.incumbents.length + 1)) *
-      worldBookRatio(core(api).seed, kind, "margin", api.parameter)) /
+      bookRatio(kind, "margin", api.parameter)) /
     api.parameter("macroMonthsPerYear")
   );
 }
@@ -1958,7 +1962,7 @@ function startupCost(api: CoreAPI, market: Market): number {
   if (!kind) return 0;
   return (
     ((market.demandMinor / (market.incumbents.length + 1)) *
-      (1 - worldBookRatio(core(api).seed, kind, "margin", api.parameter)) *
+      (1 - bookRatio(kind, "margin", api.parameter)) *
       api.parameter("businessStartupMonthsOfCosts")) /
     api.parameter("macroMonthsPerYear")
   );
@@ -2507,11 +2511,10 @@ function found(
     (row) => row.id === kindId,
   )!;
   const annualPayrollMinor =
-    annualDemandMinor * worldBookRatio(c.seed, kind, "payrollShare", p);
+    annualDemandMinor * bookRatio(kind, "payrollShare", p);
   const annualOtherCostsMinor = Math.max(
     0,
-    annualDemandMinor * (1 - worldBookRatio(c.seed, kind, "margin", p)) -
-      annualPayrollMinor,
+    annualDemandMinor * (1 - bookRatio(kind, "margin", p)) - annualPayrollMinor,
   );
   api.addBusinessBooks({
     organizationId: id,
@@ -2576,7 +2579,7 @@ function found(
           founderId,
           equityMinor: funded,
           monthlyProfitMinor:
-            (annualDemandMinor * worldBookRatio(c.seed, kind, "margin", p)) /
+            (annualDemandMinor * bookRatio(kind, "margin", p)) /
             p("macroMonthsPerYear"),
         })
       : 0;
@@ -2698,39 +2701,52 @@ export function enrollBusinessOwner(
   });
 }
 
-const BDS = bdsRates as unknown as {
-  states: Record<string, { entryPct: number; exitPct: number }>;
-  nationExitPct: number;
-};
-const FIPS_OF_USPS = new Map(
-  (regions.regions as { stateFips: string; stateUsps: string }[]).map((row) => [
-    row.stateUsps,
-    row.stateFips,
-  ]),
-);
-
-/** The published share of the state's businesses that close in a year (BDS), the nation's where the state has none: calibration for the world's draw and its checks. */
-export function publishedStateExitShare(api: CoreAPI): number {
-  const usps = core(api).placeMetadata?.housingState ?? "";
-  return (
-    (BDS.states[FIPS_OF_USPS.get(usps) ?? ""]?.exitPct ?? BDS.nationExitPct) /
-    api.parameter("macroHundred")
-  );
-}
-
 /**
- * The share of this world's businesses that close in a year: the state's
- * published rate moved by the world's own draw (owner, Oct 27: realistic,
- * not real). A base rate that checks totals and sizes the past years'
- * closures; no one business's closing is rolled from it.
+ * When each opening business was founded, from the world's own workers: the
+ * day its founder, the best-paid worker the business engine makes its owner
+ * (`bestPaidWorker`), began working there (the date the opening's one rule
+ * gives a worker, `openingJobStart`: a full worker's held job, or the same
+ * rule read for a counted worker), or the earliest start of a job still held
+ * in it if that came first. A business with no worker opens on day one. No published rate of businesses closing sets any firm's age (owner,
+ * Dec 7, 2026: "No real figures in my game").
  */
-export function stateExitShare(api: CoreAPI): number {
-  return worldRate(
-    publishedStateExitShare(api),
-    core(api).seed,
-    "business-world:exit-rate",
-    "businessWorldExitRateSpreadShare",
-  );
+export function openingFoundings(api: CoreAPI): Map<string, string> {
+  const c = core(api);
+  const heldFrom = new Map<string, string>();
+  const firstHeld = new Map<string, string>();
+  for (const commitment of c.work.commitments.values()) {
+    const since = commitment.heldSince ?? commitment.startsAt;
+    heldFrom.set(`${commitment.personId}|${commitment.organizationId}`, since);
+    const first = firstHeld.get(commitment.organizationId);
+    if (!first || since < first)
+      firstHeld.set(commitment.organizationId, since);
+  }
+  const start = makeIsoDate(c.date);
+  const counted = residentsRuntime(c)?.store;
+  const out = new Map<string, string>();
+  for (const book of c.finance.businesses.values()) {
+    if (book.closedAt) continue;
+    const founder = bestPaidWorker(c, book.organizationId);
+    let began: string | undefined;
+    if (founder && c.people.has(founder.personId))
+      began = heldFrom.get(`${founder.personId}|${book.organizationId}`);
+    else if (founder) {
+      const m = counted?.countedMember(founder.personId);
+      const born = m === undefined ? undefined : counted!.born[m];
+      if (born)
+        began = openingJobStart({
+          seed: c.seed,
+          personId: founder.personId,
+          birthDate: makeIsoDate(born),
+          currentDate: start,
+        });
+    }
+    // No business is founded after a job still held in it began.
+    const first = firstHeld.get(book.organizationId);
+    if (first && (!began || first < began)) began = first;
+    out.set(book.organizationId, began && began < start ? began : start);
+  }
+  return out;
 }
 
 /** A place's open businesses with their kind and headcount, for sizing the closures of the year before day one. */
@@ -2755,11 +2771,10 @@ export function businessesIn(
 
 /**
  * Businesses before the start (M1-14): every opening business gets a founding
- * date, so firms have ages. In a steady state where the state's businesses
- * exit at its BDS rate x a year, the share at least a years old is (1 - x)^a;
- * the largest businesses are the oldest. Foundings inside the window are
- * dated history; the businesses that closed are named by the past's one
- * closures writer (`buildPastClosures`, src/core2/past-business.ts).
+ * date, so firms have ages, from the world's own workers (`openingFoundings`).
+ * Foundings inside the window are dated history; the businesses that closed
+ * are named by the past's one closures writer (`buildPastClosures`,
+ * src/core2/past-business.ts).
  */
 function businessHistory(
   api: CoreAPI,
@@ -2768,64 +2783,37 @@ function businessHistory(
 ): void {
   const c = core(api),
     p = (key: string) => api.parameter(key);
-  const exit = stateExitShare(api);
-  const firms = [...c.finance.businesses.values()]
-    .filter((book) => !book.closedAt)
-    .map((book) => ({
-      id: book.organizationId,
-      kindId: book.kindId,
-      staff: staffNow(c, book.organizationId),
-    }))
-    .sort((a, b) => b.staff - a.staff || a.id.localeCompare(b.id));
-  const start = makeIsoDate(c.date);
-  const firstJobStarts = new Map<string, string>();
-  for (const commitment of c.work.commitments.values()) {
-    const heldFrom = commitment.heldSince ?? commitment.startsAt;
-    const held = firstJobStarts.get(commitment.organizationId);
-    if (!held || heldFrom < held)
-      firstJobStarts.set(commitment.organizationId, heldFrom);
-  }
   const source = {
     tag: "ESTIMATED" as const,
     asOf: c.date,
-    citation: (bdsRates as { source: { citation: string } }).source.citation,
-    estimatedFrom: `Ages from the state's establishment exit rate (${(exit * 100).toFixed(1)}% a year); the largest businesses are the oldest.`,
+    citation: "The opening's job start dates (openingJobStart).",
+    estimatedFrom:
+      "Founded no later than the earliest start of a job still held in it.",
   };
-  firms.forEach((firm, i) => {
-    const q = (i + 0.5) / firms.length;
-    const years = Math.min(
-      p("businessOldestFirmYears"),
-      Math.log(q) / Math.log(1 - exit),
-    );
-    const ranked = makeIsoDate(
-      addDays(start, -Math.round(years * p("jobsDaysPerYear"))),
-    );
-    // No firm is founded after its own workers began there: the founding
-    // reads the earliest start of a job held in it (the date the opening's
-    // one rule gave the worker, `openingJobStart`).
-    const firstJob = firstJobStarts.get(firm.id);
-    const foundedAt = firstJob && firstJob < ranked ? firstJob : ranked;
+  for (const [id, foundedAt] of [...openingFoundings(api)].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
     store(api)
       .table("ages")
       .put({
-        id: firm.id,
+        id,
         foundedAt,
-        ageYears:
-          foundedAt === ranked
-            ? years
-            : daysBetweenText(foundedAt, c.date) / p("jobsDaysPerYear"),
+        ageYears: daysBetweenText(foundedAt, c.date) / p("jobsDaysPerYear"),
       });
     if (foundedAt >= window.from && foundedAt <= window.through)
       history.record({
-        id: `business.founded:${firm.id}`,
+        id: `business.founded:${id}`,
         date: foundedAt,
         kind: "business.founded",
-        placeId: c.organizations.get(firm.id)?.placeId,
-        facts: { organizationId: firm.id, kindId: firm.kindId },
+        placeId: c.organizations.get(id)?.placeId,
+        facts: {
+          organizationId: id,
+          kindId: c.finance.businesses.get(id)!.kindId,
+        },
         publicRecord: true,
         source,
       });
-  });
+  }
 }
 
 export const BUSINESS_MODULE: PreStartModule = {

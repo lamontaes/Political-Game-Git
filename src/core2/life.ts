@@ -6,7 +6,9 @@ import { affectAt } from "./emotion";
 import { compactQuietWorkResults } from "./work-state";
 import { chooseAct, decisionFromScores, scoreOffers } from "./choice";
 import { compactOriginalAnswer } from "./compact-choice";
-import { FinanceReadGuard } from "./budgets-treasury";
+import { FinanceReadGuard } from "./finance-plan";
+import { ACCOUNTS_MODULE } from "./accounts";
+import { PURCHASE_TAX_MODULE } from "./modules/purchase-tax";
 import { planFreeTime, takePlannedActs, type PlannedAct } from "./free-block";
 import {
   isExplicitlyControlledPersonV1,
@@ -28,10 +30,8 @@ import { LIFE_MODULE } from "./modules/life";
 import { PEOPLE_MODULE } from "./modules/people";
 import { FINANCE_MODULE } from "./modules/finance";
 import { RESIDENTS_MODULE } from "./modules/residents";
-import { ACCOUNTS_MODULE } from "./budgets-treasury";
 import { COUNTED_MOVES_MODULE } from "./modules/counted-moves";
 import { COUNTED_DEMOTION_MODULE } from "./modules/counted-demotion";
-import { PURCHASE_TAX_MODULE } from "./budgets-treasury";
 import { RETIREMENT_CLAIMS_MODULE } from "./modules/retirement-claims";
 import { SCHOOL_MODULE } from "./modules/school";
 import { DISASTERS_MODULE } from "./modules/disasters";
@@ -58,6 +58,7 @@ import type {
   PersonState,
 } from "./types";
 import { OFFER_ROUND_PREDICTION } from "./types";
+import { actHours, actLengthReadsTarget, openDayHours } from "./act-hours";
 
 export type Controller = (
   decision: DecisionResult,
@@ -284,6 +285,9 @@ export function availableActs(
   // The same for every offer: the person's free hours today (computed once,
   // not per offer).
   const freeHours = discretionaryHours(api, actor.id);
+  // The person's open day, read once for every act length that needs it.
+  let openDay: number | undefined;
+  const open = () => (openDay ??= openDayHours(api, actor));
   const zero = api.parameter("zero");
   // One round of offers: the providers share what they work out for
   // this person today (nothing they read changes while the offers are made).
@@ -299,12 +303,13 @@ export function availableActs(
       throw new Error(
         `Unregistered available-act provider: ${definition.targetKind}`,
       );
-    const override =
-      core.data.work?.discretionaryDurationParameters?.[definition.effect];
+    // An act's length is the person's own (day-hours.ts): the same for every
+    // target but care, which reads the need of the one cared for.
+    let length: number | undefined;
     for (const offer of provide(api, actor, definition, round)) {
-      offer.effortHours = override
-        ? api.parameter(override)
-        : api.parameter(definition.effortParameter);
+      offer.effortHours = actLengthReadsTarget(definition.effortParameter)
+        ? actHours(api, actor, definition, offer.targetId, open())
+        : (length ??= actHours(api, actor, definition, undefined, open()));
       offer.availableHours = Math.min(offer.availableHours, freeHours);
       if (!Number.isFinite(offer.effortHours) || offer.effortHours < zero)
         throw new Error("Invalid activity duration.");
@@ -384,7 +389,7 @@ export function activate(
           ...offer,
           effortHours:
             offer.effortHours ??
-            api.parameter(offer.definition.effortParameter),
+            actHours(api, actor, offer.definition, offer.targetId),
         }
       : offer,
   );

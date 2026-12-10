@@ -25,7 +25,7 @@ import {
   activityAgeId,
   plannedWorkMinutesOnDate,
   workWeekStart,
-} from "./modules/work";
+} from "./work-reads";
 import { validateDatedWorkResult } from "./work-state";
 import {
   preparePublicWorkPay,
@@ -222,7 +222,8 @@ function captureWorkContext(
     "minutesPerHour",
     "daysPerWeek",
     "mondayIndex",
-    r.field(data, "sleepReserveParameter"),
+    "sleepDayShare",
+    "sleepWorkCrowding",
   ])
     session.parameter(key);
   for (const age of r.array(

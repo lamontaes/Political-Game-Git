@@ -8,19 +8,21 @@
  * The rate, the cap and who's paid come from the law in force (OPUS-GOV's
  * `lawInForce(api, "property-tax")` and the county's treasury), carried by the
  * budgets engine as its `propertyTax` field. Where no engine carries one
- * nothing is billed. The state's average effective rate still sizes the
+ * nothing is billed. The world's rate for the state still sizes the
  * opening's outside living cost (`stateEffectiveRate`).
  */
 import taxData from "./data/housing/property-tax.json" with { type: "json" };
 import { countedHouseholdStands, countedPayment } from "./counted-money";
 import { lawApplied } from "./law-reach/applied";
 import type { ModuleTable } from "./module-state";
-import { fieldsOf } from "./module-fields";
 import { isoDateFromParts, lastDayOfMonth, weekdayOf } from "./kernel/dates";
 import { townOutsideOf } from "./opening-outside-market";
 import { placeStateKey } from "./place-map";
+import { worldPropertyTaxShare } from "./laws-starting";
 import { transferCash } from "./budgets-treasury";
 import type { CoreAPI, CoreState, Source } from "./types";
+import { terms } from "./housing-reads";
+export { propertyTaxRateInForce } from "./housing-reads";
 
 export interface PropertyTaxTerms {
   /** Annual tax as a share of assessed value. */
@@ -49,14 +51,9 @@ export interface PropertyTaxArrearsRow {
 const ARREARS_PREFIX = "tax-arrears:";
 const UNNAMED_LAW = "property-tax:unnamed-law-row";
 
-const RATES = taxData.byState as Record<string, number>;
-
-/** Where the state averages come from (ACS, by state). */
-export const PROPERTY_TAX_AVERAGE_SOURCE = taxData.source;
-
-/** The state's average effective rate on owner-occupied homes, as an annual share of value. */
-export function stateEffectiveRate(usps: string): number {
-  return RATES[usps] ?? taxData.national;
+/** The world's property tax on homes in a state outside the played county, as an annual share of value (set at game start). */
+export function stateEffectiveRate(seed: string, usps: string): number {
+  return worldPropertyTaxShare(seed, `US-${usps}`);
 }
 
 /** One bill date: a day of the month, the month's last day, or the nth weekday (1 = Monday). */
@@ -121,32 +118,6 @@ function installmentDue(date: string, due: PropertyTaxDueDates): boolean {
       return at >= date && at < next;
     }),
   );
-}
-
-/**
- * The property tax rate in force where owners are billed, as a share of home
- * value, and the law row it stands on; none until a government's rate is
- * registered.
- */
-export function propertyTaxRateInForce(
-  api: CoreAPI,
-  placeId: string,
-): { share: number; recordId: string | null } | null {
-  // The rate in force is the town's law; other places are not billed by it.
-  if (api.state.placeMetadata?.housingTown !== placeId) return null;
-  const registered = terms(api, placeId);
-  return registered
-    ? { share: registered.rate, recordId: registered.lawRowId ?? null }
-    : null;
-}
-
-/** The rate, cap and payee in force; none where no law is registered (the budgets engine registers it from the law in force). */
-function terms(api: CoreAPI, placeId: string): PropertyTaxTerms | undefined {
-  for (const source of fieldsOf(api.state, "propertyTax")) {
-    const found = source(api, placeId);
-    if (found) return found;
-  }
-  return undefined;
 }
 
 interface AssessmentRow {

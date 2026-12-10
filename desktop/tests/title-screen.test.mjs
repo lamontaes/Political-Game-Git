@@ -1,6 +1,6 @@
 /**
  * The title screen follows the owner's standing rulings
- * (docs/coordination/prior-rulings/screens.md items 1 and 5): a full-window
+ * (docs/coordination/OWNER-DECISIONS.md (earlier rulings: screens) items 1 and 5): a full-window
  * national scene or event behind the Kit 13 menu, holding New game,
  * Continue, Options, Patch notes and Quit on the desktop. New game opens Start
  * a life, Custom world (the Oct 13 front's settings) and New world, then the
@@ -69,12 +69,7 @@ test("the title menu and the creator follow the Oct 12 build", () => {
     "gender-male",
     "gender-nonbinary",
     "creator-random",
-    "start-birth-month",
-    "start-birth-day",
-    "start-birth-year",
-    "state-search",
-    "state-choices",
-    "creator-change-state",
+    "start-birthday",
     "place-search",
     "place-choices",
     "creator-bust",
@@ -84,6 +79,17 @@ test("the title menu and the creator follow the Oct 12 build", () => {
     "begin",
   ])
     assert.match(front, new RegExp(`data-testid="${id}"`), id);
+  // The creator has no state list, no state step and no system pop-up for the birthday.
+  for (const gone of [
+    "state-search",
+    "state-choices",
+    "creator-change-state",
+    "start-birth-month",
+    "start-birth-day",
+    "start-birth-year",
+  ])
+    assert.doesNotMatch(front, new RegExp(`data-testid="${gone}"`), gone);
+  assert.doesNotMatch(front, /<select\b/, "a native select in the creator");
   // Random works before a gender is chosen (owner, Oct 14; one Random button
   // since the creator rework).
   const randomButton = front.slice(

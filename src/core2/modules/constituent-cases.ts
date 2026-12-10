@@ -19,7 +19,7 @@
  */
 import { ageInYears, addDaysText as addDays } from "../kernel/dates";
 import { coreAPI, fillInPerson, registerModule } from "../state";
-import { fundBalance } from "./health";
+import { fundBalance } from "../counted-money-reads";
 import { closenessBetween } from "../closeness";
 import { engagementOf } from "./campaigns";
 import type {
@@ -33,17 +33,18 @@ import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
 import { campaignParameter } from "../campaign-data";
 import { leanedYes } from "../trait-decisions";
-import { lawChain, lawInForce } from "./laws";
+import { lawChain, lawInForce } from "./laws-reads";
 import { raiseOne } from "../wage-floor";
-import { townSeats, type TermRow } from "./offices";
+import type { TermRow } from "./offices";
+import { townSeats } from "../offices-reads";
 import { impressionOf, touchImpression } from "./campaigns";
-import { countedLean } from "./views";
+import { countedLean } from "./views-reads";
 import { keepsWhy } from "../why-kept";
 import { STAFF_MODULE_ID, staffDecision } from "./staff";
 import { JOBS_MODULE_ID, recordReferral } from "./jobs";
 import { allCountedSeekers } from "../jobs-reads";
 import { referCustody, servingCustodyOf } from "./justice";
-import { residentsRuntime } from "./residents";
+import { residentsRuntime } from "../residents-reads";
 import { makeCase, SPEECH_MODULE_ID } from "./people";
 import problemQuestions from "../data/constituent-cases/problem-questions.json" with { type: "json" };
 import SCENE_ENDINGS from "../data/constituent-cases/scene-endings.json" with { type: "json" };
@@ -219,7 +220,11 @@ export function problemOf(
   const floor = lawInForce(api, "minimum-wage").value;
   const jobs = [...(state.work.commitmentsByPerson.get(person.id) ?? [])]
     .map((id) => state.work.commitments.get(id))
-    .filter((c) => c && (c.endsAt === undefined || c.endsAt > date));
+    // A job they hold today: one hired to start later pays them nothing yet.
+    .filter(
+      (c) =>
+        c && c.startsAt <= date && (c.endsAt === undefined || c.endsAt > date),
+    );
   const under = jobs.find((c) => floor !== null && c!.hourlyMinor < floor);
   if (under && floor !== null)
     return {

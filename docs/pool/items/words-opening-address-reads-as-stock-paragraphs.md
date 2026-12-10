@@ -33,7 +33,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/director/opening-story.ts, src/director/data/opening-address.json, data/english/parts/opening-speech.json, src/director/opening-address.test.ts, src/director/opening-address-kinds.test.ts
+**Files.** src/director/opening-story.ts, src/director/data/opening-address.json, data/english/parts/outline.json, tests/src/director/opening-address.test.ts, tests/src/director/opening-address-kinds.test.ts
 
 **Notes.** From the Fable audit, Pillar 5 ("The opening address (measured)"). The audit puts no place beside this quote; its only played opening was the browser life in Blodgett Landing, New Hampshire, where a journal pop-up also appeared over the address. No seed was kept, so the repro is a drawn opening with a hopeful address and a President whose first priority is a law not in force.
 
@@ -42,3 +42,5 @@ The pieces, on Nov 10's main: opening-speech.occasion.polished-ina-hopeful-i-beg
 Not verified: I did not play an opening on Nov 10's main, and the audit read one address, so nobody has counted how often the pair or the law line comes up. The audit's wider finding, that the address "still reads as stock paragraphs in a row", is a judgment about the whole speech; this item fixes the two faults it measured and the composer rule behind each, not the whole of that judgment.
 
 Related: words-opening-speech-kind-by-date (open), director-opening-as-a-scene (open), words-opening-speech-per-world, play-first-09-opening-speech-per-world and words-address-flows-from-records (all done; marked done, still shows).
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

@@ -120,6 +120,7 @@ import {
 import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
 import { feelingBetween } from "../closeness";
+import { isDemoted } from "../counted-groups";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -246,7 +247,6 @@ import {
   CANDIDACY_MODULE_ID,
   partyFieldsNominee,
 } from "./candidacy";
-import { historyMode } from "../electorate-century";
 import {
   agreementWith,
   countedStanceProfile,
@@ -910,6 +910,31 @@ function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
   if (districts <= 1) return 1;
   api.stopgap("SG-GOV-county-petition-even-districts");
   return 1 / districts;
+}
+
+/**
+ * What a candidate's petition for a contest will be asked, before anyone files:
+ * the count this world's clerk checks (`petitionNeededHere`) by the law of the
+ * side they would file on (`filingSideFor`), the same read `openFilingPetition`
+ * makes when the filing opens. Zero where the law asks no signatures. The
+ * clerk's counter and the board read it, so neither keeps its own count.
+ */
+export function petitionAskedOf(
+  api: CoreAPI,
+  contestId: string,
+  party: string | null,
+): number | null {
+  const contest = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  if (!contest) return null;
+  const rule = filingRulesFor(
+    api,
+    contest,
+    filingSideFor(api, contest, party),
+  ).petition;
+  return petitionNeededHere(api, contest, rule, party);
 }
 
 /**
@@ -2355,7 +2380,11 @@ function decideTurnout(
   const key = `${input.date}|${voter.id}`;
   const hit = map.get(key);
   if (hit) return hit;
-  const named = api.state.people.has(voter.id);
+  // A person returned to the counts keeps their record but votes as one of
+  // the counted residents: their day is kept in the counted poll-day total,
+  // not as a named voter's row with no registration behind it.
+  const known = api.state.people.get(voter.id);
+  const named = !!known && !isDemoted(known);
   const { duty, cost, trait, lean } = turnoutReasons(
     api,
     voter,
@@ -2562,13 +2591,12 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
     !partisan
   )
     return;
-  // In a century world a party stands its nominee only where its chance in
-  // the seat covers what standing one costs (`partyFieldsNominee`).
-  const century = historyMode(api.state.seed) === "century";
-  const right = century ? contestRightShare(api, contest) : 0.5;
+  // A party stands its nominee only where its chance in the seat covers what
+  // standing one costs (`partyFieldsNominee`).
+  const right = contestRightShare(api, contest);
   for (const party of [-1, 1].map((side) => partyOnSide(api, side)))
     if (
-      (!century || partyFieldsNominee(api, partySide(party), right)) &&
+      partyFieldsNominee(api, partySide(party), right) &&
       !ballot(api, contestId).some(
         (f) => partySide(f.party ?? null) === partySide(party),
       )
@@ -2627,6 +2655,10 @@ export function holdPrimary(
     .get(contestId) as unknown as ContestRow;
   // A running mate's office is nominated with its governor's ticket.
   if (filledByTickets(api, contest)) return { votes: {}, namedVotes: 0 };
+  // A district that elects several members holds one primary for them all
+  // (`atLargeGroup`), counted once as its first seat's contest.
+  if (atLargeGroup(api, contest)[0]!.id !== contest.id)
+    return { votes: {}, namedVotes: 0 };
   const counted = countPrimary(api, contest);
   formTickets(api, contest, "primary");
   return counted;
@@ -2640,7 +2672,12 @@ function countPrimary(
   readonly namedVotes: number;
 } {
   const contestId = contest.id;
-  const filings = ballot(api, contestId);
+  // A district that elects several members: one primary, one field, each
+  // party nominating as many as the district has seats (`atLargeGroup`).
+  const group = atLargeGroup(api, contest);
+  const seats = group.length;
+  if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
+  const filings = group.flatMap((row) => ballot(api, row.id));
   const parties = partiesHere(api);
   const method = parties[0]?.nominationMethod ?? "party-primary";
   const access = parties[0]?.voterAccess ?? "";
@@ -2691,13 +2728,15 @@ function countPrimary(
       // The player's ballot is the player's own (`castBallot`): counted only
       // where they chose a candidate in this field.
       if (voter.id === (api.state as CoreState).playerId) {
-        const chosen = (
-          table(api, "chosen").get(`${contestId}|${voter.id}`) as unknown as
-            { candidateId: string | null } | undefined
-        )?.candidateId;
-        if (chosen && field.some((f) => f.personId === chosen)) {
-          votes[chosen] = (votes[chosen] ?? 0) + 1;
-          namedVotes += 1;
+        for (const row of group) {
+          const chosen = (
+            table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
+              { candidateId: string | null } | undefined
+          )?.candidateId;
+          if (chosen && field.some((f) => f.personId === chosen)) {
+            votes[chosen] = (votes[chosen] ?? 0) + 1;
+            namedVotes += 1;
+          }
         }
         continue;
       }
@@ -2818,7 +2857,8 @@ function countPrimary(
       .table("filings")
       .put({ ...filing, status: "withdrawn" } as unknown as ModuleRow);
   };
-  const advancing = method === "top-two" ? 2 : method === "top-four" ? 4 : 0;
+  const advancing =
+    (method === "top-two" ? 2 : method === "top-four" ? 4 : 0) * seats;
   if (advancing) {
     countNamed(filings, named);
     countCounted(filings, counted);
@@ -2870,15 +2910,16 @@ function countPrimary(
             (votes[b.personId] ?? 0) - (votes[a.personId] ?? 0) ||
             a.personId.localeCompare(b.personId),
         );
-      // An exact tie at the top eliminates no one (the law's tie rule is
-      // applied by the officials, not modeled yet); a sole name has no one to eliminate.
+      // An exact tie at the cut eliminates no one (the law's tie rule is
+      // applied by the officials, not modeled yet); a party with no more names
+      // than seats has no one to eliminate. The party nominates one per seat.
       if (
-        ranked.length < 2 ||
-        (votes[ranked[0]!.personId] ?? 0) === (votes[ranked[1]!.personId] ?? 0)
+        ranked.length <= seats ||
+        (votes[ranked[seats - 1]!.personId] ?? 0) ===
+          (votes[ranked[seats]!.personId] ?? 0)
       )
         continue;
-      const winner = ranked[0]!;
-      field.filter((f) => f !== winner).forEach(lose);
+      ranked.slice(seats).forEach(lose);
     }
   }
   // Votes are whole: a record standing for many voters counts them at its
@@ -3818,10 +3859,16 @@ export function castBallot(
   contestId: string,
   candidateId: string | null,
 ): void {
-  if (
-    candidateId !== null &&
-    !ballot(api, contestId).some((f) => f.personId === candidateId)
-  )
+  // A body's at-large seats up together are one race, one field (`atLargeGroup`): a voter's
+  // mark in any of its seats is for anyone filed for any of them.
+  const seat = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  const field = (seat ? atLargeGroup(api, seat) : [{ id: contestId }]).flatMap(
+    (row) => ballot(api, row.id),
+  );
+  if (candidateId !== null && !field.some((f) => f.personId === candidateId))
     throw new Error(`${candidateId} isn't on the ballot for ${contestId}`);
   table(api, "chosen").put({
     id: `${contestId}|${voterId}`,
@@ -3990,13 +4037,16 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // vote or stay home on their own reasons like everyone else.
     // The player's chosen ballot, kept on whichever seat's contest they
     // marked it in.
-    const chosen = group
+    // At large, the voter marks up to as many candidates as there are seats, one in each seat's
+    // contest: every one marked counts (`choices`), a blank in a seat counts for no one.
+    const marks = group
       .map(
         (row) =>
           table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
             { candidateId: string | null } | undefined,
       )
-      .find(Boolean);
+      .filter((row) => row !== undefined);
+    const chosen = marks[0];
     // The player's ballot is the player's own: the engine never casts it.
     // With none chosen, the player didn't vote in this race.
     if (voter.id === playerId && !chosen) {
@@ -4043,9 +4093,11 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // At large, a voter votes for up to as many as there are seats, by the
     // same choice rule (their first places); the first is kept as their choice.
     const choices: readonly string[] = chosen
-      ? chosen.candidateId
-        ? [chosen.candidateId]
-        : []
+      ? [
+          ...new Set(
+            marks.flatMap((row) => (row.candidateId ? [row.candidateId] : [])),
+          ),
+        ].slice(0, seats)
       : !t.votes
         ? []
         : filings.some((f) => f.personId === voter.id)
@@ -4305,7 +4357,9 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   countedVoted = Math.round(countedVoted * scale);
   countedEligible = Math.round(countedEligible * scale);
   // The rest of the race's electorate, place by place, on the same engine.
-  const places = racePlaces(api, contest, filings, {
+  // The race's wider electorate is read from its first seat's contest, like
+  // every other part of the count, so each seat's count agrees.
+  const places = racePlaces(api, counting, filings, {
     named: named.length,
     counted: countedEligible,
   });
@@ -7369,13 +7423,10 @@ function decide(
             incumbent: false,
           },
         ];
-  // In a century world each party stands a nominee where its chance in the
-  // seat covers what standing one costs; a seat one side cannot realistically
-  // win is the other's uncontested. A race always keeps at least one side.
-  const fielded =
-    historyMode(api.state.seed) === "century"
-      ? parties.filter((c) => partyFieldsNominee(api, c.side, lean))
-      : parties;
+  // Each party stands a nominee where its chance in the seat covers what
+  // standing one costs; a seat one side cannot realistically win is the
+  // other's uncontested. A race always keeps at least one side.
+  const fielded = parties.filter((c) => partyFieldsNominee(api, c.side, lean));
   const candidates = (fielded.length ? fielded : parties).map((c) =>
     candidateInputs(api, {
       id: `party:${c.side > 0 ? "R" : "D"}`,

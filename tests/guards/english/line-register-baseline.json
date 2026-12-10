@@ -4,20 +4,18 @@
     "bill-paper": 3,
     "bring-it-up": 40,
     "calendar": 18,
-    "campaign-standing": 61,
+    "campaign-standing": 66,
     "choice-names": 60,
     "conversation": 1720,
     "headlines": 310,
-    "journal": 336,
+    "journal": 154,
     "meeting": 8,
-    "news": 566,
+    "news": 563,
     "newscast": 36,
     "notice": 1,
-    "opening-speech": 2231,
     "person-history": 611,
-    "scene-talk": 2571,
-    "scene-words": 444,
-    "speech-stages": 26
+    "scene-talk": 2611,
+    "scene-words": 444
   },
   "saysNothing": [],
   "unreachedConversation": [],
@@ -32,7 +30,7 @@
     "src/english/grounded-english.ts": 2
   },
   "dataHeldLines": {
-    "src/bench/data/controls.json": 621,
+    "src/bench/data/controls.json": 608,
     "src/bench/data/whole-figures.json": 3,
     "src/director/data/local-address.json": 1
   }

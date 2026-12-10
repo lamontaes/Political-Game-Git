@@ -24,8 +24,9 @@
  *   December, are kept as history and as the registry's year rows, so
  *   Metrics reads last year on day one as it does from month 13 on.
  */
-import { addDays, makeIsoDate } from "./kernel/dates";
+import { addDays, daysBetweenText, makeIsoDate } from "./kernel/dates";
 import { tenants } from "./housing-occupancy";
+import { bedsAfter, putShelterBeds } from "./housing-shelter-beds";
 import { pastPriceRatio } from "./housing-price-path";
 import {
   MORTGAGE_PREFIX,
@@ -33,7 +34,7 @@ import {
   type MortgageTerms,
 } from "./housing-mortgages";
 import { residentsRuntime } from "./residents-reads";
-import { setResidentFlowAmount } from "./residents-economy";
+import { setResidentFlowAmount } from "./resident-flows";
 import { putPastYear } from "./output-numbers";
 import {
   coarseSteps,
@@ -126,6 +127,8 @@ interface Lease extends Home {
   weight: number;
   /** The rent the opening gave this household (its share of the sourced median). */
   openingRentMinor: number;
+  /** Its monthly income on day one (pay, retirement and cash assistance), as the rehousing review reads it. */
+  incomeMinor: number;
 }
 
 interface Owned extends Home {
@@ -359,6 +362,7 @@ export function housingPast(
       leaseId: tenant.leaseId,
       weight: tenant.weight,
       openingRentMinor: tenant.rentMinor,
+      incomeMinor: tenant.incomeMinor,
       since: before(
         counted
           ? (countedOf(c, tenant.id)?.since ?? addDays(makeIsoDate(from), -1))
@@ -599,6 +603,32 @@ export function housingPast(
         owners: owning.length,
       });
     }
+    // The shelter beds the place's own past built: at each step, the people in
+    // its renting households whose rent then outran their income then (day
+    // one's income moved back by pay), the households an eviction would put
+    // out, and the beds moving toward them by the same monthly rule play runs
+    // (`bedsAfter`). The past runs no eviction cases, so these households
+    // stand for the ones it would have put out.
+    // stopgapId: SG-HIST-housing-past-shelter-need
+    api.stopgap("SG-HIST-housing-past-shelter-need");
+    const stepDates = [...dates].sort();
+    let beds = 0;
+    for (let i = 1; i < stepDates.length; i++) {
+      const at = stepDates[i - 1]!;
+      const pay = payOn(at)!.pay / now.pay;
+      let need = 0;
+      for (const row of rented)
+        if (row.since <= at && row.incomeMinor * pay < rentOn(row, at))
+          need += row.memberIds.length * row.weight;
+      beds = bedsAfter(
+        api,
+        beds,
+        need,
+        (daysBetweenText(at, stepDates[i]!) / p("daysPerMeanYear")) *
+          p("macroMonthsPerYear"),
+      );
+    }
+    putShelterBeds(api, placeId, beds);
     // The year's last reading is its December (the registry's fold); the last day is day one's.
     for (const [year, row] of latest)
       putPastYear(api, {
