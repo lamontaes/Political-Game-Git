@@ -26,7 +26,7 @@ claimed-at: 2026-10-29T16:46:02.358Z
 
 **Rules.** The simulation is the one layer: the paper reads the printed-story records and their composed words, and never writes its own sentence. No hand-written player text in code: any label comes from the screen-words bank. Screen to mock: the newspaper mockups and the UI kit's newspaper page, no dark panel with a picture pasted in. Player screen text: no record kinds, ids or ISO dates.
 
-**Done when.** In the played world of a drawn place (place and seed named), News at 1440×900 shows a front page whose stories carry their full printed text from the story records (each story's record id listed in the PR body), with no Continue or Back; `src/bench/news.browser.mjs` checks that every printed story with a body shows that body on the page; the screenshot lands in `docs/play-first/shots`. The owner plays it: he opens News and reads the stories on the paper.
+**Done when.** In the played world of a drawn place (place and seed named), News at 1440×900 shows a front page whose stories carry their full printed text from the story records (each story's record id listed in the PR body), with no Continue or Back; `src/bench/news.browser.mjs` checks that every printed story with a body shows that body on the page; the screenshot lands in `docs/play-first/shots` (removed). The owner plays it: he opens News and reads the stories on the paper.
 
 **Files.** src/bench/play.mjs, src/bench/ui, src/bench/printed-words.ts, src/bench/archive-words.ts, src/bench/news.browser.mjs, art/newspaper-mockups
 

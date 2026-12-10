@@ -203,25 +203,25 @@ Seconds in the profiled run. File and line come from the AFTER tree; a few share
 
 **Top 40 by self time in BEFORE that fall out of AFTER's top 40**
 
-| Function                                                             | BEFORE s | AFTER s |
-| -------------------------------------------------------------------- | -------: | ------: |
-| refreshNeeds `src/core2/life.ts:71`                                  |      0.4 |     0.3 |
-| lineLengths (node:internal/source_map/source_map_cache)              |      0.3 |     0.3 |
-| (anonymous) `src/simulation/local-institutions.ts`                   |      0.3 |     0.3 |
-| openingTraits `src/core2/population.ts:404`                          |      0.3 |     0.2 |
-| stopgap `src/core2/stopgaps.ts:20`                                   |      0.3 |     0.3 |
-| drawFamilyShape `src/simulation/family-shape.ts:26`                  |      0.2 |     0.2 |
-| settleWorkResult `src/core2/work-state.ts:236`                       |      0.2 |     0.1 |
-| (anonymous) `src/core2/population.ts`                                |      0.2 |     0.2 |
-| drawCohortGivenName `src/simulation/given-name-cohorts.ts:84`        |      0.1 |     0.1 |
-| recordAct `src/core2/state.ts:837`                                   |      0.1 |     0.1 |
-| waitForWorker (node:internal/modules/esm/hooks)                      |      0.1 |     0.1 |
-| recordsByStringField `src/simulation/history-index.ts:226`           |      0.1 |     0.1 |
-| (anonymous) `src/simulation/living-world/town-employment.ts`         |      0.1 |     0.1 |
-| fork `src/simulation/rng.ts`                                         |      0.1 |     0.1 |
-| makeAsyncRequest (node:internal/modules/esm/hooks)                   |      0.1 |     0.1 |
-| (anonymous) `src/districts/place-precinct-population.generated.json` |      0.1 |     0.1 |
-| lookupPublicOrganization `src/core2/state.ts:971`                    |      0.1 |     0.1 |
+| Function                                                                       | BEFORE s | AFTER s |
+| ------------------------------------------------------------------------------ | -------: | ------: |
+| refreshNeeds `src/core2/life.ts:71`                                            |      0.4 |     0.3 |
+| lineLengths (node:internal/source_map/source_map_cache)                        |      0.3 |     0.3 |
+| (anonymous) `src/simulation/local-institutions.ts`                             |      0.3 |     0.3 |
+| openingTraits `src/core2/population.ts:404`                                    |      0.3 |     0.2 |
+| stopgap `src/core2/stopgaps.ts:20`                                             |      0.3 |     0.3 |
+| drawFamilyShape `src/simulation/family-shape.ts:26`                            |      0.2 |     0.2 |
+| settleWorkResult `src/core2/work-state.ts:236`                                 |      0.2 |     0.1 |
+| (anonymous) `src/core2/population.ts`                                          |      0.2 |     0.2 |
+| drawCohortGivenName `src/simulation/given-name-cohorts.ts:84`                  |      0.1 |     0.1 |
+| recordAct `src/core2/state.ts:837`                                             |      0.1 |     0.1 |
+| waitForWorker (node:internal/modules/esm/hooks)                                |      0.1 |     0.1 |
+| recordsByStringField `src/simulation/history-index.ts:226`                     |      0.1 |     0.1 |
+| (anonymous) `src/simulation/living-world/town-employment.ts`                   |      0.1 |     0.1 |
+| fork `src/simulation/rng.ts`                                                   |      0.1 |     0.1 |
+| makeAsyncRequest (node:internal/modules/esm/hooks)                             |      0.1 |     0.1 |
+| (anonymous) `src/districts/place-precinct-population.generated.json` (removed) |      0.1 |     0.1 |
+| lookupPublicOrganization `src/core2/state.ts:971`                              |      0.1 |     0.1 |
 
 **Top 40 by total (inclusive) time in AFTER (BEFORE value alongside)**
 

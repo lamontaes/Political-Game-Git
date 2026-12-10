@@ -421,6 +421,11 @@ export function scanTitles(panelSelector) {
     `${node.tagName.toLowerCase()}${classesOf(node)
       .map((c) => `.${c}`)
       .join("")}`;
+  // A mark left on a hidden node by an earlier scan would be found first and hidden in place of this
+  // one (Yigo, Guam, seed fee68eee: the closed sheet's heading), so the card's own letters were
+  // measured as a picture.
+  for (const stale of document.querySelectorAll("[data-ui-look-title]"))
+    stale.removeAttribute("data-ui-look-title");
   const rows = [];
   let mark = 0;
   for (const el of root.querySelectorAll(

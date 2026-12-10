@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { PartGradeLedger } from "../../src/english/english-grades";
 import type { JudgedStore } from "../../src/english/judged";
-import type { LineRule, RulePiece } from "../../src/english/line-rules";
+import type { LineRule, RulePiece } from "../english/line-rules";
 import { changedSince, exchangeSheets } from "./reply-pairs";
 import { readBankPieces } from "./run-rules";
 

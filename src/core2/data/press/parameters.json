@@ -1,5 +1,5 @@
 {
-  "about": "Press and interview parameters (OPUS-PEOPLE press, from OPUS-GOV's first version). Outlet counts and news habits live in data/research/press/local-news-2026.json.",
+  "about": "Press and interview parameters (OPUS-PEOPLE press, from OPUS-GOV's first version). How many outlets a town has, who follows them and what they earn are made by the world from its own people, incomes and businesses; the rows here are only the strengths of those relationships.",
   "parameters": {
     "maxOutletsPerKind": {
       "value": 4,
@@ -7,16 +7,10 @@
       "source": "The outlets of one kind that cover the town's politics are kept to a handful; a big county's hundreds of radio stations mostly carry music, not local news.",
       "spread": [2, 8]
     },
-    "newsRadioShare": {
-      "value": 0.1,
-      "tag": "ESTIMATED",
-      "source": "Share of full-power radio stations airing news or news/talk formats (Pew State of the News Media audio fact sheets: about 10% of commercial stations air news/talk).",
-      "spread": [0.06, 0.15]
-    },
     "interviewsPerWeek": {
       "value": 2,
       "tag": "TUNABLE",
-      "source": "Candidate interviews one local outlet's political reporter can run in a week next to other assignments (local newsrooms average about 5 journalists per paper, data/research/press/local-news-2026.json staff).",
+      "source": "Candidate interviews one local outlet's political reporter can run in a week next to other assignments.",
       "spread": [1, 4]
     },
     "invitationWeeks": {
@@ -115,13 +109,6 @@
       "source": "A sitting official's reluctance to give an interview: they need the coverage least and risk their record. Checked against Vote Smart's 2016 Political Courage Test returns, 32 of 416 incumbents against 261 of 784 challengers, a share ratio of about 0.25 (from a search snippet of Vote Smart's release; its page was not fetched), a long survey rather than an interview. Fitted with the other weights on 591 asks in six drawn race windows (run seed acceptfit1), where incumbents accept about 46% of asks and challengers all of theirs (a ratio near 0.47).",
       "spread": [2, 5]
     },
-    "adultsPerNewspaperNewsroomWorker": {
-      "value": 6678,
-      "tag": "SOURCED",
-      "source": "U.S. adults per newsroom worker at newspapers, 2018: 253,768,092 U.S. adults on July 1, 2018 (U.S. Census Bureau, Estimates of the Voting Age Population for 2018, Federal Register, Oct 4, 2019, 2019-21663) over the 38,000 newspaper newsroom workers of 2018 (Pew Research Center, 'Fast facts about the newspaper industry's financial struggles', Feb 14, 2020). A market's newsroom jobs follow its adults at this rate, shared among its papers.",
-      "spread": [5500, 8000],
-      "role": "coefficient"
-    },
     "newspaperNewsroomFloor": {
       "value": 2,
       "tag": "ESTIMATED",
@@ -185,23 +172,11 @@
       "tag": "SOURCED",
       "source": "The weeks in the full-time year BLS uses to turn an hourly wage into an annual one (40 hours times 52 weeks)."
     },
-    "newspaperCirculationShare": {
-      "value": 0.542,
-      "tag": "ESTIMATED",
-      "source": "The part of a paper's revenue its readers pay (subscriptions and single copies) rather than advertisers: Pew Research Center, Newspapers fact sheet (2022): \"Total estimated circulation revenue was $11.6 billion\" and \"The total estimated advertising revenue for the newspaper industry in 2022 was $9.8 billion\"; 11.6 / (11.6 + 9.8). https://www.pewresearch.org/journalism/fact-sheet/newspapers/",
-      "spread": [0.45, 0.6]
-    },
     "advertisingShareOfCosts": {
       "value": 0.01145,
       "tag": "ESTIMATED",
       "source": "The part of a business's costs spent on advertising: IRS Statistics of Income, Returns of Active Corporations, Table 2.1, Tax Year 2022: advertising $473,153,216 thousand of total deductions $41,318,667,736 thousand. Spread across its size-of-assets columns, 0.81 to 1.23 percent. https://www.irs.gov/pub/irs-soi/22co21ccr.xlsx",
       "spread": [0.0081, 0.0123]
-    },
-    "localNewsShareOfAdvertising": {
-      "value": 0.064,
-      "tag": "ESTIMATED",
-      "source": "The part of businesses' advertising bought from local news outlets: newspapers' $9.8 billion of advertising revenue (Pew Newspapers fact sheet 2022) and local TV's $20.5 billion over the air (Pew Local TV news fact sheet: \"In 2022, an election year, local TV over-the-air advertising revenue totaled $20.5 billion\") of the $473.2 billion corporations deducted for advertising (IRS SOI 2022 Table 2.1). Radio's part has no published total, so the spread runs above the value. https://www.pewresearch.org/journalism/fact-sheet/local-tv-news/",
-      "spread": [0.05, 0.09]
     },
     "storiesPerReporterWeek": {
       "value": 2,
@@ -640,18 +615,135 @@
       "source": "Weight of how many public figures a story names (a president, a governor, a member of Congress) in what a reporter picks: elite persons are a news value in their own right (Galtung and Ruge 1965, The Structure of Foreign News, Journal of Peace Research 2(1):64-91). Spread 0.5 to 2.",
       "spread": [0.5, 2]
     },
-    "newspaperOtherCostPerNewsroomJobYearMinor": {
-      "value": 56800000,
-      "tag": "SOURCED",
-      "source": "What a paper spends beyond newsroom pay for each newsroom job it keeps (printing, delivery, sales, administration, rent), per year, in cents: $24,002 million total expenses of U.S. newspaper publishers, all establishments, employer firms, 2018 (U.S. Census Bureau Service Annual Survey, series NPEAEEF351111 on FRED, https://fred.stlouisfed.org/data/NPEAEEF351111) over the 38,000 newsroom workers of 2018 (Pew Research Center, Feb 2020) is $631,600 per newsroom job; less $63,250, a reporter's median pay ($57,500, BLS) with 10 percent for employer taxes (the game's own payroll tax rate differs a little), leaves about $568,000. The same accounts give revenue of $25,436 million, so the average paper's expenses are 94 percent of its revenue. Newspapers only: the accounts for radio and television broadcasting include networks and music stations, which a town's news outlet is not, so only a newspaper's whole cost is modeled; a station's cost is its newsroom pay.",
-      "spread": [45000000, 70000000],
+    "followLogOdds:newspaper": {
+      "value": -0.237,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [-0.6, 0.1],
       "role": "coefficient"
     },
-    "newspaperRevenuePerAdultYear": {
-      "value": 10023,
+    "followLogOdds:television": {
+      "value": 0.514,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [0.1, 0.9],
+      "role": "coefficient"
+    },
+    "followLogOdds:radio": {
+      "value": -0.044,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [-0.4, 0.3],
+      "role": "coefficient"
+    },
+    "followLogOdds:cable": {
+      "value": -0.708,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does follow this national kind at the share in Pew Research Center's 'News Platform Fact Sheet' (2023); the published share is not kept in the game, only this strength. What a world shows comes from its own people's habits.",
+      "spread": [-1.1, -0.3],
+      "role": "coefficient"
+    },
+    "followLogOdds:magazine": {
+      "value": -2.442,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does follow this national kind at the share in Pew Research Center's 'News Platform Fact Sheet' (2023); the published share is not kept in the game, only this strength. What a world shows comes from its own people's habits.",
+      "spread": [-3, -1.9],
+      "role": "coefficient"
+    },
+    "followLogOdds:online": {
+      "value": -1.386,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does follow this national kind at the share in Pew Research Center's 'News Platform Fact Sheet' (2023); the published share is not kept in the game, only this strength. What a world shows comes from its own people's habits.",
+      "spread": [-1.9, -0.9],
+      "role": "coefficient"
+    },
+    "followLogOdds:national-paper": {
+      "value": -1.735,
+      "tag": "ESTIMATED",
+      "source": "Fitted once, outside the game, so that adults who keep up with the news as the nation does follow this national kind at the share in Pew Research Center's 'News Platform Fact Sheet' (2023); the published share is not kept in the game, only this strength. What a world shows comes from its own people's habits.",
+      "spread": [-2.3, -1.2],
+      "role": "coefficient"
+    },
+    "followAgeLogOddsPerDecade:newspaper": {
+      "value": 0.134,
+      "tag": "ESTIMATED",
+      "source": "How much each decade of age moves an adult's log-odds of following local newspapers, at the same habit. Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [0.05, 0.25],
+      "role": "coefficient"
+    },
+    "followAgeLogOddsPerDecade:television": {
+      "value": 0.293,
+      "tag": "ESTIMATED",
+      "source": "How much each decade of age moves an adult's log-odds of following local television news, at the same habit. Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [0.15, 0.45],
+      "role": "coefficient"
+    },
+    "followAgeLogOddsPerDecade:radio": {
+      "value": 0.06,
+      "tag": "ESTIMATED",
+      "source": "How much each decade of age moves an adult's log-odds of following local radio news, at the same habit. Fitted once, outside the game, so that adults who keep up with the news as the nation does (habit 0) follow this kind of outlet at the shares by age in Pew Research Center's 'Americans' Changing Relationship With Local News' (May 2024); the published shares are not kept in the game, only this strength, and tests/src/core2/press-follow-causes.test.ts checks the fit. What a world shows comes from its own people's ages and how closely each keeps up with the news, and from whether an outlet of the kind is open at all.",
+      "spread": [0, 0.15],
+      "role": "coefficient"
+    },
+    "followHabitLogOdds": {
+      "value": 2.5,
+      "tag": "TUNABLE",
+      "source": "How much a person's habit of keeping up with the news (habitScore: their engagement against the nation's plus their traits' lean toward following the news, about 0.2 apart from one person to the next) moves their log-odds of following any kind of outlet. No study gives its size on this scale; at 2.5 a person one spread above the nation's engagement is about half again as likely to follow as one at it (Prior 2007, Post-Broadcast Democracy: interest in politics is the strongest predictor of news use).",
+      "spread": [1, 4],
+      "role": "coefficient"
+    },
+    "newspaperPriceShareOfIncome": {
+      "value": 0.0048,
+      "tag": "TUNABLE",
+      "source": "What a paper charges a reader in a year, as a share of the yearly household income per adult where it sells: a paper prices to what its readers can pay, so its subscription follows the world's own incomes. Fitted once, outside the game, so that at the game's middle opening income per adult a reader pays what newspapers' circulation revenue per reader was (Pew Newspapers fact sheet 2022); the published amount is not kept in the game. BLS Consumer Expenditure Survey households spend a few tenths of a percent of income on reading.",
+      "spread": [0.003, 0.008],
+      "role": "coefficient"
+    },
+    "newspaperCopyCostReporterHours": {
+      "value": 0.074,
+      "tag": "ESTIMATED",
+      "source": "What a paper spends beyond its newsroom (printing, delivery, sales, administration, rent) for each copy of an issue it prints, in hours of a reporter's pay, so the level follows the world's own pay and a paper's costs follow the copies it prints, not its newsroom. Fitted once, outside the game: U.S. newspaper publishers' total expenses, 2018 ($24,002 million, U.S. Census Bureau Service Annual Survey, FRED NPEAEEF351111), less their 38,000 newsroom workers (Pew Research Center, Feb 2020) at a reporter's median pay with a tenth for employer taxes ($2,404 million), over the copies printed in 2018 (Pew Newspapers fact sheet: weekday circulation 28.6 million over 313 days and Sunday 30.8 million over 52, about 10,550 million copies), about $2.05 a copy, over a reporter's hourly pay ($57,500 over 2,080 hours, BLS OEWS 2023). Weeklies' copies are not in the published circulation, so the strength is on the high side. A ratio of cost to pay, not a level the game shows.",
+      "spread": [0.03, 0.1],
+      "role": "coefficient"
+    },
+    "newspaperMarginShare": {
+      "value": 0.06,
+      "tag": "ESTIMATED",
+      "source": "The part of a paper's revenue it keeps as margin when it sizes its newsroom: U.S. newspaper publishers' total expenses were about 94 percent of their revenue in 2018 (U.S. Census Bureau Service Annual Survey, FRED NPEAEEF351111 over REVEF51111ALLEST). A paper sizes its newsroom to what its own revenue pays at this margin; one whose market pays less than its smallest newsroom costs runs a loss.",
+      "spread": [0.03, 0.1],
+      "role": "coefficient"
+    },
+    "localNewsAdsPerAudienceShare": {
+      "value": 0.0403,
+      "tag": "ESTIMATED",
+      "source": "The part of a business's advertising bought from local news for each local outlet an average adult follows (the town's local newspaper, television and radio followers over its adults): advertisers buy where the audience is, so a town whose people follow little local news gets little of its businesses' advertising. Fitted once, outside the game, to newspapers' and local television's advertising revenue (Pew fact sheets 2022) over U.S. corporations' advertising (IRS SOI 2022 Table 2.1) at the local follows per adult of Pew 2024; neither published level is kept in the game.",
+      "spread": [0.03, 0.055],
+      "role": "coefficient"
+    },
+    "followAgeCenter": {
+      "value": 45,
+      "tag": "TUNABLE",
+      "source": "The age at which each kind's follow strength (followLogOdds) is given; the age strengths move it by each decade from here. A reference point on the age scale, not a level the game shows.",
+      "spread": [40, 50],
+      "role": "coefficient"
+    },
+    "yearsPerDecade": {
+      "value": 10,
       "tag": "SOURCED",
-      "source": "A paper's total revenue (subscriptions and advertising) per adult in its market per year, in cents, 2018: $25,436 million revenue of U.S. newspaper publishers, all establishments, employer firms (U.S. Census Bureau Service Annual Survey, series REVEF51111ALLEST on FRED, https://fred.stlouisfed.org/data/REVEF51111ALLEST) over 253,768,092 U.S. adults on July 1, 2018 (U.S. Census Bureau, Estimates of the Voting Age Population for 2018, Federal Register, Oct 4, 2019, 2019-21663). The game pays it per reader: this figure over the national share of adults who follow local newspapers in data/research/press/local-news-2026.json, so a market that reads like the nation pays the national amount per adult.",
-      "spread": [8000, 12000],
+      "source": "Years in a decade: the unit the age strengths (followAgeLogOddsPerDecade) are given in.",
+      "role": "coefficient"
+    },
+    "televisionSignalMiles": {
+      "value": 60,
+      "tag": "ESTIMATED",
+      "source": "How far a full-power television station's signal carries from its market's county: the counties whose interior point lies within it are the people a station reaches. A full-power station's service contour runs roughly 50 to 70 miles from its transmitter (FCC, 47 CFR 73.622 and 73.625, noise-limited contour; FCC TV Query service maps). A reach on the real map, which stays real, never a count of viewers.",
+      "spread": [40, 80],
+      "role": "coefficient"
+    },
+    "earthRadiusMiles": {
+      "value": 3958.8,
+      "tag": "SOURCED",
+      "source": "The earth's mean radius in miles (IUGG mean radius 6,371.0 km), for miles between two points on the map.",
       "role": "coefficient"
     }
   }

@@ -5,7 +5,7 @@ import { OPENING_DATE } from "../../../scripts/dialogue-batch/play-lives";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { reachReport } from "../../../src/director/reach";
+import { reachReport } from "../../../scripts/dialogue-batch/reach";
 import { SITUATION_LIBRARY } from "../../../src/director/scheduling";
 
 // Every situation type either fired in a played year from a recorded cause,

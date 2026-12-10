@@ -10,6 +10,9 @@ import type {
   Source,
 } from "../../../src/core2/types";
 
+/** A resting stress at the PSS-10 norm (Klein et al. 2016: 12.57 of 40), a test value only: play reads each person's own. */
+const PSS_NORM = 12.57 / 40;
+
 const source: Source = {
   tag: "ESTIMATED",
   citation: "Authored emotion counterfactual fixture, not an empirical actor.",
@@ -24,7 +27,7 @@ function affect(overrides: Partial<Affect> = {}): Affect {
     mood: parameter("one"),
     stress: parameter("one"),
     moodBaseline: parameter("moodBaseline"),
-    stressBaseline: parameter("stressBaseline"),
+    stressBaseline: PSS_NORM,
     ...overrides,
   };
 }
@@ -115,7 +118,7 @@ describe("P8 continuous affect", () => {
   it("keeps continuing pressure after the transient impulse has recovered", () => {
     const anchor = affect({
       mood: parameter("moodBaseline"),
-      stress: parameter("stressBaseline"),
+      stress: PSS_NORM,
     });
     sameSignals(affectAt(anchor, "2027-10-01"), {
       ...anchor,
@@ -123,7 +126,7 @@ describe("P8 continuous affect", () => {
     });
     const decayed = affectAt(affect(), "2027-10-01");
     expect(decayed.stress).toBeCloseTo(
-      parameter("stressBaseline"),
+      PSS_NORM,
       parameter("emotionComparisonDigits"),
     );
     expect(decayed.stress).toBeGreaterThan(parameter("zero"));

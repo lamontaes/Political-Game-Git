@@ -12,14 +12,14 @@
     "status": "resolved",
     "resolvedAt": "2026-10-29",
     "resolvedBy": "claude/laws-college-step",
-    "resolution": "Resolved by the college step in decideCollege (src/core2/school-outcomes.ts): on the day a senior year's graduation is decided, each graduate is ranked by the same standing, within their income fifth, for whether they enroll in college and, of those who enroll, whether they complete a bachelor's. The completion rate is the NCES six-year share (moved by the world's own factor) times webReach(api, placeId, \"school.college-completion-pct\", { incomeFifth }), which is how higher-education-spending-to-college-completion reaches a named graduate; the rate, factor and web month row are kept on the graduate's college record (the school module's college table). schoolingOn (src/core2/modules/jobs.ts) reads the record once normal time has ended, a bachelor's for a completer and some college for an enrolled graduate who does not complete, and prices the hire on it. The share of adults holding a degree is still the web's ledger (SG-SCHOOL-college-stock-ledger); the step is decided at graduation (SG-SCHOOL-college-decided-at-graduation). Proved by src/core2/law-wiring-college-step.test.ts."
+    "resolution": "Resolved by the college step in decideCollege (src/core2/school-outcomes.ts): on the day a senior year's graduation is decided, each graduate's own pull, from their standing and income fifth, decides against their own seeded line whether they enroll in college and, of those who enroll, whether they complete a bachelor's. The completion pull is multiplied by webReach(api, placeId, \"school.college-completion-pct\", { incomeFifth }).factor, which is how higher-education-spending-to-college-completion reaches a named graduate; the rate, factor and web month row are kept on the graduate's college record (the school module's college table). schoolingOn (src/core2/modules/jobs.ts) reads the record once normal time has ended, a bachelor's for a completer and some college for an enrolled graduate who does not complete, and prices the hire on it. The share of adults holding a degree is still the web's ledger (SG-SCHOOL-college-stock-ledger); the step is decided at graduation (SG-SCHOOL-college-decided-at-graduation). Proved by src/core2/law-wiring-college-step.test.ts."
   },
   {
     "id": "SG-SCHOOL-college-decided-at-graduation",
     "kind": "estimated-rule",
     "file": "src/core2/school-outcomes.ts",
     "line": 526,
-    "whatItFakes": "A graduate's college enrollment and bachelor's completion are both decided on the day the senior year's graduation is decided, at the national NCES shares (62 percent of completers enroll; 64 percent of first-time full-time starters at four-year schools finish in six years) spread over the income fifths by researched gradients, not year by year in college; the six-year share of four-year starters is applied to every enrolled graduate, two-year enrollees included; every completer holds the bachelor's at normal time (four years), though about a third take longer.",
+    "whatItFakes": "A graduate's college enrollment and bachelor's completion are both decided on the day the senior year's graduation is decided, from each graduate's own pull (their standing and household income fifth, at strengths fitted so drawn places land near the NCES enrollment and six-year completion rates), not year by year in college; one completion pull stands for every enrolled graduate, two-year enrollees included; every completer holds the bachelor's at normal time (four years), though about a third take longer.",
     "why": "The core records nothing of a student's years in college (credits, tuition paid, terms, a school), so there is nothing for a later year's completion to read except the spending that was in force when the web's factor was read. The step is a background simulation the owner ruled for on Oct 29, 2026 (docs/coordination/OWNER-DECISIONS.md), not a step the player takes, so the smallest version is a decision at graduation with the record kept for the years after.",
     "addedBy": "claude/laws-college-step",
     "addedAt": "2026-10-29",
@@ -125,7 +125,7 @@
     "kind": "missing-record",
     "file": "src/core2/school-honors.ts",
     "line": 278,
-    "whatItFakes": "Which seniors sign to play at a Division I school is ranked by the school standing plus three personality traits (competitive, persistent, voluntary effort), because no record in the world gives a student's athletic ability, teams or sports. The traits only rank the seniors; the count comes from the NCAA rate and the place's students.",
+    "whatItFakes": "Which seniors sign to play at a Division I school is ranked by the school standing plus three personality traits (competitive, persistent, voluntary effort), because no record in the world gives a student's athletic ability, teams or sports. The traits move each senior's own pull toward signing, so they decide both who signs and, with the place's seniors, how many.",
     "why": "No engine keeps a fitness, sport or team record for a student, and the health engine keeps conditions and strain, not fitness. Competing against others, sticking with practice and effort no one requires are the closest recorded traits.",
     "addedBy": "words-school-honors",
     "addedAt": "2026-10-29",
@@ -175,5 +175,29 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage"
+  },
+  {
+    "id": "SG-SCHOOL-honors-region-is-county",
+    "kind": "assumed-behavior",
+    "file": "src/core2/school-honors.ts",
+    "line": 1,
+    "whatItFakes": "A regional spelling bee draws the local champions of every place in one county, as the place map seats the places the world counts; a real regional bee covers whatever area its sponsor (often a newspaper) takes on, from part of a county to several.",
+    "why": "The world records no bee sponsor and no regional bee's area; the county is the smallest area above the place that every place sits under on the one place map.",
+    "addedBy": "claude/f7-press-2",
+    "addedAt": "2026-12-08",
+    "replacement": "A regional bee held by a sponsor the world makes (a paper of the press module, by its market), whose field is the local champions of the places in that market.",
+    "status": "open"
+  },
+  {
+    "id": "SG-SCHOOL-joint-use-electorate",
+    "kind": "assumed-behavior",
+    "file": "src/core2/civic-inputs.ts",
+    "line": 1,
+    "whatItFakes": "A school district's joint use agreement is decided once, on the opening day, by its electorate's lean (the adults whose trust in others outweighs their skepticism against those it does not), standing for its board, which the world does not seat; it is not revisited in play, and the district's costs (custodial hours, insurance) do not enter it.",
+    "why": "The world seats no school board as a body and keeps no district budget below the town's schools line, so the electorate the board answers to is the nearest record of who decides.",
+    "addedBy": "claude/f7-press-2",
+    "addedAt": "2026-12-08",
+    "replacement": "A school board seated through the one body engine, voting a joint use agreement from its members' views and the district's costs, at the opening by the history from 1925 and again in play.",
+    "status": "open"
   }
 ]

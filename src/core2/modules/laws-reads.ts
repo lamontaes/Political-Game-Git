@@ -2,7 +2,6 @@ import type { CoreAPI } from "../types";
 import type { LawRowInput } from "../laws-starting";
 import { default as data } from "../data/laws/public-pay-floor.json";
 import type { LawLevelName } from "../laws-starting";
-import { default as wageHistory } from "../../../data/research/laws/minimum-wage-history-2000-2026.json";
 import { type LawChain, startingLawRows } from "../laws-starting";
 import type { CoreState } from "../types";
 import { POLICY_SERIES_BY_LEVEL, POLICY_QUESTIONS } from "../policy-answers";
@@ -112,74 +111,6 @@ export const CHAIN_ID = "chain";
 export const LOCAL_WAGE_AUTHORITY_QUESTION =
   "us-policy-positions:labor-workforce.local-minimum-wage-authority";
 
-type WageStep = {
-  effectiveDate: string;
-  rateMinor: number;
-  sourceId: string;
-  estimated?: string;
-};
-
-const WAGE_HISTORY = wageHistory as unknown as {
-  sources: { id: string; citation?: string; url?: string; title?: string }[];
-  federal: WageStep[];
-  places: Record<string, WageStep[] | { noStateMinimum?: boolean }>;
-};
-
-/**
- * Earlier minimum wage rows for the federal level and the town's state: each
- * step ends where the next begins, and the last ends where that level's first
- * general starting row begins (a side tier recorded from an earlier date, such
- * as a small employer's rate, does not cut the general wage's history short). Levels without a starting row get none (no state law).
- */
-export function minimumWageHistoryRows(
-  stateKey: string,
-  existing: readonly LawRowInput[],
-): LawRowInput[] {
-  const out: LawRowInput[] = [];
-  const levels: [string, "federal" | "state", WageStep[]][] = [
-    ["US", "federal", WAGE_HISTORY.federal],
-  ];
-  const own = WAGE_HISTORY.places[stateKey];
-  if (Array.isArray(own)) levels.push([stateKey, "state", own]);
-  for (const [jurisdiction, level, steps] of levels) {
-    const first = existing
-      .filter(
-        (r) =>
-          r.series === "minimum-wage" &&
-          r.tier === "general" &&
-          r.level === level &&
-          r.jurisdiction === jurisdiction,
-      )
-      .map((r) => r.effectiveDate)
-      .sort()[0];
-    if (!first) continue;
-    const before = steps
-      .filter((s) => s.effectiveDate < first)
-      .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
-    for (const [i, step] of before.entries()) {
-      const source = WAGE_HISTORY.sources.find((s) => s.id === step.sourceId);
-      out.push({
-        id: `law:${jurisdiction}:${level}:minimum-wage:general:${step.effectiveDate}`,
-        jurisdiction,
-        level,
-        series: "minimum-wage",
-        tier: "general",
-        value: step.rateMinor,
-        unit: "minor/hour",
-        effectiveDate: step.effectiveDate,
-        endDate: before[i + 1]?.effectiveDate ?? first,
-        source: [
-          "data/research/laws/minimum-wage-history-2000-2026.json",
-          source?.url ?? step.sourceId,
-        ].join(" ; "),
-        retrieved: "2026-10-13",
-        estimate: step.estimated !== undefined || step.sourceId === "RECALL",
-      });
-    }
-  }
-  return out;
-}
-
 export function lawChain(api: CoreAPI): LawChain {
   const chain = api.moduleState(LAWS_MODULE_ID).table("chain").get(CHAIN_ID);
   if (!chain) throw new Error("Laws are not open in this world.");
@@ -249,8 +180,28 @@ export function lawInForce(
   return answer;
 }
 
-/** The starting law of each state outside the town's chain, read once from the research. */
+/** The starting law of each state outside the town's chain, built once per world. */
 const outsideStartingRows = new Map<string, readonly LawRowInput[]>();
+
+/**
+ * The policy questions' opening rows for a chain, which the laws engine owns
+ * and builds from the century (laws.ts, openingQuestionRows); it hands the
+ * builder here when it loads, so a state read from outside opens with them.
+ */
+let questionRowsFor:
+  | ((seed: string, chain: LawChain, today: string) => readonly LawRowInput[])
+  | undefined;
+
+/** Set by the laws engine as it loads: its builder of the opening question rows. */
+export function setOpeningQuestionRows(
+  build: (
+    seed: string,
+    chain: LawChain,
+    today: string,
+  ) => readonly LawRowInput[],
+): void {
+  questionRowsFor = build;
+}
 
 /** The chain a state is read by from outside it: the nation and the state, no county or town. */
 const outsideChain = (stateKey: string): LawChain => ({
@@ -268,25 +219,26 @@ const outsideChain = (stateKey: string): LawChain => ({
 
 /**
  * A state's law as a world opens with it, for a state read from outside: the
- * research's starting rows, the minimum wage's dated history before them, and
- * every series recorded only from a later date carried to the world's first
- * day. The same three steps the played town's own state is opened with (one
- * rule, all 56 places), so no state waits a year for its own law.
+ * starting rows, the minimum wage's dated history before them, every series
+ * recorded only from a later date carried to the world's first day, and, for
+ * a world with a seed, the policy questions as its own century left them. The
+ * same steps the played town's own state is opened with (one rule, all 56
+ * places), so no state waits a year for its own law.
  */
 export function stateOpeningLawRows(
   stateKey: string,
   startedAt: string,
+  seed: string,
 ): readonly LawRowInput[] {
-  const kept = `${stateKey}|${startedAt}`;
+  const kept = `${stateKey}|${startedAt}|${seed}`;
   let rows = outsideStartingRows.get(kept);
   if (!rows) {
-    const starting = startingLawRows(outsideChain(stateKey));
-    const held = new Set(starting.map((row) => row.id));
+    const chain = outsideChain(stateKey);
+    if (!questionRowsFor)
+      throw new Error("The laws engine is not loaded to open a state's law.");
     const dated = [
-      ...starting,
-      ...minimumWageHistoryRows(stateKey, starting).filter(
-        (row) => !held.has(row.id),
-      ),
+      ...startingLawRows(chain, seed, startedAt),
+      ...questionRowsFor(seed, chain, startedAt),
     ];
     outsideStartingRows.set(
       kept,
@@ -311,7 +263,11 @@ export function stateLawInForce(
 ): LawInForceAnswer {
   if (stateKey === lawChain(api).stateKey) return lawInForce(api, series, date);
   const chain = outsideChain(stateKey);
-  const starting = stateOpeningLawRows(stateKey, api.state.startedAt);
+  const starting = stateOpeningLawRows(
+    stateKey,
+    api.state.startedAt,
+    api.state.seed,
+  );
   const enacted = seriesRows(api, series).filter(
     (row) =>
       row.jurisdiction === stateKey ||
@@ -332,8 +288,8 @@ function readLawInForce(
   date: string,
 ): LawInForceAnswer {
   const chain = lawChain(api);
-  // Only a wage floor reads the state's grant of local authority, and only
-  // the sales tax its state's average local rate: no other law reads them.
+  // Only a wage floor reads the state's grant of local authority: no other
+  // law reads it.
   const floor = LAW_SERIES[series] === "floor";
   const rows = lawRows(api, series);
   return resolveLawInForce({
@@ -364,9 +320,6 @@ function readLawInForce(
             )?.row ?? null,
         }
       : {}),
-    ...(series === "sales-tax"
-      ? { localAverage: calibrationRows(api, "local-sales-tax-average") }
-      : {}),
     ...(series === "property-tax"
       ? { calibrationRows: calibrationRows(api, series) }
       : {}),
@@ -380,8 +333,7 @@ export const LOCAL_POWER_PREFIX = "local-power:";
  * Whether the town's state bars its places from making their own rule on a
  * policy question on a date. The state's own law decides: a state bill that
  * bars (0) or grants (1) the power is a row on `local-power:<question>`, in
- * force from its effective date; with none, the researched starting answer
- * (`preempts`, data/research/laws/starting-law-2026) is the law in force.
+ * force from its effective date; with none, the state has not barred it.
  */
 export function localPowerBarred(
   api: CoreAPI,
@@ -389,18 +341,14 @@ export function localPowerBarred(
   date: string = api.state.date,
 ): boolean {
   const series = `${LOCAL_POWER_PREFIX}${question}`;
-  // Most questions have no grant/bar act yet. An empty series cannot change
-  // the researched starting rule; do not build an empty answer for each read.
+  // Most questions have no grant/bar act yet; do not build an empty answer
+  // for each read.
   const row = seriesRows(api, series).length
     ? lawInForce(api, series, date).levels.find(
         (level) => level.level === "state",
       )?.row
     : undefined;
-  if (row && row.value !== null) return row.value === 0;
-  return (
-    POLICY_QUESTIONS[question]?.answers[lawChain(api).stateKey]?.preempts ===
-    true
-  );
+  return row?.value === 0;
 }
 
 /** Today's answers by series, kept while the laws engine's tables are unwritten. */

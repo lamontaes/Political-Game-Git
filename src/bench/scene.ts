@@ -591,7 +591,7 @@ export function backdropFile(
  * not filled in yet. The one reader of a workplace's staff for scenes and
  * the town's places.
  */
-export function staffOf(core: CoreState, organizationId: string) {
+export function workersAt(core: CoreState, organizationId: string) {
   const full = [...core.jobs.values()]
     .filter((row) => row.organizationId === organizationId && !row.endsAt)
     .map((row) => row.personId)
@@ -622,7 +622,7 @@ export function presentIds(
   if (why === "work-shift" || why === "attend-scheduled-work-date-segment") {
     const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
     if (!job) return [];
-    const staff = staffOf(core, job.organizationId);
+    const staff = workersAt(core, job.organizationId);
     const full = staff.full.filter((id) => id !== personId);
     // Two-level world: coworkers still in the counts are met here, so they
     // are filled in (OPUS-CORE's fillInPerson), up to the room's spots.

@@ -86,10 +86,17 @@
       "citation": "Small banks hold loans of about eight to twelve times their equity (FDIC Quarterly Banking Profile, community banks)."
     }
   },
-  "creditDepositsInThousands": {
-    "value": 1000,
-    "tag": "SOURCED",
-    "citation": "FDIC Summary of Deposits reports deposits in thousands of dollars."
+  "creditDepositShareOfCash": {
+    "value": 0.9,
+    "tag": "ESTIMATED",
+    "citation": "The share of households' and businesses' cash held as bank deposits rather than currency: a relationship, never a level; the town bank's deposits are this share of the cash the world's own households and businesses hold in its place. Federal Reserve H.8 (deposits of all commercial banks, about $17.6 trillion at the end of 2024) and H.6 (currency in circulation, about $2.3 trillion), with the Federal Reserve's estimate that roughly half of U.S. currency is held abroad.",
+    "estimatedFrom": "Deposits over deposits plus currency: 0.88 counting all currency, 0.94 counting only currency held at home.",
+    "spread": {
+      "low": 0.88,
+      "high": 0.94,
+      "unit": "share of cash",
+      "citation": "The same ratio with all currency and with only the domestically held half."
+    }
   },
   "creditMinorPerDollar": {
     "value": 100,
@@ -250,8 +257,8 @@
   "smallDollarFallbackApr": {
     "value": 3.91,
     "tag": "ESTIMATED",
-    "citation": "The typical storefront payday loan's annual rate, for a state whose law lets the product operate and whose regulator the sources print no rate for (Puerto Rico). CFPB: \"The APR on that particular loan with a median duration of 14 days would be 391%.\" (a median $15 per $100 fee on a $350 loan); Pew: \"Lenders usually charge about $15 per $100 borrowed per two weeks (391 percent Annual Percentage Rate or APR).\" Sources: Consumer Financial Protection Bureau, Payday Loans and Deposit Advance Products: A White Paper of Initial Data Findings (April 2013), https://files.consumerfinance.gov/f/201304_cfpb_payday-dap-whitepaper.pdf, fetched Oct 29, 2026; The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026.",
-    "estimatedFrom": "The national typical rate stands for a place the state tables do not cover (data/credit/small-dollar.json states). A rate is the product's fee schedule worked out, so it is law and takes no per-world spread.",
+    "citation": "The typical storefront payday loan's annual rate, which every world's lender charges where its state's law lets the product operate. CFPB: \"The APR on that particular loan with a median duration of 14 days would be 391%.\" (a median $15 per $100 fee on a $350 loan); Pew: \"Lenders usually charge about $15 per $100 borrowed per two weeks (391 percent Annual Percentage Rate or APR).\" Sources: Consumer Financial Protection Bureau, Payday Loans and Deposit Advance Products: A White Paper of Initial Data Findings (April 2013), https://files.consumerfinance.gov/f/201304_cfpb_payday-dap-whitepaper.pdf, fetched Oct 29, 2026; The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026.",
+    "estimatedFrom": "The national typical rate; no real state's rate is read (owner, Dec 7, 2026).",
     "spread": {
       "low": 1.4,
       "high": 6.62,
@@ -293,15 +300,15 @@
       "citation": "CFPB Data Point: Payday Lending (March 2014): a median of six loans over a year for all borrowers; CFPB white paper: a median of 11 loans in its sample approach and 10.7 mean transactions."
     }
   },
-  "smallDollarLoanDollars": {
-    "value": 375,
+  "smallDollarLoanPayHours": {
+    "value": 16.28,
     "tag": "SOURCED",
-    "citation": "The average payday loan, in the dollars of the source year (2010 to 2011). Pew: \"the average loan is about $375\"; CFPB: \"The median amount borrowed by consumers in our sample was $350 ... with a common maximum loan size of $500\". The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026; Consumer Financial Protection Bureau, Payday Loans and Deposit Advance Products: A White Paper of Initial Data Findings (April 2013), https://files.consumerfinance.gov/f/201304_cfpb_payday-dap-whitepaper.pdf, fetched Oct 29, 2026.",
+    "citation": "The average payday loan as hours of the nation's average pay: a relationship, never a dollar figure (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships\"); dollars in a world are these hours times its own opening pay (dollarsOfPayHours). Pew: \"the average loan is about $375\" in 2010 to 2011, over BLS Current Employment Statistics, average hourly earnings of all private employees, 2011 annual average $23.03 (series CES0500000003). The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026; Consumer Financial Protection Bureau, Payday Loans and Deposit Advance Products: A White Paper of Initial Data Findings (April 2013), https://files.consumerfinance.gov/f/201304_cfpb_payday-dap-whitepaper.pdf, fetched Oct 29, 2026.",
     "spread": {
-      "low": 350,
-      "high": 500,
-      "unit": "dollars of the source year",
-      "citation": "CFPB white paper: median $350, mean $392, a common state maximum of $500; the top of the range also stands for prices since the source year."
+      "low": 15.2,
+      "high": 21.71,
+      "unit": "hours of average pay",
+      "citation": "CFPB white paper: median $350, mean $392, a common state maximum of $500, over the same 2011 average hourly earnings."
     }
   },
   "smallDollarCapitalTurnsPerYear": {
@@ -349,14 +356,14 @@
       "citation": "NCLC Appendix C: \"Virginia's Short-Term Loan Act applies to loans up to $2,500 with terms between 4 and 24 months.\""
     }
   },
-  "smallDollarMinimumLoanDollars": {
-    "value": 100,
+  "smallDollarMinimumLoanPayHours": {
+    "value": 4.34,
     "tag": "SOURCED",
-    "citation": "The smallest loan a storefront lender writes, in dollars. Pew: \"Payday loans are small-dollar credit products that typically range from $100 to $500, though may be larger depending on state law\". The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026.",
+    "citation": "The smallest loan a storefront lender writes, as hours of the nation's average pay: a relationship, never a dollar figure; dollars in a world are these hours times its own opening pay (dollarsOfPayHours). Pew: \"Payday loans are small-dollar credit products that typically range from $100 to $500\", over BLS Current Employment Statistics, average hourly earnings of all private employees, 2011 annual average $23.03 (series CES0500000003). The Pew Charitable Trusts, Payday Lending in America: Who Borrows, Where They Borrow, and Why (July 2012), https://www.pewtrusts.org/-/media/legacy/uploadedfiles/pcs_assets/2012/pewpaydaylendingreportpdf.pdf, fetched Oct 29, 2026.",
     "spread": {
-      "low": 100,
-      "high": 100,
-      "unit": "dollars",
+      "low": 4.34,
+      "high": 4.34,
+      "unit": "hours of average pay",
       "citation": "Pew's range starts at $100 in every state it describes; CFPB white paper: loans in its sample cluster around $250, $300 and $500."
     }
   },

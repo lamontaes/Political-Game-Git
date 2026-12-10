@@ -33,7 +33,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** scripts/research/export-public-budget-bases.py, data/research/money/public-budget-bases.json, data/research/money/puerto-rico-municipal-budget-fy2025.json, src/core2/modules/budgets.ts, tests/src/core2/pr-municipio-budget.test.ts, src/core2/territory-local-budgets.test.ts (new)
+**Files.** data/research/money/public-budget-bases.json, src/core2/modules/budgets.ts, tests/src/core2/pr-municipio-budget.test.ts, src/core2/territory-local-budgets.test.ts (new)
 
 **Notes.** Found by the Screens ten-place sweep (H. Rivera Colón PR, Toa Alta Municipio, $0 in and out), fixed for Puerto Rico in #7955; the Coordinator asked for this follow-up for the other territories on Nov 9.
 

@@ -1,6 +1,6 @@
 {
   "version": "office-day-federal-cabinet-v1",
-  "about": "The president's cabinet: the heads of the fifteen executive departments (5 U.S.C. sec. 101), in the order of presidential succession after the President pro tempore (3 U.S.C. sec. 19(d)(1)). Each is nominated by the president and confirmed by the Senate (U.S. Const. art. II, sec. 2, cl. 2). `lines` are the federal budget's outlay lines (data/research/money/federal-budget-fy2025.json, the budgets engine's keys) the department spends most of; a secretary presses the president for them in the budget request. Read by src/core2/office-day-federal.ts.",
+  "about": "The president's cabinet: the heads of the fifteen executive departments (5 U.S.C. sec. 101), in the order of presidential succession after the President pro tempore (3 U.S.C. sec. 19(d)(1)). Each is nominated by the president and confirmed by the Senate (U.S. Const. art. II, sec. 2, cl. 2). `lines` are the federal budget's outlay lines (src/core2/data/budgets/world-base.json, the federal level's spending lines and the budgets engine's keys) the department spends most of; a secretary presses the president for them in the budget request. Read by src/core2/office-day-federal.ts.",
   "confirmation": {
     "body": "U.S. Senate",
     "rule": "simple majority of senators voting",

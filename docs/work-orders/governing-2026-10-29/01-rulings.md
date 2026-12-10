@@ -1,6 +1,6 @@
 # Rulings on governing (researcher A, Oct 29 ~20:20 UTC)
 
-KEY: OD = docs/coordination/OWNER-DECISIONS.md; REG = DECISION-REGISTER.md; PR-e / PR-l = prior-rulings/elections.md / laws-and-money.md; BANK = docs/codex/specs/bank/00-SPEC-BRIEF.md (Oct 5 list; old-core code refs); OR = docs/reports/owner-record/; M3L, M3E, M3W, M5, OP, M2E = docs/packages/ M3-legislating, M3-laws-and-executive, M3-world-of-governing, M5-careers, office-play, M2-elections. OD "Open" list is None.
+KEY: OD = docs/coordination/OWNER-DECISIONS.md; REG = DECISION-REGISTER.md; PR-e / PR-l = OWNER-DECISIONS.md (earlier rulings: elections) / laws-and-money.md; BANK = docs/codex/specs/bank/00-SPEC-BRIEF.md (Oct 5 list; old-core code refs); OR = docs/reports/owner-record/; M3L, M3E, M3W, M5, OP, M2E = docs/packages/ M3-legislating, M3-laws-and-executive, M3-world-of-governing, M5-careers, office-play, M2-elections. OD "Open" list is None.
 
 RULINGS
 

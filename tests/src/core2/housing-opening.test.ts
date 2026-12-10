@@ -3,8 +3,8 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
+import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import { withHousing } from "../../../src/core2/modules/housing";
-import housingData from "../../../src/core2/data/housing/housing.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -42,7 +42,8 @@ function input(place: DrawnPlace, townHomes = 12): CoreInput {
       id: `person:${i}`,
       givenName: `P${i}`,
       familyName: "Fixture",
-      birthDate: `${1950 + i}-01-01`,
+      // Ages from 21 to 76, so the young have had few years to set money aside.
+      birthDate: `${1950 + ((i * 5) % 56)}-01-01`,
       placeId,
       householdId: `household:${i}`,
       tier: "monthly",
@@ -145,45 +146,65 @@ describe(`opening homes in ${place.name} (seed ${seed})`, () => {
   });
 });
 
-describe(`a place whose survey reads all owners (seed ${seed})`, () => {
-  it("still has renters, the share pulled toward its county's by sample size", () => {
-    const geoids = new Set<string>(
-      Object.entries(housingData.placeTenure as Record<string, number[]>)
-        .filter(([, [homes, owned]]) => homes >= 100 && owned === homes)
-        .map(([geoid]) => geoid),
-    );
-    const tried: string[] = [];
-    for (let attempt = 0; attempt < 400; attempt++) {
-      const drawn = drawPlace(seed, `core2-housing-allowned-${attempt}`);
-      const geoid = corePlaceByKey(drawn.key)?.sourceGeoid;
-      if (!tried.includes(drawn.key)) tried.push(drawn.key);
-      if (!geoid || !geoids.has(geoid)) continue;
-      const dwellings = dwellingsOf(withHousing(input(drawn, 100)));
-      expect(
-        dwellings.some((row) => row[1] === "rent"),
-        `${drawn.name} (${drawn.key}) has no renters, seed ${seed}`,
-      ).toBe(true);
-      return;
-    }
-    throw new Error(
-      `no drawn place reads all owned in 400 draws; places tried: ${tried.join(", ")} (seed ${seed})`,
-    );
+describe(`a drawn place's owners come from its own households' money (seed ${seed})`, () => {
+  it("opens a household as an owner once its own pay over its adult years saved the down payment, and one just come of age as a renter however much cash it holds", () => {
+    const drawn = drawPlace(seed, "core2-housing-owners-by-money");
+    const opening = input(drawn, 100);
+    const town = corePlaceByKey(drawn.key)!.context.jurisdiction.id;
+    const where = `${drawn.name} (${drawn.key}), seed ${seed}`;
+    const tenure = (housed: CoreInput) =>
+      new Map(dwellingsOf(housed).map((row) => [row[0], row[1]]));
+    const before = tenure(withHousing(opening));
+    const renters = [...before]
+      .filter(([, t]) => t === "rent")
+      .map(([id]) => id);
+    const owner = [...before].find(([, t]) => t === "own")?.[0];
+    expect(renters.length, `${where} has no renters`).toBeGreaterThan(0);
+    expect(owner, `${where} has no owners`).toBeDefined();
+    // The same town with every renter household's members long into adult
+    // life, and the owner's just come of age and rich in cash: today's cash
+    // buys the next home, not the one held on the first day.
+    const year = Number(start.slice(0, 4));
+    const old = new Set(renters);
+    const changed: CoreInput = {
+      ...opening,
+      people: opening.people.map((person) =>
+        person.householdId && old.has(person.householdId)
+          ? { ...person, birthDate: `${year - 90}-01-01` }
+          : person.householdId === owner
+            ? {
+                ...person,
+                liquidMinor: 1_000_000_000_000,
+                birthDate: `${year - 18}-01-01`,
+              }
+            : person,
+      ),
+    };
+    expect(
+      opening.people.some(
+        (person) => person.householdId === owner && person.placeId === town,
+      ),
+    ).toBe(true);
+    const after = tenure(withHousing(changed));
+    expect(
+      renters.some((id) => after.get(id) === "own"),
+      `${where}: no renter with a long adult life owns`,
+    ).toBe(true);
+    expect(after.get(owner!), where).toBe("rent");
   });
 });
 
-describe(`the played bench world of a place whose survey reads all owned (seed ${seed})`, () => {
+describe(`the played bench world of a drawn place (seed ${seed})`, () => {
   it("has counted renters whose rent flows are settled in the first weeks", () => {
-    const geoids = new Set<string>(
-      Object.entries(housingData.placeTenure as Record<string, number[]>)
-        .filter(([, [homes, owned]]) => homes >= 100 && owned === homes)
-        .map(([geoid]) => geoid),
-    );
-    const tried: string[] = [];
-    for (let attempt = 0; attempt < 400; attempt++) {
-      const drawn = drawPlace(seed, `core2-housing-allowned-world-${attempt}`);
-      const geoid = corePlaceByKey(drawn.key)?.sourceGeoid;
-      if (!tried.includes(drawn.key)) tried.push(drawn.key);
-      if (!geoid || !geoids.has(geoid)) continue;
+    // A small place can have its few counted renters filled in as full
+    // households by the fortieth day; it holds no case, and is passed over
+    // by name.
+    const passedOver: string[] = [];
+    for (let draw = 0; draw < 6; draw++) {
+      const drawn = drawPlace(
+        draw === 0 ? seed : `${seed}:${draw}`,
+        "core2-housing-counted-rent-world",
+      );
       const world = buildBenchWorld(drawn.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: drawn.key,
@@ -196,16 +217,81 @@ describe(`the played bench world of a place whose survey reads all owned (seed $
           flow.id.startsWith("rent:") && rt.households.has(flow.id.slice(5)),
       );
       const where = `${drawn.name} (${drawn.key}), place seed ${drawn.seed}, test seed ${seed}`;
-      expect(rents.length, `counted rent flows in ${where}`).toBeGreaterThan(0);
+      if (!rents.length) {
+        passedOver.push(`${where}: no counted renter on ${core.date}`);
+        continue;
+      }
       const paid = rents.filter((flow) => (flow.lastPaidMinor ?? 0) > 0);
       expect(
         paid.length,
         `counted rent flows settled in ${where}: first is ${rents[0]!.id}`,
       ).toBeGreaterThan(0);
+      process.stdout.write(
+        `housing-opening counted rent: ${where}, ${paid.length} of ${rents.length} settled; passed over: ${passedOver.join("; ") || "none"}\n`,
+      );
       return;
     }
     throw new Error(
-      `no drawn place reads all owned in 400 draws; places tried: ${tried.join(", ")} (seed ${seed})`,
+      `no drawn place kept a counted renter to day 40 (seed ${seed}); passed over: ${passedOver.join("; ")}`,
     );
   }, 600_000);
+});
+
+describe(`opening renter leases take the world's rent and a due-day spread across 3 drawn places (seed ${seed})`, () => {
+  it("gives zero-income opening renters the world's own fair rent and distinct due days of the month", () => {
+    const checked: string[] = [];
+    const passedOver: string[] = [];
+    for (let attempt = 0; attempt < 40 && checked.length < 3; attempt++) {
+      const drawSeed =
+        attempt === 0 ? `${seed}:spread` : `${seed}:spread:${attempt}`;
+      const drawn = drawPlace(drawSeed, "housing-opening-renter-spread");
+      const label = `${drawn.name} (${drawn.key}, seed ${drawSeed})`;
+      // Build an opening where all town households have zero recorded income
+      // (matching outside-town relatives' households at opening).
+      const baseInput = input(drawn, 30);
+      const zeroIncomeInput: CoreInput = {
+        ...baseInput,
+        seed: drawSeed,
+        jobs: [],
+      };
+      const opened = withHousing(zeroIncomeInput);
+      const leases = (opened.finance?.contracts ?? []).filter((row) =>
+        row.id.startsWith("lease:"),
+      );
+      if (leases.length < 3) {
+        passedOver.push(`${label} (${leases.length} renters)`);
+        continue;
+      }
+      // With no recorded income in town, the typical rent is this world's own
+      // fair rent for a two-bedroom home, never a published rent.
+      const fairRentMinor =
+        hudRentRowFor(
+          corePlaceByKey(drawn.key)!.context.jurisdiction.id,
+          drawSeed,
+          start,
+        ).rents[2]! * 100;
+      const dueDays = leases.map((row) => Number(row.dueAt.slice(8, 10)));
+      const distinctDueDays = new Set(dueDays);
+      for (const row of leases)
+        expect(
+          Math.abs(row.amountMinor - fairRentMinor),
+          `${label}: zero-income renter ${row.householdId} pays ${row.amountMinor}, the world's fair rent is ${fairRentMinor}`,
+        ).toBeLessThanOrEqual(1);
+      expect(
+        distinctDueDays.size,
+        `${label}: opening leases should not all share one due day (${dueDays.join(", ")})`,
+      ).toBeGreaterThan(1);
+      for (const day of dueDays) {
+        expect(day, `${label}: due day in 1..28`).toBeGreaterThanOrEqual(1);
+        expect(day, `${label}: due day in 1..28`).toBeLessThanOrEqual(28);
+      }
+      checked.push(
+        `${label} (${leases.length} renters at ${fairRentMinor} cents, ${distinctDueDays.size} distinct due days)`,
+      );
+    }
+    expect(checked.length).toBe(3);
+    console.log(
+      `housing-opening-renter-spread passed: ${checked.join("; ")}. Passed over: ${passedOver.length ? passedOver.join("; ") : "none"}`,
+    );
+  });
 });

@@ -3,13 +3,8 @@ import { corePlaceByJurisdictionId } from "./place-lookup";
 import type { EntityId } from "./kernel/brands";
 import contentJson from "./data/civic-inputs.json" with { type: "json" };
 import { LOCAL_INSTITUTIONS_TABLE } from "./reference/local-institutions";
-import { seededUnit } from "./seeded";
-import {
-  censusRegionOf,
-  censusRegionStates,
-  type CensusRegion,
-} from "./reference/census-regions";
-import jointUse from "../../data/research/core/shpps-2012-joint-use.json" with { type: "json" };
+import { ageOn } from "./counted-groups";
+import { parameter } from "./parameters";
 import type {
   CoreInput,
   CoreState,
@@ -64,29 +59,77 @@ export interface CivicInputsData {
     sourceKinds: readonly string[];
     districtIdLength: number;
     affordances: readonly string[];
+    traits: { readonly welcome: string; readonly wary: string };
     citation: string;
   };
 }
 
-const REGION_STATES = new Set(censusRegionStates());
+/** One adult of a district's electorate: their traits and how many real adults they stand for. */
+export interface DistrictVoter {
+  readonly traits: Readonly<Record<string, number>> | undefined;
+  readonly weight: number;
+}
 
 /**
- * Whether a school district lets outside groups use its schools under a formal
- * joint use agreement. Generated with the world for each district, at the
- * share of districts with one in the place's Census region (CDC SHPPS 2012),
- * the way the world's other institutions are generated: a fact about what
- * exists, never a choice in play. Territories take the national share.
+ * Whether a school district lets outside groups use its schools under a
+ * formal joint use agreement: the district answers to its electorate, and an
+ * adult welcomes strangers in the district's buildings when their trust in
+ * others outweighs their skepticism. The agreement stands when the adults who
+ * welcome it outnumber those who would not, each counted for the real adults
+ * they stand for. Decided from who the world made, never a share or a roll.
+ * Pure.
  */
-export function districtHasJointUse(
-  seed: string,
-  districtId: string,
-  stateUsps: string | undefined,
-): boolean {
-  const share =
-    stateUsps && REGION_STATES.has(stateUsps)
-      ? jointUse.byRegion[censusRegionOf(stateUsps) as CensusRegion].share
-      : jointUse.overall.share;
-  return seededUnit(seed, `district-joint-use:${districtId}`) < share;
+// stopgapId: SG-SCHOOL-joint-use-electorate
+export function districtJointUse(
+  voters: Iterable<DistrictVoter>,
+  traits: { readonly welcome: string; readonly wary: string },
+): {
+  readonly welcome: number;
+  readonly wary: number;
+  readonly agrees: boolean;
+} {
+  let welcome = 0;
+  let wary = 0;
+  for (const voter of voters) {
+    const lean =
+      (voter.traits?.[traits.welcome] ?? 0) -
+      (voter.traits?.[traits.wary] ?? 0);
+    if (lean > 0) welcome += voter.weight;
+    else if (lean < 0) wary += voter.weight;
+  }
+  return { welcome, wary, agrees: welcome > wary };
+}
+
+/**
+ * The adults of a place's electorate on the opening day: the full people who
+ * live in it (or in its county, for a county's school), and the counted
+ * households' adults, each for the real adults their household stands for.
+ */
+function electorateOf(
+  input: CoreInput,
+  placeId: string,
+  startedAt: string,
+): DistrictVoter[] {
+  const adult = parameter("votingAge");
+  const voters: DistrictVoter[] = [];
+  for (const person of input.people)
+    if (
+      (person.placeId === placeId || person.countyId === placeId) &&
+      ageOn(person.birthDate, startedAt) >= adult
+    )
+      voters.push({ traits: person.traits, weight: 1 });
+  const weights = input.residents?.weights ?? {};
+  for (const household of input.residents?.households ?? [])
+    for (const person of household.people)
+      if (
+        (person.placeId === placeId || person.countyId === placeId) &&
+        ageOn(person.birthDate, startedAt) >= adult
+      )
+        voters.push({
+          traits: person.traits,
+          weight: weights[person.placeId] ?? 1,
+        });
+  return voters;
 }
 
 function stringFacts(
@@ -334,6 +377,7 @@ export function enrichCivicInputs(
     });
   }
 
+  const jointUseByDistrict = new Map<string, boolean>();
   for (const placeId of [...placeIds].sort()) {
     const place = corePlaceByJurisdictionId(placeId as EntityId);
     const scope = place
@@ -375,18 +419,20 @@ export function enrichCivicInputs(
         const joint = data.districtJointUse.sourceKinds.includes(row.kind)
           ? row.sourceId.slice(0, data.districtJointUse.districtIdLength)
           : undefined;
-        const open =
-          joint !== undefined &&
-          districtHasJointUse(
-            input.seed,
+        if (joint !== undefined && !jointUseByDistrict.has(joint))
+          jointUseByDistrict.set(
             joint,
-            place.stateJurisdictionKey?.slice(3),
+            districtJointUse(
+              electorateOf(input, placeId, startedAt),
+              data.districtJointUse.traits,
+            ).agrees,
           );
+        const open = joint !== undefined && jointUseByDistrict.get(joint)!;
         const source: Source = {
           tag: "ESTIMATED",
           citation: `${data.directoryCitation} ${row.sourceKey}:${row.sourceId}, directory as of ${row.asOf}.${joint ? ` ${data.districtJointUse.citation}` : ""}`,
           asOf: row.asOf,
-          estimatedFrom: `${backdated ? "A later directory names it; its name and existence at the start are taken from that listing." : "Recorded directory identity."} Classification ${definition.id}.${joint ? ` District ${joint} ${open ? "has" : "has no"} joint use agreement, generated with the world at its region's share.` : ""}`,
+          estimatedFrom: `${backdated ? "A later directory names it; its name and existence at the start are taken from that listing." : "Recorded directory identity."} Classification ${definition.id}.${joint ? ` District ${joint} ${open ? "has" : "has no"} joint use agreement, decided by its electorate's trust in others against their skepticism.` : ""}`,
         };
         publicById.set(id, {
           id,

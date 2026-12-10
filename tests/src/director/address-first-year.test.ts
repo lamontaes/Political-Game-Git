@@ -118,16 +118,17 @@ describe("a new term's first address to Congress", () => {
     expect(!!early.facts["term-under-a-year"], where).toBe(underAYear);
     expect(!!early.facts["first-to-congress"], where).toBe(underAYear);
     const locals = localsRead();
-    // Pieces outside the planner's bank are the old composer's stand-in
-    // (SG-WORDS-addresses-await-outline), which these gates do not reach:
-    // named, not checked.
+    // Every piece is the one planner's: no other composer says an address.
     // The calendar sets the address today, so it is on the record.
     expect(
       early.pieces.length,
       `${where}: the address's record`,
     ).toBeGreaterThan(0);
     const planned = early.pieces.filter((key) => piece.has(key));
-    const passedOver = early.pieces.filter((key) => !piece.has(key));
+    expect(
+      early.pieces.filter((key) => !piece.has(key)),
+      where,
+    ).toEqual([]);
     if (underAYear && planned.length) {
       if (planned[0] === early.pieces[0])
         expect(piece.get(planned[0]!)!.text, where).toMatch(
@@ -146,7 +147,7 @@ describe("a new term's first address to Congress", () => {
     expect(later.facts["first-to-congress"], where).toBeUndefined();
     const localsLater = localsRead();
     process.stdout.write(
-      `ADDRESS FIRST YEAR ${where}: ${first.date} day ${early.days} of the President's term, ${planned.length} planned pieces${passedOver.length ? `, ${passedOver.length} passed over as the stand-in's (${passedOver.join(", ")})` : ""}${early.pieces.length ? "" : ", no address recorded"}, opened "${piece.get(early.pieces[0] ?? "")?.text ?? early.pieces[0]}"; ${locals.join(", ")}. ${next.date} day ${later.days}; ${localsLater.join(", ")}\n`,
+      `ADDRESS FIRST YEAR ${where}: ${first.date} day ${early.days} of the President's term, ${planned.length} planned pieces${early.pieces.length ? "" : ", no address recorded"}, opened "${piece.get(early.pieces[0] ?? "")?.text ?? early.pieces[0]}"; ${locals.join(", ")}. ${next.date} day ${later.days}; ${localsLater.join(", ")}\n`,
     );
   }, 600_000); // 89 to 268 s at three drawn places, 310 s alone in Cottonwood Heights, Utah; limit near twice the slowest.
 });

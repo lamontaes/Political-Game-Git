@@ -10,7 +10,11 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { lawChainForPlace } from "../../../src/core2/laws-starting";
 import { advanceCore } from "../../../src/core2/life";
 import { withholdingOf } from "../../../src/core2/modules/budgets";
-import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
+import {
+  enactLaw,
+  lawChain,
+  lawInForce,
+} from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -70,11 +74,16 @@ for (const [label, key, seed] of CASES)
             measureId: "tax-lands-grant",
             citation: "Test: the state grants local income tax authority",
           });
+          // A point above the city's own rate, which the world may open with already.
+          const before =
+            lawInForce(api, "income-tax").levels.find(
+              (l) => l.level === "city" && !l.setAside,
+            )?.row?.value ?? 0;
           const income = enactLaw(api, {
             jurisdiction: city.jurisdiction,
             level: "city",
             series: "income-tax",
-            value: 1,
+            value: before + 1,
             unit: "percent-flat",
             effectiveDate,
             measureId: "tax-lands-income",

@@ -1,10 +1,10 @@
 # The play-first lane's law
 
-Current as of 2026-10-24, 20:30 UTC (the acting CTO's lane PR; OWNER-DECISIONS.md, DECISION-REGISTER.md, prior-rulings/ as on main at that hour)
+Current as of 2026-10-24, 20:30 UTC (the acting CTO's lane PR; OWNER-DECISIONS.md, DECISION-REGISTER.md and the prior-rulings digests as on main at that hour)
 
 Every ruling the owner made about the game as it is played, in his words or the recorded words, with the date and the line it comes from. The lane does not argue with this file. When an item's text and a line here disagree, this file wins and the agent writes the disagreement in its handoff line. A new ruling is added here only after it is in `docs/coordination/OWNER-DECISIONS.md`; nobody writes a ruling here first.
 
-Sources are cited as `file:line` on main at the time above: `OD` is `docs/coordination/OWNER-DECISIONS.md`, `REG` is `docs/coordination/DECISION-REGISTER.md`, `PR-screens`, `PR-people`, `PR-opening` and `PR-words` are the digests in `docs/coordination/prior-rulings/`.
+Sources are cited as `file:line` on main at the time above: `OD` is `docs/coordination/OWNER-DECISIONS.md`, `REG` is `docs/coordination/DECISION-REGISTER.md`, `PR-screens`, `PR-people`, `PR-opening` and `PR-words` were the digests of `docs/coordination/prior-rulings/` (removed), moved word for word on Dec 7, 2026 into `OD`'s last section, "Earlier rulings by area"; their line numbers are the old files'.
 
 ## 1. Screens and menus
 
@@ -14,7 +14,7 @@ Sources are cited as `file:line` on main at the time above: `OD` is `docs/coordi
 - Politics: Government: the Oct 14 line asking for a party split bar and yes/no vote bars is replaced by the owner's Nov 5-7 rulings: no bars; data shows as numbers and words; sections sit on section strips. Government (Local, State, Federal) was approved Nov 7 ("These are acceptable."); see `docs/mocks/2026-11-07-approved/README.md`.
 - Politics: Issues: "Law cards grouped by subject, like Democracy 4 and Crusader Kings 3: icon, the law in force in large type, who can change it, since when; no slider or marker between extremes (owner, Nov 5: "Those are too video game-like. I like data being shown"). The owner rejected a plain list ("like an Excel sheet")." (owner, Oct 14)
 - The play screen: "Scene fills the window. The menu is a straight column of round icons, bottom left, above the player card; the name shows on hover. No radial menu. The toast (top right) is the pop-up when a story reaches you." (owner, Oct 14)
-- Charts: the Oct 14 line asking for one chart style of donuts and bars is replaced by the owner's Nov 5-7 rulings: no bars, donuts or other charts; data shows as numbers and words, this year beside last; sections sit on section strips. See `docs/mocks/2026-11-07-approved/README.md` (his words are items 33 to 58 of its `RULINGS-nov5.md`).
+- Charts: the Oct 14 line asking for one chart style of donuts and bars is replaced by the owner's Nov 5-7 rulings: no bars, donuts or other charts; data shows as numbers and words, this year beside last; sections sit on section strips. See `docs/mocks/2026-11-07-approved/README.md` (his words are items 33 to 58 of `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings)).
 - Menu look (owner, Nov 5): menu screens follow the look the owner locked on Nov 5 (dark see-through textured panel, no boxes, glowing hover, lit selection, portraits in light, data not sliders or bar graphs, no checkboxes); the CTO holds the clickable mock, and no menu is built until the owner approves its screen.
 - The Oct 14 mocks were deleted at the owner's word, Nov 5, "Delete them all now".
 - Still standing from the Oct 15 ruling (REG:149): nothing that breaks immersion on a person card; Your office appears only once the player holds one; the calendar is an opaque panel; Day never opens a choice list.
