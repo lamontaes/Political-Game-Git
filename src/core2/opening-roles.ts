@@ -9,33 +9,37 @@
  * engine's own records (`civicRolesOf` in modules/candidacy.ts), never stored
  * here.
  */
-import { stableHash } from "./kernel/ids";
 import { parameter as p } from "./parameters";
 import type { CoreInput, PersonInput } from "./types";
 
-/** A person's place on the unit line, from the world's seed and their id (the same every time). */
-function quantile(seed: string, id: string, purpose: string): number {
-  const digits = p("seedHashDigits");
-  const radix = p("seedPlaceHashRadix");
-  return (
-    Number.parseInt(
-      stableHash(`${seed}:${purpose}:${id}`).slice(0, digits),
-      radix,
-    ) /
-    radix ** digits
-  );
-}
+/**
+ * The traits that make a person work for a party or candidate: a cause they
+ * care about intensely, effort no one requires of them, and ease among
+ * people, who are the ones asked to help (Verba, Schlozman and Brady 1995,
+ * Voice and Equality: interest, resources and recruitment through networks).
+ */
+const PARTY_TRAITS = [
+  "personality-v1:facet-zealous",
+  "personality-v1:voluntary-effort",
+  "people-mind-v1:sociability",
+] as const;
 
 /**
- * Everyone of voting age gets a party activity: nothing for most, and for the
- * active share (`partyActiveShare`, the share who work for a party or
- * candidate) a level from just above 0 to 1 by where they stand within it, so
- * activity slides and no one flips at a line.
+ * Everyone of voting age gets a party activity from their own traits: the
+ * product of how far each of the party traits stands above the middle, each
+ * as a part of the strongest a trait stands. It is nothing for anyone with one
+ * of them at or below the middle, and slides up to 1 for one who holds all
+ * three at the strongest, so activity slides and no one flips at a line, and
+ * how many are active is how many the world made with all three.
  */
-export function partyActivityOf(seed: string, id: string): number {
-  const share = p("partyActiveShare");
-  const u = quantile(seed, id, "party-activity");
-  return u < 1 - share ? 0 : (u - (1 - share)) / share;
+export function partyActivityOf(
+  traits: Readonly<Record<string, number>> | undefined,
+): number {
+  const top = p("partyActivityTraitTop");
+  let activity = 1;
+  for (const key of PARTY_TRAITS)
+    activity *= Math.min(1, Math.max(0, traits?.[key] ?? 0) / top);
+  return activity;
 }
 
 export function withRoles(input: CoreInput): CoreInput {
@@ -46,7 +50,7 @@ export function withRoles(input: CoreInput): CoreInput {
     const age =
       (start - Date.parse(`${person.birthDate}T00:00:00Z`)) / meanYear;
     if (age < adult) return person;
-    const activity = partyActivityOf(input.seed, person.id);
+    const activity = partyActivityOf(person.traits);
     if (activity <= 0) return person;
     return {
       ...person,

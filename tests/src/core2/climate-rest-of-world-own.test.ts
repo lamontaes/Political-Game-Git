@@ -6,7 +6,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import { buildPopulation } from "../../../src/core2/population";
 import { climateNow } from "../../../src/core2/modules/climate";
-import { setHistoryMode } from "../../../src/core2/modules/elections";
 import { openLaws } from "../../../src/core2/modules/laws";
 import { coreAPI } from "../../../src/core2/state";
 import { openClimate } from "../../support/open-modules";
@@ -17,7 +16,6 @@ const SMALL_TOWN = 30;
 /** One world with the same laws as any other, run two years; its climate month. */
 function run(worldSeed: string) {
   const place = drawPlace(worldSeed, "climate-own");
-  setHistoryMode(place.seed, "today");
   const core = createLifeCore(
     buildPopulation({
       seed: place.seed,

@@ -1,5 +1,5 @@
 /* global console, process */
-// Lists what still keeps the old engine folders (src/simulation, src/presentation) alive:
+// Lists what still keeps the old engine folders (src/simulation, src/presentation (removed)) alive:
 // every file outside them that imports one (directly), grouped by folder, and how many of the old
 // files are reachable from the files outside. A file in the old folders that nothing outside
 // reaches is deletable. Usage: node scripts/core2-guard/old-imports.mjs [--dead] [--fail]

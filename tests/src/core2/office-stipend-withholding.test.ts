@@ -4,7 +4,8 @@
  * place drawn from all 56, the town as the player gets it, played through two
  * paydays. A stipend paid to a council member or commissioner leaves a
  * withholding record whose lines go to the treasuries that exist, and the
- * books still balance. Place and seed come from GOLDEN_PATH_SEED (random when
+ * books still balance. The town's seated officials are watched, since the
+ * books keep the record only for people the player knows or watches. Place and seed come from GOLDEN_PATH_SEED (random when
  * unset) and print on a failure.
  */
 import { randomBytes } from "node:crypto";
@@ -16,6 +17,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { withholdingOf } from "../../../src/core2/modules/budgets";
+import { townSeats } from "../../../src/core2/offices-reads";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
@@ -35,6 +37,13 @@ it("a stipend paid to a part-time official has the law's taxes withheld", () => 
       placeKey: draw.key,
     });
     const api = coreAPI(core);
+    // The town's seated officials are the people the case covers: the books
+    // keep a paycheck's withholding record only for someone the player knows
+    // or watches, so the test watches each of them (drawn-place-tests: choose
+    // the person from the people the case covers).
+    for (const { holder } of townSeats(api))
+      if (holder?.personId && holder.status === "serving")
+        core.focusPersonIds.add(holder.personId);
     advanceCore(core, addDays(makeIsoDate(core.date), 65));
     const stipends = [...core.people.keys()].flatMap((id) =>
       withholdingOf(api, id).filter((w) =>

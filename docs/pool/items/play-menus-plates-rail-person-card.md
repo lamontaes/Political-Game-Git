@@ -19,7 +19,7 @@ claimed-at: 2026-10-29T22:58:56.998Z
 
 **Rules.** Screen to mock: the card follows the Nov 5 menu look and the shared kit parts, never a one-off renderer. Replace, never layer: the old card renderer and the old tab looks are deleted. No hand-written player text: every label comes from the controls words.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, a person card shows their figure on a framed plate, small fact plates, the closeness meter when there is a tie, a tab rail, and their history as a paged timeline with an icon per record, with nothing scrolling; screenshots beside the mock, and one textured-material example of the same card, land in `docs/play-first/shots/play-menus-plates-rail-person-card/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, a person card shows their figure on a framed plate, small fact plates, the closeness meter when there is a tie, a tab rail, and their history as a paged timeline with an icon per record, with nothing scrolling; screenshots beside the mock, and one textured-material example of the same card, land in `docs/play-first/shots/play-menus-plates-rail-person-card/` (removed).
 
 **Time box.** 4 hours, Opus (CTO).
 
@@ -29,6 +29,6 @@ claimed-at: 2026-10-29T22:58:56.998Z
 
 **Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/plate.mjs, src/bench/ui/timeline.mjs, src/bench/ui/meter.mjs, src/bench/ui/tab.mjs, src/bench/ui/section.mjs, src/bench/card.ts
 
-**Notes.** Filed by the CTO, Oct 29 23:30, from OWNER-DECISIONS Oct 29 22:45. Read: OWNER-DECISIONS Oct 29 22:45, 22:10 and 22:15; prior-rulings/screens.md 20 (full-body records); Oct 27 (no Talk button). Searched the pool: menus, plate, timeline (no twin; `play-menus-fixed-panels` stays for the menu-wide no-scroll check).
+**Notes.** Filed by the CTO, Oct 29 23:30, from OWNER-DECISIONS Oct 29 22:45. Read: OWNER-DECISIONS Oct 29 22:45, 22:10 and 22:15; OWNER-DECISIONS.md (earlier rulings: screens) 20 (full-body records); Oct 27 (no Talk button). Searched the pool: menus, plate, timeline (no twin; `play-menus-fixed-panels` stays for the menu-wide no-scroll check).
 
 **Menu look (owner, Nov 5).** Menu screens follow the look the owner locked on Nov 5 (dark see-through textured panel, no boxes, glowing hover, lit selection, portraits in light, data not sliders or bar graphs, no checkboxes); the CTO holds the clickable mock, and no menu is built until the owner approves its screen.

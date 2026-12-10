@@ -36,7 +36,6 @@ import { DAYS_PER_YEAR } from "../household-income";
 import { dwellingTenure } from "../housing-reads";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
 import { officeholderIds } from "../offices-reads";
-import { worldRateFactor } from "../world-base-rates";
 import { addDays, ageOnDate, makeIsoDate } from "../kernel/dates";
 import {
   corePlaceByJurisdictionId,
@@ -552,10 +551,7 @@ function stageRate(
   // stopgapId: SG-LIVES-moves-no-tier-rate
   api.stopgap(NO_TIER_STOPGAP);
   return {
-    rate:
-      lifeStageRate(api, person, band) *
-      worldRateFactor(api.state.seed, "movers") *
-      m(api, "movesLifeStageScale"),
+    rate: lifeStageRate(api, person, band) * m(api, "movesLifeStageScale"),
     reads: [],
   };
 }

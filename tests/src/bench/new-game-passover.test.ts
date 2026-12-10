@@ -3,9 +3,9 @@
  * group quarters) is passed over before the player is chosen, and the draw is
  * taken again without it: the same state's next place by the same ranking, no
  * new draw. Dev mode's "How this world opened" names the place passed over and
- * why. A place asked for by key still throws. Pinned: the draw "passover-152"
- * lands on Evergreen Colony, South Dakota (4620208), where all 51 adults live
- * in group quarters (src/bench/world.ts `passOver`).
+ * why. A place asked for by key still throws (src/bench/world.ts `passOver`).
+ * Which places hold nobody outside group quarters is this world's own (its
+ * town century, owner, Dec 7), so the draw is searched for one, never pinned.
  */
 import { createHash, randomBytes } from "node:crypto";
 import type { IncomingMessage } from "node:http";
@@ -19,28 +19,64 @@ import { selectBenchPlace } from "../../../src/bench/place-selection.mjs";
 import { realLocalities } from "../../../src/core2/places";
 import {
   placeGroupQuarters,
-  publishedPlaceReferencePopulation,
+  placeReferencePopulation,
 } from "../../../src/core2/gov-rules/place-population";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 
-const SEED = "passover-152";
-const PASSED = "4620208";
+/** Whether this world holds every one of the place's people in group quarters. */
+function whollyInQuarters(
+  place: { readonly key: string; readonly sourceGeoid?: string | null },
+  seed: string,
+): boolean {
+  if (!place.sourceGeoid) return false;
+  const people = placeReferencePopulation(place.sourceGeoid, seed)?.value;
+  const quarters = placeGroupQuarters(place.sourceGeoid, seed)?.total ?? 0;
+  return people !== undefined && people > 0 && quarters >= people;
+}
 
-it(`a new game at draw ${SEED} passes over Evergreen Colony, SD (${PASSED}), opens in the same state, and dev mode says why`, async () => {
+const newGameSeed =
+  process.env.NEW_GAME_PASSOVER_SEED ?? randomBytes(8).toString("hex");
+/** Draws tried before the test says no draw landed on such a place (about one draw in 1,500 does, at about 8 ms a draw). */
+const NEW_GAME_DRAWS = 12_000;
+
+it(`a new game whose draw lands on a place with no household adult passes it over, opens in the same state, and dev mode says why (seed ${newGameSeed})`, async () => {
   setBookkeeping(false);
-  // The draw lands on the place with no household adults.
+  // The draw is searched for one that lands on a place this world holds
+  // wholly in group quarters, before any world is built.
+  const states = corePlaceStateIdentities();
+  const localities = realLocalities();
+  const byKey = new Map(localities.map((row) => [row.key, row]));
+  let SEED: string | undefined;
+  let landed: (typeof localities)[number] | undefined;
+  for (let draw = 0; draw < NEW_GAME_DRAWS && !SEED; draw += 1) {
+    const seed = `${newGameSeed}:${draw}`;
+    const { key } = selectBenchPlace(seed, states, localities);
+    const place = byKey.get(key)!;
+    if (whollyInQuarters(place, seed)) {
+      SEED = seed;
+      landed = place;
+    }
+  }
   expect(
-    selectBenchPlace(SEED, corePlaceStateIdentities(), realLocalities()).key,
-  ).toBe(PASSED);
-  const world = buildBenchWorld(SEED, gameStartDate(), { twoLevel: true });
-  expect(world.place.key).not.toBe(PASSED);
-  expect(world.place.key.slice(0, 2), world.place.key).toBe(PASSED.slice(0, 2));
-  expect(world.playerId).toBeTruthy();
+    SEED,
+    `no draw of ${NEW_GAME_DRAWS} landed on a place wholly in group quarters (seed ${newGameSeed})`,
+  ).toBeDefined();
+  const PASSED = landed!.key;
+  const where = `${landed!.displayName} (${PASSED}), draw ${SEED}`;
+  const world = buildBenchWorld(SEED!, gameStartDate(), { twoLevel: true });
+  expect(world.place.key, where).not.toBe(PASSED);
+  expect(world.place.stateJurisdictionKey, where).toBe(
+    landed!.stateJurisdictionKey,
+  );
+  expect(world.playerId, where).toBeTruthy();
   const passed = JSON.parse(
     world.core.placeMetadata.openingPassedOver ?? "[]",
   ) as { key: string; reason: string }[];
-  expect(passed.map((p) => p.key)).toEqual([PASSED]);
-  expect(passed[0]!.reason).toMatch(/adults live in group quarters/);
+  expect(
+    passed.map((p) => p.key),
+    where,
+  ).toEqual([PASSED]);
+  expect(passed[0]!.reason, where).toMatch(/adults live in group quarters/);
 
   let answer: { status: number; value: unknown } | undefined;
   await handleDev(
@@ -53,21 +89,26 @@ it(`a new game at draw ${SEED} passes over Evergreen Colony, SD (${PASSED}), ope
       placeId: world.placeId,
     }),
   );
-  expect(answer?.status).toBe(200);
+  expect(answer?.status, where).toBe(200);
   const row = (answer!.value as OpeningView).rows.find((r) =>
     r.label.startsWith("Passed over first: "),
   );
-  expect(row?.label).toBe("Passed over first: Evergreen Colony, South Dakota");
-  expect(String(row?.value)).toMatch(/all \d+ adults live in group quarters/);
+  expect(row?.label, where).toBe(`Passed over first: ${landed!.displayName}`);
+  expect(String(row?.value), where).toMatch(
+    /all \d+ adults live in group quarters/,
+  );
+  process.stdout.write(
+    `new game: draw ${SEED} passed over ${where}; opened at ${world.place.displayName} (${world.place.key})\n`,
+  );
 
   // Asked for by key, the place still refuses a player.
   expect(() =>
-    buildBenchWorld(SEED, gameStartDate(), {
+    buildBenchWorld(SEED!, gameStartDate(), {
       twoLevel: true,
       placeKey: PASSED,
     }),
   ).toThrow(NoPlayerHereError);
-}, 90_000);
+}, 300_000);
 
 // The golden-path runner draws one place per spec from every locality and
 // hands its key to the command (tests/golden-path/place.ts). That key is a
@@ -79,17 +120,11 @@ const drawSeed =
 
 it(`a build at the golden-path runner's drawn key passes over a place with no player and opens in the same state's next place (seed ${drawSeed})`, () => {
   setBookkeeping(false);
-  // The case is rare: places whose Census count in group quarters is their
-  // whole published population. Start at a drawn one and take the first
-  // where a build by key refuses a player; name each one passed by.
+  // The case is rare: places this world holds wholly in group quarters.
+  // Start at a drawn one and take the first where a build by key refuses a
+  // player; name each one passed by.
   const candidates = realLocalities()
-    .filter((row) => {
-      const published = row.sourceGeoid
-        ? publishedPlaceReferencePopulation(row.sourceGeoid)?.value
-        : undefined;
-      const quarters = placeGroupQuarters(row.key)?.total ?? 0;
-      return published !== undefined && published > 0 && quarters >= published;
-    })
+    .filter((row) => whollyInQuarters(row, drawSeed))
     .sort((a, b) => a.key.localeCompare(b.key));
   expect(candidates.length, "places wholly in group quarters").toBeGreaterThan(
     0,

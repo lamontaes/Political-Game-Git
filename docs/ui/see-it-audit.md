@@ -6,9 +6,9 @@ The simulation writes dozens of kinds of records about named people and househol
 
 Method (measured at main 58ba8cb0, October 8, 2026):
 
-- Every collection of `HistoryStore` (`src/simulation/types.ts:4644`) was searched for in the three screen folders `src/presentation`, `src/player` and `src/ui`, tests excluded. A collection with no hit is listed as "no screen reader". A hit through a helper (a query function that reads the collection) counts as a reader only when a screen calls that helper.
+- Every collection of `HistoryStore` (`src/simulation/types.ts:4644`) was searched for in the three screen folders `src/presentation` (removed), `src/player` and `src/ui`, tests excluded. A collection with no hit is listed as "no screen reader". A hit through a helper (a query function that reads the collection) counts as a reader only when a screen calls that helper.
 - Writers were found by searching `src/simulation` for the function that appends to each collection.
-- Events were checked against the Journal's admission rule (`src/presentation/world39-journal.ts`, function `projectWorld39Journal`): an event reaches a person's Journal only when that person's participant role starts with `agency:` or `presence:`, or the person holds an accurate direct knowledge record of it.
+- Events were checked against the Journal's admission rule (`src/presentation/world39-journal.ts` (removed), function `projectWorld39Journal`): an event reaches a person's Journal only when that person's participant role starts with `agency:` or `presence:`, or the person holds an accurate direct knowledge record of it.
 - One seeded world (seed `see-it-probe-1`, Arizona, town 0400730, player aged 40) was opened and read at its opening day. Advancing the same world three days stopped with `A view of an official names another person` in the official-view reflection (`src/simulation/political-belief-formation.ts:236`), the failure SOL-1258 is fixing under AU4-07. No advanced-world claim in this audit depends on that run.
 
 Where a record's text is a sentence the simulation wrote (an event summary, a `reason`), the audit calls it record data. Where the screen would need a sentence the record does not hold, the audit marks an ENGLISH gap and does not write the line.
@@ -17,7 +17,7 @@ Where a record's text is a sentence the simulation wrote (an event summary, a `r
 
 | Screen        | Component                                                                                            | Projection                                                                            |
 | ------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Journal       | `src/player/World39Journal.tsx`                                                                      | `src/presentation/world39-journal.ts`, `journal-views.ts`                             |
+| Journal       | `src/player/World39Journal.tsx`                                                                      | `src/presentation/world39-journal.ts` (removed), `journal-views.ts`                   |
 | News          | `src/player/news/NewsDesk.tsx`, `World39News.tsx`                                                    | `news-front-page.ts` (stories), `world39-news.ts` (around you), `law-effects-here.ts` |
 | Person record | `ShellDossier.tsx`, `QuickDossier.tsx`, `LegalRecord.tsx`, People directory                          | `person-dossier.ts`, `legal-record.ts`, `people-directory.ts`                         |
 | Town          | `PlacesWorkspace.tsx`, `TownBusinessesPanel.tsx`, `PlaceConditions.tsx`                              | `town-businesses-view.ts`, `place-conditions.ts`                                      |

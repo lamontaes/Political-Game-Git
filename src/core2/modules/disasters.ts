@@ -1,18 +1,29 @@
 /**
- * Disasters from the record (BOARD: the core owns disasters and hazards). A
- * disaster happens in play only when FEMA declared one for the town's county
- * (or its whole state): on the incident's real start date it is a public,
- * newsworthy event in town, and on the declaration date the federal Public
- * Assistance FEMA obligated to the county's own government and to the town's
- * government is paid to them from the U.S. Treasury, and the housing
- * assistance FEMA approved for the town's households (Individuals and
- * Households Program) is paid to the town's residents. Nothing is rolled: a
- * world past the end of the records has no new disasters until the owner
- * rules on what should cause one (question in docs/coordination/core.md).
+ * The town's own disasters (BOARD: the core owns disasters and hazards). Every
+ * disaster is the world's own, at every date: no real declaration is replayed
+ * (owner, Dec 7, 2026: "simulated disasters replace the real FEMA ones").
+ *
+ * When: on the first of each month the county's exposure to each hazard
+ * (flood, storm, wildfire) grows by the climate's rate for the month
+ * (`hazardRate`: the county's hazard record by season, its geography, moved
+ * by the warming); a disaster begins on the day the exposure crosses one more
+ * whole disaster than have struck. A world opens with each hazard a fraction
+ * of a disaster along, its own (from its seed). Nothing is rolled.
+ *
+ * What it does: on the day it begins it is a public, newsworthy event in
+ * town. The homes it damaged are the town's residents times the hazard's
+ * homes damaged per resident, times how hard it hits (`hazardIntensity`: the
+ * county's hazard record for the season it began in and against the other
+ * counties'), moved by the warming; the owners' homes marked
+ * damaged are the weakest kinds and then the cheapest. Each damaged home's
+ * repairs are a share of the home's own value, its household's aid a share of
+ * the repairs, and the public repair cost a share of the town's home damage
+ * (src/core2/data/disasters/damage.json). On the declaration day (the
+ * hazard's lag after it begins) the federal share of the public cost under
+ * the law in force is paid to the county's and the town's governments from
+ * the U.S. Treasury account, the aid to the households, and the households
+ * pay their repairs to the town's builders.
  */
-import declarations from "../data/disasters/declarations.json" with { type: "json" };
-import assistance from "../data/disasters/assistance.json" with { type: "json" };
-import households from "../data/disasters/households.json" with { type: "json" };
 import severityData from "../data/disasters/severity.json" with { type: "json" };
 import fundingData from "../data/opening-income-funding.json" with { type: "json" };
 import lookup from "../data/places/place-lookup.json" with { type: "json" };
@@ -28,12 +39,12 @@ import type {
   Source,
 } from "../types";
 import { OFFICES_MODULE_ID, townSeats } from "../offices-reads";
-import { placePopulation } from "../gov-rules/place-population";
 import { addDays, makeIsoDate } from "../kernel/dates";
+import { seededUnit } from "../seeded";
 import {
-  hazardOfIncident,
+  hazardFactor,
+  hazardIntensity,
   hazardRate,
-  RECORD_END,
   type Hazard,
 } from "./climate";
 import type { ModuleRow } from "../module-data";
@@ -47,67 +58,79 @@ import {
   residentsRuntime,
 } from "./residents";
 import { executiveRow } from "../offices-executives";
+import {
+  crossingDay,
+  DISASTER_HAZARDS,
+  federalPublicShare,
+  hazardDamage,
+  incidentTypeOf,
+} from "../national-disaster-record";
 
 export const DISASTERS_MODULE_ID = "core2-disasters-v1";
 const STOPGAP = "SG-CORE-disasters-from-records";
 const VULNERABILITY_STOPGAP = "SG-NATION-vulnerability-proxy";
+const INTENSITY_STOPGAP = "SG-NATION-disaster-intensity";
 /** The record a damaged home's household gets on the declaration date (the story director reads it). */
 export const HOME_DAMAGED_EVENT = "disaster.home-damaged";
 const STATES_SHARE_DISASTER_COSTS =
   "us-federal-positions:emergencies.states-share-disaster-costs";
 const BUILDER_CLASSIFICATION = "enterprise:construction";
 
-/** A government's name reduced to its place name: "Liberty, City of" → "liberty". */
-export function normalizedGovernmentName(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/\(.*?\)/g, " ")
-    .replace(
-      /\b(city|town|village|borough|township|municipality|municipio|census area|of|the|county|parish|fiscal court|government)\b/g,
-      " ",
-    )
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-type Row = [string, string, number, number, number];
-
-interface Disaster {
-  number: number;
-  /** The FEMA disaster whose figures (aid, homes damaged) this one reads: its own number for a recorded one, the template's for one the climate made. */
-  recorded?: number;
-  title: string;
-  type: string;
-  begins: string;
-  declared: string;
-  statewide: boolean;
+/** A disaster the world made in the town's county. */
+export interface Disaster {
+  readonly id: string;
+  /** The world's own number for it. */
+  readonly number: number;
+  readonly hazard: Hazard;
+  /** Its kind, in FEMA's incident words ("Severe Storm"), which the words read. */
+  readonly type: string;
+  readonly title: string;
+  readonly begins: string;
+  readonly declared: string;
+  /** Whether it reached the whole state (the town's own disasters are the county's). */
+  readonly statewide: boolean;
+  readonly county: string;
+  /** How hard it hits against its hazard's mean damage per resident (1 = the mean), from the county's hazard record for the month its exposure crossed. */
+  readonly intensity?: number;
+  /** Filled on the day it begins: the town's residents, the homes it damaged, their damage and the public repair cost, cents. */
+  readonly residents?: number;
+  readonly damagedHomes?: number;
+  readonly homeDamageMinor?: number;
+  readonly publicCostMinor?: number;
+  /** The federal share of the public cost under the law in force that day, and whether a law had the states share. */
+  readonly federalShare?: number;
+  readonly statesShare?: boolean;
 }
 
 interface Runtime {
-  /** The town the world opened in, whose FEMA figures these are: set at the first run, wherever the player lives later. */
+  /** The town the world opened in: set at the first run, wherever the player lives later. */
   town?: PlaceId;
   county?: string;
   countyOrgId?: string;
   townOrgId?: string;
-  townName: string;
   treasuryId?: string;
-  byBegin: Map<string, Disaster[]>;
-  byDeclared: Map<string, Disaster[]>;
   /** Assistance paid so far: disaster, receiving government, cents. */
   paid: { disaster: number; orgId: string; cents: number }[];
   /** Repairs households paid: disaster, receiving account, cents. */
   repairs: { disaster: number; to: string; cents: number }[];
-  /** Disasters the climate made, by their number. */
-  made: Map<number, Disaster>;
-  /** The county's recorded disasters by hazard, oldest first: the figures a made one takes in turn. */
-  templates: Map<Hazard, Disaster[]>;
 }
 const runtimes = new WeakMap<CoreState, Runtime>();
 
 /** The town's county code, from its recorded county name and state. */
 export function countyCode(core: CoreState): string | undefined {
-  const state = placeStateKey(core.placeMetadata.placeKey ?? "");
-  const named = core.placeMetadata.countyNames?.split(", ")[0]?.toLowerCase();
+  return countyCodeOf(
+    core.placeMetadata.placeKey ?? "",
+    core.placeMetadata.countyNames,
+  );
+}
+
+/** A place's county code, from its place key and recorded county names (the first county named). */
+export function countyCodeOf(
+  placeKey: string,
+  countyNames: string | undefined,
+): string | undefined {
+  const state = placeStateKey(placeKey);
+  const named = countyNames?.split(", ")[0]?.toLowerCase();
   if (!state || !named) return undefined;
   const usps = state.replace(/^US-/, "");
   for (const [geoid, name, rowState] of lookup.counties.rows as [
@@ -139,116 +162,59 @@ function runtime(api: CoreAPI): Runtime {
     if (org.classification === fundingData.contributorClassification)
       treasuryId = org.id;
   }
-  const byBegin = new Map<string, Disaster[]>(),
-    byDeclared = new Map<string, Disaster[]>();
-  const seen = new Set<number>();
-  const rows = declarations.byCounty as unknown as Record<string, Row[]>;
-  const add = (row: Row, statewide: boolean) => {
-    if (seen.has(row[4])) return;
-    seen.add(row[4]);
-    const disaster: Disaster = {
-      number: row[4],
-      title: (declarations.titles as Record<string, string>)[row[4]] ?? "",
-      type: declarations.types[row[2]] ?? "",
-      begins: row[0],
-      declared: row[1],
-      statewide,
-    };
-    if (disaster.begins > core.date)
-      byBegin.set(disaster.begins, [
-        ...(byBegin.get(disaster.begins) ?? []),
-        disaster,
-      ]);
-    if (disaster.declared > core.date)
-      byDeclared.set(disaster.declared, [
-        ...(byDeclared.get(disaster.declared) ?? []),
-        disaster,
-      ]);
-  };
-  if (county) {
-    for (const row of rows[county] ?? []) add(row, false);
-    for (const row of rows[`${county.slice(0, 2)}000`] ?? []) add(row, true);
-  }
   const rt: Runtime = {
     ...(town ? { town } : {}),
     ...(county ? { county } : {}),
     ...(countyOrgId ? { countyOrgId } : {}),
     ...(townOrgId ? { townOrgId } : {}),
     ...(treasuryId ? { treasuryId } : {}),
-    townName: normalizedGovernmentName(
-      (core.placeMetadata.placeName ?? "").split(",")[0] ?? "",
-    ),
-    byBegin,
-    byDeclared,
     paid: [],
     repairs: [],
-    made: new Map(),
-    templates: recordedByHazard(rows, county),
   };
   runtimes.set(core, rt);
   return rt;
 }
 
-/** The county's recorded disasters (its own and its state's) by hazard, oldest first. */
-function recordedByHazard(
-  rows: Record<string, Row[]>,
-  county: string | undefined,
-): Map<Hazard, Disaster[]> {
-  const out = new Map<Hazard, Disaster[]>();
-  if (!county) return out;
-  const seen = new Set<number>();
-  const all: [Row, boolean][] = [
-    ...(rows[county] ?? []).map((row): [Row, boolean] => [row, false]),
-    ...(rows[`${county.slice(0, 2)}000`] ?? []).map((row): [Row, boolean] => [
-      row,
-      true,
-    ]),
-  ];
-  // The county's own and its state's together, oldest first.
-  for (const [row, statewide] of all.sort((a, b) =>
-    a[0][0].localeCompare(b[0][0]),
-  )) {
-    const hazard = hazardOfIncident(declarations.types[row[2]] ?? "");
-    if (!hazard || row[0] < "2000-01-01" || row[0] > RECORD_END) continue;
-    if (seen.has(row[4])) continue;
-    seen.add(row[4]);
-    out.set(hazard, [
-      ...(out.get(hazard) ?? []),
-      {
-        number: row[4],
-        title: (declarations.titles as Record<string, string>)[row[4]] ?? "",
-        type: declarations.types[row[2]] ?? "",
-        begins: row[0],
-        declared: row[1],
-        statewide,
-      },
-    ]);
-  }
-  return out;
-}
+const moduleTable = (api: CoreAPI, name: string) =>
+  api.moduleState(DISASTERS_MODULE_ID).table(name);
 
 interface Exposure {
   readonly id: string;
   readonly hazard: Hazard;
+  /** Disasters expected so far, summed month by month from the climate's rates. */
   readonly expected: number;
+  /** Disasters that have begun of them. */
   readonly fired: number;
 }
 
-const GENERATED_HAZARDS: readonly Hazard[] = ["flood", "storm", "wildfire"];
+const lastDayOf = (month: string) =>
+  Number(
+    addDays(
+      addDays(makeIsoDate(`${month}-01`), 32),
+      -Number(addDays(makeIsoDate(`${month}-01`), 32).slice(8, 10)),
+    ).slice(8, 10),
+  );
+
+/** The world's next number for a disaster in the town (those made so far, plus one). */
+function nextNumber(api: CoreAPI): number {
+  const state = moduleTable(api, "state");
+  const row = state.get("disasters:numbers") as
+    { id: string; made: number } | undefined;
+  const made = (row?.made ?? 0) + 1;
+  state.put({ id: "disasters:numbers", made } as unknown as ModuleRow);
+  return made;
+}
 
 /**
- * After the record, the town's weather: on the first of each month the
- * county's exposure to each hazard grows by the climate's rate for the month
- * (`hazardRate`, the county's recorded declarations by season moved by the
- * warming); a disaster happens the month the exposure holds one more whole
- * one than have happened. It takes the days and the figures of a recorded
- * disaster of the county in turn (SG-NATION-hazard-replay) under a number of
- * its own, and goes through the same begin and declare as a recorded one.
+ * The town's weather: on the first run of each month the county's exposure to
+ * each hazard grows by the climate's rate for the month (`hazardRate`); a
+ * disaster begins on the day the exposure crosses one more whole disaster
+ * than have begun, and is declared the hazard's lag after.
  */
 function makeWeather(api: CoreAPI, rt: Runtime): void {
   const core = api.state;
   const month = core.date.slice(0, "YYYY-MM".length);
-  const state = api.moduleState(DISASTERS_MODULE_ID).table("state");
+  const state = moduleTable(api, "state");
   const done = state.get("weather:state") as
     { generatedMonth: string } | undefined;
   if (!rt.county || done?.generatedMonth === month) return;
@@ -256,85 +222,81 @@ function makeWeather(api: CoreAPI, rt: Runtime): void {
     id: "weather:state",
     generatedMonth: month,
   } as unknown as ModuleRow);
-  if (`${month}-01` <= RECORD_END) return;
-  const exposures = api.moduleState(DISASTERS_MODULE_ID).table("exposure");
+  const exposures = moduleTable(api, "exposure");
   const monthNumber = Number(month.slice(5, 7));
-  const lastDay = Number(
-    addDays(
-      addDays(makeIsoDate(`${month}-01`), 32),
-      -Number(addDays(makeIsoDate(`${month}-01`), 32).slice(8, 10)),
-    ).slice(8, 10),
-  );
-  for (const hazard of GENERATED_HAZARDS) {
-    const list = rt.templates.get(hazard) ?? [];
-    if (!list.length) continue;
+  const lastDay = lastDayOf(month);
+  const tomorrow = addDays(makeIsoDate(core.date), 1);
+  for (const hazard of DISASTER_HAZARDS) {
+    const rate = hazardRate(api, rt.county, hazard, monthNumber);
     const id = `exposure:${rt.county}:${hazard}`;
-    const row = (exposures.get(id) as unknown as Exposure | undefined) ?? {
+    const known = exposures.get(id) as unknown as Exposure | undefined;
+    if (!known && rate <= 0) continue;
+    // A world opens a fraction of a disaster along, its own (the generation
+    // of the world's start, from its seed); it then grows only with the rate.
+    const row = known ?? {
       id,
       hazard,
-      expected: 0,
+      expected: seededUnit(
+        core.seed,
+        `town-exposure-start:${rt.county}:${hazard}`,
+      ),
       fired: 0,
     };
-    const expected =
-      row.expected + hazardRate(api, rt.county, hazard, monthNumber);
-    const due = Math.floor(expected) - row.fired;
+    const expected = row.expected + rate;
+    const due = Math.max(0, Math.floor(expected) - row.fired);
+    const damage = hazardDamage(hazard);
     for (let i = 0; i < due; i++) {
-      const k = row.fired + i;
-      const template = list[k % list.length]!;
-      // The template's day of the month (the second at the earliest: the first is today).
-      const day = Math.min(
-        Math.max(Number(template.begins.slice(8, 10)), 2),
-        lastDay,
-      );
-      const begins = `${month}-${String(day).padStart(2, "0")}`;
-      const lag = Math.round(
-        (Date.parse(template.declared) - Date.parse(template.begins)) /
-          86_400_000,
-      );
-      const made: Disaster = {
-        ...template,
-        number: template.number + 1_000_000 * (k + 1),
-        recorded: template.number,
+      const day = crossingDay(row.expected, rate, row.fired + i + 1, lastDay);
+      const onDay = `${month}-${String(day).padStart(2, "0")}`;
+      // A disaster that would have begun before today begins tomorrow.
+      const begins = onDay > core.date ? onDay : tomorrow;
+      const number = nextNumber(api);
+      const disaster: Disaster = {
+        id: `town-disaster:${number}`,
+        number,
+        hazard,
+        type: incidentTypeOf(hazard),
+        title: incidentTypeOf(hazard),
         begins,
-        declared: addDays(makeIsoDate(begins), Math.max(0, lag)),
+        declared: addDays(
+          makeIsoDate(begins),
+          Math.round(damage?.declarationLagDays.value ?? 0),
+        ),
+        statewide: false,
+        county: rt.county,
+        intensity: hazardIntensity(rt.county, hazard, monthNumber),
       };
-      rt.made.set(made.number, made);
-      rt.byBegin.set(begins, [...(rt.byBegin.get(begins) ?? []), made]);
-      rt.byDeclared.set(made.declared, [
-        ...(rt.byDeclared.get(made.declared) ?? []),
-        made,
-      ]);
+      moduleTable(api, "disasters").put(disaster as unknown as ModuleRow);
     }
     exposures.put({
       ...row,
       expected,
-      fired: row.fired + Math.max(0, due),
+      fired: row.fired + due,
     } as unknown as ModuleRow);
   }
 }
 
 const source = (api: CoreAPI, detail: string): Source => ({
-  tag: "SOURCED",
+  tag: "ESTIMATED",
   asOf: api.state.date,
-  citation: declarations.source,
+  citation:
+    "The world's own disaster: the county's hazard exposure and the climate's level, damage from the town's homes (src/core2/data/disasters/damage.json).",
   estimatedFrom: detail,
 });
 
-/** Homes FEMA found damaged in the town, scaled to the world's share. */
-function damagedHomes(
-  core: CoreState,
-  rt: Runtime,
-  disaster: Disaster,
-  town: PlaceId,
-): { damagedHomes?: string } {
-  const row = townRow(rt, disaster);
-  const homes = row ? Math.round(row[2] * townShare(core, town)) : 0;
-  return homes > 0 ? { damagedHomes: String(homes) } : {};
+/** The people living in the town: full people and counted residents. */
+function townResidents(core: CoreState, town: PlaceId): number {
+  let people = 0;
+  for (const person of core.people.values())
+    if (person.placeId === town && person.alive) people += 1;
+  for (const row of residentCounts(core))
+    if (row.placeId === town) people += row.people;
+  return people;
 }
 
 /**
- * How severe the disaster was in this town, 0 to 1: the homes FEMA inspected
- * as damaged per resident, on a straight ramp from the damage below which
+ * How severe the disaster was in this town, 0 to 1: the homes it damaged per
+ * resident, on a straight ramp from the damage below which
  * research finds the longer-run price and population response slightly
  * positive to the damage above which it finds the most severe disasters
  * (src/core2/data/disasters/severity.json). The ramp has no step: a disaster
@@ -349,23 +311,14 @@ export function severityOf(damagedHomesPerResident: number): number {
   );
 }
 
-/**
- * The severity fact of a disaster's news event. Absent where FEMA's figures
- * show nothing for the town or the town has no recorded population: its
- * damage is then not known, and the town reads no severity from the disaster.
- */
-function severityFact(
-  core: CoreState,
-  rt: Runtime,
-  disaster: Disaster,
-): { severity?: string } {
-  const row = townRow(rt, disaster);
-  const residents = placePopulation(
-    (core.placeMetadata.placeKey ?? "").replace(/^.*:/, ""),
-    core.seed,
-  );
-  if (!row || !residents || residents <= 0) return {};
-  return { severity: String(severityOf(row[2] / residents)) };
+/** The severity fact of a disaster's news event: its damaged homes per resident on the ramp. */
+function severityFact(disaster: Disaster): { severity?: string } {
+  if (!disaster.residents || disaster.residents <= 0) return {};
+  return {
+    severity: String(
+      severityOf((disaster.damagedHomes ?? 0) / disaster.residents),
+    ),
+  };
 }
 
 /** A home a disaster damaged, and what its household was paid and paid out. */
@@ -397,9 +350,9 @@ const KIND_ORDER = [
 ];
 
 /**
- * Which owners' homes were the damaged ones. FEMA counts damaged homes for
- * the town but not whose; the homes that fail first are the weakest kinds
- * and then the lowest valued. stopgapId: SG-NATION-vulnerability-proxy
+ * Which owners' homes were the damaged ones. The disaster's damage is a count
+ * of homes for the town, not whose; the homes that fail first are the weakest
+ * kinds and then the lowest valued. stopgapId: SG-NATION-vulnerability-proxy
  */
 function markDamaged(
   api: CoreAPI,
@@ -476,11 +429,66 @@ function executivesOf(api: CoreAPI): readonly PersonId[] {
   return [...ids].sort();
 }
 
+/**
+ * The day a disaster begins: its damage is sized from the town (its residents
+ * times the hazard's homes damaged per resident, times how hard it hits from
+ * the county's hazard record, moved by the warming; the
+ * town's home values; the public cost per dollar of home damage; the federal
+ * share under the law in force), kept on its record, and the event goes out.
+ */
 function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   const core = api.state;
   const town = rt.town;
   if (!town) return;
   api.stopgap(STOPGAP);
+  api.stopgap(INTENSITY_STOPGAP);
+  const damage = hazardDamage(disaster.hazard);
+  const residents = Math.round(townResidents(core, town));
+  const intensity =
+    disaster.intensity ??
+    hazardIntensity(
+      disaster.county,
+      disaster.hazard,
+      Number(disaster.begins.slice(5, 7)),
+    );
+  // The homes the hazard is expected to damage, a sliding scale: a town too
+  // small to lose a whole home still has public repairs (roads, culverts,
+  // buildings) in proportion, so the public cost reads the expected count and
+  // only the homes marked damaged are whole.
+  const expectedHomes =
+    residents *
+    (damage?.damagedHomesPerResident.value ?? 0) *
+    intensity *
+    hazardFactor(api, disaster.hazard);
+  const homes = Math.round(expectedHomes);
+  const owned = ownedHomes(api, town);
+  const meanValue = owned.length
+    ? owned.reduce((n, home) => n + home.valueMinor, 0) / owned.length
+    : 0;
+  const homeDamageMinor = Math.round(
+    homes * meanValue * (damage?.repairShareOfValue.value ?? 0),
+  );
+  const sharingLaw = core.modules.has(LAWS_MODULE_ID)
+    ? lawInForce(api, STATES_SHARE_DISASTER_COSTS)
+    : null;
+  const statesShare = sharingLaw?.value === 1;
+  if (statesShare) api.stopgap("SG-LAWS-disaster-share-size");
+  const filled: Disaster = {
+    ...disaster,
+    residents,
+    intensity,
+    damagedHomes: homes,
+    homeDamageMinor,
+    publicCostMinor: Math.round(
+      expectedHomes *
+        meanValue *
+        (damage?.repairShareOfValue.value ?? 0) *
+        (damage?.publicCostPerRepairDollar.value ?? 0),
+    ),
+    federalShare: federalPublicShare(api, statesShare),
+    statesShare,
+  };
+  moduleTable(api, "disasters").put(filled as unknown as ModuleRow);
   api.emit({
     id: `disaster:${disaster.number}:${town}`,
     date: core.date,
@@ -493,49 +501,35 @@ function begin(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
       disasterNumber: String(disaster.number),
       title: disaster.title,
       incidentType: disaster.type,
-      ...(rt.county ? { countyCode: rt.county } : {}),
+      hazard: disaster.hazard,
+      countyCode: disaster.county,
       statewide: String(disaster.statewide),
-      ...damagedHomes(core, rt, disaster, town),
-      ...severityFact(core, rt, disaster),
+      ...(homes > 0 ? { damagedHomes: String(homes) } : {}),
+      ...severityFact(filled),
     },
     source: source(
       api,
-      `FEMA disaster ${disaster.number} (${disaster.type}), incident beginning ${disaster.begins}, declared ${disaster.declared}${disaster.statewide ? " statewide" : " for this county"}.`,
+      `Disaster ${disaster.number} (${disaster.type}) in county ${disaster.county}, beginning ${disaster.begins}, declared ${disaster.declared}: ${homes} homes damaged of ${residents} residents, at ${intensity.toFixed(3)} times the hazard's mean from the county's hazard record.`,
     ),
   });
-  markDamaged(
-    api,
-    disaster,
-    town,
-    Number(damagedHomes(core, rt, disaster, town).damagedHomes ?? 0),
-  );
+  markDamaged(api, filled, town, homes);
 }
 
 function declare(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   if (!rt.county || !rt.treasuryId) return;
+  if (disaster.publicCostMinor === undefined) return;
   payHouseholds(api, rt, disaster);
-  const row = (
-    assistance.byCountyDisaster as Record<
-      string,
-      { county: number; towns: Record<string, number> }
-    >
-  )[`${rt.county}|${disaster.recorded ?? disaster.number}`];
-  if (!row) return;
   const accounts = api.accounts();
-  // A law having states share disaster costs lowers the federal share of
-  // eligible costs from the statutory 75 percent; the governments receive that
-  // much less. stopgapId: SG-LAWS-disaster-share-size
-  const sharingLaw = api.state.modules.has(LAWS_MODULE_ID)
-    ? lawInForce(api, STATES_SHARE_DISASTER_COSTS)
-    : null;
-  const sharing = sharingLaw?.value === 1;
-  if (sharing) api.stopgap("SG-LAWS-disaster-share-size");
-  const federalShare = sharing
-    ? api.parameter("disasterFederalShareWhenStatesShare") /
-      api.parameter("disasterStatutoryFederalShare")
-    : 1;
-  const pay = (orgId: string | undefined, paying: number, who: string) => {
-    const cents = Math.round(paying * federalShare);
+  const share = disaster.federalShare ?? 0;
+  const statutory = api.parameter("disasterStatutoryFederalShare");
+  const countyPart =
+    hazardDamage(disaster.hazard)?.countyShareOfPublicCost.value ?? 0;
+  const sharingLaw =
+    disaster.statesShare && api.state.modules.has(LAWS_MODULE_ID)
+      ? lawInForce(api, STATES_SHARE_DISASTER_COSTS)
+      : null;
+  const pay = (orgId: string | undefined, cost: number, who: string) => {
+    const cents = Math.round(cost * share);
     if (!orgId || cents <= 0) return;
     // A government kept outside the town (its money is not simulated here)
     // receives nothing the world can see; the treasury is outside too.
@@ -543,7 +537,8 @@ function declare(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
       return;
     api.stopgap(STOPGAP);
     // The law reached this government: the federal share it was paid fell.
-    if (sharing && sharingLaw?.governing && cents !== paying)
+    const statutoryCents = Math.round(cost * statutory);
+    if (sharingLaw?.governing && cents !== statutoryCents)
       lawApplied(api, {
         key: STATES_SHARE_DISASTER_COSTS,
         lawId: sharingLaw.governing.id,
@@ -551,7 +546,7 @@ function declare(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
         target: "organization",
         engine: DISASTERS_MODULE_ID,
         what: "disaster-federal-share-lowered",
-        amountMinor: cents - paying,
+        amountMinor: cents - statutoryCents,
       });
     rt.paid.push({ disaster: disaster.number, orgId, cents });
     accounts.transfer({
@@ -562,128 +557,89 @@ function declare(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
       reasonKey: "federal.disaster-public-assistance",
       source: source(
         api,
-        `FEMA Public Assistance obligated to ${who} for disaster ${disaster.number} (${disaster.title}), paid on the declaration date.`,
+        `The federal share (${share}) of ${who}'s part of the public repair cost of disaster ${disaster.number} (${disaster.title}), paid on the declaration date.`,
       ),
     });
   };
-  pay(rt.countyOrgId, row.county, "the county's government");
-  pay(rt.townOrgId, row.towns[rt.townName] ?? 0, "the town's government");
-}
-
-type TownRow = [aid: number, damage: number, damagedHomes: number];
-
-/** FEMA's household figures for the town in this disaster, if any. */
-function townRow(rt: Runtime, disaster: Disaster): TownRow | undefined {
-  return (
-    households.byCountyDisaster as unknown as Record<
-      string,
-      Record<string, TownRow>
-    >
-  )[`${rt.county}|${disaster.recorded ?? disaster.number}`]?.[rt.townName];
+  const cost = disaster.publicCostMinor;
+  pay(rt.countyOrgId, cost * countyPart, "the county's government");
+  pay(rt.townOrgId, cost * (1 - countyPart), "the town's government");
 }
 
 /**
- * The world's share of the real town: its people over the Census estimate (a
- * place without one is taken as the whole town).
- */
-function townShare(core: CoreState, town: PlaceId): number {
-  const recorded = placePopulation(
-    (core.placeMetadata.placeKey ?? "").replace(/^.*:/, ""),
-    core.seed,
-  );
-  let people = 0;
-  for (const person of core.people.values())
-    if (person.placeId === town) people += 1;
-  for (const row of residentCounts(core))
-    if (row.placeId === town) people += row.people;
-  return recorded && recorded > people ? people / recorded : 1;
-}
-
-/**
- * The town's households on the declaration date: FEMA's approved housing
- * assistance is paid to them, and they pay for repairing the damage FEMA
- * inspected in owners' homes, to the town's builders by their size (or to
- * builders outside the town when it has none open).
+ * The town's damaged homes on the declaration date: each home's repairs are
+ * its own value times the hazard's repair share, and its household's aid the
+ * repairs times the hazard's aid per repair dollar, paid from the Treasury to
+ * the household (a counted one through the town's pool, the same rule times
+ * its count). The households pay their repairs to the town's builders by
+ * their size (or to builders outside the town when it has none open).
  */
 function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   const core = api.state;
   const town = rt.town;
-  const row = townRow(rt, disaster);
   const pool = town ? residentsAccountFor(core, town) : undefined;
-  if (!row || !town || !pool) return;
-  const share = townShare(core, town);
-  const accounts = api.accounts();
-  const aid = Math.round(row[0] * share);
-  const damage = Math.round(row[1] * share);
-  const source = (detail: string): Source => ({
-    tag: "SOURCED",
-    asOf: core.date,
-    citation: households.source,
-    estimatedFrom: `${detail} Scaled to the world's share of the town (${share.toFixed(4)} of its Census estimate).`,
-  });
-  // The damaged homes the disaster marked: each household takes an equal part
-  // of the aid and of the repair bill, named ones in their own accounts and
-  // counted ones through the town's pool (the same rule, times their count).
   const homes = damagedHomesOf(api, disaster.number);
-  const parts = homes.length ? homes.length : 1;
-  const split = (total: number, i: number) =>
-    Math.floor(total / parts) +
-    (i === 0 ? total - Math.floor(total / parts) * parts : 0);
-  const accountOf = (home: DamagedHome | undefined) =>
-    home?.headId ? accounts.main(home.headId) : pool;
-  const aidTo = new Map<string, number>();
-  const billOf = new Map<string, number>();
-  (homes.length ? homes : [undefined]).forEach((home, i) => {
-    const to = accountOf(home);
-    aidTo.set(to, (aidTo.get(to) ?? 0) + split(aid, i));
-    billOf.set(to, (billOf.get(to) ?? 0) + split(damage, i));
-  });
-  if (homes.length) {
-    // Aid for the households each in their own account.
-    homes.forEach((home, i) => {
-      const cents = split(aid, i);
-      if (cents <= 0 || !home.headId) return;
-      api.stopgap(STOPGAP);
-      rt.paid.push({
-        disaster: disaster.number,
-        orgId: accounts.main(home.headId),
-        cents,
-      });
-      accounts.transfer({
-        id: `disaster-households:${disaster.number}:${home.householdId}`,
-        from: accounts.main(rt.treasuryId!),
-        to: accounts.main(home.headId),
-        amountMinor: cents,
-        reasonKey: "federal.disaster-household-assistance",
-        source: source(
-          `FEMA housing assistance approved for this town's households in disaster ${disaster.number} (${disaster.title}), this household's part, paid on the declaration date.`,
-        ),
-      });
-    });
-    const countedAid = homes.reduce(
-      (n, home, i) => n + (home.headId ? 0 : split(aid, i)),
-      0,
+  if (!town || !pool || !homes.length) return;
+  const damage = hazardDamage(disaster.hazard);
+  const accounts = api.accounts();
+  const repairOf = (home: DamagedHome) =>
+    Math.round(home.valueMinor * (damage?.repairShareOfValue.value ?? 0));
+  const aidOf = (home: DamagedHome) =>
+    Math.round(
+      repairOf(home) * (damage?.householdAidPerRepairDollar.value ?? 0),
     );
-    payPool(countedAid);
-  } else payPool(aid);
-
-  function payPool(cents: number): void {
-    if (cents <= 0) return;
+  const accountOf = (home: DamagedHome) =>
+    home.headId ? accounts.main(home.headId) : pool;
+  const billOf = new Map<string, number>();
+  for (const home of homes)
+    billOf.set(
+      accountOf(home),
+      (billOf.get(accountOf(home)) ?? 0) + repairOf(home),
+    );
+  // Aid for the named households each in their own account, the counted ones
+  // together through the town's pool.
+  for (const home of homes) {
+    const cents = aidOf(home);
+    if (cents <= 0 || !home.headId) continue;
     api.stopgap(STOPGAP);
-    rt.paid.push({ disaster: disaster.number, orgId: pool!, cents });
+    rt.paid.push({
+      disaster: disaster.number,
+      orgId: accounts.main(home.headId),
+      cents,
+    });
     accounts.transfer({
-      id: `disaster-households:${disaster.number}:${pool}`,
+      id: `disaster-households:${disaster.number}:${home.householdId}`,
       from: accounts.main(rt.treasuryId!),
-      to: pool!,
+      to: accounts.main(home.headId),
       amountMinor: cents,
       reasonKey: "federal.disaster-household-assistance",
       source: source(
-        `FEMA housing assistance approved for this town's households in disaster ${disaster.number} (${disaster.title}), paid on the declaration date.`,
+        api,
+        `Aid to this household for its damaged home in disaster ${disaster.number} (${disaster.title}), paid on the declaration date.`,
       ),
     });
   }
-
-  if (damage <= 0) return;
+  const countedAid = homes.reduce(
+    (n, home) => n + (home.headId ? 0 : aidOf(home)),
+    0,
+  );
+  if (countedAid > 0) {
+    api.stopgap(STOPGAP);
+    rt.paid.push({ disaster: disaster.number, orgId: pool, cents: countedAid });
+    accounts.transfer({
+      id: `disaster-households:${disaster.number}:${pool}`,
+      from: accounts.main(rt.treasuryId!),
+      to: pool,
+      amountMinor: countedAid,
+      reasonKey: "federal.disaster-household-assistance",
+      source: source(
+        api,
+        `Aid to the town's counted households for their damaged homes in disaster ${disaster.number} (${disaster.title}), paid on the declaration date.`,
+      ),
+    });
+  }
+  const damageTotal = [...billOf.values()].reduce((n, v) => n + v, 0);
+  if (damageTotal <= 0) return;
   api.stopgap(STOPGAP);
   const staff = new Map<string, number>();
   for (const job of core.jobs.values())
@@ -730,7 +686,8 @@ function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
         partial: true,
         reasonKey: "household.disaster-repairs",
         source: source(
-          `Repairs to the damage FEMA inspected in owners' homes in this town in disaster ${disaster.number} (${disaster.title}), paid to ${builders.length ? "the town's builders by their staff" : "builders outside the town (none open here)"}.`,
+          api,
+          `Repairs to the owners' homes damaged in this town in disaster ${disaster.number} (${disaster.title}), paid to ${builders.length ? "the town's builders by their staff" : "builders outside the town (none open here)"}.`,
         ),
       });
       rt.repairs.push({
@@ -744,7 +701,6 @@ function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   };
   const paidBy = new Map<string, number>();
   for (const [from, bill] of billOf) paidBy.set(from, payBill(from, bill));
-  if (!homes.length) return;
   // What each home's household paid of its part, and the counted ones that
   // could not pay for the repairs (the pool's shortfall, least valued home
   // first) leaving the town. A named household's shortfall is recorded.
@@ -754,8 +710,8 @@ function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
   const leaving = new Set(
     counted.slice(0, Math.round(counted.length * poolShort)).map((h) => h.id),
   );
-  homes.forEach((home, i) => {
-    const owed = split(damage, i);
+  homes.forEach((home) => {
+    const owed = repairOf(home);
     const paid = home.headId
       ? Math.min(owed, paidBy.get(accounts.main(home.headId)) ?? 0)
       : Math.round(owed * (1 - poolShort));
@@ -766,7 +722,7 @@ function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
       });
     const filled: DamagedHome = {
       ...home,
-      aidMinor: split(aid, i),
+      aidMinor: aidOf(home),
       repairsPaidMinor: paid,
       repairsOwedMinor: owed,
       moved,
@@ -798,7 +754,8 @@ function payHouseholds(api: CoreAPI, rt: Runtime, disaster: Disaster): void {
           repairsOwedMinor: String(filled.repairsOwedMinor),
         },
         source: source(
-          `The damaged home's record for FEMA disaster ${disaster.number} (${disaster.title}): the aid its household was paid and the repairs it paid for, on the declaration date.`,
+          api,
+          `The damaged home's record for disaster ${disaster.number} (${disaster.title}): the aid its household was paid and the repairs it paid for, on the declaration date.`,
         ),
       });
   });
@@ -810,6 +767,12 @@ export const DISASTERS_MODULE: CoreModule = {
     schemaVersion: 1,
     tables: {
       damaged: { indexes: { byHousehold: { fields: ["householdId"] } } },
+      disasters: {
+        indexes: {
+          byBegins: { fields: ["begins"] },
+          byDeclared: { fields: ["declared"] },
+        },
+      },
       exposure: {},
       state: {},
     },
@@ -818,41 +781,46 @@ export const DISASTERS_MODULE: CoreModule = {
     const rt = runtime(api);
     const date = api.state.date;
     makeWeather(api, rt);
-    for (const disaster of rt.byBegin.get(date) ?? []) begin(api, rt, disaster);
-    for (const disaster of rt.byDeclared.get(date) ?? [])
+    const disasters = moduleTable(api, "disasters");
+    for (const disaster of disasters.query("byBegins", [
+      date,
+    ]) as unknown as Disaster[])
+      begin(api, rt, disaster);
+    for (const disaster of disasters.query("byDeclared", [
+      date,
+    ]) as unknown as Disaster[])
       declare(api, rt, disaster);
     return undefined;
   },
 };
 
+/** The kept record of a disaster in the town, by its number. */
+function disasterRow(api: CoreAPI, number: number): Disaster | undefined {
+  if (!api.state.modules.has(DISASTERS_MODULE_ID)) return undefined;
+  return moduleTable(api, "disasters").get(`town-disaster:${number}`) as
+    Disaster | undefined;
+}
+
 /**
- * What FEMA obligated to the town's county and town governments for a
- * disaster, in cents: the federal share of the public assistance the
- * declaration pays on its declared date. Zero where none was obligated.
+ * The federal aid for a disaster's public repair cost to the town's county
+ * and town governments, in cents: the federal share under the law in force
+ * that day times the public cost. Zero before the disaster has begun.
  */
 export function federalAidFor(api: CoreAPI, disasterNumber: number): number {
-  const rt = runtime(api);
-  disasterNumber = rt.made.get(disasterNumber)?.recorded ?? disasterNumber;
-  if (!rt.county) return 0;
-  const row = (
-    assistance.byCountyDisaster as Record<
-      string,
-      { county: number; towns: Record<string, number> }
-    >
-  )[`${rt.county}|${disasterNumber}`];
-  return row ? row.county + (row.towns[rt.townName] ?? 0) : 0;
+  const row = disasterRow(api, disasterNumber);
+  return row?.publicCostMinor
+    ? Math.round(row.publicCostMinor * (row.federalShare ?? 0))
+    : 0;
 }
 
-/** The declarations reaching this world's town, for tests and screens. */
+/** The disasters the world has made in this world's town, past and ahead, by their declaration, for screens and speeches. */
 export function townDisasters(api: CoreAPI): readonly Disaster[] {
-  const rt = runtime(api);
-  return [...rt.byDeclared.values()].flat();
-}
-
-/** The declarations whose FEMA figures show damaged homes in this world's town, for tests and screens. */
-export function townDisastersWithDamage(api: CoreAPI): readonly Disaster[] {
-  const rt = runtime(api);
-  return townDisasters(api).filter((d) => (townRow(rt, d)?.[2] ?? 0) > 0);
+  if (!api.state.modules.has(DISASTERS_MODULE_ID)) return [];
+  return (moduleTable(api, "disasters").rows() as unknown as Disaster[])
+    .slice()
+    .sort(
+      (a, b) => a.declared.localeCompare(b.declared) || a.number - b.number,
+    );
 }
 
 /** Federal assistance this world has paid, for tests and screens. */

@@ -9,7 +9,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import {
   SAMPLE,
@@ -34,7 +34,7 @@ function drawLargeTown() {
     );
     const geoid = corePlaceByKey(draw.key)?.sourceGeoid;
     const reference = geoid
-      ? publishedPlaceReferencePopulation(geoid)?.value
+      ? placeReferencePopulation(geoid, draw.seed)?.value
       : null;
     if (reference && reference > SAMPLE && reference <= LARGEST)
       return { draw, reference };
