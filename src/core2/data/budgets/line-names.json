@@ -44,7 +44,7 @@
     "federalAid": {
       "name": "Aid from the federal government",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: From Federal Government",
-      "said": "money from Washington"
+      "said": "federal money"
     },
     "intergovernmental": {
       "name": "Aid from other governments",
@@ -149,7 +149,7 @@
     "localAid": {
       "name": "Aid to other governments",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental expenditure",
-      "said": "aid to cities and towns"
+      "said": "money sent to local governments"
     },
     "agriculture": {
       "name": "Agriculture",
@@ -214,7 +214,7 @@
     "retirementContributions": {
       "name": "Retirement contributions",
       "source": "src/core2/data/laws/reach-group-b.json: the contributions a retirement law moves, added to a budget by the law reach",
-      "said": "retirement and pension payments"
+      "said": "what goes into public workers' pensions"
     }
   }
 }
