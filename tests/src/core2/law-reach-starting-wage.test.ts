@@ -1,8 +1,8 @@
 /**
- * A state whose researched answer to "raise the minimum wage" is yes at the
- * opening already has the wage it researched: the answer describes the law
- * in force, so the opening raises nothing (audit, Maine and South Dakota: a
- * $15 wage took effect the day after the opening with no bill).
+ * The state's answer to "raise the minimum wage" at the opening, as the
+ * world's own century left it, describes the law in force: the opening
+ * raises nothing (audit: a $15 wage once took effect the day after the
+ * opening with no bill). Any of the 56 places, whatever its century's answer.
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -12,7 +12,8 @@ import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { placeLocalities } from "../../../src/core2/places";
 import { LAWS_MODULE_ID, lawInForce } from "../../../src/core2/modules/laws";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
+import { centuryLaw } from "../../../src/core2/modules/elections";
+import { placeStateKeys } from "../../../src/core2/places";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { LawRowInput } from "../../../src/core2/laws-starting";
 
@@ -25,11 +26,9 @@ function pick<T>(list: readonly T[], salt: string): T {
   return list[parseInt(hash.slice(0, 8), 16) % list.length]!;
 }
 
-describe("the opening's researched minimum wage", () => {
-  it("stands: a researched yes on raising it raises nothing at the opening", () => {
-    const states = Object.entries(POLICY_QUESTIONS[KEY]!.answers)
-      .filter(([, a]) => a?.answer === "yes")
-      .map(([state]) => state)
+describe("the opening's minimum wage", () => {
+  it("stands: the century's answer on raising it raises nothing at the opening", () => {
+    const states = [...placeStateKeys()]
       .filter((state) => [...placeLocalities(state)].length)
       .sort();
     const state = pick(states, "state");
@@ -37,7 +36,9 @@ describe("the opening's researched minimum wage", () => {
       a.key.localeCompare(b.key),
     );
     const key = pick(places, "place").key;
-    const where = `seed ${seed}, ${state} place ${key}`;
+    const where = `seed ${seed}, ${state} place ${key}, century's answer ${
+      centuryLaw(seed, state, KEY)?.value ?? "none"
+    }`;
     const core = buildBenchWorld(seed, gameStartDate(), {
       twoLevel: true,
       placeKey: key,

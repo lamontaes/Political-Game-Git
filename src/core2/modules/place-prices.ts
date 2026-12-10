@@ -15,7 +15,8 @@
  */
 import { townOutsideOf } from "../opening-outside-market";
 import goods from "../data/prices/goods.json" with { type: "json" };
-import { worldLevel, worldRate } from "../world-draw";
+import { dollarsOfPayHours, dollarsOfPriceUnits } from "../world-opening-scale";
+import { stopgap } from "../stopgaps";
 import pricesParameters from "../data/prices/parameters.json" with { type: "json" };
 import { parameter, type Parameter } from "../parameters";
 import { residentsRuntime } from "./residents";
@@ -30,8 +31,6 @@ import { DEFAULT_BUSINESS_BOOKS_DATA } from "../business-books";
 import { type Subject } from "../laws-in-force";
 import { webLevel } from "../outcome-web-reach";
 import { webReach } from "../outcome-web-reach";
-import { baseOf } from "../laws-in-force";
-import { placeStateKey } from "../place-map";
 import { incomeBandOn } from "./residents";
 import { registerPricesWebGaps } from "../laws-in-force";
 import { sha256Hex } from "../kernel/sha256";
@@ -59,7 +58,37 @@ export const PRICES_PARAMETERS = pricesParameters as unknown as Readonly<
 >;
 
 export type Good = keyof typeof goods.goods;
-type Goods = typeof goods.goods;
+type Relationships = typeof goods.goods;
+
+/** The household goods this world prices from: every amount of money in this world's own cents. */
+export interface Goods {
+  electricity: Relationships["electricity"] & { ceAnnualMinor: number };
+  fuel: Relationships["fuel"] & { ceAnnualMinor: number };
+  "transit-fare": Relationships["transit-fare"] & {
+    farePerTripMinor: number;
+    /** What the average household's transit budget buys at this world's fare. */
+    tripsPerHouseholdYear: number;
+  };
+  "vehicle-miles": Relationships["vehicle-miles"] & {
+    /** What the average household's driving budget buys at this world's cost of a mile. */
+    milesPerHouseholdYear: number;
+  };
+  broadband: Relationships["broadband"] & {
+    monthlyPriceMinor: number;
+    /** The share whose broadband budget covers this world's monthly price (never more than all). */
+    subscriptionShare: number;
+  };
+  "beverage-container": Relationships["beverage-container"] & {
+    /** What a person's drinks budget buys at this world's price of a container. */
+    perPersonYear: number;
+  };
+  "vehicle-repair": Relationships["vehicle-repair"] & {
+    extraCostPerVehiclePoorRoadsMinor: number;
+    /** The vehicles the average household's miles keep on the road. */
+    vehiclesPerHousehold: number;
+  };
+  cannabis: Relationships["cannabis"];
+}
 
 const worldGoodsBySeed = new Map<
   string,
@@ -67,98 +96,90 @@ const worldGoodsBySeed = new Map<
 >();
 
 /**
- * The household goods table this world prices from. The published table (BLS
- * CES 2024, NTD 2023, ACS 2024, FHWA) is the center; each statistic is drawn
- * once per world from its seed (realistic, not real; owner, Oct 27). What law
- * sets, the fuel tax per gallon, stays as published.
+ * The household goods table this world prices from (owner, Dec 7, 2026: "No
+ * real figures in my game"). The data hold relationships: spending, fares and
+ * prices in points of the price index and the average household's income in
+ * hours of average pay (src/core2/data/prices/goods.json), so each amount is
+ * this world's own price index or pay on its first day times its
+ * relationship. What each household uses (trips, miles, the share
+ * subscribing, containers, vehicles) is what its own pay buys at its own
+ * prices: a spending relationship in hours of pay over a unit's cost in points
+ * of the price index. What law sets, the fuel tax per gallon, is the law's.
  */
-export function worldGoods(seed: string): {
+export function worldGoods(
+  seed: string,
+  startedAt: string,
+): {
   goods: Goods;
   ceIncomeBeforeTaxesMinor: number;
 } {
-  const known = worldGoodsBySeed.get(seed);
+  const key = `${seed}|${startedAt}`;
+  const known = worldGoodsBySeed.get(key);
   if (known) return known;
+  // stopgapId: SG-WORLD-prices-goods-use-from-spending
+  stopgap("SG-WORLD-prices-goods-use-from-spending");
   const g = goods.goods;
-  // This world's factor on one published amount.
-  const level = (key: string) =>
-    worldLevel(
-      parameter("one"),
-      seed,
-      `world-goods:${key}`,
-      "worldGoodsPriceSpreadShare",
-    );
-  const bounded = (key: string, published: number) =>
-    worldRate(
-      published,
-      seed,
-      `world-goods:${key}`,
-      "worldGoodsTakeUpSpreadShare",
-    );
-  const poorShareBase = bounded(
-    "poor-road-share",
-    g["vehicle-repair"].poorShareBase,
+  const cents = parameter("minorPerDollar");
+  // This world's cents for an amount held in points of the price index, or
+  // in hours of its average pay.
+  const priced = (units: number) =>
+    Math.round(dollarsOfPriceUnits(units, seed, startedAt) * cents);
+  const paid = (hours: number) =>
+    Math.round(dollarsOfPayHours(hours, seed, startedAt) * cents);
+  // What a budget of `hours` of pay buys of a unit costing `units` points.
+  const bought = (hours: number, units: number) =>
+    dollarsOfPayHours(hours, seed, startedAt) /
+    dollarsOfPriceUnits(units, seed, startedAt);
+  const miles = bought(
+    g["vehicle-miles"].drivingPayHoursPerHouseholdYear,
+    g["vehicle-miles"].costPerMilePriceUnits,
   );
-  const drawn: Goods = {
-    ...g,
-    electricity: {
-      ...g.electricity,
-      ceAnnualMinor: Math.round(
-        g.electricity.ceAnnualMinor * level("electricity"),
-      ),
-    },
-    fuel: {
-      ...g.fuel,
-      ceAnnualMinor: Math.round(g.fuel.ceAnnualMinor * level("fuel")),
-    },
-    // Added riders (the web's ridership factor) also drive less: see `ridersMilesLeft`.
-    "transit-fare": {
-      ...g["transit-fare"],
-      tripsPerHouseholdYear:
-        g["transit-fare"].tripsPerHouseholdYear * level("transit-trips"),
-      farePerTripMinor: Math.round(
-        g["transit-fare"].farePerTripMinor * level("transit-fare"),
-      ),
-    },
-    "vehicle-miles": {
-      ...g["vehicle-miles"],
-      milesPerHouseholdYear:
-        g["vehicle-miles"].milesPerHouseholdYear * level("vehicle-miles"),
-      milesPerGallon:
-        g["vehicle-miles"].milesPerGallon * level("miles-per-gallon"),
-    },
-    broadband: {
-      ...g.broadband,
-      monthlyPriceMinor: Math.round(
-        g.broadband.monthlyPriceMinor * level("broadband-price"),
-      ),
-      subscriptionShare: bounded(
-        "broadband-subscription",
-        g.broadband.subscriptionShare,
-      ),
-    },
-    "beverage-container": {
-      ...g["beverage-container"],
-      perPersonYear: g["beverage-container"].perPersonYear * level("beverages"),
-    },
-    "vehicle-repair": {
-      ...g["vehicle-repair"],
-      extraCostPerVehiclePoorRoadsMinor: Math.round(
-        g["vehicle-repair"].extraCostPerVehiclePoorRoadsMinor *
-          level("repair-cost"),
-      ),
-      vehiclesPerHousehold:
-        g["vehicle-repair"].vehiclesPerHousehold * level("vehicles"),
-      poorShareBase,
-      poorShareOfReferenceRoads: poorShareBase,
-    },
-  };
   const world = {
-    goods: drawn,
-    ceIncomeBeforeTaxesMinor: Math.round(
-      goods.ceIncomeBeforeTaxesMinor * level("household-income"),
-    ),
+    goods: {
+      ...g,
+      electricity: {
+        ...g.electricity,
+        ceAnnualMinor: paid(g.electricity.ceAnnualPayHours),
+      },
+      fuel: { ...g.fuel, ceAnnualMinor: paid(g.fuel.ceAnnualPayHours) },
+      "transit-fare": {
+        ...g["transit-fare"],
+        farePerTripMinor: priced(g["transit-fare"].farePerTripPriceUnits),
+        tripsPerHouseholdYear: bought(
+          g["transit-fare"].farePayHoursPerHouseholdYear,
+          g["transit-fare"].farePerTripPriceUnits,
+        ),
+      },
+      "vehicle-miles": { ...g["vehicle-miles"], milesPerHouseholdYear: miles },
+      broadband: {
+        ...g.broadband,
+        monthlyPriceMinor: priced(g.broadband.monthlyPricePriceUnits),
+        subscriptionShare: Math.min(
+          1,
+          bought(
+            g.broadband.spendPayHoursPerMonth,
+            g.broadband.monthlyPricePriceUnits,
+          ),
+        ),
+      },
+      "beverage-container": {
+        ...g["beverage-container"],
+        perPersonYear: bought(
+          g["beverage-container"].beveragePayHoursPerPersonYear,
+          g["beverage-container"].containerPriceUnits,
+        ),
+      },
+      "vehicle-repair": {
+        ...g["vehicle-repair"],
+        extraCostPerVehiclePoorRoadsMinor: priced(
+          g["vehicle-repair"].extraCostPerVehiclePoorRoadsPriceUnits,
+        ),
+        vehiclesPerHousehold: miles / g["vehicle-repair"].milesPerVehicle,
+      },
+    },
+    ceIncomeBeforeTaxesMinor: paid(goods.ceIncomeBeforeTaxesPayHours),
   };
-  worldGoodsBySeed.set(seed, world);
+  worldGoodsBySeed.set(key, world);
   return world;
 }
 
@@ -380,7 +401,9 @@ export function setRoadCondition(
  * rising as it falls (never more than every road).
  */
 export function poorRoadShareAt(api: CoreAPI, level: number): number {
-  const base = worldGoods(api.state.seed).goods["vehicle-repair"].poorShareBase;
+  const base = worldGoods(api.state.seed, api.state.startedAt).goods[
+    "vehicle-repair"
+  ].poorShareBase;
   if (level <= 0) return 1;
   return Math.min(
     1,
@@ -514,6 +537,7 @@ export function monthlyChange(
 function scaleFor(api: CoreAPI, monthlyPayMinor: number, good: Good): number {
   const { goods: g, ceIncomeBeforeTaxesMinor: average } = worldGoods(
     api.state.seed,
+    api.state.startedAt,
   );
   const income = Math.max(
     monthlyPayMinor * MONTHS,
@@ -1132,7 +1156,8 @@ export function energyPriceRule(
         (p.carbonPricePerTonDollars.value *
           p.householdTonsPerYear.value *
           p.centsPerDollar.value) /
-        worldGoods(api.state.seed).goods.fuel.ceAnnualMinor,
+        worldGoods(api.state.seed, api.state.startedAt).goods.fuel
+          .ceAnnualMinor,
     };
   return null;
 }
@@ -1391,10 +1416,7 @@ function webUse(
       },
     };
   if (rule.good === "beverage-container" && rule.kind === "per-unit") {
-    const placeKey = (api.state as CoreState).placeMetadata.placeKey ?? "";
-    const level =
-      webLevel(api, rule.placeId, RECYCLED, subject)?.level ??
-      baseOf(RECYCLED, placeStateKey(placeKey) ?? "", api.state.seed).value;
+    const level = webLevel(api, rule.placeId, RECYCLED, subject)?.level ?? 0;
     return { ...same, redemption: Math.min(1, Math.max(0, level / PERCENT)) };
   }
   if (rule.good === "transit-fare" && rule.kind === "price")
@@ -1458,7 +1480,8 @@ function withWebRules(api: CoreAPI, rules: Rule[]): Rule[] {
     "transit-fare",
     "price",
     "transit.ridership",
-    worldGoods(api.state.seed).goods["transit-fare"].farePerTripMinor,
+    worldGoods(api.state.seed, api.state.startedAt).goods["transit-fare"]
+      .farePerTripMinor,
   );
   return out;
 }
@@ -1517,7 +1540,7 @@ function householdScale(
     (r) => r.placeId === rule.placeId && r.good === "transit-fare",
   );
   if (!transit) return scale;
-  const g = worldGoods(api.state.seed).goods;
+  const g = worldGoods(api.state.seed, api.state.startedAt).goods;
   const trips =
     (g["transit-fare"].tripsPerHouseholdYear *
       scaleFor(api, pay, "transit-fare") *
@@ -1590,7 +1613,7 @@ function month(api: CoreAPI): void {
         rule.good === "cannabis"
           ? cannabisWeight(api, adultUsers(api, members))
           : members.length,
-        worldGoods(api.state.seed).goods,
+        worldGoods(api.state.seed, api.state.startedAt).goods,
         householdWeb(api, rule, use, who),
       );
       // The controlled person's money moves only by their own choice (owner,
@@ -1655,7 +1678,7 @@ function month(api: CoreAPI): void {
                 api.parameter("pricesCannabisUsePrevalence"),
             )
           : persons,
-        worldGoods(api.state.seed).goods,
+        worldGoods(api.state.seed, api.state.startedAt).goods,
         householdWeb(api, rule, use, who),
       );
       const total = byGroup.get(household.group) ?? {

@@ -3,14 +3,17 @@
  * part): an estate pays the federal and its state's estate tax in force
  * above the exemption, each heir's share pays the state's inheritance tax by
  * their relation, every cent lands in a named treasury, and a bill that
- * changes the rate or exemption changes what the next estate pays.
+ * changes the rate or exemption changes what the next estate pays. The
+ * estate taxes a world opens with are its own century's (owner, Dec 7, 2026:
+ * "No real figures in my game"); no state opens with an inheritance tax
+ * (stopgap SG-LAWS-income-tax-schedule-shape), so a test enacts one.
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { placeLocalities } from "../../../src/core2/places";
+import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
 import { coreAPI, registerModule } from "../../../src/core2/state";
 import type { CoreEventInput } from "../../../src/core2/types";
 import { advanceCore } from "../../../src/core2/life";
@@ -29,27 +32,25 @@ import {
 } from "../../../src/core2/laws-death-taxes";
 import { shapedRate } from "../../../src/core2/modules/legislature";
 import { enactLaw } from "../../../src/core2/modules/laws";
-import type { LawRowInput } from "../../../src/core2/laws-starting";
+import {
+  openingAmountRows,
+  type LawRowInput,
+} from "../../../src/core2/laws-starting";
+import "../../../src/core2/electorate-century";
 
 const seed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`death-taxes:${Date.now()}`).digest("hex");
-const rows = (
-  startingLaw as unknown as {
-    jurisdictions: Record<string, (LawRowInput & { series: string })[]>;
-  }
-).jurisdictions;
-const taxing = Object.keys(rows)
-  .filter((k) =>
-    rows[k]!.some(
-      (r) => r.series === "estate-tax" || r.series === "inheritance-tax",
-    ),
-  )
-  .filter((k) => k !== "US")
-  .sort();
-const inheriting = taxing.filter((k) =>
-  rows[k]!.some((r) => r.series === "inheritance-tax"),
+// The states whose law this world opens with an estate tax in, from its own century.
+const STATES = corePlaceStateIdentities()
+  .map((state) => state.jurisdictionKey)
+  .filter((k) => placeLocalities(k).length > 0);
+const rows: Record<string, readonly LawRowInput[]> = Object.fromEntries(
+  STATES.map((k) => [k, openingAmountRows(seed, k, gameStartDate())]),
 );
+const taxing = STATES.filter((k) =>
+  rows[k]!.some((r) => r.series === "estate-tax"),
+).sort();
 function pick<T>(list: readonly T[], salt: string): T {
   const hash = createHash("sha256").update(`${seed}:${salt}`).digest("hex");
   return list[parseInt(hash.slice(0, 8), 16) % list.length]!;
@@ -57,7 +58,7 @@ function pick<T>(list: readonly T[], salt: string): T {
 
 describe("estate and inheritance taxes", () => {
   it("tax the amount above the exemption, the rate sliding to the top", () => {
-    // The federal tax: every dollar above $15 million at 40 percent.
+    // A tax of 40 percent on every dollar above a $15 million exemption.
     expect(
       scheduleTax(
         20_000_000_00,
@@ -86,9 +87,7 @@ describe("estate and inheritance taxes", () => {
 
   it("a bill keeps the schedule, scaling its rates, and may set a new exemption", () => {
     const state = pick(taxing, "bill-state");
-    const row = rows[state]!.find(
-      (r) => r.series === "estate-tax" || r.series === "inheritance-tax",
-    )!;
+    const row = rows[state]!.find((r) => r.series === "estate-tax")!;
     const shaped = shapedRate(row, {
       kind: "law-amount",
       series: row.series,
@@ -98,24 +97,11 @@ describe("estate and inheritance taxes", () => {
     expect(shaped, state).not.toBeNull();
     expect(shaped.terms.exemption).toBe(9_000_000);
     const terms = row.terms as Record<string, unknown>;
-    if (typeof terms.minRate === "number")
-      expect(shaped.terms.minRate).toBeCloseTo(terms.minRate / 2, 3);
-    else
-      expect((shaped.terms.others as { minRate: number }).minRate).toBeCloseTo(
-        (terms.others as { minRate: number }).minRate / 2,
-        3,
-      );
+    expect(shaped.terms.minRate).toBeCloseTo((terms.minRate as number) / 2, 3);
   });
 
   it("a state that adopts a death tax by setting only a rate taxes the whole amount at that rate", () => {
-    const states = Object.keys(rows)
-      .filter(
-        (k) =>
-          /^US-[A-Z]{2}$/.test(k) &&
-          !taxing.includes(k) &&
-          placeLocalities(k).length > 0,
-      )
-      .sort();
+    const states = STATES.filter((k) => !taxing.includes(k)).sort();
     const state = pick(states, "adopting-state");
     const key = pick(
       [...placeLocalities(state)].sort((a, b) => a.key.localeCompare(b.key)),
@@ -154,42 +140,7 @@ describe("estate and inheritance taxes", () => {
     console.log(
       `rate-only death taxes: ${where}: ${heir!.lawId} ${heir!.amountMinor}, ${estate!.lawId} ${estate!.amountMinor}`,
     );
-    // A government that takes the estate pays what each state's statute says.
-    // Every state with the tax in the starting law exempts it, while a heir
-    // outside the family still pays; Kentucky's statute names cities, towns and
-    // public institutions, not the Commonwealth, so its term is a marked
-    // reading and the others (named in their statutes) mark nothing.
     const marked = "SG-LAW-government-heir-exempt-assumed";
-    const million = 1_000_000_00;
-    for (const taxed of inheriting) {
-      // The drawn world holds only its own state's rows, so the starting
-      // law's row for this state (its terms as researched) is enacted here.
-      const real = rows[taxed]!.find((r) => r.series === "inheritance-tax")!;
-      enactLaw(api, {
-        jurisdiction: taxed,
-        level: "state",
-        series: "inheritance-tax",
-        value: real.value!,
-        unit: real.unit,
-        effectiveDate: core.date,
-        measureId: `test:starting-law-${taxed}`,
-        citation: "The starting law's row, as researched",
-        terms: real.terms as Record<string, unknown>,
-      });
-      const stranger = assessInheritanceTax(api, taxed, "stranger", million);
-      expect(stranger?.amountMinor, `${taxed} stranger`).toBeGreaterThan(0);
-      api.state.stopgapHits.delete(marked);
-      expect(
-        assessInheritanceTax(api, taxed, GOVERNMENT_HEIR, million)?.amountMinor,
-        `${taxed} government`,
-      ).toBe(0);
-      const term = (
-        rows[taxed]!.find((r) => r.series === "inheritance-tax")!.terms as {
-          governmentHeir: { reading?: string };
-        }
-      ).governmentHeir;
-      expect(api.state.stopgapHits.has(marked), taxed).toBe(!!term.reading);
-    }
     // A bill that adopts the tax carries no statute's term: assumed exempt
     // and marked.
     api.state.stopgapHits.delete(marked);
@@ -228,28 +179,6 @@ describe("estate and inheritance taxes", () => {
     // A drawn world builds in 32 to 84 seconds (measured); the case below has the same limit.
   }, 600_000);
 
-  it("every state's inheritance tax carries its statute's term for a government heir, cited and quoted", () => {
-    expect(inheriting.length).toBeGreaterThan(0);
-    for (const state of inheriting) {
-      const row = rows[state]!.find((r) => r.series === "inheritance-tax")!;
-      const term = (
-        row.terms as {
-          governmentHeir?: {
-            exempt: boolean;
-            cite: string;
-            url: string;
-            quote: string;
-          };
-        }
-      ).governmentHeir;
-      expect(term, state).toBeDefined();
-      expect(typeof term!.exempt, state).toBe("boolean");
-      expect(term!.cite.length, state).toBeGreaterThan(5);
-      expect(term!.url, state).toMatch(/^https:\/\//);
-      expect(term!.quote.length, state).toBeGreaterThan(40);
-    }
-  });
-
   it("a played world's estate pays the taxes in force to named treasuries, every cent balanced, and the heirs learn which law took it", () => {
     const state = pick(taxing, "state");
     const places = [...placeLocalities(state)].sort((a, b) =>
@@ -275,8 +204,9 @@ describe("estate and inheritance taxes", () => {
       )
       .sort((a, b) => a.id.localeCompare(b.id))[0];
     expect(decedent, `${where}: no one with living kin`).toBeDefined();
-    // An estate of $20 million, so every estate tax in force applies (an
-    // edge case a played town rarely holds).
+    // An estate past every exemption in force, so every estate tax applies
+    // (an edge case a played town rarely holds): $20 million or twice the
+    // highest exemption this world's law sets, whichever is more.
     // The settlement and the heirs' notices, as they happen (the durable log
     // keeps only what the player could see).
     const heard: CoreEventInput[] = [];
@@ -287,7 +217,14 @@ describe("estate and inheritance taxes", () => {
         heard.push(event);
       },
     });
-    api.updatePerson(decedent!.id, { liquidMinor: 20_000_000_00 });
+    const exemptions = [
+      ...rows[state]!,
+      ...openingAmountRows(seed, "US", gameStartDate()),
+    ]
+      .filter((r) => r.series === "estate-tax")
+      .map((r) => Number((r.terms as { exemption?: number }).exemption ?? 0));
+    const estateDollars = Math.max(20_000_000, 2 * Math.max(...exemptions));
+    api.updatePerson(decedent!.id, { liquidMinor: estateDollars * 100 });
     api.updatePerson(decedent!.id, { alive: false });
     settleEstate(api, decedent!.id, "event:death");
     // Probate runs its course; then the estate settles.
@@ -313,7 +250,7 @@ describe("estate and inheritance taxes", () => {
         e.kind === "estate.settled" && e.facts?.decedentId === decedent!.id,
     );
     expect(settlements.length, `${where}: no settlement`).toBeGreaterThan(0);
-    // A $20 million estate sits well past the trust midpoint: part of it
+    // An estate this large sits well past the trust midpoint: part of it
     // passed by the decedent's living trust, at death, outside probate.
     expect(
       settlements.some((e) => e.facts!.by === "trust"),

@@ -37,11 +37,10 @@ it("every draw a New Game opening takes is in the opening list (Ridgeville AL)",
     unknown,
     `${where}: sites missing from src/bench/dev-views/opening-sources.json`,
   ).toEqual([]);
-  // The recording sees the world's offsets and the draws the audit named, by file and function.
+  // The recording sees the world's own draws (a town's 1925 size, from which
+  // its century grows it) and the draws the audit named, by file and function.
   const sites = new Set(draws.map((d) => d.site));
-  expect(
-    sites.has("src/core2/gov-rules/place-population.ts#worldPopulationOf"),
-  ).toBe(true);
+  expect(sites.has("src/core2/town-century.ts#startingSize")).toBe(true);
   expect(sites.has("src/core2/modules/offices.ts#pastTerms")).toBe(true);
   // No record id is counted as a draw.
   expect(

@@ -13,7 +13,7 @@ import { coreAPI } from "../../../src/core2/state";
 import {
   outletsHere,
   pressParameter,
-  staffOf,
+  deskOf,
 } from "../../../src/core2/modules/press";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -31,7 +31,7 @@ it("a press job pays its posted annual pay over the minutes its schedule runs", 
     const api = coreAPI(core);
     const rows = outletsHere(api)
       .filter((o) => o.tier === "local")
-      .flatMap((o) => staffOf(api, o.id))
+      .flatMap((o) => deskOf(api, o.id))
       .filter((s) => s.jobId);
     if (!rows.length) continue;
     const posted: Record<string, number> = {

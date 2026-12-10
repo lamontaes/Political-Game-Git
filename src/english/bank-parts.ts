@@ -4,18 +4,13 @@
  * gets here to its own variants; which parts those are, and how a bank's
  * `{slot}` becomes the renderer's `{{slot}}`, is decided once, here.
  *
- * Two things decide what play may say: the owner's grades (`heldByGrades`)
- * and the rules run over every line (`data/english/pulled.json`, written by
- * `npm run words:rules`). A part plays unless the grades hold it or a rule
- * pulled it; the part carries no flag of its own. A part a rule only flagged
- * for a rewrite ("waiting") or for his next sample ("sample") keeps playing.
- * A part a rule judged wrong in some of the places it is said only
- * (`pulledUses`: right from an aunt, wrong from a stranger) keeps its other
- * uses and loses those.
+ * Every part of a bank plays. Nothing holds a line back at play time (owner,
+ * Dec 2: "No, don't block. Remove. Change. This is how we get bloat."): a
+ * line he failed, or one that breaks one of his rules, is changed in place or
+ * deleted from its bank, and `npm run words:rules` and the English guard fail
+ * the build while one is left in. The grade ledger and the rules are read by
+ * that tooling, never here.
  */
-import pulledFile from "../../data/english/pulled.json" with { type: "json" };
-import { heldByGrades } from "./english-grades";
-import { useSpotId } from "./spot-id";
 
 /**
  * What a use's claim rests on, one vocabulary for every bank (the desk and the conversation
@@ -49,46 +44,12 @@ export interface BankPart<Use = PartUse> {
   uses: Use[];
 }
 
-/** The parts a rule pulled, by key (`data/english/pulled.json`). */
-const PULLED = new Set(Object.keys(pulledFile.pulled));
-
-/** The places a rule took a part out of, by key, as `useSpotId` strings. */
-const PULLED_USES: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-  Object.entries(
-    (pulledFile as { pulledUses?: Record<string, string[]> }).pulledUses ?? {},
-  ).map(([key, spots]) => [key, new Set(spots)]),
-);
-
-/** Whether play may say this one part: neither the grades nor a rule hold it. */
-export function playable(part: { key: string }): boolean {
-  return !heldByGrades(part.key) && !PULLED.has(part.key);
-}
-
-/**
- * The part without the places a rule took it out of (`pulledUses`, by
- * `useSpotId`); nothing when every place it is said was taken.
- */
-export function withoutPulledUses<P extends { key: string }>(
-  part: P,
-  pulledUses: ReadonlyMap<string, ReadonlySet<string>> = PULLED_USES,
-): P[] {
-  const out = pulledUses.get(part.key);
-  const uses = (part as { uses?: unknown }).uses;
-  if (!out || !Array.isArray(uses)) return [part];
-  const kept = (uses as Record<string, unknown>[]).filter(
-    (use) => !out.has(useSpotId(use)),
-  );
-  return kept.length ? [{ ...part, uses: kept }] : [];
-}
-
-/** The parts of a bank, in its order, that the owner's grades leave in and `fits` accepts. */
+/** The parts of a bank, in its order, that `fits` accepts. */
 export function admittedParts<P extends { key: string }>(
   parts: readonly P[],
   fits: (part: P) => boolean = () => true,
 ): P[] {
-  return parts
-    .filter((part) => playable(part) && fits(part))
-    .flatMap((part) => withoutPulledUses(part));
+  return parts.filter(fits);
 }
 
 /**

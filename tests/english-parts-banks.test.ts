@@ -167,9 +167,10 @@ describe("English part banks", () => {
 
   for (const { name, bank } of banks) {
     describe(name, () => {
-      // The owner's grades (`data/english/part-grades.json`, read by
-      // `heldByGrades`) are the one gate on what plays; a part has no flag.
-      it("leaves what plays to the owner's grades: no part carries a flag of its own", () => {
+      // Every part in a bank plays. A part the owner failed is deleted from
+      // its bank or changed in place (owner, Dec 2), so a part carries no
+      // flag of its own and nothing filters one at play time.
+      it("every part in the bank plays: no part carries a flag of its own", () => {
         for (const part of bank.parts)
           expect(Object.keys(part), part.key).not.toContain("shippable");
       });

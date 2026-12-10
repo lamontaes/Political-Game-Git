@@ -33,4 +33,6 @@ Seen: Cearfoss, Maryland, seed fb60d04e-cc86-440c-ba77-48f26b745c01, pressed wal
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/opening-speech.json, src/english/english-composition.ts, src/director/opening-story.ts
+**Files.** data/english/parts/outline.json, src/english/english-composition.ts, src/director/opening-story.ts
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

@@ -61,7 +61,6 @@ export {
 export type { DeathTax } from "./laws-death-taxes";
 export { startingSocialSecurityAges } from "./social-security-law";
 export type { SocialSecurityAges } from "./social-security-law";
-export { baseOf } from "./outcome-web-model";
 export { crimeChange } from "./modules/crime";
 export {
   applyElectionLaws,

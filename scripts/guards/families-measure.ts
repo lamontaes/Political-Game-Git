@@ -38,7 +38,6 @@ export const ROOTS = [
   "src/bench",
   "src/districts",
   "src/rules",
-  "src/release",
 ];
 export function sources(): string[] {
   return execFileSync("git", ["ls-files", ...ROOTS], {

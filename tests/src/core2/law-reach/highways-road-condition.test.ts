@@ -62,7 +62,7 @@ it(`a cut highways line leaves more roads in poor condition and raises drivers' 
   const town = lawChain(api).townPlaceId;
   const rules = () => api.moduleState(PLACE_PRICES_MODULE_ID).table("rules");
   const ruleId = `${town}:vehicle-repair:road`;
-  const world = worldGoods(core.seed).goods;
+  const world = worldGoods(core.seed, core.startedAt).goods;
   const base = world["vehicle-repair"].poorShareBase;
   const day = (n: number) =>
     new Date(Date.parse(`${core.date}T00:00:00Z`) + n * 86_400_000)

@@ -48,7 +48,7 @@ const retired = { persons: 2, adults: 2, workers: 0 };
 describe("a household's own use of a priced good", () => {
   const a = api();
   it("drives more miles with more workers and adults, and the same pay changes the fee", () => {
-    const g = worldGoods(a.state.seed).goods;
+    const g = worldGoods(a.state.seed, a.state.startedAt).goods;
     const fee = { good: "vehicle-miles", kind: "per-unit", value: 5 } as const;
     const pay = (who: typeof family) =>
       monthlyChange(fee, useFactor(a, "vehicle-miles", "per-unit", who), 1, g)

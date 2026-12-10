@@ -2,7 +2,7 @@
  * Shelter is paid once (pool item world-owner-property-tax-stays-in-town): in
  * a random place from all 56, what a household pays for its home through the
  * housing engine (rent, a mortgage, an owner's property tax) comes out of the
- * outside living cost, up to the HUD Fair Market Rent, and no more.
+ * outside living cost, up to the world's fair market rent, and no more.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -21,11 +21,7 @@ it("takes the housing engine's payments, tax included, out of the outside cost",
   const draw = drawPlace(seed, "housing-shelter");
   const where = `${draw.name} [${draw.key}], seed ${draw.seed}`;
   const placeId = corePlaceByKey(draw.key)!.context.jurisdiction.id;
-  const row = hudRentRowFor(placeId as never, "fixture-seed");
-  if (!row) {
-    console.log(`housing-shelter: no HUD rent row in ${where}`);
-    return;
-  }
+  const row = hudRentRowFor(placeId as never, "fixture-seed", "2026-01-01");
   const members = 3;
   const fmr = (row.rents[bedroomsForHousehold(members)] ?? 0) * 100;
   expect(fmr, where).toBeGreaterThan(0);
@@ -33,6 +29,7 @@ it("takes the housing engine's payments, tax included, out of the outside cost",
   const outside = fmr + 40_000;
   const input = {
     seed: "fixture-seed",
+    startedAt: "2026-01-01",
     households: [{ id: home, placeId, memberIds: ["a", "b", "c"] }],
     residents: {
       households: [],
