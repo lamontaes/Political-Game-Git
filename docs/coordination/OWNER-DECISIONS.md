@@ -15,6 +15,11 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
   - The same morning, on the real figures still in the game: "mainly removing ALL real world references so th world actually sims on its history - something you assured me multiple times of".
   - The CTO's reading, not his words: real 2024 results and other published tables stayed in because `tests/src/core2/realistic-not-real.test.ts` checks only that a world's numbers differ from the real ones, never that the world made them.
   - Claude Duet is assigned the rest in the CTO's prompt: the seven open real-figures drafts, the tables still read, and a guard that tests the rule in `AGENTS.md` line 80.
+- **Where a world's disaster risk comes from, saved for later** (Dec 10, about 3:44 p.m., answering the CTO's question): "save this for later this looks like too much".
+  - The CTO's reading, not his words: FEMA's county table (`hazard-history.json`) stays in play and is listed as still real. Nothing replaces it, and the question isn't asked again until he raises it.
+- **Conflicts flagged (CTO, Dec 10):**
+  - Disasters. Oct 16 evening, as recorded: both FEMA's records and the world's own conditions, and after the records end "The game obviously keeps making its own." Nov 16-17, as recorded: disasters come from each world's own risks. Dec 7 (#11598): "simulated disasters replace the real FEMA ones." The newest wins, so FEMA's county records are to go. His Dec 10 words above hold the how, so the table stays until then.
+  - Law. Oct 27, 5:40 to 6:15 PM: "IT GOES FOR EVERY STATISTIC UNLESS IT IS IN LAW", recorded as every statistic starting from its real value as the center of a per-world spread, with laws in force staying as the real starting law. Dec 7: "No real figures in my game. Every number comes from the world's own simulation, run from 1925." The newer wins for figures, so a real value is no longer the center of a spread. For law, the CTO's reading (Dec 10, about 3:25 p.m.): the rules, structure and procedure in law stay as the starting law; amounts of money that law sets (pay, fees, benefits) come from the world, as #11596 did on Dec 9.
 
 ## Dec 6, 2026: a standalone game, rates from the game world, delete what isn't needed, a transitional CTO (owner, verbatim; recorded by the transitional CTO)
 
