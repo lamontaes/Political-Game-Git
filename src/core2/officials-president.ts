@@ -1,43 +1,58 @@
 /**
  * The President's own record at the opening (officials generation): the home
- * state, the office held before, the 2024 election won and the states the
- * campaign reached, each a past fact with its source. The opening's address
- * may name a place only from these facts, and the opening's screens read the
- * home state and the office before. No campaign runs: who the President is
- * was drawn once from the world's seed, and which states were contested is
- * the century's 2024 map (century.ts).
+ * state, the office held before, the last presidential election won and the
+ * states the campaign reached, each a past fact with its source. The opening's
+ * address may name a place only from these facts, and the opening's screens
+ * read the home state and the office before. No campaign runs: the election,
+ * its year and day, its map and the office before all come from the world's
+ * own century (electorate-century.ts); only the home state among the states
+ * the party carried, and each visit's day, are drawn once from the world's seed.
  */
 import { coreStateName } from "./place-lookup";
 import { OFFICIALS_DATA, uniform } from "./officials-roster";
 import { partySide } from "./party-sides";
 import type { CoreState, PersonInput, Source } from "./types";
-import { centuryRace } from "./modules/elections";
+import { centuryOf, centuryPresidency } from "./modules/elections";
+import type { CenturyPresidency } from "./modules/elections";
+import { novemberGeneralElectionDay } from "./elections-calendar";
+import { nthWeekdayOfMonth } from "./kernel/dates";
 import { gameStartDate } from "./game-start";
 
 type PastFact = NonNullable<PersonInput["pastFacts"]>[number];
 
 interface PresidentData {
-  electionDay: { value: string };
-  campaignFrom: { value: string };
   contestedMargin: { value: number };
   priorOffice: {
-    source: string;
-    shares: Record<string, { value: number; title: string | null }>;
+    titles: Record<PriorOffice, string>;
+    strength: Record<PriorOffice, { value: number }>;
   };
 }
+
+/** The offices a President can come to the presidency from, in the century's record. */
+type PriorOffice = "vice-president" | "governor" | "us-senate";
 const DATA = (OFFICIALS_DATA as unknown as { president: PresidentData })
   .president;
 
 /**
- * This world's 2024 map, each state's Democratic two-party share: the century's own count of
- * that election (century.ts); none where the century did not hold it.
+ * The presidential election that seated the sitting President on day one: the century's last
+ * (electorate-century.ts); none where the century held none.
+ */
+function lastPresidency(
+  seed: string,
+  date: string = gameStartDate(),
+): CenturyPresidency | undefined {
+  return centuryPresidency(seed, date);
+}
+
+/**
+ * This world's map of its last presidential election, each state's Democratic two-party share:
+ * the century's own count of that election; none where the century did not hold it.
  */
 function worldMap(
   seed: string,
   date: string = gameStartDate(),
 ): readonly { usps: string; share: number }[] {
-  const century = centuryRace(seed, date, ELECTION_YEAR);
-  return (century?.states ?? [])
+  return (lastPresidency(seed, date)?.states ?? [])
     .map((row) => ({
       usps: row.stateKey.slice(3),
       share: 1 - row.republicanShare,
@@ -45,11 +60,66 @@ function worldMap(
     .sort((a, b) => a.usps.localeCompare(b.usps));
 }
 
-/** The election whose map the President's record reads. */
-const ELECTION_YEAR = 2024;
-
 const CENTURY_MAP_SOURCE =
-  "The century's count of the 2024 presidential election (src/core2/century.ts), state by state.";
+  "The century's count of its last presidential election (src/core2/electorate-century.ts), state by state.";
+
+/**
+ * The general-election campaign of a presidential year: from Labor Day (the first Monday of
+ * September, 5 U.S.C. 6103) to election day (the Tuesday after the first Monday of November,
+ * 3 U.S.C. 1). Calendar rules, read for the year the century held the election.
+ */
+function campaignOf(year: number): { from: string; day: string } {
+  return {
+    from: nthWeekdayOfMonth(year, 9, 1, 1),
+    day: novemberGeneralElectionDay(year),
+  };
+}
+
+/**
+ * The office the President held before the presidency, from the century's own record of their
+ * first win. Each office the party held going into that win counts: the vice presidency where the
+ * party already held the White House, the home state's governorship where the party held it, and
+ * each of the home state's Senate seats the party held. Each counts by how strongly holding that
+ * office leads to the presidency (`priorOffice.strength`, a cited relationship); who the President
+ * was among them is drawn once from the world's seed (who exists). None where the party held none
+ * of them: the President came to the office from outside elected office.
+ */
+function priorOfficeOf(
+  seed: string,
+  date: string,
+  sitting: CenturyPresidency,
+  homeKey: string,
+): PriorOffice | null {
+  const century = centuryOf(seed, date);
+  const first =
+    century.presidencies.find(
+      (row) => row.presidentId === sitting.presidentId,
+    ) ?? sitting;
+  const side = first.winnerSide;
+  let governor: number | undefined;
+  for (const change of century.governorSides.get(homeKey) ?? [])
+    if (change.year < first.year) governor = change.side;
+  let senators = 0;
+  for (const index of [0, 1]) {
+    const seat = century.seats.get(`${homeKey}:senate:${index}`);
+    if (!seat) continue;
+    const before = seat.races.filter((race) => race.year < first.year).at(-1);
+    if ((before?.winnerSide ?? seat.side) === side) senators += 1;
+  }
+  const strength = DATA.priorOffice.strength;
+  const held: [PriorOffice, number][] = [
+    ["governor", governor === side ? strength.governor.value : 0],
+    ["us-senate", senators * strength["us-senate"].value],
+    [
+      "vice-president",
+      first.partyTerms > 1 ? strength["vice-president"].value : 0,
+    ],
+  ];
+  const total = held.reduce((sum, [, weight]) => sum + weight, 0);
+  if (total <= 0) return null;
+  let pick = uniform(`${seed}:president:prior-office`) * total;
+  return (held.find(([, weight]) => (pick -= weight) < 0) ?? held.at(-1)!)[0];
+}
 
 /** Past-fact kinds the President's record uses. */
 export const PRESIDENT_FACT = {
@@ -59,7 +129,7 @@ export const PRESIDENT_FACT = {
   visit: "campaign:visit",
 } as const;
 
-/** The states contested on the 2024 map: a two-party share near even. */
+/** The states contested on the map of the century's last presidential election: a two-party share near even. */
 export function contestedStates2024(
   seed: string,
   date?: string,
@@ -85,7 +155,7 @@ function dayBetween(from: string, to: string, u: number): string {
 }
 
 /**
- * The state a national official calls home: one their party carried in 2024,
+ * The state a national official calls home: one their party carried in the last presidential race,
  * drawn once from the world's seed. `who` is the office ("president" for the
  * President), so every national official is filled in at home by one rule.
  */
@@ -117,14 +187,13 @@ export function presidentRecord(input: {
   townState: string;
   date: string;
 }): PastFact[] {
-  const at = (what: string) => `${input.seed}:president:${what}`;
   const source = (citation: string): Source => ({
     tag: "ESTIMATED",
     citation,
     asOf: input.date,
     estimatedFrom: "src/core2/data/officials/officials.json#president",
   });
-  // A home state the President's party carried in 2024.
+  // A home state the President's party carried in the last presidential race.
   const home = nationalHomeState(
     input.seed,
     "president",
@@ -140,7 +209,7 @@ export function presidentRecord(input: {
       kind: PRESIDENT_FACT.homeState,
       summary: homeKey,
       source: source(
-        `A state the President's party carried in 2024 (${mapCitation}), drawn once from the world's seed.`,
+        `A state the President's party carried in the last presidential race (${mapCitation}), drawn once from the world's seed.`,
       ),
       facts: {
         stateKey: homeKey,
@@ -148,36 +217,35 @@ export function presidentRecord(input: {
       },
     },
   ];
-  // The office before, in the shares Presidents held them.
-  const shares = Object.entries(DATA.priorOffice.shares).sort((a, b) =>
-    a[0].localeCompare(b[0]),
-  );
-  const total = shares.reduce((sum, [, row]) => sum + row.value, 0);
-  let pick = uniform(at("prior-office")) * total;
-  const [office, row] =
-    shares.find(([, entry]) => (pick -= entry.value) < 0) ?? shares.at(-1)!;
-  if (row.title)
+  const sitting = lastPresidency(input.seed, input.date);
+  if (!sitting) return facts;
+  const campaign = campaignOf(sitting.year);
+  // The office before, from the century's record of the President's first win.
+  const office = priorOfficeOf(input.seed, input.date, sitting, homeKey);
+  if (office)
     facts.push({
       id: `${input.personId}:prior-office`,
       date: input.date,
       kind: PRESIDENT_FACT.priorOffice,
       summary: office,
-      source: source(DATA.priorOffice.source),
+      source: source(
+        "The century's record of the President's first win (src/core2/electorate-century.ts): the offices their party held going into it (the vice presidency, the home state's governorship and Senate seats), each weighed by how strongly it leads to the presidency, drawn once from the world's seed.",
+      ),
       facts: {
         office,
-        title: row.title,
+        title: DATA.priorOffice.titles[office],
         ...(office === "governor" || office === "us-senate"
           ? { stateKey: homeKey }
           : {}),
       },
     });
   facts.push({
-    id: `${input.personId}:elected-2024`,
-    date: DATA.electionDay.value,
+    id: `${input.personId}:elected-${sitting.year}`,
+    date: campaign.day,
     kind: PRESIDENT_FACT.elected,
     summary: "president",
-    source: { tag: "SOURCED", citation: mapCitation, asOf: input.date },
-    facts: { office: "president", year: DATA.electionDay.value.slice(0, 4) },
+    source: source(mapCitation),
+    facts: { office: "president", year: String(sitting.year) },
   });
   // Every contested state, and the home state.
   const contested = contestedStates2024(input.seed, input.date);
@@ -192,8 +260,8 @@ export function presidentRecord(input: {
     facts.push({
       id: `${input.personId}:visit:${stateKey}`,
       date: dayBetween(
-        DATA.campaignFrom.value,
-        DATA.electionDay.value,
+        campaign.from,
+        campaign.day,
         uniform(`visit:${stateKey}:${input.seed}`),
       ),
       kind: PRESIDENT_FACT.visit,

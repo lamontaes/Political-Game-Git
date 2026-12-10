@@ -642,8 +642,8 @@ export function openOfficials(core: CoreState): void {
     .get("town") as unknown as { worldSeed: string; stateKey: string };
   const all = specs(api, loaded.worldSeed, loaded.stateKey);
   seatAll(api, loaded.worldSeed, all, true);
-  // The sitting President's own record: home state, office before, the 2024
-  // election and the states the campaign reached.
+  // The sitting President's own record: home state, office before, the
+  // century's last presidential election and the states the campaign reached.
   for (const row of officialsIn(api, "US:president"))
     recordPresident(core, {
       seed: loaded.worldSeed,
