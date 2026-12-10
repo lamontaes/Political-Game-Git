@@ -140,6 +140,7 @@ interface Taken {
   readonly governmentId: string;
   readonly recipientId: string;
   readonly obligationId: string;
+  readonly amountMinor: number;
   readonly lawId?: string;
   readonly stoppedOn?: string;
   readonly months?: readonly string[];
@@ -202,14 +203,15 @@ function play(place: ReturnType<typeof drawPlace>, requirement: boolean) {
   advanceCore(core, addDays(makeIsoDate(core.date), PLAYED_DAYS));
   const accounts = api.accounts();
   const taken = rowsOf<Taken>(api, "taken");
-  const drawing = new Set(
+  // Who the benefit pays now, and the month's amount.
+  const drawing = new Map(
     taken
       .filter(
         (r) =>
           r.key === `benefit|${FOOD_AID}` &&
           !accounts.obligation(r.obligationId)?.endedAt,
       )
-      .map((r) => r.recipientId),
+      .map((r) => [r.recipientId, r.amountMinor]),
   );
   const stopped = taken.filter((r) => r.key === `limit|${FOOD_AID}`);
   const draws = new Map(
@@ -231,7 +233,12 @@ function play(place: ReturnType<typeof drawPlace>, requirement: boolean) {
   const householdOf = new Map(
     facts.residents.map((r) => [r.id, r.householdId]),
   );
-  const paidHouseholds = new Set([...drawing].map((id) => householdOf.get(id)));
+  const sizeOf = new Map(
+    [...facts.households.values()].map((h) => [h.id, h.size]),
+  );
+  const paidHouseholds = new Map(
+    [...drawing].map(([id, amount]) => [householdOf.get(id), amount]),
+  );
   const web = (
     api
       .moduleState(OUTCOME_WEB_MODULE_ID)
@@ -265,6 +272,7 @@ function play(place: ReturnType<typeof drawPlace>, requirement: boolean) {
     drawing,
     reachedNow,
     householdOf,
+    sizeOf,
     paidHouseholds,
     stopped,
     draws,
@@ -306,33 +314,47 @@ describe(`the SNAP work requirement is the benefit's, not the web's (seed ${seed
         expect(
           shifted.draws.get(stop.recipientId)?.length,
         ).toBeGreaterThanOrEqual(limit);
-        // A head the benefit stopped draws nothing from the federal treasury
-        // while the requirement still reaches them. One it no longer reaches
-        // (Washington, DC: a newspaper owner stopped at 64 who turned 65, past
-        // the requirement's age) draws again, by the law's own terms.
+        // The stop holds while the requirement still reaches them. One it no
+        // longer reaches (Washington, DC: a newspaper owner stopped at 64 who
+        // turned 65, past the requirement's age) draws again, by the law's
+        // own terms.
         if (!shifted.reachedNow.has(stop.recipientId)) continue;
-        expect(
-          shifted.drawing.has(stop.recipientId),
-          `${where}: ${stop.recipientId} is stopped, still reached and still paid`,
-        ).toBe(false);
-        // The benefit pays a household on its oldest member, so the one paid
-        // can change to a member the requirement does not reach, and the
-        // household draws in both worlds (Caliente, Nevada, seed
-        // 97de418c56d113d5: person_1f33b443275fd027, 57 and out of work, was
-        // stopped; from the April 1 review household_0898e50f43a0ccf9 was paid
-        // through person_1f33b343275fce74, who had turned 57 too and works 40
-        // hours a week). The law kept nothing from that household.
+        // Each covered adult's own months count (7 CFR 273.24): the stopped
+        // member leaves the assistance unit and only their share drops out.
+        // The benefit pays a household on its oldest member, so a larger
+        // household is still paid on that member, stopped or not.
         const household = shifted.householdOf.get(stop.recipientId);
-        if (!shifted.paidHouseholds.has(household)) held += 1;
+        if ((shifted.sizeOf.get(household!) ?? 0) <= 1) {
+          // A unit of one: nobody is left to pay, so the household draws nothing.
+          expect(
+            shifted.drawing.has(stop.recipientId),
+            `${where}: ${stop.recipientId} lives alone, is stopped, still reached and still paid`,
+          ).toBe(false);
+          held += 1;
+          continue;
+        }
+        // A larger unit: the others keep theirs, and the household's month is
+        // the allotment for one fewer, never more than the twin pays it (the
+        // smallest households' minimum benefit can leave it the same). A
+        // smaller unit whose income now leaves it no benefit is not paid. A
+        // household one world does not pay is paid 0 there, so a law that
+        // pays a household the twin pays nothing fails here.
+        const now = shifted.paidHouseholds.get(household) ?? 0;
+        const without = twin.paidHouseholds.get(household) ?? 0;
+        expect(
+          now,
+          `${where}: ${household} is paid more with ${stop.recipientId} stopped than without the law`,
+        ).toBeLessThanOrEqual(without);
+        if (now < without) held += 1;
       }
       // Every stopped head may have left the requirement by the last day
       // (Washington, DC, seed 38f268298f94fbde: the one head stopped took 22
       // hours a week at an inn, past the requirement's 20), or share a
-      // household still paid through another member. Then this place shows no
-      // household the law still holds, and the next draw is taken.
+      // household the twin does not pay either. Then this place shows no
+      // household the law still holds back, and the next draw is taken.
       if (held === 0) {
         tried.push(
-          `${where}: none of ${shifted.stopped.length} stopped heads is still reached in a household the benefit no longer pays (work at its hours, age, a young child, or another member paid)`,
+          `${where}: none of ${shifted.stopped.length} stopped heads is still reached in a household the law pays less (work at its hours, age, a young child, or no benefit in the twin)`,
         );
         continue;
       }
@@ -379,25 +401,32 @@ describe(`the SNAP work requirement is the benefit's, not the web's (seed ${seed
 // ---------------------------------------------------------------------------
 // The links no engine owns. Each stays unwired for one reason: no engine
 // names its outcome, so none can multiply its own rate (or a cost or price it
-// computes) by the web's factor. The stopgap row for each is open.
+// computes) by the web's factor. The stopgap row for each is open, or the
+// owner dropped it and its row says so.
 
 const UNWIRED: ReadonlyArray<{
   readonly outcome: string;
   readonly links: readonly string[];
   /** The registered stopgap that carries the reason, or null where the capstone's generated row will. */
   readonly stopgap: string | null;
+  /** The owner dropped the work the stopgap named; its row is resolved with a "Dropped" replacement. */
+  readonly dropped?: true;
   readonly reason: string;
 }> = [
   {
     outcome: "gov.nondisaster-transfers",
     links: ["disaster-to-public-transfers"],
     stopgap: "SG-EFFECT-WEB-prices-nondisaster-transfers",
+    // All three rows read "Dropped Nov 10, 2026 (too in depth, owner): the
+    // estimate stays as the game's answer." (effect.json, family.json).
+    dropped: true,
     reason: "transfers are not kept by kind, so no series exists to scale",
   },
   {
     outcome: "household.child-poverty",
     links: ["child-benefit-to-child-poverty"],
     stopgap: "SG-FAMILY-child-benefit-not-paid",
+    dropped: true,
     reason:
       "no child benefit is paid and no engine counts child poverty apart from the poverty measure",
   },
@@ -408,17 +437,21 @@ const UNWIRED: ReadonlyArray<{
       "student-debt-relief-to-finances",
     ],
     stopgap: "SG-EFFECT-WEB-prices-past-due-debt",
+    dropped: true,
     reason:
       "no denial event or student-loan balance is recorded on a household for credit's past-due loans to read",
   },
 ];
 
 describe("links no engine owns stay unwired, each for one reason", () => {
-  const open = new Map(
-    (stopgaps as unknown as { id: string; status: string }[]).map((row) => [
-      row.id,
-      row.status,
-    ]),
+  const rows = new Map(
+    (
+      stopgaps as unknown as {
+        id: string;
+        status: string;
+        replacement: string;
+      }[]
+    ).map((row) => [row.id, row]),
   );
   it("names every unwired link, its open stopgap and the missing engine", () => {
     for (const row of UNWIRED) {
@@ -442,9 +475,17 @@ describe("links no engine owns stay unwired, each for one reason", () => {
         `${row.outcome} is now named by an engine: wire ${row.links.join(", ")} through webReach and take it off this list`,
       ).toEqual([]);
     }
-    // The stopgap rows that carry each reason are open.
-    for (const row of UNWIRED)
-      if (row.stopgap) expect(open.get(row.stopgap), row.stopgap).toBe("open");
+    // The stopgap rows that carry each reason are open, or resolved where the
+    // owner dropped the work they named.
+    for (const row of UNWIRED) {
+      if (!row.stopgap) continue;
+      const stopgap = rows.get(row.stopgap);
+      expect(stopgap?.status, row.stopgap).toBe(
+        row.dropped ? "resolved" : "open",
+      );
+      if (row.dropped)
+        expect(stopgap?.replacement, row.stopgap).toMatch(/^Dropped /);
+    }
   });
 
   it("finds only the federal treasury borrowing", () => {
