@@ -1,0 +1,40 @@
+{
+  "id": "local-paper-civic-briefs-and-beats",
+  "kind": "voice",
+  "summary": "Local newspaper reporters cover routine civic beats—budgets, appointments, primaries, recall drives, party chairs, and candidate Q&As—with plain, direct leads and varied verbs.",
+  "realLife": "Columbia University Journalism School ('The Lead', Melvin Mencher), Associated Press standard beat reporting on municipal appointments, primaries, recall petitions, and county party committees, and Oklahoma Press Association local-news reporting guides. Local papers open with who acted and what changed, keep attribution spare, and report candidate stands and declines without editorializing.",
+  "sources": [
+    "Melvin Mencher, 'The Lead', Columbia University School of Journalism",
+    "Associated Press cooperative local-government beat reporting conventions (2026)",
+    "New York State Association of Counties, Media Relations Guide (2015)",
+    "University of Maryland Print Style Guide, public-affairs reporting conventions"
+  ],
+  "inGame": "A local paper prints stories on budgets, primaries, appointments, recall petitions, party chair elections, candidate interviews, and incumbent profiles.",
+  "fits": ["news"],
+  "slots": [
+    "{name}",
+    "{office}",
+    "{post}",
+    "{money}",
+    "{purpose}",
+    "{date}",
+    "{party}",
+    "{last}",
+    "{year}"
+  ],
+  "gates": ["news"],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/news.json",
+    "data/english/parts/outline-news.json"
+  ],
+  "turns": [
+    {
+      "turn": "partial",
+      "what": "A reporter states the action plainly in one sentence, naming who was chosen, challenged, or funded.",
+      "pulledBy": "news story rendered from a world record",
+      "writesBack": "Readers follow local government changes without boilerplate."
+    }
+  ],
+  "issues": ["none"]
+}
