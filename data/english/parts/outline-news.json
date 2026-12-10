@@ -1252,6 +1252,306 @@
       "author": "the news writer",
       "date": "2026-11-24",
       "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.voice.news-address-told-listeners",
+      "move": "voice",
+      "kind": "written",
+      "text": "“{quote},” {surname} told listeners.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "surname"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-put-it-this-way-in-the-speech",
+      "move": "voice",
+      "kind": "written",
+      "text": "{surname} put it this way in the speech: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "surname"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-said-during-the-address",
+      "move": "voice",
+      "kind": "written",
+      "text": "“{quote},” {surname} said during the address.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "surname"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-addressing-the-audience-said",
+      "move": "voice",
+      "kind": "written",
+      "text": "Addressing the audience, {surname} said: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "surname"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-declared",
+      "move": "voice",
+      "kind": "written",
+      "text": "“{quote},” {surname} declared.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "surname"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-the-newly-sworn-in-president-said",
+      "move": "voice",
+      "kind": "written",
+      "text": "“{quote},” the newly sworn-in president said.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "inaugural"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-speaking-from-the-inaugural-stand-the-president-said",
+      "move": "voice",
+      "kind": "written",
+      "text": "Speaking from the inaugural stand, the president said: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "frame",
+          "requiresFacts": ["quote", "inaugural"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.next.news-address-turning-into-law-will-require-votes-in-both-chambers-and-the-spe",
+      "move": "next",
+      "kind": "written",
+      "text": "Turning {about} into law will require votes in both chambers, and the speech offered no schedule.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["about", "president-for"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-any-move-on-now-rests-with-congress-which-has-yet-to-schedule-a-",
+      "move": "next",
+      "kind": "written",
+      "text": "Any move on {about} now rests with Congress, which has yet to schedule a floor vote.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["about", "president-for"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-the-address-pressed-for-without-spelling-out-how-the-white-house",
+      "move": "next",
+      "kind": "written",
+      "text": "The address pressed for {about} without spelling out how the White House plans to win over skeptical lawmakers.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["about", "president-for"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-whether-moves-past-committee-will-depend-on-negotiations-on-capi",
+      "move": "next",
+      "kind": "written",
+      "text": "Whether {about} moves past committee will depend on negotiations on Capitol Hill in the coming weeks.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["about", "president-for"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-s-remarks-signaled-no-push-to-reopen-the-law-already-in-place",
+      "move": "next",
+      "kind": "written",
+      "text": "{surname}'s remarks signaled no push to reopen the law already in place.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["surname", "president-for", "law-in-force"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-the-speech-left-the-current-law-untouched-with-signaling-no-new-",
+      "move": "next",
+      "kind": "written",
+      "text": "The speech left the current law untouched, with {surname} signaling no new changes ahead.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["surname", "president-for", "law-in-force"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-gave-no-indication-that-the-administration-plans-to-alter-the-cu",
+      "move": "next",
+      "kind": "written",
+      "text": "{surname} gave no indication that the administration plans to alter the current law.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["surname", "president-for", "law-in-force"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-with-the-measure-already-in-effect-s-address-pointed-to-staying-",
+      "move": "next",
+      "kind": "written",
+      "text": "With the measure already in effect, {surname}'s address pointed to staying the course.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "frame",
+          "requiresFacts": ["surname", "president-for", "law-in-force"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["ends-on-the-next-step"]
     }
   ]
 }
