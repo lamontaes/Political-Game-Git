@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:31:35.112Z
 
 **Rules.** Screen to mock: the screen uses the shared kit parts (plate, tray, tab rail, member card, pager, split screen), never a one-off renderer. No hand-written player text: how your views fit a party is said in the controls' words, never a figure. Replace, never layer: the grid of party rows is deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, the parties-map browser check finds the map, its legend and officeholder face cards, and the party browser check joins a party from the Parties tab and sees the membership with how the views fit in words, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-parties-rail-roster/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, the parties-map browser check finds the map, its legend and officeholder face cards, and the party browser check joins a party from the Parties tab and sees the membership with how the views fit in words, with nothing scrolling; screenshots land in `docs/play-first/shots/play-menus-parties-rail-roster/` (removed).
 
 **Time box.** 1 hour, Opus (CTO).
 

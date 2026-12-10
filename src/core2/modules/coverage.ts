@@ -66,6 +66,7 @@ import { declareSnapshotCovered } from "../snapshot";
 import { registerJournalIdReader } from "../decision-detail";
 import { hasModuleState } from "../module-state";
 import { countedPayment } from "../counted-money";
+import { headcountOf } from "../counted-job-heads";
 import {
   countedJob,
   residentsRuntime,
@@ -311,25 +312,21 @@ export function planScores(
 }
 
 /**
- * Jobs per employer, full and counted alike: a counted job stands for as many
- * jobs as the households its record stands for.
+ * Each employer with an open job, full or counted, and its staff in heads by
+ * the one headcount reader (`headcountOf`).
  */
-export function staffOf(api: CoreAPI): Map<string, number> {
+export function staffByEmployer(api: CoreAPI): Map<string, number> {
   const core = api.state as CoreState;
-  const staff = new Map<string, number>();
-  const add = (organizationId: string, jobs: number) =>
-    staff.set(organizationId, (staff.get(organizationId) ?? 0) + jobs);
+  const employers = new Set<string>();
   for (const job of core.jobs.values())
-    if (job.endsAt === undefined) add(job.organizationId, 1);
+    if (job.endsAt === undefined) employers.add(job.organizationId);
   const rt = residentsRuntime(core);
   if (rt)
-    for (const h of rt.store.liveHouseholds()) {
-      const weight = rt.store.weightOf(h);
+    for (const h of rt.store.liveHouseholds())
       for (const job of h.jobs)
         if (job.endsAt === undefined && countedJob(core, job.id))
-          add(job.organizationId, weight);
-    }
-  return staff;
+          employers.add(job.organizationId);
+  return new Map([...employers].map((id) => [id, headcountOf(core, id)]));
 }
 
 /** Policyholders whose last premium went unpaid: they hold no policy this month. */
@@ -553,7 +550,8 @@ export function employerPlansToday(api: CoreAPI): EmployerPlansSummary | null {
   if (!api.state.modules.has(COVERAGE_MODULE_ID)) return null;
   const rate = planRateOf(api);
   if (!rate) return null;
-  return holdersToday(api, staffOf(api), unpaidHolders(api), rate).summary;
+  return holdersToday(api, staffByEmployer(api), unpaidHolders(api), rate)
+    .summary;
 }
 
 /** The day of the last review: the 1st, or the opening day in the opening month. */
@@ -809,7 +807,12 @@ function review(api: CoreAPI): void {
   const today = makeIsoDate(api.state.date);
   const have = new Map(current(api).map((row) => [row.personId, row]));
   const rate = setRate(api);
-  const holders = holdersToday(api, staffOf(api), unpaidHolders(api), rate);
+  const holders = holdersToday(
+    api,
+    staffByEmployer(api),
+    unpaidHolders(api),
+    rate,
+  );
   reviewCounted(api, holders.counted, rate, holders.reasons);
   putPlans(
     api,

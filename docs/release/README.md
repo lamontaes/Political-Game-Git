@@ -240,7 +240,7 @@ behind `validate` is described in `docs/design/guards.md`.
 
 The accepted version answers "which release is this?". It cannot answer "which
 build is this?", because every checkout between two releases carries the same
-number. `src/release/build-identity.ts` answers that: the bundler fixes the
+number. `src/release/build-identity.ts` (removed) answers that: the bundler fixes the
 package version and the actual source revision into the build, and running code
 reads both from there. It is not a save-schema version and must never be used
 as one.

@@ -12,7 +12,7 @@ than confirming that something did.
 
 ## What raised it
 
-`src/presentation/world46-opening.test.ts` asserts that a **legacy** replay
+`src/presentation/world46-opening.test.ts` (removed) asserts that a **legacy** replay
 descriptor — one saved before the WORLD46 opening version existed — still
 rebuilds, byte for byte, the world `main` at `fed321f7` built. On
 `codex/client-content-delivery` at `70fa13a7` that assertion fails:

@@ -16,7 +16,7 @@
     "vote": 0.9,
     "law": 0.8
   },
-  "usedBy": ["news-roll-call", "law"],
+  "usedBy": ["law"],
   "turns": [
     {
       "name": "stakes arrive in the lede",

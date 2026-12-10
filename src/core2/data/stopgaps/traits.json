@@ -110,5 +110,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-TRAITS-act-length-weight",
+    "kind": "tunable",
+    "file": "src/core2/day-hours.ts",
+    "line": 73,
+    "whatItFakes": "How strongly a person's temperament stretches or shortens their own act (a visit, a rest, a meeting, care): the exponential of a weight times their lean toward the act's own kinds over its opposite kinds. The weight is set by hand at a modest size; no study's coefficient sets it yet.",
+    "why": "An act's length now follows each person's own open day; temperament should move it too (a gregarious person lingers at a visit), but no published effect of a trait on the length of a time-use episode was found for this pass.",
+    "addedBy": "f7-press helper (time use from each person's day)",
+    "addedAt": "2026-12-08",
+    "replacement": "A published correlation between a Big Five trait and the length of the matching time-use episode (for example extraversion and time spent socializing), carried to this weight the way trait-calibrate.ts sizes the decision weights.",
+    "status": "open"
   }
 ]

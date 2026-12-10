@@ -10,7 +10,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import {
   centuryOf,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import {
   publishedStatePlaces,
@@ -27,7 +27,7 @@ it("puts each state's counted places on the century's last count, keeping their 
     const place = drawPlace(`${RUN}:${i}`, "century-state-places");
     const where = `${place.name} (${place.key}), world seed ${place.seed}`;
     named.push(where);
-    setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+    setCenturyOpening(place.seed, gameStartDate(), place.state);
     const leans = centuryOf(place.seed, gameStartDate()).leans;
     let states = 0;
     const means: string[] = [];

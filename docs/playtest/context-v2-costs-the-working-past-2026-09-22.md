@@ -12,7 +12,7 @@ corrects the account of what the loss costs the player.
 ## What did it
 
 `DEFAULT_NEW_GAME_SETUP.earlierLifeGenerationVersion = "context-v2"`, in
-`src/presentation/new-game.ts`. It routes `summarizeEarlierLife` to
+`src/presentation/new-game.ts` (removed). It routes `summarizeEarlierLife` to
 `generateContextualCharacterHistory` instead of `generateQuickCharacterHistory`,
 and that generator declines to write a school or a job into a grown character's
 summarized past, on the stated grounds that the game should not invent a
@@ -27,7 +27,7 @@ existed decodes with it undefined and rebuilds the world `main` built at
 `fed321f7` byte for byte — hash `446fc2516699d0a28d87d7a6e3268f11c7d8be919a58c
 48ced817575dc48bf55`, 4 enrollments, 2 work roles, 544 people. The earlier
 report of old saves losing their jobs came from
-`src/presentation/world46-opening.test.ts`, whose `legacySetup` helper spreads
+`src/presentation/world46-opening.test.ts` (removed), whose `legacySetup` helper spreads
 today's defaults and deletes the version fields one at a time; it had two of
 four. The helper built a hybrid descriptor no save has ever had.
 
@@ -71,7 +71,7 @@ on those four particular seeds it does not fire.
 ## What was done about it
 
 The flag is **off by default and not removed**
-(`src/presentation/new-game.ts`). New games use the generator that writes a
+(`src/presentation/new-game.ts` (removed)). New games use the generator that writes a
 past; `context-v2` and its tests stay, so a replay written under it still
 rebuilds exactly what it described.
 

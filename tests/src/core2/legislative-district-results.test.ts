@@ -3,12 +3,9 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import {
   centuryDistrictLean,
   centuryLegislatures,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
-import {
-  legislativePlace,
-  worldSwing,
-} from "../../../src/core2/electorate-places";
+import { legislativePlace } from "../../../src/core2/electorate-places";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { districtIdentityCatalog } from "../../../src/districts/catalog";
 import {
@@ -66,32 +63,6 @@ describe("legislative district results", () => {
     expect(legislativeDistrictResult("PR", "lower", "001")).toBeNull();
   });
 
-  it("sets a district's place from its own vote, not the typical margin (just like today)", () => {
-    const d = districtIdentityCatalog().find(
-      (x) =>
-        x.stateUsps === "OH" &&
-        x.chamber === "state-upper" &&
-        legislativeDistrictResult("OH", "upper", x.districtCode),
-    )!;
-    const own = legislativeDistrictResult("OH", "upper", d.districtCode)!;
-    const seed = "legislative-district-results";
-    setHistoryMode(seed, "today");
-    const place = legislativePlace(
-      "OH",
-      `seat:US-OH:upper:${d.districtCode}:0`,
-      33,
-      0,
-      null,
-      seed,
-    )!;
-    // The district's own 2024 share, as this world's swing moved it.
-    expect(place.rightShare).toBeCloseTo(
-      own.republican / (own.republican + own.democratic) +
-        worldSwing(seed, "OH"),
-      6,
-    );
-    expect(place.source).toContain("doi:10.7910/DVN/DODOBJ");
-  });
   it("stands each legislative district where the century's last count left it, at drawn century worlds", () => {
     const run = `legislative-district-results:${Date.now()}`;
     const days: string[] = [];
@@ -100,7 +71,7 @@ describe("legislative district results", () => {
       const place = drawPlace(`${run}:${i}`, "legislative-district-results");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       let read = 0;
       const leans: string[] = [];
       for (const seat of centuryLegislatures(

@@ -287,14 +287,6 @@ function platformOf(api: CoreAPI, filing: FilingRow): readonly Stance[] {
   return campaign?.platform ?? parsePlatform(filing.platform);
 }
 
-/** A seat the person holds now, from the offices engine's terms. */
-function servingTerm(api: CoreAPI, personId: string): TermRow | undefined {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return undefined;
-  return [...servingTermsOf(api, personId)].sort((a, b) =>
-    a.id.localeCompare(b.id),
-  )[0];
-}
-
 /**
  * Where the asked person stands on being asked onto the player's ticket:
  * every term from their record and the player's, and what the read stood on.
@@ -317,7 +309,7 @@ export function ticketStanding(
     platformOf(api, filing),
   );
   // The seat they hold, and whether its race is on the ticket's own ballot.
-  const term = servingTerm(api, asked.id);
+  const [term] = servingTermsOf(api, asked.id);
   const year = Number(ticket.electionDate.slice(0, 4));
   const seatUp =
     !!term &&
@@ -940,7 +932,7 @@ function postFor(api: CoreAPI, appointerId: string, post: string) {
 
 /** The office the player holds that appoints: its title, from their serving term. */
 function appointerOffice(api: CoreAPI, personId: string): string {
-  const term = servingTerm(api, personId);
+  const [term] = servingTermsOf(api, personId);
   return term
     ? ((officeById(api, term.officeId) as { title?: string } | undefined)
         ?.title ?? "")

@@ -8,7 +8,7 @@
  * rule applies to that have no verdict in their current words, with what a
  * reviewer needs (`lineSheets`). For the reply rule
  * (`reply-follows-the-line-before`): every pair (line before, reply) the
- * director can produce (`src/english/reply-pairs.ts`), one file per purpose;
+ * director can produce (`scripts/english/reply-pairs.ts`), one file per purpose;
  * for a `judged` exchange rule: each line with every line it can answer, one
  * verdict id per pair (`exchangeSheets`), with `--observed <n>` only the pairs
  * n built scenes produce;
@@ -24,10 +24,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import type { PartGradeLedger } from "../../src/english/english-grades";
 import type { JudgedStore } from "../../src/english/judged";
-import type { RulePiece } from "../../src/english/line-rules";
+import type { RulePiece } from "../english/line-rules";
 import {
   exchangePairs,
-  playableParts,
+  sceneTalkParts,
   PARTS_DIR,
   readBankPieces,
   readLedger,
@@ -48,7 +48,7 @@ import {
   pairId,
   replyPairs,
   type ReplyPair,
-} from "../../src/english/reply-pairs";
+} from "../english/reply-pairs";
 import { hash53, verdictId, verdictOf } from "../../src/english/judged";
 import {
   exchangeSubjects,
@@ -61,7 +61,7 @@ import {
   spotSubjects,
   spotVerdict,
   type LineRule,
-} from "../../src/english/line-rules";
+} from "../english/line-rules";
 import { talkReplyFlow, talkScenes } from "../../src/director/scene-talk";
 import { readStore, rubricOf, storeName } from "./verdicts";
 import { scenePaths, type PathSubject } from "./scene-paths";
@@ -101,12 +101,12 @@ export function bankKeys(): Set<string> {
  * line, whatever the verdicts say now. A sheet's ids all belong to it.
  */
 export function knownPairs(): ReplyPair[] {
-  return distinctPairs(pairsOf(playableParts(), { everyFit: true }));
+  return distinctPairs(pairsOf(sceneTalkParts(), { everyFit: true }));
 }
 
 /** Every distinct (before, reply) pair play can offer now, given the verdicts so far. */
 export function currentPairs(): ReplyPair[] {
-  return distinctPairs(pairsOf(playableParts()));
+  return distinctPairs(pairsOf(sceneTalkParts()));
 }
 
 const bucket = (count: number) =>
@@ -437,7 +437,7 @@ export function pathSheets(
 
 /** The sheets for these options: pure of the disk apart from reading the bank and verdicts. */
 export function sheetsFor(options: SheetOptions = {}): SheetsResult {
-  const parts = playableParts();
+  const parts = sceneTalkParts();
   const text = new Map(parts.map((part) => [part.key, part]));
   const verdicts = readStore(REPLY_STORE);
   const seen = new Map<string, number>();

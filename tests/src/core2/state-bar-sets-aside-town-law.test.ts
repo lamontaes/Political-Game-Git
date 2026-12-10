@@ -7,17 +7,14 @@ import {
   lawChainForPlace,
   type LawRowInput,
 } from "../../../src/core2/laws-starting";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const QUESTION = "us-policy-positions:justice-public-safety.stand-your-ground";
 
 for (const bars of [true, false])
   it(`a town's rule ${bars ? "is set aside" : "stands"} where its state ${bars ? "bars" : "leaves"} towns: replay ${replay}`, () => {
-    const place = drawPlace(replay + String(bars), "state-bar", (key) => {
-      const state = lawChainForPlace(key).stateKey;
-      return POLICY_QUESTIONS[QUESTION]!.answers[state]?.preempts === bars;
-    });
+    // Any of the 56 places: the test sets the state's bar itself.
+    const place = drawPlace(replay + String(bars), "state-bar");
     const chain = lawChainForPlace(place.key);
     const town = chain.levels.at(-1)!;
     const row = (

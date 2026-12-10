@@ -217,6 +217,5 @@ declare const data: {
     ceiling?: number;
     consumed?: boolean;
   }>;
-  calibratedAt: string;
 };
 export default data;

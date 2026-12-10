@@ -23,7 +23,10 @@ import {
 import jobsData from "../../../src/core2/data/jobs/jobs.json" with { type: "json" };
 import { macroCoreData } from "../../../src/core2/modules/macro";
 import { parameter } from "../../../src/core2/parameters";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
+import { stateOpeningLawRows } from "../../../src/core2/modules/laws";
+import { setCenturyOpening } from "../../../src/core2/electorate-century";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { placeStateKeys } from "../../../src/core2/places";
 import { startPublicJob } from "../../../src/core2/public-payroll";
 import { hireStaff } from "../../../src/core2/modules/staff";
 import {
@@ -597,13 +600,15 @@ describe("jobs", () => {
     const w1 = claims.find((row) => row.personId === "w1");
     // The drawn state's own law sets the claim: the terms read from its row.
     const terms = unemploymentTerms(api);
-    const row = lawInForce(api, "unemployment-insurance").governing!;
-    expect(row.jurisdiction).toBe(drawn.state);
+    const governing = lawInForce(api, "unemployment-insurance").governing;
     if (!terms.hasProgram) {
-      // A territory whose law records no program: nobody can claim.
+      // A state whose century left it no program: nobody can claim.
+      expect(governing?.value ?? 0).not.toBe(1);
       expect(claims).toEqual([]);
       return;
     }
+    const row = governing!;
+    expect(row.jurisdiction).toBe(drawn.state);
     // The claim reads the worker's pay by quarter, the state's own formula:
     // the base period is the first four of the last five completed quarters
     // before the claim is filed, the basis is the state's highest quarters of
@@ -946,25 +951,42 @@ describe("jobs", () => {
     )!;
     expect(schedule.slots).toEqual(commitment.slots);
   });
-  it("every program in the starting law carries the terms a claim reads, and the places without one say so", () => {
-    const rows = Object.entries(startingLaw.jurisdictions).flatMap(
-      ([key, list]) =>
-        (list as { series: string; terms?: Record<string, unknown> }[])
-          .filter((r) => r.series === "unemployment-insurance")
-          .map((r) => ({ key, terms: r.terms! })),
-    );
-    expect(rows).toHaveLength(56);
-    for (const { key, terms } of rows) {
-      const list = startingLaw.jurisdictions[
-        key as keyof typeof startingLaw.jurisdictions
-      ] as { series: string; value: number | null }[];
-      if (terms.hasProgram !== true) continue;
-      expect(typeof terms.maxWeeks).toBe("number");
+  it("every state's jobless program on day one is its own century's, with the terms a claim reads", () => {
+    // A drawn world: each state's program and its amounts are what its century's sessions left
+    // (owner, Dec 7, 2026: "No real figures in my game"), so a state may open with none.
+    const seed = createHash("sha256")
+      .update(`jobs-programs:${Date.now()}`)
+      .digest("hex");
+    const start = gameStartDate();
+    setCenturyOpening(seed, start);
+    let withProgram = 0;
+    for (const stateKey of placeStateKeys()) {
+      const where = `${stateKey}, seed ${seed}`;
+      const rows = stateOpeningLawRows(stateKey, start, seed).filter(
+        (r) => r.level === "state" && r.jurisdiction === stateKey,
+      );
+      const program = rows.find((r) => r.series === "unemployment-insurance");
+      const maximum = rows.find(
+        (r) => r.series === "unemployment-weekly-maximum",
+      );
+      if (!program) {
+        // No program: no maximum either, and a claim there reads no program.
+        expect(maximum, where).toBeUndefined();
+        continue;
+      }
+      withProgram += 1;
+      expect(program.value, where).toBe(1);
+      expect(program.terms?.hasProgram, where).toBe(true);
+      expect(program.terms?.maxWeeks, where).toBeGreaterThan(0);
+      expect(maximum?.value, where).toBeGreaterThan(0);
       expect(
-        list.find((r) => r.series === "unemployment-weekly-maximum")?.value,
+        (program.terms?.centuryRecordIds as string[] | undefined)?.length,
+        where,
       ).toBeGreaterThan(0);
     }
-    expect(rows.filter((r) => r.terms.hasProgram === true)).toHaveLength(53);
+    console.info(
+      `jobless programs on day one, seed ${seed}: ${withProgram} of ${placeStateKeys().length} states`,
+    );
   });
 });
 

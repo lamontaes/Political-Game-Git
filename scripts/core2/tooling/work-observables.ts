@@ -7,7 +7,7 @@ import {
   daysBetween,
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
-import reference from "../../../src/core2/data/time-use-reference.json" with { type: "json" };
+import reference from "../../../data/research/core/time-use-reference.json" with { type: "json" };
 import configJson from "./work-observables.json" with { type: "json" };
 import {
   parameter,

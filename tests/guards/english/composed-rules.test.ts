@@ -14,7 +14,7 @@ import {
   type ComposedSample,
   type ComposedText,
 } from "../../../src/english/composed-text";
-import type { LineRulesFile } from "../../../src/english/line-rules";
+import type { LineRulesFile } from "../../../scripts/english/line-rules";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
 import checksData from "../../../data/english/composed-checks.json";
 import baseline from "./composed-baseline.json";

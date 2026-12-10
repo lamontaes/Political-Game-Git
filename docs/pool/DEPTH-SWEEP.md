@@ -18,7 +18,7 @@ So every live pool item gets one test, and an item that fails it is dropped. Thi
 - money or events in his own household and circle;
 - the game running: it opens, it does not crash, a year takes under two minutes, a skip takes seconds.
 
-"The golden path" is in `AGENTS.md`. "Something he has ruled" is a ruling in `docs/coordination/OWNER-DECISIONS.md`, `docs/coordination/prior-rulings/`, `docs/play-first/LAW.md`, the Oct 10 scope calls in `docs/ROADMAP.md`, or a system of The Political Process (`docs/roadmap/political-process-baseline.md`).
+"The golden path" is in `AGENTS.md`. "Something he has ruled" is a ruling in `docs/coordination/OWNER-DECISIONS.md`, `docs/coordination/prior-rulings/` (removed), `docs/play-first/LAW.md`, the Oct 10 scope calls in `docs/ROADMAP.md`, or a system of The Political Process (`docs/roadmap/political-process-baseline.md`).
 
 ## The three answers
 

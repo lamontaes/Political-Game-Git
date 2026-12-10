@@ -1,6 +1,6 @@
 {
   "schema": "english-calibration/1",
-  "note": "Weights only. No scenario text, no scene script, no if-this-town-then-that. No weight here is a grade of a line: a line plays or it does not (the ledger and data/english/pulled.json). The engine reads these when it chooses and arranges pieces (src/english/calibration.ts); scripts/dialogue-batch/apply-grades.ts folds the owner's bench grades of trait fit, length and naturalness in. An empty table changes nothing.",
+  "note": "Weights only. No scenario text, no scene script, no if-this-town-then-that. No weight here is a grade of a line: a line he failed is deleted from its bank or changed, never filtered in play (owner, Dec 2). The engine reads these when it chooses and arranges pieces (src/english/calibration.ts); scripts/dialogue-batch/apply-grades.ts folds the owner's bench grades of trait fit, length and naturalness in. An empty table changes nothing.",
   "parameters": {
     "step": {
       "value": 0.1,

@@ -14,7 +14,7 @@ the repository's behavior. `coverage-report.md` and `README.md` are ignored
 alongside their four siblings, the tripwire reads the tracked
 `coverage-counts.json`, and the on-disk comparison defect described at the end
 is fixed. The analysis below is kept as written, as the reasoning behind the
-change rather than a pending decision. `docs/dehardwire/census.json` is
+change rather than a pending decision. `docs/dehardwire/census.json` (removed) is
 untouched and is still the easier case it is described as here.
 
 `docs/prose-inventory/coverage-report.md` conflicted on essentially every base
@@ -84,15 +84,15 @@ test reading a file that may be absent or — see below — may belong to anothe
 branch entirely, so the "a stale report still fails" guarantee becomes a
 coin flip nobody would notice losing.
 
-## The same disease, and the easier case: `docs/dehardwire/census.json`
+## The same disease, and the easier case: `docs/dehardwire/census.json` (removed)
 
-`coverage-report.md` is not alone. `docs/dehardwire/census.json` conflicted on
+`coverage-report.md` is not alone. `docs/dehardwire/census.json` (removed) conflicted on
 three of one lane's six merges on the same night, and this lane hit it too. The
 recommendation above should be read as covering the class rather than the one
 file — but the two are not the same case, and the difference decides how
 confidently to act.
 
-The census has **no tripwire at all**. `src/presentation/dehardwire-census.test.ts`
+The census has **no tripwire at all**. `src/presentation/dehardwire-census.test.ts` (removed)
 touches it twice and neither case reads the committed bytes:
 
 - the first runs `scripts/dehardwire-census.mjs --check`, which recomputes the

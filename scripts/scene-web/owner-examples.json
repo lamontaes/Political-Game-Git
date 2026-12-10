@@ -444,7 +444,7 @@
     "title": "Romance without a prompt",
     "date": "Sept",
     "quote": "Romance progresses naturally from time spent together (shared places, repeated meetings, conversations)... no prompt, no dice.",
-    "source": "`prior-rulings/people.md:14`",
+    "source": "`OWNER-DECISIONS.md` (earlier rulings: people)",
     "kind": "scene",
     "types": ["date"],
     "why": "date on started-dating; no time-together romance cause"
@@ -744,7 +744,7 @@
     "title": "Election night with your real people",
     "date": "Oct 6",
     "quote": "election night is a played scene with your real people, precinct by precinct, crowd behind sized by turnout.",
-    "source": "PR-elections:19, `prior-rulings/press.md:15`",
+    "source": "PR-elections:19, `OWNER-DECISIONS.md` (earlier rulings: press)",
     "kind": "scene",
     "types": ["race-won", "race-lost"],
     "why": "candidate, supporters, family roles on election-result"
@@ -1054,7 +1054,7 @@
     "title": "Corruption caught by people turning",
     "date": "Oct 5",
     "quote": "caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll.",
-    "source": "`prior-rulings/press.md:27`",
+    "source": "`OWNER-DECISIONS.md` (earlier rulings: press)",
     "kind": "scene",
     "types": ["scandal"],
     "why": "scandal on press.exposed; detection by investigation not bound"
@@ -1064,7 +1064,7 @@
     "title": "Judge plays cases as scenes",
     "date": "",
     "quote": "Judge play: cases as scenes, rule within law and philosophy, appealed, reported, remembered.",
-    "source": "`prior-rulings/justice-officials-population.md:31`",
+    "source": "`OWNER-DECISIONS.md` (earlier rulings: justice-officials-population)",
     "kind": "scene",
     "types": [],
     "why": "no judge type"
@@ -1074,7 +1074,7 @@
     "title": "Epidemic closes the schools",
     "date": "Sept",
     "quote": "named people you know get sick, and officials decide whether schools close.",
-    "source": "`prior-rulings/people.md:74`",
+    "source": "`OWNER-DECISIONS.md` (earlier rulings: people)",
     "kind": "scene",
     "types": [],
     "why": "no school-closure type"

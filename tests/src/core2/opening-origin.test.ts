@@ -1,8 +1,9 @@
 /**
  * Origin on the person's record (owner's playtest, Nov 8: "I'm Mexican and my
  * son is white"): a household shares one, kin take a relative's, a newborn a
- * parent's, and the faces read it. A place drawn from all 56; set
- * GOLDEN_PATH_SEED to reproduce a run.
+ * parent's, and the faces read it. The shares are the town's own century's in
+ * this world (town-century.ts), never a published table. Places drawn from
+ * all 56; set GOLDEN_PATH_SEED to reproduce a run.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -18,20 +19,34 @@ import {
   originShares,
   originSharesWithBasis,
 } from "../../../src/core2/opening-origin";
-import { PLACE_RACE_ORIGIN_ROWS } from "../../../src/core2/place-race-origin.generated";
+import { corePlaceByKey } from "../../../src/core2/place-lookup";
+import { placeStateKey } from "../../../src/core2/place-map";
+import { townCentury } from "../../../src/core2/town-century";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
-it("a state's origin shares sum to one and a quantile reads them in order", () => {
-  for (const key of ["US-KY", "US-NM", "US-HI", "US-GU"]) {
-    const shares = originShares(key);
-    expect(shares.reduce((n, [, s]) => n + s, 0)).toBeCloseTo(1, 6);
-    expect(ORIGINS).toContain(originAt(key, 0.5));
+/** A drawn town of all 56 that the map holds by its Census place id. */
+const isTown = (key: string) =>
+  /^\d{7}$/.test(corePlaceByKey(key)?.sourceGeoid ?? "");
+
+it(`a state's origin shares sum to one and a quantile reads them in order (seed ${seed})`, () => {
+  for (let draw = 0; draw < 4; draw += 1) {
+    const key = drawPlace(seed, `origin-state:${draw}`).state;
+    const shares = originShares(key, seed);
+    expect(
+      shares.reduce((n, [, s]) => n + s, 0),
+      key,
+    ).toBeCloseTo(1, 6);
+    // The quantile walks the shares in their order: each origin with a share
+    // is read at the middle of its own stretch.
+    let below = 0;
+    for (const [origin, share] of shares) {
+      if (share > 0)
+        expect(originAt(key, seed, below + share / 2), key).toBe(origin);
+      below += share;
+    }
+    expect(ORIGINS).toContain(originAt(key, seed, 0.5));
   }
-  // New Mexico's adults are mostly Hispanic or white; Hawaii's mostly Asian.
-  expect(originAt("US-NM", 0.5)).toBe("hispanic");
-  const hawaii = new Map(originShares("US-HI"));
-  expect(hawaii.get("asian")!).toBeGreaterThan(hawaii.get("white")!);
 });
 
 it("a child takes one of the parents' origins, the same every time", () => {
@@ -85,79 +100,87 @@ it(`every household shares one origin and kin take a relative's (seed ${seed})`,
   expect(checked, where).toBeGreaterThan(0);
 }, 120_000);
 
-// Pinned places (from the committed 2020 place rows, all 50 states, DC and
-// Puerto Rico): Ahoskie NC, where most residents are Black while the state's
-// adults are mostly white; Charlotte NC; Laredo TX, mostly Hispanic in a state
-// where they are not; Kahului HI, mostly Asian or mixed. A key with no row (or
-// a territory the set lacks) falls back.
-const AHOSKIE = "3700500";
-const CHARLOTTE = "3712000";
-const LAREDO = "4841464";
-const NO_ROW = "no-such-place";
-
-it("a town with a row draws from its own residents; one without falls back, and says so", () => {
-  const rowOf = (geoid: string) =>
-    PLACE_RACE_ORIGIN_ROWS.split(";")
-      .find((row) => row.startsWith(`${geoid}:`))!
-      .split(":")[1]!
-      .split(",")
-      .map(Number);
-  for (const geoid of [AHOSKIE, CHARLOTTE, LAREDO]) {
-    const counts = rowOf(geoid);
-    const total = counts.reduce((n, v) => n + v, 0);
-    const own = originSharesWithBasis(
-      geoid.startsWith("48") ? "US-TX" : "US-NC",
-      geoid,
-    );
-    expect(own.basis).toBe("place");
-    expect(own.shares.reduce((n, [, s]) => n + s, 0)).toBeCloseTo(1, 9);
-    const byOrigin = new Map(own.shares);
-    expect(byOrigin.get("white")!).toBeCloseTo(counts[0]! / total, 9);
-    expect(byOrigin.get("black")!).toBeCloseTo(counts[2]! / total, 9);
-    expect(byOrigin.get("other")!).toBeCloseTo(counts[4]! / total, 9);
+it(`a town draws from its own century's people; a place that is no town falls back to its state's towns, and says so (seed ${seed})`, () => {
+  for (let draw = 0; draw < 3; draw += 1) {
+    const place = drawPlace(seed, `origin-town:${draw}`, isTown);
+    const geoid = corePlaceByKey(place.key)!.sourceGeoid!;
+    const where = `${place.name} (${place.key}), seed ${seed}`;
+    const own = originSharesWithBasis(place.state, seed, place.key);
+    expect(own.basis, where).toBe("place");
+    expect(
+      own.shares.reduce((n, [, s]) => n + s, 0),
+      where,
+    ).toBeCloseTo(1, 9);
+    expect(
+      own.shares.map(([, s]) => s),
+      where,
+    ).toEqual(townCentury(geoid, seed).originShares);
+    expect(own.shares.map(([o]) => o)).toEqual([...ORIGINS]);
+    // Another world's century grows the same town's people its own way.
+    expect(
+      originShares(place.state, `${seed}:other`, place.key),
+      where,
+    ).not.toEqual(own.shares);
+    const fallback = originSharesWithBasis(place.state, seed, "no-such-place");
+    expect(fallback.basis, where).toBe("state");
+    expect(fallback.shares, where).toEqual(originShares(place.state, seed));
   }
-  const state = new Map(originSharesWithBasis("US-NC").shares);
-  const town = new Map(originSharesWithBasis("US-NC", AHOSKIE).shares);
-  expect(town.get("black")!).toBeGreaterThan(state.get("black")! + 0.3);
-  expect(originAt("US-NC", 0.5, AHOSKIE)).toBe("black");
-  const texas = new Map(originSharesWithBasis("US-TX").shares);
-  const laredo = new Map(originSharesWithBasis("US-TX", LAREDO).shares);
-  expect(laredo.get("hispanic")!).toBeGreaterThan(
-    texas.get("hispanic")! + 0.25,
-  );
-  expect(originSharesWithBasis("US-VT", NO_ROW).basis).toBe("state");
-  // The survey has no row for Guam, so its fallback is the nation's, said so.
-  expect(originSharesWithBasis("US-GU", "territory:none").basis).toBe(
-    "national",
-  );
-  expect(originShares("US-VT", NO_ROW)).toEqual(originShares("US-VT"));
 });
 
-for (const [geoid, state, group, floor, seedName] of [
-  [AHOSKIE, "US-NC", "black", 0.45, "origin-town-pin-a"],
-  [LAREDO, "US-TX", "hispanic", 0.7, "origin-town-pin-b"],
-] as const)
-  it(`households in a pinned town follow the town's own ${group} share, not the state's (${geoid})`, () => {
-    setBookkeeping(false);
-    const own = new Map(originSharesWithBasis(state, geoid).shares);
-    const { core } = buildBenchWorld(seedName, gameStartDate(), {
-      twoLevel: true,
-      placeKey: geoid,
-    });
-    const counts = new Map<string, number>();
-    let homes = 0;
-    for (const home of core.households.values()) {
-      const origin = core.people.get(home.memberIds[0]!)?.looks?.origin;
-      if (!origin) continue;
-      homes += 1;
-      counts.set(origin, (counts.get(origin) ?? 0) + 1);
+it(`households in a drawn town follow the town's own share, not the state's (seed ${seed})`, () => {
+  setBookkeeping(false);
+  // A town whose own share of some origin stands well apart from its
+  // state's, read before any world is built; each one passed over is named.
+  const passed: string[] = [];
+  let found:
+    | {
+        place: ReturnType<typeof drawPlace>;
+        group: string;
+        target: number;
+        state: number;
+      }
+    | undefined;
+  for (let draw = 0; draw < 40 && !found; draw += 1) {
+    const place = drawPlace(seed, `origin-town-share:${draw}`, isTown);
+    const worldSeed = place.seed;
+    const own = new Map(originShares(place.state, worldSeed, place.key));
+    const state = new Map(originShares(place.state, worldSeed));
+    const [group, gap] = ORIGINS.map(
+      (o) => [o, own.get(o)! - state.get(o)!] as const,
+    ).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]!;
+    if (Math.abs(gap) < 0.2) {
+      passed.push(`${place.name} (${place.key}): ${group} ${gap.toFixed(3)}`);
+      continue;
     }
-    expect(homes).toBeGreaterThan(20);
-    const share = (counts.get(group) ?? 0) / homes;
-    const target = own.get(group)!;
-    // Within sampling of the town's own share (three sigma), and well above
-    // the state's.
-    const sigma = Math.sqrt((target * (1 - target)) / homes);
-    expect(Math.abs(share - target)).toBeLessThan(3 * sigma + 0.02);
-    expect(share).toBeGreaterThan(floor);
-  }, 120_000);
+    found = { place, group, target: own.get(group)!, state: state.get(group)! };
+  }
+  if (!found)
+    throw new Error(
+      `no drawn town's origin stood 0.2 apart from its state's (seed ${seed}); passed over ${passed.join("; ")}`,
+    );
+  const { place, group, target, state } = found;
+  const where = `${place.name} (${place.key}), run seed ${seed}, world seed ${place.seed}, ${group} town ${target.toFixed(3)} state ${state.toFixed(3)}`;
+  const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+    twoLevel: true,
+    placeKey: place.key,
+  });
+  expect(placeStateKey(place.key), where).toBe(place.state);
+  const counts = new Map<string, number>();
+  let homes = 0;
+  for (const home of core.households.values()) {
+    const origin = core.people.get(home.memberIds[0]!)?.looks?.origin;
+    if (!origin) continue;
+    homes += 1;
+    counts.set(origin, (counts.get(origin) ?? 0) + 1);
+  }
+  expect(homes, where).toBeGreaterThan(20);
+  const share = (counts.get(group) ?? 0) / homes;
+  // Within sampling of the town's own share (three sigma), and on the
+  // town's side of the state's.
+  const sigma = Math.sqrt((target * (1 - target)) / homes);
+  expect(Math.abs(share - target), where).toBeLessThan(3 * sigma + 0.02);
+  expect(Math.abs(share - target), where).toBeLessThan(Math.abs(share - state));
+  process.stdout.write(
+    `origin: ${where}: ${homes} homes, ${group} share ${share.toFixed(3)}; passed over ${passed.join("; ") || "none"}\n`,
+  );
+}, 120_000);

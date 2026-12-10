@@ -11,7 +11,6 @@ import { generatedOpening } from "../../../src/core2/generated-world";
 import { collapseToTwoLevels, fullPeople } from "../../../src/core2/residents";
 import { representativeSample } from "../../../src/core2/representative-sample";
 import { countedMoves } from "../../../src/core2/modules/counted-moves";
-import placeCitizenship from "../../../src/core2/data/place-citizenship-2024.json" with { type: "json" };
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import {
   rerateCountedRetirement,
@@ -25,6 +24,7 @@ import {
 } from "../../../src/core2/state";
 import { countedResidents } from "../../../src/core2/electorate";
 import { citizenShareOf } from "../../../src/core2/electorate-places";
+import { townCentury } from "../../../src/core2/town-century";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { addDays } from "../../../src/core2/kernel/dates";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -515,8 +515,8 @@ describe(`two-level population in ${place.name} (seed ${seed})`, () => {
           row.placeId === town &&
           start - Number(row.birthDate.slice(0, 4)) >= 18,
       ).length;
-    // Counted votes stand for the town's citizens: the place's ACS share of
-    // adults, blended with its state's.
+    // Counted votes stand for the town's citizens: its adults' citizen share,
+    // as its own century left it (town-century.ts).
     const usps =
       corePlaceByKey(two.placeMetadata!.placeKey!)?.stateJurisdictionKey?.slice(
         3,
@@ -524,13 +524,9 @@ describe(`two-level population in ${place.name} (seed ${seed})`, () => {
     const share = citizenShareOf(two.placeMetadata!.placeKey!, usps, two.seed);
     expect(share).toBeGreaterThan(0);
     expect(share).toBeLessThanOrEqual(1);
-    const citizens = (
-      placeCitizenship.byPlace as unknown as Record<string, [number, number]>
-    )[two.placeMetadata!.placeKey!];
-    if (citizens)
-      expect(share).toBeGreaterThan(
-        Math.min(0.75, (0.8 * citizens[0]) / citizens[1]),
-      );
+    const geoid = corePlaceByKey(two.placeMetadata!.placeKey!)?.sourceGeoid;
+    if (geoid && /^\d{7}$/.test(geoid))
+      expect(share).toBe(townCentury(geoid, two.seed).adultCitizenShare);
     const record = two.residents!.households.find(
       (row) =>
         row.household.placeId === town &&
