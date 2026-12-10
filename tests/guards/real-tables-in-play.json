@@ -108,6 +108,11 @@
       "why": "Which county row offices exist and are elected in each state."
     },
     {
+      "table": "data/research/health/chronic-condition-pack-2026.json",
+      "kind": "strength",
+      "why": "Fitted strengths only: how strongly age, income and the years lived move each condition (strengthPerYear, the age and income loadings). The survey prevalence they were fitted to is not stored, and the severity grade shares are the Ruling 39 game calibration."
+    },
+    {
       "table": "data/research/housing/eviction-steps-2026.json",
       "kind": "law",
       "why": "Statutory notice, cure, grace, hearing and appeal days."
@@ -305,21 +310,15 @@
       "why": "budget-stakes and country-law draw each world's state stake around the published FY2024 amounts."
     },
     {
-      "table": "data/research/health/chronic-condition-pack-2026.json",
-      "kind": "mixed",
-      "deletedBy": null,
-      "why": "Age and income loadings are strengths; strengthPerYear (fit to NHIS prevalence) and grade shares are real levels."
-    },
-    {
       "table": "data/research/justice/time-to-disposition-2026.json",
       "kind": "figure",
-      "deletedBy": null,
+      "deletedBy": "#11666",
       "why": "justice-law reads court medians as how long the world's cases take."
     },
     {
       "table": "data/research/justice/ussc-federal-sentencing-fy2025.json",
       "kind": "figure",
-      "deletedBy": null,
+      "deletedBy": "#11666",
       "why": "federal-courts sizes monthly federal cases from real USSC counts and means."
     },
     {
@@ -433,7 +432,7 @@
     {
       "table": "data/research/outcome-web/links.json",
       "kind": "mixed",
-      "deletedBy": null,
+      "deletedBy": "#11659",
       "why": "Link sizes are strengths; threshold points (a wage ratio, rent-burden shares) are real levels."
     },
     {
