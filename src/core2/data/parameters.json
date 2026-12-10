@@ -6885,37 +6885,37 @@
     }
   },
   "schoolMathPull": {
-    "value": 0.09951,
+    "value": 0.11914,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "A grade 8 student's pull toward scoring at NAEP Proficient in math, for a student of standing zero (school-outcomes.ts studentsByPlace standing: attendance at weight one plus the study traits); their own standing moves it on the log scale (schoolPassLogPerStanding) and their chance is one less e to the minus the pull (schoolPassShare). The cohort's mean chance is the place's own level, spread over the income fifths by the researched gradient. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 8 cohort on its opening day with the attendance fallback, so the worlds' equal-weighted mean lands near the median of the states' published NAEP 2024 grade 8 math shares (26.2 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
+    "citation": "A grade 8 student's pull toward scoring at NAEP Proficient in math, for a student of standing zero (school-outcomes.ts studentsByPlace standing: attendance at weight one plus the study traits); their own standing moves it on the log scale (schoolPassLogPerStanding) and their chance is one less e to the minus the pull (schoolPassShare). The cohort's mean chance is the place's own level, spread over the income fifths by the researched gradient. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 8 cohort on its opening day with the attendance where none is recorded (schoolAttendanceNoneRecorded), so the worlds' equal-weighted mean lands near the median of the states' published NAEP 2024 grade 8 math shares (26.2 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
     "spread": {
-      "low": 0.08,
-      "high": 0.12,
+      "low": 0.096,
+      "high": 0.144,
       "unit": "pull (one less e to the minus pull is the share)",
       "citation": "The fitted value widened by the fit's spread over the drawn worlds (fitting each place id as its own place gives 0.1012); the drawn worlds read 15 to 35 percent at the fitted value."
     }
   },
   "schoolReadingPull": {
-    "value": 0.1111,
+    "value": 0.13301,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "A grade 8 student's pull toward scoring at NAEP Proficient in reading, in the same form as schoolMathPull. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 8 cohort on its opening day with the attendance fallback, so the worlds' equal-weighted mean lands near the median of the states' published NAEP 2024 grade 8 reading shares (28.6 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
+    "citation": "A grade 8 student's pull toward scoring at NAEP Proficient in reading, in the same form as schoolMathPull. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 8 cohort on its opening day with the attendance where none is recorded (schoolAttendanceNoneRecorded), so the worlds' equal-weighted mean lands near the median of the states' published NAEP 2024 grade 8 reading shares (28.6 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
     "spread": {
-      "low": 0.09,
-      "high": 0.13,
+      "low": 0.108,
+      "high": 0.156,
       "unit": "pull (one less e to the minus pull is the share)",
       "citation": "As schoolMathPull; the drawn worlds read 17 to 38 percent at the fitted value."
     }
   },
   "schoolGraduationPull": {
-    "value": 0.7425,
+    "value": 0.88893,
     "role": "coefficient",
     "tag": "ESTIMATED",
-    "citation": "A senior's pull toward graduating on time with the four-year cohort, in the same form as schoolMathPull. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 12 cohort on its opening day with the attendance fallback, so the worlds' equal-weighted mean lands near the median of the states' published four-year adjusted cohort graduation rates (NCES Digest 2023 Table 219.46, 86 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
+    "citation": "A senior's pull toward graduating on time with the four-year cohort, in the same form as schoolMathPull. Fitted Dec 9, 2026 over the students of 16 drawn worlds (drawPlace seeds school-fit:0 to school-fit:15, all 56 places eligible; Ellendale DE, Washington DC twice, Winterport ME, Carolina PR, Edgemoor DE, Mars Hill ME, North Santee SC, Black Mountain NC, Bridgewater Town MA, Admire KS, Collins MS, Martin MI, Ormsby MN, Brandermill VA, Wamsutter WY), each world's grade 12 cohort on its opening day with the attendance where none is recorded (schoolAttendanceNoneRecorded), so the worlds' equal-weighted mean lands near the median of the states' published four-year adjusted cohort graduation rates (NCES Digest 2023 Table 219.46, 86 percent). That level is a band in tests/src/core2/school-from-causes.test.ts and is not stored or read in play; the place-to-place spread (one world's share swings by about 6 points) is the worlds' own.",
     "spread": {
-      "low": 0.68,
-      "high": 0.81,
+      "low": 0.814,
+      "high": 0.97,
       "unit": "pull (one less e to the minus pull is the share)",
       "citation": "As schoolMathPull; the drawn worlds read 71 to 94 percent at the fitted value."
     }
@@ -6932,6 +6932,11 @@
       "unit": "log pull per unit of standing",
       "citation": "As collegeEnrollmentLogPerStanding."
     }
+  },
+  "schoolAttendanceNoneRecorded": {
+    "value": 0.85,
+    "tag": "ESTIMATED",
+    "citation": "The share of school days a student is taken to attend where no attendance is recorded: a counted student in a place with no full students of school age, and every student on the opening day before any school day is played. Measured Dec 10, 2026 from the game's own played springs, not a published figure: the mean share of school days the full students aged 5 to 17 attended from the opening to June 1 in four drawn worlds (Wakeman OH 0.82, Mayville MI 0.85, Odessa FL 0.83, Falmouth Foreside ME 0.92; drawPlace seeds outcome-web-seven 62e2c64b5c72b40d and school-attendance 9284f84472d58a38:0 to :2). The school pulls schoolMathPull, schoolReadingPull and schoolGraduationPull were fitted at this value, so the opening level and a played year's level read the same attendance."
   },
   "disasterStatutoryFederalShare": {
     "value": 0.75,

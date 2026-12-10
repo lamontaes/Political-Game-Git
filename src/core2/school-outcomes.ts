@@ -227,15 +227,21 @@ export function studentsByPlace(
     attended: number | undefined;
     movedIn: string | undefined;
   }[] = [];
+  const firstAge = api.parameter("openingSchoolAgeFirst");
+  const lastAge = api.parameter("openingSchoolAgeLast");
   for (const person of core.people.values()) {
     if (!person.alive || inactive.has(person.tier)) continue;
-    if (ageOn(person.birthDate, sept) !== age) continue;
+    const old = ageOn(person.birthDate, sept);
+    if (old < firstAge || old > lastAge) continue;
     const attended = attendance(person.id);
+    // The place's full students of every grade: a grade holds too few full
+    // people to stand for the counted ones (three seniors for a hundred).
     if (attended !== undefined)
       fullShares.set(person.placeId, [
         ...(fullShares.get(person.placeId) ?? []),
         attended,
       ]);
+    if (old !== age) continue;
     fullStudents.push({
       placeId: person.placeId,
       id: person.id,
@@ -247,13 +253,14 @@ export function studentsByPlace(
   }
   // stopgapId: SG-SCHOOL-counted-attendance (a counted student, and a full
   // one with no attendance record yet, attends as the same place's full
-  // students do on average; every day where none is recorded)
+  // students of every grade do on average; where none is recorded, as the
+  // world's full students do in a played spring)
   api.stopgap("SG-SCHOOL-counted-attendance");
   const meanAttendance = (placeId: string) => {
     const shares = fullShares.get(placeId);
     return shares?.length
       ? shares.reduce((n, v) => n + v, 0) / shares.length
-      : api.parameter("one");
+      : api.parameter("schoolAttendanceNoneRecorded");
   };
   for (const s of fullStudents)
     add(s.placeId, {

@@ -296,7 +296,7 @@
       "fold": "december",
       "traceInputs": [],
       "web": {
-        "record": "public-safety months.lowLevelRatePer1000 (minor arrests per 1,000 residents a year: each category's strength times the police hours the town's lines paid that month times the town's minor-offending weight per resident; the opening month's row holds the rate the opening officers' hours make)",
+        "record": "public-safety months.lowLevelRatePer1000 (minor arrests per 1,000 residents a year: each category's strength times the police hours the town's lines paid that month times the town's minor-offending weight per resident; the opening month's row holds the rate the line's officers make at the staff's hours a head)",
         "module": "core2-public-safety-v1",
         "table": "months",
         "field": "lowLevelRatePer1000",

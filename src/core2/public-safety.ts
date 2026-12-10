@@ -777,9 +777,12 @@ function officersPer1000(
 /**
  * The opening month's row: the town's police stand at the officers its own
  * police line employs, and the minor arrests run at the rate those officers'
- * paid hours make over the town's people (lowLevelStreams), though none has
- * been made yet. The outcome web reads this as the level every later change
- * is measured from.
+ * hours make over the town's people (lowLevelStreams), though none has been
+ * made yet. The hours are the line's officers at the staff's own hours a
+ * head, as officersPer1000 reads the line and not the staff: a department
+ * still hiring up to its line in a world's opening months is not read as
+ * police too few to arrest anyone. The outcome web reads this as the level
+ * every later change is measured from.
  */
 export function openingSafetyMonth(api: CoreAPI): void {
   if (!api.state.modules.has(LAWS_MODULE_ID)) return;
@@ -789,9 +792,13 @@ export function openingSafetyMonth(api: CoreAPI): void {
   const patrol =
     patrolMonth(api, chain.townPlaceId, month) ??
     patrolToday(api, chain.townPlaceId);
+  const staff = patrol?.staff ?? 0;
   const opening: Tally = {
     arrests: 0,
-    patrolHours: fundedPoliceHours(patrol),
+    patrolHours:
+      staff > 0
+        ? (fundedPoliceHours(patrol) * authorizedOfficers(patrol)) / staff
+        : 0,
     patrolRecordId: patrol?.id ?? "",
     hoursPerReport: 0,
     lowLevelArrests: 0,
