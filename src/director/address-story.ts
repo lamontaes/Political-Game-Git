@@ -22,8 +22,7 @@
  * share a skeleton. The story with the highest weight times amount is the
  * address's; a tie goes by the story's name, and with none the address takes
  * the kind row's own order (`steady`). No roll. It holds no sentence: the
- * opening-speech bank's `story-open` and `story-turn` pieces of the story's
- * topic say it.
+ * outline planner's story pieces (data/english/parts/outline*.json) say it.
  */
 import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";

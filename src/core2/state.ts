@@ -8,7 +8,6 @@ import { initialPersonState } from "./person-state";
 import {
   CLOSENESS,
   lastMetOnRow,
-  openingClosenessHours,
   sharedHoursBetween,
   temperedHours,
   tieAfter,
@@ -54,6 +53,7 @@ import {
   recordDiscretionaryTime,
   recordOfficeTime,
   rehourNamedJob,
+  reweekNamedJob,
 } from "./work-state";
 import {
   admitWorkAttendanceOwner,
@@ -116,7 +116,7 @@ import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { moveLivingShare } from "./cost-of-living";
 import { CORE_API_VERSION, CORE_SCHEMA_VERSION, DEFAULT_DATA } from "./data";
 import { parameter, parameterValues } from "./parameters";
-import { openingTiesOf } from "./opening-ties";
+import { openingClosenessHours, openingTiesOf } from "./opening-ties";
 import {
   isExplicitlyControlledPersonV1,
   prepareControlledActTraceV1,
@@ -2041,6 +2041,18 @@ export function coreAPI(core: CoreState): CoreAPI {
         throw new Error(`No recorded job to change the hours of: ${jobId}`);
       }
       rehourNamedJob(core, api, jobId, hoursDaily, source);
+    },
+    reweekJob(jobId, week, source) {
+      makeIsoDate(source.asOf);
+      if (source.asOf > core.date)
+        throw new Error("A week change cannot cite a later source.");
+      reweekNamedJob(
+        core,
+        api,
+        jobId,
+        { ...week, anchorDate: makeIsoDate(week.anchorDate) },
+        source,
+      );
     },
     addOrganization(row) {
       if (

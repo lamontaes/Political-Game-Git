@@ -1605,7 +1605,7 @@
     },
     "us-policy-positions:labor-workforce.right-to-work": {
       "about": "right-to-work rules",
-      "said": "right-to-work",
+      "said": "making union dues optional",
       "to": "ban required union dues",
       "for": "ban required union dues",
       "against": "say no to right-to-work rules",
@@ -3038,7 +3038,7 @@
     },
     "us-policy-positions:government-operations.broaden-local-authority": {
       "about": "more local government power",
-      "said": "local control",
+      "said": "home rule",
       "to": "give local governments more authority",
       "for": "give local governments more authority",
       "against": "say no to more local government power",
@@ -3717,11 +3717,11 @@
       "again": "the higher top income tax rate"
     },
     "us-federal-positions:monetary-financial.cap-consumer-loan-interest": {
-      "about": "a cap on consumer loan interest",
+      "about": "a limit on what lenders can charge",
       "said": "interest rates on loans",
-      "to": "cap the interest on consumer loans",
-      "for": "cap the interest on consumer loans",
-      "against": "say no to a cap on consumer loan interest",
+      "to": "limit what lenders can charge",
+      "for": "limit what lenders can charge",
+      "against": "say no to a limit on what lenders can charge",
       "today": {
         "without": {
           "for": "There is no national cap on the interest a lender can charge.",
@@ -3760,7 +3760,7 @@
           ]
         }
       },
-      "law": "the cap on consumer loan interest",
+      "law": "the limit on what lenders can charge",
       "principles": {
         "for": [1, 2, 3, 4],
         "against": [1, 2]
@@ -4994,7 +4994,7 @@
     },
     "budget-line:naturalResources": {
       "about": "more spending on land and water",
-      "said": "spending on land and water",
+      "said": "land and water protection",
       "to": "do more to care for our creeks and woods",
       "for": "do more to care for our creeks and woods",
       "against": "leave the care of the land to the people who own it",
@@ -5187,7 +5187,7 @@
     },
     "budget-line:welfareAndMedicaid": {
       "about": "more assistance spending",
-      "said": "assistance spending",
+      "said": "help for families in need",
       "to": "get families in need what they qualify for sooner",
       "for": "get families in need what they qualify for sooner",
       "against": "tie more of our aid to getting back to work",

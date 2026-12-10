@@ -11,35 +11,52 @@
       "tag": "SOURCED",
       "citation": "A billing month of jail days."
     },
-    "clearedAssault": {
-      "value": 0.523,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Aggravated assault 52.3 percent."
-    },
-    "clearedRobbery": {
-      "value": 0.305,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Robbery 30.5 percent."
-    },
-    "clearedBurglary": {
-      "value": 0.138,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Burglary 13.8 percent."
-    },
-    "clearedProperty": {
-      "value": 0.174,
-      "tag": "SOURCED",
-      "citation": "FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means). Larceny-theft 17.4 percent."
-    },
-    "policeServiceElasticity": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "citation": "How far a police line above or below its base moves clearance: a share of the staffing change reaches the arrest rate.",
+    "clearancePerHourPerReportAssault": {
+      "value": 0.003739,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported assault: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
       "spread": {
-        "low": 0.25,
-        "high": 1.0,
-        "unit": "elasticity",
-        "citation": "Checked against the researched police-to-violent-crime link size (-0.34 per unit of officers per 1,000)."
+        "low": 0.001869,
+        "high": 0.007477,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportRobbery": {
+      "value": 0.001838,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported robbery: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.0009188,
+        "high": 0.003675,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportBurglary": {
+      "value": 0.00075,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported burglary: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.000375,
+        "high": 0.0015,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+      }
+    },
+    "clearancePerHourPerReportProperty": {
+      "value": 0.0009655,
+      "tag": "ESTIMATED",
+      "citation": "How strongly police time clears a reported property crime other than burglary: the share cleared is 1 - exp(-strength x patrol hours per reported crime), fitted once to FBI, Crime in the United States 2019, Table 25 (percent of offenses cleared by arrest or exceptional means) at the hours a department with the national staffing (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each) has for each crime reported to it (BJS Criminal Victimization 2024 rates and reported shares, about 198 hours a report). The published clearance shares are a check in tests (tests/src/core2/police-arrests.test.ts), never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own causes: the hours its police lines pay (the patrol engine's month row) against the crimes its people reported that month. A department stretched over more reports clears fewer of each; one with more hours a report clears more.",
+      "spread": {
+        "low": 0.0004827,
+        "high": 0.001931,
+        "unit": "per patrol hour per reported crime",
+        "citation": "Half to double: the hours a report are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
       }
     },
     "serviceFloor": {
@@ -74,286 +91,6 @@
         "high": 0.2,
         "unit": "ratio",
         "citation": "SCF 2019 to 2022 median and mean balances."
-      }
-    },
-    "dangerDetentionShare": {
-      "value": 0.06,
-      "tag": "ESTIMATED",
-      "citation": "Illinois Pretrial Fairness Act first-year detention petitions (Loyola University Chicago Center for Criminal Justice, 2024): detention petitions were filed in roughly one case in ten and granted in most.",
-      "estimatedFrom": "Share of violent-offense adult cases a court detains for danger where money bail has ended.",
-      "spread": {
-        "low": 0.03,
-        "high": 0.12,
-        "unit": "share of violent cases",
-        "citation": "Loyola first-year report, Cook County against collar counties."
-      }
-    },
-    "convictedShare.assault": {
-      "value": 0.45,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Defendants in Large Urban Counties, 2009: 66 percent of felony defendants convicted; lower for assault, where charges are dropped more.",
-      "estimatedFrom": "Share of adult cases ending in conviction across detained and released defendants together.",
-      "spread": {
-        "low": 0.35,
-        "high": 0.55,
-        "unit": "share of cases",
-        "citation": "BJS SCPS 2009 by offense group."
-      }
-    },
-    "convictedShare.robbery": {
-      "value": 0.6,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Defendants in Large Urban Counties, 2009: 66 percent of felony defendants convicted; lower for assault, where charges are dropped more.",
-      "estimatedFrom": "Share of adult cases ending in conviction across detained and released defendants together.",
-      "spread": {
-        "low": 0.5,
-        "high": 0.7,
-        "unit": "share of cases",
-        "citation": "BJS SCPS 2009 by offense group."
-      }
-    },
-    "convictedShare.burglary": {
-      "value": 0.6,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Defendants in Large Urban Counties, 2009: 66 percent of felony defendants convicted; lower for assault, where charges are dropped more.",
-      "estimatedFrom": "Share of adult cases ending in conviction across detained and released defendants together.",
-      "spread": {
-        "low": 0.5,
-        "high": 0.7,
-        "unit": "share of cases",
-        "citation": "BJS SCPS 2009 by offense group."
-      }
-    },
-    "convictedShare.property": {
-      "value": 0.5,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Defendants in Large Urban Counties, 2009: 66 percent of felony defendants convicted; lower for assault, where charges are dropped more.",
-      "estimatedFrom": "Share of adult cases ending in conviction across detained and released defendants together.",
-      "spread": {
-        "low": 0.4,
-        "high": 0.6,
-        "unit": "share of cases",
-        "citation": "BJS SCPS 2009 by offense group."
-      }
-    },
-    "dispositionMonths.assault": {
-      "value": 4,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, State Court Processing Statistics: median time from arrest to adjudication about three months for felonies.",
-      "estimatedFrom": "Months from arrest to the case's end.",
-      "spread": {
-        "low": 3,
-        "high": 6,
-        "unit": "months",
-        "citation": "BJS SCPS median days to adjudication by offense."
-      }
-    },
-    "dispositionMonths.robbery": {
-      "value": 5,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, State Court Processing Statistics: median time from arrest to adjudication about three months for felonies.",
-      "estimatedFrom": "Months from arrest to the case's end.",
-      "spread": {
-        "low": 4,
-        "high": 7,
-        "unit": "months",
-        "citation": "BJS SCPS median days to adjudication by offense."
-      }
-    },
-    "dispositionMonths.burglary": {
-      "value": 3,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, State Court Processing Statistics: median time from arrest to adjudication about three months for felonies.",
-      "estimatedFrom": "Months from arrest to the case's end.",
-      "spread": {
-        "low": 2,
-        "high": 5,
-        "unit": "months",
-        "citation": "BJS SCPS median days to adjudication by offense."
-      }
-    },
-    "dispositionMonths.property": {
-      "value": 2,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, State Court Processing Statistics: median time from arrest to adjudication about three months for felonies.",
-      "estimatedFrom": "Months from arrest to the case's end.",
-      "spread": {
-        "low": 1,
-        "high": 4,
-        "unit": "months",
-        "citation": "BJS SCPS median days to adjudication by offense."
-      }
-    },
-    "incarceratedShare.assault": {
-      "value": 0.6,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 70 percent of convicted felons got jail or prison.",
-      "estimatedFrom": "Share of convictions sentenced to jail or prison.",
-      "spread": {
-        "low": 0.5,
-        "high": 0.7,
-        "unit": "share of convictions",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "prisonShare.assault": {
-      "value": 0.35,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 41 percent of felons to prison, 28 percent to jail.",
-      "estimatedFrom": "Share of incarcerated sentences served in state prison, the rest in county jail.",
-      "spread": {
-        "low": 0.25,
-        "high": 0.45,
-        "unit": "share of incarcerations",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "incarceratedShare.robbery": {
-      "value": 0.85,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 70 percent of convicted felons got jail or prison.",
-      "estimatedFrom": "Share of convictions sentenced to jail or prison.",
-      "spread": {
-        "low": 0.75,
-        "high": 0.95,
-        "unit": "share of convictions",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "prisonShare.robbery": {
-      "value": 0.6,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 41 percent of felons to prison, 28 percent to jail.",
-      "estimatedFrom": "Share of incarcerated sentences served in state prison, the rest in county jail.",
-      "spread": {
-        "low": 0.5,
-        "high": 0.7,
-        "unit": "share of incarcerations",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "incarceratedShare.burglary": {
-      "value": 0.65,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 70 percent of convicted felons got jail or prison.",
-      "estimatedFrom": "Share of convictions sentenced to jail or prison.",
-      "spread": {
-        "low": 0.55,
-        "high": 0.75,
-        "unit": "share of convictions",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "prisonShare.burglary": {
-      "value": 0.4,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 41 percent of felons to prison, 28 percent to jail.",
-      "estimatedFrom": "Share of incarcerated sentences served in state prison, the rest in county jail.",
-      "spread": {
-        "low": 0.3,
-        "high": 0.5,
-        "unit": "share of incarcerations",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "incarceratedShare.property": {
-      "value": 0.45,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 70 percent of convicted felons got jail or prison.",
-      "estimatedFrom": "Share of convictions sentenced to jail or prison.",
-      "spread": {
-        "low": 0.35,
-        "high": 0.55,
-        "unit": "share of convictions",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "prisonShare.property": {
-      "value": 0.2,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: about 41 percent of felons to prison, 28 percent to jail.",
-      "estimatedFrom": "Share of incarcerated sentences served in state prison, the rest in county jail.",
-      "spread": {
-        "low": 0.1,
-        "high": 0.3,
-        "unit": "share of incarcerations",
-        "citation": "BJS felony sentences by offense."
-      }
-    },
-    "convictedShare.lowlevel": {
-      "value": 0.333,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Data on Adjudication of Misdemeanor Offenses: Results from a Feasibility Study (NCJ 305157, November 2022, https://bjs.ojp.gov/media/67951/download), table 8: across the 8 courts with disposition data, a mean of 33.3 percent of misdemeanor cases ended in conviction, 58.0 percent in dismissal and 5.1 percent in deferred adjudication.",
-      "estimatedFrom": "Mean conviction share of misdemeanor dispositions across eight courts; all misdemeanors, not only the six offenses of the low-level class, drug possession included. The study gives dispositions and sentences for all misdemeanors together and none by offense, so drug possession takes the same row as the other five.",
-      "spread": {
-        "low": 0.043,
-        "high": 0.599,
-        "unit": "share of cases",
-        "citation": "BJS NCJ 305157 table 8, the lowest and highest court."
-      }
-    },
-    "dispositionMonths.lowlevel": {
-      "value": 1,
-      "tag": "TUNABLE",
-      "citation": "The shortest the monthly case flow can take to close a case (it closes cases on the sixth of a month). The BJS misdemeanor feasibility study (NCJ 305157) reports no time from arrest to disposition.",
-      "spread": {
-        "low": 1,
-        "high": 3,
-        "unit": "months",
-        "citation": "Checked against the felony months above (2 to 4) and the monthly step; a minor charge is not slower than a felony."
-      }
-    },
-    "incarceratedShare.lowlevel": {
-      "value": 0.5,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Data on Adjudication of Misdemeanor Offenses (NCJ 305157, November 2022), page 11: \"For the remaining five courts, the average percentage of cases resulting in a sentence of imprisonment was 50%, with a range of 16% to 82%\"; probation in 25 percent and a fine in 36 percent.",
-      "estimatedFrom": "Mean share of sentenced misdemeanor cases with a jail term across five courts; all misdemeanors, not only the six offenses of the low-level class, drug possession included. The study gives dispositions and sentences for all misdemeanors together and none by offense, so drug possession takes the same row as the other five.",
-      "spread": {
-        "low": 0.16,
-        "high": 0.82,
-        "unit": "share of convictions",
-        "citation": "BJS NCJ 305157, the lowest and highest of the five courts."
-      }
-    },
-    "prisonShare.lowlevel": {
-      "value": 0,
-      "tag": "SOURCED",
-      "citation": "Bureau of Justice Statistics, Data on Adjudication of Misdemeanor Offenses (NCJ 305157, November 2022): \"BJS defined a misdemeanor as any offense that has a maximum sentence of incarceration between 1 day and 1 year in jail.\" A misdemeanor term is a jail term, never prison."
-    },
-    "jailSentenceDays.lowlevel": {
-      "value": 32,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Jail Inmates in 2022 - Statistical Tables (December 2023, https://bjs.ojp.gov/document/ji22st.pdf): \"persons admitted to jails spent an average of 32 days in custody before release\" (July 2021 to June 2022).",
-      "estimatedFrom": "Average time in jail of everyone admitted, pretrial included, for all offenses; a low-level term is no longer than the average, so this overstates it.",
-      "spread": {
-        "low": 19,
-        "high": 36,
-        "unit": "days",
-        "citation": "BJS Jail Inmates in 2022, average time in jail for females (19 days) and males (36 days)."
-      }
-    },
-    "jailSentenceDays": {
-      "value": 45,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Felony Sentences in State Courts 2006: median jail sentence about six months, served in part; misdemeanor terms shorter.",
-      "estimatedFrom": "Mean jail days served per jail sentence.",
-      "spread": {
-        "low": 30,
-        "high": 120,
-        "unit": "days",
-        "citation": "BJS jail sentence lengths."
-      }
-    },
-    "prisonSentenceDays": {
-      "value": 730,
-      "tag": "ESTIMATED",
-      "citation": "Bureau of Justice Statistics, Time Served in State Prison, 2018: mean about two years served.",
-      "estimatedFrom": "Mean prison days served per prison sentence.",
-      "spread": {
-        "low": 365,
-        "high": 1095,
-        "unit": "days",
-        "citation": "BJS time served by offense."
       }
     },
     "jailPerDiemMinor": {
@@ -402,42 +139,6 @@
         "high": 300000,
         "unit": "minor units per case",
         "citation": "BJS county indigent defense expenditures per case."
-      }
-    },
-    "juvenileAdjudicatedShare": {
-      "value": 0.5,
-      "tag": "ESTIMATED",
-      "citation": "Office of Juvenile Justice and Delinquency Prevention, Juvenile Court Statistics 2019: about half of petitioned delinquency cases adjudicated.",
-      "estimatedFrom": "Share of juvenile court cases ending in adjudication.",
-      "spread": {
-        "low": 0.4,
-        "high": 0.6,
-        "unit": "share of cases",
-        "citation": "OJJDP Juvenile Court Statistics."
-      }
-    },
-    "juvenilePlacedShare": {
-      "value": 0.15,
-      "tag": "ESTIMATED",
-      "citation": "OJJDP Juvenile Court Statistics 2019: about 15 percent of adjudicated cases got out-of-home placement.",
-      "estimatedFrom": "Share of adjudicated cases placed.",
-      "spread": {
-        "low": 0.1,
-        "high": 0.2,
-        "unit": "share of adjudications",
-        "citation": "OJJDP."
-      }
-    },
-    "juvenilePlacementDays": {
-      "value": 120,
-      "tag": "ESTIMATED",
-      "citation": "OJJDP Juvenile Residential Facility Census: median length of stay about four months.",
-      "estimatedFrom": "Mean placement days.",
-      "spread": {
-        "low": 60,
-        "high": 240,
-        "unit": "days",
-        "citation": "OJJDP."
       }
     },
     "juvenilePerDiemMinor": {
@@ -527,16 +228,95 @@
         "citation": "Range of class prices."
       }
     },
-    "permitHolderShare": {
+    "firearmKeepStrength": {
+      "value": 2.65,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a household is pulled toward keeping a gun before its place, money, head and the crime it met move it: the pull at one resident a square mile, the middle income fifth, a head of middling risk and no crime met; a household keeps a gun when its pull reaches its own line, so a group keeps them in the share 1 - exp(-pull). Fitted once so a household at 2,000 residents a square mile (about the density the middle American lives at) and otherwise in the middle keeps a gun in 44 percent of cases (Gallup, Guns, 2023: 44 to 45 percent of households report a gun at home). That share and the RAND state estimates (Schell et al., State-Level Estimates of Household Firearm Ownership, TL-354, 2020) are checks in tests (tests/src/core2/firearm-ownership.test.ts), never values the game reads.",
+      "estimatedFrom": "A strength on the world's own causes (src/core2/firearm-ownership.ts).",
+      "spread": {
+        "low": 2.0,
+        "high": 3.3,
+        "unit": "pull at one resident a square mile",
+        "citation": "Gallup and Pew household shares, 2017 to 2023, 40 to 46 percent."
+      }
+    },
+    "firearmDensityElasticity": {
+      "value": 0.2,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a crowded place lowers the pull toward keeping a gun: the pull falls as the place's residents a square mile to this power. Fitted to Pew Research Center, America's Complex Relationship With Guns (June 2017): 46 percent of rural, 28 percent of suburban and 19 percent of urban adults own a gun, read across the roughly 200-fold density gap between a rural and an urban place.",
+      "spread": {
+        "low": 0.12,
+        "high": 0.28,
+        "unit": "elasticity of the pull on residents a square mile",
+        "citation": "Household rather than personal ownership, and other density cuts, move the gradient within this range."
+      }
+    },
+    "firearmLogPerIncomeFifth": {
+      "value": 0.17,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly money moves the pull toward keeping a gun, per income fifth above or below the middle (log of the pull): Pew Research Center (June 2017) and Gallup find ownership roughly doubles from the lowest family incomes to the highest, ln 2 over four fifths.",
+      "spread": {
+        "low": 0.08,
+        "high": 0.25,
+        "unit": "log of the pull per income fifth"
+      }
+    },
+    "firearmLogPerRiskLevel": {
+      "value": 0.1,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "citation": "How strongly a head of household who takes chances is pulled more toward keeping a gun, per level of the risk trait (-2 to 2). No study gives a trait strength on this scale; kept small so place and money lead.",
+      "spread": {
+        "low": 0,
+        "high": 0.25,
+        "unit": "log of the pull per trait level"
+      }
+    },
+    "firearmPerVictimization": {
       "value": 0.25,
       "tag": "ESTIMATED",
-      "citation": "Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States 2023: about 21 million permit holders against about 80 million adult gun owners.",
-      "estimatedFrom": "Share of adults (21 and older) in firearm-owning households who hold a permit where one is required.",
+      "role": "coefficient",
+      "citation": "How much each crime a household has met raises its pull toward keeping or carrying a gun: Hauser and Kleck (2013), Guns and Fear: A One-Way Street?, Crime and Delinquency 59(2): fear of crime moves people to acquire guns; Kleck, Kovandzic and Bellows (2016) find victimization raises defensive gun ownership. The size per victimization is an estimate within the studies' range.",
       "spread": {
         "low": 0.1,
+        "high": 0.5,
+        "unit": "added share of the pull per victimization met"
+      }
+    },
+    "carryStrength": {
+      "value": 0.888,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly an adult 21 or older in a gun home is pulled toward carrying one, before their risk, the crime their household met and the permit's cost move it. Fitted once so the middle adult, with the permit law's fee and class against the middle household's income per adult, carries in 25 percent of cases (Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States 2023: about 21 million permit holders against about 80 million gun owners). That share is a check in tests, never a value the game reads.",
+      "spread": {
+        "low": 0.5,
+        "high": 1.4,
+        "unit": "pull"
+      }
+    },
+    "carryLogPerRiskLevel": {
+      "value": 0.2,
+      "tag": "TUNABLE",
+      "role": "coefficient",
+      "citation": "How strongly an adult who takes chances is pulled more toward carrying, or toward buying a handgun of their own, per level of the risk trait.",
+      "spread": {
+        "low": 0,
         "high": 0.4,
-        "unit": "share of adult gun-household members",
-        "citation": "CPRC state-by-state permit rates."
+        "unit": "log of the pull per trait level"
+      }
+    },
+    "carryPriceWeight": {
+      "value": 16,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "citation": "How strongly a permit's cost against a household's monthly income per adult lowers the pull to carry: exp(-weight x cost / income). Fitted to Crime Prevention Research Center, Concealed Carry Permit Holders Across the United States (2016): each $10 more in fees lowers the share of adults with a permit by about 0.4 percentage points (about 5 percent of holders), read at the middle household's income per adult.",
+      "spread": {
+        "low": 8,
+        "high": 30,
+        "unit": "per share of a month's income"
       }
     },
     "permitRampShare": {
@@ -555,17 +335,22 @@
       "tag": "SOURCED",
       "citation": "Most states issue concealed carry permits for four to five years (Giffords Law Center, Concealed Carry, 2024)."
     },
-    "handgunPurchaseRate": {
-      "value": 0.03,
+    "handgunBuyStrength": {
+      "value": 0.163,
       "tag": "ESTIMATED",
-      "citation": "ATF and NICS data: about 5 million handgun purchases a year among about 80 million gun owners; young adults buy less.",
-      "estimatedFrom": "Yearly share of 18-to-20-year-olds in firearm-owning households who buy a handgun from a private seller where no age limit applies.",
+      "role": "coefficient",
+      "citation": "How strongly a young adult in a gun home is pulled toward buying a handgun of their own over the years from 18 to 21, per unit of their household's pull toward keeping one. Fitted once so the middle household's young adult buys in 9 percent of cases over the three years (ATF and NICS: about 5 million handgun purchases a year among about 80 million owners, young adults buying less, about 3 percent a year). That rate is a check in tests, never a value the game reads.",
       "spread": {
-        "low": 0.015,
-        "high": 0.05,
-        "unit": "share per year",
-        "citation": "NICS handgun checks by age."
+        "low": 0.08,
+        "high": 0.28,
+        "unit": "buy pull per unit of household pull"
       }
+    },
+    "handgunBuyWindowMonths": {
+      "value": 36,
+      "tag": "SOURCED",
+      "role": "law",
+      "citation": "The months from 18 to 21 over which the young-adult handgun pull builds (the federal and permit age of 21 closes the window)."
     },
     "handgunPriceMinor": {
       "value": 50000,
@@ -596,33 +381,28 @@
       "tag": "SOURCED",
       "citation": "8 CFR 287.7(d): a detainer asks a jail to hold a person up to 48 hours beyond release."
     },
-    "fireStructureRatePer1000": {
-      "value": 3.8,
-      "tag": "SOURCED",
-      "citation": "National Fire Protection Association, Fire Loss in the United States 2022: about 499,000 structure fires against 131 million households."
-    },
-    "fireLossMinor": {
-      "value": 2400000,
+    "fireStrengthPerResidentYear": {
+      "value": 0.0015,
       "tag": "ESTIMATED",
-      "citation": "National Fire Protection Association, Fire Loss in the United States 2022: structure fire direct property damage per fire.",
-      "estimatedFrom": "Mean direct property loss per structure fire.",
+      "citation": "How strongly the people living in a home make structure fires (cooking and heating cause most home fires, NFPA Home Structure Fires 2023): fires a year per resident. Fitted once so a world with the national population lands near NFPA, Fire Loss in the United States 2022 (about 499,000 structure fires against about 333 million residents); that count is a check in tests, never a value the game reads.",
+      "estimatedFrom": "A strength on the world's own homes: a fuller home burns more often than an emptier one, and a town's fires follow its own people.",
       "spread": {
-        "low": 1500000,
-        "high": 4000000,
-        "unit": "minor units per fire",
-        "citation": "NFPA 2018 to 2022 range."
+        "low": 0.001,
+        "high": 0.0025,
+        "unit": "fires per resident-year",
+        "citation": "NFPA 2018 to 2022 structure fire counts against Census population."
       }
     },
-    "fireUninsuredShare": {
-      "value": 0.3,
+    "fireLossShareOfValue": {
+      "value": 0.065,
       "tag": "ESTIMATED",
-      "citation": "Insurance Information Institute: about three in ten households lack adequate fire coverage; renters least.",
-      "estimatedFrom": "Share of a fire loss the household pays.",
+      "citation": "How much of a home's value one fire destroys: NFPA's mean direct property loss per structure fire (Fire Loss in the United States 2022, about $24,000) against the mean value of an owner-occupied home (Census ACS 2022, about $370,000). The loss a world plays is this share of its own homes' values; the NFPA mean is a check in tests.",
+      "estimatedFrom": "Mean loss per fire over mean home value.",
       "spread": {
-        "low": 0.15,
-        "high": 0.5,
-        "unit": "share of loss",
-        "citation": "III renters and homeowners coverage surveys."
+        "low": 0.04,
+        "high": 0.1,
+        "unit": "share of the home's value",
+        "citation": "NFPA 2018 to 2022 loss per fire against ACS home values in the same years."
       }
     },
     "fireServiceLossSlope": {
@@ -717,6 +497,49 @@
         "from": 50,
         "below": 130,
         "ratio": 0.25
+      }
+    ]
+  },
+  "lowLevelArrests": {
+    "about": "The minor offenses police start themselves. A month's arrests in each category are its strength times the police hours the town's lines pay (the patrol engine's month row) times the town's minor-offending weight per resident (each age band's ratio in ageProfile.lowLevel, times the people in it): more police time and a younger town make more of these arrests. The strengths are arrests per patrol hour at a minor-offending weight of one per resident, a relationship, not a rate the game plays.",
+    "tag": "ESTIMATED",
+    "citation": "Fitted once to the FBI Crime Data Explorer's 2024 national arrests in each category (data/research/justice/low-level-arrests-2024.json, the United States row; drug possession the sum of the five possession series) at the police hours a department with the national staffing has (FBI Table 74, about 2.4 officers per 1,000 residents, 2,080 paid hours a year each, 416 hours a month per 1,000 residents) and the national age makeup (Census 2024 estimates: a mean minor-offending weight of 0.755 per resident). The published rates are a check in tests (tests/src/core2/justice-low-level.test.ts), never a value the game reads.",
+    "spread": {
+      "low": 0.5,
+      "high": 2.0,
+      "unit": "times each strength",
+      "citation": "Half to double: the hours are an estimate, and every paid police-line hour counts as patrol (SG-WORLD-patrol-all-police-hours)."
+    },
+    "categories": [
+      {
+        "key": "disorderlyConduct",
+        "label": "disorderly conduct",
+        "perPatrolHour": 0.0002045
+      },
+      {
+        "key": "drunkenness",
+        "label": "drunkenness",
+        "perPatrolHour": 4.829e-6
+      },
+      {
+        "key": "liquorLaw",
+        "label": "liquor law violations",
+        "perPatrolHour": 7.235e-5
+      },
+      {
+        "key": "loiteringCurfew",
+        "label": "curfew and loitering violations",
+        "perPatrolHour": 5.28e-6
+      },
+      {
+        "key": "vagrancy",
+        "label": "vagrancy",
+        "perPatrolHour": 1.823e-5
+      },
+      {
+        "key": "drugPossession",
+        "label": "drug possession",
+        "perPatrolHour": 0.0005592
       }
     ]
   }

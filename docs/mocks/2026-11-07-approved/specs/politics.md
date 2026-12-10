@@ -8,13 +8,13 @@ Gathered Nov 5, 2026, 3:17 p.m. Eastern, read only. Nothing was built, committed
 
 - OD: `docs/coordination/OWNER-DECISIONS.md` on main, cited by section heading
 - LAW: `docs/play-first/LAW.md`; ORDER: `docs/play-first/ORDER.md`
-- MOCKS-1014: `docs/ui/mocks/screens-2026-10-14/README.md` (pass 2, his reaction "good")
+- MOCKS-1014: `docs/ui/mocks/screens-2026-10-14/README.md` (removed) (pass 2, his reaction "good")
 - PT-1026, PT-1027: `cto-notes/playtest/2026-10-26-1.md` and `2026-10-27-1.md` (his typed words during the sittings); PT-1028: `docs/coordination/playtest/2026-10-28-1.md` (CTO log of the Oct 28 sitting)
 - REG: `docs/coordination/DECISION-REGISTER.md` (read-only history, newest wins)
 - REC: `docs/reports/owner-record/01-decisions-governing-current-work.md` and `05-overnight.md`
 - NOV5: `cto-notes/menus/RULINGS-nov5.md`, plus today's session (his picks at 12:57 p.m.)
 - Pool: `docs/pool/items/<name>.md`
-- Proof: `docs/lanes/proof/` and `docs/play-first/shots/` on main
+- Proof: `docs/lanes/proof/` (removed) and `docs/play-first/shots/` (removed) on main
 - Nov 1 mocks: `docs/mocks/2026-11-01/` on branch `play-first/mocks-issues-budgets`. Nov 4 board mock: `docs/mocks/2026-11-04/campaign-board.html` on main
 - TPP: The Political Process's install folder on this Mac, `index.html` and `binFiles/*.bin` read with `strings`. Also `docs/design/references/political-process-patterns.md`.
 
@@ -189,7 +189,7 @@ None open for Government alone. Closed: `play-first-12-politics-screen-to-mock-a
 - **Oct 14:** "Statewide races draw statewide candidates." (LAW §11)
 - **Oct 14:** "Election day is a scene... the vote is cast in the scene, never in a menu." Oct 26: going to vote "should just be a choice." (LAW §4; OD, "Oct 26: rulings")
 - **Oct 26, election night:** it "needs to be its own pop-up menu kind of thing" and "What do you mean turnout? Exit poll? This election night needs a lot of work." (OD, "Oct 26, evening"; PT-1026, line 113)
-- **Sept 22:** "election night has a few skippable updates using aggregate reports"; results are unofficial until canvass and certification. (`docs/coordination/prior-rulings/elections.md`, R26)
+- **Sept 22:** "election night has a few skippable updates using aggregate reports"; results are unofficial until canvass and certification. (`docs/coordination/OWNER-DECISIONS.md` (earlier rulings: elections), R26)
 - **Nov 5, generate on demand:** races in other places keep only the result, the vote count. Any detail is built when opened. (OD, "Nov 5, 12:49 p.m.")
 
 ### Superseded
@@ -273,7 +273,7 @@ There's no Parties tab. Parties show up in four places:
 
 ### Ours today
 
-- **The tab** (Proof: `docs/play-first/shots/play-parties-says-how-it-knows/after-state-1440x900.png`, Longwood, Florida):
+- **The tab** (Proof: `docs/play-first/shots/play-parties-says-how-it-knows/after-state-1440x900.png` (removed), Longwood, Florida):
   - A state map with your districts labeled and seats colored by party ("Republican · 12 seats").
   - "You are not registered with a party. Joining one lets you file under its name," with Join buttons for each party on the state's ballot.
   - "In office": face cards by party, paged, each with a letter badge in a circle.
@@ -557,7 +557,7 @@ The Oct 30 CTO layout (pool `play-menus-your-office-plates`: seat facts, budget 
 - **Your seat** (Proof: `confirmer-lane1-path6/murray-your-office.jpg`):
   - Office, pay ("$940.00 a year") and next meeting.
   - "What you have done": "April 6, 2027 · Vote · yes · Decided for me"; "January 2, 2027 · Town hall · 40 came; 4 questions · Decided for me."
-- **Drafts** (`docs/play-first/shots/play-menus-your-office-plates/drafts.png`):
+- **Drafts** (`docs/play-first/shots/play-menus-your-office-plates/drafts.png` (removed)):
   - Fellow members' names in a line.
   - "Draft a bill": a subject ("Highways"), "In force today: Not set," "The new amount: $0," and Draft.
 - **Elsewhere in the code** (`src/bench/office.ts`):

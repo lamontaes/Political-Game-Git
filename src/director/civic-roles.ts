@@ -77,6 +77,8 @@ import {
   pollingPlaceOf,
 } from "../core2/modules/voting";
 import { P } from "../core2/parameters";
+import { ageOnDate } from "../core2/kernel/dates";
+import { partiesHere, partyTie } from "../core2/elections-reads";
 import { colleagues, outgoingHolder, swornOffice } from "./swearing-in";
 import { markWordsStopgap } from "../core2/stopgaps";
 import type { Moment } from "./types";
@@ -230,6 +232,26 @@ const living = (core: Readonly<CoreState>, ids: readonly (string | null)[]) =>
     (id): id is string => !!id && core.people.get(id)?.alive === true,
   ) as PersonId[];
 
+/**
+ * The chair of the party a candidate ran with in a contest: the leader of the party their record ties them to,
+ * where that party's name is the label on their filing. None for a candidate who ran under no party label.
+ */
+function partyChairOf(
+  api: CoreAPI,
+  contestId: string,
+  personId: string,
+): string | null {
+  const filing = filingOf(api, `filing:${contestId}:${personId}`);
+  const label = filing?.party?.replace(/\s+party$/i, "").toLowerCase();
+  const partyId = partyTie(api, personId)?.partyId;
+  const party = partyId
+    ? partiesHere(api).find((row) => row.id === partyId)
+    : undefined;
+  return label && party?.name.replace(/\s+party$/i, "").toLowerCase() === label
+    ? party.leaderId
+    : null;
+}
+
 /** The bill a moment's cause is about: its record names it, else the cause is the bill. */
 function billOf(
   api: ReturnType<typeof coreAPI>,
@@ -280,13 +302,35 @@ export function civicFill(
           .query("byContest", [contestId]) as unknown as CampaignRow[]
       ).find((row) => row.candidateId === moment.personId);
       // A staffer who also volunteers is cast once.
-      return free(
+      const worked = free(
         living(core, [
           ...new Set([
             ...(campaign?.volunteerIds ?? []),
             ...(campaign?.staffIds ?? []),
           ]),
         ]),
+      );
+      if (worked.length) return worked;
+      // No one worked it (CTO, Nov 28, on #10377): the call after the loss comes
+      // from people on record, never an invented one. A household adult, then the
+      // chair of the party the candidate ran with.
+      const home = free(
+        living(
+          core,
+          [
+            ...(core.households.get(
+              core.people.get(moment.personId)?.householdId ?? "",
+            )?.memberIds ?? []),
+          ].filter(
+            (id) =>
+              ageOnDate(core.people.get(id)?.birthDate ?? "", moment.date) >=
+              P.votingAge,
+          ),
+        ),
+      );
+      if (home.length) return closest(home);
+      return free(
+        living(core, [partyChairOf(api, contestId, moment.personId)]),
       );
     }
     case "opponent": {

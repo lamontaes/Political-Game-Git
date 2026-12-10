@@ -27,6 +27,11 @@ import { memberKey } from "../core2/modules/legislature";
 import { P } from "../core2/parameters";
 import data from "./data/swearing-in.json" with { type: "json" };
 import { headsExecutive } from "../core2/offices-executives";
+import { governmentUnit } from "../core2/reference/government-units";
+
+/** The nation's own jurisdiction, and the prefix of a state's (`US-OH`), as the offices engine keys them. */
+const NATION_JURISDICTION = "US";
+const STATE_JURISDICTION_PREFIX = "US-";
 
 /** The record the offices engine writes when it seats someone. */
 export const TOOK_OFFICE = "took-office";
@@ -57,6 +62,13 @@ export interface SwornOffice {
   readonly jurisdiction: string;
   readonly date: string;
   readonly placeId: string;
+  /**
+   * The state the office belongs to, by its postal code ("OH"): a state's or a
+   * state's federal seat by its own jurisdiction, a city's or county's by the
+   * government's row. Null for the presidency and the vice presidency, whose
+   * office belongs to no one state.
+   */
+  readonly stateUsps: string | null;
   /** The contest or race the winner won, where the record cites one. */
   readonly resultId: string | undefined;
   /** Whether the office gives an address when its holder is sworn in. */
@@ -73,6 +85,14 @@ export function titleInSentence(title: string): string {
   return /^[A-Z][^A-Z]*$/.test(title)
     ? `${title.charAt(P.zero).toLowerCase()}${title.slice(P.one)}`
     : title;
+}
+
+/** The postal code of the state an office's jurisdiction lies in, or null for the nation's own. */
+function stateUspsOf(jurisdiction: string): string | null {
+  if (jurisdiction === NATION_JURISDICTION) return null;
+  if (jurisdiction.startsWith(STATE_JURISDICTION_PREFIX))
+    return jurisdiction.slice(STATE_JURISDICTION_PREFIX.length);
+  return governmentUnit(jurisdiction)?.stateUsps ?? null;
 }
 
 export function swornOffice(
@@ -97,6 +117,7 @@ export function swornOffice(
     title: office.title,
     level: office.level,
     jurisdiction: office.jurisdiction,
+    stateUsps: stateUspsOf(office.jurisdiction),
     date: record.date,
     placeId: record.placeId,
     resultId: record.facts?.resultId,

@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- development tooling reading untyped record rows */
 /**
- * The 12-month bands test on module worlds that open on published and drawn
- * months and run two years under the country tier. Development tooling:
+ * The 12-month bands test on module worlds that open on their own century
+ * (macro-model.ts) and run two years under the country tier. Development tooling:
  *   npx tsx scripts/money/band-exits.ts
  */
 import { advanceCore } from "../../src/core2/life";
-import { checkBands } from "../../src/core2/macro-model";
 import {
   MACRO_MODULE,
   macroCoreData,
@@ -13,6 +12,7 @@ import {
 } from "../../src/core2/modules/macro";
 import { parameter } from "../../src/core2/parameters";
 import { coreAPI, createCore } from "../../src/core2/state";
+import { checkBands } from "../core2/tooling/macro-bands";
 const data = macroCoreData();
 const over = JSON.parse(process.env.OVER ?? "{}") as Record<string, number>;
 const p = (k: string) => over[k] ?? parameter(k, data.parameters);
@@ -23,9 +23,9 @@ const source = {
   estimatedFrom: "Tooling only.",
 };
 const worlds: [string, string][] = [
-  ["2021-01-01", "band-published"],
-  ["2026-10-01", "band-published"],
-  ["2008-10-01", "band-published"],
+  ["2021-01-01", "band-world"],
+  ["2026-10-01", "band-world"],
+  ["2008-10-01", "band-world"],
   ...["world-a", "world-b", "world-c", "world-d"].map(
     (seed) => ["2025-01-20", seed] as [string, string],
   ),

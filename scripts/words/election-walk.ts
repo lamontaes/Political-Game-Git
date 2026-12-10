@@ -4,7 +4,7 @@
  * the victory-night purpose), every reply pressed, with the facts it leans on and the piece keys said. Development
  * tooling for the Story thread, shipped play never imports it; the shape of door-walk.ts.
  *
- *   node --import tsx scripts/words/election-walk.ts --seed <word> [--label a] [--attempts 12] [--seat mayor] [--want won|family|family-loss]
+ *   node --import tsx scripts/words/election-walk.ts --seed <word> [--label a] [--attempts 12] [--seat mayor] [--want won|family|family-loss|chair]
  *
  * The place is drawn from all 56 by seed and label. A local resident files for an open local seat that needs no
  * petition (a place with none is passed over by name and the next place is drawn, up to `--attempts`; the seed and
@@ -16,6 +16,8 @@
 import { buildBenchWorld } from "../../src/bench/world";
 import { electionDay, electionNight } from "../../src/bench/election-night";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
+import { partiesHere } from "../../src/core2/elections-reads";
+import { CAMPAIGNS_MODULE_ID } from "../../src/core2/modules/campaigns";
 import { PLATFORM_QUESTIONS } from "../../src/core2/campaign-data";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, ageOnDate, makeIsoDate } from "../../src/core2/kernel/dates";
@@ -154,6 +156,17 @@ if (
     where,
     "the filer lives with no one the director could book a loss for",
   );
+if (
+  option("want", "") === "chair" &&
+  (
+    core.households.get(core.people.get(personId!)!.householdId)?.memberIds ??
+    []
+  ).some((id) => id !== personId && core.people.get(id)?.alive)
+)
+  walk.passOver(
+    where,
+    "the filer has a household member, so the party chair is not the fallback caller",
+  );
 console.log(
   `# PLAYER ${personId} filed ${filingId} on ${start}; the election is ${electionDate}`,
 );
@@ -218,6 +231,40 @@ while (packet.kind !== "complete") {
   } as never);
 }
 sweep();
+/** Where the casting found a loser's caller: their household, the campaign's volunteers or staff, or a party's chair. */
+const callerSource = (
+  filerId: PersonId,
+  momentId: string,
+  callerId: string,
+) => {
+  const filer = core.people.get(filerId);
+  if (
+    core.households.get(filer?.householdId ?? "")?.memberIds.includes(callerId)
+  )
+    return "household";
+  const contestId = core.durableLog.get(
+    director.ledger.people.get(filerId)?.momentsById.get(momentId)?.causeId ??
+      "",
+  )?.facts?.contestId;
+  const campaign = (
+    coreAPI(core)
+      .moduleState(CAMPAIGNS_MODULE_ID)
+      .table("campaigns")
+      .query("byContest", [String(contestId)]) as unknown as {
+      candidateId: string;
+      volunteerIds: string[];
+      staffIds: string[];
+    }[]
+  ).find((row) => row.candidateId === filerId);
+  if (
+    campaign?.volunteerIds.includes(callerId) ||
+    campaign?.staffIds.includes(callerId)
+  )
+    return "supporter";
+  return partiesHere(coreAPI(core)).some((party) => party.leaderId === callerId)
+    ? "party chair"
+    : "other";
+};
 /** What the director bound on the election result, for the filer and each household member, and whether each composed. */
 for (const who of [personId!, ...household]) {
   const theirBook = director.ledger.people.get(who);
@@ -228,7 +275,16 @@ for (const who of [personId!, ...household]) {
           const result = purposeScene(core, director, who, entry, {
             typeKey: binding.typeKey,
           });
-          return `${binding.typeKey} (${result ? result.kind : "none"})`;
+          // The caller after a loss and where the casting found them (CTO, Nov 29): a household adult, a campaign
+          // volunteer or staffer, or the chair of a party.
+          const callers = binding.roles
+            .filter((row) => row.role === "supporters")
+            .flatMap((row) => row.personIds)
+            .map(
+              (id) =>
+                `${core.people.get(id)?.givenName ?? id} (${callerSource(who, entry.momentId, id)})`,
+            );
+          return `${binding.typeKey} (${result ? result.kind : "none"}${callers.length ? `; caller ${callers.join(", ")}` : ""})`;
         })
       : [],
   );
@@ -251,7 +307,7 @@ if (process.argv.includes("--labels"))
     );
   }
 if (
-  option("want", "") === "family-loss" &&
+  ["family-loss", "chair"].includes(option("want", "")) &&
   night?.steps.some((step) =>
     step.lines.some((l) => /you (won|take)/i.test(l.text)),
   )

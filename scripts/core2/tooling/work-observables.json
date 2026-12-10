@@ -66,7 +66,7 @@
   ],
   "paidWorkRuntimeCategory": "paid-job-work",
   "referenceWorkCategory": "workingAndWorkRelated",
-  "referenceFile": "src/core2/data/time-use-reference.json",
+  "referenceFile": "data/research/core/time-use-reference.json",
   "referenceSource": "https://www.bls.gov/news.release/atus.t03.htm",
   "populationScope": "Every initialized resident, including nonworkers and days without discretionary activation. Exact fixed-roster dated age exposure; no survey weights or civilian/noninstitutional eligibility inferred.",
   "crosswalkStatus": "paid-job-primary-time is a modeled subset; work-related commute/search/other activities are not supplied, so the reference is contextual, never an equality pass",

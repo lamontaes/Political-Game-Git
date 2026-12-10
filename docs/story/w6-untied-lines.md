@@ -1,0 +1,376 @@
+# W6: lines with no element tie, for the element writers
+
+Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. The first list says something real and needs an element; delete a line from this file when its element is written. Text of no line was changed.
+
+**Real lines left with no tie, for the element writers (48), by bank/key:**
+
+- conversation/conversation.own-view-answer-agree.i-d-say-the-same-thing-to-if-it-came-up
+- conversation/conversation.own-view-answer-agree.i-d-tell-the-same-thing-myself
+- conversation/conversation.own-view-answer-agree.shouldn-t-touch-it-and-i-agree
+- conversation/conversation.own-view-answer-disagree.i-d-ask-not-to-honestly
+- conversation/conversation.own-view-answer-disagree.i-d-tell-to-go-ahead-honestly
+- conversation/conversation.own-view-answer-disagree.i-hope-gets-it-done-anyway
+- conversation/conversation.own-view-answer-disagree.should-think-twice-about-it-i-think
+- conversation/conversation.own-view-take-core.agree-good-i-keep-thinking-reason-against
+- conversation/conversation.own-view-take-core.agree-good-i-keep-thinking-reason-for
+- conversation/conversation.own-view-take-core.disagree-i-d-still-say-reason-for-and-i-m-not-changing-my-mind
+- conversation/conversation.own-view-take-core.disagree-it-s-done-whatever-you-think-and-wants-it
+- conversation/conversation.own-view-take-core.disagree-you-can-say-what-you-like-but-wants-it
+- conversation/conversation.own-view-take-core.disagree-you-can-say-what-you-like-but-wants-not
+- conversation/conversation.own-view-take-core.disagree-you-may-not-see-it-but-reason-against
+- scene-talk/scene-talk.close-press.no-rush-just-don-t-let-s-day-end-without-us-talking
+- scene-talk/scene-talk.close-press.tell-the-others-what-i-said-about-and-tell-them-i-m-listening
+- scene-talk/scene-talk.follow-accept.that-helps-it-makes-the-repairs-on-home-easier-to-face
+- scene-talk/scene-talk.follow-answer.i-didn-t-plan-on-leaving-place-it-just-came-to-that
+- scene-talk/scene-talk.follow-answer.i-ve-kept-knocking-in-place-since-we-last-talked-and-i-m-still-asking
+- scene-talk/scene-talk.follow-boast.plenty-of-people-here-will-remember-who-answered-opponent
+- scene-talk/scene-talk.follow-boast.we-ll-see-who-these-people-remember-opponent-i-ll-be-back
+- scene-talk/scene-talk.follow-press.that-takes-time-and-is-close-can-you-promise-me-an-answer-then
+- scene-talk/scene-talk.follow-thank.thank-you-tell-rival-s-people-you-re-taken
+- scene-talk/scene-talk.narrate-narrate.had-started-at-and-the-family-came-over-to-make-a-party-of-it
+- scene-talk/scene-talk.narrate-narrate.name-came-in-and-sat-down-without-being-asked
+- scene-talk/scene-talk.narrate-narrate.name-had-rung-the-bell-twice-before-anyone-came-to-the-door
+- scene-talk/scene-talk.narrate-narrate.name-stands-at-the-edge-of-the-rally-with-a-folded-sheet-of-paper
+- scene-talk/scene-talk.narrate-narrate.name-steps-out-onto-the-porch-as-you-come-up-the-walk
+- scene-talk/scene-talk.narrate-narrate.name-waits-by-the-door-with-news-about-opponent-s-campaign
+- scene-talk/scene-talk.narrate-narrate.name-walks-up-as-the-crowd-breaks-apart-and-stops-an-arm-s-length-away
+- scene-talk/scene-talk.narrate-narrate.partner-had-kid-on-one-arm-when-name-came-in
+- scene-talk/scene-talk.narrate-narrate.relatives-stayed-on-after-the-cake-at-your-wedding-to
+- scene-talk/scene-talk.narrate-narrate.texts-first-to-ask-if-you-can-talk-then-calls-before-you-answer
+- scene-talk/scene-talk.narrate-narrate.the-porch-light-is-on-you-knock-once-and-name-comes-to-the-door
+- scene-talk/scene-talk.narrate-narrate.you-reach-the-next-house-and-name-is-already-at-the-door
+- scene-talk/scene-talk.reply-agree.you-re-from-then-you-ll-like-the-diner-two-blocks-over-tell-them-i-sent-you
+- scene-talk/scene-talk.reply-answer.i-m-with-you-and-i-ll-say-it-plainly-where-everyone-in-can-hear
+- scene-talk/scene-talk.reply-ask.who-else-has-been-asked-and-who-said-no-in-place
+- scene-talk/scene-talk.reply-decline.no-the-sheets-still-need-signatures-names-and-i-can-t-give-that-many-hours-to-the-race
+- scene-talk/scene-talk.reply-relent.you-re-right-to-push-i-ll-take-up-and-report-back-to-you
+- scene-talk/scene-talk.reply-relent.you-ve-made-your-point-i-ll-carry-it-back-from-and-push-on-it
+- scene-talk/scene-talk.state-ask.is-today-really-your-last-day-at
+- scene-talk/scene-talk.state-deliver-news.no-aid-came-for-home-and-the-repairs-are-loss
+- scene-talk/scene-talk.state-request.i-saw-you-filed-for-office-i-can-give-you-my-evenings-and-i-d-like-to
+- scene-talk/scene-talk.state-request.put-me-to-work-on-the-race-for-office-i-ll-knock-i-ll-call-i-ll-do-whatever-you
+- scene-talk/scene-talk.state-request.we-haven-t-talked-much-but-i-heard-about-your-run-for-office-i-d-like-to-be-part
+- scene-talk/scene-talk.state-request.whoever-else-you-ve-got-you-could-use-one-more-set-of-hands-in-the-race-for-offi
+- scene-talk/scene-talk.state-request.will-you-stand-with-for-a-picture-i-ve-been-trying-to-get-everyone-into-one
+
+**Re-tied to an element the same reader passed (53), bank/key → element:**
+
+- scene-talk/scene-talk.close-press.i-ll-ask-again-once-the-count-for-office-is-certified → pattern-b34-the-concession-call
+- scene-talk/scene-talk.close-thank.thank-you-for-calling-opponent-it-was-a-gracious-thing-to-do → pattern-b34-the-concession-call
+- scene-talk/scene-talk.close-warn.the-longer-you-wait-on-opponent-the-harder-it-gets → pattern-b34-the-concession-call
+- scene-talk/scene-talk.follow-accept.that-s-fair-come-to-a-meeting-of-the-first-and-we-ll-ask-you-again-once-you → pattern-a13-your-first-night-in-the-party-s-room
+- scene-talk/scene-talk.follow-answer.people-who-show-up-and-do-the-small-jobs-that-s-what-the-party-needs → campaign-drivers-outside-the-polls
+- scene-talk/scene-talk.follow-answer.sat-on-it-with-me-and-they-signed-the-report → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.follow-answer.yes-will-give-a-reference-for-i-ll-write-it-myself → references-and-other-openings-offered
+- scene-talk/scene-talk.follow-press.then-tell-me-what-you-d-change-about-and-i-ll-take-it-back-to-the → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.narrate-narrate.at-has-the-offer-ready-and-says-so-before-anything-else → offer-call-says-the-purpose-in-the-first-breath
+- scene-talk/scene-talk.narrate-narrate.chaired-the-study-of-and-has-come-to-tell-you-what-it-found → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.narrate-narrate.the-study-of-has-reported-to-the-and-finds-you-afterward → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.reply-agree.i-ll-back-the-finding-it-s-where-i-was-already-leaning-on → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.reply-agree.i-ll-take-it-an-hour-is-fair-for → pattern-b5-08-the-call-with-an-offer
+- scene-talk/scene-talk.reply-agree.i-trust-it-sat-on-it-and-i-d-take-their-word-on → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign → neighbor-with-a-clipboard
+- scene-talk/scene-talk.reply-agree.yes-as-long-as-the-tells-me-up-front-what-the-committee-does-and-how-much-t → pattern-a14-the-empty-party-seat
+- scene-talk/scene-talk.reply-agree.yes-i-ll-take-at-and-i-can-start-whenever-you-need-me → pattern-b5-08-the-call-with-an-offer
+- scene-talk/scene-talk.reply-answer.a-shop-across-town-it-closed-so-i-m-starting-fresh-as → layoff-reason-position-abolished
+- scene-talk/scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next → victory-night-situation
+- scene-talk/scene-talk.reply-ask.did-opponent-win-it-clean → pattern-b34-the-concession-call
+- scene-talk/scene-talk.reply-ask.how-many-votes-are-still-out-for-office → ask-which-precincts-remain
+- scene-talk/scene-talk.reply-ask.is-the-an-hour-the-whole-offer-or-is-there-more-to-it-at → pattern-b5-08-the-call-with-an-offer
+- scene-talk/scene-talk.reply-ask.is-there-any-chance-left-for-office → pattern-b34-the-concession-call
+- scene-talk/scene-talk.reply-ask.will-give-a-reference-for-the-next-job-as → references-and-other-openings-offered
+- scene-talk/scene-talk.reply-decline.i-can-t-take-a-committee-right-now-i-d-say-yes-and-then-miss-meetings-and-i-won-t-do-that → pattern-a14-the-empty-party-seat
+- scene-talk/scene-talk.reply-decline.i-can-t-take-at-an-hour-it-doesn-t-cover-what-i-d-be-giving-up → a-rival-offer-or-low-pay-makes-an-employer-lose-its-pick
+- scene-talk/scene-talk.reply-decline.i-don-t-sign-things-at-the-door-not-even-a-petition-from-someone-in-place → neighbor-with-a-clipboard
+- scene-talk/scene-talk.reply-decline.i-ll-pass-on-running-in-place-the-petition-is-short-and-i-d-rather-not-beg-my-way-onto-the-ballot → petition-short-by-a-few-names
+- scene-talk/scene-talk.reply-decline.not-yet-i-m-still-learning-what-the-party-stands-for-and-i-d-rather-join-a-committee-once-i-know → pattern-a14-the-empty-party-seat
+- scene-talk/scene-talk.reply-refuse.i-won-t-give-up-the-race-for-office-until-i-ve-read-the-numbers-myself → pattern-b34-the-concession-call
+- scene-talk/scene-talk.reply-tell.honestly-i-m-not-sure-yet-i-ll-know-more-as-after-a-few-shifts → trainer-asks-what-newcomers-may-not-know
+- scene-talk/scene-talk.reply-tell.i-m-not-sure-what-s-after-but-i-m-going-to-find-out → pattern-b6-05-the-last-day
+- scene-talk/scene-talk.state-ask.what-are-you-going-to-do-after → pattern-b6-05-the-last-day
+- scene-talk/scene-talk.state-ask.will-you-let-me-watch-kid-one-afternoon-so-you-and-partner-can-sleep → pattern-b6-04-news-of-a-baby
+- scene-talk/scene-talk.state-deliver-news.i-have-bad-news-about-your-job-as-at-we-re-cutting-it-effective-this-month → layoff-reason-position-abolished
+- scene-talk/scene-talk.state-request.good-morning-i-m-self-and-i-m-out-early-asking-for-votes-for-office → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.good-to-meet-you-i-m-self-running-for-office-have-i-got-your-support → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.hello-i-m-self-i-m-running-for-office-in-place-can-i-count-on-your-vote → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.hi-there-i-m-self-i-m-running-for-office-in-this-district-and-i-d-like-your-vote → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.i-m-self-and-i-m-up-against-rival-for-office-i-d-like-to-earn-your-vote-the-hard → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.i-m-self-most-people-haven-t-heard-from-anyone-about-the-race-for-office-yet-so → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.no-one-in-the-party-has-filed-for-office-i-want-it-to-be-you → pattern-a05-the-party-asks-you-to-run
+- scene-talk/scene-talk.state-request.opponent-is-waiting-to-hear-from-you-about-office → pattern-b34-the-concession-call
+- scene-talk/scene-talk.state-request.people-are-asking-whether-you-ll-call-opponent → pattern-b34-the-concession-call
+- scene-talk/scene-talk.state-request.rival-is-on-the-ballot-for-office-too-i-m-self-and-i-came-to-give-you-the-other → volunteer-opens-with-name-office-and-three-points
+- scene-talk/scene-talk.state-request.the-count-for-office-is-final-it-s-time-to-call-opponent → pattern-b34-the-concession-call
+- scene-talk/scene-talk.state-request.the-numbers-for-office-aren-t-going-to-change-call-opponent → pattern-b34-the-concession-call
+- scene-talk/scene-talk.state-request.we-want-you-at-as-the-offer-is-an-hour-and-it-s-open-until → pattern-b5-08-the-call-with-an-offer
+- scene-talk/scene-talk.state-request.will-you-call-opponent-and-concede-office → pattern-b34-the-concession-call
+- scene-talk/scene-talk.state-tell.my-report-on-seems-to-have-moved-you-toward-what-the-committee-found-i-d-li → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.state-tell.my-report-on-seems-to-have-moved-you-toward-what-the-committee-found-where → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.state-tell.the-committee-on-found-against-it-i-told-the-so-and-i-wanted-you-to-hear-it → pattern-b7-09-what-the-study-found
+- scene-talk/scene-talk.state-tell.the-committee-on-found-for-it-we-reported-that-to-the-and-i-wanted-you-to-h → pattern-b7-09-what-the-study-found
+
+**Greetings, acknowledgments and fragments left untied (96):**
+
+- campaign-standing/campaign-standing.volunteer-yes.name-said-yes-and-will-give-you-time
+- scene-talk/scene-talk.close-accept.come-back-and-see-us-at-we-ll-keep-the-door-open
+- scene-talk/scene-talk.close-press.find-me-when-the-shift-at-is-quiet
+- scene-talk/scene-talk.close-promise.i-ll-show-up
+- scene-talk/scene-talk.close-thank.i-feel-better-thank-you-for-telling-me-first
+- scene-talk/scene-talk.close-thank.thank-you-first-i-feel-better-knowing-you-heard-me
+- scene-talk/scene-talk.close-thank.thank-you-first-i-won-t-forget-that-you-listened
+- scene-talk/scene-talk.close-thank.thank-you-this-means-more-than-i-can-say-first
+- scene-talk/scene-talk.close-thank.that-s-all-i-hoped-for-thank-you
+- scene-talk/scene-talk.follow-accept.alright-i-ll-be-here-when-you-re-ready-to-talk-about-office
+- scene-talk/scene-talk.follow-accept.fair-enough-i-ll-stop-troubling-you-before-vote-day
+- scene-talk/scene-talk.follow-accept.kid-is-lucky-to-have-you
+- scene-talk/scene-talk.follow-accept.thank-you-first-that-s-all-i-wanted-to-hear
+- scene-talk/scene-talk.follow-accept.thank-you-for-telling-me-i-d-rather-know-than-wonder-what-happened-in
+- scene-talk/scene-talk.follow-accept.that-s-fair-the-party-would-rather-have-you-sure-than-quick
+- scene-talk/scene-talk.follow-answer.i-d-stand-that-s-where-i-d-begin
+- scene-talk/scene-talk.follow-thank.good-i-ll-wait-to-hear-from-the-council-on-line
+- scene-talk/scene-talk.follow-thank.thank-you-first-that-s-all-i-wanted
+- scene-talk/scene-talk.follow-thank.thank-you-i-ll-tell-my-people-you-re-taking-line-to-the-council
+- scene-talk/scene-talk.follow-thank.thank-you-i-ll-work-to-earn-it-in-place
+- scene-talk/scene-talk.follow-thank.thank-you-it-matters-that-you-ll-stand-with-the-committee-on
+- scene-talk/scene-talk.follow-thank.thank-you-it-means-a-great-deal-to-the-people-who-worked-on
+- scene-talk/scene-talk.follow-thank.thank-you-it-means-a-lot-to-me
+- scene-talk/scene-talk.follow-thank.thank-you-the-party-is-glad-to-have-you
+- scene-talk/scene-talk.follow-thank.thanks-i-ll-let-my-people-know-line-is-going-to-the-council
+- scene-talk/scene-talk.follow-thank.that-s-all-i-asked-my-people-will-keep-at-line-until-the-council-answers
+- scene-talk/scene-talk.follow-thank.that-s-good-news-for-the-party-we-ll-start-tomorrow
+- scene-talk/scene-talk.follow-thank.that-s-the-answer-i-was-hoping-for-welcome-to
+- scene-talk/scene-talk.follow-thank.this-helps-more-than-you-know-in-place-thank-you
+- scene-talk/scene-talk.open-greet.first-you-did-it
+- scene-talk/scene-talk.open-greet.have-you-got-a-minute
+- scene-talk/scene-talk.open-greet.i-ll-be-quick-i-promise
+- scene-talk/scene-talk.open-greet.i-m-name-with-the-party-here-in-place-have-you-got-a-few-minutes
+- scene-talk/scene-talk.open-greet.i-was-hoping-i-d-run-into-you
+- scene-talk/scene-talk.open-greet.is-that-kid-i-hear-i-couldn-t-wait-any-longer
+- scene-talk/scene-talk.open-greet.over-here-first-everyone-s-been-waiting-for-you
+- scene-talk/scene-talk.open-greet.sorry-to-drop-in-like-this-i-had-to-see-kid
+- scene-talk/scene-talk.open-greet.sorry-to-grab-you-like-this
+- scene-talk/scene-talk.open-greet.thank-you-for-seeing-me-it-s-about
+- scene-talk/scene-talk.open-greet.there-you-are-first-congratulations
+- scene-talk/scene-talk.open-greet.this-is-first-i-m-calling-about-a-debate
+- scene-talk/scene-talk.open-greet.we-need-to-talk-about-home-and-what-the-disaster-left-us
+- scene-talk/scene-talk.open-greet.you-know-me-i-wouldn-t-ask-if-it-didn-t-matter
+- scene-talk/scene-talk.reply-agree.always-for-you-volunteer-tie-friend
+- scene-talk/scene-talk.reply-agree.count-me-in
+- scene-talk/scene-talk.reply-agree.don-t-thank-me-volunteer-tie-rival
+- scene-talk/scene-talk.reply-agree.fine-use-it-endorse-tie-rival
+- scene-talk/scene-talk.reply-agree.i-can-help-volunteer
+- scene-talk/scene-talk.reply-agree.i-ll-back-you-endorse
+- scene-talk/scene-talk.reply-agree.i-m-in-volunteer
+- scene-talk/scene-talk.reply-agree.i-m-with-you
+- scene-talk/scene-talk.reply-agree.just-this-once-volunteer-tie-rival
+- scene-talk/scene-talk.reply-agree.make-it-count-endorse-tie-rival
+- scene-talk/scene-talk.reply-agree.of-course
+- scene-talk/scene-talk.reply-agree.okay-i-ll-help-volunteer
+- scene-talk/scene-talk.reply-agree.proudly-yes-endorse-tie-friend
+- scene-talk/scene-talk.reply-agree.put-me-down
+- scene-talk/scene-talk.reply-agree.use-my-name-endorse
+- scene-talk/scene-talk.reply-agree.yes-i-ll-help-the-party-where-i-can
+- scene-talk/scene-talk.reply-agree.yes-say-so-endorse
+- scene-talk/scene-talk.reply-agree.you-have-it-endorse
+- scene-talk/scene-talk.reply-agree.you-have-my-endorsement-you-can-say-so-in-place
+- scene-talk/scene-talk.reply-agree.you-ve-got-it-endorse-tie-friend
+- scene-talk/scene-talk.reply-ask.is-this-about-s-day
+- scene-talk/scene-talk.reply-ask.what-is-it
+- scene-talk/scene-talk.reply-ask.what-s-different-since-last-time-self
+- scene-talk/scene-talk.reply-decline.i-can-t-sorry
+- scene-talk/scene-talk.reply-decline.i-d-rather-not
+- scene-talk/scene-talk.reply-decline.i-m-staying-out-endorse
+- scene-talk/scene-talk.reply-decline.i-m-too-busy-volunteer
+- scene-talk/scene-talk.reply-decline.keep-me-out-endorse
+- scene-talk/scene-talk.reply-decline.not-a-chance-volunteer-tie-rival
+- scene-talk/scene-talk.reply-decline.not-for-me
+- scene-talk/scene-talk.reply-decline.not-me-name-ask-someone-else-in-place
+- scene-talk/scene-talk.reply-decline.not-really-sorry
+- scene-talk/scene-talk.reply-decline.not-this-time
+- scene-talk/scene-talk.reply-decline.not-yet-sorry-endorse-tie-friend
+- scene-talk/scene-talk.reply-decline.sorry-i-can-t-volunteer-tie-friend
+- scene-talk/scene-talk.reply-decline.sorry-not-now-endorse-tie-friend
+- scene-talk/scene-talk.reply-decline.that-s-kind-but-i-still-can-t-name
+- scene-talk/scene-talk.reply-deflect.ask-someone-else
+- scene-talk/scene-talk.reply-leave.not-right-now
+- scene-talk/scene-talk.reply-stall.maybe-later
+- scene-talk/scene-talk.reply-tell.come-in-kid-is-just-through-here
+- scene-talk/scene-talk.reply-tell.that-s-what-partner-said-about-kid-too
+- scene-talk/scene-talk.reply-thank.thank-you-for-everything-you-did-for-me-here-in-place
+- scene-talk/scene-talk.reply-thank.that-helps-thank-you-for-coming-for-kid
+
+**Untied by the source check (Elections, Nov 30: elements whose page failed or would not open came out with their ties); these lines stay in the banks and need an element whose source page opens (170):**
+
+- campaign-standing/campaign-standing.endorse-asked.name-is-still-thinking-over-your-ask-for-an-endorsement
+- campaign-standing/campaign-standing.endorse-asked.you-asked-name-for-an-endorsement-no-answer-yet
+- campaign-standing/campaign-standing.volunteer-asked.name-is-still-thinking-over-your-ask-for-help
+- campaign-standing/campaign-standing.volunteer-asked.you-asked-name-to-volunteer-no-answer-yet
+- conversation/conversation.own-view-answer-disagree.i-m-for-it-honestly-and-i-think
+- conversation/conversation.own-view-answer-disagree.i-see-it-differently-because
+- conversation/conversation.own-view-say-core.side-against-i-ve-always-thought-reason-against
+- conversation/conversation.own-view-say-core.side-for-i-ve-always-thought-reason-for
+- scene-talk/scene-talk.close-accept.go-on-will-make-sense-by-the-end-of-the-week
+- scene-talk/scene-talk.close-promise.i-ll-start-on-home-first-thing
+- scene-talk/scene-talk.close-warn.don-t-wait-on-home-it-only-gets-worse
+- scene-talk/scene-talk.close-warn.if-nothing-moves-on-you-ll-see-us-again-and-more-of-us
+- scene-talk/scene-talk.follow-accept.i-can-do-that-i-ll-bring-you-a-version-of-without-it
+- scene-talk/scene-talk.follow-accept.i-understand-i-ll-tell-the-others-is-going-back-to-the-chambers
+- scene-talk/scene-talk.follow-accept.understood-a-few-meetings-first-then-the-will-still-be-here
+- scene-talk/scene-talk.follow-answer.a-few-in-place-and-some-said-yes-already-i-d-like-yours-too
+- scene-talk/scene-talk.follow-answer.i-stood-with-you-on-bill-and-i-wouldn-t-ask-if-that-didn-t-count-for-something
+- scene-talk/scene-talk.follow-answer.i-was-at-a-smaller-shop-for-a-while-then-took-this-job-at
+- scene-talk/scene-talk.follow-answer.it-goes-on-the-sheet-that-puts-me-on-the-ballot-and-nowhere-else-in-place-that-i-know-of
+- scene-talk/scene-talk.follow-answer.it-s-a-name-on-a-petition-in-place-you-re-only-saying-i-should-get-a-chance-to-run
+- scene-talk/scene-talk.follow-answer.mostly-days-at-and-i-ll-put-your-limits-in-writing-before-you-sign
+- scene-talk/scene-talk.follow-answer.mostly-i-walked-the-hall-kid-will-sleep-i-promise
+- scene-talk/scene-talk.follow-answer.no-it-only-puts-me-on-the-ballot-in-place-and-you-vote-your-own-way
+- scene-talk/scene-talk.follow-answer.you-can-stay-at-through-the-end-of-the-week-and-then-it-s-over
+- scene-talk/scene-talk.follow-press.i-m-on-the-ballot-in-place-only-if-people-like-you-sign-what-s-holding-you-back
+- scene-talk/scene-talk.follow-press.is-it-me-you-re-unsure-of-or-is-it-rival
+- scene-talk/scene-talk.follow-press.the-filing-closes-soon-in-place-can-you-tell-me-by-then
+- scene-talk/scene-talk.follow-press.then-tell-me-what-would-change-your-mind-about
+- scene-talk/scene-talk.follow-press.what-has-rival-told-you-if-anything
+- scene-talk/scene-talk.follow-thank.thank-you-i-didn-t-want-to-face-home-alone
+- scene-talk/scene-talk.narrate-narrate.a-dog-barks-before-the-door-opens-name-holds-it-back-with-one-foot
+- scene-talk/scene-talk.narrate-narrate.a-screen-door-creaks-name-looks-you-over-before-saying-a-word
+- scene-talk/scene-talk.narrate-narrate.after-session-hours-on-the-street-name-comes-to-the-door-ask-support
+- scene-talk/scene-talk.narrate-narrate.barely-into-your-walk-name-comes-to-the-door
+- scene-talk/scene-talk.narrate-narrate.name-calls-from-the-newsroom-and-gets-to-the-point
+- scene-talk/scene-talk.narrate-narrate.name-opens-the-door-session-hours-into-your-walk-ask-support
+- scene-talk/scene-talk.narrate-narrate.name-sits-down-at-your-kitchen-table-and-puts-a-folder-in-front-of-you
+- scene-talk/scene-talk.narrate-narrate.the-new-numbers-for-line-are-on-the-desk-between-you
+- scene-talk/scene-talk.narrate-narrate.the-post-has-come-with-the-cut-to-line-marked-on-a-page
+- scene-talk/scene-talk.narrate-narrate.the-post-stands-in-the-doorway-with-the-budget-page-for-line
+- scene-talk/scene-talk.narrate-narrate.you-are-session-hours-into-the-street-by-now-and-name-is-the-first-to-say-hello
+- scene-talk/scene-talk.narrate-narrate.you-are-session-hours-into-the-walk-when-name-answers-ask-support
+- scene-talk/scene-talk.narrate-narrate.you-have-been-walking-for-session-hours-when-name-answers-your-knock
+- scene-talk/scene-talk.narrate-narrate.you-have-only-just-started-when-name-opens-the-door-ask-support
+- scene-talk/scene-talk.open-greet.i-came-straight-from-hometown-to-see-kid
+- scene-talk/scene-talk.open-greet.i-went-through-the-repair-papers-for-home-sit-with-me-a-minute
+- scene-talk/scene-talk.open-greet.the-repair-bill-for-home-came-and-i-didn-t-want-to-open-it-alone
+- scene-talk/scene-talk.reply-agree.i-asked-around-about-rival-and-about-you-you-get-my-vote
+- scene-talk/scene-talk.reply-agree.i-did-go-to-and-i-remember-you-a-little-a-few-of-us-still-see-each-other
+- scene-talk/scene-talk.reply-agree.i-hear-you-i-ll-take-the-cut-to-line-back-to-the-council
+- scene-talk/scene-talk.reply-agree.i-thought-it-over-after-you-left-i-m-voting-for-you-on-vote-day
+- scene-talk/scene-talk.reply-agree.it-costs-a-year-but-it-does-i-ll-sign-it
+- scene-talk/scene-talk.reply-agree.passed-with-nobody-against-it-and-it-does-i-ll-sign-it
+- scene-talk/scene-talk.reply-agree.put-my-name-beside-yours-i-ll-tell-people-in-place-why
+- scene-talk/scene-talk.reply-agree.that-s-too-much-for-line-i-ll-ask-the-council-to-restore-it
+- scene-talk/scene-talk.reply-agree.that-sounds-fair-i-ll-come-to-the-next-meeting-of-the-party
+- scene-talk/scene-talk.reply-agree.then-i-ll-bring-the-cut-on-line-to-the-council
+- scene-talk/scene-talk.reply-agree.understood-i-ll-bring-an-amendment-on-line-to-the-council
+- scene-talk/scene-talk.reply-agree.yes-covering-it-either-way
+- scene-talk/scene-talk.reply-agree.yes-i-can-tell-you-how-pickup-works-at-it-s-simpler-than-it-looks
+- scene-talk/scene-talk.reply-agree.yes-i-know-who-runs-the-local-i-ll-put-you-in-touch
+- scene-talk/scene-talk.reply-agree.yes-i-ll-introduce-you-to-the-local-people-myself
+- scene-talk/scene-talk.reply-agree.yes-i-ll-run-under-the-party
+- scene-talk/scene-talk.reply-agree.yes-i-need-people-who-show-up-welcome-to-the-campaign-name
+- scene-talk/scene-talk.reply-agree.yes-people-read-outlet
+- scene-talk/scene-talk.reply-agree.yes-platform-on-file
+- scene-talk/scene-talk.reply-agree.yes-readers-hear-it-from-me
+- scene-talk/scene-talk.reply-agree.you-came-back-and-that-counts-i-m-voting-for-you-on-vote-day
+- scene-talk/scene-talk.reply-answer.dealing-with-customers-mostly-the-paperwork-side-of-i-d-want-to-see-first
+- scene-talk/scene-talk.reply-answer.i-ll-call-opponent-in-the-morning-once-things-are-quiet
+- scene-talk/scene-talk.reply-answer.i-ve-done-a-bit-of-everything-mostly-counter-work-so-i-m-used-to-learning-o
+- scene-talk/scene-talk.reply-answer.mostly-i-want-to-see-how-runs-before-i-try-to-change-anything
+- scene-talk/scene-talk.reply-answer.not-as-but-close-enough-that-you-won-t-need-to-explain-the-basics-twice
+- scene-talk/scene-talk.reply-apologize.i-shouldn-t-have-said-that-about-opponent-not-now
+- scene-talk/scene-talk.reply-ask.did-the-aid-for-home-come-with-any-strings
+- scene-talk/scene-talk.reply-ask.do-you-want-the-whole-story-or-just-the-last-job-before
+- scene-talk/scene-talk.reply-ask.does-signing-mean-i-m-voting-for-you-over-rival
+- scene-talk/scene-talk.reply-ask.how-far-back-do-you-want-me-to-go-i-can-start-with-what-matters-most-for
+- scene-talk/scene-talk.reply-ask.how-long-do-i-have-before-i-clear-out-of
+- scene-talk/scene-talk.reply-ask.how-long-have-you-been-with-the-that-tells-me-who-to-put-you-with
+- scene-talk/scene-talk.reply-ask.not-yet-because-i-don-t-know-what-the-aid-for-home-will-cover
+- scene-talk/scene-talk.reply-ask.what-did-the-say-when-you-reported-on
+- scene-talk/scene-talk.reply-ask.what-did-you-do-before
+- scene-talk/scene-talk.reply-ask.what-do-you-want-from-the-local-that-decides-who-i-d-send-you-to
+- scene-talk/scene-talk.reply-ask.what-does-the-party-need-most-from-a-new-member
+- scene-talk/scene-talk.reply-ask.what-would-a-normal-week-as-at-look-like
+- scene-talk/scene-talk.reply-ask.what-would-my-hours-be-as-i-have-things-at-home-i-can-t-move
+- scene-talk/scene-talk.reply-ask.what-would-you-take-next-if-nothing-like-comes-up
+- scene-talk/scene-talk.reply-ask.which-grade-is-in-pickup-is-different-for-each-at
+- scene-talk/scene-talk.reply-ask.which-year-did-you-finish-at-i-ll-tell-you-who-i-remember
+- scene-talk/scene-talk.reply-ask.who-besides-you-sat-on-the-study-of
+- scene-talk/scene-talk.reply-ask.why-come-to-me-for-this-what-do-you-think-i-can-do-in-place
+- scene-talk/scene-talk.reply-ask.why-should-i-pick-you-over-rival
+- scene-talk/scene-talk.reply-ask.why-you-and-not-rival-tell-me-what-you-d-do-that-rival-wouldn-t
+- scene-talk/scene-talk.reply-bargain.give-me-a-plan-that-works-with-less-for-line-and-i-ll-take-part-of-the-cut-back
+- scene-talk/scene-talk.reply-bargain.i-can-give-back-half-of-cut-show-me-what-you-can-do-with-it
+- scene-talk/scene-talk.reply-bargain.i-ll-restore-part-of-line-if-you-find-savings-elsewhere
+- scene-talk/scene-talk.reply-bargain.i-ll-sign-if-the-part-that-costs-a-year-comes-out-first
+- scene-talk/scene-talk.reply-bargain.i-ll-sign-it-if-you-bring-in-on-it-first-they-voted-no-and-they-should-hear
+- scene-talk/scene-talk.reply-bargain.then-we-ll-put-part-of-line-back-and-look-again-in-the-spring
+- scene-talk/scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have
+- scene-talk/scene-talk.reply-decline.i-d-rather-keep-the-campaign-small-for-now-name-ask-me-again-later
+- scene-talk/scene-talk.reply-decline.i-d-rather-not-go-back-over-i-haven-t-kept-up-with-anyone
+- scene-talk/scene-talk.reply-decline.i-don-t-know-the-pickup-line-at-sorry-my-kids-ride-the-bus
+- scene-talk/scene-talk.reply-decline.i-like-that-you-came-by-i-still-know-nothing-about-the-race-in-place
+- scene-talk/scene-talk.reply-decline.i-m-backing-rival-so-i-can-t-put-my-name-on-yours
+- scene-talk/scene-talk.reply-decline.i-m-busy-and-the-race-isn-t-something-i-follow-maybe-closer-to-vote-day
+- scene-talk/scene-talk.reply-decline.i-m-not-ready-to-run-ask-someone-else-in-the-party
+- scene-talk/scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better
+- scene-talk/scene-talk.reply-decline.i-m-the-wrong-person-and-everyone-in-knows-it
+- scene-talk/scene-talk.reply-decline.i-need-to-keep-the-race-close-to-me-name-that-s-not-about-you
+- scene-talk/scene-talk.reply-decline.i-sat-out-the-last-one-and-i-m-not-sure-i-ll-vote-at-all-this-time-in-place
+- scene-talk/scene-talk.reply-decline.i-ve-thought-about-it-and-running-in-place-is-not-for-me-this-time
+- scene-talk/scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition
+- scene-talk/scene-talk.reply-decline.no-answers-not-settled
+- scene-talk/scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to
+- scene-talk/scene-talk.reply-decline.no-one-more-thing-to-quote
+- scene-talk/scene-talk.reply-decline.no-platform-is-on-file
+- scene-talk/scene-talk.reply-decline.no-voters-over-outlet
+- scene-talk/scene-talk.reply-decline.not-this-season-i-ve-only-just-joined-the-and-i-d-rather-learn-how-it-runs
+- scene-talk/scene-talk.reply-decline.not-yet-self-because-i-want-to-hear-how-you-answer-rival-first
+- scene-talk/scene-talk.reply-decline.thanks-for-explaining-but-my-answer-is-still-no-even-for
+- scene-talk/scene-talk.reply-disagree.i-read-the-report-on-and-i-still-can-t-back-it-i-ll-say-so-when-it-comes-to
+- scene-talk/scene-talk.reply-disagree.it-doesn-t-move-me-i-made-up-my-mind-on-a-while-ago-and-nothing-in-the-repo
+- scene-talk/scene-talk.reply-offer.give-me-a-name-and-a-number-to-reach-you-at-and-i-ll-call-about
+- scene-talk/scene-talk.reply-offer.i-can-put-in-toward-left
+- scene-talk/scene-talk.reply-offer.i-ll-chip-in-on-home-out-of-my-own-pay
+- scene-talk/scene-talk.reply-offer.meet-me-after-this-and-bring-your-list-on-i-ll-read-every-item
+- scene-talk/scene-talk.reply-promise.i-ll-come-back-and-see-how-is-doing-without-me
+- scene-talk/scene-talk.reply-promise.i-ll-see-the-repairs-through-and-left-will-get-paid
+- scene-talk/scene-talk.reply-promise.then-i-ll-find-another-way-to-pay-for-home
+- scene-talk/scene-talk.reply-promise.we-ll-fix-home-i-ll-make-sure-of-it
+- scene-talk/scene-talk.reply-refuse.i-can-t-give-cut-back-every-department-took-something-this-year
+- scene-talk/scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands
+- scene-talk/scene-talk.reply-refuse.i-know-it-hurts-but-line-is-where-the-numbers-led
+- scene-talk/scene-talk.reply-refuse.i-ll-veto-the-members-who-voted-no-were-speaking-for-their-voters-and-i-won-t-ignore-that
+- scene-talk/scene-talk.reply-refuse.i-m-sorry-i-can-t-i-m-one-bad-week-from-asking-someone-for-work-as-myself
+- scene-talk/scene-talk.reply-refuse.i-m-vetoing-it-costs-a-year-and-i-can-t-find-the-money-for-it
+- scene-talk/scene-talk.reply-refuse.the-cut-of-cut-stands-the-budget-has-to-balance-somewhere
+- scene-talk/scene-talk.reply-relent.i-didn-t-know-it-had-cost-people-this-much-in-i-ll-look-into-it-this-week
+- scene-talk/scene-talk.reply-tell.i-don-t-know-yet-i-m-just-getting-out-of-with-my-head-up
+- scene-talk/scene-talk.reply-tell.i-have-an-idea-for-after-but-i-m-not-ready-to-say-it-out-loud
+- scene-talk/scene-talk.reply-tell.i-m-glad-to-be-done-with-and-a-little-scared
+- scene-talk/scene-talk.reply-tell.i-should-have-said-so-first-i-m-running-for-office-and-i-want-to-do-it-with-you
+- scene-talk/scene-talk.reply-tell.i-thought-i-d-be-sadder-leaving-and-then-i-wasn-t
+- scene-talk/scene-talk.reply-tell.it-s-the-little-things-i-ll-remember-from-mostly-who-sat-where
+- scene-talk/scene-talk.reply-tell.not-the-way-you-think-the-crowd-in-was-loud-but-they-were-angry-about-the-b
+- scene-talk/scene-talk.reply-tell.yes-a-little-i-saw-how-many-people-came-out-in-and-i-didn-t-know-what-they
+- scene-talk/scene-talk.reply-undecided.let-me-see-what-rival-has-to-say-first-then-ask-me-again
+- scene-talk/scene-talk.reply-undecided.let-me-think-about-cause-first
+- scene-talk/scene-talk.state-ask.your-last-day-as-where-do-you-go-from-here
+- scene-talk/scene-talk.state-deliver-news.it-s-all-paid-up-home-is-fixed-and-the-disaster-is-behind-us
+- scene-talk/scene-talk.state-deliver-news.the-aid-covered-the-loss-so-home-is-paid-for
+- scene-talk/scene-talk.state-request.back-again-have-you-had-time-to-think-about-the-race-for-office
+- scene-talk/scene-talk.state-request.i-m-asking-you-to-veto-it-costs-the-people-i-work-with-a-year-and-they-had
+- scene-talk/scene-talk.state-request.i-m-running-for-office-and-i-d-like-to-have-your-name-beside-mine
+- scene-talk/scene-talk.state-request.i-said-i-d-come-back-so-here-i-am-has-anything-changed-in-the-race-for-office-si
+- scene-talk/scene-talk.state-request.now-that-you-ve-joined-the-party-would-you-help-at-our-next-meeting
+- scene-talk/scene-talk.state-request.outlet-is-putting-on-a-debate-for-office-will-you-take-the-stage
+- scene-talk/scene-talk.state-request.since-i-last-knocked-have-you-heard-anything-from-rival-about-office
+- scene-talk/scene-talk.state-request.vote-day-is-coming-and-i-m-asking-for-your-endorsement-for-office
+- scene-talk/scene-talk.state-request.we-re-giving-the-candidates-for-office-an-hour-side-by-side-will-you-be-one-of-t
+- scene-talk/scene-talk.state-request.we-re-glad-the-party-has-you-would-you-join-a-committee-this-season
+- scene-talk/scene-talk.state-request.we-talked-a-while-back-i-m-self-and-i-m-still-asking-for-your-vote-for-office
+- scene-talk/scene-talk.state-request.would-you-say-a-few-words-for-everyone-it-s-your-day-with-and-nobody-else-can-say-it-right
+- scene-talk/scene-talk.state-request.you-ve-got-a-following-here-would-you-stand-up-for-me-in-the-race-for-office
+- scene-talk/scene-talk.state-tell-reason.we-ve-been-around-each-other-a-long-time-i-d-be-proud-to-have-your-support-for-o
+- scene-talk/scene-talk.state-tell-reason.we-ve-never-been-close-but-i-ve-followed-your-work-i-m-running-for-office
+
+**Waiting for a findings scene (CTO, Nov 30: a study committee recommends; "found for it" and "found against it" is the language of a finding, a verdict or an audit, for when an audit, an ethics panel or a hearing that issues findings exists; kept, never deleted, no use for now, on #11130):**
+
+- scene-talk/scene-talk.state-tell.the-committee-on-found-for-it-we-reported-that-to-the-and-i-wanted-you-to-h
+- scene-talk/scene-talk.state-tell.the-committee-on-found-against-it-i-told-the-so-and-i-wanted-you-to-hear-it

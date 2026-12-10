@@ -19,7 +19,7 @@ root: rc1-world-outside-town
 checked: fable 2026-11-10
 ---
 
-**What.** Every ballot measure in play comes from `src/core2/data/elections/ballot-measures.json`: 17 measures in 11 states, all on the 2026 ballot. A place in the other 45 jurisdictions never votes on a measure, and after 2026 no place does, so the voter's measure decision (`ballot-measures.vote`) and the campaigns for and against a measure stop. The owner ruled measures in for early access (Oct 14: the player votes on them and campaigns for or against them). The world should put measures on the ballot the way states do: a legislature refers an amendment or a law where the state's constitution requires a public vote, and a petition qualifies an initiative or referendum where the state's law allows one, read from the state's law rows.
+**What.** Every ballot measure in play comes from `src/core2/data/elections/ballot-measures.json` (removed): 17 measures in 11 states, all on the 2026 ballot. A place in the other 45 jurisdictions never votes on a measure, and after 2026 no place does, so the voter's measure decision (`ballot-measures.vote`) and the campaigns for and against a measure stop. The owner ruled measures in for early access (Oct 14: the player votes on them and campaigns for or against them). The world should put measures on the ballot the way states do: a legislature refers an amendment or a law where the state's constitution requires a public vote, and a petition qualifies an initiative or referendum where the state's law allows one, read from the state's law rows.
 
 **Cause.** Design: owner ruling Oct 14 that measures are in for early access, and the Oct 27 "realistic, not real" ruling (both in `docs/coordination/OWNER-DECISIONS.md`). Found in code: `src/core2/modules/ballot-measures.ts` imports the 2026 list at line 19 and nothing else produces a measure row.
 
@@ -33,6 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/ballot-measures.ts, src/core2/modules/legislature.ts, src/core2/data/elections/ballot-measures.json, src/core2/data/laws, scripts/traits/trait-wiring-audit.ts
+**Files.** src/core2/modules/ballot-measures.ts, src/core2/modules/legislature.ts, src/core2/data/laws, scripts/traits/trait-wiring-audit.ts
 
-**Notes.** Filed Oct 28 by the traits lead: in place 2474560, seed 092b17e0e593 (election window December 3, 2025 to December 3, 2026) the measure vote had no calls because that state has none on the list. Look-first: `OWNER-DECISIONS.md` (Oct 14, measures in early access; writing one is not), `DECISION-REGISTER.md` line 36 and line 1198 (a pending measure starts not in force).
+**Notes.** Filed Oct 28 by the traits lead: in place 2474560, seed 092b17e0e593 (election window December 3, 2025 to December 3, 2026) the measure vote had no calls because that state has none on the list. Look-first: `OWNER-DECISIONS.md` (Oct 14, measures in early access; writing one is not), `DECISION-REGISTER.md` line 36 and line 1198 (a pending measure starts not in force). Dec 8 (CTO): the 2026 list was deleted by the real-figures branches (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; the ballot now holds only what the world's own legislatures and petitions put there, so the fix no longer calibrates from a real list.

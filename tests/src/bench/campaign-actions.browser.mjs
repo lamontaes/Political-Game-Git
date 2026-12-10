@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { URLSearchParams } from "node:url";
-import { chooseTrailAct } from "../../../src/bench/trail-act.mjs";
+import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
@@ -56,40 +56,46 @@ try {
   assert.ok(contestId, "the player could file for nothing in this town");
   console.log("Filed for:", contestId);
   const results = [];
-  const base = "http://localhost:3000";
-  const me = (await (await page.request.get(`${base}/api/title`)).json()).life
-    .personId;
-  // Give a speech: the card's own steps (begin, pick a line at each stage, give at a venue).
+  // Give a speech: the card's own steps (begin, pick a line at each stage, give at a venue), pressed
+  // on the trail's card. Each step keeps the speech's card open (owner, Dec 1, S28: a step sent the
+  // trail back to Knock on doors, so the speech seemed to do nothing).
   {
-    const view = await (
-      await page.request.get(
-        `${base}/api/campaign?id=${encodeURIComponent(me)}`,
-      )
-    ).json();
-    const filingId = view.campaigns[0].filing.id;
-    const venue = view.venues?.[0] ?? view.campaigns[0].venues?.[0];
-    let state = await (
-      await page.request.post(`${base}/api/campaign/speech/begin`)
-    ).json();
-    for (
-      let step = 0;
-      step < 12 && !state.done && state.choices?.length;
-      step += 1
-    )
-      state = await (
-        await page.request.post(
-          `${base}/api/campaign/speech/pick?key=${encodeURIComponent(state.choices[0].key)}`,
-        )
-      ).json();
-    const gave = await page.request.post(
-      `${base}/api/campaign/speech/give?${new URLSearchParams({ filingId, venue: venue ?? "" })}`,
+    await openCampaignTrail(page);
+    const open = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".travel-tile")]
+          .filter((tile) => tile.getAttribute("aria-pressed") === "true")
+          .map((tile) => tile.dataset.place),
+      );
+    await chooseTrailAct(page, "Give a speech");
+    const detail = page.locator(".travel-detail");
+    await detail.getByRole("button", { name: "Give a speech" }).click();
+    for (let step = 0; step < 12; step += 1) {
+      const reply = detail.locator(".reply").first();
+      await Promise.race([
+        reply.waitFor(),
+        detail.getByRole("button", { name: "Give the speech" }).waitFor(),
+      ]);
+      assert.deepEqual(
+        await open(),
+        ["Give a speech"],
+        `step ${step}: the speech's card stays open`,
+      );
+      if (!(await reply.count())) break;
+      await reply.click();
+      await page.waitForTimeout(600);
+    }
+    const gave = page.waitForResponse(
+      (r) => new URL(r.url()).pathname === "/api/campaign/speech/give",
+      { timeout: 60000 },
     );
-    const body = await gave.json().catch(() => ({}));
+    await detail.getByRole("button", { name: "Give the speech" }).click();
+    const response = await gave;
+    const body = await response.json().catch(() => ({}));
     console.log(
       "Give a speech",
-      gave.status(),
+      response.status(),
       JSON.stringify({
-        venue,
         reached: body.reached,
         warmer: body.warmer,
         cooler: body.cooler,

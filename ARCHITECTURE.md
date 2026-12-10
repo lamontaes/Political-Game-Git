@@ -2,11 +2,13 @@
 
 How the game is built, as it is today. Written for someone who will open files but does not write code. Rules for working on the game live in `AGENTS.md`; the docs map is `docs/README.md`.
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 ## One engine
 
 `src/core2` is the engine. It holds the world: the date, every person, every account, every office, and the record of what happened. Everything else in the repository is a client of it: the game screen, Dev mode, the story director, the English engine, the desktop shell, the tests.
 
-The old core (`src/simulation`) and the old appearance folder (`src/presentation`) were deleted on Oct 28, 2026. The opening town is built by the core's own opening files into a plain draft (`src/core2/opening-draft.ts`). `npm run old-imports` still refuses any file that imports the deleted folders; what moved and how is `docs/design/core2-porting-plan.md`.
+The old core (`src/simulation`) and the old appearance folder (`src/presentation` (removed)) were deleted on Oct 28, 2026. The opening town is built by the core's own opening files into a plain draft (`src/core2/opening-draft.ts`). `npm run old-imports` still refuses any file that imports the deleted folders; what moved and how is `docs/design/core2-porting-plan.md`.
 
 ## Building a world
 
@@ -72,13 +74,12 @@ When the game needs a counted person to become a full one, `fillInPerson` in `sr
 
 ## Numbers and shortcuts
 
-Every rate, price, share and threshold is a parameter row: the root table `src/core2/data/parameters.json` plus each engine's own `parameters.json` in its data folder, merged at load. Each row is tagged **SOURCED** (with a citation into `data/research/`), **ESTIMATED** (with its source and spread) or **TUNABLE** (with the spread it's checked against).
+Every rate, price, share and threshold is a parameter row: the root table `src/core2/data/parameters.json` plus each engine's own `parameters.json` in its data folder, merged at load. A value the world shows (a count, rate, price, level or starting value) is made by the world: its generation at game start, the history from 1925 and its engines (owner, Dec 6: "I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration."). A real figure appears only as the cited strength of a relationship (how strongly one thing moves another, with its citation into `data/research/`) or as the check a run is calibrated against.
 
-Every shortcut is a row in `src/core2/data/stopgaps.json` (removed) (the director has its own in `src/director/data/`), registered in code through `api.stopgap`: what it fakes and what replaces it. `npm run stopgaps:report` lists the open ones. `assertReleaseReady` in `src/core2/stopgaps.ts` and the tripwire tests (`scripts/core2/tooling/tripwires.test.ts`) catch unregistered shortcuts. The release check doesn't yet refuse a release over open rows.
+Every shortcut is a row in its family file under `src/core2/data/stopgaps/` (the director has its own in `src/director/data/`), registered in code through `api.stopgap`: what it fakes and what replaces it. `npm run stopgaps:report` lists the open ones. `assertReleaseReady` in `src/core2/stopgaps.ts` and the tripwire tests (`scripts/core2/tooling/tripwires.test.ts`) catch unregistered shortcuts. The release check doesn't yet refuse a release over open rows.
 
 ## Around the engine
 
-- **Story is one engine** (one family, `story`, in `tests/guards/families.json`; owner, Nov 26: "It's all just going to be called story now"): the director, the English engine and their data.
 - **`src/director/`: the story director.** It reads the world and decides what the player should notice: scenes, conversations, the journal and the opening. It writes nothing to the world except a stop for the player.
 - **`src/english/` and `data/english/`: the English engine and its word banks.** Every sentence the player reads is composed from bank pieces and the facts of the moment (`grounded-english.ts` returns nothing rather than invent a fact).
   - The handler's `/api/journal`, `/api/scene` and `/api/talk/*` routes call the director, which calls the engine.
@@ -86,11 +87,9 @@ Every shortcut is a row in `src/core2/data/stopgaps.json` (removed) (the directo
 - **`src/bench/`: the game and Dev mode.**
   - `play.html` and `play.mjs` are the game screen. `dev-mode.ts`, `dev-api.ts` and the `ui/dev-*.mjs` panels are Dev mode, including Trace; its controls sit on the game's own screens.
   - `handler.ts` holds the `/api/*` routes, shared by `server.ts` (`npm run bench`, port 3000) and the desktop shell.
-  - `world.ts` builds the world. `src/bench/*.browser.mjs` are the browser checks.
+  - `world.ts` builds the world. `tests/src/bench/*.browser.mjs` are the browser checks.
 - **`desktop/`: the Electron shell and updater.** It bundles the bench handler; no game logic.
 - **Political geography:** `src/districts/` and `src/maps/`.
-- **Old or unused folders, to be removed:**
-  - `src/release/` (an old build-identity copy; the live one is `scripts/release/`, and the bug report is `scripts/core2/bug-report.ts`).
 
 ## Data
 
@@ -102,7 +101,7 @@ Every shortcut is a row in `src/core2/data/stopgaps.json` (removed) (the directo
 - `data/content/`: trait tables and similar;
 - `data/laws/`, `data/tables/` and the rest.
 
-`src/core2/data/` is what the engine actually loads: parameters, stopgaps, and each engine's tables (starting law, schools, offices, elections and more). Research calibrates and never decides an outcome. A study sets a rate; the person's own needs, drives and situation decide what they do with it.
+`src/core2/data/` is what the engine actually loads: parameters, stopgaps, and each engine's tables (starting law, schools, offices, elections and more). Research calibrates and never decides an outcome or sets a value the world shows. A study sets how strongly one thing moves another; the person's own needs, drives and situation decide what they do.
 
 ## Guards
 
@@ -112,7 +111,7 @@ Every shortcut is a row in `src/core2/data/stopgaps.json` (removed) (the directo
 - `npm run speed:year`: a game year must run inside two minutes, and no change may slow it by more than 20%.
 - `scripts/core2-guard/`: paired base-against-head runs that catch golden-path regressions and slowdowns.
 - `npm run release:check` (`scripts/release/`): every change has a declaration in `docs/release/changes/`. With build and typecheck, it is the client release gate.
-- `npm run pool` (`scripts/pool/`): the work pool. `.github/workflows/pool-done-on-merge.yml` flips an item to done when its PR merges into main.
+- `npm run pool` (`scripts/pool/`): the work pool. `.github/workflows/pool-done-on-merge.yml` flips an item to `merged` when its PR merges into main; it is `done` only after a second session sees it in the game (`npm run pool -- seen`).
 
 ## Where to start reading
 

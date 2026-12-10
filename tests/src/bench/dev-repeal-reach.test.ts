@@ -20,39 +20,61 @@ import {
 } from "../../../src/core2/law-reach/applied";
 import { LAW_REACH_HOST_ID } from "../../../src/core2/law-reach/host";
 import { coreAPI } from "../../../src/core2/state";
+import { lawInForce } from "../../../src/core2/modules/laws";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const PINNED = { run: "8341-pin", purpose: "p6", key: "0164656" };
 const BODY = "office:US-AL:legislature-lower";
-const SALES_TAX = "law:US-AL:state:sales-tax:general:2025-01-01";
 const PARKS =
   "us-policy-positions:civil-family-community.dedicated-parks-funding";
-const PARKS_OPENING = `law:US-AL:state:${PARKS}:general:starting`;
 
-it("a repeal's bill card names the law it ended and who no longer gets it (Ridgeville AL) (just like today: needs the state's real law it repeals)", () => {
+it("a repeal's bill card names the law it ended and who no longer gets it (Ridgeville AL)", () => {
   setBookkeeping(false);
   const place = drawPlace(PINNED.run, PINNED.purpose);
   const where = `${place.name} (${place.key}), world seed ${place.seed}`;
   expect(place.key, `${where}: the pinned place moved`).toBe(PINNED.key);
   const world = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
-    settings: { history: "today" },
     placeKey: place.key,
   });
   const core = world.core;
+  // The state sales tax this world's own century left Alabama.
+  const SALES_TAX = lawInForce(coreAPI(core), "sales-tax").levels.find(
+    (l) => l.level === "state",
+  )?.row?.id;
+  expect(SALES_TAX, `${where}: no state sales tax in force`).toBeDefined();
   const dev = new DevMode(
     core,
     world.director,
     new BenchPlayer(core, world.director),
     world.placeId,
   );
-  // 40 days of paydays, purchases and bills, so the laws have reached people.
-  dev.advance(addDays(makeIsoDate(core.date), 40));
   const body = dev.lawmakingBodies().find((b) => b.id === BODY);
   expect(body, `${where}: no ${BODY}`).toBeDefined();
   const sponsorId = body!.members[0]!.key;
+  // The state's dedicated parks funding as its law stands. Where the world's
+  // own history left the state without it, the legislature passes it first,
+  // so the No below has a yes to take over from.
+  const parksRow = () =>
+    lawInForce(coreAPI(core), PARKS).levels.find((l) => l.level === "state")
+      ?.row;
+  if (parksRow()?.value !== 1) {
+    const yes = dev.introduce({
+      bodyOfficeId: BODY,
+      sponsorId,
+      series: PARKS,
+      value: 1,
+    }).bill;
+    dev.decideAt(yes.id, 40, { sign: true, chairHears: true });
+    for (let n = 0; n < 24 && parksRow()?.value !== 1; n += 1)
+      dev.advance(addDays(makeIsoDate(core.date), 30));
+  }
+  expect(parksRow()?.value, `${where}: parks funding in force`).toBe(1);
+  const parksYes = parksRow()!.id;
+  // 40 days of paydays, purchases and bills, so the laws have reached people.
+  dev.advance(addDays(makeIsoDate(core.date), 40));
   // As the page's Repeal sends them: an amount repealed, a yes-or-no answered No.
   const repeal = dev.introduce({
     bodyOfficeId: BODY,
@@ -77,7 +99,7 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
   expect(
     before.ended.map((row) => row.id),
     `${where}: the row the repeal ends`,
-  ).toEqual([SALES_TAX]);
+  ).toEqual([SALES_TAX!]);
   const pending = before.ended[0]!;
   expect(pending.inForce, where).toBe(true);
   expect(
@@ -89,7 +111,7 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
   // Run until it ends stops on the repeal's end day.
   const until = dev.runUntil({
     event: "law-takes-effect",
-    subject: SALES_TAX,
+    subject: SALES_TAX!,
     cap: 800,
   });
   expect(until.reason, `${where}: Run until did not stop on the end`).toBe(
@@ -131,11 +153,11 @@ it("a repeal's bill card names the law it ended and who no longer gets it (Ridge
   expect(
     law.replaced.map((row) => row.id),
     `${where}: the row the No took over from`,
-  ).toEqual([PARKS_OPENING]);
+  ).toEqual([parksYes]);
   const replaced = law.replaced[0]!.reach;
   expect(replaced.records, where).toBeGreaterThan(0);
   expect(replaced.ended.records, `${where}: rows the No left open`).toBe(
     replaced.records,
   );
   expect(replaced.ended.lastEndedOn, where).toBe(law.effectiveDate);
-}, 60_000);
+}, 300_000);

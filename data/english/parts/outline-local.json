@@ -1,7 +1,7 @@
 {
   "schema": "english-parts/1",
   "register": "outline-local",
-  "description": "The mayor's address (town-address) and the player's campaign speech (campaign-speech): their greeting, report or running line, the theme moves, and the close, written by the local and campaign speeches writer under the Story lead's spec (docs/story/writer-spec.md). The theme moves carry both subjects.",
+  "description": "The mayor's address (town-address), the player's campaign speech (campaign-speech) and a member's floor speech on the measure before the body (floor-speech): their greeting, report or running line, the theme moves, and the close, written by the local and campaign speeches writer under the Story lead's spec (docs/story/writer-spec.md). The theme moves carry both subjects.",
   "slots": {
     "term-left": "the time left in the speaker's term, in words (\"one year\"), from the term's record",
     "theme-name": "the speech's theme said as people say it (speech-outlines.json themeNames), from the planner's theme",
@@ -62,7 +62,9 @@
     "incumbent": "yes when the candidate holds the seat now, from the seat's serving term",
     "challenger": "yes when the candidate does not hold the seat now, from the seat's serving term",
     "theme-short-plural": "yes when the short theme is plural (taxes, hard times, our schools)",
-    "measure": "what the body passes, as people say it (\"ordinance\", \"bill\"), from the body's own record"
+    "measure": "what the body passes, as people say it (\"ordinance\", \"bill\"), from the body's own record",
+    "presiding": "the member who chairs the body, by the title the chair holds and family name (Mayor Ortiz), from the body's presiding seat",
+    "first-side": "what the speaker's side of the point wants done, as a verb phrase after 'to' (question-names.json for, against, repeal or keep)"
   },
   "maxWords": 30,
   "parts": [
@@ -213,20 +215,20 @@
       "key": "outline-local.creed.i-think-i-always-have",
       "move": "creed",
       "kind": "spoken",
-      "text": "I think {belief}. I always have.",
+      "text": "Here in {realm-bare}, I think {belief}, and I always have.",
       "uses": [
         {
           "subject": "town-address",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief"],
+          "requiresFacts": ["belief", "realm-bare"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief"],
+          "requiresFacts": ["belief", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -285,6 +287,13 @@
           "tie": "stand",
           "requiresFacts": ["law-not-in-force", "measure", "stance-for", "to"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["law-not-in-force", "measure", "stance-for", "to"],
+          "excludesFacts": []
         }
       ],
       "after": ["creed"],
@@ -316,6 +325,13 @@
           "tie": "stand",
           "requiresFacts": ["to", "stance-for", "law-not-in-force"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": []
         }
       ],
       "after": ["creed"],
@@ -343,6 +359,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "pledge",
           "tie": "stand",
           "requiresFacts": ["to", "stance-for", "law-not-in-force"],
@@ -436,6 +459,42 @@
             "policy:budget:schools",
             "policy:budget:welfareAndMedicaid"
           ]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "law-not-in-force",
+            "measure",
+            "stance-against",
+            "to"
+          ],
+          "excludesFacts": [
+            "policy:budget:administration",
+            "policy:budget:corrections",
+            "policy:budget:federal:agriculture",
+            "policy:budget:federal:communityAndRegionalDevelopment",
+            "policy:budget:federal:education",
+            "policy:budget:federal:health",
+            "policy:budget:federal:incomeSecurity",
+            "policy:budget:federal:internationalAffairs",
+            "policy:budget:federal:medicare",
+            "policy:budget:federal:nationalDefense",
+            "policy:budget:federal:socialSecurity",
+            "policy:budget:federal:transportation",
+            "policy:budget:federal:veterans",
+            "policy:budget:fire",
+            "policy:budget:healthAndHospitals",
+            "policy:budget:higherEducation",
+            "policy:budget:highways",
+            "policy:budget:housing",
+            "policy:budget:naturalResources",
+            "policy:budget:parks",
+            "policy:budget:police",
+            "policy:budget:schools",
+            "policy:budget:welfareAndMedicaid"
+          ]
         }
       ],
       "after": ["creed"],
@@ -464,6 +523,13 @@
           "tie": "law",
           "requiresFacts": ["today"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "today",
+          "tie": "law",
+          "requiresFacts": ["today"],
+          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-analytical"],
@@ -487,6 +553,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "today",
+          "tie": "law",
+          "requiresFacts": ["today-clause", "realm-name"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "today",
           "tie": "law",
           "requiresFacts": ["today-clause", "realm-name"],
@@ -521,6 +594,13 @@
           "tie": "stand",
           "requiresFacts": ["other-side"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"],
+          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
@@ -548,6 +628,13 @@
           "tie": "stand",
           "requiresFacts": ["other-side"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"],
+          "excludesFacts": []
         }
       ],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
@@ -571,6 +658,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "contrast",
           "tie": "stand",
           "requiresFacts": ["other-side"],
@@ -605,6 +699,13 @@
           "tie": "stand",
           "requiresFacts": ["to"],
           "excludesFacts": ["law-in-force"]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to"],
+          "excludesFacts": ["law-in-force"]
         }
       ],
       "lean": [
@@ -631,6 +732,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-against"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
           "requiresFacts": ["belief", "stance-against"],
@@ -663,6 +771,13 @@
           "tie": "stand",
           "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-against"],
+          "excludesFacts": []
         }
       ],
       "after": ["question"],
@@ -676,20 +791,27 @@
       "key": "outline-local.answer.no",
       "move": "answer",
       "kind": "spoken",
-      "text": "No. {belief-sentence}",
+      "text": "No, since {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         }
       ],
@@ -704,20 +826,27 @@
       "key": "outline-local.answer.put-me-down-as-a-no",
       "move": "answer",
       "kind": "spoken",
-      "text": "Put me down as a no. {belief-sentence}",
+      "text": "Put me down as a no, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-against"],
+          "requiresFacts": ["belief", "stance-against"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-against"],
           "excludesFacts": []
         }
       ],
@@ -743,6 +872,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-for"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "answer",
           "tie": "stand",
           "requiresFacts": ["belief", "stance-for"],
@@ -778,6 +914,13 @@
           "tie": "stand",
           "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-for"],
+          "excludesFacts": []
         }
       ],
       "after": ["question"],
@@ -791,20 +934,27 @@
       "key": "outline-local.answer.yes",
       "move": "answer",
       "kind": "spoken",
-      "text": "Yes. {belief-sentence}",
+      "text": "Yes, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
@@ -819,20 +969,27 @@
       "key": "outline-local.answer.put-me-down-as-a-yes",
       "move": "answer",
       "kind": "spoken",
-      "text": "Put me down as a yes. {belief-sentence}",
+      "text": "Put me down as a yes, because {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         },
         {
           "subject": "campaign-speech",
           "role": "answer",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "stance-for"],
+          "requiresFacts": ["belief", "stance-for"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "answer",
+          "tie": "stand",
+          "requiresFacts": ["belief", "stance-for"],
           "excludesFacts": []
         }
       ],
@@ -888,6 +1045,43 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "stance-against",
+            "law-not-in-force",
+            "belief"
+          ],
+          "excludesFacts": [
+            "policy:budget:administration",
+            "policy:budget:corrections",
+            "policy:budget:federal:agriculture",
+            "policy:budget:federal:communityAndRegionalDevelopment",
+            "policy:budget:federal:education",
+            "policy:budget:federal:health",
+            "policy:budget:federal:incomeSecurity",
+            "policy:budget:federal:internationalAffairs",
+            "policy:budget:federal:medicare",
+            "policy:budget:federal:nationalDefense",
+            "policy:budget:federal:socialSecurity",
+            "policy:budget:federal:transportation",
+            "policy:budget:federal:veterans",
+            "policy:budget:fire",
+            "policy:budget:healthAndHospitals",
+            "policy:budget:higherEducation",
+            "policy:budget:highways",
+            "policy:budget:housing",
+            "policy:budget:naturalResources",
+            "policy:budget:parks",
+            "policy:budget:police",
+            "policy:budget:schools",
+            "policy:budget:welfareAndMedicaid",
+            "said-contrast"
+          ]
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand-reason",
           "tie": "stand",
           "requiresFacts": [
@@ -1448,6 +1642,13 @@
           "tie": "stand",
           "requiresFacts": ["to", "stance-for", "law-not-in-force"],
           "excludesFacts": ["said-contrast"]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["said-contrast"]
         }
       ],
       "after": ["today", "contrast"],
@@ -1536,6 +1737,43 @@
             "policy:budget:welfareAndMedicaid",
             "said-contrast"
           ]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "law-not-in-force",
+            "measure",
+            "stance-against",
+            "to"
+          ],
+          "excludesFacts": [
+            "policy:budget:administration",
+            "policy:budget:corrections",
+            "policy:budget:federal:agriculture",
+            "policy:budget:federal:communityAndRegionalDevelopment",
+            "policy:budget:federal:education",
+            "policy:budget:federal:health",
+            "policy:budget:federal:incomeSecurity",
+            "policy:budget:federal:internationalAffairs",
+            "policy:budget:federal:medicare",
+            "policy:budget:federal:nationalDefense",
+            "policy:budget:federal:socialSecurity",
+            "policy:budget:federal:transportation",
+            "policy:budget:federal:veterans",
+            "policy:budget:fire",
+            "policy:budget:healthAndHospitals",
+            "policy:budget:higherEducation",
+            "policy:budget:highways",
+            "policy:budget:housing",
+            "policy:budget:naturalResources",
+            "policy:budget:parks",
+            "policy:budget:police",
+            "policy:budget:schools",
+            "policy:budget:welfareAndMedicaid",
+            "said-contrast"
+          ]
         }
       ],
       "after": ["today", "contrast"],
@@ -1560,6 +1798,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "contrast",
           "tie": "stand",
           "requiresFacts": ["other-side"],
@@ -1590,6 +1835,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "contrast",
           "tie": "stand",
           "requiresFacts": ["other-side"],
@@ -2407,13 +2659,13 @@
       "key": "outline-local.send-off.thank-you-all",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Thank you all.",
+      "text": "Thank you, all of you in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2427,13 +2679,13 @@
       "key": "outline-local.greeting.welcome-everyone",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Welcome, everyone.",
+      "text": "Welcome, everyone from {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2447,13 +2699,13 @@
       "key": "outline-local.greeting.hello-everyone",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Hello, everyone.",
+      "text": "Hello, everyone in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2648,13 +2900,13 @@
       "key": "outline-local.greeting.good-evening-neighbors",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Good evening, neighbors.",
+      "text": "Good evening, neighbors in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["evening"],
+          "requiresFacts": ["evening", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2671,13 +2923,13 @@
       "key": "outline-local.greeting.hello-friends",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Hello, friends.",
+      "text": "Hello, friends in {realm-bare}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -2823,6 +3075,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.rent-stabilization",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2852,6 +3115,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.rent-stabilization",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -2897,6 +3171,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.rent-stabilization",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -2926,6 +3211,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.cap-property-tax-growth",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -2971,6 +3267,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.cap-property-tax-growth",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3000,6 +3307,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.cap-property-tax-growth",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3045,6 +3363,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.cap-property-tax-growth",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3074,6 +3403,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3119,6 +3459,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3156,6 +3507,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3181,6 +3543,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["stance-for", "policy:budget:police", "realm-name"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": ["stance-for", "policy:budget:police", "realm-name"],
@@ -3214,6 +3583,13 @@
           "tie": "stand",
           "requiresFacts": ["stance-for", "policy:budget:police", "realm-name"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["stance-for", "policy:budget:police", "realm-name"],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3243,6 +3619,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:police",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3288,6 +3675,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:welfareAndMedicaid",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3325,6 +3723,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:welfareAndMedicaid",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3334,43 +3743,6 @@
       "date": "2026-11-24",
       "elements": ["stump-platform-as-a-topic-by-topic-list"],
       "issues": ["budget:welfareAndMedicaid"]
-    },
-    {
-      "key": "outline-local.stand.the-land-and-water-of-are-worth-protecting-i-d-spend-more-to-look-afte",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "The land and water of {realm-name} are worth protecting. I'd spend more to look after them.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-for",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["stump-platform-as-a-topic-by-topic-list"],
-      "issues": ["budget:naturalResources"]
     },
     {
       "key": "outline-local.stand.every-family-in-should-have-a-park-within-walking-distance-i-d-spend-m",
@@ -3387,6 +3759,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["stance-for", "policy:budget:parks", "realm-name"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": ["stance-for", "policy:budget:parks", "realm-name"],
@@ -3420,6 +3799,13 @@
           "tie": "stand",
           "requiresFacts": ["stance-for", "policy:budget:parks", "realm-name"],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["stance-for", "policy:budget:parks", "realm-name"],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3449,6 +3835,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:parks",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3494,6 +3891,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:housing",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3523,6 +3931,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:housing",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3568,6 +3987,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:housing",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3597,6 +4027,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:schools",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3642,6 +4083,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:schools",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3671,6 +4123,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:schools",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3716,6 +4179,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:highways",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3745,6 +4219,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:highways",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3790,6 +4275,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:budget:corrections",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3819,6 +4315,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:corrections",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3864,6 +4371,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:parks",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3893,6 +4411,17 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:schools",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": [
@@ -3938,6 +4467,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:budget:corrections",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -3947,43 +4487,6 @@
       "date": "2026-11-24",
       "elements": ["stump-platform-as-a-topic-by-topic-list"],
       "issues": ["budget:corrections"]
-    },
-    {
-      "key": "outline-local.stand.i-m-against-spending-more-to-protect-land-in-that-its-owners-already-l",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm against spending more to protect land in {realm-name} that its owners already look after.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": [
-            "stance-against",
-            "policy:budget:naturalResources",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["stump-platform-as-a-topic-by-topic-list"],
-      "issues": ["budget:naturalResources"]
     },
     {
       "key": "outline-local.stand.when-an-officer-in-is-accused-of-misconduct-someone-outside-the-depart",
@@ -4012,6 +4515,17 @@
             "realm-name"
           ],
           "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+            "realm-name"
+          ],
+          "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
@@ -4028,13 +4542,13 @@
       "key": "outline-local.report.the-hardest-calls-i-made-this-year-were-about",
       "move": "report",
       "kind": "spoken",
-      "text": "The hardest calls I made this year were about {theme-name}.",
+      "text": "The hardest calls I made in {realm-bare} this year were about {theme-name}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "report",
           "tie": "frame",
-          "requiresFacts": ["theme-name"],
+          "requiresFacts": ["theme-name", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4265,31 +4779,9 @@
           "tie": "stand",
           "requiresFacts": ["stance-against", "belief"],
           "excludesFacts": []
-        }
-      ],
-      "after": ["contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"],
-      "issues": ["none"]
-    },
-    {
-      "key": "outline-local.stand.i-m-against-it-and-i-ll-say-why",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm against it, and I'll say why: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-against", "belief"],
-          "excludesFacts": []
         },
         {
-          "subject": "campaign-speech",
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": ["stance-against", "belief"],
@@ -4323,34 +4815,12 @@
           "tie": "stand",
           "requiresFacts": ["stance-against", "belief"],
           "excludesFacts": []
-        }
-      ],
-      "after": ["contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"],
-      "issues": ["none"]
-    },
-    {
-      "key": "outline-local.stand.i-m-for-it-and-here-s-why",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm for it, and here's why: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
-          "excludesFacts": []
         },
         {
-          "subject": "campaign-speech",
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
+          "requiresFacts": ["stance-against", "belief"],
           "excludesFacts": []
         }
       ],
@@ -4377,6 +4847,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": ["stance-for", "belief"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
           "role": "stand",
           "tie": "stand",
           "requiresFacts": ["stance-for", "belief"],
@@ -4443,13 +4920,13 @@
       "key": "outline-local.send-off.if-you-disagree-with-me-about-i-want-to-hear-it-before-the-vote",
       "move": "send-off",
       "kind": "spoken",
-      "text": "If you disagree with me about {theme-short}, I want to hear it before the vote.",
+      "text": "If anyone in {realm-bare} disagrees with me about {theme-short}, I want to hear it before the vote.",
       "uses": [
         {
           "subject": "town-address",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["theme-short"],
+          "requiresFacts": ["theme-short", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4512,7 +4989,7 @@
       "key": "outline-local.send-off.the-people-who-show-up-are-the-ones-who-change-things-in-thank-you-for",
       "move": "send-off",
       "kind": "spoken",
-      "text": "The people who show up are the ones who change things in {realm-name}. Thank you for showing up.",
+      "text": "The people who show up are the ones who change things in {realm-name}, so thank you for showing up.",
       "uses": [
         {
           "subject": "town-address",
@@ -4596,6 +5073,13 @@
           "tie": "stand",
           "requiresFacts": ["to", "realm-name"],
           "excludesFacts": ["law-in-force", "said-contrast"]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to", "realm-name"],
+          "excludesFacts": ["law-in-force", "said-contrast"]
         }
       ],
       "lean": [
@@ -4626,6 +5110,13 @@
           "tie": "stand",
           "requiresFacts": ["to", "stance-for"],
           "excludesFacts": ["law-in-force", "said-contrast"]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for"],
+          "excludesFacts": ["law-in-force", "said-contrast"]
         }
       ],
       "lean": [
@@ -4652,6 +5143,13 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to", "realm-name", "stance-for"],
+          "excludesFacts": ["law-in-force", "said-contrast"]
+        },
+        {
+          "subject": "floor-speech",
           "role": "question",
           "tie": "stand",
           "requiresFacts": ["to", "realm-name", "stance-for"],
@@ -4705,6 +5203,39 @@
         },
         {
           "subject": "campaign-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against"],
+          "excludesFacts": [
+            "law-in-force",
+            "policy:budget:administration",
+            "policy:budget:corrections",
+            "policy:budget:federal:agriculture",
+            "policy:budget:federal:communityAndRegionalDevelopment",
+            "policy:budget:federal:education",
+            "policy:budget:federal:health",
+            "policy:budget:federal:incomeSecurity",
+            "policy:budget:federal:internationalAffairs",
+            "policy:budget:federal:medicare",
+            "policy:budget:federal:nationalDefense",
+            "policy:budget:federal:socialSecurity",
+            "policy:budget:federal:transportation",
+            "policy:budget:federal:veterans",
+            "policy:budget:fire",
+            "policy:budget:healthAndHospitals",
+            "policy:budget:higherEducation",
+            "policy:budget:highways",
+            "policy:budget:housing",
+            "policy:budget:naturalResources",
+            "policy:budget:parks",
+            "policy:budget:police",
+            "policy:budget:schools",
+            "policy:budget:welfareAndMedicaid",
+            "said-contrast"
+          ]
+        },
+        {
+          "subject": "floor-speech",
           "role": "question",
           "tie": "stand",
           "requiresFacts": ["to", "stance-against"],
@@ -4814,6 +5345,39 @@
             "policy:budget:welfareAndMedicaid",
             "said-contrast"
           ]
+        },
+        {
+          "subject": "floor-speech",
+          "role": "question",
+          "tie": "stand",
+          "requiresFacts": ["to", "realm-name", "stance-against"],
+          "excludesFacts": [
+            "law-in-force",
+            "policy:budget:administration",
+            "policy:budget:corrections",
+            "policy:budget:federal:agriculture",
+            "policy:budget:federal:communityAndRegionalDevelopment",
+            "policy:budget:federal:education",
+            "policy:budget:federal:health",
+            "policy:budget:federal:incomeSecurity",
+            "policy:budget:federal:internationalAffairs",
+            "policy:budget:federal:medicare",
+            "policy:budget:federal:nationalDefense",
+            "policy:budget:federal:socialSecurity",
+            "policy:budget:federal:transportation",
+            "policy:budget:federal:veterans",
+            "policy:budget:fire",
+            "policy:budget:healthAndHospitals",
+            "policy:budget:higherEducation",
+            "policy:budget:highways",
+            "policy:budget:housing",
+            "policy:budget:naturalResources",
+            "policy:budget:parks",
+            "policy:budget:police",
+            "policy:budget:schools",
+            "policy:budget:welfareAndMedicaid",
+            "said-contrast"
+          ]
         }
       ],
       "lean": [
@@ -4824,6 +5388,343 @@
       "author": "the local and campaign speeches writer",
       "date": "2026-11-25",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-local.greeting.floor-thank-you-chair",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["presiding"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-polite"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.greeting.floor-chair-i-rise",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "{presiding}, I rise to speak on this {measure}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["presiding", "measure"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.greeting.floor-thank-you-chair-short",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I'll keep this short.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["presiding"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.greeting.floor-colleagues-short",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Colleagues, a word on this {measure}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["measure"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.greeting.floor-a-word-before-vote",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "I want to say a word on this {measure} before we vote.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["measure"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.greeting.floor-thank-you-brief",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "I'll be brief on this {measure}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["measure"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": ["floor-opens-by-addressing-the-chair-and-naming-the-measure"]
+    },
+    {
+      "key": "outline-local.send-off.floor-join-me-yield",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I ask my colleagues to join me and {first-side}. I yield back.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["first-side"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.send-off.floor-urge-colleagues",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I urge my colleagues to {first-side}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["first-side"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.send-off.floor-lets-thank-chair",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Let's {first-side}. Thank you, {presiding}.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["first-side", "presiding"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.send-off.floor-hope-join-yield",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I hope you'll {first-side} with me. I yield back.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["first-side"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-mediating"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.send-off.floor-where-i-stand",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "That's where I stand on this {measure}, and I ask for your vote.",
+      "after": ["stand", "stand-reason", "answer", "pledge"],
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["measure"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.send-off.floor-thank-chair-yield",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I yield back.",
+      "uses": [
+        {
+          "subject": "floor-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["presiding"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-polite",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "the local and campaign speeches writer",
+      "date": "2026-12-07",
+      "elements": [
+        "floor-ends-on-yield-or-thanks",
+        "floor-the-ask-is-to-the-body"
+      ]
+    },
+    {
+      "key": "outline-local.greeting.thank-you-all-for-being-here-in",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Thank you all for being here in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-opener.thank-you-all-for-being-here-in-place",
+      "elements": ["stump-announcement-situation"]
+    },
+    {
+      "key": "outline-local.send-off.let-s-get-to-work",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Let's get to work, {realm-bare}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["realm-bare"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-closer.let-s-get-to-work-place",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
+    },
+    {
+      "key": "outline-local.send-off.thank-you-all-realm",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Thank you all, {realm-bare}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["realm-bare"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story (W5, restoring a liked line); carried to the planner Dec 9, 2026 when the old stump builder retired",
+      "date": "2026-12-09",
+      "restoredFrom": "speech-stages.stage-closer.thank-you-all-place",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     }
   ]
 }

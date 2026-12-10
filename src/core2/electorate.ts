@@ -400,8 +400,10 @@ export function liftHeldPledges(
     string,
     { total: number; pledge?: number; pledgeLift?: number }
   >,
+  /** The door-pledge weight, when the caller has already read it for a whole count. */
+  doorPledgeWeight: number = campaignParameter("doorPledgeWeight"),
 ): void {
-  const weight = campaignParameter("doorPledgeWeight");
+  const weight = doorPledgeWeight;
   if (!(weight > 0)) return;
   for (const id in appeal) {
     const own = appeal[id]!;
@@ -432,6 +434,98 @@ export function liftHeldPledges(
  * traits.
  */
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+/** The two campaign weights a counted voter's appeal reads. */
+export interface AppealWeights {
+  readonly doorPledge: number;
+  readonly countedRecognition: number;
+}
+
+/** Read both from the campaign parameter table now. */
+export function appealWeights(): AppealWeights {
+  return {
+    doorPledge: campaignParameter("doorPledgeWeight"),
+    countedRecognition: campaignParameter("countedRecognitionWeight"),
+  };
+}
+
+/** A record of an appeal's parts before they are read, in the order every appeal holds them. */
+function blankAppeal(): CountedAppeal {
+  return {
+    total: 0,
+    party: 0,
+    standing: 0,
+    recognition: 0,
+    incumbent: 0,
+    ballot: 0,
+    scandal: 0,
+    pledge: 0,
+    warmth: 0,
+    endorsed: 0,
+  };
+}
+
+/**
+ * One candidate's appeal to a counted voter, part by part, written into `out` (`countedAppeal`):
+ * the total is returned too, for a count that reads nothing else.
+ */
+function appealParts(
+  entry: CountedFieldEntry,
+  lean: number,
+  where: Parameters<typeof countedAppeal>[2],
+  weights: AppealWeights,
+  out: Mutable<CountedAppeal>,
+): number {
+  const party =
+    entry.position === undefined
+      ? lean * entry.side
+      : (entry.pull ?? 1) * (1 - Math.abs(lean - entry.position));
+  const standing =
+    entry.standing +
+    (where.local ? entry.localStanding : 0) +
+    (entry.holdsSeat ? (where.ownConditions ?? 0) : 0);
+  const recognition = where.inTown
+    ? entry.recognition *
+      (weights.countedRecognition +
+        groupAgreement(lean, entry.platform, where.profile))
+    : 0;
+  const incumbent = entry.isIncumbent
+    ? where.incumbentLean - (entry.incumbentLeanCenter ?? 0)
+    : 0;
+  const cues = entry.ballotCues;
+  const ballot = cues?.length
+    ? cues[(where.ballotForm ?? 0) % cues.length]!
+    : 0;
+  // A local outlet's story reaches only the town's own people.
+  const scandal = where.inTown ? -(entry.scandal ?? 0) * (where.trust ?? 1) : 0;
+  // Their own word at the door (owner, Oct 29: a "yes" is near-binding).
+  const pledge = weights.doorPledge * (where.pledges?.[entry.id] ?? 0);
+  const warmth = where.warmths?.[entry.id] ?? 0;
+  // The groups whose cause they share that backed the candidate (a group
+  // reaches its town's own people).
+  const endorsed = where.inTown ? (where.endorsed?.[entry.id] ?? 0) : 0;
+  const total =
+    party +
+    standing +
+    recognition +
+    incumbent +
+    ballot +
+    scandal +
+    pledge +
+    warmth +
+    endorsed;
+  out.total = total;
+  out.party = party;
+  out.standing = standing;
+  out.recognition = recognition;
+  out.incumbent = incumbent;
+  out.ballot = ballot;
+  out.scandal = scandal;
+  out.pledge = pledge;
+  out.warmth = warmth;
+  out.endorsed = endorsed;
+  return total;
+}
 
 export function countedAppeal(
   lean: number,
@@ -475,78 +569,27 @@ export function countedAppeal(
    * in the same keys, without a new record for every voter.
    */
   into?: Record<string, CountedAppeal>,
+  /**
+   * The two campaign weights this reads, when the caller has read them once for a whole count
+   * (`countPlaces`): the same live values, without a table lookup for every voter.
+   */
+  weights: AppealWeights = appealWeights(),
 ): Record<string, CountedAppeal> {
   const appeal: Record<string, CountedAppeal> = into ?? {};
-  const pledgeWeight = campaignParameter("doorPledgeWeight");
+  // Whether any word given at the door holds: with none, no candidate is lifted.
+  let pledged = false;
   for (const entry of field) {
-    const party =
-      entry.position === undefined
-        ? lean * entry.side
-        : (entry.pull ?? 1) * (1 - Math.abs(lean - entry.position));
-    const standing =
-      entry.standing +
-      (where.local ? entry.localStanding : 0) +
-      (entry.holdsSeat ? (where.ownConditions ?? 0) : 0);
-    const recognition = where.inTown
-      ? entry.recognition *
-        (campaignParameter("countedRecognitionWeight") +
-          groupAgreement(lean, entry.platform, where.profile))
-      : 0;
-    const incumbent = entry.isIncumbent
-      ? where.incumbentLean - (entry.incumbentLeanCenter ?? 0)
-      : 0;
-    const cues = entry.ballotCues ?? [];
-    const ballot = cues.length
-      ? cues[(where.ballotForm ?? 0) % cues.length]!
-      : 0;
-    // A local outlet's story reaches only the town's own people.
-    const scandal = where.inTown
-      ? -(entry.scandal ?? 0) * (where.trust ?? 1)
-      : 0;
-    // Their own word at the door (owner, Oct 29: a "yes" is near-binding).
-    const pledge = pledgeWeight * (where.pledges?.[entry.id] ?? 0);
-    const warmth = where.warmths?.[entry.id] ?? 0;
-    // The groups whose cause they share that backed the candidate (a group
-    // reaches its town's own people).
-    const endorsed = where.inTown ? (where.endorsed?.[entry.id] ?? 0) : 0;
-    const total =
-      party +
-      standing +
-      recognition +
-      incumbent +
-      ballot +
-      scandal +
-      pledge +
-      warmth +
-      endorsed;
-    const held = into?.[entry.id] as Mutable<CountedAppeal> | undefined;
-    if (held) {
-      held.total = total;
-      held.party = party;
-      held.standing = standing;
-      held.recognition = recognition;
-      held.incumbent = incumbent;
-      held.ballot = ballot;
-      held.scandal = scandal;
-      held.pledge = pledge;
-      held.warmth = warmth;
-      held.endorsed = endorsed;
-    } else
-      appeal[entry.id] = {
-        total,
-        party,
-        standing,
-        recognition,
-        incumbent,
-        ballot,
-        scandal,
-        pledge,
-        warmth,
-        endorsed,
-      };
+    const held = (into?.[entry.id] ??
+      (appeal[entry.id] = blankAppeal())) as Mutable<CountedAppeal>;
+    appealParts(entry, lean, where, weights, held);
+    if (held.pledge > 0) pledged = true;
   }
   // A held door yes keeps its candidate ahead, in proportion to how far it holds.
-  liftHeldPledges(appeal as Record<string, Mutable<CountedAppeal>>);
+  if (pledged)
+    liftHeldPledges(
+      appeal as Record<string, Mutable<CountedAppeal>>,
+      weights.doorPledge,
+    );
   // The audit's probe (off in play) sees whether the voter backs the
   // incumbent with and without the trait term: one person's first place, or
   // the share of a counted record's people the count gives them.
@@ -876,6 +919,8 @@ export function rightPartOfRecord(
  */
 /** Points on the lean order where a sample's share is worked out once for placing places (engineering value). */
 const PLACEMENT_GRID = 512;
+/** Places whose position on the order is kept for the next count before the cache starts over (engineering value). */
+const PLACEMENT_CACHE = 65_536;
 
 function orderPlacement(
   voters: readonly SampleVoter[],
@@ -937,6 +982,9 @@ function orderPlacement(
     const span = grid[hi]! - grid[lo]!;
     const right =
       (lo + (span > 0 ? (target - grid[lo]!) / span : 0.5)) / PLACEMENT_GRID;
+    // A count that moves its places' shares every year (the century's districts) would fill the
+    // cache without end: it keeps only the places read lately.
+    if (cache.size >= PLACEMENT_CACHE) cache.clear();
     cache.set(target, right);
     return right;
   };
@@ -1096,9 +1144,21 @@ export function countPlaces(
         : { right: field[1]!.id, left: field[0]!.id }
       : null;
   const halfStretch = voters.length ? 1 / (2 * voters.length) : 0;
+  // Two different candidates and no audit probe listening: a voter's appeal is read as the two
+  // totals alone (`appealParts`, the parts `countedAppeal` reads), with no record for the voter.
+  const two =
+    pair && pair.right !== pair.left && !traitProbe()?.outcome
+      ? {
+          right: field.find((e) => e.id === pair.right)!,
+          left: field.find((e) => e.id === pair.left)!,
+          rightParts: blankAppeal() as Mutable<CountedAppeal>,
+          leftParts: blankAppeal() as Mutable<CountedAppeal>,
+        }
+      : null;
   // One record refilled for every voter: each voter's appeal is read here
   // and nothing keeps it (`countedAppeal`'s `into`).
   const scratch: Record<string, CountedAppeal> = {};
+  const weights = appealWeights();
   const rule = turnoutRule();
   const one = countedShareRule(field);
   const shares =
@@ -1109,6 +1169,15 @@ export function countPlaces(
   const results: PlaceResult[] = [];
   const exacts: Record<string, number>[] = [];
   let cast = 0;
+  // One record of where a voter stands, refilled for each voter as `scratch` is: the place's
+  // parts set once a place, the voter's own parts set for each.
+  const where: Mutable<Parameters<typeof countedAppeal>[2]> = {
+    inTown: false,
+    local: false,
+    incumbentLean: 0,
+    ballotForm: 0,
+    divides: true,
+  };
   for (const place of places) {
     const votes: Record<string, number> = {};
     let placeCast = 0;
@@ -1120,6 +1189,15 @@ export function countPlaces(
     // candidate standing they would split as the place voted in 2024 (the
     // town's own people stand where the town's order puts them).
     const right = place.inTown ? place.rightShare : placement(place.rightShare);
+    where.inTown = place.inTown ?? false;
+    where.local = place.local ?? false;
+    where.ownConditions = place.ownConditions;
+    const shift = place.readinessShift ?? 0;
+    // Two party candidates counted from afar: each record's people divide over its stretch.
+    const divided = pair !== null && !place.inTown && !primary;
+    let rightVotes = 0,
+      leftVotes = 0,
+      dividedAny = false;
     if (weight > 0)
       for (let form = 0; form < voters.length; form += 1) {
         const voter = voters[form]!;
@@ -1132,27 +1210,28 @@ export function countPlaces(
             (primary.open && !identifies);
           if (!takesPart) continue;
         }
-        const appeal = countedAppeal(
-          lean,
-          field,
-          {
-            inTown: place.inTown ?? false,
-            local: place.local ?? false,
-            incumbentLean: voter.incumbentLean,
-            ownConditions: place.ownConditions,
-            // The place's voters hold each form of a rotated ballot in turn.
-            ballotForm: form,
-            divides: true,
-          },
-          scratch,
-        );
+        where.incumbentLean = voter.incumbentLean;
+        // The place's voters hold each form of a rotated ballot in turn.
+        where.ballotForm = form;
+        // Between two candidates the voter's interest is the gap between them (`interestOf`).
+        let gap = 0;
+        let appeal: Record<string, CountedAppeal> = scratch;
+        if (divided && two)
+          gap =
+            appealParts(two.right, lean, where, weights, two.rightParts) -
+            appealParts(two.left, lean, where, weights, two.leftParts);
+        else {
+          appeal = countedAppeal(lean, field, where, scratch, weights);
+          if (divided)
+            gap = appeal[pair!.right]!.total - appeal[pair!.left]!.total;
+        }
         // The one turnout rule (`turnout.ts`): each sample voter stands for
         // the place's people like them, who turn out at their propensity.
         const share =
           weight *
           rule(
-            voter.readiness + (place.readinessShift ?? 0),
-            interestOf(appeal),
+            voter.readiness + shift,
+            divided ? Math.abs(gap) : interestOf(appeal),
           );
         placeCast += share;
         // They divide among the candidates by the race's rule
@@ -1161,20 +1240,25 @@ export function countPlaces(
         // Two party candidates counted from afar: the record's people divide over its own
         // stretch of the order (`rightPartOfRecord`), so a small move in the place's lean or a
         // candidate's pull moves the count.
-        if (pair && !place.inTown && !primary) {
+        if (divided) {
           const right = rightPartOfRecord(
-            appeal[pair.right]!.total - appeal[pair.left]!.total,
+            gap,
             halfStretch,
             lean === 1 || lean === -1,
           );
-          votes[pair.right] = (votes[pair.right] ?? 0) + share * right;
-          votes[pair.left] = (votes[pair.left] ?? 0) + share * (1 - right);
+          rightVotes += share * right;
+          leftVotes += share * (1 - right);
+          dividedAny = true;
           continue;
         }
         const parts = shares(appeal);
         for (const id of Object.keys(parts))
           votes[id] = (votes[id] ?? 0) + share * parts[id]!;
       }
+    if (dividedAny) {
+      votes[pair!.right] = rightVotes;
+      votes[pair!.left] = leftVotes;
+    }
     const exact = { ...votes };
     for (const id of Object.keys(votes)) {
       votes[id] = Math.round(votes[id]!);

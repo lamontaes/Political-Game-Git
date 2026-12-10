@@ -10,8 +10,9 @@
  *   node --import tsx scripts/research/home-price-fit.ts
  */
 import housingData from "../../src/core2/data/housing/housing.json" with { type: "json" };
-import history from "../../src/core2/data/macro/history.json" with { type: "json" };
-import { historicalMortgageRate } from "../../src/core2/macro-model";
+import { readFileSync } from "node:fs";
+import monthly from "../../data/research/macro/series/monthly.json" with { type: "json" };
+import pmms from "../../data/research/macro/series/pmms-monthly.json" with { type: "json" };
 import { housingMacroParameter } from "../../src/core2/modules/housing";
 
 const HPI = housingData.housePriceIndex.states as unknown as Record<
@@ -19,11 +20,42 @@ const HPI = housingData.housePriceIndex.states as unknown as Record<
   Record<string, number>
 >;
 const CPI = new Map(
-  (history.annualCpi as { year: number; index: number }[]).map((row) => [
-    row.year,
-    row.index,
-  ]),
+  readFileSync(
+    new URL(
+      "../../data/research/macro/series/cpi-u-annual-1913-2025.txt",
+      import.meta.url,
+    ),
+    "utf8",
+  )
+    .trim()
+    .split("\n")
+    .map((line) => line.split(" ").map(Number) as [number, number]),
 );
+const MONTHLY = monthly as {
+  month: string;
+  hourlyEarnings?: number;
+  mortgage30Pct?: number;
+}[];
+const PMMS = pmms as Record<string, number>;
+const PMMS_MONTHS = Object.keys(PMMS).sort();
+
+/**
+ * The published 30-year fixed rate in a month: FHFA's MIRS rate where the
+ * series has it (data/research/macro/series/monthly.json), Freddie Mac's PMMS
+ * otherwise (pmms-monthly.json); the nearest published month outside both.
+ * Calibration only: the game reads its own century's rate (macro-model.ts).
+ */
+export function publishedMortgageRate(month: string): number {
+  const mirs = MONTHLY.find((row) => row.month === month)?.mortgage30Pct;
+  if (mirs !== undefined) return mirs;
+  const at =
+    month < PMMS_MONTHS[0]!
+      ? PMMS_MONTHS[0]!
+      : month > PMMS_MONTHS.at(-1)!
+        ? PMMS_MONTHS.at(-1)!
+        : month;
+  return PMMS[at]!;
+}
 
 const quarterKey = (date: string) =>
   `${date.slice(0, 4)}-Q${Math.ceil(Number(date.slice(5, 7)) / 3)}`;
@@ -66,9 +98,7 @@ function main(): void {
   const target = (month: string) =>
     states.reduce((n, usps) => n + Math.log(indexAt(usps, `${month}-15`)!), 0) /
     states.length;
-  const rows = (
-    history.monthly as { month: string; hourlyEarnings?: number }[]
-  ).filter(
+  const rows = MONTHLY.filter(
     (row) => row.hourlyEarnings !== undefined && row.month <= FIT_THROUGH,
   );
   const months = p("macroMonthsPerYear");
@@ -82,7 +112,7 @@ function main(): void {
     for (const row of rows) {
       const supported =
         Math.log(row.hourlyEarnings!) +
-        beta * Math.log(loan(historicalMortgageRate(row.month, p)));
+        beta * Math.log(loan(publishedMortgageRate(row.month)));
       if (!out.length) {
         out.push(supported);
         continue;

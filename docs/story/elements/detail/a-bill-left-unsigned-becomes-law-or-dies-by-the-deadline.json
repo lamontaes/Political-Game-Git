@@ -1,0 +1,36 @@
+{
+  "id": "a-bill-left-unsigned-becomes-law-or-dies-by-the-deadline",
+  "kind": "detail",
+  "summary": "A visitor to the governor's staff points out that a bill left unsigned by {deadline} becomes law or dies, depending on the session.",
+  "realLife": "Governors have a fixed window to act, such as ten days while the legislature sits. In many states an unsigned bill becomes law; in others, after the legislature adjourns, it dies as a pocket veto.",
+  "sources": [
+    "https://bookofthestates.org/tables/2023-3-16/",
+    "https://www.ednc.org/edexplainer-how-does-veto-power-work-in-north-carolina/",
+    "https://www.house.mn.gov/hrd/pubs/ML5_GovReview.pdf"
+  ],
+  "fits": ["office", "news", "speeches"],
+  "slots": ["{governor}", "{bill}", "{deadline}", "{visitor}"],
+  "gates": ["A bill is on the executive's desk.", "A clock is running."],
+  "weights": [
+    "Days left",
+    "Whether the legislature is in session",
+    "The executive's stance on the bill"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The bill's stage record, its arrival date at the desk and the session state carry it; the deadline is read from the law.",
+  "turns": [
+    {
+      "turn": "law-without-signature",
+      "what": "The deadline passes and the bill becomes law.",
+      "pulledBy": "The session is still on and the executive lets it stand.",
+      "writesBack": "The law is in force and the news says so."
+    },
+    {
+      "turn": "pocket-veto",
+      "what": "The deadline passes and the bill dies.",
+      "pulledBy": "The session has ended in a state that allows it.",
+      "writesBack": "No law; the sponsor starts over next session."
+    }
+  ]
+}

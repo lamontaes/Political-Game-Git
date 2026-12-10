@@ -1,0 +1,32 @@
+{
+  "id": "someone-comes-to-the-door-from-the-middle-of-their-day",
+  "kind": "moment",
+  "summary": "The resident comes to the door straight from whatever they were doing, a television, a cup of coffee, a meal, and the visit fits into that.",
+  "realLife": "Canvassers describe residents at home on a weekend afternoon who invited them in for a short talk, others who answered a crack and asked to be left alone, and homes where a parent answered with children and a dog at their feet.",
+  "sources": [
+    "Yahoo News, Canvassers descend on Phoenix for one last push: what it is like on both sides of the door: https://www.yahoo.com/news/canvassers-descend-phoenix-one-last-200537117.html",
+    "https://www.MarkBernstein.org/Dec18/TheHumanCostofCanvassing.html",
+    "https://callhub.io/blog/canvassing/canvassing-dos-donts/"
+  ],
+  "fits": ["campaign", "journal", "home"],
+  "slots": ["{the resident}", "{what they were doing}"],
+  "gates": ["The resident is home at the hour of the visit."],
+  "weights": ["Time of day", "Household record", "Resident's routine"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The household record and the hour of day carry what the resident was doing; the scene's narration picks one detail from it.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The resident is in the middle of a task and asks the player to come back.",
+      "pulledBy": "A busy hour.",
+      "writesBack": "A come-back-later note on the list."
+    },
+    {
+      "turn": "partial",
+      "what": "The resident talks on the step with one hand on the door.",
+      "pulledBy": "A short free moment.",
+      "writesBack": "A brief contact entry."
+    }
+  ]
+}

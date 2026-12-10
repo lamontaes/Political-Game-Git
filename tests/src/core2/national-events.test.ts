@@ -1,7 +1,7 @@
 /**
- * The country's disasters are results (Nation, Nov 8): the month after a
- * disaster FEMA declared began anywhere, one row per state it reached is
- * kept and a public `national.disaster` record is emitted for national:<state>.
+ * The country's disasters are results (Nation, Nov 8): every one is the
+ * world's own (owner, Dec 7), one row per state it began in is kept and a
+ * public `national.disaster` record is emitted for national:<state>.
  * Played in a place drawn from all 56 on a seed nobody chose.
  */
 import { randomBytes } from "node:crypto";
@@ -96,14 +96,14 @@ it("the country's disasters are generated from each world's own exposures and ha
     // One that has begun by the end of the run was emitted for its state.
     expect(emitted.has(e.id), e.id).toBe(e.date <= day);
   }
-  // Opened, a disaster shows the counties and the aid FEMA recorded for it.
+  // Opened, a disaster shows the counties it reached, the homes it damaged and the aid that follows.
   const opened = events
     .filter((e) => e.date <= day)
     .map((e) => ({ e, d: nationalDisasterDetail(api, e.id)! }))
     .filter(({ d }) => d.publicAssistanceMinor > 0 || d.homesDamaged > 0);
   expect(
     opened.length,
-    `${where}: a disaster with recorded aid or damage`,
+    `${where}: a disaster with aid or damage`,
   ).toBeGreaterThan(0);
   for (const { e, d } of opened) {
     expect(d.counties.length, e.id).toBe(e.counties);

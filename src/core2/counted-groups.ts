@@ -154,6 +154,8 @@ export interface CountedHousehold {
   saving?: number;
   /** The day it moved into its place. */
   since?: IsoDate;
+  /** The shape the town drew it in (see HouseholdInput.shape). */
+  shape?: HouseholdInput["shape"];
   /** Its sampled county workers' employers (see HouseholdInput.employment). */
   employment?: HouseholdInput["employment"];
   /** The district it lives in, where its place has districts. */
@@ -449,6 +451,22 @@ export class CountedStore {
     for (let i = 0; i < width; i++)
       out[this.traitNames[i]!] = exact ? exact[i]! : this.traits[base + i]!;
     return out;
+  }
+
+  /**
+   * Add a member's traits, each times `weight`, to `into` (one slot per trait
+   * name): the sum a group's mean is made from, read from the columns in
+   * place, as `packedTraits` gives each value, with no view and no key lookup.
+   */
+  addTraitsTo(into: Float64Array, member: number, weight: number): void {
+    const width = this.traitNames.length;
+    const exact = this.hasExact ? this.exactTraits.get(member) : undefined;
+    if (exact) {
+      for (let i = 0; i < width; i++) into[i]! += (exact[i] ?? 0) * weight;
+      return;
+    }
+    const base = member * width;
+    for (let i = 0; i < width; i++) into[i]! += this.traits[base + i]! * weight;
   }
 
   /** A member's traits read in place from the columns. */
@@ -844,6 +862,7 @@ export class CountedStore {
         ? { weight: facts.weight }
         : {}),
       ...(record.household.since ? { since: record.household.since } : {}),
+      ...(record.household.shape ? { shape: record.household.shape } : {}),
       ...(record.household.employment
         ? { employment: record.household.employment }
         : {}),
@@ -892,6 +911,7 @@ class HouseholdView implements ResidentHouseholdRecord {
       source: this.h.source,
       ...(this.h.quarters ? { quarters: this.h.quarters } : {}),
       ...(this.h.since ? { since: this.h.since } : {}),
+      ...(this.h.shape ? { shape: this.h.shape } : {}),
       ...(this.h.employment ? { employment: this.h.employment } : {}),
     };
   }

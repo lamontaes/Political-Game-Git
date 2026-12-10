@@ -9,7 +9,7 @@ Written Saturday, November 7, 2026, about 10 p.m. Eastern, for the Legislation e
   - `docs/coordination/OWNER-DECISIONS.md` (OD)
   - `docs/coordination/DECISION-REGISTER.md` (REG)
   - `docs/play-first/LAW.md`. Nothing in it is about bills.
-  - `docs/packages/M3-legislating.md`
+  - `docs/packages/M3-legislating.md` (removed)
   - `docs/design/legislative-content-menus-v1.md`
   - `docs/coordination/playtest/2026-10-26-1.md`
   - the bill-screen pool items: `play-bill-on-paper-clickable`, `play-vote-and-bill-screens-redesign`, `play-bill-screens-redesign` and their shot notes

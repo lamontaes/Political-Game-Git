@@ -12,7 +12,9 @@ description: >
 
 # Remove a stopgap
 
-A row lives in a family file under `src/core2/data/stopgaps/` (the director's in `src/director/data/stopgaps.json`) and a `stopgap("SG-...")` marker or `stopgapId:` comment in code. An unregistered id throws, and a release is refused while a row is open.
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
+A row lives in a family file under `src/core2/data/stopgaps/` (the director's in `src/core2/data/stopgaps/director.json`) and a `stopgap("SG-...")` marker or `stopgapId:` comment in code. An unregistered id throws, and a release is refused while a row is open.
 
 ## Order of work
 

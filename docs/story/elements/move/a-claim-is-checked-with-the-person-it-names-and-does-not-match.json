@@ -1,0 +1,31 @@
+{
+  "id": "a-claim-is-checked-with-the-person-it-names-and-does-not-match",
+  "kind": "move",
+  "summary": "A candidate or reporter asks the person a claim names and reports that their account does not match the claim.",
+  "realLife": "A newspaper checked a claim about a candidate's identity in an old TV interview by asking the real man named, who confirmed his own identity, and the claim was rated false. Fact-checks of local races commonly cite a named witness.",
+  "sources": [
+    "https://www.yahoo.com/now/fact-check-false-claim-gabe-232315608.html",
+    "https://politifact.com/factchecks/2012/oct/23/shirley-anderson/herando-county-candidate-claims-rival-supervisor-e/"
+  ],
+  "fits": ["campaign", "news", "speeches"],
+  "slots": ["{source}", "{opponent}"],
+  "gates": ["A candidate has made a claim about a named person."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a claim record naming a person and that person's own statement.",
+  "turns": [
+    {
+      "turn": "claim-holds",
+      "what": "The source backs the claim and the challenge falls away.",
+      "pulledBy": "The named person confirms what was said.",
+      "writesBack": "The claimant's credit rises."
+    },
+    {
+      "turn": "claim-falls",
+      "what": "The source contradicts the claim and the claimant is exposed.",
+      "pulledBy": "The named person is easy to reach and willing to speak.",
+      "writesBack": "The paper prints a correction and trust drops."
+    }
+  ]
+}

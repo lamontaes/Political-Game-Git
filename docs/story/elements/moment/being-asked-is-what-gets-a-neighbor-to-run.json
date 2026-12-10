@@ -1,0 +1,38 @@
+{
+  "id": "being-asked-is-what-gets-a-neighbor-to-run",
+  "kind": "moment",
+  "summary": "A neighbor known around {place} is asked by people who will help, and the ask comes with names to start the petition and doors to knock.",
+  "realLife": "Political scientists who surveyed potential candidates found that being asked to run, by a party, an official or a group of local people, is one of the strongest predictors that someone becomes a candidate.",
+  "sources": [
+    "https://static1.squarespace.com/static/5b1595238ab7220b78a37d6d/t/5b6587bf8a922d4284f216aa/1533380545016/jop+recruitment.pdf",
+    "https://www.american.edu/spa/wpi/upload/girls-just-wanna-not-run_policy-report.pdf"
+  ],
+  "fits": ["campaign", "home", "work-community"],
+  "slots": ["{recruiter}", "{neighbor}", "{office}", "{place}"],
+  "gates": [
+    "A seat is open or being contested.",
+    "The person has standing in the community but has not filed."
+  ],
+  "weights": [
+    "How well known the person is",
+    "Whether others have already been asked",
+    "Help promised with signatures and doors"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A recruiter's ask, the person's tie to the place and the filing window carry it; the asker's offered help is a promise record.",
+  "turns": [
+    {
+      "turn": "asked-and-files",
+      "what": "The neighbor is asked by enough people and files.",
+      "pulledBy": "Several people ask and offer concrete help.",
+      "writesBack": "A filing record and a campaign circle drawn from the people who asked."
+    },
+    {
+      "turn": "asked-and-declines",
+      "what": "The neighbor says no and names someone else.",
+      "pulledBy": "Family, work or a weak sense of being fit for the job.",
+      "writesBack": "No filing; the recruiter's list loses a name and the neighbor's regard for the recruiter holds."
+    }
+  ]
+}

@@ -52,6 +52,14 @@ export interface SaidPerson {
   readonly calledBySpeaker?: string;
   /** Whether the listener knows who they are (met, told of, or family). */
   readonly knownToListener?: boolean;
+  /**
+   * What they are to the speaker outside the family: a friend (their tie's
+   * side, relation-facts.ts `tieSide`) or someone the speaker knows. A friend
+   * is said by their first name, someone known by title and surname ("Mr.
+   * Ortiz"), as people say them (owner, Dec 2: "Sam or Mr. Ortiz or Senator
+   * Ortiz").
+   */
+  readonly speakerKnows?: "friend" | "known";
   /** What they are to the listener, when the listener has not met them (src/director/who-they-are.ts): said once after the full name. */
   readonly what?: WhatSaidInput;
 }
@@ -150,6 +158,15 @@ export function officeWords(
   return officeKind ? OFFICES[officeKind] : undefined;
 }
 
+/** The title a known person is said by, by their pronoun (said-as.json `honorifics`); none for they. */
+const HONORIFIC = (
+  data as unknown as { honorifics: Readonly<Record<string, string>> }
+).honorifics;
+const pronounKey = (person: SaidPerson): string =>
+  pronounWords(
+    person.pronouns ?? pronounSetOfGender(person.gender) ?? undefined,
+  )?.lower ?? "";
+
 function pronounOf(person: SaidPerson, kase: SaidCase, start: boolean) {
   const set = person.pronouns ?? pronounSetOfGender(person.gender) ?? undefined;
   const words = pronounWords(set);
@@ -231,12 +248,27 @@ export function saidAs(
     person.toSpeaker && relationSaid(person.toSpeaker, person, "mine");
   if (mine) return finish(mine, false);
   if (close) return finish(person.givenName, false);
+  // A friend of the speaker's: their first name, as a friend says them.
+  if (person.speakerKnows === "friend") return finish(person.givenName, false);
   // An official: role and name once; the role alone if the name was printed.
   if (office) {
     const named = telling.text.fullNamed.has(person.id);
     return named
       ? finish(office.again, false)
       : finish(`${office.before} ${full}`, true);
+  }
+  // Someone the speaker knows but is not close to: title and surname ("Mr.
+  // Ortiz"), with what they are when the listener has not met them (rule
+  // 136). A person with no he or she on record keeps the full name.
+  const title = HONORIFIC[pronounKey(person)];
+  if (person.speakerKnows === "known" && title) {
+    const titled = `${title} ${person.familyName}`;
+    return finish(
+      kase === "possessive" || person.knownToListener
+        ? titled
+        : nameWithWhat(titled, person.what),
+      false,
+    );
   }
   // Anyone else: the full name once, only for someone the listener knows,
   // with what they are when the listener has not met them (rule 136).

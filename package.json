@@ -1,6 +1,6 @@
 {
   "name": "political-life-rpg",
-  "version": "0.115.0",
+  "version": "0.115.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,7 +21,6 @@
     "words:verdicts": "node --import tsx scripts/words/fold-verdicts.ts",
     "wording:check": "node --import tsx scripts/english-check/wording.ts",
     "wording:baseline": "node --import tsx scripts/english-check/wording.ts --write",
-    "compile:place-population": "node --import tsx scripts/world/compile-place-population.ts",
     "test:maps": "vitest run src/maps",
     "export:college-kinds": "node --import tsx scripts/source/export-college-kinds.ts",
     "test": "vitest run",
@@ -57,7 +56,6 @@
     "release:recover": "node --import tsx scripts/release/index.ts recover",
     "release:declare": "node --import tsx scripts/release/index.ts declare",
     "agent:preflight": "node scripts/agent-preflight.mjs",
-    "export:place-race-origin": "node --import tsx scripts/source/export-place-race-origin.ts",
     "storage": "node scripts/storage/cli.mjs",
     "agent:test-cadence": "node scripts/agent-test-cadence.mjs",
     "dev:identified": "node scripts/dev-identified.mjs",

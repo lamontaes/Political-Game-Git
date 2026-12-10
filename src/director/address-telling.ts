@@ -21,19 +21,18 @@ import {
 } from "../core2/modules/officials";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
+import { daysBetweenText } from "../core2/kernel/dates";
 import { termLeft } from "./address-story";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import type {
-  OpeningLevel,
-  OpeningSpeechKind,
-} from "../english/english-opening-speech";
 import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
   tell,
+  withoutPointFacts,
   type TellingInput,
   type ToldSentence,
 } from "../english/outline-planner";
+import { questionSide } from "../english/question-names";
 import { officeWords } from "../english/said-as";
 import { officeKindSaid } from "./said-office";
 import type { OpeningSentence } from "./opening-story";
@@ -41,6 +40,7 @@ import {
   outlineOf,
   planSpeech,
   termOf,
+  type OpeningLevel,
   type OutlineSpeaker,
   type SpeechPlan,
 } from "./speech-outline";
@@ -61,6 +61,27 @@ const fact = (text: string, ids: readonly string[]): GroundedEnglishFact => ({
 });
 
 /**
+ * The plan's first point block: the one it planned, else (a crisis answered
+ * from the record) the first point block the plan holds.
+ */
+function firstPoint(
+  plan: SpeechPlan,
+): SpeechPlan["blocks"][number] | undefined {
+  const points = plan.blocks.filter((block) => block.key.startsWith("point-"));
+  return (
+    points.find(
+      (block) => block.key === `point-${plan.points[P.zero]?.question}`,
+    ) ?? points[P.zero]
+  );
+}
+
+/** The question the address's first point argues, whose record holds each side's own words. */
+function firstQuestion(plan: SpeechPlan): string | null {
+  const block = firstPoint(plan);
+  return block ? block.key.slice("point-".length) : null;
+}
+
+/**
  * Every fact the plan's blocks carry, the first block's value kept, and of
  * the points only the first: an address's theme argues one point (its second
  * section the plan's second), so its question, belief and law all come from
@@ -69,13 +90,7 @@ const fact = (text: string, ids: readonly string[]): GroundedEnglishFact => ({
  */
 function planFacts(plan: SpeechPlan): Facts {
   const all: Facts = {};
-  // The planned first point, else (a crisis answered from the record) the
-  // first point block the plan holds.
-  const points = plan.blocks.filter((block) => block.key.startsWith("point-"));
-  const first =
-    points.find(
-      (block) => block.key === `point-${plan.points[P.zero]?.question}`,
-    ) ?? points[P.zero];
+  const first = firstPoint(plan);
   for (const block of plan.blocks) {
     if (block.key.startsWith("point-") && block !== first) continue;
     for (const [key, row] of Object.entries(block.facts)) all[key] ??= row;
@@ -83,15 +98,14 @@ function planFacts(plan: SpeechPlan): Facts {
   return all;
 }
 
-/** The kinds of address told through the outline planner: each has a row in data/english/outlines.json. */
-export type AddressTellingKind = Extract<
-  OpeningSpeechKind,
+/** The kinds of speech told through the outline planner: each has a row in data/english/outlines.json and one in src/director/data/speech-outlines.json. */
+export type AddressTellingKind =
   | "inaugural"
   | "state-of-the-union"
   | "state-of-the-state"
   | "town-address"
   | "campaign-speech"
->;
+  | "floor-speech";
 
 /**
  * The facts an address's pieces read, from the plan and the speaker's
@@ -114,10 +128,27 @@ export function addressFacts(
   // carry them.
   // A local speaker's term is the one their seat's record holds.
   const termId = official?.termId ?? speaker.local?.termId;
-  if (!facts["term-left"] && termId)
-    Object.assign(facts, termLeft(core, termOf(core, termId)));
+  const { term } = termOf(core, termId ?? null);
+  if (!facts["term-left"] && term)
+    Object.assign(facts, termLeft(core, { term }));
   // A local speaker (a mayor, a candidate) never speaks for the nation.
   const national = !speaker.local && outlineOf(kind).level === "federal";
+  // A term not yet a year old has no year behind it to look back on: the
+  // planner's gates (outlines.json) refuse a piece that says "this year" about
+  // it (SL11; the address of 2025-03-04, six weeks after the oath, said "This
+  // year the worst disaster to hit the country was the fires"). The inaugural
+  // is the term's first day and has its own pieces.
+  const underAYear =
+    kind !== "inaugural" &&
+    !!term?.startDate &&
+    daysBetweenText(term.startDate, core.date) <
+      coreAPI(core).parameter("daysPerMeanYear");
+  if (term && underAYear) facts["term-under-a-year"] = fact("yes", [term.id]);
+  // A national address in a term's first year is the new President's first
+  // address to Congress, not a State of the Union: it greets Congress (the
+  // planner's gates keep only a greeting that names it).
+  if (national && term && underAYear)
+    facts["first-to-congress"] = fact("yes", [occasionId, term.id]);
   // The country by name, for a blessing or a send-off: a national address only.
   if (national) {
     facts.nation = fact(THEME.nationWords.nation, ids);
@@ -172,40 +203,45 @@ export function addressFacts(
       [vpOffice.before, vp.text].join(" "),
       vp.sourceRecordIds,
     );
-  Object.assign(facts, otherSide(facts));
+  Object.assign(facts, otherSide(facts, firstQuestion(plan)));
   return facts;
 }
 
-/** What the other side of a stand wants done, as a verb phrase. */
-function otherSide(facts: Facts): Facts {
+/**
+ * What the other side of a stand wants done, as a verb phrase, in the
+ * question record's own words (data/english/question-names.json: `keep` and
+ * `repeal` for a law in force, each side's own words as `other-words`).
+ * Never a phrase built here (owner, Dec 2, on a made-up "block a cap on
+ * consumer loan interest": "so specific and informal and not inaugural";
+ * "No, don't block. Remove. Change."). Where the record holds no words for
+ * the other side, the fact is not there and the move is not said.
+ */
+function otherSide(facts: Facts, question: string | null): Facts {
   const about = facts.about;
-  const to = facts.to;
-  const law = facts["law-name"];
-  if (!about || !to || !law) return {};
-  const against = !!facts["stance-against"];
-  const inForce = !!facts["law-in-force"];
-  const other = against
-    ? inForce
-      ? `keep ${law.text}`
-      : to.text
-    : inForce
-      ? `repeal ${law.text}`
-      : `block ${about.text}`;
-  return { "other-side": fact(other, about.sourceRecordIds) };
+  if (!about || !question) return {};
+  const other = facts["law-in-force"]
+    ? questionSide(question, facts["stance-against"] ? "keep" : "repeal")
+    : (facts["other-words"]?.text ?? null);
+  return other ? { "other-side": fact(other, about.sourceRecordIds) } : {};
 }
 
-/** The stand facts of the plan's second point, where it has one: said in the address's second section. */
-function secondPoint(
+/**
+ * The stand facts of one of the plan's further points (`at` from 1, the
+ * second), where it has one: said in the address's `second` and `third`
+ * sections (data/english/outlines.json `point`).
+ */
+function pointAt(
   plan: SpeechPlan,
+  at: number,
 ): { facts: Facts; question: string } | null {
-  const point = plan.points[P.one];
+  const point = plan.points[at];
   const block = point
     ? plan.blocks.find((row) => row.key === `point-${point.question}`)
     : undefined;
   if (!point || !block) return null;
   const facts: Facts = { ...block.facts };
   return {
-    facts: { ...facts, ...otherSide(facts) },
+    facts: { ...facts, ...otherSide(facts, point.question) },
     question: point.question,
   };
 }
@@ -221,6 +257,7 @@ function asOpening(
   const onStand =
     (row.section === "theme" ||
       row.section === "second" ||
+      row.section === "third" ||
       row.facts.includes("about")) &&
     about &&
     to &&
@@ -239,10 +276,13 @@ function asOpening(
         ? [...new Set([...row.sourceRecordIds, `question:${question}`])]
         : row.sourceRecordIds,
     facts: row.facts,
-    pieces: [row.piece],
+    pieces: row.pieces,
     values: {
       ...Object.fromEntries(
-        row.facts.map((key) => [key, facts[key]?.text ?? ""]),
+        row.facts.map((key) => [
+          key,
+          row.said?.[key] ?? facts[key]?.text ?? "",
+        ]),
       ),
       ...(onStand ? { about: about.text, to: to.text } : {}),
     },
@@ -267,6 +307,7 @@ export interface AddressTelling {
   readonly plan: SpeechPlan;
   readonly facts: Facts;
   readonly second: { facts: Facts; question: string } | null;
+  readonly third: { facts: Facts; question: string } | null;
 }
 
 /**
@@ -284,7 +325,8 @@ export function tellingOfPlan(
 ): AddressTelling {
   const { person, official } = speaker;
   const facts = addressFacts(core, kind, speaker, plan, occasionId);
-  const second = secondPoint(plan);
+  const second = pointAt(plan, P.one);
+  const third = second ? pointAt(plan, P.two) : null;
   return {
     input: {
       kind,
@@ -297,11 +339,14 @@ export function tellingOfPlan(
       ],
       knower: person.id as EntityId,
       traits: person.traits,
-      ...(second ? { points: [second.facts] } : {}),
+      ...(second
+        ? { points: [second.facts, ...(third ? [third.facts] : [])] }
+        : {}),
     },
     plan,
     facts,
     second,
+    third,
   };
 }
 
@@ -328,14 +373,26 @@ export function addressTelling(
 export function toldSentences(
   telling: AddressTelling,
 ): OpeningSentence[] | null {
-  const { input, plan, facts, second } = telling;
+  const { input, plan, facts, second, third } = telling;
   const told = tell(input);
   if (!told) return null;
-  return told.sentences.map((row) =>
-    row.section === "second" && second
-      ? asOpening(row, { ...facts, ...second.facts }, second.question)
-      : asOpening(row, facts, plan.points[P.zero]?.question ?? null),
-  );
+  return told.sentences.map((row) => {
+    const point =
+      row.section === "second"
+        ? second
+        : row.section === "third"
+          ? third
+          : null;
+    // A further point's stand is its own: the first point's facts are left
+    // out before its own are laid over them, as the planner tells it.
+    return point
+      ? asOpening(
+          row,
+          { ...(withoutPointFacts(facts) as Facts), ...point.facts },
+          point.question,
+        )
+      : asOpening(row, facts, plan.points[P.zero]?.question ?? null);
+  });
 }
 
 /**

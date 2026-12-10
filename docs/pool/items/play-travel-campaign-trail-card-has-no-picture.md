@@ -24,7 +24,7 @@ merged-at: 2026-11-15T22:43:44.445Z
 
 **Cause.** Found in code: src/bench/play.mjs, `campaignParts` builds each campaign's part as `{ filing, contest, trail }` and drops the trail's `pictures`. Travel's `trails` (the `travel` sheet) gives the card no `presentation`, so src/bench/ui/travel-screen.mjs `drawTile` draws no picture.
 
-**Fix.** Carry the doors picture (`pictures.doors`, the street the trail starts on, from src/bench/campaign.ts `trailPictures`) on the part, and give Travel's trail card `presentation.imageUrl` from it. src/bench/campaign-trail.mjs, which every trail browser check opens the trail through, fails when the card has no picture.
+**Fix.** Carry the doors picture (`pictures.doors`, the street the trail starts on, from src/bench/campaign.ts `trailPictures`) on the part, and give Travel's trail card `presentation.imageUrl` from it. tests/support/campaign-trail.mjs, which every trail browser check opens the trail through, fails when the card has no picture.
 
 **Time box.** 1 hour for one Sonnet session.
 
@@ -34,4 +34,4 @@ merged-at: 2026-11-15T22:43:44.445Z
 
 **Waits on.** Nothing.
 
-**Files.** src/bench/play.mjs, src/bench/campaign-trail.mjs, src/bench/ui/travel-screen.mjs
+**Files.** src/bench/play.mjs, tests/support/campaign-trail.mjs, src/bench/ui/travel-screen.mjs

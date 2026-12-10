@@ -1,0 +1,31 @@
+{
+  "id": "an-officeholder-tells-voters-themselves-why-they-broke-a-pledge",
+  "kind": "moment",
+  "summary": "A person who broke their word says it plainly and tells the people it affects why before others tell it for them.",
+  "realLife": "A congressman who broke his pledge to serve only a set number of terms released a video to constituents, saying he knew people would be upset and was not hiding from it.",
+  "sources": [
+    "https://rollcall.com/2017/07/28/mullin-not-getting-much-heat-over-breaking-three-term-pledge/",
+    "https://gcdd.org/news-a-media/in-the-news/3110-isakson-defends-health-care-vote.html"
+  ],
+  "fits": ["office", "campaign", "journal", "news"],
+  "slots": ["{place}", "{promise}"],
+  "gates": ["A person has broken a promise made to voters or friends."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a promise record that has been broken and the people who heard it.",
+  "turns": [
+    {
+      "turn": "hears-it-from-them",
+      "what": "Voters hear the reason first from the person and give some room.",
+      "pulledBy": "The person tells it before the story spreads.",
+      "writesBack": "Trust is damaged but not lost."
+    },
+    {
+      "turn": "hears-it-elsewhere",
+      "what": "Voters hear it from a rival or the paper first.",
+      "pulledBy": "The person said nothing in time.",
+      "writesBack": "The broken promise is read against them."
+    }
+  ]
+}

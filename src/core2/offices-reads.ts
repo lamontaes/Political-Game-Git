@@ -53,6 +53,35 @@ export function servingTermsOf(
   ).filter((term) => term.status === "serving");
 }
 
+/** The terms serving in one office (every seat of it). */
+export function servingTermsOfOffice(
+  api: CoreAPI,
+  officeId: string,
+): readonly TermRow[] {
+  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
+  return table(api, "terms").query("byOfficeStatus", [
+    officeId,
+    "serving",
+  ]) as unknown as TermRow[];
+}
+
+/** The terms serving on one seat (one, once the seat is held; none while it is vacant). */
+export function servingTermsOnSeat(
+  api: CoreAPI,
+  seatId: string,
+): readonly TermRow[] {
+  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
+  return table(api, "terms").query("bySeatStatus", [
+    seatId,
+    "serving",
+  ]) as unknown as TermRow[];
+}
+
+/** The term serving on a seat, or undefined where the seat is vacant. */
+export function termOnSeat(api: CoreAPI, seatId: string): TermRow | undefined {
+  return servingTermsOnSeat(api, seatId)[0];
+}
+
 /** An office by its id (its title, level, jurisdiction and rule), or undefined where there is none. */
 export function officeById(
   api: CoreAPI,
@@ -150,10 +179,7 @@ export function seatsOfOffices(
     for (const seat of table(api, "seats").query("byOffice", [
       office.id,
     ]) as unknown as SeatInput[]) {
-      const holder = (table(api, "terms").query("bySeatStatus", [
-        seat.id,
-        "serving",
-      ])[0] ?? null) as TermRow | null;
+      const holder = termOnSeat(api, seat.id) ?? null;
       out.push({ office, seat, holder });
     }
   return out;
@@ -173,10 +199,7 @@ export function townSeats(api: CoreAPI): readonly {
       office.id,
     ]) as unknown as SeatInput[]) {
       if (!seat.coversTown) continue;
-      const holder = (table(api, "terms").query("bySeatStatus", [
-        seat.id,
-        "serving",
-      ])[0] ?? null) as TermRow | null;
+      const holder = termOnSeat(api, seat.id) ?? null;
       out.push({ office, seat, holder });
     }
   return out;

@@ -9,6 +9,9 @@ import type {
   PreStartWindow,
 } from "../past-module";
 import { incompatibleOffices } from "../office-incompatibility";
+
+/** The law that two offices cannot be held together; the elections engine reads it for who may stand for both (E6). */
+export { incompatibleOffices };
 import {
   historyOf,
   PRIOR_ELECTION,
@@ -34,8 +37,9 @@ import {
  * (sociability, sense of duty, reliability) hold the seats at the opening;
  * this is generation of who exists, not a decision anyone makes. A state or
  * federal seat is held by a named official: a stable identity from the world
- * seed and the seat, with the party that really holds the seat, filled in as
- * a full person by CORE's fill-in the first time their seat is read.
+ * seed and the seat, in the party the world's own century left holding it,
+ * filled in as a full person by CORE's fill-in the first time their seat is
+ * read.
  *
  * Vacancies: a holder's death (`life.death`), move out of the office's
  * jurisdiction (`person.moved-away`), resignation or removal opens a vacancy
@@ -49,7 +53,6 @@ import {
  */
 import { countedResidents, registerElectorate } from "../electorate";
 import { partyName } from "../party-sides";
-import { recordedRaceShare } from "../offices-past-results";
 import { leanedScore } from "../trait-decisions";
 import { coreAPI, fillInPerson, registerModule } from "../state";
 import { carriersOf } from "../module-fields";
@@ -93,6 +96,7 @@ import {
   centuryRace,
   centurySeatParty,
   centurySeatRace,
+  minimumAgeForOffice,
   senateClassNext,
   townBodyParties,
   townRightShare,
@@ -112,7 +116,7 @@ import { drawOfficialIdentity } from "../officials-identity";
 import { seededFineUnit, seededUnit } from "../seeded";
 import tenure from "../data/offices/tenure.json" with { type: "json" };
 import { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
-import { POLICY_QUESTIONS } from "./laws-reads";
+import { LAWS_MODULE_ID, stateLawInForce } from "./laws-reads";
 import reachA from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { isRealOfficeholderName } from "../officials-names";
 import { pressConflict } from "../press-conflict";
@@ -123,6 +127,7 @@ import {
   isOutsideOffice,
   officeById,
   servingTermsOf,
+  servingTermsOfOffice,
   table,
 } from "../offices-reads";
 export {
@@ -135,7 +140,10 @@ export {
   seatsOfOffices,
   servingTerms,
   servingTermsOf,
+  servingTermsOfOffice,
+  servingTermsOnSeat,
   termById,
+  termOnSeat,
   termsOfPerson,
   townSeats,
 } from "../offices-reads";
@@ -588,35 +596,6 @@ export function termCount(api: CoreAPI): number {
   return table(api, "terms").size;
 }
 
-/** The terms serving in one office (every seat of it). */
-export function servingTermsOfOffice(
-  api: CoreAPI,
-  officeId: string,
-): readonly TermRow[] {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
-  return table(api, "terms").query("byOfficeStatus", [
-    officeId,
-    "serving",
-  ]) as unknown as TermRow[];
-}
-
-/** The terms serving on one seat (one, once the seat is held; none while it is vacant). */
-export function servingTermsOnSeat(
-  api: CoreAPI,
-  seatId: string,
-): readonly TermRow[] {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
-  return table(api, "terms").query("bySeatStatus", [
-    seatId,
-    "serving",
-  ]) as unknown as TermRow[];
-}
-
-/** The term serving on a seat, or undefined where the seat is vacant. */
-export function termOnSeat(api: CoreAPI, seatId: string): TermRow | undefined {
-  return servingTermsOnSeat(api, seatId)[0];
-}
-
 /** The terms a seat's holders have left (a seat's history, newest by end date), none where the seat never had a holder. */
 export function endedTermsOnSeat(
   api: CoreAPI,
@@ -703,7 +682,7 @@ function seatedOfficial(api: CoreAPI, seatId: string): OfficialRow | null {
 export function whoHolds(api: CoreAPI, seatId: string): SeatHolder | null {
   const term = api.state.modules.has(OFFICES_MODULE_ID)
     ? ((table(api, "terms").query("bySeatStatus", [seatId, "serving"])[0] ??
-        null) as TermRow | null)
+        null) as unknown as TermRow | null)
     : null;
   const official = seatedOfficial(api, seatId);
   if (!term && !official) return null;
@@ -1117,7 +1096,9 @@ function seatNamedOfficial(
               ? 30
               : office.kind.startsWith("us-house")
                 ? 25
-                : 21,
+                : // A state chamber's own age (an upper chamber's beside a
+                  // lower's), the table's minimum for any other body.
+                  firstTermMinimumAge(office),
         }
       : {}),
   });
@@ -1336,7 +1317,7 @@ export function openOffices(
   recordInauguration(api, place.context.jurisdiction.id);
   const rule = municipalVacancyRule(stateKey.slice(3));
   const taken = new Set<string>();
-  const local = localOfficesForPlace(placeKey!);
+  const local = localOfficesForPlace(placeKey!, api.state.seed);
   const townRight = local.some((o) => o.byParty)
     ? townRightShare(api.state)
     : null;
@@ -1609,13 +1590,36 @@ export function careerKept(input: {
  * mean is the table's years past the minimum), seeded per seat. Real figures
  * give only how far past the minimum people tend to be; nothing pins a count.
  */
-export function firstTermAge(worldSeed: string, seatId: string): number {
+export function firstTermAge(
+  worldSeed: string,
+  seatId: string,
+  minimumAge: number = tenureYears("minimumAgeAtFirstTerm"),
+): number {
   const mean = tenureYears("yearsPastMinimumAtFirstTerm");
   const half = (label: string) =>
     -Math.log(1 - seededUnit(worldSeed, `${seatId}:firstAge:${label}`));
-  return (
-    tenureYears("minimumAgeAtFirstTerm") + (mean / 2) * (half("a") + half("b"))
-  );
+  return minimumAge + (mean / 2) * (half("a") + half("b"));
+}
+
+/**
+ * The youngest anyone first serves a seat: the table's minimum, raised to the
+ * age the clerk reads for a state legislature's chamber (an upper chamber that
+ * asks more than the lower), so a past term never begins under the age the
+ * filing would refuse.
+ */
+function firstTermMinimumAge(office: OfficeInput): number {
+  const generic = tenureYears("minimumAgeAtFirstTerm");
+  return office.jurisdiction.startsWith("US-") &&
+    office.kind.startsWith("legislature-")
+    ? Math.max(
+        generic,
+        minimumAgeForOffice(
+          office.jurisdiction,
+          "stateLegislative",
+          office.kind,
+        ),
+      )
+    : generic;
 }
 const shiftYears = (date: string, years: number) =>
   `${Number(date.slice(0, 4)) + years}${date.slice(4)}`;
@@ -1631,7 +1635,7 @@ const TERM_LIMITS =
  * per seat from the world's seed: who exists, not what anyone decides), never
  * younger than the minimum age at the first term, and never past the state's
  * legislative term limit where it has one. The presidency's career is the
- * century's (century.ts), or the real record under "today".
+ * century's (century.ts).
  */
 function pastTerms(
   api: CoreAPI,
@@ -1651,7 +1655,6 @@ function pastTerms(
   const start = termStartInYear(office, shiftYears(term.endDate, -years));
   // The federal executive's career is the century's (century.ts): the current term began a full
   // term before it ends, and a President the century elected twice served the term before it.
-  // Under "today" no earlier term is written, as the real record has none in the world.
   if (office.kind === "president" || office.kind === "vice-president") {
     const century = centuryPresidency(worldSeed, opening);
     const prior = century ? century.personTerms - 1 : 0;
@@ -1728,7 +1731,7 @@ function pastTerms(
   const born = Number(term.identity.birthDate.slice(0, 4));
   if (
     start > opening ||
-    Number(start.slice(0, 4)) - born < tenureYears("minimumAgeAtFirstTerm")
+    Number(start.slice(0, 4)) - born < firstTermMinimumAge(office)
   ) {
     table(api, "terms").put({
       ...term,
@@ -1770,21 +1773,26 @@ function pastTerms(
     startYear: Number(start.slice(0, 4)),
     born,
     years,
-    minimumAge: tenureYears("minimumAgeAtFirstTerm"),
-    firstAge: () => firstTermAge(worldSeed, seat.id),
+    minimumAge: firstTermMinimumAge(office),
+    firstAge: () =>
+      firstTermAge(worldSeed, seat.id, firstTermMinimumAge(office)),
     beforeCreated: (k) =>
       created !== undefined &&
       termStartInYear(office, shiftYears(start, -k * years)) < created,
   });
   // A state that limits legislative terms caps the service before today: the
-  // office's own state, the town's for a local body.
+  // office's own state, the town's for a local body, by the law it opens with
+  // (what the world's own century left it; the laws engine opens first).
   const state = office.jurisdiction.startsWith("US-")
     ? office.jurisdiction
     : (table(api, "loaded").get("town") as { stateKey?: string })?.stateKey;
   if (
     LEGISLATIVE.test(office.kind) &&
     state &&
-    POLICY_QUESTIONS[TERM_LIMITS]?.answers[state]?.answer === "yes"
+    api.state.modules.has(LAWS_MODULE_ID) &&
+    stateLawInForce(api, state, TERM_LIMITS).levels.some(
+      (l) => l.level === "state" && !l.setAside && l.row?.value === 1,
+    )
   )
     prior = Math.max(
       0,
@@ -1815,7 +1823,7 @@ function pastTerms(
   // partway through, on the day they reached the minimum age (a February 29
   // birthday counts on March 1), filling the seat rather than winning it.
   const birth = term.identity.birthDate;
-  const ageYear = born + tenureYears("minimumAgeAtFirstTerm");
+  const ageYear = born + firstTermMinimumAge(office);
   const leap =
     (ageYear % 4 === 0 && ageYear % 100 !== 0) || ageYear % 400 === 0;
   const ofAge = `${ageYear}-${birth.slice(5) === "02-29" && !leap ? "03-01" : birth.slice(5)}`;
@@ -1911,18 +1919,6 @@ function electionBehind(
     Number(date.slice(0, 4)),
   );
   if (century) return { date, share: century.winnerShare };
-  // The race's real result where the research has it (the 2024 House, the
-  // Senate class last elected, the presidency), as this world drifts it.
-  const recorded = office.jurisdiction.startsWith("US-")
-    ? recordedRaceShare(worldSeed, {
-        officeKind: office.kind,
-        seatId,
-        usps: office.jurisdiction.split("-").at(-1)!,
-        party,
-        date,
-      })
-    : null;
-  if (recorded) return { date, share: recorded.share };
   // No record of the race: drawn inside the office kind's band
   // (offices.ts#electionBehind on the opening list, to be replaced by the
   // past race the election engine runs).
@@ -2031,7 +2027,7 @@ export function vacateSeat(
   const term = table(api, "terms").query("bySeatStatus", [
     seatId,
     "serving",
-  ])[0] as TermRow | undefined;
+  ])[0] as unknown as TermRow | undefined;
   if (!term) return null;
   const date = api.state.date;
   table(api, "terms").put({
@@ -2317,12 +2313,9 @@ function viceMayorSuccessor(
   ) as unknown as (OfficeInput & { vacancyRule: VacancyRule }) | undefined;
   if (office?.vacancyRule.successor !== "vice-mayor") return null;
   const viceOffice = `office:${office.jurisdiction}:vice-mayor`;
-  const vice = (
-    table(api, "terms").query("byOfficeStatus", [
-      viceOffice,
-      "serving",
-    ]) as unknown as TermRow[]
-  ).find((term) => term.personId && term.personId !== input.previous.personId);
+  const vice = servingTermsOfOffice(api, viceOffice).find(
+    (term) => term.personId && term.personId !== input.previous.personId,
+  );
   if (!vice?.personId) return null;
   const citation = office.vacancyRule.citation ?? office.source;
   return {
@@ -2967,7 +2960,7 @@ function officesCalendarWork(
   const interim = table(api, "terms").query("bySeatStatus", [
     seat.id,
     "serving",
-  ])[0] as TermRow | undefined;
+  ])[0] as unknown as TermRow | undefined;
   if (interim)
     table(api, "terms").put({
       ...interim,
@@ -3017,8 +3010,6 @@ export { partySide } from "../party-sides";
 export { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
 export {
   CORPUS,
-  realResult,
-  recordedRaceShare,
   worldWinnerShare,
   type PastRace,
 } from "../offices-past-results";
