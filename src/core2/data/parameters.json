@@ -6936,6 +6936,7 @@
   "schoolAttendanceNoneRecorded": {
     "value": 0.85,
     "tag": "ESTIMATED",
+    "role": "level",
     "citation": "The share of school days a student is taken to attend where no attendance is recorded: a counted student in a place with no full students of school age, and every student on the opening day before any school day is played. Measured Dec 10, 2026 from the game's own played springs, not a published figure: the mean share of school days the full students aged 5 to 17 attended from the opening to June 1 in four drawn worlds (Wakeman OH 0.82, Mayville MI 0.85, Odessa FL 0.83, Falmouth Foreside ME 0.92; drawPlace seeds outcome-web-seven 62e2c64b5c72b40d and school-attendance 9284f84472d58a38:0 to :2). The school pulls schoolMathPull, schoolReadingPull and schoolGraduationPull were fitted at this value, so the opening level and a played year's level read the same attendance."
   },
   "disasterStatutoryFederalShare": {
