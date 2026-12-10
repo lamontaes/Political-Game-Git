@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7498,
+  "judged": 7610,
   "no": {
     "01bhxax2hcx": {
       "keys": [
@@ -278,5 +278,5 @@
       "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     }
   },
-  "yesHash": "1q40kxtcdmt"
+  "yesHash": "1v5hmal2i34"
 }
