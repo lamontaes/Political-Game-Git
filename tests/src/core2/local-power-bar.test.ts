@@ -16,7 +16,6 @@ import {
   LOCAL_POWER_PREFIX,
 } from "../../../src/core2/modules/laws";
 import { policyAuthority } from "../../../src/core2/policy-authority";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -32,11 +31,6 @@ it(`a state bill that grants or bars the power moves the town's authority on its
     });
     const api = coreAPI(world.core);
     const chain = lawChain(api);
-    const startsBarred =
-      POLICY_QUESTIONS[QUESTION]!.answers[chain.stateKey]?.preempts === true;
-    expect(localPowerBarred(api, QUESTION), "the researched start").toBe(
-      startsBarred,
-    );
     const at = (value: number, measure: string) => {
       enactLaw(api, {
         jurisdiction: chain.stateKey,

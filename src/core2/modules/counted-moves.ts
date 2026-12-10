@@ -111,7 +111,6 @@ const STATES = (
       string,
       {
         usps: string;
-        rppPct: Record<string, number>;
         perCapitaIncome: number | null;
         population: number;
       }
@@ -181,6 +180,8 @@ export interface Runtime {
   serial: number;
   /** After-tax real income by state and wage, for this month (cleared each month). */
   netCache: Map<string, number>;
+  /** Each state's price level this month (nation = 100), read once from the country tier. */
+  priceCache: Map<string, number>;
 }
 const runtimes = new WeakMap<CoreState, Runtime>();
 registerWorldMapPart("core2-counted-moves", runtimes);
@@ -190,11 +191,29 @@ const orderHashes = new WeakMap<
   { seed: string; byId: Map<string, string> }
 >();
 
-/** A state's regional price level (nation = 100), latest year. */
-function priceLevel(fips: string): number {
-  const rpp = STATES[fips]?.rppPct ?? {};
-  const year = Object.keys(rpp).sort().pop();
-  return year ? rpp[year]! : 100;
+/**
+ * A state's price level (nation = 100) in this world now: the country tier's
+ * own prices for the state (its opening level times how far its prices have
+ * moved since) against the people-weighted mean of the states'. A world
+ * without the national economy has no state prices of its own: the nation's.
+ */
+function priceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
+  if (!rt.priceCache.size) {
+    const states = allCountryStates(api);
+    const of = (state: (typeof states)[number]) =>
+      state.priceLevel * state.prices;
+    let people = 0,
+      weighted = 0;
+    for (const state of states) {
+      const adults = state.cells.reduce((sum, cell) => sum + cell.people, 0);
+      people += adults;
+      weighted += of(state) * adults;
+    }
+    if (weighted > 0)
+      for (const state of states)
+        rt.priceCache.set(state.fips, (100 * of(state) * people) / weighted);
+  }
+  return rt.priceCache.get(fips) ?? 100;
 }
 
 /**
@@ -202,13 +221,13 @@ function priceLevel(fips: string): number {
  * toward housing by what a renter spends on it over what every household does
  * (BEA's housing component of the regional price parities).
  */
-function renterPriceLevel(fips: string): number {
+function renterPriceLevel(api: CoreAPI, rt: Runtime, fips: string): number {
   const row = (
     rppHousing as unknown as {
       byFips: Record<string, { allItems: number; housing: number }>;
     }
   ).byFips[fips];
-  const all = priceLevel(fips);
+  const all = priceLevel(api, rt, fips);
   if (!row) return all;
   const tilt =
     countedParameter("countedMovesRenterHousingWeight") -
@@ -236,13 +255,14 @@ function stateIncomeTax(
       usps === rt.townState
         ? lawInForce(api, "income-tax")
         : stateLawInForce(api, `US-${usps}`, "income-tax");
-  // A world without the laws module reads the research's starting law by the
+  // A world without the laws module reads the law it opened with by the
   // same rule, on today's date (never a table of its own).
   else
-    answer = startingLawReader(core.date, core.startedAt)(
-      `US-${usps}`,
-      "income-tax",
-    );
+    answer = startingLawReader(
+      core.seed,
+      core.date,
+      core.startedAt,
+    )(`US-${usps}`, "income-tax");
   const lines = withholdingFor({
     paidMinor: Math.round(wages * 100),
     periodDays: 365,
@@ -285,7 +305,12 @@ function netIncome(
   if (value === undefined) {
     value =
       Math.max(1, wages - stateIncomeTax(api, rt, usps, wages)) /
-      ((renter ? renterPriceLevel : priceLevel)(FIPS_OF.get(usps) ?? "") / 100);
+      ((renter ? renterPriceLevel : priceLevel)(
+        api,
+        rt,
+        FIPS_OF.get(usps) ?? "",
+      ) /
+        100);
     rt.netCache.set(key, value);
   }
   return value;
@@ -391,6 +416,7 @@ export function runtimeOf(api: CoreAPI): Runtime | undefined {
     roomRelease: new Map(),
     serial: 0,
     netCache: new Map(),
+    priceCache: new Map(),
   };
   viewStates(api, rt);
   rt.restShare = openingRestShare(core, rt.townState);
@@ -758,6 +784,7 @@ function month(api: CoreAPI): void {
   const date = api.state.date;
   const adultAge = api.parameter("votingAge");
   rt.netCache.clear();
+  rt.priceCache.clear();
   // This month's states and movers, from the country tier.
   viewStates(api, rt);
   if (!rt.states.size) return;
@@ -2060,25 +2087,43 @@ export function drawnResident(
  * A person drawn like a counted adult of the town aged between `ages` (inclusive): the first such
  * counted member of the place's counts is the template, and `salt` gives the same person each
  * time. Null when the counts hold no adult of that age (nobody is drawn). Nothing is stored until
- * the record is admitted.
+ * the record is admitted. `placeId` is where the person is to live: the counts also hold the
+ * places around the town, so the template is that place's own where it counts anyone of that
+ * age, and otherwise one from around it, who moves into the place (a tiny town whose few people
+ * are all its own officials still fills its posts).
  */
 export function drawnAdult(
   api: CoreAPI,
   salt: string,
   ages: readonly [number, number],
+  placeId?: string,
 ): ResidentHouseholdRecord | null {
   const store = residentsRuntime(api.state as CoreState)?.store;
   if (!store) return null;
-  for (const household of store.households) {
-    for (const member of store.countedMembers(household)) {
-      const birth = store.born[member];
-      if (birth === undefined) continue;
-      const age = ageOn(birth, api.state.date);
-      if (age < ages[0] || age > ages[1]) continue;
-      return drawnResident(api, household.id, store.ids[member]!, salt);
+  const template = (only: string | undefined) => {
+    for (const household of store.households) {
+      if (only !== undefined && household.placeId !== only) continue;
+      for (const member of store.countedMembers(household)) {
+        const birth = store.born[member];
+        if (birth === undefined) continue;
+        const age = ageOn(birth, api.state.date);
+        if (age < ages[0] || age > ages[1]) continue;
+        return { household: household.id, member: store.ids[member]! };
+      }
     }
-  }
-  return null;
+    return null;
+  };
+  const like =
+    (placeId !== undefined && template(placeId)) || template(undefined);
+  if (!like) return null;
+  const record = drawnResident(api, like.household, like.member, salt);
+  if (!record || placeId === undefined || record.household.placeId === placeId)
+    return record;
+  return {
+    ...record,
+    household: { ...record.household, placeId: placeId as PlaceId },
+    people: record.people.map((p) => ({ ...p, placeId: placeId as PlaceId })),
+  };
 }
 
 /** Each state's or territory's people as the moves engine last read them from the country tier. */

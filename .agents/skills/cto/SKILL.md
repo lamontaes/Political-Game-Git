@@ -31,7 +31,7 @@ Run it when the role starts, every two hours while it runs, when the owner asks 
 - **Rules, checks and skills merge first (owner, Nov 10).** The CTO merges any pull request that adds or changes a rule, a check (test, guard, gate, workflow), a skill, or something every other change runs through (speed, a shared engine) ahead of every other pull request; one whose files such a rule judges merges after it and passes it. If such a pull request is red or conflicted, its author fixes it ahead of other work.
 - **Every item meets the standard (`.agents/rules/pool-item-standard.md`).** `standard: 2`, a cause that begins `Found in code:`, `Measured:`, `Design:` or `Needs cause.`, a fix, a time box, a model and an effort. An item that says `Needs cause.` is never built; only items marked `checked: fable` are taken. Builders take work with `npm run pool -- next --model <level>` (`docs/pool/START-A-BUILDER.md`), which claims the next item in the written order and opens its draft pull request.
 - **The pull request is the item's thread.** Progress, questions, send-backs and the handoff note go on it; the crew thread #10703 is for crew-wide lines only (#8928, #9747 and #10377 are past GitHub's comment cap). Read an item's pull request before you ask its builder anything.
-- **Words are split by role.** Only the Story session writes lines under `data/english/parts/`; rules, checks, the pulled list and judgments are built by the words-machine builders (`words-engine`).
+- **Words are split by role.** Only the Story session writes lines under `data/english/parts/`; rules, checks, the build checks and judgments are built by the words-machine builders (`words-engine`).
 
 ```
 - [ ] Clock (`date -u` and `TZ=America/New_York date`) and weekly usage; above ~75% go lean
@@ -101,4 +101,4 @@ Read each file here when its moment comes:
 - `references/lessons.md`: when you take the role over, or a pass goes wrong in a way this page does not cover.
 - `references/prompt.md`: when you start or hand over the CTO session.
 - `references/deputy-checkin.md`: when you run as the deputy CTO, the 30-minute crew check-in (owner, Dec 3), with `docs/coordination/CTO-HANDOFF-2026-12-03.md` read first.
-- `scripts/pr-sweep.py`: step 5 of that check-in, the read of every open PR (needs `gh`).
+- `scripts/pr-sweep.py` (removed): step 5 of that check-in, the read of every open PR (needs `gh`).

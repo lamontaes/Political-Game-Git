@@ -334,9 +334,9 @@
   {
     "id": "SG-PLAY-trip-time-average",
     "kind": "missing-mechanic",
-    "file": "src/bench/handler.ts",
+    "file": "src/bench/routes/town.ts",
     "line": 904,
-    "whatItFakes": "Every trip to a place in town takes the average trip time (tripMinutes) and every visit the same visitHours, because the records hold no distance between two places, no travel speed and no errand length by kind of place.",
+    "whatItFakes": "Every visit to a place in town spends the same visitHours, because the records hold no errand length by kind of place. (A trip's time is its miles on the world's map at the town's travel speed, Dec 8, 2026: tripHours in src/core2/home-distance.ts.)",
     "why": "The Coordinator ruled on Nov 8 that visits, talks and travel spend game time from the existing clock; a talk spends its lines, but a trip's distance and an errand's own hours are not in the records yet.",
     "addedBy": "jobs/clock-spends-time",
     "addedAt": "2026-11-08",

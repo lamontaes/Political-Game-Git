@@ -61,7 +61,7 @@ door has never been opened.
 
 ## Why, at the line
 
-`venueActivities` in `src/presentation/venue-activity.ts` refuses in two
+`venueActivities` in `src/presentation/venue-activity.ts` (removed) refuses in two
 stages. First `controlledCommitmentsBlockingActivityPerformance` returns the
 commitments standing ahead of this one; any of them produces "An earlier
 commitment must be resolved first". Only if that list is empty does it look for

@@ -9,7 +9,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -35,7 +35,7 @@ function drawLargeTown() {
     );
     const geoid = corePlaceByKey(draw.key)?.sourceGeoid;
     const reference = geoid
-      ? publishedPlaceReferencePopulation(geoid)?.value
+      ? placeReferencePopulation(geoid, draw.seed)?.value
       : undefined;
     if (reference && reference >= 12_000 && reference <= 40_000)
       return { draw, reference };

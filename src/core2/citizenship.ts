@@ -2,9 +2,8 @@
  * Who is a citizen, as far as a law that treats citizens and noncitizens
  * differently cares. A person's citizenship is seeded generation of who they
  * are, never a choice: a pure function of the world's seed, their own id and
- * their place's share of adult citizens (American Community Survey 2020-2024,
- * table B05003, `data/place-citizenship-2024.json`, blended with the state's
- * Current Population Survey share by `citizenShareOf`). The same person gets
+ * their place's share of adult citizens, as the town's own century from 1925
+ * left it (`citizenShareOf`, `town-century.ts`). The same person gets
  * the same answer every time and at both tiers, so a counted member who is
  * filled in as a full person keeps the citizenship their group counted them
  * with, and a group's noncitizen count is the sum over its members.

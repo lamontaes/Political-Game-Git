@@ -24,7 +24,11 @@ import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
+  changesOf,
+  comingByDay,
+  didDays,
   filterLaws,
+  inForceByDay,
   issueFilterScreen,
   levelChoices,
 } from "./ui/issue-filter.mjs";
@@ -65,7 +69,6 @@ import { lockLabel, lockToggle } from "./ui/lock.mjs";
 import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
-import { recordScreen } from "./ui/screen.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass, tvSet } from "./ui/tv-set.mjs";
@@ -3271,10 +3274,20 @@ const sheets = {
               labels.pay,
               `${moneyWords(job.wageDailyMinor)} ${labels.daily}`,
             ),
-            row(
-              labels.hours,
-              `${Number(job.hoursDaily.toFixed(1))} ${labels.daily}`,
-            ),
+            ...(job.week
+              ? [
+                  row(
+                    labels.hours,
+                    labels.weekHours
+                      .replace(
+                        "{hours}",
+                        String(Math.round(job.week.weeklyMinutes / 60)),
+                      )
+                      .replace("{from}", timeWords(job.week.startMinute))
+                      .replace("{to}", timeWords(job.week.endMinute)),
+                  ),
+                ]
+              : []),
             // Leaving is the holder's own press. A post held by office, or a
             // business you own, has its own way out and shows no button.
             ...(job.leave === null
@@ -3325,14 +3338,6 @@ const sheets = {
                           labels.pay,
                           `${moneyWords(o.hourlyMinor)} ${labels.hourly}`,
                         ),
-                        ...(o.hoursDaily !== null
-                          ? [
-                              row(
-                                labels.hours,
-                                `${Number(o.hoursDaily.toFixed(1))} ${labels.daily}`,
-                              ),
-                            ]
-                          : []),
                         (() => {
                           const apply = makeButton({
                             textContent: o.applied
@@ -3398,23 +3403,34 @@ const sheets = {
       // Only the living can be carried on as.
       .filter((p) => p.alive !== false)
       .filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i);
-    // The one who died, then each living person they can carry on as: a name
-    // opens that life.
-    return recordScreen({
-      sections: [
+    // The one who died heads the list of each living person they can carry on as; a name
+    // opens that person's card, and Play opens that life.
+    let request = 0;
+    return rosterScreen({
+      title: `${me.card.name} †`,
+      className: "handoff",
+      groups: [
         {
-          items: [
-            { fact: [me.card.name, "†"] },
-            {
-              people: people.map((p) => ({
-                name: p.name,
-                note: p.why,
-                onOpen: () => playAs(p.id),
-              })),
-            },
-          ],
+          entries: people.map((p) => ({
+            key: p.id,
+            label: p.name,
+            aside: p.why,
+          })),
         },
       ],
+      render: async (entry) => {
+        const mine = ++request;
+        const built = await personCardNode(
+          { personId: entry.key, name: entry.label },
+          () => mine === request,
+        );
+        const play = makeButton({
+          className: "action primary",
+          textContent: controls.handoff.play,
+        });
+        play.addEventListener("click", () => playAs(entry.key));
+        return [...(built ? [built.node] : []), buttonRow(play)];
+      },
     });
   },
   // How the place is doing (owner, Nov 5, ruling 23: "Keep it, call it Metrics"): plain numbers,
@@ -5508,19 +5524,17 @@ const sheets = {
           (t, [k, v]) => t.replaceAll(`{${k}}`, String(v)),
           text ?? "",
         );
-      const nodes = did.flatMap((d) => {
+      // Each day is said once on the page: one In force, Coming or Changed already names is left out.
+      const days = didDays(law, changes, did);
+      const nodes = did.flatMap((d, i) => {
+        const day = days[i];
         const head = row(
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            // The law in force already says its start date under "In force": said once.
-            ...(!d.replacedOn &&
-            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
-              d.effectiveDate
-              ? []
-              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
-            ...(d.replacedOn
-              ? [fill(w.until, { date: dateWords(d.replacedOn) })]
+            ...(day.from ? [fill(w.from, { date: dateWords(day.from) })] : []),
+            ...(day.until
+              ? [fill(w.until, { date: dateWords(day.until) })]
               : []),
           ].join(" · "),
         );
@@ -5552,13 +5566,13 @@ const sheets = {
                 ),
               ]
             : []),
-          ...d.named.map((p) =>
+          ...d.named.map((p, n) =>
             row(
               p.name,
               [
                 roundedMoney(p.amountMinor),
-                ...(p.endedOn
-                  ? [fill(w.stopped, { date: dateWords(p.endedOn) })]
+                ...(day.stopped[n]
+                  ? [fill(w.stopped, { date: dateWords(day.stopped[n]) })]
                   : []),
               ].join(" · "),
             ),
@@ -5573,21 +5587,13 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
-      const held = law.levels.filter((l) => l.row);
-      const oneDay =
-        held.length > 1 &&
-        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
-        held[0].row.effectiveDate;
-      const inForce = [
-        ...held.flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them.
+      const inForce = inForceByDay(law).flatMap(([day, levels]) => [
+        ...levels.map((l) =>
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate && !oneDay
-            ? [row(labels.since, dateWords(l.row.effectiveDate))]
-            : []),
-        ]),
-        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
-      ];
+        ),
+        ...(day ? [row(labels.since, dateWords(day))] : []),
+      ]);
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5614,42 +5620,39 @@ const sheets = {
             }),
         )
       ).filter(Boolean);
-      const coming = law.pending.map((pending) =>
+      // Phases that start the same day are one row, so a date is said once.
+      const coming = comingByDay(law).map(([day, phases]) =>
         row(
-          setBy(pending.level),
-          `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
+          dateWords(day),
+          phases
+            .map(
+              (pending) =>
+                `${setBy(pending.level)} ${lawText(law, pending.value, pending.unit)}`,
+            )
+            .join(" · "),
         ),
       );
       // A change names the measure that made it by its paper's title, never its id, and what it set
       // at which level; changes on one day are one row, so a date is said once.
       const changeParts = await Promise.all(
-        [...changes.took, ...changes.ahead]
-          // A law that took effect at the value it already had changed nothing, and the law in
-          // force already says when it began under "In force".
-          .filter(
-            (c) =>
-              c.series === law.series &&
-              !(c.was != null && c.was === c.value) &&
-              !law.levels.some(
-                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
-              ),
-          )
-          .map(async (change) => {
-            const paper = change.measure
-              ? await api(
-                  `/api/bill?billId=${encodeURIComponent(change.measure)}`,
-                ).catch(() => null)
-              : null;
-            return {
-              date: change.date,
-              text: [
-                paper?.title,
-                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
-              ]
-                .filter(Boolean)
-                .join(" · "),
-            };
-          }),
+        // A law that took effect at the value it already had changed nothing, the law in force
+        // already says when it began under "In force", and "Coming" already dates what is ahead.
+        changesOf(law, changes).map(async (change) => {
+          const paper = change.measure
+            ? await api(
+                `/api/bill?billId=${encodeURIComponent(change.measure)}`,
+              ).catch(() => null)
+            : null;
+          return {
+            date: change.date,
+            text: [
+              paper?.title,
+              `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        }),
       );
       const byDate = new Map();
       for (const part of changeParts)
@@ -5923,7 +5926,7 @@ async function openSheet(tab) {
   // A screen is as tall as what it holds (owner, Oct 27: "so much dead space");
   // the calendar, the people web and two-column readers fill the window.
   // A screen that ends under its content fits; one that flows in columns or
-  // lays its sections out in a grid (Politics, Budgets) takes the window.
+  // lays its sections out side by side (Politics, Budgets) takes the window.
   $("sheet").style.minHeight = "";
   $("sheet").style.minWidth = "";
   $("sheet").classList.toggle(
@@ -5931,7 +5934,7 @@ async function openSheet(tab) {
     !["calendar", "people", "watch", "bills"].includes(tab) &&
       !$("sheet-body").classList.contains("cols") &&
       !$("sheet-body").querySelector(
-        ".screen-grid, .split-screen:not(.single.government-screen)",
+        ".split-screen:not(.single.government-screen)",
       ),
   );
   // Bills end under their content, up to the window's height (CTO, Nov 24: the panel fits its content).

@@ -68,3 +68,50 @@ export function homeDistanceMiles(
   byHousehold.set(householdId, miles);
   return miles;
 }
+
+/**
+ * The miles between two things in town on the world's map: each (a home by its
+ * household's id, a place by its organization's id) sits at its own distance
+ * from the middle (`homeDistanceMiles`) and its own bearing, both fixed by the
+ * world's seed, and the trip between them is the straight line across the
+ * disc. Stable for the world.
+ */
+export function milesBetween(
+  core: Pick<CoreState, "seed" | "placeMetadata" | "data">,
+  fromId: string,
+  toId: string,
+): number {
+  if (fromId === toId) return 0;
+  const p = (key: string) => parameter(key, core.data.parameters);
+  const bearing = (id: string) =>
+    ((Number.parseInt(
+      stableHash(`${core.seed}:home-bearing:${id}`).slice(0, 12),
+      16,
+    ) +
+      p("one") / p("two")) /
+      16 ** 12) *
+    p("two") *
+    Math.PI;
+  const a = homeDistanceMiles(core, fromId);
+  const b = homeDistanceMiles(core, toId);
+  return Math.sqrt(
+    Math.max(
+      0,
+      a * a +
+        b * b -
+        p("two") * a * b * Math.cos(bearing(fromId) - bearing(toId)),
+    ),
+  );
+}
+
+/** The hours a trip across town takes: its miles on the map at the town's travel speed. */
+export function tripHours(
+  core: Pick<CoreState, "seed" | "placeMetadata" | "data">,
+  fromId: string,
+  toId: string,
+): number {
+  return (
+    milesBetween(core, fromId, toId) /
+    parameter("townTravelMilesPerHour", core.data.parameters)
+  );
+}

@@ -41,9 +41,7 @@ import {
   termOfLean,
 } from "../trait-decisions";
 import { campaignDayOpen, takeCampaignDayChoice } from "../campaign-day";
-import limits from "../../../data/research/campaign-reality/campaign-contribution-limits.json" with { type: "json" };
 import unitPrices from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
-import finance from "../../../data/research/campaigns/campaign-finance-2026.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import type {
   CoreAPI,
@@ -72,7 +70,7 @@ import { transferCash } from "../budgets-treasury";
 import { notifySalesReceipt } from "./finance";
 import { filingClerkFor } from "./filing-clerk";
 import { medianTransactionBalance } from "./budgets";
-import { districtLean, groupAgreement, personLean } from "../campaign-views";
+import { groupAgreement, personLean } from "../campaign-views";
 import {
   campaignParameter,
   PLATFORM_QUESTIONS,
@@ -143,6 +141,7 @@ import {
   atLargeGroup,
   ballot,
   campaigning,
+  centurySignedLean,
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   petitionOf,
@@ -155,7 +154,6 @@ import {
   type ContestRow,
   type FilingRow,
   type PetitionSigner,
-  worldSwing,
 } from "./elections";
 export {
   STANCE_LOADINGS,
@@ -750,21 +748,23 @@ export function openCampaigns(core: CoreState): void {
   );
   // stopgapId: SG-GOV-views-stand-in
   api.stopgap("SG-GOV-views-stand-in");
+  // The town stands where the century left its House district (else its state).
+  const seed = api.state.seed;
+  const lean =
+    centurySignedLean(
+      seed,
+      town.stateKey,
+      district
+        ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
+        : undefined,
+    ) ??
+    centurySignedLean(seed, town.stateKey) ??
+    0;
   table(api, "town").put({
     id: "town",
     ...town,
     // A custom world's politics setting shifts where the town stands.
-    lean: Math.max(
-      -1,
-      Math.min(
-        1,
-        districtLean(
-          district?.geoid ?? null,
-          town.stateKey,
-          worldSwing(api.state.seed, town.stateKey.slice(3)),
-        ) + customPolitics(core).leanShift,
-      ),
-    ),
+    lean: Math.max(-1, Math.min(1, lean + customPolitics(core).leanShift)),
   });
   scheduleTurn(api);
 }
@@ -3525,7 +3525,7 @@ export function volunteerShifts(
   return shifts;
 }
 
-/** The law series holding each office class's limit, where the research gives a state a number. */
+/** The law series holding each office class's limit in a state's law. */
 const STATE_CONTRIBUTION_SERIES: Readonly<Record<string, string>> = {
   governor: "state-contribution-limit-governor",
   stateSenate: "state-contribution-limit-state-senate",
@@ -3533,7 +3533,12 @@ const STATE_CONTRIBUTION_SERIES: Readonly<Record<string, string>> = {
   local: "state-contribution-limit-local",
 };
 
-/** The individual contribution limit for this contest, in minor units (null: no limit), and its source. */
+/**
+ * The individual contribution limit for this contest, in minor units (null: no limit), and its
+ * source: the law in force, federal for a race for Congress and the state's for every other.
+ * Where the law sets none (the world's history left no limit, or the world has no laws engine)
+ * a person may give any amount.
+ */
 export function contributionLimit(
   api: CoreAPI,
   contestId: string,
@@ -3547,90 +3552,37 @@ export function contributionLimit(
   const contest = elections(api, "contests").get(
     contestId,
   ) as unknown as ContestRow;
-  const research = finance as unknown as {
-    federal: {
-      individualToCandidate: { usd: number; source: string; sourceUrl: string };
-    };
-    limits: Record<
-      string,
-      Record<
-        string,
-        | {
-            usd: number | string;
-            source: string;
-            sourceUrl?: string;
-            estimate?: boolean;
-          }
-        | string
-      >
-    >;
-  };
-  if (contest.family === "usHouse" || contest.officeId.endsWith(":us-senate")) {
-    // The limit is federal law in force (Congress can raise or lower it);
-    // the research's figure stays the fallback where no law row is open.
-    const federal = research.federal.individualToCandidate;
-    const law = (api.state as CoreState).modules.has(LAWS_MODULE_ID)
-      ? lawInForce(api, "federal-campaign-contribution-limit")
-      : null;
-    const fromLaw =
-      law && law.value !== null && law.governing ? law.value : null;
-    return {
-      minor: (fromLaw ?? federal.usd) * 100,
-      source:
-        fromLaw !== null && law?.governing
-          ? `${String(law.governing.source)}`
-          : `${federal.source} ${federal.sourceUrl}`,
-      estimate: false,
-      ...(fromLaw !== null && law?.governing
-        ? {
-            law: {
-              key: "federal-campaign-contribution-limit",
-              id: law.governing.id,
-            },
-          }
-        : {}),
-    };
-  }
-  const key =
-    contest.family === "statewideExecutive"
+  const federal =
+    contest.family === "usHouse" || contest.officeId.endsWith(":us-senate");
+  const key = federal
+    ? "federal"
+    : contest.family === "statewideExecutive"
       ? "governor"
       : contest.family === "stateLegislative"
         ? contest.officeId.endsWith("legislature-upper")
           ? "stateSenate"
           : "stateHouse"
         : "local";
-  // The state's law in force on the limit, where the research gives it a number.
-  const series = STATE_CONTRIBUTION_SERIES[key];
-  if (series && (api.state as CoreState).modules.has(LAWS_MODULE_ID)) {
-    const law = lawInForce(api, series);
-    const stateRow = law.levels.find(
-      (level) => level.level === "state" && !level.setAside,
-    )?.row;
-    if (stateRow && typeof stateRow.value === "number")
-      return {
-        minor: stateRow.value * 100,
-        source: String(stateRow.source),
-        estimate: stateRow.estimate === true,
-        law: { key: series, id: stateRow.id },
-      };
-  }
-  const row = research.limits[townRow(api).stateKey]?.[key];
-  if (row && typeof row === "object") {
-    const source = [row.source, row.sourceUrl].filter(Boolean).join(" ");
-    if (row.usd === "unlimited")
-      return { minor: null, source, estimate: row.estimate ?? false };
-    if (typeof row.usd === "number")
-      return { minor: row.usd * 100, source, estimate: row.estimate ?? false };
-  }
-  const fallback = (
-    limits as unknown as {
-      fallback: { amountMinorUnits: number; source: string };
-    }
-  ).fallback;
+  const series = federal
+    ? "federal-campaign-contribution-limit"
+    : STATE_CONTRIBUTION_SERIES[key]!;
+  const none = {
+    minor: null,
+    source: `No law in force limits a gift to this campaign (${series}).`,
+    estimate: false,
+  };
+  if (!(api.state as CoreState).modules.has(LAWS_MODULE_ID)) return none;
+  // Congress can raise or lower the federal limit; the state's law sets the rest.
+  const row = lawInForce(api, series).levels.find(
+    (level) =>
+      level.level === (federal ? "federal" : "state") && !level.setAside,
+  )?.row;
+  if (!row || typeof row.value !== "number") return none;
   return {
-    minor: fallback.amountMinorUnits,
-    source: fallback.source,
-    estimate: true,
+    minor: row.value * api.parameter("minorPerDollar"),
+    source: String(row.source),
+    estimate: row.estimate === true,
+    law: { key: series, id: row.id },
   };
 }
 
@@ -4624,10 +4576,10 @@ export function askOutsideDonors(api: CoreAPI, filingId: string): number {
   const limit = contributionLimit(api, campaign.contestId);
   const minorPerDollar = api.parameter("minorPerDollar");
   const spare =
-    medianTransactionBalance(
-      campaignParameter("outsideDonorIncomeUsd"),
-      api.state.seed,
-    ) * minorPerDollar;
+    medianTransactionBalance(campaignParameter("outsideDonorIncomeUsd"), {
+      seed: api.state.seed,
+      startedAt: api.state.startedAt,
+    }) * minorPerDollar;
   let total = 0;
   for (const place of places) {
     // The share of the place's adults on the candidate's side of the lean

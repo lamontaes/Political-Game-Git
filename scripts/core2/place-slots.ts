@@ -6,7 +6,7 @@
  */
 import bodies from "../../src/core2/data/offices/bodies.json" with { type: "json" };
 import fiscalYears from "../../src/core2/data/budgets/local-fiscal-years.json" with { type: "json" };
-import stateBudgets from "../../data/research/money/government-budgets-2026.json" with { type: "json" };
+import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import { makeIsoDate } from "../../src/core2/kernel/dates";
 import {
   countyGovernmentUnit,
@@ -50,12 +50,9 @@ function fiscalYearStart(row: PlaceRow, state: PlaceRow | null): string | null {
   if (row.level === "country") return "10-01";
   if (row.level === "state") {
     const own = (
-      stateBudgets.places as Record<
-        string,
-        { fiscalYear?: { startsOn: string } }
-      >
+      budgetBases.places as Record<string, { fiscalYearStart?: string }>
     )[row.id];
-    return own?.fiscalYear?.startsOn ?? null;
+    return own?.fiscalYearStart ?? null;
   }
   const type = LOCAL_TYPE[row.form];
   const units = state

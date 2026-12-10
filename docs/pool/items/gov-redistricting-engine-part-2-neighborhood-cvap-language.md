@@ -33,4 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/districts/query.ts, src/districts/types.ts, src/districts/catalog.ts
+**Files.** src/districts/types.ts, src/districts/catalog.ts
+
+**Notes.** Dec 7: `src/districts/query.ts` (removed) was deleted because nothing in the game called it (restore from aaad3897 if this work wants it back).

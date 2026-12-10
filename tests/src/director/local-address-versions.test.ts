@@ -7,7 +7,7 @@ import {
   composeLocalAddress,
   type LocalLevel,
 } from "../../../src/director/local-address";
-import { addressSentences } from "../../../src/director/address-sentences";
+import { addressSentences } from "../../support/address-sentences";
 
 /**
  * A governor's and a town head's address say their own world, not a stock
