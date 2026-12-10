@@ -2113,7 +2113,8 @@ export function drawnAdult(
     }
     return null;
   };
-  const like = (placeId !== undefined && template(placeId)) || template(undefined);
+  const like =
+    (placeId !== undefined && template(placeId)) || template(undefined);
   if (!like) return null;
   const record = drawnResident(api, like.household, like.member, salt);
   if (!record || placeId === undefined || record.household.placeId === placeId)
