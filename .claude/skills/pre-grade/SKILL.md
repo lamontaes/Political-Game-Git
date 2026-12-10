@@ -12,6 +12,8 @@ description: >
 
 # Pre-grade: grade the way he grades
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and complaints and see what you think I would say." His approved plan of Nov 23: his ear is the gate; a separate session pre-grades a played life as him, and only what passes goes to him.
 
 **Why this skill exists.** On Nov 24 the pre-grade scored 8 of 8 on its plants in every chunk and passed every line he failed that morning, among them "You were born in 2007, and nobody asked you first.", "So the President wants a higher top income tax rate. I'm glad she said it out loud." and four work replies that gave one answer. The plants were lines that fail on their face, and the read went one line at a time by piece id, so it never saw a reply set, a line after the line before it, or the same opener in every life. Owner, Nov 24: "we're going against rules that I've had for months."
@@ -35,7 +37,7 @@ The owner, Nov 12, 2026, grading life 1: "look at all my batch grading and compl
 
 ## The score
 
-- **Agreement with his grades is the only score.** After he answers a grading page, compare line by line: for each line he graded, did the pre-grade agree? Post the count and every miss, quoted, on #9750. Each miss joins `references/owner-grades.md` as a plant the same day.
+- **Agreement with his grades is the only score.** After he answers a grading page, compare line by line: for each line he graded, did the pre-grade agree? Post the count and every miss, quoted, on the crew thread, #10703. Each miss joins `references/owner-grades.md` as a plant the same day.
 - **A pass rate** (lines passed of lines read) measures the writer, not the grader.
 - **The regression, run before any new grading after a change to plants or method:** have fresh blind readers grade the Nov 24 Desk packet, scored on their raw verdicts (the merged head a880050828, d8fe230a50 plus one diary fix; its round-8 pre-grade is `docs/story/first-evening-pregrade-8.md` (new) on branch `story/first-evening-pregrade`). It must fail 1.3, 1.5, 1.7, 1.16, 1.18, the work replies 1.24 to 1.26 with their answer 1.28 as a set, and the "It's January 2025" line, pass 1.14, and mark 1.13 and 1.17 okay. A grader that misses one is not used until it passes.
 

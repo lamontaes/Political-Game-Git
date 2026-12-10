@@ -6,7 +6,7 @@ import {
   type BankPart,
 } from "../../../src/english/scene-talk-words";
 import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
-import { heldByGrades } from "../../../src/english/english-grades";
+import { gradedBad } from "../../../src/english/english-grades";
 import { traitLean } from "../../../src/core2/choice";
 import { decisionKinds } from "../../../src/core2/trait-decision-table";
 import {
@@ -258,7 +258,7 @@ describe(`scenes with a purpose (seed ${seed})`, () => {
       if (result.kind !== "composed") continue;
       for (const line of result.talk.lines)
         for (const part of line.parts)
-          expect(heldByGrades(part), `${type.key}: ${part}`).toBe(false);
+          expect(gradedBad(part), `${type.key}: ${part}`).toBe(false);
     }
   });
   it("composes a tree: every reply has its branch, numbers are unique, nodes are bounded, a lie shows both outcomes", () => {

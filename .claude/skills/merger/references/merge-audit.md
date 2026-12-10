@@ -2,7 +2,7 @@
 
 Part of the `merger` skill. Until Nov 17, 2026 this was the `merge-audit` skill; the CTO merged it here when the skills were capped (owner: "Let's go ahead"). What it covered: Audits pull requests already merged into Our Civic Duty's main: fans the diffs out to read-only reviewers with a fixed checklist, verifies the bad findings, files the fixes and folds the lessons into the merger skill. Use after a merger runs unattended, after any merger or skill change, or when the owner asks whether merges are any good.
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
 
 **SMART and look first (owner, Oct 26; `.agents/rules/smart-and-look-first.md`).** Add to the checklist: a merged PR whose owner question lacks the reading line, a stopgap without its code marker, or a send-back that was not SMART is a merger defect. Each reviewer brief is SMART with a time box.
 

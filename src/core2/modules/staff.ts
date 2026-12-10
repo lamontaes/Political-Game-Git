@@ -884,6 +884,17 @@ function serving(api: CoreAPI, row: StafferRow): boolean {
   );
 }
 
+/** The aide posts a person serves in now: whose aide they are, by the same rule as `servingStaffOf`. */
+export function aidePostsOf(
+  api: CoreAPI,
+  personId: string,
+): readonly StafferRow[] {
+  if (!api.state.modules.has(STAFF_MODULE_ID)) return [];
+  return (table(api, "staff").rows() as unknown as StafferRow[]).filter(
+    (row) => row.personId === personId && serving(api, row),
+  );
+}
+
 /** The official's aides who serve now; one who died or left is replaced. */
 export function servingStaffOf(
   api: CoreAPI,

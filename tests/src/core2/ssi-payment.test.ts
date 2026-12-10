@@ -15,6 +15,7 @@ import {
   lawChain,
   lawInForce,
 } from "../../../src/core2/modules/laws";
+import { openingAmountRows } from "../../../src/core2/laws-starting";
 import { coreAPI } from "../../../src/core2/state";
 
 const SERIES = "ssi-federal-benefit-rate";
@@ -36,7 +37,22 @@ it(
       const control = build();
       const api = coreAPI(lawWorld);
       const start = lawInForce(api, SERIES);
-      expect(start.value, "the 2026 rate is law at the start").toBe(994);
+      // The rate the world's own century of Congresses set is law at the start.
+      const opening = openingAmountRows(
+        place.seed,
+        "US",
+        lawWorld.startedAt,
+      ).find((row) => row.series === SERIES);
+      expect(start.value, `${place.key}, seed ${place.seed}`).toBe(
+        opening?.value ?? null,
+      );
+      expect(start.governing?.id).toBe(opening?.id);
+      if (!start.value) {
+        process.stdout.write(
+          `SSI ${place.name}: this world's century set no federal benefit rate; nothing to cut\n`,
+        );
+        return;
+      }
       expect(
         billCatalog(api, "federal", "US")
           .flatMap((s) => s.topics.flatMap((t) => t.policies))

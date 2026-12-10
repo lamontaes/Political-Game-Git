@@ -15,7 +15,7 @@ import { type LineAddition } from "./budgets-line-payers";
 import spendingData from "./data/budgets/treasury-spending.json" with { type: "json" };
 import payeeData from "./data/budgets/spending-payees.json" with { type: "json" };
 import debtData from "./data/budgets/federal-debt.json" with { type: "json" };
-import federalBudget from "../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
+import { WORLD_FEDERAL_DEBT } from "./budget-world-base";
 import payerData from "./data/budgets/revenue-payers.json" with { type: "json" };
 import type { CoreAPI, CoreState, OrganizationInput, Source } from "./types";
 import { outsideMarketAccount, townOutsideOf } from "./opening-outside-market";
@@ -29,6 +29,7 @@ import {
   carriedMeasureOf,
   enactedBudgetChanges,
   governments,
+  worldFederalRevenueMinor,
   type BudgetRow,
   type GovernmentRow,
 } from "./modules/budgets";
@@ -259,19 +260,17 @@ function payeeShares(api: CoreAPI, line: string): Record<string, number> {
 
 /**
  * The federal debt by holder. The first read opens the balance at this
- * world's debt held by the public (the Treasury's Debt to the Penny moved by
- * the world's factor) split by this world's holder shares.
+ * world's debt held by the public (years of the world's own federal revenue,
+ * moved by the world's factor) split by this world's holder shares.
  */
 export function federalDebtOf(api: CoreAPI): DebtRow[] {
   const rows = table(api, "federalDebt");
   if (!rows.rows().length) {
     const held =
-      (federalBudget as unknown as { debtHeldByPublic: Record<string, number> })
-        .debtHeldByPublic[DEBT.balanceAsOf] ?? 0;
+      worldFederalRevenueMinor(api) * WORLD_FEDERAL_DEBT.heldOverRevenue;
     const opening = splitBy(
       Math.round(
         held *
-          100 *
           budgetWorldFactor(
             api,
             "budget-world:federal-debt",
@@ -1252,36 +1251,30 @@ export const DEBT_LIMIT = "debt-limit";
 
 /**
  * The statutory debt limit in this world's debt held by the public: the
- * public-held debt at the last record plus the room the limit leaves over the
- * total debt then, moved by the same factor that sized this world's opening
- * debt. The limit is the one Congress has in force (`DEBT_LIMIT`); before any
- * act sets it, the opening one (P.L. 119-21 sec. 72001: $41.1 trillion).
+ * limit on the total debt less what the government owes its own trust funds
+ * (the world's opening debt held by the public times the share the trust
+ * funds hold beside it). The limit is the one Congress has in force
+ * (`DEBT_LIMIT`, dollars of total debt); before any act sets it, the opening
+ * statute's room over the world's opening total debt.
  * stopgapId: SG-LAWS-debt-limit-opening-statute
  */
 function debtLimitMinor(api: CoreAPI, holders: readonly DebtRow[]): number {
-  const budget = federalBudget as unknown as {
-    debtHeldByPublic: Record<string, number>;
-    totalPublicDebt: Record<string, number>;
-    debtLimit: number;
-  };
   const enacted = api.state.modules.has(LAWS_MODULE_ID)
     ? lawInForce(api, DEBT_LIMIT).levels.find(
         (l) => l.level === "federal" && typeof l.row?.value === "number",
       )?.row
     : undefined;
   if (!enacted) api.stopgap("SG-LAWS-debt-limit-opening-statute");
-  const limit = enacted?.value ?? budget.debtLimit;
-  const held = budget.debtHeldByPublic[DEBT.balanceAsOf] ?? 0;
-  const lastDate = Object.keys(budget.totalPublicDebt).sort().pop()!;
-  const room = limit - budget.totalPublicDebt[lastDate]!;
   const opening = holders.reduce(
     (n, h) => n + balanceOf(h) - borrowedOf(h) + h.repaidMinor,
     0,
   );
-  const factor = held > 0 ? opening / (held * 100) : 1;
-  return Math.round(
-    ((budget.debtHeldByPublic[lastDate] ?? held) + room) * 100 * factor,
-  );
+  const trustFunds = opening * WORLD_FEDERAL_DEBT.intragovernmentalOverHeld;
+  const limit =
+    typeof enacted?.value === "number"
+      ? enacted.value * 100
+      : (opening + trustFunds) * WORLD_FEDERAL_DEBT.limitOverTotal;
+  return Math.round(limit - trustFunds);
 }
 
 /** The statutory debt limit in this world's public-held debt, in minor units, for tests and screens. */

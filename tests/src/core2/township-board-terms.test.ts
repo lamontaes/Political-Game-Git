@@ -47,7 +47,7 @@ const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
 function townBoard(key: string): OfficeInput | undefined {
   try {
-    return localOfficesForPlace(key).find(
+    return localOfficesForPlace(key, seed).find(
       (o) => o.level === "township" && o.kind === "township-board",
     );
   } catch {

@@ -34,5 +34,17 @@
     "addedAt": "2026-11-11",
     "replacement": "A reader of `justice.visiting-access` (relationship contact, conduct and release timing) in the engines that own them.",
     "status": "open"
+  },
+  {
+    "id": "SG-JUSTICE-self-defense-shares",
+    "kind": "estimated-data",
+    "file": "src/core2/public-safety.ts",
+    "line": 1292,
+    "whatItFakes": "Of the counted assault arrests, a published share claim self-defense (forceClaimShare) and half of those claims had a safe retreat (retreatPossibleShare), in src/core2/data/public-safety/parameters.json: no record says who started an encounter or whether a retreat was open, so a stand-your-ground or duty-to-retreat law dismisses a fixed share of the counted assault cases. Every other part of a counted case (evidence, verdict, detention, sentence) is decided from the world's records in src/core2/justice-counted.ts.",
+    "why": "The crime engine records an assault as a count of victimizations, with no encounter record of who struck first or where it happened; the Dec 8, 2026 case-outcome pass replaced the conviction, incarceration, sentence and juvenile shares but could not replace these two.",
+    "addedBy": "f7-crime",
+    "addedAt": "2026-12-08",
+    "replacement": "An assault carries an encounter record (who started it, where, and whether the place left a way out) written by the crime engine from the people and places involved, and the charging decision reads it; the state studies' claim share becomes a check in tests.",
+    "status": "open"
   }
 ]

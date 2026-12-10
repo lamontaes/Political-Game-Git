@@ -18,7 +18,7 @@ authored fallback and must not label that fallback as certified data.
 | `raw/nga/governors-index.html` | NGA current-governors index (used only to find the state pages) |
 | `artifact-lock.json` | URL, retrieval time, SHA-256 and byte length of every raw file |
 | `corpus.json` | Full normalized research corpus; never imported by production |
-| `corpus-manifest.json` | SHA-256 of the preserved corpus and runtime projection, compiler/tool versions and coverage counts |
+| `corpus-manifest.json` | SHA-256 of the preserved corpus, compiler/tool versions and coverage counts |
 
 Raw files are publisher bytes exactly as served. Do not reformat them.
 
@@ -130,8 +130,6 @@ control does not match:
 - Senate line sums against the recapitulation "Senator" rows.
 - Presidential elector lines against the recapitulation and section Total rows.
 
-## Runtime separation
-
-`scripts/world/electoral-calibration-runtime.mjs` explicitly selects the schema, reference date, normalized contest facts, and presidential party totals needed by production readers. It excludes governor identities, biographies, portrait links, source URLs, election footnotes, raw labels, and all other research-only records. The compiler writes this projection to `src/core2/data/elections/electoral-calibration.generated.json`. The manifest binds its SHA-256 to the independently hashed full corpus. Existing publisher artifacts, their lock, and the full corpus are preserved byte for byte. A type declaration documents the projection; it is not the mechanism removing fields.
+## Build separation
 
 The source and research directories are not public build assets. The final build-artifact scan checks that their captured bytes and the flagged real names are absent.

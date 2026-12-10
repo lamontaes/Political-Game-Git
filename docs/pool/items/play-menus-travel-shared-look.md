@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T03:10:00.000Z
 
 **Rules.** Screen to mock (`screen-to-mock`); replace, never layer (the old four-across card grid for Travel is gone); the menu never scrolls as a page; the "you are at home" line stays out (owner, Oct 27, no line restating where you are).
 
-**Done when.** `tests/src/bench/travel.browser.mjs` shows at most six tiles to a page, the arrow turning to other places, the people mark, no scroll; screenshots in `docs/play-first/shots/play-menus-travel-shared-look/`.
+**Done when.** `tests/src/bench/travel.browser.mjs` shows at most six tiles to a page, the arrow turning to other places, the people mark, no scroll; screenshots in `docs/play-first/shots/play-menus-travel-shared-look/` (removed).
 
 **Time box.** 1 hour, Sonnet.
 

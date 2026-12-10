@@ -1,7 +1,6 @@
 import openingEmploymentData from "./data/opening-employment.json" with { type: "json" };
 import { partTimeShare } from "./shares";
 import residentData from "./data/resident-employment.json" with { type: "json" };
-import countyEmployment from "./data/resident-employment-counties.json" with { type: "json" };
 import {
   addDays,
   ageOnDate,
@@ -15,21 +14,23 @@ import { activeWorkers, townResidents } from "./opening-town-jobs";
 /** The opening's first employment pass, the town's own jobs; this file is the second. */
 export { openingTownJobs } from "./opening-town-jobs";
 import {
-  TOWN_MEDIAN_TENURE_BY_AGE,
   TOWN_WORKPLACES,
   townWorkplaceFor,
   type Role,
   type Workplace,
 } from "./town-workplaces";
-import { townEmploymentMix, townWorkplaceWeights } from "./town-employment-mix";
-import { TOWN_EMPLOYMENT_META } from "./reference/town-employment.generated";
+import {
+  TOWN_INDUSTRY_SOURCE,
+  townEmploymentMix,
+  townWorkplaceWeights,
+} from "./town-employment-mix";
 import {
   nationalMedianAnnualWage,
   townJobRate,
   townPayPercentile,
   weeklyHoursOf,
 } from "./town-pay";
-import { TOWN_PAY_META } from "./reference/town-pay.generated";
+import { TOWN_PAY_SHAPE_SOURCE } from "./reference/town-pay-shape";
 import type { EntityId, IsoDate as WorldDate } from "./kernel/brands";
 import type {
   DraftOrganization as Organization,
@@ -38,8 +39,9 @@ import type {
   OpeningDraft as World,
 } from "./opening-draft";
 import { parameter as p } from "./parameters";
+import { openingTenureYears } from "./opening-job-tenure";
 import { stopgap } from "./stopgaps";
-import { worldRate } from "./world-draw";
+import { worldEmploymentFactor } from "./world-opening-scale";
 import type { JobInput, Source } from "./types";
 
 function estimatedSource(
@@ -58,10 +60,11 @@ function yearsBefore(date: WorldDate, years: number): WorldDate {
   }
 }
 /**
- * When a worker took the job they hold at the opening: their age band's BLS
- * median tenure (TOWN_MEDIAN_TENURE_BY_AGE), spread within the band (an
- * exponential at that median; where in the spread a worker sits is a
- * generation fact keyed to them, so the same world gives the same start).
+ * When a worker took the job they hold at the opening: as long ago as the
+ * world's own layoffs and quits, walked back through the ages they were,
+ * take to add up to the worker's own share of them (`openingTenureYears`;
+ * where in the spread a worker sits is a generation fact keyed to them, so
+ * the same world gives the same start).
  * Never before they reached working age, nor before an employer founding
  * recorded before the opening: an employer written on the opening day is the
  * generator's stand-in for a founding nobody recorded, not a bound.
@@ -80,9 +83,6 @@ export function openingJobStart(input: {
   );
   const age =
     daysBetween(input.birthDate, input.currentDate) / p("daysPerMeanYear");
-  const median =
-    TOWN_MEDIAN_TENURE_BY_AGE.find(([below]) => age < below)?.[p("one")] ??
-    p("zero");
   const digits = p("seedHashDigits");
   const radix = p("seedPlaceHashRadix");
   const place =
@@ -94,7 +94,7 @@ export function openingJobStart(input: {
     ) +
       p("one") / p("two")) /
     radix ** digits;
-  const tenureYears = (median * -Math.log(p("one") - place)) / Math.LN2;
+  const tenureYears = openingTenureYears(age, -Math.log(p("one") - place));
   const estimatedStart = addDays(
     input.currentDate,
     -Math.round(tenureYears * p("daysPerMeanYear")),
@@ -119,150 +119,31 @@ export interface EmploymentAgeRow {
 }
 export interface ResidentEmploymentData {
   nationalAgeRows: readonly EmploymentAgeRow[];
-  countyAgeRows: readonly EmploymentAgeRow[];
-  countyCounts: Readonly<
-    Record<
-      string,
-      Readonly<
-        Record<
-          string,
-          {
-            civilianPopulation?: string;
-            residentPopulation?: string;
-            employed: string;
-            denominatorKind?: string;
-          }
-        >
-      >
-    >
-  >;
   missingCountyScaleParameter: string;
   stopgapId: string;
   source: { citation: string; asOf: string };
-  countySource: { citation: string; asOf: string };
-  countySources?: Readonly<Record<string, { citation: string; asOf: string }>>;
 }
-/**
- * The county table is stored compact ([population, employed] for each age row,
- * ACS 2020-2024 B23001) and read in the shape the rate reader takes: the
- * 65-and-over rows carry the age total, the rest the civilian population.
- */
-function expandCountyCounts(): ResidentEmploymentData["countyCounts"] {
-  const kinds = countyEmployment.rows as Record<string, string>;
-  const out: Record<
-    string,
-    Record<
-      string,
-      {
-        civilianPopulation?: string;
-        residentPopulation?: string;
-        employed: string;
-        denominatorKind: string;
-      }
-    >
-  > = {};
-  for (const [geoid, rows] of Object.entries(
-    countyEmployment.counties as Record<string, Record<string, number[]>>,
-  )) {
-    const cells: (typeof out)[string] = {};
-    for (const [age, [population, employed]] of Object.entries(rows)) {
-      const kind = kinds[age]!;
-      cells[age] = {
-        ...(kind === "civilian-age-residents"
-          ? { civilianPopulation: String(population) }
-          : { residentPopulation: String(population) }),
-        employed: String(employed),
-        denominatorKind: kind,
-      };
-    }
-    out[geoid] = cells;
-  }
-  return out;
-}
-export const DEFAULT_RESIDENT_EMPLOYMENT: ResidentEmploymentData = {
-  ...residentData,
-  countySource: countyEmployment.source,
-  countySources: countyEmployment.sources,
-  countyCounts: {
-    ...residentData.countyCounts,
-    ...expandCountyCounts(),
-  },
-};
+export const DEFAULT_RESIDENT_EMPLOYMENT: ResidentEmploymentData = residentData;
 const inAgeRow = (age: number, row: EmploymentAgeRow) =>
   age >= p(row.minimumAgeParameter) &&
   (!row.maximumAgeParameter || age < p(row.maximumAgeParameter));
 
 /**
- * The share of an age band employed in a county in this world: the published
- * share (ACS county table, else the national CPS share) moved once by the
- * world's own offset, relative to its nearer bound (owner, Oct 27: realistic,
- * not real). Play reads this; `publishedResidentEmploymentRate` is calibration.
+ * The share of an age band employed in this world on its first day: the measured age pattern
+ * (CPS, calibration only) times how much of its labor force this world's own economy employs
+ * against the measured year (`worldEmploymentFactor`). Every place reads the nation's pattern
+ * (stopgap `SG-P8-resident-employment-proxy`) until the world's regional economy gives a place its
+ * own (owner, Dec 7, 2026: "Real pay, jobs... come from the world").
  */
 export function residentEmploymentRate(
   age: number,
-  countyGeoid: string | undefined,
-  seed: string,
+  world: { seed: string; startedAt: string },
   data: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
 ): { rate: number; basis: string; ageId: string; source: string } | undefined {
-  const published = publishedResidentEmploymentRate(age, countyGeoid, data);
-  return published
-    ? {
-        ...published,
-        rate: worldRate(
-          published.rate,
-          seed,
-          `employment-rate:${countyGeoid ?? "national"}:${published.ageId}`,
-          "jobsWorldEmploymentRateSpreadShare",
-        ),
-      }
-    : undefined;
-}
-
-/** Estimate rows never create an individual labor status or a future hire decision. */
-export function publishedResidentEmploymentRate(
-  age: number,
-  countyGeoid: string | undefined,
-  data: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
-): { rate: number; basis: string; ageId: string; source: string } | undefined {
-  const local = data.countyAgeRows.find((row) => inAgeRow(age, row));
-  const cells =
-    local && countyGeoid
-      ? data.countyCounts[countyGeoid]?.[local.id]
-      : undefined;
-  if (cells) {
-    const denominator = cells.civilianPopulation ?? cells.residentPopulation;
-    const civilian = denominator === undefined ? NaN : Number(denominator),
-      employed = Number(cells.employed);
-    if (
-      [civilian, employed].every(
-        (value) => Number.isSafeInteger(value) && value >= p("zero"),
-      ) &&
-      civilian > p("zero") &&
-      employed <= civilian
-    )
-      return {
-        // A county's age cell is a small sample (a few dozen people), so it
-        // is read as the Jeffreys estimate, half a person added to each side:
-        // twelve employed of twelve reads just under all, not all, and the
-        // world's draw can move it (raw, a full or empty cell sat on its
-        // bound in every world).
-        rate:
-          (employed + p("employmentCellPriorCount")) /
-          (civilian + p("two") * p("employmentCellPriorCount")),
-        basis:
-          cells.civilianPopulation !== undefined
-            ? "county-ACS-civilian-age"
-            : "county-ACS-resident-age-armed-detail-not-reported",
-        ageId: local!.id,
-        source:
-          (countyGeoid
-            ? data.countySources?.[countyGeoid]?.citation
-            : undefined) ?? data.countySource.citation,
-      };
-  }
   const row = data.nationalAgeRows.find((entry) => inAgeRow(age, entry));
   if (!row?.nationalPopulationParameter || !row.nationalEmployedParameter)
     return undefined;
+  // stopgapId: SG-P8-resident-employment-proxy
   stopgap("SG-P8-resident-employment-proxy");
   if (data.stopgapId !== "SG-P8-resident-employment-proxy")
     stopgap(data.stopgapId);
@@ -274,8 +155,13 @@ export function publishedResidentEmploymentRate(
   if (!Number.isFinite(scale) || scale < p("zero"))
     throw new Error("Invalid resident employment proxy scale.");
   return {
-    rate: Math.min(p("one"), (employed / population) * scale),
-    basis: "national-CPS-age-with-tunable-missing-county-scale",
+    rate: Math.min(
+      p("one"),
+      (employed / population) *
+        scale *
+        worldEmploymentFactor(world.seed, world.startedAt),
+    ),
+    basis: "national-age-pattern-at-the-world's-own-employment",
     ageId: row.id,
     source: data.source.citation,
   };
@@ -424,14 +310,15 @@ export function openingEmploymentFromRecordedRoles(
     // People outside the civilian labor force are outside every target's
     // denominator, as they are outside the collapse's counted adults
     // (`collapseToTwoLevels`): one denominator for the opening's workers and
-    // the unplaced ones. The national CPS rate is over the civilian
-    // noninstitutional population already; a county's ACS rate counts its
-    // institutional residents among its civilians, so read over the rest it
-    // is low by the county's institutional share.
-    // stopgapId: SG-GQ-county-employment-denominator
+    // the unplaced ones. The age pattern is over the civilian
+    // noninstitutional population already.
     if (outsideLaborForce.has(resident.personId)) continue;
     const county = countyGeoidByPerson.get(resident.personId);
-    const rate = residentEmploymentRate(resident.age, county, seed, rateData);
+    const rate = residentEmploymentRate(
+      resident.age,
+      { seed, startedAt: world.currentDate },
+      rateData,
+    );
     if (!rate) continue;
     const key = `${county ?? "missing-county"}:${rate.ageId}`;
     const row = ageTargets.get(key) ?? {
@@ -455,7 +342,7 @@ export function openingEmploymentFromRecordedRoles(
     employmentTarget += row.target;
   }
 
-  const weights = townWorkplaceWeights(town, seed);
+  const weights = townWorkplaceWeights(town, world);
   const sourceWeight = [...weights.values()].reduce(
     (sum, value) => sum + Math.max(p("zero"), value),
     p("zero"),
@@ -553,15 +440,14 @@ export function openingEmploymentFromRecordedRoles(
       const rows = templates.get(key) ?? [];
       const localRate = townJobRate(
         definition.occupation,
-        town,
-        townPayPercentile(p("zero"), seed),
+        townPayPercentile(p("zero")),
         minimumHourly ?? null,
-        seed,
+        { seed, startedAt: world.currentDate },
       );
-      const nationalAnnual = nationalMedianAnnualWage(
-        definition.occupation,
+      const nationalAnnual = nationalMedianAnnualWage(definition.occupation, {
         seed,
-      );
+        startedAt: world.currentDate,
+      });
       const reason = !hasEmployer
         ? "No recorded employer identity."
         : !expandable
@@ -663,18 +549,17 @@ export function openingEmploymentFromRecordedRoles(
     });
     const percentile = townPayPercentile(
       daysBetween(startedAt, world.currentDate) / p("daysPerMeanYear"),
-      seed,
     );
+    const payWorld = { seed, startedAt: world.currentDate };
     const rate = townJobRate(
       selected.definition.occupation,
-      town,
       percentile,
       minimumHourly ?? null,
-      seed,
+      payWorld,
     );
     const nationalAnnual = nationalMedianAnnualWage(
       selected.definition.occupation,
-      seed,
+      payWorld,
     );
     if (!rate && nationalAnnual === null)
       throw new Error(
@@ -706,8 +591,8 @@ export function openingEmploymentFromRecordedRoles(
       hourlyMinor: Math.round(hourlyMinor),
       source: estimatedSource(
         world.currentDate,
-        `${TOWN_EMPLOYMENT_META.countyBusinessPatterns.source} ${TOWN_EMPLOYMENT_META.publicEmployment.source} ${TOWN_PAY_META.wages} ${data.source.citations.join("; ")} ${quota.source}`,
-        `${data.source.estimatedFrom} Role template ${template.role.id}, employer ${template.organization.id}; cohort target ${selected.target} for ${selected.key}. ${rate ? `SOC ${rate.soc}, area ${rate.area}, percentile ${rate.percentile}` : "National same-occupation median proxy; no local wage measurement"}. Hours retain the recorded role estimate. BLS age-band median tenure, spread within the band (an exponential at that median, the worker's place in it a generation fact), bounded by adulthood and by an employer founding recorded before the opening; start ${startedAt}. Initial generated assignment, not an application, offered vacancy, acceptance or future hiring decision.`,
+        `${TOWN_INDUSTRY_SOURCE} ${TOWN_PAY_SHAPE_SOURCE} ${data.source.citations.join("; ")} ${quota.source}`,
+        `${data.source.estimatedFrom} Role template ${template.role.id}, employer ${template.organization.id}; cohort target ${selected.target} for ${selected.key}. ${rate ? `SOC ${rate.soc}, percentile ${rate.percentile}, the nation's pay for the work` : "National same-occupation median proxy; no local wage measurement"}. Hours retain the recorded role estimate. BLS age-band median tenure, spread within the band (an exponential at that median, the worker's place in it a generation fact), bounded by adulthood and by an employer founding recorded before the opening; start ${startedAt}. Initial generated assignment, not an application, offered vacancy, acceptance or future hiring decision.`,
       ),
     });
     startedAtByJob.set(id, startedAt);
@@ -726,7 +611,7 @@ export function openingEmploymentFromRecordedRoles(
     receipt: {
       tag: "ESTIMATED",
       version: data.version,
-      basis: townEmploymentMix(town).basis,
+      basis: townEmploymentMix(town, world).basis,
       denominator:
         "Generated resident age cohorts times supplied ACS employed/civilian-age population where Armed Forces detail exists; ACS older bins use reported age population with that limitation. Missing county cells use national CPS employed/civilian-noninstitutional population times a tunable scale. The generated denominator is an initialization proxy, not observed local employment or inferred unemployment.",
       employmentTarget,

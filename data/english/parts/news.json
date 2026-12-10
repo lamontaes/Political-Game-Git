@@ -1441,6 +1441,7 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
+          "requiresFacts": ["won"],
           "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],
@@ -1463,6 +1464,7 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
+          "requiresFacts": ["lost"],
           "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],
@@ -1531,6 +1533,7 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
+          "requiresFacts": ["lost"],
           "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],

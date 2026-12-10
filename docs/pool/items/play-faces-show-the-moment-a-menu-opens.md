@@ -26,7 +26,7 @@ claimed-at: 2026-10-30T06:59:26.631Z
 
 **Rules.** Speed: never do per-open work that can be done once; the year's speed limit still holds. Replace, never layer: the slow per-face route is deleted, not kept beside the cache. Every figure is drawn from the person's own appearance record (people rulings), so the cache is keyed by the person and their look.
 
-**Done when.** In a drawn place (place and seed named) in the bench at 1440×900, a browser check opens Politics → Government and People and fails if any face on screen is missing 300 milliseconds after the sheet opens; it passes, the measured times are in the PR body, and a screenshot taken at that moment lands in `docs/play-first/shots`. The owner plays it: faces are there when the menu opens.
+**Done when.** In a drawn place (place and seed named) in the bench at 1440×900, a browser check opens Politics → Government and People and fails if any face on screen is missing 300 milliseconds after the sheet opens; it passes, the measured times are in the PR body, and a screenshot taken at that moment lands in `docs/play-first/shots` (removed). The owner plays it: faces are there when the menu opens.
 
 **Files.** src/bench/ui/face.mjs, src/bench/handler.ts, src/bench/government.ts, src/bench/card.ts, src/bench/play.mjs
 
