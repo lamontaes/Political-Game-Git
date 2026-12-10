@@ -1,5 +1,6 @@
 /** Controlled owning graphs only. Author has not executed these cases. */
 import { describe, expect, it } from "vitest";
+import { sleepHoursOf } from "../../../src/core2/work-reads";
 import { advanceDate } from "../../../src/core2/calendar";
 import { createLifeCore, chooseAct } from "../../../src/core2/life";
 import { coreAPI, createCore } from "../../../src/core2/state";
@@ -155,7 +156,7 @@ function input(core: CoreState, attended = true): WorkAttendanceInput {
     offer = {
       definition: action,
       targetId: row.id,
-      availableHours: p("hoursPerDay") - p(cfg.sleepReserveParameter),
+      availableHours: p("hoursPerDay") - sleepHoursOf(core, row.personId),
       effortHours: attended
         ? row.slots[p("zero")]!.minutes / p("minutesPerHour")
         : p("zero"),
@@ -585,7 +586,6 @@ describe("selective attendance validation retains actual authority and atomicity
       },
     };
     const provided = input(core),
-      row = core.work.commitments.get("work")!,
       job = core.jobs.get("job")!,
       policy = core.data.work!;
     let gets = p("zero");
@@ -602,7 +602,8 @@ describe("selective attendance validation retains actual authority and atomicity
         },
       });
     };
-    poison(row, "expectedWeeklyMinutes");
+    // The row's expected weekly minutes are read now: they set the sleep the
+    // person's week allows (work-reads.ts sleepHoursFor).
     poison(job, "title");
     poison(policy, "patterns");
     poison(policy.attendanceAction, "goalKinds");

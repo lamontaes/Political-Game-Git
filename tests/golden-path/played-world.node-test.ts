@@ -5,7 +5,7 @@
  * when the world isn't alive.
  *
  * Each assertion comes from one of the 20 breaks in
- * docs/reports/sim-stories-2026-10-12.md (branch cto/sim-stories-1905) and
+ * docs/reports/sim-stories-2026-10-12.md (removed) (branch cto/sim-stories-1905) and
  * names the module responsible. An assertion that fails today is listed in
  * FAILING_TODAY with the session fixing it and is checked the other way round
  * (like `it.fails`): the check stays green while it is broken, and when the
@@ -612,7 +612,7 @@ function playWorld(seed: string) {
   verdicts["taxes are withheld after January 1"] = federalWithheld
     ? pass(`withheld after ${nextJanuary}: ${[...taxes].join(", ")}`)
     : fail(
-        `After ${nextJanuary}, ${withheldPaychecks} paychecks withheld only ${[...taxes].join(", ") || "nothing"}: federal income tax and Social Security stopped. The laws module's starting tax rows (src/core2/data/laws/starting-law.json, read by src/core2/modules/budgets.ts withhold) must carry forward until a law changes them.`,
+        `After ${nextJanuary}, ${withheldPaychecks} paychecks withheld only ${[...taxes].join(", ") || "nothing"}: federal income tax and Social Security stopped. The world's opening tax rows (src/core2/laws-starting.ts startingLawRows, read by src/core2/modules/budgets.ts withhold) must carry forward until a law changes them.`,
       );
 
   // Break 6: a passed budget changes the adopted spending.

@@ -106,8 +106,15 @@ describe(`dev mode: ${world.place.displayName} (seed ${seed})`, () => {
 
   it("sets a law the law engine reads and the minimum-wage raise follows", () => {
     const api = coreAPI(core);
+    // Ten dollars above the floor, or above the lowest pay in town where the world's century
+    // left little or no floor, so at least one job stands under the new one.
     const floor = lawInForce(api, "minimum-wage").value ?? 0;
-    const value = floor + 1000;
+    const lowest = Math.min(
+      ...[...core.jobs.values()].flatMap((job) =>
+        job.hourlyMinor ? [job.hourlyMinor] : [],
+      ),
+    );
+    const value = Math.max(floor, lowest) + 1000;
     const { law, reach } = dev.setLaw({
       // The state level always counts; a place's floor needs the state's leave.
       level: "state",

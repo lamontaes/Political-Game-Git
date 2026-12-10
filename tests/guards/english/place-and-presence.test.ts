@@ -5,7 +5,7 @@ import {
   ruleFlags,
   textAsPiece,
   type LineRule,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 
 /**
  * The English ban on lines that restate the place or who is there: the rule

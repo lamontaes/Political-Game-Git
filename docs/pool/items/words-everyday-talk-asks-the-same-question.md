@@ -35,7 +35,7 @@ checked: fable 2026-11-10
 
 **Done when.** A second session plays three lives of 60 days in drawn places (named with seeds; Tesuque, New Mexico seed 8a5d1fba28fc among them) with the life tool (scripts/dialogue-batch/play-lives.ts) and sees that the school question is asked once for what the player has already told the household unless a reason is on record, that two people in one household do not say the same sentence for one subject, and that one- and two-word lines play only as greetings or direct answers; the counts before and after (the 104 of 283 and the one-word share) are reported.
 
-**Waits on.** Nothing. The words machine that judges new lines is on main (data/english/line-rules.json, src/english/line-rules.ts, `npm run words:rules`). words-everyday-talk-one-engine is claimed and changes the same file (src/director/conversation.ts): read the branch its Notes name before starting, and build on it if it has merged.
+**Waits on.** Nothing. The words machine that judges new lines is on main (data/english/line-rules.json, scripts/english/line-rules.ts, `npm run words:rules`). words-everyday-talk-one-engine is claimed and changes the same file (src/director/conversation.ts): read the branch its Notes name before starting, and build on it if it has merged.
 
 **Files.** src/director/conversation.ts, src/director/data/conversation-rules.json, data/english/parts/conversation.json, scripts/dialogue-batch/play-lives.ts, scripts/dialogue-report/report.ts
 

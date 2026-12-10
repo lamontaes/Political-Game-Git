@@ -22,7 +22,7 @@ root: design-life-record
 
 **Cause.** Found in code: src/director/rescue-facts.ts rescueFacts (line 29) builds only who rescued, a child in the room and witnesses from the health.rescued record; src/core2/modules/rescue.ts rescueOnset (line 19) writes the record without the case's condition or the care it calls for; src/core2/modules/health.ts has careNeedOf (line 1286) but no care-visit action a promise could book.
 
-**Fix.** Have rescueOnset carry the health case id on health.rescued so rescueFacts can read how serious the case is (careNeedOf, the case row) and choose the ask from it. Add one care-visit action to the health engine that a kept promise on a rescue reply books (using the engine's own care path, not a new table), and warm the tie when the player keeps it, strain it when the care need is still open a month later. Resolve both stand-ins in src/director/data/stopgaps.json. Cost: read on the rescue event and on one calendar day a month later, no daily scan.
+**Fix.** Have rescueOnset carry the health case id on health.rescued so rescueFacts can read how serious the case is (careNeedOf, the case row) and choose the ask from it. Add one care-visit action to the health engine that a kept promise on a rescue reply books (using the engine's own care path, not a new table), and warm the tie when the player keeps it, strain it when the care need is still open a month later. Resolve both stand-ins in src/core2/data/stopgaps/words.json. Cost: read on the rescue event and on one calendar day a month later, no daily scan.
 
 **Time box.** 6 hours for one Opus session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
@@ -32,7 +32,7 @@ root: design-life-record
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/rescue.ts, src/core2/modules/health.ts, src/director/rescue-facts.ts, src/director/purpose-scene.ts, src/director/data/stopgaps.json
+**Files.** src/core2/modules/rescue.ts, src/core2/modules/health.ts, src/director/rescue-facts.ts, src/director/purpose-scene.ts, src/core2/data/stopgaps/words.json
 
 **Notes.**
 

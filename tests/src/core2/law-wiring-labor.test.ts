@@ -13,6 +13,8 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
+import { minimumWageExempt } from "../../../src/core2/wage-floor";
+import { minimumWageTarget } from "../../../src/core2/question-wages";
 import { coreAPI } from "../../../src/core2/state";
 import { setJournalTrace } from "../../../src/core2/journal-state";
 import {
@@ -32,7 +34,6 @@ import { governments } from "../../../src/core2/modules/budgets";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { jobsAt } from "../../../src/core2/law-reach/group-b-money";
 import { reachParameter } from "../../../src/core2/law-reach/group-b-people";
-import { reachParameter as reachA } from "../../../src/core2/law-reach/group-a-records";
 import { draftBill } from "../../../src/core2/modules/legislature";
 import { fileClaim } from "../../../src/core2/jobs-benefits";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
@@ -145,7 +146,6 @@ function run(specId: string) {
   const where = `seed ${SEED}, place ${drawn.name} (${drawn.key})`;
   const world = buildBenchWorld(drawn.seed, gameStartDate(), {
     twoLevel: true,
-    settings: { history: "today" },
     placeKey: drawn.key,
   });
   const core = world.core as CoreState;
@@ -176,28 +176,71 @@ function run(specId: string) {
   const stateGov = governments(api).find((g) => g.level === "state");
   if (!stateGov) throw new NoSubject("no state treasury");
   const rt = residentsRuntime(core);
-  const countedJobs = [...(rt?.jobs.values() ?? [])].filter(
-    (j) => j.endsAt === undefined && !core.jobs.has(j.id),
-  );
+  // A century whose Congress passed the nation's raise before day one left
+  // it law; the test starts from no, as it does for the states' questions.
+  if (yesLevels(api, KEYS.federal).length > 0) {
+    setQuestion(api, KEYS.federal, 0, "repeal-federal");
+    step(2);
+  }
   const town = lawChain(api).townPlaceId;
+  const readCounted = () =>
+    [...(rt?.jobs.values() ?? [])].filter(
+      (j) => j.endsAt === undefined && !core.jobs.has(j.id),
+    );
   // A resident's job (an official's seat pay is not a worker's).
-  const namedJobs = [...core.jobs.values()].filter(
-    (j) => j.endsAt === undefined && core.people.has(j.personId),
-  );
-  const fullJobs = namedJobs.filter(
-    (j) => core.people.get(j.personId)?.placeId === town,
-  );
-  if (!fullJobs.length || !countedJobs.length)
+  const readFull = () =>
+    [...core.jobs.values()].filter(
+      (j) =>
+        j.endsAt === undefined &&
+        core.people.has(j.personId) &&
+        core.people.get(j.personId)?.placeId === town,
+    );
+  if (!readFull().length || !readCounted().length)
     throw new NoSubject("no full or counted jobs");
   // The nation's floor binds only workers paid under it, full and counted.
-  const federalFloor = reachA("federalMinimumWageTargetMinor");
-  if (
-    !fullJobs.some((j) => (j.hourlyMinor ?? Infinity) < federalFloor) ||
-    !countedJobs.some((j) => (j.hourlyMinor ?? Infinity) < federalFloor)
-  )
+  // Where the world's employers already pay everyone above it (a raise the
+  // century passed set their pay), the lowest-paid full and the lowest-paid
+  // counted job are set (through the core's own pay seam) to the floor in
+  // force, an employer that pays the least the law allows.
+  const federalFloor = minimumWageTarget(api, "federal");
+  const floorNow = lawInForce(api, "minimum-wage").value ?? 0;
+  // Only a job the town's floor reaches counts: an employer in the played
+  // place, not exempt (a commuter's job elsewhere keeps its own law).
+  const floorReaches = (j: JobInput) => {
+    const employer = core.organizations.get(j.organizationId);
+    return (
+      !!employer &&
+      !minimumWageExempt(core, j.id, j.organizationId) &&
+      (!core.visiblePlaceIds.size || core.visiblePlaceIds.has(employer.placeId))
+    );
+  };
+  const under = (jobs: readonly JobInput[]) =>
+    jobs.some(
+      (j) => floorReaches(j) && (j.hourlyMinor ?? Infinity) < federalFloor,
+    );
+  for (const jobs of [readFull, readCounted]) {
+    // A world whose history set no wage law has no least the law allows to pay at.
+    if (under(jobs()) || floorNow <= 0 || floorNow >= federalFloor) continue;
+    const lowest = jobs()
+      .filter((j) => floorReaches(j) && (j.hourlyMinor ?? 0) > 0)
+      .sort((a, b) => a.hourlyMinor! - b.hourlyMinor!)[0];
+    if (lowest)
+      api.rerateJob(lowest.id, floorNow, {
+        tag: "ESTIMATED",
+        citation: "An employer that pays the least the law allows (test setup)",
+        estimatedFrom: "Test setup",
+        asOf: core.date,
+      });
+  }
+  if (!under(readFull()) || !under(readCounted()))
     throw new NoSubject(
       "no full and counted worker paid under the federal floor",
     );
+  const fullJobs = readFull();
+  const countedJobs = readCounted();
+  const namedJobs = [...core.jobs.values()].filter(
+    (j) => j.endsAt === undefined && core.people.has(j.personId),
+  );
   // The teacher floor binds teachers paid under it. The generated schools
   // pay most teachers above the floor, so the first full and the first
   // counted teacher are set (through the core's own pay seam) to four
@@ -706,7 +749,7 @@ describe(
   // so the time allowed is a minute and a half per try.
   { timeout: TRIES * 90_000 },
   () => {
-    it("each law is applied by its engine and recorded by record id (just like today: needs the state's real labor laws)", () => {
+    it("each law is applied by its engine and recorded by record id", () => {
       const was = setBookkeeping(false);
       const tried: string[] = [];
       try {
@@ -734,7 +777,7 @@ describe(
     // minimum wage: repeal the question and its own wage ends, so the next
     // level up governs; the workers keep the pay they have, and the ones
     // whose floor fell are no longer under it.
-    it("repealing the raise-the-minimum-wage question ends the state's own wage and the next level's floor governs (just like today: needs the state's real labor laws)", () => {
+    it("repealing the raise-the-minimum-wage question ends the state's own wage and the next level's floor governs", () => {
       const was = setBookkeeping(false);
       const tried: string[] = [];
       try {
@@ -743,7 +786,6 @@ describe(
           const where = `seed ${SEED}, place ${drawn.name} (${drawn.key})`;
           const world = buildBenchWorld(drawn.seed, gameStartDate(), {
             twoLevel: true,
-            settings: { history: "today" },
             placeKey: drawn.key,
           });
           const core = world.core as CoreState;
