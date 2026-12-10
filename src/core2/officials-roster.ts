@@ -16,7 +16,7 @@ import { recordDraw } from "./kernel/draw-recorder";
 import officialsData from "./data/officials/officials.json" with { type: "json" };
 import { stableHash } from "./kernel/ids";
 import { partySide } from "./party-sides";
-import { personStance, publicOffset } from "./campaign-views";
+import { personStance } from "./campaign-views";
 import { axisOf, PLATFORM_QUESTIONS } from "./campaign-data";
 import type { PartyPositions, PartyStand } from "./modules/elections";
 import centuryData from "./data/history/century.json" with { type: "json" };
@@ -285,27 +285,13 @@ export function drawOfficial(input: {
 }
 
 /**
- * How strongly someone at a lean supports a question's "yes": their lean
- * along the question's left-right axis plus how popular the policy is (the
- * same reading voters deciding a measure use, `publicSupport`), so a policy
- * most people favor draws members of both parties.
- */
-export function supportAt(
-  lean: number,
-  question: string,
-  seed: string,
-): number {
-  return personStance(lean, question) + publicOffset(question, seed);
-}
-
-/**
  * How strongly a member at a lean supports a question's "yes": their lean
  * along the question's axis plus how widely legislatures have already made
  * it law (the share of states with it, `issue-axes-2026.json`; for a
  * question only federal law answers, the share of members who voted its yes
  * on the roll call `federal-issue-axes-2026.json` cites), the elite consensus
- * members answer to, where voters answer to the polls
- * (`supportAt`). A budget line has no such record and reads by lean alone.
+ * members answer to, where voters answer to their own views
+ * (`personStance`). A budget line has no such record and reads by lean alone.
  */
 export function memberSupportAt(lean: number, question: string): number {
   const row = axisOf[question];

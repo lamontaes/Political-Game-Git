@@ -107,7 +107,7 @@ import {
   giveOutsideSuppliers,
   ownerOf,
 } from "./business";
-import { publicOffset, questionAxis } from "./campaigns";
+import { questionAxis } from "./campaigns";
 import { PLATFORM_QUESTIONS, type Stance } from "../campaign-data";
 import {
   hireStaffMember,
@@ -2424,14 +2424,7 @@ export function interviewQuestions(
   const concern = townConcernReader(api);
   for (const q of questions) {
     add(q, pressParameter("townConcernNewsWeight") * concern(q));
-    add(
-      q,
-      pressParameter("divisiveNewsWeight") *
-        Math.max(
-          0,
-          Math.abs(questionAxis(q)) - Math.abs(publicOffset(q, api.state.seed)),
-        ),
-    );
+    add(q, pressParameter("divisiveNewsWeight") * Math.abs(questionAxis(q)));
   }
   // A reporter asks what the seat's own body decides, and otherwise only what
   // is truly in the news in the town: a question the body cannot decide keeps

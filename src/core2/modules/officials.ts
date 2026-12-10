@@ -42,8 +42,8 @@ import type {
 import { makeIsoDate } from "../kernel/dates";
 import { openingTemperaments } from "../opening-personality";
 import type { ModuleRow } from "../module-data";
-import { publicOffset } from "./campaigns";
 import { campaignParameter } from "../campaign-data";
+import { personStance } from "../campaign-views";
 import {
   centuryParties,
   centurySignedLean,
@@ -60,7 +60,6 @@ import {
   OFFICIALS_DATA,
   ownStance,
   partyKey,
-  supportAt,
   uniform,
   type BodyKind,
   type IndependentRecord,
@@ -1567,14 +1566,11 @@ export function officialParts(
   );
   const views = weight("views") * (own + moved) + reasonPull;
   const district = stances.reduce(
-    (sum, s) =>
-      sum +
-      supportAt(row.districtLean, s.question, api.state.seed) * s.position,
+    (sum, s) => sum + personStance(row.districtLean, s.question) * s.position,
     0,
   );
   const state = stances.reduce(
-    (sum, s) =>
-      sum + supportAt(row.stateLean, s.question, api.state.seed) * s.position,
+    (sum, s) => sum + personStance(row.stateLean, s.question) * s.position,
     0,
   );
   // A member of Congress also weighs what a budget line sends their state
@@ -1642,13 +1638,9 @@ export function officialParts(
             : "statewide"
           : row.officeKind
     ] ?? 0;
-  const press =
-    weight("press") *
-    visibility *
-    stances.reduce(
-      (sum, s) => sum + publicOffset(s.question, api.state.seed) * s.position,
-      0,
-    );
+  // The press carries the bill to the member's whole state: a member in the
+  // public eye leans toward the side its people favor, as their views hold it.
+  const press = weight("press") * visibility * state;
   return {
     views,
     constituents,

@@ -27,7 +27,7 @@ import type {
 } from "../types";
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
-import { personLean, publicSupport } from "../campaign-views";
+import { personLean, personStance } from "../campaign-views";
 import { campaignParameter } from "../campaign-data";
 import { lawChain, LAWS_MODULE_ID } from "./laws";
 import type { LawRowInput } from "../laws-in-force";
@@ -215,10 +215,9 @@ function grievance(
   enacted: number,
   memberVote: number,
 ): number {
-  const stance = publicSupport(
+  const stance = personStance(
     personLean(api.state.people, person, townLean(api)),
     question,
-    api.state.seed,
   );
   return -stance * enacted * memberVote;
 }
