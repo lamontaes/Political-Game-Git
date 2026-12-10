@@ -124,14 +124,14 @@
     "src/bench/ui/dev-who-named.mjs": {
       "date": 1
     },
+    "src/bench/ui/office-screen.mjs": {
+      "capital": 3
+    },
     "src/bench/words.ts": {
       "capital": 2
     },
     "src/bench/world.ts": {
       "name": 1
-    },
-    "src/director/address-render.ts": {
-      "capital": 1
     },
     "src/director/bring-it-up.ts": {
       "name": 1
@@ -153,12 +153,20 @@
     "src/director/filing-visit.ts": {
       "name": 2
     },
-    "src/director/journal.ts": {
-      "name": 2,
+    "src/director/journal-chapter-open.ts": {
+      "date": 1
+    },
+    "src/director/journal-evening.ts": {
+      "date": 1,
       "list": 1
     },
+    "src/director/journal.ts": {
+      "name": 2,
+      "list": 1,
+      "capital": 1
+    },
     "src/director/opening-story.ts": {
-      "name": 3
+      "name": 1
     },
     "src/director/polling-place.ts": {
       "name": 1
@@ -175,9 +183,6 @@
     },
     "src/director/sitting.ts": {
       "name": 1
-    },
-    "src/director/speech-builder.ts": {
-      "capital": 1
     },
     "src/director/speech-outline.ts": {
       "name": 1
@@ -201,6 +206,12 @@
     },
     "src/english/composed-checks.ts": {
       "date": 1
+    },
+    "src/english/english-composition.ts": {
+      "capital": 1
+    },
+    "src/english/grounded-english.ts": {
+      "capital": 2
     },
     "src/english/group-names.ts": {
       "capital": 1
