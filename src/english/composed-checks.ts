@@ -775,9 +775,9 @@ const askSaidOnce: ComposedCheck = (text) => {
 
 /**
  * The subject words of a sentence and how many times one speech may say
- * each: the same reader the composed check uses, so the one address writer
- * holds the rule as it composes (src/director/opening-story.ts
- * `composeBlocks`) and the check reads what it held.
+ * each: the same reader the composed check uses, so the speech planner
+ * holds the rule as it plans (src/director/speech-outline.ts) and the check
+ * reads what it held.
  */
 export const SUBJECT_WORDS = {
   of: (sentence: string): string[] => subjectWords(sentence),

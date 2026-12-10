@@ -794,7 +794,7 @@ export function sourceHash(): {
       "src/core2/kernel/ids.ts",
       "src/core2/place-lookup.ts",
       "src/core2/reference/living-costs-data.ts",
-      "src/core2/reference/living-costs-category-data.ts",
+      "src/core2/data/living-costs/basket.json",
       "data/content/act-kinds.json",
       "data/content/trait-act-pulls.json",
     ].map((path) => {

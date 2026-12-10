@@ -11,7 +11,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { publishedPlaceReferencePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { realLocalities } from "../../../src/core2/places";
@@ -24,10 +24,10 @@ function bigPlace() {
   for (let attempt = 0; attempt < 200; attempt += 1) {
     const place = drawPlace(seed, `census-firms-${attempt}`);
     const row = realLocalities().find((r) => r.key === place.key);
-    const real = row?.sourceGeoid
-      ? publishedPlaceReferencePopulation(row.sourceGeoid)?.value
+    const people = row?.sourceGeoid
+      ? placeReferencePopulation(row.sourceGeoid, place.seed)?.value
       : undefined;
-    if (real !== undefined && real > 20_000) return { ...place, real };
+    if (people !== undefined && people > 20_000) return { ...place, people };
   }
   throw new Error(`No place above 20,000 people drawn (seed ${seed})`);
 }
@@ -75,7 +75,7 @@ function perResident(countScale?: number) {
   };
 }
 
-describe(`firms sized to the Census town in ${place.name} (${place.real} people, seed ${seed})`, () => {
+describe(`firms sized to the Census town in ${place.name} (${place.people} people, seed ${seed})`, () => {
   it("each line of the firms' money per resident is near the sample town's", () => {
     const sample = perResident(1);
     const census = perResident();

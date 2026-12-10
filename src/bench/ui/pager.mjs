@@ -14,19 +14,25 @@ import { el } from "./dom.mjs";
  * itself (a plain list); a row's own bottom margin is part of it.
  */
 export function wholeRowsWithin(box, px) {
+  const edges = wholeRowEdges(box);
+  return {
+    height: Math.max(0, ...edges.filter((edge) => edge <= px + 0.5)),
+    more: edges.some((edge) => edge > px + 0.5),
+  };
+}
+
+/** The foot of each row of the box, from the box's top, lowest last: the heights the box may end on. */
+export function wholeRowEdges(box) {
   const host = box.querySelector(":scope > .pager-grid") ?? box;
   const top = host.getBoundingClientRect().top;
-  let height = 0;
-  let more = false;
-  for (const child of host.children) {
-    const bottom =
-      child.getBoundingClientRect().bottom -
-      top +
-      (parseFloat(getComputedStyle(child).marginBottom) || 0);
-    if (bottom <= px + 0.5) height = Math.max(height, bottom);
-    else more = true;
-  }
-  return { height, more };
+  return [...host.children]
+    .map(
+      (child) =>
+        child.getBoundingClientRect().bottom -
+        top +
+        (parseFloat(getComputedStyle(child).marginBottom) || 0),
+    )
+    .sort((a, b) => a - b);
 }
 
 /**

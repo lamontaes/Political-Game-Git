@@ -25,7 +25,7 @@ import {
   memberKey,
   members,
 } from "./modules/legislature";
-import { OFFICES_MODULE_ID, type TermRow } from "./modules/offices";
+import { termOnSeat, type TermRow } from "./modules/offices";
 import type { MacroParameter } from "./macro-model";
 import type { CoreAPI } from "./types";
 
@@ -37,12 +37,7 @@ const QUALIFICATION = boardData.careerQualification.values as Record<
 
 /** The president in office, if the world has offices and one is serving. */
 function servingPresident(api: CoreAPI): TermRow | undefined {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return undefined;
-  const term = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [PRESIDENT_SEAT, "serving"])[0] as unknown as
-    TermRow | undefined;
+  const term = termOnSeat(api, PRESIDENT_SEAT);
   return term?.personId ? term : undefined;
 }
 

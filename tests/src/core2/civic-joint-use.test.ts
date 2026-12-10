@@ -1,24 +1,27 @@
 /**
  * A school's rooms are a meeting place only under its district's joint use
- * agreement, a fact generated with the world for each district at the share of
- * districts that had one in its Census region (CDC SHPPS 2012). Colleges are never
- * offered as meeting places: no record says a room of theirs is open. An
- * association's hall, its building on record, is one for its own members (SG-P8-civic-inputs, removed).
+ * agreement, which the district's electorate decides on the opening day: the
+ * adults whose trust in others outweighs their skepticism against those it
+ * does not, each counted for the real adults they stand for. No share or roll
+ * decides it. Colleges are never offered as meeting places: no record says a
+ * room of theirs is open. An association's hall, its building on record, is
+ * one for its own members (SG-P8-civic-inputs, removed).
  *
- * Pinned: seed joint-use-1. Alexander City, Alabama (0101132), whose one high
- * school's district has an agreement in that seed, and Adamsville, Alabama
- * (0100460), whose district has none. Edgar, Wisconsin (5522550), seed
- * edgar-petition-1, whose association hall is staged on the opening day.
+ * The town with a high school is drawn from every place whose directory names
+ * one, by a seed that changes each run. Edgar, Wisconsin (5522550), seed
+ * edgar-petition-1, is the town whose association hall is staged on the
+ * opening day.
  */
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import directoryJson from "../../../data/research/places/local-institutions.json" with { type: "json" };
-import jointUse from "../../../data/research/core/shpps-2012-joint-use.json" with { type: "json" };
 import {
   DEFAULT_CIVIC_INPUTS_DATA,
-  districtHasJointUse,
+  districtJointUse,
   enrichCivicInputs,
 } from "../../../src/core2/civic-inputs";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { ageOn } from "../../../src/core2/counted-groups";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { LIFE_MODULE } from "../../../src/core2/modules/life";
@@ -26,83 +29,116 @@ import { coreAPI } from "../../../src/core2/state";
 import { parameter as p } from "../../../src/core2/parameters";
 import { realLocalities } from "../../../src/core2/places";
 import { buildPopulation } from "../../../src/core2/population";
-import {
-  censusRegionOf,
-  censusRegionStates,
-} from "../../../src/core2/reference/census-regions";
 
-const seed = "joint-use-1";
+const seed = process.env.JOINT_USE_SEED || randomBytes(8).toString("hex");
 const directory = directoryJson as unknown as {
   places: Record<string, { highSchools: { sourceId: string }[] } | undefined>;
 };
+const { welcome, wary } = DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.traits;
+const voter = (lean: number, weight = 1) => ({
+  traits: { [welcome]: Math.max(lean, 0), [wary]: Math.max(-lean, 0) },
+  weight,
+});
 
-function openedIn(placeKey: string) {
-  const opening = buildPopulation({
-    seed,
-    startedAt: gameStartDate(),
-    placeKey,
-    minimumPeople: p("populationTestMinimum"),
+describe("a district's joint use agreement is its electorate's lean", () => {
+  it("stands when the adults who welcome outside groups outnumber the wary, and not on a tie", () => {
+    const traits = DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.traits;
+    expect(
+      districtJointUse([voter(1), voter(2), voter(-1)], traits).agrees,
+    ).toBe(true);
+    expect(districtJointUse([voter(1), voter(-1)], traits).agrees).toBe(false);
+    expect(
+      districtJointUse([voter(1), voter(-2), voter(-1)], traits).agrees,
+    ).toBe(false);
+    // An adult whose trust and skepticism balance leans neither way.
+    const even = { traits: { [welcome]: 1, [wary]: 1 }, weight: 5 };
+    expect(districtJointUse([voter(1), even], traits)).toEqual({
+      welcome: 1,
+      wary: 0,
+      agrees: true,
+    });
+    // A district with no adults on record has no agreement.
+    expect(districtJointUse([], traits).agrees).toBe(false);
   });
-  return enrichCivicInputs(opening).publicOrganizations ?? [];
-}
 
-describe(`school meeting rooms follow the district's joint use agreement, seed ${seed}`, () => {
-  it("the share of districts with an agreement lands in the survey's band, nationally and by region", () => {
-    const states = new Set(censusRegionStates());
-    const byRegion = new Map<string, boolean[]>();
-    const all = new Map<string, boolean>();
-    for (const place of realLocalities()) {
-      const usps = place.stateJurisdictionKey?.slice(3);
-      const group = place.sourceGeoid
-        ? directory.places[place.sourceGeoid]
-        : undefined;
-      if (!group || !usps || !states.has(usps)) continue;
-      for (const school of group.highSchools) {
-        const district = school.sourceId.slice(
-          0,
-          DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.districtIdLength,
-        );
-        if (all.has(district)) continue;
-        const open = districtHasJointUse(seed, district, usps);
-        all.set(district, open);
-        const region = censusRegionOf(usps);
-        byRegion.set(region, [...(byRegion.get(region) ?? []), open]);
-      }
+  it("counts a counted adult for the real adults their household stands for", () => {
+    const traits = DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.traits;
+    const full = [voter(1), voter(1), voter(1)];
+    expect(districtJointUse([...full, voter(-1, 2)], traits).agrees).toBe(true);
+    expect(districtJointUse([...full, voter(-1, 4)], traits).agrees).toBe(
+      false,
+    );
+  });
+
+  it("only moves toward an agreement as more of the electorate welcomes it", () => {
+    const traits = DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.traits;
+    let agreed = false;
+    for (let welcoming = 0; welcoming <= 10; welcoming += 1) {
+      const now = districtJointUse(
+        Array.from({ length: 10 }, (_, i) => voter(i < welcoming ? 1 : -1)),
+        traits,
+      ).agrees;
+      if (agreed) expect(now).toBe(true);
+      agreed = now;
     }
-    const share = (rows: readonly boolean[]) =>
-      rows.filter(Boolean).length / rows.length;
-    const national = share([...all.values()]);
+    expect(agreed).toBe(true);
+  });
+});
+
+describe(`school meeting rooms follow the district's own decision, seed ${seed}`, () => {
+  const withSchool = realLocalities().filter(
+    (place) =>
+      place.sourceGeoid &&
+      (directory.places[place.sourceGeoid]?.highSchools.length ?? 0) > 0,
+  );
+  const place =
+    withSchool[Number.parseInt(seed.slice(0, 8), 16) % withSchool.length]!;
+
+  it(`${place.displayName}: the high school is a meeting place exactly when its district's electorate leans to it; no college is, and an association hall is for its members`, () => {
+    const opening = buildPopulation({
+      seed,
+      startedAt: gameStartDate(),
+      placeKey: place.sourceGeoid!,
+      minimumPeople: p("populationTestMinimum"),
+    });
+    const rows = enrichCivicInputs(opening).publicOrganizations ?? [];
+    const schools = rows.filter(
+      (row) => row.facts?.sourceKind === "high-school",
+    );
+    expect(schools.length, "the town's high schools").toBeGreaterThan(0);
+    const adult = p("votingAge");
+    const byDistrict = new Map<string, boolean>();
+    for (const school of schools) {
+      const district = school.facts!.districtId!;
+      // The rule, applied to the adults of the school's place by hand.
+      const voters = opening.people
+        .filter(
+          (person) =>
+            (person.placeId === school.placeId ||
+              person.countyId === school.placeId) &&
+            ageOn(person.birthDate, opening.startedAt) >= adult,
+        )
+        .map((person) => ({ traits: person.traits, weight: 1 }));
+      const decided = districtJointUse(
+        voters,
+        DEFAULT_CIVIC_INPUTS_DATA.districtJointUse.traits,
+      );
+      const agrees = byDistrict.get(district) ?? decided.agrees;
+      byDistrict.set(district, agrees);
+      expect(school.facts!.meetingAccess, school.name).toBe(
+        agrees
+          ? "district-joint-use-agreement"
+          : "no-district-joint-use-agreement",
+      );
+      expect(
+        (school.affordances ?? []).includes("public-meeting-place"),
+        school.name,
+      ).toBe(agrees);
+    }
     process.stdout.write(
-      `JOINT USE seed ${seed}: ${all.size} districts, ${(national * 100).toFixed(1)}% with an agreement\n`,
+      `JOINT USE ${place.displayName} seed ${seed}: ${[...byDistrict].map(([d, a]) => `${d} ${a ? "agreement" : "none"}`).join(", ")}\n`,
     );
-    expect(national).toBeGreaterThanOrEqual(jointUse.overall.low);
-    expect(national).toBeLessThanOrEqual(jointUse.overall.high);
-    for (const [region, rows] of byRegion) {
-      const band = jointUse.byRegion[region as keyof typeof jointUse.byRegion];
-      expect(share(rows), region).toBeGreaterThanOrEqual(band.low);
-      expect(share(rows), region).toBeLessThanOrEqual(band.high);
-    }
-  });
-
-  it("Alexander City, Alabama: the high school of a district with an agreement is a meeting place", () => {
-    const rows = openedIn("0101132");
-    const school = rows.find(
-      (row) => row.name === "Benjamin Russell High School",
-    );
-    expect(school, "the town's high school").toBeDefined();
-    expect(school!.affordances).toContain("public-meeting-place");
-    expect(school!.facts!.meetingAccess).toBe("district-joint-use-agreement");
-  }, 120_000);
-
-  it("Adamsville, Alabama: the high school of a district without one is not, and no college is anywhere; an association hall is for its members", () => {
-    const rows = openedIn("0100460");
-    const school = rows.find((row) => row.name === "Minor High School");
-    expect(school, "the town's high school").toBeDefined();
-    expect(school!.affordances ?? []).not.toContain("public-meeting-place");
-    expect(school!.facts!.meetingAccess).toBe(
-      "no-district-joint-use-agreement",
-    );
-    for (const row of [...rows, ...openedIn("0101132")])
+    for (const row of rows)
       if (row.affordances?.includes("public-meeting-place"))
         expect(
           row.facts!.sourceKind === "high-school"

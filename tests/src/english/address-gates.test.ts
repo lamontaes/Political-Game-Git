@@ -36,10 +36,10 @@ describe("the address planner's occasion and time", () => {
     const out = ruledOut("state-of-the-union", "term-under-a-year").map(
       (part) => part.text,
     );
-    // The lines the export worlds played on 2025-03-04.
+    // The lines the export worlds played on 2025-03-04 that the bank still
+    // holds (SS6, #11348, deleted "This year the worst disaster" and "spent
+    // the year answering").
     for (const text of [
-      "This year the worst disaster to hit the country was the {the-disaster}.",
-      "{nation} spent the year answering {the-disaster}, and the answer isn't finished.",
       "None of that stands apart from the disaster that struck {nation} this year, so I have to begin there.",
       "A disaster changed this year for {nation}, and it changes what I have to say.",
     ])

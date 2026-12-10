@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { URLSearchParams } from "node:url";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 
 const base = "http://localhost:3000";
 const [shots] = process.argv.slice(2);

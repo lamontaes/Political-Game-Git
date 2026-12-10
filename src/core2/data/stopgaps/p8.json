@@ -50,42 +50,6 @@
     "status": "resolved"
   },
   {
-    "id": "SG-P8-param-careHours",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 179,
-    "whatItFakes": "Prototype half-hour bounded family-care offer; not the ATUS population-average duration.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established. Resolved by P15 part 2b (OPUS-PEOPLE, 2026-10-10): careHours is now ESTIMATED from the 2025 ATUS caregiving time per participant-day (2.23 hours), as the CTO directed.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "An identified empirical range checked by an instrument-matched or activity-plan-matched calibration test; no parameter bound inferred from an unrelated outcome. Done Oct 12 (OPUS-CORE): careHours = 2.23, SOURCED from BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population eng…",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-P8-param-civicHours",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 186,
-    "whatItFakes": "ATUS organization/civic activity is aggregated across nonparticipants; one hour is a prototype offer duration, not an observed population average.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "An identified empirical range checked by an instrument-matched or activity-plan-matched calibration test; no parameter bound inferred from an unrelated outcome. Done Oct 12 (OPUS-CORE): civicHours = 2.18, SOURCED from BLS American Time Use Survey 2025, Table 1, 'Time spent in primary activities and percent of the civilian population eng…",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-P8-param-stressBaseline",
-    "kind": "uncalibrated-tunable",
-    "file": "src/core2/data/parameters.json",
-    "line": 199,
-    "whatItFakes": "Prototype opening baseline on a normalized stress channel. No claim of a US population norm.",
-    "why": "A prototype starting value is required. Its magnitude is a guess; no empirical parameter interval has been established.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "A sourced value or tested empirical calibration for the same quantity. Done Oct 16 (people-stress-baseline-per-person): stressBaseline is ESTIMATED from the PSS-10 norm (Klein et al. 2016), and each person's resting stress is computed by restingStress from their money, work, age, traits and health.",
-    "status": "resolved"
-  },
-  {
     "id": "SG-P8-param-moodBaseline",
     "kind": "uncalibrated-tunable",
     "file": "src/core2/data/parameters.json",
@@ -380,18 +344,6 @@
     "status": "resolved"
   },
   {
-    "id": "SG-P8-param-fallbackAnnualWageMinor",
-    "kind": "data-gap",
-    "file": "src/core2/data/parameters.json",
-    "line": 590,
-    "whatItFakes": "USD22.00/hour times the OEWS2080-hour annual conversion in USD minor units. Proxy only for a job with no recorded local or same-occupation rate; not an observed January 2021 contract.",
-    "why": "Retain a real generated job while its occupation/local wage record is absent.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "Source the same occupation and place wage for the relevant era. Done Oct 12 (OPUS-CORE): fallbackAnnualWageMinor = 4449120, ESTIMATED from BLS OEWS national all-occupations row 00-0000: May 2020 median hourly wage $20.17 (https://www.bls.gov/oes/2020/may/oes_…",
-    "status": "resolved"
-  },
-  {
     "id": "SG-P8-deep-past",
     "kind": "partial-model",
     "file": "src/core2/past-school.ts",
@@ -458,17 +410,15 @@
   },
   {
     "id": "SG-P8-resident-employment-proxy",
-    "kind": "missing-local-observation",
-    "file": "src/core2/data/resident-employment.json",
-    "line": 726,
-    "whatItFakes": "Uses national pre-opening CPS age ratios and a tunable local scale for a county whose own ACS cell for an age is empty. Every county and Puerto Rico municipio reads its ACS 2020-2024 B23001 rows (resident-employment-counties.json), and Guam, the U.S. Virgin Islands, American Samoa and the Northern Mariana Islands read their own 2020 Census table PCT47 (the same file, keys 60, 66, 69 and 78).",
-    "why": "A cell for an age can be empty or suppressed in a small county or municipio; the island-area rows are island-wide, so a village or district is not told apart from its island.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A nearest-neighbor or state-level rate for an empty county cell, and village-level island-area rows from the same PCT47 table with its suppression and margin handling, in place of the national ratio with a tunable scale.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T5"
+    "kind": "estimated-parameter",
+    "file": "src/core2/opening-employment.ts",
+    "line": 145,
+    "whatItFakes": "Every place's adults open employed at the nation's measured age pattern (CPS 2019 employed over population by age) times the world's own employment on its first day; no place has a level of its own.",
+    "why": "The county ACS B23001 and island-area PCT47 employment tables were real figures per place and were deleted (owner, Dec 7, 2026: \"No real figures in my game\"); no engine yet gives a place its own employment before the opening places its workers.",
+    "addedBy": "F5 (claude/project-thread-0s4qy8), reopened",
+    "addedAt": "2026-12-07",
+    "replacement": "A place's employment read from its jobs and workers in the world's regional economy run from 1925 (regional-model.ts, family F2).",
+    "status": "open"
   },
   {
     "id": "SG-P8-work-schedule-data",
@@ -509,20 +459,6 @@
     "addedAt": "2026-10-09",
     "replacement": "Recorded compensation contract/cadence/laws, equivalent partition and amount/remainder conservation; separate revenue/consumption contracts.",
     "status": "open"
-  },
-  {
-    "id": "SG-P8-work-time-reserve",
-    "kind": "uncalibrated-time-plan",
-    "file": "src/core2/data/parameters.json",
-    "line": 1205,
-    "whatItFakes": "Every worker reserves one estimated sleep length (8.7 hours, the ATUS 2025 employed-adult average) and one waking recovery length (5.16 hours); neither varies by the person's age, job or children at home.",
-    "why": "Sleep reserve is planned, not observed; full education/care/consumption/primary-activity diary is absent.",
-    "addedBy": "SOL-1258",
-    "addedAt": "2026-10-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Each person's sleep reserve from their own ATUS group (age, employed or not, a child under 18 at home: BLS ATUS 2025 Tables 8B and 8C, data/research/core/atus-2025-sleep.json), read per person by work.ts discretionaryHours and free-block.ts; builder item core-sleep-reserve-by-person. Until then workSleepReserveHours is ESTIMATED at 8.7 (employed midpoint, spread 8.56 to 8.83) and restDayHours at 5.16 (ATUS 2025 Table 3, spread 3.89 to 7.39 by age), both checked by scripts/research/core-parameters-check.ts; ATUS participant durations would be needed for a per-sitting rest length (core-recovery-hours-per-offer).",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T5"
   },
   {
     "id": "SG-P8-work-result-retention",
@@ -1047,5 +983,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T5"
+  },
+  {
+    "id": "SG-P8-neighbors-town-density",
+    "kind": "missing-record",
+    "file": "src/core2/opening-ties.ts",
+    "line": 1,
+    "whatItFakes": "Every place of the world reads the town's own density of households (its full households and counted weights over its land) for how many households lie within a short walk of a home, though a county remainder or another place of the world is sparser or denser than the town.",
+    "why": "The world keeps land (2020 Census place-county parts) only for the town by its place key; the other places it counts carry no land of their own.",
+    "addedBy": "claude/f7-press-5",
+    "addedAt": "2026-12-08",
+    "replacement": "Each place of the world keeps its own land from the place map, so a county remainder's homes read the county's own density.",
+    "status": "open"
   }
 ]

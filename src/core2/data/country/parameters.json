@@ -1517,17 +1517,6 @@
     "role": "opening",
     "stopgapId": "SG-NATION-country-tier-working-values"
   },
-  "countryBudgetPerHeadFallback": {
-    "value": 9000,
-    "tag": "TUNABLE",
-    "citation": "State and local spending a person, dollars a year, where a place has no published budget lines. Working value, set near the national average of state and local direct spending a person; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
-    "role": "opening",
-    "stopgapId": "SG-NATION-country-tier-working-values"
-  },
   "countryMoveJobsPullPerPoint": {
     "value": 0.05,
     "tag": "TUNABLE",
@@ -1539,93 +1528,54 @@
     "role": "coefficient",
     "stopgapId": "SG-NATION-country-tier-working-values"
   },
-  "countryBirthsPerAdultYearAge18To29": {
-    "value": 0.055,
-    "tag": "TUNABLE",
-    "citation": "Births in a year for each person aged 18 to 29. Working value, set near CDC births by age of mother over both sexes; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryBirthStrength": {
+    "value": 0.0544,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "Births a year per adult (both sexes) at the age births peak at, for the middle income fifth: the country tier's birth strength. Fitted once (Dec 8, 2026) so a country at the tier's opening adult shares has about the births per adult NCHS 2024 counts (3.62 million births, Births: Final Data for 2024, NVSR 75(2), against about 262 million adults); that level is a band check in tests/src/core2/country-model.test.ts and is not stored or read in play.",
+    "estimatedFrom": "One solve against the opening adult shares, with the age and income relationships below."
   },
-  "countryBirthsPerAdultYearAge30To44": {
-    "value": 0.045,
-    "tag": "TUNABLE",
-    "citation": "Births in a year for each person aged 30 to 44. Working value, set near CDC births by age of mother over both sexes; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryBirthAgeCenter": {
+    "value": 30,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "The age births peak at: the rate-weighted mean age of the national fertility schedule, NCHS Births: Final Data for 2024, NVSR 75(2), Table 6 (as renewalAgeCenter derives it). A shape: how births fall away with age, not a rate."
   },
-  "countryBirthsPerAdultYearAge45To64": {
-    "value": 0.002,
-    "tag": "TUNABLE",
-    "citation": "Births in a year for each person aged 45 to 64. Working value, set near CDC births by age of mother over both sexes; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryBirthAgeSpread": {
+    "value": 6.13,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "How fast births fall away from the peak age, in years: the standard deviation of the 2024 national fertility schedule (as renewalAgeSpread derives it, before its conversion for the couples' plan term)."
   },
-  "countryBirthsPerAdultYearAge65Plus": {
-    "value": 0,
-    "tag": "TUNABLE",
-    "citation": "Births in a year for each person aged 65 and over. Working value, set near CDC births by age of mother over both sexes; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryBirthLogPerIncomeFifth": {
+    "value": 0.08,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "Log births per income fifth below the middle. ESTIMATED: Census Bureau Current Population Survey fertility supplements show women in the lowest family-income groups with about a third more births in the past year than those in the highest; spread over the four fifths between them. Not separately retrieved in this pass."
   },
-  "countryDeathsPerYearAge18To29": {
-    "value": 0.001,
-    "tag": "TUNABLE",
-    "citation": "Deaths in a year for each person aged 18 to 29. Working value, set near CDC death rates by age; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryDeathFloorPerYear": {
+    "value": 0.000795,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "The part of the yearly chance of dying that does not climb with age (the Makeham term of a Gompertz-Makeham curve). Fitted once (Dec 8, 2026) on log error to the SSA 2023 period life table's equal mixture of the sexes at ages 18 to 100, the table full people's strain is built on (health-mortality-table.ts); the curve is the age shape, allowed by the standing ruling on the mortality age curve."
   },
-  "countryDeathsPerYearAge30To44": {
-    "value": 0.002,
-    "tag": "TUNABLE",
-    "citation": "Deaths in a year for each person aged 30 to 44. Working value, set near CDC death rates by age; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryDeathAt30PerYear": {
+    "value": 0.000528,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "The climbing part of the yearly chance of dying at 30 (the Gompertz term). Fitted with countryDeathFloorPerYear and countryDeathLogPerYearOfAge to the SSA 2023 period life table, ages 18 to 100."
   },
-  "countryDeathsPerYearAge45To64": {
-    "value": 0.007,
-    "tag": "TUNABLE",
-    "citation": "Deaths in a year for each person aged 45 to 64. Working value, set near CDC death rates by age; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryDeathLogPerYearOfAge": {
+    "value": 0.0919,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "How fast the climbing part of the chance of dying grows with each year of age, on the log scale (mortality doubling about every 7.5 years). Fitted to the SSA 2023 period life table, ages 18 to 100."
   },
-  "countryDeathsPerYearAge65Plus": {
-    "value": 0.045,
-    "tag": "TUNABLE",
-    "citation": "Deaths in a year for each person aged 65 and over. Working value, set near CDC death rates by age; the research item for the country tier replaces it with a sourced figure.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Set by hand while the country tier was built (Nov 10, 2026) and checked only for a calm 60-year run; not yet fitted to a published series."
-    },
+  "countryDeathLogPerIncomeFifth": {
+    "value": 0.15,
+    "tag": "ESTIMATED",
     "role": "coefficient",
-    "stopgapId": "SG-NATION-country-tier-working-values"
+    "citation": "Log deaths per income fifth below the middle. ESTIMATED from the order of the income gradient in mortality: Chetty et al. (2016), JAMA 315(16), life expectancy at 40 about 10 to 15 years apart between the top and bottom 1 percent of income, and about 6 to 8 years between the top and bottom quartiles; a hazard about 1.8 times apart across the four fifths between the lowest and highest. Not separately retrieved in this pass."
   },
   "countryAbroadShareAge18To29": {
     "value": 0.2984,

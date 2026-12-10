@@ -1,5 +1,6 @@
 /** Local CoreAPI writers for the work/time boundary. No per-act global integrity pass. */
 import { addDays, makeIsoDate } from "./kernel/dates";
+import type { IsoDate } from "./kernel/brands";
 import { settleWorkResultJournal } from "./work-cash";
 import { parameter } from "./parameters";
 import {
@@ -17,6 +18,7 @@ import type {
   WorkResult,
   WorkResultInput,
   WorkRuntime,
+  WorkScheduleSlot,
 } from "./types";
 
 export function emptyWorkRuntime(): WorkRuntime {
@@ -364,6 +366,78 @@ export function compactQuietWorkResults(core: CoreState, api: CoreAPI): void {
     }
 }
 
+/** A commitment's planned-minutes calendar and its residue index, rebuilt from its slots. */
+function reindexCommitment(
+  core: CoreState,
+  api: CoreAPI,
+  row: WorkCommitmentInput,
+): void {
+  const residues =
+    core.work.byPeriodResidue.get(row.periodDays) ??
+    new Map<number, Set<string>>();
+  for (const [residue, ids] of residues) {
+    ids.delete(row.id);
+    if (!ids.size) residues.delete(residue);
+  }
+  const calendar = commitmentCalendar(row, api);
+  core.work.plannedByCommitmentResidue.set(row.id, calendar);
+  for (const residue of calendar.keys()) {
+    const ids = residues.get(residue) ?? new Set<string>();
+    ids.add(row.id);
+    residues.set(residue, ids);
+  }
+  core.work.byPeriodResidue.set(row.periodDays, residues);
+}
+
+/**
+ * A named job takes a new week (`reweekJob`): each open commitment keeps its
+ * pay and employer and runs the given slots from today, and the job's hours
+ * and day's wage follow from the week (the hour's pay times its hours).
+ */
+export function reweekNamedJob(
+  core: CoreState,
+  api: CoreAPI,
+  jobId: string,
+  week: {
+    readonly anchorDate: IsoDate;
+    readonly periodDays: number;
+    readonly slots: readonly WorkScheduleSlot[];
+  },
+  source: Source,
+): void {
+  const p = (key: string) => parameter(key, core.data.parameters);
+  const job = core.jobs.get(jobId);
+  if (!job) throw new Error(`No recorded job to change the week of: ${jobId}`);
+  if (job.endsAt !== undefined) throw new Error("The job has ended.");
+  const weeklyMinutes = week.slots.reduce((sum, slot) => sum + slot.minutes, 0);
+  const hoursDaily = weeklyMinutes / p("minutesPerHour") / week.periodDays;
+  for (const row of [...(core.work.commitmentsByPerson.get(job.personId) ?? [])]
+    .map((id) => core.work.commitments.get(id)!)
+    .filter((row) => row.jobId === jobId && row.endsAt === undefined)) {
+    row.anchorDate = week.anchorDate;
+    row.periodDays = week.periodDays;
+    row.slots = week.slots;
+    row.expectedWeeklyMinutes = weeklyMinutes;
+    reindexCommitment(core, api, row);
+  }
+  core.work.hourChanges.set(jobId, [
+    ...(core.work.hourChanges.get(jobId) ?? []),
+    { date: core.date, hoursDaily, source: { ...source } },
+  ]);
+  const hourly =
+    job.hourlyMinor ?? Math.round(job.wageDailyMinor / job.hoursDaily);
+  job.hoursDaily = hoursDaily;
+  job.wageDailyMinor = Math.round(hourly * hoursDaily);
+  if (core.people.has(job.personId))
+    api.observe(job.personId, {
+      key: `job:${job.id}:pay`,
+      value: String(job.wageDailyMinor),
+      learnedAt: core.date,
+      sourceId: job.id,
+      access: "self",
+    });
+}
+
 /**
  * A named job's hours change from today (`rehourJob`): each open commitment's
  * shifts scale by the new hours over the old, the planned-minutes calendar
@@ -415,21 +489,7 @@ export function rehourNamedJob(
   for (const { row, slots, expectedWeeklyMinutes } of rebuilt) {
     row.slots = slots;
     row.expectedWeeklyMinutes = expectedWeeklyMinutes;
-    const residues =
-      core.work.byPeriodResidue.get(row.periodDays) ??
-      new Map<number, Set<string>>();
-    for (const [residue, ids] of residues) {
-      ids.delete(row.id);
-      if (!ids.size) residues.delete(residue);
-    }
-    const calendar = commitmentCalendar(row, api);
-    core.work.plannedByCommitmentResidue.set(row.id, calendar);
-    for (const residue of calendar.keys()) {
-      const ids = residues.get(residue) ?? new Set<string>();
-      ids.add(row.id);
-      residues.set(residue, ids);
-    }
-    core.work.byPeriodResidue.set(row.periodDays, residues);
+    reindexCommitment(core, api, row);
   }
   core.work.hourChanges.set(jobId, [
     ...(core.work.hourChanges.get(jobId) ?? []),

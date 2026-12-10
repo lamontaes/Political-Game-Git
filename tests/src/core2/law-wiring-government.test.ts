@@ -167,7 +167,7 @@ const open = (api: CoreAPI, key: string) =>
   appliedOn(api, key).filter((r) => !r.endedOn);
 
 describe(`government operations laws are applied by their engines (seed ${seed})`, () => {
-  it("applies each law, moves the money, moves the outcome, and a repeal ends it (just like today: needs the state's real government-operations laws)", () => {
+  it("applies each law, moves the money, moves the outcome, and a repeal ends it", () => {
     const tried: string[] = [];
     const posts: { id: string; gross: number }[] = [];
     setJournalTrace((input) => {
@@ -185,14 +185,15 @@ describe(`government operations laws are applied by their engines (seed ${seed})
             : wardPlace(attempt);
         // Wards are the only lines a commission draws in play: a place whose
         // council elects no seat by ward is redrawn without being built.
-        if (!localOfficesForPlace(drawn.key).some((o) => o.wardSeats)) {
+        if (
+          !localOfficesForPlace(drawn.key, drawn.seed).some((o) => o.wardSeats)
+        ) {
           tried.push(`${drawn.name} (${drawn.key}): council elects at large`);
           continue;
         }
         const where = `seed ${seed}, ${drawn.name} (${drawn.key}), attempt ${attempt}`;
         const core = buildBenchWorld(drawn.seed, gameStartDate(), {
           twoLevel: true,
-          settings: { history: "today" },
           placeKey: drawn.key,
         }).core as CoreState;
         const api = coreAPI(core);
@@ -290,6 +291,31 @@ describe(`government operations laws are applied by their engines (seed ${seed})
         const owedAtStart = new Map(VOTING_LAWS.map((k) => [k, owedOf(k)]));
         const start = posts.length;
         advanceCore(core, next(api, 35));
+        // The state's own legislature, in play, may repeal an election law the
+        // test enacted before its rows are read: that state is no subject.
+        const repealed = VOTING_LAWS.filter((key) =>
+          (
+            api
+              .moduleState(LAWS_MODULE_ID)
+              .table("laws")
+              .rows() as unknown as LawRowInput[]
+          ).some(
+            (row) =>
+              row.series === key &&
+              row.value === 0 &&
+              row.effectiveDate > enactedOn &&
+              row.effectiveDate <= api.state.date &&
+              !String(row.terms?.enactedBy ?? "").startsWith(
+                "law-wiring-government",
+              ),
+          ),
+        );
+        if (repealed.length) {
+          tried.push(
+            `${drawn.name} (${drawn.key}): the state repealed ${repealed.join(", ")} in play`,
+          );
+          continue;
+        }
 
         // Registration: photo ID and automatic registration reach named
         // voters and counted groups, and the administering government paid.
@@ -759,7 +785,7 @@ describe(`government operations laws are applied by their engines (seed ${seed})
     }
   }, 300_000);
 
-  it("a cost owed by a treasury short of cash is still paid after the law is repealed (just like today: needs the state's real government-operations laws)", () => {
+  it("a cost owed by a treasury short of cash is still paid after the law is repealed", () => {
     const tried: string[] = [];
     const posts: { id: string; gross: number }[] = [];
     setJournalTrace((input) => {
@@ -780,7 +806,6 @@ describe(`government operations laws are applied by their engines (seed ${seed})
         const where = `seed ${seed}, ${drawn.name} (${drawn.key}), attempt ${attempt}`;
         const core = buildBenchWorld(drawn.seed, gameStartDate(), {
           twoLevel: true,
-          settings: { history: "today" },
           placeKey: drawn.key,
         }).core as CoreState;
         const api = coreAPI(core);
@@ -912,7 +937,7 @@ describe(`government operations laws are applied by their engines (seed ${seed})
     }
   }, 300_000);
 
-  it("the public pay floor raises every public job under it, named and counted, and its repeal ends their rows (just like today: needs the state's real government-operations laws)", () => {
+  it("the public pay floor raises every public job under it, named and counted, and its repeal ends their rows", () => {
     const tried: string[] = [];
     const posts: { id: string; date: string; gross: number }[] = [];
     setJournalTrace((input) => {
@@ -932,7 +957,6 @@ describe(`government operations laws are applied by their engines (seed ${seed})
         const where = `seed ${seed}, ${drawn.name} (${drawn.key}), attempt ${attempt}`;
         const core = buildBenchWorld(drawn.seed, gameStartDate(), {
           twoLevel: true,
-          settings: { history: "today" },
           placeKey: drawn.key,
         }).core as CoreState;
         const api = coreAPI(core);
@@ -1087,12 +1111,11 @@ const PINNED_ADMINISTRATION = [
 
 describe("a raise to the city's administration line is hired on whatever the county's line does", () => {
   for (const { key, worldSeed } of PINNED_ADMINISTRATION)
-    it(`hires on the raise at place ${key} (world seed ${worldSeed.slice(0, 8)}) (just like today: needs the state's real government-operations laws)`, () => {
+    it(`hires on the raise at place ${key} (world seed ${worldSeed.slice(0, 8)})`, () => {
       const priorBookkeeping = setBookkeeping(false);
       try {
         const core = buildBenchWorld(worldSeed, gameStartDate(), {
           twoLevel: true,
-          settings: { history: "today" },
           placeKey: key,
         }).core as CoreState;
         const api = coreAPI(core);
