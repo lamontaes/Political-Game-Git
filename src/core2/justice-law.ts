@@ -6,7 +6,6 @@
  * state, never from a named place.
  */
 import sentencing from "../../data/research/justice/sentencing-ranges-2026.json" with { type: "json" };
-import disposition from "../../data/research/justice/time-to-disposition-2026.json" with { type: "json" };
 import type { CoreAPI, PersonId, Source } from "./types";
 import { lawChain } from "./modules/laws-reads";
 import { appointmentsIn, EXECUTIVE_MODULE_ID } from "./modules/executive";
@@ -117,60 +116,19 @@ export function prosecutorFor(api: CoreAPI): ProsecutorOffice {
   };
 }
 
-interface DispositionRow {
-  readonly status: string;
-  readonly resolveAfterDays?: number | null;
-  readonly method?: string;
-}
-const DISPOSITION = disposition as unknown as {
-  readonly measure: string;
-  readonly chargeDecisionDays: { readonly days: number; readonly note: string };
-  readonly nationalResolveAfterDays: {
-    readonly days: number;
-    readonly method: string;
-  };
-  readonly places: Readonly<Record<string, DispositionRow>>;
-};
-
 /** Days from referral to the charging decision: one labeled estimate for every place. */
 export function chargeDecisionDays(api: CoreAPI): {
   days: number;
   source: Source;
 } {
   return {
-    days: DISPOSITION.chargeDecisionDays.days,
+    days: justiceParameter(api, "chargeDecisionDays"),
     source: {
       tag: "ESTIMATED",
-      citation: `data/research/justice/time-to-disposition-2026.json: ${DISPOSITION.chargeDecisionDays.note}`,
+      citation:
+        "src/core2/data/justice/parameters.json chargeDecisionDays: the game's labeled estimate of days from referral to the charging decision",
       asOf: api.state.date,
-      estimatedFrom: "time-to-disposition-2026 chargeDecisionDays",
-    },
-  };
-}
-
-/** Days from a felony filing to its disposition in the state, else the median of the sourced states. */
-export function dispositionDays(
-  api: CoreAPI,
-  stateKey: string,
-): { days: number; source: Source } {
-  const row = DISPOSITION.places[stateKey];
-  const date = api.state.date;
-  if (row?.status === "sourced" && row.resolveAfterDays)
-    return {
-      days: row.resolveAfterDays,
-      source: {
-        tag: "SOURCED",
-        citation: `data/research/justice/time-to-disposition-2026.json ${stateKey}: ${DISPOSITION.measure}`,
-        asOf: date,
-      },
-    };
-  return {
-    days: DISPOSITION.nationalResolveAfterDays.days,
-    source: {
-      tag: "ESTIMATED",
-      citation: `data/research/justice/time-to-disposition-2026.json: ${DISPOSITION.nationalResolveAfterDays.method}`,
-      asOf: date,
-      estimatedFrom: "time-to-disposition-2026 nationalResolveAfterDays",
+      estimatedFrom: "chargeDecisionDays",
     },
   };
 }
