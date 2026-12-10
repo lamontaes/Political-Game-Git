@@ -308,7 +308,7 @@
     }
   },
   "dayTalk": {
-    "about": "Words composer, talk on ordinary days (owner, Nov 12: \"the game says nothing at home, and what it says is the same sentence from everyone\"). Subjects of a person's own day, each from its engine's record (the work-spans engine's shift: the day ahead or a day off for work-day, the shift just worked for work-done): told to someone they live with, answered by the player's reply, and answered back in composed words under `<kind>-back` by the reply's move, so no talk ends on the player's line. Once told to a person, a day subject waits this many days before it is told to them again; the day's own facts (when the shift starts, how long it ran) are new each day. The rent coming due (rent-due) is told by a payer on the household's lease in the days before it is due, once for each due date, and answered from the household's cash against it. A school day missed (school-missed) is read the next morning from the school engine's closed day: a school day with no attendance row; a day they went is the usual day and no news. A morning shift is told only when it differs from the job's usual day (its hours by unusualShiftMinutes); a usual day or a day off is no news. A story in the paper that names the speaker's own employer or someone they know (news-touch) is told once, by the story's own record. A household put out of its home (eviction) is told once by an adult of it, from the housing engine's case and status: when, what was owed and how many months of rent that was, a job the teller lost before it, and where they went (a relative's, a shelter bed, nowhere); answered back by the reply's move from the same records. For the kinds the arcs file names under home.dayBack.omitsTold, the answer back leaves out the figures the telling just said, so it says what comes next, never the same figure again. A relative's death, serious illness or prison term (death-news, illness-news, prison-news) is told once by someone the player lives with, from the record it cites: when, the age at death and a cause said plainly, the illness's common name, the term's length. A housemate's charge, conviction or acquittal (charge, conviction, acquittal) is told through `<kind>-say` from the justice engine's case, pretrial and sentence records (the offense from the defendant's own side, a plea or the trial day, bail, the prison term, fine or probation); the kinds in answersBack (charge-reply, conviction-reply, acquittal-reply) are answered back in composed words from what the telling left out. A job lost (job-lost) is told once by the person who lost it, from the ended job's record, their working life's start, and the search record's reason and search; answered back by the reply's move from the same records.",
+    "about": "Words composer, talk on ordinary days (owner, Nov 12: \"the game says nothing at home, and what it says is the same sentence from everyone\"). Subjects of a person's own day, each from its engine's record: told to someone they live with, answered by the player's reply, and answered back in composed words under `<kind>-back` by the reply's move, so no talk ends on the player's line. Once told to a person, a day subject waits this many days before it is told to them again. The rent coming due (rent-due) is told by a payer on the household's lease in the days before it is due, once for each due date, and answered from the household's cash against it. A school day missed (school-missed) is read the next morning from the school engine's closed day: a school day with no attendance row; a day they went is the usual day and no news. A story in the paper that names the speaker's own employer or someone they know (news-touch) is told once, by the story's own record. A household put out of its home (eviction) is told once by an adult of it, from the housing engine's case and status: when, what was owed and how many months of rent that was, a job the teller lost before it, and where they went (a relative's, a shelter bed, nowhere); answered back by the reply's move from the same records. For the kinds the arcs file names under home.dayBack.omitsTold, the answer back leaves out the figures the telling just said, so it says what comes next, never the same figure again. A relative's death, serious illness or prison term (death-news, illness-news, prison-news) is told once by someone the player lives with, from the record it cites: when, the age at death and a cause said plainly, the illness's common name, the term's length. A housemate's charge, conviction or acquittal (charge, conviction, acquittal) is told through `<kind>-say` from the justice engine's case, pretrial and sentence records (the offense from the defendant's own side, a plea or the trial day, bail, the prison term, fine or probation); the kinds in answersBack (charge-reply, conviction-reply, acquittal-reply) are answered back in composed words from what the telling left out. A job lost (job-lost) is told once by the person who lost it, from the ended job's record, their working life's start, and the search record's reason and search; answered back by the reply's move from the same records.",
     "kinds": [
       "here",
       "school-missed",
@@ -326,7 +326,7 @@
       "value": 3,
       "tag": "TUNABLE",
       "spread": [2, 4],
-      "checkedAgainst": "Lead's brief, Nov 12: no subject repeats inside three days for the same pair; a housemate tells a work day about twice a week, not every morning (the owner's complaint, Nov 12, of the same 7:00 a.m. work talk every morning)."
+      "checkedAgainst": "Lead's brief, Nov 12: no subject repeats inside three days for the same pair (the owner's complaint, Nov 12, of the same 7:00 a.m. work talk every morning)."
     },
     "comesBack": ["school-missed"],
     "rentDaysBefore": {
@@ -340,18 +340,6 @@
       "tag": "TUNABLE",
       "spread": [1, 3],
       "checkedAgainst": "Cash of two months' rent or more is spoken of as covered; one month to two as tight; under one month as short (Federal Reserve SHED 2023: 37% of adults could not cover a $400 emergency from cash, the scale at which a month's rent is tight)."
-    },
-    "unusualShiftMinutes": {
-      "value": 60,
-      "tag": "TUNABLE",
-      "spread": [30, 120],
-      "checkedAgainst": "Owner via the coordinator, Nov 12: a morning schedule line is filler; a shift is news when it runs longer or shorter than the job's usual work day (usualWeekDays). An hour either way is the smallest change people remark on (BLS American Time Use Survey: workers' daily hours vary by under an hour on most workdays)."
-    },
-    "usualWeekDays": {
-      "value": 7,
-      "tag": "TUNABLE",
-      "spread": [7, 14],
-      "checkedAgainst": "A job's usual day is the length its work days most often run over the coming week, the cycle most schedules repeat on (BLS: most workers keep a weekly schedule)."
     },
     "figures": ["wage"],
     "figureAgainDays": {
