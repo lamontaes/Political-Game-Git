@@ -32,6 +32,6 @@ export function storyText(story, none) {
   if (printed.length) return printed;
   const spoken = later((story.broadcast ?? []).map((line) => line.text));
   if (spoken.length) return spoken;
-  if (story.lede && story.lede !== story.headline) return [story.lede];
+  if (story.lede && story.lede !== headed) return [story.lede];
   return none ? [none] : [];
 }
