@@ -1,6 +1,6 @@
 /**
  * New homes. Each month a town's builders start houses and apartment
- * buildings at their state's permit rate, more or fewer as a new home's
+ * buildings to replace what its own homes wear out, more or fewer as a new home's
  * value moves against its cost (the supply elasticity): a house's value
  * follows home prices, an apartment's its rent over the cap rate. What the
  * law allows moves the same numbers: allowing apartments on more land raises
@@ -17,25 +17,19 @@
  */
 import construction from "./data/housing/construction.json" with { type: "json" };
 import type { ModuleTable } from "./module-state";
-import { residentsRuntime } from "./modules/residents";
+import { ownedHomeCount } from "./housing-reads";
 import { webFactorFor } from "./outcome-web-reach";
-import { carriedLink } from "./modules/outcome-web";
+import { carriedLink } from "./outcome-web-model";
 import { stableHash } from "./kernel/ids";
-import { transferCash } from "./world-transfer";
+import { transferCash } from "./budgets-treasury";
 import { lawApplied } from "./law-reach/applied";
 import { townOutsideOf } from "./opening-outside-market";
 import type { CoreAPI, CoreState, Source } from "./types";
-import { housingWorldOffset } from "./housing-prices";
-
-/** The policy keys the builders' decision reads, and the law row each was governed by this month. */
-export const CONSTRUCTION_LAW_KEYS = {
-  multifamily:
-    "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-  inclusionary: "us-policy-positions:housing-land-use.inclusionary-requirement",
-  allElectric: "us-policy-positions:environment-energy.ban-new-gas-hookups",
-  farmland:
-    "us-policy-positions:agriculture-natural-resources.protect-farmland-from-development",
-} as const;
+import { dollarsOfPriceUnits } from "./world-opening-scale";
+import { CONSTRUCTION_LAW_KEYS } from "./housing-construction-constants";
+import { type ProjectRow, type StockRow } from "./housing-writes";
+export { takeNewHome } from "./housing-writes";
+export { CONSTRUCTION_LAW_KEYS };
 
 export type ConstructionLawIds = {
   readonly [K in keyof typeof CONSTRUCTION_LAW_KEYS]?: string;
@@ -50,46 +44,6 @@ export interface Zoning {
   lawIds?: ConstructionLawIds;
 }
 
-interface StockRow {
-  id: string;
-  placeId: string;
-  rentalUnits: number;
-  vacantRental: number;
-  newHomesForSale: number;
-  /** Fractional starts carried between months. */
-  carrySingle: number;
-  carryMulti: number;
-  /** Whether the buildings under way at the opening have been started. */
-  backfilled?: boolean;
-  openingHomeValueMinor: number;
-  openingRentMinor: number;
-  /** The price index at the opening; 0 until the economy has kept its first month, which is then the base. */
-  openingPriceLevel: number;
-  zoning: Zoning;
-  /** Homes offered this month for the home price level (housing-price-level.ts). */
-  priceOffered?: number;
-}
-
-interface ProjectRow {
-  id: string;
-  placeId: string;
-  kind: "single" | "multi";
-  units: number;
-  affordableUnits: number;
-  askingRentMinor?: number;
-  medianPayMinor?: number;
-  startedAt: string;
-  completesAt: string;
-  payerId: string;
-  builderId: string;
-  /** The laws that governed the project when it started. */
-  lawIds?: ConstructionLawIds;
-  monthlyCostMinor: number;
-  paidMinor: number;
-  open: boolean;
-  isProject: true;
-}
-
 const MONTHS = 12;
 
 export function openingZoning(): Zoning {
@@ -101,41 +55,26 @@ export function openingZoning(): Zoning {
   };
 }
 
-/** The state's building permits per thousand people in this world: the published rates (Census Building Permits Survey) moved once by the world's own offset (owner, Oct 27: realistic, not real). */
-export function permitRates(
-  usps: string,
-  seed: string,
-): {
-  singlePerThousand: number;
-  multiPerThousand: number;
-} {
-  const published = publishedPermitRates(usps);
-  const share =
-    1 +
-    housingWorldOffset(
-      seed,
-      `permits:${usps}`,
-      "housingWorldPermitSpreadShare",
-    );
+/**
+ * The homes a town's builders start in a year before prices move them: what
+ * its own homes wear out, each kind at its structure's yearly depreciation
+ * (houses on the town's owned homes, apartments on its rental units). Growth
+ * beyond that comes from the market: a home worth more than it costs to
+ * build pulls more starts (the supply elasticity in `buildMonth`). Every
+ * count is the world's own, so no published permit rate sets how much a town
+ * builds (owner, Dec 7, 2026: "No real figures in my game").
+ */
+export function yearlyStarts(
+  api: CoreAPI,
+  placeId: string,
+  rentalUnits: number,
+): { single: number; multi: number } {
   return {
-    singlePerThousand: published.singlePerThousand * share,
-    multiPerThousand: published.multiPerThousand * share,
+    single:
+      ownedHomeCount(api, placeId) *
+      api.parameter("housingHouseDepreciationShare"),
+    multi: rentalUnits * api.parameter("housingApartmentDepreciationShare"),
   };
-}
-
-/** The state's published permits per thousand people (calibration). */
-export function publishedPermitRates(usps: string): {
-  singlePerThousand: number;
-  multiPerThousand: number;
-} {
-  return (
-    (
-      construction.byState as Record<
-        string,
-        { singlePerThousand: number; multiPerThousand: number }
-      >
-    )[usps] ?? construction.national
-  );
 }
 
 /**
@@ -193,58 +132,6 @@ export function rentalVacancy(
     : undefined;
 }
 
-/** A household buys one of the town's finished new houses, if any: its builder is the seller. */
-export function takeNewHome(
-  stock: ModuleTable,
-  projects: ModuleTable,
-  placeId: string,
-): string | undefined {
-  const row = stock.get(`stock:${placeId}`) as unknown as StockRow | undefined;
-  if (!row || row.newHomesForSale < 1) return undefined;
-  // Renters in town buy (full ones, and counted ones on their lease anniversary), and so do counted households moving in.
-  const builder = (
-    projects.query("all", [true]) as unknown as ProjectRow[]
-  ).find(
-    (p) => p.placeId === placeId && p.kind === "single" && !p.open,
-  )?.builderId;
-  stock.put({ ...row, newHomesForSale: row.newHomesForSale - 1 });
-  return builder;
-}
-
-function residentsOf(c: CoreState, placeId: string): number {
-  let n = 0;
-  for (const person of c.people.values())
-    if (person.alive && person.placeId === placeId) n += 1;
-  const counted = residentsRuntime(c)?.store;
-  if (counted) n += countedByPlace(counted).get(placeId) ?? 0;
-  return n;
-}
-
-/**
- * The counted people by place, summed once for each change to the counts (the
- * store's `version` and `membersVersion` move with every change to who is
- * counted or grouped), not walked again for every place built in.
- */
-const countedPlaces = new WeakMap<
-  object,
-  { key: string; byPlace: Map<string, number> }
->();
-function countedByPlace(
-  store: NonNullable<ReturnType<typeof residentsRuntime>>["store"],
-): ReadonlyMap<string, number> {
-  const key = `${store.version}|${store.membersVersion}`;
-  const held = countedPlaces.get(store);
-  if (held?.key === key) return held.byPlace;
-  const byPlace = new Map<string, number>();
-  for (const h of store.liveHouseholds())
-    byPlace.set(
-      h.placeId,
-      (byPlace.get(h.placeId) ?? 0) + store.countedCount(h),
-    );
-  countedPlaces.set(store, { key, byPlace });
-  return byPlace;
-}
-
 /**
  * One month of building in a place: start what pays, pay what's under way,
  * finish what's due. `homeValueMinor` and `rentMinor` are today's typical
@@ -293,8 +180,7 @@ export function buildMonth(
   const z = row.zoning;
   const elasticity = p("housingSupplyElasticity"),
     landElasticity = p("housingLandStartsElasticity");
-  const rates = permitRates(input.usps, c.seed);
-  const perMonth = residentsOf(c, input.placeId) / 1000 / MONTHS;
+  const starts = yearlyStarts(api, input.placeId, row.rentalUnits);
   const priceLevel = input.priceLevel / openingPriceLevel;
   // Houses: today's value against today's cost, relative to the opening's.
   const singleCost =
@@ -310,12 +196,10 @@ export function buildMonth(
       construction.farmland.developmentShare * carriedLink(FARMLAND_LINK).size!
     : 1;
   // Unsold new houses weigh on starts as they pass the usual months of supply.
-  const usual =
-    rates.singlePerThousand * perMonth * p("housingNewHomeSupplyMonths");
+  const usual = (starts.single / MONTHS) * p("housingNewHomeSupplyMonths");
   const inventory = usual > 0 ? 1 / (1 + row.newHomesForSale / usual) : 1;
   const single =
-    rates.singlePerThousand *
-    perMonth *
+    (starts.single / MONTHS) *
     (singleValue / singleCost) ** elasticity *
     farmland ** landElasticity *
     inventory;
@@ -342,8 +226,7 @@ export function buildMonth(
   );
   if (largeBuildings !== 1) api.stopgap("SG-GOV-REACH-A-housing-supply");
   const multi =
-    rates.multiPerThousand *
-    perMonth *
+    (starts.multi / MONTHS) *
     (multiValue / multiCost) ** elasticity *
     // The outcome web's researched effect of the law on large new buildings (by-right
     // multifamily zoning) and on rental supply (rent stabilization), one factor per place a month.
@@ -477,7 +360,15 @@ export function buildMonth(
     construction.single.constructionCostShare *
     (1 + (z.allElectric ? construction.single.allElectricCostChange : 0));
   const buildingUnits = Math.max(1, Math.round(p("housingUnitsPerBuilding")));
-  const unitCost = construction.multi.costPerUnitMinor * priceLevel;
+  // What an apartment costs to build on day one, from this world's own prices.
+  const unitCost =
+    dollarsOfPriceUnits(
+      construction.multi.costPerUnitPriceUnits,
+      c.seed,
+      c.startedAt,
+    ) *
+    100 *
+    priceLevel;
   if (input.backfill) {
     // The months before the opening, oldest first, at today's rates.
     // Where a town stands partway to its next building is seeded from the

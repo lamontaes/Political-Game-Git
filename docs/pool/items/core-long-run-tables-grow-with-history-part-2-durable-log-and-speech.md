@@ -5,8 +5,8 @@ area: core
 kind: bug
 priority: 1
 size: M
-status: merged
-claimed-by: claude/pool-core-long-run-tables-grow-with-history-part-2-durable-log-and-speech
+status: open
+claimed-by:
 pr: #8292
 after:
 blocked-on:
@@ -17,8 +17,8 @@ model: opus
 effort: medium
 root: rc5-full-detail-every-day
 checked: fable 2026-11-10
-claimed-at: 2026-11-10T23:32:33.817Z
-merged-at: 2026-11-15T23:42:06.251Z
+claimed-at:
+merged-at:
 ---
 
 **What.** Two tables keep a row per event forever: the durable log (10,438 to 149,782 rows between years 1 and 6 in Ringgold, Louisiana) and speech retellings (1,088 to 95,783). Fold what still grows into a summary once play no longer reads the detail; the speech half was folded after this was measured. Keep what the person card, the director, the journal and the trace read, and keep the player's own and the people they deal with whole.
@@ -35,4 +35,6 @@ merged-at: 2026-11-15T23:42:06.251Z
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/state.ts, src/core2/modules/speech.ts, src/core2/speech-retellings-fold.test.ts, scripts/speed-years/run.ts
+**Files.** src/core2/state.ts, src/core2/modules/speech.ts, tests/src/core2/speech-retellings-fold.test.ts, scripts/speed-years/run.ts
+
+**Notes.** Not seen in the game (2026-12-05, Speed): Ringgold, Louisiana, seed long-1, main 07bc000abb: Recorded by Reader from Speed (SP32, comment 7437034252): six years at Ringgold, Louisiana (key 2264905), the train's fold of #8292 (555960a242) against its first parent (5592e3cba9), one process per commit, and main 07bc000abb for context. The durable log is not flat across years: with the work it rises from 5,450 to 41,176 rows over six years against 47,021 without it, and the retellings swing (139, 158, 453, 112, 853 and 34) without growing. The records proof differs in 4 of 594 tables, not only the folded ones: one table (the campaign queue's world part) in year one, and the durable log, logByKind, logByPerson and the campaign queue's world part in years two to six; the other 590 are identical. Not checked: the card, journal and trace in dev mode, and the item's own check of a year-old circle gift's id in the trace. Speed saw no effect from the speech half in this comparison, did not build the work, and ran the machine through two restarts that killed runs at year three, so the figures are from the third attempt and the seconds are not comparable

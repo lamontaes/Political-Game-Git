@@ -24,17 +24,8 @@ const AMERICAN_ENGLISH_EXEMPT: readonly {
     reason: "built catalogs and shipped assets, regenerated from sources",
   },
   {
-    pattern: /^docs\/plans\/evidence\//,
-    reason:
-      "evidence recorded at a named head; editing it falsifies the record",
-  },
-  {
     pattern: /^docs\/prose-inventory\//,
     reason: "generated inventory, regenerated rather than edited",
-  },
-  {
-    pattern: /^docs\/dehardwire\/census\.json$/,
-    reason: "generated census, regenerated rather than edited",
   },
   {
     pattern: /^docs\/research\/[^/]+\.(tsv|json)$/,

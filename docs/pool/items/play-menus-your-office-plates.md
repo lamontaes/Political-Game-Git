@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T06:51:04.933Z
 
 **Rules.** Screen to mock: the shared kit parts from the menu stack (`ui/plate.mjs` plate, factPlates, chips, plateRow; `pager`; `listEntry`; `buttonTray`), never a one-off renderer. The draft card (#6843) and the meeting panel (#6830) keep their `.draft-*` and `.meeting-*` selectors. No hand-written player text: labels from the controls words. Replace, never layer: the old list rows are deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, with the player holding a seat, a browser check opens Your office and finds the seat's fact plates, the budget lines on a plate and the draft card on its own plate, and fails if the sheet body scrolls; `bill-screens.browser.mjs` passes on the new layout; screenshots land in `docs/play-first/shots/play-menus-your-office-plates/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, with the player holding a seat, a browser check opens Your office and finds the seat's fact plates, the budget lines on a plate and the draft card on its own plate, and fails if the sheet body scrolls; `bill-screens.browser.mjs` passes on the new layout; screenshots land in `docs/play-first/shots/play-menus-your-office-plates/` (removed).
 
 **Time box.** 2 hours, Sonnet (lane).
 
@@ -27,6 +27,6 @@ claimed-at: 2026-10-30T06:51:04.933Z
 
 **Screenshot.** Your office before and after at 1440 by 900.
 
-**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/data/controls.json, src/bench/bill-screens.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/data/controls.json, tests/src/bench/bill-screens.browser.mjs
 
-**Notes.** Filed by the CTO, Oct 30 04:10, at the lane's yes (the lane builder: no item or ORDER line existed; searched the pool, no match). The lane takes it after #6861 and #6879, once the stack has landed. Read: OWNER-DECISIONS Oct 29 22:45; prior-rulings/screens.md.
+**Notes.** Filed by the CTO, Oct 30 04:10, at the lane's yes (the lane builder: no item or ORDER line existed; searched the pool, no match). The lane takes it after #6861 and #6879, once the stack has landed. Read: OWNER-DECISIONS Oct 29 22:45; OWNER-DECISIONS.md (earlier rulings: screens).

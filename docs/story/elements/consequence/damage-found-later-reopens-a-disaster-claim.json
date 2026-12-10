@@ -1,0 +1,32 @@
+{
+  "id": "damage-found-later-reopens-a-disaster-claim",
+  "kind": "consequence",
+  "summary": "A household finds that the {disaster} did more damage than the first look showed, and asks for it to be added.",
+  "realLife": "People who disagree with an aid decision or find more damage can appeal with supporting documents, and an appeal can bring a second inspection.",
+  "sources": [
+    "https://www.fema.gov/appeal/support-documentation-7",
+    "https://texaslawhelp.org/article/disaster-manual-section-2-fema-individual-and-households-program-handling-a-fema-appeal-for-a",
+    "https://www.legalaccessforall.org/get-help-post/fema-claims-and-appeals/"
+  ],
+  "fits": ["home", "news", "office"],
+  "slots": ["{household}", "{disaster}", "{home}"],
+  "gates": ["A first inspection has been done."],
+  "weights": ["How long ago", "Photos or estimates in hand", "Appeal window"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The home's damage record, the first inspection and a second claim carry it.",
+  "turns": [
+    {
+      "turn": "claim-reopened",
+      "what": "A second inspection finds more damage and the aid grows.",
+      "pulledBy": "Photos and an estimate were attached in time.",
+      "writesBack": "A larger repair amount on the home record."
+    },
+    {
+      "turn": "window-closed",
+      "what": "The window has closed and the extra damage is not covered.",
+      "pulledBy": "Waiting too long.",
+      "writesBack": "The household pays for the added repairs."
+    }
+  ]
+}

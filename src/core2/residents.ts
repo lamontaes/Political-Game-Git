@@ -10,13 +10,13 @@
  * purchases. The residents engine then moves that money through the one
  * balanced journal on recorded dates.
  */
-import { addDays, makeIsoDate } from "./kernel/dates";
+import { addDays, makeIsoDate, lastDayOfMonth } from "./kernel/dates";
 import { stopgap } from "./stopgaps";
 import {
   OUTSIDE_MARKET_KIND,
   outsideMarketAccount,
 } from "./opening-outside-market";
-import type { FinanceContractInput } from "./finance-types";
+import type { FinanceContractInput } from "./modules/finance";
 import { FinanceReadGuard } from "./finance-plan";
 import {
   nextWorkPayrollPeriod,
@@ -36,18 +36,20 @@ import type {
   Source,
   WorkCommitmentInput,
 } from "./types";
-import PLACE_EARNINGS from "./data/place-earnings-2024.json" with { type: "json" };
 import schools from "./data/opening-public-schools.json" with { type: "json" };
-import { worldLevel } from "./world-draw";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { parameter } from "./parameters";
 import {
   outsideLaborForce,
   placeNoninstitutionalQuartersShare,
 } from "./gov-rules/place-population";
+import { huskOf } from "./person-husk";
+import { DAYS_PER_YEAR } from "./household-income";
 import { corePlaceByKey } from "./place-lookup";
+import { RESIDENTS_KIND } from "./residents-constants";
+export { RESIDENTS_KIND };
 
 export const RESIDENTS_STOPGAP = "SG-CORE-residents-cadence";
-export const RESIDENTS_KIND = "residents";
 
 export type ResidentFlowKind =
   "wages" | "retirement" | "purchase" | "outside-sales" | "outside-costs";
@@ -152,7 +154,7 @@ function dayOf(date: string): number {
 export function nextMonthDay(from: IsoDate, day: number, months = 1): IsoDate {
   const at = new Date(`${from}T00:00:00.000Z`);
   const candidate = (year: number, month: number) => {
-    const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    const last = lastDayOfMonth(year, month + 1);
     return new Date(Date.UTC(year, month, Math.min(day, last)))
       .toISOString()
       .slice(0, 10);
@@ -180,8 +182,7 @@ function perDayWageMinor(row: WorkCommitmentInput): number {
   return (minutes * row.hourlyMinor) / 60 / row.periodDays;
 }
 
-const DAYS_PER_YEAR = 365,
-  MONTHS_PER_YEAR = 12;
+const MONTHS_PER_YEAR = 12;
 
 /** A household's monthly living costs paid outside the town, due on the 1st. */
 export function householdOutsideFlow(
@@ -271,31 +272,27 @@ export interface CollapseOptions {
   weights?: Readonly<Record<PlaceId, number>>;
 }
 
-/** The median annual earnings (dollars) of a place's workers in the ACS 2024 table; undefined where the sample is too thin (calibration). */
-export function publishedPlaceEarnings(placeKey: string): number | undefined {
-  return (PLACE_EARNINGS.byPlace as Readonly<Record<string, number>>)[placeKey];
-}
-
-/** This world's median earnings for a place: the published median moved once by the world's own offset (owner, Oct 27: realistic, not real). */
+/**
+ * This world's median earnings for a place's workers, dollars a year: the hours of the nation's
+ * average pay a worker with earnings takes home in a year (the relationship ACS B20002 gives,
+ * calibration only) at this world's own opening pay (owner, Dec 7, 2026: "no real figures in my
+ * game"). Every place reads the nation's relationship until the world's regional economy sets a
+ * place's own.
+ */
 export function placeEarningsOf(
   placeKey: string,
   seed: string,
-): number | undefined {
-  const published = publishedPlaceEarnings(placeKey);
-  return published === undefined
-    ? undefined
-    : worldLevel(
-        published,
-        seed,
-        `place-earnings:${placeKey}`,
-        "jobsWorldPlaceEarningsSpreadShare",
-      );
+  startedAt: string,
+): number {
+  void placeKey;
+  // stopgapId: SG-LABOR-place-earnings-national
+  stopgap("SG-LABOR-place-earnings-national");
+  return dollarsOfPayHours(parameter("placeEarningsPayHours"), seed, startedAt);
 }
-
-export function collapseToTwoLevels(
+function collapseToTwoLevelsSetup(
   input: CoreInput,
   options: CollapseOptions = {},
-): CoreInput {
+) {
   stopgap(RESIDENTS_STOPGAP);
   const keep = new Set(options.keep ?? fullPeople(input));
   const start = makeIsoDate(input.startedAt);
@@ -355,6 +352,27 @@ export function collapseToTwoLevels(
       );
     }
   }
+  return {
+    keep,
+    start,
+    peopleById,
+    collapsedHomes,
+    collapsedHomeIds,
+    collapsed,
+    source,
+    payerOf,
+    accountByPlace,
+    residentCash,
+    accountFor,
+    homeOf,
+  };
+}
+
+function collapseToTwoLevelsWages(
+  input: CoreInput,
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+) {
+  const { collapsed, start, homeOf, accountFor, payerOf } = fromSetup;
 
   // Jobs and commitments of collapsed workers become count wage flows.
   const jobsByPerson = new Map<PersonId, JobInput[]>();
@@ -487,6 +505,16 @@ export function collapseToTwoLevels(
       );
     }
   }
+  return { jobsByPerson, commitmentsByPerson, calendars, flows };
+}
+
+function collapseToTwoLevelsPurchases(
+  input: CoreInput,
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+  fromWages: ReturnType<typeof collapseToTwoLevelsWages>,
+) {
+  const { collapsed, homeOf, accountFor } = fromSetup;
+  const { flows } = fromWages;
 
   // Contracts: household purchases merge; retirement income goes to residents.
   const contracts: FinanceContractInput[] = [];
@@ -582,6 +610,17 @@ export function collapseToTwoLevels(
       source: first.source,
     });
   }
+  return { contracts, removedIncome, contractsByHome };
+}
+
+function collapseToTwoLevelsRetirees(
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+  fromWages: ReturnType<typeof collapseToTwoLevelsWages>,
+  fromPurchases: ReturnType<typeof collapseToTwoLevelsPurchases>,
+) {
+  const { homeOf, accountFor } = fromSetup;
+  const { flows } = fromWages;
+  const { removedIncome, contracts } = fromPurchases;
   // Collapsed retirees: the outside payer pays the residents directly, and
   // their share leaves the per-person funding obligation.
   if (removedIncome.length) {
@@ -674,6 +713,16 @@ export function collapseToTwoLevels(
         source: group.row.source,
       });
   }
+}
+
+function collapseToTwoLevelsOutsideCosts(
+  input: CoreInput,
+  options: CollapseOptions = {},
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+  fromWages: ReturnType<typeof collapseToTwoLevelsWages>,
+) {
+  const { start, accountFor, peopleById, collapsedHomeIds } = fromSetup;
+  const { flows } = fromWages;
 
   // Living costs not bought from a local seller (rent above all: HUD fair
   // market rent is part of each household's assigned cost) are paid outside
@@ -753,6 +802,20 @@ export function collapseToTwoLevels(
         ),
       );
   }
+  return { addedOutside, outsideFor, livingSource, countedOutside };
+}
+
+function collapseToTwoLevelsUnplaced(
+  input: CoreInput,
+  options: CollapseOptions = {},
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+  fromWages: ReturnType<typeof collapseToTwoLevelsWages>,
+  fromOutsideCosts: ReturnType<typeof collapseToTwoLevelsOutsideCosts>,
+) {
+  const { start, accountFor, peopleById, collapsedHomes, accountByPlace } =
+    fromSetup;
+  const { flows } = fromWages;
+  const { outsideFor, countedOutside, livingSource } = fromOutsideCosts;
   // Workers the opening couldn't place in a town firm (other industries or
   // jobs outside the town) still earn: the employment target from the
   // opening's own ACS/CPS receipt, less recorded jobs, at the median recorded
@@ -780,7 +843,7 @@ export function collapseToTwoLevels(
   // recorded wage. Many unplaced workers commute, so the town's own firms'
   // pay isn't theirs.
   const placeKey = input.placeMetadata?.placeKey ?? "";
-  const placeEarnings = placeEarningsOf(placeKey, input.seed);
+  const placeEarnings = placeEarningsOf(placeKey, input.seed, input.startedAt);
   const recordedMedian = annualWages[Math.floor(annualWages.length / 2)] ?? 0;
   // The place's median earnings (ACS B20002, people with earnings) count its
   // residents of noninstitutional group quarters too, a college town's
@@ -791,8 +854,8 @@ export function collapseToTwoLevels(
   const quartersShare =
     placeEarnings && recordedMedian > 0
       ? placeNoninstitutionalQuartersShare(
-          placeKey,
           corePlaceByKey(placeKey)?.sourceGeoid,
+          input.seed,
         )
       : 0;
   if (quartersShare > 0) stopgap("SG-GQ-place-earnings-blend");
@@ -887,8 +950,8 @@ export function collapseToTwoLevels(
             tag: "ESTIMATED",
             asOf: start,
             citation: placeEarnings
-              ? `Opening employment target (ACS county employed/civilian population by age, CPS where missing) less recorded jobs, at the place's median earnings${blended ? " blended toward the town's median recorded wage (BLS OEWS-based job pay)" : ""}. ${PLACE_EARNINGS.citation}`
-              : "Opening employment target (ACS county employed/civilian population by age, CPS where missing) less recorded jobs, at the town's median recorded wage (BLS OEWS-based job pay).",
+              ? `Opening employment target (the nation's employed-by-age pattern at the world's own employment) less recorded jobs, at the place's median earnings in this world${blended ? " blended toward the town's median recorded wage" : ""}.`
+              : "Opening employment target (the nation's employed-by-age pattern at the world's own employment) less recorded jobs, at the town's median recorded wage.",
             estimatedFrom: `${Math.round(unplaced)} counted ${quarters ? "residents of group-quarters rooms" : "workers"} in industries or places the opening doesn't model, each earning $${Math.round(pay / 100)} a year${
               !placeEarnings
                 ? " (the town's median recorded wage; no firm place estimate)"
@@ -913,6 +976,29 @@ export function collapseToTwoLevels(
       ),
       amountByContract: group.byHome,
     });
+}
+
+function collapseToTwoLevelsAssemble(
+  input: CoreInput,
+  options: CollapseOptions = {},
+  fromSetup: ReturnType<typeof collapseToTwoLevelsSetup>,
+  fromWages: ReturnType<typeof collapseToTwoLevelsWages>,
+  fromPurchases: ReturnType<typeof collapseToTwoLevelsPurchases>,
+  fromOutsideCosts: ReturnType<typeof collapseToTwoLevelsOutsideCosts>,
+): CoreInput {
+  const {
+    collapsed,
+    peopleById,
+    collapsedHomeIds,
+    collapsedHomes,
+    accountByPlace,
+    keep,
+    residentCash,
+    source,
+  } = fromSetup;
+  const { flows, jobsByPerson, commitmentsByPerson, calendars } = fromWages;
+  const { contracts, contractsByHome } = fromPurchases;
+  const { addedOutside } = fromOutsideCosts;
 
   // Full people's ties to collapsed people become husks (met later, filled in then).
   const husks = new Map<PersonId, HuskInput>(
@@ -923,18 +1009,7 @@ export function collapseToTwoLevels(
     for (const id of [...row.familyIds, ...row.knownIds]) {
       if (!collapsed.has(id) || husks.has(id)) continue;
       const other = peopleById.get(id)!;
-      husks.set(id, {
-        id,
-        givenName: other.givenName,
-        familyName: other.familyName,
-        placeId: other.placeId,
-        ...(other.countyId ? { countyId: other.countyId } : {}),
-        looks: other.looks ?? {},
-        said: other.said ?? [],
-        birthDate: other.birthDate,
-        familyIds: other.familyIds,
-        source: other.source,
-      });
+      husks.set(id, huskOf(other));
     }
   }
 
@@ -1015,4 +1090,39 @@ export function collapseToTwoLevels(
       source,
     },
   };
+}
+
+export function collapseToTwoLevels(
+  input: CoreInput,
+  options: CollapseOptions = {},
+): CoreInput {
+  const fromSetup = collapseToTwoLevelsSetup(input, options);
+  const fromWages = collapseToTwoLevelsWages(input, fromSetup);
+  const fromPurchases = collapseToTwoLevelsPurchases(
+    input,
+    fromSetup,
+    fromWages,
+  );
+  collapseToTwoLevelsRetirees(fromSetup, fromWages, fromPurchases);
+  const fromOutsideCosts = collapseToTwoLevelsOutsideCosts(
+    input,
+    options,
+    fromSetup,
+    fromWages,
+  );
+  collapseToTwoLevelsUnplaced(
+    input,
+    options,
+    fromSetup,
+    fromWages,
+    fromOutsideCosts,
+  );
+  return collapseToTwoLevelsAssemble(
+    input,
+    options,
+    fromSetup,
+    fromWages,
+    fromPurchases,
+    fromOutsideCosts,
+  );
 }

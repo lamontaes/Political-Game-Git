@@ -2,9 +2,10 @@
  * The life record, part 6 (owner, Nov 8, 2026: "a girlfriend or a car
  * accident"): a serious illness or injury before the start, told as a night
  * in hospital, written when a person is opened. Each year from the adult age
- * to the start, the share of adults their age with an overnight hospital stay
- * (NHIS 2018, Table P-10a, less childbirth stays) builds a pull against their
- * own seeded line; a pull that reaches it is a stay, and a new line begins.
+ * to the start, their own causes build a pull against their own seeded line
+ * (every adult's pull, and more for each condition they held that year, by
+ * the health engine's one rule); a pull that reaches it is a stay, and a new
+ * line begins. The strengths are fitted; no published share is read.
  * The most recent stay is told, with how many there were. Seeded generation
  * of what happened to them before the world opened; no roll decides what
  * anyone does, and no pregnancy is told (owner, Oct 20).
@@ -19,7 +20,10 @@ import {
   preStartWindowOf,
   recordPreStartLater,
   wholePastOnce,
-} from "./pre-start";
+} from "./pre-start-history";
+import { CONDITION_PACK, conditionsHeld } from "./condition-pack";
+import healthJson from "./data/health.json" with { type: "json" };
+import { fifthOf, PAST_MIDDLE_FIFTH } from "./past-justice";
 import { coreAPI } from "./state";
 import { stopgap } from "./stopgaps";
 import type { HistoryRecord } from "./pre-start";
@@ -30,16 +34,57 @@ export const PAST_HOSPITAL_STAY = ownPastKind("health.hospital-stay");
 
 const PAST = pastRows as unknown as Readonly<Record<string, { value: number }>>;
 const past = (key: string) => PAST[key]!.value;
+const HEALTH = healthJson as unknown as {
+  readonly conscientiousnessTrait: string;
+  readonly behaviorConditions: readonly {
+    readonly key: string;
+    readonly logOddsPerLevelParameter: string;
+  }[];
+};
 
-/** The yearly share of adults of an age with a stay not for childbirth. */
-export function hospitalStayShare(age: number): number {
-  const share =
-    age < 45
-      ? past("pastHospitalStayShare18to44")
-      : age < 65
-        ? past("pastHospitalStayShare45to64")
-        : past("pastHospitalStayShare65Plus");
-  return share * past("pastHospitalStayNotBirthShare");
+/** The pack's conditions an adult can hold (not those of birth or childhood). */
+const ADULT_CONDITIONS = new Set(
+  CONDITION_PACK.filter((row) => !row.infant && !row.childhood).map(
+    (row) => row.key,
+  ),
+);
+
+/**
+ * A person's yearly pull toward a night in hospital at each age from the
+ * adult age `from` to `last`: the pull every adult carries (an injury, a
+ * sudden illness), growing with age, and each adult condition they hold at that age by the health
+ * engine's one rule (condition-pack.ts: their own line against their age,
+ * household income fifth and conscientiousness) adds its own.
+ */
+export function hospitalStayPulls(
+  core: CoreState,
+  person: Readonly<PersonState>,
+  from: number,
+  last: number,
+): number[] {
+  const api = coreAPI(core);
+  const causes = {
+    incomeFifthsBelowMiddle: PAST_MIDDLE_FIFTH - fifthOf(core, person),
+    conscientiousness: person.traits[HEALTH.conscientiousnessTrait] ?? 0,
+  };
+  const slopes = new Map(
+    HEALTH.behaviorConditions.map((row) => [
+      row.key,
+      api.parameter(row.logOddsPerLevelParameter),
+    ]),
+  );
+  const pulls: number[] = [];
+  for (let age = from; age < last; age += 1) {
+    const held = conditionsHeld(core.seed, person.id, age, causes, slopes);
+    let conditions = 0;
+    for (const row of held) if (ADULT_CONDITIONS.has(row.key)) conditions += 1;
+    pulls.push(
+      past("pastHospitalStayPullPerYear") *
+        Math.exp(past("pastHospitalStayLogPerYearOfAge") * (age - from)) +
+        past("pastHospitalStayPullPerCondition") * conditions,
+    );
+  }
+  return pulls;
 }
 
 /** The stays a person's lines give them before `before`: each one's age. */
@@ -57,13 +102,13 @@ export function hospitalStayAges(
   const ages: number[] = [];
   let line = lineOf(0);
   let pull = 0;
-  for (let age = adult; age < last; age += 1) {
-    pull += -Math.log(1 - hospitalStayShare(age));
+  hospitalStayPulls(core, person, adult, last).forEach((year, at) => {
+    pull += year;
     for (; pull >= line; line = lineOf(ages.length)) {
-      ages.push(age);
+      ages.push(adult + at);
       pull -= line;
     }
-  }
+  });
   return ages;
 }
 
@@ -110,9 +155,9 @@ export function pastHealthFor(
         tag: "ESTIMATED",
         asOf: core.date,
         citation:
-          "NHIS 2018, Summary Health Statistics Table P-10a: the share of adults by age with an overnight hospital stay in a year, less childbirth stays (src/core2/data/past/parameters.json).",
+          "The person's own causes: every adult's yearly pull toward a night in hospital and each adult condition they held that year (src/core2/data/past/parameters.json pastHospitalStayPullPerYear and pastHospitalStayPullPerCondition, fitted).",
         estimatedFrom:
-          "The person's own seeded lines against that yearly share, from the adult age to the start; the most recent stay is told.",
+          "The person's own seeded lines against that yearly pull, from the adult age to the start; the most recent stay is told.",
       },
     };
     recordPreStartLater(core, moduleId, [row], { person: person.id });

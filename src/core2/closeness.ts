@@ -10,10 +10,13 @@
  */
 import data from "./data/closeness.json" with { type: "json" };
 import { daysBetweenText } from "./kernel/dates";
+import { currentWeeklyWorkMinutes, sleepHoursFor } from "./work-reads";
 import { parameter } from "./parameters";
 import { stopgap } from "./stopgaps";
 import { decisionLean, decisionTraitWeight } from "./trait-decisions";
+import { fieldsOf } from "./module-fields";
 import type {
+  CoreModule,
   CoreState,
   IsoDate,
   PersonId,
@@ -23,10 +26,9 @@ import type {
 
 export const CLOSENESS = data;
 
-type Lookup = (key: string) => number;
-type TieRow = { row: string; extended: boolean; sharedChildhood?: string };
+export type Lookup = (key: string) => number;
 
-const lookup =
+export const lookup =
   (core: Pick<CoreState, "data">): Lookup =>
   (key) =>
     parameter(key, core.data.parameters);
@@ -153,8 +155,13 @@ export function feelingBetween(
  * one body have shared, `sitting-closeness.ts`), already faded to today.
  * Every engine that keeps such a record registers its reader; the hours add.
  */
-type SharedHours = (core: object, a: PersonId, b: PersonId) => number;
-const sharedReaders = new Set<SharedHours>();
+type SharedHours = NonNullable<CoreModule["sharedHours"]>;
+
+/** What every engine that carries a `sharedHours` field says; none for a bare core fixture with no modules. */
+function sharedFields(core: object): readonly SharedHours[] {
+  const state = core as CoreState;
+  return state.modules ? fieldsOf(state, "sharedHours") : [];
+}
 
 /**
  * Who a reader's record says a person knows, and when two of them shared
@@ -174,14 +181,11 @@ export interface KnownThrough {
     b: PersonId,
   ) => { first: IsoDate; last: IsoDate; sourceId: string } | null;
 }
-const knownReaders = new Map<SharedHours, KnownThrough>();
-
-export function registerSharedHours(
-  reader: SharedHours,
-  known?: KnownThrough,
-): void {
-  sharedReaders.add(reader);
-  if (known) knownReaders.set(reader, known);
+/** The readers of who a record says a person knows, from every engine that carries one. */
+function knownReaders(core: object): readonly KnownThrough[] {
+  return sharedFields(core).flatMap((shared) =>
+    shared.known ? [shared.known] : [],
+  );
 }
 
 /**
@@ -206,7 +210,7 @@ export function knownThroughRecords(
   id: PersonId,
 ): ReadonlySet<PersonId> {
   const out = new Set<PersonId>();
-  for (const known of knownReaders.values())
+  for (const known of knownReaders(core))
     for (const other of known.knownTo(core, id)) out.add(other);
   out.delete(id);
   return out;
@@ -241,7 +245,7 @@ export function firstTogetherInRecords(
   b: PersonId,
 ): { date: IsoDate; sourceId: string } | null {
   let first: { date: IsoDate; sourceId: string } | null = null;
-  for (const known of knownReaders.values()) {
+  for (const known of knownReaders(core)) {
     const met = known.together(core, a, b);
     if (met && (!first || met.first < first.date))
       first = { date: met.first, sourceId: met.sourceId };
@@ -278,10 +282,11 @@ function timeTogether(
   const row = core.relationships.get(a < b ? `${a}:${b}` : `${b}:${a}`);
   const shared: { now: number; kind: string }[] = [];
   let last: IsoDate | null = row ? lastMetOnRow(row) : null;
-  for (const [reader, known] of knownReaders) {
+  for (const { hours, known } of sharedFields(core)) {
+    if (!known) continue;
     const met = known.together(core, a, b);
     if (!met) continue;
-    if (withHours) shared.push({ now: reader(core, a, b), kind: known.kind });
+    if (withHours) shared.push({ now: hours(core, a, b), kind: known.kind });
     if (!last || met.last > last) last = met.last as IsoDate;
   }
   return { row, last, shared };
@@ -330,7 +335,7 @@ export function sharedHoursBetween(
 ): number {
   if (a === b) return 0;
   let hours = 0;
-  for (const reader of sharedReaders) hours += reader(core, a, b);
+  for (const shared of sharedFields(core)) hours += shared.hours(core, a, b);
   return hours;
 }
 
@@ -353,7 +358,7 @@ function owedToday(
  * How close two people would be after `hours` more together today (negative
  * takes time away): their tie's hours faded to today, less any strain the
  * row owes, plus the hours another engine's record says they shared
- * (`registerSharedHours`). Never below zero. With no tie and nothing shared
+ * (the `sharedHours` module field). Never below zero. With no tie and nothing shared
  * it is zero; with `hours` zero it is today's closeness.
  */
 export function closenessBetweenAfter(
@@ -392,7 +397,7 @@ function rowHours(
 /**
  * The hours a tie stands on today: its row's hours faded to today, less any
  * strain the row owes, plus the hours another engine's record says the two
- * shared (`registerSharedHours`). What a share of the tie is taken from (a
+ * shared (the `sharedHours` module field). What a share of the tie is taken from (a
  * lie found out, scene-talk-rules endingStrain trust-lost).
  */
 export function tieHoursBetween(
@@ -491,12 +496,16 @@ export function closenessAfter(
 }
 
 /** Hours together that settle in when people meet at a steady rate (hours per day). */
-function steadyHours(p: Lookup, hoursPerDay: number, kind: string): number {
+export function steadyHours(
+  p: Lookup,
+  hoursPerDay: number,
+  kind: string,
+): number {
   return (hoursPerDay * halfLifeDays(p, kind)) / Math.LN2;
 }
 
 /** Hours after `days` of a steady rate, starting from `start` hours. */
-function towardSteady(
+export function towardSteady(
   p: Lookup,
   start: number,
   hoursPerDay: number,
@@ -508,17 +517,6 @@ function towardSteady(
     steady +
     (start - steady) * Math.pow(p("two"), -days / halfLifeDays(p, kind))
   );
-}
-
-function meanVisitsPerYear(p: Lookup, row: readonly number[]): number {
-  const weights = data.visitsPerYearByCategory.values;
-  let visits = p("zero"),
-    share = p("zero");
-  row.forEach((percent, index) => {
-    visits += percent * weights[index]!;
-    share += percent;
-  });
-  return share > p("zero") ? visits / share : p("zero");
 }
 
 /**
@@ -554,42 +552,20 @@ export function homeUpkeep(
 }
 
 /**
- * The work commitments that keep a person from home today: their current
- * job's, in force on this date. Their ids are what a home-time row cites.
- */
-export function homeWorkIds(
-  core: Pick<CoreState, "date" | "people" | "work">,
-  personId: PersonId,
-): string[] {
-  const person = core.people.get(personId);
-  const ids: string[] = [];
-  for (const id of core.work.commitmentsByPerson.get(personId) ?? []) {
-    const row = core.work.commitments.get(id);
-    if (!row || row.jobId !== person?.jobId) continue;
-    if (row.startsAt > core.date || (row.endsAt && row.endsAt < core.date))
-      continue;
-    ids.push(id);
-  }
-  return ids;
-}
-
-/**
- * The minutes a day one person is home and awake: the waking day less the
- * work their current job schedules, averaged over its week
- * (`expectedWeeklyMinutes` on each running commitment of that job). Someone
- * with no job is home the whole waking day.
+ * The minutes a day one person is home and awake: the day less the sleep
+ * their own week allows (`sleepHoursOf`) and the work their current job
+ * schedules, averaged over its week. Someone with no job is home the whole
+ * waking day.
  */
 export function homeMinutesPerDay(
   core: Pick<CoreState, "data" | "date" | "people" | "work">,
   personId: PersonId,
 ): number {
   const p = lookup(core);
+  const weekly = currentWeeklyWorkMinutes(core, personId);
   const sleep = core.data.work
-    ? p(core.data.work.sleepReserveParameter)
+    ? sleepHoursFor(core.data.parameters, weekly)
     : p("zero");
-  let weekly = p("zero");
-  for (const id of homeWorkIds(core, personId))
-    weekly += core.work.commitments.get(id)!.expectedWeeklyMinutes;
   return Math.max(
     p("zero"),
     (p("hoursPerDay") - sleep) * p("minutesPerHour") -
@@ -622,97 +598,6 @@ export function homeTogether(
       Math.min(homeA, homeB) *
       p(family ? "homePresenceFamilyShare" : "homePresenceOtherShare"),
   };
-}
-
-/**
- * Opening closeness, in hours of time together, between two people at the
- * start of the world: the steady state of how often their kind of tie meets,
- * plus the childhood they shared at home, faded since one of them left.
- */
-export function openingClosenessHours(
-  core: Pick<CoreState, "data" | "date" | "people" | "husks" | "work">,
-  actorId: PersonId,
-  otherId: PersonId,
-): number {
-  stopgap(data.stopgapId);
-  const p = lookup(core);
-  const actor = core.people.get(actorId)!;
-  const other = core.people.get(otherId) ?? core.husks.get(otherId)!;
-  const family = actor.familyIds.has(otherId);
-  const kind = family ? data.familyKind : data.householdKind;
-  if ("householdId" in other && actor.householdId === other.householdId)
-    return steadyHours(
-      p,
-      homeTogether(core, actorId, otherId, family).minutesPerDay /
-        p("minutesPerHour"),
-      kind,
-    );
-
-  const fact = actor.pastFacts?.find(
-    (row) => row.id === `${actorId}${data.kinFactMarker}${otherId}`,
-  );
-  const relation = fact?.kind.startsWith(data.familyFactPrefix)
-    ? fact.kind.slice(data.familyFactPrefix.length)
-    : undefined;
-  const tie: TieRow | undefined = relation
-    ? (data.tieRows as Record<string, TieRow>)[relation]
-    : undefined;
-  if (!family || !tie) return p("zero");
-
-  const near =
-    other.placeId === actor.placeId ||
-    (other.countyId !== undefined && other.countyId === actor.countyId);
-  const visits =
-    meanVisitsPerYear(
-      p,
-      (data.gss.rows as Record<string, number[]>)[tie.row]!,
-    ) *
-    (tie.extended ? p("extendedKinVisitShare") : p("one")) *
-    (near ? p("one") : p("farKinContactShare"));
-  const rate = (visits * p("socialHours")) / p("daysPerMeanYear");
-
-  // Childhood at home together, then the years apart since the elder left.
-  const adultDays = p("votingAge") * p("daysPerMeanYear");
-  const age = (birthDate: IsoDate) => daysBetweenText(birthDate, core.date);
-  let together = p("zero"),
-    apart = p("zero");
-  if (tie.sharedChildhood === "parent" || tie.sharedChildhood === "child") {
-    const child = tie.sharedChildhood === "parent" ? actor : other;
-    const childAge =
-      child.birthDate === undefined ? undefined : age(child.birthDate);
-    if (childAge !== undefined && childAge >= adultDays) {
-      together = adultDays;
-      apart = childAge - adultDays;
-    }
-  } else if (
-    tie.sharedChildhood === "sibling" &&
-    other.birthDate !== undefined
-  ) {
-    const ages = [age(actor.birthDate), age(other.birthDate)].sort(
-      (a, b) => b - a,
-    );
-    const gap = ages[p("zero")]! - ages[p("one")]!;
-    if (ages[p("zero")]! >= adultDays && gap < adultDays) {
-      together = adultDays - gap;
-      apart = ages[p("zero")]! - adultDays;
-    }
-  }
-  // Growing up at home together: the family's share of the hours both were
-  // home, each as their own job allows now (a child and a relative kept only
-  // by name have the whole waking day).
-  const childhoodRate =
-    (Math.min(
-      homeMinutesPerDay(core, actorId),
-      core.people.has(otherId)
-        ? homeMinutesPerDay(core, otherId)
-        : Number.POSITIVE_INFINITY,
-    ) *
-      p("homePresenceFamilyShare")) /
-    p("minutesPerHour");
-  const atParting = towardSteady(p, p("zero"), childhoodRate, together, kind);
-  return together > p("zero")
-    ? towardSteady(p, atParting, rate, apart, kind)
-    : steadyHours(p, rate, kind);
 }
 
 /** A relative as a person's own records name them: the relation and the fact that records it. */
@@ -832,14 +717,3 @@ export function temperedHours(
   );
   return hours * Math.exp(decisionTraitWeight(core, id) * (lean - center));
 }
-
-// Members of a body know each other from the sittings they share: the engine
-// that keeps the bodies' calendars registers them through this entry.
-export {
-  noSittingTie,
-  registerSittingCalendar,
-  sittingHours,
-  sittingHoursByBody,
-  type SittingCalendar,
-  type SittingDay,
-} from "./sitting-closeness";

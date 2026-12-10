@@ -92,7 +92,7 @@ it, through the same three-step rule shipped for the Census place names.
 - `src/simulation/school-names.test.ts` — 7 cases over 5 stems and hundreds of
   seeds: level suffix, no blanks, three distinct schools per childhood, no
   compass point in front of a county, determinism, corpus integrity.
-- `src/presentation/generated-school-names.test.ts` — 15 cases across six
+- `src/presentation/generated-school-names.test.ts` (removed) — 15 cases across six
   states, none of them Kentucky: no placeholder, a name-shaped name, three
   different schools, the same schools in every save of one world, different
   towns not sharing one set, and no census filing label in a school's name.

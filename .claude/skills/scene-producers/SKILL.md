@@ -10,7 +10,9 @@ description: >
 
 # Scene producers: from an engine's record to a staged scene
 
-**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, prior-rulings, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
+**Look first (`look-first`, owner Oct 27):** before building, fixing, filing or asking anything, run the look-first search (OWNER-DECISIONS, DECISION-REGISTER, LAW, the sitting blocks, docs, the pool, Drive); a found ruling is built and cited, never asked again; a question without the reading line is sent back.
 
 A producer is a read of an event an engine already records, never a new mechanic (AGENTS.md step 0; plan `docs/reports/words-director-plan-2026-10-28.md`, section 3). The director scores the event into a moment, a situation type's cause matches the moment, and the English engine words the scene. Each step below has a check; a step whose check fails stops the wiring.
 
@@ -33,7 +35,7 @@ A producer is a read of an event an engine already records, never a new mechanic
 - Use `counterpart: "some"` or `"none"` for whether someone else is named.
 - Use `causeFacts` (a fact equals a value, names the subject, includes the subject) and `occasion` or `act` for a heard speech.
 - Bind each role to `subject`, `counterpart`, `household`, `kin` or `present`; set `opener`, and `setting` when the place matters.
-- **One record, one scene.** When a circumstance row (`src/director/data/circumstances.json`) already stages the record, do not add a second type for it; delete the twin instead. For example, `eviction-notice` waited on `housing.notice-served` while `notice-home` already staged that record. The twin's purpose arc in `purpose-arcs.json` and its pieces in `data/english/parts/scene-talk.json` go too (name them on the pull request for Story to delete), and the type count in `src/director/director.test.ts` reads the file itself.
+- **One record, one scene.** When a circumstance row (`src/director/data/circumstances.json`) already stages the record, do not add a second type for it; delete the twin instead. For example, `eviction-notice` waited on `housing.notice-served` while `notice-home` already staged that record. The twin's purpose arc in `purpose-arcs.json` and its pieces in `data/english/parts/scene-talk.json` go too (name them on the pull request for Story to delete), and the type count in `tests/src/director/director.test.ts` reads the file itself.
 
 ## 4. Word it
 
@@ -45,7 +47,7 @@ A producer is a read of an event an engine already records, never a new mechanic
   - no year said aloud.
   - In anything spoken: no "must", "talk soon", "see you later", "that's settled", "the doors" or "gaps".
 - Use "they" for a person whose pronouns the record doesn't give.
-- **Only the Story session writes, changes or deletes lines under `data/english/parts/`** (owner, Nov 10: "split by role"). A builder wires the cause and lists each line and piece the scene needs, with the move it serves, on the item's pull request; Story writes them. After a bank change the update is `node --import tsx scripts/dialogue-batch/apply-grades.ts` and then `npm run words:rules` (Nov 9: rules judge every line, and a line that fails is pulled in `data/english/pulled.json`; there is no reach file or odds table to rebuild).
+- **Only the Story session writes, changes or deletes lines under `data/english/parts/`** (owner, Nov 10: "split by role"). A builder wires the cause and lists each line and piece the scene needs, with the move it serves, on the item's pull request; Story writes them. After a bank change the update is `node --import tsx scripts/dialogue-batch/apply-grades.ts` and then `npm run words:rules` (Nov 9: rules judge every line; a line that breaks an enforced rule fails the build and is deleted or changed, never filtered in play (owner, Dec 2); there is no reach file or odds table to rebuild).
 
 ## 5. Prove it in a played world
 
@@ -71,7 +73,7 @@ The recipe, in the order that worked (the rally, the doubt at home and the lobby
 - **Pieces** (Story writes them; this is what its pieces must satisfy, so list the moves you need). The scene-talk and tree tests compose every purpose from a generic fixture, so every purpose needs at least one narration and one ask with no required facts, and at least one reply of each follow move; a tree needs depth 2, so a reply the asker cannot let rest (a deflect) must draw a press.
 - **Narration** may not carry "today", "tonight", "yesterday" or "this ...". A piece key is its move and text, so two pieces with the same words collide even under different facts.
 - **Area and issue words.** Say an area after "with" or "about", never "on" ("safety on our streets"), and never as a verb's subject ("our schools has").
-- **After a bank change** run `apply-grades.ts` and `npm run words:rules`; when main moved a generated file (`data/english/pulled.json`, `part-grades.json`), take main's and regenerate it, never merge it by hand.
+- **After a bank change** run `apply-grades.ts` and `npm run words:rules`; when main moved a generated file (`data/english/awaiting-verdicts.json`, `part-grades.json`), take main's and regenerate it, never merge it by hand.
 - **A threat's cost** (money, an endorsement) is the interest-group engine's to read; until it does, register the stopgap and say so.
 - **Read the PR's own state right before every push to its branch.** A push to a PR that merged a minute earlier is stranded (Nov 8, twice: a floor-debate export that missed #7529's merge, and a first push the desk's own commit bounced). Check merged or open, and pull the desk's commits in, then push.
 

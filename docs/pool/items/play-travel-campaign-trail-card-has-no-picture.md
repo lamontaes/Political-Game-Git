@@ -24,14 +24,14 @@ merged-at: 2026-11-15T22:43:44.445Z
 
 **Cause.** Found in code: src/bench/play.mjs, `campaignParts` builds each campaign's part as `{ filing, contest, trail }` and drops the trail's `pictures`. Travel's `trails` (the `travel` sheet) gives the card no `presentation`, so src/bench/ui/travel-screen.mjs `drawTile` draws no picture.
 
-**Fix.** Carry the doors picture (`pictures.doors`, the street the trail starts on, from src/bench/campaign.ts `trailPictures`) on the part, and give Travel's trail card `presentation.imageUrl` from it. src/bench/campaign-trail.mjs, which every trail browser check opens the trail through, fails when the card has no picture.
+**Fix.** Carry the doors picture (`pictures.doors`, the street the trail starts on, from src/bench/campaign.ts `trailPictures`) on the part, and give Travel's trail card `presentation.imageUrl` from it. tests/support/campaign-trail.mjs, which every trail browser check opens the trail through, fails when the card has no picture.
 
 **Time box.** 1 hour for one Sonnet session.
 
 **Rules.** screen-to-mock: Travel's cards all show a picture of the place, the trail's included, through the one shared tile. One rule, all 56 places: the picture is the trail's own record.
 
-**Done when.** A second session, on main, plays a new life in a drawn place to a filing, opens Travel, and takes a screenshot: the campaign trail's card shows a street, and src/bench/campaign-actions.browser.mjs passes on the bench.
+**Done when.** A second session, on main, plays a new life in a drawn place to a filing, opens Travel, and takes a screenshot: the campaign trail's card shows a street, and tests/src/bench/campaign-actions.browser.mjs passes on the bench.
 
 **Waits on.** Nothing.
 
-**Files.** src/bench/play.mjs, src/bench/campaign-trail.mjs, src/bench/ui/travel-screen.mjs
+**Files.** src/bench/play.mjs, tests/support/campaign-trail.mjs, src/bench/ui/travel-screen.mjs

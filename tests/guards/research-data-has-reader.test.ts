@@ -34,7 +34,7 @@ interface AllowEntry {
 // so the files they read left the waiting list.
 const AWAITING_READER_CEILING = 3;
 /** The same for the files found unread on Oct 16 (see `unreadFound`). */
-const UNREAD_FOUND_CEILING = 32;
+const UNREAD_FOUND_CEILING = 21;
 
 const allowlist = JSON.parse(
   readFileSync(
@@ -145,7 +145,7 @@ describe("research data has a reader", () => {
         .get("data/research/outcome-web/links.json")
         ?.some((reader) => reader.file === "src/core2/outcome-web-model.ts"),
     ).toBe(true);
-    // export-bill-numbering-styles reads the numbering table by its path.
+    // read-bill-numbering-styles reads the numbering table by its path.
     expect(
       readers
         .get("data/research/bill-numbering-starts.json")

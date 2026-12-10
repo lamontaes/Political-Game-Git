@@ -14,10 +14,10 @@ import {
   businessNameContext,
   businessNameStyles,
   fillBusinessName,
-} from "./business-names";
+} from "./opening-outside-market";
 import { stableHash } from "./kernel/ids";
 import { SeededRng } from "./kernel/rng";
-import { drawCanonicalNameForGender } from "./person-names";
+import { drawCanonicalNameForGender } from "./person-invented-age";
 import {
   coreStateKeyOfPlaceholderId,
   corePlaceByJurisdictionId,
@@ -131,7 +131,7 @@ export function elsewhereEmployerId(
   const kinds = BY_EDUCATION[String(level)] ?? BY_EDUCATION[FALLBACK_LEVEL]!;
   // Of the kinds common for their schooling, weighted by how many jobs the
   // place has in each (the sourced county mix, moved by this world's offset).
-  const jobs = townWorkplaceWeights(placeId as never, core.seed);
+  const jobs = townWorkplaceWeights(placeId as never, core);
   const draw = `${core.seed}:elsewhere-employer:${person.id}:${placeId}:${nth}`;
   // A place with none of those kinds is read from all its private employers.
   const kind =

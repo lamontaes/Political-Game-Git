@@ -1,0 +1,35 @@
+{
+  "id": "the-losing-side-says-it-went-as-feared",
+  "kind": "consequence",
+  "summary": "After {item} passes over their objection, the people who opposed it say it went the way they feared and say what they expect it to cost.",
+  "realLife": "Store owners affected by the Kansas City liquor-bottle ban said they were disappointed, that it would not solve the area's problems and that it could cut their sales sharply. In League City, opponents of the book review ordinance said they were frustrated that the council had ignored the residents who showed up.",
+  "sources": [
+    "https://www.kshb.com/news/local-news/kcmo-city-council-passes-ordinance-to-ban-sales-of-single-shot-liquor-bottles-in-certain-neighborhoods",
+    "https://communityimpact.com/bay-area/government/opponents-of-league-city-book-review-committee-plan-to-continue-fight/"
+  ],
+  "fits": ["news", "journal", "campaign", "home", "office", "work-community"],
+  "slots": ["{item}", "{person}", "{reason-against}"],
+  "gates": ["The item has been decided against the person's stand."],
+  "weights": [
+    "Whether the item hits the person's work or money",
+    "Whether the person spoke at the hearing",
+    "Whether they blame the player or the body"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A decided item, each person's stand and the reason against it on record carry it; the person speaks after the outcome and the loss to their own work or money is the reason.",
+  "turns": [
+    {
+      "turn": "sorry-it-passed",
+      "what": "The person says they are sorry it is done and names the harm they expect.",
+      "pulledBy": "The reason against touches their own work or money.",
+      "writesBack": "A grieved-with-outcome note and a named expected harm they can bring up later."
+    },
+    {
+      "turn": "feared-and-it-did-not-come",
+      "what": "The thing they feared did not come, and they say so with some surprise.",
+      "pulledBy": "Later records show the harm did not appear.",
+      "writesBack": "The feared-harm note is closed; their view of the body softens."
+    }
+  ]
+}

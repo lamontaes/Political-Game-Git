@@ -46,7 +46,7 @@ import {
   addressPoints,
   type AddressPoint,
 } from "./opening-facts";
-import { OPENING_ADDRESS_EVENT, macroMonths } from "./opening-story";
+import { isPresidentAddress, macroMonths } from "./opening-story";
 import { stableHash } from "../core2/kernel/ids";
 import { CALIBRATION, type CalibrationTable } from "../english/calibration";
 import {
@@ -65,6 +65,7 @@ import {
   acceptSubjects,
   belongsToPair,
   storyTie,
+  type ActMemo,
   type SubjectTie,
 } from "./subject-tie";
 import {
@@ -100,6 +101,7 @@ import {
   bringItUp,
   changesKnownTo,
   resultsKnownTo,
+  tellStorySaid,
 } from "./bring-it-up";
 import { raceMargin } from "./race-margin";
 import {
@@ -129,6 +131,8 @@ import { questionSubject } from "../english/policy-names";
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionNumber,
+  questionPlainWords,
   questionSaid,
   questionSide,
   questionTo,
@@ -223,7 +227,7 @@ import {
 } from "./sitting";
 import WEEKDAYS from "./data/weekdays.json" with { type: "json" };
 import { workSpansOnDateV1 } from "../core2/work-spans-v1";
-import { directorStopgap, WORDS_STOPGAP_HITS } from "./stopgaps";
+import { stopgap, WORDS_STOPGAP_HITS } from "../core2/stopgaps";
 import {
   clockSaid,
   daysSaid,
@@ -278,6 +282,7 @@ import {
 } from "./promise-talk";
 import { answerVeto, vetoOfRaised, vetoSubject } from "./veto-talk";
 import {
+  learnFromStory,
   learnView,
   learnViewQuestion,
   stanceRecordId,
@@ -367,6 +372,7 @@ type Facts = Record<string, Fact>;
 
 export { replyMoveOf };
 export { composedHomeLine as composedLine };
+export { withOnceSaid } from "./talk-words";
 
 /** Something real to talk about, from the speaker's records. */
 export interface Subject {
@@ -1725,7 +1731,9 @@ function rentDue(
 ): Subject | null {
   // The lease a household signed when the world was made, by its id; one
   // signed after a move is not read (a registered stopgap).
-  directorStopgap("SG-DIRECTOR-rent-talk-first-lease", WORDS_STOPGAP_HITS);
+  stopgap("SG-DIRECTOR-rent-talk-first-lease", {
+    stopgapHits: WORDS_STOPGAP_HITS,
+  });
   const lease = core.finance.contracts.get(`lease:${speaker.householdId}`) as
     (FinanceContractInput & { endedAt?: string }) | undefined;
   if (!lease || lease.endedAt || !lease.payerIds.includes(speaker.id))
@@ -2384,7 +2392,9 @@ function governmentNews(
     }`;
     if (heardRows.some((heard) => heard.key === `${HEARD_SUBJECT}${id}`))
       continue;
-    directorStopgap("SG-DIRECTOR-town-change-reach-unread", WORDS_STOPGAP_HITS);
+    stopgap("SG-DIRECTOR-town-change-reach-unread", {
+      stopgapHits: WORDS_STOPGAP_HITS,
+    });
     return {
       id,
       kind: "government-news",
@@ -2480,6 +2490,8 @@ function printedHeard(
 ): Subject | null {
   if (!director?.storyWords || !core.modules.has(NEWS_MODULE_ID)) return null;
   const since = addDays(makeIsoDate(core.date), -recentDays());
+  // The two people's recorded acts are read once for the stories walked here.
+  const acts: ActMemo = new Map();
   for (const story of storiesHeard(coreAPI(core), speakerId, since)) {
     const subject = printedSubject(
       core,
@@ -2488,6 +2500,7 @@ function printedHeard(
       speakerId,
       listenerId,
       refused,
+      acts,
     );
     if (!subject) continue;
     // A story with no tie to the pair is passed over for the next one.
@@ -2580,6 +2593,8 @@ function printedSubject(
   // Told each subject the tie rule refused; the story's words are written for
   // it too, so the trace's row cites what they cite.
   refused?: (subject: Subject) => void,
+  // The tie rule's reads of the two people, kept across the stories one talk walks.
+  acts?: ActMemo,
 ): Subject | null {
   if (story.kind !== PRINTED_STORY) return null;
   // A child tells no policy story with a side (stands, conversation-rules.json).
@@ -2627,7 +2642,7 @@ function printedSubject(
     const stake = newsStake(core, tellerId, { news });
     if (stake.reason !== "stance") return null;
     // Raised only where the story is tied to the speaker or the hearer.
-    const tie = storyTie(core, story, tellerId, listenerId);
+    const tie = storyTie(core, story, tellerId, listenerId, acts);
     const sponsor = storySponsor(core, story);
     // Told by its question, never by its headline: the story's words are
     // only cited when the paper has them. Writing them is the costly step, so
@@ -3513,6 +3528,17 @@ export function subjectsBetween(
                 text: questionSaid(top.question) ?? top.about,
                 sourceRecordIds: [top.recordId],
               },
+              // Each side's own reason in plain words, so a housemate's
+              // stand need not say the record's name (the CTO, 18:49Z,
+              // 7141204837 on #10377; questionPlainWords).
+              ...Object.fromEntries(
+                Object.entries(questionPlainWords(top.question))
+                  .filter(([key]) => key.startsWith("reason-"))
+                  .map(([key, text]) => [
+                    key,
+                    { text, sourceRecordIds: [top.recordId] },
+                  ]),
+              ),
               [`side-${top.side}`]: {
                 text: "yes",
                 sourceRecordIds: [top.recordId],
@@ -3763,7 +3789,7 @@ function pointArea(point: AddressPoint): "work" | "money" | null {
 }
 
 /** The knowledge key a person keeps of what the player said to them on one of the address's questions. */
-const pointKey = (playerId: PersonId, question: string) =>
+export const pointKey = (playerId: PersonId, question: string) =>
   `talk:${playerId}:address-point:${question}`;
 
 /** An employer as a person says it, through the said-as reader: never the market outside the town, a treasury as its government. */
@@ -3991,6 +4017,16 @@ function pointSubject(
   const who = [eventId, ...president.sourceRecordIds];
   const facts: Facts = {
     about: { text: pick.point.about, sourceRecordIds: said },
+    // Whether the question's name is one thing or several, for a verb that
+    // agrees with {about}.
+    ...(pick.point.question
+      ? {
+          [`about-${questionNumber(pick.point.question)}`]: {
+            text: "yes",
+            sourceRecordIds: [`question:${pick.point.question}`],
+          },
+        }
+      : {}),
     said: {
       text:
         (pick.point.kind === "policy"
@@ -3998,6 +4034,16 @@ function pointSubject(
           : null) ?? pick.point.about,
       sourceRecordIds: said,
     },
+    // The question's plain words beside its name: what the side for it
+    // would do and each side's own reason, for a reaction said in feeling
+    // and plain words (the owner, Nov 24; questionPlainWords).
+    ...(pick.point.kind === "policy" && pick.point.question
+      ? Object.fromEntries(
+          Object.entries(questionPlainWords(pick.point.question))
+            .filter(([key]) => key !== "said" && key !== "to")
+            .map(([key, text]) => [key, { text, sourceRecordIds: said }]),
+        )
+      : {}),
     president: {
       text: personSlot(president.id, "subject"),
       sourceRecordIds: who,
@@ -4042,6 +4088,10 @@ function pointSubject(
   facts.decider = { text: saidAsData.deciders.federal, sourceRecordIds: said };
   mark(`${pick.point.kind}-point`, said);
   if (pick.point.stance) mark(`president-${pick.point.stance}`, said);
+  // A law already in force is kept or undone, never passed (pre-grade, Nov
+  // 24: the speech defended the higher minimum wage and the housemate said
+  // it was about time somebody tried to raise it).
+  if (pick.point.inForce) mark("law-in-force", said);
   mark(`stand-${pick.stand}`, [...said, ...pick.reasonIds, speakerId]);
   if (pick.reason === "work") {
     mark("why-work", pick.reasonIds);
@@ -5778,7 +5828,7 @@ function mainTopic(
       storiesHeard(coreAPI(core as CoreState), holderId).some(
         (row) =>
           row.id === subject.aboutId &&
-          row.facts.recordKind === OPENING_ADDRESS_EVENT,
+          isPresidentAddress(row.facts.recordKind),
       )
     )
       return;
@@ -5942,8 +5992,7 @@ function raiseBroughtNews(
     !!toldStory &&
     watchedTogether(core, playerId, otherId) &&
     storiesHeard(coreAPI(core), otherId).some(
-      (row) =>
-        row.id === toldStory && row.facts.recordKind === OPENING_ADDRESS_EVENT,
+      (row) => row.id === toldStory && isPresidentAddress(row.facts.recordKind),
     );
   // The speaker's own hard news (an eviction, a lost job, a death) leads
   // their talk, so the newest change they know of is not brought up ahead of
@@ -6228,6 +6277,30 @@ function openConversationNow(
   // The leading subject first; when it cannot be said (no wording fits its
   // facts), where they stand, if they would say it, rather than nothing.
   const opened = raisedBrought || (main ? open(main) : false);
+  // A printed story the talk opened on is told to the player as news said, as the newest change is
+  // (the story's own record, no blame). A room only looked at tells nothing.
+  if (
+    opened &&
+    main &&
+    !raisedBrought &&
+    !conversation.look &&
+    main.subject.kind === "news" &&
+    main.subject.id.startsWith("news:")
+  ) {
+    const said = conversation.lines.some(
+      (line) =>
+        line.speakerId === otherId && line.subjectId.endsWith(main.subject.id),
+    );
+    const toldEventId = said
+      ? tellStorySaid(
+          core as CoreState,
+          otherId,
+          playerId,
+          main.subject.id.slice("news:".length),
+        )
+      : null;
+    if (toldEventId) conversation.recorded.push(toldEventId);
+  }
   // A scene's talk keeps to its occasion: if nothing can be said about it,
   // the talk doesn't turn to small talk instead.
   if (
@@ -8757,6 +8830,11 @@ export function beliefsOf(api: CoreAPI, personId: PersonId): Belief[] {
  */
 export const beliefsModule: CoreModule = {
   id: BELIEFS_MODULE_ID,
+  // A story the person heard in which someone took a public stand tells the
+  // player where that someone stands (view-learned.ts).
+  onStoryHeard(api, personId, story) {
+    learnFromStory(api, personId as PersonId, story as Story);
+  },
   state: {
     schemaVersion: one,
     tables: { beliefs: { indexes: { byHearer: { fields: ["hearerId"] } } } },

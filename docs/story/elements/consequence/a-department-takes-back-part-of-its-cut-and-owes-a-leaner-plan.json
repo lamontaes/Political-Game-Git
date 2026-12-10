@@ -1,0 +1,31 @@
+{
+  "id": "a-department-takes-back-part-of-its-cut-and-owes-a-leaner-plan",
+  "kind": "consequence",
+  "summary": "A department head accepts a partial restoration and says what they will do with less, with a plan promised for later.",
+  "realLife": "Councils put back some of the positions or firefighters proposed for cutting, not all of them, leaving departments to run on the smaller restoration.",
+  "sources": [
+    "https://www.paloaltoonline.com/palo-alto-city/2025/09/09/council-scales-back-position-cuts-as-it-approves-6m-budget-reduction/",
+    "https://www.firehouse.com/safety-health/news/11122559/fort-worth-reinstates-12-firefighters-six-code-officers"
+  ],
+  "fits": ["office", "news", "work-community"],
+  "slots": ["{line}", "{department}"],
+  "gates": ["A cut has been partly restored."],
+  "weights": ["How much came back", "How hard the department fought"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the department's accepted-with-plan note on the budget record, read at the next budget talk.",
+  "turns": [
+    {
+      "turn": "plan-delivered",
+      "what": "The department brings the leaner plan on time.",
+      "pulledBy": "A cooperative head.",
+      "writesBack": "The line holds at its new level and trust rises."
+    },
+    {
+      "turn": "plan-missed",
+      "what": "The plan never arrives.",
+      "pulledBy": "A head who thinks the cut was wrong.",
+      "writesBack": "The keeper raises the cut again next year."
+    }
+  ]
+}

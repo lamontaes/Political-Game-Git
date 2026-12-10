@@ -1,8 +1,9 @@
 /**
  * The town's public school district as an employer (closes the core side of
- * SG-GOV-REACH-B-public-school-staff). Its teachers come from the generated
- * town: school-age children times the public share, over the pupil-teacher
- * ratio, taken from the workers the opening couldn't place (jobless adults of
+ * SG-GOV-REACH-B-public-school-staff). Its teachers are what the generated
+ * town's own pay keeps (its residents' day's pay at the strength by which
+ * public school pay follows a place's earnings, over a teacher's day's pay),
+ * taken from the workers the opening couldn't place (jobless adults of
  * working age, in seeded order; seeded generation of who exists). Each new job
  * copies a recorded teacher's job, timetable and pay calendar (occupation, OEWS
  * pay and school-day hours), and the district copies the town's police
@@ -22,7 +23,7 @@ import type {
   OrganizationInput,
   WorkCommitmentInput,
 } from "./types";
-import type { WorkPayrollCalendarInput } from "./work-pay-period";
+import type { WorkPayrollCalendarInput } from "./modules/business";
 import { outsideLaborForce } from "./gov-rules/place-population";
 
 export interface PublicSchoolDistrictReceipt {
@@ -30,6 +31,10 @@ export interface PublicSchoolDistrictReceipt {
   schoolAgeChildren: number;
   teachers: number;
   unplacedWorkers: number;
+  /** The town's residents' day's pay the district's teachers are paid from. */
+  townEarningsDailyMinor: number;
+  /** The teachers that pay keeps, before the workers the opening couldn't place and the town's children limit them. */
+  teachersPaid: number;
 }
 
 const has = (row: { classification?: string }, prefix: string) =>
@@ -124,8 +129,25 @@ export function withPublicSchoolDistrict(input: CoreInput): {
     : NaN;
   const employed = new Set(input.jobs.map((job) => job.personId)).size;
   const unplaced = Number.isFinite(target) ? Math.max(0, target - employed) : 0;
+  // The teachers the district can pay: its people's own pay (each job's day's
+  // pay, the town's residents' jobs) at the strength by which a place's
+  // public school pay follows its earnings, over a teacher's day's pay. The
+  // pupils each teacher has are then the world's: its children less those
+  // their families send to private school.
+  // The town's earnings: its residents' jobs at their day's pay, as many as
+  // the opening's employment holds (the workers it couldn't place yet earn
+  // what the placed ones do).
+  const townIds = new Set(townPeople.map((person) => person.id));
+  const townJobs = input.jobs.filter((job) => townIds.has(job.personId));
+  const meanDay = townJobs.length
+    ? townJobs.reduce((sum, job) => sum + job.wageDailyMinor, 0) /
+      townJobs.length
+    : 0;
+  const earnings =
+    meanDay * Math.max(townJobs.length, Number.isFinite(target) ? target : 0);
   const wanted = Math.round(
-    (children * p("openingPublicSchoolShare")) / p("openingPupilTeacherRatio"),
+    (earnings * p("publicTeacherPayPerEarningsDollar")) /
+      Math.max(1, template.wageDailyMinor),
   );
   const working = new Set(input.jobs.map((job) => job.personId));
   const candidates = townPeople
@@ -144,7 +166,9 @@ export function withPublicSchoolDistrict(input: CoreInput): {
         stableHash(`${data.version}:${input.seed}:${b.id}`),
       ),
     );
-  const teachers = candidates.slice(0, Math.min(wanted, unplaced));
+  // A district hires no more teachers than it has children to teach, so a
+  // town the records show with no school-age children hires none.
+  const teachers = candidates.slice(0, Math.min(wanted, unplaced, children));
   const townName = (input.placeMetadata?.placeName ?? "").split(",")[0]!.trim();
   const organizationId = `organization:public-schools:${town}`;
   const {
@@ -169,7 +193,7 @@ export function withPublicSchoolDistrict(input: CoreInput): {
       tag: "ESTIMATED",
       asOf: start,
       citation: data.citation,
-      estimatedFrom: `${children} generated children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} × public share ${p("openingPublicSchoolShare")} / pupil-teacher ratio ${p("openingPupilTeacherRatio")} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place. Record shape copied from ${police.id}.`,
+      estimatedFrom: `The town's residents' day's pay $${Math.round(earnings / p("minorPerDollar"))} × ${p("publicTeacherPayPerEarningsDollar")} public school pay per dollar earned / a teacher's day's pay $${Math.round(template.wageDailyMinor / p("minorPerDollar"))} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place and to its ${children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")}. Record shape copied from ${police.id}.`,
     },
   };
   const jobs: JobInput[] = [];
@@ -223,6 +247,8 @@ export function withPublicSchoolDistrict(input: CoreInput): {
       schoolAgeChildren: children,
       teachers: teachers.length,
       unplacedWorkers: Math.round(unplaced),
+      townEarningsDailyMinor: Math.round(earnings),
+      teachersPaid: wanted,
     },
   };
 }

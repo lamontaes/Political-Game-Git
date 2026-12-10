@@ -19,7 +19,7 @@ claimed-at: 2026-10-30T02:05:24.991Z
 
 **Rules.** Screen to mock: the screen follows the Nov 5 menu look and the shared kit parts (plate, fact plates, member card, pager), never a one-off renderer. No hand-written player text: what you are like stays in plain sentences from the English engine, never trait names (owner, Oct 27), and every label comes from the controls words. Replace, never layer: the old name-button household and grid sections are deleted.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, Who you are shows the player's figure in its frame for a life started from Advanced as well as the creator, the small plates, the household as face cards that open each person's card, and the views as plates, with nothing scrolling; the character browser check passes; screenshots beside the mock land in `docs/play-first/shots/play-menus-who-to-mock/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, Who you are shows the player's figure in its frame for a life started from Advanced as well as the creator, the small plates, the household as face cards that open each person's card, and the views as plates, with nothing scrolling; the character browser check passes; screenshots beside the mock land in `docs/play-first/shots/play-menus-who-to-mock/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 

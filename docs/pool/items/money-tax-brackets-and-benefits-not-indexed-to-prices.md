@@ -32,12 +32,12 @@ merged-at: 2026-11-12T21:51:21.479Z
 
 **Rules.** One model, two tiers: the fix is one change in the shared rule so the town and every state's cells get it alike. Simulate it, don't ask (owner, Oct 24): indexing is a mechanic real law has, built from research with no question to the owner. The law decides, not a typed number: whether a schedule is indexed, and to what, is read from the law row's terms.
 
-**Done when.** A test in src/core2/tax-withholding.test.ts shows a schedule whose law row says it is indexed takes the same share of a paycheck after prices and pay both double, and one that says it is not takes more. A second session, not the builder, plays twenty years in dev mode in a drawn place on a seed nobody chose and reads the federal ledger on the Metrics tab: its yearly balance as a share of what the country sells does not climb year after year unless a law changed.
+**Done when.** A test in tests/src/core2/tax-withholding.test.ts shows a schedule whose law row says it is indexed takes the same share of a paycheck after prices and pay both double, and one that says it is not takes more. A second session, not the builder, plays twenty years in dev mode in a drawn place on a seed nobody chose and reads the federal ledger on the Metrics tab: its yearly balance as a share of what the country sells does not climb year after year unless a law changed.
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/tax-withholding.ts, src/core2/tax-withholding.test.ts, src/core2/data/laws/starting-law.json, src/core2/country-law.ts, src/core2/country-model.ts
+**Files.** src/core2/tax-withholding.ts, tests/src/core2/tax-withholding.test.ts, src/core2/country-law.ts, src/core2/country-model.ts
 
-**Notes.** Which states index their brackets is a research question for the starting law (kind research may be split out). Retirement income and other aid in the tier already keep up with prices.
+**Notes.** Which states index their brackets is a research question for the starting law (kind research may be split out). Retirement income and other aid in the tier already keep up with prices. Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` (removed) was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 Claimed by next for opus-5251 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 06:18 UTC) on branch claude/pool-money-tax-brackets-and-benefits-not-indexed-to-prices.

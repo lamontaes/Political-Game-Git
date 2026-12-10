@@ -5,6 +5,7 @@ import type { CoreState } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { openContests, filingOfficeFor } from "../core2/modules/elections";
 import { reachedSteps } from "./reached";
+import features from "../../docs/roadmap/features.json" with { type: "json" };
 
 // M0's entry age is an exhibit-selection criterion, not a simulation rule.
 const ENTRY_AGE = 18; // docs/roadmap/features.json, M0-05 and M0-06.
@@ -45,6 +46,23 @@ const missingWorld = [
   ["Other places", "coarse other-place world module", [], null],
 ] as const;
 
+/**
+ * The specs the suite runs for a golden-path step (docs/roadmap/features.json: each row names the step it
+ * proves in `golden_path`), so the panel's steps and the suite's list are one list. "all" rows span the path.
+ */
+function specsFor(step: number | "all") {
+  return (
+    features.features as {
+      id: string;
+      title: string;
+      golden_path?: string;
+      passes: boolean;
+    }[]
+  )
+    .filter((row) => String(row.golden_path) === String(step))
+    .map((row) => ({ id: row.id, title: row.title, passes: row.passes }));
+}
+
 /** A read-only projection. Opening history is never evidence of a played step. */
 // The module that runs each later step (OPUS-GOV and OPUS-PEOPLE).
 const STEP_MODULES: Record<number, string> = {
@@ -65,26 +83,25 @@ export function benchProgress(
 ) {
   const reached = playerId ? reachedSteps(core, playerId) : [];
   const ids = [...(core.peopleByPlace.get(placeId) ?? [])].sort();
+  const ageOf = (person: { birthDate: string }) =>
+    ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date));
+  // Step 1 is a life at the entry age. A new game starts a player as an adult,
+  // 18 or the age they pick (owner, Nov 16), so a town whose opening holds
+  // nobody aged 17 or 18 still has the life: the youngest adults stand in.
+  // An actual upcoming birthday remains reachable through the calendar.
   const entrants = ids
     .map((id) => core.people.get(id)!)
-    .filter(
-      (person) =>
-        person.alive &&
-        [ENTRY_AGE - 1, ENTRY_AGE].includes(
-          ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date)),
-        ),
-    );
-  // The core-only opening has 17-year-olds and adults starting at 19.
-  // An actual upcoming birthday remains reachable through the calendar.
-  entrants.sort(
-    (a, b) =>
-      ageOnDate(makeIsoDate(b.birthDate), makeIsoDate(core.date)) -
-      ageOnDate(makeIsoDate(a.birthDate), makeIsoDate(core.date)),
-  );
+    .filter((person) => person.alive && ageOf(person) >= ENTRY_AGE - 1);
+  // 18 first, then 17, then 19 and up from the youngest; ties by id.
+  const rank = (person: { birthDate: string }) => {
+    const age = ageOf(person);
+    return age === ENTRY_AGE ? 0 : age < ENTRY_AGE ? 0.5 : age - ENTRY_AGE;
+  };
+  entrants.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
   // A played life enters as its player, at the age the opening gave them
   // (owner, Nov 16: "18, unless you pick another age"; in a town with nobody
   // that age the nearest stands in, world.ts `entrantChoice`). Without a
-  // player, the town's own 17- and 18-year-olds are searched.
+  // player, the town's own youngest adults are searched.
   const player = playerId ? core.people.get(playerId) : undefined;
   if (player?.alive) {
     entrants.splice(0, entrants.length, player);
@@ -185,6 +202,7 @@ export function benchProgress(
     steps: [
       {
         step: 1,
+        specs: specsFor(1),
         label: "Turn 18",
         status: entryEvidence ? "reachable now" : "not in the new core yet",
         missingModule: entryEvidence
@@ -194,6 +212,7 @@ export function benchProgress(
       },
       {
         step: 2,
+        specs: specsFor(2),
         label: "Meet people",
         status: contactEvidence ? "reachable now" : "not in the new core yet",
         missingModule: contactEvidence
@@ -203,10 +222,12 @@ export function benchProgress(
       },
       ...missingSteps.map(([label, missingModule], index) => {
         const step = index + 3;
+        const specs = specsFor(step);
         const played = reached.find((row) => row.step === step);
         if (played)
           return {
             step,
+            specs,
             label,
             status: "reached",
             missingModule: null,
@@ -215,6 +236,7 @@ export function benchProgress(
         if (step === 3 && filingEvidence)
           return {
             step,
+            specs,
             label,
             status: "reachable now",
             missingModule: null,
@@ -224,6 +246,7 @@ export function benchProgress(
         if (moduleId && core.modules.has(moduleId))
           return {
             step,
+            specs,
             label,
             status: "reachable now",
             missingModule: null,
@@ -231,6 +254,7 @@ export function benchProgress(
           };
         return {
           step,
+          specs,
           label,
           status: "not in the new core yet",
           missingModule,
@@ -238,6 +262,7 @@ export function benchProgress(
         };
       }),
     ],
+    wholePathSpecs: specsFor("all"),
     world: missingWorld.map(([label, missingModule, modules, still]) => {
       const running = modules.filter((id) => core.modules.has(id));
       return running.length === 0

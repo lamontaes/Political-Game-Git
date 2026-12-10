@@ -11,7 +11,7 @@ What the acceptance covers:
 - Outcomes kept out of the drafting controls.
 - The wheel is navigation only.
 
-The 222-law research in `data/research/bill-samples/` decides which drill-downs, sections and operations appear (what recurs, not every detail) and supplies wording patterns for the English engine's legislative text. Build it into the bill paper (`docs/packages/M3-legislating.md`).
+The 222-law research in `data/research/bill-samples/` decides which drill-downs, sections and operations appear (what recurs, not every detail) and supplies wording patterns for the English engine's legislative text. Build it into the bill paper (`docs/packages/M3-legislating.md` (removed)).
 
 The text below is the proposal as accepted. Its "for owner review" status lines predate the acceptance.
 

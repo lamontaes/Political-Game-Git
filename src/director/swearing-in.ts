@@ -15,12 +15,23 @@ import {
   OFFICES_MODULE_ID,
   TERM_HELD,
   type TermRow,
+  officeById,
+  officeSeats,
+  officesInJurisdiction,
+  seatById,
+  servingTermsOnSeat,
+  termById,
 } from "../core2/modules/offices";
 import { historyOf } from "../core2/past";
 import { memberKey } from "../core2/modules/legislature";
 import { P } from "../core2/parameters";
 import data from "./data/swearing-in.json" with { type: "json" };
 import { headsExecutive } from "../core2/offices-executives";
+import { governmentUnit } from "../core2/reference/government-units";
+
+/** The nation's own jurisdiction, and the prefix of a state's (`US-OH`), as the offices engine keys them. */
+const NATION_JURISDICTION = "US";
+const STATE_JURISDICTION_PREFIX = "US-";
 
 /** The record the offices engine writes when it seats someone. */
 export const TOOK_OFFICE = "took-office";
@@ -51,6 +62,13 @@ export interface SwornOffice {
   readonly jurisdiction: string;
   readonly date: string;
   readonly placeId: string;
+  /**
+   * The state the office belongs to, by its postal code ("OH"): a state's or a
+   * state's federal seat by its own jurisdiction, a city's or county's by the
+   * government's row. Null for the presidency and the vice presidency, whose
+   * office belongs to no one state.
+   */
+  readonly stateUsps: string | null;
   /** The contest or race the winner won, where the record cites one. */
   readonly resultId: string | undefined;
   /** Whether the office gives an address when its holder is sworn in. */
@@ -69,6 +87,14 @@ export function titleInSentence(title: string): string {
     : title;
 }
 
+/** The postal code of the state an office's jurisdiction lies in, or null for the nation's own. */
+function stateUspsOf(jurisdiction: string): string | null {
+  if (jurisdiction === NATION_JURISDICTION) return null;
+  if (jurisdiction.startsWith(STATE_JURISDICTION_PREFIX))
+    return jurisdiction.slice(STATE_JURISDICTION_PREFIX.length);
+  return governmentUnit(jurisdiction)?.stateUsps ?? null;
+}
+
 export function swornOffice(
   core: Readonly<CoreState>,
   causeId: string,
@@ -78,12 +104,10 @@ export function swornOffice(
   if (record?.kind !== TOOK_OFFICE || !seatId) return null;
   const api = coreAPI(core as CoreState);
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const seat = offices.table("seats").get(seatId) as unknown as
+  const seat = seatById(api, seatId) as unknown as
     { readonly officeId: string } | undefined;
   const office = seat
-    ? (offices.table("offices").get(seat.officeId) as unknown as
-        OfficeRow | undefined)
+    ? (officeById(api, seat.officeId) as unknown as OfficeRow | undefined)
     : undefined;
   if (!office) return null;
   return {
@@ -93,6 +117,7 @@ export function swornOffice(
     title: office.title,
     level: office.level,
     jurisdiction: office.jurisdiction,
+    stateUsps: stateUspsOf(office.jurisdiction),
     date: record.date,
     placeId: record.placeId,
     resultId: record.facts?.resultId,
@@ -118,9 +143,7 @@ export function outgoingHolder(
   sworn: SwornOffice,
   subjectId: string,
 ): PersonId | null {
-  const terms = coreAPI(core as CoreState)
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms");
+  const api = coreAPI(core as CoreState);
   // The seat's terms as its history tells them, the one that ended that day
   // opened by its id.
   const left = historyOf(
@@ -133,7 +156,7 @@ export function outgoingHolder(
         event.facts?.status === "ended" && event.facts?.endDate === sworn.date,
     )
     .flatMap((event) => {
-      const term = terms.get(event.id) as unknown as TermRow | undefined;
+      const term = termById(api, event.id) as unknown as TermRow | undefined;
       return term ? [memberKey(term)] : [];
     })
     .sort();
@@ -155,18 +178,19 @@ export function colleagues(
   const sworn = swornOffice(core, moment.causeId);
   if (!sworn) return [];
   const api = coreAPI(core as CoreState);
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const pick = living(core, moment.personId);
   const bySize = new Map<number, PersonId[]>();
-  for (const office of offices
-    .table("offices")
-    .query("byJurisdiction", [sworn.jurisdiction]) as unknown as OfficeRow[])
-    for (const seat of offices
-      .table("seats")
-      .query("byOffice", [office.id]) as unknown as { id: string }[])
-      for (const term of offices
-        .table("terms")
-        .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[]) {
+  for (const office of officesInJurisdiction(
+    api,
+    sworn.jurisdiction,
+  ) as unknown as OfficeRow[])
+    for (const seat of officeSeats(api, office.id) as unknown as {
+      id: string;
+    }[])
+      for (const term of servingTermsOnSeat(
+        api,
+        seat.id,
+      ) as unknown as TermRow[]) {
         const [id] = pick(memberKey(term));
         if (!id || taken.has(id)) continue;
         bySize.set(office.seats, [...(bySize.get(office.seats) ?? []), id]);

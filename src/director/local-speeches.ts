@@ -2,18 +2,19 @@
  * A council or board member's floor speech on the measure before their body,
  * and a local candidate's campaign speech (words builder, Nov 12: "a council
  * member's speech ... all through planSpeech"). Both are planned by the one
- * outline planner (speech-outline.ts) from their rows in speech-outlines.json
- * (`floor`, `campaign`), as the President's, a governor's and a mayor's
- * addresses are: the speaker is a full person whose views come from the one
- * stance engine (campaign-stances.ts), the questions are the ones their body
- * decides, and the English engine writes every sentence
- * (data/english/parts/opening-speech.json, subjects `floor-speech` and
- * `campaign-speech`). This file says only who speaks, about what, and to whom.
+ * planner of record (speech-outline.ts) from their rows in speech-outlines.json
+ * (`floor-speech`, `campaign-speech`), as the President's, a governor's and a
+ * mayor's addresses are: the speaker is a full person whose views come from
+ * the one stance engine (campaign-stances.ts), the questions are the ones
+ * their body decides, and the one outline planner tells every sentence from
+ * the kind's row in data/english/outlines.json (address-telling.ts). This
+ * file says only who speaks, about what, and to whom.
  */
 import { coreAPI } from "../core2/state";
 import { P } from "../core2/parameters";
 import type { CoreState, PersonId } from "../core2/types";
 import { townSeats } from "../core2/modules/offices";
+import type { EntityId } from "../core2/kernel/brands";
 import { billOf } from "../core2/modules/legislature";
 import {
   ELECTIONS_MODULE_ID,
@@ -29,15 +30,21 @@ import {
 } from "../core2/modules/campaigns";
 import { presidingOfficer } from "../core2/modules/legislature";
 import { officeWords } from "../english/said-as";
-import { composeBlocks, type OpeningSentence } from "./opening-story";
+import type { OpeningSentence } from "./opening-story";
 import {
   fact,
   planSpeech,
-  type Block,
+  type OutlineSpeaker,
   type PlannedPoint,
+  type SpeechPlan,
 } from "./speech-outline";
+import {
+  tellingOfPlan,
+  toldSentences,
+  type AddressTelling,
+} from "./address-telling";
 import { localSpeaker } from "./local-address";
-import { markWordsStopgap } from "./stopgaps";
+import { markWordsStopgap } from "../core2/stopgaps";
 
 export interface LocalSpeech {
   readonly kind: "floor" | "campaign";
@@ -63,17 +70,17 @@ function officeSaid(office: TownOffice): string {
   );
 }
 
+/** A speech as told from its telling; null when it has nothing to ask or a required section cannot be said. */
 function spoken(
   core: CoreState,
   kind: LocalSpeech["kind"],
   speakerId: PersonId,
-  plan: ReturnType<typeof planSpeech>,
-  blocks: readonly Block[],
+  telling: AddressTelling,
 ): LocalSpeech | null {
-  const speaker = core.people.get(speakerId);
+  const { plan } = telling;
   // A speech with nothing to say is not given.
-  if (!speaker || !plan.asks.length) return null;
-  const sentences = composeBlocks(core, speaker, [...blocks]);
+  if (!core.people.has(speakerId) || !plan.asks.length) return null;
+  const sentences = toldSentences(telling);
   if (!sentences?.length) return null;
   return {
     kind,
@@ -125,7 +132,7 @@ export function composeFloorSpeech(
       ? core.people.get(presidingId as PersonId)
       : undefined;
   const title = officeWords(`${office.kind}:presiding`)?.before;
-  const plan = planSpeech(core, "floor", {
+  const speaker: OutlineSpeaker = {
     person: core.people.get(memberId)!,
     jurisdiction: office.jurisdiction,
     serviceStart: member.holder.serviceStart ?? member.holder.startDate,
@@ -133,38 +140,49 @@ export function composeFloorSpeech(
       ...localSpeaker(core, member.holder, office, officeSaid(office)),
       questions,
     },
-  });
-  const blocks = plan.blocks.map((block) =>
-    presiding && title
-      ? {
-          ...block,
-          facts: {
-            ...block.facts,
-            presiding: fact(
-              `${title} ${presiding.familyName}`,
-              presidingId!,
-              office.id,
-            ),
-          },
-        }
-      : block,
+  };
+  const telling = tellingOfPlan(
+    core,
+    "floor-speech",
+    speaker,
+    planSpeech(core, "floor-speech", speaker),
+    `floor-debate:${bill.id}:${office.id}`,
   );
-  return spoken(core, "floor", memberId, plan, blocks);
+  // The member speaks to whoever presides, by the post's title and family
+  // name ("Mayor Ortiz"), where someone else holds the chair.
+  const presidingFact: Record<string, ReturnType<typeof fact>> = presiding &&
+  title
+    ? {
+        presiding: fact(
+          `${title} ${presiding.familyName}`,
+          presidingId!,
+          office.id,
+        ),
+      }
+    : {};
+  return spoken(core, "floor", memberId, {
+    ...telling,
+    facts: { ...telling.facts, ...presidingFact },
+    input: {
+      ...telling.input,
+      facts: { ...telling.input.facts, ...presidingFact },
+    },
+  });
 }
 
 /**
- * A local candidate's campaign (stump) speech for an office: what they run
- * on is the platform engine's pick (campaign-stances.ts `candidatePlatform`:
- * the questions the seat takes up that they hold most strongly and most of
- * the town shares), planned into one theme and asked of the voters. Null
- * when the platform gives nothing to say.
+ * What a candidate's campaign speech is told from, planned by the one
+ * planner from what they run on (the sameness gate's inputs read it). Null
+ * where the office or the candidate is not on the record.
  */
-export function composeCampaignSpeech(
+export function campaignSpeechTelling(
   core: CoreState,
   candidateId: PersonId,
   officeId: string,
   party: string | null,
-): LocalSpeech | null {
+  /** A speech the player builds part by part: the questions it leads on, and which of its draws to tell. */
+  draft?: { readonly lead?: readonly string[]; readonly draw?: number },
+): AddressTelling | null {
   const api = coreAPI(core);
   const office = officeOf(core, officeId);
   const person = core.people.get(candidateId);
@@ -174,7 +192,7 @@ export function composeCampaignSpeech(
   // takes them from there. Only a candidate with no filing for the seat (an
   // official speaking on the stump) has them chosen from their views.
   const filed = standingFiling(core, candidateId);
-  const platform =
+  const filedOn =
     filed && filed.contest.officeId === officeId && filed.filing.platform.length
       ? filed.filing.platform.map((entry) =>
           entry.slice(P.zero, entry.lastIndexOf("=")),
@@ -185,7 +203,12 @@ export function composeCampaignSpeech(
           party,
           contestPositions(api, { officeId }),
         ).map((row) => row.question);
-  const plan = planSpeech(core, "campaign", {
+  const lead = draft?.lead ?? [];
+  const platform = [
+    ...lead,
+    ...filedOn.filter((question) => !lead.includes(question)),
+  ];
+  const speaker: OutlineSpeaker = {
     person,
     jurisdiction: office.jurisdiction,
     serviceStart: core.date,
@@ -193,8 +216,56 @@ export function composeCampaignSpeech(
       ...localSpeaker(core, { party }, office, officeSaid(office)),
       questions: platform,
     },
-  });
-  return spoken(core, "campaign", candidateId, plan, plan.blocks);
+  };
+  const telling = tellingOfPlan(
+    core,
+    "campaign-speech",
+    speaker,
+    planSpeech(core, "campaign-speech", speaker),
+    `campaign-speech:${core.date}:${candidateId}`,
+  );
+  const momentKey = draft
+    ? `${telling.input.momentKey}:${lead.join("+")}:${draft.draw ?? P.zero}`
+    : telling.input.momentKey;
+  // Whether the candidate holds the seat they run for, from the seat's
+  // serving term: an incumbent runs on the record, a challenger against it.
+  const held = townSeats(api).find(
+    (row) => row.office.id === officeId && row.holder?.personId === candidateId,
+  );
+  const side = held ? "incumbent" : "challenger";
+  return {
+    ...telling,
+    input: {
+      ...telling.input,
+      momentKey,
+      facts: {
+        ...telling.input.facts,
+        [side]: {
+          text: "yes",
+          sourceRecordIds: [held?.holder?.id ?? officeId] as EntityId[],
+        },
+      },
+    },
+  };
+}
+
+/**
+ * A local candidate's campaign (stump) speech for an office: what they run
+ * on is the platform engine's pick (campaign-stances.ts `candidatePlatform`:
+ * the questions the seat takes up that they hold most strongly and most of
+ * the town shares), planned into one theme and asked of the voters, and
+ * told through the one outline planner. Null when the platform gives nothing
+ * to say or a required section cannot be said.
+ */
+export function composeCampaignSpeech(
+  core: CoreState,
+  candidateId: PersonId,
+  officeId: string,
+  party: string | null,
+): LocalSpeech | null {
+  const telling = campaignSpeechTelling(core, candidateId, officeId, party);
+  if (!telling) return null;
+  return spoken(core, "campaign", candidateId, telling);
 }
 
 /** A speech a scene plays in its speaker's own words, composed from its record. */
@@ -205,6 +276,31 @@ export interface HeardSpeech {
   readonly sourceRecordIds: readonly string[];
   /** The speech is the scene's opening line itself (a floor speech is what the member rose to say), so the scene's own opening is not said too. */
   readonly opens: boolean;
+}
+
+/**
+ * One draw of a candidate's stump speech for the race they are running in,
+ * told by the one outline planner, leading on the questions given: the
+ * player's speech offers its parts from these (src/director/speech-builder.ts).
+ * Null where they run in no race or a required section cannot be said.
+ */
+export function stumpDraft(
+  core: CoreState,
+  candidateId: PersonId,
+  lead: readonly string[],
+  draw: number,
+): { sentences: OpeningSentence[]; plan: SpeechPlan } | null {
+  const race = standingFiling(core, candidateId);
+  if (!race) return null;
+  const telling = campaignSpeechTelling(
+    core,
+    candidateId,
+    race.contest.officeId,
+    race.filing.party ?? null,
+    { lead, draw },
+  );
+  const sentences = telling ? toldSentences(telling) : null;
+  return telling && sentences ? { sentences, plan: telling.plan } : null;
 }
 
 /** The race a candidate is running in on this day: their latest filing still standing, and its contest. */

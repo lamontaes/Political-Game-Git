@@ -1,12 +1,14 @@
 import { makeIsoDate, daysBetweenText } from "../kernel/dates";
 import { addDays } from "../kernel/dates";
 import { ENCOUNTERS, meetAtJoin, meetAtVisit } from "../encounters";
-import { plannedWorkMinutesOnDate } from "./work";
+import { plannedWorkMinutesOnDate } from "../work-reads";
 import { closenessBetween } from "../closeness";
-import { VIEWS_MODULE_ID, stanceRow } from "./views";
+import { actHours } from "../day-hours";
+import { VIEWS_MODULE_ID } from "./views-constants";
+import { stanceRow } from "./views-reads";
 import { appraiseEvent, affectAt } from "../emotion";
 import { parameterValues } from "../parameters";
-import { webReach } from "./laws";
+import { webReach } from "../outcome-web-reach";
 import type {
   ActOffer,
   ActionDefinition,
@@ -395,8 +397,7 @@ export const LIFE_MODULE: CoreModule = {
     },
     contact: (api, actorId, chosen, _date, _days, decision) => {
       // P15: the visit's hours are time together, saved with their reason.
-      const hours =
-        chosen.effortHours ?? p(api, chosen.definition.effortParameter);
+      const hours = chosen.effortHours ?? lengthOf(api, actorId, chosen);
       api.relationship(actorId, chosen.targetId, "contact", hours, decision, {
         cause: ENCOUNTERS.causes.visit,
         sourceId: `visit:${api.state.date}:${actorId}:${chosen.targetId}`,
@@ -411,7 +412,7 @@ export const LIFE_MODULE: CoreModule = {
         actorId,
         chosen.targetId,
         "family",
-        chosen.effortHours ?? p(api, chosen.definition.effortParameter),
+        chosen.effortHours ?? lengthOf(api, actorId, chosen),
         decision,
         { cause: ENCOUNTERS.causes.care },
       );
@@ -436,7 +437,7 @@ export const LIFE_MODULE: CoreModule = {
         api,
         actorId,
         chosen.targetId,
-        chosen.effortHours ?? p(api, chosen.definition.effortParameter),
+        chosen.effortHours ?? lengthOf(api, actorId, chosen),
       );
     },
     organize: (api, actorId, chosen) => {
@@ -539,3 +540,13 @@ export const LIFE_MODULE: CoreModule = {
     }
   },
 };
+
+/** The chosen act's length: the hours its offer carries, else the person's own (`actHours`). */
+function lengthOf(api: CoreAPI, actorId: string, chosen: ActOffer): number {
+  return actHours(
+    api,
+    api.state.people.get(actorId),
+    chosen.definition,
+    chosen.targetId,
+  );
+}

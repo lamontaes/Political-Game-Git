@@ -20,8 +20,11 @@ import {
   seatsOfOffices,
   townSeats,
   type TermRow,
+  officeById,
+  allOffices,
 } from "../core2/modules/offices";
 import {
+  bodyRow,
   floorCountOf,
   floorDateOf,
   LEGISLATURE_MODULE_ID,
@@ -49,8 +52,9 @@ import {
   headsLocalExecutive,
   nationalExecutive,
 } from "../core2/offices-executives";
+import { allBills, billById } from "../core2/modules/bodies-reads";
+import { allContests, LOCAL_LEVELS } from "../core2/modules/elections";
 
-const LOCAL_LEVELS = new Set(["city", "township", "county"]);
 /** A town's own government before the county's. */
 const LOCAL_ORDER = ["city", "township", "county"];
 const ELECTIONS = "core2-elections-v1";
@@ -134,10 +138,7 @@ function roomPlace(office: Office, usps: string | null): string {
 export function officeRoom(core: CoreState, officeId: string): string | null {
   const api = coreAPI(core);
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(officeId) as unknown as
+  const office = officeById(api, officeId) as unknown as
     (Office & { jurisdiction?: string }) | undefined;
   if (!office) return null;
   const state = /^US-([A-Z]{2})/.exec(office.jurisdiction ?? "")?.[1] ?? null;
@@ -159,10 +160,7 @@ export function governmentRoom(
   const api = coreAPI(core);
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
   const body = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .rows() as unknown as (Office & { jurisdiction?: string })[]
+    allOffices(api) as unknown as (Office & { jurisdiction?: string })[]
   )
     .filter(
       (office) =>
@@ -208,6 +206,18 @@ function partiesOf(members: readonly { party: string | null }[]) {
 }
 
 /**
+ * A federal chamber is the nation's one body: its floor writes each roll and
+ * holds each bill under the nation's own id for it (`federal:us-house`), not
+ * under the state seat's office row a page draws it from. The data link is the
+ * body row's chamber id; a local or state body has none.
+ */
+function nationChamberOf(api: Api, officeId: string): string | undefined {
+  return bodyRow(
+    (officeById(api, officeId) as { kind?: string } | undefined)?.kind ?? "",
+  )?.chamberId;
+}
+
+/**
  * A body's latest recorded roll calls, newest first. This term's come from
  * the floor, with the count the legislature's own roll call made (the
  * members' record rows hold each member's side of each section, not the
@@ -217,21 +227,24 @@ function partiesOf(members: readonly { party: string | null }[]) {
 export function recentVotesOf(api: Api, officeId: string) {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return [];
   const core = api.state as CoreState;
+  const nationId = nationChamberOf(api, officeId);
+  const bodies = new Set(nationId ? [officeId, nationId] : [officeId]);
   // The body's votes, as the one history reader tells them: those before day
   // one, then those in play, each in the order the record keeps them (a read
   // of one source keeps its order, so two bills voted the same day stay in
   // the order they were taken up).
   const measures = new Map<string, VoteRecordRow[]>();
-  for (const from of ["past", "played"] as const)
-    for (const event of historyOf(
-      core,
-      { nation: true },
-      { kinds: [VOTE_CAST], about: officeId, from },
-    )) {
-      const row = voteById(api, event.id);
-      if (row?.body === officeId)
-        measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
-    }
+  for (const body of bodies)
+    for (const from of ["past", "played"] as const)
+      for (const event of historyOf(
+        core,
+        { nation: true },
+        { kinds: [VOTE_CAST], about: body, from },
+      )) {
+        const row = voteById(api, event.id);
+        if (row?.body === body)
+          measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
+      }
   // Last term's bills, with the whole roll call the world kept: a body whose
   // members all took their seats since has them here and no member rows.
   const kept = new Map(
@@ -253,9 +266,7 @@ export function recentVotesOf(api: Api, officeId: string) {
       ]),
   );
   for (const id of kept.keys()) if (!measures.has(id)) measures.set(id, []);
-  const bills = api.state.modules.has(LEGISLATURE_MODULE_ID)
-    ? api.moduleState(LEGISLATURE_MODULE_ID).table("bills")
-    : null;
+  const hasBills = api.state.modules.has(LEGISLATURE_MODULE_ID);
   const names = policyNames();
   return [...measures]
     .map(([billId, all]) => {
@@ -266,11 +277,15 @@ export function recentVotesOf(api: Api, officeId: string) {
       const votes = all.filter((v) => v.stance.question === question);
       const date =
         past?.date ?? votes.reduce((d, v) => (v.date > d ? v.date : d), "");
-      const bill = bills?.get(billId) as unknown as BillRow | undefined;
+      const bill = (hasBills ? billById(api, billId) : undefined) as unknown as
+        BillRow | undefined;
       // This term's bill: the floor's own count, and whether the body
       // carried it, as the floor decided (a tie broken against it or a
       // cloture shortfall fails a bill more voted for).
-      const counted = bill ? floorCountOf(api, billId, officeId) : null;
+      const counted = bill
+        ? (floorCountOf(api, billId, officeId) ??
+          (nationId ? floorCountOf(api, billId, nationId) : null))
+        : null;
       // A past measure: the roll call the world kept, the seats' earlier
       // holders counted with the members.
       const passed = counted
@@ -330,12 +345,12 @@ function comingUpFor(
   }[] = [];
   const meeting = office.seats > 1 ? upcomingMeeting(api, office.id) : null;
   if (meeting) items.push({ date: meeting.date, kind: "meeting", title: null });
+  // A federal bill waits for the floor under the nation's chamber id.
+  const nationId = nationChamberOf(api, office.id);
+  const bodyIds = new Set(nationId ? [office.id, nationId] : [office.id]);
   if (api.state.modules.has(LEGISLATURE_MODULE_ID))
-    for (const bill of api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .rows() as unknown as BillRow[]) {
-      if (bill.bodyOfficeId !== office.id || bill.status !== "drafted")
+    for (const bill of allBills(api) as unknown as BillRow[]) {
+      if (!bodyIds.has(bill.bodyOfficeId) || bill.status !== "drafted")
         continue;
       const date = floorDateOf(api, bill.id) ?? meeting?.date ?? null;
       if (!date) continue;
@@ -364,12 +379,7 @@ function comingUpFor(
   // calendar's own lines (the English engine's words), for its contests.
   const contests = new Set(
     api.state.modules.has(ELECTIONS)
-      ? (
-          api
-            .moduleState(ELECTIONS)
-            .table("contests")
-            .rows() as unknown as ContestRow[]
-        )
+      ? (allContests(api) as unknown as ContestRow[])
           .filter((c) => c.officeId === office.id)
           .map((c) => c.id)
       : [],
@@ -428,12 +438,9 @@ export function governmentBodies(
   // state's members of Congress.
   const national =
     level === "federal"
-      ? (
-          api
-            .moduleState(OFFICES_MODULE_ID)
-            .table("offices")
-            .rows() as unknown as Office[]
-        ).filter((o) => nationalExecutive(o.kind))
+      ? (allOffices(api) as unknown as Office[]).filter((o) =>
+          nationalExecutive(o.kind),
+        )
       : [];
   const rows: SeatRow[] =
     level === "local"

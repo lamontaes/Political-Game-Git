@@ -22,7 +22,7 @@ root: none
 
 **Cause.** Found in code: src/director/purpose-scene.ts (marker comment near line 510, the story-read facts) writes a `scene.reply` event with typeKey `story-read` (same file, `applyCoreEvent` near line 1805); src/core2/modules/views.ts listens to every event (`eventKinds: ["*"]`, `onEvent`) but has no branch for a story-read reply, and `stanceAfterCase` is only fed speeches, stories and cases made.
 
-**Fix.** In the one views engine (src/core2/modules/views.ts), add a branch in `onEvent` for a `scene.reply` whose typeKey is `story-read` and whose move is `agree` or `disagree`. Find the `news.read` record from the reply's `causeId`, get the story's question (`questionAbout` as purpose-scene.ts does), and call `stanceAfterCase` for the other person in the talk (the one who answered), with `speakerId` the person who brought the story, `nearness` from the closeness between the two (src/core2/closeness.ts), `learnedFrom` the `news.read` record id, and the direction (enact or not) from the move. Do the same for the person who brought the story when the player's answer differs. Write nothing else; no new table. Then delete the stand-in marker comment and mark SG-WORDS-story-read-talk-moves-nothing resolved in src/director/data/stopgaps.json.
+**Fix.** In the one views engine (src/core2/modules/views.ts), add a branch in `onEvent` for a `scene.reply` whose typeKey is `story-read` and whose move is `agree` or `disagree`. Find the `news.read` record from the reply's `causeId`, get the story's question (`questionAbout` as purpose-scene.ts does), and call `stanceAfterCase` for the other person in the talk (the one who answered), with `speakerId` the person who brought the story, `nearness` from the closeness between the two (src/core2/closeness.ts), `learnedFrom` the `news.read` record id, and the direction (enact or not) from the move. Do the same for the person who brought the story when the player's answer differs. Write nothing else; no new table. Then delete the stand-in marker comment and mark SG-WORDS-story-read-talk-moves-nothing resolved in src/core2/data/stopgaps/words.json.
 
 **Time box.** 4 hours.
 
@@ -32,6 +32,6 @@ root: none
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/views.ts, src/director/purpose-scene.ts, src/director/data/stopgaps.json, src/director/story-read-scene.test.ts (new)
+**Files.** src/core2/modules/views.ts, src/director/purpose-scene.ts, src/core2/data/stopgaps/words.json, src/director/story-read-scene.test.ts (new)
 
 **Notes.** Stand-in triage Nov 10 (chunk 2).

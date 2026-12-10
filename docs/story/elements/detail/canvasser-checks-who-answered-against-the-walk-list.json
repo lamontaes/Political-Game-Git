@@ -1,0 +1,31 @@
+{
+  "id": "canvasser-checks-who-answered-against-the-walk-list",
+  "kind": "detail",
+  "summary": "The canvasser reads who actually came to the door against the name and age on the walk list before speaking.",
+  "realLife": "A canvassing guide tells volunteers to confirm the voter's presence with whoever answers the door and ask for each voter at the household, not to guess how people on the list are related. Walk-list apps show each person's name and age.",
+  "sources": [
+    "https://callhub.io/blog/canvassing/canvassing-dos-donts/",
+    "https://ronaldclaiborne.substack.com/p/confessions-of-a-campaign-canvasser"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{the resident}", "{age-band}"],
+  "gates": ["The player has a walk list with the household's residents."],
+  "weights": ["Age on the voter file", "Who is home"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The walk list built from the voter file and the household record carries age; the scene reads an age band for the one who answers.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "Someone else answers: a relative or a child, and the voter on the list is not home.",
+      "pulledBy": "A household with several adults.",
+      "writesBack": "A message-left entry for the listed voter."
+    },
+    {
+      "turn": "another-way",
+      "what": "The listed voter answers and matches the list.",
+      "pulledBy": "A single-person household.",
+      "writesBack": "A contact entry for that person."
+    }
+  ]
+}

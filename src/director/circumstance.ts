@@ -16,18 +16,29 @@
  * it returns and the ordinary scheduler stages the situation type whose
  * cause carries the row's label.
  */
-import { receives, type ReceiveRule } from "./scheduling";
+import type { CardFields } from "./card-facts";
+import { lawRowById } from "../core2/modules/laws-reads";
+import { receives, SITUATION_LIBRARY, type ReceiveRule } from "./scheduling";
+import { cardsByString, rowsOnRecord, type StringIndex } from "./strings";
 import {
   INTEREST_GROUPS_MODULE_ID,
   meetingsOn,
+  contestOf,
+  filingsOfPerson,
 } from "../core2/modules/elections";
 import {
   LEGISLATURE_MODULE_ID,
+  reachesTown,
   type StudyRow,
 } from "../core2/modules/legislature";
+import { LAWS_MODULE_ID } from "../core2/modules/laws";
 import { NEWS_MODULE_ID, storyOfReadEvent } from "../core2/modules/news";
 import { PRESS_MODULE_ID, outletsHere } from "../core2/modules/press";
-import { OFFICES_MODULE_ID, type TermRow } from "../core2/modules/offices";
+import {
+  OFFICES_MODULE_ID,
+  type TermRow,
+  termsOfPerson,
+} from "../core2/modules/offices";
 import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
 import { addDays, ageOnDate, makeIsoDate } from "../core2/kernel/dates";
 import { P } from "../core2/parameters";
@@ -44,11 +55,12 @@ import rowsJson from "./data/circumstances.json" with { type: "json" };
 import { civicFill } from "./civic-roles";
 import { classmatesOf } from "./school";
 import type { Moment, PersonLedger } from "./types";
+import { billById, studyById } from "../core2/modules/bodies-reads";
 
 const zero = P.zero;
 const one = P.one;
 
-export interface CircumstanceRow {
+export interface CircumstanceRow extends CardFields {
   id: string;
   /** Who may receive the row's scene (scheduling.ts `receives`); a cast that breaks it is not made. */
   receive?: ReceiveRule;
@@ -72,9 +84,7 @@ export interface CircumstanceRow {
   playerNamed?: boolean;
   /**
    * Days after the record that the circumstance comes (the morning after a
-   * count): the record waits on the director's ledger until then, and the
-   * week's spacing between scenes from circumstance does not hold it back,
-   * as it follows one thing the player lived through.
+   * count): the record waits on the director's ledger until then.
    */
   afterDays?: number;
   /**
@@ -87,8 +97,9 @@ export interface CircumstanceRow {
   keepsDays?: number;
   /**
    * The row follows a record of the player's own life (their school year
-   * ending): the week's spacing between scenes from circumstance does not
-   * hold it back.
+   * ending, a door on their own canvass, the floor of their own chamber): it
+   * is met as the player's own record, staged whatever else the day's board
+   * holds (board.ts), the best of them one a day.
    */
   lived?: boolean;
   /**
@@ -106,9 +117,9 @@ export interface CircumstanceRow {
    */
   childMayTell?: boolean;
   /**
-   * The scene comes ahead of the day's other scenes from circumstance (the
+   * The scene comes ahead of the day's other candidates on the board (the
    * floor before the roll comes before the word in the hallway after the
-   * sitting); only one scene a day reaches the player.
+   * sitting): the board reads it first (board.ts pickFromBoard).
    */
   before?: boolean;
   /** The kind of place it happens at: the situation type's setting. */
@@ -132,20 +143,6 @@ export const CIRCUMSTANCES = rowsJson as unknown as CircumstanceLibrary;
 
 /** The label a circumstance moment carries, which the situation type's cause matches. */
 export const circumstanceLabel = (rowId: string) => `circumstance:${rowId}`;
-
-/** The rows by trigger record kind, so a record is checked only against its own. */
-export function rowsByKind(
-  library: CircumstanceLibrary = CIRCUMSTANCES,
-): Map<string, CircumstanceRow[]> {
-  const out = new Map<string, CircumstanceRow[]>();
-  for (const row of library.rows)
-    for (const kind of row.recordKinds) {
-      const list = out.get(kind) ?? [];
-      list.push(row);
-      out.set(kind, list);
-    }
-  return out;
-}
 
 /** A record written today that some row could stage, kept as it was recorded. */
 export interface QueuedRecord {
@@ -211,10 +208,7 @@ function standingOf(
   const api = coreAPI(core as CoreState);
   const officeIds = new Set<string>();
   if (api.state.modules.has(OFFICES_MODULE_ID))
-    for (const term of api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("byPerson", [playerId]) as unknown as TermRow[])
+    for (const term of termsOfPerson(api, playerId) as unknown as TermRow[])
       if (term.status === "serving") officeIds.add(term.officeId);
   return { officeIds, filed: openContests(core, playerId).length > zero };
 }
@@ -223,14 +217,13 @@ function standingOf(
 function openContests(core: Readonly<CoreState>, personId: PersonId): string[] {
   const api = coreAPI(core as CoreState);
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return [];
-  const elections = api.moduleState(ELECTIONS_MODULE_ID);
   return (
-    elections.table("filings").query("byPerson", [personId]) as unknown as {
+    filingsOfPerson(api, personId) as unknown as {
       contestId: string;
     }[]
   )
     .filter((filing) => {
-      const contest = elections.table("contests").get(filing.contestId) as
+      const contest = contestOf(api, filing.contestId) as
         { electionDate?: string } | undefined;
       return !contest?.electionDate || contest.electionDate >= core.date;
     })
@@ -267,6 +260,33 @@ function outletTierOf(
   return outlet ? (outlet.tier ?? "local") : undefined;
 }
 
+/** Record kinds that tell a law reaching someone, by the law they name (`lawId`). */
+const LAW_RECORD_KINDS: ReadonlySet<string> = new Set([
+  "law.effect-learned",
+  "news.read",
+]);
+
+/**
+ * Whether the law a record names covers the player's place: the nation's,
+ * their state's, or their own county's or town's (legislature.ts
+ * `reachesTown`). A resident does not stop an officeholder in the street
+ * about another state's law (the owner's grade on #9750: "super
+ * unrealistic"). A record naming no law, or a law the table does not hold,
+ * is not gated here.
+ */
+function lawReachesPlace(
+  core: Readonly<CoreState>,
+  record: QueuedRecord,
+): boolean {
+  const lawId = record.facts.lawId;
+  if (!lawId || !LAW_RECORD_KINDS.has(record.kind)) return true;
+  if (!core.modules.has(LAWS_MODULE_ID)) return true;
+  const api = coreAPI(core as CoreState);
+  const law = lawRowById(api, lawId) as unknown as
+    { jurisdiction?: string } | undefined;
+  return !law?.jurisdiction || reachesTown(api, law.jurisdiction);
+}
+
 /** The office a record's body is (a meeting's), or its bill's, or undefined. */
 function bodyOfRecord(
   core: Readonly<CoreState>,
@@ -279,10 +299,8 @@ function bodyOfRecord(
   if (record.facts.chamber) return record.facts.chamber;
   const billId = record.facts.billId;
   if (!billId || !core.modules.has(LEGISLATURE_MODULE_ID)) return undefined;
-  const bill = coreAPI(core as CoreState)
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as { bodyOfficeId?: string } | undefined;
+  const bill = billById(coreAPI(core as CoreState), billId) as unknown as
+    { bodyOfficeId?: string } | undefined;
   return bill?.bodyOfficeId;
 }
 
@@ -293,10 +311,8 @@ function studyOf(
 ): StudyRow | undefined {
   const studyId = record.facts.studyId;
   if (!studyId || !core.modules.has(LEGISLATURE_MODULE_ID)) return undefined;
-  return coreAPI(core as CoreState)
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("studies")
-    .get(studyId) as unknown as StudyRow | undefined;
+  return studyById(coreAPI(core as CoreState), studyId) as unknown as
+    StudyRow | undefined;
 }
 
 /** Whether the player filed in the contest and someone else won it. */
@@ -309,10 +325,9 @@ function ranAndLost(
   if (!contestId || !winnerId || winnerId === playerId) return false;
   if (!core.modules.has(ELECTIONS_MODULE_ID)) return false;
   return (
-    coreAPI(core as CoreState)
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("filings")
-      .query("byPerson", [playerId]) as unknown as { contestId: string }[]
+    filingsOfPerson(coreAPI(core as CoreState), playerId) as unknown as {
+      contestId: string;
+    }[]
   ).some((filing) => filing.contestId === contestId);
 }
 
@@ -394,10 +409,9 @@ function playerHolds(
       const contestId = record.facts.contestId;
       if (!contestId || !core.modules.has(ELECTIONS_MODULE_ID)) return false;
       return (
-        coreAPI(core as CoreState)
-          .moduleState(ELECTIONS_MODULE_ID)
-          .table("filings")
-          .query("byPerson", [playerId]) as unknown as { contestId: string }[]
+        filingsOfPerson(coreAPI(core as CoreState), playerId) as unknown as {
+          contestId: string;
+        }[]
       ).some((filing) => filing.contestId === contestId);
     }
     case "lost-again":
@@ -634,21 +648,25 @@ export function circumstancePicks(
       row: CircumstanceRow,
       record: QueuedRecord,
     ) => boolean;
-    byKind?: Map<string, CircumstanceRow[]>;
+    /** The cards on each string, built once (strings.ts). */
+    strings?: StringIndex;
   },
 ): CircumstancePick[] {
   const playerId = book.personId;
   const player = core.people.get(playerId);
   if (!player?.alive || !queue.length) return [];
-  const byKind = options.byKind ?? rowsByKind();
+  const strings =
+    options.strings ?? cardsByString(SITUATION_LIBRARY, CIRCUMSTANCES);
   let standing: PlayerStanding | undefined;
   const best = new Map<string, CircumstancePick>();
   for (const record of queue) {
     if (options.staged.has(record.id)) continue;
     // A scene cites its cause: an event the log does not keep cannot call one.
     if (!record.direct && !core.durableLog.has(record.id)) continue;
+    // A law story or a law's reach about another state's law calls no scene here.
+    if (!lawReachesPlace(core, record)) continue;
     const namesPlayer = record.personIds.includes(playerId);
-    for (const row of byKind.get(record.kind) ?? []) {
+    for (const row of rowsOnRecord(strings, record.kind)) {
       // A record held for later calls only the rows that wait for it.
       if (!!row.afterDays !== !!record.later) continue;
       if (namesPlayer && !row.playerNamed) continue;

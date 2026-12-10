@@ -21,14 +21,14 @@ import { coreAPI, registerModule } from "../state";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 import type { ModuleRow } from "../module-data";
 import { addDays, ageOnDate, makeIsoDate } from "../kernel/dates";
-import { nominateAndConfirm, partySide } from "../appointments";
+import { nominateAndConfirm } from "../appointments";
+import { partySide } from "../party-sides";
 import { boardAppointer } from "../board-appointer";
-import { registerBoardAppointer } from "../central-bank-appointments";
 import { campaignParameter } from "../campaign-data";
-import { NATIVITY_FACT } from "../nativity";
+import { NATIVITY_FACT } from "./health";
 import {
   OFFICES_MODULE_ID,
-  registerSuccessorProvider,
+  termOnSeat,
   vacateSeat,
   type TermRow,
 } from "./offices";
@@ -107,19 +107,18 @@ export const SUCCESSION_MODULE: CoreModule = {
     scheduleCabinetReview(api, api.state.date);
     refillCabinet(api);
   },
+  // The central bank's governors are named by this president and confirmed by
+  // this Senate, once the government is open.
+  boardAppointer,
+  // Who succeeds the President and the Vice President, by the law's line.
+  successorProviders: {
+    president: presidentialSuccessor,
+    "vice-president": vicePresidentialSuccessor,
+  },
 };
 
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(SUCCESSION_MODULE_ID).table(name);
-
-function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  const term = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [seatId, "serving"])[0] as unknown as
-    TermRow | undefined;
-  return term ? holderOf(api, term) : null;
-}
 
 /** Why someone in the line can't serve today, or null when they can. */
 function cannotServe(api: CoreAPI, personId: string | null): string | null {
@@ -170,7 +169,8 @@ function nominate(
     readonly chambers: readonly string[];
   },
 ) {
-  const president = servingTerm(api, PRESIDENT_SEAT);
+  const serving = termOnSeat(api, PRESIDENT_SEAT);
+  const president = serving && holderOf(api, serving);
   if (!president?.personId) return null;
   const side = partySide(president.party);
   const party = president.party ?? null;
@@ -377,7 +377,8 @@ function holderIn(
   entry: LineEntry,
 ): { personId: string | null; party: string | null; seat: TermRow | null } {
   if (entry.kind === "office") {
-    const term = servingTerm(api, `seat:US:${entry.key}`);
+    const serving = termOnSeat(api, `seat:US:${entry.key}`);
+    const term = serving && holderOf(api, serving);
     return {
       personId: term?.personId ?? null,
       party: term?.party ?? null,
@@ -541,11 +542,6 @@ function vicePresidentialSuccessor(
 export function openSuccession(core: CoreState): void {
   if (!core.modules.has(SUCCESSION_MODULE_ID))
     registerModule(core, SUCCESSION_MODULE);
-  registerSuccessorProvider("president", presidentialSuccessor);
-  registerSuccessorProvider("vice-president", vicePresidentialSuccessor);
-  // The central bank's governors are named by this president and confirmed
-  // by this Senate, once the government is open.
-  registerBoardAppointer(boardAppointer);
   appointCabinet(coreAPI(core));
   scheduleCabinetReview(coreAPI(core), core.date);
 }

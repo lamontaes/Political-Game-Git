@@ -72,6 +72,9 @@ import {
   endPretrial,
   type PretrialRow,
 } from "../justice-pretrial";
+export { groupAReachParameter as reachParameter } from "../laws-in-force";
+export { openCrime } from "./crime";
+export { openLawReach } from "./laws";
 
 export const JUSTICE_MODULE_ID = "core2-justice-v1";
 const FINE_KIND = "justice-fine";
@@ -223,11 +226,14 @@ export interface CountedCaseRow {
   readonly noncitizens: number;
   /** The law ending cash bail, when in force at filing; empty otherwise. */
   readonly bailLawId: string;
-  /** The web month and police staffing a minor-offense arrest was read from. */
-  readonly webRecordId?: string;
+  /** The patrol month row and police staffing a minor-offense arrest was made from. */
+  readonly patrolRecordId?: string;
   readonly officersPer1000?: number;
   /** The crime engine's month record whose reported crimes the arrests followed. */
   readonly crimeRecordId?: string;
+  /** The evidence behind the arrests, 0 to 1 (the police time each cleared case got), and what the defendants hold each, in minor units. */
+  readonly evidence?: number;
+  readonly cashPerDefendant?: number;
   /** Bail each counted group posted, held in the court's escrow until the case is decided. */
   readonly bailHeld?: Readonly<Record<string, number>>;
   readonly bailTreasuryId?: string;
@@ -1799,6 +1805,25 @@ export function countedCustodyServing(
 }
 
 /**
+ * Counted people the courts sent to prison, by the town's custody rows: those
+ * serving now and those released (a felony on their record either way).
+ */
+export function countedPrisonTerms(api: CoreAPI): {
+  serving: number;
+  released: number;
+} {
+  const out = { serving: 0, released: 0 };
+  if (!api.state.modules.has(JUSTICE_MODULE_ID)) return out;
+  for (const status of ["serving", "released"] as const)
+    for (const row of table(api, "custody").query("byKindStatus", [
+      "counted",
+      status,
+    ]) as unknown as CountedCustodyRow[])
+      if (row.facility === "prison") out[status] += row.count;
+  return out;
+}
+
+/**
  * The court decides a counted case: the convicted, and how many of them
  * serve each term, from today for its days. Writes the sentence, a custody
  * row per place with its release on the engine's calendar, and closes the
@@ -1970,3 +1995,6 @@ export function bribeRefusedBy(
     .get(crimeId) as unknown as CrimeRecord | undefined;
   return crime && !crime.taken ? crime.officialId : undefined;
 }
+
+/** The crime engine's record of a crime against a person or household, read by the director and the press. */
+export { CRIME_EVENT } from "./crime";

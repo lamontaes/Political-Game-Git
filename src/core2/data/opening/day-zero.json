@@ -1074,11 +1074,25 @@
       "knownRed": "opening-parties-chairs-empty-at-day-0"
     },
     {
+      "table": "core2-community-events-v1.events",
+      "level": "town (people and places)",
+      "call": "stock",
+      "filledBy": "day 0",
+      "reason": "The town's events already held this year and last: the module writes them at open from the same table that books the rest."
+    },
+    {
       "table": "core2-patrol-v1.months",
       "level": "town (people and places)",
       "call": "flow-only",
       "filledBy": "day 31",
       "reason": "A log, tally or running total of what happens after day 0; a real place keeps no such record to inspect on an ordinary day."
+    },
+    {
+      "table": "core2-patrol-v1.hiring",
+      "level": "town (people and places)",
+      "call": "flow-only",
+      "filledBy": "day 31",
+      "reason": "The part of an opening a police department's monthly hiring toward its line has yet to post: carried from one month's hiring to the next, so it begins at the first month's run."
     },
     {
       "table": "core2-press-v1.adBuys",
@@ -2562,6 +2576,7 @@
     "core2-outcome-web-v1": "classified in rows",
     "core2-parties-v1": "classified in rows",
     "core2-past-v1": "no table is empty at creation and filled later at the two measured places",
+    "core2-community-events-v1": "classified in rows",
     "core2-patrol-v1": "classified in rows",
     "core2-people-p15-v1": "no table is empty at creation and filled later at the two measured places",
     "core2-press-v1": "classified in rows",

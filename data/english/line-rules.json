@@ -1,6 +1,6 @@
 {
   "schema": "english-line-rules/1",
-  "about": "Each rule is one of the owner's notes on the words, made testable: his words, one plain sentence of what it forbids or requires, how a program tests it, and lines it must and must not flag. `npm run words:rules` runs every rule over every bank line and writes data/english/pulled.json, the lines the game does not play.",
+  "about": "Each rule is one of the owner's notes on the words, made testable: his words, one plain sentence of what it forbids or requires, how a program tests it, and lines it must and must not flag. `npm run words:rules` runs every rule over every bank line and fails while a line breaks an enforced rule: that line is deleted from its bank or changed, never filtered in play (owner, Dec 2: \"No, don't block. Remove. Change.\").",
   "rules": [
     {
       "id": "no-x-is-home",
@@ -83,10 +83,8 @@
           "conversation",
           "journal",
           "newscast",
-          "opening-speech",
           "scene-talk",
-          "scene-words",
-          "speech-stages"
+          "scene-words"
         ]
       },
       "catches": ["I must lock up."],
@@ -115,10 +113,8 @@
           "conversation",
           "journal",
           "newscast",
-          "opening-speech",
           "scene-talk",
-          "scene-words",
-          "speech-stages"
+          "scene-words"
         ]
       },
       "catches": ["Then that's settled.", "That's settled."]
@@ -183,10 +179,8 @@
           "conversation",
           "journal",
           "newscast",
-          "opening-speech",
           "scene-talk",
-          "scene-words",
-          "speech-stages"
+          "scene-words"
         ]
       },
       "catches": ["I'll be at the doors.", "Where are your gaps?"]
@@ -265,6 +259,36 @@
       }
     },
     {
+      "id": "no-line-that-only-restates-the-date",
+      "says": "No line is nothing but the date or the place the screen already shows (\"It's January 2025.\"); a line that names the evening while telling what is happening then is fine.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-11-24",
+          "words": "shouldn't really say this because the date is in the bottom left",
+          "via": "the owner's grade of \"It's January 2025.\" (bad) and of 1.14 \"It's the evening of January 20. The news replays...\" (passed); the CTO's reading, 7142760180 on #10377"
+        }
+      ],
+      "status": "enforced",
+      "failsBuild": true,
+      "test": {
+        "kind": "patterns",
+        "patterns": [
+          "^(?:It's|It is|Today is)\\s+(?:the\\s+\\w+\\s+of\\s+)?(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)|\\{(?:weekday|day|month|date|start-month)\\})(?:\\s+\\d{1,2}(?:st|nd|rd|th)?)?(?:,?\\s+(?:\\d{4}|\\{(?:year|start-year)\\}))?\\.$",
+          "^(?:You're|You are|We're|We are)\\s+(?:in|at)\\s+\\{(?:place|town|city)\\}\\.$"
+        ]
+      },
+      "catches": [
+        "It's January 2025.",
+        "It's {start-month} {start-year}.",
+        "You're in {place}."
+      ],
+      "spares": [
+        "It's the evening of January 20. The news replays President Simon's noon speech.",
+        "In {start-month} {start-year} you have no job yet."
+      ]
+    },
+    {
       "id": "no-day-or-place-in-scene-words",
       "says": "Scene words never name the day, the date, the time or the place; the screen already shows them.",
       "judges": "line",
@@ -321,10 +345,8 @@
           "conversation",
           "journal",
           "newscast",
-          "opening-speech",
           "scene-talk",
-          "scene-words",
-          "speech-stages"
+          "scene-words"
         ]
       },
       "catches": ["The vote was in 2025."]
@@ -1094,8 +1116,6 @@
           "scene-words",
           "conversation",
           "journal",
-          "opening-speech",
-          "speech-stages",
           "bring-it-up",
           "hearing",
           "address"
@@ -3062,7 +3082,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": ["opening-speech", "speech-stages"]
+        "banks": ["outline", "outline-theme", "outline-local", "outline-call"]
       },
       "catches": [
         "I see you, governors. I see you.",
@@ -3142,12 +3162,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk",
-          "conversation",
-          "opening-speech",
-          "speech-stages"
-        ]
+        "banks": ["scene-talk", "conversation"]
       },
       "catches": [
         "a tense night for everyone",
@@ -3317,7 +3332,7 @@
       "status": "enforced",
       "test": {
         "kind": "place",
-        "by": "src/english/most-specific-line-wins.test.ts"
+        "by": "tests/src/english/most-specific-line-wins.test.ts"
       },
       "note": "Enforced by the composer: useFit in src/english/scene-talk-words.ts ranks a variant over its family, a situation key over none, a reply written for the line it answers over one for its kind, and a piece that needs a fact on the record over a generic one. The test it names reads what wordSceneMove says, on made pieces and at every spot of the shipped scene-talk bank where a fact-tied and a generic piece share a spot."
     },
@@ -3822,7 +3837,7 @@
         "phrases": ["Thank you so much"]
       },
       "applies": {
-        "banks": ["opening-speech", "speech-stages", "address"]
+        "banks": ["address"]
       },
       "catches": ["Thank you so much."],
       "spares": ["Thank you very much."]
@@ -4916,7 +4931,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": ["opening-speech", "speech-stages"]
+        "banks": ["outline", "outline-theme", "outline-local", "outline-call"]
       },
       "note": "Read whole, not by bank line (Words lead, Nov 14, 9133/ruling-many.md: the plan's speech reader). scripts/words/speech-sheets.ts composes, in pinned played worlds, the President's opening address, the governor's and the local head's address, a town member's campaign speech and the speech the player builds in steps, through the game's own composers; `npm run words:review` gives each to a fresh reviewer with planted speeches. The verdicts are a report for the speeches' owners, not a store: a composed speech is not a bank piece, so no saved verdict could be kept true to the bank."
     },
@@ -5177,7 +5192,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": ["opening-speech", "speech-stages"]
+        "banks": ["outline", "outline-theme", "outline-local", "outline-call"]
       }
     },
     {
@@ -5607,6 +5622,11 @@
           "date": "2026-11-12",
           "words": "You could say I'm with the president, or... I thought he made sense.",
           "via": "2026-11-12-life-1 voice note"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "It would be about Sam or Mr. Ortiz or Senator Ortiz or whatever, and let the room supply the rest? No. First of all, who's saying that? And let the room supply the rest? That's not how people talk.",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
         }
       ],
       "note": "Composed check (docs/design/words-composer.md, part 6): a full name twice on one screen, and a full name first said with no role or relationship about someone the listener was not given, over every kind of text. Sample: it reports, it pulls no bank line. An organization (an employer, a school district) is named once in an exchange, then said by the tie (organization-named-once).",
@@ -5905,6 +5925,11 @@
         {
           "date": "2026-11-23",
           "words": "Again, random ass laws like ban the box public hiring. What does that mean?"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "Again, just saying right to work or whatever. Like, that's not how people talk. I get what it's trying to say, but that doesn't make any sense.",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
         }
       ],
       "note": "Composed check no-catalog-name-in-speech over whole texts played in drawn worlds (npm run words:composed): a spoken line whose filled text holds a policy's catalog name or its `about` noun phrase. Sample: it reports, it pulls no bank line. The bank lines that fill these names are held to a list that only shrinks by tests/guards/english/policy-name-in-speech.test.ts.",
@@ -6092,9 +6117,7 @@
             "bring-it-up",
             "scene-words",
             "choice-names",
-            "opening-speech",
             "address",
-            "speech-stages",
             "journal",
             "news",
             "newscast",
@@ -6181,7 +6204,7 @@
         ]
       },
       "applies": {
-        "banks": ["opening-speech", "address", "speech-stages"]
+        "banks": ["address"]
       },
       "catches": [
         "With the Vice President here, I'll tell you plainly: things are looking up.",
@@ -6254,6 +6277,190 @@
           "speech:player"
         ]
       }
+    },
+    {
+      "id": "scene-goes-on-when-it-matters",
+      "says": "A scene that matters never ends after one reply: a reply that settles it opens a next beat the player answers (a condition, a worry, a reason, a counter-offer).",
+      "judges": "exchange",
+      "from": [
+        {
+          "date": "2026-12-01",
+          "words": "the 3-word answers and the nothing and the no, like the scenes aren't alive.",
+          "via": "docs/coordination/wave-dec1/assignments.md, section 1 and 3 (verbatim, recorded by the CTO)"
+        },
+        {
+          "date": "2026-12-01",
+          "words": "it needs to be like a real game, like a web or like a tree with a ton of decisions.",
+          "via": "docs/coordination/wave-dec1/assignments.md, section 1 and 3 (verbatim, recorded by the CTO)"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A scene matters when its purpose's stakes (purpose-arcs.json beats.stakes) are mid or high; it breaks when any first reply ends it.",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["scene-goes-on-when-it-matters"],
+        "applies": ["scene"]
+      }
+    },
+    {
+      "id": "reply-as-long-as-graded-good",
+      "says": "A reply offered to the player, and a scene's close, is no shorter than the shortest of its kind the owner graded good (data/english/grades: two words for a reply, four for a close).",
+      "judges": "exchange",
+      "from": [
+        {
+          "date": "2026-12-01",
+          "words": "the 3-word answers and the nothing and the no, like the scenes aren't alive.",
+          "via": "docs/coordination/wave-dec1/assignments.md, section 1 and 3 (verbatim, recorded by the CTO)"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. The floors are SOURCED in data/english/composed-checks.json (replyLeastWords, closeLeastWords).",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["reply-as-long-as-graded-good"],
+        "applies": ["talk:home", "talk:town", "scene"]
+      }
+    },
+    {
+      "id": "no-bare-yes-or-no",
+      "says": "Nobody says only yes or no: a reply or an answer carries something of the speaker's own (a reason, a condition, a worry).",
+      "judges": "exchange",
+      "from": [
+        {
+          "date": "2026-12-01",
+          "words": "the 3-word answers and the nothing and the no, like the scenes aren't alive.",
+          "via": "docs/coordination/wave-dec1/assignments.md, section 1 and 3 (verbatim, recorded by the CTO)"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. The bare answers are the list bareAnswers in data/english/composed-checks.json.",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["no-bare-yes-or-no"],
+        "applies": ["talk:home", "talk:town", "scene"]
+      }
+    },
+    {
+      "id": "sentence-connects-to-the-one-before",
+      "says": "A sentence in a line follows from the sentence before it: it shares a word with it or reaches back to it (a pronoun, \"then\", \"so\", \"but\").",
+      "judges": "piece-in-context",
+      "from": [
+        {
+          "date": "2026-10-16",
+          "words": "They loved you up there. What do you need from us this week? That's also a weird transition. Like, they loved you up there. Like, you know, it's like right after a speech. What do you need from us? It's like really awkward. Like, why not"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A heuristic: a sentence after a question is never flagged; the words that reach back are connectBack in data/english/composed-checks.json. Precision is low: in a sample of 10 breaks over 13 road lives (Dec 2), about 4 were real gaps (a greeting going straight to a point, two facts set side by side) and the rest connect by sense that shared words cannot see (\"There's a little room on $13. Tell me the number you had in mind.\"). Read its count as a trend, never a list to fix line by line.",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["sentence-connects"],
+        "applies": [
+          "talk:home",
+          "talk:town",
+          "scene",
+          "speech:president",
+          "speech:governor",
+          "speech:mayor"
+        ]
+      }
+    },
+    {
+      "id": "address-is-ten-to-fifteen-boxes",
+      "says": "An address shows 10 to 15 boxes and makes 2 or 3 points, each a paragraph.",
+      "judges": "path",
+      "from": [
+        {
+          "date": "2026-12-01",
+          "words": "Desk Q4, A: an address is 10 to 15 boxes. It makes 2 or 3 points, each a paragraph, modeled on real inaugurals. The governor's and the mayor's addresses work the same way.",
+          "via": "docs/coordination/OWNER-DECISIONS.md, Dec 1 (the CTO's record of his pick)"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. The box count is read here; the points as paragraphs are the outline planner's (outline-paragraphs.test.ts).",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["address-parts-in-range"],
+        "applies": ["speech:president", "speech:governor", "speech:mayor"]
+      }
+    },
+    {
+      "id": "a-speaker-is-said-before-they-speak",
+      "says": "The first time someone speaks in a scene, the player already knows who they are: the narration names them, or what they are to the player, or they say their own name.",
+      "judges": "path",
+      "from": [
+        {
+          "date": "2026-12-02",
+          "words": "First of all, who's saying that?",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; the CTO, Dec 2: 'Who's speaking must be clear'). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A heuristic: any tie word in the narration counts.",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["speaker-said-first"],
+        "applies": ["scene"]
+      }
+    },
+    {
+      "id": "no-announced-reason",
+      "says": "A speaker gives the view and the reason without announcing either: no \"I disagree, and here's why:\". The view is said, then the reason follows as plain speech.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-12-02",
+          "words": "Q9: \"I say no, and here's why. No, I hate that...\"",
+          "via": "data/english/grades/2026-12-02-owner-this-or-that.json, Q9 (index 10) (this-or-that cards, Scene Player)"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up...\"",
+          "via": "data/english/grades/2026-12-02-owner-this-or-that.json, Q10 (index 13) (this-or-that cards, Scene Player)"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "P20: \"...I disagree, and here's why. ... Again, there's no transition between the two, like, ideas.\"",
+          "via": "docs/coordination/wave-dec1/notes/sitting-1.md, line 74 (the theme section, shape contrast-stand-reason)"
+        }
+      ],
+      "status": "enforced",
+      "test": {
+        "kind": "patterns",
+        "patterns": [
+          "\\bhere(?:'|’)?s why\\b|\\bhere is why\\b",
+          "\\band I(?:'|’)?ll (?:tell you|say) why\\b",
+          "\\bhere(?:(?:'|’)s| is) (?:the|my) reason\\b"
+        ]
+      },
+      "applies": {
+        "banks": [
+          "outline-theme",
+          "outline-local",
+          "outline-call",
+          "outline",
+          "scene-talk"
+        ]
+      },
+      "catches": [
+        "You cannot talk about America this year without talking about the disaster first. Here's the question in front of us: do we raise the federal minimum wage? I say no, and here's why: the states can set a wage that fits what living there costs.",
+        "I disagree, and here's why: the states can set a wage that fits what living there costs.",
+        "I'm for it, and here's why: {belief}.",
+        "I'm against it, and I'll tell you why: the states can set a wage that fits.",
+        "I'm against it, and I'll say why: the states can set a wage that fits.",
+        "Here's the reason: the states can set a wage that fits what living there costs.",
+        "Here is my reason: {belief}.",
+        "I see {bill} differently, and I'll tell you why."
+      ],
+      "spares": [
+        "That's why I'm pushing to {to}.",
+        "Which is why I want to {to} before anything else.",
+        "Some of you will want to {other-side}, and I understand why.",
+        "I can't tell you why it works, but it does.",
+        "The reason is the cost: the states know what living there costs."
+      ],
+      "note": "Dec 2 (Story lead SL8, #11335) deleted the two lines he failed; nothing stopped the turn from being written again (CTO, wave queue E5). The detector reads the announcement in his words (\"here's why\", \"here is why\") and, since E9 (Dec 4), the same turn in other words (\"and I'll tell you why\", \"and I'll say why\", \"here's the reason\", \"here is my reason\", and the two between them), once SA1 had changed or deleted the seven lines that said it (no line on main matches the new patterns). The rule reads the speeches' banks and the scene-talk bank, where SA1's reply to a disagreement was (the CTO's Dec 3 Done-when for E9, recorded by the deputy CTO as overnight row 20 in the wave queue). A consequence (\"That's why I'm pushing to...\", \"Which is why...\") or a reason stated as a fact (\"The reason is the cost\") is plain speech and passes.",
+      "failsBuild": true
     }
   ]
 }

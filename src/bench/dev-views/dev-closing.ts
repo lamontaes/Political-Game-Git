@@ -13,6 +13,7 @@ import { coreAPI } from "../../core2/state";
 import { isOutsideMarket } from "../../director/words";
 import { LAWS_MODULE_ID, lawChain } from "../../core2/modules/laws";
 import { BUSINESS_MODULE_ID } from "../../core2/business-module-id";
+import { headcountOf } from "../../core2/counted-job-heads";
 import { closeByChoice, ownerOf } from "../../core2/modules/business";
 import { JOBS_MODULE_ID } from "../../core2/modules/jobs";
 import {
@@ -22,7 +23,6 @@ import {
 } from "../../core2/modules/residents";
 import {
   COUNTED_MOVES_MODULE_ID,
-  countedHeadcountOf,
   countedMoves,
   limitOutsideSales,
 } from "../../core2/modules/people";
@@ -31,6 +31,12 @@ import { metricsPanel } from "../../core2/modules/world-panels";
 import type { CoreAPI, CoreState, PersonId } from "../../core2/types";
 import type { DevMode } from "../dev-mode";
 import type { DevView } from "../dev-views";
+import {
+  allJobChanges,
+  countedSeekerOf,
+  seekerOf,
+} from "../../core2/jobs-reads";
+import { allTradingMonths } from "../../core2/business-reads";
 
 /** The closing reason a dev-mode close keeps on the business's books: the record says who closed it. */
 export const DEV_CLOSE_REASON = "dev-mode";
@@ -70,28 +76,14 @@ function playedTown(dev: Devish): string {
     : dev.placeId;
 }
 
-/** Heads on a business's staff today: full workers plus what its counted jobs stand for. */
-function staffOf(core: CoreState, organizationId: string): number {
-  let full = 0;
-  for (const jobId of core.finance.jobsByOrganization.get(organizationId) ?? [])
-    if (core.jobs.get(jobId)?.endsAt === undefined) full++;
-  return full + countedHeadcountOf(core, organizationId);
-}
-
 function tradingRows(api: CoreAPI): TradingRow[] {
   if (!has(api.state as CoreState, BUSINESS_MODULE_ID)) return [];
-  return api
-    .moduleState(BUSINESS_MODULE_ID)
-    .table("trading")
-    .rows() as unknown as TradingRow[];
+  return allTradingMonths(api) as unknown as TradingRow[];
 }
 
 function changeRows(api: CoreAPI): ChangeRow[] {
   if (!has(api.state as CoreState, JOBS_MODULE_ID)) return [];
-  return api
-    .moduleState(JOBS_MODULE_ID)
-    .table("changes")
-    .rows() as unknown as ChangeRow[];
+  return allJobChanges(api) as unknown as ChangeRow[];
 }
 
 /** The town's businesses, largest staff first, with their last month's trading. */
@@ -113,7 +105,7 @@ export function townBusinesses(dev: Devish) {
       organizationId: id,
       name: org.name,
       classification: org.classification,
-      staff: book.closedAt ? 0 : staffOf(core, id),
+      staff: book.closedAt ? 0 : headcountOf(core, id),
       ownerId: ownerOf(api, id) ?? null,
       cashMinor: org.liquidMinor ?? 0,
       // Whether it sells outside the town: the one kind of business an orders cut reaches.
@@ -219,10 +211,7 @@ function whereNow(
         recordId: rehired?.id ?? full.jobId,
         employerId: core.jobs.get(full.jobId)?.organizationId ?? null,
       };
-    const seeking = api
-      .moduleState(JOBS_MODULE_ID)
-      .table("seekers")
-      .get(row.personId);
+    const seeking = seekerOf(api, row.personId);
     return seeking
       ? { now: "looking", recordId: null }
       : { now: "not-looking", recordId: null };
@@ -240,10 +229,7 @@ function whereNow(
       recordId: rehired?.id ?? job.id,
       employerId: job.organizationId,
     };
-  const seeking = api
-    .moduleState(JOBS_MODULE_ID)
-    .table("countedSeekers")
-    .get(row.personId);
+  const seeking = countedSeekerOf(api, row.personId);
   return seeking
     ? { now: "looking", recordId: null }
     : { now: "not-looking", recordId: null };
@@ -373,7 +359,7 @@ export function whatCameOf(
     name: org.name,
     classification: org.classification,
     since: from || null,
-    staffNow: book.closedAt ? 0 : staffOf(core, organizationId),
+    staffNow: book.closedAt ? 0 : headcountOf(core, organizationId),
     closedAt: book.closedAt ?? null,
     closingReason: book.closingReasonKey ?? null,
     closureId: core.finance.closures.has(organizationId)

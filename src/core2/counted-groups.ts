@@ -15,6 +15,11 @@
 import { ageInYears } from "./kernel/dates";
 import { stopgap } from "./stopgaps";
 import type { FinanceContractInput } from "./finance-types";
+import {
+  DAYS_PER_YEAR,
+  awardYearMinor,
+  jobYearMinor,
+} from "./household-income";
 import type { ResidentHouseholdRecord } from "./residents";
 import type {
   GroupQuartersType,
@@ -39,6 +44,17 @@ export const countedPlaceOf = (placeId: string) =>
   `${COUNTED_PLACE_PREFIX}${placeId}`;
 export function isDemoted(person: { readonly placeId: string }): boolean {
   return person.placeId.startsWith(COUNTED_PLACE_PREFIX);
+}
+/**
+ * The real place a place id names. A demoted person and a counted household
+ * stand at `counted:<place>` (the rule for who counts as in town); a reader
+ * that needs the place itself asks here and gets `<place>`, and a real place
+ * id comes back as it is.
+ */
+export function realPlaceOf(placeId: string): string {
+  return placeId.startsWith(COUNTED_PLACE_PREFIX)
+    ? placeId.slice(COUNTED_PLACE_PREFIX.length)
+    : placeId;
 }
 
 /** A member's place in the counts. */
@@ -138,6 +154,8 @@ export interface CountedHousehold {
   saving?: number;
   /** The day it moved into its place. */
   since?: IsoDate;
+  /** The shape the town drew it in (see HouseholdInput.shape). */
+  shape?: HouseholdInput["shape"];
   /** Its sampled county workers' employers (see HouseholdInput.employment). */
   employment?: HouseholdInput["employment"];
   /** The district it lives in, where its place has districts. */
@@ -191,9 +209,6 @@ function grown<T extends Int8Array | Uint8Array>(
   next.set(array);
   return next;
 }
-
-/** Days a counted job is paid for in a year, as the residents engine pays it. */
-const DAYS_PER_YEAR = 365;
 
 /** Where a packed trait reader keeps its member (a symbol: not a trait key to for...in). */
 const MEMBER = Symbol("member");
@@ -436,6 +451,22 @@ export class CountedStore {
     for (let i = 0; i < width; i++)
       out[this.traitNames[i]!] = exact ? exact[i]! : this.traits[base + i]!;
     return out;
+  }
+
+  /**
+   * Add a member's traits, each times `weight`, to `into` (one slot per trait
+   * name): the sum a group's mean is made from, read from the columns in
+   * place, as `packedTraits` gives each value, with no view and no key lookup.
+   */
+  addTraitsTo(into: Float64Array, member: number, weight: number): void {
+    const width = this.traitNames.length;
+    const exact = this.hasExact ? this.exactTraits.get(member) : undefined;
+    if (exact) {
+      for (let i = 0; i < width; i++) into[i]! += (exact[i] ?? 0) * weight;
+      return;
+    }
+    const base = member * width;
+    for (let i = 0; i < width; i++) into[i]! += this.traits[base + i]! * weight;
   }
 
   /** A member's traits read in place from the columns. */
@@ -801,12 +832,12 @@ export class CountedStore {
       }
     const wages = record.jobs
       .filter((job) => job.endsAt === undefined)
-      .reduce((n, job) => n + job.wageDailyMinor * DAYS_PER_YEAR, 0);
+      .reduce((n, job) => n + jobYearMinor(job), 0);
     const incomeContracts = record.contracts.filter(
       (row) => row.recipientIncome,
     );
     const retirement = incomeContracts.reduce(
-      (n, row) => n + (row.amountMinor * 12) / Math.max(1, row.periodMonths),
+      (n, row) => n + awardYearMinor(row),
       0,
     );
     const h: CountedHousehold = {
@@ -831,6 +862,7 @@ export class CountedStore {
         ? { weight: facts.weight }
         : {}),
       ...(record.household.since ? { since: record.household.since } : {}),
+      ...(record.household.shape ? { shape: record.household.shape } : {}),
       ...(record.household.employment
         ? { employment: record.household.employment }
         : {}),
@@ -879,6 +911,7 @@ class HouseholdView implements ResidentHouseholdRecord {
       source: this.h.source,
       ...(this.h.quarters ? { quarters: this.h.quarters } : {}),
       ...(this.h.since ? { since: this.h.since } : {}),
+      ...(this.h.shape ? { shape: this.h.shape } : {}),
       ...(this.h.employment ? { employment: this.h.employment } : {}),
     };
   }
@@ -1008,6 +1041,8 @@ export function encodeStore(store: CountedStore): unknown {
             "traitViews",
             "peopleViews",
             "factsViews",
+            // An engine's hook, installed again when the engine restores.
+            "weightHook",
             // Cache keys, not state: a restored store starts its own count.
             "version",
             "membersVersion",
@@ -1047,6 +1082,7 @@ export function decodeStore(data: unknown): CountedStore {
         "traitView",
         "traitViews",
         "version",
+        "weightHook",
       ].includes(key)
     )
       continue;

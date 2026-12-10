@@ -19,6 +19,8 @@ import headlinesJson from "../../data/english/parts/headlines.json" with { type:
 import newsJson from "../../data/english/parts/news.json" with { type: "json" };
 import noticeJson from "../../data/english/parts/notice.json" with { type: "json" };
 import { admittedParts, directorSlots, type BankPart } from "./bank-parts";
+import type { EntityId } from "../core2/kernel/brands";
+import { tell } from "./outline-planner";
 import {
   composeGroundedLine,
   type ComposedLineBank,
@@ -63,6 +65,7 @@ export const STORY_KINDS = {
     story: "announcement",
     headline: ["candidate-announced"],
     lede: ["candidate-announced"],
+    context: ["announcement-election", "announcement-opens"],
   },
   // A relative's access to someone in custody, earned by an official's referral.
   "visit-access": {
@@ -546,6 +549,56 @@ export interface NewsStory {
 }
 
 /**
+ * The kinds of story the outline planner tells: a headline row and a body row
+ * of data/english/outlines.json (the Story lead's one planner), so a story
+ * is a lede and a body of its own, not the older bank's lede and context. A
+ * story the rows cannot tell with a body falls back to the bank's own
+ * composition below.
+ */
+const OUTLINE_STORIES: Readonly<
+  Record<string, { readonly headline: string; readonly body: string }>
+> = {
+  address: { headline: "news-address-headline", body: "news-address" },
+};
+
+function outlined(
+  packet: GroundedEnglishPacket,
+  kind: string,
+): {
+  headline: string;
+  lede: string;
+  paragraphs: string[];
+  ids: string[];
+} | null {
+  const rows = OUTLINE_STORIES[kind];
+  if (!rows) return null;
+  const input = (row: string) => ({
+    kind: row,
+    facts: packet.facts,
+    momentKey: `${packet.momentKey}:${row}`,
+    worldSeed: packet.worldSeed,
+    sourceRecordIds: packet.sourceRecordIds,
+    // The story's own facts are known to the one who prints it: the speaker the
+    // packet names, else the record the story rests on.
+    knower: (packet.speaker?.personId ?? packet.sourceRecordIds[0]) as
+      EntityId | undefined,
+  });
+  const head = tell(input(rows.headline));
+  const body = tell(input(rows.body));
+  const first = body?.sentences[0];
+  if (!head?.sentences[0] || !body || !first || body.sentences.length < 2)
+    return null;
+  return {
+    headline: head.sentences[0].text,
+    lede: first.text,
+    paragraphs: body.sentences.map((sentence) => sentence.text),
+    ids: [...head.sentences, ...body.sentences].flatMap((sentence) => [
+      ...sentence.sourceRecordIds,
+    ]),
+  };
+}
+
+/**
  * One story, in the paper and on the air. The packet carries the story's
  * record facts as slots (`name`, `place`, `office`, `subject`, `count`,
  * `age`, `when`, ...) plus the anchor's and reporter's names as `anchor` and
@@ -763,6 +816,17 @@ export function composeNewsStory(
     say("anchor", "thanks", "thank", named(/^Thank/), as("reporter"));
   }
   say("anchor", "close", "farewell", role("anchor", "close"), packet);
+  // A kind the planner tells says its headline, lede and body from its rows;
+  // the broadcast stays the bank's own.
+  const told = outlined(packet, kind);
+  if (told)
+    return {
+      headline: told.headline,
+      lede: told.lede,
+      paragraphs: told.paragraphs,
+      broadcast,
+      sourceRecordIds: [...new Set([...ids, ...told.ids])],
+    };
   return {
     ...(headline ? { headline } : {}),
     ...(lede ? { lede } : {}),

@@ -7,7 +7,9 @@
  * row of `src/director/data/speech-outlines.json`: its sections in order, how many points
  * and asks it carries, whether its asks are numbered and whether the past
  * year may be told as the speaker's own record. The planner reads the row and
- * the world and returns the blocks `composeBlocks` words:
+ * the world and returns the blocks whose facts the one outline planner
+ * (src/english/outline-planner.ts) tells through the kind's row in
+ * data/english/outlines.json (address-telling.ts):
  *
  * - **One theme** (owner, Nov 12: "There's no theme for the speech. That's a
  *   problem."): the bill catalog's subject the speaker's own signature
@@ -50,23 +52,13 @@ import {
 } from "../core2/modules/laws";
 import type { CoreAPI, CoreState, PersonId, PersonState } from "../core2/types";
 import type { EntityId } from "../core2/kernel/brands";
-import type {
-  GroundedEnglishFact,
-  GroundedEnglishPacket,
-} from "../english/grounded-english";
-import { composeAddress } from "../english/english-composition";
+import type { GroundedEnglishFact } from "../english/grounded-english";
 import { SUBJECT_WORDS } from "../english/composed-checks";
-import {
-  openingMove,
-  type OpeningLevel,
-  type OpeningMove,
-  type OpeningSpeechKind,
-  type SpeechVoice,
-} from "../english/english-opening-speech";
 import openingData from "./data/opening-story.json" with { type: "json" };
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionSaid,
   questionFamily,
   questionFigures,
   questionNumber,
@@ -79,8 +71,13 @@ import {
   questionTodayWordings,
   questionPoint,
 } from "../english/question-names";
-import { OPENING_SPEECH_BANK } from "../english/english-opening-speech";
-import { questionSubject } from "../english/policy-names";
+import {
+  allQuestions,
+  questionName,
+  questionSubject,
+  questionTopic,
+} from "../english/policy-names";
+import { viewOf, viewOn } from "../core2/modules/views";
 import addressData from "./data/opening-address.json" with { type: "json" };
 import outlineData from "./data/speech-outlines.json" with { type: "json" };
 import billCatalog from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
@@ -93,11 +90,10 @@ import {
 import { OFFICES_MODULE_ID, type TermRow } from "../core2/modules/offices";
 import { dayParts } from "./day-part";
 import { bodySaid } from "./body-said";
-import { earlierAddressPieces } from "./address-render";
 import { coreStateName } from "../core2/place-lookup";
-import { markWordsStopgap } from "./stopgaps";
+import { markWordsStopgap } from "../core2/stopgaps";
 import { isOutsideMarket, stateInSentence } from "./words";
-import { changeSaid, countSaid, moneySaid } from "../english/count-words";
+import { changeSaid, countSaid } from "../english/count-words";
 import { measureWords } from "../english/area-names";
 import { addDays, daysBetweenText } from "../core2/kernel/dates";
 import type { IsoDate } from "../core2/kernel/brands";
@@ -128,30 +124,26 @@ const N = (
   }
 ).numbers;
 
-/** The sections an outline row may hold, in the words of speech-outlines.json. */
-export type Section =
+/** Where the camera is while a sentence of an address is said (an outline section's `camera`). */
+export type OpeningLevel =
   | "salutation"
-  | "story"
   | "occasion"
-  | "creed"
-  | "history"
-  | "theme"
+  | "country"
   | "people"
+  | "congress"
+  | "vice-president"
   | "states"
-  | "call"
-  | "hope"
   | "families"
   | "close";
 
-/** One kind of speech's outline row. */
+/**
+ * One kind of speech's planning row: how many points and asks it carries,
+ * whether its asks are numbered and whether the past year may be told as the
+ * speaker's own record. Its sections and their order are the kind's row in
+ * data/english/outlines.json, read by the one outline planner.
+ */
 export interface OutlineRow {
-  /** The opening-speech bank subject its words are drawn from; null for a kind whose words live elsewhere. */
-  readonly bank: OpeningSpeechKind | null;
-  readonly register: string;
   readonly level: PolicyLevel | null;
-  readonly sections: readonly Section[];
-  readonly required: readonly Section[];
-  readonly asides: readonly Section[];
   readonly points: number;
   /** The fewest points the speech makes; one that cannot make them is not given. */
   readonly leastPoints: number;
@@ -183,14 +175,10 @@ const OUTLINES = outlineData as unknown as {
   /** The measures a line of the budget bears on, read only by a hurt address's answer. */
   subjectPull: Readonly<Record<string, readonly string[] | string>>;
   themeNames: Readonly<Record<string, string>>;
-  /** A theme said short, where a frame names it after the speech has said it in full (a close). */
-  themeShort: Readonly<Record<string, string>>;
   /** A measure said short, where a figure's meaning names it. */
   topicWords: Readonly<Record<string, string>>;
   /** The slot endings of the first, second and third wordings of how a question stands. */
   todaySlots: readonly string[];
-  /** Themes whose short name does not read after "On" (round 4). */
-  themeShortNoOn: { readonly themes: readonly string[] };
   /** Past-tense words that mark a wording of how a question stands as something that happened (round 6). */
   pastWords: readonly string[];
   /** What a body's measures are called by their form (bodyNumbering's kind). */
@@ -200,18 +188,6 @@ const OUTLINES = outlineData as unknown as {
   bodyHold: { readonly stateChambers: readonly string[] };
   /** How a point's belief joins its ask, one to a point in order (rule 38). */
   beliefJoins: { readonly joins: readonly string[] };
-  pointShapes: {
-    shapes: Readonly<
-      Record<
-        string,
-        {
-          readonly typical: { readonly value: number };
-          readonly moves: readonly string[];
-          readonly pull: readonly string[];
-        }
-      >
-    >;
-  };
 };
 
 /** The outline row of a kind of speech. */
@@ -235,31 +211,6 @@ export const fact = (text: string, ...ids: string[]): GroundedEnglishFact => ({
   sourceRecordIds: ids as EntityId[],
 });
 
-export function packet(
-  momentKey: string,
-  seed: string,
-  speakerId: string,
-  stage: string,
-  facts: Facts,
-  baseIds: readonly string[],
-): GroundedEnglishPacket {
-  return {
-    surface: "dialogue",
-    momentKey,
-    worldSeed: seed,
-    bankVersion: "words-opening-speech-v1",
-    stage,
-    sourceRecordIds: [...baseIds] as EntityId[],
-    facts,
-    speaker: { personId: speakerId as EntityId, traits: {} },
-    knowledge: Object.entries(facts).map(([factKey, row]) => ({
-      personId: speakerId as EntityId,
-      factKey,
-      sourceRecordIds: row.sourceRecordIds,
-    })),
-  };
-}
-
 function fullName(person: PersonState): string {
   return `${person.givenName} ${person.familyName}`;
 }
@@ -278,7 +229,7 @@ export function macroMonths(core: CoreState): {
         .rows() as unknown as MacroMonth[])
     : [];
   // Before the macro engine's first day the opening month is the one it
-  // will open from: this world's own drawn months (`historyMonths`).
+  // will open from: the last months of this world's own century (`historyMonths`).
   const months = (
     recorded.length ? recorded : historyMonths(core.startedAt, core.seed, p)
   )
@@ -343,59 +294,14 @@ function hardClaims(topic: string): readonly string[] {
 }
 
 /**
- * The year's subject the address names in a few words ("finding work"), from
- * the bank's subject pieces in the speaker's manner: the English engine's
- * words, never the director's. Null when the bank holds none for it.
+ * The world's names any part of a President's address may say, each from its
+ * record (owner, Nov 11: "a ton of different inserts ... This introduces
+ * people to their world"): the Vice President and the Speaker by name, and
+ * the President's last office. A part says what it needs of these and is left
+ * out where the record holds none. No home state and no ask: the theme's asks
+ * are said in their own section, to the level that can act.
  */
-function subjectWords(
-  core: CoreState,
-  presidentId: string,
-  kind: OpeningSpeechKind,
-  voice: SpeechVoice,
-  topic: string,
-  which: string,
-  role: "subject" | "change" = "subject",
-): string | null {
-  const move = openingMove(kind, voice, role, { topic });
-  if (!move) return null;
-  const said = composeAddress(
-    packet(
-      `opening:${core.date}:${presidentId}/subject-${which}`,
-      core.seed,
-      presidentId,
-      "chair-male",
-      {},
-      [presidentId],
-    ),
-    "election-night",
-    [move],
-  );
-  if (said.kind !== "rendered") return null;
-  // A subject is said inside a sentence, so it keeps its own lower case.
-  return (
-    said.text.charAt(P.zero).toLocaleLowerCase("en-US") + said.text.slice(P.one)
-  );
-}
-
-/**
- * The world's names and subjects any part of the address may say, each from
- * its record (owner, Nov 11: "a ton of different inserts ... This introduces
- * people to their world"): the Vice President and the Speaker by name (said
- * with their title at first mention and by role after, in `composeBlocks`),
- * the President's last office, and the theme's hardest and best subject in
- * words (the one of the theme's measures that moved furthest the wrong way,
- * and the right way). A part says what it needs of these and is left out
- * where the record holds none. No home state and no ask: the theme's asks are
- * said in their own section, to the level that can act.
- */
-function worldFacts(
-  core: CoreState,
-  president: PersonState,
-  kind: OpeningSpeechKind,
-  voice: SpeechVoice,
-  country: Country,
-  themeTopics: readonly string[],
-): Facts {
+function worldFacts(core: CoreState, president: PersonState): Facts {
   const api = coreAPI(core);
   const facts: Facts = {};
   const named = (seat: string, pick?: (row: OfficialRow) => boolean) => {
@@ -407,135 +313,21 @@ function worldFacts(
   if (vice) facts["vice-president"] = vice;
   const speaker = named("US:us-house", (row) => row.leadership === "presiding");
   if (speaker) facts.speaker = speaker;
-  const past = (kindKey: string) =>
-    factsMadeWith(core, president.id as PersonId).find(
-      (row) => row.kind === kindKey,
-    );
   // No home state: a speech names a place only where its section is about
   // that place (owner, Nov 12: "Why Georgia?").
-  const prior = past(PRESIDENT_FACT.priorOffice);
+  const prior = factsMadeWith(core, president.id as PersonId).find(
+    (row) => row.kind === PRESIDENT_FACT.priorOffice,
+  );
   if (prior?.facts?.title)
     facts["prior-office"] = fact(prior.facts.title, prior.id);
-  // The year's subjects, the furthest moved first; a tie goes by name.
-  const ranked = (claims: (topic: string) => readonly string[]) =>
-    themeTopics
-      .map((topic) => ({
-        topic,
-        held: claims(topic).filter((key) => country.facts[key]),
-      }))
-      .filter((row) => row.held.length)
-      .sort(
-        (a, b) =>
-          (country.movement[b.topic] ?? P.zero) -
-            (country.movement[a.topic] ?? P.zero) ||
-          a.topic.localeCompare(b.topic),
-      )[P.zero];
-  const subject = (key: string, row: ReturnType<typeof ranked>) => {
-    if (!row) return;
-    // Hard news and good news are worded apart ("lagging pay", "rising pay"),
-    // so a sentence that treats its subject as a problem gets a problem.
-    const words = subjectWords(
-      core,
-      president.id,
-      kind,
-      voice,
-      `${row.topic}:${key === "best" ? "good" : "hard"}`,
-      key,
-    );
-    if (words)
-      facts[key] = fact(
-        words,
-        ...new Set(
-          row.held.flatMap((claim) => country.facts[claim]!.sourceRecordIds),
-        ),
-      );
-  };
-  // How far each subject moved, in words: a third of its scale or less is
-  // small, two thirds middling, the rest large.
-  const BANDS = ["small", "medium", "large"] as const;
-  for (const [topic, moved] of Object.entries(country.movement)) {
-    if (!themeTopics.includes(topic)) continue;
-    const scale = SHAPE.changeScale[topic];
-    const claims = (TOPIC_CLAIMS[topic] ?? []).filter(
-      (key) => country.facts[key],
-    );
-    if (typeof scale !== "number" || !claims.length) continue;
-    const band =
-      BANDS[
-        Math.min(
-          BANDS.length - P.one,
-          Math.floor((moved / scale) * BANDS.length),
-        )
-      ]!;
-    const words = subjectWords(
-      core,
-      president.id,
-      kind,
-      voice,
-      band,
-      `change-${topic}`,
-      "change",
-    );
-    if (words)
-      facts[`change-${topic}`] = fact(
-        words,
-        ...new Set(
-          claims.flatMap((claim) => country.facts[claim]!.sourceRecordIds),
-        ),
-      );
-  }
-  // Each subject the year holds a claim on, in words, for a pledge to name
-  // what it will do about without saying the figure again.
-  for (const topic of themeTopics) {
-    const held = (TOPIC_CLAIMS[topic] ?? []).filter(
-      (key) => country.facts[key],
-    );
-    if (!held.length) continue;
-    const words = subjectWords(
-      core,
-      president.id,
-      kind,
-      voice,
-      // A pledge names its subject plainly ("finding work"), neither hard
-      // nor good news: it says what the President will do about it.
-      `${topic}:say`,
-      `say-${topic}`,
-    );
-    if (words)
-      facts[`say-${topic}`] = fact(
-        words,
-        ...new Set(
-          held.flatMap((claim) => country.facts[claim]!.sourceRecordIds),
-        ),
-      );
-  }
-  subject("hardest", ranked(hardClaims));
-  subject(
-    "best",
-    ranked((topic) => GOOD_CLAIMS[topic] ?? []),
-  );
   return facts;
 }
 
 interface AddressData {
-  mannerTraits: { plain: readonly string[]; polished: readonly string[] };
-  /** The parts an address may leave out, by the facets that pull a President to say each. */
-  asides: Readonly<Record<string, readonly string[]>>;
-  /** The facets that make a President say more, and those that keep it short. */
-  talk: { more: readonly string[]; less: readonly string[] };
   /** How far each subject moves in an ordinary year's largest move, in its own units. */
   changeScale: Readonly<Record<string, number | string>>;
-  parameters: Record<
-    | "asidesBase"
-    | "asidesPerTalk"
-    | "namesSaid"
-    | "subjectsSaid"
-    | "redraws"
-    | "sameRunWords",
-    { value: number }
-  >;
 }
-export const SHAPE = addressData as unknown as AddressData;
+const SHAPE = addressData as unknown as AddressData;
 
 /** The claims the country's record supports, as speech facts. */
 interface Country {
@@ -837,11 +629,27 @@ export function standFacts(
   const sideWords = questionSide(stand.question, side);
   return {
     about: fact(questionAbout(stand.question)!, ...asked),
+    // The subject as people say it, taking no side ("foreign aid", where
+    // `about` is "more foreign aid"): for a line that names the question
+    // without arguing it (the owner, Dec 2, on an inaugural against foreign
+    // aid whose hope said "On more foreign aid, there is more going right").
+    ...(questionSaid(stand.question)
+      ? { said: fact(questionSaid(stand.question)!, ...asked) }
+      : {}),
     to: fact(questionTo(stand.question)!, ...asked),
     ...(questionLaw(stand.question)
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
       : {}),
     ...(sideWords ? { side: fact(sideWords, ...asked) } : {}),
+    // The other side's own words, for the stand that says what it wants done.
+    ...(questionSide(stand.question, side === "for" ? "against" : "for")
+      ? {
+          "other-words": fact(
+            questionSide(stand.question, side === "for" ? "against" : "for")!,
+            ...asked,
+          ),
+        }
+      : {}),
     [stand.stance > P.zero ? "stance-for" : "stance-against"]: fact(
       "yes",
       ...asked,
@@ -856,30 +664,10 @@ export function standFacts(
 }
 
 /** The President's manner of speaking, from their recorded traits. */
-export function voiceOf(president: PersonState): SpeechVoice {
-  const sum = (keys: readonly string[]) =>
-    keys.reduce(
-      (total, key) => total + (president.traits[key] ?? P.zero),
-      P.zero,
-    );
-  return sum(SHAPE.mannerTraits.plain) > sum(SHAPE.mannerTraits.polished)
-    ? "plain"
-    : "polished";
-}
-
-/** One part of the address: where the camera is, the facts it is said with, its moves. */
+/** One part of the planned speech: its key ("occasion", "point-<question>", "close") and the facts it is said with. */
 export interface Block {
   readonly key: string;
-  readonly level: OpeningLevel;
-  /**
-   * The part of the address the block is said in: the talk box plays one
-   * part per Continue (owner, Oct 28 sitting, 11 and 41: "Each Continue can
-   * carry a paragraph"). Blocks with the same part are one paragraph.
-   */
-  readonly part: number;
   readonly facts: Facts;
-  readonly moves: readonly (OpeningMove | null)[];
-  readonly required?: boolean;
 }
 
 const RANKS = ["rank-first", "rank-second", "rank-third"] as const;
@@ -907,6 +695,8 @@ export interface OutlineSpeaker {
   readonly local?: {
     readonly level: PolicyLevel;
     readonly officeId: string;
+    /** The speaker's serving term, whose end says the years left; absent for a candidate. */
+    readonly termId?: string;
     readonly party: string | null;
     readonly questions: readonly string[];
     readonly realmName: string | null;
@@ -940,14 +730,13 @@ export interface SpeechPlan {
     readonly question: string;
     readonly billId: string | null;
   } | null;
-  /** Each point as planned: its question, shape, the speaker's side, the belief's family and pole, its figure and its name's number. */
+  /** Each point as planned: its question, the speaker's side, the belief's family and pole, its figure and its name's number. */
   readonly points: readonly PlannedPoint[];
 }
 
 /** One point of a speech as the planner chose it, for the reader and the tests. */
 export interface PlannedPoint {
   readonly question: string;
-  readonly shape: string;
   readonly side: "for" | "against";
   /** How the question stands, as the speaker's side describes it. */
   readonly today: string | null;
@@ -958,28 +747,10 @@ export interface PlannedPoint {
   /** The measure the point's figure is about; null when the question's row lets the speaker's side use none. */
   readonly figure: string | null;
   readonly number: "one" | "many";
-  /** What the speaker believes on it, as the bank's clause, and the piece it was said with; null when the bank holds none. */
+  /** What the speaker believes on it, as the side's own reason (question-names.json `reasons`), and the reason's key; null when the row gives none. */
   readonly belief: { readonly text: string; readonly piece: string } | null;
   /** How the belief joins the ask (speech-outlines.json `beliefJoins`); null when the point says no belief. */
   readonly join: string | null;
-}
-
-/**
- * The shapes a speaker's points take, in the order their traits pull
- * hardest (speech-outlines.json `pointShapes`): the first point takes the
- * first, the next the next, so no two points of a speech share a shape.
- * A shape's pull is read against what its facets sum to in a typical
- * person (`typical`), so a shape whose facets run high in everyone does not
- * lead for half of all speakers. Ties go by the shape's name.
- */
-function shapeOrder(person: PersonState): string[] {
-  return Object.entries(OUTLINES.pointShapes.shapes)
-    .map(([name, row]) => ({
-      name,
-      pull: traitSum(person, row.pull) - row.typical.value,
-    }))
-    .sort((a, b) => b.pull - a.pull || a.name.localeCompare(b.name))
-    .map((row) => row.name);
 }
 
 /** The words a sentence's first word keeps its capital in after a comma. */
@@ -1015,107 +786,22 @@ function clauseOf(sentence: string): string {
 }
 
 /**
- * What the speaker believes on a question, worded from the bank's
- * belief-words clauses by the question's family and the pole of it the
- * speaker stands on, in the speaker's manner: the English engine's words,
- * never the director's. The clause is said as the bank wrote it (its own
- * case), so a frame says "Because I believe {belief}, ...". Null when the
- * bank holds none.
+ * What the speaker believes on a question: the side's own reason from the
+ * question's row (question-names.json `reasons`), said as a clause so a frame
+ * says "Because I believe {belief}, ...". Null where the row gives none, or
+ * where the reason makes one of the points (question-names.json `points`) the
+ * belief must not make: the ones every wording of how the question stands
+ * makes.
  */
 function beliefWords(
-  core: CoreState,
-  speakerId: string,
-  kind: OpeningSpeechKind,
-  voice: SpeechVoice,
-  family: string,
-  pole: "a" | "b",
   question: string,
   side: "for" | "against",
-  said: string[],
-  thisSpeech: Set<string>,
-  spokenBefore: string | null = null,
-  /** The points (question-names.json `points`) the belief must not make: the ones every wording of how the question stands makes. */
   avoid: ReadonlySet<string> = new Set(),
 ): { text: string; piece: string } | null {
-  // Only a principle the question's own row says argues this side (the
-  // words lead, Nov 12): the family and pole's clauses, by their place in
-  // key order; otherwise the side's own reason, which is said even where
-  // the bank holds no belief clause for this kind and voice.
-  const { principles, reason } = questionReasons(question, side);
-  const own =
-    reason && !avoid.has(questionPoint(question, reason))
-      ? { text: reason, piece: `reason:${question}:${side}` }
-      : null;
-  const move = openingMove(kind, voice, "belief-words");
-  if (!move) return own;
-  const ofPole = OPENING_SPEECH_BANK.parts
-    .filter((part) =>
-      part.uses.some(
-        (use) =>
-          use.role === "belief-words" &&
-          (use.requiresFacts ?? []).includes(`family-${family}`) &&
-          (use.requiresFacts ?? []).includes(`pole-${pole}`),
-      ),
-    )
-    .map((part) => part.key)
-    .sort();
-  const allowed = new Set(
-    principles.map((at) => ofPole[at - P.one]).filter(Boolean),
-  );
-  // A principle said already in this speech gives way to another, then to
-  // the side's own reason: no frame or belief twice in one speech.
-  const textOf = (key: string) =>
-    OPENING_SPEECH_BANK.parts.find((row) => row.key === key)?.text ?? "";
-  const fitting = move.bank.parts.core.variants.filter(
-    (variant) =>
-      allowed.has(variant.key) &&
-      !thisSpeech.has(variant.key) &&
-      !avoid.has(questionPoint(question, textOf(variant.key))),
-  );
-  // Of those, the ones that say least of what the speech already said.
-  const apart = new Set(
-    apartFrom(
-      fitting.map((variant) => textOf(variant.key)),
-      spokenBefore,
-    ),
-  );
-  const variants = fitting.filter((variant) => apart.has(textOf(variant.key)));
-  if (!variants.length) return own;
-  const result = composeAddress(
-    packet(
-      `opening:${core.date}:${speakerId}/belief-${question}`,
-      core.seed,
-      speakerId,
-      "chair-male",
-      {
-        [`family-${family}`]: fact("yes", `question:${question}`),
-        [`pole-${pole}`]: fact("yes", `question:${question}`),
-      },
-      [speakerId],
-    ),
-    "election-night",
-    [
-      {
-        ...move,
-        bank: {
-          ...move.bank,
-          parts: { ...move.bank.parts, core: { variants } },
-        },
-      },
-    ],
-    // A belief already said, here or in the speaker's earlier addresses,
-    // is said again only when no other listed principle can say it.
-    { recentPartKeys: said },
-  );
-  if (result.kind !== "rendered") return own;
-  const part = result.moves[P.zero]?.parts[P.zero];
-  if (!part) return own;
-  said.push(part.variantKey);
-  thisSpeech.add(part.variantKey);
-  const text = OPENING_SPEECH_BANK.parts.find(
-    (row) => row.key === part.variantKey,
-  )?.text;
-  return text ? { text, piece: part.variantKey } : own;
+  const { reason } = questionReasons(question, side);
+  return reason && !avoid.has(questionPoint(question, reason))
+    ? { text: reason, piece: `reason:${question}:${side}` }
+    : null;
 }
 
 /** A governor's or a mayor's year as claims, read from the term read of their realm. */
@@ -1167,17 +853,6 @@ function badFacts(country: Country, topic: string): Facts {
     ),
   );
 }
-
-/** Whether the bank holds a context piece for a topic, to say it over the speaker's years in office. */
-const CONTEXT_TOPICS: ReadonlySet<string> = new Set(
-  OPENING_SPEECH_BANK.parts
-    .flatMap((part) => part.uses ?? [])
-    .filter((use) => use.role === "context")
-    .flatMap((use) => use.requiresFacts ?? [])
-    .filter((fact) => fact.startsWith("context-"))
-    .map((fact) => fact.slice("context-".length)),
-);
-const bankSaysContext = (topic: string) => CONTEXT_TOPICS.has(topic);
 
 /** The measures that went wrong, each with a fact that says so, the worst first. */
 function conditionsByWorst(country: Country): string[] {
@@ -1471,6 +1146,28 @@ export function themeOf(
   least: number,
   person?: PersonState,
 ): string | null {
+  return (
+    themesOnRecord(official, stands, country, national, least, person)[
+      P.zero
+    ] ?? null
+  );
+}
+
+/**
+ * Every theme with enough for this speaker to make their least number of
+ * points, best first, by the same score `themeOf` takes the first of: where
+ * the one theme makes too few points, the next on the record gives the next
+ * (the CTO, Dec 2: "When a theme makes only one point, the second point comes
+ * from the next theme on the record").
+ */
+export function themesOnRecord(
+  official: OfficialRow | undefined,
+  stands: readonly Stand[],
+  country: Country,
+  national: boolean,
+  least: number,
+  person?: PersonState,
+): string[] {
   const w = OUTLINES.theme;
   // How hard the speaker's recorded traits pull toward a theme: the
   // strongest pull of its subjects (speech-outlines.json `subjectPull`),
@@ -1522,7 +1219,7 @@ export function themeOf(
   })
     .filter((row) => row.enough && row.score > P.zero)
     .sort((a, b) => b.score - a.score || a.theme.localeCompare(b.theme));
-  return scored[P.zero]?.theme ?? null;
+  return scored.map((row) => row.theme);
 }
 
 /**
@@ -1626,16 +1323,6 @@ function conditionFacts(
             : "condition-budget-steady"
       ] = before ? fact("yes", before.id) : fact("yes", budget.id);
       out["budget-year"] = fact(String(budget.fiscalYear), budget.id);
-      // How far ahead or short this government's year is, as people say a
-      // sum ("about $40,000"): the year is the same in every world, the gap
-      // is this government's own.
-      if (balance > band || balance < -band)
-        out["budget-gap"] = fact(
-          moneySaid(
-            Math.abs(sum(budget.revenueMinor) - sum(budget.spendingMinor)),
-          ),
-          budget.id,
-        );
     }
   }
   const yearAgo = addDays(
@@ -1982,31 +1669,6 @@ export function macroHistory(core: CoreState): MacroMonth[] {
     .sort((a, b) => a.month.localeCompare(b.month));
 }
 
-/** The traits that pull a speaker to say each aside, the ones they say. */
-function asidesOf(
-  speaker: PersonState,
-  allowed: readonly Section[],
-): ReadonlySet<Section> {
-  const par = SHAPE.parameters;
-  const keys = allowed.filter((key) => key in SHAPE.asides);
-  const talk =
-    traitSum(speaker, SHAPE.talk.more) - traitSum(speaker, SHAPE.talk.less);
-  const count = Math.max(
-    P.zero,
-    Math.min(
-      keys.length,
-      Math.round(par.asidesBase.value + par.asidesPerTalk.value * talk),
-    ),
-  );
-  return new Set(
-    keys
-      .map((key) => ({ key, pull: traitSum(speaker, SHAPE.asides[key]!) }))
-      .sort((a, b) => b.pull - a.pull || a.key.localeCompare(b.key))
-      .slice(P.zero, count)
-      .map((row) => row.key),
-  );
-}
-
 /**
  * Plan a speech of one kind from its outline row and the world: the one
  * planner for the President's, a governor's and a mayor's address.
@@ -2017,14 +1679,12 @@ export function planSpeech(
   speaker: OutlineSpeaker,
 ): SpeechPlan {
   const row = outlineOf(kindKey);
-  const kind = row.bank;
   // A kind said at any level (a floor speech, a campaign speech) takes the
   // speaker's own level from their office row.
   const level = speaker.local?.level ?? row.level;
-  if (!kind || !level) throw new Error(`${kindKey} has no address bank`);
+  if (!level) throw new Error(`${kindKey} has no level`);
   const api = coreAPI(core);
   const person = speaker.person;
-  const voice = voiceOf(person);
   const federal = level === "federal";
   const country = federal
     ? countryFacts(core, speaker.serviceStart)
@@ -2056,14 +1716,34 @@ export function planSpeech(
     row.leastPoints,
     person,
   );
-  const themePoints = theme
+  const ownPoints = theme
     ? themeStands(official, stands, theme, person).slice(P.zero, row.points)
     : [];
+  // A theme that makes only one point takes its second from the next theme
+  // on the record, that theme's first stand (the CTO, Dec 2, on Desk Q4: an
+  // address makes 2 or 3 points; points follow the record).
+  const next =
+    theme && ownPoints.length === P.one && row.points > P.one
+      ? themesOnRecord(
+          official,
+          stands,
+          country,
+          federal,
+          row.leastPoints,
+          person,
+        )
+          .filter((other) => other !== theme)
+          .map((other) => themeStands(official, stands, other, person)[P.zero])
+          .find((stand) => stand !== undefined)
+      : undefined;
+  const themePoints = next ? [...ownPoints, next] : ownPoints;
   // The kind of address (owner, Nov 8), from the world and the speaker.
   const situation = addressSituation(core, {
     macroSlide: country.macroSlide,
     areas: country.areas,
-    priorities: themePoints.length,
+    // The kind is read from the theme's own points: one borrowed from the
+    // next theme changes nothing outside the points (the CTO's (b), Dec 2).
+    priorities: ownPoints.length,
     prioritiesMax: Math.max(P.one, row.asks),
   });
   const firstYear =
@@ -2136,7 +1816,7 @@ export function planSpeech(
     ? pointStands.filter((stand) => !answersCondition(stand.question, crisis))
     : [];
   const themeLead = crisis
-    ? (themePoints.find((stand) => !answersCondition(stand.question, crisis)) ??
+    ? (ownPoints.find((stand) => !answersCondition(stand.question, crisis)) ??
       null)
     : null;
   const themeName = theme ? (OUTLINES.themeNames[theme] ?? null) : null;
@@ -2204,71 +1884,18 @@ export function planSpeech(
       ]),
     ),
   };
-  const move = (
-    role: string,
-    options: { topic?: string; required?: boolean } = {},
-  ) => openingMove(kind, voice, role, { ...options, addressKind });
-  // An ask whose belief is folded into it is said by the bank's folded cores
-  // alone, else a plain core would do and the belief would go unsaid (rule 38).
-  const askMove = (join: string | null) => {
-    const plain = move("ask");
-    if (join !== "belief-folded" || !plain) return plain;
-    const folded = plain.bank.parts.core.variants.filter((variant) =>
-      variant.requiresFacts?.includes("belief-folded"),
-    );
-    return folded.length
-      ? {
-          ...plain,
-          bank: {
-            ...plain.bank,
-            parts: { ...plain.bank.parts, core: { variants: folded } },
-          },
-        }
-      : plain;
-  };
-  const party = (official?.party ?? "").toLowerCase();
-  const creedFacts: Facts = official
-    ? {
-        [`party-${PARTY_FACT[party] ?? "other"}`]: fact("yes", official.id),
-      }
-    : {};
-  const asides = asidesOf(person, row.asides);
   const ownRecord = row.ownRecord && !firstYear;
 
-  // Each point's plan: its shape (one per point, in the order the speaker's
-  // traits pull), the speaker's side, how that side describes the question
-  // today, the belief's family and pole, its figure and its name's number.
-  const order = shapeOrder(person);
-  // The beliefs this speaker said before, in earlier addresses, then here.
-  const beliefsSaid = earlierAddressPieces(core, person.id);
-  const beliefsHere = new Set<string>();
+  // Each point's plan: the speaker's side, how that side describes the
+  // question today, the belief's family and pole, its figure and its name's
+  // number.
   // What the points planned so far say, in order.
   const spoken: string[] = [];
-  const shapesUsed = new Set<string>();
   const planned: PlannedPoint[] = pointStands.map((stand, at) => {
     const side = stand.stance > P.zero ? "for" : "against";
     const family = questionFamily(stand.question);
     const believe = (avoid: ReadonlySet<string>) =>
-      family
-        ? beliefWords(
-            core,
-            person.id,
-            kind,
-            voice,
-            family.family,
-            side === "for"
-              ? family.forPole
-              : family.forPole === "a"
-                ? "b"
-                : "a",
-            stand.question,
-            side,
-            beliefsSaid,
-            beliefsHere,
-            spoken.join(" ") || null,
-            avoid,
-          )
-        : null;
+      family ? beliefWords(stand.question, side, avoid) : null;
     // What a wording claims (question-names.json `points`): a paragraph
     // never makes one point twice (the lead, Nov 12: "a complaint goes up
     // the chain of command, to people who know the work. Because I believe
@@ -2303,27 +1930,8 @@ export function planSpeech(
         (text): text is string => !!text,
       ),
     );
-    // The first shape in the speaker's order that the point can open on and no
-    // earlier point of the speech opened on: a shape says something about the
-    // point, so one the point cannot bear stays unpicked (the second reader,
-    // Nov 14). The question first needs a wording its question can be
-    // asked of; and one who defends what
-    // is in force (a supporter of a law in force, an opponent of one not) asks
-    // "Why would we change course, when ..." only of a wording that is not a
-    // complaint.
-    const defends = stand.stance > P.zero === stand.law.inForce;
-    const fits = (name: string) =>
-      name === "question-first"
-        ? todays.some((text) => !defends || !questionTodayComplains(text))
-        : todays.length > P.zero;
-    const shape =
-      order.find((name) => fits(name) && !shapesUsed.has(name)) ??
-      order.find(fits) ??
-      order[at % order.length]!;
-    shapesUsed.add(shape);
     return {
       question: stand.question,
-      shape,
       side,
       today: todays[P.zero] ?? null,
       todays,
@@ -2341,7 +1949,7 @@ export function planSpeech(
       join: belief ? join : null,
     };
   });
-  type Draft = Omit<Block, "part"> & { readonly joins?: boolean };
+  type Draft = Block;
   /**
    * What a close says after the one ask: what follows from it for the people
    * the speech named, where the ask changes the law (how the question will
@@ -2353,8 +1961,6 @@ export function planSpeech(
   // The close returns to the theme: its first point after a hurt address's
   // answer, or the theme's own lead where the row's one point is the answer;
   // else the first point.
-  // Whether a meaning line (which leads with the "On X," tag) is said.
-  let tagSaid = false;
   const closing = turnsTo[P.zero] ?? themeLead ?? pointStands[P.zero];
   // The hour the kind is given at (rule 141): a close says good night only
   // in the evening.
@@ -2374,7 +1980,6 @@ export function planSpeech(
       ? questionToday(first.question, !first.law.inForce, side)
       : null;
     const reason = questionReasons(first.question, side).reason;
-    const short = theme ? OUTLINES.themeShort[theme] : undefined;
     // A close says something new (rule 41): nothing that shares most of its
     // words with what the speech said already, the ask included.
     const said = SUBJECT_WORDS.of(
@@ -2416,48 +2021,20 @@ export function planSpeech(
       ...(reason && sayingNew(reason) && !plan?.belief
         ? { "first-reason": fact(reason, cited) }
         : {}),
-      // A tag ("On X, ...") is said once in an address: not after a meaning
-      // line, and not for a theme that does not sit after "On" (round 4).
-      ...(short &&
-      !tagSaid &&
-      !OUTLINES.themeShortNoOn.themes.includes(theme ?? "")
-        ? { "theme-short": fact(short, cited) }
-        : {}),
     };
   };
   /**
-   * A crisis or combative address's first point: the term's worst condition, said with
-   * its fact. Over the years the speaker has held office where the bank says
-   * the measure that way (context, then what it has meant), else as the
-   * record's one line of it (story-says), never both, so it is said once.
+   * A crisis or combative address's first point: the term's worst condition,
+   * said with its facts and, over the years the speaker has held office, its
+   * context.
    */
-  const crisisDraft = (topic: string): Draft => {
-    const context = contextFacts(core, topic, country, speaker.serviceStart);
-    // Said over the years only where the bank holds a context piece for the
-    // topic; else the record's one line of it (a place's work, pay and prices
-    // have story-says lines and no context pieces yet), never silence.
-    const told =
-      context[`context-${topic}`] && bankSaysContext(topic)
-        ? move("context", { topic })
-        : null;
-    if (told) tagSaid = true;
-    return {
-      key: `crisis-${topic}`,
-      level: "country",
-      facts: {
-        ...badFacts(country, topic),
-        ...context,
-        // Too short a time in office to say it over years: its figure.
-        ...(told ? {} : conditionFigure(country, topic)),
-      },
-      moves: told
-        ? [
-            told,
-            ...(spanAgrees(topic, context) ? [move("meaning", { topic })] : []),
-          ]
-        : [move("story-says", { topic })],
-    };
-  };
+  const crisisDraft = (topic: string): Draft => ({
+    key: `crisis-${topic}`,
+    facts: {
+      ...badFacts(country, topic),
+      ...contextFacts(core, topic, country, speaker.serviceStart),
+    },
+  });
   /**
    * A hurt address's body in its order: the condition, then its answer from
    * the speaker's record in the same paragraph (citing the bill they
@@ -2475,7 +2052,6 @@ export function planSpeech(
         return [
           {
             ...draft,
-            joins: true,
             facts: response.bill
               ? Object.fromEntries(
                   Object.entries(draft.facts).map(([key, row]) => [
@@ -2498,7 +2074,6 @@ export function planSpeech(
         return [
           {
             key: "turn",
-            level: "country",
             facts: {
               // From the answer just given to the theme.
               ...(questionAbout(response.stand.question)
@@ -2514,42 +2089,23 @@ export function planSpeech(
                 ...turnsTo.map((row) => `question:${row.question}`),
               ),
             },
-            moves: [move("turn")],
           },
-          { ...draft, joins: true },
+          draft,
         ];
       return [draft];
     });
   };
-  const sections: Record<Section, () => Draft[]> = {
+  // The planned blocks, in the order the speech says them; the one outline
+  // planner orders its own sections (data/english/outlines.json), so the
+  // blocks carry only the facts each part is said with.
+  const sections = {
     // The world's story, said before anything the speaker asks for: what the
     // records say the country, state or place has been through, then what
     // the speaker makes of it for the term ahead (story-open, story-turn).
     story: () =>
-      story.id === "steady"
-        ? []
-        : [
-            {
-              key: "story",
-              // Said where the occasion is: what brings the speaker here.
-              level: "occasion",
-              joins: true,
-              facts: story.facts,
-              moves: [
-                move("story-open", { topic: story.id }),
-                move("story-turn", { topic: story.id }),
-              ],
-            },
-          ],
-    salutation: () => [
-      {
-        key: "salutation",
-        level: "salutation",
-        facts: {},
-        moves: [move("salutation", { required: true })],
-        required: true,
-      },
-    ],
+      story.id !== "steady" && story.sections?.includes("story")
+        ? [{ key: "story", facts: story.facts }]
+        : [],
     occasion: () => {
       const prior = factsMadeWith(core, person.id as PersonId).find(
         (past) => past.kind === PRESIDENT_FACT.priorOffice,
@@ -2557,8 +2113,6 @@ export function planSpeech(
       return [
         {
           key: "occasion",
-          level: "occasion",
-          joins: true,
           facts: {
             ...themeFacts,
             ...(prior?.facts?.title
@@ -2576,41 +2130,14 @@ export function planSpeech(
                   person.id,
                 )),
           },
-          moves: [
-            move("occasion"),
-            move("oath"),
-            // This year's conditions in the government the speaker leads,
-            // one or two true things from its records with their direction
-            // (`conditionFacts`).
-            ...(federal
-              ? []
-              : [move("budget-condition"), move("year-condition")]),
-          ],
         },
       ];
     },
-    creed: () => [
-      {
-        key: "creed",
-        level: "occasion",
-        facts: creedFacts,
-        moves: [move("creed"), move("unity")],
-      },
-    ],
-    history: () => [
-      {
-        key: "history",
-        level: "occasion",
-        facts: creedFacts,
-        moves: [move("history")],
-      },
-    ],
-    // Each point, one paragraph (owner, Nov 12: "disjointed statements put
-    // together"), in one of several shapes (`pointShapes`): how its question
-    // stands today, as the speaker's side describes it; its figure, only
-    // where the question's row lets that side use one, tied to the question;
-    // what the speaker believes, by the question's family and the speaker's
-    // pole of it; and the ask, plainly for or against.
+    // Each point (owner, Nov 12: "disjointed statements put together"): how
+    // its question stands today, as the speaker's side describes it; its
+    // figure, only where the question's row lets that side use one; what the
+    // speaker believes, by the question's family and the speaker's pole of
+    // it; and the ask, plainly for or against.
     theme: () => {
       // A crisis or combative address's first point is the term's worst
       // condition, said with its fact; its answer from the speaker's record
@@ -2647,7 +2174,6 @@ export function planSpeech(
         ? [
             {
               key: `good-${goodTopic}`,
-              level: "country",
               facts: {
                 [`${goodTopic}-better`]: country.facts[`${goodTopic}-better`]!,
                 "good-name": fact(
@@ -2656,7 +2182,6 @@ export function planSpeech(
                 ),
                 ...contextFacts(core, goodTopic, country, speaker.serviceStart),
               },
-              moves: [move("story-says", { topic: goodTopic })],
             },
           ]
         : [];
@@ -2668,7 +2193,6 @@ export function planSpeech(
         ...goodDrafts,
         ...pointStands.map((stand, at): Draft => {
           const plan = planned[at]!;
-          const shape = OUTLINES.pointShapes.shapes[plan.shape]!;
           const rank =
             stand.stance < P.zero ? "rank-line" : (RANKS[at] ?? "rank-line");
           const facts = standFacts(stand, person.id, rank);
@@ -2688,32 +2212,10 @@ export function planSpeech(
               ? contextFacts(core, topic, country, speaker.serviceStart)
               : {};
           if (figuredFacts["context-years"]) yearsSaid = true;
-          // Trouble only where the year went the wrong way and the span's
-          // context says the same way: "a lot of folks got back to work" is
-          // never followed by "that's workers waking up with no job to go to".
-          const trouble =
-            !!topic &&
-            wrongBy(country, topic) > P.zero &&
-            spanAgrees(topic, figuredFacts);
-          // A meaning line leads with the address's one tag (round 4).
-          if (topic && (figuredFacts["context-years"] || !yearsSaid) && trouble)
-            tagSaid = true;
-          const figureMoves =
-            topic && (figuredFacts["context-years"] || !yearsSaid)
-              ? [
-                  move("context", { topic }),
-                  // A figure is called trouble only where the records say it
-                  // went the wrong way (rule 45); else it is stated plainly.
-                  ...(trouble
-                    ? [
-                        move("meaning", { topic }),
-                        // The year's claim, only by one who governed it.
-                        ...(ownRecord ? [move("story-says", { topic })] : []),
-                        move("tie"),
-                      ]
-                    : []),
-                ]
-              : [];
+          // The figure's span is said once in an address: a later point
+          // with the same measure goes without it.
+          const figured =
+            !!topic && (!!figuredFacts["context-years"] || !yearsSaid);
           // One turn line between two points, never before the first (the
           // Words lead, Nov 16, rule 3): the next point said by its plain
           // name. A hurt address's turn to its theme is hurtOrder's.
@@ -2725,7 +2227,6 @@ export function planSpeech(
             !!questionAbout(last.question);
           return {
             key: `point-${stand.question}`,
-            level: "country",
             facts: {
               ...themeFacts,
               ...(turns
@@ -2741,19 +2242,14 @@ export function planSpeech(
                     ),
                   }
                 : {}),
-              ...(topic && figureMoves.length
-                ? {
-                    ...figuredFacts,
-                    "figure-ties": fact("yes", ...cited),
-                  }
-                : {}),
+              ...(figured ? figuredFacts : {}),
               ...facts,
               [`about-${plan.number}`]: fact(
                 "yes",
                 `question:${stand.question}`,
               ),
               // Every wording of how the question stands for this side: the
-              // composer's pick among the bank's today pieces spreads them.
+              // planner's pick among the today pieces spreads them.
               ...Object.fromEntries(
                 plan.todays.flatMap((said, at) => {
                   // The wording's slot ending, in words (`todaySlots`): a slot
@@ -2794,67 +2290,20 @@ export function planSpeech(
                     [plan.join!]: fact("yes", person.id),
                   }
                 : {}),
-              ...(plan.shape === "question-first"
-                ? { "asks-question": fact("yes", `question:${stand.question}`) }
-                : {}),
             },
-            moves: [
-              ...(turns ? [move("turn")] : []),
-              ...shape.moves.flatMap((name) =>
-                name === "figure"
-                  ? figureMoves
-                  : [name === "ask" ? askMove(plan.join) : move(name)],
-              ),
-            ],
           };
         }),
       ]);
     },
-    people: () => [
-      {
-        key: "people",
-        level: "people",
-        facts: themeFacts,
-        moves: [move("people")],
-      },
-    ],
-    states: () => [
-      {
-        key: "to-states",
-        level: "states",
-        facts: {},
-        moves: [move("to-states")],
-      },
-    ],
-    call: () => [
-      {
-        key: "call",
-        level: "families",
-        facts: { ...themeFacts, ...creedFacts },
-        moves: [move("call")],
-      },
-    ],
-    hope: () => [
-      { key: "hope", level: "close", facts: themeFacts, moves: [move("hope")] },
-    ],
-    families: () => [
-      {
-        key: "families",
-        level: "families",
-        facts: themeFacts,
-        moves: [move("families")],
-      },
-    ],
     close: () =>
       [
         {
           key: "close",
-          level: "close",
           // Its own paragraph: the close returns to the theme in one sentence.
           // A close never says the ask again in the words the speech used
           // (words lead, Nov 14, rule 41): only a floor speech or a stump
           // speech, which has the one ask, still ends on it.
-          facts: (closing && SAYS_ASK_AGAIN.has(kind)
+          facts: (closing && SAYS_ASK_AGAIN.has(kindKey)
             ? {
                 "first-side": fact(
                   questionSide(
@@ -2871,34 +2320,20 @@ export function planSpeech(
                 ),
               }
             : {}) as Facts,
-          moves: [move("close", { required: true })],
-          required: true,
         },
       ].map((draft): Draft => ({
         ...draft,
-        level: "close",
         // A close says the ask, not the ledger: a budget line's spending is
         // said in its own point (the words lead, Nov 12, on Groton's close).
         facts: { ...draft.facts, ...closeFacts() } as Facts,
       })),
   };
-  // The story's order where it has one for this level, else the kind's own.
-  const sectionOrder =
-    (story.sections as readonly Section[] | null) ?? row.sections;
-  const drafts = sectionOrder
-    .filter((section) => !row.asides.includes(section) || asides.has(section))
-    .flatMap((section) =>
-      sections[section]().map((draft) => ({
-        ...draft,
-        ...(row.required.includes(section) && section !== "theme"
-          ? { required: true }
-          : {}),
-      })),
-    )
-    // A section the bank has no piece for (one whose pieces carry nothing)
-    // is left out before the paragraphs are counted, so the greeting joins
-    // what is actually said next.
-    .filter((draft) => draft.moves.some(Boolean));
+  const drafts: Draft[] = [
+    ...sections.story(),
+    ...sections.occasion(),
+    ...sections.theme(),
+    ...sections.close(),
+  ];
   // The world's names and the theme's subjects, which every part may say.
   // A governor or a mayor says the place by name and the theme in words
   // (the words lead, Nov 12: "this state" eight times, the state's name never).
@@ -2912,7 +2347,7 @@ export function planSpeech(
         (core.placeMetadata.placeName ?? "").split(",")[P.zero]?.trim() ??
         null);
   const world: Facts = federal
-    ? worldFacts(core, person, kind, voice, country, points)
+    ? worldFacts(core, person)
     : {
         ...(realm
           ? {
@@ -2950,10 +2385,6 @@ export function planSpeech(
           ? { "theme-name": fact(themeName, ...themeCited) }
           : {}),
       };
-  // One paragraph per block; the block after the greeting joins its
-  // paragraph, so the greeting never stands alone, and the close joins the
-  // one before it.
-  let part = -P.one;
   // The body is named in the greeting and in the first ask; after that it is
   // "this council" or "this board" (words lead, Nov 14, rule 40: never named
   // five times).
@@ -2964,28 +2395,17 @@ export function planSpeech(
       )
     : null;
   let bodyAsked = false;
-  const blocks = drafts.map((draft, at): Block => {
-    // No paragraph of one aside: what the speaker believes joins the
-    // greeting's paragraph, and the hope joins the close.
-    const before = drafts[at - P.one]?.key;
-    const together =
-      draft.joins ||
-      before === "salutation" ||
-      (draft.key === "creed" && before === "occasion") ||
-      (draft.key === "close" && before === "hope");
-    if (!together || part < P.zero) part += P.one;
-    const { joins, ...rest } = draft;
-    void joins;
+  const blocks = drafts.map((draft): Block => {
     const facts = Object.fromEntries(
-      Object.entries({ ...world, ...kindFact, ...rest.facts }).filter(
+      Object.entries({ ...world, ...kindFact, ...draft.facts }).filter(
         ([, value]) => value !== undefined,
       ),
     ) as Facts;
-    if (bodyAgain && facts["body-name"] && draft.key !== "salutation") {
+    if (bodyAgain && facts["body-name"]) {
       if (bodyAsked) facts["body-name"] = bodyAgain;
       else if (draft.key.startsWith("point-")) bodyAsked = true;
     }
-    return { ...rest, facts, part };
+    return { key: draft.key, facts };
   });
   return {
     blocks,
@@ -3010,32 +2430,25 @@ const SAYS_ASK_AGAIN: ReadonlySet<string> = new Set([
   "campaign-speech",
 ]);
 
-/** The macro measures that are trouble when they rise, and those that are trouble when they fall. */
-const RISE_IS_BAD: ReadonlySet<string> = new Set([
-  "inflation",
-  "unemployment",
-  "mortgage",
-]);
-const FALL_IS_BAD: ReadonlySet<string> = new Set(["wages", "growth"]);
-
-/** Whether a context's span went the bad way for its measure, or says no way at all (an area of the term). */
-function spanAgrees(topic: string, facts: Facts): boolean {
-  if (RISE_IS_BAD.has(topic)) return !!facts["context-up"];
-  if (FALL_IS_BAD.has(topic)) return !!facts["context-down"];
-  return true;
-}
-
-/** The speaker's serving term by its id, with its end, from the offices engine. */
-function termOf(
+/** The speaker's serving term by its id, with its start and end, from the offices engine. */
+export function termOf(
   core: CoreState,
   termId: string | null,
-): { term?: { id: string; endDate: string } } {
+): { term?: { id: string; endDate: string; startDate?: string } } {
   if (!termId || !core.modules.has(OFFICES_MODULE_ID)) return {};
   const row = coreAPI(core)
     .moduleState(OFFICES_MODULE_ID)
     .table("terms")
-    .get(termId) as { endDate?: string } | undefined;
-  return row?.endDate ? { term: { id: termId, endDate: row.endDate } } : {};
+    .get(termId) as { endDate?: string; startDate?: string } | undefined;
+  return row?.endDate
+    ? {
+        term: {
+          id: termId,
+          endDate: row.endDate,
+          ...(row.startDate ? { startDate: row.startDate } : {}),
+        },
+      }
+    : {};
 }
 
 /** An office row's kind, from the offices engine. */
@@ -3049,9 +2462,33 @@ function officeKindOf(core: CoreState, officeId: string): string | undefined {
   )?.kind;
 }
 
-/** The party fact a speaker's creed is said with, by the party's name. */
-const PARTY_FACT: Readonly<Record<string, string>> = {
-  republican: "republican",
-  democratic: "democratic",
-  democrat: "democratic",
-};
+/**
+ * A speaker's stands, strongest first: their current view on each policy
+ * question the catalog names (the views engine's, from their opening lean
+ * and what they have heard since), one stand per catalog topic so two stands
+ * are never on the same subject. A view of exactly nothing is no stand.
+ */
+export function standsOf(core: Readonly<CoreState>, speakerId: PersonId) {
+  const api = coreAPI(core as CoreState);
+  const view = viewOf(api, speakerId);
+  if (!view) return [];
+  const rows = allQuestions()
+    .map((question) => ({
+      question,
+      view: viewOn(api, speakerId, question, view.lean),
+    }))
+    .filter((row) => row.view !== P.zero)
+    .sort(
+      (a, b) =>
+        Math.abs(b.view) - Math.abs(a.view) ||
+        a.question.localeCompare(b.question),
+    );
+  const topics = new Set<string>();
+  return rows.filter((row) => {
+    const topic = questionTopic(row.question);
+    if (!topic || !questionName(row.question) || topics.has(topic))
+      return false;
+    topics.add(topic);
+    return true;
+  });
+}

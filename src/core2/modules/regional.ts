@@ -23,7 +23,7 @@ import {
 } from "../regional-model";
 import type { EntityId } from "../kernel/brands";
 import type { CoreAPI, CoreEventInput, CoreModule, CoreState } from "../types";
-import { disasterJobsLossShare } from "./national-events";
+import { disasterJobsLossShare } from "../national-disaster-record";
 
 export const REGIONAL_MODULE_ID = "regional";
 export const REGIONAL_PARAMETERS = regionalParameters as unknown as Readonly<
@@ -76,8 +76,8 @@ export function openRegional(
 ): void {
   const p = (key: string) => api.parameter(key);
   const { startedAt, seed } = api.state;
-  // The coarse years' real regional months (M1-14), then the opening month
-  // the regions step from. Retention (MEMORY-FLAT): the year before the
+  // The regions' months in the last years of this world's own century, then
+  // the opening month the regions step from. Retention (MEMORY-FLAT): the year before the
   // opening in full, and only each year's December before that.
   const kept = yearBefore(national.month);
   for (const month of history)

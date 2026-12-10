@@ -22,8 +22,7 @@
  * share a skeleton. The story with the highest weight times amount is the
  * address's; a tie goes by the story's name, and with none the address takes
  * the kind row's own order (`steady`). No roll. It holds no sentence: the
- * opening-speech bank's `story-open` and `story-turn` pieces of the story's
- * topic say it.
+ * outline planner's story pieces (data/english/parts/outline*.json) say it.
  */
 import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
@@ -69,6 +68,7 @@ interface StoryData {
   readonly ownShare: Weight;
   readonly disasterDays: Weight;
   readonly disasterStatesMany: Weight;
+  readonly disasterStatesNamed: Weight;
   readonly howFacts: readonly string[];
   readonly rows: Readonly<Record<string, StoryRow>>;
 }
@@ -98,7 +98,10 @@ export interface StorySpeaker {
 }
 
 /** The whole years left in the speaker's term, in words ("four years"), where the record holds its end. */
-function termLeft(core: CoreState, speaker: StorySpeaker): Facts {
+export function termLeft(
+  core: CoreState,
+  speaker: Pick<StorySpeaker, "term">,
+): Facts {
   if (!speaker.term) return {};
   const years = Math.round(
     daysBetweenText(core.date, speaker.term.endDate) /
@@ -212,8 +215,29 @@ function disasterRun(
       "story-disaster": fact(last.incidentType.toLowerCase(), last.id),
     };
     const where = coreStateName(last.stateKey.replace(/^US-/, ""));
-    if (speaker.federal && where)
-      facts["disaster-where"] = fact(where, last.id);
+    if (where) facts["disaster-where"] = fact(where, last.id);
+    // The states the same kind of disaster struck this year, named (the
+    // owner, Nov 24, P26: "name the storms and places"), while they are few
+    // enough to name; and that each was a declared disaster, which is how
+    // federal help comes (the national events engine keeps declarations).
+    const kind = rows.filter((row) => row.incidentType === last.incidentType);
+    const named = [
+      ...new Set(
+        kind
+          .map((row) => coreStateName(row.stateKey.replace(/^US-/, "")))
+          .filter((name): name is string => !!name),
+      ),
+    ];
+    if (
+      speaker.federal &&
+      named.length > P.one &&
+      named.length <= STORIES.disasterStatesNamed.value
+    )
+      facts["disaster-states"] = fact(
+        new Intl.ListFormat("en-US", { type: "conjunction" }).format(named),
+        ...kind.map((row) => row.id),
+      );
+    facts["disaster-declared"] = fact("yes", last.id);
     if (speaker.federal && states.size >= STORIES.disasterStatesMany.value)
       facts["disaster-many"] = fact("yes", ...ids);
     return { facts, amount: recency(last.date) };

@@ -71,5 +71,5 @@
     "check": "The groups add up to 31431.3 billion dollars against 31431.2 billion held by the public on the same day (a difference of 0.08 billion, from the table's rounding).",
     "note": "OFS-2 does not split households from other investors: savings bonds are the only household row, and the rest of the households' marketable holdings sit in 'other'. The shares are the quarter's, applied to the opening balance dated by balanceAsOf; they move a point or two a quarter."
   },
-  "balance": "The opening balance is data/research/money/federal-budget-fy2025.json debtHeldByPublic at balanceAsOf (SOURCED: Debt to the Penny), split by these shares."
+  "balance": "The opening balance is the world's own debt held by the public (src/core2/data/budgets/world-base.json federalDebt: years of the world's federal revenue), split by these shares."
 }

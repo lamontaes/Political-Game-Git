@@ -19,7 +19,7 @@ claimed-at: 2026-10-29T23:33:20.089Z
 
 **Rules.** Screen to mock: the cards follow the Oct 14 Issues mock and the shared kit parts (rail, plate, pager), never a one-off renderer. Replace, never layer: the column layout for Issues is deleted. One rule, all 56 places: subjects and cards come from the law records of the drawn place, never a named state.
 
-**Done when.** In a drawn place at 1440 by 900, named with its seed, a browser check opens every subject on the Issues rail and finds its cards with the panel not scrolling, collects every card on every page, opens a law's page, and passes; screenshots beside the mock and the old screen land in `docs/play-first/shots/play-menus-issues/`.
+**Done when.** In a drawn place at 1440 by 900, named with its seed, a browser check opens every subject on the Issues rail and finds its cards with the panel not scrolling, collects every card on every page, opens a law's page, and passes; screenshots beside the mock and the old screen land in `docs/play-first/shots/play-menus-issues/` (removed).
 
 **Time box.** 2 hours, Opus (CTO).
 
@@ -27,6 +27,6 @@ claimed-at: 2026-10-29T23:33:20.089Z
 
 **Screenshot.** Issues before and after at 1440 by 900 from a drawn place, beside the mock.
 
-**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/split-screen.mjs, src/bench/ui/list-screen.mjs, src/bench/ui/button.mjs, src/bench/issues-law.browser.mjs, src/bench/issues-levels.browser.mjs
+**Files.** src/bench/play.mjs, src/bench/play.css, src/bench/ui/split-screen.mjs, src/bench/ui/list-screen.mjs, src/bench/ui/button.mjs, tests/src/bench/issues-law.browser.mjs, tests/src/bench/issues-levels.browser.mjs
 
 **Notes.** Filed by the CTO, Oct 29 23:55, from the all-menus screenshot sweep (subjects past the third ran off the panel). Read: OWNER-DECISIONS Oct 29 22:45 and 22:15; searched the pool: issues, columns, subjects (no twin).
