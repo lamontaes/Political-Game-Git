@@ -6039,10 +6039,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.raising-kids-online-starts-at-the-kitchen-table-in-not-with-a-la",
+      "key": "outline-local.stand.parents-in-should-be-the-ones-deciding-what-their-kids-do-online",
       "move": "stand",
       "kind": "spoken",
-      "text": "Raising kids online starts at the kitchen table in {realm-name}, not with a law that forces every grown-up to prove who they are to log in.",
+      "text": "Parents in {realm-name} should be the ones deciding what their kids do online, not a law that makes grown adults show an ID to use the sites they already use.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6071,7 +6071,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "parents-and-privacy-advocates-debate-social-media-age-checks"
@@ -6156,10 +6156,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.teens-will-get-around-an-age-gate-before-supper-leaving-ordinary",
+      "key": "outline-local.stand.teens-can-get-around-an-age-check-in-minutes-with-a-borrowed-log",
       "move": "stand",
       "kind": "spoken",
-      "text": "Teens will get around an age gate before supper, leaving ordinary adults in {realm-name} stuck with the privacy risk.",
+      "text": "Teens can get around an age check in minutes with a borrowed login, which leaves ordinary adults in {realm-name} carrying the privacy risk for nothing.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6188,7 +6188,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": [
         "parents-and-privacy-advocates-debate-social-media-age-checks"
@@ -6351,10 +6351,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-m-for-curbing-government-facial-recognition-so-the-cameras-in",
+      "key": "outline-local.stand.i-m-for-curbing-government-facial-recognition-so-police-in-need",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm for curbing government facial recognition so the cameras in {realm-name} don't outrun the privacy the Constitution protects.",
+      "text": "I'm for curbing government facial recognition so police in {realm-name} need a warrant before they run someone's face through it.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6811,10 +6811,10 @@
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
     {
-      "key": "outline-local.stand.water-is-the-lifeline-of-and-pretending-the-supply-underground-i",
+      "key": "outline-local.stand.wells-around-can-run-dry-when-pumping-outpaces-what-the-ground-p",
       "move": "stand",
       "kind": "spoken",
-      "text": "Water is the lifeline of {realm-name}, and pretending the supply underground is endless only invites a crisis later.",
+      "text": "Wells around {realm-name} can run dry when pumping outpaces what the ground puts back, so I back limits on pumping before families lose their water.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6843,7 +6843,7 @@
       ],
       "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
       "origin": "authored",
-      "author": "Story Lines (Neon)",
+      "author": "Story",
       "date": "2026-12-10",
       "elements": ["ranchers-and-towns-debate-groundwater-pumping-limits"]
     },
