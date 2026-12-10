@@ -14,7 +14,7 @@
     "eventKind": "law-took-effect",
     "why": "OPUS-GOV's laws module keeps every level's law rows (series, jurisdiction, value, effectiveDate) and announces each phase as a law-took-effect event; a law measure is 1 when any level's latest row in force says yes."
   },
-  "openingWhy": "Owner, Dec 7: every number comes from the world's own simulation; real data only calibrates the relationships. `engine`: the engine's own record of the outcome (poverty, world-metrics). `homeless-per-10k`, `renter-share`, `median-hourly`: the town's world-metrics month row. `labor-group`: the jobs engine's group shares (laborGroupShares). `own-record`: the town's own count (turnout), and the level becomes that count the first time one is made. `index`: no engine keeps the outcome yet, so it is an index, 100 where the place opened; the links move it proportionally, and a link that reads it in its own unit waits on an engine making the level. `zero`: a level that counts only what its causes added since the opening. `awaited`: an engine still reads the published level (school, police, justice and youth firearm rates, data/research/outcome-web/place-outcome-bases-2024.json); stopgap SG-WEB-absolute-rates-await-engines.",
+  "openingWhy": "Owner, Dec 7: every number comes from the world's own simulation; real data only calibrates the relationships. `engine`: the engine's own record of the outcome (poverty, world-metrics). `homeless-per-10k`, `renter-share`, `median-hourly`: the town's world-metrics month row. `labor-group`: the jobs engine's group shares (laborGroupShares). `own-record`: the town's own count (turnout), and the level becomes that count the first time one is made. `index`: no engine keeps the outcome yet, so it is an index, 100 where the place opened; the links move it proportionally, and a link that reads it in its own unit waits on an engine making the level. `zero`: a level that counts only what its causes added since the opening. `school`: the school engine's own share for the place's tested grade, each student's chance from their standing at a fitted pull (school-outcomes.ts placeSchoolShare). `death-cause`: the death-cause engine's own hazard for the causes the outcome counts, over the ages it counts (death-cause.ts deathCauseRate). Police officers per 1,000 and low-level arrests are `engine`: the public-safety engine's month row, the officers its police lines pay for and the arrests their paid hours make.",
   "keptOutcomes": {
     "births.rate": {
       "scale": "index",
@@ -216,12 +216,16 @@
     "health.youth-firearm-deaths": {
       "scale": "rate",
       "unit": "firearm deaths per 100,000 people ages 1 to 19 a year",
-      "opening": "awaited"
+      "opening": "death-cause",
+      "deathCauses": ["firearm-homicide", "firearm-suicide"],
+      "ages": { "min": 1, "max": 20 }
     },
     "health.youth-firearm-suicide": {
       "scale": "rate",
       "unit": "firearm suicides per 100,000 people ages 10 to 19 a year",
-      "opening": "awaited"
+      "opening": "death-cause",
+      "deathCauses": ["firearm-suicide"],
+      "ages": { "min": 10, "max": 20 }
     },
     "health.youth-major-depressive-episode": {
       "name": "Teens in a major depressive episode in the past year",
@@ -315,7 +319,7 @@
     "justice.low-level-arrests": {
       "scale": "rate",
       "unit": "arrests for disorderly conduct, drunkenness, liquor law violations, curfew and loitering violations, vagrancy and drug possession per 1,000 residents a year",
-      "opening": "awaited"
+      "opening": "engine"
     },
     "justice.pretrial-detained": {
       "scale": "index",
@@ -381,7 +385,7 @@
       "name": "Sworn police officers per 1,000 people",
       "scale": "rate",
       "unit": "full-time sworn law enforcement officers per 1,000 residents of the population the reporting agencies serve",
-      "opening": "awaited"
+      "opening": "engine"
     },
     "population.in-migration": {
       "name": "People moving into the state each year, per 1,000",
@@ -436,7 +440,7 @@
       "name": "Share of public high school students who graduate on time",
       "scale": "share",
       "unit": "percent of the four-year adjusted cohort",
-      "opening": "awaited"
+      "opening": "school"
     },
     "school.hispanic-enrollment": {
       "scale": "index",
@@ -448,13 +452,13 @@
       "name": "Share of eighth graders proficient in math",
       "scale": "share",
       "unit": "percent at or above NAEP Proficient, grade 8 mathematics",
-      "opening": "awaited"
+      "opening": "school"
     },
     "school.reading-proficient-pct": {
       "name": "Share of eighth graders proficient in reading",
       "scale": "share",
       "unit": "percent at or above NAEP Proficient, grade 8 reading",
-      "opening": "awaited"
+      "opening": "school"
     },
     "tax.property-rate": {
       "name": "Effective property tax rate on homes",
