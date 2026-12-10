@@ -11,7 +11,12 @@
  */
 import { seededUnit } from "./seeded";
 import { placePopulation } from "./gov-rules/place-population";
-import { stateTownIds, stateTownsSummary, townCentury } from "./town-century";
+import {
+  stateTownIds,
+  stateTownsSummary,
+  townAdults,
+  townCentury,
+} from "./town-century";
 import { nationalParty, partySide } from "./appointments";
 import partyCounts from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
 import { campaignParameter } from "./campaign-data";
@@ -219,7 +224,7 @@ export function worldCountySizes(
   if (known) return known;
   const byCounty = new Map<string, { name: string; eligible: number }>();
   for (const id of stateTownIds(`US-${usps}`)) {
-    const town = townCentury(id, seed);
+    const town = townAdults(id, seed);
     const eligible = town.adults * town.adultCitizenShare;
     if (!(eligible > 0)) continue;
     const parent = placeParent(id);
