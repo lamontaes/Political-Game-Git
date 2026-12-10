@@ -16,14 +16,15 @@ after:
 lead: laws-effects
 model: sonnet
 effort: medium
-root:
+root: none
 checked:
 branch: claude/pool-speech-state-stand-needs-own-revenue
 ---
 
 **What.** A town's or county's seat offers a stand on the grocery sales-tax exemption only where its own budget collects a general sales tax. A state or territory seat has no such check. Today every world's states collect one, so nothing shows. But laws are reversible, and a world whose laws end a state's sales tax would still let its governor speak for the exemption.
+Guards: a governor's or territorial governor's speech never offers a stand on a tax that state's own budget no longer collects.
 
-**Cause.** Found by Duet (#10703, Dec 10, 5:00 PM). `contestStands` reads `local-question-records.json`, which needs `revenue: generalSalesTax` for this question, but only for local seats. `contestStands` and `standsAt` read no such line at the state level.
+**Cause.** Found in code: by Duet (#10703, Dec 10, 5:00 PM). `contestStands` reads `local-question-records.json`, which needs `revenue: generalSalesTax` for this question, but only for local seats. `contestStands` and `standsAt` read no such line at the state level.
 
 **Fix.** One rule at every level: a seat offers a stand on a revenue question only where its own budget collects that revenue. Make `contestStands` and `standsAt` read the same `generalSalesTax` line (and any other `revenue:` requirement) for state and territory seats.
 
