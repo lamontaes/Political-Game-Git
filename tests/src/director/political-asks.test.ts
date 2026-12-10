@@ -12,6 +12,11 @@ import {
   considerBribe,
 } from "../../../src/core2/modules/corruption";
 import { PARTIES_MODULE_ID } from "../../../src/core2/modules/parties";
+import {
+  allContests,
+  filingWindowOpens,
+} from "../../../src/core2/modules/elections";
+import { seatParty } from "../../../src/core2/candidate-pool";
 import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import {
@@ -78,12 +83,12 @@ function clean(text: string, here: string) {
 
 /**
  * Places drawn for the advice before the test fails, naming each. A party asks
- * only on the day filing opens for a partisan seat where it has a living chair,
- * no one filed under its label and eligible members in town, so a drawn place
- * may ask nobody in a year's play (4 of 12 drawn places asked someone, Dec 10,
- * 2026): such a place is passed over by name.
+ * only on the day filing opens for a seat with party labels, so a drawn place
+ * where no such window opens in the year is read off its contests and passed
+ * over by name before any day is played (4 of 12 drawn places had one, Dec 10,
+ * 2026, and their parties asked someone on its first day).
  */
-const ADVICE_DRAWS = 12;
+const ADVICE_DRAWS = 20;
 /** Months the advice case plays a drawn place for its first ask. */
 const ADVICE_MONTHS = 12;
 /** Places drawn for the accusation before the test fails, naming each. */
@@ -405,6 +410,21 @@ describe("the political asks: a bribe in the press and a party that asks you to 
         tried.push(`${where}: no party has a seated veteran in town`);
         continue;
       }
+      // The first day filing opens for a seat with party labels, read off the
+      // election engine's contests: the day a party asks.
+      const api = coreAPI(first.core);
+      const yearOut = addDays(makeIsoDate(first.core.date), 30 * ADVICE_MONTHS);
+      const opens = allContests(api)
+        .filter((contest) => seatParty(api, contest))
+        .map((contest) => filingWindowOpens(contest))
+        .filter((day) => day >= first.core.date && day < yearOut)
+        .sort()[0];
+      if (!opens) {
+        tried.push(
+          `${where}: no seat with party labels opens filing within ${ADVICE_MONTHS} months`,
+        );
+        continue;
+      }
       // The asks are read as they are written. A party's ask of someone the
       // player does not know is not kept in the durable log (only what names
       // the player's circle is), so the first replay reads the event itself;
@@ -430,8 +450,10 @@ describe("the political asks: a bribe in the press and a party that asks you to 
       // written. A party asks several members the same day and the director binds
       // an advice scene to some of them, not all,
       // so each is replayed in turn and the ones passed over are named.
+      advanceCore(first.core, addDays(makeIsoDate(opens), 1));
       for (let month = 0; month < ADVICE_MONTHS && !written.length; month += 1)
-        advanceCore(first.core, addDays(makeIsoDate(first.core.date), 30));
+        if (first.core.date < yearOut)
+          advanceCore(first.core, addDays(makeIsoDate(first.core.date), 30));
       const candidates = written
         .map((row) => ({
           id: row.id,
@@ -448,7 +470,7 @@ describe("the political asks: a bribe in the press and a party that asks you to 
         tried.push(
           written.length
             ? `${where}: no asked member taken under a seated officeholder's wing`
-            : `${where}: no party asked anyone in ${ADVICE_MONTHS} months`,
+            : `${where}: no party asked anyone though filing opened on ${opens}`,
         );
         continue;
       }
