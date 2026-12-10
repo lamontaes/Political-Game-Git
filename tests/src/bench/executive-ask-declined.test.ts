@@ -50,7 +50,7 @@ function partyWeighedMost(position: CarryRequest["position"]): boolean {
   );
 }
 
-it(`a declined ask is kept with its cause and date, the plate says the public reason, and the same member can be asked again (seed ${seed}) (just like today: needs the state's real laws)`, () => {
+it(`a declined ask is kept with its cause and date, the plate says the public reason, and the same member can be asked again (seed ${seed})`, () => {
   const bookkeeping = setBookkeeping(false);
   try {
     const passed: string[] = [];
@@ -60,7 +60,6 @@ it(`a declined ask is kept with its cause and date, the plate says the public re
       const where = `${place.name} (${place.key}), replay ${seed}, draw ${draw}, world seed ${place.seed}`;
       const { core } = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
-        settings: { history: "today" },
         placeKey: place.key,
       });
       const api = coreAPI(core);
@@ -156,7 +155,7 @@ it(`a declined ask is kept with its cause and date, the plate says the public re
   }
 }, 180_000);
 
-it("a cause a member would not say aloud is given as a public reason and stays on the record (just like today: needs the state's real laws)", () => {
+it("a cause a member would not say aloud is given as a public reason and stays on the record", () => {
   const position = (over: Record<string, number>) =>
     ({
       views: 0,

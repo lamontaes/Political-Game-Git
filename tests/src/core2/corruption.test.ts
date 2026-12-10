@@ -21,6 +21,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { decisionLean } from "../../../src/core2/trait-decisions";
 import { officialHousehold } from "../../../src/core2/official-living";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
+import { inGroupQuarters } from "../../../src/core2/moves-reads";
 
 // M3-09: a corrupt act happens only where the people's own traits and money
 // support it, leaves a record, and is learned by others only through a real
@@ -51,6 +52,9 @@ function corruptionCases(
     (row) =>
       row.tier !== "husk" &&
       row.alive &&
+      // A cell, dormitory or barracks keeps its residents: they hold no
+      // office or contract to sell, and their own money is not at stake.
+      !inGroupQuarters(core, row) &&
       ageOnDate(makeIsoDate(row.birthDate), makeIsoDate(input.startedAt)) >= 21,
   );
   const cashBefore = new Map(adults.map((row) => [row.id, row.liquidMinor]));

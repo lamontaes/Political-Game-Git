@@ -14,11 +14,10 @@
 import { addDays, makeIsoDate } from "../kernel/dates";
 import data from "../data/electorate/national-opinion.json";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
+import { termOnSeat } from "../offices-reads";
 
 export const NATIONAL_OPINION_MODULE_ID = "national-opinion";
 const RUN_KIND = "national-opinion";
-/** The offices engine's module id (modules/offices.ts), read by its table. */
-const OFFICES_MODULE = "core2-offices-v1";
 
 const PARAMS = (
   data as unknown as {
@@ -48,16 +47,7 @@ export interface PresidentElection {
 }
 
 export function presidentElection(api: CoreAPI): PresidentElection | undefined {
-  if (!(api.state as CoreState).modules.has(OFFICES_MODULE)) return undefined;
-  const term = (
-    api
-      .moduleState(OFFICES_MODULE)
-      .table("terms")
-      .query("bySeatStatus", [PRESIDENT_SEAT, "serving"]) as unknown as {
-      id: string;
-      elected?: { date: string; share: number };
-    }[]
-  )[0];
+  const term = termOnSeat(api, PRESIDENT_SEAT);
   if (!term?.elected) return undefined;
   return {
     termId: term.id,
@@ -257,21 +247,10 @@ function publishApproval(
         : published < before
           ? "down"
           : "steady";
-  // The poll is of the sitting President: the record names them, read from
-  // the offices engine's own table (as the macro months are, never by
-  // importing the module).
+  // The poll is of the sitting President: the record names them, read by the
+  // offices engine's own reader (which imports only types, never the module).
   const core = api.state as CoreState;
-  const presidentId = core.modules.has(OFFICES_MODULE)
-    ? (
-        api
-          .moduleState(OFFICES_MODULE)
-          .table("terms")
-          .query("bySeatStatus", [
-            "seat:US:president",
-            "serving",
-          ]) as unknown as { personId: string }[]
-      )[0]?.personId
-    : undefined;
+  const presidentId = termOnSeat(api, PRESIDENT_SEAT)?.personId;
   api.emit({
     id: `${NATIONAL_APPROVAL}:${row.month}`,
     date: api.state.date,

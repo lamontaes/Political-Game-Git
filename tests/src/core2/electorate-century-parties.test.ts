@@ -11,7 +11,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import {
   centuryOf,
   centuryStateVote,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { partyKeyIssues } from "../../../src/core2/electorate-century-laws";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -42,7 +42,7 @@ describe("the century's parties stand where their members stand", () => {
       const place = drawPlace(`${RUN}:${i}`, "history-parties");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const century = centuryOf(place.seed, gameStartDate());
       expect(century.parties.map((p) => p.side).sort(), where).toEqual([-1, 1]);
       const evens = century.congresses.length;
@@ -89,7 +89,7 @@ describe("the century's parties stand where their members stand", () => {
       const place = drawPlace(`${RUN}:state:${i}`, "history-parties");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const counted = centuryStateVote(place.seed, place.state);
       if (!counted) continue;
       const century = centuryOf(place.seed, gameStartDate());
@@ -134,7 +134,7 @@ describe("the century's parties stand where their members stand", () => {
           minimumPeople: 200,
         }),
       );
-      setHistoryMode(core.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(core.seed, gameStartDate(), place.state);
       openLaws(core);
       openOffices(core, core.seed, core.date);
       openElections(core);

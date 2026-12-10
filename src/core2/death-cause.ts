@@ -1,19 +1,25 @@
 /**
  * What a death was. One rule for both tiers: a full person's death
  * (modules/health.ts) and a counted person's (births-counted.ts) take a cause
- * from the same sourced shares by age (data/health/death-causes.json), and
- * the outcome web's factor for each cause (every web outcome the cause reads:
+ * from the hazard each cause bears on them at their age, over the all-cause
+ * chance of dying at that age (data/health/death-causes.json; the life-table
+ * shape in health-mortality-table.ts). An overdose follows the person's own
+ * record: a full person holding the substance-use-disorder condition carries
+ * the per-holder hazard, one who does not carries none, and a counted person
+ * carries it times the condition pack's own share holding it at their age.
+ * The outcome web's factor for each cause (every web outcome the cause reads:
  * firearm homicide reads the youth firearm deaths and the crime outcome of the
  * stand-your-ground and permit laws) multiplies that cause's share, so the
  * death hazard rises by the share the web moved.
  *
  * The cause is assigned, never rolled: every death adds each cause's share
  * to the place's carry for the age band, and the death takes the cause the
- * band is owed the most (ties by cause id), paying one back. A person with
- * the substance-use-disorder condition takes an overdose first whenever the
- * band is owed one.
+ * band is owed the most among those that bear on the person (ties by cause
+ * id), paying one back. A person with the substance-use-disorder condition
+ * takes an overdose first whenever the band is owed one.
  */
 import causeData from "./data/health/death-causes.json" with { type: "json" };
+import { conditionShare, MIDDLE_CAUSES, packCondition } from "./condition-pack";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
 import { webDayCache, webReach, type Subject } from "./outcome-web-reach";
 import { registerWorldMapPart } from "./snapshot";
@@ -25,14 +31,35 @@ export const OVERDOSE_CAUSE = "drug-overdose";
 export const DEATH_CAUSE_FACT_KEY = "causeOfDeath";
 export const SUBSTANCE_CONDITION = "substance-use-disorder";
 const HALF = 2;
-const PER_100000 = 100_000;
+/** The age the condition and rising shapes are measured from. */
+const SHAPE_AGE = 30;
 
-interface Band {
-  readonly min: number;
-  readonly max: number;
-  readonly deaths?: number;
-  readonly ratePer100000?: number;
-}
+/** How strongly a cause bears on a person, per year, by age. */
+type Hazard =
+  | {
+      readonly kind: "condition";
+      readonly condition: string;
+      readonly perHolderPerYearAt30: number;
+      readonly logPerYearFrom30: number;
+      readonly logPerYearSquaredFrom30: number;
+    }
+  | {
+      readonly kind: "rising";
+      readonly perYearAt30: number;
+      readonly logPerYearOfAge: number;
+      /** The age by which half the hazard has arrived, and the span of the turn. */
+      readonly riseAge: number;
+      readonly riseSpreadYears: number;
+    }
+  | {
+      readonly kind: "rise-and-bump";
+      readonly perYearAfterRise: number;
+      readonly riseAge: number;
+      readonly riseSpreadYears: number;
+      readonly bumpSize: number;
+      readonly bumpAge: number;
+      readonly bumpSpreadYears: number;
+    };
 /** A web outcome a cause reads, and the ages it lands on (every age where null). */
 interface CauseRead {
   readonly measure: string;
@@ -41,14 +68,12 @@ interface CauseRead {
 interface CauseRow {
   readonly id: string;
   readonly reads: readonly CauseRead[];
-  readonly method: string;
-  readonly scaleToTotal?: number;
-  readonly bands: readonly Band[];
+  readonly hazard: Hazard;
 }
 const CAUSES = (causeData.causes as readonly CauseRow[])
   .slice()
   .sort((a, b) => (a.id < b.id ? -1 : 1));
-const ALL_DEATHS = causeData.allDeaths.bands as readonly Band[];
+const BAND_EDGES = causeData.carryBandEdges as readonly number[];
 
 /** Every cause id a death can carry, in tie order. */
 export const DEATH_CAUSE_IDS: readonly string[] = [
@@ -56,21 +81,10 @@ export const DEATH_CAUSE_IDS: readonly string[] = [
   OTHER_CAUSE,
 ].sort();
 
-/** All deaths in an age range, spreading each band evenly across its years. */
-function deathsIn(min: number, max: number): number {
-  let total = 0;
-  for (const band of ALL_DEATHS) {
-    const overlap = Math.min(max, band.max) - Math.max(min, band.min);
-    if (overlap > 0)
-      total += (band.deaths ?? 0) * (overlap / (band.max - band.min));
-  }
-  return total;
-}
-
-/** The index of the all-deaths band an age falls in (the carry's age band). */
+/** The carry's age band an age falls in. */
 export function ageBandOf(age: number): number {
-  const at = ALL_DEATHS.findIndex((band) => age >= band.min && age < band.max);
-  return at < 0 ? ALL_DEATHS.length - 1 : at;
+  const at = BAND_EDGES.findIndex((edge) => age < edge);
+  return at < 0 ? BAND_EDGES.length : at;
 }
 
 const lifeTable = new Map<number, number>();
@@ -86,57 +100,108 @@ const allCauseProbability = (whole: number) => {
   return found;
 };
 
-/** Each band's share of its age band's deaths for one cause. */
-function bandShares(cause: CauseRow): number[] {
-  const scale = cause.scaleToTotal
-    ? cause.scaleToTotal /
-      cause.bands.reduce((n, band) => n + (band.deaths ?? 0), 0)
-    : 1;
-  return cause.bands.map((band) =>
-    band.ratePer100000 !== undefined
-      ? band.ratePer100000 / PER_100000 // turned into a share at the age, below
-      : ((band.deaths ?? 0) * scale) / deathsIn(band.min, band.max),
-  );
-}
-const SHARES = new Map(CAUSES.map((cause) => [cause.id, bandShares(cause)]));
-
-/** One cause's share of all deaths at an age: linear between band midpoints, flat past the ends. */
-function shareOf(cause: CauseRow, age: number): number {
-  const levels = SHARES.get(cause.id)!;
-  const mids = cause.bands.map((band) => (band.min + band.max) / HALF);
-  const whole = Math.max(0, Math.floor(age));
-  const level = (at: number) =>
-    cause.method === "rate"
-      ? levels[at]! / allCauseProbability(whole)
-      : levels[at]!;
-  let value: number;
-  if (age <= mids[0]!) value = level(0);
-  else if (age >= mids[mids.length - 1]!) value = level(mids.length - 1);
-  else {
-    let i = 1;
-    while (age > mids[i]!) i += 1;
-    const part = (age - mids[i - 1]!) / (mids[i]! - mids[i - 1]!);
-    value = level(i - 1) + (level(i) - level(i - 1)) * part;
+/**
+ * The hazard a cause bears per year at a whole age. `holds` is the share of
+ * the person holding the condition a condition-kind cause follows: one or
+ * zero for a full person's record, the pack's share for a counted person.
+ */
+function hazardAt(hazard: Hazard, whole: number, holds: number): number {
+  switch (hazard.kind) {
+    case "condition": {
+      const from = whole - SHAPE_AGE;
+      return (
+        holds *
+        hazard.perHolderPerYearAt30 *
+        Math.exp(
+          hazard.logPerYearFrom30 * from -
+            hazard.logPerYearSquaredFrom30 * from * from,
+        )
+      );
+    }
+    case "rising":
+      return (
+        (hazard.perYearAt30 *
+          Math.exp(hazard.logPerYearOfAge * (whole - SHAPE_AGE))) /
+        (1 + Math.exp(-(whole - hazard.riseAge) / hazard.riseSpreadYears))
+      );
+    case "rise-and-bump":
+      return (
+        (hazard.perYearAfterRise /
+          (1 + Math.exp(-(whole - hazard.riseAge) / hazard.riseSpreadYears))) *
+        (1 +
+          hazard.bumpSize *
+            Math.exp(
+              -0.5 * ((whole - hazard.bumpAge) / hazard.bumpSpreadYears) ** 2,
+            ))
+      );
   }
-  return Math.min(1, value);
+}
+
+/** The share of people at an age holding a condition-kind cause's condition, from the pack's own onset model. */
+const holdingCache = new Map<string, number>();
+function countedHolding(hazard: Hazard, whole: number): number {
+  if (hazard.kind !== "condition") return 1;
+  const key = `${hazard.condition}|${whole}`;
+  let found = holdingCache.get(key);
+  if (found === undefined) {
+    const condition = packCondition(hazard.condition);
+    found = condition ? conditionShare(condition, whole, MIDDLE_CAUSES) : 0;
+    holdingCache.set(key, found);
+  }
+  return found;
+}
+
+/** Each cause's share of one death at a whole age, given what the person holds, with the rest as `other`. */
+function sharesFor(
+  whole: number,
+  holds: (cause: CauseRow) => number,
+): Record<string, number> {
+  const all = allCauseProbability(whole);
+  const raw = CAUSES.map((cause) =>
+    Math.min(1, hazardAt(cause.hazard, whole, holds(cause)) / all),
+  );
+  const sum = raw.reduce((n, share) => n + share, 0);
+  const squeeze = sum > 1 ? 1 / sum : 1;
+  const shares: Record<string, number> = {};
+  CAUSES.forEach((cause, i) => (shares[cause.id] = raw[i]! * squeeze));
+  shares[OTHER_CAUSE] = Math.max(0, 1 - sum * squeeze);
+  return shares;
 }
 
 const baseCache = new Map<number, Readonly<Record<string, number>>>();
-/** Each cause's share of deaths at a whole age before the web moves any, with the rest as `other`. */
+/**
+ * Each cause's share of deaths at a whole age before the web moves any, for
+ * a person whose own records are not read (a counted person: a condition-kind
+ * cause at the pack's share holding it), with the rest as `other`.
+ */
 export function baseCauseShares(age: number): Readonly<Record<string, number>> {
   const whole = Math.max(0, Math.floor(age));
   let found = baseCache.get(whole);
   if (!found) {
-    const raw = CAUSES.map((cause) => shareOf(cause, whole));
-    const sum = raw.reduce((n, share) => n + share, 0);
-    const squeeze = sum > 1 ? 1 / sum : 1;
-    const shares: Record<string, number> = {};
-    CAUSES.forEach((cause, i) => (shares[cause.id] = raw[i]! * squeeze));
-    shares[OTHER_CAUSE] = Math.max(0, 1 - sum * squeeze);
-    found = shares;
+    found = sharesFor(whole, (cause) => countedHolding(cause.hazard, whole));
     baseCache.set(whole, found);
   }
   return found;
+}
+
+/**
+ * The same shares for a full person whose substance-use-disorder record is
+ * read: the overdose cause at the per-holder hazard when they hold it, at
+ * none when they do not.
+ */
+export function ownCauseShares(
+  age: number,
+  substanceUse: boolean,
+): Readonly<Record<string, number>> {
+  const whole = Math.max(0, Math.floor(age));
+  return sharesFor(whole, (cause) =>
+    cause.hazard.kind === "condition" &&
+    cause.hazard.condition === SUBSTANCE_CONDITION
+      ? substanceUse
+        ? 1
+        : 0
+      : 1,
+  );
 }
 
 export interface CauseMix {
@@ -197,6 +262,22 @@ export function causeMix(
   return result;
 }
 
+/** A person's own shares moved by the place's web factors, adding to one. */
+function ownMix(
+  own: Readonly<Record<string, number>>,
+  mix: CauseMix,
+): Readonly<Record<string, number>> {
+  let factor = 1;
+  for (const cause of CAUSES)
+    factor += own[cause.id]! * (mix.causeFactors[cause.id]! - 1);
+  const shares: Record<string, number> = {
+    [OTHER_CAUSE]: own[OTHER_CAUSE]! / factor,
+  };
+  for (const cause of CAUSES)
+    shares[cause.id] = (own[cause.id]! * mix.causeFactors[cause.id]!) / factor;
+  return shares;
+}
+
 /** What each place owes by age band and cause: the carry that assigns causes. */
 const carries = new WeakMap<object, Map<string, number>>();
 registerWorldMapPart("death-cause-carry", carries);
@@ -209,8 +290,10 @@ export interface DeathCause {
 
 /**
  * The cause of one death (or of `weight` real people a counted death stands
- * for): the one the place's age band is owed the most, an overdose first for
- * a person with the substance-use-disorder condition.
+ * for): among the causes that bear on the person, the one the place's age
+ * band is owed the most, an overdose first for a person with the
+ * substance-use-disorder condition. `substanceUse` is a full person's own
+ * record; left out (a counted person), the pack's share holding it stands in.
  */
 export function assignDeathCause(
   api: CoreAPI,
@@ -227,16 +310,21 @@ export function assignDeathCause(
   if (!carry) carries.set(core, (carry = new Map()));
   const weight = input.weight ?? 1;
   const mix = causeMix(api, input.placeId, input.age, input.incomeFifth);
+  const shares =
+    input.substanceUse === undefined
+      ? mix.shares
+      : ownMix(ownCauseShares(input.age, input.substanceUse), mix);
   const band = ageBandOf(input.age);
   const keyOf = (cause: string) => `${input.placeId}|${band}|${cause}`;
   for (const cause of DEATH_CAUSE_IDS)
     carry.set(
       keyOf(cause),
-      (carry.get(keyOf(cause)) ?? 0) + mix.shares[cause]! * weight,
+      (carry.get(keyOf(cause)) ?? 0) + shares[cause]! * weight,
     );
   let pick = OTHER_CAUSE;
   let best = -Infinity;
   for (const cause of DEATH_CAUSE_IDS) {
+    if (!(shares[cause]! > 0)) continue;
     const owed = carry.get(keyOf(cause))!;
     if (owed > best) {
       best = owed;

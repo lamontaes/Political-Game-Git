@@ -166,7 +166,7 @@ because the work was judged worthless.
 - `scripts/art-asset-factory/people-visual4-tone.ts`
 - `scripts/art-asset-factory/people-visual4-wardrobe.ts`
 - `scripts/dev-lab/appearance-recipe-v2-proof.test.ts`
-- `src/presentation/weekend19-modular-people.test.ts`
+- `src/presentation/weekend19-modular-people.test.ts` (removed)
 
 ### #242 — D33: existing private controller background Play and compatible staging
 
@@ -233,10 +233,10 @@ because the work was judged worthless.
 
 - `src/player/JournalReader.tsx`
 - `src/player/journal-reader.css`
-- `src/presentation/life-biography.test.ts`
-- `src/presentation/life-biography.ts`
-- `src/presentation/news-orientation.test.ts`
-- `src/presentation/news-orientation.ts`
+- `src/presentation/life-biography.test.ts` (removed)
+- `src/presentation/life-biography.ts` (removed)
+- `src/presentation/news-orientation.test.ts` (removed)
+- `src/presentation/news-orientation.ts` (removed)
 
 ### #254 — UX39: creator appearance, calendar grid, People Web, menu copy
 
@@ -244,10 +244,10 @@ because the work was judged worthless.
 
 5 file(s) not on main:
 
-- `src/presentation/calendar-grid.test.ts`
-- `src/presentation/calendar-grid.ts`
-- `src/presentation/date-display.test.ts`
-- `src/presentation/date-display.ts`
+- `src/presentation/calendar-grid.test.ts` (removed)
+- `src/presentation/calendar-grid.ts` (removed)
+- `src/presentation/date-display.test.ts` (removed)
+- `src/presentation/date-display.ts` (removed)
 - `tests/e2e/ux39-creator-nav.spec.ts`
 
 ### #273 — Post-merge modular people: generation-16 composition on main (E/Astra 5cefbba4)
@@ -289,13 +289,13 @@ because the work was judged worthless.
 - `src/player/prepared-labels.test.tsx`
 - `src/player/raster-material.test.ts`
 - `src/player/raster-material.ts`
-- `src/presentation/appearance-lifecycle.ts`
-- `src/presentation/modular-source-kit.test.ts`
-- `src/presentation/modular45-people.test.ts`
-- `src/presentation/prepared-profile.test.ts`
-- `src/presentation/private-test-inputs.ts`
-- `src/presentation/sha256.test.ts`
-- `src/presentation/sha256.ts`
+- `src/presentation/appearance-lifecycle.ts` (removed)
+- `src/presentation/modular-source-kit.test.ts` (removed)
+- `src/presentation/modular45-people.test.ts` (removed)
+- `src/presentation/prepared-profile.test.ts` (removed)
+- `src/presentation/private-test-inputs.ts` (removed)
+- `src/presentation/sha256.test.ts` (removed)
+- `src/presentation/sha256.ts` (removed)
 - …and 13 more under the same directories.
 
 ### #274 — Storage guard: registered workspaces, reserved headroom, bounded output, dependency-aware retirement

@@ -23,8 +23,8 @@
  * farmland and groundwater laws have no web lag: their engines read them on
  * the day, and the run reports the records they write. Played in a place
  * drawn from all 56 on a seed nobody chose; a place that already had a law
- * whose link comes due in the days played, when the research's base levels
- * were measured, is drawn again, a bounded number of times. So is a place
+ * whose link comes due in the days played, in force when the web opened, is
+ * drawn again, a bounded number of times. So is a place
  * where a bill switches off a controlled price before its comparison.
  */
 import { randomBytes } from "node:crypto";
@@ -62,7 +62,7 @@ import {
   countedHouseholdsByPlace,
   incomeBandOn,
 } from "../../../src/core2/modules/residents";
-import { CALIBRATED_AT, WEB_LINKS } from "../../../src/core2/outcome-web-model";
+import { WEB_LINKS } from "../../../src/core2/outcome-web-model";
 import { webLevel, webReach } from "../../../src/core2/outcome-web-reach";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
@@ -114,7 +114,7 @@ const seriesOf = (row: (typeof WEB_LINKS)[number]) =>
  * The links that must run in the days played: each into the deposit share,
  * emissions or particulates that comes due, with the month its reader takes,
  * before the run ends. Their laws must be new to the place (DUE); a place
- * that already had one when the base levels were measured is drawn again.
+ * that already had one when the web opened is drawn again.
  */
 const MUST_RUN = LAW_LINKS.filter(
   (row) =>
@@ -190,16 +190,16 @@ function play(drawSeed: string) {
   const place = drawPlace(drawSeed, "environment-played");
   const world = buildBenchWorld(drawSeed, gameStartDate(), {
     twoLevel: true,
-    settings: { history: "today" },
     placeKey: place.key,
   });
   const core = world.core as CoreState;
   const api = coreAPI(core);
   const town = lawChain(api).townPlaceId;
-  // The research's base levels include the law each place really had then;
-  // only a change from it moves an outcome.
+  // Each outcome opens at the world's own level, made under the law in force
+  // the day before the web opens (the first day played, the day after this
+  // one); only a change from that law moves an outcome.
   const atBase = Object.fromEntries(
-    LAWS.map((series) => [series, lawValue(api, series, CALIBRATED_AT, true)]),
+    LAWS.map((series) => [series, lawValue(api, series, core.date)]),
   ) as Record<string, number>;
   const already = DUE.filter((series) => atBase[series] !== 0);
   if (already.length)
@@ -208,7 +208,8 @@ function play(drawSeed: string) {
       blockedBy: `already law at the base: ${already.join(", ")}`,
       result: undefined,
     };
-  const effective = core.date;
+  // The day the web opens: a law from then is a change from its opening.
+  const effective = addDays(makeIsoDate(core.date), 1);
   for (const series of LAWS)
     for (const level of lawChain(api).levels)
       enactLaw(api, {
@@ -433,7 +434,7 @@ function sameHouseholds(was: Settle, now: Settle, which: "deposit" | "carbon") {
 }
 
 describe(`environment laws reach people on the web's own lags in a played world (seed ${seed})`, () => {
-  it("each law's links run once the law is as old as their lag, and the price and death engines read them for the same people (just like today: needs the state's real environment laws)", () => {
+  it("each law's links run once the law is as old as their lag, and the price and death engines read them for the same people", () => {
     const priorBookkeeping = setBookkeeping(false);
     try {
       const tried: string[] = [];
