@@ -56,7 +56,8 @@ import {
   type PronounWords,
 } from "../english/pronoun-words";
 import { joinList } from "../english/bill-names";
-import { monthWords } from "../english/plain-words.mjs";
+import { capitalized, monthWords } from "../english/plain-words.mjs";
+import { fullName } from "../english/said-as";
 import { spanSaid } from "../english/span-words";
 import {
   corePlaceByJurisdictionId,
@@ -1968,7 +1969,7 @@ function withSince<
           const about = questionAbout(stand.question);
           return {
             ...stand,
-            said: about ? about[0]!.toUpperCase() + about.slice(1) : null,
+            said: about ? capitalized(about) : null,
           };
         }),
       }
@@ -2087,7 +2088,7 @@ function familyOf(core: CoreState, person: PersonState | undefined) {
         ? [
             {
               personId: id,
-              name: `${kin.givenName} ${kin.familyName}`,
+              name: fullName(kin),
               relation: relationWord(core, id, fact.relation),
               partner: fact.relation === "partner",
               recordId: fact.factId,
