@@ -74,8 +74,8 @@ const flags = [
   // The desk visit always knows what a bill costs; with no budget line the
   // record says so (deskFacts, purpose-scene.ts).
   "no-cost",
-  // A last day at a job (lastDayFacts) says the job was left.
-  "work-day",
+  // A last day at school (lastDayFacts) says the school year is over.
+  "school-day",
   // A protest outside: purpose-scene's action facts (what it is over, that it
   // is held outdoors, how many came, and that the host gave no answer yet).
   "protest",
