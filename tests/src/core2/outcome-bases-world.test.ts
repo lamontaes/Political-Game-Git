@@ -2,22 +2,20 @@
  * Each kept outcome opens at what the world makes it (owner, Dec 7: "no real
  * figures in my game. Every number comes from the world's own simulation"):
  * an engine's own record where one is kept, an index of 100 at the place's
- * own opening where none is, or zero for a level that counts only what its
- * causes add. No published level is a value the world plays, except the few
- * rates an engine still starts from (SG-WEB-absolute-rates-await-engines),
- * which every one of the 56 places has.
+ * own opening where none is, zero for a level that counts only what its
+ * causes add, the school engine's own cohort share, or the death-cause
+ * engine's own hazard. No published level is a value the world plays.
  */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import awaited from "../../../data/research/outcome-web/place-outcome-bases-2024.json" with { type: "json" };
 import local from "../../../src/core2/data/outcome-web/outcome-web.json" with { type: "json" };
+import { deathCauseRate } from "../../../src/core2/death-cause";
 import {
   KEPT_OUTCOMES,
-  awaitedRateOf,
+  keptDeathCauses,
   openingOf,
   scaleOf,
-  standsIn,
 } from "../../../src/core2/outcome-web-model";
-import { placeStateKeys } from "../../../src/core2/places";
 
 const OPENINGS = new Set([
   "engine",
@@ -28,7 +26,8 @@ const OPENINGS = new Set([
   "median-hourly",
   "index",
   "zero",
-  "awaited",
+  "school",
+  "death-cause",
 ]);
 
 describe("each kept outcome's opening level", () => {
@@ -41,25 +40,29 @@ describe("each kept outcome's opening level", () => {
       for (const key of ["national", "places", "value", "source"])
         expect(key in row, `${measure} ${key}`).toBe(false);
       if (opening === "index") expect(scaleOf(measure), measure).toBe("index");
-      // A stand-in names the published measure it stands for, as words only.
-      if (standsIn(measure)) expect(opening, measure).not.toBe("awaited");
       if (opening === "zero") expect(scaleOf(measure), measure).toBe("level");
     }
   });
-  it("keeps a published rate only for the outcomes an engine still starts from, in all 56 places", () => {
-    const keys = placeStateKeys();
-    expect(keys).toHaveLength(56);
-    const kept = KEPT_OUTCOMES.filter((m) => openingOf(m) === "awaited");
-    expect(kept.sort()).toEqual(Object.keys(awaited.measures).sort());
-    for (const measure of kept)
-      for (const key of keys) {
-        const rate = awaitedRateOf(measure, key);
-        expect(rate.value, `${measure} ${key}`).toBeGreaterThan(0);
-        expect(Number.isFinite(rate.value), `${measure} ${key}`).toBe(true);
-      }
-    for (const measure of KEPT_OUTCOMES.filter(
-      (m) => openingOf(m) !== "awaited",
-    ))
-      expect(() => awaitedRateOf(measure, keys[0]!), measure).toThrow();
+  it("keeps no table of published levels", () => {
+    expect(
+      existsSync(
+        new URL(
+          "../../../data/research/outcome-web/place-outcome-bases-2024.json",
+          import.meta.url,
+        ),
+      ),
+    ).toBe(false);
+  });
+  it("opens the youth firearm rates at the death-cause engine's own hazard, firearm deaths above firearm suicides", () => {
+    const deaths = "health.youth-firearm-deaths";
+    const suicides = "health.youth-firearm-suicide";
+    for (const measure of [deaths, suicides]) {
+      expect(openingOf(measure), measure).toBe("death-cause");
+      expect(keptDeathCauses(measure), measure).not.toBeNull();
+      expect(deathCauseRate(measure), measure).toBeGreaterThan(0);
+      expect(Number.isFinite(deathCauseRate(measure)), measure).toBe(true);
+    }
+    expect(deathCauseRate(deaths)).toBeGreaterThan(deathCauseRate(suicides));
+    expect(deathCauseRate("school.math-proficient-pct")).toBe(0);
   });
 });
