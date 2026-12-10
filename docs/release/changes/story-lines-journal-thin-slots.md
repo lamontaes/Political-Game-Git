@@ -2,7 +2,7 @@
 id: story-lines-journal-thin-slots
 impact: patch
 section: Improved
-title: The Journal and life story vary how they tell turning eighteen, starting school, missed pay, moves, illness, and family milestones.
+title: The Journal and life story vary how they tell turning eighteen, starting school, unpaid wages, a death, setting up house with a partner, who raised you, a relative moving away, illness and a rival's turn.
 ---
 
-Added 60 plain-memoir lines across the 12 thinnest slots in `journal.json` (`life.line`, `school.line`, `money.line`, `death.line`, `home.met`, `home.parent-apart`, `moved.other`, `health.line`, `health.other`, `memoir.deathIllness`, `home.raised-by`, and `memoir.meantRival`) so life stories read with natural variety across lives.
+Added 45 lines to the thinnest Journal slots, each saying only what its record shows. Lines for the day a player and their partner set up house now say that, not that they met. "{relation} bought a home of their own." now reads "{relation} bought a home.", so the line no longer says "their" after "my sister".
