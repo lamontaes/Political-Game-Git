@@ -15,11 +15,11 @@ import { worldWith } from "../../support/world-with";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { OLDER_WORK } from "../../../src/core2/jobs-web";
 import {
   JOBS_MODULE_ID,
   laborGroupShares,
-} from "../../../src/core2/modules/jobs";
+  OLDER_WORK,
+} from "../../../src/core2/labor-facts";
 import {
   OUTCOME_WEB_MODULE_ID,
   type WebMonth,

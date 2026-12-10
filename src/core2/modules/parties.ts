@@ -16,12 +16,11 @@
  * PEOPLE's views engine moving someone's views (until then views don't move).
  */
 import { placeStateKey } from "../place-map";
-import calibration from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import delegates from "../../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import nomination from "../../../data/research/elections/party-nomination-rules-2026.json" with { type: "json" };
 import parameters from "../data/campaigns/parameters.json" with { type: "json" };
 import { partySide } from "../party-sides";
-import { worldRoster, worldSwing } from "../electorate-places";
+import { worldRoster } from "../electorate-places";
 import { centuryParties, centuryStateVote } from "../electorate-century";
 import { stanceLean } from "./officials";
 import { partyLean, partyPosition } from "../campaign-stances";
@@ -159,20 +158,16 @@ function noPartyScore(
 }
 
 /**
- * In a world whose day one is the century's, a person takes their side's party when their own
- * lean reaches far enough toward where that party stands (`partyIdentityReach` of the way, on the
- * voters' scale), and has no party when they lean nowhere and think least (`noPartyReach`); so
- * how many take a party follows the world's own parties, never a fixed share (History family 9,
- * PR 9c; pins parties.ts:301, :340, :865). Undefined under "today".
+ * A person takes their side's party when their own lean reaches far enough toward where that
+ * party stands (`partyIdentityReach` of the way, on the voters' scale), and has no party when they
+ * lean nowhere and think least (`noPartyReach`); so how many take a party follows the world's own
+ * parties, never a fixed share (History family 9, PR 9c; pins parties.ts:301, :340, :865).
  */
-function centuryTies(seed: string):
-  | {
-      readonly identifies: (lean: number) => boolean;
-      readonly noPartyCut: number;
-    }
-  | undefined {
+function centuryTies(seed: string): {
+  readonly identifies: (lean: number) => boolean;
+  readonly noPartyCut: number;
+} {
   const parties = centuryParties(seed);
-  if (!parties) return undefined;
   const at: Record<number, number> = {};
   for (const party of parties) {
     const now = party.positions.at(-1)?.position;
@@ -192,62 +187,23 @@ function centuryTies(seed: string):
   };
 }
 
-/** The parties of one state, with their shares, from the 2024 ballot or the legislature. */
+/** The parties of one state, with their shares, from the century's count or the legislature. */
 export function stateParties(
   stateKey: string,
   seed: string,
 ): readonly { name: string; share: number; source: string }[] {
   const usps = stateKey.slice(3);
-  // In a world whose day one is the century's, the parties are the century's, each at its share
-  // of the state's last presidential count there (History family 9, PR 9c; CTO line 6935508228).
+  // The parties are the century's, each at its share of the state's last presidential count there
+  // (History family 9, PR 9c; CTO line 6935508228).
   const parties = centuryParties(seed);
   const counted = centuryStateVote(seed, stateKey);
-  if (parties && counted)
+  if (counted)
     return parties.map((party) => ({
       name: party.name,
       share:
         party.side > 0 ? counted.republicanShare : 1 - counted.republicanShare,
       source: `The century's count of ${counted.year} in the state (${counted.id})`,
     }));
-  const president = (
-    calibration as unknown as {
-      presidentialByState: {
-        stateUsps: string;
-        rawLabels: string[];
-        totalsByParty: Record<string, number>;
-      }[];
-    }
-  ).presidentialByState.find((r) => r.stateUsps === usps);
-  if (president) {
-    const total = Object.values(president.totalsByParty).reduce(
-      (a, b) => a + b,
-      0,
-    );
-    // This world's 2024: the two major parties' votes moved by its swing.
-    const twoParty =
-      (president.totalsByParty.democratic ?? 0) +
-      (president.totalsByParty.republican ?? 0);
-    const moved = worldSwing(seed, usps) * twoParty;
-    return president.rawLabels
-      .filter((label) => !NOT_PARTIES.test(label))
-      .map((label) => {
-        const key = label
-          .toLowerCase()
-          .replace(/[^a-z]+/g, "-")
-          .replace(/^-|-$/g, "");
-        return {
-          name: label,
-          share: total
-            ? Math.max(
-                0,
-                (president.totalsByParty[key] ?? 0) + partySide(label) * moved,
-              ) / total
-            : 0,
-          source:
-            "Clerk of the House, Statistics of the Presidential and Congressional Election of November 5, 2024 (data/source/electoral-calibration-2024)",
-        };
-      });
-  }
   // Who holds the state's chambers in this world (realistic, not real).
   const chambers = worldRoster(seed).places[stateKey] ?? {};
   const seats = new Map<string, number>();
@@ -366,69 +322,13 @@ export function openParties(core: CoreState): void {
         Math.abs(b.lean) - Math.abs(a.lean) || a.p.id.localeCompare(b.p.id),
     );
   const ties = api.moduleState(PARTIES_MODULE_ID).table("ties");
-  // A world whose day one is the century's: each adult by their own lean against the parties.
+  // Each adult by their own lean against the parties.
   const century = centuryTies(core.seed);
-  if (century)
-    for (const entry of adults) {
-      const party = century.identifies(entry.lean)
-        ? parties.find((p) => p.side === Math.sign(entry.lean))
-        : undefined;
-      if (party)
-        put(
-          ties,
-          entry.p,
-          "party",
-          party.id,
-          entry.lean,
-          core.date,
-          "near-party-position",
-        );
-      else {
-        const none =
-          noPartyScore(entry.lean, entry.p.traits) <= century.noPartyCut;
-        put(
-          ties,
-          entry.p,
-          none ? "no-party" : "independent",
-          null,
-          entry.lean,
-          core.date,
-          none ? "leans-nowhere" : "independent-minded",
-        );
-      }
-    }
-  // Under "today": the published shares, firmest leans first.
-  if (!century) {
-    const identifiers = Math.round(
-      adults.length * value("partyIdentifierShare"),
-    );
-    const totalShare = parties.reduce((a, p) => a + p.share, 0) || 1;
-    const quota = new Map(
-      parties.map((p) => [
-        p.id,
-        Math.round((identifiers * p.share) / totalShare),
-      ]),
-    );
-    const minor = parties
-      .filter((p) => p.side === 0)
-      .sort((a, b) => b.share - a.share);
-    let assigned = 0;
-    const rest: typeof adults = [];
-    for (const entry of adults) {
-      const side = Math.sign(entry.lean);
-      const party =
-        assigned < identifiers
-          ? (parties.find(
-              (p) =>
-                p.side === side && side !== 0 && (quota.get(p.id) ?? 0) > 0,
-            ) ?? minor.find((p) => (quota.get(p.id) ?? 0) > 0))
-          : undefined;
-      if (!party) {
-        rest.push(entry);
-        continue;
-      }
-      quota.set(party.id, quota.get(party.id)! - 1);
-      assigned += 1;
+  for (const entry of adults) {
+    const party = century.identifies(entry.lean)
+      ? parties.find((p) => p.side === Math.sign(entry.lean))
+      : undefined;
+    if (party)
       put(
         ties,
         entry.p,
@@ -436,28 +336,21 @@ export function openParties(core: CoreState): void {
         party.id,
         entry.lean,
         core.date,
-        party.side === side ? "lean-matches-party" : "minor-party",
+        "near-party-position",
+      );
+    else {
+      const none =
+        noPartyScore(entry.lean, entry.p.traits) <= century.noPartyCut;
+      put(
+        ties,
+        entry.p,
+        none ? "no-party" : "independent",
+        null,
+        entry.lean,
+        core.date,
+        none ? "leans-nowhere" : "independent-minded",
       );
     }
-    // Of the rest: those who lean nowhere have no party; careful thinkers call themselves independent.
-    const noParty = Math.round(adults.length * value("noPartyShare"));
-    rest
-      .sort(
-        (a, b) =>
-          noPartyScore(a.lean, a.p.traits) - noPartyScore(b.lean, b.p.traits) ||
-          a.p.id.localeCompare(b.p.id),
-      )
-      .forEach((entry, index) =>
-        put(
-          ties,
-          entry.p,
-          index < noParty ? "no-party" : "independent",
-          null,
-          entry.lean,
-          core.date,
-          index < noParty ? "leans-nowhere" : "independent-minded",
-        ),
-      );
   }
   // Each party's leader: the member whose traits lean most toward taking part.
   for (const party of parties) {

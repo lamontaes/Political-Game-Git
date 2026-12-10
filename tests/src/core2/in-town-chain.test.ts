@@ -1,4 +1,4 @@
-/** U2's first reader: a different state's local tax cannot become ours. */
+/** U2's first reader: a different jurisdiction's local tax cannot become ours. */
 import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
@@ -26,7 +26,7 @@ const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(replay, "in-town-chain");
 const where = `${place.name} (${place.key}), replay ${replay}`;
 
-it(`another jurisdiction's average or pending phase cannot enter the chain: ${where} (just like today: needs the state's real tax laws)`, () => {
+it(`another jurisdiction's local tax or pending phase cannot enter the chain: ${where}`, () => {
   const chain = lawChainForPlace(place.key);
   const outside = placeStateKeys().find((key) => key !== chain.stateKey)!;
   for (const level of chain.levels)
@@ -34,30 +34,31 @@ it(`another jurisdiction's average or pending phase cannot enter the chain: ${wh
   expect(inTownChain(chain, outside)).toBe(false);
   expect(inTownChain(chain, chain.townPlaceId)).toBe(false);
   // Adversarial inputs to the pure resolver, never inserted into a world.
+  const city = chain.levels.find((l) => l.level === "city")!.jurisdiction;
   const own: LawRowInput = {
-    id: "test:own-average",
-    jurisdiction: chain.stateKey,
-    level: "state",
-    series: "local-sales-tax-average",
+    id: "test:own-local",
+    jurisdiction: city,
+    level: "city",
+    series: "sales-tax",
     tier: "general",
     value: 1,
     effectiveDate: gameStartDate(),
     endDate: null,
     source: "Test-only input",
     retrieved: gameStartDate(),
-    estimate: true,
+    estimate: false,
     unit: "percent",
   };
   const foreign: LawRowInput = {
     ...own,
-    id: "test:foreign-average",
+    id: "test:foreign-local",
     jurisdiction: outside,
+    level: "state",
     value: 9,
   };
   const future = {
     ...own,
     id: "test:own-pending",
-    series: "sales-tax",
     effectiveDate: addDays(makeIsoDate(gameStartDate()), 30),
   };
   const otherFuture = {
@@ -69,35 +70,38 @@ it(`another jurisdiction's average or pending phase cannot enter the chain: ${wh
     series: "sales-tax",
     chain,
     date: gameStartDate(),
-    rows: [otherFuture, future],
   };
-  const answer = resolveLawInForce({ ...input, localAverage: [foreign, own] });
+  const answer = resolveLawInForce({
+    ...input,
+    rows: [otherFuture, future, foreign, own],
+  });
   expect(answer.levels.find((row) => row.level === "city")?.row).toEqual(own);
+  expect(answer.levels.find((row) => row.level === "state")?.row).toBeNull();
+  expect(answer.value).toBe(own.value);
   expect(answer.pending.map((row) => row.id)).toEqual([future.id]);
   expect(
-    resolveLawInForce({ ...input, localAverage: [foreign] }).levels.find(
+    resolveLawInForce({ ...input, rows: [foreign] }).levels.find(
       (row) => row.level === "city",
     )?.row,
   ).toBeNull();
   const expired = {
     ...own,
-    id: "test:expired-average",
+    id: "test:expired-local",
     endDate: gameStartDate(),
   };
   expect(
     resolveLawInForce({
       ...input,
-      localAverage: [expired, foreign, own],
-    }).levels.find((row) => row.level === "city")?.row?.id,
-  ).toBe(own.id);
+      rows: [expired, foreign],
+    }).levels.find((row) => row.level === "city")?.row,
+  ).toBeNull();
 });
 
-it(`the ordinary year's tax reader reaches a named buyer and the treasury pays a person: ${where} (just like today: needs the state's real tax laws)`, () => {
+it(`the ordinary year's tax reader reaches a named buyer and the treasury pays a person: ${where}`, () => {
   setBookkeeping(false);
   const core = buildBenchWorld(place.seed, gameStartDate(), {
     placeKey: place.key,
     twoLevel: true,
-    settings: { history: "today" },
   }).core;
   // The proof reads itemized payments to people outside the player's circle.
   core.observer = true;
@@ -110,21 +114,19 @@ it(`the ordinary year's tax reader reaches a named buyer and the treasury pays a
   for (let day = 1; day <= 365; day++) {
     advanceCore(core, addDays(makeIsoDate(opened), day));
     const answer = lawInForce(api, "sales-tax");
-    for (const level of answer.levels) {
-      if (level.row?.series === "local-sales-tax-average")
-        expect(level.row.jurisdiction, `${where}: ${level.row.id}`).toBe(
-          chain.stateKey,
-        );
-    }
+    for (const level of answer.levels)
+      if (level.row)
+        expect(
+          inTownChain(chain, level.row.jurisdiction),
+          `${where}: ${level.row.id}`,
+        ).toBe(true);
     for (const row of answer.pending)
       expect(inTownChain(chain, row.jurisdiction)).toBe(true);
     if (witness) continue;
-    // Prefer the local-average fallback this unit repairs, when the place
-    // uses one; the ordinary world itself is never changed by this observer.
+    // Prefer the town's own local tax, when the place opens with one; the
+    // ordinary world itself is never changed by this observer.
     const observedLevels = [...answer.levels].sort(
-      (a, b) =>
-        Number(b.row?.series === "local-sales-tax-average") -
-        Number(a.row?.series === "local-sales-tax-average"),
+      (a, b) => Number(b.level === "city") - Number(a.level === "city"),
     );
     for (const level of observedLevels) {
       const law = level.row;

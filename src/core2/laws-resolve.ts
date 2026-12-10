@@ -178,27 +178,25 @@ export function localAuthority(
   chain: LawChain,
   date: string,
   /**
-   * The state's rows on the policy question that grants the power, where the
-   * laws engine keeps one. Its starting row is the grant at the start: a world
-   * whose day one is the century's opens with the answer its sessions left,
-   * not the research's. A statute enacted in play on either series amends it,
-   * and the research's starting row then only says whether a "no" preempts.
+   * The state's rows on the policy question that grants the power. Its
+   * starting row is the grant at the start: the answer the world's own
+   * century left. A statute enacted in play on either series amends it.
    */
   questionRows: readonly LawRowInput[] = [],
 ): { allowed: boolean; measureId: string | null; preempts: boolean } {
   // A statute enacted in play amends the state's grant outright (`levelRow`'s
   // rule): its row competes with the questions the state answered by date, as
-  // an enacted law; the research's row is the law in force at the start.
+  // an enacted law; the century's answer is the law in force at the start.
   const inStateOf = (rows: readonly LawRowInput[]) =>
     rows.filter(
       (row) => row.jurisdiction === chain.stateKey && inForceOn(row, date),
     );
   const asked = inStateOf(questionRows);
-  const researched = inStateOf(authorityRows);
-  const inState = [...asked, ...researched];
+  const onSeries = inStateOf(authorityRows);
+  const inState = [...asked, ...onSeries];
   const amended = inState.filter((row) => row.terms?.enactedBy !== undefined);
   const isStarting = (row: LawRowInput) => row.terms?.enactedBy === undefined;
-  const starting = asked.find(isStarting) ?? researched.find(isStarting);
+  const starting = asked.find(isStarting) ?? onSeries.find(isStarting);
   const candidate = (
     answer: "yes" | "no",
     measureId: string,
@@ -253,19 +251,10 @@ export function localAuthority(
         )
       : null,
   });
-  // A "no" on the question preempts where the research says the state's own
-  // "no" does (its statute bars local wages, not merely grants none).
-  const researchPreempts =
-    asked.some(isStarting) &&
-    researched.some(
-      (row) =>
-        isStarting(row) && row.value === 0 && row.terms?.preempts === true,
-    );
   return {
     allowed: law?.answer === "yes",
     measureId: law?.measureId ?? null,
-    preempts:
-      law?.preempts === true || (law?.answer === "no" && researchPreempts),
+    preempts: law?.preempts === true,
   };
 }
 
@@ -280,8 +269,6 @@ export function resolveLawInForce(input: {
   readonly enactedAuthority?: readonly EnactedAuthority[];
   /** The state's rows on the policy question that grants local authority (`localAuthority`). */
   readonly authorityQuestionRows?: readonly LawRowInput[];
-  /** For sales tax: the state's average local rate, when the place has no local row. */
-  readonly localAverage?: readonly LawRowInput[];
   /**
    * For the income tax: the state's grant of local income-tax authority in
    * force on the date (a row at 1 grants, at 0 withdraws), or null when the
@@ -348,18 +335,6 @@ export function resolveLawInForce(input: {
       if (estimate) levels[index] = { ...l, row: estimate };
     }
 
-  if (series === "sales-tax" && input.localAverage) {
-    const hasLocal = levels.some(
-      (l) => (l.level === "city" || l.level === "county") && l.row,
-    );
-    const average = input.localAverage.find(
-      (row) => row.jurisdiction === chain.stateKey && inForceOn(row, date),
-    );
-    if (!hasLocal && average) {
-      const index = levels.findIndex((l) => l.level === "city");
-      levels[index] = { ...levels[index]!, row: average };
-    }
-  }
   const pending = rows
     .filter(
       (row) => row.effectiveDate > date && inTownChain(chain, row.jurisdiction),
@@ -508,6 +483,7 @@ function round(value: number): number {
  * in force (`minimumHourlyAt`, wage-floor.ts).
  */
 export function startingMinimumHourlyAt(
+  seed: string,
   placeKey: string,
   date: string,
 ): number | null {
@@ -516,7 +492,7 @@ export function startingMinimumHourlyAt(
     series: "minimum-wage",
     chain,
     date,
-    rows: startingLawRows(chain).filter(
+    rows: startingLawRows(chain, seed, date).filter(
       (row) =>
         row.series === "minimum-wage" &&
         (row.level === "federal" || row.level === "state"),

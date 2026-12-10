@@ -35,10 +35,10 @@ import {
 import {
   lawValue,
   OUTCOME_WEB_MODULE_ID,
+  webLawBase,
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
 import {
-  CALIBRATED_AT,
   moderatorScale,
   WEB_LINKS,
 } from "../../../src/core2/outcome-web-model";
@@ -89,7 +89,8 @@ function held(
   const base = run.atBase[series]!;
   return run.rows.some((month) => {
     const back = monthsAfter(month.date, -row.lagMonths);
-    const lagged = back < CALIBRATED_AT ? CALIBRATED_AT : back;
+    const lawBase = webLawBase(api)!;
+    const lagged = back < lawBase ? lawBase : back;
     return (
       lawValue(api, series, lagged) !== base &&
       lawValue(api, series, month.date) !== base
@@ -161,7 +162,7 @@ function play(drawSeed: string) {
   const api = coreAPI(core);
   const town = lawChain(api).townPlaceId;
   const atBase = Object.fromEntries(
-    LAWS.map((series) => [series, lawValue(api, series, CALIBRATED_AT, true)]),
+    LAWS.map((series) => [series, lawValue(api, series, core.date)]),
   ) as Record<string, number>;
   const effective = addDays(makeIsoDate(core.date), 1);
   for (const series of LAWS)
@@ -260,7 +261,8 @@ describe(`transit and road laws reach people's money on the web's own lags in a 
         const series = seriesOf(row);
         const base = atBase[series]!;
         const back = monthsAfter(date, -row.lagMonths);
-        const lagged = back < CALIBRATED_AT ? CALIBRATED_AT : back;
+        const lawBase = webLawBase(api)!;
+        const lagged = back < lawBase ? lawBase : back;
         const then = lawValue(api, series, lagged);
         const now = lawValue(api, series, date);
         const moderator = row.moderator;

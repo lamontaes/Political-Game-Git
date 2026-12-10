@@ -1,8 +1,10 @@
 /**
  * An arrest before the start (gap sheet, Nov 12, 2026, row 4): every adult
- * opened in a played world drawn from all 56 was arrested by 23 or not by
- * the NLSY97 shares, against their own seeded line; a conviction follows at
- * the share of adults with a felony record. Each record is before the start, in order, on the person's
+ * opened in a played world drawn from all 56 was arrested or not by their
+ * own offending (age, household hardship and reliability) against their own
+ * seeded line; a conviction follows from the record. The published shares
+ * (Brame et al. 2012, arrest by 23; Shannon et al. 2017, felony conviction
+ * and prison) are checks here, never values the game reads. Each record is before the start, in order, on the person's
  * life and told by the card's law lines. The town's counts are printed
  * beside the shares for the same people.
  */
@@ -11,7 +13,6 @@ import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { knownCard } from "../../../src/bench/card";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import pastRows from "../../../src/core2/data/past/parameters.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { openWholePast } from "../../../src/core2/modules/people";
@@ -33,8 +34,16 @@ import { preStartHistory } from "../../../src/core2/pre-start";
 import type { PersonId } from "../../../src/core2/types";
 
 const seed = process.env.LIFE_SEED ?? randomBytes(8).toString("hex");
-const share = (key: string) =>
-  (pastRows as unknown as Record<string, { value: number }>)[key]!.value;
+/** The published shares a town's adults are checked against (not read by the game). */
+const PUBLISHED = {
+  /** Brame et al. (2012), NLSY97: arrested by 23, lower bound. */
+  arrestedBy23: 0.302,
+  /** Shannon et al. (2017): adults with a felony conviction, and ever in prison. */
+  convicted: 0.08,
+  imprisoned: 0.03,
+};
+/** How far a town's arrests by 23 may sit from the published share: the study's own bounds run 30.2 to 41.4 percent, and the trait spread and household hardship move a town. */
+const ARREST_BAND = 0.12;
 /** Places drawn until one holds an arrest; a town too small for one is named and passed over (skill drawn-place-tests). */
 const TRIES = 5;
 
@@ -74,7 +83,7 @@ function checkTown(place: ReturnType<typeof drawPlace>, where: string): number {
     .sort((a, b) => a.id.localeCompare(b.id));
   if (adults.length < 10) return 0;
   for (const person of adults) openWholePast(core, person.id);
-  const count = { arrested: 0, convicted: 0, imprisoned: 0 };
+  const count = { arrested: 0, by23: 0, convicted: 0, imprisoned: 0 };
   let toldOnCard = 0;
   for (const person of adults) {
     const of = (kind: string) =>
@@ -92,6 +101,11 @@ function checkTown(place: ReturnType<typeof drawPlace>, where: string): number {
     );
     if (!rows[0]) continue;
     count.arrested += 1;
+    if (
+      ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(found!.arrested)) <
+      23
+    )
+      count.by23 += 1;
     if (rows[1]) count.convicted += 1;
     // A prison term is the work pass's, and no work or search runs inside it.
     expect(Boolean(rows[2]), `${person.id} in prison, ${where}`).toBe(
@@ -147,18 +161,18 @@ function checkTown(place: ReturnType<typeof drawPlace>, where: string): number {
   }
   const n = adults.length;
   const expected = {
-    arrested: n * share("pastArrestShareBy23"),
-    convicted: n * share("pastFelonyConvictionShare"),
-    imprisoned: n * share("pastPrisonShare"),
+    by23: n * PUBLISHED.arrestedBy23,
+    convicted: n * PUBLISHED.convicted,
+    imprisoned: n * PUBLISHED.imprisoned,
   };
   process.stdout.write(
-    `past arrests in ${where}: of ${n} adults 24 and over, ${count.arrested} arrested by 23 (shares give ${expected.arrested.toFixed(1)}), ${count.convicted} convicted (${expected.convicted.toFixed(1)}), ${count.imprisoned} in prison before the start (${expected.imprisoned.toFixed(1)} by the share of adults ever in prison); ${toldOnCard} cards tell it.\n`,
+    `past arrests in ${where}: of ${n} adults 24 and over, ${count.arrested} ever arrested, ${count.by23} by 23 (the published share gives ${expected.by23.toFixed(1)}), ${count.convicted} convicted (${expected.convicted.toFixed(1)}), ${count.imprisoned} in prison before the start (${expected.imprisoned.toFixed(1)} by the share of adults ever in prison); ${toldOnCard} cards tell it.\n`,
   );
-  const p = share("pastArrestShareBy23");
+  const p = PUBLISHED.arrestedBy23;
   expect(
-    Math.abs(count.arrested - expected.arrested),
-    `arrests against the share, ${where}`,
-  ).toBeLessThanOrEqual(3 * Math.sqrt(n * p * (1 - p)) + 1);
+    Math.abs(count.by23 / n - p),
+    `arrests by 23 against the published share, ${where}`,
+  ).toBeLessThanOrEqual(ARREST_BAND + 3 * Math.sqrt((p * (1 - p)) / n));
   // The card tells every arrest with the law lines already in the bank.
   expect(toldOnCard, `cards that tell the arrest, ${where}`).toBe(
     count.arrested,

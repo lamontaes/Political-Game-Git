@@ -1441,8 +1441,8 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
-          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"],
-          "requiresFacts": ["won"]
+          "requiresFacts": ["won"],
+          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],
       "origin": "authored",
@@ -1464,8 +1464,8 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
-          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"],
-          "requiresFacts": ["lost"]
+          "requiresFacts": ["lost"],
+          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],
       "origin": "authored",
@@ -1488,8 +1488,8 @@
           "subject": "news",
           "role": "election-result",
           "choice": "lede",
-          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"],
-          "requiresFacts": ["lost"]
+          "requiresFacts": ["lost"],
+          "excludesFacts": ["contested", "unopposed", "atLarge", "seat"]
         }
       ],
       "origin": "authored",

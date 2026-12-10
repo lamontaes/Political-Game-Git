@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heldByGrades } from "../../../../src/english/english-grades";
+import { gradedBad } from "../../../../src/english/english-grades";
 import {
   SCENE_BANK,
   sceneWordsFromBank,
@@ -43,7 +43,7 @@ describe("the grades gate the banks", () => {
       expect(play.size, name).toBeGreaterThan(0);
       const rejected = bank.parts
         .map((part) => part.key)
-        .filter((key) => heldByGrades(key));
+        .filter((key) => gradedBad(key));
       expect(
         rejected.filter((key) => play.has(key)),
         name,

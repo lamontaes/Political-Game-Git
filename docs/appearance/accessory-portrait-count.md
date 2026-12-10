@@ -3,7 +3,7 @@
 Nothing public gives these shares, so they were counted. On September 28,
 2026, Claude looked at the official portrait of each member in a seeded sample
 of the 119th Congress and wrote down whether it showed earrings, a necklace
-and a lapel pin. The shares in `src/presentation/appearance-engine/face-extras.ts`
+and a lapel pin. The shares in `src/presentation/appearance-engine/face-extras.ts` (removed)
 (`ACCESSORY_SHARE`) come from these counts.
 
 ## The sample

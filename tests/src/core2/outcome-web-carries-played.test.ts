@@ -3,7 +3,7 @@
  * month's level moved by the month's change in its links' push, so what else moved it
  * stays in it. The town's own presidential election moves `voting.turnout-pct` to the
  * share of its eligible voters its count reached, and the months after carry on from
- * there. On main every month rebuilt the outcome from the published 2024 level times its
+ * there. Before, every month rebuilt the outcome from its opening level times its
  * links, so the town's election never reached it. A place is drawn from all 56; a place
  * whose voters have no vote for President (a territory) is passed over and named. Set
  * WEB_CARRIES_SEED to replay a run.
@@ -23,8 +23,6 @@ import {
 } from "../../../src/core2/modules/outcome-web";
 import { VOTING_MODULE_ID } from "../../../src/core2/voting-module-id";
 import { federalOffices } from "../../../src/core2/offices-state";
-import { baseOf } from "../../../src/core2/outcome-web-model";
-import { placeStateKey } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.WEB_CARRIES_SEED ?? randomBytes(8).toString("hex");
@@ -93,11 +91,8 @@ it("carries the town's own presidential turnout in the web's level, and the mont
     .filter((row) => row.placeId === town)
     .sort((a, b) => a.month.localeCompare(b.month));
   const at = rows.findIndex((row) => row.engineSources[TURNOUT] === result!.id);
-  const published = baseOf(
-    TURNOUT,
-    placeStateKey(core.placeMetadata.placeKey) ?? "",
-    core.seed,
-  ).value;
+  // The level the web opened at, before the town had a count of its own.
+  const published = rows[0]!.bases[TURNOUT]!;
   expect(
     at,
     `${where}: no month of the web stands on ${result!.id}`,
@@ -106,15 +101,15 @@ it("carries the town's own presidential turnout in the web's level, and the mont
   const counted = rows[at]!;
   const after = rows[at + 1];
   process.stderr.write(
-    `${where}: the web's turnout in ${before.month} ${before.values[TURNOUT]!.toFixed(2)}; the town's count ${recorded.toFixed(2)} (${result!.id}); ${counted.month} ${counted.values[TURNOUT]!.toFixed(2)}; ${after?.month ?? "no month"} ${after?.values[TURNOUT]?.toFixed(2) ?? "-"}; the published level with this world's draw ${published.toFixed(2)}\n`,
+    `${where}: the web's turnout in ${before.month} ${before.values[TURNOUT]!.toFixed(2)}; the town's count ${recorded.toFixed(2)} (${result!.id}); ${counted.month} ${counted.values[TURNOUT]!.toFixed(2)}; ${after?.month ?? "no month"} ${after?.values[TURNOUT]?.toFixed(2) ?? "-"}; the opening level ${published.toFixed(2)}\n`,
   );
   // The first month after the election stands on the town's count.
   expect(counted.month >= "2028-11", where).toBe(true);
   expect(counted.values[TURNOUT], where).toBeCloseTo(recorded, 9);
-  // Main rebuilt it from the published level: the month's push times that level.
+  // Not rebuilt from the opening level: the month's push times that level.
   expect(
     Math.abs(counted.values[TURNOUT]! - published * counted.pushes![TURNOUT]!),
-    `${where}: the web's turnout is still the published level times its links`,
+    `${where}: the web's turnout is still the opening level times its links`,
   ).toBeGreaterThan(1e-6);
   // The next month carries on from the count, moved only by the change in its links.
   expect(after, `${where}: no month after ${counted.month}`).toBeDefined();
@@ -124,6 +119,12 @@ it("carries the town's own presidential turnout in the web's level, and the mont
       (after!.pushes![TURNOUT]! / counted.pushes![TURNOUT]!),
     9,
   );
-  // The opening level is read once: every month's base is the first month's.
-  expect(after!.bases[TURNOUT], where).toBe(rows[0]!.bases[TURNOUT]);
+  // The town had no count of its own when the web opened, so turnout opened
+  // as a stand-in; the count becomes its level once, and after that the
+  // level is read from that base and its links.
+  expect(counted.bases[TURNOUT], where).toBeCloseTo(
+    recorded / counted.pushes![TURNOUT]!,
+    9,
+  );
+  expect(after!.bases[TURNOUT], where).toBe(counted.bases[TURNOUT]);
 }, 2_400_000);

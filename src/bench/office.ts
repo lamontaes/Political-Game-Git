@@ -58,6 +58,7 @@ import type { CoreState } from "../core2/types";
 import {
   billOf,
   bodyOf,
+  bodyReach,
   learnedStakesOf,
   memberKey,
   members,
@@ -404,10 +405,14 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
   const federal = federalSeatOf(api, personId);
   const has: Record<(typeof STOP_SWITCHES)[number]["key"], boolean> = {
     // A seat in a body that meets, whether or not a meeting is on the calendar this week: a mayor's
-    // office has a body record (kind "mayor") but no meetings, so no switch for nothing.
+    // office has a body record (kind "mayor") but no meetings, so no switch for nothing. A state
+    // legislature or Congress sits on its session calendar, not at meetings (the local meetings
+    // engine skips them), so a legislator's chamber has no meetings to stop for either.
     meetings: officeJobsOf(api, personId).some((j) => {
       const body = bodyOf(api, j.officeId);
-      return body !== undefined && !headsExecutive(body.kind);
+      if (body === undefined || headsExecutive(body.kind)) return false;
+      const reach = bodyReach(api, j.officeId);
+      return reach !== "state" && reach !== "federal";
     }),
     floor:
       stateOfficeOf(api, personId)?.role === "legislator" ||

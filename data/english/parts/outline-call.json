@@ -3710,13 +3710,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -3726,6 +3719,29 @@
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
+      "elements": ["parallel-run-of-to-those-addresses"]
+    },
+    {
+      "key": "outline-call.address-to.state-of-the-state-to-the-voters-in-who-backed-someone-else",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the voters in {realm-name} who backed someone else: you'll get the same hearing from my office as anyone, over {term-left}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "the CTO",
+      "date": "2026-12-09",
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
@@ -3935,13 +3951,13 @@
       "key": "outline-call.greeting.state-of-the-state-spoken-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}.",
+      "text": "Members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4028,13 +4044,6 @@
       "uses": [
         {
           "subject": "state-of-the-union",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": [],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
           "role": "blessing",
           "tie": "frame",
           "requiresFacts": [],
@@ -4674,13 +4683,6 @@
           "tie": "frame",
           "requiresFacts": ["term-left"],
           "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"],
-          "excludesFacts": []
         }
       ],
       "lean": [
@@ -4690,6 +4692,29 @@
       "origin": "authored",
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
+      "elements": ["parallel-run-of-to-those-addresses"]
+    },
+    {
+      "key": "outline-call.address-to.state-of-the-state-to-the-people-of-who-voted-for-the-other-party",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the people of {realm-name} who voted for the other party: the next {term-left} are yours as much as mine.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["term-left", "realm-name"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "the CTO",
+      "date": "2026-12-09",
       "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
@@ -4852,27 +4877,6 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-of-the-union-this-year-the-worst-disaster-to-hit-the-country-was-the",
-      "move": "report",
-      "kind": "spoken",
-      "text": "This year the worst disaster to hit the country was the {the-disaster}.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.report.state-of-the-union-families-across-the-country-are-still-recovering-from-the",
       "move": "report",
       "kind": "spoken",
@@ -4900,13 +4904,13 @@
       "key": "outline-call.greeting.state-of-the-state-thank-you-for-having-me-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Thank you for having me, members of the {body-word}.",
+      "text": "Thank you for having me, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -4989,13 +4993,13 @@
       "key": "outline-call.greeting.state-of-the-state-members-of-the-it-s-good-to-see-you",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Members of the {body-word}: it's good to see you.",
+      "text": "Members of the {realm-bare} {body-word}: it's good to see you.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -5325,13 +5329,13 @@
       "key": "outline-call.greeting.state-of-the-state-welcome-back-members-of-the",
       "move": "greeting",
       "kind": "spoken",
-      "text": "Welcome back, members of the {body-word}.",
+      "text": "Welcome back, members of the {realm-bare} {body-word}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "greeting",
           "tie": "frame",
-          "requiresFacts": ["body-word"],
+          "requiresFacts": ["body-word", "realm-bare"],
           "excludesFacts": []
         }
       ],
@@ -6295,26 +6299,6 @@
       "date": "2026-11-24",
       "after": ["greeting"],
       "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.sotu-nation-spent-the-year-answering-thedisaster-and-the-answer-isnt",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{nation} spent the year answering {the-disaster}, and the answer isn't finished.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"],
-      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "outline-call.report.sotu-these-have-been-hard-years-for-a-lot-of-people",
