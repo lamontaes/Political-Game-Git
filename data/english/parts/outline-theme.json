@@ -4316,20 +4316,20 @@
       "key": "outline-theme.blessing.spoken-god-bless-everyone",
       "move": "blessing",
       "kind": "spoken",
-      "text": "God bless everyone.",
+      "text": "May God bless {nation}.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "blessing",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["nation"],
           "excludesFacts": []
         },
         {
           "subject": "state-of-the-union",
           "role": "blessing",
           "tie": "frame",
-          "requiresFacts": [],
+          "requiresFacts": ["nation"],
           "excludesFacts": []
         }
       ],
@@ -5633,6 +5633,1338 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.stand.gas-tax-revenue-is-shrinking-as-newer-cars-burn-less-fuel-so-nee",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Gas tax revenue is shrinking as newer cars burn less fuel, so {realm-name} needs a per-mile road fee to keep bridges and highways safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.electric-cars-and-heavy-pickups-share-the-same-pavement-across-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Electric cars and heavy pickups share the same roads across {realm-name}, and paying by the mile means every driver chips in fairly.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.the-fuel-tax-hits-folks-driving-older-cars-hardest-in-while-a-mi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The fuel tax hits folks driving older cars hardest in {realm-name}, while a mileage fee spreads road upkeep evenly across everyone who drives.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.potholes-and-aging-bridges-across-don-t-care-what-s-under-the-ho",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Potholes and aging bridges across {realm-name} don't care what's under the hood, which is why I back replacing the gas tax with a mileage fee.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.if-we-want-steady-funding-for-highways-in-without-raising-the-ga",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we want steady funding for highways in {realm-name} without raising the gas tax every few years, a per-mile charge is the honest way forward.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.drivers-in-should-pay-for-the-miles-they-actually-put-on-our-roa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Drivers in {realm-name} should pay for the miles they actually put on our roads instead of relying on an outdated tax at the pump.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.replacing-the-gas-tax-with-a-mileage-fee-punishes-rural-families",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Replacing the gas tax with a mileage fee punishes rural families in {realm-name} who drive long distances to work, school, and the grocery store.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.i-oppose-a-per-mile-road-fee-because-drivers-in-shouldn-t-have-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose a per-mile road fee because drivers in {realm-name} shouldn't have the state tracking how far they go just to send them a bill.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.a-mileage-fee-across-takes-away-the-savings-families-earn-when-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A mileage fee across {realm-name} takes away the savings families earn when they buy a fuel-efficient car to cut their monthly gas bill.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.setting-up-a-whole-new-system-to-collect-per-mile-charges-in-was",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Setting up a whole new system to collect per-mile charges in {realm-name} wastes money on bureaucracy instead of putting asphalt on the road.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.commuters-in-who-can-t-afford-to-live-near-downtown-already-spen",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Commuters in {realm-name} who can't afford to live near downtown already spend enough on travel without getting hit by a per-mile tax.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-swapping-out-the-fuel-tax-for-a-mileage-fee-can-fix-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against swapping out the fuel tax for a mileage fee; {realm-name} can fix its roads without billing working drivers for every mile.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
+    },
+    {
+      "key": "outline-theme.stand.bread-milk-and-produce-aren-t-luxuries-and-taking-the-sales-tax-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Bread, milk, and produce aren't luxuries, and taking the sales tax off groceries gives every family in {realm-name} immediate relief at the register.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.taxing-food-hits-working-households-and-retired-folks-in-harder-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taxing food hits working households and retired folks in {realm-name} harder than anyone else, which is why I back ending the grocery tax.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.every-paycheck-stretches-a-little-further-across-when-the-state-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every paycheck stretches a little further across {realm-name} when the state stops taking a cut out of a family's weekly trip to the market.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.i-m-for-exempting-groceries-from-sales-tax-so-shoppers-in-stop-d",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for exempting groceries from sales tax so shoppers in {realm-name} stop driving across the line just to buy food without the markup.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.families-across-have-felt-grocery-prices-climb-for-years-and-lif",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families across {realm-name} have felt grocery prices climb for years, and lifting the sales tax on food is one cut people feel right away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.no-household-in-should-pay-tax-just-to-put-dinner-on-the-table-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No household in {realm-name} should pay tax just to put dinner on the table, and I'll vote to take the sales tax off groceries.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.ending-the-grocery-sales-tax-leaves-a-real-hole-in-town-budgets-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ending the grocery sales tax leaves a real hole in town budgets across {realm-name}, and cities would end up raising property taxes to cover it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.local-firehouses-police-patrols-and-street-crews-in-depend-on-st",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local firehouses, police patrols, and street crews in {realm-name} depend on steady sales tax receipts, so I oppose cutting the grocery tax without a replacement.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.a-blanket-grocery-tax-repeal-across-hands-the-biggest-break-to-h",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A blanket grocery tax repeal across {realm-name} hands the biggest break to high-income shoppers when targeted credits could help needy families for far less.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.before-wipes-out-grocery-tax-revenue-lawmakers-owe-mayors-an-hon",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before {realm-name} wipes out grocery tax revenue, lawmakers owe local officials an honest answer on how basic services will stay funded.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-exempting-groceries-from-sales-tax-because-cutting-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against exempting groceries from sales tax because cutting that broad base forces {realm-name} to hike other taxes or trim schools and roads.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.taking-groceries-off-the-sales-tax-roll-sounds-easy-on-the-stump",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taking groceries off the sales tax roll sounds easy on the stump, yet towns across {realm-name} would feel the squeeze in their budgets right away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["families-and-mayors-split-on-grocery-sales-tax"]
+    },
+    {
+      "key": "outline-theme.stand.whether-someone-sits-in-jail-before-trial-in-should-depend-on-wh",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Whether someone sits in jail before trial in {realm-name} should depend on whether they're a danger to the public, not how much cash they have.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.a-few-days-in-county-jail-over-a-small-bond-can-cost-a-working-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A few days in county jail over a small bond can cost a working parent in {realm-name} their job and apartment before they ever see a judge.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.i-back-ending-cash-bail-because-shouldn-t-lock-up-poor-people-aw",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I back ending cash bail because {realm-name} shouldn't lock up poor people awaiting trial while wealthy defendants charged with worse walk right out.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.counties-across-spend-millions-holding-nonviolent-defendants-who",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Counties across {realm-name} spend millions holding nonviolent defendants who can't make bail, and judges have better ways to weigh risk.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.ending-cash-bail-lets-courts-in-hold-people-who-truly-threaten-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ending cash bail lets courts in {realm-name} hold people who truly threaten a neighborhood while keeping low-risk folks at work with their families.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.justice-in-shouldn-t-turn-on-the-size-of-a-defendant-s-wallet-wh",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Justice in {realm-name} shouldn't turn on the size of a defendant's wallet, which is why I support replacing cash bail with risk-based hearings.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.ending-cash-bail-puts-repeat-offenders-right-back-on-the-streets",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ending cash bail puts repeat offenders right back on the streets of {realm-name} before their trial date, and neighborhoods pay the price.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.i-oppose-ending-cash-bail-because-judges-in-need-every-tool-avai",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I oppose ending cash bail because judges in {realm-name} need every tool available, including money bond, to protect victims and keep people safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.posting-bail-gives-defendants-in-a-real-reason-to-show-up-for-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Posting bail gives defendants in {realm-name} a real reason to show up for court instead of skipping hearings and tying up the docket.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.shop-owners-and-families-across-are-tired-of-seeing-someone-arre",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Shop owners and families across {realm-name} are tired of seeing someone arrested in the morning and walking free by dinner under cashless bail.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.taking-cash-bail-off-the-table-ties-the-hands-of-judges-in-when-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taking cash bail off the table ties the hands of judges in {realm-name} when they're staring at a defendant with a long record of missed court dates.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
+    },
+    {
+      "key": "outline-theme.stand.we-can-make-courts-fairer-in-without-scrapping-cash-bail-and-tur",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We can make courts fairer in {realm-name} without scrapping cash bail and turning pretrial release into a revolving door.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "elements": ["courts-and-communities-clash-over-ending-cash-bail"]
     }
   ]
 }
