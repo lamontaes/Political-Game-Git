@@ -3894,28 +3894,50 @@ export function circulatorShift(
   const openness = Math.min(1, campaignParameter("petitionSignOpenness"));
   const outsideEligible = reach.outside.reduce((n, p) => n + p.eligible, 0);
   const held = petition.outsideSigned ?? {};
-  const got: [string, number][] = [];
-  let total = 0;
-  for (const place of reach.outside) {
+  // Each place's whole share of what was paid for, then the signatures its
+  // fraction left over go to the places with the largest fractions that
+  // still have voters who would sign, so a shift brings in every signature
+  // its money bought, not one short for each place it reaches.
+  const shares = reach.outside.map((place) => {
     const aligned =
       side > 0
         ? place.rightShare
         : side < 0
           ? 1 - place.rightShare
           : shareValue("evenSplit");
-    const willing = Math.floor(
-      place.eligible * (1 - (1 - aligned) * (1 - openness)) -
-        (held[place.id] ?? 0),
+    const willing = Math.max(
+      0,
+      Math.floor(
+        place.eligible * (1 - (1 - aligned) * (1 - openness)) -
+          (held[place.id] ?? 0),
+      ),
     );
-    const n = Math.min(
-      Math.max(0, willing),
-      Math.floor((want * place.eligible) / outsideEligible),
-    );
-    if (n > 0) {
-      got.push([place.id, n]);
-      total += n;
+    const exact = (want * place.eligible) / outsideEligible;
+    return {
+      id: place.id,
+      willing,
+      left: exact - Math.floor(exact),
+      n: Math.min(willing, Math.floor(exact)),
+    };
+  });
+  let total = shares.reduce((sum, s) => sum + s.n, 0);
+  const byFraction = [...shares].sort(
+    (a, b) => b.left - a.left || a.id.localeCompare(b.id),
+  );
+  while (total < want) {
+    let added = 0;
+    for (const s of byFraction) {
+      if (total >= want) break;
+      if (s.n >= s.willing) continue;
+      s.n += 1;
+      total += 1;
+      added += 1;
     }
+    if (!added) break;
   }
+  const got: [string, number][] = shares
+    .filter((s) => s.n > 0)
+    .map((s) => [s.id, s.n]);
   if (total <= 0) return 0;
   spend(api, filingId, {
     kind: "circulators",
