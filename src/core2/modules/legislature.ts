@@ -72,7 +72,6 @@ import { fieldsOf } from "../module-fields";
 import {
   enactLaw,
   repealLaw,
-  calibrationRows,
   lastEnactment,
   lawChain,
   lawInForce,
@@ -90,7 +89,13 @@ import {
   type EnactedAuthority,
 } from "../laws-in-force";
 import type { LawRowInput } from "../laws-in-force";
-import { awaitingVacancy, OFFICES_MODULE_ID, type TermRow } from "./offices";
+import {
+  awaitingVacancy,
+  OFFICES_MODULE_ID,
+  servingTermsOfOffice,
+  termOnSeat,
+  type TermRow,
+} from "./offices";
 import { lastVoteOn, recordVote, type VoteRecordRow } from "./record";
 import { viewOn } from "./views";
 import { carriesRevenue, revenueGivenUp } from "../budgets-treasury";
@@ -1720,18 +1725,9 @@ function executivePriorities(
       (o.level !== "state" || o.jurisdiction === gov.id),
   );
   if (!office) return null;
-  const holder = (
-    offices.table("seats").query("byOffice", [office.id]) as unknown as {
-      id: string;
-    }[]
-  )
-    .flatMap(
-      (seat) =>
-        offices
-          .table("terms")
-          .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[],
-    )
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  const holder = [...servingTermsOfOffice(api, office.id)].sort((a, b) =>
+    a.id.localeCompare(b.id),
+  )[0];
   const base = budgetCarry(api, gov, fy);
   if (!holder || !base) return null;
   const key = memberKey(holder);
@@ -2039,20 +2035,20 @@ export function authorityFor(api: CoreAPI, provision: Provision): Authority {
     // The state's grant of local income-tax authority is the row in force
     // today (a later row withdraws what an earlier one granted, by a state
     // bill from the catalog's law:local-income-tax-authority); a local sales
-    // tax reads the same research's recorded local authority. Its average
-    // rate is a calibration fact, not a statute to be enacted or repealed.
-    const rows =
+    // tax stands on the state's own: a place may levy one beside a state
+    // sales tax in force today.
+    const rows = lawInForce(
+      api,
       provision.series === "income-tax"
-        ? lawInForce(api, "local-income-tax-authority")
-            .levels.filter((l) => l.level === "state" && l.row)
-            .map((l) => l.row!)
-        : calibrationRows(api, "local-sales-tax-average").filter(
-            (r) => r.jurisdiction === chain.stateKey,
-          );
+        ? "local-income-tax-authority"
+        : "sales-tax",
+    )
+      .levels.filter((l) => l.level === "state" && l.row && !l.setAside)
+      .map((l) => l.row!);
     const allowed =
       provision.series === "income-tax"
         ? rows.some((r) => r.value === 1)
-        : rows.length > 0;
+        : rows.some((r) => (r.value ?? 0) > 0);
     return allowed
       ? {
           allowed: true,
@@ -2194,7 +2190,7 @@ export function beyondPower(
           ? {
               levels: ["state"],
               source:
-                "A state's law decides whether its cities, towns and counties may make their own rule on a question (data/research/laws/starting-law-2026, each question's preempts)",
+                "A state's law decides whether its cities, towns and counties may make their own rule on a question",
             }
           : undefined))
       : provision.kind === "policy-question" && provision.question
@@ -3304,11 +3300,7 @@ export function servingTerms(
       }[]
     ).map((seat, index) => [seat.id, index] as const),
   );
-  return (
-    offices
-      .table("terms")
-      .query("byOfficeStatus", [officeId, "serving"]) as unknown as TermRow[]
-  )
+  return servingTermsOfOffice(api, officeId)
     .filter((term) => order.has(term.seatId))
     .sort((a, b) => order.get(a.seatId)! - order.get(b.seatId)!);
 }
@@ -3472,7 +3464,6 @@ function worldSeatParty(
 function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
   // Who holds each seat of Congress in this world (realistic, not real).
   const congress = worldRoster(api.state.seed).congress;
-  const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
   const row = chamberRow(chamber)!;
   const out: TermRow[] = [];
   for (const [state, seats] of Object.entries(congress))
@@ -3488,15 +3479,7 @@ function congressMembers(api: CoreAPI, chamber: string): readonly TermRow[] {
         const seatId = `seat:${state}:${row.kindPrefix}:${senate ? index : seat.padStart(2, "0")}`;
         // The offices engine files a state's single House seat as "at-large".
         const real = [seatId, atLarge(seatId)]
-          .map(
-            (id) =>
-              (
-                terms.query("bySeatStatus", [
-                  id,
-                  "serving",
-                ]) as unknown as TermRow[]
-              )[0],
-          )
+          .map((id) => termOnSeat(api, id))
           .find(Boolean);
         if (real) {
           out.push(holderOf(api, real));
@@ -3644,11 +3627,7 @@ const tieRules = (
 function tieBreaker(api: CoreAPI, chamber: string): string | null {
   const offices = api.moduleState(OFFICES_MODULE_ID);
   const serving = (seatId: string) => {
-    const term = (
-      offices
-        .table("terms")
-        .query("bySeatStatus", [seatId, "serving"]) as unknown as TermRow[]
-    )[0];
+    const term = termOnSeat(api, seatId);
     return term ? holderOf(api, term) : undefined;
   };
   if (chamber === FEDERAL_SENATE) {
@@ -6612,21 +6591,7 @@ export function executiveOf(
       elected: boolean;
     }[]
   ).find((o) => o.elected && headsExecutive(o.kind));
-  const seated = office
-    ? (
-        offices.table("seats").query("byOffice", [office.id]) as unknown as {
-          id: string;
-        }[]
-      ).flatMap(
-        (seat) =>
-          offices
-            .table("terms")
-            .query("bySeatStatus", [
-              seat.id,
-              "serving",
-            ]) as unknown as TermRow[],
-      )[0]
-    : undefined;
+  const seated = office ? servingTermsOfOffice(api, office.id)[0] : undefined;
   return {
     office,
     term: seated && held ? holderOf(api, seated) : seated,

@@ -29,13 +29,13 @@ import {
 } from "../../../src/core2/past-module";
 import {
   businessesIn,
-  stateExitShare,
+  openingFoundings,
 } from "../../../src/core2/modules/business";
 import { publicKnowledgeOf } from "../../../src/core2/past-public";
 import { openThePast } from "../../../src/core2/past";
-import { POLICY_QUESTIONS } from "../../../src/core2/policy-answers";
 import { coreAPI } from "../../../src/core2/state";
-import { centuryLaw } from "../../../src/core2/electorate-century";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { centuryLaw, centuryRace } from "../../../src/core2/electorate-century";
 
 // The world has a past (owner, Oct 14, 2026), in the world the owner plays:
 // the bench world on a seed nobody chose, every module installed. Every
@@ -54,18 +54,16 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     const laws = api.moduleState(LAWS_MODULE_ID).table("laws").rows();
     expect(laws.length).toBeGreaterThan(0);
     const histories = rows<{ id: string; lawIds: string[] }>("laws");
-    // The recorded answer behind a starting law row, read from the research
-    // file by the state and question in the row's id, not from the engine's
-    // own idea of which rows are absent.
+    // The recorded answer behind a starting law row: the law the world's own
+    // century left the state or nation in the row's id, not the engine's own
+    // idea of which rows are absent.
     const recorded = (id: string) => {
       const match =
         /^law:([^:]+):(?:federal|state):(.+):general:starting$/.exec(id);
       if (!match) return undefined;
-      // In a world whose day one is the century's, the answer is the century's law (CTO line
-      // 6935086070 on #9747); under "just like today", the research's.
       const century = centuryLaw(seed, match[1]!, match[2]!);
-      if (century !== undefined) return century?.value === 1 ? "yes" : "no";
-      return POLICY_QUESTIONS[match[2]!]?.answers[match[1]!]?.answer;
+      if (century === undefined) return undefined;
+      return century?.value === 1 ? "yes" : "no";
     };
     const noAnswers: string[] = [];
     let yesAnswers = 0;
@@ -136,8 +134,36 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     for (const term of elected) {
       expect(term.elected!.date < opening, term.id).toBe(true);
       expect(term.elected!.date <= term.startDate, term.id).toBe(true);
-      expect(term.elected!.share, term.id).toBeGreaterThan(0.5);
       expect(term.elected!.share, term.id).toBeLessThan(1);
+      const year = Number(term.elected!.date.slice(0, 4));
+      const presidency = [
+        "seat:US:president",
+        "seat:US:vice-president",
+      ].includes(term.seatId)
+        ? centuryRace(seed, opening, year)
+        : undefined;
+      if (!presidency) {
+        expect(term.elected!.share, term.id).toBeGreaterThan(0.5);
+        continue;
+      }
+      // The President and Vice President, one ticket, are chosen by the
+      // electors, not the popular vote: the
+      // share is the century race's own, and the winner's side holds more
+      // electors (or, with no majority, the sitting side kept the office).
+      expect(term.elected!.share, term.id).toBeCloseTo(
+        presidency.winnerShare,
+        12,
+      );
+      expect(term.elected!.share, term.id).toBeGreaterThan(0);
+      if (!presidency.noMajority) {
+        const { republican, democratic } = presidency.electoral;
+        expect(
+          presidency.winnerSide > 0
+            ? republican > democratic
+            : democratic > republican,
+          `${term.id}: electors ${republican} to ${democratic}`,
+        ).toBe(true);
+      }
     }
     // The paper prints those same races: the winner's votes are the share
     // the offices engine recorded, in whole votes, and add up to a win.
@@ -147,9 +173,20 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     for (const facts of printed) {
       const winner = Number(facts.winnerVotes);
       const total = Number(facts.totalVotes);
-      expect(winner * 2, facts.contestId).toBeGreaterThan(total);
       expect(winner, facts.contestId).toBeLessThanOrEqual(total);
       const date = facts.contestId!.slice(-10);
+      // A presidency the century counted prints its own popular vote: the
+      // winner carried the electors and may hold less than half of it.
+      if (
+        ["seat:US:president", "seat:US:vice-president"].includes(facts.seatId!)
+      ) {
+        const presidency = centuryRace(seed, opening, Number(date.slice(0, 4)));
+        expect(winner, facts.contestId).toBe(
+          Math.round(total * presidency.winnerShare),
+        );
+        continue;
+      }
+      expect(winner * 2, facts.contestId).toBeGreaterThan(total);
       const race = pastElections(api, facts.seatId!).find(
         (e) => e.date === date,
       );
@@ -223,10 +260,14 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
           ownerId: (row.facts as Record<string, string>).ownerId!,
           date: row.date as string,
         }));
-        const expected = Math.round(
-          businessesIn(a, here.placeId).length * stateExitShare(a),
-        );
-        // No more closures than the state's exit share of the town's firms.
+        // As many as the town's businesses founded in the year before it, at most.
+        const founded = openingFoundings(a);
+        const yearAgo = makeIsoDate(addDays(makeIsoDate(opening), -365));
+        const expected = businessesIn(a, here.placeId).filter((f) => {
+          const date = founded.get(f.id);
+          return !!date && date >= yearAgo && date < opening;
+        }).length;
+        // No more closures than the town's foundings in the year.
         expect(closures.length, where).toBeLessThanOrEqual(expected);
         for (const closure of closures) {
           expect(closure.date < opening, closure.id).toBe(true);

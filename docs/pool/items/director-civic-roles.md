@@ -17,7 +17,7 @@ claimed-at: 2026-10-15T23:16:44.101Z
 
 **Rules.** No dice: a scene fires from a recorded cause, never a roll, and a quiet day fires nothing. The chain is the acceptance: each fired scene is traced from its cause record to the scene to the journal line. One rule, all 56 places: a random place and seed from all 56, named. Speed: the ledger acts on the day a record is written, never by scanning the world each day.
 
-**Done when.** In a one-year run of the played world (buildBenchWorld) in a drawn place and a seed the builder did not choose, a test in src/director/scheduling tests binds each of these roles to named people from record ids for a moment that carries them, and the reach report (src/director/reach.ts) shows no civic type left unbound for want of a role fill. The owner plays it: a scene about a filing has the clerk in it.
+**Done when.** In a one-year run of the played world (buildBenchWorld) in a drawn place and a seed the builder did not choose, a test in src/director/scheduling tests binds each of these roles to named people from record ids for a moment that carries them, and the reach report (scripts/dialogue-batch/reach.ts) shows no civic type left unbound for want of a role fill. The owner plays it: a scene about a filing has the clerk in it.
 
 **Files.** src/director/scheduling.ts, src/core2/modules/offices.ts, src/core2/modules/elections.ts, src/core2/modules/press.ts
 

@@ -33,8 +33,8 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/housing.ts, src/core2/data/housing/housing.json, data/research/world/eviction-statute-reads-2026.json, scripts/research/housing-check.ts, src/core2/data/laws/starting-law.json
+**Files.** src/core2/modules/housing.ts, src/core2/data/housing/housing.json, data/research/world/eviction-statute-reads-2026.json, scripts/research/housing-check.ts
 
-**Notes.** TODO
+**Notes.** TODO Dec 8 (real figures 3f): `src/core2/data/laws/starting-law.json` (removed) was deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so it is gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).
 
 Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10). It would have dated eviction steps by statute change; no player sees the notice or hearing days.

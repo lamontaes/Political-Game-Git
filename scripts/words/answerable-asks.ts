@@ -17,7 +17,7 @@ import {
   answerableAsks,
   type AskFail,
   type FactPart,
-} from "../../src/english/answerable-asks";
+} from "../english/answerable-asks";
 import bank from "../../data/english/parts/scene-talk.json" with { type: "json" };
 
 const out = (() => {

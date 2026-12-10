@@ -29,19 +29,18 @@ type Row = Record<string, unknown>;
 
 describe(`the loan cap through dev mode (seed ${seed})`, () => {
   it(
-    "a cap passed by a real bill is read by the lender past the lag (just like today: needs the state's real consumer loan cap)",
+    "a cap passed by a real bill is read by the lender past the lag",
     { timeout: 3_600_000 },
     () => {
       const tried: string[] = [];
       for (let i = 0; i < 40; i += 1) {
         const drawn = drawPlace(seed, `dev-loan-cap:${i}`);
-        if (!smallDollarTerms(drawn.state)) {
+        if (!smallDollarTerms(drawn.seed, drawn.state)) {
           tried.push(`${drawn.name}: state ends payday lending`);
           continue;
         }
         const world = buildBenchWorld(drawn.seed, gameStartDate(), {
           twoLevel: true,
-          settings: { history: "today" },
           placeKey: drawn.key,
         });
         const api = coreAPI(world.core);
@@ -53,14 +52,16 @@ describe(`the loan cap through dev mode (seed ${seed})`, () => {
           continue;
         }
         const where = `${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed})`;
+        // The world's own history may have capped loans before day one.
+        if (lawInForce(api, CAP).value !== 0) {
+          tried.push(`${drawn.name}: the world's history already capped loans`);
+          continue;
+        }
         const dev = new DevMode(
           world.core,
           world.director,
           new BenchPlayer(world.core, world.director),
           world.placeId,
-        );
-        expect(lawInForce(api, CAP).value, `${where} begins without it`).toBe(
-          0,
         );
         // The state's legislature: a member introduces the cap and every member votes yes.
         const body = dev

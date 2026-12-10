@@ -2,10 +2,7 @@
  * The content engine's sourced and estimated rows against a played year
  * (pool item research-content-sourced-parameters).
  *
- * First it checks that lookupHours is the ATUS 2025 Table A-1 Government
- * services duration for the people who did it, with the spread of every
- * published year, as recorded in the research file; it stops with exit code 1
- * when they differ. Then it plays one year in a place drawn from all 56 and
+ * It plays one year in a place drawn from all 56 and
  * reports, for each tier that acts, the acts per 100 person-days of people 15
  * and over beside the ATUS share of people doing that activity on a day. A
  * person may act more than once on a day and a weekly or monthly tier acts
@@ -58,27 +55,6 @@ const band = (r: Row, field: "percentEngaged" | "hoursPerDayEngaged") => {
   return { low: Math.min(...values), high: Math.max(...values) };
 };
 
-// The parameter row must be what the research file says.
-const government = row("government-services");
-const lookup = parameters.lookupHours;
-const expected = government.years["2025"].hoursPerDayEngaged;
-const spread = band(government, "hoursPerDayEngaged");
-const problems: string[] = [];
-if (lookup.value !== expected)
-  problems.push(`lookupHours ${lookup.value}, research ${String(expected)}`);
-if (lookup.spread?.low !== spread.low || lookup.spread?.high !== spread.high)
-  problems.push(
-    `lookupHours spread ${lookup.spread?.low} to ${lookup.spread?.high}, research ${spread.low} to ${spread.high}`,
-  );
-if (problems.length) {
-  console.error(
-    `Parameter rows differ from the research file:\n${problems.join("\n")}`,
-  );
-  process.exit(1);
-}
-console.log(
-  `lookupHours ${lookup.value} (${lookup.tag}) matches ATUS 2025 Government services; spread ${spread.low} to ${spread.high} h.`,
-);
 if (process.argv.includes("--check")) process.exit(0);
 
 setBookkeeping(false);

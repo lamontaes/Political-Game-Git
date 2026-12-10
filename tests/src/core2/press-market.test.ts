@@ -1,10 +1,13 @@
 /**
  * An outlet serves a market wider than the town, and the market's adults
  * beyond the town pay it from the outside account at the town's own rate per
- * reader: a number that follows the market's size and reading habits, never
- * the outlet's cost. Run in named places with fixed seeds.
+ * reader: a number that follows the market's size, its people's reading and
+ * incomes and its businesses' ads, never the outlet's cost. Run in places
+ * drawn from all 56.
  */
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -21,60 +24,74 @@ import {
   PRESS_MODULE_ID,
 } from "../../../src/core2/modules/press";
 import type { OutletRevenueMonthRow } from "../../../src/core2/press-money";
+import { residentCounts } from "../../../src/core2/residents-reads";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
-import news from "../../../data/research/press/local-news-2026.json" with { type: "json" };
-
-// A named place and fixed seed, so every run is the same run.
-const PLACES = [
-  { name: "Bajadero, Puerto Rico", key: "7204658", seed: "press-market-a" },
-] as const;
-
-it("every state and territory has a newspaper market population, or the draw fails loudly", () => {
-  const states = Object.keys((news as { places: object }).places);
-  expect(states).toHaveLength(56);
-  for (const state of states)
-    expect(marketPeople(state, undefined), state).toBeGreaterThan(0);
-  expect(() => marketPeople("US-ZZ", undefined)).toThrow();
+// Places drawn from all 56 (one rule, all places): how many papers a town
+// has is its own market's, so a test draws until it finds the case. Set
+// GOLDEN_PATH_SEED to reproduce a draw.
+const base = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const DRAWS = 6;
+const PLACES = Array.from({ length: DRAWS }, (_, i) => {
+  const place = drawPlace(`${base}:${i}`, "press-market");
+  return { name: place.name, key: place.key, seed: place.seed };
 });
 
-it("a paper whose market is staffed at the national rate earns about the national margin, and a floor paper needs a market of about 12,600 adults", () => {
-  // Per newsroom job: the revenue its adults bring against the pay (with a
-  // tenth for employer taxes) and the rest of the paper's cost it carries.
-  const revenue =
-    pressParameter("adultsPerNewspaperNewsroomWorker") *
-    pressParameter("newspaperRevenuePerAdultYear");
-  const cost =
-    pressParameter("newspaperOtherCostPerNewsroomJobYearMinor") +
-    pressParameter("reporterAnnualPayMinor") * 1.1;
-  const margin = (revenue - cost) / revenue;
-  // The Census survey's 2018 newspaper margin: (25,436 - 24,002) / 25,436.
-  expect(margin).toBeGreaterThan(0.04);
-  expect(margin).toBeLessThan(0.08);
-  // The market at which one paper on the 2-job floor breaks even falls out of
-  // the sourced figures; it was not chosen.
-  const breakEvenAdults =
-    (pressParameter("newspaperNewsroomFloor") * cost) /
-    pressParameter("newspaperRevenuePerAdultYear");
-  expect(breakEvenAdults).toBeGreaterThan(12_000);
-  expect(breakEvenAdults).toBeLessThan(13_500);
+it("the paper strengths reproduce the published newspaper economics they were fitted to (calibration check, not a value the game shows)", () => {
+  // U.S. newspaper publishers, 2018 (Census Service Annual Survey on FRED):
+  // $24,002 million expenses and $25,436 million revenue over 38,000
+  // newsroom workers (Pew, Feb 2020); a reporter's median pay $57,500 (BLS
+  // OEWS 2023) with a tenth for employer taxes; about 10,550 million copies
+  // printed (Pew: 28.6 million weekday over 313 days, 30.8 million Sunday
+  // over 52).
+  const newsroom = 38_000 * 57_500 * 1.1;
+  const copies = 28.6e6 * 313 + 30.8e6 * 52;
+  const hourly = 57_500 / 2_080;
+  const otherCost =
+    pressParameter("newspaperCopyCostReporterHours") * hourly * copies;
+  expect(newsroom + otherCost).toBeGreaterThan(23_000e6);
+  expect(newsroom + otherCost).toBeLessThan(25_000e6);
+  const margin = 1 - 24_002 / 25_436;
+  expect(pressParameter("newspaperMarginShare")).toBeCloseTo(margin, 2);
 });
 
-it("newsroom jobs follow the market's adults and reading above a floor", () => {
-  const small = newsroomJobsOf(5_000, 1);
-  const large = newsroomJobsOf(600_000, 1);
-  expect(small).toBeGreaterThanOrEqual(2);
+it("a paper's costs beyond its newsroom follow the copies it prints, not its newsroom", () => {
+  // A print run of a year's copies leaves the rest of the money to the
+  // newsroom: more copies keep fewer newsroom jobs from the same revenue.
+  const jobCost = 70_000_000;
+  const revenue = 5_000_000_000;
+  const none = newsroomJobsOf(revenue, jobCost);
+  const weekly = newsroomJobsOf(revenue, jobCost, 1_000_000_000);
+  const daily = newsroomJobsOf(revenue, jobCost, 7_000_000_000);
+  expect(weekly).toBeLessThan(none);
+  expect(weekly * jobCost + 1_000_000_000).toBeCloseTo(
+    (1 - pressParameter("newspaperMarginShare")) * revenue,
+    0,
+  );
+  // A print run its revenue cannot pay leaves the floor newsroom.
+  expect(daily).toBe(pressParameter("newspaperNewsroomFloor"));
+});
+
+it("a paper's newsroom is what its own revenue pays at its margin, above a floor", () => {
+  const jobCost = 70_000_000;
+  const small = newsroomJobsOf(10_000_000, jobCost);
+  const large = newsroomJobsOf(5_000_000_000, jobCost);
+  expect(small).toBe(pressParameter("newspaperNewsroomFloor"));
   expect(large).toBeGreaterThan(small);
-  expect(newsroomJobsOf(600_000, 3)).toBeLessThan(large);
-  // A market that reads half as much keeps half the newsroom.
-  expect(newsroomJobsOf(600_000, 1, 0.5)).toBeCloseTo(large / 2, 6);
+  // Above the floor, its newsroom costs its revenue less its margin.
+  expect(large * jobCost).toBeCloseTo(
+    (1 - pressParameter("newspaperMarginShare")) * 5_000_000_000,
+    0,
+  );
+  // Half the revenue keeps half the newsroom.
+  expect(newsroomJobsOf(2_500_000_000, jobCost)).toBeCloseTo(large / 2, 6);
 });
 
 it(`the market beyond the town pays an outlet by readers, not by its cost`, () => {
   const tried: string[] = [];
   for (const place of PLACES) {
-    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const where = `${place.name} (${place.key}), seed ${place.seed}, base ${base}`;
     const { core: world } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
@@ -82,6 +99,10 @@ it(`the market beyond the town pays an outlet by readers, not by its cost`, () =
     const core = world as CoreState;
     const api = coreAPI(core);
     const outlets = outletsHere(api).filter((o) => o.tier === "local");
+    // The market is the world's own counted people, never fewer than the town.
+    const counted = residentCounts(core).reduce((n, row) => n + row.people, 0);
+    expect(marketPeople(api), where).toBeGreaterThanOrEqual(counted - 1e-6);
+    expect(marketPeople(api), where).toBeGreaterThan(0);
     // Stations have no whole-cost model yet: no market readers, no outside cost.
     for (const o of outlets.filter((x) => x.kind !== "newspaper")) {
       expect(marketReadersOf(api, o), where).toBe(0);
@@ -115,8 +136,8 @@ it(`the market beyond the town pays an outlet by readers, not by its cost`, () =
     // Two months on, the market has paid each wider outlet from the outside
     // account, by readers times the town's per-reader revenue.
     advanceCore(core, addDays(makeIsoDate(core.date), 75));
-    // Its newsroom beyond the town follows the market's adults and nothing
-    // of its books: a flood of sales leaves it where it was.
+    // Its newsroom beyond the town follows what its market pays it and
+    // nothing of its own books: a flood of sales leaves it where it was.
     const outsideBefore = outsideNewsroomYearMinor(api, target, 2);
     const book = core.finance.businesses.get(target.organizationId);
     expect(book, `${where}: the outlet keeps books`).toBeDefined();
@@ -142,14 +163,14 @@ it(`the market beyond the town pays an outlet by readers, not by its cost`, () =
     return;
   }
   throw new Error(
-    `no named place had an outlet reaching beyond the town: ${tried.join("; ")}`,
+    `no drawn place had an outlet reaching beyond the town: ${tried.join("; ")}`,
   );
 }, 300_000);
 
 it(`when a paper closes the papers left take its market`, () => {
   const tried: string[] = [];
   for (const place of PLACES) {
-    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const where = `${place.name} (${place.key}), seed ${place.seed}, base ${base}`;
     const { core: world } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
@@ -193,6 +214,6 @@ it(`when a paper closes the papers left take its market`, () => {
     return;
   }
   throw new Error(
-    `no named place had two papers with readers beyond the town: ${tried.join("; ")}`,
+    `no drawn place had two papers with readers beyond the town: ${tried.join("; ")}`,
   );
 }, 300_000);

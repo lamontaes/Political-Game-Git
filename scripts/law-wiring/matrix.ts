@@ -1143,7 +1143,8 @@ function main(): void {
         evidence: `${ex.places}/56 places (${
           Object.entries(ex.levels)
             .map(([l, n]) => `${l} ${n}`)
-            .join(", ") || "budgets"
+            .join(", ") ||
+          (law.kind === "budget-line" ? "budgets" : "the world's opening")
         }); ${ex.evidence}${rs[0]?.r.openingRow ? `; drawn place row ${rs[0].r.openingRow}` : ""}`,
         why:
           ex.places === 56
