@@ -2087,16 +2087,19 @@ export function drawnResident(
  * A person drawn like a counted adult of the town aged between `ages` (inclusive): the first such
  * counted member of the place's counts is the template, and `salt` gives the same person each
  * time. Null when the counts hold no adult of that age (nobody is drawn). Nothing is stored until
- * the record is admitted.
+ * the record is admitted. `placeId` keeps the template to one place's households: the counts also
+ * hold the places around the town, and a town post's head lives in the town.
  */
 export function drawnAdult(
   api: CoreAPI,
   salt: string,
   ages: readonly [number, number],
+  placeId?: string,
 ): ResidentHouseholdRecord | null {
   const store = residentsRuntime(api.state as CoreState)?.store;
   if (!store) return null;
   for (const household of store.households) {
+    if (placeId !== undefined && household.placeId !== placeId) continue;
     for (const member of store.countedMembers(household)) {
       const birth = store.born[member];
       if (birth === undefined) continue;
