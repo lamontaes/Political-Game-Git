@@ -19,7 +19,7 @@ claimed-at: 2026-10-20T09:16:26.942Z
 
 **Done when.** A test in src/core2/opening-employment.test.ts draws a place from all 56 with buildBenchWorld on a seed the builder did not choose, and shows the share of employed residents placed in town jobs is within 10 points of the place's liveWorkShare, naming the place, seed and the unplaced-wages record id the residents module pays. A one-year run of that played world keeps the journal balanced, and it passes for a high-commute town (such as Elk Creek, Nebraska) and a low-commute town drawn the same way. **On screen.** Nothing yet: it would show on Jobs and study, and News, and nothing there reads it.
 
-**Files.** src/core2/opening-employment.ts, src/core2/commuting-shares.ts, src/core2/residents.ts, src/core2/opening-employment.test.ts
+**Files.** src/core2/opening-employment.ts, src/core2/residents.ts, src/core2/opening-employment.test.ts
 
 **Notes.** Oct 20 (pool feeder): spec written; the blocker world-commute-flow-data is done and commuting-shares.ts exists but nothing outside its own test reads commutingSharesOf yet, so this item is the first read. Jobs in town held by people who live outside (workInShare) is the other half; add it as its own item if the firms' hiring needs it.
 

@@ -451,6 +451,7 @@ function kinOfOrigins(house: KinHousehold) {
     archiveDays,
     children,
     drawnGender,
+    homeOf,
     household,
     interval,
     makePerson,
@@ -601,6 +602,15 @@ function kinOfOrigins(house: KinHousehold) {
         personIds: [a!.id, b!.id],
       });
     }
+    const minorParentHome = parents.some(
+      (row) => row.householdId === parentsHome.row.id,
+    )
+      ? parentsHome
+      : parents[0]
+        ? homeOf(parents[0])
+        : undefined;
+    let adultSiblingHome: Home | undefined;
+    let guardian: KinPerson | undefined;
     const siblingNames = adult.givenName ? [adult.givenName] : [];
     for (let j = p("one"); j <= sibship; j += p("one")) {
       if (j === order) continue;
@@ -621,16 +631,38 @@ function kinOfOrigins(house: KinHousehold) {
         )
       )
         continue;
-      // A minor sibling lives with their parents; an adult stays near them unless they moved away.
+      // A minor sibling lives with a living parent or an older adult sibling.
+      // If neither survived, they live with a living adult aunt or uncle in
+      // parentsHome rather than alone or being dropped.
       const siblingAge = ageAt(birthDate);
+      let minorHome =
+        minorParentHome ??
+        adultSiblingHome ??
+        (guardian ? parentsHome : undefined);
+      if (siblingAge < adultAge && !minorHome) {
+        const gr = r.fork("guardian");
+        const guardianGender = drawnGender(gr.fork("identity"));
+        const guardianBirth = parentBornBefore(
+          dateInYear(gr, birthYear - Math.round(motherAge)),
+          oldestBirth,
+        );
+        guardian = makePerson(
+          `origin:${index}:guardian`,
+          guardianGender,
+          guardianBirth,
+          lineName,
+          parentsHome,
+        );
+        relate(guardian, adult, R.auntUncle, R.nieceNephew);
+        minorHome = parentsHome;
+      }
       const sibling = makePerson(
         `origin:${index}:sibling:${j}`,
         gender,
         birthDate,
         lineName,
-        siblingAge < adultAge &&
-          parents.some((row) => row.householdId === parentsHome.row.id)
-          ? parentsHome
+        siblingAge < adultAge && minorHome
+          ? minorHome
           : newHome(
               `origin:${index}:sibling:${j}`,
               stayed(`origin:${index}:sibling:${j}`, siblingAge)
@@ -639,6 +671,10 @@ function kinOfOrigins(house: KinHousehold) {
             ),
         siblingNames,
       );
+      if (siblingAge >= adultAge && !adultSiblingHome)
+        adultSiblingHome = homeOf(sibling);
+      if (guardian && siblingAge < adultAge && minorHome === parentsHome)
+        relate(guardian, sibling, R.auntUncle, R.nieceNephew);
       siblingNames.push(sibling.givenName);
       relate(sibling, adult, R.sibling, R.sibling);
       for (const child of children)
@@ -724,16 +760,39 @@ function kinElsewhere(house: KinHousehold) {
         )
       )
         return undefined;
+      const home = newHome(
+        `${unit.key}:other-parent`,
+        stayed(`${unit.key}:other-parent`, ageAt(birthDate)),
+      );
       otherParent = makePerson(
         `${unit.key}:other-parent`,
         gender,
         birthDate,
         null,
-        newHome(
-          `${unit.key}:other-parent`,
-          stayed(`${unit.key}:other-parent`, ageAt(birthDate)),
-        ),
+        home,
       );
+      // A teen co-parent keeps their drawn age and lives with their own adult parent.
+      if (ageAt(birthDate) < adultAge) {
+        const otherYear = yearOfDate(birthDate);
+        const parentBirth = parentBornBefore(
+          dateInYear(
+            or.fork("parent"),
+            otherYear - Math.round(firstBirthAge(otherYear)),
+          ),
+          birthDate,
+        );
+        const guardian = makePerson(
+          `${unit.key}:other-parent:parent`,
+          drawnGender(or.fork("parent-identity")),
+          parentBirth,
+          otherParent.familyName,
+          home,
+        );
+        parentOf(guardian, otherParent, R.parent);
+        addParents(otherParent.id, [guardian]);
+        for (const child of unit.here)
+          relate(guardian, child, R.grandparent, R.grandchild);
+      }
       return otherParent;
     };
     for (const child of unit.here) {

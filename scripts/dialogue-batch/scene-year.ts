@@ -28,7 +28,7 @@ import {
 import { composeScene } from "../../src/director/scene";
 import { purposeScene } from "../../src/director/purpose-scene";
 import type { TreeNode } from "../../src/director/scene-talk";
-import { reachReport } from "../../src/director/reach";
+import { reachReport } from "./reach";
 import { SITUATION_LIBRARY } from "../../src/director/scheduling";
 import { addDays, ageOnDate, makeIsoDate } from "../../src/core2/kernel/dates";
 import { drawPlace } from "../core2-year/place";

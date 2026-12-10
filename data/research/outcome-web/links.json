@@ -1,5 +1,5 @@
 {
-  "about": "THE OUTCOME WEB, version 1 (04 SYSTEM SPECS part 5; research in docs/research/outcome-web-2026-09-28.md). Each link: how a cause measure moves an outcome measure. evidence says how well the link is established (researched, provisional, contested, about-zero, to-confirm). size is the proportional change in the outcome per unit of the cause (see per); null means no numeric coefficient is recorded; the inventory does not infer one from the presence of measures. about-zero links are zero on purpose and tested. Sources are for developers only and never appear on a player screen. A cause named law:<qualified question key> is what the law in force says on a policy question (governing/law-in-force.ts): 1 when it says yes, 0 when it says no, and unrecorded where no law has answered it. A law cause is measured from the place's law on the calibration date (calibratedAt): its base data already includes the law in force then, so only a change from it moves the outcome. law:us-federal-positions:<key> is a question only Congress answers. This inventory records structural capability and missing inputs; it does not change the effect-size reader. About-zero links stay at zero. status records the existing structural classifier, not proof that a law reached a person. evidence retains research confidence. unsupportedReason gives the existing missing-size, missing-cause or missing-outcome code; a person-level link can also lack a recorded numeric size.",
+  "about": "THE OUTCOME WEB, version 1 (04 SYSTEM SPECS part 5; research in docs/research/outcome-web-2026-09-28.md). Each link: how a cause measure moves an outcome measure. evidence says how well the link is established (researched, provisional, contested, about-zero, to-confirm). size is the proportional change in the outcome per unit of the cause (see per); null means no numeric coefficient is recorded; the inventory does not infer one from the presence of measures. about-zero links are zero on purpose and tested. Sources are for developers only and never appear on a player screen. A cause named law:<qualified question key> is what the law in force says on a policy question (governing/law-in-force.ts): 1 when it says yes, 0 when it says no, and unrecorded where no law has answered it. A law cause is measured from the place's own law in force the day before the web opened: the outcome's opening level is the world's own, made under that law, so only a change from it moves the outcome. law:us-federal-positions:<key> is a question only Congress answers. This inventory records structural capability and missing inputs; it does not change the effect-size reader. About-zero links stay at zero. status records the existing structural classifier, not proof that a law reached a person. evidence retains research confidence. unsupportedReason gives the existing missing-size, missing-cause or missing-outcome code; a person-level link can also lack a recorded numeric size.",
   "version": "outcome-web-v1",
   "targets": {
     "crime.burglary": {
@@ -44,10 +44,6 @@
     }
   },
   "baselines": {
-    "labor.unemployment-pct": {
-      "value": 4,
-      "note": "The unemployment rate the base rates were calibrated at: crime's base rates, and the town's birth rates by age (national figures from a year near 4%)."
-    },
     "labor.minimum-wage-to-median": {
       "value": 0,
       "note": "Not a starting level. The one link that reads this measure is a threshold: it acts only on how far the ratio sits above its own threshold (0.59), so no change from a start is taken and zero only lets the link be read."
@@ -6871,6 +6867,5 @@
       "notes": "Our reading: a doubling over half a degree, taken as a doubling per degree to be conservative. No United States per-degree figure was found (the National Climate Assessment pages could not be fetched), so the size is an estimate and carries no range (stopgap SG-NATION-climate-sizes-national).",
       "carriedBy": "src/core2/modules/climate.ts (monthWarming and hazardFactor): the climate engine reads every state's carbon-price and power-plant law in force, keeps one national warming level from the emissions they leave, and keeps each hazard's level at 1 plus this row's size times the warming since the world opened; it is a country-wide result, not a place rate, so the web does not run it"
     }
-  ],
-  "calibratedAt": "2024-07-01"
+  ]
 }

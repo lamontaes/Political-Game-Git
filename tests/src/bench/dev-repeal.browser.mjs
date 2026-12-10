@@ -16,7 +16,9 @@ import { devModeOn } from "../../support/dev-setup.mjs";
 const SEED = "3ce25319db8dc798de341066399b70e7baea6bfc0a3ff07fb957f8d73f740178";
 const PLACE_KEY = "0164656";
 const BODY = "office:US-AL:legislature-lower";
-const ENDED = "law:US-AL:state:sales-tax:general:2025-01-01";
+// The state sales tax this world's own century left Alabama: its row id names the year it last
+// changed and the card names its rate, both the world's own, so neither is written here.
+const ENDED = "law:US-AL:state:sales-tax:general:";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const started = Date.now();
@@ -122,7 +124,7 @@ try {
   const failed = [];
   const endedBefore = await read("dev-bill-ended-law");
   console.log("before:", endedBefore, await read("dev-bill-none-ended"));
-  if (!/sales-tax · state · 4 percent · Ends /.test(endedBefore[0] ?? ""))
+  if (!/sales-tax · state · [\d.]+ percent · Ends /.test(endedBefore[0] ?? ""))
     failed.push(`the card does not name the row it will end: ${endedBefore}`);
   if (!(await read("dev-bill-none-ended")).length)
     failed.push("before its day, the card says some of its reach ended");
@@ -134,7 +136,7 @@ try {
   await page.locator('[data-testid="dev-bill-run-to-end"]').click();
   const until = await (await ran).json();
   console.log("run until it ends:", until.from, "to", until.to, until.records);
-  if (!until.records?.includes(`law-ended:${ENDED}`))
+  if (!until.records?.some((r) => String(r).startsWith(`law-ended:${ENDED}`)))
     failed.push(`Run until it ends stopped on ${until.records}`);
   await openCard();
   const endedAfter = await read("dev-bill-ended-law");

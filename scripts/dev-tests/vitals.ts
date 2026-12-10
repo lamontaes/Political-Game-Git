@@ -36,7 +36,7 @@ import {
   type CountedCoverageRow,
 } from "../../src/core2/modules/coverage";
 import { schoolMeasure } from "../../src/core2/school-measures";
-import { SCHOOL_MEASURE } from "../../src/core2/school-outcomes";
+import { SCHOOL_MEASURE } from "../../src/core2/school-measures";
 import { townMetrics } from "../../src/core2/modules/world-metrics";
 import type { CoreState } from "../../src/core2/types";
 

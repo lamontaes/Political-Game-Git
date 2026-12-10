@@ -1,14 +1,13 @@
 {
-  "bribeShareOfStake": {
-    "value": 0.1,
-    "tag": "ESTIMATED",
-    "citation": "A bribe as a share of what the favor is worth to the person offering it. Spread 0.05 to 0.2; surveys of firms report bribes of a few percent to over ten percent of contract value (World Bank Enterprise Surveys, bribery incidence and depth).",
-    "estimatedFrom": "Real evidence: bribes averaged 10.9% of a deal's value across 427 OECD foreign-bribery cases (OECD Foreign Bribery Report 2014, via the summary in data/research/core/corruption-bands-2014.json). A larger share makes every offer bigger and so more tempting to take; a smaller one lowers both. Spread 0.05 to 0.2 brackets that figure and the World Bank Enterprise Survey range of a few percent to over ten.",
+  "bribeBargainShare": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "citation": "How far above the official's price an offerer goes toward what the favor is worth to them: the even split of the gain between the two sides (Nash bargaining, Rubinstein 1982, with equal patience). The amount itself is made by the two people's own records: the official's price from their money pressure, tie and temperament against the pull of refusing, and the favor's worth to the offerer, capped by the cash they hold. Spread 0.25 to 0.75. The published share of a deal's value that bribes run (OECD Foreign Bribery Report 2014, 10.9 percent) is a check in tests, never a value the game reads.",
     "spread": {
-      "low": 0.05,
-      "high": 0.2,
-      "unit": "share of the favor's worth",
-      "citation": "The OECD average and the survey range named in the estimate."
+      "low": 0.25,
+      "high": 0.75,
+      "unit": "share of the gain",
+      "citation": "Unequal patience or knowledge moves the split either way."
     }
   },
   "corruptionNeedWeight": {

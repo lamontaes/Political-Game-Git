@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publishedMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
+import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
 import { DEFAULT_BUSINESS_BOOKS_DATA } from "../../../src/core2/business-books";
 import type {
   CreditFacilityInput,
@@ -236,8 +236,11 @@ describe("opening finance bindings (fixtures only, no settlement writer)", () =>
       );
       expect(total).toBeLessThanOrEqual(assigned);
       expect(total).toBeLessThanOrEqual(
-        publishedMonthlyHouseholdLivingCosts("national", members.length)
-          .monthlyMinor,
+        worldMonthlyHouseholdLivingCosts(
+          input.seed,
+          input.startedAt,
+          members.length,
+        ).monthlyMinor,
       );
     }
     expect(result.gaps.some((row) => row.endsWith(":gasoline"))).toBe(true);

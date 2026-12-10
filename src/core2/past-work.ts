@@ -55,6 +55,7 @@ import {
 import { openingWorkStatus } from "./modules/jobs";
 import { registerWorldMapPart } from "./snapshot";
 import { stopgap } from "./stopgaps";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { coreAPI } from "./state";
 import type {
   CoreAPI,
@@ -346,6 +347,36 @@ export function veteranShare(
 }
 
 /**
+ * Whether a person was generated as one who served before the start: the
+ * share of civilians their sex and age in their state who are veterans (ACS
+ * 2024, B21001) against their own seeded line. Seeded generation of who
+ * existed, read the same way for a named person and a counted member.
+ */
+export function servedAtGeneration(
+  core: Pick<CoreState, "seed" | "startedAt">,
+  person: {
+    readonly id: string;
+    readonly birthDate: string;
+    readonly placeId: string;
+    readonly looks?: Readonly<Record<string, string>>;
+  },
+): boolean {
+  const sex = person.looks?.gender;
+  if (sex !== "female" && sex !== "male") return false;
+  const age = ageOnDate(
+    makeIsoDate(person.birthDate),
+    makeIsoDate(core.startedAt),
+  );
+  const share = veteranShare(person.placeId, sex, age);
+  // The pull of the share against the person's own seeded line: who served
+  // is generated with who existed, as the past's other passes make it.
+  const line = -Math.log(
+    1 - new SeededRng(core.seed).fork(`past-service:${person.id}`).next(),
+  );
+  return -Math.log(1 - share) >= line;
+}
+
+/**
  * A person's service before the start (gap sheet, Nov 12, 2026, row 4), if
  * they served: the share of civilians their sex and age in their state who
  * are veterans (ACS 2024, B21001), against their own seeded line, says
@@ -360,20 +391,7 @@ export function serviceOf(
   /** The day the person's schooling is read on (their profile's day). */
   on: string = core.date,
 ): { enlisted: string; discharged: string; years: number } | undefined {
-  const sex = person.looks?.gender;
-  if (sex !== "female" && sex !== "male") return undefined;
-  const age = ageOnDate(
-    makeIsoDate(person.birthDate),
-    makeIsoDate(core.startedAt),
-  );
-  const share = veteranShare(person.placeId, sex, age);
-  // The pull of the share against the person's own seeded line: who served
-  // is generated with who existed, as the past's other passes make it.
-  const line = -Math.log(
-    1 - new SeededRng(core.seed).fork(`past-service:${person.id}`).next(),
-  );
-  const pull = -Math.log(1 - share);
-  if (pull < line) return undefined;
+  if (!servedAtGeneration(core, person)) return undefined;
   const api = coreAPI(core as CoreState);
   const years = api.parameter("pastServiceYears");
   const enlisted = schoolingEndsOf(core, person, on);
@@ -484,9 +502,10 @@ function planOf(
   if (entry > window.through) return undefined;
   const dayOne = elsewhere ? openingWorkStatus(api, person) : undefined;
   const current = currentOf(c, person);
+  // A worker with no recorded pay is paid an hour of the world's own median pay.
   const fallbackHourly =
-    p("fallbackAnnualWageMinor") /
-    (p("pastWorkWeeksPerYear") * p("pastWorkFullTimeWeeklyHours"));
+    p("minorPerDollar") *
+    dollarsOfPayHours(p("medianPayShareOfAverage"), c.seed, c.startedAt);
   const prison = prisonTermOf(c, person);
   const base = {
     person,

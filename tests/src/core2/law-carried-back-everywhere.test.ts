@@ -13,11 +13,11 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { startingLawReader } from "../../../src/core2/country-law";
-import startingLaw from "../../../src/core2/data/laws/starting-law.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { LawInForceAnswer } from "../../../src/core2/laws-in-force";
 import { lawChain, stateLawInForce } from "../../../src/core2/modules/laws";
+import { placeStateKeys } from "../../../src/core2/places";
 import { coreAPI } from "../../../src/core2/state";
 
 const SERIES = [
@@ -27,12 +27,9 @@ const SERIES = [
   "corporate-income-tax",
   "unemployment-insurance",
 ];
-const STATES = Object.keys(
-  (startingLaw as unknown as { jurisdictions: Record<string, unknown> })
-    .jurisdictions,
-).filter((key) => /^US-[A-Z]{2}$/.test(key));
+const STATES = placeStateKeys();
 const start = gameStartDate();
-/** Well after every first phase the research records has begun. */
+/** Well after every first phase the world opens with has begun. */
 const later = addDays(makeIsoDate(start), 540);
 const stateRow = (answer: LawInForceAnswer) => {
   const found = answer.levels.find((row) => row.level === "state");
@@ -52,6 +49,8 @@ function missingAtStart(
   return out;
 }
 
+const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+
 describe("a law recorded from a later date is in force from the first day, in every state", () => {
   it("holds all 56 jurisdictions", () => {
     expect(STATES).toHaveLength(56);
@@ -59,18 +58,19 @@ describe("a law recorded from a later date is in force from the first day, in ev
 
   it("in the starting law a world without the laws engine reads", () => {
     const missing = missingAtStart(
-      startingLawReader(start, start),
-      startingLawReader(later, start),
+      startingLawReader(replay, start, start),
+      startingLawReader(replay, later, start),
     );
     expect(missing, `${missing.length} missing on ${start}`).toEqual([]);
     // The rule is what closes the gap: without the first day given, the gap is there.
     expect(
-      missingAtStart(startingLawReader(start, later), startingLawReader(later))
-        .length,
-    ).toBeGreaterThan(100);
+      missingAtStart(
+        startingLawReader(replay, start, later),
+        startingLawReader(replay, later),
+      ).length,
+    ).toBeGreaterThan(0);
   });
 
-  const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
   const place = drawPlace(replay, "law-carried-back-everywhere");
   it(
     `in a played world, for the states that are not the town's own: ${place.name}, replay ${replay}`,

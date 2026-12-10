@@ -11,7 +11,7 @@ import {
   centuryOf,
   centuryParameter,
   foundingStep,
-  setHistoryMode,
+  setCenturyOpening,
   type CenturyParty,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -131,7 +131,7 @@ describe("a party is founded when the voters neither party reaches outweigh the 
       const place = drawPlace(`${RUN}:${i}`, "history-founding");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
       named.push(where);
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const century = centuryOf(place.seed, gameStartDate());
       for (const f of century.foundings) {
         expect(f.id, where).toBe(`party:founded:${f.year}`);

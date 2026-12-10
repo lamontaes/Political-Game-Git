@@ -37,4 +37,6 @@ source: Owner, Nov 16 04:18Z ("the opening speech is pretty awful ... why does t
 
 **Waits on.** Nothing; the conversation engine thread's tie rule reads PR 1.
 
-**Files.** src/english/bank-parts.ts, data/english/parts/opening-speech.json, src/director/speech-outline.ts, src/director/opening-story.ts, src/director/local-address.ts, src/director/local-speeches.ts, src/director/scene.ts, src/director/data/situation-types.json, src/bench/dev-views/address-parts.ts (new)
+**Files.** src/english/bank-parts.ts, data/english/parts/outline.json, src/director/speech-outline.ts, src/director/opening-story.ts, src/director/local-address.ts, src/director/local-speeches.ts, src/director/scene.ts, src/director/data/situation-types.json, src/bench/dev-views/address-parts.ts (new)
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

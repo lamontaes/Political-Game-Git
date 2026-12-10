@@ -460,6 +460,370 @@
       "date": "2026-12-02",
       "note": "Q10, clicked B: \"number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part.\"",
       "reason": "Praise of a plain contrast line; the pass the writers are pointed to."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-accept.done-my-people-will-call-yours-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-accept.fine-i-ll-send-you-a-list-tomorrow-on-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.is-now-a-bad-time-to-talk-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.sorry-to-bother-you-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-warn.i-won-t-forget-this-vote-on-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-warn.you-ll-need-friends-after-the-vote-on-bill-i-won-t-be-one",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-plea.i-could-lose-my-primary-over-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-threaten.you-know-how-this-works-on-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-deflect.people-say-a-lot-of-things-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-withdraw.i-know-i-told-you-yes-on-bill-but-i-can-t-this-time",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-answer.we-have-it-on-the-record-at-outlet-i-m-just-giving-you-a-chance-to-respond",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-press.your-vote-on-bill-is-public-your-reasons-don-t-have-to-be-a-secret",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-thank.that-s-all-i-needed-for-outlet-thanks",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.do-you-have-a-moment-for-a-couple-of-questions-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.mind-if-i-ask-you-a-few-things-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-answer.i-d-tell-them-i-listened-on-bill-and-i-still-disagree",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-answer.i-m-voting-for-bill-and-you-can-quote-me",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-answer.read-bill-before-you-judge-it",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-answer.then-let-me-answer-it-on-the-record-for-outlet",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-deflect.i-ll-have-something-to-say-about-bill-after-the-vote",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-refuse.i-m-not-doing-this-in-a-hallway-for-outlet",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.can-we-close-the-door-it-s-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.i-ll-keep-this-short-it-s-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.open-greet.i-wanted-to-thank-you-in-person-about-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-accept.don-t-make-me-chase-you-about-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-accept.tomorrow-then-don-t-make-me-chase-you-about-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-agree.how-could-i-say-no-to-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-agree.when-you-put-it-like-that-yes-to-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-ask.why-me-for-office-we-ve-never-met",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-leave.let-me-sleep-on-it-i-ll-call-you-about-office-tuesday",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.follow-bargain.meet-me-halfway-on-bill-and-we-have-a-deal",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-decline.i-wish-i-could-on-bill-but-i-can-t",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-relent.alright-put-bill-on-the-calendar-i-d-rather-have-the-argument-in-the-open",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-relent.alright-you-ve-made-your-case-put-bill-on-the-calendar-i-d-rather-have-this-argu",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-relent.you-ve-worn-me-down-i-ll-set-the-date-for-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-thank.thank-you-that-s-all-we-ask-on-bill",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-leave.i-ll-call-you-about-cut-after-i-talk-to-the-council-chair",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-leave.let-me-sleep-on-it-before-i-answer-you-about-cut",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-promise.this-is-not-the-end-for-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-promise.we-will-be-back-for-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-tell.we-didn-t-win-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-thank.thank-you-for-everything-you-did-for-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.narrate-returns-mine.you-came-up-short-this-time-against-winner",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.reply-answer.i-m-honored-to-win-office",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.state-accept-terms.alright",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.state-request.they-taped-it-to-the-door-on-a-thursday-and-it-says-owed-i-ve-read-it-nine-times",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "journal.memoir-hard.i-had-no-job-after-lost-employer",
+      "date": "2026-12-09",
+      "note": "The bank already holds these words under another key; the grade moves to it.",
+      "reason": "A restorer's note that the bank already holds these words under another key; it moves the grade and names no fault, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-accept.understood-my-door-s-open-if-you-change-your-mind-about-cause",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "scene-talk.close-accept.alright-thanks-for-listening-about-cause",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "outline-local.greeting.thank-you-all-for-being-here-in",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "outline-local.send-off.let-s-get-to-work",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
+    },
+    {
+      "file": "restored-liked-lines.json",
+      "key": "outline-local.send-off.thank-you-all-realm",
+      "date": "2026-12-09",
+      "note": "The old line had no insert; this piece says it with one.",
+      "reason": "A restorer's note on how this restored piece fills in its insert; it says nothing is wrong with a line, so no rule cites it."
     }
   ]
 }

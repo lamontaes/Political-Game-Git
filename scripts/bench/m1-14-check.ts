@@ -4,7 +4,7 @@
 // played world (`buildBenchWorld`, which runs every module's pre-start pass,
 // src/core2/pre-start.ts) must open on its start date with: the player and
 // their household's recent life events dated in the years before it; the
-// national economy's months before the start as the published figures; laws
+// national economy's months before the start as this world's own century; laws
 // in force showing their dated changes before the start; and every
 // government's prior years' budgets. The load time and the world's size are
 // measured and printed. Exits nonzero naming each failed clause.
@@ -17,7 +17,7 @@ import { coreAPI } from "../../src/core2/state";
 import { preStartHistory } from "../../src/core2/pre-start";
 import { historyOf } from "../../src/core2/past";
 import { LAW_STATUTE } from "../../src/core2/modules/laws";
-import { worldPublishedMonth } from "../../src/core2/macro-model";
+import { worldMonth } from "../../src/core2/macro-model";
 import { governments } from "../../src/core2/modules/budgets";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 
@@ -76,31 +76,28 @@ for (const p of people)
 
 // 3. The economy's recent path: every record of the twelve months before the
 // start (the pass steps coarsely, src/core2/pre-start.ts coarseSteps) is this
-// world's month (the published figures moved by its own offsets), and there
+// world's month (its own century, macro-model.ts centuryMonths), and there
 // are at least three.
 const yearBefore = addDays(makeIsoDate(start), -365);
 let months = 0;
 for (const row of preStartHistory(core, { kind: "economy.conditions" })) {
   if (row.date < yearBefore) continue;
   const month = row.date.slice(0, 7);
-  const published = worldPublishedMonth(
-    month,
-    core.startedAt,
-    core.seed,
-    (key) => coreAPI(core).parameter(key),
+  const own = worldMonth(month, core.startedAt, core.seed, (key) =>
+    coreAPI(core).parameter(key),
   );
   const recorded = row.facts as Record<string, number>;
   months += 1;
-  check(published, `${where}: ${row.id} has no world month behind it`);
-  if (published)
+  check(own, `${where}: ${row.id} has no world month behind it`);
+  if (own)
     for (const key of [
       "unemploymentPct",
       "priceIndex",
       "payrollJobsThousands",
     ] as const)
       check(
-        published[key] === undefined || recorded[key] === published[key],
-        `${where}: ${row.id} ${key} recorded ${recorded[key]}, this world's ${published[key]}`,
+        recorded[key] === own[key],
+        `${where}: ${row.id} ${key} recorded ${recorded[key]}, this world's ${own[key]}`,
       );
 }
 check(

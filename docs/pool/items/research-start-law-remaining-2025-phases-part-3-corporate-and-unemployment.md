@@ -33,6 +33,6 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** scripts/research/build-starting-law.py, scripts/research/check-start-law-2025.ts, src/core2/data/laws/starting-law.json, src/core2/modules/laws.ts
+**Files.** src/core2/modules/laws.ts
 
-**Notes.** Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10): one part of the January 2025 start-law sourcing; the numbers may stay estimates.
+**Notes.** Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10): one part of the January 2025 start-law sourcing; the numbers may stay estimates. Dec 8 (real figures 3f): `scripts/research/build-starting-law.py` (removed), `scripts/research/check-start-law-2025.ts` (removed), `src/core2/data/laws/starting-law.json` (removed) were deleted with the real starting-law table (owner, Dec 7: no real figures in the game; see docs/CURRENT.md), so they are gone from Files; every opening law is now the world's own (src/core2/laws-starting.ts startingLawRows).

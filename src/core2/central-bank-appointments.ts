@@ -66,7 +66,7 @@ export function reviewBoardTerms(
         termEndsAt: vacancy.termEndsAt,
       };
     } else {
-      const candidates = boardCandidates(core.seed, vacancy, p);
+      const candidates = boardCandidates(core, vacancy, p);
       const others = sitting.filter((row) => row.id !== ended.id);
       const carrier = carriersOf(core, "boardAppointer")[0];
       const pick = carrier?.boardAppointer?.(api, vacancy, candidates, others);

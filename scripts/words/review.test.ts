@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LineRule } from "../../src/english/line-rules";
+import type { LineRule } from "../english/line-rules";
 import { checkedVerdicts, entriesOf, plantedBatches } from "./review";
 
 const rule = {

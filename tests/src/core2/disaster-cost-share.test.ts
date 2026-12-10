@@ -1,81 +1,25 @@
 // @vitest-environment node
 /** A law having states share disaster costs lowers the federal public assistance a declaration pays the town's governments. */
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import corpus from "../../../data/source/places/corpus.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import assistance from "../../../src/core2/data/disasters/assistance.json" with { type: "json" };
-import declarations from "../../../src/core2/data/disasters/declarations.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { disasterAssistancePaid } from "../../../src/core2/modules/disasters";
 import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
-import {
-  countyGeoidsForPlace,
-  governmentUnitsForPlace,
-} from "../../../src/core2/reference/government-units";
 import { appliedOn } from "../../../src/core2/law-reach/applied";
 import { coreAPI } from "../../../src/core2/state";
+import {
+  drawStruckTown,
+  playToTownDisaster,
+} from "../../support/town-disasters";
 
 const QUESTION = "us-federal-positions:emergencies.states-share-disaster-costs";
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const TRIES = 12;
-
-interface Candidate {
-  key: string;
-  name: string;
-  state: string;
-  disaster: number;
-  declared: string;
-}
-
-/** A town's name as the FEMA records key it: "Iaeger town" is "iaeger". */
-const recordName = (sourceName: string) =>
-  sourceName
-    .toLowerCase()
-    .replace(/ (city|town|village|borough|township|municipality)$/, "");
-
-/** Towns the FEMA records show public assistance obligated to, for a disaster declared in the world's first year: the town's own government is paid on the declaration date. */
-function candidates(): Candidate[] {
-  const byCounty = declarations.byCounty as unknown as Record<
-    string,
-    [string, string, number, number, number][]
-  >;
-  const pa = assistance.byCountyDisaster as Record<
-    string,
-    { county: number; towns: Record<string, number> }
-  >;
-  const places = ((corpus as unknown as { places?: unknown }).places ??
-    corpus) as { geoid: string; sourceName: string; stateUsps: string }[];
-  const out: Candidate[] = [];
-  for (const p of places) {
-    if (!p.geoid) continue;
-    const county = countyGeoidsForPlace(p.geoid);
-    if (county.length !== 1) continue;
-    if (
-      !governmentUnitsForPlace(p.geoid).some(
-        (u) => u.unitType === "municipality",
-      )
-    )
-      continue;
-    for (const [, declared, , , number] of byCounty[county[0]!] ?? [])
-      if (
-        declared >= "2025-01-25" &&
-        declared <= "2025-12-31" &&
-        (pa[`${county[0]}|${number}`]?.towns[recordName(p.sourceName)] ?? 0) > 0
-      )
-        out.push({
-          key: p.geoid,
-          name: p.sourceName,
-          state: p.stateUsps,
-          disaster: number,
-          declared,
-        });
-  }
-  return out;
-}
+const TRIES = 6;
+const MONTHS = 12;
 
 it(
   `states sharing disaster costs cuts the federal assistance a declaration pays (replay ${replay})`,
@@ -83,25 +27,18 @@ it(
   () => {
     const bookkeeping = setBookkeeping(false);
     try {
-      const pool = candidates();
-      expect(pool.length).toBeGreaterThan(0);
       const tried: string[] = [];
-      for (let draw = 0; draw < TRIES; draw += 1) {
-        const index =
-          Number.parseInt(
-            createHash("sha256")
-              .update(`${replay}:${draw}`)
-              .digest("hex")
-              .slice(0, 8),
-            16,
-          ) % pool.length;
-        const picked = pool[index]!;
-        const seed = createHash("sha256")
-          .update(`${replay}:world:${picked.key}`)
-          .digest("hex");
+      for (let draw = 0, skip = 0; draw < TRIES; draw += 1) {
+        // A town whose county's exposure builds a disaster within the year.
+        const town = drawStruckTown(replay, "core2-disaster-cost-share", {
+          months: MONTHS,
+          maxDraws: 2000,
+          skip,
+        });
+        skip = town.draw + 1;
         const build = () =>
-          buildBenchWorld(seed, gameStartDate(), {
-            placeKey: picked.key,
+          buildBenchWorld(town.place.seed, gameStartDate(), {
+            placeKey: town.place.key,
             twoLevel: true,
           }).core;
         const lawWorld = build();
@@ -119,8 +56,10 @@ it(
           measureId: "disaster-cost-share-test",
           citation: "Test: states share disaster costs",
         });
+        // The law does not move the weather: both worlds make the same disaster.
+        const disaster = playToTownDisaster(control, MONTHS + 3, town.where);
         // Public assistance is paid on the declaration date; stop the day after.
-        const end = addDays(makeIsoDate(picked.declared), 1);
+        const end = addDays(makeIsoDate(disaster.declared), 1);
         advanceCore(lawWorld, end);
         advanceCore(control, end);
         const sum = (core: typeof control) =>
@@ -130,7 +69,7 @@ it(
             // individual assistance the law does not touch.
             .filter(
               (r) =>
-                r.disaster === picked.disaster &&
+                r.disaster === disaster.number &&
                 core.organizations.has(r.orgId),
             )
             .reduce((n, r) => n + r.cents, 0);
@@ -138,7 +77,7 @@ it(
           without = sum(control);
         if (!without) {
           tried.push(
-            `${picked.name}, ${picked.state} (${picked.key}): no public assistance paid to its governments`,
+            `${town.where}: no public assistance paid to its governments`,
           );
           continue;
         }
@@ -147,9 +86,13 @@ it(
             `DISASTER-SHARE passed over: ${tried.join("; ")}\n`,
           );
         process.stdout.write(
-          `DISASTER-SHARE ${picked.name}, ${picked.state} (${picked.key}, seed ${seed}): federal public assistance ${without} cents without the law, ${withLaw} with it (${((100 * withLaw) / without).toFixed(1)}%), disaster ${picked.disaster}\n`,
+          `DISASTER-SHARE ${town.where}: federal public assistance ${without} cents without the law, ${withLaw} with it (${((100 * withLaw) / without).toFixed(1)}%), disaster ${disaster.number}\n`,
         );
-        expect(withLaw / without).toBeCloseTo(0.5 / 0.75, 2);
+        expect(withLaw / without).toBeCloseTo(
+          api.parameter("disasterFederalShareWhenStatesShare") /
+            api.parameter("disasterStatutoryFederalShare"),
+          2,
+        );
         // The law reached the governments: a law-reach row names each one
         // and the federal money its share cost it.
         const reached = appliedOn(coreAPI(lawWorld), QUESTION);
@@ -161,7 +104,7 @@ it(
         return;
       }
       throw new Error(
-        `No candidate town paid public assistance: ${tried.join("; ")}`,
+        `No drawn town paid public assistance: ${tried.join("; ")}`,
       );
     } finally {
       setBookkeeping(bookkeeping);

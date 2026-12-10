@@ -78,7 +78,7 @@ only documents we still have.
 
 This queue renders more often than anything else published to Drive, so it runs
 this risk on every single refresh. The reasoning behind the rule, and the two
-failures that produced it, are in `docs/DRIVE-PUBLISHING.md`, which arrives with the hardcoded-content
+failures that produced it, are in `docs/DRIVE-PUBLISHING.md` (removed), which arrives with the hardcoded-content
 audit branch.
 
 Render at a committed head. The stamp reads `(working tree modified)` otherwise,
