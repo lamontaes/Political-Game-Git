@@ -8,7 +8,11 @@ import {
   peopleSentence,
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
-import { moneyWords, dateWords } from "../../english/plain-words.mjs";
+import {
+  moneyWords,
+  dateWords,
+  capitalized,
+} from "../../english/plain-words.mjs";
 import { listRow } from "./list-row.mjs";
 import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
@@ -33,7 +37,7 @@ export function meetRowWords(meet, act) {
     .replace("{duration}", duration)
     .replace("{name}", act.withName ?? "");
   // The lines are phrases ("an hour"); the row starts with a capital.
-  return said.charAt(0).toUpperCase() + said.slice(1);
+  return capitalized(said);
 }
 
 /**
