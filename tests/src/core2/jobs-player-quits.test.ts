@@ -31,11 +31,17 @@ import {
 } from "../../../src/core2/modules/jobs";
 
 // Drawn (drawn-place-tests): places are drawn from this run's seed until the player holds a job from the
-// start that a worker leaves (not a business they own or a public post) or is offered one within a
-// year; every place passed over is named. QUIT_JOB_SEED=<seed> replays a run.
+// start that a worker leaves (not a business they own or a public post) or is offered one within
+// three months; every place passed over is named. QUIT_JOB_SEED=<seed> replays a run.
 const SEED = process.env.QUIT_JOB_SEED || randomBytes(8).toString("hex");
 /** How many places a run draws, at most, to find a player with a job to leave. */
-const ATTEMPTS = 4;
+const ATTEMPTS = 3;
+/**
+ * How long a place is played for an offer before it is passed over: three months. With the player
+ * applying, offers came in the first or second month at each place drawn (Dec 10); three places at
+ * this wait plus the rest of the test fit the limit.
+ */
+const OFFER_WEEKS = 12;
 
 describe(
   `the player leaves a job by their own press (seed ${SEED})`,
@@ -67,7 +73,7 @@ describe(
         // speaks for them (owner, Nov 16: "I didn't even apply for one"): each month the player
         // applies for every opening in town, as the Apply button does.
         if (!working())
-          for (let weeks = 0; weeks < 52 && !offered(); weeks += 4) {
+          for (let weeks = 0; weeks < OFFER_WEEKS && !offered(); weeks += 4) {
             for (const opening of openingsView(world.core, playerId).openings)
               if (!opening.applied)
                 applyForOpeningAs(world.core, opening.recordId);
