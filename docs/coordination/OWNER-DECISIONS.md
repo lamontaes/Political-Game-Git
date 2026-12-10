@@ -14,7 +14,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **The CTO is back, and Claude Duet keeps main green** (Dec 10): "you are back to CTO. there were many things waiting on you" and "my duet account will keep main green. you can do the merging and stuff".
   - The same morning, on the real figures still in the game: "mainly removing ALL real world references so th world actually sims on its history - something you assured me multiple times of".
   - The CTO's reading, not his words: real rosters and 2024 results stayed in because `tests/src/core2/realistic-not-real.test.ts` checks only that a world's numbers differ from the real ones, never that the world made them.
-  - Claude Duet is finishing the rest from the CTO's prompt: the seven open real-figures drafts, the tables still read, and a guard that tests the rule in `AGENTS.md` line 80.
+  - Claude Duet is assigned the rest in the CTO's prompt: the seven open real-figures drafts, the tables still read, and a guard that tests the rule in `AGENTS.md` line 80.
 
 ## Dec 6, 2026: a standalone game, rates from the game world, delete what isn't needed, a transitional CTO (owner, verbatim; recorded by the transitional CTO)
 
