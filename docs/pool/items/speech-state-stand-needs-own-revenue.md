@@ -35,6 +35,6 @@ branch: claude/pool-speech-state-stand-needs-own-revenue
 
 **Waits on.** Nothing.
 
-**Files.** The speech picker (`contestStands`, `standsAt`), `local-question-records.json`, `question-powers.json`.
+**Files.** src/core2/contest-positions.ts (`contestStands`), src/director/speech-outline.ts (`standsAt`), src/core2/data/campaigns/local-question-records.json, data/research/powers-catalog/question-powers.json.
 
 **Notes.** Dec 10: Story's Guam example (a governor speaking on the grocery exemption) matches the world, since Guam collects a general sales tax there. This is the empty-today gap Duet named.
