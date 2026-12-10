@@ -20,6 +20,7 @@ import { handleDev } from "../../../src/bench/dev-api";
 import { devModeMarks } from "../../../src/bench/dev-mode";
 import { loadDevViews } from "../../../src/bench/dev-views";
 import { buildBenchWorld } from "../../../src/bench/world";
+import FORCE_MAP from "../../../src/bench/dev-views/scene-force-map.json";
 
 const PINNED = { run: "8341-pin", purpose: "p7", key: "4500165" };
 /** The one type no engine writes a cause for, at this head. */
@@ -142,12 +143,34 @@ it("the scene trace lists every scene, ties its lines and marks a forced scene (
     key: string;
     recipe: string | null;
     why: string | null;
+    forceable: boolean;
   }[];
   expect(
     mapped.filter((row) => row.recipe === "event").length,
     `${where}: types forced by a record of their cause kind`,
   ).toBeGreaterThan(10);
-  expect(mapped.find((row) => row.key === "date")?.why).toBe("journal-line");
+  // Every forceable type the map says only its module's writer can force names why, and at least one
+  // of them is a journal line (the type `date` was named here until the map was measured on the
+  // player's own world, where a record of its cause stages it).
+  const writers = mapped.filter(
+    (row) =>
+      row.forceable &&
+      (FORCE_MAP.types as Record<string, { how?: string }>)[row.key]?.how ===
+        "writer",
+  );
+  expect(
+    writers.length,
+    `${where}: types only a writer can force`,
+  ).toBeGreaterThan(0);
+  for (const row of writers)
+    expect(
+      row.why,
+      `${where}: ${row.key} is forced only by its writer and names why`,
+    ).toBeTruthy();
+  expect(
+    writers.some((row) => row.why === "journal-line"),
+    `${where}: a type only a writer can force names a journal line`,
+  ).toBe(true);
   expect(byKey.has("return")).toBe(true);
   const event = await ask("POST", "scene-trace/force", { typeKey: "return" });
   expect(event.status, `${where}: ${JSON.stringify(event.value)}`).toBe(200);
