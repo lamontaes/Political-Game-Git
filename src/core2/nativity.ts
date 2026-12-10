@@ -5,34 +5,27 @@
  * citizen, and a foreign-born one cannot (U.S. Const. art. II, sec. 1, cl. 5).
  *
  * Who exists is drawn from the world's seed: an official's nativity is a seeded
- * draw against their state's native-born share of adults (ACS 2020-2024 5-year,
- * table B05003, `data/state-nativity-2024.json`), kept as the past fact
+ * draw against their state's native-born share, as the century from 1925 left
+ * its towns (`town-century.ts`), kept as the past fact
  * `identity:nativity`. The draw is the same every time for the same person. It
  * decides nothing about what anyone does; the succession module reads the fact
  * to pass over someone it disqualifies. The sitting president and vice
  * president were qualified to stand, so they are native by the law.
  */
-import nativityData from "./data/state-nativity-2024.json" with { type: "json" };
 import { SeededRng } from "./kernel/rng";
 import type { IsoDate, PersonInput, Source } from "./types";
 import { placeStateKey } from "./place-map";
+import { stateTownsSummary, TOWN_CENTURY_SOURCE } from "./town-century";
 
 export const NATIVITY_FACT = "identity:nativity";
 
-const DATA = nativityData as unknown as {
-  citation: string;
-  nationalFiftyStatesAndDc: [number, number];
-  byUsps: Record<string, [number, number]>;
-};
-
-/** A state's native-born share of adults; the national share where the survey has no row. */
-export function nativeShareOf(usps: string | null): {
-  readonly share: number;
-  readonly national: boolean;
-} {
-  const row = usps ? DATA.byUsps[usps] : undefined;
-  const [native, adults] = row ?? DATA.nationalFiftyStatesAndDc;
-  return { share: native / adults, national: !row };
+/**
+ * A state's native-born share in this world: one less the share of its towns'
+ * people born abroad. A place with no state reads as all native-born.
+ */
+export function nativeShareOf(stateKey: string | null, seed: string): number {
+  const summary = stateKey ? stateTownsSummary(stateKey, seed) : null;
+  return summary ? 1 - summary.foreignBornShare : 1;
 }
 
 export interface NativityFact {
@@ -55,9 +48,7 @@ export function nativityFact(input: {
   readonly qualified: boolean;
   readonly source: Source;
 }): NonNullable<PersonInput["pastFacts"]>[number] {
-  const { share, national } = nativeShareOf(
-    placeStateKey(input.placeId)?.slice("US-".length) ?? null,
-  );
+  const share = nativeShareOf(placeStateKey(input.placeId) ?? null, input.seed);
   // Seeded generation of who exists, never a choice anyone makes.
   const native =
     input.qualified ||
@@ -71,9 +62,9 @@ export function nativityFact(input: {
       : "Born abroad: foreign-born.",
     source: {
       tag: "ESTIMATED",
-      citation: `${DATA.citation} Share used: ${share.toFixed(4)}${national ? " (national, no state row)" : ""}.`,
+      citation: `${TOWN_CENTURY_SOURCE.citation} Share used: ${share.toFixed(4)}.`,
       asOf: input.source.asOf,
-      estimatedFrom: "the state's native-born share of adults",
+      estimatedFrom: "the state's native-born share in this world",
     },
     facts: native
       ? { nativity: "native", residentSince: input.birthDate }

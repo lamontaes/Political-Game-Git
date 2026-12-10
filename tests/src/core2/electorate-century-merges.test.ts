@@ -11,7 +11,7 @@ import {
   centuryParameter,
   foundedPartyHasFallen,
   nearestParty,
-  setHistoryMode,
+  setCenturyOpening,
   type CenturyParty,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -66,7 +66,7 @@ describe("a founded party that keeps losing voters merges into the party nearest
     for (let i = 0; i < 8; i += 1) {
       const place = drawPlace(`${RUN}:${i}`, "history-merges");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
-      setHistoryMode(place.seed, "century", gameStartDate(), place.state);
+      setCenturyOpening(place.seed, gameStartDate(), place.state);
       const century = centuryOf(place.seed, gameStartDate());
       for (const f of century.foundings) {
         const shares = century.presidencies

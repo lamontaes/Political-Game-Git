@@ -15,7 +15,7 @@ import {
   PAYER_RECORD_CLASSIFICATIONS,
   townPlaces,
 } from "../../../src/bench/places";
-import { orgPlace, staffOf } from "../../../src/bench/scene";
+import { orgPlace, workersAt } from "../../../src/bench/scene";
 import { hasBackdrop } from "../../../src/bench/backdrop-places";
 import { drawPlace } from "../../../scripts/core2-year/place";
 
@@ -57,7 +57,7 @@ describe(`Travel lists the town's biggest workplaces (seed ${seed})`, () => {
           if (org.placeId !== home) continue;
           const spot = orgPlace(core, org.id);
           if (!spot || !hasBackdrop(spot)) continue;
-          const { full, counted } = staffOf(core, org.id);
+          const { full, counted } = workersAt(core, org.id);
           const staff = full.length + counted.length;
           const kind = org.classification ?? "";
           const best = kinds.get(kind);

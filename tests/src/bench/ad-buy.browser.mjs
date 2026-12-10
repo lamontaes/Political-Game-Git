@@ -3,9 +3,9 @@
 // outlet with the player at it, then what the buy cost and how many it reached. Usage: SEED=<seed> node tests/src/bench/ad-buy.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { chooseTrailAct } from "../../../src/bench/trail-act.mjs";
+import { chooseTrailAct } from "../../support/trail-act.mjs";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
-import { openCampaignTrail } from "../../../src/bench/campaign-trail.mjs";
+import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 import { devModeOn, devDonorsGive } from "../../support/dev-setup.mjs";
 
 const shots = process.argv[2];

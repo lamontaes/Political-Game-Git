@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { verdictId } from "../../src/english/judged";
-import type { RulePiece } from "../../src/english/line-rules";
+import type { RulePiece } from "../english/line-rules";
 import { placedUse, sceneRows, slotRows } from "./many-report";
 
 const piece = (

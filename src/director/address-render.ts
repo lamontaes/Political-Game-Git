@@ -1,8 +1,8 @@
 /**
  * An address as its record keeps it (owner, Nov 16: every line registered
  * and traceable, "there can be no leftovers"; the lead, Nov 16: a speech
- * that was given is a record of what was said). The one writer
- * (`composeBlocks`, src/director/opening-story.ts) composes the address once,
+ * that was given is a record of what was said). The one outline planner
+ * (src/english/outline-planner.ts) tells the address once,
  * on its day, and the record keeps each sentence as the bank pieces it was
  * joined from, the facts each slot said and the records those facts came
  * from. Every view of it (the address scene, the line a hearer quotes, the
@@ -10,19 +10,13 @@
  * so the words never change after it was given and never differ by who reads
  * them.
  */
-import { historyOf } from "../core2/past";
 import { joinPieces } from "../english/english-composition";
 import { articleMarked, saidArticles } from "../english/grounded-english";
-import {
-  OPENING_SPEECH_BANK,
-  type OpeningLevel,
-} from "../english/english-opening-speech";
+import type { OpeningLevel } from "./speech-outline";
 import type { PartTie } from "../english/bank-parts";
 import { OUTLINE_BANK_PARTS } from "../english/outline-planner";
 import { ADDRESS_FACT } from "./opening-facts";
 import { P } from "../core2/parameters";
-import type { CoreState } from "../core2/types";
-import { markWordsStopgap } from "../core2/stopgaps";
 
 /** One sentence of an address, as its record keeps it. */
 export interface SaidSentence {
@@ -41,21 +35,15 @@ export interface SaidSentence {
   readonly sources: readonly string[];
 }
 
-// The inaugural's pieces come from the outline planner's bank (the Story
-// lead, Nov 24); every other address's from the opening-speech bank.
+// Every address's pieces come from the outline planner's bank (the Story
+// lead, Nov 24).
 const OUTLINE_PARTS = OUTLINE_BANK_PARTS as readonly {
   key: string;
   text: string;
   uses: readonly { subject: string; tie?: PartTie }[];
 }[];
-const TEXT_OF = new Map([
-  ...OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.text] as const),
-  ...OUTLINE_PARTS.map((part) => [part.key, part.text] as const),
-]);
-const USES_OF = new Map<string, readonly { subject: string; tie?: PartTie }[]>([
-  ...OPENING_SPEECH_BANK.parts.map((part) => [part.key, part.uses] as const),
-  ...OUTLINE_PARTS.map((part) => [part.key, part.uses] as const),
-]);
+const TEXT_OF = new Map(OUTLINE_PARTS.map((part) => [part.key, part.text]));
+const USES_OF = new Map(OUTLINE_PARTS.map((part) => [part.key, part.uses]));
 const SLOT = /\{([\w-]+)\}/g;
 
 /**
@@ -98,8 +86,6 @@ export function sentenceText(
  */
 export function saidFact(
   kind: string,
-  /** The address's points: the belief wording each said, filled into a sentence's {belief} slot. */
-  points: readonly { readonly belief: { readonly piece: string } | null }[],
   sentences: readonly {
     readonly part: number;
     readonly level: OpeningLevel;
@@ -124,9 +110,6 @@ export function saidFact(
       ),
       sources: row.sourceRecordIds,
     })),
-    beliefPieces: points.flatMap((row) =>
-      row.belief ? [row.belief.piece] : [],
-    ),
   };
   return JSON.stringify(said);
 }
@@ -134,8 +117,6 @@ export function saidFact(
 /** What an address's record keeps of what was said. */
 interface Said {
   readonly sentences: readonly SaidSentence[];
-  /** The belief wordings its points said (the {belief} slots' own pieces), read by later addresses so they say other words. */
-  readonly beliefPieces: readonly string[];
 }
 
 function saidRecord(
@@ -150,43 +131,6 @@ export function saidOf(
   facts: Readonly<Record<string, unknown>> | undefined,
 ): readonly SaidSentence[] {
   return saidRecord(facts)?.sentences ?? [];
-}
-
-/**
- * The bank pieces a speaker said in the addresses on the record before this
- * one, oldest first, from each address's own record of what was said: the one
- * writer of every address reads them so a voice prefers a wording it has not
- * used lately, and says the one used longest ago when every fitting wording
- * has been said (no dice; owner, Nov 12: the same sentence in address after
- * address). Read once an address is composed, a few times a year.
- */
-export function earlierAddressPieces(
-  core: CoreState,
-  /** One speaker's addresses; left out, every address in the world (the frames a governor said are not said again by the town's head). */
-  speakerId?: string,
-): string[] {
-  // stopgapId: SG-WORDS-address-pieces-log-scan
-  markWordsStopgap("SG-WORDS-address-pieces-log-scan");
-  // Every address given in play, from the nation's history (a scan of all
-  // of it, which is the stopgap above).
-  return historyOf(core, { nation: true }, { from: "played" })
-    .filter(
-      (row) =>
-        // Before today, so the day's own address, once recorded, composes
-        // the same again (composed from records, the same every time).
-        row.date < core.date &&
-        (speakerId === undefined ||
-          row.facts?.[ADDRESS_FACT.speaker] === speakerId) &&
-        !!row.facts?.[ADDRESS_FACT.said],
-    )
-    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
-    .flatMap((row) => {
-      const said = saidRecord(row.facts)!;
-      return [
-        ...said.sentences.flatMap((sentence) => sentence.pieces),
-        ...said.beliefPieces,
-      ];
-    });
 }
 
 /**
