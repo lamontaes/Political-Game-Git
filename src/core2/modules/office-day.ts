@@ -48,7 +48,7 @@ import {
   type TermRow,
 } from "./offices";
 import { governments } from "./budgets";
-import { payOfficialPaycheck } from "./official-pay";
+import { officialPayOf, payOfficialPaycheck } from "./official-pay";
 export { SALARY_SERIES } from "./official-pay";
 export { LOCAL_SEAT_PAY_SERIES } from "../office-day-pay";
 import { startPublicJob } from "../public-payroll";
@@ -182,6 +182,28 @@ export interface OfficeActRow {
   /** How much closer the sponsor and the executive were before a veto than after it: what a reply may give back. */
   readonly cooled?: number;
 }
+
+/**
+ * Short keys written into `OfficeActRow.detail` by the town office day:
+ * never JSON and never free English. Screens words these keys alongside
+ * the state act keys.
+ */
+export const TOWN_ACT_DETAILS = [
+  "before-start",
+  "0",
+  "attend:items",
+  "yes",
+  "no",
+  "abstain",
+  "for",
+  "against",
+  "stop-off",
+  "sign:yes",
+  "veto:yes",
+  "item-veto:yes",
+] as const;
+
+export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
 
 /**
  * An official's act in office as history (`office-act`, the kind the state
@@ -457,7 +479,7 @@ export function openingActs(api: CoreAPI): void {
           how: "own-choice",
           recordId: `${kind}:before-start`,
           position: null,
-          detail: "before the start",
+          detail: "before-start",
         },
         date,
       );
@@ -486,7 +508,7 @@ export function openingActs(api: CoreAPI): void {
         how: "own-choice",
         recordId: `state-of-the-city:${year - 1}`,
         position: null,
-        detail: "before the start",
+        detail: "before-start",
       },
       date,
     );
@@ -936,8 +958,8 @@ export function leaveMeeting(api: CoreAPI, meetingIdValue: string): void {
     how: "did",
     recordId: row.id,
     position: null,
-    // How many items were before the body when they came.
-    detail: String(row.agenda.length),
+    // Whether any items were before the body when they came ("0" keeps office.ts's empty-meeting check).
+    detail: row.agenda.length > 0 ? "attend:items" : "0",
   });
   releaseHeld(api, row.id);
 }
@@ -1626,7 +1648,7 @@ function deskOwnChoice(api: CoreAPI, billId: string): void {
     how: "own-choice",
     recordId: billId,
     position: lean,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
   });
   executiveDecision(api, billId, sign);
 }
@@ -1673,7 +1695,7 @@ export function decideDesk(
     how: "did",
     recordId: billId,
     position: null,
-    detail: sign ? "sign" : "veto",
+    detail: sign ? "sign:yes" : "veto:yes",
     ...(reason
       ? { reason: reason.key, reasonRecordIds: [...reason.recordIds] }
       : {}),
@@ -1713,7 +1735,7 @@ export function decideDeskItems(
     how: "did",
     recordId: billId,
     position: null,
-    detail: JSON.stringify(itemIndices),
+    detail: "item-veto:yes",
   });
   releaseHeld(api, deskStopId(billId));
   return decided;
@@ -2010,9 +2032,39 @@ function payStipends(api: CoreAPI): void {
 
 /** The office jobs a person holds now. */
 export function officeJobsOf(api: CoreAPI, personId: string): OfficeJobRow[] {
-  return table(api, "officeJobs").query("byPerson", [
+  const local = table(api, "officeJobs").query("byPerson", [
     personId,
   ]) as unknown as OfficeJobRow[];
+  const pay = officialPayOf(api, personId);
+  if (!pay) return local;
+  const seen = new Set(local.map((row) => row.officeId));
+  const extra: OfficeJobRow[] = [];
+  const jobs = (api.state as CoreState).jobs;
+  const payJob = jobs.get(pay.jobId);
+  const fullTime = pay.jobId.startsWith("job:office:");
+  const weeklyHours = payJob ? Math.round(payJob.hoursDaily * 5) : 0;
+  for (const term of servingTermsOf(api, personId)) {
+    const office = officeById(api, term.officeId);
+    if (!office || seen.has(office.id)) continue;
+    if (office.level !== "state" && office.level !== "federal") continue;
+    seen.add(office.id);
+    extra.push({
+      id: term.id,
+      personId,
+      officeId: office.id,
+      seatId: term.seatId,
+      title: office.title,
+      annualMinor: pay.annualMinor,
+      weeklyHours,
+      fullTime,
+      payerId: pay.payerId,
+      jobId: pay.jobId,
+      paidFrom: pay.paidFrom,
+      endedOn: pay.endedOn,
+      citation: pay.citation,
+    });
+  }
+  return extra.length ? [...local, ...extra] : local;
 }
 
 // ---- What the player prepares for an act -------------------------------

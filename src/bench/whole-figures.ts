@@ -97,13 +97,14 @@ export function originForChosen(
   personId: string,
   drawn: string | undefined,
   stateKey: string,
+  seed: string,
 ): string | undefined {
   const person = bustPerson(personId);
   if (!person) return undefined;
   const tone = toneOf(person);
   if (drawn && ORIGIN_TONES[drawn]?.includes(tone)) return drawn;
   return (
-    [...originShares(stateKey)]
+    [...originShares(stateKey, seed)]
       .filter(([origin]) => ORIGIN_TONES[origin]?.includes(tone))
       .sort((a, b) => b[1] - a[1])[0]?.[0] ??
     Object.keys(ORIGIN_TONES).find((origin) =>

@@ -4,7 +4,11 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { coreAPI } from "../../../src/core2/state";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
+import {
+  enactLaw,
+  lawChain,
+  localPowerBarred,
+} from "../../../src/core2/modules/laws";
 import {
   draftBill,
   holdVote,
@@ -92,7 +96,7 @@ describe("recorded policy powers", () => {
       ([key, row]) =>
         row.levels.includes("city") &&
         !row.gate &&
-        !POLICY_QUESTIONS[key]?.answers[state]?.preempts &&
+        !localPowerBarred(api, key) &&
         catalog.dials.some(
           (d) => d.id === row.dial && d.levels.city.may === "UNKNOWN",
         ),

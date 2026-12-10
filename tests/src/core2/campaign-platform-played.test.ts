@@ -190,7 +190,7 @@ const runSeed =
  * elected) is never drawn.
  */
 const holdsLocalElection = (placeKey: string) =>
-  localOfficesForPlace(placeKey).some((office) => office.elected);
+  localOfficesForPlace(placeKey, runSeed).some((office) => office.elected);
 /** The most places drawn before the test gives up on a tight enough estimate. */
 const MAX_DRAWS = 12;
 /** One drawn place's year, played a day at a time (about six minutes). */

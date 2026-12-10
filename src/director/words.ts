@@ -1,5 +1,6 @@
 /** Small word rules shared by the journal, conversations and scenes. */
 import { governmentProperName } from "../core2/government-proper-name";
+import { addMonths } from "../core2/kernel/dates";
 import { P } from "../core2/parameters";
 import { OUTSIDE_MARKET_KIND } from "../core2/modules/jobs";
 import type { OrganizationInput } from "../core2/types";
@@ -64,15 +65,23 @@ export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
 }
 
-/** A date as people say it: the year only when it is not this year. */
+/**
+ * A date as people say it: no year for a date this year or less than a year
+ * ahead ("April 7", said in a January), since nobody says the year aloud when
+ * the day is the next one coming (owner, Oct 15 and 19: "Nobody says a date
+ * in speech"); the year only for a date in an earlier year or more than a year
+ * off, where the bare day would be read as another one.
+ */
 export function spokenDate(iso: string, today: string): string {
   const sameYear =
     iso.slice(P.zero, iso.indexOf("-")) ===
     today.slice(P.zero, today.indexOf("-"));
+  const bare =
+    sameYear || (iso >= today && iso < addMonths(today, P.monthsPerYear));
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
-    ...(sameYear ? {} : { year: "numeric" as const }),
+    ...(bare ? {} : { year: "numeric" as const }),
     timeZone: "UTC",
   });
 }

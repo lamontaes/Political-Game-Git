@@ -94,6 +94,7 @@ export const facts: Record<string, Fact> = {
   chair: fact("Lee Ortiz"),
   office: fact("county commissioner"),
   place: fact("the town"),
+  day: fact("Thursday"),
   money: fact("$500"),
   outlet: fact("the Courier"),
   story: fact("the groundwater vote"),
@@ -237,6 +238,13 @@ export interface ObservedPair {
     readonly key: string;
     readonly afterMove: string;
     readonly tagged: boolean;
+    /**
+     * The beats the line was said inside, the chain the director asked with
+     * (`PartUse.beat`: the beats opened on the path, joined by ">"); none
+     * outside beats. A built line holds it only on a reply, so it is read
+     * from the path the tree was walked down.
+     */
+    readonly beat?: string;
   };
 }
 
@@ -253,6 +261,7 @@ export function observedPairs(talk: SceneTalk): ObservedPair[] {
     before: SceneTalkLine | undefined,
     line: SceneTalkLine,
     said: readonly string[],
+    beats: readonly string[],
   ) => {
     if (!line.after || !before) return;
     if (before.move !== line.after)
@@ -272,16 +281,27 @@ export function observedPairs(talk: SceneTalk): ObservedPair[] {
         key: line.key,
         afterMove: line.after,
         tagged: !!line.tag,
+        ...(beats.length ? { beat: beats.join(">") } : {}),
       },
     });
   };
   const spoken = (line: SceneTalkLine | undefined) =>
     !!line && line.role !== "narrator";
+  /**
+   * The beats a node's lines and replies are said inside. The asker opens a
+   * beat at the end of a node's lines (`node.beat`): that line and the
+   * replies to it are asked inside the chain with it, and so is every line
+   * below them; the lines before it are asked inside the chain above.
+   */
+  const inside = (node: TreeNode, beats: readonly string[]) =>
+    node.beat ? [...beats, node.beat.move] : beats;
   const walkLines = (
     parent: SceneTalkLine,
-    lines: SceneTalkLine[],
+    node: TreeNode,
     said: string[],
+    beats: readonly string[],
   ) => {
+    const lines = node.lines;
     let previous: SceneTalkLine = parent;
     for (const line of lines) {
       if (line.role === "narrator") continue;
@@ -290,7 +310,12 @@ export function observedPairs(talk: SceneTalk): ObservedPair[] {
         line.step === "continue" ||
         line.step === "state" ||
         (previous !== parent && previous.move !== line.after);
-      note(goesOn ? parent : previous, line, [...said]);
+      note(
+        goesOn ? parent : previous,
+        line,
+        [...said],
+        line === lines.at(-1) ? inside(node, beats) : beats,
+      );
       said.push(...line.parts);
       previous = line;
     }
@@ -302,30 +327,39 @@ export function observedPairs(talk: SceneTalk): ObservedPair[] {
     parent: SceneTalkLine,
     node: TreeNode,
     before: readonly string[],
+    beats: readonly string[],
   ) => {
     const said = [...before];
-    walkLines(parent, node.lines, said);
+    walkLines(parent, node, said, beats);
     const last = answered(parent, node);
-    if (node.end?.close) note(parent, node.end.close, said);
+    if (node.end?.close) note(parent, node.end.close, said, beats);
     for (const reply of node.replies) {
-      note(last, reply.line, said);
+      note(last, reply.line, said, inside(node, beats));
       if (reply.next)
-        walk(reply.line, reply.next, [...said, ...reply.line.parts]);
+        walk(
+          reply.line,
+          reply.next,
+          [...said, ...reply.line.parts],
+          inside(node, beats),
+        );
     }
-    for (const branch of node.branches ?? []) walk(parent, branch.node, said);
+    for (const branch of node.branches ?? [])
+      walk(parent, branch.node, said, beats);
   };
   const { open } = talk;
   const opening = [
     ...(open?.parts ?? []),
     ...talk.intro.flatMap((line) => line.parts),
   ];
-  if (open && talk.intro[0]) note(open, talk.intro[0], open.parts);
+  if (open && talk.intro[0]) note(open, talk.intro[0], open.parts, []);
   if (talk.intro[0] && talk.intro[1])
-    note(talk.intro[0], talk.intro[1], [
-      ...(open?.parts ?? []),
-      ...talk.intro[0].parts,
-    ]);
+    note(
+      talk.intro[0],
+      talk.intro[1],
+      [...(open?.parts ?? []), ...talk.intro[0].parts],
+      [],
+    );
   if (spoken(talk.state))
-    walk(talk.state, talk.tree, [...opening, ...talk.state.parts]);
+    walk(talk.state, talk.tree, [...opening, ...talk.state.parts], []);
   return out;
 }

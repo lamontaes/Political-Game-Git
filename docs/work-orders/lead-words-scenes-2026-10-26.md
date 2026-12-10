@@ -86,7 +86,7 @@ Review the researchers' and the opening-address builder's lines for `scene-stand
 
 ## 6. The opening address as a speech (`play-first-09-opening-speech-per-world`, reopened: "That's not a speech")
 
-- **Specific.** `src/english/english-opening-speech.ts` and `data/english/parts/opening-speech.json`: the address has a speech's shape (an opening, a theme, the world's own record used as argument, a promise, a close), not one sentence per number; the mined fragment that produced "I was in Pennsylvania." is removed.
+- **Specific.** `src/english/english-opening-speech.ts` (removed) and `data/english/parts/opening-speech.json` (removed): the address has a speech's shape (an opening, a theme, the world's own record used as argument, a promise, a close), not one sentence per number; the mined fragment that produced "I was in Pennsylvania." is removed.
 - **Measurable.** Two drawn places produce addresses of different length and order, each citing at least three of its world's records, and no sentence of the form "<stat> is <number>." stands alone; a test fails on two identical sequences; screenshots of both.
 - **Attainable.** Pieces authored to patterns from real inaugural and state-of-the-union addresses (research allowed), marked `origin: authored`.
 - **Realistic.** Opus lead; helper B's speech-shape notes.

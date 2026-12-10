@@ -1,6 +1,6 @@
 /* global process, console */
 // Escape closes the top thing that is open, and opens Options only when nothing is (owner, Sept 20,
-// docs/coordination/prior-rulings/screens.md, ruling 18; pool item play-escape-opens-options-over-an-open-menu).
+// docs/coordination/OWNER-DECISIONS.md (earlier rulings: screens), ruling 18; pool item play-escape-opens-options-over-an-open-menu).
 // On the bench (npm run bench) at 1440x900: a new life in a drawn place (BENCH_SEED names one); each
 // menu on the rail is opened and one Escape closes it, with the room and the clock showing and Day
 // pressable; a second Escape opens Options and a third closes it; a person's card over a talk closes

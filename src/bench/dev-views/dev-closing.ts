@@ -13,6 +13,7 @@ import { coreAPI } from "../../core2/state";
 import { isOutsideMarket } from "../../director/words";
 import { LAWS_MODULE_ID, lawChain } from "../../core2/modules/laws";
 import { BUSINESS_MODULE_ID } from "../../core2/business-module-id";
+import { headcountOf } from "../../core2/counted-job-heads";
 import { closeByChoice, ownerOf } from "../../core2/modules/business";
 import { JOBS_MODULE_ID } from "../../core2/modules/jobs";
 import {
@@ -22,7 +23,6 @@ import {
 } from "../../core2/modules/residents";
 import {
   COUNTED_MOVES_MODULE_ID,
-  countedHeadcountOf,
   countedMoves,
   limitOutsideSales,
 } from "../../core2/modules/people";
@@ -76,14 +76,6 @@ function playedTown(dev: Devish): string {
     : dev.placeId;
 }
 
-/** Heads on a business's staff today: full workers plus what its counted jobs stand for. */
-function staffOf(core: CoreState, organizationId: string): number {
-  let full = 0;
-  for (const jobId of core.finance.jobsByOrganization.get(organizationId) ?? [])
-    if (core.jobs.get(jobId)?.endsAt === undefined) full++;
-  return full + countedHeadcountOf(core, organizationId);
-}
-
 function tradingRows(api: CoreAPI): TradingRow[] {
   if (!has(api.state as CoreState, BUSINESS_MODULE_ID)) return [];
   return allTradingMonths(api) as unknown as TradingRow[];
@@ -113,7 +105,7 @@ export function townBusinesses(dev: Devish) {
       organizationId: id,
       name: org.name,
       classification: org.classification,
-      staff: book.closedAt ? 0 : staffOf(core, id),
+      staff: book.closedAt ? 0 : headcountOf(core, id),
       ownerId: ownerOf(api, id) ?? null,
       cashMinor: org.liquidMinor ?? 0,
       // Whether it sells outside the town: the one kind of business an orders cut reaches.
@@ -367,7 +359,7 @@ export function whatCameOf(
     name: org.name,
     classification: org.classification,
     since: from || null,
-    staffNow: book.closedAt ? 0 : staffOf(core, organizationId),
+    staffNow: book.closedAt ? 0 : headcountOf(core, organizationId),
     closedAt: book.closedAt ?? null,
     closingReason: book.closingReasonKey ?? null,
     closureId: core.finance.closures.has(organizationId)

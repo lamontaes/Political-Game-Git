@@ -35,6 +35,6 @@ merged-at: 2026-11-12T18:01:40.810Z
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/law-reach/group-b-money.ts, src/core2/law-reach/group-b-food-aid.ts, src/core2/budgets-treasury.ts, data/research/money/federal-budget-fy2025.json
+**Files.** src/core2/law-reach/group-b-money.ts, src/core2/law-reach/group-b-food-aid.ts, src/core2/budgets-treasury.ts
 
 **Notes.** Filed by the laws lead helper, Oct 30, from the medical debt test on wf-med-1, whose check that no federal month carries the welfare and Medicaid line caught the SNAP benefits rather than the Medicaid care; that test now checks the care's own notes since each close.

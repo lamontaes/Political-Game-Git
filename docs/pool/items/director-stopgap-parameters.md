@@ -13,7 +13,7 @@ source: "core-needs-fixer-51 triage, Oct 15"
 claimed-at:
 ---
 
-**What.** Seven director parameter stopgaps (directorMomentFloor, directorWeightTieSociability, directorWeightMoneyRisk, directorTies, directorHalfLives, directorAnniversaryHalfDays and the past-fact estimates) are listed in `src/director/data/stopgaps.json` as open, and `data/research/stand-in-figures-2026-10-12.json` carries a recommended value or bounds and a source for each. Apply each as a SOURCED or ESTIMATED row in the parameter table with its spread, and resolve its stopgap. Where the research gives only bounds, keep the row TUNABLE and name the spread it is checked against.
+**What.** Seven director parameter stopgaps (directorMomentFloor, directorWeightTieSociability, directorWeightMoneyRisk, directorTies, directorHalfLives, directorAnniversaryHalfDays and the past-fact estimates) are listed in `src/director/data/stopgaps.json` (removed) as open, and `data/research/stand-in-figures-2026-10-12.json` carries a recommended value or bounds and a source for each. Apply each as a SOURCED or ESTIMATED row in the parameter table with its spread, and resolve its stopgap. Where the research gives only bounds, keep the row TUNABLE and name the spread it is checked against.
 
 **Rules.** Estimate, never UNKNOWN: a value the player can see starts from the real average with a per-world spread and its source. Every number lives in the parameter table, tagged.
 

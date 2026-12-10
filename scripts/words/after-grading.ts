@@ -7,7 +7,9 @@
  * Runs, in the order the words-engine skill gives, each as its own process:
  *   1. apply-grades: folds every grade file into data/english/part-grades.json.
  *   2. run-rules: runs every rule over every line, writes
- *      data/english/pulled.json and a Markdown report.
+ *      data/english/awaiting-verdicts.json and a Markdown report, and fails
+ *      while a line he failed or a line that breaks an enforced rule is still
+ *      in a bank (owner, Dec 2: "No, don't block. Remove. Change.").
  * Stops at the first failing step and names it. At the end prints the
  * report's path and its Totals lines. A second run changes nothing. A
  * development tool: no model calls, no world.

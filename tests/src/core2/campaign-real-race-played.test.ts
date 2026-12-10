@@ -184,7 +184,7 @@ function isCouncil(api: CoreAPI, officeId: string): boolean {
  * never drawn.
  */
 function hasCouncilSeat(placeKey: string): boolean {
-  return localOfficesForPlace(placeKey).some(
+  return localOfficesForPlace(placeKey, runSeed).some(
     (office) => office.elected && office.kind.startsWith("council"),
   );
 }

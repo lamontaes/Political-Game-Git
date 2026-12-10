@@ -81,19 +81,25 @@ for (const place of places) {
           );
           expect(screen, office.id).toBeDefined();
           for (const series of ["estate-tax", "minimum-wage"]) {
-            const law = lawInForce(api, series).levels.find(
-              (row) => row.jurisdiction === "US",
-            )?.row;
-            expect(law, office.id).toBeDefined();
+            // A world's century may leave the nation no minimum wage: then there is no record
+            // to cite, and the screen and the bill both say so.
+            const law =
+              lawInForce(api, series).levels.find(
+                (row) => row.jurisdiction === "US",
+              )?.row ?? null;
+            if (series !== "minimum-wage")
+              expect(law, office.id).not.toBeNull();
             const item = screen!.menus
               .flatMap((menu) => menu.items)
               .find((row) => row.series === series);
             expect(item, office.id).toBeDefined();
-            expect(item!.today).toEqual({
-              value: law!.value,
-              unit: law!.unit,
-              recordId: law!.id,
-            });
+            if (law)
+              expect(item!.today).toEqual({
+                value: law.value,
+                unit: law.unit,
+                recordId: law.id,
+              });
+            else expect(item!.today.recordId ?? null, office.id).toBeNull();
             const acted = seatAct(core, resident!.personId!, {
               kind: "draft",
               officeId: office.id,
@@ -101,8 +107,10 @@ for (const place of places) {
               value: 2,
             });
             const section = billSections(api, acted)[0]!;
-            expect(section.before.lawId).toBe(law!.id);
-            expect(section.before.value).toBe(law!.value);
+            expect(section.before.lawId ?? null).toBe(law?.id ?? null);
+            expect(section.before.value).toBe(
+              law ? law.value : item!.today.value,
+            );
             expect(section.after.unit).toBe(item!.unit);
           }
         }

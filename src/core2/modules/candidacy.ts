@@ -44,6 +44,8 @@ import {
 } from "../kernel/dates";
 import { scoreOffers, decisionFromScores } from "../choice";
 import rows from "../data/candidacy/parameters.json" with { type: "json" };
+import playerAsks from "../data/candidacy/player-asks.json" with { type: "json" };
+import { neighborsKnownOf } from "../opening-ties";
 import type { Parameter } from "../parameters";
 import type { ModuleRow } from "../module-data";
 import type {
@@ -498,14 +500,18 @@ function countedKnown(api: CoreAPI, voter: CountedVoter): number {
     voter.weeklyMinutes > zero || voter.employerId
       ? api.parameter("openingCoworkerGroupSize") - one
       : zero;
-  // The neighbors their years in one place have given them: a settled count
-  // reached as exp(-years / the time it takes) closes on it (estimated).
+  // The neighbors their years in one place have given them: of the world's
+  // households within a short walk, the share their own contacts reach.
+  // stopgapId: SG-P8-neighbors-town-density
+  api.stopgap("SG-P8-neighbors-town-density");
   const neighbors =
     voter.yearsInPlace === undefined
       ? zero
-      : api.parameter("neighborsKnownCap") *
-        (one -
-          Math.exp(-voter.yearsInPlace / api.parameter("neighborsKnownYears")));
+      : neighborsKnownOf(
+          api.state as CoreState,
+          voter.traits,
+          voter.yearsInPlace,
+        );
   return work + neighbors;
 }
 
@@ -1716,12 +1722,40 @@ const REFUSING_MOVES: ReadonlySet<string> = new Set(["decline", "stall"]);
  */
 /** Members asked today, so a chair asks one member to run for one seat a day. */
 const askedOn = new WeakMap<object, { date: string; ids: Set<string> }>();
-function askedToday(api: CoreAPI): Set<string> {
-  const held = askedOn.get(api.state);
+/**
+ * The player asked today by an outgoing holder or a group, in a scene of its
+ * own. Their party, finding the player's day taken, calls back on a later day
+ * while filing is open (`waitsOnPlayer`), and never passes the player over
+ * for a seat because of one day (CTO, Dec 3, on the Story lead's SL14; in
+ * Marpi, Northern Mariana Islands, one holder's ask kept the party from
+ * asking the player for any of 24 partisan seats).
+ */
+const playerAskedOn = new WeakMap<object, { date: string; ids: Set<string> }>();
+/** The ask kinds the player answers in a scene of their own (data/candidacy/player-asks.json). */
+const SEEN_BY_PLAYER: ReadonlySet<string> = new Set(playerAsks.seenByPlayer);
+/**
+ * An ask of this kind may reach this person: the player only by an ask they
+ * see, since an ask the player can't see never reaches them or takes their
+ * day (CTO, Dec 3: "Nothing happens to the player off screen").
+ */
+function mayAsk(api: CoreAPI, personId: PersonId, kind: AskKind): boolean {
+  return (
+    SEEN_BY_PLAYER.has(kind) ||
+    !isExplicitlyControlledPersonV1(api.state, personId)
+  );
+}
+function askedToday(api: CoreAPI, book = askedOn): Set<string> {
+  const held = book.get(api.state);
   if (held?.date === api.state.date) return held.ids;
   const today = { date: api.state.date, ids: new Set<string>() };
-  askedOn.set(api.state, today);
+  book.set(api.state, today);
   return today.ids;
+}
+/** The day's set an ask that is not the party's marks this person in. */
+function askedApartToday(api: CoreAPI, personId: PersonId): Set<string> {
+  return isExplicitlyControlledPersonV1(api.state, personId)
+    ? askedToday(api, playerAskedOn)
+    : askedToday(api);
 }
 
 /**
@@ -1736,6 +1770,8 @@ export function partyProspects(
   readonly party: PartyRow;
   readonly chairId: PersonId;
   readonly members: readonly PersonState[];
+  /** The player, among those the chair would ask, was asked today by someone else: the party calls back. */
+  readonly waitsOnPlayer: boolean;
 }[] {
   if (!api.state.modules.has(PARTIES_MODULE_ID) || !seatParty(api, contest))
     return [];
@@ -1752,10 +1788,12 @@ export function partyProspects(
   const ties = api.moduleState(PARTIES_MODULE_ID).table("ties");
   const rules = filingRulesFor(api, contest, "party");
   const asked = askedToday(api);
+  const playerTaken = askedToday(api, playerAskedOn);
   const out: {
     party: PartyRow;
     chairId: PersonId;
     members: PersonState[];
+    waitsOnPlayer: boolean;
   }[] = [];
   for (const party of partiesHere(api)) {
     const chairId = party.leaderId as PersonId | null;
@@ -1846,7 +1884,13 @@ export function partyProspects(
       )
       .map((row) => row.person)
       .slice(0, c(api, "candidacyPartyAskTries"));
-    out.push({ party, chairId, members });
+    const waitsOnPlayer = members.some((person) => playerTaken.has(person.id));
+    out.push({
+      party,
+      chairId,
+      members: members.filter((person) => !playerTaken.has(person.id)),
+      waitsOnPlayer,
+    });
   }
   return out;
 }
@@ -1894,6 +1938,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
   const player = playerId ? api.state.people.get(playerId) : undefined;
   const reachesPlayer =
     !!player &&
+    mayAsk(api, player.id, SUCCESSOR_ASKED_EVENT) &&
     (player.knownIds.has(holderId) ||
       api.state.relationships.has(
         player.id < holderId
@@ -1924,6 +1969,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         person.id !== holderId &&
         person.placeId === town.townPlaceId &&
         !asked.has(person.id) &&
+        !askedApartToday(api, person.id).has(person.id) &&
         !committed.has(person.id) &&
         !decisionOf(api, contest.id, person.id)?.run &&
         ageOnDate(person.birthDate, date) >= rules.minimumAge,
@@ -1940,7 +1986,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
   for (const { person } of prospects) {
     const recordId = `${SUCCESSOR_ASKED_EVENT}:${contest.id}:${person.id}`;
     if (api.state.eventIds.has(recordId)) continue;
-    asked.add(person.id);
+    askedApartToday(api, person.id).add(person.id);
     api.emit({
       id: recordId,
       date,
@@ -2229,6 +2275,7 @@ export function groupProspects(
           person.id !== organizerId &&
           person.id !== holderId &&
           person.placeId === town.townPlaceId &&
+          mayAsk(api, person.id, GROUP_ASKED_EVENT) &&
           !asked.has(person.id) &&
           ageOnDate(person.birthDate, date) >= rules.minimumAge &&
           !committed.has(person.id) &&
@@ -2314,7 +2361,7 @@ function writeGroupAsk(
     servingTermsOnSeat(api, contest.seatId) as unknown as TermRow[]
   )[0]?.personId as PersonId | undefined;
   const nominatedById = nominatorOf(api, group, person.id, organizerId);
-  askedToday(api).add(person.id);
+  askedApartToday(api, person.id).add(person.id);
   api.emit({
     id: recordId,
     date,
@@ -2366,7 +2413,11 @@ function askForGroupCandidates(
       const recordId = `${GROUP_ASKED_EVENT}:${contest.id}:${group.id}:${person.id}`;
       // One ask a day: a member of two groups the holder crossed is asked by
       // the first, as a party asks one member a day.
-      if (api.state.eventIds.has(recordId) || askedToday(api).has(person.id))
+      if (
+        api.state.eventIds.has(recordId) ||
+        askedToday(api).has(person.id) ||
+        askedApartToday(api, person.id).has(person.id)
+      )
         continue;
       writeGroupAsk(
         api,
@@ -2384,14 +2435,63 @@ function askForGroupCandidates(
   }
 }
 
+/** A party's ask for a seat put off because someone else asked the player that day. */
+interface CallBackRow {
+  readonly id: string;
+  readonly contestId: string;
+  readonly partyId: string;
+  /** The day the party found the player's day taken. */
+  readonly since: string;
+}
+
+/**
+ * The parties that found the player's day taken call back the next day, by
+ * the same asking (`askForCandidates`), while the seat's filing is open. A
+ * seat filled under the party's label, or past its deadline, is let go.
+ */
+function callBack(api: CoreAPI): void {
+  const calls = api.moduleState(CANDIDACY_MODULE_ID).table("callBacks");
+  const waiting = calls.rows() as unknown as CallBackRow[];
+  if (!waiting.length) return;
+  const contests = api.moduleState(ELECTIONS_MODULE_ID).table("contests");
+  for (const row of waiting) {
+    if (row.since >= api.state.date) continue;
+    calls.remove(row.id);
+    const contest = contests.get(row.contestId) as unknown as
+      ContestRow | undefined;
+    if (!contest) continue;
+    const rules = filingRulesFor(api, contest, "party");
+    if (api.state.date > (rules.deadline ?? contest.filingDeadline)) continue;
+    askForCandidates(api, contest, row.partyId);
+  }
+}
+
 function askForCandidates(
   api: CoreAPI,
   contest: ContestRow,
   /** Only this party asks: its next member, after the player's answer. */
   onlyPartyId?: string,
 ): void {
-  for (const { party, chairId, members } of partyProspects(api, contest)) {
+  for (const { party, chairId, members, waitsOnPlayer } of partyProspects(
+    api,
+    contest,
+  )) {
     if (onlyPartyId && party.id !== onlyPartyId) continue;
+    // Someone else asked the player today: the chair calls the player back
+    // on a later day while filing is open (`callBack`), and asks no one else
+    // for the seat meanwhile.
+    if (waitsOnPlayer) {
+      api
+        .moduleState(CANDIDACY_MODULE_ID)
+        .table("callBacks")
+        .put({
+          id: `${contest.id}|${party.id}`,
+          contestId: contest.id,
+          partyId: party.id,
+          since: api.state.date,
+        } satisfies CallBackRow as unknown as ModuleRow);
+      continue;
+    }
     for (const person of members) {
       const recordId = `${PARTY_ASKED_EVENT}:${contest.id}:${party.id}:${person.id}`;
       if (api.state.eventIds.has(recordId)) continue;
@@ -2765,9 +2865,11 @@ export const candidacyModule: CoreModule = {
       },
       weighed: {},
       backing: { indexes: { byPerson: { fields: ["personId"] } } },
+      callBacks: {},
     },
   },
   onDay: (api) => {
+    callBack(api);
     candidacyDay(api, true);
     dropPastNonRunners(api);
   },

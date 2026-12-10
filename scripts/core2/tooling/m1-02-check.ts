@@ -15,7 +15,8 @@
  * town is pinned below. Exits nonzero on failure.
  */
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
-import { checkBands, type MacroMonth } from "../../../src/core2/macro-model";
+import { type MacroMonth } from "../../../src/core2/macro-model";
+import { checkBands } from "./macro-bands";
 import {
   WORLD_MODULES,
   withWorldEconomy,

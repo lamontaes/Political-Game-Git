@@ -1,32 +1,31 @@
 /**
- * The counted women's expected births are their state rate times the web's
- * factor for the place: the same town, built twice from one seed, is played
- * forty days with the factor held at 1 and then at one half. The rate that
- * counts the births is the only thing that differs, so the expectation roughly halves.
+ * The counted women's expected births are their own yearly pull times the
+ * web's factor for the place: the same town, built twice from one seed, is played
+ * forty days with the factor held at 1 and then at one half. The factor on
+ * the births is the only thing that differs, so the expectation roughly halves.
  * (The played year, with the web's own factors and month records, is in
  * births-counted-web.test.ts.)
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-// Loaded first, so its own import of the web module gets the mock below.
-// The web module reaches births-counted through world-metrics and housing;
-// loaded the other way round, births-counted is evaluated inside the mock's
-// copy of the real module and binds the real `outcomeWebFactor` (every seed
-// read the web's own 0.988 where the test held 1).
+// Loaded first, so its own import of the web's reads gets the mock below.
+// births-counted reads `outcomeWebFactor` from modules/outcome-web-reads;
+// modules/outcome-web only re-exports it, so a mock there never reached the
+// births (every seed read the web's own factor where the test held 1).
 import "../../../src/core2/births-counted";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import type * as OutcomeWeb from "../../../src/core2/modules/outcome-web";
+import type * as OutcomeWebReads from "../../../src/core2/modules/outcome-web-reads";
 import type * as OutcomeWebReach from "../../../src/core2/outcome-web-reach";
 import { RENEWAL_MODULE_ID } from "../../../src/core2/modules/renewal";
 import { coreAPI } from "../../../src/core2/state";
 import { drawPlace } from "../../../scripts/core2-year/place";
 
 const held = vi.hoisted(() => ({ factor: 1 }));
-vi.mock("../../../src/core2/modules/outcome-web", async (original) => ({
-  ...(await original<OutcomeWeb>()),
+vi.mock("../../../src/core2/modules/outcome-web-reads", async (original) => ({
+  ...(await original<OutcomeWebReads>()),
   outcomeWebFactor: () => held.factor,
 }));
 // Each woman's own factor (her age's share of the web's links) is held too.
