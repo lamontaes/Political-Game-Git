@@ -787,8 +787,8 @@ export function partyLabelled(
  * labels, or one party's primary), by each candidate's share of their appeal
  * (`countedShares`). Where their party sides differ, the whole
  * record to its first place (`countedChoice`), as before: each place's
- * people already stand along the lean order where they split as the place
- * voted in 2024 (`orderPlacement`), so a share on top would count that
+ * people already stand along the lean order where they split as the place's
+ * history left it (`orderPlacement`), so a share on top would count that
  * spread twice (D.C. would count 0.193 Republican against its 0.072).
  */
 export function countedShareRule(
@@ -908,14 +908,14 @@ export function rightPartOfRecord(
 }
 
 /**
- * Where a place's people stand on the lean order for its 2024 vote. The
- * people who feel most strongly turn out most (interest is the strength of
- * their strongest feeling), so a place whose people stood at its 2024 share
- * would vote past it, toward its majority. Placing them is a calibration of
- * the input, as the 2024 vote is the place's only record of where its people
- * stand: the right share at which these voters, with no candidate standing,
- * would split as the place did. Everything that moves in play (standing,
- * conditions, laws, the cycle) moves the vote from there.
+ * Where a place's people stand on the lean order for the share the world's
+ * history from 1925 left it (electorate-places.ts `statePlaces`, from the
+ * century's last count). The people who feel most strongly turn out most
+ * (interest is the strength of their strongest feeling), so a place whose
+ * people stood at that share would vote past it, toward its majority. Placing
+ * them finds the right share at which these voters, with no candidate
+ * standing, would split as the place's history did. Everything that moves in
+ * play (standing, conditions, laws, the cycle) moves the vote from there.
  */
 /** Points on the lean order where a sample's share is worked out once for placing places (engineering value). */
 const PLACEMENT_GRID = 512;
@@ -990,7 +990,7 @@ function orderPlacement(
   };
 }
 
-/** A sample's coarse voters and where a place's 2024 share puts them in the order. */
+/** A sample's coarse voters and where a place's share from its history puts them in the order. */
 interface CoarseSample {
   readonly size: number;
   readonly stakesWeight: number;
@@ -1186,7 +1186,7 @@ export function countPlaces(
         ? (place.eligible * (place.scale ?? 1)) / voters.length
         : 0;
     // Where the place's people stand on the lean order: so that with no
-    // candidate standing they would split as the place voted in 2024 (the
+    // candidate standing they would split as the place's history left it (the
     // town's own people stand where the town's order puts them).
     const right = place.inTown ? place.rightShare : placement(place.rightShare);
     where.inTown = place.inTown ?? false;
