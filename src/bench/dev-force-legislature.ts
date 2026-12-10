@@ -47,7 +47,10 @@ import { seatView } from "./legislature";
 
 /** The legislature's situation types dev mode can force, by recipe. */
 export const LEGISLATURE_SCENES: Readonly<
-  Record<string, "carry" | "held" | "presented" | "introduced" | "count">
+  Record<
+    string,
+    "carry" | "held" | "presented" | "introduced" | "count" | "sworn"
+  >
 > = {
   // The count waits for the chamber's next sitting, so it goes first in a run of every recipe.
   "vote-asked": "count",
@@ -56,6 +59,8 @@ export const LEGISLATURE_SCENES: Readonly<
   "press-interview": "introduced",
   // The desk seats a player who is no executive as governor, so it goes last.
   "desk-visit": "presented",
+  // Taking the seat is the cause: the offices engine's own took-office record.
+  "swearing-in": "sworn",
 };
 
 /**
@@ -187,6 +192,45 @@ export function forceLegislatureScene(
   if (!mode.director.ledger.people.has(playerId))
     mode.director.watch(mode.core, playerId);
   const book = mode.director.ledger.people.get(playerId)!;
+  /** What the director staged from the moments that came after `scheduled`, for this type. */
+  const stagedFrom = (
+    scheduled: number,
+    written: readonly string[],
+    seated: string | null,
+  ): LegislatureForce => {
+    const fresh = book.schedule.slice(scheduled);
+    const bound = fresh.find((row) =>
+      row.bindings.some((binding) => binding.typeKey === typeKey),
+    );
+    const moment = bound ? book.momentsById.get(bound.momentId) : undefined;
+    return {
+      recipe: "legislature",
+      way,
+      personId: playerId,
+      written,
+      causeRecords: moment ? [moment.causeId] : [],
+      staged: !!bound,
+      outcome: bound?.outcome ?? null,
+      heldBack: fresh.flatMap((row) =>
+        (row.heldBack ?? []).filter((held) => held.typeKey === typeKey),
+      ),
+      seated,
+    };
+  };
+
+  // The oath is taken the day the player takes a seat: the dev start seats the player in the town's
+  // seat through the offices engine's own term writer, which writes the took-office record the
+  // director stages the swearing-in from.
+  if (way === "sworn") {
+    if (!seatCoveringTown(api, "legislator")) return refuse("no-seat");
+    const before = book.schedule.length;
+    const held = seatPlayerInStateOffice(api, {
+      personId: playerId,
+      role: "legislator",
+    });
+    mode.advance(addDays(makeIsoDate(mode.core.date), 1));
+    return stagedFrom(before, [], held.termId);
+  }
 
   // The seat the scene needs: the desk of a body for the executive's visit, a member's seat else.
   let seated: string | null = null;
@@ -316,22 +360,5 @@ export function forceLegislatureScene(
     day();
   }
 
-  const fresh = book.schedule.slice(scheduled);
-  const bound = fresh.find((row) =>
-    row.bindings.some((binding) => binding.typeKey === typeKey),
-  );
-  const moment = bound ? book.momentsById.get(bound.momentId) : undefined;
-  return {
-    recipe: "legislature",
-    way,
-    personId: playerId,
-    written,
-    causeRecords: moment ? [moment.causeId] : [],
-    staged: !!bound,
-    outcome: bound?.outcome ?? null,
-    heldBack: fresh.flatMap((row) =>
-      (row.heldBack ?? []).filter((held) => held.typeKey === typeKey),
-    ),
-    seated,
-  };
+  return stagedFrom(scheduled, written, seated);
 }

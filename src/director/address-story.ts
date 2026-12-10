@@ -40,6 +40,7 @@ import { DISASTERS_MODULE_ID, townDisasters } from "../core2/modules/world";
 import { townSeats } from "../core2/modules/offices";
 import { SCANDAL_REPORTED } from "../core2/modules/justice";
 import { coreStateName } from "../core2/place-lookup";
+import { joinList } from "../english/bill-names";
 import { countSaid } from "../english/count-words";
 import addressData from "./data/opening-address.json" with { type: "json" };
 import type { GroundedEnglishFact } from "../english/grounded-english";
@@ -234,7 +235,7 @@ function disasterRun(
       named.length <= STORIES.disasterStatesNamed.value
     )
       facts["disaster-states"] = fact(
-        new Intl.ListFormat("en-US", { type: "conjunction" }).format(named),
+        joinList(named, "and"),
         ...kind.map((row) => row.id),
       );
     facts["disaster-declared"] = fact("yes", last.id);
