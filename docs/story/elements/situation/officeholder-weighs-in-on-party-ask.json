@@ -1,0 +1,37 @@
+{
+  "id": "officeholder-weighs-in-on-party-ask",
+  "kind": "situation",
+  "summary": "A seated officeholder from the party that asked a newcomer to run pulls them aside to give blunt advice on timing, groundwork, and what a first race takes.",
+  "realLife": "Experienced local and state officeholders who mentor newly recruited candidates give blunt counsel on whether to run now or build a base first, what the party will and will not do, and how to prepare family and volunteers before filing.",
+  "sources": [
+    "Power in Place, oral histories of local and state politicians on entering politics and mentorship: https://powerinplaceproject.com/stories",
+    "National Women's History Museum, 'Forward Into Light: How Women Are Reshaping Politics and Power' (candidate recruitment and training): https://www.womenshistory.org/articles/forward-light-how-women-are-reshaping-politics-and-power",
+    "The Nevada Independent, Harry Reid on his political mentor Gov. Mike O'Callaghan: https://thenevadaindependent.com/article/harry-reid-recalls-his-mentor-the-late-gov-ocallaghan"
+  ],
+  "issues": ["none"],
+  "fits": ["campaign", "office"],
+  "slots": ["name", "office", "place"],
+  "gates": [],
+  "weights": {
+    "mentor": 1.0
+  },
+  "inGame": "party-asked record, circumstance:mentor-weighs-in, mentor-advice",
+  "usedBy": ["mentor-advice"],
+  "turns": [
+    {
+      "turn": "The newcomer asks what a first race really takes and gets candid counsel",
+      "pull": "reply ask",
+      "writes": "took-advice or thinking-it-over"
+    },
+    {
+      "turn": "The newcomer pushes back on waiting and decides to run anyway",
+      "pull": "reply disagree",
+      "writes": "help-anyway or own-way"
+    },
+    {
+      "turn": "The newcomer thanks the mentor and gets an offer of quiet introductions",
+      "pull": "reply thank",
+      "writes": "took-advice"
+    }
+  ]
+}

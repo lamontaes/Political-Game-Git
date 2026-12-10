@@ -111118,6 +111118,1796 @@
       },
       "bearing": "firm",
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-pulls-up-a-chair-after-hearing-the-party-asked-you-to-run-for-offic",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} pulls up a chair after hearing the party asked you to run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-catches-you-before-you-give-the-party-an-answer-on-office",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} catches you before you give the party an answer on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-sets-a-cup-down-across-from-you-and-asks-whether-you-re-really-weig",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} sets a cup down across from you and asks whether you're really weighing {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.word-of-the-party-s-ask-on-office-has-reached-name-who-asks-for-five-min",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "Word of the party's ask on {office} has reached {name}, who asks for five minutes alone with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-waves-you-over-after-a-meeting-to-talk-through-the-party-s-push-for",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} waves you over after a meeting to talk through the party's push for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-pulls-you-aside-for-a-quiet-word-about-what-a-campaign-takes",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} pulls you aside for a quiet word about what a campaign takes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-asks-for-a-few-minutes-to-talk-through-your-next-step-before-you-de",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} asks for a few minutes to talk through your next step before you decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-catches-up-with-you-after-the-room-clears-out-to-offer-some-blunt-a",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} catches up with you after the room clears out to offer some blunt advice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mentor.name-sits-down-across-from-you-and-asks-how-serious-you-are-about-runnin",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} sits down across from you and asks how serious you are about running.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "requiresFacts": []
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.the-party-is-looking-for-a-name-on-the-ballot-for-office-make-sure-you-r",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The party is looking for a name on the ballot for {office}. Make sure you're running because you can win it, not just to fill a line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.before-you-tell-the-party-yes-on-office-know-what-you-re-signing-up-for-",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Before you tell the party yes on {office}, know what you're signing up for. A first race takes every evening you have.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.i-heard-the-party-came-knocking-about-office-waiting-one-cycle-and-build",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I heard the party came knocking about {office}. Waiting one cycle and building a base beats jumping in unprepared.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.you-have-a-real-shot-at-office-if-you-do-the-groundwork-in-place-but-nob",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You have a real shot at {office} if you do the groundwork in {place}, but nobody else is going to knock those doors for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.i-ve-sat-through-enough-races-for-office-to-tell-you-straight-don-t-file",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I've sat through enough races for {office} to tell you straight: don't file until your household is behind you and you have a plan.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.mentor.if-you-want-office-you-don-t-have-to-jump-at-the-first-opening-build-you",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "If you want {office}, you don't have to jump at the first opening. Build your list in {place} first so you aren't starting cold.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.what-do-you-wish-someone-had-told-you-before-your-first-race-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do you wish someone had told you before your first race for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.if-i-wait-a-cycle-on-office-won-t-someone-else-lock-up-the-seat-first",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I wait a cycle on {office}, won't someone else lock up the seat first?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.how-much-of-a-campaign-for-office-does-the-party-actually-help-with",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How much of a campaign for {office} does the party actually help with?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.what-makes-you-think-i-m-not-ready-to-run-for-office-right-now",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What makes you think I'm not ready to run for {office} right now?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.if-i-wait-for-the-perfect-time-to-run-for-office-i-ll-be-waiting-forever",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If I wait for the perfect time to run for {office}, I'll be waiting forever.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.the-race-for-office-is-open-now-and-another-opening-like-this-won-t-come",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "The race for {office} is open now, and another opening like this won't come around soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-know-office-is-a-steep-climb-and-i-d-still-rather-take-my-shot-now-tha",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I know {office} is a steep climb, and I'd still rather take my shot now than sit it out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.waiting-a-cycle-sounds-safe-but-voters-in-place-are-looking-for-a-fresh-",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Waiting a cycle sounds safe, but voters in {place} are looking for a fresh face for {office} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-appreciate-you-being-straight-with-me-about-office-instead-of-telling-",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I appreciate you being straight with me about {office} instead of telling me what I want to hear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.that-s-the-most-useful-advice-anyone-has-given-me-since-the-talk-about-o",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's the most useful advice anyone has given me since the talk about {office} started.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.thanks-for-leveling-with-me-on-office-i-needed-to-hear-the-hard-part-bef",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for leveling with me on {office}. I needed to hear the hard part before deciding.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-m-glad-i-talked-to-you-before-saying-yes-on-office-you-ve-given-me-a-l",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'm glad I talked to you before saying yes on {office}. You've given me a lot to weigh.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-ve-already-talked-it-over-at-home-and-i-m-leaning-toward-running-for-o",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've already talked it over at home, and I'm leaning toward running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.people-in-place-have-been-nudging-me-toward-office-for-months-now",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "People in {place} have been nudging me toward {office} for months now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-haven-t-given-anyone-an-answer-on-office-yet-you-re-the-first-person-i",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I haven't given anyone an answer on {office} yet—you're the first person I asked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.honestly-i-m-still-on-the-fence-about-office-and-the-filing-clock-is-mak",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I'm still on the fence about {office}, and the filing clock is making it harder.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.start-with-the-people-who-already-know-your-name-in-place-and-don-t-coun",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with the people who already know your name in {place}, and don't count on the party to carry {office} for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.i-ran-too-early-once-and-lost-close-then-i-built-a-real-list-in-place-an",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I ran too early once and lost close; then I built a real list in {place} and won the next time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.the-party-gives-you-a-label-for-office-not-a-ground-game-you-still-have-",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The party gives you a label for {office}, not a ground game. You still have to knock every neighborhood.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mentor.the-biggest-mistake-on-office-is-thinking-a-good-speech-replaces-knockin",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The biggest mistake on {office} is thinking a good speech replaces knocking on doors and raising money.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.maybe-you-pull-it-off-or-maybe-you-lose-office-badly-and-spend-the-next-",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Maybe you pull it off, or maybe you lose {office} badly and spend the next four years explaining it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.wanting-office-isn-t-a-campaign-plan-show-me-where-the-votes-in-place-co",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Wanting {office} isn't a campaign plan. Show me where the votes in {place} come from.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.mentor.i-ve-watched-plenty-of-eager-candidates-burn-out-halfway-to-election-day",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I've watched plenty of eager candidates burn out halfway to election day on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.alright-if-you-re-set-on-office-run-hard-and-call-me-when-it-gets-rough",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright—if you're set on {office}, run hard and call me when it gets rough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.i-can-t-fault-the-nerve-if-you-file-for-office-don-t-do-it-halfway",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I can't fault the nerve. If you file for {office}, don't do it halfway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.mentor.fair-enough-you-know-place-well-enough-to-make-your-own-call-on-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. You know {place} well enough to make your own call on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "disagree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.if-you-decide-to-file-for-office-call-me-and-i-ll-make-a-few-introductio",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "If you decide to file for {office}, call me and I'll make a few introductions in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.take-a-few-days-to-think-on-office-and-if-you-jump-in-i-ll-help-you-put-",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Take a few days to think on {office}, and if you jump in, I'll help you put your first list together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.mentor.you-have-my-number-whether-you-run-for-office-now-or-next-cycle-i-ll-tak",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You have my number—whether you run for {office} now or next cycle, I'll take your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "thank",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.have-you-told-anyone-in-place-besides-your-own-household-that-you-re-thi",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Have you told anyone in {place} besides your own household that you're thinking about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.are-you-leaning-toward-office-or-have-you-already-made-up-your-mind",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Are you leaning toward {office}, or have you already made up your mind?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-walk-neighborhoods-with-you-if-you-fil",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who in {place} is actually going to walk neighborhoods with you if you file for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "tell",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.good-keep-your-circle-tight-in-place-until-you-re-sure-on-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good—keep your circle tight in {place} until you're sure on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.that-s-the-right-way-to-start-on-office-call-me-before-you-make-it-publi",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's the right way to start on {office}. Call me before you make it public.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.mentor.glad-to-hear-it-if-you-decide-to-go-for-office-let-s-sit-down-and-map-ou",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Glad to hear it. If you decide to run for {office}, let's sit down and map out {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-hear-you-on-office-and-i-still-don-t-want-to-sit-on-the-sidelines",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I hear you on {office}, and I still don't want to sit on the sidelines.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.maybe-waiting-worked-for-you-but-office-won-t-stay-open-forever",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Maybe waiting worked for you, but {office} won't stay open forever.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-d-rather-learn-by-running-for-office-than-spend-two-years-wishing-i-ha",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'd rather learn by running for {office} than spend two years wishing I had.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.that-clears-up-a-lot-about-what-office-actually-takes-thank-you",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That clears up a lot about what {office} actually takes. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-needed-an-honest-read-on-office-and-you-gave-me-one",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I needed an honest read on {office}, and you gave me one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.alright-i-ll-take-that-to-heart-before-i-file-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Alright—I'll take that to heart before I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-m-still-leaning-toward-running-for-office-even-knowing-how-much-work-i",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm still leaning toward running for {office}, even knowing how much work it is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-have-neighbors-in-place-counting-on-me-to-step-up-for-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I have neighbors in {place} counting on me to step up for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-ll-sleep-on-what-you-said-about-office-before-i-give-the-party-an-answ",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll sleep on what you said about {office} before I give the party an answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "answer",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.so-if-you-were-in-my-shoes-on-office-what-would-your-first-move-be",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "So if you were in my shoes on {office}, what would your first move be?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.what-s-the-one-mistake-first-time-candidates-for-office-always-make",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's the one mistake first-time candidates for {office} always make?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.mentor.if-i-do-file-for-office-will-you-back-me-or-sit-this-one-out",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I do file for {office}, will you back me or sit this one out?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.you-might-be-right-about-the-odds-on-office-and-i-m-still-willing-to-tak",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You might be right about the odds on {office}, and I'm still willing to take the risk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.playing-it-safe-never-won-anybody-a-seat-like-office",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Playing it safe never won anybody a seat like {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-respect-your-caution-on-office-but-i-m-not-waiting-on-the-sidelines",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect your caution on {office}, but I'm not waiting on the sidelines.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.fair-point-i-won-t-rush-into-office-without-a-real-plan",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Fair point—I won't rush into {office} without a real plan.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.you-re-tough-to-argue-with-on-office-thanks-for-pushing-back",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "You're tough to argue with on {office}. Thanks for pushing back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.alright-you-ve-made-your-point-on-office-i-ll-think-it-through",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Alright, you've made your point on {office}. I'll think it through.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "press",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.just-my-family-so-far-nobody-else-in-place-knows-i-m-weighing-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Just my family so far—nobody else in {place} knows I'm weighing {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.have-you-told-anyone-in-place-besides-your-own-household-that-you-re-thi",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.a-few-close-friends-in-place-and-none-of-them-tried-to-talk-me-out-of-of",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "A few close friends in {place}, and none of them tried to talk me out of {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.have-you-told-anyone-in-place-besides-your-own-household-that-you-re-thi",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.leaning-hard-toward-office-and-i-wanted-your-honest-read-before-i-make-i",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Leaning hard toward {office}, and I wanted your honest read before I make it final.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.are-you-leaning-toward-office-or-have-you-already-made-up-your-mind",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.not-fully-decided-on-office-yet-if-i-were-i-wouldn-t-be-asking-for-your-",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Not fully decided on {office} yet—if I were, I wouldn't be asking for your take.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.are-you-leaning-toward-office-or-have-you-already-made-up-your-mind",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.a-handful-of-neighbors-and-coworkers-in-place-already-offered-to-help-if",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "A handful of neighbors and coworkers in {place} already offered to help if I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-walk-neighborhoods-with-you-if-you-fil",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-answer.mentor.honestly-i-m-still-lining-up-volunteers-in-place-for-office-that-s-part-",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Honestly, I'm still lining up volunteers in {place} for {office}—that's part of why I'm asking you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "scene-talk.follow-ask.mentor.who-in-place-is-actually-going-to-walk-neighborhoods-with-you-if-you-fil",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-ve-already-started-listing-who-i-d-call-first-in-place-if-i-run-for-of",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've already started listing who I'd call first in {place} if I run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mentor.i-know-office-takes-a-real-team-in-place-and-i-m-ready-to-build-one",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know {office} takes a real team in {place}, and I'm ready to build one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.i-m-not-going-to-wait-for-everyone-in-place-to-sign-off-before-i-run-for",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not going to wait for everyone in {place} to sign off before I run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.mentor.if-i-ask-ten-people-about-office-i-ll-get-ten-reasons-to-wait",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If I ask ten people about {office}, I'll get ten reasons to wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "ask",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.having-you-in-my-corner-on-office-would-mean-a-lot",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Having you in my corner on {office} would mean a lot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.i-ll-take-you-up-on-that-help-if-i-file-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'll take you up on that help if I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.mentor.thank-you-knowing-i-can-call-you-on-office-makes-the-whole-race-less-dau",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you—knowing I can call you on {office} makes the whole race less daunting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-accept.mentor.alright-think-it-over-and-call-me-before-you-file-for-office",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Alright—think it over, and call me before you file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-accept.mentor.my-advice-on-office-is-free-the-rest-of-the-call-is-yours",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "My advice on {office} is free; the rest of the call is yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-thank.mentor.glad-we-talked-before-you-gave-the-party-an-answer-on-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Glad we talked before you gave the party an answer on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-thank.mentor.call-me-once-you-ve-made-up-your-mind-on-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Call me once you've made up your mind on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-warn.mentor.suit-yourself-on-office-but-my-number-stays-the-same-when-the-race-heats",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "Suit yourself on {office}, but my number stays the same when the race heats up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
+    },
+    {
+      "key": "scene-talk.close-warn.mentor.just-remember-what-i-told-you-about-office-once-the-filing-window-closes",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "Just remember what I told you about {office} once the filing window closes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Scenes (Neon)",
+      "date": "2026-12-10",
+      "elements": ["officeholder-weighs-in-on-party-ask"]
     }
   ]
 }
