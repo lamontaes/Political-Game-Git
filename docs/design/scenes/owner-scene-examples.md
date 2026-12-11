@@ -2,7 +2,7 @@
 
 This is the owner's record of scenes, moments, conversations and story beats he has asked for, in his words, collected from the decision logs, playtest notes, prior rulings and design docs. Each line gives his quote, the date, the `file:line` source, and, where the record says, whether it exists on main (built, in PR, open item, missing). Newest first by date within each section. Scene-standard rules (how a scene must be built) are in `.agents/skills/scene-standard`; this file lists only what he asked to see.
 
-Source shorthand: **OD** = `docs/coordination/OWNER-DECISIONS.md`; **REG** = `docs/coordination/DECISION-REGISTER.md`; **LAW** = `docs/play-first/LAW.md`; **PT** = `docs/coordination/playtest/2026-10-26-1.md`; **DR** = `docs/coordination/playtest/2026-10-26-1-drafts/`; **PR-elections**, **PR-screens**, **PR-words** = `docs/coordination/prior-rulings/{elections,screens,words}.md`; **OR** = `docs/reports/owner-record/01-decisions-governing-current-work.md`. Status is read from `docs/pool/items/` on main (Oct 27); "missing" means no pool item was found.
+Source shorthand: **OD** = `docs/coordination/OWNER-DECISIONS.md`; **REG** = `docs/coordination/DECISION-REGISTER.md`; **LAW** = `docs/play-first/LAW.md`; **PT** = `docs/coordination/playtest/2026-10-26-1.md`; **DR** = `docs/coordination/playtest/2026-10-26-1-drafts/`; **PR-elections**, **PR-screens**, **PR-words** = `docs/coordination/prior-rulings/{elections,screens,words}.md` (removed); **OR** = `docs/reports/owner-record/01-decisions-governing-current-work.md`. Status is read from `docs/pool/items/` on main (Oct 27); "missing" means no pool item was found.
 
 ## The model for all of it
 
@@ -59,7 +59,7 @@ Source shorthand: **OD** = `docs/coordination/OWNER-DECISIONS.md`; **REG** = `do
 - **Volunteer after a rally** (owner, Oct 16; OD:420): "They loved you up there. What do you need from us this week?" should talk about the speech first. Missing.
 - **Reporter at your door** (owner, Oct 15, evening; OD:390): "a reporter at your door." In PR #5407, item `play-campaign-ask-reaches-player`.
 - **Interview** (owner, Oct 26; PT:21): "having interviews". Pick-an-outlet built (#4777); the interview scene is open item `words-campaign-season-scenes-fill-the-months`.
-- **Romance without a prompt** (owner, Sept; `prior-rulings/people.md:14`): "Romance progresses naturally from time spent together (shared places, repeated meetings, conversations)... no prompt, no dice." Missing as a scene.
+- **Romance without a prompt** (owner, Sept; `OWNER-DECISIONS.md` (earlier rulings: people)): "Romance progresses naturally from time spent together (shared places, repeated meetings, conversations)... no prompt, no dice." Missing as a scene.
 
 ## Filing
 
@@ -98,7 +98,7 @@ Source shorthand: **OD** = `docs/coordination/OWNER-DECISIONS.md`; **REG** = `do
 - **Election morning canvass** (owner, Oct 26; OD:16): election-day canvassing. Open item `words-election-day-and-night-scenes`.
 - **Election night as its own pop-up** (owner, Oct 26; PT:22, OD:16): election night "needs to be its own pop-up menu kind of thing." Open item `words-election-day-and-night-scenes`.
 - **Concede or celebrate** (owner, Oct 26; PT:22): "conceding or... celebrating." Open item `words-election-day-and-night-scenes`.
-- **Election night with your real people** (owner, Oct 6; PR-elections:19, `prior-rulings/press.md:15`): "election night is a played scene with your real people, precinct by precinct, crowd behind sized by turnout." Open item `words-election-day-and-night-scenes`.
+- **Election night with your real people** (owner, Oct 6; PR-elections:19, `OWNER-DECISIONS.md` (earlier rulings: press)): "election night is a played scene with your real people, precinct by precinct, crowd behind sized by turnout." Open item `words-election-day-and-night-scenes`.
 - **Polling place scene** (owner, Oct 14; OD:164, REG:82): "The player goes to their polling place and marks a ballot there; the vote is cast in the scene, never in a menu." Built (#6062, the ballot turns to the player's own race, per `LEADS-2026-10-24.md:2336`).
 - **Engine never votes for you** (owner, Oct 14; OD:332): "the engine never votes for the player"; election day is a scene at the polls. Built (#6062).
 - **Loser's podium** (owner, Oct 14; OD:339): a loser's podium scene through the existing conversation. Open item `words-primary-loss-scene` (#6022).
@@ -138,9 +138,9 @@ Source shorthand: **OD** = `docs/coordination/OWNER-DECISIONS.md`; **REG** = `do
 
 - **Death or stepping away** (owner, Oct 14; OD:213): "a summary in the manner of Crusader Kings 3; continue as anyone... keep watching the world, or start a new game." Missing.
 - **The world happens around you** (owner, overnight; OR:381): "other people lie, or other people run for elections, or other people literally anything: go to college, get married... You're a cog." Missing as a visible scene.
-- **Corruption caught by people turning** (owner, Oct 5; `prior-rulings/press.md:27`): "caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll." Open item `gov-corruption-unexplained-wealth-surfaces`.
-- **Judge plays cases as scenes** (owner; `prior-rulings/justice-officials-population.md:31`): "Judge play: cases as scenes, rule within law and philosophy, appealed, reported, remembered." Missing (courts after early access).
-- **Epidemic closes the schools** (owner, Sept; `prior-rulings/people.md:74`): "named people you know get sick, and officials decide whether schools close." Missing.
+- **Corruption caught by people turning** (owner, Oct 5; `OWNER-DECISIONS.md` (earlier rulings: press)): "caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll." Open item `gov-corruption-unexplained-wealth-surfaces`.
+- **Judge plays cases as scenes** (owner; `OWNER-DECISIONS.md` (earlier rulings: justice-officials-population)): "Judge play: cases as scenes, rule within law and philosophy, appealed, reported, remembered." Missing (courts after early access).
+- **Epidemic closes the schools** (owner, Sept; `OWNER-DECISIONS.md` (earlier rulings: people)): "named people you know get sick, and officials decide whether schools close." Missing.
 - **Threats sound like politics** (owner, Oct 15, night; OD:403): "You'll need friends after this vote. I won't be one." Built in part (graded, `OD:403`).
 - **Public meeting agenda** (owner, Sept 29; PR-words:34): "A public meeting's agenda comes from real local business: the ordinances filed." Built in part.
 - **A state capital and local places** (owner, overnight; OR:596): "50 state capitals, uh, scenes, but local stuff... like the parks or whatever." Missing.

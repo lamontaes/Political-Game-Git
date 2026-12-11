@@ -12,8 +12,9 @@ import {
 import { parameter } from "../../../src/core2/parameters";
 import { buildPopulation } from "../../../src/core2/population";
 import { coreAPI } from "../../../src/core2/state";
+import { pairKey } from "../../../src/core2/kernel/ids";
 
-// P15 part 4: each person's own resilience line sets how fast grief fades.
+// P15 part 4: each mourner's own traits and closeness set how fast grief fades.
 describe("grief and the resilience line", () => {
   const core = createLifeCore(
     enrichCivicInputs(
@@ -28,25 +29,57 @@ describe("grief and the resilience line", () => {
   const p = (key: string) => parameter(key, core.data.parameters);
   const people = [...core.people.values()];
 
-  it("spreads half-lives so the Bonanno shares hold at 6 and 18 months", () => {
+  it("lets the mourners' own traits and closeness land near the Bonanno shares at 6 and 18 months", () => {
+    // Band check only: Bonanno, Wortman, Lehman et al. (2002), Journal of
+    // Personality and Social Psychology 83(5):1150-1164: of 205 widowed
+    // adults, 45.9% resilient (little grief by 6 months) and 15.6% chronic
+    // grief (still more than little at 18 months). "Little" is taken as a
+    // quarter of the grief at the death. Play reads none of these.
+    const resilient = 0.459;
+    const chronicShare = 0.156;
+    const little = 0.25;
     const month = p("daysPerMeanYear") / p("monthsPerYear");
-    const lines = people.map((person) => griefHalfLifeDays(api, person.id));
+    const lines: number[] = [];
+    for (const person of people)
+      for (const id of person.familyIds) {
+        const tie = core.relationships.get(pairKey(person.id, id));
+        if (!tie) continue;
+        lines.push(griefHalfLifeDays(api, person, currentCloseness(core, tie)));
+      }
+    expect(lines.length).toBeGreaterThan(1000);
     const left = (months: number) =>
       lines.map((days) => p("two") ** (-(months * month) / days));
-    const little =
-      left(p("griefEarlyCheckMonths")).filter(
-        (share) => share <= p("griefLittleFraction"),
-      ).length / lines.length;
+    const early =
+      left(6).filter((share) => share <= little).length / lines.length;
     const chronic =
-      left(p("griefLateCheckMonths")).filter(
-        (share) => share > p("griefLittleFraction"),
-      ).length / lines.length;
-    // Sampling error for a few thousand people is about two points.
-    expect(Math.abs(little - p("griefResilientShare"))).toBeLessThan(0.04);
-    expect(Math.abs(chronic - p("griefChronicShare"))).toBeLessThan(0.04);
-    // Keyed to each person: the same person always gets the same line.
-    expect(new Set(lines).size).toBeGreaterThan(lines.length * 0.99);
-    expect(griefHalfLifeDays(api, people[0]!.id)).toBe(lines[0]);
+      left(18).filter((share) => share > little).length / lines.length;
+    // The fit was over three populations; one population's pairs sit within
+    // a few points of it.
+    expect(Math.abs(early - resilient)).toBeLessThan(0.06);
+    expect(Math.abs(chronic - chronicShare)).toBeLessThan(0.06);
+    // Read from the person: the same mourner and loss always give the same line,
+    // a brooder grieves longer than a calm person, and a closer loss longer.
+    const first = people[0]!;
+    expect(griefHalfLifeDays(api, first, 0.5)).toBe(
+      griefHalfLifeDays(api, first, 0.5),
+    );
+    expect(griefHalfLifeDays(api, first, 0.9)).toBeGreaterThan(
+      griefHalfLifeDays(api, first, 0.1),
+    );
+    const brooder = {
+      ...first,
+      traits: {
+        ...first.traits,
+        "personality-v1:facet-brooding": p("traitScale"),
+      },
+    };
+    const calm = {
+      ...first,
+      traits: { ...first.traits, "personality-v1:facet-calm": p("traitScale") },
+    };
+    expect(griefHalfLifeDays(api, brooder, 0.5)).toBeGreaterThan(
+      griefHalfLifeDays(api, calm, 0.5),
+    );
   });
 
   it("gives relatives who learn of a death grief that pulls toward rest and family and fades", () => {
@@ -109,7 +142,8 @@ describe("grief and the resilience line", () => {
     const days = p("daysPerWeek") * p("two");
     advanceCore(core, addDays(makeIsoDate(core.date), days));
     expect(griefToday(api, mourner).grief).toBeCloseTo(
-      closeness * p("two") ** (-days / griefHalfLifeDays(api, mourner.id)),
+      closeness *
+        p("two") ** (-days / griefHalfLifeDays(api, mourner, closeness)),
       9,
     );
     expect(core.date > start).toBe(true);

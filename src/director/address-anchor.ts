@@ -23,12 +23,14 @@ import { ageOnDate } from "../core2/kernel/dates";
 import { fullHouseholdIncomes } from "../core2/counted-income-fifth";
 import { coverageOf } from "../core2/modules/coverage";
 import { CRIME_EVENT } from "../core2/modules/justice";
-import { careNeedOf, seriousIllnessOf } from "../core2/modules/health";
+import { seriousIllnessOf } from "../core2/modules/health";
+import { careNeedOf } from "../core2/care-need";
 import { P } from "../core2/parameters";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import type { GroundedEnglishFact } from "../english/grounded-english";
+import { fullName } from "../english/said-as";
 import { spoken } from "./words";
 
 type Facts = Record<string, GroundedEnglishFact>;
@@ -144,9 +146,7 @@ export function anchorFacts(core: CoreState, family: string | null): Facts {
   if (!best) return {};
   const town = corePlaceByJurisdictionId(best.person.placeId as never);
   return {
-    "anchor-name": fact(`${best.person.givenName} ${best.person.familyName}`, [
-      best.person.id,
-    ]),
+    "anchor-name": fact(fullName(best.person), [best.person.id]),
     "anchor-first": fact(best.person.givenName, [best.person.id]),
     ...(town
       ? { "anchor-town": fact(spoken(town), [best.person.placeId]) }

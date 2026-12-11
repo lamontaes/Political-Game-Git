@@ -18,9 +18,6 @@ export default tseslint.config(
       "desktop/private-controller/node_modules/**",
       "desktop/node_modules/**",
       "test-results/**",
-      // Proof receipts: each squad's verbatim evidence, kept as captured.
-      "docs/codex/effect-batches/**",
-      "docs/codex/law-audit/**",
     ],
   },
   eslint.configs.recommended,
@@ -52,18 +49,6 @@ export default tseslint.config(
         Buffer: "readonly",
         URL: "readonly",
         console: "readonly",
-        process: "readonly",
-      },
-    },
-  },
-  {
-    // Runs in Node and drives a browser page: the page callbacks read `document`.
-    files: ["docs/lanes/proof/first-minutes.browser.mjs"],
-    languageOptions: {
-      globals: {
-        URL: "readonly",
-        console: "readonly",
-        document: "readonly",
         process: "readonly",
       },
     },

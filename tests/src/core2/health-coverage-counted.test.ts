@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
@@ -15,7 +15,7 @@ import {
   countedCoverageOf,
   coverageOf,
   planRateOf,
-  staffOf,
+  staffByEmployer,
   workerPremium,
   type CountedCoverageRow,
   type CoverageRow,
@@ -25,6 +25,7 @@ import {
   residentsRuntime,
 } from "../../../src/core2/modules/residents";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
+import { countedJobHeads } from "../../../src/core2/counted-job-heads";
 
 // Counted households hold a coverage record and pay a premium by the same rule
 // as a full person (people-coverage-counted): one year of a drawn place, with
@@ -423,9 +424,10 @@ it(`a counted household pays the premium a full household of its shape pays, and
 }, 600_000);
 
 // One model, two tiers: ranking by an employer's size counts a counted job as
-// many jobs as the households its record stands for. A drawn place opened with
-// every counted household standing for three.
-it(`an employer's staff counts each counted job times its household's weight, in a place drawn from seed ${seed}`, () => {
+// many jobs as it stands for (its household's weight, unless the employer's
+// staffing set it otherwise). A drawn place opened with every counted
+// household standing for three.
+it(`an employer's staff counts each counted job as the heads it stands for, in a place drawn from seed ${seed}`, () => {
   setBookkeeping(false);
   // A place with no counted job has nothing to weigh: draw again, and say which
   // places were passed over (a town this small can hold no counted worker).
@@ -450,7 +452,7 @@ it(`an employer's staff counts each counted job times its household's weight, in
     for (const h of rt.store.liveHouseholds())
       for (const job of h.jobs)
         if (job.endsAt === undefined && countedJob(core, job.id)) {
-          add(job.organizationId, rt.store.weightOf(h));
+          add(job.organizationId, countedJobHeads(core, job));
           records++;
         }
     if (!records) {
@@ -459,7 +461,7 @@ it(`an employer's staff counts each counted job times its household's weight, in
     }
     if (passed.length)
       process.stdout.write(`counted staff: passed over ${passed.join("; ")}\n`);
-    const staff = staffOf(api);
+    const staff = staffByEmployer(api);
     expect(staff.size, where).toBe(expected.size);
     for (const [id, jobs] of expected)
       expect(staff.get(id), `${where} ${id}`).toBeCloseTo(jobs, 6);
@@ -479,3 +481,107 @@ it(`an employer's staff counts each counted job times its household's weight, in
 
 /** Places drawn, in turn, before one holds a counted job. */
 const DRAWS_FOR_COUNTED_JOBS = 6;
+
+it(`a counted policy that lapses for an unpaid premium stays lapsed in the same plan year across three drawn places (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const passed: string[] = [];
+  const proved: string[] = [];
+  for (let draw = 0; draw < 12 && proved.length < 3; draw += 1) {
+    const drawSeed = draw ? `${seed}:lapse:${draw}` : seed;
+    const place = drawPlace(drawSeed, "coverage-lapse-stays-lapsed");
+    const where = `${place.name} [${place.key}], seed ${drawSeed}`;
+    let core;
+    try {
+      ({ core } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      }));
+    } catch (error) {
+      if (error instanceof NoPlayerHereError) {
+        passed.push(`${where} (${error.message})`);
+        continue;
+      }
+      throw error;
+    }
+    const api = coreAPI(core);
+    const startYear = Number(core.date.slice(0, 4));
+    // Play through three monthly reviews in the same plan year (Feb 1, Mar 1, Apr 1).
+    advanceCore(core, makeIsoDate(`${startYear}-04-02`));
+    const allCounted = api
+      .moduleState(COVERAGE_MODULE_ID)
+      .table("countedCoverage")
+      .rows() as unknown as CountedCoverageRow[];
+    const lapsed = allCounted.filter(
+      (row) =>
+        row.to !== null &&
+        row.lastPaidMinor < row.lastDueMinor &&
+        row.endedReason !== "filled-in",
+    );
+    if (!lapsed.length) {
+      passed.push(`${where} (no unpaid counted lapse by April 2)`);
+      continue;
+    }
+    const byHolder = new Map<string, CountedCoverageRow[]>();
+    for (const row of allCounted) {
+      let list = byHolder.get(row.holderId);
+      if (!list) byHolder.set(row.holderId, (list = []));
+      list.push(row);
+    }
+    const rt = residentsRuntime(core);
+    const startedNewJobAfter = (holderId: string, since: string) => {
+      // A job starts when its work commitment does (a job held since before
+      // a filled-in worker's commitment is not new).
+      const started = (
+        row:
+          { jobId: string; startsAt: string; heldSince?: string } | undefined,
+        jobId: string,
+      ) =>
+        !!row && row.jobId === jobId && (row.heldSince ?? row.startsAt) > since;
+      const p = core.people.get(holderId as never);
+      if (p) {
+        const jobId = p.jobId;
+        if (!jobId) return false;
+        return [...(core.work.commitmentsByPerson.get(p.id) ?? [])].some((id) =>
+          started(core.work.commitments.get(id), jobId),
+        );
+      }
+      if (!rt) return false;
+      const m = rt.store.countedMember(holderId);
+      if (m === undefined) return false;
+      const h = rt.store.households[rt.store.household[m]!];
+      if (!h) return false;
+      return h.jobs.some((job) =>
+        Boolean(
+          job.endsAt === undefined &&
+          countedJob(core, job.id) &&
+          job.personId === holderId &&
+          h.workCommitments.some((row) => started(row, job.id)),
+        ),
+      );
+    };
+    for (const row of lapsed) {
+      expect(row.endedReason, `${where} ${row.id}`).toBe("unpaid");
+      const laterSameYear = (byHolder.get(row.holderId) ?? []).filter(
+        (other) =>
+          other.from > row.to! &&
+          other.from.slice(0, 4) === row.to!.slice(0, 4),
+      );
+      if (laterSameYear.length > 0) {
+        expect(
+          startedNewJobAfter(row.holderId, row.to!),
+          `${where}: ${row.id} re-enrolled as ${laterSameYear[0]!.id} in the same year without a new job`,
+        ).toBe(true);
+      }
+    }
+    proved.push(
+      `${where} (${lapsed.length} unpaid lapses, e.g. ${lapsed[0]!.id})`,
+    );
+  }
+  expect(
+    proved.length,
+    `Expected 3 drawn places with unpaid counted lapses; passed over: ${passed.join("; ")}`,
+  ).toBe(3);
+  process.stdout.write(
+    `coverage-lapse-stays-lapsed passed in 3 drawn places: ${proved.join("; ")}. Passed over: ${passed.join("; ") || "none"}\n`,
+  );
+}, 600_000);

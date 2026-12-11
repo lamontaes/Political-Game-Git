@@ -67,7 +67,12 @@ import {
   townSeats,
   type TermRow,
 } from "./offices";
-import { appointerWeighing, nominateAndConfirm, type Appointment, type NominationReasons } from "../appointments";
+import {
+  appointerWeighing,
+  nominateAndConfirm,
+  type Appointment,
+  type NominationReasons,
+} from "../appointments";
 import { partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
 import { personLean } from "./campaigns";
@@ -95,7 +100,7 @@ import {
   treasuryParameter,
 } from "../budgets-treasury";
 import { giveLivingCost, spendLivingCost } from "../official-living";
-import { startPublicJob } from "../public-payroll";
+import { canHoldPublicPost, startPublicJob } from "../public-payroll";
 import { filingFamilyApplies, filingRequirements } from "./elections";
 import {
   describesByRule,
@@ -677,6 +682,9 @@ function townPostInput(
         !holding.has(p.id) &&
         !seated.has(p.id) &&
         (!chosenId || p.id === chosenId) &&
+        // Nobody in prison or another institution is weighed for a post
+        // they could not hold (`startPublicJob`'s rule).
+        canHoldPublicPost(api, p.id) &&
         !workedToday(api.state as CoreState, p),
     );
   const relationships = (api.state as CoreState).relationships;
@@ -695,6 +703,7 @@ function townPostInput(
           api,
           `town:${town}:${spec.key}:${date}:${n}`,
           CABINET_AGE,
+          town,
         );
         const resident = record?.people[0];
         return record && resident ? [{ record, resident }] : [];
@@ -2286,7 +2295,14 @@ export function answerEmergencyOffer(
 export function emergencyPower(
   api: CoreAPI,
 ): { readonly basis: string; readonly confidence: string } | null {
-  const raw = RESEARCH.places[lawChain(api).stateKey]?.canOrder ?? [];
+  return emergencyPowerIn(lawChain(api).stateKey);
+}
+
+/** A state's researched power to declare an emergency, by its state key; null where it has none. */
+export function emergencyPowerIn(
+  stateKey: string,
+): { readonly basis: string; readonly confidence: string } | null {
+  const raw = RESEARCH.places[stateKey]?.canOrder ?? [];
   const found = Array.isArray(raw)
     ? raw.find((r) => (r as { key: string }).key === "emergency-declaration")
     : undefined;

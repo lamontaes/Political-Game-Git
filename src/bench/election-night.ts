@@ -17,6 +17,7 @@ import {
 } from "../core2/modules/campaigns";
 import {
   ELECTIONS_MODULE_ID,
+  atLargeGroup,
   ballot,
   contestOf,
   filingsOfPerson,
@@ -136,9 +137,16 @@ export function electionDay(
   };
   say("morning", place ? { place: fact(place) } : {});
   if (own) {
-    const rival = ballot(api, own.contest.id).find(
-      (row) => row.personId !== personId,
-    );
+    // "Against" one name is true only of a one-seat race with one other
+    // name on its ballot; a race for several seats or many names has no
+    // single rival to name (Whitehall: nine names, one "against").
+    const others = atLargeGroup(api, own.contest)
+      .flatMap((seat) => ballot(api, seat.id))
+      .filter((row) => row.personId !== personId);
+    const rival =
+      atLargeGroup(api, own.contest).length === 1 && others.length === 1
+        ? others[0]
+        : undefined;
     const rivalName = rival ? nameOf(api, rival.personId) : null;
     say("ballot", {
       candidate: fact("yes", own.filing.id),

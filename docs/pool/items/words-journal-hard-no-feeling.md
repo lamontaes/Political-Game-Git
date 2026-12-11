@@ -10,7 +10,7 @@ claimed-by: story/journal-hard-no-feeling
 pr: #8153
 blocked-on:
 lead: words
-source: "CTO ruling, Nov 10: prior-rulings/people.md section 24 (owner-locked, Sept 6: imply tension through ordinary concrete behavior and dialogue rather than narrating feelings) binds the journal"
+source: "CTO ruling, Nov 10: OWNER-DECISIONS.md (earlier rulings: people) section 24 (owner-locked, Sept 6: imply tension through ordinary concrete behavior and dialogue rather than narrating feelings) binds the journal"
 claimed-at: 2026-11-10T14:00:00.000Z
 merged-at: 2026-11-10T18:36:15.838Z
 seen-by: second-session-2

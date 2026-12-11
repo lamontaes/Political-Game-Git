@@ -11,6 +11,7 @@ import {
 import { carryTraitScores } from "./trait-lean";
 import { workWeekStart } from "./modules/work";
 import { validateDatedWorkResult } from "./work-state";
+import { currentWorkIds } from "./work-reads";
 import {
   createImmutableWorkPayrollCalendar,
   prepareWorkPayAccrual,
@@ -711,6 +712,7 @@ function viewCommitment(a: Read) {
       anchorDate: r.field(row, "anchorDate"),
       periodDays: r.field(row, "periodDays"),
       hourlyMinor: r.field(row, "hourlyMinor"),
+      expectedWeeklyMinutes: r.field(row, "expectedWeeklyMinutes"),
       slots: r.array(r.field(row, "slots"), zero, one).map((originalSlot) => {
         const slot = ordinaryRow(originalSlot);
         return {
@@ -836,7 +838,6 @@ function admitDecision(a: Owned) {
         effect: r.field(checkedDefinition, "effect"),
       },
       cfg = {
-        sleepReserveParameter: r.field(data, "sleepReserveParameter"),
         attendanceAction: { effect: r.field(checkedAttendance, "effect") },
         absenceAction: { effect: r.field(checkedAbsence, "effect") },
       };
@@ -881,7 +882,8 @@ function admitDecision(a: Owned) {
       "daysPerWeek",
       "mondayIndex",
       "isoMonthCharacters",
-      r.field(data, "sleepReserveParameter"),
+      "sleepDayShare",
+      "sleepWorkCrowding",
     ])
       batch.parameter(key);
     const jobView = {
@@ -896,13 +898,35 @@ function admitDecision(a: Owned) {
             payRemainderMinor: r.field(previous, "payRemainderMinor"),
           }
         : undefined;
+    const otherWork = currentWorkIds(core, input.personId).filter(
+      (id) => id !== input.commitmentId,
+    );
     const view = {
       date,
       startedAt: r.field(core, "startedAt"),
       people: new Map([[input.personId, actorView]]),
       jobs: new Map([[input.jobId, jobView]]),
       work: {
-        commitments: new Map([[input.commitmentId, commitment]]),
+        // The person's other running work, for the sleep their week allows.
+        commitments: new Map<string, unknown>([
+          [input.commitmentId, commitment],
+          ...otherWork.map((id) => {
+            const other = r.mapGet(r.field(work, "commitments"), id)!;
+            return [
+              id,
+              {
+                id,
+                jobId: r.field(other, "jobId"),
+                startsAt: r.field(other, "startsAt"),
+                endsAt: r.field(other, "endsAt"),
+                expectedWeeklyMinutes: r.field(other, "expectedWeeklyMinutes"),
+              },
+            ] as [string, unknown];
+          }),
+        ]),
+        commitmentsByPerson: new Map([
+          [input.personId, [input.commitmentId, ...otherWork]],
+        ]),
         lastResultByJob: new Map(priorView ? [[input.jobId, priorView]] : []),
         plannedByCommitmentResidue: new Map([
           [input.commitmentId, plannedView],

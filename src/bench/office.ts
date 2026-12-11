@@ -58,6 +58,7 @@ import type { CoreState } from "../core2/types";
 import {
   billOf,
   bodyOf,
+  bodyReach,
   learnedStakesOf,
   memberKey,
   members,
@@ -404,10 +405,14 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
   const federal = federalSeatOf(api, personId);
   const has: Record<(typeof STOP_SWITCHES)[number]["key"], boolean> = {
     // A seat in a body that meets, whether or not a meeting is on the calendar this week: a mayor's
-    // office has a body record (kind "mayor") but no meetings, so no switch for nothing.
+    // office has a body record (kind "mayor") but no meetings, so no switch for nothing. A state
+    // legislature or Congress sits on its session calendar, not at meetings (the local meetings
+    // engine skips them), so a legislator's chamber has no meetings to stop for either.
     meetings: officeJobsOf(api, personId).some((j) => {
       const body = bodyOf(api, j.officeId);
-      return body !== undefined && !headsExecutive(body.kind);
+      if (body === undefined || headsExecutive(body.kind)) return false;
+      const reach = bodyReach(api, j.officeId);
+      return reach !== "state" && reach !== "federal";
     }),
     floor:
       stateOfficeOf(api, personId)?.role === "legislator" ||
@@ -563,8 +568,19 @@ export function officeView(core: CoreState, personId: string) {
     acts: officeActsOf(api, personId)
       .slice()
       .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 20),
+      .slice(0, 20)
+      .map((act) =>
+        act.kind === "meet-department-head"
+          ? { ...act, withName: headName(core, act.recordId) }
+          : act,
+      ),
   };
+}
+
+/** A department head's name for a meeting row, or "" when the record holds no name for them (the row then says "a department head"). */
+function headName(core: CoreState, personId: string): string {
+  const name = personName(core, personId);
+  return name === personId ? "" : name;
 }
 
 /** The most candidates the office screen lists for the player's staff. Engineering value (a screen's page). */

@@ -120,6 +120,7 @@ import {
 import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
 import { feelingBetween } from "../closeness";
+import { isDemoted } from "../counted-groups";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -246,7 +247,6 @@ import {
   CANDIDACY_MODULE_ID,
   partyFieldsNominee,
 } from "./candidacy";
-import { historyMode } from "../electorate-century";
 import {
   agreementWith,
   countedStanceProfile,
@@ -2380,7 +2380,11 @@ function decideTurnout(
   const key = `${input.date}|${voter.id}`;
   const hit = map.get(key);
   if (hit) return hit;
-  const named = api.state.people.has(voter.id);
+  // A person returned to the counts keeps their record but votes as one of
+  // the counted residents: their day is kept in the counted poll-day total,
+  // not as a named voter's row with no registration behind it.
+  const known = api.state.people.get(voter.id);
+  const named = !!known && !isDemoted(known);
   const { duty, cost, trait, lean } = turnoutReasons(
     api,
     voter,
@@ -2587,13 +2591,12 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
     !partisan
   )
     return;
-  // In a century world a party stands its nominee only where its chance in
-  // the seat covers what standing one costs (`partyFieldsNominee`).
-  const century = historyMode(api.state.seed) === "century";
-  const right = century ? contestRightShare(api, contest) : 0.5;
+  // A party stands its nominee only where its chance in the seat covers what
+  // standing one costs (`partyFieldsNominee`).
+  const right = contestRightShare(api, contest);
   for (const party of [-1, 1].map((side) => partyOnSide(api, side)))
     if (
-      (!century || partyFieldsNominee(api, partySide(party), right)) &&
+      partyFieldsNominee(api, partySide(party), right) &&
       !ballot(api, contestId).some(
         (f) => partySide(f.party ?? null) === partySide(party),
       )
@@ -7420,13 +7423,10 @@ function decide(
             incumbent: false,
           },
         ];
-  // In a century world each party stands a nominee where its chance in the
-  // seat covers what standing one costs; a seat one side cannot realistically
-  // win is the other's uncontested. A race always keeps at least one side.
-  const fielded =
-    historyMode(api.state.seed) === "century"
-      ? parties.filter((c) => partyFieldsNominee(api, c.side, lean))
-      : parties;
+  // Each party stands a nominee where its chance in the seat covers what
+  // standing one costs; a seat one side cannot realistically win is the
+  // other's uncontested. A race always keeps at least one side.
+  const fielded = parties.filter((c) => partyFieldsNominee(api, c.side, lean));
   const candidates = (fielded.length ? fielded : parties).map((c) =>
     candidateInputs(api, {
       id: `party:${c.side > 0 ? "R" : "D"}`,

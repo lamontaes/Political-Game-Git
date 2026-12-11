@@ -33,4 +33,6 @@ Seen: Santa Rosa, New Mexico, seed 2624d83b-7513-4e4b-8155-249aa71b8d3a, and 29 
 
 **Waits on.** Nothing.
 
-**Files.** data/english/parts/opening-speech.json, src/director/speech-outline.ts
+**Files.** data/english/parts/outline.json, src/director/speech-outline.ts
+
+Dec 7 (slim-down): the old opening-speech bank and its composer were deleted; every speech is told from its row in data/english/outlines.json and the outline banks, so Files now names those.

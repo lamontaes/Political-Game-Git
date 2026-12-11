@@ -22,8 +22,7 @@
  * share a skeleton. The story with the highest weight times amount is the
  * address's; a tie goes by the story's name, and with none the address takes
  * the kind row's own order (`steady`). No roll. It holds no sentence: the
- * opening-speech bank's `story-open` and `story-turn` pieces of the story's
- * topic say it.
+ * outline planner's story pieces (data/english/parts/outline*.json) say it.
  */
 import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
@@ -41,6 +40,7 @@ import { DISASTERS_MODULE_ID, townDisasters } from "../core2/modules/world";
 import { townSeats } from "../core2/modules/offices";
 import { SCANDAL_REPORTED } from "../core2/modules/justice";
 import { coreStateName } from "../core2/place-lookup";
+import { joinList } from "../english/bill-names";
 import { countSaid } from "../english/count-words";
 import addressData from "./data/opening-address.json" with { type: "json" };
 import type { GroundedEnglishFact } from "../english/grounded-english";
@@ -235,7 +235,7 @@ function disasterRun(
       named.length <= STORIES.disasterStatesNamed.value
     )
       facts["disaster-states"] = fact(
-        new Intl.ListFormat("en-US", { type: "conjunction" }).format(named),
+        joinList(named, "and"),
         ...kind.map((row) => row.id),
       );
     facts["disaster-declared"] = fact("yes", last.id);

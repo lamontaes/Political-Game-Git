@@ -1,8 +1,10 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
 import { backdropFile, benchScene } from "../scene";
 import { officePlace } from "../filing";
 import { parameter } from "../../core2/parameters";
+import { tripHours } from "../../core2/home-distance";
 import {
   homePapers,
   followsAnyOutlet,
@@ -87,14 +89,16 @@ export const townRoutes: readonly Route[] = [
       if (!state.player?.personId) throw new Error("Choose a resident first.");
       // Going home from a place is a trip like the one that took them there;
       // from home it is nothing.
-      // stopgapId: SG-PLAY-trip-time-average
-      const parameters = requireCore().data.parameters;
-      const spent = state.visit
-        ? state.player.spend(
-            parameter("tripMinutes", parameters) /
-              parameter("minutesPerHour", parameters),
-          )
-        : undefined;
+      const core = requireCore();
+      const home = core.people.get(
+        state.player.personId as PersonId,
+      )?.householdId;
+      const spent =
+        state.visit && home
+          ? state.player.spend(
+              tripHours(core, state.visit.organizationId, home),
+            )
+          : undefined;
       state.visit = undefined;
       send(200, {
         scene: sceneNow(requireCore(), state.player.personId),
@@ -110,21 +114,27 @@ export const townRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/goto/visit",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      // stopgapId: SG-PLAY-trip-time-average
-      // The trip comes first: the average trip time, then the room is seen as
-      // it stands at the arrival minute, then the errand's hour is spent; the
-      // people at the next place are those there at that later hour.
-      const parameters = requireCore().data.parameters;
-      const trip = state.player.spend(
-        parameter("tripMinutes", parameters) /
-          parameter("minutesPerHour", parameters),
-      );
+      // The trip comes first: from home, or from the place they are at, to
+      // the place they go, its miles on the map at the town's travel speed;
+      // then the room is seen as it stands at the arrival minute, then the
+      // errand's hour is spent; the people at the next place are those there
+      // at that later hour.
+      const core = requireCore();
+      const parameters = core.data.parameters;
+      const from =
+        state.visit?.organizationId ??
+        core.people.get(state.player.personId as PersonId)?.householdId;
+      const to = url.searchParams.get("org") ?? "";
+      const trip = from
+        ? state.player.spend(tripHours(core, from, to))
+        : undefined;
       const visit = visitPlace(
         requireCore(),
         state.player.personId,
         url.searchParams.get("org") ?? "",
         shownMinute() ?? 12 * 60,
       );
+      // stopgapId: SG-PLAY-trip-time-average (every errand takes the same visitHours)
       const spent =
         state.player.spend(parameter("visitHours", parameters)) ?? trip;
       const arrived = state.player.packet?.at;
@@ -249,8 +259,7 @@ export const townRoutes: readonly Route[] = [
           for (const value of Object.values(facts ?? {})) {
             if (typeof value !== "string") continue;
             const person = core.people.get(value);
-            if (person)
-              names[person.id] = `${person.givenName} ${person.familyName}`;
+            if (person) names[person.id] = fullName(person);
             // A state's jurisdiction by its name, not its key.
             const state = stateNames.get(value);
             if (state) names[value] = state;

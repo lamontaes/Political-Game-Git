@@ -10,6 +10,7 @@
  * than an ask of a body (research: 4 of 88 inaugural points end in an ask of
  * a body; docs/research/first-evening-2026-11-24.md).
  */
+import { fullName } from "../english/said-as";
 import { factsMadeWith } from "./life-news";
 import speechOutlines from "./data/speech-outlines.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
@@ -23,10 +24,6 @@ import { coreAPI } from "../core2/state";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { termLeft } from "./address-story";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
-import type {
-  OpeningLevel,
-  OpeningSpeechKind,
-} from "../english/english-opening-speech";
 import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
@@ -35,6 +32,7 @@ import {
   type TellingInput,
   type ToldSentence,
 } from "../english/outline-planner";
+import { questionSide } from "../english/question-names";
 import { officeWords } from "../english/said-as";
 import { officeKindSaid } from "./said-office";
 import type { OpeningSentence } from "./opening-story";
@@ -42,6 +40,7 @@ import {
   outlineOf,
   planSpeech,
   termOf,
+  type OpeningLevel,
   type OutlineSpeaker,
   type SpeechPlan,
 } from "./speech-outline";
@@ -62,6 +61,27 @@ const fact = (text: string, ids: readonly string[]): GroundedEnglishFact => ({
 });
 
 /**
+ * The plan's first point block: the one it planned, else (a crisis answered
+ * from the record) the first point block the plan holds.
+ */
+function firstPoint(
+  plan: SpeechPlan,
+): SpeechPlan["blocks"][number] | undefined {
+  const points = plan.blocks.filter((block) => block.key.startsWith("point-"));
+  return (
+    points.find(
+      (block) => block.key === `point-${plan.points[P.zero]?.question}`,
+    ) ?? points[P.zero]
+  );
+}
+
+/** The question the address's first point argues, whose record holds each side's own words. */
+function firstQuestion(plan: SpeechPlan): string | null {
+  const block = firstPoint(plan);
+  return block ? block.key.slice("point-".length) : null;
+}
+
+/**
  * Every fact the plan's blocks carry, the first block's value kept, and of
  * the points only the first: an address's theme argues one point (its second
  * section the plan's second), so its question, belief and law all come from
@@ -70,13 +90,7 @@ const fact = (text: string, ids: readonly string[]): GroundedEnglishFact => ({
  */
 function planFacts(plan: SpeechPlan): Facts {
   const all: Facts = {};
-  // The planned first point, else (a crisis answered from the record) the
-  // first point block the plan holds.
-  const points = plan.blocks.filter((block) => block.key.startsWith("point-"));
-  const first =
-    points.find(
-      (block) => block.key === `point-${plan.points[P.zero]?.question}`,
-    ) ?? points[P.zero];
+  const first = firstPoint(plan);
   for (const block of plan.blocks) {
     if (block.key.startsWith("point-") && block !== first) continue;
     for (const [key, row] of Object.entries(block.facts)) all[key] ??= row;
@@ -84,15 +98,14 @@ function planFacts(plan: SpeechPlan): Facts {
   return all;
 }
 
-/** The kinds of address told through the outline planner: each has a row in data/english/outlines.json. */
-export type AddressTellingKind = Extract<
-  OpeningSpeechKind,
+/** The kinds of speech told through the outline planner: each has a row in data/english/outlines.json and one in src/director/data/speech-outlines.json. */
+export type AddressTellingKind =
   | "inaugural"
   | "state-of-the-union"
   | "state-of-the-state"
   | "town-address"
   | "campaign-speech"
->;
+  | "floor-speech";
 
 /**
  * The facts an address's pieces read, from the plan and the speaker's
@@ -147,10 +160,7 @@ export function addressFacts(
     const vice = officialsIn(coreAPI(core), "US:vice-president")[P.zero];
     const vicePerson = vice ? core.people.get(vice.id) : undefined;
     if (vice && vicePerson)
-      facts["vice-president"] = fact(
-        [vicePerson.givenName, vicePerson.familyName].join(" "),
-        [vice.id],
-      );
+      facts["vice-president"] = fact(fullName(vicePerson), [vice.id]);
   }
   if (kind === "inaugural" && official) {
     facts["took-oath"] = fact("yes", [occasionId, official.id]);
@@ -193,29 +203,26 @@ export function addressFacts(
       [vpOffice.before, vp.text].join(" "),
       vp.sourceRecordIds,
     );
-  Object.assign(facts, otherSide(facts));
+  Object.assign(facts, otherSide(facts, firstQuestion(plan)));
   return facts;
 }
 
-/** What the other side of a stand wants done, as a verb phrase. */
-function otherSide(facts: Facts): Facts {
+/**
+ * What the other side of a stand wants done, as a verb phrase, in the
+ * question record's own words (data/english/question-names.json: `keep` and
+ * `repeal` for a law in force, each side's own words as `other-words`).
+ * Never a phrase built here (owner, Dec 2, on a made-up "block a cap on
+ * consumer loan interest": "so specific and informal and not inaugural";
+ * "No, don't block. Remove. Change."). Where the record holds no words for
+ * the other side, the fact is not there and the move is not said.
+ */
+function otherSide(facts: Facts, question: string | null): Facts {
   const about = facts.about;
-  const to = facts.to;
-  const law = facts["law-name"];
-  if (!about || !to || !law) return {};
-  const against = !!facts["stance-against"];
-  const inForce = !!facts["law-in-force"];
-  const other = against
-    ? inForce
-      ? `keep ${law.text}`
-      : to.text
-    : inForce
-      ? `repeal ${law.text}`
-      : // The question's own words for the other side ("say no to…"), never
-        // a made-up "block {about}" (owner, Dec 2, on "block a cap on consumer
-        // loan interest": "so specific and informal and not inaugural").
-        (facts["other-words"]?.text ?? `block ${about.text}`);
-  return { "other-side": fact(other, about.sourceRecordIds) };
+  if (!about || !question) return {};
+  const other = facts["law-in-force"]
+    ? questionSide(question, facts["stance-against"] ? "keep" : "repeal")
+    : (facts["other-words"]?.text ?? null);
+  return other ? { "other-side": fact(other, about.sourceRecordIds) } : {};
 }
 
 /**
@@ -234,7 +241,7 @@ function pointAt(
   if (!point || !block) return null;
   const facts: Facts = { ...block.facts };
   return {
-    facts: { ...facts, ...otherSide(facts) },
+    facts: { ...facts, ...otherSide(facts, point.question) },
     question: point.question,
   };
 }

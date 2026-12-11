@@ -2,8 +2,10 @@
  * School outcomes (each school year, every place). In the testing month every
  * enrolled student of a tested grade gets a math and a reading record, and on
  * the last day of the school year every senior a graduation record. Both
- * tiers follow one rule: the place's expected share is its base (the web's
- * 2024 state base) times the web's factor for the student's income fifth,
+ * tiers follow one rule: the place's expected share is its cohort's own
+ * level (each student's chance from their standing at a fitted pull, as the
+ * college step's pulls are; no published share is stored or read) times the
+ * web's factor for the student's income fifth,
  * spread over the fifths by the researched gradient; within a fifth the
  * count is filled from the top by each student's own standing (attendance
  * and study traits), a counted student standing for as many real students as
@@ -17,15 +19,15 @@
  *
  * The college step (owner, Oct 29, 2026: a background simulation, never a
  * step the player takes) is decided on the same day for the seniors who
- * graduate, by the same standing: each is ranked within their income fifth
- * for whether they enroll (the immediate enrollment share) and, of those who
- * enroll, whether they complete a bachelor's (the six-year completion share
- * times the web's factor for the college completion outcome, which is how
- * the state's higher education line reaches a named graduate). Each share is
- * the NCES figure moved by the world's own factor for that table
- * (worldRateFactor), so no two worlds open on the same college-going rate. A
- * completer holds a bachelor's, and an enrolled graduate who does not holds
- * some college, from the day normal time ends (collegeOf), which the jobs
+ * graduate: each graduate's pull to enroll is built from their own standing
+ * and their household's income fifth, and they enroll when it reaches their
+ * own seeded line; of those who enroll, the pull to complete a bachelor's is
+ * built the same way and multiplied by the web's factor for the college
+ * completion outcome, which is how the state's higher education line reaches
+ * a named graduate. The strengths are fitted parameter rows; no published
+ * share is stored or read. A completer holds a bachelor's, and an enrolled
+ * graduate who does not holds some college, from the day normal time ends
+ * (collegeOf), which the jobs
  * engine reads when it prices a hire.
  */
 import data from "./data/school/outcomes.json" with { type: "json" };
@@ -42,26 +44,22 @@ import { BUDGETS_MODULE_ID, budgetsOf, governments } from "./modules/budgets";
 import type { MoveRecord } from "./modules/counted-moves";
 import { COUNTED_MOVES_MODULE_ID, countedMoves } from "./counted-moves-reads";
 import { placeOutcome } from "./modules/outcome-web-reads";
-import { baseOf, carriedLink } from "./outcome-web-model";
+import { carriedLink, registerOpeningReader } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
+import { SeededRng } from "./kernel/rng";
 import { putOutputNumber } from "./output-numbers";
-import { SCHOOL_MODULE_ID, type SchoolMeasureRow } from "./school-measures";
+import {
+  SCHOOL_MEASURE,
+  SCHOOL_MODULE_ID,
+  type SchoolMeasureRow,
+} from "./school-measures";
 import type { CoreAPI, CoreState } from "./types";
-import { worldRateFactor } from "./world-base-rates";
+import {
+  openingPupilsPerTeacher,
+  publicShareOfChildren,
+} from "./private-tuition-reads";
 
 export type SchoolKind = "math" | "reading" | "graduation";
-
-/** The outcomes the engine decides (and, for spending, records), by name. */
-export const SCHOOL_MEASURE = {
-  math: "school.math-proficient-pct",
-  reading: "school.reading-proficient-pct",
-  graduation: "school.graduation-pct",
-  spending: "school.spending-per-student",
-  /** Of a graduating class, the share who enroll in college; the engine's own record, not an outcome the web keeps. */
-  enrollment: "school.college-enrollment-pct",
-  /** The web's college completion outcome: the engine multiplies each enrolled graduate's completion rate by its factor. */
-  college: "school.college-completion-pct",
-} as const;
 
 export interface Student {
   readonly id: string;
@@ -123,10 +121,10 @@ export interface SchoolGroupRow {
 /**
  * A graduate's college record, one for each senior who graduated: whether they
  * enrolled and, if so, whether they complete a bachelor's and the day they
- * hold the result from. The completion rate is the graduate's income fifth's
- * researched share, moved by the world's factor for it, times the web's factor
- * for the college completion outcome, read from the web month row
- * `webRecordId` the day it was decided.
+ * hold the result from. The completion rate is the share their own pull
+ * integrates to, the pull multiplied by the web's factor for the college
+ * completion outcome, read from the web month row `webRecordId` the day it was
+ * decided.
  */
 export interface CollegeRow {
   readonly id: string;
@@ -136,13 +134,13 @@ export interface CollegeRow {
   readonly date: string;
   readonly incomeFifth: number;
   readonly enrolled: boolean;
-  /** The enrollment share of the graduate's income fifth (0 to 1) that the ranking filled. */
+  /** The share (0 to 1) the graduate's own pull to enroll integrates to. */
   readonly enrollmentRate: number;
   /** Enrolled: whether they complete. */
   readonly completes: boolean;
-  /** Enrolled: the share of the graduate's income fifth who complete (0 to 1), the research's share times the web's factor. */
+  /** Enrolled: the share (0 to 1) their own pull to complete integrates to, the pull multiplied by the web's factor. */
   readonly completionRate?: number;
-  /** Enrolled: the same share before the web's factor. */
+  /** Enrolled: the same share with the pull before the web's factor. */
   readonly completionBaseRate?: number;
   /** Enrolled: the web's factor for the college completion outcome on the graduate's income fifth. */
   readonly factor?: number;
@@ -229,15 +227,21 @@ export function studentsByPlace(
     attended: number | undefined;
     movedIn: string | undefined;
   }[] = [];
+  const firstAge = api.parameter("openingSchoolAgeFirst");
+  const lastAge = api.parameter("openingSchoolAgeLast");
   for (const person of core.people.values()) {
     if (!person.alive || inactive.has(person.tier)) continue;
-    if (ageOn(person.birthDate, sept) !== age) continue;
+    const old = ageOn(person.birthDate, sept);
+    if (old < firstAge || old > lastAge) continue;
     const attended = attendance(person.id);
+    // The place's full students of every grade: a grade holds too few full
+    // people to stand for the counted ones (three seniors for a hundred).
     if (attended !== undefined)
       fullShares.set(person.placeId, [
         ...(fullShares.get(person.placeId) ?? []),
         attended,
       ]);
+    if (old !== age) continue;
     fullStudents.push({
       placeId: person.placeId,
       id: person.id,
@@ -249,13 +253,14 @@ export function studentsByPlace(
   }
   // stopgapId: SG-SCHOOL-counted-attendance (a counted student, and a full
   // one with no attendance record yet, attends as the same place's full
-  // students do on average; every day where none is recorded)
+  // students of every grade do on average; where none is recorded, as the
+  // world's full students do in a played spring)
   api.stopgap("SG-SCHOOL-counted-attendance");
   const meanAttendance = (placeId: string) => {
     const shares = fullShares.get(placeId);
     return shares?.length
       ? shares.reduce((n, v) => n + v, 0) / shares.length
-      : api.parameter("one");
+      : api.parameter("schoolAttendanceNoneRecorded");
   };
   for (const s of fullStudents)
     add(s.placeId, {
@@ -306,17 +311,78 @@ function gradientOf(kind: SchoolKind, fifth: number): number {
   return share * rows.eligible + (1 - share) * rows.notEligible;
 }
 
-/** A place's base for a measure: the latest web month's own base (its state's 2024 level), else the median of the places the research reports. */
-function baseFor(
+/** The pull strength's parameter for each kind of school outcome. */
+const PULL_PARAMETER: Readonly<Record<SchoolKind, string>> = {
+  math: "schoolMathPull",
+  reading: "schoolReadingPull",
+  graduation: "schoolGraduationPull",
+};
+
+/**
+ * One student's chance of clearing a kind's line, from their own standing
+ * (attendance and study traits): a fitted pull for a student of standing
+ * zero, moved on the log scale by their standing, as the college step's
+ * pulls are. No published share is stored or read.
+ */
+export function schoolPassShare(
+  api: CoreAPI,
+  kind: SchoolKind,
+  standing: number,
+): number {
+  const pull =
+    api.parameter(PULL_PARAMETER[kind]) *
+    Math.exp(api.parameter("schoolPassLogPerStanding") * standing);
+  return 1 - Math.exp(-pull);
+}
+
+/** A cohort's own share clearing a kind's line: each student's chance from their standing, weighted by the students each one stands for. */
+export function cohortShare(
+  api: CoreAPI,
+  kind: SchoolKind,
+  students: readonly Student[],
+): number | null {
+  let weight = 0,
+    share = 0;
+  for (const s of students) {
+    weight += s.weight;
+    share += s.weight * schoolPassShare(api, kind, s.standing);
+  }
+  return weight > 0 ? share / weight : null;
+}
+
+/** The school year a date falls in (it starts on September 1). */
+function schoolYearOf(date: string): number {
+  return (
+    Number(date.slice(0, "YYYY".length)) -
+    (date.slice("YYYY-".length) >= "09-01" ? 0 : 1)
+  );
+}
+
+/**
+ * A place's own percent of a school measure on a day, made by its students:
+ * the tested grade's cohort share from each student's standing, read by the
+ * outcome web as the measure's opening level. Null where the place has no
+ * student of the grade.
+ */
+export function placeSchoolShare(
   api: CoreAPI,
   placeId: string,
   measure: string,
-): { base: number; recordId: string | null } {
-  const record = placeOutcome(api, placeId, measure);
-  return record?.base !== undefined
-    ? { base: record.base, recordId: record.recordId }
-    : { base: baseOf(measure, "", api.state.seed).value, recordId: null };
+): number | null {
+  const kind = (Object.keys(SCHOOL_MEASURE) as SchoolKind[]).find(
+    (k) => SCHOOL_MEASURE[k] === measure,
+  );
+  if (!kind) return null;
+  const students = studentsByPlace(
+    api,
+    data.tested[kind],
+    schoolYearOf(api.state.date),
+    () => undefined,
+  ).get(placeId);
+  const share = students ? cohortShare(api, kind, students) : null;
+  return share === null ? null : share * 100;
 }
+registerOpeningReader("school", placeSchoolShare);
 
 /** The standard normal density at x. */
 const normalDensity = (x: number) =>
@@ -378,7 +444,7 @@ export function pupilTeacherRatio(
   return (
     (cohortPupils *
       data.classSize.gradesPerDistrict.value *
-      api.parameter("openingPublicSchoolShare")) /
+      publicShareOfChildren(api, placeId)) /
     teachers
   );
 }
@@ -416,7 +482,7 @@ export function districtTeachers(api: CoreAPI, placeId: string): number {
  */
 export function classSizeShiftSd(api: CoreAPI, ratio: number): number {
   const cs = data.classSize;
-  const fewer = api.parameter("openingPupilTeacherRatio") - ratio;
+  const fewer = openingPupilsPerTeacher(api, ratio) - ratio;
   return (
     (fewer / cs.contrastPupils.value) *
     (cs.firstGradePercentilePoints.value / cs.percentileSd.value) *
@@ -464,7 +530,9 @@ export function decideSchoolOutcome(
     // Only a place the web follows is decided here; the coarser places
     // around it have no conditions recorded to read.
     if (!placeOutcome(api, placeId, measure)) continue;
-    const { base, recordId } = baseFor(api, placeId, measure);
+    const recordId = placeOutcome(api, placeId, measure)?.recordId ?? null;
+    // The cohort's own level, from each student's standing (cohortShare).
+    const base = (cohortShare(api, kind, students) ?? 0) * 100;
     const total = students.reduce((n, s) => n + s.weight, 0);
     const byFifth = new Map<number, Student[]>();
     for (const s of students) {
@@ -580,7 +648,7 @@ export function decideSchoolOutcome(
       date,
       measure,
       // A cohort too small to measure reads the place's expected rate (its
-      // base times the web's factors), never a count of none passing.
+      // own level times the web's factors), never a count of none passing.
       value: total
         ? ((total < api.parameter("schoolMeasureMinimumStudents")
             ? expectedAll
@@ -601,68 +669,54 @@ export function decideSchoolOutcome(
   return written;
 }
 
-/** One income fifth's students spent down in order of standing against an owed share, the fraction left over carried to next year. */
-function clearByStanding(
+/**
+ * A graduate's pull toward one college step, from what the world records of
+ * them: the strength for a graduate of standing zero in the lowest income
+ * fifth, moved on the log scale by their own standing (attendance and study
+ * traits) and their household's income fifth. Fitted strengths; no published
+ * share is stored or read.
+ */
+export function collegePull(
   api: CoreAPI,
-  carryId: string,
-  list: Student[],
-  expected: number,
-): { cleared: boolean[]; passed: number } {
-  const carry = table(api, "carry");
-  let owed =
-    ((carry.get(carryId) as unknown as { owed: number } | undefined)?.owed ??
-      0) + expected;
-  list.sort((a, b) => b.standing - a.standing || (a.id < b.id ? -1 : 1));
-  const cleared = clearsInOrder(
-    list.map((s) => s.weight),
-    owed,
+  step: "Enrollment" | "Completion",
+  student: Student,
+): number {
+  const p = (key: string) => api.parameter(`college${step}${key}`);
+  return (
+    p("Pull") *
+    Math.exp(
+      p("LogPerStanding") * student.standing +
+        p("LogPerIncomeFifth") * student.fifth,
+    )
   );
-  let passed = 0;
-  for (const [at, s] of list.entries())
-    if (cleared[at]) {
-      owed -= s.weight;
-      passed += s.weight;
-    }
-  carry.put({ id: carryId, owed } as never);
-  return { cleared, passed };
 }
 
-const groupByFifth = (students: readonly Student[]) => {
-  const groups = new Map<number, Student[]>();
-  for (const s of students) {
-    const list = groups.get(s.fifth);
-    if (list) list.push(s);
-    else groups.set(s.fifth, [s]);
-  }
-  return groups;
-};
-
-const weightOf = (list: readonly Student[]) =>
-  list.reduce((n, s) => n + s.weight, 0);
-
-/** How likely a graduate of this income fifth is to enroll in college, before scaling to the class. */
-function enrollmentGradient(fifth: number): number {
-  const values = data.college.enrollment.gradientByIncomeFifth.values;
-  return values[fifth] ?? values[Math.floor(values.length / 2)]!;
-}
-
-/** How likely an enrolled graduate of this income fifth is to complete, before scaling to the enrolled: the Pell-eligible and not-eligible rates, mixed by the fifth's eligible share. */
-function completionGradient(fifth: number): number {
-  const rows = data.college.completion.gradient;
-  const share = data.gradient.eligibleShareByIncomeFifth[fifth] ?? 0;
-  return share * rows.eligible + (1 - share) * rows.notEligible;
-}
+/** A graduate's own seeded line for a college step: the pull that must build before it happens (a unit exponential). */
+const collegeLine = (
+  api: CoreAPI,
+  step: string,
+  personId: string,
+  startYear: number,
+) =>
+  -Math.log(
+    1 -
+      new SeededRng(api.state.seed)
+        .fork(`college-${step}:${personId}:${startYear}`)
+        .next(),
+  );
 
 /**
  * The college step of one place's graduating class, on the day graduation is
- * decided. Enrollment first: the national immediate enrollment share, spread
- * over the income fifths by the researched gradient so the class's mean is
- * that share, filled from the top of each fifth by standing. Then, among those
- * who enrolled, completion: the six-year completion share spread the same way
- * and multiplied by the web's factor for the college completion outcome on the
- * fifth, so a larger higher education line raises each enrolled graduate's
- * rate (higher-education-spending-to-college-completion). A counted graduate
- * stands for their household's weight in both. There is no roll.
+ * decided. Each graduate's pull to enroll is built from their own standing
+ * and their household's income fifth; they enroll when it reaches their own
+ * seeded line. Of those who enroll, the pull to complete a bachelor's is
+ * built the same way and multiplied by the web's factor for the college
+ * completion outcome on their fifth, so a larger higher education line raises
+ * each enrolled graduate's pull
+ * (higher-education-spending-to-college-completion). A counted graduate's own
+ * record follows their own line, and the class's counts take the share of
+ * the students they stand for that the pull integrates to (one less e to the
+ * minus pull). There is no roll and no quota.
  */
 function decideCollege(
   api: CoreAPI,
@@ -671,115 +725,85 @@ function decideCollege(
   startYear: number,
 ): void {
   if (!graduates.length) return;
-  // stopgapId: SG-SCHOOL-college-decided-at-graduation (enrollment and completion are both decided on the senior year's last day at the NCES national shares, not year by year in college; every completer holds the degree at normal time)
+  // stopgapId: SG-SCHOOL-college-decided-at-graduation (enrollment and completion are both decided on the senior year's last day, not year by year in college; every completer holds the degree at normal time)
   api.stopgap(data.stopgaps.collegeDecidedAtGraduation);
   // stopgapId: SG-SCHOOL-college-stock-ledger (the share of adults with a degree stays the outcome web's ledger; the degrees decided here are its yearly flow and are not yet summed into it)
   api.stopgap(data.stopgaps.collegeStockLedger);
   const date = api.state.date;
-  const { enrollment, completion } = data.college;
   const classMeasureId = `${placeId}:${SCHOOL_MEASURE.college}:${startYear}`;
-  // The NCES shares are the center; this world's own factor moves each once.
-  const worldEnrollment = worldRateFactor(api.state.seed, "collegeEnrollment");
-  const worldCompletion = worldRateFactor(api.state.seed, "collegeCompletion");
-  // Enrollment, from the whole graduating class.
-  const classWeight = weightOf(graduates);
-  const classFifths = groupByFifth(graduates);
-  let enrollNorm = 0;
-  for (const [fifth, list] of classFifths)
-    enrollNorm += (weightOf(list) / classWeight) * enrollmentGradient(fifth);
-  const enrolled: Student[] = [];
-  const enrollRate = new Map<number, number>();
-  for (const fifth of [...classFifths.keys()].sort((a, b) => a - b)) {
-    const list = classFifths.get(fifth)!;
-    const weight = weightOf(list);
-    const share = Math.min(
-      1,
-      (enrollment.share.value / 100) *
-        worldEnrollment *
-        (enrollmentGradient(fifth) / enrollNorm),
-    );
-    enrollRate.set(fifth, share);
-    const { cleared, passed } = clearByStanding(
-      api,
-      `${placeId}:${SCHOOL_MEASURE.enrollment}:${fifth}`,
-      list,
-      share * weight,
-    );
-    for (const [at, s] of list.entries()) if (cleared[at]) enrolled.push(s);
-    table(api, "groups").put({
-      id: `${placeId}:${SCHOOL_MEASURE.enrollment}:${startYear}:${fifth}`,
-      placeId,
-      measure: SCHOOL_MEASURE.enrollment,
-      startYear,
-      incomeFifth: fifth,
-      students: weight,
-      passed,
-      expected: share * weight,
-      factor: 1,
-    } satisfies SchoolGroupRow as never);
-  }
-  // Completion, from those who enrolled: the web's factor is read here, for
-  // each fifth, the moment the engine decides it.
-  const enrolledWeight = weightOf(enrolled);
-  const enrolledFifths = groupByFifth(enrolled);
-  let completeNorm = 0;
-  for (const [fifth, list] of enrolledFifths)
-    completeNorm +=
-      (weightOf(list) / enrolledWeight) * completionGradient(fifth);
-  const decided = new Map<
-    string,
-    {
-      completes: boolean;
-      baseRate: number;
-      rate: number;
-      factor: number;
-      webRecordId: string | null;
-    }
-  >();
-  for (const fifth of [...enrolledFifths.keys()].sort((a, b) => a - b)) {
-    const list = enrolledFifths.get(fifth)!;
-    const weight = weightOf(list);
-    const reach = webReach(api, placeId, SCHOOL_MEASURE.college, {
-      incomeFifth: fifth,
-    });
-    const baseRate = Math.min(
-      1,
-      (completion.share.value / 100) *
-        worldCompletion *
-        (completionGradient(fifth) / completeNorm),
-    );
-    const rate = Math.min(1, baseRate * reach.factor);
-    const { cleared, passed } = clearByStanding(
-      api,
-      `${placeId}:${SCHOOL_MEASURE.college}:${fifth}`,
-      list,
-      rate * weight,
-    );
-    for (const [at, s] of list.entries())
-      decided.set(s.id, {
-        completes: cleared[at]!,
-        baseRate,
-        rate,
-        factor: reach.factor,
-        webRecordId: reach.recordId,
+  // The web's factor is read for each fifth the moment the engine decides.
+  const reaches = new Map<number, ReturnType<typeof webReach>>();
+  const reachOf = (fifth: number) => {
+    let reach = reaches.get(fifth);
+    if (!reach) {
+      reach = webReach(api, placeId, SCHOOL_MEASURE.college, {
+        incomeFifth: fifth,
       });
-    table(api, "groups").put({
-      id: `${classMeasureId}:${fifth}`,
-      placeId,
-      measure: SCHOOL_MEASURE.college,
-      startYear,
-      incomeFifth: fifth,
-      students: weight,
-      passed,
-      expected: rate * weight,
-      factor: reach.factor,
-    } satisfies SchoolGroupRow as never);
-  }
-  // Every graduate keeps their college record: the enrollment they were ranked
-  // for and, if they enrolled, the completion decided for them.
+      reaches.set(fifth, reach);
+    }
+    return reach;
+  };
+  type Tally = {
+    students: number;
+    passed: number;
+    expected: number;
+    factor: number;
+  };
+  const enrollTally = new Map<number, Tally>();
+  const completeTally = new Map<number, Tally>();
+  const add = (
+    tally: Map<number, Tally>,
+    fifth: number,
+    students: number,
+    passed: number,
+    expected: number,
+    factor: number,
+  ) => {
+    const row = tally.get(fifth) ?? {
+      students: 0,
+      passed: 0,
+      expected: 0,
+      factor,
+    };
+    row.students += students;
+    row.passed += passed;
+    row.expected += expected;
+    tally.set(fifth, row);
+  };
   const endsOn = `${startYear + 1 + data.college.yearsToDegree.value}-${data.college.awardDay.value}`;
   for (const s of graduates) {
-    const done = decided.get(s.id);
+    const enrollPull = collegePull(api, "Enrollment", s);
+    const enrollRate = 1 - Math.exp(-enrollPull);
+    const enrolled = collegeLine(api, "enroll", s.id, startYear) <= enrollPull;
+    add(
+      enrollTally,
+      s.fifth,
+      s.weight,
+      s.full ? (enrolled ? 1 : 0) : s.weight * enrollRate,
+      s.weight * enrollRate,
+      1,
+    );
+    const reach = reachOf(s.fifth);
+    const completePull = collegePull(api, "Completion", s);
+    const baseRate = 1 - Math.exp(-completePull);
+    const rate = 1 - Math.exp(-completePull * reach.factor);
+    const completes =
+      enrolled &&
+      collegeLine(api, "complete", s.id, startYear) <=
+        completePull * reach.factor;
+    // The enrolled students the graduate stands for: themself if they
+    // enrolled, or their weight's integrated share.
+    const enrolledWeight = s.full ? (enrolled ? 1 : 0) : s.weight * enrollRate;
+    add(
+      completeTally,
+      s.fifth,
+      enrolledWeight,
+      s.full ? (completes ? 1 : 0) : enrolledWeight * rate,
+      enrolledWeight * rate,
+      reach.factor,
+    );
+    // Every graduate keeps their college record: whether they enrolled and,
+    // if they did, the completion decided for them.
     table(api, "college").put({
       id: `${SCHOOL_MEASURE.college}:${s.id}:${startYear}`,
       personId: s.id,
@@ -787,22 +811,41 @@ function decideCollege(
       startYear,
       date,
       incomeFifth: s.fifth,
-      enrolled: !!done,
-      enrollmentRate: enrollRate.get(s.fifth) ?? 0,
-      completes: done?.completes ?? false,
-      ...(done
+      enrolled,
+      enrollmentRate: enrollRate,
+      completes,
+      ...(enrolled
         ? {
-            completionRate: done.rate,
-            completionBaseRate: done.baseRate,
-            factor: done.factor,
-            webRecordId: done.webRecordId,
+            completionRate: rate,
+            completionBaseRate: baseRate,
+            factor: reach.factor,
+            webRecordId: reach.recordId,
+            endsOn,
           }
         : {}),
-      ...(done ? { endsOn } : {}),
       ...(s.full ? {} : { weight: s.weight }),
       measureId: classMeasureId,
     } satisfies CollegeRow as never);
   }
+  for (const [fifth, row] of enrollTally)
+    table(api, "groups").put({
+      id: `${placeId}:${SCHOOL_MEASURE.enrollment}:${startYear}:${fifth}`,
+      placeId,
+      measure: SCHOOL_MEASURE.enrollment,
+      startYear,
+      incomeFifth: fifth,
+      ...row,
+    } satisfies SchoolGroupRow as never);
+  for (const [fifth, row] of completeTally)
+    if (row.students > 0)
+      table(api, "groups").put({
+        id: `${classMeasureId}:${fifth}`,
+        placeId,
+        measure: SCHOOL_MEASURE.college,
+        startYear,
+        incomeFifth: fifth,
+        ...row,
+      } satisfies SchoolGroupRow as never);
 }
 
 /**

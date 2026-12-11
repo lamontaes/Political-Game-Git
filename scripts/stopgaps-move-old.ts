@@ -9,10 +9,7 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import {
-  readStopgapFolder,
-  writeStopgapFolder,
-} from "../src/core2/stopgaps-folder";
+import { readStopgapFolder, writeStopgapFolder } from "./core2/stopgaps-folder";
 
 type Row = { id: string } & Record<string, unknown>;
 const OLD = "src/core2/data/stopgaps.json";

@@ -3,7 +3,6 @@ import dataJson from "./data/business-books.json" with { type: "json" };
 import { PARAMETERS, parameter, type Parameter } from "./parameters";
 import { COUNTRY_SECTORS, type CountrySector } from "./country-model";
 import type { Source } from "./types";
-import { worldLevel, worldRate } from "./world-draw";
 
 /** Pure estimates and funding plans. No transfer, opening receipt, or job mutation. */
 export interface BusinessKind {
@@ -64,8 +63,6 @@ export const DEFAULT_BUSINESS_BOOKS_DATA: BusinessBooksData = dataJson;
 export interface BusinessBooksOptions {
   data?: BusinessBooksData;
   parameters?: Readonly<Record<string, Parameter>>;
-  /** The world's seed: the industry ratios a book reads are this world's own (see `worldBookRatio`). */
-  seed?: string;
 }
 
 /** The three IRS ratios a kind of business carries. */
@@ -76,8 +73,13 @@ const RATIO_PARAMETER: Readonly<Record<BookRatio, keyof BusinessKind>> = {
   salesCostShare: "salesCostShareParameter",
 };
 
-/** The IRS aggregate ratio as published (tax year 2022): calibration for the world's draw and its checks, never read by play. */
-export function publishedBookRatio(
+/**
+ * How a kind of business's sales split into pay, other costs and what is left: the IRS aggregate
+ * ratio for its industry (tax year 2022), read as a relationship and never as a dollar level
+ * (owner, Dec 7, 2026: "Real data was only calibration for the math and relationships"). The
+ * dollars a book holds are the world's own: its pay sets its sales through this ratio.
+ */
+export function bookRatio(
   kind: BusinessKind,
   which: BookRatio,
   p: (key: string) => number,
@@ -85,37 +87,12 @@ export function publishedBookRatio(
   return p(kind[RATIO_PARAMETER[which]] as string);
 }
 
-/**
- * This world's ratio for a kind of business: the published aggregate moved
- * by the world's own draw (owner, Oct 27: realistic, not real). Margin and
- * pay share move as levels; the sales-sensitive cost share stays between 0
- * and 1. Every business of a kind in one world reads the same ratio.
- */
-export function worldBookRatio(
-  seed: string,
-  kind: BusinessKind,
-  which: BookRatio,
-  p: (key: string) => number,
-): number {
-  const published = publishedBookRatio(kind, which, p),
-    key = `books-world:${kind.id}:${which}`,
-    spread = "businessWorldBooksSpreadShare";
-  return which === "salesCostShare"
-    ? worldRate(published, seed, key, spread)
-    : worldLevel(published, seed, key, spread);
-}
-
 function settings(options: BusinessBooksOptions) {
   const data = options.data ?? DEFAULT_BUSINESS_BOOKS_DATA;
   const registry = options.parameters ?? PARAMETERS;
   const p = (key: string) => parameter(key, registry);
-  const ratio = (kind: BusinessKind, which: BookRatio) => {
-    if (options.seed === undefined)
-      throw new Error(
-        "Business ratios are read for a world: pass its seed in the options.",
-      );
-    return worldBookRatio(options.seed, kind, which, p);
-  };
+  const ratio = (kind: BusinessKind, which: BookRatio) =>
+    bookRatio(kind, which, p);
   return { data, p, ratio };
 }
 

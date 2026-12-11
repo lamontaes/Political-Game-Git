@@ -12,7 +12,7 @@ import { historyOf } from "../core2/past";
 import type { GovernmentLevel } from "../core2/government-level";
 import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
 import { moneySince, watchMoney } from "./dev-money-watch";
-import { ownUpkeep, reserveHours } from "../core2/free-block";
+import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
@@ -40,7 +40,12 @@ import {
   LAWS_MODULE_ID,
   reachOn,
 } from "../core2/modules/laws";
-import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
+import {
+  inForceOn,
+  inTownChain,
+  LAW_SERIES,
+  lawRowIsLater,
+} from "../core2/laws-in-force";
 import type { LawRowInput } from "../core2/laws-in-force";
 import { POLICY_QUESTIONS } from "../core2/modules/laws";
 import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
@@ -127,7 +132,6 @@ import { isDemoted, residentsRuntime } from "../core2/modules/residents";
 import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
 import { fileForOffice, joinPartyAs } from "./government";
 import { partiesHere, partyTie } from "../core2/elections-reads";
-import { leaveJobAs } from "./openings";
 import {
   beginSeriousIllness,
   COVERAGE_MODULE_ID,
@@ -144,8 +148,6 @@ import { budgetView } from "./budget";
 import { decisionPanels, type WhyPanel } from "./dev-why";
 import { traceNode, type TraceNode } from "./dev-trace";
 import { newsItems } from "./calendar";
-import { personWorkOf } from "../core2/person-work";
-import { CIRCUMSTANCES } from "../director/circumstance";
 import { causeMatches, SITUATION_LIBRARY } from "../director/scheduling";
 import {
   allLawRows,
@@ -178,11 +180,7 @@ export type RunEvent = keyof typeof RUN_EVENTS;
 /** The way a dev control brings about a cause record kind through the game's own code. */
 const SCENE_RECIPES: Readonly<Record<string, string>> = {
   "life.death": "death",
-  "work.job-lost": "layoff",
   "health.serious-illness": "illness",
-  // A job the player leaves by their own press (the last day at work): the
-  // moment's label, since the job record also causes a first meeting.
-  "money:job-left": "quit",
   // An offer comes only to a player who applied (owner, Nov 16): apply for the
   // town's openings each day, the Openings screen's own call, until one calls.
   "job-offered": "apply",
@@ -403,6 +401,27 @@ const BILL_CATALOG_SERIES: readonly string[] = (
         : policy.kind === "policy-question" && policy.question
           ? [policy.question]
           : [],
+    ),
+  ),
+);
+
+/** Each law amount's unit as the bill catalog writes it: a world whose century left a law unset still knows its unit. */
+const BILL_CATALOG_UNITS: ReadonlyMap<string, string> = new Map(
+  (
+    billCatalogData as unknown as {
+      subjects: {
+        topics: {
+          policies: { kind: string; series?: string; unit?: string }[];
+        }[];
+      }[];
+    }
+  ).subjects.flatMap((subject) =>
+    subject.topics.flatMap((topic) =>
+      topic.policies.flatMap((policy) =>
+        policy.kind === "law-amount" && policy.series && policy.unit
+          ? [[policy.series, policy.unit] as const]
+          : [],
+      ),
     ),
   ),
 );
@@ -687,6 +706,7 @@ export class DevMode {
       (
         storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
+      BILL_CATALOG_UNITS.get(input.series) ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
     const measureId = `${DEV_MODE}-${this.sequence + 1}`;
@@ -729,7 +749,7 @@ export class DevMode {
   private replacedBy(row: LawRowInput): LawRowInput[] {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
-    return (
+    const inForce = (
       storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
@@ -737,6 +757,19 @@ export class DevMode {
         other.jurisdiction === row.jurisdiction &&
         other.level === row.level &&
         inForceOn(other, before),
+    );
+    // A later act replaces an older one without ending it, so only the row
+    // each tier actually read the day before is the one this row took over.
+    const tierOf = (other: LawRowInput): string =>
+      `${other.tier ?? ""}|${JSON.stringify(other.terms?.counties ?? null)}`;
+    return inForce.filter(
+      (other) =>
+        !inForce.some(
+          (later) =>
+            later !== other &&
+            tierOf(later) === tierOf(other) &&
+            lawRowIsLater(later, other),
+        ),
     );
   }
 
@@ -1218,7 +1251,8 @@ export class DevMode {
         input.unit ??
           (
             storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
-          ).find((row) => row.unit)?.unit,
+          ).find((row) => row.unit)?.unit ??
+          BILL_CATALOG_UNITS.get(series),
         value,
       );
       // A policy question (a yes or no the law answers) is a section of its own kind.
@@ -1487,24 +1521,6 @@ export class DevMode {
    * record of why, the work.job-lost event, the state claim and the news follow as for any layoff. A
    * worker who played today's day is let go the next day, which this says.
    */
-  /**
-   * The player leaves their job by their own press, the game's own call (`leaveJobAs`, the same as
-   * the Leave work control): the jobs engine ends it as a job left, never lost, and the household,
-   * the coworkers' farewell and the Journal read it so.
-   */
-  forceQuit(personId: string) {
-    const person = personOrFillIn(this.core, personId);
-    if (!person) throw new Error("No such person.");
-    const jobId = person.jobId;
-    if (!jobId) throw new Error("They have no job to leave.");
-    const out = leaveJobAs(this.core, personId);
-    if (!out.left) throw new Error(`The job stays: ${out.why}.`);
-    return {
-      mark: this.mark("quit", [personId], { personId, jobId }),
-      quit: out,
-    };
-  }
-
   forceLayoff(personId: string) {
     const person = personOrFillIn(this.core, personId);
     if (!person) throw new Error("No such person.");
@@ -1553,7 +1569,7 @@ export class DevMode {
           : [];
       });
       const causeRecords = [...new Set([...tagged, ...matched])];
-      // `death`, `illness` and `layoff` bring the cause about through an engine's own function; `wait`
+      // `death` and `illness` bring the cause about through an engine's own function; `wait`
       // runs the world until an engine writes the record naming the player; `moment` runs it until the
       // director's own ledger holds a moment that `causeMatches` reads as one of the type's causes.
       const recipe =
@@ -1846,64 +1862,12 @@ export class DevMode {
           (id) => id !== player.id && this.core.people.get(id)?.alive,
         )
       : [];
-    // A call from someone who lives apart (a circumstance row whose counterpart is apart, such as a
-    // friend who lost their job that day) comes from the player's circle outside their home: with no one
-    // picked, dev mode lays off the first such person who works and can be laid off today, through the
-    // jobs engine's own call.
-    const fromApart =
-      scene.recipe === "layoff" &&
-      !input.forId &&
-      !input.personId &&
-      CIRCUMSTANCES.rows.some(
-        (row) =>
-          row.typeKey === input.typeKey && row.receive?.counterpart === "apart",
-      );
-    if (fromApart && player) {
-      const apart = circle
-        .filter((id) => {
-          const other = this.core.people.get(id);
-          const job = other?.jobId
-            ? this.core.jobs.get(other.jobId)
-            : undefined;
-          // A job, not an office's own seat: no one is laid off from an office they were elected to.
-          return (
-            other?.householdId !== player.householdId &&
-            !!job &&
-            job.endsAt === undefined &&
-            personWorkOf(this.core, id).job !== null
-          );
-        })
-        .sort();
-      const refused: string[] = [];
-      for (const id of apart) {
-        try {
-          return {
-            ...this.forceLayoff(id),
-            recipe: scene.recipe,
-            personId: id,
-            causeRecords: scene.causeRecords,
-          };
-        } catch (error) {
-          refused.push((error as Error).message);
-        }
-      }
-      throw new Error(
-        `No one the player knows in another home can be laid off today${refused.length ? ` (${[...new Set(refused)].join("; ")})` : ""}.`,
-      );
-    }
-    // A layoff is the player's own where they have a job, else a worker in their circle's.
     const personId =
       (scene.recipe === "death" ? input.mournedId : input.forId) ??
       input.personId ??
-      // The player leaves their own job.
-      (scene.recipe === "quit" ? player?.id : undefined) ??
-      (scene.recipe === "layoff"
-        ? [player?.id, ...circle].find(
-            (id) => id && this.core.people.get(id)?.jobId,
-          )
-        : scene.recipe === "illness"
-          ? this.illFor(input.typeKey, player)
-          : circle[0]);
+      (scene.recipe === "illness"
+        ? this.illFor(input.typeKey, player)
+        : circle[0]);
     if (!personId)
       throw new Error("No one in the player's circle to bring it about for.");
     // A death is heard by the one it is for, who has to know the person who dies.
@@ -1917,12 +1881,7 @@ export class DevMode {
       )
         throw new Error("They would not hear of it: they do not know them.");
     }
-    const out =
-      scene.recipe === "layoff"
-        ? this.forceLayoff(personId)
-        : scene.recipe === "quit"
-          ? this.forceQuit(personId)
-          : this.forceIllness(personId);
+    const out = this.forceIllness(personId);
     // An illness is the player's own where the type is about them, or one at home's where the type is
     // about the one who comes to them (a care visit), so the scene follows from it.
     return reached({

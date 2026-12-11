@@ -9,6 +9,7 @@ import { coreAPI } from "../core2/state";
 import { townSeats } from "../core2/modules/offices";
 import { ageOnDate } from "../core2/kernel/dates";
 import { jobTitleByKind } from "../core2/person-work";
+import { monthName } from "../english/plain-words.mjs";
 import { sayableJobTitle } from "../english/said-as";
 import { withArticle } from "../english/journal-words";
 import { employerWords } from "../director/words";
@@ -246,14 +247,7 @@ export function loadingTelling(
   }
   const home = corePlaceByJurisdictionId(person.placeId as never);
   put("start-year", yearOf(core.date), person.householdId);
-  put(
-    "start-month",
-    new Date(`${core.date}T00:00:00Z`).toLocaleDateString("en-US", {
-      month: "long",
-      timeZone: "UTC",
-    }),
-    person.householdId,
-  );
+  put("start-month", monthName(core.date), person.householdId);
   if (home) {
     put("place", spoken(home), person.householdId);
     if (home.withinName)
@@ -274,7 +268,7 @@ export function loadingTelling(
  * The party in the White House on a day, and whether it had held it a term or
  * more before that (the party's straight terms, never said as a count), from
  * the nation's history: the presidency whose term spans the day. Nothing where
- * the world ran no century ("today" history) or the day falls outside it.
+ * the day falls outside the century.
  */
 function presidencyParty(
   core: CoreState,

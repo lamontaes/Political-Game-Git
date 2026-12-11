@@ -32,7 +32,7 @@ import { writeFileSync } from "node:fs";
 import arcJson from "../../src/director/data/arc-variants.json" with { type: "json" };
 import purposeJson from "../../src/director/data/purpose-arcs.json" with { type: "json" };
 import { verdictId } from "../../src/english/judged";
-import type { RulePiece } from "../../src/english/line-rules";
+import type { RulePiece } from "../english/line-rules";
 import { readBankPieces, readRules } from "./run-rules";
 import { readStore, storeName } from "./verdicts";
 
@@ -55,7 +55,6 @@ export const SCENE_FLOORS: Readonly<Record<SceneGroup, number>> = {
 export const SCENE_GROUPS: Readonly<Record<string, SceneGroup>> = {
   "bribe-offer": "corruption",
   "bribe-pressed": "corruption",
-  "favor-job": "corruption",
   "ask-vote": "legislating",
   "section-bargain": "legislating",
   "carry-bill": "legislating",

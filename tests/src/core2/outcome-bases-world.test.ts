@@ -1,62 +1,68 @@
 /**
- * Each world's outcome levels (owner, Oct 27: "realistic not real... it goes
- * for every statistic unless it is in law"): every kept outcome in every one
- * of the 56 places opens on its own level, drawn from the world's seed around
- * the published one; a rate in law and an index that starts at 100 keep theirs.
+ * Each kept outcome opens at what the world makes it (owner, Dec 7: "no real
+ * figures in my game. Every number comes from the world's own simulation"):
+ * an engine's own record where one is kept, an index of 100 at the place's
+ * own opening where none is, zero for a level that counts only what its
+ * causes add, the school engine's own cohort share, or the death-cause
+ * engine's own hazard. No published level is a value the world plays.
  */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import bases from "../../../data/research/outcome-web/place-outcome-bases-2024.json" with { type: "json" };
 import local from "../../../src/core2/data/outcome-web/outcome-web.json" with { type: "json" };
+import { deathCauseRate } from "../../../src/core2/death-cause";
 import {
   KEPT_OUTCOMES,
-  baseOf,
-  publishedBaseOf,
+  keptDeathCauses,
+  openingOf,
+  scaleOf,
 } from "../../../src/core2/outcome-web-model";
-import { placeStateKeys } from "../../../src/core2/places";
 
-const LAW = new Set(local.worldBases.lawMeasures);
-const kept = local.keptOutcomes as Record<string, { scale?: string }>;
-const units = bases.measures as Record<string, { unit: string }>;
-const fixed = (measure: string) =>
-  LAW.has(measure) ||
-  kept[measure]?.scale === "index" ||
-  (units[measure]?.unit.startsWith("index") ?? false);
+const OPENINGS = new Set([
+  "engine",
+  "own-record",
+  "homeless-per-10k",
+  "renter-share",
+  "labor-group",
+  "median-hourly",
+  "index",
+  "zero",
+  "school",
+  "death-cause",
+]);
 
-describe("each world's outcome levels", () => {
-  const keys = placeStateKeys();
-  it("opens every non-law outcome in all 56 places off the published level and off another world's", () => {
-    expect(keys).toHaveLength(56);
-    let checked = 0;
-    for (const measure of KEPT_OUTCOMES)
-      for (const key of keys) {
-        const real = publishedBaseOf(measure, key).value;
-        const a = baseOf(measure, key, "world-a").value;
-        const b = baseOf(measure, key, "world-b").value;
-        if (fixed(measure)) {
-          expect(a, `${measure} ${key}`).toBe(real);
-          continue;
-        }
-        checked += 1;
-        if (real !== 0) {
-          expect(a, `${measure} ${key}`).not.toBe(real);
-          expect(a, `${measure} ${key}`).not.toBe(b);
-        }
-        // Within the spread of the published level.
-        expect(Math.abs(a - real), `${measure} ${key}`).toBeLessThanOrEqual(
-          Math.abs(real) * local.worldBases.spreadShare.value + 1e-9,
-        );
-      }
-    expect(checked).toBeGreaterThan(56 * 40);
+describe("each kept outcome's opening level", () => {
+  it("names how the world makes it, and carries no number of its own", () => {
+    expect(KEPT_OUTCOMES.length).toBeGreaterThan(0);
+    for (const measure of KEPT_OUTCOMES) {
+      const opening = openingOf(measure);
+      expect(OPENINGS.has(String(opening)), measure).toBe(true);
+      const row = (local.keptOutcomes as Record<string, object>)[measure]!;
+      for (const key of ["national", "places", "value", "source"])
+        expect(key in row, `${measure} ${key}`).toBe(false);
+      if (opening === "index") expect(scaleOf(measure), measure).toBe("index");
+      if (opening === "zero") expect(scaleOf(measure), measure).toBe("level");
+    }
   });
-  it("keeps a percent between 0 and 100 and draws the same level again from the same seed", () => {
-    for (const measure of KEPT_OUTCOMES)
-      for (const key of keys) {
-        const a = baseOf(measure, key, "world-a").value;
-        expect(a, `${measure} ${key}`).toBe(
-          baseOf(measure, key, "world-a").value,
-        );
-        if (kept[measure]?.scale === "share")
-          expect(a >= 0 && a <= 100, `${measure} ${key}`).toBe(true);
-      }
+  it("keeps no table of published levels", () => {
+    expect(
+      existsSync(
+        new URL(
+          "../../../data/research/outcome-web/place-outcome-bases-2024.json",
+          import.meta.url,
+        ),
+      ),
+    ).toBe(false);
+  });
+  it("opens the youth firearm rates at the death-cause engine's own hazard, firearm deaths above firearm suicides", () => {
+    const deaths = "health.youth-firearm-deaths";
+    const suicides = "health.youth-firearm-suicide";
+    for (const measure of [deaths, suicides]) {
+      expect(openingOf(measure), measure).toBe("death-cause");
+      expect(keptDeathCauses(measure), measure).not.toBeNull();
+      expect(deathCauseRate(measure), measure).toBeGreaterThan(0);
+      expect(Number.isFinite(deathCauseRate(measure)), measure).toBe(true);
+    }
+    expect(deathCauseRate(deaths)).toBeGreaterThan(deathCauseRate(suicides));
+    expect(deathCauseRate("school.math-proficient-pct")).toBe(0);
   });
 });

@@ -2,7 +2,7 @@
  * Day one's President is the century's (owner, Nov 17, 2026, CTO line 6935086070 on #9747: "History
  * is pure simulation from 1925 ... Day one is whatever that history produced"; "the 2024 result
  * doesn't matter"). The century runs every presidential election from 1928 on the one count, and
- * the offices engine seats its 2024 winner; under the world setting "today" the real record holds.
+ * the offices engine seats its 2024 winner.
  * Every world is a drawn place (skill drawn-place-tests); each assertion names it and its seed.
  */
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ import {
 import {
   centuryOf,
   centuryPresidency,
-  setHistoryMode,
+  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { presidentElection } from "../../../src/core2/modules/national-opinion";
@@ -144,22 +144,6 @@ describe("the century elects day one's President", () => {
     );
   });
 
-  it('keeps today\'s real record under the world setting "today"', () => {
-    setBookkeeping(false);
-    const place = drawPlace(`${RUN}:today`, "history-president");
-    const where = `${place.name} (${place.key}), world seed ${place.seed}`;
-    const world = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-      settings: { history: "today" },
-    });
-    expect(centuryPresidency(place.seed, gameStartDate()), where).toBe(
-      undefined,
-    );
-    // data/research/offices/federal-executive-2026.json: the real office's party.
-    expect(presidentTerms(world).serving?.party, where).toBe("Republican");
-  }, 120_000);
-
   it("re-elects a sitting President more often than not across drawn worlds", () => {
     // About 15 of the 21 sitting Presidents who ran since 1900 won. With experience counted
     // for the challenger, a President's incumbency lost to it every time, and worlds
@@ -170,7 +154,7 @@ describe("the century elects day one's President", () => {
     for (let i = 0; i < 16; i += 1) {
       const place = drawPlace(`${RUN}:sitting:${i}`, "history-president");
       named.push(`${place.name} (${place.key}), world seed ${place.seed}`);
-      setHistoryMode(place.seed, "century", gameStartDate());
+      setCenturyOpening(place.seed, gameStartDate());
       const terms = centuryOf(place.seed, gameStartDate()).presidencies;
       for (let j = 1; j < terms.length; j += 1)
         if (terms[j]!.incumbentRan) {
@@ -192,7 +176,7 @@ describe("the century elects day one's President", () => {
     let close = 0;
     for (let i = 0; i < 24; i += 1) {
       const place = drawPlace(`${RUN}:contested:${i}`, "history-president");
-      setHistoryMode(place.seed, "century", gameStartDate());
+      setCenturyOpening(place.seed, gameStartDate());
       const last = centuryOf(place.seed, gameStartDate()).presidencies.at(-1)!;
       if (Math.abs(last.republicanShare - 0.5) > 0.02) continue;
       close += 1;

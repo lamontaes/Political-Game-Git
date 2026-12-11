@@ -1,10 +1,5 @@
 import { tagEngineText } from "./runtime-text-origin";
 import { calibratedVariants, type CalibrationTable } from "./calibration";
-import {
-  heldByGrades,
-  PART_GRADES,
-  type PartGradeLedger,
-} from "./english-grades";
 import type { EntityId } from "../core2/kernel/brands";
 
 /** The lines of a relationship a speaker reads the listener on. */
@@ -169,8 +164,6 @@ export interface CompositionContext {
    * recorded means none earned.
    */
   readonly addressesGiven?: number;
-  /** The owner's grades; a part they held back is not chosen. */
-  readonly partGrades?: PartGradeLedger;
   /**
    * The speaker's trait levels (-2 to 2). With the calibration table
    * (`calibration.ts`) they move how long a line the speaker favors; they
@@ -295,17 +288,6 @@ export function composeGroundedLine(
         reasons.push(`${part}/${variant.key}: ${blocked.join(", ")}`);
       return blocked.length === 0;
     });
-    // Prefer parts the owner has not held back, then parts this speaker has
-    // not used with the player lately. A held or recent part is said only
-    // when nothing else can say the line, because a conversation that
-    // cannot word its reply cannot go on.
-    const unheld = conditioned.filter(
-      (variant) =>
-        !heldByGrades(
-          `${bankKey}:${part}:${variant.key}`,
-          context.partGrades ?? PART_GRADES,
-        ),
-    );
     // A wording never said comes first; when every fitting one has been
     // said, the one said longest ago (no dice: the record decides).
     const saidAt = (variant: LinePartVariant) =>
@@ -323,10 +305,10 @@ export function composeGroundedLine(
         .sort((a, b) => a - b)
         .map((at) => said.filter((variant) => saidAt(variant) === at));
     };
+    // Prefer a wording this speaker has not used with the player lately; a
+    // recent one is said only when nothing else can say the line, because a
+    // conversation that cannot word its reply cannot go on.
     const tiers = [
-      unheld.filter(isFresh),
-      ...byAge(unheld),
-      unheld,
       conditioned.filter(isFresh),
       ...byAge(conditioned),
       conditioned,
