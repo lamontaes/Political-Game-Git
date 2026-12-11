@@ -4803,6 +4803,12 @@
       "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
       "when": "2026-12-11",
       "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
+    },
+    {
+      "old": "data/research/core/acs-2023-b05002-born-in-state.json",
+      "now": "src/core2/town-century.ts (bornOtherStateShare) read by src/core2/person-birthplace.ts",
+      "when": "2026-12-11",
+      "why": "No real figures in play (owner, Dec 7): where a resident was born comes from the world's own century of moves from 1925, not the survey's shares."
     }
   ]
 }
