@@ -1,4 +1,4 @@
-/* global process, console, document, URL, Image */
+/* global process, console, document, window, requestAnimationFrame, MutationObserver, URL, Image */
 // The menu look guard (owner, Nov 23: "a box around boxes for announce and sim ... find out
 // why it keeps happening, and explicitly forbid it. Make it turn main red" and "none of
 // these scrollers, especially when there's ample dead space in these menus"), in a real
@@ -117,6 +117,53 @@ const open = async () => {
     await browser.newContext({ viewport: { width: 1440, height: 900 } })
   ).newPage();
   fresh.setDefaultTimeout(120000);
+  // UI_LOOK_SEED replays a draw that failed (CTO, Dec 11, on #10534): the new game asks the
+  // bench for a fresh seed, and this answers with the given one instead.
+  if (process.env.UI_LOOK_SEED)
+    await fresh.route("**/api/seed", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        json: { ...(await response.json()), seed: process.env.UI_LOOK_SEED },
+      });
+    });
+  // Every change to a pager's, a running-text page's or the sheet's height, in order, with the
+  // animation frame it came in: when a line is cut, the log says whether a pager was fitted after
+  // the page was cut back to its last whole line (CTO, Dec 10, on #10534).
+  await fresh.addInitScript(() => {
+    const log = (window.__heightLog = []);
+    let frame = 0;
+    const tick = () => {
+      frame += 1;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const kindOf = (node) =>
+      node.id === "sheet"
+        ? "sheet"
+        : node.classList?.contains("roster-page")
+          ? "page"
+          : node.classList?.contains("pager")
+            ? "pager"
+            : null;
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        const kind = kindOf(change.target);
+        if (!kind) continue;
+        log.push({
+          frame,
+          kind,
+          maxHeight: change.target.style.maxHeight || "",
+          minHeight: change.target.style.minHeight || "",
+        });
+        if (log.length > 400) log.splice(0, log.length - 400);
+      }
+    }).observe(document, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style"],
+    });
+  });
   fresh.on("pageerror", (e) =>
     errors.push(
       `after ${menus.at(-1) ?? "start"}: ${e.message} (${String(e.stack)
@@ -366,6 +413,20 @@ async function scan(menu) {
     for (const row of await page.evaluate(scanClipped, selector)) {
       tally("clipped", where, "a line of text is cut at a box's edge");
       (cutBy[where] ??= new Set()).add(row.selector);
+      const heights = await page.evaluate(() => window.__heightLog ?? []);
+      const lastPage = heights.findLastIndex((row) => row.kind === "page");
+      const after =
+        lastPage < 0
+          ? []
+          : heights.slice(lastPage + 1).filter((row) => row.kind !== "page");
+      console.log(
+        `cut ${where} by ${row.selector}: "${row.detail?.text}" line ${row.detail?.lineTop} to ${row.detail?.lineBottom}, box ${row.detail?.boxTop} to ${row.detail?.boxBottom} (max-height ${row.detail?.boxMaxHeight}); ` +
+          `${after.length ? `fitted after the page's last cut: ${after.map((h) => `${h.kind} frame ${h.frame} max ${h.maxHeight || "none"} min ${h.minHeight || "none"}`).join(", ")}` : "nothing fitted after the page's last cut"}; ` +
+          `last height changes: ${heights
+            .slice(-12)
+            .map((h) => `${h.kind}@${h.frame}:${h.maxHeight || "-"}`)
+            .join(" ")}`,
+      );
     }
     for (const row of await page.evaluate(scanRepeated, selector))
       tally("repeated", where, `${row.kind} shown in two or more places`);
@@ -504,7 +565,10 @@ try {
   await drill("Person card from Politics", async () => {
     await openRing("politics");
     await openTab("Government");
-    const name = page.locator("#sheet-body .nm").first();
+    // A seated official: the executive's name (leader layout) or a member's card.
+    const name = page
+      .locator("#sheet-body .leader-name, #sheet-body .member-card")
+      .first();
     if (!(await name.count())) return false;
     await name.click();
     await page.locator("#person").waitFor({ state: "visible" });
