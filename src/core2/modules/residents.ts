@@ -761,15 +761,16 @@ function spendableWithCredit(
 }
 
 /**
- * What a household's living cost takes from each member who can pay it: the
- * bill's payer first, then the others living there in id order, each from what
- * they hold, until the amount is met.
+ * What a household's bill takes from each member who can pay it: the bill's
+ * payer first, then the others living there in id order, each from what they
+ * hold (`can`, their cash by default), until the amount is met.
  */
 function livingLegs(
   core: CoreState,
   householdId: string,
   payerId: string,
   amount: number,
+  can: (id: string, left: number) => number = (id) => spendable(core, id),
 ): { payerId: string; amount: number }[] {
   const members = (core.households.get(householdId)?.memberIds ?? [])
     .filter((id) => id !== payerId && core.people.get(id)?.alive)
@@ -778,7 +779,7 @@ function livingLegs(
   let left = amount;
   for (const id of [payerId, ...members]) {
     if (left <= 0) break;
-    const pay = Math.min(left, spendable(core, id));
+    const pay = Math.min(left, can(id, left));
     if (pay <= 0) continue;
     legs.push({ payerId: id, amount: pay });
     left -= pay;
@@ -961,8 +962,13 @@ function settle(
   const carries = flow.financeKind === FIXED_SPENDING && !countedPaid;
   const askedBefore = carries ? flow.arrearsMinor : 0;
   if (carries && date < flow.nextAt) base = 0;
+  // A full household's own mortgage asks what it left unpaid again, as a full
+  // owner's contract accrues arrears: the lender reads it as behind.
+  const mortgage =
+    !!payerPerson && flow.financeKind === "household.mortgage" && !countedPays;
   let requested =
-    base + (flow.kind === "wages" || carries ? flow.arrearsMinor : 0);
+    base +
+    (flow.kind === "wages" || carries || mortgage ? flow.arrearsMinor : 0);
   let paid: number;
   let groupsCarried = 0;
   let groupsWrittenOff = 0;
@@ -1048,14 +1054,32 @@ function settle(
     const payer = core.organizations.get(flow.payerId);
     const outside = payer?.outsideFlow !== undefined;
     // A household's living cost is paid by the bill's payer first, then by the
-    // household's other living members, each from what they hold.
-    const legs =
-      carries && payerPerson && !outside
-        ? livingLegs(core, payerPerson.householdId, flow.payerId, requested)
-        : [{ payerId: flow.payerId, amount: 0 }];
+    // household's other living members, each from what they hold. A full
+    // household's own mortgage is paid the same way, each from their cash and
+    // then their savings, as a full owner's contract draws on every payer.
+    const shared = (carries || mortgage) && !!payerPerson && !outside;
+    const legs = shared
+      ? livingLegs(
+          core,
+          payerPerson!.householdId,
+          flow.payerId,
+          requested,
+          mortgage
+            ? (id, left) =>
+                spendableFromSavings(
+                  api,
+                  core,
+                  id,
+                  left,
+                  `${flow.id}:${id}`,
+                  date,
+                )
+            : undefined,
+        )
+      : [{ payerId: flow.payerId, amount: 0 }];
     paid = outside
       ? requested
-      : carries && payerPerson
+      : shared
         ? legs.reduce((n, leg) => n + leg.amount, 0)
         : Math.min(
             requested,
@@ -1097,7 +1121,7 @@ function settle(
                 : Math.round((365 / 12) * flow.cadence.every),
           });
       }
-    } else if (paid > 0 && carries && payerPerson && !outside) {
+    } else if (paid > 0 && shared) {
       for (const leg of legs)
         if (leg.amount > 0) post(api, flow, leg.amount, date, leg.payerId);
     } else if (paid > 0) post(api, flow, paid, date);
@@ -1119,6 +1143,7 @@ function settle(
     if (written > 0)
       flow.writtenOffMinor = (flow.writtenOffMinor ?? 0) + written;
   }
+  if (mortgage) flow.arrearsMinor = requested - paid;
   flow.lastRequestedMinor = requested;
   flow.lastPaidMinor = paid;
   flow.lastPaidMonth = date.slice(0, 7);

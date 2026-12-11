@@ -69,6 +69,12 @@ export const MORTGAGE_PREFIX = "mortgage:";
 export const MORTGAGE_TERMS_KEY = "housingMortgages";
 export const countedMortgageFlowId = (placeId: string, holderId: string) =>
   `${MORTGAGE_PREFIX}residents:${placeId}:${holderId}`;
+/** A filled-in household's own flow for a loan held outside the town (`releaseResidentHousehold`). */
+export const ownMortgageFlowId = (
+  placeId: string,
+  holderId: string,
+  householdId: string,
+) => `${countedMortgageFlowId(placeId, holderId)}:${householdId}`;
 
 export interface MortgageOwner {
   id: string;

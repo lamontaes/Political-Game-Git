@@ -63,9 +63,10 @@ import {
   MORTGAGE_PREFIX,
   MORTGAGE_TERMS_KEY,
   openingMortgages,
+  ownMortgageFlowId,
   type MortgageTerms,
 } from "../housing-mortgages";
-import { endFlowPart } from "../resident-flows";
+import { endFlowPart, endResidentFlow } from "../resident-flows";
 import { withoutOutsideShelter } from "../housing-shelter";
 import { billPropertyTax, stateEffectiveRate } from "../housing-property-tax";
 import {
@@ -1288,7 +1289,7 @@ function amortize(api: CoreAPI): void {
   const residents = residentsRuntime(c);
   const ownPayments = new Map<
     string,
-    { month?: string; asked: number; paid: number }
+    { month?: string; asked: number; paid: number; arrears: number }
   >();
   for (const flow of residents?.flows.values() ?? []) {
     if (
@@ -1297,13 +1298,14 @@ function amortize(api: CoreAPI): void {
       flow.amountByContract
     )
       continue;
-    const payer = c.people.get(flow.payerId);
-    if (payer)
-      ownPayments.set(payer.householdId, {
-        month: flow.lastPaidMonth,
-        asked: flow.lastRequestedMinor ?? 0,
-        paid: flow.lastPaidMinor ?? 0,
-      });
+    // The flow is the loan's household's (`ownMortgageFlowId`), whatever
+    // household its payer lives in now.
+    ownPayments.set(flow.id.slice(flow.id.lastIndexOf(":") + 1), {
+      month: flow.lastPaidMonth,
+      asked: flow.lastRequestedMinor ?? 0,
+      paid: flow.lastPaidMinor ?? 0,
+      arrears: flow.arrearsMinor,
+    });
   }
   // Counted owners behind: their group's housing arrears, least income first.
   const behind = countedOwnersBehind(api);
@@ -1317,12 +1319,17 @@ function amortize(api: CoreAPI): void {
   })[]) {
     // A home for sale's mortgage is paid off from the sale, not month by month.
     if (row.monthsLeft <= 0 || row.foreclosedAt || row.listedAt) continue;
-    // A full household's bill in arrears paid no principal this month; it counts toward the lender's patience.
+    // A full household's bill in arrears paid no principal this month; it
+    // counts toward the lender's patience, whether the bill is a contract or
+    // the household's own flow to a lender outside the town.
     const bill = c.finance.contracts.get(row.id);
+    const own = bill ? undefined : ownPayments.get(row.householdId);
     const late = bill
       ? !bill.endedAt && bill.arrearsMinor > 0
-      : behind.has(row.householdId) &&
-        countedHousingInArrears(c, row.householdId);
+      : own
+        ? own.arrears > 0
+        : behind.has(row.householdId) &&
+          countedHousingInArrears(c, row.householdId);
     if (late) {
       store(api)
         .table("mortgages")
@@ -1337,7 +1344,7 @@ function amortize(api: CoreAPI): void {
         ? undefined
         : residents!.store.households[householdIndex];
     const payment =
-      ownPayments.get(row.householdId) ??
+      own ??
       (household && !household.gone
         ? residents!.housingMonth.get(household.group)
         : undefined);
@@ -1374,6 +1381,13 @@ function amortize(api: CoreAPI): void {
           (!placeId || flow.placeId === placeId),
       );
       if (merged) endFlowPart(c, merged.id, row.id);
+      // A full household's own flow to a lender outside the town ends with the loan.
+      else if (placeId)
+        endResidentFlow(
+          c,
+          ownMortgageFlowId(placeId, row.holderId, row.householdId),
+          "paid-off",
+        );
     }
   }
 }

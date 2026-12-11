@@ -30,11 +30,12 @@ import { bedsAfter, putShelterBeds } from "./housing-shelter-beds";
 import { pastPriceRatio } from "./housing-price-path";
 import {
   MORTGAGE_PREFIX,
+  ownMortgageFlowId,
   mortgageFrom,
   type MortgageTerms,
 } from "./housing-mortgages";
 import { residentsRuntime } from "./residents-reads";
-import { setResidentFlowAmount } from "./resident-flows";
+import { endResidentFlow, setResidentFlowAmount } from "./resident-flows";
 import { putPastYear } from "./output-numbers";
 import {
   coarseSteps,
@@ -217,8 +218,15 @@ function restateMortgage(
   );
   const months = api.parameter("macroMonthsPerYear"),
     termMonths = api.parameter("housingMortgageTermYears") * months;
+  // A full household that was counted pays a loan held outside the town as a
+  // flow of its own (`releaseResidentHousehold`): it asks the restated payment.
+  const placeId = c.households.get(home.householdId)?.placeId;
+  const own = placeId
+    ? ownMortgageFlowId(placeId, terms.holderId, home.householdId)
+    : undefined;
   if (!loan) {
     if (c.finance.contracts.get(id)) api.endStandingContract(id);
+    if (own) endResidentFlow(c, own, "paid-off");
     table(api, "mortgages").remove(id);
     return { from: terms.boughtYear, to: boughtYear };
   }
@@ -233,6 +241,7 @@ function restateMortgage(
   } as never);
   if (c.finance.contracts.get(id))
     api.setStandingContractAmount(id, loan.payment);
+  else if (own) setResidentFlowAmount(c, own, loan.payment);
   return { from: terms.boughtYear, to: boughtYear };
 }
 
