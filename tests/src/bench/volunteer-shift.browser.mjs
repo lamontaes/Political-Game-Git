@@ -97,8 +97,10 @@ try {
   for (const [at, answer] of heard.entries()) {
     assert.equal(said[at].text, answer.line, `ask ${at + 1}`);
     assert.equal(said[at].who, answer.name, `who ${at + 1}`);
+    // The name is the speaker label above the line, never narrated inside it
+    // (campaign-asks-spoken.test.ts keeps the family name out of the line).
     assert.ok(
-      !/undefined|\{/.test(answer.line) && answer.line.includes(answer.name),
+      !/undefined|\{/.test(answer.line) && !answer.line.includes(answer.name),
       answer.line,
     );
   }
