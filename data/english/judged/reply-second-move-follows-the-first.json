@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7523,
+  "judged": 7509,
   "no": {
     "01bhxax2hcx": {
       "keys": [
@@ -10,6 +10,13 @@
         "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
       ],
       "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
+    },
+    "03vaafql8ku": {
+      "keys": [
+        "scene-talk.state-tell.i-read-about-a-law-lawstate-just-passed-is-anyone-here-in-homestate-pushing-for",
+        "scene-talk.reply-tell.that-s-lawstate-s-law-it-doesn-t-apply-in-homestate"
+      ],
+      "why": "A asks whether anyone here is pushing for the same law; B only says the law does not apply here, which does not answer that."
     },
     "08sncxstkhy": {
       "keys": [
@@ -278,5 +285,5 @@
       "why": "The scene's own facts keep these two lines apart: the reply needs a question the clerk did not ask, or a petition the clerk's stretch does not have, so the pair never plays."
     }
   },
-  "yesHash": "0end18vf9yf"
+  "yesHash": "083m4cp02ok"
 }

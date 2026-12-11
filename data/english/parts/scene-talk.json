@@ -111473,10 +111473,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.state-tell.i-read-about-a-law-in-lawstate-about-law-does-it-reach-us-here-in-homestate",
+      "key": "scene-talk.state-tell.i-saw-that-lawstate-has-a-law-about-law-does-that-apply-to-us-here-in-homestate",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I read about a law in {lawstate} about {law}. Does it reach us here in {homestate}?",
+      "text": "I saw that {lawstate} has a law about {law}. Does that apply to us here in {homestate}?",
       "uses": [
         {
           "subject": "scene",
@@ -111503,10 +111503,10 @@
       ]
     },
     {
-      "key": "scene-talk.state-tell.i-read-that-lawstate-changed-the-law-are-we-next-in-homestate",
+      "key": "scene-talk.state-tell.i-read-about-a-law-lawstate-just-passed-is-anyone-here-in-homestate-pushing-for",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I read that {lawstate} changed the law. Are we next in {homestate}?",
+      "text": "I read about a law {lawstate} just passed. Is anyone here in {homestate} pushing for the same thing?",
       "uses": [
         {
           "subject": "scene",
@@ -111762,10 +111762,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-tell.i-didn-t-have-a-vote-on-bill-so-i-can-only-tell-you-what-i-ve-read",
+      "key": "scene-talk.reply-tell.i-don-t-get-a-vote-on-bill-so-i-can-t-promise-you-anything-on-it",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I didn't have a vote on {bill}, so I can only tell you what I've read.",
+      "text": "I don't get a vote on {bill}, so I can't promise you anything on it.",
       "uses": [
         {
           "subject": "scene",
@@ -111878,36 +111878,6 @@
       "move": "reply-tell",
       "kind": "spoken",
       "text": "That's {lawstate}'s law. It doesn't apply in {homestate}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "law-reaches",
-          "key": "news-received",
-          "after": "tell",
-          "requiresFacts": ["lawstate", "homestate"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (law-reaches lines, Dec 10)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "tell",
-        "key": "news-received"
-      },
-      "bearing": "calm",
-      "elements": [
-        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
-        "resident-asks-about-law-from-another-state"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "No, that law is only in {lawstate}. Nothing changed here in {homestate}.",
       "uses": [
         {
           "subject": "scene",
@@ -112188,10 +112158,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-blame.i-don-t-have-a-vote-on-bill-take-it-up-with-the-people-who-do",
+      "key": "scene-talk.reply-blame.i-m-not-one-of-the-people-who-vote-on-bill-take-it-up-with-them",
       "move": "reply-blame",
       "kind": "spoken",
-      "text": "I don't have a vote on {bill}. Take it up with the people who do.",
+      "text": "I'm not one of the people who vote on {bill}. Take it up with them.",
       "uses": [
         {
           "subject": "scene",
@@ -112326,10 +112296,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.follow-accept.fair-enough",
+      "key": "scene-talk.follow-accept.then-i-ll-read-up-on-the-law-about-law-myself",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Fair enough.",
+      "text": "Then I'll read up on the law about {law} myself.",
       "uses": [
         {
           "subject": "scene",
@@ -112411,10 +112381,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.follow-accept.then-i-ll-stop-worrying-about-about",
+      "key": "scene-talk.follow-accept.so-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then I'll stop worrying about {about}.",
+      "text": "So {about} is gone. I'll have to work out what that means for me.",
       "uses": [
         {
           "subject": "scene",
@@ -112799,10 +112769,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-look-again",
+      "key": "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll look again.",
+      "text": "I'll reread the law about {law} with your point in mind.",
       "uses": [
         {
           "subject": "scene",
@@ -112911,10 +112881,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-promise.within-the-week",
+      "key": "scene-talk.reply-promise.you-ll-know-where-i-stand-on-the-law-about-law-by-the-end-of-the-week",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Within the week.",
+      "text": "You'll know where I stand on the law about {law} by the end of the week.",
       "uses": [
         {
           "subject": "scene",
@@ -113023,10 +112993,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-thank.i-appreciate-it",
+      "key": "scene-talk.reply-thank.thanks-for-stopping-me-it-helps-to-hear-what-people-think-of-the-law-about-law",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "I appreciate it.",
+      "text": "Thanks for stopping me. It helps to hear what people think of the law about {law}.",
       "uses": [
         {
           "subject": "scene",

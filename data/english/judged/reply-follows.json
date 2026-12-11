@@ -2,14 +2,14 @@
   "schema": "english-judged/2",
   "rule": "reply-follows-the-line-before",
   "rubric": "You are checking lines of dialogue for a game set in American politics and ordinary life. For each pair, the first line (A) was just said by one person and the second (B) is the other person's reply. Words in {braces} stand for a name, a place or a number. Each pair also names its scene: what the whole conversation is about (for example \"conflict accuse\", \"floor switch\", \"family loss\"). Earlier lines of the scene are not shown. B may refer to the scene's own subject (the bill, the vote, the firm, the loss) even when A does not repeat it; that alone is never a reason to say B does not follow.\n\nFor each pair, do this in order:\n1. Say to yourself what A does: asks something (what?), offers something (what?), states something (what?), agrees to something, thanks, refuses, or says it is leaving.\n2. Find what B reacts to. B's main point is the thing it answers, agrees with, thanks for, pushes back on, promises, or asks about. Look for that thing in A.\n3. B FOLLOWS when that thing is in A: a real person could say B right after hearing A, and a listener would know what B is responding to. A reply may dodge, refuse, joke or change the subject on purpose and still follow, if a listener would understand it as a response to A.\n4. B does NOT follow when any of these is true:\n   - B answers a question A did not ask, or acts as if A had told a story, made a case, made an offer, given a plan or apologized when A did not;\n   - A asked a direct question or made a direct request and B neither answers it, refuses it, nor visibly dodges it;\n   - B agrees or disagrees with, or thanks A for, something A did not say;\n   - B leans on \"it\", \"that\", \"them\", \"the third\" or the like and A gives nothing it could mean;\n   - A already did the thing B asks for (A gave the plan and B asks what the plan is; A said yes and B treats it as a no; A has not told the story yet and B asks whether that is all of it);\n   - B's tone answers a different situation (A agrees warmly and B shrugs it off as if overruled).\n5. Do not judge whether either line is well written, only whether B follows A. Do not give B the benefit of an imagined earlier conversation: only A was said. If a listener would have to guess what B refers to, it does not follow.\n\nExamples that do NOT follow:\n- A: \"Give me a minute. I'll explain how it happened.\" B: \"And that's everything?\" (A has not explained anything yet.)\n- A: \"I'll call the landlord tomorrow and set up a payment by Friday.\" B: \"Sorry isn't enough. What's your plan?\" (A just gave the plan and did not say sorry.)\n- A: \"Count me in. I'll tell them tonight.\" B: \"Have it your way.\" (B answers a refusal, and A agreed.)\n- A: \"We open at nine on Saturdays.\" B: \"I never said that about your brother.\" (Nothing in A is about a brother or a claim.)\nExamples that DO follow:\n- A: \"Would you sign my petition?\" B: \"I don't really follow local politics.\" (A dodge a listener understands.)\n- A: \"You can't avoid me forever.\" B: \"I've said all I'm going to say.\"\n- A: \"I need your vote on this.\" B: \"What's in it for my district?\"",
-  "judged": 620,
+  "judged": 595,
   "no": {
-    "008ly53uaqp": {
+    "00o9g1m5w6m": {
       "keys": [
-        "scene-talk.reply-tell.i-didn-t-have-a-vote-on-bill-so-i-can-only-tell-you-what-i-ve-read",
-        "scene-talk.follow-accept.so-it-s-lawstate-s-law-not-ours-good-to-know"
+        "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now",
+        "scene-talk.reply-promise.you-ll-know-where-i-stand-on-the-law-about-law-by-the-end-of-the-week"
       ],
-      "why": "Nobody said the law belongs to another state, so the line answers words that were not said."
+      "why": "A is about the official's vote on a bill; B answers about a law A never named."
     },
     "00zrk651lc0": {
       "keys": [
@@ -25,31 +25,17 @@
       ],
       "why": "The bill failed, so there is no law for this line to speak of."
     },
-    "01m9dljv7gk": {
+    "03vaafql8ku": {
       "keys": [
-        "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now",
-        "scene-talk.reply-promise.within-the-week"
+        "scene-talk.state-tell.i-read-about-a-law-lawstate-just-passed-is-anyone-here-in-homestate-pushing-for",
+        "scene-talk.reply-tell.that-s-lawstate-s-law-it-doesn-t-apply-in-homestate"
       ],
-      "why": "The line asks what will be done, and a time is not an answer to that."
+      "why": "A asks whether anyone here is pushing for the same law; B only says the law does not apply here, which does not answer that."
     },
     "05nrykkcj17": {
       "keys": [
         "scene-talk.reply-promise.i-ll-find-out-if-anyone-wants-to-bring-that-law-to-homestate",
         "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
-    "086wegsd15s": {
-      "keys": [
-        "scene-talk.reply-tell.i-still-think-voting-for-bill-was-right",
-        "scene-talk.follow-accept.then-i-ll-stop-worrying-about-about"
-      ],
-      "why": "The official defended a vote, which gives no reason to stop worrying about a rule that ended."
-    },
-    "08w9x2sdw5l": {
-      "keys": [
-        "scene-talk.state-tell.i-read-that-bill-failed-even-with-your-vote-what-happens-now",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
@@ -67,26 +53,12 @@
       ],
       "why": "The bill failed, so there is no law for this line to speak of."
     },
-    "0brwr3laqgl": {
-      "keys": [
-        "scene-talk.state-tell.i-read-that-lawstate-changed-the-law-are-we-next-in-homestate",
-        "scene-talk.reply-blame.i-don-t-have-a-vote-on-bill-take-it-up-with-the-people-who-do"
-      ],
-      "why": "The line asks about another state, and the reply talks about a bill nobody mentioned."
-    },
     "0c7s46ij2zg": {
       "keys": [
         "scene-talk.reply-tell.i-can-t-undo-bill-by-myself-it-takes-a-majority",
         "scene-talk.follow-accept.so-it-s-lawstate-s-law-not-ours-good-to-know"
       ],
       "why": "Nobody said the law belongs to another state, so the line answers words that were not said."
-    },
-    "0e2yya3tovg": {
-      "keys": [
-        "scene-talk.state-tell.i-read-that-bill-passed-and-that-you-voted-for-it-i-d-like-to-know-why",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
     },
     "0ergqm16qpp": {
       "keys": [
@@ -95,24 +67,17 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
-    "0h69lhzdnuf": {
+    "0hv66zi02kd": {
       "keys": [
-        "scene-talk.follow-press.then-what",
-        "scene-talk.reply-promise.within-the-week"
+        "scene-talk.reply-tell.i-voted-against-bill-and-i-d-do-it-again",
+        "scene-talk.follow-accept.so-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me"
       ],
-      "why": "The line asks what comes next, and a time is not an answer to that."
+      "why": "A defends a vote on a bill; B talks about a rule that ended, which A never mentioned."
     },
     "0kwo0x4cu9w": {
       "keys": [
         "scene-talk.reply-tell.it-failed-so-bill-is-done-for-now-someone-would-have-to-bring-it-back",
         "scene-talk.follow-accept.then-i-ll-wait-for-effective-and-see-what-it-does"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
-    "0l1xss57oo5": {
-      "keys": [
-        "scene-talk.state-tell.you-were-one-of-the-votes-that-passed-bill-tell-me-what-you-were-thinking",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
@@ -123,19 +88,19 @@
       ],
       "why": "The talk was about another state's law, not a bill here."
     },
-    "0mimizw036n": {
-      "keys": [
-        "scene-talk.state-tell.i-read-that-you-voted-down-bill-i-d-like-to-hear-why",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
     "0mnterl6ws5": {
       "keys": [
         "scene-talk.state-tell.i-found-out-what-the-law-about-law-means-for-my-household-and-you-voted-for-it-w",
         "scene-talk.reply-tell.it-failed-so-bill-is-done-for-now-someone-would-have-to-bring-it-back"
       ],
       "why": "The law is in force, so saying the bill failed contradicts it."
+    },
+    "0n1lvybnk49": {
+      "keys": [
+        "scene-talk.follow-disagree.voting-no-on-bill-and-walking-away-isn-t-enough",
+        "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind"
+      ],
+      "why": "A is about the official's vote on a bill; B answers about a law A never named."
     },
     "0nf7mgf1s7y": {
       "keys": [
@@ -144,19 +109,19 @@
       ],
       "why": "The resident just learned it is another state's law, so trouble from a bill here does not follow."
     },
-    "0nuk8s6h1xm": {
-      "keys": [
-        "scene-talk.state-tell.i-read-that-bill-passed-and-that-you-voted-against-it-why",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
     "0oz5fu7cpr1": {
       "keys": [
         "scene-talk.state-tell.you-voted-for-the-law-about-law-and-now-i-m-the-one-living-with-it",
         "scene-talk.reply-tell.it-failed-so-bill-is-done-for-now-someone-would-have-to-bring-it-back"
       ],
       "why": "The law is in force, so saying the bill failed contradicts it."
+    },
+    "0rjccd34h5d": {
+      "keys": [
+        "scene-talk.reply-tell.it-failed-so-bill-is-done-for-now-someone-would-have-to-bring-it-back",
+        "scene-talk.follow-accept.then-i-ll-read-up-on-the-law-about-law-myself"
+      ],
+      "why": "B says the resident will read up on the law, but A says the bill failed and is done, so there is no law to read up on."
     },
     "0rpaokzpl4u": {
       "keys": [
@@ -165,6 +130,13 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
+    "0rpw61k1yvl": {
+      "keys": [
+        "scene-talk.reply-promise.you-ll-know-where-i-stand-on-the-law-about-law-by-the-end-of-the-week",
+        "scene-talk.follow-press.when-exactly"
+      ],
+      "why": "A already said when (by the end of the week); B asks when as if A had not."
+    },
     "0rtoqguotum": {
       "keys": [
         "scene-talk.follow-press.when-exactly",
@@ -172,12 +144,12 @@
       ],
       "why": "The line asks when, and the reply does not give a time."
     },
-    "0s1ijqxefkg": {
+    "0s6ecm1xot9": {
       "keys": [
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate",
-        "scene-talk.follow-disagree.you-could-have-voted-the-other-way-on-bill"
+        "scene-talk.follow-disagree.you-could-have-voted-the-other-way-on-bill",
+        "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind"
       ],
-      "why": "The reply answers a different question than the line before it asks."
+      "why": "A is about the official's vote on a bill; B answers about a law A never named."
     },
     "0sqx9j77nnw": {
       "keys": [
@@ -193,6 +165,13 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
+    "0wbthnm6rig": {
+      "keys": [
+        "scene-talk.follow-disagree.you-were-one-of-the-votes-for-bill-that-s-on-you-too",
+        "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind"
+      ],
+      "why": "A is about the official's vote on a bill; B answers about a law A never named."
+    },
     "0ye373isbhi": {
       "keys": [
         "scene-talk.state-tell.i-found-out-what-the-law-about-law-means-for-my-household-i-want-to-know-who-dec",
@@ -206,6 +185,13 @@
         "scene-talk.reply-tell.that-s-lawstate-s-law-it-doesn-t-apply-in-homestate"
       ],
       "why": "The reply answers a different question than the line before it asks."
+    },
+    "10lj3tv7tqg": {
+      "keys": [
+        "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind",
+        "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now"
+      ],
+      "why": "A already said what they will do; B asks what they will do as if A had not."
     },
     "12mudem16u0": {
       "keys": [
@@ -228,19 +214,19 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
-    "14aom6x4lfv": {
-      "keys": [
-        "scene-talk.state-tell.you-voted-no-on-bill-and-it-passed-anyway-i-want-to-hear-your-side",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
     "1819327jpa7": {
       "keys": [
         "scene-talk.reply-tell.i-voted-against-bill-and-i-d-do-it-again",
         "scene-talk.follow-accept.so-it-s-lawstate-s-law-not-ours-good-to-know"
       ],
       "why": "Nobody said the law belongs to another state, so the line answers words that were not said."
+    },
+    "1a1cphn3v09": {
+      "keys": [
+        "scene-talk.reply-promise.you-ll-know-where-i-stand-on-the-law-about-law-by-the-end-of-the-week",
+        "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now"
+      ],
+      "why": "A already said what they will do; B asks what they will do as if A had not."
     },
     "1a5wkie2es8": {
       "keys": [
@@ -326,24 +312,10 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
-    "1oy4bo8azbb": {
-      "keys": [
-        "scene-talk.reply-tell.i-voted-against-bill-and-i-d-do-it-again",
-        "scene-talk.follow-accept.then-i-ll-stop-worrying-about-about"
-      ],
-      "why": "The official defended a vote, which gives no reason to stop worrying about a rule that ended."
-    },
     "1qk67j8iyec": {
       "keys": [
         "scene-talk.state-tell.you-voted-no-on-bill-and-it-passed-anyway-i-want-to-hear-your-side",
         "scene-talk.reply-promise.i-ll-find-out-if-anyone-wants-to-bring-that-law-to-homestate"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
-    },
-    "1r9smtax2vy": {
-      "keys": [
-        "scene-talk.state-tell.you-voted-against-bill-and-it-failed-some-of-us-were-counting-on-it",
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate"
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
@@ -360,13 +332,6 @@
         "scene-talk.reply-tell.i-can-t-undo-bill-by-myself-it-takes-a-majority"
       ],
       "why": "The line asks when, and the reply does not give a time."
-    },
-    "1wf2yo4ylsf": {
-      "keys": [
-        "scene-talk.reply-tell.no-that-law-is-only-in-lawstate-nothing-changed-here-in-homestate",
-        "scene-talk.follow-disagree.voting-no-on-bill-and-walking-away-isn-t-enough"
-      ],
-      "why": "The reply answers a different question than the line before it asks."
     },
     "1ynqgi1hotc": {
       "keys": [
@@ -424,19 +389,19 @@
       ],
       "why": "The reply answers a different question than the line before it asks."
     },
+    "26vkh5xoubp": {
+      "keys": [
+        "scene-talk.reply-tell.i-still-think-voting-for-bill-was-right",
+        "scene-talk.follow-accept.so-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me"
+      ],
+      "why": "A defends a vote on a bill; B talks about a rule that ended, which A never mentioned."
+    },
     "287gbdpb21n": {
       "keys": [
         "scene-talk.reply-promise.i-ll-find-out-what-it-means-for-you-before-effective",
         "scene-talk.follow-press.when-i-ve-heard-promises-like-that-about-bill-before"
       ],
       "why": "The reply already named a day, so asking when does not follow."
-    },
-    "28ztijvjxm5": {
-      "keys": [
-        "scene-talk.reply-promise.within-the-week",
-        "scene-talk.follow-press.when-exactly"
-      ],
-      "why": "The official already said within the week, so asking when does not follow."
     },
     "2986x25sgd3": {
       "keys": [
@@ -467,5 +432,5 @@
       "why": "The reply answers a different question than the line before it asks."
     }
   },
-  "yesHash": "286qpgmx0wa"
+  "yesHash": "1tpxlapvs7z"
 }
