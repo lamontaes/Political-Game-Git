@@ -484,8 +484,9 @@ function boardOffices(
 }
 
 /** Every local office whose seats cover the place; the town's size, which
- * decides how a large city's mayor is chosen, and a municipio's, which sets
- * its assembly's seats, are the world's own (seed). */
+ * decides how a large city's mayor is chosen, a town or township's, which
+ * sets its board's seats, and a municipio's, which sets its assembly's
+ * seats, are the world's own (seed). */
 export function localOfficesForPlace(
   placeKey: string,
   seed: string,
