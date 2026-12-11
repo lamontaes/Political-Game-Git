@@ -1,0 +1,37 @@
+{
+  "id": "towns-and-grocers-argue-over-a-bottle-deposit",
+  "kind": "voice",
+  "summary": "Supporters say a bottle deposit cleans up roadsides and moves recycling costs off towns; grocers and drink sellers call it a new charge on every drink.",
+  "realLife": "Rhode Island Senate Environment and Agriculture Committee hearing on the 2025 bottle bill, as reported by WPRI: the sponsor said the bill would clean up the state and shift recycling costs from towns to the companies that make the containers, while a coalition of distributors, stores and workers called it a new tax that raises prices on everyday drinks at a hard time for families, and a liquor store group said small stores would carry yearly costs they can't absorb. Vermont House Environment Committee testimony by TOMRA (Apr 3, 2025) argued a deposit system needs enough return sites, with set hours and service, or people can't get their money back. Oregon's 1996 expansion fight, already in opponents-defend-existing-bottle-law, adds the grocers' side.",
+  "sources": [
+    "WPRI 12, \"Polls show divide over RI bottle bill\" (Senate Environment and Agriculture hearing, 2025)",
+    "Vermont House Committee on Environment, witness testimony of Mike Noel, TOMRA, on DR 25-0991 (Apr 3, 2025)",
+    "Oregon Department of Environmental Quality, Oregon's Bottle Bill history page"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against charging a deposit on drink containers, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.bottle-deposit"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a deposit only comes back to people who live near a place to return the bottle, and the rest keep paying it.",
+      "pulledBy": "stance-against on bottle-deposit",
+      "writesBack": "Voters weigh cleaner roadsides against a charge on every drink."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the charge is a deposit, not a tax, for anyone who brings the bottle back.",
+      "pulledBy": "stance-for on bottle-deposit",
+      "writesBack": "Voters weigh who pays when a bottle isn't returned."
+    }
+  ],
+  "issues": ["question:us-policy-positions:environment-energy.bottle-deposit"]
+}

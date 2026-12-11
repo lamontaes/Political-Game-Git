@@ -10376,6 +10376,1494 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-theme.stand.road-crews-in-realm-name-spend-whole-days-picking-cans-out-of-di",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Road crews in {realm-name} spend whole days picking cans out of ditches. I'd rather put a deposit on the can and let it come back on its own.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.right-now-every-town-in-realm-name-pays-to-haul-away-bottles-it",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Right now every town in {realm-name} pays to haul away bottles it never sold. A deposit puts that cost back on the companies that make them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-deposit-isn-t-a-tax-if-you-bring-the-bottle-back-you-get-every",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A deposit isn't a tax if you bring the bottle back. You get every cent of it back, and {realm-name} gets cleaner roadsides for nothing.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-friendly", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-deposits-people-never-claim-shouldn-t-sit-with-the-bottlers",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The deposits people never claim shouldn't sit with the bottlers. In {realm-name}, I want that money going to clean up our creeks and parks.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.bottles-that-come-back-for-a-deposit-come-back-clean-and-sorted",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Bottles that come back for a deposit come back clean and sorted, not crushed in with the trash. That's recycling that works, and {realm-name} should have it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-school-team-in-realm-name-could-fund-a-season-collecting-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every school team in {realm-name} could fund a season collecting cans. A deposit turns the trash on the shoulder into something worth picking up.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-bottle-nobody-returns-is-money-the-government-keeps-in-rea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every bottle nobody returns is money the government keeps. In {realm-name}, that's a tax with a deposit's name on it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.families-in-realm-name-are-already-stretching-every-grocery-doll",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families in {realm-name} are already stretching every grocery dollar. This is the wrong year to add a charge to every drink on the shelf.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-deposit-only-comes-back-if-there-s-somewhere-close-to-return-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A deposit only comes back if there's somewhere close to return the bottle. For a lot of people in {realm-name}, there isn't, and the deposit turns into one more charge.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-deposit-means-a-whole-new-system-of-return-counters-trucks-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A deposit means a whole new system of return counters, trucks and machines, and somebody in {realm-name} pays for every piece of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.most-people-in-realm-name-already-do-the-right-thing-with-a-bott",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most people in {realm-name} already do the right thing with a bottle. I won't charge all of them for what a few people toss out a car window.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-blunt"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-we-want-less-litter-let-s-pay-for-more-cleanup-crews-and-more",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we want less litter, let's pay for more cleanup crews and more trash cans at the parks. A deposit makes every shopper in {realm-name} pay for it instead.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
+      "issues": [
+        "question:us-policy-positions:environment-energy.bottle-deposit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.young-families-in-realm-name-can-t-find-a-starter-home-because-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Young families in {realm-name} can't find a starter home because the rules only let one house go on each lot. I'll change that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-neighborhood-after-neighborhood-in-realm-name-says-no-to-du",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When neighborhood after neighborhood in {realm-name} says no to duplexes, nothing gets built anywhere. Somebody has to set a floor, and I will.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-you-own-your-lot-in-realm-name-you-ought-to-be-able-to-build",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you own your lot in {realm-name}, you ought to be able to build a second home on it for your mother or your grown kid.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.rules-that-allow-only-one-house-per-lot-were-written-in-many-pla",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Rules that allow only one house per lot were written in many places to keep certain people out. We don't need rules like that in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.teachers-nurses-and-police-officers-in-realm-name-should-be-able",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Teachers, nurses and police officers in {realm-name} should be able to live in the towns they serve, not a long commute away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-m-not-talking-about-towers-a-duplex-or-a-row-of-townhouses-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm not talking about towers. A duplex or a row of townhouses on a corner lot fits most neighborhoods in {realm-name} just fine.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.each-town-in-realm-name-should-decide-what-its-own-neighborhoods",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Each town in {realm-name} should decide what its own neighborhoods look like. That isn't my call to make for them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.put-more-homes-on-the-same-street-and-you-need-more-sewer-more-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Put more homes on the same street and you need more sewer, more water and more school seats. Nobody in {realm-name} has said who pays for that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.this-isn-t-for-young-families-it-s-for-the-developers-who-ll-buy",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "This isn't for young families. It's for the developers who'll buy up houses in {realm-name} and split them into rentals.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.changing-the-zoning-map-won-t-make-one-home-in-realm-name-cheape",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Changing the zoning map won't make one home in {realm-name} cheaper. What it costs to build sets the price, not the map.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-bought-homes-in-realm-name-counting-on-what-their-street",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People bought homes in {realm-name} counting on what their street would look like. I won't change the rules on them after the fact.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-new-unit-brings-another-car-or-two-to-a-street-with-no-roo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every new unit brings another car or two to a street with no room to park them. Ask anyone in {realm-name} who lives next to one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.not-everyone-in-realm-name-can-drive-older-people-people-with-di",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Not everyone in {realm-name} can drive. Older people, people with disabilities and teenagers still need a way to the doctor and to work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.widen-a-road-anywhere-and-the-traffic-comes-right-back-a-bus-mov",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Widen a road anywhere and the traffic comes right back. A bus moves more people in {realm-name} on the roads we already have.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-d-rather-fix-the-roads-realm-name-has-and-run-buses-on-them-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather fix the roads {realm-name} has and run buses on them than pour new lanes we can't afford to keep up.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.after-rent-a-car-is-the-biggest-bill-a-lot-of-families-in-realm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "After rent, a car is the biggest bill a lot of families in {realm-name} pay. A bus that comes on time lets some of them do without one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-we-don-t-put-money-into-buses-now-routes-in-realm-name-get-cu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we don't put money into buses now, routes in {realm-name} get cut, and the people who ride them lose their only way to work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.employers-in-realm-name-tell-me-they-can-t-fill-a-shift-when-wor",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Employers in {realm-name} tell me they can't fill a shift when workers can't get there. A bus route is a hiring plan.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-work-centered",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.most-people-in-realm-name-get-everywhere-they-go-by-car-the-gas",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most people in {realm-name} get everywhere they go by car. The gas tax they pay should fix the roads they drive on.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-blunt"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-bus-that-runs-empty-down-a-country-road-doesn-t-help-anybody-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A bus that runs empty down a country road doesn't help anybody in {realm-name}. Fix the roads people actually drive.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-ve-got-bridges-in-realm-name-that-school-buses-have-to-drive",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We've got bridges in {realm-name} that school buses have to drive around because they can't carry the weight. That's where this money goes first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-a-town-wants-more-buses-the-town-can-pay-for-them-road-money",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a town wants more buses, the town can pay for them. Road money in {realm-name} belongs on the roads.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-truck-that-stocks-the-stores-in-realm-name-rides-on-our-ro",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every truck that stocks the stores in {realm-name} rides on our roads. Let them fall apart and the price of everything goes up.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-transit-agencies-keep-asking-for-more-and-keep-cutting-servi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The transit agencies keep asking for more and keep cutting service anyway. They don't get highway money from {realm-name} until they fix that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "riders-and-road-builders-argue-over-moving-highway-money-to-buses"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
     }
   ]
 }

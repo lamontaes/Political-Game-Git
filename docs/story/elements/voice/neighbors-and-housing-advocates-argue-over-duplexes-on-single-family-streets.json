@@ -1,0 +1,39 @@
+{
+  "id": "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets",
+  "kind": "voice",
+  "summary": "Housing groups and would-be buyers say letting duplexes and small apartments onto single-family lots opens up homes people can afford; homeowners fear traffic, crowded schools, strained pipes and investors buying up starter homes.",
+  "realLife": "Salt Lake City Council public hearing on its residential zoning proposal (KSL.com, Nov 11, 2026): residents warned the change was too broad, left out roads, parking, utilities and schools, would bring traffic and mainly benefit developers and landlords, and asked the council to delay; housing groups said it was a step toward easing costs. Charlotte City Council's May 22, 2023 vote to revisit its duplex and triplex rules (WFAE): one member said rules that allow only single-family homes keep prices high and trace back to exclusion, another said there is a place for single-family subdivisions and denser homes belong in urban areas.",
+  "sources": [
+    "KSL.com, Carter Williams, \"Residents vent about Salt Lake City's residential housing zoning proposal\" (Nov 11, 2026)",
+    "WFAE, \"Tempers flare as city council votes to revisit duplex and triplex rules\" (May 23, 2023)",
+    "data/research/powers-catalog/question-powers.json (states and towns both decide it)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against allowing more than one home on lots zoned for single-family houses.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "A homeowner says the street they bought on is changing under them, and nobody has said who pays for the pipes and the classrooms.",
+      "pulledBy": "stance-against on allow-multifamily-in-single-family-zones",
+      "writesBack": "Neighbors weigh what their street will look like against what a young family can afford."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter says this means a duplex on a corner lot, not towers, and the kids who grew up here could move back.",
+      "pulledBy": "stance-for on allow-multifamily-in-single-family-zones",
+      "writesBack": "Voters weigh more homes against more traffic on their street."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
+  ]
+}
