@@ -5,7 +5,7 @@ area: core
 kind: bug
 priority: 2
 size: S
-status: open
+status: done
 standard: 2
 claimed-by:
 pr:
@@ -38,3 +38,5 @@ checked: fable 2026-11-10
 **Notes.** Found by claude/contract-wages (core-contract-winner-wages-paid-far-below-payroll): the firm's wages paid stay at 19 days of pay because the driver's job, once reposted, is never filled. Time box 3 hours.
 
 Nov 11 (cause finder for Fable B): replayed New Richmond with a probe outside the repository. The opening is now posted the day the trucking firm's books close, and nobody can fill a closed firm's job, so it stays listed while the jobs panel and the going rate keep reading it. The heir-seeking-work part no longer reproduces on main.
+
+Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: src/core2/modules/jobs.ts line 1309 withdraws a closed business's openings (`status: "withdrawn"`, line 1315), so the town's open-position count and the matching stop reading them.
