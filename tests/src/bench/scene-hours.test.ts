@@ -28,6 +28,12 @@ import {
   JOBS_MODULE_ID,
 } from "../../../src/core2/modules/jobs";
 import type { CoreState } from "../../../src/core2/types";
+import {
+  meetingInProgress,
+  OFFICE_DAY_MODULE_ID,
+} from "../../../src/core2/modules/office-day";
+import { meetingAdjourn } from "../../../src/bench/office";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
 import directorJson from "../../../src/director/data/director.json" with { type: "json" };
 
 const runSeed =
@@ -50,7 +56,11 @@ it(
       { twoLevel: true, placeKey: place.key },
     );
     const api = coreAPI(core as CoreState);
-    // A local race, so the season's scenes come.
+    // A local race, so the season's scenes come. A place whose filing windows
+    // open after the start date has nothing to file for that day; the world
+    // plays to the first one, as a player there would wait for it.
+    advanceToFilingOpen(core as CoreState);
+    let race = "no local race took the player's filing";
     for (const contest of openContests(api)) {
       if (contest.level === "federal" || contest.level === "state") continue;
       const filed = fileCandidacy(api, {
@@ -61,9 +71,12 @@ it(
       if (
         filed.status !== "refused" &&
         ["petitioning", "on-ballot"].includes(filed.filing.status ?? "")
-      )
+      ) {
+        race = `filed for ${contest.id} on ${core.date}`;
         break;
+      }
     }
+    process.stdout.write(`scene hours: ${where}; ${race}\n`);
     const start = parameter("playerDayStartMinute", core.data.parameters);
     const player = new BenchPlayer(core as CoreState, director);
     player.select(playerId!);
@@ -101,6 +114,15 @@ it(
           if (packet.stop.modules.some((m) => m.moduleId === JOBS_MODULE_ID))
             for (const offer of jobOffersFor(api, playerId!))
               declineJobOffer(api, offer.id);
+          // A player who won a seat is held at the body's meeting until it
+          // ends: they adjourn it through the office screen's own call, and
+          // each item left is voted as the game votes it then.
+          if (
+            packet.stop.modules.some((m) => m.moduleId === OFFICE_DAY_MODULE_ID)
+          ) {
+            const meeting = meetingInProgress(api);
+            if (meeting) meetingAdjourn(core as CoreState, meeting.id);
+          }
           packet = player.resume({
             kind: "stop",
             pauseId: packet.pauseId,
@@ -118,7 +140,7 @@ it(
     // The proof, by place, seed and record id (the runner keeps no console).
     writeFileSync(
       path.join(tmpdir(), "scene-hours-proof.txt"),
-      `${where}\n${seen.length} story stops:\n${seen.join("\n")}\n`,
+      `${where}; ${race}\n${seen.length} story stops:\n${seen.join("\n")}\n`,
     );
     expect(
       seen.length,
