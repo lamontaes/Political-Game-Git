@@ -1710,6 +1710,26 @@ export function sentenceUnfinished(
   });
 }
 
+/**
+ * The crimes a case is about, found by the case or by a sentence on it: a
+ * held person's record names the case, a serving person's the sentence.
+ */
+export function caseCrimeIds(
+  api: CoreAPI,
+  at: { readonly caseId?: string; readonly sentenceId?: string },
+): readonly string[] {
+  if (!api.state.modules.has(JUSTICE_MODULE_ID)) return [];
+  const sentence = at.sentenceId
+    ? (table(api, "sentences").get(at.sentenceId) as unknown as
+        SentenceRow | undefined)
+    : undefined;
+  const caseId = at.caseId ?? sentence?.caseId;
+  const row = caseId
+    ? (table(api, "cases").get(caseId) as unknown as CaseRow | undefined)
+    : undefined;
+  return row?.crimeIds ?? [];
+}
+
 export function casesOf(api: CoreAPI, personId: PersonId): readonly CaseRow[] {
   if (!api.state.modules.has(JUSTICE_MODULE_ID)) return [];
   return table(api, "cases").query("byDefendant", [
