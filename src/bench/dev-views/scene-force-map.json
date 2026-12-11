@@ -134,7 +134,8 @@
       "reason": "circumstance"
     },
     "vote-sought": {
-      "how": "event"
+      "how": "legislature",
+      "recipe": "sought"
     },
     "serve-sought": {
       "how": "event"

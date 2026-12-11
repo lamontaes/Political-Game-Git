@@ -504,7 +504,10 @@ try {
   await drill("Person card from Politics", async () => {
     await openRing("politics");
     await openTab("Government");
-    const name = page.locator("#sheet-body .nm").first();
+    // A seated official: the executive's name (leader layout) or a member's card.
+    const name = page
+      .locator("#sheet-body .leader-name, #sheet-body .member-card")
+      .first();
     if (!(await name.count())) return false;
     await name.click();
     await page.locator("#person").waitFor({ state: "visible" });

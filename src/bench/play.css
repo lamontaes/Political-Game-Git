@@ -4358,8 +4358,13 @@ body:not(.dev) .dev-only {
 }
 .strip-screen .dotvalue,
 .candidate .dotvalue {
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: lining-nums;
   color: var(--c-f6dfae);
+}
+/* Tabular digits are for figures only (CTO, Nov 24: "Bloomsbury ,  New  Jersey"). */
+.strip-screen .dotvalue.num,
+.candidate .dotvalue.num {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 /* Tabular figures widen a space in the font: a name in a value reads as one word, spaced once. */
 .strip-screen .dotvalue .nm {
