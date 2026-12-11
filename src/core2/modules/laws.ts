@@ -732,8 +732,14 @@ export function enactLaw(
     /** True when the effective date or value rests on an assumption, not on the measure's text or a law. */
     readonly estimate?: boolean;
     readonly terms?: Readonly<Record<string, unknown>>;
+    /** The day a sitting before day one enacted it, when that sitting is carried into the world on opening day. */
+    readonly enactedOn?: string;
   },
 ): LawRowInput {
+  const enactedOn =
+    input.enactedOn !== undefined && input.enactedOn < api.state.date
+      ? input.enactedOn
+      : api.state.date;
   const lawsTable = api.moduleState(LAWS_MODULE_ID).table("laws");
   const baseId = `law:${input.jurisdiction}:${input.level}:${input.series}:general:${input.effectiveDate}:${input.measureId}`;
   const byBill = input.terms?.enactedByBill;
@@ -771,7 +777,7 @@ export function enactLaw(
     effectiveDate: input.effectiveDate,
     endDate: null,
     source: input.citation,
-    retrieved: api.state.date,
+    retrieved: enactedOn,
     estimate: input.estimate === true,
     ...(input.unit ? { unit: input.unit } : {}),
     terms: {
@@ -787,7 +793,7 @@ export function enactLaw(
   const source = {
     tag: "SOURCED" as const,
     citation: input.citation,
-    asOf: api.state.date,
+    asOf: enactedOn,
   };
   if (input.effectiveDate > api.state.date) {
     if (!replaced)

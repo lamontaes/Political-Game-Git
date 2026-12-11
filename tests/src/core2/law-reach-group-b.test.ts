@@ -5,7 +5,9 @@
  * treasury money, budget lines, tax law rows, records), and a repeal (or a
  * budget line back at its base) ends it.
  */
+import { randomBytes } from "node:crypto";
 import { appliedOn } from "../../../src/core2/law-reach/applied";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
 import { repealStartingAnswers } from "../../support/law-test-start";
@@ -75,10 +77,8 @@ const START = "2026-01-05";
  * once, to hold the subject the case's assertions read (the Need it names).
  */
 const SEED = "0123";
-/** South Fork Estates, Texas: named covered adults at SEED (the Medicaid cases). */
-const MEDICAID_PLACE = "4868966";
-/** Abanda, Alabama: a child of preschool age, and the other subjects but a school job. */
-const PRESCHOOL_PLACE = "0100100";
+/** How many places a drawn case tries before it fails by name. */
+const DRAWS = 12;
 /** Acalanes Ridge, California: a school job, a private school, a paycheck, a highway line, a welfare household. */
 const MAIN_PLACE = "0600135";
 let seed = SEED;
@@ -111,9 +111,20 @@ type Need =
 /**
  * Builds the town a case runs in, once, at the place it names. A place that does
  * not hold the subject the case reads fails loudly with what it lacks; it is never
- * redrawn and never skipped.
+ * redrawn and never skipped. With `playerReachedBy`, the player is chosen from
+ * the adults, named or counted, that law's people rule reaches (or, for a law
+ * that reaches children, the adults of their homes), and the place
+ * is built again with them as the player, so that a named resident is one of
+ * them (drawn-place-tests, rule 3).
  */
-function build(options: { placeKey: string; need?: readonly Need[] }): void {
+/** A drawn place that lacks what a case reads: the draw passes it over. */
+class PlaceLacks extends Error {}
+
+function build(options: {
+  placeKey: string;
+  need?: readonly Need[];
+  playerReachedBy?: string;
+}): void {
   const needs = new Set<Need>(options.need ?? []);
   const key = options.placeKey;
   // The opening's public school district is the employer the school-pay tests need.
@@ -131,15 +142,49 @@ function build(options: { placeKey: string; need?: readonly Need[] }): void {
     .filter((p) => year - Number(p.birthDate.slice(0, 4)) >= 18)
     .sort((a, b) => a.id.localeCompare(b.id));
   const player = adults.find((p) => p.jobId) ?? adults[0];
-  if (!player) throw new Error(`place ${key} at seed ${seed} has no adult`);
-  core = createLifeCore(collapseToTwoLevels({ ...full, playerId: player.id }));
-  openLaws(core);
-  openBudgets(core);
-  openLawReach(core);
-  repealStartingAnswers(core);
-  api = coreAPI(core);
+  if (!player)
+    throw new PlaceLacks(`place ${key} at seed ${seed} has no adult`);
+  const open = (playerId: string) => {
+    core = createLifeCore(collapseToTwoLevels({ ...full, playerId }));
+    openLaws(core);
+    openBudgets(core);
+    openLawReach(core);
+    repealStartingAnswers(core);
+    api = coreAPI(core);
+    town = lawChain(api).townPlaceId;
+  };
+  open(player.id);
   place = key;
-  town = lawChain(api).townPlaceId;
+  if (options.playerReachedBy) {
+    const ids = new Set(adults.map((p) => p.id as string));
+    const reached = selectResidents(
+      townFacts(api, town),
+      groupBPolicy(Q(options.playerReachedBy))!.people!,
+    );
+    // A law that reaches children (preschool) reaches their homes: an adult
+    // of a home with a reached child is a player the law reaches too.
+    const homes = new Set(reached.map((r) => r.householdId as string));
+    const homeOf = new Map(
+      full.households.flatMap((h) =>
+        h.memberIds.map((id) => [id as string, h.id as string] as const),
+      ),
+    );
+    const reachedAdults = reached
+      .map((r) => r.id as string)
+      .filter((id) => ids.has(id));
+    const reachedIds = (
+      reachedAdults.length
+        ? reachedAdults
+        : adults
+            .map((p) => p.id as string)
+            .filter((id) => homes.has(homeOf.get(id) ?? ""))
+    ).sort((a, b) => a.localeCompare(b));
+    if (!reachedIds.length)
+      throw new PlaceLacks(
+        `place ${key} at seed ${seed} lacks a resident ${options.playerReachedBy} reaches`,
+      );
+    if (!reachedIds.includes(player.id)) open(reachedIds[0]!);
+  }
   const facts = townFacts(api, town);
   const covers = (law: string) =>
     selectResidents(facts, groupBPolicy(Q(law))!.people!).filter(
@@ -191,7 +236,7 @@ function build(options: { placeKey: string; need?: readonly Need[] }): void {
   };
   const lacking = [...needs].filter((n) => !has[n]);
   if (lacking.length)
-    throw new Error(
+    throw new PlaceLacks(
       `place ${key} at seed ${seed} lacks ${lacking.join(", ")}: pin another place`,
     );
   const levels = new Set(governments(api).map((g) => g.level));
@@ -594,6 +639,51 @@ function assistanceWorkCase(): void {
     }
   }
   amend(gov, "welfareAndMedicaid", base - line(gov, "welfareAndMedicaid"));
+}
+
+/**
+ * Draws the town a case runs in from all 56, from GOLDEN_PATH_SEED or a fresh
+ * seed: a place that lacks what the case reads is passed over and named, and
+ * the case fails with every place passed over after DRAWS (drawn-place-tests,
+ * rules 1 and 3). The seed goes back to the pinned one after the case.
+ */
+function drawnTown(
+  purpose: string,
+  options: { need: readonly Need[]; playerReachedBy?: string },
+): void {
+  const pinnedSeed = seed;
+  beforeAll(() => {
+    const drawSeed =
+      process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    const passed: string[] = [];
+    for (let draw = 0; draw < DRAWS; draw += 1) {
+      const drawn = drawPlace(
+        draw === 0 ? drawSeed : `${drawSeed}:${draw}`,
+        purpose,
+      );
+      seed = drawn.seed;
+      try {
+        build({ placeKey: drawn.key, ...options });
+        process.stdout.write(
+          `${purpose}: ${where}; passed over ${passed.join("; ") || "none"}\n`,
+        );
+        return;
+      } catch (error) {
+        // Only a place without what the case reads is passed over; any other
+        // error is a fault in the build, and the case fails on it.
+        if (!(error instanceof PlaceLacks)) throw error;
+        passed.push(
+          `${drawn.name}, ${drawn.state} (${drawn.key}): ${(error as Error).message}`,
+        );
+      }
+    }
+    throw new Error(
+      `no drawn place in ${DRAWS} holds ${options.need.join(", ")}: ${passed.join("; ")}`,
+    );
+  });
+  afterAll(() => {
+    seed = pinnedSeed;
+  });
 }
 
 describe("law reach, group B: every policy reaches people through its engine", () => {
@@ -1040,11 +1130,14 @@ describe("law reach, group B: a city income tax", () => {
 });
 
 describe("law reach, group B: Medicaid expansion and its work requirement", () => {
-  // Pinned to a town with named adults the expansion covers and the work
-  // requirement then reaches: a two-level town has few named covered adults,
-  // so most places hold none.
-  beforeAll(() => {
-    build({ placeKey: MEDICAID_PLACE, need: ["medicaid"] });
+  // A drawn place, from all 56. A two-level town has few named covered
+  // adults, so the player is chosen from the adults, named or counted, the
+  // work requirement reaches (drawn-place-tests, rule 3); every one of them is
+  // also one the expansion reaches. A place where it reaches nobody is passed
+  // over by name.
+  drawnTown("law-reach-group-b-medicaid", {
+    need: ["medicaid"],
+    playerReachedBy: "health-human-services.medicaid-work-requirement",
   });
 
   // ---- Eligibility from income, work hours and children ----
@@ -1146,7 +1239,10 @@ describe("law reach, group B: Medicaid expansion and its work requirement", () =
 
 describe("law reach, group B: universal preschool", () => {
   // Its own town, drawn for only the subjects these cases read, from all 56 and named in every failure.
-  beforeAll(() => build({ placeKey: PRESCHOOL_PLACE, need: ["preschool"] }));
+  drawnTown("law-reach-group-b-preschool", {
+    need: ["preschool"],
+    playerReachedBy: "education.universal-preschool",
+  });
 
   it("universal preschool has the state treasury pay the household of each 3- and 4-year-old a month at a time; a repeal ends it", () => {
     const key = Q("education.universal-preschool");
