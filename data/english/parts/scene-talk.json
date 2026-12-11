@@ -111762,10 +111762,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-tell.i-don-t-get-a-vote-on-bill-so-i-can-t-promise-you-anything-on-it",
+      "key": "scene-talk.reply-tell.i-haven-t-cast-a-vote-on-bill-and-i-won-t-promise-you-one-way-or-the-other",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I don't get a vote on {bill}, so I can't promise you anything on it.",
+      "text": "I haven't cast a vote on {bill}, and I won't promise you one way or the other.",
       "uses": [
         {
           "subject": "scene",
@@ -112130,10 +112130,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-blame.i-had-no-vote-on-the-law-about-law-take-it-up-with-the-people-who-did",
+      "key": "scene-talk.reply-blame.i-didn-t-vote-on-the-law-about-law-take-it-up-with-the-people-who-did",
       "move": "reply-blame",
       "kind": "spoken",
-      "text": "I had no vote on the law about {law}. Take it up with the people who did.",
+      "text": "I didn't vote on the law about {law}. Take it up with the people who did.",
       "uses": [
         {
           "subject": "scene",
@@ -112145,34 +112145,6 @@
           "after": "tell",
           "requiresFacts": ["law", "in-force"],
           "excludesFacts": ["acted", "lawstate"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (law-reaches lines, Dec 10)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "blame",
-        "key": "news-received"
-      },
-      "bearing": "guarded",
-      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
-    },
-    {
-      "key": "scene-talk.reply-blame.i-m-not-one-of-the-people-who-vote-on-bill-take-it-up-with-them",
-      "move": "reply-blame",
-      "kind": "spoken",
-      "text": "I'm not one of the people who vote on {bill}. Take it up with them.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "blame",
-          "role": "asked",
-          "purpose": "law-reaches",
-          "key": "news-received",
-          "after": "tell",
-          "requiresFacts": ["bill"],
-          "excludesFacts": ["acted", "law"]
         }
       ],
       "origin": "authored",
@@ -112381,10 +112353,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.follow-accept.so-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me",
+      "key": "scene-talk.follow-accept.so-the-rule-on-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "So {about} is gone. I'll have to work out what that means for me.",
+      "text": "So the rule on {about} is gone. I'll have to work out what that means for me.",
       "uses": [
         {
           "subject": "scene",
@@ -112521,10 +112493,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.follow-press.when-i-ve-heard-promises-like-that-about-bill-before",
+      "key": "scene-talk.follow-press.when-i-ve-heard-promises-like-that-before",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "When? I've heard promises like that about {bill} before.",
+      "text": "When? I've heard promises like that before.",
       "uses": [
         {
           "subject": "scene",
