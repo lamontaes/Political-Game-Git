@@ -27699,15 +27699,6 @@
           "role": "asked",
           "purpose": "invite-debate",
           "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "firm",
@@ -28398,15 +28389,6 @@
           "purpose": "friend-ask",
           "key": "routine",
           "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "solemn",
@@ -29619,15 +29601,6 @@
           "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
         }
       ],
       "bearing": "anxious",
@@ -32009,15 +31982,6 @@
           "key": "routine",
           "after": "answer",
           "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "guarded",
@@ -35282,15 +35246,6 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "guarded",
@@ -35585,14 +35540,6 @@
           "step": "reply",
           "move": "decline",
           "role": "asked",
-          "purpose": "offer-help",
-          "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received"
         },
@@ -35671,24 +35618,6 @@
           "key": "routine",
           "after": "answer",
           "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "firm",
@@ -37170,31 +37099,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-decline.not-for-me",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Not for me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "decline",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.reply-stall.call-me-back",
       "move": "reply-stall",
       "kind": "spoken",
@@ -37939,15 +37843,6 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
         }
       ],
       "bearing": "calm",
@@ -52641,15 +52536,6 @@
           "role": "asked",
           "purpose": "offer-to-run",
           "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "calm",
@@ -58676,15 +58562,6 @@
           "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "glad",
@@ -59518,15 +59395,6 @@
           "purpose": "no-diploma-home",
           "key": "no-diploma",
           "requiresFacts": ["school", "school-short"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "calm",
@@ -64499,40 +64367,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-deflect.ask-someone-else",
-      "move": "reply-deflect",
-      "kind": "spoken",
-      "text": "Ask someone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "deflect",
-        "key": "arrival"
-      }
-    },
-    {
       "key": "scene-talk.reply-ask.what-s-it-like",
       "move": "reply-ask",
       "kind": "spoken",
@@ -64625,24 +64459,6 @@
           "purpose": "friend-ask",
           "key": "routine",
           "onlyWhen": ["meeting", "body"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "curious",
@@ -64880,15 +64696,6 @@
           "purpose": "offer-help",
           "key": "favor-asked",
           "outcome": "resolved"
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
         }
       ],
       "bearing": "warm",
@@ -80988,540 +80795,6 @@
         "key": "run-asked"
       },
       "elements": ["pattern-a05-the-party-asks-you-to-run"]
-    },
-    {
-      "key": "scene-talk.reply-agree.i-m-in-volunteer",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I'm in.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.i-can-help-volunteer",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I can help.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.okay-i-ll-help-volunteer",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Okay, I'll help.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.always-for-you-volunteer-tie-friend",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Always, for you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.don-t-thank-me-volunteer-tie-rival",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Don't thank me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.just-this-once-volunteer-tie-rival",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Just this once.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.i-m-too-busy-volunteer",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I'm too busy.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.sorry-i-can-t-volunteer-tie-friend",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Sorry, I can't.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.not-a-chance-volunteer-tie-rival",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Not a chance.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "volunteer",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "volunteer"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.you-have-it-endorse",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "You have it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.use-my-name-endorse",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Use my name.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.i-ll-back-you-endorse",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I'll back you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.yes-say-so-endorse",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Yes, say so.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.proudly-yes-endorse-tie-friend",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Proudly, yes.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.you-ve-got-it-endorse-tie-friend",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "You've got it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.fine-use-it-endorse-tie-rival",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Fine. Use it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-agree.make-it-count-endorse-tie-rival",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Make it count.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "requiresFacts": ["tie-rival"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "agree",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.i-m-staying-out-endorse",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I'm staying out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.keep-me-out-endorse",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Keep me out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "excludesFacts": ["tie-friend", "tie-rival"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.not-yet-sorry-endorse-tie-friend",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Not yet, sorry.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "endorse"
-      }
-    },
-    {
-      "key": "scene-talk.reply-decline.sorry-not-now-endorse-tie-friend",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Sorry, not now.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "campaign-answer",
-          "key": "endorse",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "requiresFacts": ["tie-friend"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "decline",
-        "key": "endorse"
-      }
     },
     {
       "key": "scene-talk.narrate-narrate.after-session-hours-on-the-street-name-comes-to-the-door-ask-support",
@@ -116301,6 +115574,683 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-re-family-reason-family-tell-me-where-you-need-me-between-now-and-the-vote",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're family, {reason-family}. Tell me where you need me between now and the vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-family"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.family-comes-first-reason-family-if-it-s-you-against-opponent-i-ll-knock-on-ever",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Family comes first, {reason-family}. If it's you against {opponent}, I'll knock on every door you hand me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-family", "opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.we-go-back-too-far-for-me-to-say-no-reason-close-put-me-down-to-help-with-your-c",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "We go back too far for me to say no, {reason-close}. Put me down to help with your campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-close"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-ve-been-a-good-friend-to-me-for-years-reason-close-tell-me-what-your-campaig",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You've been a good friend to me for years, {reason-close}. Tell me what your campaign needs most.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-close"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-like-the-way-you-go-about-things-reason-liked-put-me-down-to-help",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I like the way you go about things, {reason-liked}. Put me down to help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-liked"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.reason-liked-i-d-rather-see-you-win-than-opponent-where-do-you-want-me",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "{reason-liked}, I'd rather see you win than {opponent}. Where do you want me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-liked", "opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.between-reason-work-at-employer-and-everything-else-i-don-t-have-time-for-a-camp",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Between {reason-work} at {employer} and everything else, I don't have time for a campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-work", "employer"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.with-reason-work-at-workplace-on-top-of-everything-else-i-d-only-let-you-down",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "With {reason-work} at {workplace} on top of everything else, I'd only let you down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-work", "workplace"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.not-after-how-things-have-gone-between-us-reason-cooled-find-someone-else-to-wor",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not after how things have gone between us, {reason-cooled}. Find someone else to work on your race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-cooled"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.reason-cooled-we-haven-t-been-on-good-terms-lately-i-m-not-going-to-knock-on-doo",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{reason-cooled}, we haven't been on good terms lately. I'm not going to knock on doors for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-cooled"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.we-re-not-that-close-reason-distant-i-m-not-ready-to-give-my-weekends-to-your-ca",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "We're not that close, {reason-distant}. I'm not ready to give my weekends to your campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-distant"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.reason-distant-we-re-not-close-enough-for-me-to-campaign-for-you-against-opponen",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{reason-distant}, we're not close enough for me to campaign for you against {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-distant", "opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.where-you-stand-on-agrees-on-is-where-i-stand-you-can-use-my-name-in-the-race-fo",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Where you stand on {agrees-on} is where I stand. You can use my name in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["agrees-on", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.we-see-eye-to-eye-on-agrees-on-tell-people-i-m-backing-you-over-opponent",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "We see eye to eye on {agrees-on}. Tell people I'm backing you over {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["agrees-on", "opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.agrees-i-agree-with-where-you-stand-you-can-put-my-name-behind-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "{agrees}, I agree with where you stand. You can put my name behind you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["agrees"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.we-go-back-a-long-way-reason-close-put-my-name-behind-you-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "We go back a long way, {reason-close}. Put my name behind you for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-close", "office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.reason-close-after-all-these-years-you-don-t-even-have-to-ask-tell-people-i-m-wi",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "{reason-close}, after all these years you don't even have to ask. Tell people I'm with you against {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["reason-close", "opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-don-t-agree-with-you-on-disagrees-on-so-i-can-t-put-my-name-behind-you",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't agree with you on {disagrees-on}, so I can't put my name behind you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["disagrees-on"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.we-re-too-far-apart-on-disagrees-on-for-me-to-endorse-you-for-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "We're too far apart on {disagrees-on} for me to endorse you for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["disagrees-on", "office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.disagrees-i-don-t-agree-with-enough-of-what-you-stand-for-to-endorse-you",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{disagrees}, I don't agree with enough of what you stand for to endorse you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["disagrees"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-backing-backs-for-office-i-can-t-put-my-name-on-both-of-you",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm backing {backs} for {office}. I can't put my name on both of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["backs", "office"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-already-gave-backs-my-word-i-m-not-going-back-on-that",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I already gave {backs} my word. I'm not going back on that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["backs"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-don-t-put-my-name-on-anyone-s-campaign-reason-declines-it-s-nothing-against-yo",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't put my name on anyone's campaign, {reason-declines}. It's nothing against you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-declines"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.reason-declines-i-stay-out-of-endorsements-in-every-race-yours-included",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{reason-declines}, I stay out of endorsements in every race, yours included.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-declines"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-and-i-want-the-same-thing-on-agrees-on-put-my-name-behind-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You and I want the same thing on {agrees-on}. Put my name behind you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["agrees-on"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-working-reason-work-name-there-s-nothing-left-over-for-a-campaign",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm working {reason-work}, {name}. There's nothing left over for a campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["reason-work", "name"],
+          "excludesFacts": ["employer", "workplace"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (campaign answers with reasons, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": ["asked-to-volunteer-or-endorse-gives-the-reason"]
     }
   ]
 }
