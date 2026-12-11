@@ -75,6 +75,7 @@ import { placeDistrictPopulations } from "../../districts/place-population-share
 import { stopgap } from "../stopgaps";
 import { commuterRole } from "./jobs";
 import { sellHome } from "../housing-writes";
+import { ownMortgageFlowId } from "../housing-mortgages";
 import { lookingForWork } from "../jobs-reads";
 import {
   addCountedJob,
@@ -1870,7 +1871,10 @@ export function releaseResidentHousehold(
   for (const own of ownFlows && payer ? ownOutside : []) {
     const flow: FlowState = {
       ...own.flow,
-      id: `${own.flow.id}:${householdId}`,
+      id:
+        own.flow.financeKind === "household.mortgage"
+          ? ownMortgageFlowId(own.flow.placeId, own.flow.payeeId, householdId)
+          : `${own.flow.id}:${householdId}`,
       payerId: payer!.id,
       amountMinor: own.amount,
       amountByContract: undefined,

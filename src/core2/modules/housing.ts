@@ -1299,8 +1299,11 @@ function amortize(api: CoreAPI): void {
     )
       continue;
     // The flow is the loan's household's (`ownMortgageFlowId`), whatever
-    // household its payer lives in now.
-    ownPayments.set(flow.id.slice(flow.id.lastIndexOf(":") + 1), {
+    // household its payer lives in now: its id is the prefix and then the
+    // household's id, which may itself hold colons.
+    const prefix = ownMortgageFlowId(flow.placeId, flow.payeeId, "");
+    if (!flow.id.startsWith(prefix)) continue;
+    ownPayments.set(flow.id.slice(prefix.length), {
       month: flow.lastPaidMonth,
       asked: flow.lastRequestedMinor ?? 0,
       paid: flow.lastPaidMinor ?? 0,
