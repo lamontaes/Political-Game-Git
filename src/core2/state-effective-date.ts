@@ -17,7 +17,7 @@ import {
   type SessionEndRow,
   type StatuteEffectiveRule,
 } from "../rules/laws/effective-date";
-import { sessionYear } from "./state-session-calendar";
+import { sessionYear } from "./modules/bodies-reads";
 
 const ruleByState = (
   rules as unknown as {
