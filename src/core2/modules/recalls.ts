@@ -48,6 +48,7 @@ import {
 } from "./voting";
 import { NEWS_MODULE_ID, storiesHeard, type Story } from "./news";
 import { citizenShareOf } from "../electorate-places";
+import { countedShares } from "../electorate";
 import { electorateChange } from "../electorate-inputs";
 import recallBarData from "../data/campaigns/recall-bars.json" with { type: "json" };
 import recallAnswers from "../data/campaigns/recall-answers.json" with { type: "json" };
@@ -1025,6 +1026,74 @@ function recount(api: CoreAPI, recall: RecallRow): RecallRow {
   return counted;
 }
 
+/** One voter's ballot in a recall vote, as `countRecallVote` counts it. */
+export interface RecallBallot {
+  readonly voterId: string;
+  readonly counted: boolean;
+  /** The voter's grievance with the member: above zero leans to remove. */
+  readonly grievance: number;
+  /** How many votes the voter casts: a named voter's one or none, a counted record's people at their propensity. */
+  readonly votes: number;
+  readonly remove: number;
+  readonly keep: number;
+}
+
+/**
+ * The recall vote's count, as the vote day reads it: each voter's grievance
+ * (`voteGrievance`) and their lean toward removing, the turnout rule reading
+ * the stake between the two choices, and a side for each vote. A named voter
+ * casts their one vote for their own side, by their grievance's sign. A
+ * counted record's people divide between remove and keep by the one counted
+ * share rule (`countedShares`) on the same two appeals the turnout rule
+ * reads, as a record's unpledged voters divide in a race whose choices carry
+ * no party side (CTO, Nov 1, 22:10 as amended), so a small grievance moves a
+ * few of them, not all. A share of a count is not a roll.
+ */
+export function countRecallVote(
+  api: CoreAPI,
+  recall: RecallRow,
+): {
+  readonly ballots: readonly RecallBallot[];
+  readonly result: { readonly remove: number; readonly keep: number };
+} {
+  const grievanceOf = voteGrievance(api, recall);
+  const ballots: RecallBallot[] = [];
+  let remove = 0;
+  let keep = 0;
+  for (const p of townVoters(api)) {
+    const g =
+      grievanceOf(p) +
+      decisionTraitWeight(api.state, "recalls.vote") *
+        decisionLean(api.state, p, "recalls.vote", "remove", "keep");
+    const appeal = { remove: { total: g }, keep: { total: -g } };
+    // A recall of a town seat is a local question on the ballot.
+    const t = turnoutOn(api, p, appeal, true);
+    // A named voter goes or stays home; a counted one votes at their propensity.
+    const votes = p.counted ? t.propensity * p.weight : t.votes ? 1 : 0;
+    const share = p.counted
+      ? (countedShares(appeal).remove ?? 0)
+      : g > 0
+        ? 1
+        : 0;
+    const removes = votes * share;
+    const keeps = p.counted ? votes - removes : g < 0 ? votes : 0;
+    remove += removes;
+    keep += keeps;
+    ballots.push({
+      voterId: p.id,
+      counted: p.counted,
+      grievance: g,
+      votes,
+      remove: removes,
+      keep: keeps,
+    });
+  }
+  return {
+    ballots,
+    result: { remove: Math.round(remove), keep: Math.round(keep) },
+  };
+}
+
 function recallWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind === "misconduct-check") return weighMisconduct(api, work);
   const held = table(api).get(work.sourceRecordIds[0]!) as unknown as
@@ -1066,30 +1135,7 @@ function recallWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   }
   const recall = held;
   if (work.kind !== "recall-vote" || recall.status !== "on-ballot") return;
-  const grievanceOf = voteGrievance(api, recall);
-  let remove = 0;
-  let keep = 0;
-  for (const p of townVoters(api)) {
-    const g =
-      grievanceOf(p) +
-      decisionTraitWeight(api.state, "recalls.vote") *
-        decisionLean(api.state, p, "recalls.vote", "remove", "keep");
-    // A recall of a town seat is a local question on the ballot.
-    const t = turnoutOn(
-      api,
-      p,
-      { remove: { total: g }, keep: { total: -g } },
-      true,
-    );
-    // A named voter goes or stays home; a counted one votes at their propensity.
-    const votes = p.counted ? t.propensity * p.weight : t.votes ? 1 : 0;
-    if (g > 0) remove += votes;
-    if (g < 0) keep += votes;
-  }
-  const result = {
-    remove: Math.round(remove),
-    keep: Math.round(keep),
-  };
+  const { result } = countRecallVote(api, recall);
   const removed = result.remove > result.keep;
   table(api).put({
     ...recall,
