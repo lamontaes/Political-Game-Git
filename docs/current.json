@@ -4905,6 +4905,12 @@
       "now": "removed; its only reader was scripts/research/federal-spending-by-state.py, deleted with the federal spending table",
       "when": "2026-12-09",
       "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
     }
   ]
 }
