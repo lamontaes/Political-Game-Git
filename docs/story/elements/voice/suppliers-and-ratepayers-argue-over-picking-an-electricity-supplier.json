@@ -1,0 +1,42 @@
+{
+  "id": "suppliers-and-ratepayers-argue-over-picking-an-electricity-supplier",
+  "kind": "voice",
+  "summary": "Supporters of letting customers pick their electricity supplier say a company with no competitor has little reason to keep its price down, that families should shop for power as they shop for a phone plan, and that some want cleaner power than their utility sells; opponents say door-to-door sellers pose as the utility and low rates run out, that families who switched often paid more, that big customers leaving shift the cost of poles and wires onto those who stay, and that bills tied to the market can soar in a hard winter.",
+  "realLife": "Nevada's 2018 ballot question (The Nevada Independent, Sep 30, 2018) set competition and cleaner power against stranded costs and losing a regulator over rates. Massachusetts's attorney general found supplier customers paid more than the utility's basic rate (WBUR, Apr 3, 2024), while suppliers said choice protected people from rate shock. Texas banned residential wholesale plans after storm bills ran over ten thousand dollars (Texas Tribune via KSAT, May 13, 2021). A Virginia Senate panel heard that big customers leaving would shift costs to small ones (Virginia Mercury, Jan 30, 2020). Connecticut officials urged ending third-party suppliers over sellers posing as the utility (CT Mirror, Feb 4, 2019). Maine's public advocate sought billing data after suppliers charged more than the standard offer (Portland Press Herald via Central Maine, Mar 19, 2025).",
+  "sources": [
+    "The Nevada Independent, \"The Indy Explains: Question 3, the Energy Choice Initiative\" (Sep 30, 2018)",
+    "WBUR (State House News Service), \"AG: Competitive electric suppliers missed 'perfect' savings opportunity\" (Apr 3, 2024)",
+    "Texas Tribune via KSAT, \"Texas Legislature approves bill to ban residential wholesale electricity plans\" (May 13, 2021)",
+    "Virginia Mercury, \"Senate subcommittee rejects energy competition proposals\" (Jan 30, 2020)",
+    "CT Mirror, \"Eliminate third-party electricity suppliers, officials urge\" (Feb 4, 2019)",
+    "Portland Press Herald via Central Maine, \"Maine's public advocate seeks access to billing data from electricity suppliers\" (Mar 19, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against letting customers pick their electricity supplier, in a State of the State, an inaugural or a stump speech; where choice is already the law, the stand is to keep it or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.allow-retail-electric-choice"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a door-to-door seller's low rate runs out and the bill climbs.",
+      "pulledBy": "stance-against on allow-retail-electric-choice",
+      "writesBack": "Voters weigh a choice of supplier against being sold a worse deal."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that one company with no competitor has little reason to keep its price down.",
+      "pulledBy": "stance-for on allow-retail-electric-choice",
+      "writesBack": "Voters weigh competition against the protection of one regulated price."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:environment-energy.allow-retail-electric-choice"
+  ]
+}
