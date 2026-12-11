@@ -259,12 +259,6 @@
   },
   "president": {
     "about": "The small record a sitting President carries into the opening: the home state, the office held before, the last presidential election won, and the states the campaign reached. The election, its year and day, its map and the office before come from the world's own century (src/core2/electorate-century.ts); the home state among the states the party carried, and each visit's day, are drawn once from the world's seed. Nothing here is a campaign: these are past facts the opening's address and screens read.",
-    "contestedMargin": {
-      "value": 0.029,
-      "tag": "TUNABLE",
-      "source": "How close to even a state's two-party presidential vote is, on the world's own map, for the campaigns to contest it. Checked against the seven states both 2024 campaigns treated as battlegrounds (Arizona, Georgia, Michigan, Nevada, North Carolina, Pennsylvania, Wisconsin; Cook Political Report, 2024 Electoral College ratings): 0.029 keeps all seven and adds New Hampshire and Minnesota, which both campaigns also visited (AP campaign travel tracker, 2024).",
-      "spread": [0.02, 0.05]
-    },
     "priorOffice": {
       "about": "The offices a President can come to the presidency from, and how strongly holding each leads there. Which one this world's President held comes from the century's record of their first win (officials-president.ts priorOfficeOf): the offices their party held going into it, each weighed by its strength.",
       "titles": {

@@ -21,7 +21,6 @@ import { gameStartDate } from "./game-start";
 type PastFact = NonNullable<PersonInput["pastFacts"]>[number];
 
 interface PresidentData {
-  contestedMargin: { value: number };
   priorOffice: {
     titles: Record<PriorOffice, string>;
     strength: Record<PriorOffice, { value: number }>;
@@ -129,7 +128,12 @@ export const PRESIDENT_FACT = {
   visit: "campaign:visit",
 } as const;
 
-/** The states contested on the map of the century's last presidential election: a two-party share near even. */
+/**
+ * The states contested on the map of the century's last presidential election: the tipping-point
+ * state, whose electors gave the winner a majority counting from the winner's safest state, and
+ * every state at least as close to even as it, on either side. How many there are is the world's
+ * own: a close race narrows them, a landslide widens them.
+ */
 export function contestedStates2024(
   seed: string,
   date?: string,
@@ -137,9 +141,23 @@ export function contestedStates2024(
   usps: string;
   democraticTwoPartyShare: number;
 }[] {
-  const margin = DATA.contestedMargin.value;
+  const race = lastPresidency(seed, date);
+  if (!race?.states.length) return [];
+  const side = race.winnerSide;
+  const total = race.states.reduce((sum, row) => sum + row.electors, 0);
+  // The winner's share of each state, safest first.
+  const byWinner = [...race.states].sort(
+    (a, b) =>
+      side * (b.republicanShare - a.republicanShare) ||
+      a.stateKey.localeCompare(b.stateKey),
+  );
+  let electors = 0;
+  const tipping =
+    byWinner.find((row) => (electors += row.electors) * 2 > total) ??
+    byWinner.at(-1)!;
+  const reach = Math.abs(tipping.republicanShare - 0.5);
   return worldMap(seed, date)
-    .filter((row) => Math.abs(row.share - 0.5) < margin)
+    .filter((row) => Math.abs(row.share - 0.5) <= reach)
     .map((row) => ({
       usps: row.usps,
       democraticTwoPartyShare: row.share,
@@ -268,7 +286,7 @@ export function presidentRecord(input: {
       summary: stateKey,
       source: {
         tag: "ESTIMATED",
-        citation: `${mapCitation} A contested state (two-party share within ${DATA.contestedMargin.value} of even) or the home state; the day is drawn once from the world's seed.`,
+        citation: `${mapCitation} A contested state (as close to even as the state whose electors decided the race, or closer) or the home state; the day is drawn once from the world's seed.`,
         asOf: input.date,
         estimatedFrom: "src/core2/data/officials/officials.json#president",
       },
