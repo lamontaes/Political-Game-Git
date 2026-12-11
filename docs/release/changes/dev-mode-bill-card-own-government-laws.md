@@ -1,5 +1,5 @@
 ---
-id: dev-mode-ordinance-card-lists-other-states-laws
+id: dev-mode-bill-card-own-government-laws
 impact: patch
 section: Fixed
 title: A local ordinance's dev mode bill card lists only its own laws
