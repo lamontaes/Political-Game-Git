@@ -2284,14 +2284,16 @@ export function knownCard(core: CoreState, viewerId: string, otherId: string) {
     offices: held,
     // Only the people the viewer would know of (owner, Nov 7, row 54): a
     // family, housemate, coworker or friend knows the whole family; anyone
-    // knows an officeholder's partner, as the public does.
+    // knows an officeholder's partner, as the public does. The viewer is never
+    // listed among them: "Between us" already says their tie.
     family: familyOf(core, other).filter(
       (kin) =>
-        family ||
-        housemate ||
-        coworker ||
-        tie ||
-        (kin.partner && servingOffices(core, otherId).length > 0),
+        kin.personId !== viewerId &&
+        (family ||
+          housemate ||
+          coworker ||
+          tie ||
+          (kin.partner && servingOffices(core, otherId).length > 0)),
     ),
     // Where family, housemates and coworkers live, by their record.
     placeName:
