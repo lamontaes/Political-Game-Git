@@ -9498,10 +9498,10 @@
       "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
     },
     {
-      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-for-a-clean-air-plan-so-children-in-t",
+      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-for-a-clean-air-plan-with-real-limits",
       "move": "stand",
       "kind": "spoken",
-      "text": "If you elect me, I'll fight for a clean air plan so children in the parts of {realm-name} with the worst air can breathe easier outside.",
+      "text": "If you elect me, I'll fight for a clean air plan with real limits on smokestacks and tailpipes, wherever in {realm-name} the air needs them.",
       "uses": [
         {
           "subject": "campaign-speech",

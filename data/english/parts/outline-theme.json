@@ -9480,10 +9480,10 @@
       "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
     },
     {
-      "key": "outline-theme.stand.on-the-worst-days-in-parts-of-realm-name-parents-keep-children-w",
+      "key": "outline-theme.stand.children-breathe-faster-than-adults-so-dirty-air-harms-them-most",
       "move": "stand",
       "kind": "spoken",
-      "text": "On the worst days in parts of {realm-name}, parents keep children with asthma indoors. A clean air plan for the dirtiest air would put limits on what causes it.",
+      "text": "Children breathe faster than adults, so dirty air harms them most. A clean air plan would keep the air across {realm-name} safe for them.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -9568,10 +9568,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.if-we-don-t-write-a-plan-to-clean-up-our-dirtiest-air-the-federa",
+      "key": "outline-theme.stand.i-d-rather-realm-name-write-its-own-clean-air-plan-than-leave-th",
       "move": "stand",
       "kind": "spoken",
-      "text": "If we don't write a plan to clean up our dirtiest air, the federal government can hold back highway money from {realm-name}. I'd rather we do the work ourselves.",
+      "text": "I'd rather {realm-name} write its own clean air plan than leave the job to the federal government.",
       "uses": [
         {
           "subject": "state-of-the-state",
