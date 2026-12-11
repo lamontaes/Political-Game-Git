@@ -212,7 +212,7 @@ export function townPopulation(api: CoreAPI): number {
   return townFacts(api, lawChain(api).townPlaceId).modeled;
 }
 
-/** A government's residents, from the budgets module (island areas included, from the Census). */
+/** A government's residents, from the budgets module (its people in this world's century, island areas included). */
 export function residentsOf(_api: CoreAPI, gov: GovernmentRow): number {
   return gov.residents;
 }

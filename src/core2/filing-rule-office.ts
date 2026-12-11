@@ -4,18 +4,14 @@
  * races) and "General registrar of the city or county where the town lies"
  * (Virginia's town races). The rule is resolved to the body it points to only
  * where the game can know it: from the place map, the 2026 congressional
- * district lines and the county populations. Where it cannot (the game holds
+ * district lines and each county's people in this world's century (`seed`). Where it cannot (the game holds
  * no state-district-to-county relationship, and a county split between
  * districts has no recorded population inside one), the body is the office
  * named without a county, never a guessed one (Account lead, Nov 15).
  */
-import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import districtLines from "../../data/research/district-lines-2026/lines-2026.json" with { type: "json" };
 import { placeCounty, placeRow } from "./place-map";
-
-const COUNTY_POPULATION = (
-  budgetBases as unknown as { countyPopulation2024: Record<string, number> }
-).countyPopulation2024;
+import { countyCentury } from "./town-century";
 
 interface StateLines {
   readonly counties: Record<string, string | readonly string[]>;
@@ -54,6 +50,7 @@ export function ruleOfficeCounty(
   note: string,
   family: string,
   townPlaceKey: string,
+  seed: string,
 ): string | null {
   if (/most populous county in the district/i.test(note)) {
     const fips = townPlaceKey.slice(0, 2);
@@ -61,8 +58,7 @@ export function ruleOfficeCounty(
     const lines = LINES[fips];
     const home = lines?.places[townPlaceKey.slice(2)];
     if (!lines || typeof home !== "string") return null;
-    const population = (code: string) =>
-      COUNTY_POPULATION[`${fips}${code}`] ?? 0;
+    const population = (code: string) => countyCentury(`${fips}${code}`, seed);
     const whole = Object.entries(lines.counties)
       .filter(([, value]) => value === home)
       .map(([code]) => code)
@@ -97,8 +93,9 @@ export function ruleOfficeBody(
   note: string,
   family: string,
   townPlaceKey: string,
+  seed: string,
 ): string {
-  const county = ruleOfficeCounty(note, family, townPlaceKey);
+  const county = ruleOfficeCounty(note, family, townPlaceKey, seed);
   const name = county ? placeRow(`county:${county}`)?.name : null;
   if (name)
     return /most populous/i.test(note)

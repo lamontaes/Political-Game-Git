@@ -12,7 +12,6 @@
  */
 import damageData from "./data/disasters/damage.json" with { type: "json" };
 import shockData from "./data/disasters/regional-shock.json" with { type: "json" };
-import budgetBases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import type { CoreAPI } from "./types";
 import type { Hazard } from "./modules/climate";
 
@@ -77,19 +76,6 @@ export function federalPublicShare(api: CoreAPI, statesShare: boolean): number {
     ? api.parameter("disasterFederalShareWhenStatesShare")
     : api.parameter("disasterStatutoryFederalShare");
 }
-
-export const STATE_POPULATION = (
-  budgetBases as unknown as {
-    places: Record<
-      string,
-      {
-        population2024?: number;
-        puertoRicoPopulation2025?: number;
-        islandAreaPopulation2020?: number;
-      }
-    >;
-  }
-).places;
 
 export interface NationalEventRow {
   readonly id: string;

@@ -66,6 +66,12 @@ import propertyTaxCaps from "../data/laws/property-tax-caps.json" with { type: "
 import { stateEffectiveRate } from "../housing-property-tax";
 import { placeStateKey } from "../place-map";
 import {
+  countyCentury,
+  nationCentury,
+  stateTownsSummary,
+} from "../town-century";
+import { REGION_STATES } from "../regional-model";
+import {
   lawChainForPlace,
   startingLawRows,
   type LawChain,
@@ -582,27 +588,11 @@ function table(api: CoreAPI, name: string) {
 interface PlaceBases {
   name: string;
   fiscalYearStart: string;
-  population2024?: number;
-  /** An island area's 2020 Census Island Areas count (Guam, the Virgin Islands, American Samoa, the Northern Marianas). */
-  islandAreaPopulation2020?: number;
-  /** Puerto Rico's Census population estimate. */
-  puertoRicoPopulation2025?: number;
 }
 type BaseRowName = WorldBaseName;
 const bases = budgetBases as unknown as {
   places: Record<string, PlaceBases>;
-  countyPopulation2024: Record<string, number>;
 };
-
-/** A place's residents: the states' and D.C.'s Census estimate, else an island area's count. */
-function residentsOfPlace(place: PlaceBases | undefined): number {
-  return (
-    place?.population2024 ??
-    place?.puertoRicoPopulation2025 ??
-    place?.islandAreaPopulation2020 ??
-    0
-  );
-}
 
 function government(
   api: CoreAPI,
@@ -817,9 +807,13 @@ function budgetFor(
   };
 }
 
-/** Every resident of the nation's places, the count the world's payroll jobs are spread over. */
-const NATION_RESIDENTS = Object.values(bases.places).reduce(
-  (sum, place) => sum + residentsOfPlace(place),
+/**
+ * The people the economy's payroll jobs are counted over (the regions' people, as the
+ * macro model and the country's opening count them), so a worker per resident is the
+ * economy's own working share and holds no count of people by itself.
+ */
+const ECONOMY_PEOPLE = Object.values(REGION_STATES).reduce(
+  (sum, state) => sum + state.population,
   0,
 );
 
@@ -828,7 +822,7 @@ function worldWagesOf(api: CoreAPI): WorldWages {
   const scale = worldOpeningScale(api.state.seed, api.state.startedAt);
   return {
     annualPayPerWorker: scale.hourlyEarnings * scale.hoursPerYear,
-    workersPerResident: (scale.payrollJobsThousands * 1000) / NATION_RESIDENTS,
+    workersPerResident: (scale.payrollJobsThousands * 1000) / ECONOMY_PEOPLE,
   };
 }
 
@@ -855,7 +849,7 @@ function worldBudgetLawsOf(
 export function worldFederalRevenueMinor(api: CoreAPI): number {
   const lines = worldBudgetLines(
     "federal",
-    NATION_RESIDENTS,
+    nationCentury(api.state.seed),
     worldWagesOf(api),
     worldBudgetLawsOf(api, lawChain(api).stateKey, api.state.startedAt),
   );
@@ -897,7 +891,7 @@ export function worldBaseBudgetFor(
     api.stopgap(WORLD_BUDGET_STOPGAPS.federalDeficit);
   const lines = worldBudgetLines(
     gov.base,
-    gov.base === "federal" ? NATION_RESIDENTS : gov.residents,
+    gov.base === "federal" ? nationCentury(api.state.seed) : gov.residents,
     worldWagesOf(api),
     // The taxes the world opened with: a fiscal year that began before the world did is
     // written under the law it opened on (the law tables hold no row before the start).
@@ -975,7 +969,8 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
       base: "state",
       name: place?.name ?? chain.stateKey,
       fiscalYearStart: stateStart,
-      residents: residentsOfPlace(place),
+      residents:
+        stateTownsSummary(chain.stateKey, api.state.seed)?.population ?? 0,
     }),
   ];
   const geoid = chain.levels[chain.levels.length - 1]!.jurisdiction.slice(
@@ -993,6 +988,10 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   const city = local.municipal[0] ?? local.townships[0];
   const county = chain.countyGeoids[0];
   const countyUnit = county ? countyGovernmentUnit(county) : null;
+  // The county's people in this world (its towns' centuries); a county the
+  // map gives no town counts the town's own.
+  const countyResidents =
+    (county ? countyCentury(county, api.state.seed) : 0) || townResidents;
   if (countyUnit)
     govs.push(
       government(
@@ -1004,9 +1003,9 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
           fiscalYearStart: localFiscalYearStart(
             chain.stateKey,
             "county",
-            bases.countyPopulation2024[county!] ?? townResidents,
+            countyResidents,
           ),
-          residents: bases.countyPopulation2024[county!] ?? townResidents,
+          residents: countyResidents,
           base: city ? "county" : "county-whole",
         },
         countyUnit.id,
@@ -1019,6 +1018,11 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   // town's police, schools and offices, though the law chain holds no county
   // for it: its treasury is the county-level government of the town.
   const municipio = countyUnit ? undefined : local.counties[0];
+  // A municipio's people in this world: its towns' centuries, as its county's.
+  const municipioResidents =
+    (municipio
+      ? countyCentury(municipio.id.slice("municipio:".length), api.state.seed)
+      : 0) || townResidents;
   if (municipio)
     govs.push(
       government(
@@ -1030,9 +1034,9 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
           fiscalYearStart: localFiscalYearStart(
             chain.stateKey,
             "county",
-            townResidents,
+            municipioResidents,
           ),
-          residents: townResidents,
+          residents: municipioResidents,
           base: city ? "county" : "county-whole",
         },
         municipio.id,
