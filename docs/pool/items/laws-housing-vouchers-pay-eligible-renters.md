@@ -36,4 +36,4 @@ branch: claude/project-thread-8fxsy5
 
 **Files.** src/core2/housing-assistance.ts, src/core2/modules/housing.ts, src/core2/data/laws/reach-group-a-parameters.json, tests/src/core2/law-reach/housing-vouchers-reach.test.ts (new)
 
-**Notes.** Released by next (2026-11-18): no push to claude/project-thread-8fxsy5 since 2026-11-15 23:43 UTC, more than twice its 3-hour time box. Continue on branch claude/project-thread-8fxsy5.
+**Notes.** Released by next (2026-11-18): no push to claude/project-thread-8fxsy5 since 2026-11-15 23:43 UTC, more than twice its 3-hour time box. Continue on branch claude/project-thread-8fxsy5. Dec 11 (Backlog, main at d97b8f43af): the fix is on main; #9486 (Law reach: vouchers for every eligible family pay the town's very-low-income renters) merged Nov 15 into a train that reached main, with tests/src/core2/law-reach/housing-vouchers-reach.test.ts and the payment in src/core2/housing-assistance.ts 141. That test is pinned to Eveleth, Minnesota and timed out in a cloud session today (113 s against its 70 s limit). It needs a drawn version and a CTO line; a second session can still check the Done when in the game.
