@@ -1,0 +1,30 @@
+{
+  "id": "oath-in-its-real-form",
+  "kind": "detail",
+  "summary": "The oath is said in the form the law sets for the office's level: support the Constitution of the United States, the laws of the state, and the duties of the office, sworn or affirmed.",
+  "realLife": "The Constitution binds every federal and state officer by oath or affirmation to support it (Article VI) and sets the President's own oath (Article II, Section 1). Members of Congress and other federal officers take the oath in 5 U.S.C. 3331: support and defend the Constitution against all enemies, bear true faith and allegiance, take the obligation freely, and well and faithfully discharge the duties of the office. A state's officers swear to support the federal Constitution and their own state's, and to faithfully discharge the duties of the office (Ohio Revised Code 3.23 is one). The person may affirm instead of swearing. The officer giving it often asks the person to raise the right hand and either asks the oath as a question or reads it a phrase at a time for the person to repeat. The signed oath is then filed.",
+  "sources": [
+    "https://www.archives.gov/founding-docs/constitution-transcript",
+    "https://www.law.cornell.edu/uscode/text/5/3331",
+    "https://codes.ohio.gov/ohio-revised-code/section-3.23"
+  ],
+  "inGame": "swearing-in scene: the officiant's request and answer, and the player's repeated oath, by the level facts swornLevelFacts sets.",
+  "fits": ["office", "journal"],
+  "slots": ["{office}", "{state}", "{first}"],
+  "gates": [
+    "The player takes a seat, and the offices engine writes took-office."
+  ],
+  "weights": [
+    "The office's level picks the form: state and local, federal, or the President's."
+  ],
+  "usedBy": [],
+  "turns": [
+    {
+      "turn": "partial",
+      "what": "The person asks whether to repeat it, and the officer reads it a phrase at a time.",
+      "pulledBy": "The person has not taken this oath before.",
+      "writesBack": "The oath is still taken and filed."
+    }
+  ],
+  "issues": ["none"]
+}

@@ -111676,6 +111676,1312 @@
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-room-goes-quiet-as-name-gets-ready-to-swear-you-in-as-office",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The room goes quiet as {name} gets ready to swear you in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-asks-everyone-to-stand-while-you-take-the-oath-as-office",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} asks everyone to stand while you take the oath as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-family-has-come-to-watch-name-swear-you-in",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Your family has come to watch {name} swear you in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["family-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-people-you-will-serve-with-have-come-to-watch-name-give-you-the-oath",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The people you will serve with have come to watch {name} give you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["colleagues-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-family-is-here-and-so-are-the-people-you-will-serve-with-name-waits-for-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Your family is here, and so are the people you will serve with. {name} waits for you at the front.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["family-here", "colleagues-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-held-the-seat-before-you-and-has-stayed-to-give-you-the-oath",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} held the seat before you and has stayed to give you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.good-to-see-you-first-come-and-stand-by-me",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Good to see you, {first}. Come and stand by me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.first-it-s-good-to-see-you-up-here-ready",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{first}, it's good to see you up here. Ready?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.first-i-m-name-and-i-ll-be-giving-you-the-oath",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{first}? I'm {name}, and I'll be giving you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["stranger"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.come-on-up-first-this-won-t-take-long",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Come on up, {first}. This won't take long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.you-take-over-from-me-today-first-i-hope-the-work-treats-you-well",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "You take over from me today, {first}. I hope the work treats you well.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will support the Constitution of the United States and the laws of {state}, and that you will faithfully discharge your duties as {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.raise-your-right-hand-do-you-swear-or-affirm-that-you-will-support-the-constitut",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Raise your right hand. Do you swear or affirm that you will support the Constitution of the United States and the laws of {state}, and that you will faithfully discharge your duties as {office}, to the best of your ability?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will-2",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will support and defend the Constitution of the United States against all enemies, foreign and domestic, that you will bear true faith and allegiance to the same, that you take this obligation freely, without any mental reservation or purpose of evasion, and that you will well and faithfully discharge the duties of the office on which you are about to enter?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["level-federal"],
+          "excludesFacts": ["address"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will-3",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will faithfully execute the office of President of the United States, and will to the best of your ability preserve, protect and defend the Constitution of the United States?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["level-federal", "address"],
+          "excludesFacts": ["state"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-the-people-of-place-can-hold-me-to-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do. The people of {place} can hold me to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["place"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-and-i-ll-serve-as-office-the-way-i-said-i-would",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do, and I'll serve as {office} the way I said I would.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-do-thank-you-all-for-trusting-me-to-serve-as-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I do. Thank you all for trusting me to serve as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-do-thank-you-name-and-thank-you-all-for-coming",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I do. Thank you, {name}, and thank you all for coming.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "oath-in-its-real-form",
+        "introduce-the-official-who-administers-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.repeat-after-you",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Repeat after you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-i-repeat-each-line-after-you-i-want-every-word-right-before-i-serve-as-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do I repeat each line after you? I want every word right before I serve as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-ask.should-i-say-it-after-you-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Should I say it after you, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["acquainted"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.follow-answer.yes-after-me-i-do-solemnly-swear-or-affirm-that-i-will-support-the-constitution",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Yes, after me. I do solemnly swear or affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "ask",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.follow-answer.just-say-it-after-me-i-do-solemnly-swear-or-affirm-that-i-will-support-the-const",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just say it after me. I do solemnly swear or affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "ask",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-support-the-constitution-of-the-united-states-an",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do solemnly swear that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do-solemnly-affirm-that-i-will-support-the-constitution-of-the-united-states-a",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do solemnly affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-solemnly-swear-that-i-will-support-the-constitution-of-the-united-states-an",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do solemnly swear that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office. I mean every word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.congratulations-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Congratulations. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.then-it-s-done-you-ve-taken-the-oath-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Then it's done. You've taken the oath as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.that-s-the-oath-and-everyone-here-from-place-saw-you-take-it",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "That's the oath, and everyone here from {place} saw you take it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.everyone-here-heard-you-say-it-good-luck-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Everyone here heard you say it. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.good-your-neighbors-in-place-will-be-glad-to-hear-it",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Good. Your neighbors in {place} will be glad to hear it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "promise",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.everyone-here-came-for-you-congratulations-on-taking-office-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Everyone here came for you. Congratulations on taking office as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.everyone-here-is-proud-of-you-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Everyone here is proud of you. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.go-and-see-your-family-good-luck-as-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Go and see your family. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved",
+          "requiresFacts": ["family-here", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.the-work-starts-now-good-luck-as-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "The work starts now. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.please-sign-here-first-and-the-oath-goes-on-file-good-luck",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Please sign here, {first}, and the oath goes on file. Good luck.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.continue-offer.the-floor-is-yours-if-you-d-like-to-say-a-few-words-as-office",
+      "move": "continue-offer",
+      "kind": "spoken",
+      "text": "The floor is yours if you'd like to say a few words as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["address", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.continue-offer.please-go-ahead-first-everyone-came-to-hear-from-you",
+      "move": "continue-offer",
+      "kind": "spoken",
+      "text": "Please go ahead, {first}. Everyone came to hear from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["address"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ran-for-office-to-stand-and-that-s-where-i-ll-start",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I ran for {office} to {stand}, and that's where I'll start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["stand", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-tell.my-first-job-as-office-is-to-stand",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "My first job as {office} is to {stand}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["stand", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.not-every-voter-picked-me-but-i-work-for-every-one-of-them-as-office",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Not every voter picked me, but I work for every one of them as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-offer.if-something-goes-wrong-while-i-serve-as-office-come-and-tell-me",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "If something goes wrong while I serve as {office}, come and tell me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-people-will-hold-you-to-that",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. People will hold you to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "tell"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-that-matters-to-people-here",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. That matters to people here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "comfort"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-first-people-will-take-you-up-on-that",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you, {first}. People will take you up on that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
     }
   ]
 }
