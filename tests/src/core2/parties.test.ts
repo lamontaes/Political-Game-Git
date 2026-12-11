@@ -12,6 +12,8 @@ import { govReport } from "../../../scripts/core2/gov-test-report";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
+import { openLaws } from "../../../src/core2/modules/laws";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
 import { openOffices } from "../../../src/core2/modules/offices";
 import {
   ballot,
@@ -71,6 +73,9 @@ describe("M2-08 parties", () => {
         minimumPeople: 300,
       }),
     );
+    // The laws in force: the campaign engine reads them on the days the
+    // world plays to the first filing window.
+    openLaws(core);
     openOffices(core, seed, core.date);
     openElections(core);
     openCampaigns(core);
@@ -163,6 +168,10 @@ describe("M2-08 parties", () => {
       4 * error,
     );
     // Two members of the same party file for one seat; its primary picks one.
+    // A place whose filing windows open after the start date has nothing to
+    // file for that day; the world plays to the first one, as a player there
+    // would wait for it.
+    advanceToFilingOpen(core);
     const party = parties
       .filter((p) => p.side !== 0)
       .sort((a, b) => b.share - a.share)[0]!;
@@ -176,7 +185,7 @@ describe("M2-08 parties", () => {
       .sort((a, b) => b.liquidMinor - a.liquidMinor);
     let primaryContest: string | null = null;
     for (const contest of openContests(api).filter(
-      (c) => c.primaryDate && c.primaryDate > START,
+      (c) => c.primaryDate && c.primaryDate > core.date,
     )) {
       const filed: FilingRow[] = [];
       for (const m of members.slice(0, 2)) {
@@ -198,6 +207,9 @@ describe("M2-08 parties", () => {
         break;
       }
     }
+    process.stdout.write(
+      `PARTIES primary ${place} seed ${seed}: ${primaryContest ?? "no contest two members could file for"} on ${core.date}, ${party.name} nominates by ${party.nominationMethod}\n`,
+    );
     if (primaryContest && party.nominationMethod === "party-primary") {
       const first = ballot(api, primaryContest).find(
         (f) => f.party === party.name,
