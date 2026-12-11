@@ -86545,10 +86545,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office-and-won-it",
+      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office-and-won",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "You ran unopposed for {office} and won it.",
+      "text": "You ran unopposed for {office} and won.",
       "uses": [
         {
           "subject": "scene",
@@ -86584,33 +86584,6 @@
           "move": "returns-mine",
           "role": "narrator",
           "requiresFacts": ["won", "takes-office"],
-          "excludesFacts": ["several"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.you-lost-the-race-for-office",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You lost the race for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost", "office"],
           "excludesFacts": ["several"]
         }
       ],
@@ -100781,10 +100754,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-you-for-office-and-the-count-is-in",
+      "key": "scene-talk.narrate-returns-unopposed.nobody-filed-against-you-for-office-so-the-seat-is-yours",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "Nobody ran against you for {office}, and the count is in.",
+      "text": "Nobody filed against you for {office}, so the seat is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -106316,10 +106289,10 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.narrate-returns-call.winners-take-seats-seats-for-office",
+      "key": "scene-talk.narrate-returns-call.winners-win-the-seats-seats-for-office",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "{winners} take {seats} seats for {office}.",
+      "text": "{winners} win the {seats} seats for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -106403,10 +106376,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.nothing-left-to-report-can-change-the-result-winners-take-seats-seats-for-office",
+      "key": "scene-talk.narrate-returns-call.the-ballots-still-out-can-t-change-the-result-winners-win-the-seats-seats-for-of",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "Nothing left to report can change the result: {winners} take {seats} seats for {office}.",
+      "text": "The ballots still out can't change the result: {winners} win the {seats} seats for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -106461,10 +106434,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.the-count-is-in-for-office-winners-won-seats-seats",
+      "key": "scene-talk.narrate-returns-call.the-count-is-in-for-office-winners-won-the-seats-seats",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "The count is in for {office}. {winners} won {seats} seats.",
+      "text": "The count is in for {office}. {winners} won the {seats} seats.",
       "uses": [
         {
           "subject": "scene",
@@ -106490,10 +106463,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.your-name-is-not-among-the-seats-the-voters-chose",
+      "key": "scene-talk.narrate-returns-mine.none-of-the-seats-seats-went-to-you",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "Your name is not among the {seats} the voters chose.",
+      "text": "None of the {seats} seats went to you.",
       "uses": [
         {
           "subject": "scene",
