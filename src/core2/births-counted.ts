@@ -1250,8 +1250,7 @@ function applyCountedPlaceExposure(
       // part of a whole that years of reviews at today's rate leave.
       const opening = held
         ? Number(held.carry)
-        : (api.stopgap("SG-PEOPLE-counted-opening-exposure"),
-          fractionOf(
+        : fractionOf(
             perReview *
               Math.max(
                 0,
@@ -1259,7 +1258,7 @@ function applyCountedPlaceExposure(
                   p("daysPerMeanYear")) /
                   p("renewalReviewDays"),
               ),
-          ));
+          );
       const carried = opening + perReview * reviewShare;
       const due = carried >= p("one");
       store.table(exposureTable).put({

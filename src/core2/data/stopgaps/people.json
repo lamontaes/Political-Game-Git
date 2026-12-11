@@ -38,44 +38,6 @@
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
-    "id": "SG-PEOPLE-press-interview-conversation",
-    "kind": "missing-mechanic",
-    "file": "src/core2/modules/press.ts",
-    "line": 1576,
-    "whatItFakes": "An interview's answers carry the conversation's moves (plain, further, turn, brief) and the lie as record data, but the screen does not yet open the interview through the director's conversation, so the player cannot see the reporter's questions as spoken lines or pick a move from worded choices.",
-    "why": "The conversation engine and its word banks are being rewritten by the words session (PR #4156); interview lines need its mined banks and adapters. Resolved: Oct 29, 2026 (Words session, owner: interviews are scenes). A yes to an outlet's invitation puts interview-accepted on the record (press.ts), the director stages the interview-sitting scene from it, and the conversation engine plays it (src/director/sitting.ts, with the interview's part in src/director/interview-sitting.ts): the reporter puts each of the interview's own questions as a line from the conversation bank, the player picks plain, further, turn or brief (or the lie where a vote of theirs allows one, or says nothing), and the sitting's end calls answerInterview with exactly those moves. The immediate platform answer on a yes is removed; the filed platform fills only a question the reporter could not put in words. Shown in src/director/interview-sitting.test.ts (a drawn place and seed each run).",
-    "addedBy": "OPUS-PEOPLE",
-    "addedAt": "2026-10-14",
-    "replacement": "An interview subject in the director's conversation: the reporter asks each question as a line, the four moves and the lie are the player's choices, and the chosen move is passed to answerInterview.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-press-bring-it-up-row",
-    "kind": "missing-record",
-    "file": "src/core2/press-desk.ts",
-    "line": 339,
-    "whatItFakes": "Readers of a printed story learn which outlet printed what (the perceived fact printed:<outlet>:story), which bring-it-up's matcher reads, but bring-it-up's data has no change row for a printed story yet, so no one says it aloud.",
-    "why": "The director's data belongs to the words session until PR #4156 lands; the row needs mined lines for the subject. Resolved Oct 16 (gov-stopgap-press-desk-missing-record): bring-it-up-rows.json has a news.read change row for a printed story, with bank lines naming the outlet and the topic, and a reader who read it says it aloud.",
-    "addedBy": "OPUS-PEOPLE",
-    "addedAt": "2026-10-14",
-    "replacement": "A change row {eventKind news.read, institutionFact printed: / :story} in bring-it-up-rows.json with mined lines naming the outlet, the topic and whether it ended something.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-press-staff-households",
-    "kind": "missing-record",
-    "file": "src/core2/press-staff.ts",
-    "line": 197,
-    "whatItFakes": "A press person who lives outside the town (a station group's owner, a station news director, a national outlet's staff), or one the town had no jobless adult of the role's age left to fill in, is seated from a recorded identity in a household of one with no kin; the one-person household carries estimated living costs and rent (official-living.ts) but no household record holds a home or family. The town's own staff are filled in from its wider population with their household.",
-    "why": "The identity fill-in (OPUS-CORE) seats a named person without a home or a budget; a press person's home and family need the population builder's household draw.",
-    "addedBy": "OPUS-PEOPLE",
-    "addedAt": "2026-10-14",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A press person's household drawn as the opening draws any household of their age and pay in the town, with its rent, living costs and kin.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
     "id": "SG-PEOPLE-press-favors-and-leaks",
     "kind": "missing-mechanic",
     "file": "src/core2/modules/press.ts",
@@ -88,56 +50,6 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
-    "id": "SG-PEOPLE-press-national-payroll",
-    "kind": "missing-record",
-    "file": "src/core2/press-staff.ts",
-    "line": 256,
-    "whatItFakes": "People of an outlet who live outside the town (every owner of a station or national outlet, a station's news director, the national tier's staff) hold no job and draw no pay, and a national outlet has no revenue or books.",
-    "why": "The shared payroll path copies a schedule from a job where the employer sits, and the world keeps no full jobs outside the town; national outlets' money belongs to the national economy (OPUS-WORLD).",
-    "addedBy": "OPUS-PEOPLE",
-    "addedAt": "2026-10-14",
-    "replacement": "National outlets with books in the national economy (advertising and subscriptions by audience), paying their people through the core's payroll wherever they are based.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-press-staff-turnover",
-    "kind": "faked-mechanic",
-    "file": "src/core2/modules/press.ts",
-    "line": 2147,
-    "whatItFakes": "Independent replacement hiring is removed. The masthead reads real full/counted employment and business ownership; enrollment still uses the registered SG-PEOPLE-press-employer-enrollment adapter and an endogenous replacement hire has not yet occurred in the played-year proof.",
-    "why": "The invalid zero-income/reporter-owner enrollment trial was replaced by real town income anchors and the already recorded publisher. Keep this acceptance open until a jobs hire is followed to the desk in a played year; no duplicate replacement hiring remains.",
-    "addedBy": "OPUS-PEOPLE",
-    "addedAt": "2026-10-14",
-    "replacement": "The outlet's people read from its jobs: whoever the jobs engine hires into a reporter or editor position at the outlet is filled in as a named person and joins its desk; no second hiring path. Resolved Oct 16 (claude/gov-stopgap-press-faked-mechanic): a reporter or editor leaves with the job they hold and the jobs engine's hire into the opening is filled in as the outlet's new staff, followed to the desk in src/core2/press-turnover.test.ts.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-coverage-counted",
-    "kind": "missing-mechanic",
-    "file": "src/core2/modules/coverage.ts",
-    "line": 1,
-    "whatItFakes": "Only full people hold a health coverage record and pay a premium. Counted households hold none, so the wider population pays no premium and the town's health costs read as if it were uninsured.",
-    "why": "The counted groups store holds no per-group plan, and a counted premium is a purchase flow with an insurer payee that fill-in must take back contract by contract (opening-customers.ts, residents.ts).",
-    "addedBy": "claude/fs11vb-coverage-record",
-    "addedAt": "2026-10-20",
-    "replacement": "Counted households are ranked with full people by the same employer size and pay, hold a counted-coverage record on their policyholder, and pay the same premium once for each real household the record stands for (countedPayment). A household filled in is handed its counted record the same day, as full records on the same plan, policyholder and premium (onFillIn). All in src/core2/modules/coverage.ts, proved by src/core2/health-coverage-counted.test.ts.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-press-employer-enrollment",
-    "kind": "missing-mechanic",
-    "file": "src/core2/modules/press.ts",
-    "line": 567,
-    "whatItFakes": "Press enrolls its already recorded owner directly in the business owner table because the shared business module has no public enrollment function for an existing owner.",
-    "why": "The overnight order requires the smallest registered stand-in while the business interface is under active work; using the normal opening heuristic would incorrectly make a reporter the owner.",
-    "addedBy": "Session D",
-    "addedAt": "2026-10-15",
-    "replacement": "A shared business enrollment API accepting the existing owner and sourced books, used by press without direct table writes.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-08",
-    "resolution": "Press enrolls its recorded owner through the business module's public enrollBusinessOwner (src/core2/modules/press.ts), so it no longer writes the owner table directly."
   },
   {
     "id": "SG-PEOPLE-cause-holder-weekly-contacts",
@@ -166,54 +78,6 @@
     "status": "open"
   },
   {
-    "id": "SG-PEOPLE-counted-victims-lived-crime",
-    "kind": "missing-mechanic",
-    "file": "src/core2/counted-news-views.ts",
-    "line": 343,
-    "whatItFakes": "A counted group lives its victimizations through its tally row: its stance on the question the crime ties to moves by the full victim's rule times the share of its adults the crimes reached (liveCountedCrime), as news moves a counted group. Two parts are still missing: counted ballots read a counted voter's view from their opening profile (countedViewOn), not the group's countedStances row, so the moved stance reaches what the press reads (countedNewsConcern) but not votes; and a member filled in from the group does not carry the group's stance.",
-    "why": "The counted ballot and the fill-in read neither news nor lived stances from the group row today; both are the same gap as SG-PEOPLE-counted-readers-stories and are built once for every countedStances row.",
-    "addedBy": "effects lead (web-views-lived-crime-moves-stance)",
-    "addedAt": "2026-10-24",
-    "replacement": "Resolved: a counted group lives its victimizations through its tally row, by the full victim's rule times the share of its adults reached, citing the tally (liveCountedCrime in src/core2/counted-news-views.ts); every counted ballot reads the group's stance through the voter's stance profile (countedStanceProfile's heard term in src/core2/modules/views.ts, read by groupStance), and a member filled in from the group starts from its stance rows (the views engine's onFillIn). Shown in src/core2/views-counted-victims.test.ts (pool item people-counted-victims-lived-crime).",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-unplanned-pregnancy",
-    "kind": "owner-decision",
-    "file": "src/core2/modules/renewal.ts",
-    "line": 1,
-    "whatItFakes": "A couple that chose to wait carries exposure each review from the mother's age curve and the household's cushion; a whole unit is an unplanned pregnancy, and the mother weighs carrying it against ending it. Ending a pregnancy pays the trip from the household's cash to the place's outside account (no provider is paid or recorded). Counted households follow the same rule from their own record, times the households each stands for.",
-    "why": "No ruling existed on what causes an unplanned pregnancy or whether the player's household can have one.",
-    "addedBy": "claude/political-game-pool-pdqjm6",
-    "addedAt": "2026-10-19",
-    "replacement": "Resolved Oct 20 by the owner's ruling on #5220: unplanned pregnancies happen to people in the background from their own records and the law where they live, never to the player's own character or household, with nothing new shown to the player. The player's household is left out in renewal.ts.",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-unplanned-counted-tier",
-    "kind": "missing-mechanic",
-    "file": "src/core2/modules/renewal.ts",
-    "line": 183,
-    "whatItFakes": "Only full people in couples carry exposure toward an unplanned pregnancy; the counted households, who are most of a town, have none, so the rule applies only to the full tier.",
-    "why": "This change sources the trip to a provider for the full-tier rule; the counted tier's own exposure, per woman and couple times the households each record stands for, is its own piece of work.",
-    "addedBy": "claude/provider-distance",
-    "addedAt": "2026-10-24",
-    "replacement": "Resolved: counted households follow the same rule from their own records, each woman carrying her own exposure times the households her record stands for, kept across fill-in (pool item people-unplanned-counted-tier, PR #5757).",
-    "status": "resolved"
-  },
-  {
-    "id": "SG-PEOPLE-unplanned-provider-distance",
-    "kind": "missing-mechanic",
-    "file": "src/core2/births-unplanned.ts",
-    "line": 1,
-    "whatItFakes": "Miles to the nearest abortion provider are two national averages, one where the law restricts and one where it does not, not the place's own geography.",
-    "why": "The core has no places-to-providers geography (Myers 2024 gives national figures only).",
-    "addedBy": "claude/political-game-pool-pdqjm6",
-    "addedAt": "2026-10-19",
-    "replacement": "Resolved: the trip is read from data/research/people/abortion-provider-distance.json, Myers County-by-month travel distances to nearest abortion provider (osf.io/pfxq3), for 51 of the 56 places, with the five territories estimated and labeled (pool item people-abortion-provider-distance).",
-    "status": "resolved"
-  },
-  {
     "id": "SG-PEOPLE-unplanned-calibration",
     "kind": "uncalibrated-tunable",
     "file": "src/core2/births-unplanned.ts",
@@ -223,20 +87,6 @@
     "addedBy": "claude/provider-distance",
     "addedAt": "2026-10-24",
     "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A generated-year sensitivity check in drawn places: each weight run across its window, the town's unplanned pregnancies and endings per 1,000 women 15 to 44 against the state's published rates, and each spread replaced by the measured window (pool item people-unplanned-calibration).",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
-    "id": "SG-PEOPLE-counted-opening-exposure",
-    "kind": "estimated-behavior",
-    "file": "src/core2/births-counted.ts",
-    "line": 1055,
-    "whatItFakes": "A counted woman first seen starts with the part of a whole exposure that her years since she could first be a parent would leave at today's rate, not the exposure her own past would have left.",
-    "why": "Counted records keep no past, and starting every woman at zero would give no unplanned pregnancy for years and then the whole tier at once.",
-    "addedBy": "claude/unplanned-counted-tier",
-    "addedAt": "2026-10-24",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Her exposure since her last birth or partnering, read from a counted past once the opening reconstructs one (as SG-M1-opening-pregnancies does for full couples).",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
@@ -304,20 +154,6 @@
     "status": "open"
   },
   {
-    "id": "SG-PEOPLE-played-jobs-read-at-open",
-    "kind": "faked-mechanic",
-    "file": "src/core2/person-life.ts",
-    "line": 316,
-    "whatItFakes": "A job a person takes or leaves in play is not remembered when it happens: the life record reads it from the jobs engine's change rows (hire, quit, retired, closure) when a card opens, and maps each kind to a sentence by a hand-set table. A hire by an outside region (no employer to name) is not told, and a person back in the counts is told only from the rows their id keeps.",
-    "why": "The brief for step 3 of the life record said to add no event and no record: the jobs table already holds the start, the employer and how the job ended, so a reader of it closes the gap without a second record of the same fact.",
-    "addedBy": "Fable",
-    "addedAt": "2026-11-10",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The jobs engine writes one hire or separation event that the people module remembers like any other row of the table, and the reader of the change rows is deleted.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
-  },
-  {
     "id": "SG-PEOPLE-past-views-sizes",
     "kind": "estimated-rule",
     "file": "src/core2/modules/views.ts",
@@ -349,45 +185,6 @@
     "addedBy": "opus-lr (Life records builder)",
     "addedAt": "2026-11-13",
     "status": "open"
-  },
-  {
-    "id": "SG-PEOPLE-opening-goal-words",
-    "kind": "hand-written-bank",
-    "file": "src/director/data/opening-story.json",
-    "line": 1,
-    "whatItFakes": "Which of the bill catalog's policy names read as an action the President can ask Congress for, listed by their first word.",
-    "why": "The opening address needs the President's own issues as a {goal} now; the catalog names some questions as actions (\"raise minimum wage\") and some as things (\"paid family leave\"). Resolved Oct 24 (words/opening-speech-per-world): the address asks for each question by its spoken ask in data/english/question-names.json (questionTo), the same name office scenes use; the action-word list is deleted.",
-    "addedBy": "director/opening-story",
-    "addedAt": "2026-10-14",
-    "replacement": "An action phrase on each policy question in OPUS-GOV's bill catalog, or a mined goal phrase per question from OPUS-WORDS.",
-    "status": "resolved",
-    "area": "director"
-  },
-  {
-    "id": "SG-PEOPLE-newscast-register",
-    "kind": "hand-written-bank",
-    "file": "src/director/opening-story.ts",
-    "line": 1,
-    "whatItFakes": "The register card the evening news composes under: the press briefing's card stands in for a newscast.",
-    "why": "Resolved Oct 28 by deletion: the opening's own newscast writer (newsStory, townStory) is gone (trim-main-every-duplicate-deleted, row W2 of docs/reports/duplicates-on-main-2026-10-28.md); the night's news is to come from the press path's stories. It stood in because the engine had no register card for a newscast (docs/coordination/words.md).",
-    "addedBy": "director/opening-story",
-    "addedAt": "2026-10-14",
-    "replacement": "A newscast register card in src/english/speech-registers.ts (OPUS-PEOPLE).",
-    "status": "resolved",
-    "area": "director"
-  },
-  {
-    "id": "SG-PEOPLE-poll-workers",
-    "kind": "missing-producer",
-    "file": "src/director/polling-place.ts",
-    "line": 1,
-    "whatItFakes": "Nobody works the polling place: the election-day scene shows the voter and the household members who may vote, with no poll workers.",
-    "why": "The elections engine records no polling place for a precinct and no one who works it; the scene's poll-workers role needs that record. Resolved Oct 16, 2026 (elections-poll-workers): the voting engine's pollingPlaceOf names who works each precinct's polls (named adults ranked by duty, interest in politics and free hours, as many as EAVS 2022's poll workers per voting location), and the polling-place visit carries pollingPlaceId and pollWorkerIds from it.",
-    "addedBy": "director/scenes-and-filters",
-    "addedAt": "2026-10-14",
-    "replacement": "GOV's polling-place record (`polling-place:<precinct>` with `pollWorkerIds`), read by the poll-workers fill.",
-    "status": "resolved",
-    "area": "director"
   },
   {
     "id": "SG-PEOPLE-press-stories-per-issue",

@@ -4525,7 +4525,7 @@ const sheets = {
         ),
         rosterCols(
           // A candidate's name opens their card; there is no rally to go to
-          // (SG-SCREENS-candidate-rally: no engine keeps a rally as a place and a time).
+          // (no engine keeps a rally as a place and a time).
           // The candidates sit in one box that keeps whole candidates, so the last
           // stand is never cut at the panel's foot; the rest is a scroll in the box.
           stripSection(

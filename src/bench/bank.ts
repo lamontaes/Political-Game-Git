@@ -11,7 +11,6 @@ import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
 
 /** How many of the credit engine's monthly rows the sheet lists. */
-// stopgapId: SG-BENCH-money-recent-months
 const RECENT_MONTHS = 6;
 const MONTH_LENGTH = "YYYY-MM".length;
 /** Transfers that move the household's own money (savings) or are listed under their own heading (loan payments), not spending. */

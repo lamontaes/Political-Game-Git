@@ -515,8 +515,6 @@ function countedRelation(
   deceasedBorn: string,
   heirBorn: string,
 ): string {
-  // stopgapId: SG-LAW-estates-counted-people
-  api.stopgap("SG-LAW-estates-counted-people");
   const years = api.parameter("minimumParentAgeAtBirth");
   const gap =
     daysBetweenText(deceasedBorn, heirBorn) / api.parameter("daysPerMeanYear");

@@ -28,8 +28,7 @@
     },
     "housing.rent": {
       "topic": "housing",
-      "readBy": null,
-      "stopgapId": "SG-WEB-knowing-rent-reader"
+      "readBy": "src/core2/housing-occupancy.ts"
     }
   },
   "questions": {

@@ -284,7 +284,6 @@ const CONDITION = scenePlaces.roomCondition;
  * renter in the town's cheapest third of rents lives with the landlord's
  * neglect (rundown); a household in the top third with few enough people
  * keeps the room as painted (no condition); every other home is lived-in.
- * stopgapId: SG-PLAY-room-condition-rule
  */
 export function roomCondition(core: CoreState, personId: string): string[] {
   const household = core.people.get(personId)?.householdId;
@@ -301,7 +300,7 @@ const REGIONS = scenePlaces.regionalVariants as unknown as Record<
   string,
   readonly string[]
 >;
-/** The town's regional rebuilds of a place (region-new-england, region-alaska), from its state. stopgapId: SG-PLAY-region-states */
+/** The town's regional rebuilds of a place (region-new-england, region-alaska), from its state. */
 function regionVariants(core: CoreState): string[] {
   const state =
     placeStateKey(core.placeMetadata?.placeKey)?.slice("US-".length) ?? "";
@@ -383,7 +382,6 @@ export function homeOf(
   // governor's residence, in place of their own dwelling.
   // The residences' own rooms aren't painted yet: the outside of the
   // residence stands in by day and the large house's room at night.
-  // stopgapId: SG-LOC-residence-rooms
   const residence = firstPainted(
     core,
     servingOfficeKinds(core, personId).map((kind) => RESIDENCES[kind]?.[room]),
@@ -422,7 +420,6 @@ export function homeOf(
     const options = list.filter(hasBackdrop);
     // A room people are drawn in comes first, in every light alike, until
     // every room the home can show has its plate (people-home-plates).
-    // stopgapId: SG-PLAY-home-plated-room-first
     const staged = options.filter((place) => PLATED.has(place));
     // One picture per room for each household, the bedroom per person.
     if (options.length)

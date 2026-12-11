@@ -47,7 +47,6 @@ interface EventRow {
   shifts: Readonly<Record<string, number>>;
 }
 interface ChangeData {
-  stopgapId: string;
   eventShiftParameter: string;
   events: readonly EventRow[];
 }
@@ -206,7 +205,6 @@ function onEvent(api: CoreAPI, data: ChangeData, event: CoreEventInput) {
     for (const id of [...affected].sort()) {
       const person = api.state.people.get(id);
       if (!person?.alive) continue;
-      api.stopgap(data.stopgapId);
       applyShifts(api, row, person, deltas, event.id);
     }
   }
