@@ -34,7 +34,10 @@ import { SCHOOL_MODULE_ID } from "../../../src/core2/school-measures";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { CIRCUMSTANCES } from "../../../src/director/circumstance";
-import type { Director } from "../../../src/director/ledger";
+import {
+  DEFAULT_DIRECTOR_DATA,
+  type Director,
+} from "../../../src/director/ledger";
 import {
   lawName,
   purposeScene,
@@ -156,19 +159,29 @@ function playYear(
         (_, step) => addDays(makeIsoDate(date), (row.afterDays ?? 0) + step),
       );
     // A later day of the window is the engine's only where each morning
-    // before it went to another of the player's scenes: a kept row is offered
-    // each morning until it wins the day once.
+    // before it went to another of the player's moments (a scene, or one met
+    // as a journal line), or the row was not yet due again (its spacing from
+    // its last showing, ledger.ts): a kept row is offered each morning it is
+    // due until it wins the day once.
+    const everyDays =
+      DEFAULT_DIRECTOR_DATA.parameters[row.everyParameter]!.value;
+    const rowNotDue = (day: string) =>
+      book.schedule.some(
+        (other) =>
+          other.momentId !== moment.id &&
+          other.date < day &&
+          addDays(makeIsoDate(other.date), everyDays) > day &&
+          book.momentsById.get(other.momentId)?.label === moment.label,
+      );
     const laterOnlyAfterOthers = (date: string) => {
       for (const day of window(date)) {
         if (day >= moment.date) break;
+        if (rowNotDue(day)) continue;
         expect(
           book.schedule.some(
-            (other) =>
-              other.date === day &&
-              other.momentId !== moment.id &&
-              other.outcome.startsWith("scene"),
+            (other) => other.date === day && other.momentId !== moment.id,
           ),
-          `${moment.id}: lands on ${moment.date}, and on ${day} the player had no other scene`,
+          `${moment.id}: lands on ${moment.date}, and on ${day} the player had nothing else`,
         ).toBe(true);
       }
     };
