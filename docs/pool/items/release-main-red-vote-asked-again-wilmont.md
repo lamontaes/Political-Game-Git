@@ -5,7 +5,7 @@ area: release
 kind: bug
 priority: 1
 size: S
-status: in-pr
+status: merged
 standard: 2
 claimed-by: claude/rescue-10615
 pr: #11579
@@ -16,6 +16,7 @@ model: sonnet
 effort: medium
 root: none
 source: Coordinator and the tracer, Nov 25 (#10377, comment 7149297164)
+merged-at: 2026-12-11T00:19:53.045Z
 ---
 
 **What.** `tests/src/director/vote-asked-again.test.ts` at Wilmont, Minnesota (2770582, world seed 2cb5aaf1...) has never been green on main: "no second ask played: expected 0 to be greater than 0". Seen: in a state House, a colleague the player asked on an earlier bill about the same question is asked again and their no says they were asked before.
