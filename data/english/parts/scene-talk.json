@@ -114544,10 +114544,10 @@
       "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
     },
     {
-      "key": "scene-talk.reply-ask.do-i-repeat-each-line-after-you-i-want-every-word-right-before-i-serve-as-office",
+      "key": "scene-talk.reply-ask.do-you-want-me-to-say-it-after-you-i-want-every-word-right-before-i-serve-as-off",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Do I repeat each line after you? I want every word right before I serve as {office}.",
+      "text": "Do you want me to say it after you? I want every word right before I serve as {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -114794,33 +114794,6 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-congratulate.that-s-the-oath-and-everyone-here-from-place-saw-you-take-it",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "That's the oath, and everyone here from {place} saw you take it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story (swearing-in lines, Dec 11)",
-      "date": "2026-12-11",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
       "key": "scene-talk.follow-congratulate.everyone-here-heard-you-say-it-good-luck-as-office",
       "move": "follow-congratulate",
       "kind": "spoken",
@@ -114875,10 +114848,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-congratulate.everyone-here-came-for-you-congratulations-on-taking-office-as-office",
+      "key": "scene-talk.follow-congratulate.congratulations-on-taking-office-as-office-we-re-glad-to-have-you",
       "move": "follow-congratulate",
       "kind": "spoken",
-      "text": "Everyone here came for you. Congratulations on taking office as {office}.",
+      "text": "Congratulations on taking office as {office}. We're glad to have you.",
       "uses": [
         {
           "subject": "scene",
@@ -115035,10 +115008,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "scene-talk.continue-offer.please-go-ahead-first-everyone-came-to-hear-from-you",
+      "key": "scene-talk.continue-offer.please-go-ahead-first-say-a-few-words-if-you-d-like",
       "move": "continue-offer",
       "kind": "spoken",
-      "text": "Please go ahead, {first}. Everyone came to hear from you.",
+      "text": "Please go ahead, {first}. Say a few words if you'd like.",
       "uses": [
         {
           "subject": "scene",
