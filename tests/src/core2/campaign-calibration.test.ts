@@ -42,6 +42,7 @@ import {
   searchCorePlaces,
   corePlaceStateIdentities,
 } from "../../../src/core2/place-lookup";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
 
 const START = "2026-01-05";
 const seed =
@@ -59,6 +60,7 @@ const states = [...corePlaceStateIdentities()]
 describe("campaign calibration on totals", () => {
   it("doors, volunteers and a niche speech land near field rates", () => {
     let report: Record<string, unknown> | null = null;
+    const passedOver: string[] = [];
     for (let attempt = 0; attempt < 6 && !report; attempt += 1) {
       const state = pick(states, `state:${attempt}`);
       const places = [
@@ -88,6 +90,10 @@ describe("campaign calibration on totals", () => {
       openOffices(core, seed, core.date);
       openElections(core);
       openCampaigns(core);
+      // A place whose filing windows open after the start date has nothing
+      // to file for that day; the world plays to the first one, as a player
+      // there would wait for it.
+      advanceToFilingOpen(core);
       const api = coreAPI(core);
       let filing: FilingRow | null = null;
       for (const contest of openContests(api)) {
@@ -101,7 +107,12 @@ describe("campaign calibration on totals", () => {
         filing = r.filing;
         break;
       }
-      if (!filing) continue;
+      if (!filing) {
+        passedOver.push(
+          `${state} ${key}: no contest ${player.id} could file for`,
+        );
+        continue;
+      }
       const namedBefore = core.people.size;
       const met = knockDoors(api, {
         filingId: filing.id,
@@ -171,7 +182,7 @@ describe("campaign calibration on totals", () => {
       ).toBeGreaterThan(0);
       // The doors' rate is reported beside the field band, not checked.
       process.stdout.write(
-        `doors in ${state} ${key}, seed ${seed}: ${met.length} of ${knocked} knocked opened, contact ${contact.toFixed(3)}, field band about 0.25 to 0.33 (a quarter to a third)\n`,
+        `doors in ${state} ${key}, seed ${seed}, filed on ${core.date}: ${met.length} of ${knocked} knocked opened, contact ${contact.toFixed(3)}, field band about 0.25 to 0.33 (a quarter to a third); passed over: ${passedOver.join("; ") || "none"}\n`,
       );
       // The top of the measured range across places (31% of acquaintances,
       // volunteerThreshold) plus two standard errors of a sample this size:
@@ -189,7 +200,10 @@ describe("campaign calibration on totals", () => {
           `${state} ${key} niche speech`,
         ).toBeLessThan(0.5);
     }
-    expect(report, "no town to campaign in").not.toBeNull();
+    expect(
+      report,
+      `no town to campaign in; passed over: ${passedOver.join("; ")}`,
+    ).not.toBeNull();
     govReport("campaign-calibration", JSON.stringify(report));
   });
 });
