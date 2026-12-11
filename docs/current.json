@@ -4791,6 +4791,12 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/upbringing/national-childhood-distributions.json",
+      "now": "upbringingOf in src/core2/opening-upbringing.ts: siblings from the world's recorded families, family money from the income fifth the country tier's births place a child in (countryBirthLogPerIncomeFifth, upbringingScarcityFifths, upbringingStrainedFifths)",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real SIPP 2009 sibling counts and ACS 2024 childhood poverty shares are deleted; a childhood comes from the world's own families and births."
     }
   ]
 }
