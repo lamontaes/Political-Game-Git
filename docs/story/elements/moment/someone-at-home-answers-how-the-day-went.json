@@ -1,0 +1,37 @@
+{
+  "id": "someone-at-home-answers-how-the-day-went",
+  "kind": "moment",
+  "summary": "At the end of the day someone in the household asks how it went, and when the player says it was long or that they were missed, the other person answers it before the talk goes on.",
+  "realLife": "Studies of couples and families after work found that people coming home from a busy or overloaded workday tend to pull back and say less, and that on evenings when the partner at home was supportive, letting them rest and be quiet went with less anger at home. Recordings of dual-earner families found that a parent walking in was most often met with warmth and news of the day, sometimes by a family member too busy to look up, and rarely with anything harsh.",
+  "sources": [
+    "https://www.psych.ucla.edu/wp-content/uploads/Repetti-JPSP-1989.pdf",
+    "https://repettilab.psych.ucla.edu/wp-content/uploads/sites/302/2023/03/Campos-et-al-2009-opportunity-for-interaction.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/27055182/"
+  ],
+  "fits": ["home"],
+  "slots": ["{household member}"],
+  "gates": [
+    "A household member raises the quiet end of the day, and the player answers that it was long or that they missed them."
+  ],
+  "weights": [
+    "How warm the household member is",
+    "How tired the player says they are"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The everyday talk engine names the move of the player's answer, and the scene bank's talk purpose words the household member's answer to it.",
+  "turns": [
+    {
+      "turn": "lets-them-rest",
+      "what": "The player says the day was long, and the household member tells them to sit and rest.",
+      "pulledBy": "The player answered that they are tired.",
+      "writesBack": "Nothing beyond the talk itself; the talk goes on."
+    },
+    {
+      "turn": "glad-they-are-home",
+      "what": "The player says they missed the household member, and the household member says they are glad the player is home.",
+      "pulledBy": "The player answered that they missed them.",
+      "writesBack": "Nothing beyond the talk itself; the talk goes on."
+    }
+  ]
+}
