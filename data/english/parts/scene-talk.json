@@ -1339,32 +1339,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-answer.we-have-votes-that-s-enough-to-pass-if-nobody-moves",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "We have {votes}. That's enough to pass, if nobody moves.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-ask.where-are-we-now",
-          "requiresFacts": ["votes", "needed"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.follow-confront.that-s-not-what-you-told-source",
       "move": "follow-confront",
       "kind": "spoken",
@@ -1434,32 +1408,6 @@
       "tag": {
         "move": "confront",
         "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.follow-confront.source-says-you-have-room-for-one-more",
-      "move": "follow-confront",
-      "kind": "spoken",
-      "text": "{source} says you have room for one more.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "confront",
-          "role": "asker",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "lie",
-          "requiresFacts": ["knows-truth"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "confront",
-        "key": "favor-asked"
       }
     },
     {
@@ -2275,134 +2223,6 @@
       "tag": {
         "move": "tell",
         "key": "news-received"
-      }
-    },
-    {
-      "key": "scene-talk.follow-ask.why-is-source-wrong",
-      "move": "follow-ask",
-      "kind": "spoken",
-      "text": "Why is {source} wrong?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "ask-vote",
-          "key": "vote-wanted",
-          "after": "scene-talk.reply-lie.then-source-has-it-wrong",
-          "requiresFacts": ["knows-truth"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "confirm-vote",
-          "key": "vote-wanted",
-          "after": "scene-talk.reply-lie.then-source-has-it-wrong",
-          "requiresFacts": ["knows-truth"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "section-bargain",
-          "key": "vote-wanted",
-          "after": "scene-talk.reply-lie.then-source-has-it-wrong",
-          "requiresFacts": ["knows-truth"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-lie.then-source-has-it-wrong",
-          "requiresFacts": ["knows-truth"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "donor-ask",
-          "key": "favor-asked",
-          "after": "lie",
-          "requiresFacts": ["knows-truth"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "press-comment",
-          "key": "routine",
-          "after": "scene-talk.reply-lie.then-source-has-it-wrong",
-          "requiresFacts": ["knows-truth"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "ask",
-        "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.reply-confront.ask-source-what-they-had-for-lunch-with-my-opponent",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Ask {source} what they had for lunch with my opponent.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "confirm-vote",
-          "key": "vote-wanted",
-          "after": "scene-talk.follow-ask.why-is-source-wrong"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "section-bargain",
-          "key": "vote-wanted",
-          "after": "scene-talk.follow-ask.why-is-source-wrong"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "after": "scene-talk.follow-ask.why-is-source-wrong"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "press-comment",
-          "key": "routine",
-          "after": "scene-talk.follow-ask.why-is-source-wrong"
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "confront",
-        "key": "vote-wanted"
       }
     },
     {
@@ -3984,31 +3804,6 @@
       "tag": {
         "move": "ask",
         "key": "vote-wanted"
-      }
-    },
-    {
-      "key": "scene-talk.narrate-narrate.name-can-t-introduce-bill-without-a-member-to-sponsor-it-and-name-want",
-      "move": "narrate-narrate",
-      "kind": "spoken",
-      "text": "{name} can't introduce {bill} without a member to sponsor it, and {name} wants that member to be you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "carry-bill",
-          "key": "favor-asked",
-          "requiresFacts": ["carry-ask"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "narrate",
-        "key": "favor-asked"
       }
     },
     {
@@ -27862,6 +27657,2194 @@
         "move": "decline",
         "key": "favor-asked"
       }
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-take-on-a-bill-for-bill-purpose-right-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't take on a bill for {bill-purpose} right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-already-have-enough-on-my-plate-here-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I already have enough on my plate here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-decline.ask-someone-who-cares-about-issue-more-than-i-do",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Ask someone who cares about {issue} more than I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-won-t-put-my-name-on-bill",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I won't put my name on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.not-for-free",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Not for free.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-carry-bill-if-i-get-something-for-it",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll carry {bill} if I get something for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-carry-bill-but-you-ll-have-to-give-me-something-for-it",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll carry {bill}, but you'll have to give me something for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-sponsor-bill-but-not-for-free",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll sponsor {bill}, but not for free.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-sponsor-bill-if-you-can-help-me-in-return",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll sponsor {bill} if you can help me in return.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-stall.let-me-think",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "Let me think.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "stall",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-stall.not-yet",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "Not yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "stall",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-stall.i-want-to-see-how-bill-purpose-would-work-first",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I want to see how {bill-purpose} would work first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "stall",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-stall.let-me-look-at-bill-before-i-put-my-name-down",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "Let me look at {bill} before I put my name down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "stall",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-stall.i-need-to-think-about-what-this-means-for-place",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I need to think about what this means for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "stall",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-a-relief",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a relief.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "relieved",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-now-there-s-someone-in-the-room-for-bill-purpose",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Now there's someone in the room for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "glad",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-place-needs-this-one",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. {place} needs this one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-bill-finally-has-a-sponsor",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. {bill} finally has a sponsor.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "glad",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-hope-you-ll-give-bill-real-thought",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I hope you'll give {bill} real thought.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.think-it-over",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Think it over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        },
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "outcome": "open"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.without-a-sponsor-there-s-no-way-forward-for-bill-purpose",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Without a sponsor, there's no way forward for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-m-asking-because-people-in-place-care-about-issue",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'm asking because people in {place} care about {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.read-bill-before-you-decide",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Read {bill} before you decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-plea.i-m-begging-you",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "I'm begging you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-plea.i-m-asking-you",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "I'm asking you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-plea.i-ve-asked-others-and-there-s-still-no-sponsor-for-bill-purpose",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "I've asked others, and there's still no sponsor for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-plea.people-in-place-are-waiting-on-issue",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "People in {place} are waiting on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-plea.you-re-my-last-hope-for-bill",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "You're my last hope for {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-look-elsewhere",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll look elsewhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "decline"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "refuse"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-find-another-sponsor-for-bill-purpose",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll find another sponsor for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "decline",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "refuse",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-take-bill-to-someone-else",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll take {bill} to someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "decline",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "refuse",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "refused"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-find-someone-else-who-cares-about-issue",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll find someone else who cares about {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "decline",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "refuse",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-m-listening",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'm listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "bargain"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.tell-me-what-it-would-take-for-you-to-carry-bill",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Tell me what it would take for you to carry {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "bargain",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-do-you-want-for-carrying-bill",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What do you want for carrying {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "bargain"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-help",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would help?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "bargain"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-it-take-to-get-you-on-bill",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would it take to get you on {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "bargain",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-about-bill-purpose-that-s-the-whole-idea",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's about {bill-purpose}. That's the whole idea.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "ask",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-covers-bill-purpose-i-can-t-carry-it-alone",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It covers {bill-purpose}. I can't carry it alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "ask",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-deals-with-bill-purpose-and-it-needs-a-sponsor",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It deals with {bill-purpose}, and it needs a sponsor.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "ask",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-confront.what-worries-you-about-bill-purpose",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "What worries you about {bill-purpose}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "disagree",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-promise.you-ll-have-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You'll have it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "request"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-send-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll send it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "request"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-send-you-everything-on-bill-purpose",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll send you everything on {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "request",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-send-you-the-text-of-bill",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll send you the text of {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "request",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-send-you-what-i-have-on-issue",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll send you what I have on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "request",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-relent.i-ll-do-it",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "I'll do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-relent.yes-i-ll-carry-the-bill-for-bill-purpose",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Yes. I'll carry the bill for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-relent.you-ve-made-your-case-on-issue-i-ll-sponsor-the-bill",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You've made your case on {issue}. I'll sponsor the bill.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-relent.i-ll-take-it-on-place-deserves-a-hearing-on-this",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "I'll take it on. {place} deserves a hearing on this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.still-no",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Still no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.the-answer-s-no",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "The answer's no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.my-answer-on-bill-hasn-t-changed",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "My answer on {bill} hasn't changed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.it-isn-t-mine-to-carry-find-another-sponsor-for-bill-purpose",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "It isn't mine to carry. Find another sponsor for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-request.send-it-over",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Send it over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "press"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "plea"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-request.send-me-what-you-have-on-bill-purpose",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Send me what you have on {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "press",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "plea",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-request.put-what-you-have-on-issue-in-writing-and-i-ll-read-it",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Put what you have on {issue} in writing, and I'll read it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "press",
+          "requiresFacts": ["bill-purpose"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "plea",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-s-in-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's in it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "press"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-the-bill-do-about-issue",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would the bill do about {issue}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "press",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-offer.back-my-bill",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Back my bill.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-offer.back-my-bill-and-i-ll-carry-bill",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Back my bill, and I'll carry {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-offer.vote-for-my-bill-and-i-ll-sponsor-bill",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Vote for my bill, and I'll sponsor {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-ll-read-it",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'll read it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "promise"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-ll-read-what-you-send-on-issue",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'll read what you send on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "promise",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-ll-read-bill-when-it-comes",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'll read {bill} when it comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "promise",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        },
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-explaining-bill-purpose",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for explaining {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-that-tells-me-what-bill-is-for",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks. That tells me what {bill} is for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["votes"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-not-sure-bill-purpose-is-the-answer-on-issue",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not sure {bill-purpose} is the answer on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "after": "answer",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-leave.i-m-needed-elsewhere",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "I'm needed elsewhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "leave",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-for-taking-on-bill",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you for taking on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-thank.thanks-we-need-a-member-like-you-on-issue",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thanks. We need a member like you on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-it-means-a-lot-to-place",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you. It means a lot to {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-press.think-it-over-there-s-still-no-sponsor-for-bill-purpose",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Think it over. There's still no sponsor for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "open"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-press.read-bill-and-we-ll-talk-again",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Read {bill}, and we'll talk again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "open"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-press.take-your-time-but-bill-is-still-waiting",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Take your time, but {bill} is still waiting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "open"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-accept.i-ll-find-someone",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "I'll find someone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "outcome": "refused"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.close-accept.i-ll-find-someone-else-to-carry-the-bill-for-bill-purpose",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "I'll find someone else to carry the bill for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "outcome": "refused"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
     },
     {
       "key": "scene-talk.reply-stall.not-sure-yet",
@@ -58697,6 +60680,110 @@
       }
     },
     {
+      "key": "scene-talk.reply-agree.i-ll-sponsor-it-and-i-ll-speak-for-it-when-issue-comes-up",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll sponsor it, and I'll speak for it when {issue} comes up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-agree.put-my-name-on-it-place-should-hear-this-out",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Put my name on it. {place} should hear this out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-sponsor-bill-i-believe-in-what-it-does",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll sponsor {bill}. I believe in what it does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.reply-agree.count-me-in-i-want-bill-purpose-heard-in-the-room",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Count me in. I want {bill-purpose} heard in the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
       "key": "scene-talk.reply-agree.yes-come-stay",
       "move": "reply-agree",
       "kind": "spoken",
@@ -65280,10 +67367,10 @@
       }
     },
     {
-      "key": "scene-talk.follow-plea.please-reconsider",
+      "key": "scene-talk.follow-plea.i-hope-you-ll-give-bill-real-thought",
       "move": "follow-plea",
       "kind": "spoken",
-      "text": "Please reconsider.",
+      "text": "I hope you'll give {bill} real thought.",
       "uses": [
         {
           "subject": "scene",
@@ -74601,6 +76688,377 @@
         "move": "relent",
         "key": "vote-wanted"
       }
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-into-your-office-and-sets-bill-on-your-desk",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes into your office and sets {bill} on your desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-waiting-outside-the-chamber-with-a-copy-of-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is waiting outside the chamber with a copy of {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-catches-you-after-the-session-with-a-copy-of-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} catches you after the session with a copy of {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-into-your-office-with-a-draft-on-issue",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes into your office with a draft on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-waits-outside-the-chamber-with-a-draft-on-issue",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} waits outside the chamber with a draft on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-catches-you-after-the-session-with-a-draft-of-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} catches you after the session with a draft of {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.will-you-be-the-one-to-carry-bill",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Will you be the one to carry {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.i-d-like-your-name-on-bill-as-its-sponsor",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'd like your name on {bill}, as its sponsor.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.bill-won-t-move-unless-a-member-stands-behind-it-will-you",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "{bill} won't move unless a member stands behind it. Will you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.i-came-to-ask-you-to-sponsor-bill",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I came to ask you to sponsor {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.it-s-about-bill-purpose-and-nobody-has-taken-it-on-will-you",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "It's about {bill-purpose}, and nobody has taken it on. Will you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.i-m-asking-you-to-carry-this-one-people-care-about-issue",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm asking you to carry this one. People care about {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.i-d-like-your-name-on-bill-it-s-all-i-need",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'd like your name on {bill}. It's all I need.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
+    },
+    {
+      "key": "scene-talk.state-request.will-you-be-the-one-to-carry-bill-it-covers-bill-purpose",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Will you be the one to carry {bill}? It covers {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "carry-bill",
+          "key": "favor-asked",
+          "requiresFacts": ["bill-purpose"],
+          "excludesFacts": ["carry-ask"]
+        }
+      ],
+      "bearing": "hopeful",
+      "origin": "authored",
+      "author": "Story helper (Sonnet), reviewed by Story lead (Fable)",
+      "date": "2026-11-18",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-02-will-you-carry-it"]
     },
     {
       "key": "scene-talk.reply-accept.i-ll-sign",
