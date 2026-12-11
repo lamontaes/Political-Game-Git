@@ -2291,6 +2291,18 @@
       "why": "The test drew a town placed in no district of either chamber; none exists, so it could not stage its case (Green main, World's vote)."
     },
     {
+      "old": "tests/src/director/last-day-played.test.ts",
+      "now": "removed; no file stands in its place: jobs happen in the background, so the scene it played is deleted",
+      "when": "2026-11-25",
+      "why": "The owner's Nov 24 ruling (CTO 7149991369 on #10377): job events stop the player for no talk. It was the last day at work's played test."
+    },
+    {
+      "old": "tests/src/director/favor-job-played.test.ts",
+      "now": "removed; no file stands in its place: jobs happen in the background, so the scene it played is deleted",
+      "when": "2026-11-25",
+      "why": "The owner's Nov 24 ruling (CTO 7149991369 on #10377): job events stop the player for no talk. It was the laid-off friend's call's played test."
+    },
+    {
       "old": "src/director/yearly-address.ts",
       "now": "src/director/opening-story.ts tellFederalAddress, written onto the federal engine's one joint-address record by src/core2/office-day-federal-president.ts deliverAddress through the module field addressTelling",
       "when": "2026-12-02",
@@ -4791,6 +4803,12 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-10",
       "why": "Raw poll evidence for a row of the deleted policy-support table; the game never read it (owner, Dec 7: no real figures)."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
     }
   ]
 }

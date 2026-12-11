@@ -4358,8 +4358,13 @@ body:not(.dev) .dev-only {
 }
 .strip-screen .dotvalue,
 .candidate .dotvalue {
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: lining-nums;
   color: var(--c-f6dfae);
+}
+/* Tabular digits are for figures only (CTO, Nov 24: "Bloomsbury ,  New  Jersey"). */
+.strip-screen .dotvalue.num,
+.candidate .dotvalue.num {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 /* Tabular figures widen a space in the font: a name in a value reads as one word, spaced once. */
 .strip-screen .dotvalue .nm {
@@ -4853,6 +4858,13 @@ body:not(.dev) .dev-only {
 }
 .journal-text.one-column {
   column-count: 1;
+}
+/* The drop cap's type box rises above its first line: its line height (0.85) is under its face's
+   (about 1.33), half the difference above and half below, less its 2px top margin. A chapter's page
+   has no header strip over it, so the words start that far down and the page's top never cuts the
+   letter (ui-look, Ashwood SC, seed 3459324a: the cap's box began 5px above the page). */
+.journal-text:has(> .intro.lead:first-child) {
+  padding-top: calc(var(--t-display) * 0.24 - 2px);
 }
 .journal-text .intro.lead::first-letter {
   float: left;
