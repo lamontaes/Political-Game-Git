@@ -119,14 +119,10 @@ function playYear(
   director.watch(core, personId);
   const book = director.ledger.people.get(personId)!;
   const fired: Fired[] = [];
-  // A stop that comes back (below) names the same moments again: a scene is opened once.
-  const opened = new Set<string>();
   const open = (momentId: string) => {
-    if (opened.has(momentId)) return;
     const entry = book.schedule.find((row) => row.momentId === momentId);
     const moment = book.momentsById.get(momentId);
     if (!entry || !moment?.label.startsWith("circumstance:")) return;
-    opened.add(momentId);
     const record = core.durableLog.get(moment.causeId);
     // A cause is a logged record, or a core record read directly (a job, a
     // household member, a school year's result, a door the campaign knocked).
@@ -295,27 +291,27 @@ function playYear(
       return undefined;
     }
   };
-  let lastStopKey = "";
+  let lastPauseId = "";
   while (packet && packet.kind !== "complete") {
     if (packet.kind === "stop") {
       canvass();
-      for (const stop of packet.stop.modules) {
-        open(stop.recordId);
-      }
-      // A hold the player has not answered brings the same stop back on
-      // resuming (a sitting member's meeting, a legislator's floor vote). Only
-      // then does the player leave it to the character, as the bench's checks
-      // do; a stop that moves on is left to play as it always did, so the
-      // meeting's own hearings and the hallway after it still happen.
-      const stopKey = packet.stop.modules
-        .map((stop) => stop.recordId)
-        .join("|");
-      if (stopKey === lastStopKey) {
+      // A stop with a hold the player has not answered comes back as the same
+      // pause, its packet unchanged (player-v1.ts, resumePlayerV1): the player
+      // has seen its scenes, so they are opened once. Only then does the
+      // player leave the holds to the character, as the bench's checks do (a
+      // sitting member's meeting, a legislator's floor vote); a stop that moves
+      // on is left to play as it always did, so the meeting's own hearings and
+      // the hallway after it still happen. A scene the director offers again
+      // at a later pause is opened, and counted, again.
+      if (packet.pauseId === lastPauseId) {
         leaveHoldsToCharacter(core, personId);
         for (const billId of stateFloorHolds(coreAPI(core)))
           voteOnStateFloor(coreAPI(core), personId, billId, "own");
-      }
-      lastStopKey = stopKey;
+      } else
+        for (const stop of packet.stop.modules) {
+          open(stop.recordId);
+        }
+      lastPauseId = packet.pauseId;
       packet = resume({ kind: "stop", pauseId: packet.pauseId });
     } else
       packet = resume({
