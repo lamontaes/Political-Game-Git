@@ -728,6 +728,12 @@ export function enactLaw(
     /** True when the effective date or value rests on an assumption, not on the measure's text or a law. */
     readonly estimate?: boolean;
     readonly terms?: Readonly<Record<string, unknown>>;
+    /**
+     * The day the body enacted it, when that is before today: an act of a
+     * sitting before day one keeps its own day, so it is told as past, on
+     * the day it passed. Played enactments leave it out and take today.
+     */
+    readonly enactedOn?: string;
   },
 ): LawRowInput {
   const lawsTable = api.moduleState(LAWS_MODULE_ID).table("laws");
@@ -767,7 +773,10 @@ export function enactLaw(
     effectiveDate: input.effectiveDate,
     endDate: null,
     source: input.citation,
-    retrieved: api.state.date,
+    retrieved:
+      input.enactedOn !== undefined && input.enactedOn < api.state.date
+        ? input.enactedOn
+        : api.state.date,
     estimate: input.estimate === true,
     ...(input.unit ? { unit: input.unit } : {}),
     terms: {
