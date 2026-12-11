@@ -11,7 +11,6 @@ import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { isDemoted } from "../../src/core2/counted-groups";
 import { coreAPI } from "../../src/core2/state";
 import { OFFICES_MODULE_ID } from "../../src/core2/modules/offices";
-import { isSchoolDistrict } from "../../src/core2/residents";
 import { OUTSIDE_MARKET_KIND } from "../../src/core2/opening-outside-market";
 import { residentsRuntime } from "../../src/core2/modules/residents";
 import { residentCounts } from "../../src/core2/modules/residents";
@@ -47,8 +46,6 @@ const why = () => {
     const e = core.organizations.get(job.organizationId);
     if (!e || e.kind === OUTSIDE_MARKET_KIND) continue;
     if (e.kind !== "employer") worker.set(job.personId, `org-${e.kind}`);
-    else if (e.publicPayAuthority)
-      worker.set(job.personId, isSchoolDistrict(e) ? "school" : "public");
   }
   const owners = new Set<string>();
   if (core.modules.has("business"))

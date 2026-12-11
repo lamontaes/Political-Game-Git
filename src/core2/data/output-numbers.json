@@ -363,7 +363,7 @@
       "fold": "december",
       "traceInputs": [],
       "web": {
-        "record": "the federal budget row's national defense line in force (the budgets module), above its base as a share of the base, times the state's fiscal 2024 defense contracts per resident over its output per resident (data/research/federal/defense-contracts-by-state-fy2024.json), as a percent of what the state produces",
+        "record": "the federal budget row's national defense line in force (the budgets module), above its base as a share of what is in force, times the defense dollars the country tier sent the state last month over what its sectors sold that month, as a percent of what the state produces",
         "reader": "defense-boost-pct",
         "field": "",
         "unitScale": 1,
@@ -384,7 +384,7 @@
       "fold": "december",
       "traceInputs": [],
       "web": {
-        "record": "the federal budget row in force (the budgets module): its outlays less its receipts, summed over its lines, against the base row for the same fiscal year (the Treasury's statement), as percentage points of what the nation produces (the states' BEA output, data/research/federal/defense-contracts-by-state-fy2024.json)",
+        "record": "the federal budget row in force (the budgets module): its outlays less its receipts, summed over its lines, against the base row for the same fiscal year (the Treasury's statement), as percentage points of what the nation produces (a year of what every state's sectors sold in the country tier)",
         "reader": "federal-deficit-change",
         "field": "",
         "unitScale": 1,
