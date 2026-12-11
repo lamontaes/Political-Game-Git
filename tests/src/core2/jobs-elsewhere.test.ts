@@ -6,6 +6,7 @@ import { COUNTRY_AGE_BANDS } from "../../../src/core2/country-model";
 import { ageBandOf } from "../../../src/core2/counted-groups";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
+import { historyMonths } from "../../../src/core2/macro-model";
 import { JOBS_MODULE } from "../../../src/core2/modules/jobs";
 import { livesElsewhere } from "../../../src/core2/modules/moves";
 import {
@@ -23,8 +24,8 @@ import type { CoreEventInput } from "../../../src/core2/types";
 // by the pre-start working life's own quarterly pulls (JOLTS layoffs and
 // quits, CPS spells out of work), reviewed once a month: day one from the
 // country tier's own rule for their age band (the share who work or look,
-// less this world's unemployment; a world with no economy kept reads the
-// rate people treat as normal), then a year of reviews. A place
+// less the nation's unemployment in the month the economy opens on, the
+// last of its century from 1925), then a year of reviews. A place
 // drawn from all 56, every household with its kin. The jobs engine's review
 // day calls the same function in play (src/core2/modules/jobs.ts); here the
 // table it keeps is held by a stand-in so the check needs no town economy.
@@ -60,13 +61,18 @@ const PARAMETERS = {
   ...(macroRows as unknown as Record<string, { value: number }>),
 };
 const BAND_KEYS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"];
-// This world keeps no economy: the unemployment read is the normal rate.
+// The economy's opening month, read the same with or without an economy kept.
+const opening = historyMonths(
+  core.startedAt,
+  core.seed,
+  (name) => PARAMETERS[name]?.value ?? api.parameter(name),
+).at(-1)!;
 const atWorkShare = (age: number) => {
   const band = (COUNTRY_AGE_BANDS as readonly string[]).indexOf(ageBandOf(age));
   return band < 0
     ? 0
     : PARAMETERS[`countryParticipation${BAND_KEYS[band]}`]!.value *
-        (1 - PARAMETERS.macroNaturalUnemploymentPct!.value / 100);
+        (1 - opening.unemploymentPct / 100);
 };
 const people = () =>
   [...core.people.values()].filter((row) => livesElsewhere(core, row));

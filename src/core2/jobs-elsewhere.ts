@@ -14,11 +14,11 @@
  *
  * Who is working on day one is generation of who exists: each person's own
  * seeded line read against the country tier's own rule for their age band
- * (the share who work or look, `countryParticipation*`, and their state's
- * unemployment in this world), so the rates hold over everyone and nobody's
- * line is a draw of what they do. Under 18 the tier counts them as children:
- * they start their working life at 18. The opening's place along each pull is seeded the same
- * way, as the moves engine spreads the town's.
+ * (the share who work or look, `countryParticipation*`, less the nation's
+ * unemployment on the world's opening day), so the rates hold over everyone
+ * and nobody's line is a draw of what they do. Under 18 the tier counts them
+ * as children: they start their working life at 18. The opening's place along
+ * each pull is seeded the same way, as the moves engine spreads the town's.
  *
  * No firm is kept outside the town, so no employer is named
  * (SG-LIVES-work-no-employer); people out of the labor force stay out until
@@ -31,6 +31,8 @@ import countryRows from "./data/country/parameters.json" with { type: "json" };
 import macroRows from "./data/macro/parameters.json" with { type: "json" };
 import { COUNTRY_AGE_BANDS } from "./country-model";
 import { ageBandOf } from "./counted-groups";
+import { historyMonths } from "./macro-model";
+import { CUSTOM_ECONOMY_KEY } from "./modules/macro-constants";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { SeededRng } from "./kernel/rng";
 import {} from "./places";
@@ -121,22 +123,22 @@ function participation(band: number): number {
 }
 
 /**
- * A state's unemployment as the lives elsewhere read it on day one: the rate
- * kept at the run's first review, else the country tier's this month, else
- * the nation's, else the rate people treat as normal in a world with no
- * economy kept (`macroNaturalUnemploymentPct`). Kept at the first review, so
- * a card opened later reads the same day one.
+ * The nation's unemployment on the world's opening day: the month the
+ * economy opens on, the last of the century it runs from 1925
+ * (`historyMonths`), or the player's own figure in a custom world, as the
+ * economy's opening takes it. The same whether or not the world keeps an
+ * economy, and whenever a card is opened.
  */
-function openingUnemployment(api: CoreAPI, usps: string | undefined): number {
-  const kept = (table(api).get(STATE_ROW) as unknown as StateRow | undefined)
-    ?.reference;
-  return (
-    (usps ? kept?.[usps] : undefined) ??
-    (usps ? stateUnemployment(api).get(usps) : undefined) ??
-    kept?.[NATIONAL_KEY] ??
-    nationalUnemployment(api) ??
-    COUNTRY_PARAMETERS.macroNaturalUnemploymentPct!.value
-  );
+function openingUnemployment(api: CoreAPI): number {
+  const core = api.state as CoreState;
+  const custom = core.placeMetadata?.[CUSTOM_ECONOMY_KEY];
+  const chosen = custom
+    ? (JSON.parse(custom) as { unemploymentPct?: number }).unemploymentPct
+    : undefined;
+  if (chosen !== undefined) return chosen;
+  const p = (key: string) =>
+    COUNTRY_PARAMETERS[key]?.value ?? api.parameter(key);
+  return historyMonths(core.startedAt, core.seed, p).at(-1)!.unemploymentPct;
 }
 
 /** The state a person living elsewhere lives in, as a USPS code. */
@@ -271,8 +273,7 @@ function statusAt(
   const band = bandOf(age);
   const hundred = api.parameter("percent");
   const inForce = band < 0 ? 0 : participation(band);
-  const employed =
-    inForce * (1 - openingUnemployment(api, uspsOf(person.placeId)) / hundred);
+  const employed = inForce * (1 - openingUnemployment(api) / hundred);
   const status: Status =
     line < employed
       ? "employed"
