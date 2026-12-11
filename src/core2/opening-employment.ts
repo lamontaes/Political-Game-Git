@@ -235,6 +235,85 @@ export interface OpeningEmploymentAllocation {
   };
 }
 
+/** One age cohort of the opening's employment: its residents, the share the world employs, and who works. */
+export interface OpeningEmploymentCohort {
+  key: string;
+  residents: number;
+  rate: number;
+  target: number;
+  recorded: number;
+  added: number;
+  basis: string;
+  source: string;
+}
+
+/**
+ * How many of the town's people the world employs on its first day, by age
+ * cohort (county and age band): the cohort's civilian residents times the
+ * share of its age the world employs (`residentEmploymentRate`), and who in it
+ * works already. One rule for both opening passes: the town's own jobs
+ * (`openingTownJobs`) hire no cohort past its target, and the second pass
+ * (`openingEmploymentFromRecordedRoles`) fills toward the same targets.
+ */
+export function openingEmploymentCohorts(
+  world: World,
+  seed: string,
+  countyGeoidByPerson: ReadonlyMap<string, string> = new Map(),
+  rateData: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
+  outsideLaborForce: ReadonlySet<string> = new Set(),
+): {
+  ageTargets: Map<string, OpeningEmploymentCohort>;
+  quotaByPerson: Map<string, string>;
+  employmentTarget: number;
+} {
+  const employed = activeWorkers(world);
+  // All generated residents in the source age bins form the denominator. Known
+  // school/care/jail constraints restrict candidate supply, not this denominator.
+  const residentRows = world.personOrder.map((personId) => ({
+    personId,
+    age: ageOnDate(world.people[personId]!.birthDate, world.currentDate),
+  }));
+  const ageTargets = new Map<string, OpeningEmploymentCohort>();
+  const quotaByPerson = new Map<string, string>();
+  for (const resident of residentRows) {
+    // People outside the civilian labor force are outside every target's
+    // denominator, as they are outside the collapse's counted adults
+    // (`collapseToTwoLevels`): one denominator for the opening's workers and
+    // the unplaced ones. The age pattern is over the civilian
+    // noninstitutional population already.
+    if (outsideLaborForce.has(resident.personId)) continue;
+    const county = countyGeoidByPerson.get(resident.personId);
+    const rate = residentEmploymentRate(
+      resident.age,
+      { seed, startedAt: world.currentDate },
+      rateData,
+    );
+    if (!rate) continue;
+    const key = `${county ?? "missing-county"}:${rate.ageId}`;
+    const row = ageTargets.get(key) ?? {
+      key,
+      residents: p("zero"),
+      rate: rate.rate,
+      target: p("zero"),
+      recorded: p("zero"),
+      added: p("zero"),
+      basis: rate.basis,
+      source: rate.source,
+    };
+    row.residents += p("one");
+    if (employed.has(resident.personId)) row.recorded += p("one");
+    ageTargets.set(key, row);
+    quotaByPerson.set(resident.personId, key);
+  }
+  let employmentTarget = p("zero");
+  for (const row of ageTargets.values()) {
+    row.target = Math.floor(row.residents * row.rate);
+    employmentTarget += row.target;
+  }
+
+  return { ageTargets, quotaByPerson, employmentTarget };
+}
+
 /**
  * Opening generation only. Existing work/family/entity records never change.
  * Fixed cohort targets cannot stall on an unavailable sector. Source weights
@@ -286,61 +365,14 @@ export function openingEmploymentFromRecordedRoles(
   const recordedActiveEligibleWorkers = residents.filter((resident) =>
     employed.has(resident.personId),
   ).length;
-  // All generated residents in the source age bins form the denominator. Known
-  // school/care/jail constraints restrict candidate supply, not this denominator.
-  const residentRows = world.personOrder.map((personId) => ({
-    personId,
-    age: ageOnDate(world.people[personId]!.birthDate, world.currentDate),
-  }));
-  const ageTargets = new Map<
-    string,
-    {
-      key: string;
-      residents: number;
-      rate: number;
-      target: number;
-      recorded: number;
-      added: number;
-      basis: string;
-      source: string;
-    }
-  >();
-  const quotaByPerson = new Map<string, string>();
-  for (const resident of residentRows) {
-    // People outside the civilian labor force are outside every target's
-    // denominator, as they are outside the collapse's counted adults
-    // (`collapseToTwoLevels`): one denominator for the opening's workers and
-    // the unplaced ones. The age pattern is over the civilian
-    // noninstitutional population already.
-    if (outsideLaborForce.has(resident.personId)) continue;
-    const county = countyGeoidByPerson.get(resident.personId);
-    const rate = residentEmploymentRate(
-      resident.age,
-      { seed, startedAt: world.currentDate },
+  const { ageTargets, quotaByPerson, employmentTarget } =
+    openingEmploymentCohorts(
+      world,
+      seed,
+      countyGeoidByPerson,
       rateData,
+      outsideLaborForce,
     );
-    if (!rate) continue;
-    const key = `${county ?? "missing-county"}:${rate.ageId}`;
-    const row = ageTargets.get(key) ?? {
-      key,
-      residents: p("zero"),
-      rate: rate.rate,
-      target: p("zero"),
-      recorded: p("zero"),
-      added: p("zero"),
-      basis: rate.basis,
-      source: rate.source,
-    };
-    row.residents += p("one");
-    if (employed.has(resident.personId)) row.recorded += p("one");
-    ageTargets.set(key, row);
-    quotaByPerson.set(resident.personId, key);
-  }
-  let employmentTarget = p("zero");
-  for (const row of ageTargets.values()) {
-    row.target = Math.floor(row.residents * row.rate);
-    employmentTarget += row.target;
-  }
 
   const weights = townWorkplaceWeights(town, world);
   const sourceWeight = [...weights.values()].reduce(

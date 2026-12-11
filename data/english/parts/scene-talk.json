@@ -110807,33 +110807,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Elections (E8; Story to rewrite or replace)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "confront",
-        "key": "filed"
-      },
-      "bearing": "firm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.narrate-narrate.name-crosses-the-street-to-catch-you",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -113803,10 +113776,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-the-voters-sort",
+      "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-it-s-up-to-the-v",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "The requirements for {office} are the only test I apply. Past that, the voters sort it out on {vote-day}.",
+      "text": "The requirements for {office} are the only test I apply. Past that, it's up to the voters on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -113843,7 +113816,7 @@
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story B (SB5, second round)",
+      "author": "Story B (SB5, second round); reworded by Story, Dec 11",
       "date": "2026-12-04",
       "tag": {
         "move": "refuse",
@@ -113913,10 +113886,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-best-candidate-on-vote-day",
+      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-one-voters-pick-on-vote-day",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Then I'll have to be the best candidate on {vote-day}.",
+      "text": "Alright. Then I'll have to be the one voters pick on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -116982,6 +116955,320 @@
         "key": "threat"
       },
       "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-and-this-time-asks-for-a-minute-instead-of-making-an",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {contract}, and this time asks for a minute instead of making an offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-back-about-contract-quieter-than-before-and-asks-you-to-hear-them-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes back about {contract}, quieter than before, and asks you to hear them out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-and-this-time-asks-for-a-minute-instead-of-making-an-off",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {bill}, and this time asks for a minute instead of making an offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-back-about-bill-quieter-than-before-and-asks-you-to-hear-them-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes back about {bill}, quieter than before, and asks you to hear them out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.state-plea.please-first-i-need-your-vote-on-bill-without-it-i-could-lose-everything",
+      "move": "state-plea",
+      "kind": "spoken",
+      "text": "Please, {first}. I need your vote on {bill}. Without it, I could lose everything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "plea",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-m-sorry-but-i-can-t-vote-your-way-on-bill-i-hope-things-turn-around-for-you",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'm sorry, but I can't vote your way on {bill}. I hope things turn around for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-by-about-contract-all-smiles-and-keeps-things-light-at-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops by about {contract}, all smiles, and keeps things light at first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.veiled",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-by-about-bill-all-smiles-and-keeps-things-light-at-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops by about {bill}, all smiles, and keeps things light at first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.veiled",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.reply-confront.opponent-is-already-in-i-didn-t-know-anyone-had-filed-yet",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "{opponent} is already in? I didn't know anyone had filed yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (filing clerk pushback, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.filings-are-public-record-and-i-can-show-you-the-list-anytime-anyone-who-qualifi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Filings are public record, and I can show you the list anytime. Anyone who qualifies can still run for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "key": "routine",
+          "after": "scene-talk.reply-confront.opponent-is-already-in-i-didn-t-know-anyone-had-filed-yet",
+          "requiresFacts": ["opponent", "seat"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (filing clerk pushback, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-confront.papers-by-deadline-that-doesn-t-give-anyone-much-time",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Papers by {deadline}? That doesn't give anyone much time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "key": "routine",
+          "requiresFacts": ["deadline"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (filing clerk pushback, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-law-sets-the-deadline-not-me-and-it-s-deadline-for-everyone-who-files",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The law sets the deadline, not me, and it's {deadline} for everyone who files.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "key": "routine",
+          "after": "scene-talk.reply-confront.papers-by-deadline-that-doesn-t-give-anyone-much-time",
+          "requiresFacts": ["deadline"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (filing clerk pushback, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
     }
   ]
 }
