@@ -3,175 +3,218 @@
   "lines": {
     "individualIncomeTax": {
       "name": "Individual income tax",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Individual income; OMB receipts by source, Individual income taxes"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Individual income; OMB receipts by source, Individual income taxes",
+      "said": "the income tax people pay"
     },
     "corporateIncomeTax": {
       "name": "Corporate income tax",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Corporate income; OMB receipts by source, Corporation income taxes"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Corporate income; OMB receipts by source, Corporation income taxes",
+      "said": "the tax on company profits"
     },
     "generalSalesTax": {
       "name": "General sales tax",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, General sales"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, General sales",
+      "said": "the sales tax at the register"
     },
     "selectiveSalesTaxes": {
       "name": "Selective sales taxes",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Selective sales"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Selective sales",
+      "said": "the taxes on gas, liquor and tobacco"
     },
     "propertyTax": {
       "name": "Property tax",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Property"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Property",
+      "said": "property taxes"
     },
     "vehicleAndOtherTaxes": {
       "name": "Motor vehicle license and other taxes",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Motor vehicle license; Other taxes"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Motor vehicle license; Other taxes",
+      "said": "car registration fees and other taxes"
     },
     "chargesAndFees": {
       "name": "Fees and charges",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Current charges"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Current charges",
+      "said": "the fees people pay for public services"
     },
     "miscellaneous": {
       "name": "Other revenue",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Miscellaneous general revenue"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Miscellaneous general revenue",
+      "said": "the rest of what the government takes in"
     },
     "federalAid": {
       "name": "Aid from the federal government",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: From Federal Government"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: From Federal Government",
+      "said": "federal money"
     },
     "intergovernmental": {
       "name": "Aid from other governments",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental revenue"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental revenue",
+      "said": "money from other governments"
     },
     "payrollTaxes": {
       "name": "Payroll and retirement taxes",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Social insurance and retirement receipts"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Social insurance and retirement receipts",
+      "said": "payroll taxes"
     },
     "customsDuties": {
       "name": "Customs duties",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Customs duties"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Customs duties",
+      "said": "tariffs"
     },
     "exciseTaxes": {
       "name": "Excise taxes",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Excise taxes"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Excise taxes",
+      "said": "the taxes on things like fuel and alcohol"
     },
     "estateAndGiftTaxes": {
       "name": "Estate and gift taxes",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Estate and gift taxes"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Estate and gift taxes",
+      "said": "the tax on what people leave their heirs"
     },
     "miscellaneousReceipts": {
       "name": "Other receipts",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Miscellaneous receipts"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Miscellaneous receipts",
+      "said": "the rest of what the government takes in"
     },
     "schools": {
       "name": "Elementary and secondary education",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Direct general expenditure, Education, Elementary & secondary"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Direct general expenditure, Education, Elementary & secondary",
+      "said": "the schools"
     },
     "higherEducation": {
       "name": "Higher education",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Education, Higher education"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Education, Higher education",
+      "said": "colleges and universities"
     },
     "welfareAndMedicaid": {
       "name": "Welfare and Medicaid",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Public welfare"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Public welfare",
+      "said": "welfare and Medicaid"
     },
     "healthAndHospitals": {
       "name": "Health and hospitals",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Hospitals; Health"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Hospitals; Health",
+      "said": "public hospitals and health care"
     },
     "highways": {
       "name": "Highways",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Highways"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Highways",
+      "said": "the roads"
     },
     "police": {
       "name": "Police protection",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Police protection"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Police protection",
+      "said": "the police"
     },
     "fire": {
       "name": "Fire protection",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Fire protection"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Fire protection",
+      "said": "the fire department"
     },
     "corrections": {
       "name": "Corrections",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Correction"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Correction",
+      "said": "the jails and prisons"
     },
     "parks": {
       "name": "Parks and recreation",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Parks and recreation"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Parks and recreation",
+      "said": "the parks"
     },
     "housing": {
       "name": "Housing and community development",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Housing and community development"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Housing and community development",
+      "said": "housing"
     },
     "naturalResources": {
       "name": "Natural resources",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Natural resources; OMB outlays by function, Natural resources and environment"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Natural resources; OMB outlays by function, Natural resources and environment",
+      "said": "land and water programs"
     },
     "administration": {
       "name": "Government administration",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Financial administration; Judicial and legal; General public buildings; Other governmental administration"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Financial administration; Judicial and legal; General public buildings; Other governmental administration",
+      "said": "the cost of running the government"
     },
     "interest": {
       "name": "Interest on debt",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Interest on general debt"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Interest on general debt",
+      "said": "interest on the debt"
     },
     "otherPrograms": {
       "name": "Other programs",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Other and unallocable; OMB outlays by function, remaining functions"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Other and unallocable; OMB outlays by function, remaining functions",
+      "said": "the smaller programs the budget lumps together"
     },
     "localAid": {
       "name": "Aid to other governments",
-      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental expenditure"
+      "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental expenditure",
+      "said": "money passed on to other governments"
     },
     "agriculture": {
       "name": "Agriculture",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Agriculture"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Agriculture",
+      "said": "farm programs"
     },
     "communityAndRegionalDevelopment": {
       "name": "Community and regional development",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Community and regional development"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Community and regional development",
+      "said": "community development"
     },
     "education": {
       "name": "Education",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Education, training, employment, and social services"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Education, training, employment, and social services",
+      "said": "education"
     },
     "health": {
       "name": "Health",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Health"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Health",
+      "said": "health programs"
     },
     "incomeSecurity": {
       "name": "Income security",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Income security"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Income security",
+      "said": "help for people with little income"
     },
     "internationalAffairs": {
       "name": "International affairs",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, International affairs"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, International affairs",
+      "said": "foreign affairs"
     },
     "medicare": {
       "name": "Medicare",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Medicare"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Medicare",
+      "said": "Medicare"
     },
     "nationalDefense": {
       "name": "National defense",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, National defense"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, National defense",
+      "said": "the military"
     },
     "netInterest": {
       "name": "Net interest",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Net interest"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Net interest",
+      "said": "interest on the debt"
     },
     "socialSecurity": {
       "name": "Social security",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Social security"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Social security",
+      "said": "Social Security"
     },
     "transportation": {
       "name": "Transportation",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Transportation"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Transportation",
+      "said": "transportation"
     },
     "veterans": {
       "name": "Veterans benefits and services",
-      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Veterans benefits and services"
+      "source": "Office of Management and Budget, Historical Tables (fiscal 2025): outlays by function, Veterans benefits and services",
+      "said": "veterans' benefits"
     },
     "retirementContributions": {
       "name": "Retirement contributions",
-      "source": "src/core2/data/laws/reach-group-b.json: the contributions a retirement law moves, added to a budget by the law reach"
+      "source": "src/core2/data/laws/reach-group-b.json: the contributions a retirement law moves, added to a budget by the law reach",
+      "said": "what goes into public workers' pensions"
     }
   }
 }
