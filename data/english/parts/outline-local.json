@@ -788,6 +788,582 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
+      "key": "outline-local.stand.i-ll-fight-to-set-aside-part-of-the-road-money-in-realm-name-for",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight to set aside part of the road money in {realm-name} for transit, so people who can't drive still have a way to get to work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.people-in-realm-name-have-told-me-they-wait-a-long-time-for-a-bu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} have told me they wait a long time for a bus, or have no bus at all. A fair share of the road money would change that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.the-buses-in-realm-name-run-partly-on-road-money-now-and-people",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The buses in {realm-name} run partly on road money now, and people have built their lives around those routes. I'll protect that money.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.some-people-want-to-take-road-money-in-realm-name-and-spend-it-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some people want to take road money in {realm-name} and spend it on transit. I'll keep road money on the roads, where most people need it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.part-of-the-road-money-in-realm-name-goes-to-transit-now-while-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Part of the road money in {realm-name} goes to transit now, while our roads wait for repairs. I'll work to send it back to the roads.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.before-realm-name-spends-road-money-on-anything-else-every-bridg",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before {realm-name} spends road money on anything else, every bridge should be safe and every road should be fit to drive.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "drivers-and-riders-argue-over-moving-road-money-to-transit"
+      ],
+      "issues": [
+        "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-give-every-child-in-realm-name-a-free-preschool-sea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to give every child in {realm-name} a free preschool seat, so no family has to choose between a paycheck and a good start for their child.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.parents-in-realm-name-shouldn-t-have-to-win-a-lottery-or-sit-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents in {realm-name} shouldn't have to win a lottery or sit on a waiting list to get their child into preschool.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.free-preschool-is-working-for-families-across-realm-name-i-ll-ke",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Free preschool is working for families across {realm-name}. I'll keep it free and keep it open to every child.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.before-realm-name-pays-for-preschool-for-every-family-let-s-help",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before {realm-name} pays for preschool for every family, let's help the families who can't afford it now.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-keep-preschool-free-for-families-who-need-help-realm-name-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll keep preschool free for families who need help. {realm-name} shouldn't pay for families who can afford it themselves.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.when-every-four-year-old-in-realm-name-gets-free-preschool-small",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When every four-year-old in {realm-name} gets free preschool, small child care centers lose the fees that help them care for babies and toddlers.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:education.universal-preschool",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-child-care-owners-argue-over-preschool-for-every-child"
+      ],
+      "issues": ["question:us-policy-positions:education.universal-preschool"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-to-open-medicaid-to-more-working-adults-in-realm-name",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight to open Medicaid to more working adults in {realm-name}, so a cashier or a cook doesn't have to choose between rent and a doctor.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
+      "key": "outline-local.stand.medicaid-covers-working-adults-all-across-realm-name-now-i-ll-de",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Medicaid covers working adults all across {realm-name} now. I'll defend that coverage against anyone who tries to repeal it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
+      "key": "outline-local.stand.no-one-in-realm-name-should-have-to-wait-for-an-emergency-to-see",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No one in {realm-name} should have to wait for an emergency to see a doctor.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-put-realm-name-on-the-hook-for-more-medicaid-when-the-fe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't put {realm-name} on the hook for more Medicaid when the federal government can change its share at any time.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-tighten-medicaid-for-adults-in-realm-name-so-the-he",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to tighten Medicaid for adults in {realm-name}, so the help goes to people who truly can't work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
+      "key": "outline-local.stand.before-we-add-more-adults-to-medicaid-in-realm-name-let-s-take-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before we add more adults to Medicaid in {realm-name}, let's take care of the people with disabilities still waiting for help.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults"
+      ],
+      "issues": [
+        "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+      ]
+    },
+    {
       "key": "outline-local.answer.no",
       "move": "answer",
       "kind": "spoken",
