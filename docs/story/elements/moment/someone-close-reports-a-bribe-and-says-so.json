@@ -8,7 +8,7 @@
     "https://case-law.vlex.com/vid/mccormick-v-united-states-888491452",
     "docs/story/elements/move/report-an-offer-after-refusing-it.json"
   ],
-  "inGame": "The justice engine's `justice.accused` record (a complaint to the prosecutor naming the accused, made by the one who reported it), staged as the accusation scene's `conflict-accuse.friend` variant when the accuser is close to the player (`read-close`). Played at Chapman, Kansas, Washington, D.C. and Greenwood, Delaware by dev mode's force. needs: the crime's facts (so a line can say what the money was, or point to a donation report when there is one), whether the player offered or took the money; the witness, hearsay and taken variants have no lines until a played world stages them.",
+  "inGame": "The justice engine's `justice.accused` record (a complaint to the prosecutor naming the accused, made by the one who reported it), staged as the accusation scene's `conflict-accuse.friend` variant when the accuser is close to the player (`read-close`). Played at Chapman, Kansas, Washington, D.C. and Greenwood, Delaware by dev mode's force. The `conflict-accuse.witness` variant (the official who turned the offer down confronts the player) plays from `report-an-offer-after-refusing-it`. needs: the crime's facts (so a line can say what the money was, or point to a donation report when there is one); the hearsay and taken variants have no lines until a played world stages them.",
   "fits": ["scenes"],
   "slots": ["{name}", "{place}"],
   "gates": [

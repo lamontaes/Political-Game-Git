@@ -117267,6 +117267,774 @@
         "key": "threat"
       },
       "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-you-before-you-can-leave-and-keeps-their-voice-even",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops you before you can leave and keeps their voice even.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-waiting-for-you-with-their-arms-folded",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is waiting for you with their arms folded.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.state-confront.you-offered-me-money-for-a-favor-and-i-said-no-i-ve-told-the-prosecutor-and-i-wa",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "You offered me money for a favor, and I said no. I've told the prosecutor, and I wanted you to hear it from me before people in {place} do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.state-confront.i-don-t-take-money-for-favors-i-told-the-prosecutor-what-you-offered-me-and-peop",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "I don't take money for favors. I told the prosecutor what you offered me, and people in {place} will hear about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-deny.i-never-offered-you-anything-you-misunderstood-me-and-i-ll-say-so-to-anyone-in-p",
+      "move": "reply-deny",
+      "kind": "spoken",
+      "text": "I never offered you anything. You misunderstood me, and I'll say so to anyone in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "deny",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-wasn-t-trying-to-buy-you-i-was-trying-to-get-something-done-for-people-in-plac",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wasn't trying to buy you. I was trying to get something done for people in {place}, and I went about it the wrong way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-confront.you-went-to-the-prosecutor-without-even-talking-to-me-first-people-in-place-will",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "You went to the prosecutor without even talking to me first? People in {place} will want to know why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-and-i-m-sorry-i-shouldn-t-have-put-you-in-that-spot-and-i-won-t-put",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right, and I'm sorry. I shouldn't have put you in that spot, and I won't put anyone in {place} in it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-ask.then-what-was-the-money-for-if-not-for-me-people-in-place-will-ask-the-same-thin",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Then what was the money for, if not for me? People in {place} will ask the same thing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-wasn-t-trying-to-buy-you-i-was-trying-to-get-something-done-for-people-in-plac",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.maybe-so-tell-the-prosecutor-exactly-that-and-let-people-in-place-judge",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Maybe so. Tell the prosecutor exactly that, and let people in {place} judge.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-wasn-t-trying-to-buy-you-i-was-trying-to-get-something-done-for-people-in-plac",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-know-what-i-heard-and-what-you-held-out-and-i-won-t-tell-the-prosecutor-or-any",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I know what I heard and what you held out, and I won't tell the prosecutor or anyone in {place} any different.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-deny.i-never-offered-you-anything-you-misunderstood-me-and-i-ll-say-so-to-anyone-in-p",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-didn-t-owe-you-a-warning-you-re-the-one-who-brought-money-into-it-and-people-i",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I didn't owe you a warning. You're the one who brought money into it, and people in {place} can decide what that says.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.you-went-to-the-prosecutor-without-even-talking-to-me-first-people-in-place-will",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-for-saying-it-say-the-same-thing-to-the-prosecutor-and-i-ll-tell-peopl",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you for saying it. Say the same thing to the prosecutor, and I'll tell people in {place} you owned it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.you-re-right-and-i-m-sorry-i-shouldn-t-have-put-you-in-that-spot-and-i-won-t-put",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.sorry-doesn-t-undo-it-you-still-have-to-answer-to-the-prosecutor-first-same-as-a",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Sorry doesn't undo it. You still have to answer to the prosecutor, {first}, same as anyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.you-re-right-and-i-m-sorry-i-shouldn-t-have-put-you-in-that-spot-and-i-won-t-put",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "first"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-lay-it-all-out-for-the-prosecutor-name-you-can-be-there-when-i-do",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll lay it all out for the prosecutor, {name}. You can be there when I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-ask.then-what-was-the-money-for-if-not-for-me-people-in-place-will-ask-the-same-thin",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.i-know-what-i-heard-and-what-you-held-out-and-i-won-t-tell-the-prosecutor-or-any",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.sorry-doesn-t-undo-it-you-still-have-to-answer-to-the-prosecutor-first-same-as-a",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.then-i-ll-stop-pretending-i-m-sorry-name-i-ll-tell-the-prosecutor-what-i-did",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "Then I'll stop pretending. I'm sorry, {name}. I'll tell the prosecutor what I did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.i-know-what-i-heard-and-what-you-held-out-and-i-won-t-tell-the-prosecutor-or-any",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.it-was-for-a-favor-i-shouldn-t-have-asked-for-i-m-sorry-name-and-i-ll-tell-the-p",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "It was for a favor I shouldn't have asked for. I'm sorry, {name}, and I'll tell the prosecutor exactly that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-ask.then-what-was-the-money-for-if-not-for-me-people-in-place-will-ask-the-same-thin",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-know-i-ll-tell-the-prosecutor-exactly-what-i-did-name",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I know. I'll tell the prosecutor exactly what I did, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.sorry-doesn-t-undo-it-you-still-have-to-answer-to-the-prosecutor-first-same-as-a",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-brought-money-into-it-and-i-m-sorry-name-i-ll-tell-the-prosecutor",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I brought money into it, and I'm sorry, {name}. I'll tell the prosecutor myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-confront.i-didn-t-owe-you-a-warning-you-re-the-one-who-brought-money-into-it-and-people-i",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-confront.then-you-d-better-be-sure-because-people-in-place-will-remember-who-started-this",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Then you'd better be sure, because people in {place} will remember who started this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.i-know-what-i-heard-and-what-you-held-out-and-i-won-t-tell-the-prosecutor-or-any",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-confront.i-didn-t-owe-you-a-warning-you-re-the-one-who-brought-money-into-it-and-people-i",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-confront.i-said-i-was-sorry-if-you-want-to-drag-this-out-in-front-of-people-in-place-that",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "I said I was sorry. If you want to drag this out in front of people in {place}, that's on you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-press.sorry-doesn-t-undo-it-you-still-have-to-answer-to-the-prosecutor-first-same-as-a",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.reply-deny.i-didn-t-bring-money-into-anything-and-people-in-place-know-me-better-than-that",
+      "move": "reply-deny",
+      "kind": "spoken",
+      "text": "I didn't bring money into anything, and people in {place} know me better than that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.follow-confront.i-didn-t-owe-you-a-warning-you-re-the-one-who-brought-money-into-it-and-people-i",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "deny",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-tell-the-prosecutor-everything-that-s-all-anyone-in-place-could-ask",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. Tell the prosecutor everything. That's all anyone in {place} could ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-ll-lay-it-all-out-for-the-prosecutor-name-you-can-be-there-when-i-do",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-believe-you-mean-that-say-it-to-the-prosecutor-the-same-way-and-i-ll-tell-peop",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I believe you mean that. Say it to the prosecutor the same way, and I'll tell people in {place} you owned it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.then-i-ll-stop-pretending-i-m-sorry-name-i-ll-tell-the-prosecutor-what-i-did",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.you-re-right-i-brought-money-into-it-and-i-m-sorry-name-i-ll-tell-the-prosecutor",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.it-was-for-a-favor-i-shouldn-t-have-asked-for-i-m-sorry-name-and-i-ll-tell-the-p",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.i-know-i-ll-tell-the-prosecutor-exactly-what-i-did-name",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-confront.say-what-you-like-i-told-the-truth-and-people-in-place-can-take-it-from-there",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Say what you like. I told the truth, and people in {place} can take it from there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.then-you-d-better-be-sure-because-people-in-place-will-remember-who-started-this",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.i-said-i-was-sorry-if-you-want-to-drag-this-out-in-front-of-people-in-place-that",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-know-what-i-saw-and-i-ve-told-the-prosecutor-what-people-in-place-think-of-you",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I know what I saw, and I've told the prosecutor. What people in {place} think of you won't change that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.witness",
+          "key": "threat",
+          "after": "scene-talk.reply-deny.i-didn-t-bring-money-into-anything-and-people-in-place-know-me-better-than-that",
+          "requiresFacts": ["cause-justice.accused", "read-witnessed", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["report-an-offer-after-refusing-it"]
     }
   ]
 }
