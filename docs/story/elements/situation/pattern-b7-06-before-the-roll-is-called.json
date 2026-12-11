@@ -8,7 +8,7 @@
     "https://www.cbsnews.com/amp/colorado/news/colorados-first-transgender-representative-responds-comments-house-floor",
     "https://www.coloradopolitics.com/2017/02/15/dave-williams-lambastes-joe-salazar-for-calling-him-half-latino-in-sanctuary-policy-debate-3eab762d-1463-519d-80bb-b501f08786b7"
   ],
-  "fits": ["journal", "news", "office"],
+  "fits": ["journal", "news", "office", "scenes"],
   "slots": ["the speaker", "the body", "chamber leader", "the sponsor"],
   "gates": [
     "The bill record shows a bill on the floor with debate open and the roll not yet called.",
@@ -51,5 +51,6 @@
       "then": "The chair or the presiding officer calls for decorum; the member who answers well or badly is read by the press."
     }
   ],
-  "usedBy": ["floor-debate"]
+  "usedBy": ["floor-debate"],
+  "inGame": "Plays as floor-debate (Story, Dec 11): the speaker rises for or against the bill, says why in the open (the people they represent, their own judgment, or that they wrote it), and the player agrees, disagrees or asks the speaker to yield. A town or county board speaks plainly; a state or federal chamber speaks formally and names the bill by its number when it has no short name. Staged at Bascom FL, Norwood MA and Wautoma WI. Saying nothing is not offered yet."
 }

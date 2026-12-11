@@ -116301,6 +116301,4147 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-recognized-and-rises-to-speak-for-bill-name",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is recognized and rises to speak for {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-small"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-leans-forward-to-speak-on-bill-name",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} leans forward to speak on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "body-small", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "body-small", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-pulls-the-microphone-closer-at-the-dais-to-speak-on-bill-name",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} pulls the microphone closer at the dais to speak on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "body-small", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "body-small", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-recognized-and-rises-to-speak-for-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is recognized and rises to speak for {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-small", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-leans-forward-to-speak-on-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} leans forward to speak on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "body-small", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "body-small", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-pulls-the-microphone-closer-at-the-dais-to-speak-on-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} pulls the microphone closer at the dais to speak on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "body-small", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "body-small", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-recognized-and-rises-to-speak-against-bill-name",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is recognized and rises to speak against {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-small"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-recognized-and-rises-to-speak-against-bill",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is recognized and rises to speak against {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-small", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-name-the-people-i-represent-have-asked-me-for-bill-pur",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill-name}. The people I represent have asked me for {bill-purpose}, and this bill delivers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-people",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-name-i-m-for-bill-purpose-and-i-ll-be-voting-yes",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill-name}. I'm for {bill-purpose}, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-name-i-wrote-it-i-stand-behind-every-word-of-it-and-i",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill-name}. I wrote it, I stand behind every word of it, and I ask the members to vote yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-own-bill",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-opposition-to-bill-name-the-people-i-represent-have-told-me-again-and",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in opposition to {bill-name}. The people I represent have told me again and again that they don't want {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-formal",
+            "reason-people",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-opposition-to-bill-name-i-m-not-for-bill-purpose-and-i-ll-be-voting-no",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in opposition to {bill-name}. I'm not for {bill-purpose}, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-formal",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.thank-you-presiding-i-wrote-bill-name-and-i-stand-behind-it-it-s-about-bill-purp",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I wrote {bill-name}, and I stand behind it. It's about {bill-purpose}, and I'm asking for your votes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-council",
+            "reason-own-bill",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.thank-you-presiding-i-m-voting-yes-on-bill-name-people-have-been-asking-me-for-b",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I'm voting yes on {bill-name}. People have been asking me for {bill-purpose} for a long time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-council",
+            "reason-people",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.thank-you-presiding-i-support-bill-name-because-i-m-for-bill-purpose",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I support {bill-name}, because I'm for {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-council",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.thank-you-presiding-i-m-voting-no-on-bill-name-nearly-all-of-the-people-who-ve-c",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I'm voting no on {bill-name}. Nearly all of the people who've called me about it want me to vote against it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-council",
+            "reason-people",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.thank-you-presiding-i-can-t-support-bill-name-i-ve-thought-hard-about-bill-purpo",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Thank you, {presiding}. I can't support {bill-name}. I've thought hard about {bill-purpose}, and I'm voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-council",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-wrote-bill-name-and-we-need-bill-purpose-i-m-asking-for-you",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I wrote {bill-name}, and we need {bill-purpose}. I'm asking for your vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-small",
+            "reason-own-bill",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-people-keep-asking-me-for-bill-purpose-so-i-m-voting-yes-on-b",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. People keep asking me for {bill-purpose}, so I'm voting yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-small",
+            "reason-people",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-m-for-bill-name-we-need-bill-purpose-and-i-ll-be-voting-yes",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I'm for {bill-name}. We need {bill-purpose}, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-small",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.this-one-s-simple-for-me-i-m-voting-yes-on-bill-name-because-i-think-we-need-bil",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "This one's simple for me. I'm voting yes on {bill-name}, because I think we need {bill-purpose}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-small",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-the-people-who-ve-called-me-don-t-want-bill-purpose-so-i-m-vo",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. The people who've called me don't want {bill-purpose}, so I'm voting no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-small",
+            "reason-people",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-m-against-bill-name-i-don-t-think-we-need-bill-purpose-and",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I'm against {bill-name}. I don't think we need {bill-purpose}, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-small",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.this-one-s-simple-for-me-i-m-voting-no-on-bill-name-we-don-t-need-bill-purpose-r",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "This one's simple for me. I'm voting no on {bill-name}. We don't need {bill-purpose} right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-small",
+            "reason-own-view",
+            "bill-name",
+            "bill-purpose"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-i-ve-heard-from-the-people-i-represent-and-they-ve-ask",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill}. I've heard from the people I represent, and they've asked me to vote yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-people",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-i-ve-read-every-section-of-it-and-i-believe-it-s-the-r",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill}. I've read every section of it, and I believe it's the right thing to do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-own-view",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-support-of-bill-i-wrote-it-i-stand-behind-every-word-of-it-and-i-ask-t",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in support of {bill}. I wrote it, I stand behind every word of it, and I ask the members to vote yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-for",
+            "body-formal",
+            "reason-own-bill",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-opposition-to-bill-the-people-i-represent-have-told-me-plainly-that-th",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in opposition to {bill}. The people I represent have told me plainly that they don't want it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-formal",
+            "reason-people",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-rise-in-opposition-to-bill-i-ve-read-every-section-of-it-and-i-can-t-vote-for",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I rise in opposition to {bill}. I've read every section of it, and I can't vote for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": [
+            "speaks-against",
+            "body-formal",
+            "reason-own-view",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-wrote-bill-and-i-m-asking-for-your-vote",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I wrote {bill}, and I'm asking for your vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill"],
+          "excludesFacts": ["bill-name", "body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-people-keep-calling-me-about-bill-and-they-want-a-yes",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. People keep calling me about {bill}, and they want a yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "reason-people", "bill"],
+          "excludesFacts": ["bill-name", "body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-ve-read-bill-and-i-m-voting-yes",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I've read {bill}, and I'm voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name", "body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-the-people-who-ve-called-me-about-bill-want-a-no",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. The people who've called me about {bill} want a no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "reason-people", "bill"],
+          "excludesFacts": ["bill-name", "body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-keep-it-short-i-ve-read-bill-and-i-m-voting-no",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll keep it short. I've read {bill}, and I'm voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name", "body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-yes-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with my colleague, and I'll be voting yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-name-differently-and-i-ll-be-voting-no",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect my colleague, but I see {bill-name} differently, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-yield-back",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I yield back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-yes-on-bill-name",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-yes",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill-name",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill-name",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill-name",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-yes-on-bill",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-yes",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-no-on-bill-name",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-no",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill-name",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill-name",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-no-on-bill",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-no",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-name-again-before-the-roll-is-called",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I hear you, but I'd ask you to read {bill-name} again before the roll is called.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-name-differently-and-i-ll-be-voting-no",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-name-differently-and-i-ll-be-voting-no",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-name-differently-and-i-ll-be-voting-yes",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-name-differently-and-i-ll-be-voting-yes",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-yes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. I've gone back over {bill-name}, and you can count me as a yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-name-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.still-a-no",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Still a no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-name-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-yield-back",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I yield back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-no",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill-name",
+          "requiresFacts": ["speaks-for", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-no",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-yes",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill-name",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-yes",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-for-bill-na",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who has been asking you to vote for {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-own-view",
+            "body-formal",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. Nobody had to ask me. My vote on {bill-name} is my own judgment.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-for-bill-na",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-against-bil",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll trust your judgment. I'll vote yes with you on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Thank you for answering, but I'll be voting no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-a",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? How many of the people you represent have actually called you about {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-people",
+            "body-formal",
+            "bill-name"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-against",
+            "reason-people",
+            "body-formal",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. More than I can count, and nearly every one asked me to vote yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a",
+          "requiresFacts": ["speaks-for", "reason-people", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair point. I'll vote yes with you on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-did-you-write-bill-name-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who did you write {bill-name} for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-own-bill",
+            "body-formal",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-again",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. I wrote {bill-name} for the people I represent, and I'd write it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-did-you-write-bill-name-for",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll take you at your word. I'll vote yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-a",
+          "requiresFacts": ["speaks-for", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-yes-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with {name}, and I'll be voting yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-name-differently-and-i-ll-be-voting-no",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect {name}, but I see {bill-name} differently, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-s-all-i-have-presiding",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I have, {presiding}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-yes-on-bill-name",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-yes",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill-name",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill-name",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill-name",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-yes-on-bill",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-yes",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-no-on-bill-name",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-no",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill-name",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill-name",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-no-on-bill",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-no",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-the-roll-will-decide-that-s-all-i-have-presiding",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then the roll will decide. That's all I have, {presiding}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-no",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill-name",
+          "requiresFacts": ["speaks-for", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-no",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-yes",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill-name",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.still-a-yes",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-for-bill-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who has been asking you to vote for {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. Nobody had to ask me. My vote on {bill-name} is my own judgment.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-for-bill-name",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-against-bill-name",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? How many of the people you represent have actually called you about {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-people", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "reason-people", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. More than I can count, and nearly every one asked me to vote yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal",
+          "requiresFacts": ["speaks-for", "reason-people", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-did-you-write-bill-name-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who did you write {bill-name} for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-name-for-the-people-i-represent-and-i-d-write-it-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. I wrote {bill-name} for the people I represent, and I'd write it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-did-you-write-bill-name-for",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-yes-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with my colleague, and I'll be voting yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-differently-and-i-ll-be-voting-no",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect my colleague, but I see {bill} differently, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-again-before-the-roll-is-called",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I hear you, but I'd ask you to read {bill} again before the roll is called.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-differently-and-i-ll-be-voting-no",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-differently-and-i-ll-be-voting-no",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-differently-and-i-ll-be-voting-yes",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-differently-and-i-ll-be-voting-yes",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-yes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. I've gone back over {bill}, and you can count me as a yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-for-bill",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who has been asking you to vote for {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-own-view",
+            "body-formal",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. Nobody had to ask me. My vote on {bill} is my own judgment.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-for-bill",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-against-bil-2",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-yes-with-you-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll trust your judgment. I'll vote yes with you on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-no-on-bill",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Thank you for answering, but I'll be voting no on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi-2",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-2",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a-2",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? How many of the people you represent have actually called you about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-people",
+            "body-formal",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-against",
+            "reason-people",
+            "body-formal",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi-2",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. More than I can count, and nearly every one asked me to vote yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a-2",
+          "requiresFacts": ["speaks-for", "reason-people", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-point-i-ll-vote-yes-with-you-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair point. I'll vote yes with you on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-on-bi-2",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-2",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-did-you-write-bill-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who did you write {bill} for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-for",
+            "reason-own-bill",
+            "body-formal",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. I wrote {bill} for the people I represent, and I'd write it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-did-you-write-bill-for",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-take-you-at-your-word-i-ll-vote-yes-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll take you at your word. I'll vote yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-yes-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with {name}, and I'll be voting yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-differently-and-i-ll-be-voting-no",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect {name}, but I see {bill} differently, and I'll be voting no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-for-bill",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who has been asking you to vote for {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. Nobody had to ask me. My vote on {bill} is my own judgment.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-for-bill",
+          "requiresFacts": ["speaks-for", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-against-bill",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal-2",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? How many of the people you represent have actually called you about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-people", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "reason-people", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-yes-2",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. More than I can count, and nearly every one asked me to vote yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal-2",
+          "requiresFacts": ["speaks-for", "reason-people", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-did-you-write-bill-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who did you write {bill} for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-i-wrote-bill-for-the-people-i-represent-and-i-d-write-it-again",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. I wrote {bill} for the people I represent, and I'd write it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-who-did-you-write-bill-for",
+          "requiresFacts": ["speaks-for", "reason-own-bill", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-no-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with my colleague, and I'll be voting no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-name-differently-and-i-ll-be-voting-yes",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect my colleague, but I see {bill-name} differently, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-name-and-you-can-count-me-as-a-no",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. I've gone back over {bill-name}, and you can count me as a no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-name-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.still-a-yes",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Still a yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-name-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-against-bil",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who has been asking you to vote against {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-against",
+            "reason-own-view",
+            "body-formal",
+            "bill-name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll trust your judgment. I'll vote no with you on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Thank you for answering, but I'll be voting yes on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-name-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. More than I can count, and nearly every one asked me to vote no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a",
+          "requiresFacts": ["speaks-against", "reason-people", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair point. I'll vote no with you on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no",
+          "requiresFacts": ["speaks-against", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-no-on-bill-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with {name}, and I'll be voting no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-name-differently-and-i-ll-be-voting-yes",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect {name}, but I see {bill-name} differently, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-against-bill-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who has been asking you to vote against {bill-name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill-name"],
+          "excludesFacts": ["body-formal"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. More than I can count, and nearly every one asked me to vote no on {bill-name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal",
+          "requiresFacts": ["speaks-against", "reason-people", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-my-colleague-and-i-ll-be-voting-no-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with my colleague, and I'll be voting no on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-my-colleague-but-i-see-bill-differently-and-i-ll-be-voting-yes",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect my colleague, but I see {bill} differently, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "body-formal", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-i-ve-gone-back-over-bill-and-you-can-count-me-as-a-no",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. I've gone back over {bill}, and you can count me as a no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-hear-you-but-i-d-ask-you-to-read-bill-again-before-the-roll-is-called",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.will-the-member-yield-for-a-question-who-has-been-asking-you-to-vote-against-bil-2",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Will the member yield for a question? Who has been asking you to vote against {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "speaks-against",
+            "reason-own-view",
+            "body-formal",
+            "bill"
+          ],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-trust-your-judgment-i-ll-vote-no-with-you-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll trust your judgment. I'll vote no with you on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.thank-you-for-answering-but-i-ll-be-voting-yes-on-bill",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Thank you for answering, but I'll be voting yes on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil-2",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-nobody-had-to-ask-me-my-vote-on-bill-is-my-own-judgment",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-2",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil-2",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll yield. More than I can count, and nearly every one asked me to vote no on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.will-the-member-yield-for-a-question-how-many-of-the-people-you-represent-have-a-2",
+          "requiresFacts": ["speaks-against", "reason-people", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-point-i-ll-vote-no-with-you-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair point. I'll vote no with you on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-yield-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-on-bil-2",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-2",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-agree-with-name-and-i-ll-be-voting-no-on-bill",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I agree with {name}, and I'll be voting no on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-respect-name-but-i-see-bill-differently-and-i-ll-be-voting-yes",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I respect {name}, but I see {bill} differently, and I'll be voting yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-ask-name-a-question-who-has-been-asking-you-to-vote-against-bill",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I ask {name} a question? Who has been asking you to vote against {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["speaks-against", "reason-own-view", "bill"],
+          "excludesFacts": ["body-formal", "bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-ll-answer-that-more-than-i-can-count-and-nearly-every-one-asked-me-to-vote-no-2",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'll answer that. More than I can count, and nearly every one asked me to vote no on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "floor-debate",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-i-ask-name-a-question-how-many-of-the-people-you-represent-have-actually-cal-2",
+          "requiresFacts": ["speaks-against", "reason-people", "bill"],
+          "excludesFacts": ["bill-name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (floor debate lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-06-before-the-roll-is-called"]
     }
   ]
 }
