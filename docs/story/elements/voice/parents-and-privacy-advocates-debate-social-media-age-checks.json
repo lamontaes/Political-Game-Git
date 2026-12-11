@@ -1,0 +1,39 @@
+{
+  "id": "parents-and-privacy-advocates-debate-social-media-age-checks",
+  "kind": "voice",
+  "summary": "Parents, child-safety advocates, and privacy groups split over requiring age verification for social media accounts.",
+  "realLife": "U.S. House Energy and Commerce Subcommittee hearing 'Legislative Solutions to Protect Children and Teens Online' (Dec 2, 2025), Minnesota House Commerce Committee testimony on online age verification (Feb 19, 2026), and FTC Age Verification Workshop transcript (Jan 28, 2026). Supporters argued the digital world needs the same age protections already routine in physical stores and venues; opponents warned that forcing adults to upload IDs or face scans creates data-breach risks and chills anonymous speech.",
+  "sources": [
+    "U.S. House Energy and Commerce Subcommittee hearing transcript, 'Legislative Solutions to Protect Children and Teens Online' (Dec 2, 2025)",
+    "Minnesota House of Representatives Commerce Committee written testimony on online age verification (Feb 19, 2026)",
+    "Federal Trade Commission Bureau of Consumer Protection Age Verification Workshop transcript (Jan 28, 2026)"
+  ],
+  "inGame": "A governor or candidate takes a stand for or against requiring age verification for social media accounts.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent warns that requiring ID checks to log onto websites threatens adult privacy and anonymous speech.",
+      "pulledBy": "stance-against on age-verification-for-social-media",
+      "writesBack": "Voters weigh online child safety against handing IDs to tech companies."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker argues online platforms should follow the same age rules we already enforce in physical stores.",
+      "pulledBy": "stance-for on age-verification-for-social-media",
+      "writesBack": "Parents weigh stronger guardrails for kids online."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:technology-privacy.age-verification-for-social-media"
+  ]
+}

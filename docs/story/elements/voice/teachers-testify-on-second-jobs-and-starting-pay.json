@@ -1,0 +1,35 @@
+{
+  "id": "teachers-testify-on-second-jobs-and-starting-pay",
+  "kind": "voice",
+  "summary": "Teachers and lawmakers argue over whether raising the state minimum teacher salary will fill classroom vacancies or strain district budgets without lifting test scores.",
+  "realLife": "In a June 2024 U.S. Senate HELP Committee hearing on low teacher pay, a public-school teacher testified that you used to be able to raise a family on a teacher's salary and that many colleagues now work second jobs or leave the classroom over pay. Opposing senators argued that per-pupil spending had outpaced inflation while reading and math scores slipped, questioning whether raising pay alone fixes classroom results.",
+  "sources": [
+    "U.S. Senate Committee on Health, Education, Labor, and Pensions hearing transcript (Low Pay, Teacher Shortages, and Underfunded Public Schools), June 20, 2024: https://files.eric.ed.gov/fulltext/ED673599.pdf",
+    "Testimony of John Arthur, U.S. Senate HELP Committee, June 20, 2024: https://www.help.senate.gov/download/arthur-testimonypdf",
+    "Texas House Public Education Committee HB 2 formal meeting transcript, Apr. 3, 2025: https://texasimpact.org/wp-content/uploads/2025/04/HB-2-Formal-Mtg-Transcript-4-3-25.pdf"
+  ],
+  "fits": ["speeches", "campaign", "office", "news"],
+  "slots": ["realm-name"],
+  "gates": ["stance-for", "stance-against"],
+  "weights": {
+    "state-of-the-state": 0.6,
+    "campaign-speech": 0.6
+  },
+  "usedBy": [],
+  "inGame": "policy:question:us-policy-positions:education.raise-teacher-minimum-salary in state and campaign speeches",
+  "turns": [
+    {
+      "way": "The speaker backs a higher teacher pay floor so educators do not have to work second jobs or leave the profession.",
+      "pulledBy": "stance-for",
+      "writes": "keeping experienced teachers in classrooms and filling vacancies"
+    },
+    {
+      "way": "The speaker opposes a statewide pay floor, warning that unfunded mandates squeeze small districts and do not automatically raise student learning.",
+      "pulledBy": "stance-against",
+      "writes": "local school board control over payroll and tying dollars to results"
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:education.raise-teacher-minimum-salary"
+  ]
+}
