@@ -116669,7 +116669,7 @@
       "key": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start",
       "move": "state-warn",
       "kind": "spoken",
-      "text": "Please think about canceling your next public event, {first}. Some people have started organizing, and they say they'll be there.",
+      "text": "Please think about canceling your next public event, {first}. Some people have started organizing, and they say they'll be there. I don't know yet what it's about.",
       "uses": [
         {
           "subject": "scene",
@@ -116692,10 +116692,10 @@
       "elements": ["an-aide-warns-of-a-protest-at-your-event"]
     },
     {
-      "key": "scene-talk.reply-refuse.no-i-m-not-canceling-because-people-disagree-with-me-about-cause",
+      "key": "scene-talk.reply-refuse.no-people-have-every-right-to-show-up-and-talk-about-cause-and-i-ll-be-there",
       "move": "reply-refuse",
       "kind": "spoken",
-      "text": "No. I'm not canceling because people disagree with me about {cause}.",
+      "text": "No. People have every right to show up and talk about {cause}, and I'll be there.",
       "uses": [
         {
           "subject": "scene",
@@ -116705,16 +116705,6 @@
           "purpose": "protest-warning",
           "key": "threat",
           "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev",
-          "requiresFacts": ["cause"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "protest-warning",
-          "key": "threat",
-          "after": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start",
           "requiresFacts": ["cause"]
         }
       ],
@@ -116908,7 +116898,7 @@
           "role": "asker",
           "purpose": "protest-warning",
           "key": "threat",
-          "after": "scene-talk.reply-refuse.no-i-m-not-canceling-because-people-disagree-with-me-about-cause"
+          "after": "scene-talk.reply-refuse.no-people-have-every-right-to-show-up-and-talk-about-cause-and-i-ll-be-there"
         },
         {
           "subject": "scene",
@@ -116966,10 +116956,10 @@
       "elements": ["an-aide-warns-of-a-protest-at-your-event"]
     },
     {
-      "key": "scene-talk.follow-thank.thank-you-first-i-ll-put-out-word-that-we-re-holding-it-by-phone-instead-so-peop",
+      "key": "scene-talk.follow-thank.thank-you-first-i-ll-let-people-know-it-s-off",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you, {first}. I'll put out word that we're holding it by phone instead, so people can still call in.",
+      "text": "Thank you, {first}. I'll let people know it's off.",
       "uses": [
         {
           "subject": "scene",
@@ -116996,32 +116986,6 @@
       "date": "2026-12-11",
       "tag": {
         "move": "thank",
-        "key": "threat"
-      },
-      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.ask-for-them",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "Ask for them.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "protest-warning",
-          "key": "threat",
-          "after": "scene-talk.follow-press.then-please-let-me-ask-for-a-couple-of-officers-at-the-door-first"
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (protest warning lines, Dec 11)",
-      "date": "2026-12-11",
-      "tag": {
-        "move": "refuse",
         "key": "threat"
       },
       "elements": ["an-aide-warns-of-a-protest-at-your-event"]
@@ -117144,32 +117108,6 @@
       "date": "2026-12-11",
       "tag": {
         "move": "offer",
-        "key": "threat"
-      },
-      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
-    },
-    {
-      "key": "scene-talk.follow-accept.i-ll-call-them",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "I'll call them.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "protest-warning",
-          "key": "threat",
-          "after": "scene-talk.reply-refuse.ask-for-them"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (protest warning lines, Dec 11)",
-      "date": "2026-12-11",
-      "tag": {
-        "move": "accept",
         "key": "threat"
       },
       "elements": ["an-aide-warns-of-a-protest-at-your-event"]
