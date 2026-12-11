@@ -11,6 +11,7 @@ import { kindLean, traitLean } from "./trait-lean";
 import { affectAt } from "./emotion";
 import { parameter, parameterValues } from "./parameters";
 import { retainLog } from "./decision-detail";
+import { stopgap } from "./stopgaps";
 import { decisionKinds } from "./trait-decision-table";
 import { probeCallerSite, traitProbe } from "./trait-probe";
 import type { Affect, CoreState, PersonState } from "./types";
@@ -20,6 +21,9 @@ export { profileFor } from "./opening-profile";
 
 /** The audit's probe, for engines that report an outcome beside a lean. */
 export { traitProbe };
+
+/** Counted people carry no stored stress, so a rule that reads it stands at none for them (registered). */
+const COUNTED_HARDSHIP_STOPGAP = "SG-TRAITS-counted-hardship-stress";
 
 /**
  * How much more a person's traits lean toward one option than another, scaled
@@ -522,14 +526,17 @@ export function leanedYesWithTerm(
  * which is the person's own (emotion.ts scales it by their traits). Stress
  * from anywhere else (a cause shared, an illness) is not read. A person still
  * in the counted population has no stored stress and reads none until filled
- * in.
+ * in (registered stopgap).
  */
 export function hardshipStress(
   core: Pick<CoreState, "data" | "date">,
   person: { affect?: Affect },
 ): number {
   const zero = parameter("zero", core.data.parameters);
-  if (!person.affect) return zero;
+  if (!person.affect) {
+    stopgap(COUNTED_HARDSHIP_STOPGAP);
+    return zero;
+  }
   const now = affectAt(
     person.affect,
     core.date,

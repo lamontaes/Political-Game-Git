@@ -14,6 +14,20 @@
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
   },
   {
+    "id": "SG-TRAITS-counted-no-maturity",
+    "kind": "partial-model",
+    "file": "src/core2/modules/trait-change.ts",
+    "line": 1,
+    "whatItFakes": "Counted people's trait columns do not move with age or life events while they are counted; they are brought to their age norm in one step when filled in.",
+    "why": "Their traits are read in place from one packed column per group, shared by the lean cache; changing them each birthday would need a per-member cache drop for every counted person.",
+    "addedBy": "traits-health",
+    "addedAt": "2026-10-20",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Groups apply the same yearly shift to their columns by age band once the counted store can drop a member's cached lean.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
     "id": "SG-TRAITS-press-local-misconduct-reach",
     "kind": "rule-copy",
     "file": "src/core2/press-desk.ts",
@@ -23,6 +37,20 @@
     "addedBy": "traits lead (OPUS)",
     "addedAt": "2026-10-25",
     "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The press desk weighs how much a story matters to the outlet's followers by who it concerns (a public official answers to every constituent) for every item kind, owned by the press area, replacing this one-kind rule.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-TRAITS-counted-hardship-stress",
+    "kind": "partial-model",
+    "file": "src/core2/trait-decisions.ts",
+    "line": 472,
+    "whatItFakes": "The stress a layoff, an eviction or a missed payment leaves is read by the loan and move decisions for full people only; a counted person's decision reads none, because the wider population stores no stress (a counted worker laid off feels the layoff's appraisal for the day of their claim only).",
+    "why": "A counted person's stress impulses are appraised when the event reaches them (drives.ts) and not kept, and their resting stress is recomputed from their situation each time their group decides; there is no stored stress above rest to read a month later.",
+    "addedBy": "traits-outcome-hardship-coping",
+    "addedAt": "2026-10-24",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Keep a counted person's appraised hardship impulse with the date it landed (a row beside the counted record, written where drives.ts appraises it) and read it, decayed by emotion.ts, in hardshipStress; a person filled in from a group would take it into their affect.",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"

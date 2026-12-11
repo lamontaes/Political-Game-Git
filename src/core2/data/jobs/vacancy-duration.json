@@ -1,5 +1,5 @@
 {
-  "about": "How long a vacancy waits before anyone can fill it (posting, applications, interviews, a start date): the openings-to-hires ratio of the firm's industry, in months, with the 45-month range as its spread. A firm's own duration sits inside that range by its world offset, never a roll. Firm size is not read.",
+  "about": "How long a vacancy waits before anyone can fill it (posting, applications, interviews, a start date): the openings-to-hires ratio of the firm's industry, in months, with the 45-month range as its spread. A firm's own duration sits inside that range by its world offset, never a roll. Firm size is not read (SG-LABOR-vacancy-size-uniform).",
   "series": {
     "total-private": {
       "months": {

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SG-P13-param-directorMomentFloor",
+    "kind": "estimated-parameter",
+    "file": "src/director/data/director.json",
+    "line": 1,
+    "whatItFakes": "The smallest change stored as a moment.",
+    "why": "Defined as the smallest row of the 1967 scale (11 units) and carrying the 2021 replication's 22 as the other end of its spread (Oct 16, 2026). A yearly count of stored moments to check it against was not found, so the floor is a scale definition, not a calibrated count. Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer.",
+    "addedBy": "OPUS-DIRECTOR",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: An owner answer or a tested calibration for the same quantity.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T3",
+    "area": "director"
+  },
+  {
+    "id": "SG-P13-param-directorWeightTieSociability",
+    "kind": "uncalibrated-tunable",
+    "file": "src/director/data/director.json",
+    "line": 1,
+    "whatItFakes": "How much sociability raises a tie change.",
+    "why": "Bounded above by the design's one quarter with 0 not contradicted (Oct 16, 2026 research: personality did not consistently moderate responses to life events). No coefficient exists. Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer.",
+    "addedBy": "OPUS-DIRECTOR",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: An owner answer or a tested calibration for the same quantity.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T3",
+    "area": "director"
+  },
+  {
+    "id": "SG-P13-param-directorWeightMoneyRisk",
+    "kind": "uncalibrated-tunable",
+    "file": "src/director/data/director.json",
+    "line": 1,
+    "whatItFakes": "How much avoiding risk raises a money loss.",
+    "why": "Bounded in size by the design's one quarter, sign from loss aversion, 0 not contradicted (Oct 16, 2026 research). No coefficient exists. Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer.",
+    "addedBy": "OPUS-DIRECTOR",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: An owner answer or a tested calibration for the same quantity.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T3",
+    "area": "director"
+  },
+  {
+    "id": "SG-P13-param-directorRenewedFading",
+    "kind": "uncalibrated-tunable",
+    "file": "src/director/data/director.json",
+    "line": 1,
+    "whatItFakes": "When a contact is labeled a renewal (labeling only).",
+    "why": "Labels a contact a renewal and decides no outcome; it follows from the half-lives (Oct 16, 2026 research). Stays TUNABLE. Resolved Nov 10, 2026 (stand-in triage): dropped as too in depth (owner); the estimate stays as the game's answer.",
+    "addedBy": "OPUS-DIRECTOR",
+    "addedAt": "2026-10-09",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: An owner answer or a tested calibration for the same quantity.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T3",
+    "area": "director"
+  }
+]

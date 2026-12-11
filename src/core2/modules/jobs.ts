@@ -2386,7 +2386,7 @@ function reviewWorkers(api: CoreAPI): void {
  * time and the job is found when it reaches one whole, never by a roll. The
  * job is a regional one: the place's outside market is its employer, the role
  * and pay come from the nearest role of the town's own to what the person was
- * paid, and the person still answers the
+ * paid (SG-LABOR-regional-job-town-roles), and the person still answers the
  * offer by the same reasons as any hire.
  */
 function reviewRegionalFinds(api: CoreAPI): void {
@@ -2891,7 +2891,9 @@ function hireRegional(
         { seed: c.seed, startedAt: c.startedAt },
       )
     : null;
-  // With no OEWS wage for the occupation, the town's nearest role sets the pay.
+  if (!oews)
+    // stopgapId: SG-LABOR-regional-job-town-roles (no OEWS wage covers the occupation: the town's nearest role sets the pay)
+    stopgap("SG-LABOR-regional-job-town-roles");
   const hourlyMinor = Math.max(
     wageFloor(api),
     oews
@@ -3448,7 +3450,7 @@ const findingReady = (seeker: SeekerRow): boolean =>
 /**
  * Days an opening waits before it can be filled: its industry's JOLTS
  * openings-to-hires ratio in months (src/core2/data/jobs/vacancy-duration.json),
- * the series' average. Size is not read.
+ * the series' average. Size is not read (SG-LABOR-vacancy-size-uniform).
  */
 function vacancyDays(api: CoreAPI, position: PositionRow): number {
   const c = core(api),
@@ -3466,6 +3468,7 @@ function vacancyDays(api: CoreAPI, position: PositionRow): number {
   // Every firm of a kind waits its industry's average: what it offers and who is looking move who
   // takes the job, not how long the opening stands.
   const months = row.value;
+  stopgap("SG-LABOR-vacancy-size-uniform");
   return (months * p("jobsDaysPerYear")) / p("macroMonthsPerYear");
 }
 

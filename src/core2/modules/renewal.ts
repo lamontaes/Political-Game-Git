@@ -101,7 +101,7 @@ function review(
         citation:
           "Opening pregnancy reconstructed through both partners' chooser plans.",
         estimatedFrom:
-          "Current opening resources, health and temperament; historical ages, partnership and children.",
+          "Current opening resources, health and temperament; historical ages, partnership and children. SG-M1-opening-pregnancies.",
       }
     : source(api);
   const planId = `${row.id}:plan:${asOf}`;
@@ -628,7 +628,7 @@ function initialize(api: CoreAPI): void {
       childIds: [...row.childIds],
       status: "active",
     });
-    // Reconstruct only still-pregnant plans. Opening
+    // SG-M1-opening-pregnancies: reconstruct only still-pregnant plans. Opening
     // cash, housing, health and temperament are proxies for this short prehistory.
     const gestation = renewalParameter(api, "renewalGestationDays");
     const cadence = renewalParameter(api, "renewalReviewDays");
@@ -647,6 +647,7 @@ function initialize(api: CoreAPI): void {
       api.parameter("one"),
       Math.ceil(daysBetween(anchor, window) / cadence),
     );
+    api.stopgap("SG-M1-opening-pregnancies");
     for (
       let date = addDays(anchor, first * cadence);
       date < api.state.date;

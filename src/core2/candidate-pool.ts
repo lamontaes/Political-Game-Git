@@ -409,6 +409,8 @@ function buildPool(api: CoreAPI, scope: RaceScope): readonly PoolMember[] {
   }
 
   // Party officers: each party's chair.
+  // stopgapId: SG-POOL-party-officers-local
+  api.stopgap("SG-POOL-party-officers-local");
   for (const party of partyRows(api))
     add(
       party.leaderId,

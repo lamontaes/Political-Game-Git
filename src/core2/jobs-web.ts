@@ -121,6 +121,7 @@ function bandShift(
     if (measure) measures.push(measure);
   }
   if (!measures.length) return 0;
+  if (facts.mother || facts.partnered) stopgap("SG-LABOR-participation-scale");
   const cache = webDayCache<number>(api, "jobs-band-shift");
   const key = `${placeId}|${measures.join(",")}|${facts.age}|${facts.sex}|${facts.householdKind}|${facts.incomeFifth}`;
   const known = cache.get(key);
@@ -172,6 +173,7 @@ export function detentionShift(
   if (lived < link.lagMonths) return 0;
   stopgap("SG-LABOR-pretrial-employment");
   // The same choice-score term as the participation outcomes, unfitted to the researched size.
+  stopgap("SG-LABOR-participation-scale");
   return Math.log(Math.max(1e-6, 1 + link.size!));
 }
 

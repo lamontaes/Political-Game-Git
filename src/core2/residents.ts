@@ -858,6 +858,7 @@ function collapseToTwoLevelsUnplaced(
           input.seed,
         )
       : 0;
+  if (quartersShare > 0) stopgap("SG-GQ-place-earnings-blend");
   const median = placeEarnings
     ? quartersShare > 0
       ? (1 - quartersShare) * placeEarnings * 100 +

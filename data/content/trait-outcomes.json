@@ -29,7 +29,7 @@
       "title": "Traits change slowly with age (maturity)",
       "engine": "none",
       "wired": true,
-      "evidence": "src/core2/modules/trait-change.ts:249 (each birthday moves the hidden scores along the opening age curves; counted people are caught up at fill-in)"
+      "evidence": "src/core2/modules/trait-change.ts:249 (each birthday moves the hidden scores along the opening age curves; counted people are caught up at fill-in, SG-TRAITS-counted-no-maturity)"
     },
     {
       "id": "outcome.change-with-life-events",

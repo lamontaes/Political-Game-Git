@@ -11,8 +11,8 @@
  * Federal orders go through the executive engine (`issueFederalOrder`): each
  * month the President weighs each from their own view and the law now, keeps
  * the weighing (`orderDecisions`) and issues or revokes where they want the law
- * changed. There are no pardons: the justice engine records no federal
- * conviction.
+ * changed. Pardons stay with their stopgap (SG-OFFICE-FED-pardons): the
+ * justice engine records no federal conviction.
  */
 // The federal day first: the president file registers a part of it on load.
 import { OFFICE_DAY_FEDERAL_MODULE_ID } from "../office-day-federal";

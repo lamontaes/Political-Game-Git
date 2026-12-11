@@ -38,6 +38,20 @@
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
+    "id": "SG-PEOPLE-press-staff-households",
+    "kind": "missing-record",
+    "file": "src/core2/press-staff.ts",
+    "line": 197,
+    "whatItFakes": "A press person who lives outside the town (a station group's owner, a station news director, a national outlet's staff), or one the town had no jobless adult of the role's age left to fill in, is seated from a recorded identity in a household of one with no kin; the one-person household carries estimated living costs and rent (official-living.ts) but no household record holds a home or family. The town's own staff are filled in from its wider population with their household.",
+    "why": "The identity fill-in (OPUS-CORE) seats a named person without a home or a budget; a press person's home and family need the population builder's household draw.",
+    "addedBy": "OPUS-PEOPLE",
+    "addedAt": "2026-10-14",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A press person's household drawn as the opening draws any household of their age and pay in the town, with its rent, living costs and kin.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
     "id": "SG-PEOPLE-press-favors-and-leaks",
     "kind": "missing-mechanic",
     "file": "src/core2/modules/press.ts",
@@ -87,6 +101,20 @@
     "addedBy": "claude/provider-distance",
     "addedAt": "2026-10-24",
     "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A generated-year sensitivity check in drawn places: each weight run across its window, the town's unplanned pregnancies and endings per 1,000 women 15 to 44 against the state's published rates, and each spread replaced by the measured window (pool item people-unplanned-calibration).",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
+    "id": "SG-PEOPLE-counted-opening-exposure",
+    "kind": "estimated-behavior",
+    "file": "src/core2/births-counted.ts",
+    "line": 1055,
+    "whatItFakes": "A counted woman first seen starts with the part of a whole exposure that her years since she could first be a parent would leave at today's rate, not the exposure her own past would have left.",
+    "why": "Counted records keep no past, and starting every woman at zero would give no unplanned pregnancy for years and then the whole tier at once.",
+    "addedBy": "claude/unplanned-counted-tier",
+    "addedAt": "2026-10-24",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Her exposure since her last birth or partnering, read from a counted past once the opening reconstructs one (as SG-M1-opening-pregnancies does for full couples).",
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
@@ -152,6 +180,20 @@
     "addedAt": "2026-11-10",
     "replacement": "Press staff outside the town hold their post as a job the working-life run reads; role holders are made with a birthplace and family from the same generator as residents; earlier posts read from the organization's own records once the world keeps them.",
     "status": "open"
+  },
+  {
+    "id": "SG-PEOPLE-played-jobs-read-at-open",
+    "kind": "faked-mechanic",
+    "file": "src/core2/person-life.ts",
+    "line": 316,
+    "whatItFakes": "A job a person takes or leaves in play is not remembered when it happens: the life record reads it from the jobs engine's change rows (hire, quit, retired, closure) when a card opens, and maps each kind to a sentence by a hand-set table. A hire by an outside region (no employer to name) is not told, and a person back in the counts is told only from the rows their id keeps.",
+    "why": "The brief for step 3 of the life record said to add no event and no record: the jobs table already holds the start, the employer and how the job ended, so a reader of it closes the gap without a second record of the same fact.",
+    "addedBy": "Fable",
+    "addedAt": "2026-11-10",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The jobs engine writes one hire or separation event that the people module remembers like any other row of the table, and the reader of the change rows is deleted.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
     "id": "SG-PEOPLE-past-views-sizes",

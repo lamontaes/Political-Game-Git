@@ -24,6 +24,48 @@
     "status": "open"
   },
   {
+    "id": "SG-OFFICE-FED-trip-residents",
+    "kind": "missing-record",
+    "file": "src/core2/office-day-federal-president.ts",
+    "line": 850,
+    "whatItFakes": "A person met on a trip to another town takes an age, job and wage from that town's counts, but has no household, employer or payroll there beyond the meeting.",
+    "why": "Only the player's town has a counted population; other places are kept coarser.",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: The other places' coarser populations fill in a met person from that place's own counts with a household, a job with an employer and pay that moves money (world-other-places-coarse-population). The age, job and wage a met person now takes from the place's counts (src/core2/coarse-place.ts) are the first part; the payroll and household are SG-WORLD-coarse-place-no-payroll.",
+    "addedBy": "OFFICE-FEDERAL",
+    "addedAt": "2026-10-14",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-OFFICE-FED-pardons",
+    "kind": "missing-mechanic",
+    "file": "src/core2/office-day-federal-president.ts",
+    "line": 835,
+    "whatItFakes": "The president has no conviction to pardon: the list is empty.",
+    "why": "The justice engine tries every crime under the state's law and records no federal prosecution.",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: OPUS-GOV's justice engine records the prosecuting sovereign and exports a pardon that ends a federal sentence; the federal day lists federal convictions.",
+    "addedBy": "OFFICE-FEDERAL",
+    "addedAt": "2026-10-14",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-OFFICE-FED-acting-head",
+    "kind": "missing-engine",
+    "file": "src/core2/office-day-federal-president.ts",
+    "line": 295,
+    "whatItFakes": "A cabinet post the president leaves open (or cannot fill) is marked acting for 210 days (5 U.S.C. 3346(a)(1), sourced). The acting head is a person drawn from the wider population (the first counted adult aged 40 to 66 in the town's counts is the template, seeded by the post and the day), not the department's first assistant; they are not paid as the acting official and the department's work is not handed to them.",
+    "why": "The game keeps no first-assistant or deputy record for a department, so there is no one to name as acting head under 5 U.S.C. 3345(a)(1); a drawn person stands in so the post has a name.",
+    "addedBy": "Legislation",
+    "addedAt": "2026-11-08",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Name the department's first assistant as acting head (5 U.S.C. 3345(a)(1)), or a Senate-confirmed officer or qualified senior employee the president directs (3345(a)(2)-(3)), pay and credit them as the acting official, hand the department's work to them, draw them from the capital's counted people rather than the town's, and extend service while a nomination is pending (3346(a)(2)).",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in-triage"
+  },
+  {
     "id": "SG-OFFICE-place-district-from-county",
     "kind": "assumed-data",
     "file": "src/districts/place-membership.ts",

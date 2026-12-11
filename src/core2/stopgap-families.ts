@@ -28,10 +28,12 @@ import f_nation from "./data/stopgaps/nation.json" with { type: "json" };
 import f_office from "./data/stopgaps/office.json" with { type: "json" };
 import f_officials from "./data/stopgaps/officials.json" with { type: "json" };
 import f_p10 from "./data/stopgaps/p10.json" with { type: "json" };
+import f_p13 from "./data/stopgaps/p13.json" with { type: "json" };
 import f_p15 from "./data/stopgaps/p15.json" with { type: "json" };
 import f_p8 from "./data/stopgaps/p8.json" with { type: "json" };
 import f_people from "./data/stopgaps/people.json" with { type: "json" };
 import f_play from "./data/stopgaps/play.json" with { type: "json" };
+import f_pool from "./data/stopgaps/pool.json" with { type: "json" };
 import f_pw8 from "./data/stopgaps/pw8.json" with { type: "json" };
 import f_school from "./data/stopgaps/school.json" with { type: "json" };
 import f_screens from "./data/stopgaps/screens.json" with { type: "json" };
@@ -70,10 +72,12 @@ export const STOPGAP_FAMILIES: Record<string, readonly unknown[]> = {
   "office.json": f_office,
   "officials.json": f_officials,
   "p10.json": f_p10,
+  "p13.json": f_p13,
   "p15.json": f_p15,
   "p8.json": f_p8,
   "people.json": f_people,
   "play.json": f_play,
+  "pool.json": f_pool,
   "pw8.json": f_pw8,
   "school.json": f_school,
   "screens.json": f_screens,

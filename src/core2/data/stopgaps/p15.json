@@ -96,6 +96,20 @@
     "resolvedBy": "claude/stopgap-triage-t6-p15"
   },
   {
+    "id": "SG-P15-coworker-groups",
+    "kind": "estimated-behavior",
+    "file": "src/core2/shared-history.ts",
+    "line": 16,
+    "whatItFakes": "An employer's full staff is split into workgroups of about openingCoworkerGroupSize by the world's seed (who knows whom, never what anyone does), and each person meets their workgroup on the opening day through the encounters engine (meetAtWork). Two jobs at one employer count as shared work without checking that their spans overlap, because a job record keeps no start date. Departments, shifts and coworkers outside the town are not modeled. Oct 28, 2026 (wire-people-and-director, engine map line 12): the generated social:generated-coworker facts and their writer are deleted; the workgroup is read from the jobs engine's staff list.",
+    "why": "Employers carry no departments or teams, and no source gives how many coworkers a person knows.",
+    "addedBy": "OPUS-PEOPLE",
+    "addedAt": "2026-10-10",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Workgroups from occupation and establishment records (BLS OEWS staffing patterns by industry) and a measured number of coworkers known, with time worked together adding to closeness on the shifts both attend.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "claude/stopgap-triage-t6-p15"
+  },
+  {
     "id": "SG-P15-grief-line",
     "kind": "behavior-model-gap",
     "file": "src/core2/data/grief.json",

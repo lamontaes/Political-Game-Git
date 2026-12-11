@@ -1656,6 +1656,8 @@ function detainers(
   countedHolds: ReadonlyMap<number, number>,
   tally: Tally,
 ): void {
+  // stopgapId: SG-LAW-justice-enforcement-outcome-readers
+  api.stopgap("SG-LAW-justice-enforcement-outcome-readers");
   const days = safetyParameter("detainerHoldDays");
   const perDiem =
     safetyParameter("jailPerDiemMinor") * safetyParameter("marginalCostShare");
@@ -2172,6 +2174,8 @@ function youthHarm(
     (webRate(api, census.placeId, "health.youth-firearm-suicide") * teens) /
     100000 /
     months;
+  // stopgapId: SG-LAW-justice-youth-firearm-harm
+  api.stopgap("SG-LAW-justice-youth-firearm-harm");
   const cap = lawIdOf(api, CHILD_ACCESS);
   const age = lawIdOf(api, HANDGUN_AGE);
   for (const [key, lawId, what, count] of [

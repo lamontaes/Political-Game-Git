@@ -56,6 +56,20 @@
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
+    "id": "SG-GQ-institution-owner",
+    "kind": "faked-mechanic",
+    "file": "src/core2/modules/housing.ts",
+    "line": 416,
+    "whatItFakes": "Only college and nursing-home rooms name the institution that houses them (the town's college directory record, its nursing-home employer); a prison's, a juvenile facility's, a base's and other institutions' rooms name none.",
+    "why": "The town records no prison, juvenile facility, military base or other institution.",
+    "addedBy": "claude/speed-group-quarters-population",
+    "addedAt": "2026-11-01",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Prison, base and other institution records in the town, named on their rooms' dwellings.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
     "id": "SG-GQ-crime-exposure",
     "kind": "faked-mechanic",
     "file": "src/core2/modules/crime.ts",
@@ -92,6 +106,20 @@
     "addedAt": "2026-11-01",
     "replacement": "Dormitory, cell, barracks and nursing-room backdrops (asset-scene-admission) and the card's own label for a room; People v4 and the play-first lane.",
     "status": "open"
+  },
+  {
+    "id": "SG-GQ-place-earnings-blend",
+    "kind": "estimated-parameter",
+    "file": "src/core2/residents.ts",
+    "line": 812,
+    "whatItFakes": "In a place with noninstitutional group quarters, the households' unplaced workers earn the place's median earnings (ACS B20002) blended toward the town's median recorded wage by the place's share in noninstitutional group quarters: (1 - s) times the place's figure plus s times the recorded median, s the Census count in college, military and other noninstitutional quarters over the published population (the place's figure as it is where the town records no wage). The civilian residents of its rooms are a pool apart, paid the place's figure as it is.",
+    "why": "The ACS median earnings universe (people with earnings) includes residents of noninstitutional group quarters, so a college town's figure is mostly students' part-time pay (Storrs, Connecticut: $6,709 a year); paid to its renting households, it put 43.5 eviction filings in a year per 100 renter households (world seed 808522d29c84), above every state's 2018 rate but Maryland's; with the blend, and the rooms' residents paid from a pool apart, 1.3 (Connecticut's 2018 rate 3.98, Tolland County's 2.18; data/research/housing/eviction-filings-2026.json and its README). The blend is a sliding stand-in, not a measured figure.",
+    "addedBy": "claude/speed-group-quarters-population",
+    "addedAt": "2026-11-01",
+    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Household residents' earnings from the ACS Public Use Microdata Sample for the place's PUMA (people not in group quarters), read in place of the blend.",
+    "status": "resolved",
+    "resolvedAt": "2026-11-10",
+    "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
   },
   {
     "id": "SG-GQ-waiting-list-order",

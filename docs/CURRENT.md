@@ -123,8 +123,6 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `src/core2/data/stopgaps/fixer.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
 | `src/core2/data/stopgaps/living.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
 | `src/core2/data/stopgaps/loc.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
-| `src/core2/data/stopgaps/p13.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
-| `src/core2/data/stopgaps/pool.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
 | `src/core2/data/stopgaps/pw3.json` | nothing stands in its place: every row in it was resolved and deleted | 2026-12-11 | Stopgap register trim: the family file was left with no rows. |
 | `tests/src/director/speech-closes-fit.test.ts` | `tests/src/director/speech-outline.test.ts` | 2026-12-07 | Slim-down: tested the deleted composer's closes. |
 | `tests/src/english/opening-speech-ties.test.ts` | nothing stands in its place: the bank it tied is gone | 2026-12-07 | Slim-down: tested the deleted bank. |

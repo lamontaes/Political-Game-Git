@@ -1,4 +1,5 @@
 {
+  "stopgapId": "SG-TRAITS-counted-no-maturity",
   "eventShiftParameter": "traitChangeEventShift",
   "events": [
     {

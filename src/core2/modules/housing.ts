@@ -415,6 +415,7 @@ function groupDwellings(
   return rooms.map((row): [string, "group", number, string, string?] => {
     const owner = institution[row.quarters!];
     // Prisons, bases and other institutions have no record in town yet.
+    if (!owner) stopgap("SG-GQ-institution-owner");
     return owner
       ? [row.id, "group", 0, row.quarters!, owner]
       : [row.id, "group", 0, row.quarters!];

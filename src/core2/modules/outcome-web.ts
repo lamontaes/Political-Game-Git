@@ -84,6 +84,8 @@ function severeDisasterReading(
 ): { value: number; recordId: string | null } | null {
   const core = api.state;
   if (core.people.get(core.playerId ?? "")?.placeId !== placeId) return null;
+  // stopgapId: SG-WEB-disaster-severity-damage-proxy
+  api.stopgap("SG-WEB-disaster-severity-damage-proxy");
   const since = addDays(
     makeIsoDate(core.date),
     -Math.round(
@@ -904,11 +906,14 @@ function announce(api: CoreAPI, row: WebMonth): void {
 function run(api: CoreAPI, announced = false): void {
   const state = webState(api);
   if (!state) return;
-  // Kept outcomes hold at their base apart from their causes.
+  // Kept outcomes hold at their base apart from their causes; see the stopgap.
+  api.stopgap("SG-WEB-outcome-drift");
   // No field counts the SNAP benefit's recipients into SNAP receipt, and no engine keeps food insecurity; both stay ledger numbers.
+  api.stopgap("SG-WEB-snap-receipt-ledger");
   api.stopgap("SG-WEB-food-insecurity-ledger");
   // A cause of poverty that reaches no incomes yet (poverty itself is the engine's).
   api.stopgap("SG-WEB-poverty-licensing-no-engine");
+  api.stopgap("SG-WEB-housing-links-unsized");
   for (const placeId of placesOf(api)) {
     const row = recordMonth(api, placeId, state);
     if (announced) announce(api, row);

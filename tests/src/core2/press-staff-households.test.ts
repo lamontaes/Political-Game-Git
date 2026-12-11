@@ -55,7 +55,8 @@ it("a town outlet's reporters have a household with a home, kin and costs", () =
     const person = core.people.get(id)!;
     // Not the lone household the identity fill-in makes, unless the town had
     // no jobless adult of the role's age left to fill in (a small town whose
-    // wider population is used up: the fallback).
+    // wider population is used up: the registered fallback, stopgap
+    // SG-PEOPLE-press-staff-households).
     if (/^household:person:press:/.test(person.householdId)) {
       const role = STAFF_ROLES.find((r) => id.includes(`:${r.id}:`))!;
       expect(
