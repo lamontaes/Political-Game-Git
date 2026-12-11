@@ -30,20 +30,6 @@
     "resolvedBy": "stand-in triage (owner, Nov 10)"
   },
   {
-    "id": "SG-LABOR-minimum-wage-ratio",
-    "kind": "faked-mechanic",
-    "file": "src/core2/jobs-web.ts",
-    "line": 1,
-    "whatItFakes": "The minimum-wage-to-low-wage-jobs link needs the minimum wage as a share of the place's median wage (labor.minimum-wage-to-median), which no engine records.",
-    "why": "The wage floor is read by the jobs engine for pay, but the ratio to the median is not a kept measure.",
-    "addedBy": "effect-web-labor",
-    "addedAt": "2026-10-20",
-    "replacement": "A reader in the jobs engine of the wage floor over the place's median hourly pay, added to the engine measures.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-25",
-    "resolution": "gov-measures.ts records labor.minimum-wage-to-median (the governing minimum wage over the median hourly pay of the town's current jobs), and the web's model counts government measures as causes (src/core2/gov-measure-keys.ts), so minimum-wage-to-low-wage-jobs runs. Its reach to employers is SG-LABOR-low-wage-unreviewed's."
-  },
-  {
     "id": "SG-LABOR-person-exposure",
     "kind": "faked-mechanic",
     "file": "src/core2/jobs-web.ts",
@@ -104,34 +90,6 @@
     "resolvedBy": "stand-in triage (owner, Nov 10)"
   },
   {
-    "id": "SG-LABOR-defense-cause",
-    "kind": "missing-record",
-    "file": "src/core2/jobs-web.ts",
-    "line": 1,
-    "whatItFakes": "defense-contracts-to-earnings does nothing: its cause federal.defense-boost-pct (extra defense contracts as a share of the state's output) is not recorded by any engine, so the link never runs; the pay level already reads labor.median-earnings and will carry it once the cause exists.",
-    "why": "No federal procurement engine records state contract awards.",
-    "addedBy": "effect-web-labor",
-    "addedAt": "2026-10-20",
-    "replacement": "A federal spending engine recording each state's defense contract awards, read as federal.defense-boost-pct.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-29",
-    "resolution": "The budgets module records the federal national defense line, and defenseBoostPct (src/core2/gov-measures.ts) reads it above its base, as a share, times the state's fiscal 2024 defense contracts per resident over its output per resident (data/research/federal/defense-contracts-by-state-fy2024.json), read by the web as federal.defense-boost-pct (reader defense-boost-pct, src/core2/modules/outcome-web.ts). The link runs, and the jobs engine's pay level (payLevel in src/core2/modules/jobs.ts) multiplies by its labor.median-earnings factor when it prices an opening and when it raises a worker, shown in law-wiring-labor-web.test.ts."
-  },
-  {
-    "id": "SG-LABOR-low-wage-unreviewed",
-    "kind": "faked-mechanic",
-    "file": "src/core2/jobs-web.ts",
-    "line": 403,
-    "whatItFakes": "minimum-wage-to-low-wage-jobs and federal-minimum-wage-to-low-wage-jobs scale only the staffing targets of employers the jobs engine reviews, and in played towns none of those has a job under the line; the town's low-wage jobs belong to organizations the review never reaches, so the factor moves no record.",
-    "why": "In a bench world (Sail Harbor, Connecticut, seed 6bad944e1a974146) all 32 reviewed employers had no heads under the line while about 190 of the town's 208 low-wage jobs sat with organizations outside the employers table; summed staffing need was identical to 15 digits with the factor at 0.5.",
-    "addedBy": "effect-web-labor",
-    "addedAt": "2026-10-20",
-    "replacement": "The jobs engine applies the low-wage factor to every organization whose jobs labor.low-wage-jobs counts, at the moment it sets that organization's staffing, shown in a low-wage-only twin by employer id.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-08",
-    "resolution": "Deleted lowWageStaffFactor. A higher wage floor reaches low-wage jobs as pay (wage-floor engine: 213 pay-change records in Higganum CT, 1350 in Attleboro MA, 61 in Marcola OR) and reaches staffing and prices through the employers' own books: in a twin pair in Attleboro MA (seed bc7595dd..., floor 1500 -> 2251, 13 months past the law) yearly payroll rose from $48,983,047 to $59,528,919, the mean price index from 1.0284 to 1.0359 and jobs at firms moved from 1215 to 1210, with 62 firms open in both (scripts/world-proofs/minimum-wage-twin.ts). labor.low-wage-jobs stays a measure."
-  },
-  {
     "id": "SG-LABOR-regional-job-town-roles",
     "kind": "assumed-data",
     "file": "src/core2/modules/jobs.ts",
@@ -174,21 +132,6 @@
     "resolvedBy": "stand-in triage (owner, Nov 10)"
   },
   {
-    "id": "SG-LABOR-opening-band-ratios-town-mix",
-    "kind": "estimated-behavior",
-    "file": "src/core2/modules/jobs.ts",
-    "line": 1,
-    "whatItFakes": "The opening's seekers use each age band's unemployment ratio from the nation's labor force (CPS) scaled so its mean over the town's own workers is one; the region's rate already holds the county's own age mix, so the scaling should use the county's worker age mix, which the opening does not read. A town older than its county therefore opens at the county's rate, not somewhat below it.",
-    "why": "The county's worker age mix is not in the regional series the opening reads (state and county labor statistics). Before the scaling, Douglas, Michigan (2622740) opened with 17 seekers where the county's 4.72% implies 22 to 24, because 37% of its counted working-age jobs sit in the fifth age band (ratio 0.73); with the town-mix scaling it opens 20.",
-    "addedBy": "jobs-and-economy",
-    "addedAt": "2026-11-08",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Scale the band ratios so their job-weighted mean is one over the county's age mix of workers (ACS), then apply them to the town's mix; a town older than its county then opens below the county only by how much older it is.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolution": "Dropped Nov 10, 2026 (stand-in triage; too in depth, owner): the player sees nothing of the difference; the estimate stays.",
-    "resolvedBy": "stand-in triage (owner, Nov 10)"
-  },
-  {
     "id": "SG-LABOR-vacancy-size-uniform",
     "kind": "estimated-behavior",
     "file": "src/core2/modules/jobs.ts",
@@ -202,18 +145,6 @@
     "resolvedAt": "2026-11-10",
     "resolution": "Dropped Nov 10, 2026 (stand-in triage; too in depth, owner): the player sees nothing of the difference; the estimate stays.",
     "resolvedBy": "stand-in triage (owner, Nov 10)"
-  },
-  {
-    "id": "SG-LABOR-ban-the-box-proof-fixture-convictions",
-    "kind": "faked-mechanic",
-    "file": "src/core2/jobs-record-bias.test.ts",
-    "line": 1,
-    "whatItFakes": "The ban-the-box twin-world proof (src/core2/jobs-record-bias.test.ts) gives half of the town's laid-off seekers a conviction by writing a case and a sentence into the justice tables as the justice engine writes them. The laid-off seekers, the funded police opening and the ranking are played; the convictions are not, because the played justice engine convicts only after a bribery investigation and a drawn town rarely produces one in the months a proof runs.",
-    "why": "The justice engine convicts through investigations of bribery and the cases they bring; ordinary crime in the world does not yet end in a conviction record for a named resident, so a resident with a record who looks for work does not arise in a played year.",
-    "addedBy": "night:laws-and-effects",
-    "addedAt": "2026-11-09",
-    "replacement": "Ordinary crime, arrest and trial in the justice engine ending in convictions for named residents, so the proof draws a place where a resident with a record applies and uses that person.",
-    "status": "open"
   },
   {
     "id": "SG-LABOR-record-bias-public-only",

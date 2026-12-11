@@ -26,18 +26,5 @@
     "replacement": "The housing engine names the home's lender or landlord on the damaged-home row; the row's pool then casts that party (or the aid office's worker) beside the household.",
     "status": "open",
     "area": "director"
-  },
-  {
-    "id": "SG-STORY-constituent-help-rent-and-care-have-no-case",
-    "kind": "missing-producer",
-    "file": "src/core2/modules/constituent-cases.ts",
-    "line": 139,
-    "whatItFakes": "The eviction and sick variants of a constituent's visit now play from the household's own rent notice and care need, but the constituent-cases engine opens cases only for looking for work and pay under the minimum wage, so a visitor behind on rent or caring for someone ill has no case and the official's help changes nothing for them.",
-    "why": "The variants were chosen from the visitor's own records alone, so in New Brockton, Alabama (seed 8abcef2cc056600dfd4f33872ea12afe00f471b3, attempt 2) a resident whose case was looking for work opened with a line about taking a relative to every appointment. The case on record is the scene's cause and decides what the visitor asks for.",
-    "addedBy": "Fable",
-    "addedAt": "2026-11-10",
-    "replacement": "The constituent-cases engine (src/core2/modules/constituent-cases.ts, problemOf) opens a case from a served rent notice (problem behind-on-rent) and from a care need in the household (problem caring-for-someone-ill); the two variants then play from those cases with no change here.",
-    "status": "open",
-    "area": "director"
   }
 ]

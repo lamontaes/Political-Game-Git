@@ -229,7 +229,7 @@ function conceiveUnplanned(
     citation:
       "Unplanned pregnancy from the couple's exposure and the mother's own weighing of it.",
     estimatedFrom:
-      "Household cushion and the mother's age curve; the restriction law in force and the trip to a provider from the place's sourced table. SG-PEOPLE-unplanned-pregnancy.",
+      "Household cushion and the mother's age curve; the restriction law in force and the trip to a provider from the place's sourced table.",
   };
   table(api, "plans").put({
     id: planId,
@@ -426,7 +426,7 @@ function fillInCounted(api: CoreAPI, memberIds: readonly string[]): void {
         asOf: date,
         citation:
           "Unplanned pregnancy decided in the counts from her record, filled in with her.",
-        estimatedFrom: `Counted decision ${pregnant.id}. SG-PEOPLE-unplanned-pregnancy.`,
+        estimatedFrom: `Counted decision ${pregnant.id}.`,
       };
       table(api, "pregnancies").put({
         id: pregnancyId,
@@ -618,8 +618,7 @@ function coupleFromLink(
 function initialize(api: CoreAPI): void {
   scheduleCounted(api);
   const children = childrenByParent(api);
-  // stopgapId: SG-TRAITS-partnerships-no-engine (couples come from the opening and from links a core call makes; no engine decides in play who partners or separates, so no temperament read decides it)
-  // stopgapId: SG-FAMILY-marriage-not-recorded (nor who marries: no marriage law is read and no same-sex marriage is counted by place)
+  // no engine records who marries: no marriage law is read and no same-sex marriage is counted by place
   for (const link of api.state.familyLinks.values()) {
     if (link.kind !== "partner") continue;
     const row = coupleFromLink(api, link, children);

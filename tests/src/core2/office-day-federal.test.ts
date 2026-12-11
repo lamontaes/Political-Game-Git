@@ -230,7 +230,7 @@ describe(`the federal day (${place.name}, seed ${seed})`, () => {
   });
 
   it("keeps what the player prepares for a federal act in the engine's own table, and spends it when the act is taken", () => {
-    // The federal day has no table of its own for it (SG-OFFICE-FED-prepared).
+    // The federal day has no table of its own for it.
     expect(() =>
       api.moduleState(OFFICE_DAY_FEDERAL_MODULE_ID).table("prepared"),
     ).toThrow();

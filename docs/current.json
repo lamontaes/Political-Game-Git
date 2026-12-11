@@ -347,6 +347,42 @@
   ],
   "replaced": [
     {
+      "old": "src/core2/data/stopgaps/dir.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
+      "old": "src/core2/data/stopgaps/executive.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
+      "old": "src/core2/data/stopgaps/fixer.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
+      "old": "src/core2/data/stopgaps/living.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
+      "old": "src/core2/data/stopgaps/loc.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
+      "old": "src/core2/data/stopgaps/pw3.json",
+      "now": "nothing stands in its place: every row in it was resolved and deleted",
+      "when": "2026-12-11",
+      "why": "Stopgap register trim: the family file was left with no rows."
+    },
+    {
       "old": "tests/src/director/speech-closes-fit.test.ts",
       "now": "tests/src/director/speech-outline.test.ts",
       "when": "2026-12-07",

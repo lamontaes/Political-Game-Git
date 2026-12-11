@@ -467,7 +467,6 @@ const BOARD_KINDS = ["council", "township-board", "county-board"];
 
 function townAppointer(api: CoreAPI, by: string): TermRow | null {
   const seats = townSeats(api);
-  // stopgapId: SG-EXECUTIVE-administrator-appoints
   // A post the county administrator fills is filled in the board's direction: the board's
   // holder stands in for the administrator as the appointer.
   const kinds = /county executive/.test(by)

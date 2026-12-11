@@ -73,7 +73,7 @@ export interface KindScore {
 
 /**
  * The mean of a speaker's recorded values on a kind's facets, between -1 and 1.
- * Stopgap SG-WORDS-address-kind-policy-pull: the facets run past 1, so the
+ * The facets run past 1, so the
  * clamp makes a strong work-centered turn pull as hard as a moderate one.
  */
 function pullOf(speaker: PersonState, kind: AddressKind): number {

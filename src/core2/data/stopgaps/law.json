@@ -68,18 +68,6 @@
     "resolvedBy": "stand-in triage (Nov 10)"
   },
   {
-    "id": "SG-LAW-local-income-tax-authority-change",
-    "kind": "faked-mechanic",
-    "file": "src/core2/modules/legislature.ts",
-    "line": 926,
-    "whatItFakes": "The state's grant of local income-tax authority is read and recorded when a local body drafts an income-tax bill, and a state law row can grant or withdraw it, but no body can propose, enact or repeal the grant by bill.",
-    "why": "A series a body can draft needs its bill-section words, which belong to the Words line (words-bill-section-local-income-tax-authority); the laws branch's own words were returned by Merger 2 on Oct 26.",
-    "addedBy": "claude/law-wiring",
-    "addedAt": "2026-10-20",
-    "replacement": "Resolved Oct 28: the bill catalog offers law:local-income-tax-authority to state chambers (scripts/research/build-bill-catalog.py), worded by the Words row from #6432, so a legislature grants or withdraws its towns' power to tax income by bill and a town's next income-tax bill reads the law in force.",
-    "status": "resolved"
-  },
-  {
     "id": "SG-LAW-death-tax-no-schedule",
     "kind": "assumed-behavior",
     "file": "src/core2/laws-death-taxes.ts",
@@ -106,21 +94,6 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage (Nov 10)"
-  },
-  {
-    "id": "SG-LAW-justice-low-level-drug-possession",
-    "kind": "owner-decision",
-    "file": "src/core2/public-safety.ts",
-    "line": 785,
-    "whatItFakes": "The class of minor offenses the case flow models (disorderly conduct, drunkenness, liquor law violations, loitering and vagrancy) leaves out drug possession, and its police-staffing link takes the elasticity Chalfin, Hansen, Weisburst and Williams measured for a quality-of-life group that includes drug possession.",
-    "why": "The owner's Oct 24 ruling names disorderly conduct, loitering and public intoxication 'and the like'. Drug possession is the largest part of the research's quality-of-life arrests, but it is also what the drug and cannabis laws change, so counting it here would put one arrest in two classes. Whether drug possession belongs in the class, or in a drug-enforcement class of its own that the same link moves, is the owner's call.",
-    "addedBy": "claude/justice-low-level-offenses",
-    "addedAt": "2026-10-25",
-    "replacement": "The owner's ruling on where drug possession arrests sit (docs/coordination/OWNER-DECISIONS.md), built as a second stream in the case flow with its own FBI arrest rate by state and the same police link.",
-    "status": "resolved",
-    "resolution": "Resolved by the Oct. 25, 2026 ruling (docs/coordination/OWNER-DECISIONS.md, laws lead, \"Drug possession counts as low-level where the research class the PR uses says so\"): drug possession is the sixth category of the minor offenses, on the same police-staffing link, with its own FBI arrest rate for each place (the sum of the FBI's five drug possession series, data/research/justice/low-level-arrests-2024.json, recorded ESTIMATED with the source), read by lowLevelStreams in src/core2/public-safety.ts through src/core2/low-level-offenses.ts; proved by src/core2/justice-low-level.test.ts.",
-    "resolvedAt": "2026-10-26",
-    "resolvedBy": "claude/justice-low-level-offenses"
   },
   {
     "id": "SG-LAW-age-check-teen-distress",
