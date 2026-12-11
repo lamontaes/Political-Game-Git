@@ -4791,6 +4791,18 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/place-population-acs-2024.json",
+      "now": "countyCentury in src/core2/town-century.ts (a municipio's people are its towns' century, each by the share of its land there); placeCountyGeoids for which municipio a place lies in",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the ACS 2020-2024 place counts and their exporter are deleted (CTO, Dec 11 12:09 AM on #10703)."
+    },
+    {
+      "old": "scripts/research/export-acs-place-population.py",
+      "now": "countyCentury in src/core2/town-century.ts (a municipio's people are its towns' century, each by the share of its land there); placeCountyGeoids for which municipio a place lies in",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the ACS 2020-2024 place counts and their exporter are deleted (CTO, Dec 11 12:09 AM on #10703)."
     }
   ]
 }
