@@ -142,8 +142,20 @@ describe("the shipped scene-talk bank says its most specific line", () => {
         (u.requiresFacts ?? []).some((name) => name.startsWith("asked_")),
       ),
   );
+  // A line written for a beat is said only inside that beat, and one with no beat only outside
+  // beats (`beatFits`), so the beat is part of the spot: a plain line is no rival of a beat's.
   const spotOf = (u: PartUse) =>
-    [u.subject, u.purpose, u.key, u.step, u.move, u.role, u.after, u.outcome]
+    [
+      u.subject,
+      u.purpose,
+      u.key,
+      u.step,
+      u.move,
+      u.role,
+      u.after,
+      u.outcome,
+      u.beat,
+    ]
       .map((value) => value ?? "")
       .join("|");
   const bySpot = new Map<string, { part: BankPart; use: PartUse }[]>();
@@ -196,6 +208,7 @@ describe("the shipped scene-talk bank says its most specific line", () => {
         key: first.key ?? "",
         ...(first.after ? { after: first.after } : {}),
         ...(first.outcome ? { outcome: first.outcome } : {}),
+        ...(first.beat ? { beat: first.beat } : {}),
       };
       // Every other slot the spot's pieces name is filled, so a piece is
       // never passed over for a word the record would give it.
