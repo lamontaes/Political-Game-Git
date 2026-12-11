@@ -281,7 +281,7 @@
     {
       "table": "data/research/core/acs-2023-b05002-born-in-state.json",
       "kind": "figure",
-      "deletedBy": null,
+      "deletedBy": "#11693",
       "why": "person-birthplace draws each resident's birthplace from real ACS birthplace shares."
     },
     {
