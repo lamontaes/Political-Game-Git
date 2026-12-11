@@ -294,6 +294,7 @@
 /tests/src/core2/press.test.ts @lamontaes
 /tests/src/core2/race-live-primary.test.ts @lamontaes
 /tests/src/core2/recall-reads-serving-term.test.ts @lamontaes
+/tests/src/core2/recall-vote-split.test.ts @lamontaes
 /tests/src/core2/recall-voters.test.ts @lamontaes
 /tests/src/core2/recalls.test.ts @lamontaes
 /tests/src/core2/record-rival-turn.test.ts @lamontaes
