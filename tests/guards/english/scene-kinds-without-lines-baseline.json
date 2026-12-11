@@ -3,7 +3,6 @@
   "kinds": [
     "prison-visit",
     "warning",
-    "recall",
     "lobby-remembers",
     "floor-debate",
     "hearing-witness"
