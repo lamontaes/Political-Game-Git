@@ -98,8 +98,8 @@ export function giveLivingCost(
       source: {
         tag: "ESTIMATED",
         asOf: api.state.date,
-        citation: `What a family at ${input.annualMinor} a year keeps in checking and savings (SCF 2022).`,
-        estimatedFrom: "scf-transaction-accounts-2022",
+        citation: `What a family at ${input.annualMinor} a year keeps on hand, by the country tier's own rule.`,
+        estimatedFrom: "country-tier-cash-months",
       },
     });
   }

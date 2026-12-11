@@ -1435,15 +1435,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
               medianTransactionBalance(
                 (dailyPay * p("daysPerMeanYear")) / p("minorPerDollar"),
                 { seed: options.seed, startedAt: options.startedAt },
-                // The head is the household's oldest adult.
-                Math.max(
-                  ...adults.map((id) =>
-                    ageOnDate(
-                      makeIsoDate(world.people[id]!.birthDate),
-                      startedAt,
-                    ),
-                  ),
-                ),
               ) *
               p("minorPerDollar"),
           )
@@ -2008,12 +1999,6 @@ function openingFamilies(input: OpeningFamilyInput): {
       input.seed,
       startedAt,
       householdBalanceDraw(input.seed, row.id),
-      // The head is the household's oldest adult.
-      Math.max(
-        ...adults.map((id) =>
-          ageOnDate(makeIsoDate(kinBirth.get(id)!), startedAt),
-        ),
-      ),
     );
     adults.forEach((id, index) => kinCash.set(id, cash[index]!));
     const daily = householdDailyCostMinor({

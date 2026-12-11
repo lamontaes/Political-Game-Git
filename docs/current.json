@@ -4791,6 +4791,18 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/scf-transaction-accounts-2022.json",
+      "now": "transactionBalanceShare in src/core2/starting-cash.ts reads the country tier's months of income kept as cash by pay fifth (countryCashMonthsFifth*, countryPayRelativeFifth*)",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real Survey of Consumer Finances 2022 balances by income and age are deleted; a family opens with what the country tier's own households keep."
+    },
+    {
+      "old": "scripts/research/export-scf-transaction-accounts.py",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-11",
+      "why": "It wrote only the deleted Survey of Consumer Finances table."
     }
   ]
 }
