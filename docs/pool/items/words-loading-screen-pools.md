@@ -5,9 +5,9 @@ area: words
 kind: feature
 priority: 2
 size: M
-status: claimed
+status: open
 standard: 2
-claimed-by: story/first-evening
+claimed-by:
 pr:
 after:
 blocked-on:
@@ -16,7 +16,8 @@ model: fable
 effort: medium
 root: none
 source: owner, Nov 17, verbatim on #9750 ("I don't like how boring the loading screen is... skimming a little off the top, closing alphabet agencies, legislating bureaucracy... things that are kind of sarcastic."); the CTO's note of 21:25Z
-claimed-at: 2026-11-24T23:43:59.811Z
+claimed-at:
+branch: story/first-evening
 ---
 
 **What.** The loading card shows the step names and nothing else, and the "letting the world run two months" step sits for a long time. The owner wants a stream of short, dry, sarcastic lines about government and politics while each step runs. His three lines show the tone; they are not the list.
@@ -37,3 +38,5 @@ Seen: the owner's sitting on v0.113.0, Nov 17.
 **Files.** src/bench/data/controls.json
 
 **Notes.** Nov 24, Story lead: built on story/first-evening (#10390). W7's loading-steps bank (from 743df957; cut to 37 lines at ce58b11b after the owner's 'remove the old stuff', each tied to an element) replaces the old step pools. The plain step names stay in src/bench/data/controls.json, the warmup now 'Giving the world a head start'. The escalating 'Printing money' series plays in order (Stuck fixes' fifth item).
+
+Released by next (2026-12-11): no push to story/first-evening since 2026-11-26 07:24 UTC, more than twice its 3-hour time box. Continue on branch story/first-evening.
