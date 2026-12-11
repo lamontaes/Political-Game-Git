@@ -4794,7 +4794,7 @@
     },
     {
       "old": "data/research/labor/cps-2024-employment-by-age.json",
-      "now": "statusAt in src/core2/jobs-elsewhere.ts reads the country tier's participation by age band and this world's unemployment",
+      "now": "statusAt in src/core2/jobs-elsewhere.ts reads the country tier's participation by age band and the nation's unemployment in the month this world's economy opens on",
       "when": "2026-12-11",
       "why": "No real figures in the game (owner, Dec 7): the real CPS 2024 employment and participation by age are deleted."
     }
