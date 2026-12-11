@@ -5,7 +5,7 @@ area: core
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 standard: 2
 claimed-by: claude/speed-paired-place
 pr:

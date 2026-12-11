@@ -5,7 +5,7 @@ area: world
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 standard: 2
 claimed-by: red-main
 pr:
