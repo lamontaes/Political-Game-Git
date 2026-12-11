@@ -34,3 +34,5 @@ source: Player's finding on #9995, Nov 17 (the call offered about 10% above the 
 **Files.** src/bench/openings.ts, tests/src/core2/jobs-player-offers.test.ts
 
 **Notes.** The existing test now applies only to the openings in the player's town, as the Jobs list shows them, and holds the offer to the listed pay; it asserts more than before.
+
+Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: src/bench/openings.ts line 40 lists `hirePay(coreAPI(core), row, personId)`, the price the offer uses.

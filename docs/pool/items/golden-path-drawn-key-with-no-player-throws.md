@@ -34,3 +34,5 @@ Seen: the golden-path-year job of #9795, spec M1-11 at Spink Colony, South Dakot
 **Waits on.** Nothing.
 
 **Files.** src/bench/world.ts, tests/src/bench/new-game-passover.test.ts
+
+**Notes.** Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: src/bench/world.ts line 476 passes over the runner's drawn key (`options.placeKey === process.env.GOLDEN_PATH_PLACE_KEY`) like a new game's draw.
