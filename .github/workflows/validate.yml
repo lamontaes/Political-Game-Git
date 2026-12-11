@@ -351,9 +351,6 @@ jobs:
           # A picture of each menu and deeper screen, uploaded below so a reviewer can see the
           # screens at the head (CTO, Dec 10). It changes no pass or fail.
           UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
-          # One drawn seed replayed per push while #10534's three failing draws are checked
-          # (CTO, Dec 11); removed once all three have run.
-          UI_LOOK_SEED: 3459324a-98b7-4a61-a7ce-b72548cf04f6
         run: npm run ui-look
 
       # The campaign asks and the Journal in a played life, each on a seed it draws (CTO, Dec 11,

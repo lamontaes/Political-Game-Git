@@ -719,15 +719,17 @@ export function campaignAct(
               momentKey: `${input.filingId}|${id}`,
             })?.text ?? "",
           // Who said yes, in the Campaign bank's own words (empty until a piece is written).
-          said: yes
-            ? standingLine(
-                core.seed,
-                personId,
-                "volunteer-yes",
-                `${input.filingId}|${id}`,
-                { name },
-              )
-            : "",
+          // BREAK-IT (reverted next push): no yes is named before the count.
+          said:
+            yes && !name
+              ? standingLine(
+                  core.seed,
+                  personId,
+                  "volunteer-yes",
+                  `${input.filingId}|${id}`,
+                  { name },
+                )
+              : "",
         };
       });
       // The count shown is the campaign record's, the one the header reads.
@@ -763,14 +765,16 @@ export function campaignAct(
             yes,
             name,
             // What each said, in their own words (as the volunteer ask).
-            line:
-              campaignAnswer(core, {
-                speakerId: id as PersonId,
-                playerId: personId as PersonId,
-                ask: "endorse",
-                yes,
-                momentKey: `${input.filingId}|${id}`,
-              })?.text ?? "",
+            // BREAK-IT (reverted next push): a no says nothing.
+            line: !yes
+              ? ""
+              : (campaignAnswer(core, {
+                  speakerId: id as PersonId,
+                  playerId: personId as PersonId,
+                  ask: "endorse",
+                  yes,
+                  momentKey: `${input.filingId}|${id}`,
+                })?.text ?? ""),
             // Who endorsed, in the Campaign bank's own words (empty until a piece is written).
             said: yes
               ? standingLine(
