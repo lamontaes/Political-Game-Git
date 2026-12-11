@@ -5,7 +5,7 @@ area: people
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 claimed-by:
 pr: #8137
 blocked-on:
