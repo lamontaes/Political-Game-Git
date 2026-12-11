@@ -116301,6 +116301,772 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.as-the-hearing-on-bill-lets-out-name-one-of-the-witnesses-falls-into-step-beside",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "As the hearing on {bill} lets out, {name}, one of the witnesses, falls into step beside you in the hall.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": ["witness-for", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-who-testified-on-bill-is-waiting-by-the-door-of-the-hearing-room-when-you-c",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, who testified on {bill}, is waiting by the door of the hearing room when you come out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": ["witness-for", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-who-spoke-for-bill-at-the-hearing-catches-up-with-you-in-the-hall",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, who spoke for {bill} at the hearing, catches up with you in the hall.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": ["witness-for", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.state-tell.where-i-work-they-pay-me-less-than-bill-would-allow-if-it-passes-i-get-a-raise-t",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Where I work, they pay me less than {bill} would allow. If it passes, I get a raise. That's why I came.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.state-tell.bill-would-raise-my-pay-and-i-wanted-you-to-hear-that-from-someone-it-would-actu",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "{bill} would raise my pay, and I wanted you to hear that from someone it would actually reach.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-came-to-speak-up-for-bill-does-i-make-less-an-hour-than-the-floor-bill-would-s",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I came to speak up for {bill-does}. I make less an hour than the floor {bill} would set, and I'd like that to change.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill",
+            "bill-does"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.state-tell.they-pay-me-less-than-bill-would-allow-if-it-passes-my-pay-goes-up-that-s-all-i",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "They pay me less than {bill} would allow. If it passes, my pay goes up. That's all I came here to say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ],
+          "excludesFacts": ["own-workplace"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-coming-in-name-it-takes-something-to-stand-up-in-that-room",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for coming in, {name}. It takes something to stand up in that room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-coming-to-speak-name-i-heard-what-you-said-in-there",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for coming to speak, {name}. I heard what you said in there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "So {bill} would mean a raise for you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-appreciate-you-coming-but-i-see-bill-differently",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I appreciate you coming, but I see {bill} differently.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I see why you came. I'm just not sure {bill} is the right way to get there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "tell",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-appreciate-that-i-hope-you-ll-remember-what-i-said-when-bill-comes-up-for-a-vo",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I appreciate that. I hope you'll remember what I said when {bill} comes up for a vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thank-you-for-coming-in-name-it-takes-something-to-stand-up-in-that-room",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thanks-for-coming-to-speak-name-i-heard-what-you-said-in-there",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-answer.yes-under-bill-i-d-be-paid-more-for-the-same-work-i-already-do",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Yes. Under {bill}, I'd be paid more for the same work I already do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-s-right-with-bill-every-paycheck-goes-up-for-the-same-hours-i-already-work",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That's right. With {bill}, every paycheck goes up for the same hours I already work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-understand-i-d-just-ask-you-to-think-about-the-people-bill-would-reach-people",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I understand. I'd just ask you to think about the people {bill} would reach, people like me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-appreciate-you-coming-but-i-see-bill-differently",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-i-said-what-i-came-to-say-about-bill",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I said what I came to say about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-appreciate-you-coming-but-i-see-bill-differently",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-helps-name-thank-you-for-telling-me",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That helps, {name}. Thank you for telling me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.yes-under-bill-i-d-be-paid-more-for-the-same-work-i-already-do",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.that-s-right-with-bill-every-paycheck-goes-up-for-the-same-hours-i-already-work",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-glad-it-would-help-you-but-i-have-my-doubts-about-bill",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm glad it would help you, but I have my doubts about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.yes-under-bill-i-d-be-paid-more-for-the-same-work-i-already-do",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.that-s-right-with-bill-every-paycheck-goes-up-for-the-same-hours-i-already-work",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-for-listening-i-ll-be-watching-how-bill-does",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you for listening. I'll be watching how {bill} does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.that-helps-name-thank-you-for-telling-me",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.i-will-thank-you-name",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-thank-you-for-hearing-me-out-on-bill-anyway",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Thank you for hearing me out on {bill}, anyway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-m-glad-it-would-help-you-but-i-have-my-doubts-about-bill",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.reply-disagree.i-understand-but-i-still-see-bill-differently",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-will-thank-you-name",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I will. Thank you, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-understand-i-d-just-ask-you-to-think-about-the-people-bill-would-reach-people",
+          "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-understand-but-i-still-see-bill-differently",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I understand, but I still see {bill} differently.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "witness-stake",
+          "key": "honor",
+          "after": "scene-talk.follow-press.i-understand-i-d-just-ask-you-to-think-about-the-people-bill-would-reach-people",
+          "requiresFacts": [
+            "witness-for",
+            "life-paid-under-the-floor",
+            "bill",
+            "bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (hearing witness lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
     }
   ]
 }
