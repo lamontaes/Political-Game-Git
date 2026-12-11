@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER || undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(60000);

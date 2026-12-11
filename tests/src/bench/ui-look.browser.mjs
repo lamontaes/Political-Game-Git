@@ -117,6 +117,16 @@ const open = async () => {
     await browser.newContext({ viewport: { width: 1440, height: 900 } })
   ).newPage();
   fresh.setDefaultTimeout(120000);
+  // UI_LOOK_SEED replays a draw that failed (CTO, Dec 11, on #10534): the new game asks the
+  // bench for a fresh seed, and this answers with the given one instead.
+  if (process.env.UI_LOOK_SEED)
+    await fresh.route("**/api/seed", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        json: { ...(await response.json()), seed: process.env.UI_LOOK_SEED },
+      });
+    });
   // Every change to a pager's, a running-text page's or the sheet's height, in order, with the
   // animation frame it came in: when a line is cut, the log says whether a pager was fitted after
   // the page was cut back to its last whole line (CTO, Dec 10, on #10534).

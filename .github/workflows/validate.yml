@@ -351,7 +351,28 @@ jobs:
           # A picture of each menu and deeper screen, uploaded below so a reviewer can see the
           # screens at the head (CTO, Dec 10). It changes no pass or fail.
           UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+          # One drawn seed replayed per push while #10534's three failing draws are checked
+          # (CTO, Dec 11); removed once all three have run.
+          UI_LOOK_SEED: 6379f20e-6c76-4029-8649-463cc81a88e3
         run: npm run ui-look
+
+      # The campaign asks and the Journal in a played life, each on a seed it draws (CTO, Dec 11,
+      # on #10534): everyone asked is heard, each yes is named before the count, and the
+      # Journal and papers say nothing twice.
+      - name: Ask for endorsements in a played race
+        if: always()
+        timeout-minutes: 8
+        run: node tests/src/bench/endorsement-meeting.browser.mjs
+
+      - name: Ask for volunteers in a played race
+        if: always()
+        timeout-minutes: 8
+        run: node tests/src/bench/volunteer-shift.browser.mjs
+
+      - name: Read the Journal and the papers once each
+        if: always()
+        timeout-minutes: 8
+        run: node tests/src/bench/journal-news-no-repeat.browser.mjs
 
       # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
       # nothing, and a stop here never fails the job.
