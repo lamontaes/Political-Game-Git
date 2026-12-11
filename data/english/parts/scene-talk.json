@@ -113939,6 +113939,693 @@
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-asks-for-a-minute-alone-with-you-and-keeps-their-voice-low",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} asks for a minute alone with you and keeps their voice low.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-close"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-waiting-for-you-and-gets-straight-to-the-point",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is waiting for you and gets straight to the point.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-close"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.state-request.i-went-to-the-prosecutor-about-the-bribe-before-anyone-in-place-hears-about-it-i",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I went to the prosecutor about the bribe. Before anyone in {place} hears about it, I need the truth from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "threat"
+      },
+      "elements": [
+        "someone-close-reports-a-bribe-and-says-so",
+        "report-an-offer-after-refusing-it"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.what-i-know-about-the-bribe-is-with-the-prosecutor-now-people-in-place-will-hear",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "What I know about the bribe is with the prosecutor now. People in {place} will hear soon, so I want your side first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-m-sorry-that-money-should-never-have-changed-hands-and-i-let-down-people-in-pl",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I'm sorry. That money should never have changed hands, and I let down people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "request",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-you-tell-the-prosecutor-i-want-to-know-before-anyone-in-place-asks-me",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did you tell the prosecutor? I want to know before anyone in {place} asks me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "request",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-deny.i-ve-never-paid-or-taken-a-bribe-and-anyone-in-place-who-knows-me-knows-that",
+      "move": "reply-deny",
+      "kind": "spoken",
+      "text": "I've never paid or taken a bribe, and anyone in {place} who knows me knows that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "request",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "deny",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-tell.that-money-wasn-t-a-bribe-i-ll-show-the-prosecutor-what-it-was-for-and-anyone-in",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That money wasn't a bribe. I'll show the prosecutor what it was for, and anyone in {place} can hear it from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "request",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-for-telling-me-say-the-same-thing-to-the-prosecutor-before-place-hears",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you for telling me. Say the same thing to the prosecutor before {place} hears it from someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.i-m-sorry-that-money-should-never-have-changed-hands-and-i-let-down-people-in-pl",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-press.sorry-isn-t-enough-nothing-in-place-is-supposed-to-be-for-sale",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Sorry isn't enough. Nothing in {place} is supposed to be for sale.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.i-m-sorry-that-money-should-never-have-changed-hands-and-i-let-down-people-in-pl",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-told-them-only-what-i-know-if-i-m-wrong-show-the-prosecutor-and-i-ll-say-so-to",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I told them only what I know. If I'm wrong, show the prosecutor, and I'll say so to anyone in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.what-did-you-tell-the-prosecutor-i-want-to-know-before-anyone-in-place-asks-me",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-show-the-prosecutor-where-the-money-went-i-d-be-the-first-in-place-to-say-i",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then show the prosecutor where the money went. I'd be the first in {place} to say I was wrong.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-deny.i-ve-never-paid-or-taken-a-bribe-and-anyone-in-place-who-knows-me-knows-that",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-ask.then-show-me-first-if-it-holds-up-i-ll-tell-the-prosecutor-and-anyone-in-place-w",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Then show me first. If it holds up, I'll tell the prosecutor and anyone in {place} who asks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.that-money-wasn-t-a-bribe-i-ll-show-the-prosecutor-what-it-was-for-and-anyone-in",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-accept.if-it-holds-up-i-ll-go-back-to-the-prosecutor-and-tell-anyone-in-place-that-i-go",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "If it holds up, I'll go back to the prosecutor and tell anyone in {place} that I got it wrong.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.that-money-wasn-t-a-bribe-i-ll-show-the-prosecutor-what-it-was-for-and-anyone-in",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-show-the-prosecutor-myself-what-that-money-was-for-and-people-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll show the prosecutor myself what that money was for, and people in {place} can hear it from me too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.i-told-them-only-what-i-know-if-i-m-wrong-show-the-prosecutor-and-i-ll-say-so-to",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-deny.then-you-told-them-something-that-isn-t-true-i-never-paid-or-took-a-bribe-and-pe",
+      "move": "reply-deny",
+      "kind": "spoken",
+      "text": "Then you told them something that isn't true. I never paid or took a bribe, and people in {place} will see that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deny",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.i-told-them-only-what-i-know-if-i-m-wrong-show-the-prosecutor-and-i-ll-say-so-to",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "deny",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-m-sorry-name-you-did-the-right-thing-and-i-ll-tell-the-prosecutor-the-rest-mys",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I'm sorry, {name}. You did the right thing, and I'll tell the prosecutor the rest myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.i-told-them-only-what-i-know-if-i-m-wrong-show-the-prosecutor-and-i-ll-say-so-to",
+          "requiresFacts": ["cause-justice.accused", "read-close", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-come-by-tomorrow-and-walk-you-through-every-dollar-anyone-in-place-can-ask",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll come by tomorrow and walk you through every dollar. Anyone in {place} can ask me the same.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-ask.then-show-me-first-if-it-holds-up-i-ll-tell-the-prosecutor-and-anyone-in-place-w",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-tell.it-wasn-t-a-bribe-and-i-ll-walk-the-prosecutor-through-every-dollar-people-in-pl",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It wasn't a bribe, and I'll walk the prosecutor through every dollar. People in {place} can hear it from me too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-press.then-show-the-prosecutor-where-the-money-went-i-d-be-the-first-in-place-to-say-i",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-m-sorry-name-i-ll-tell-the-prosecutor-what-i-did",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'm sorry, {name}. I'll tell the prosecutor what I did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-press.then-show-the-prosecutor-where-the-money-went-i-d-be-the-first-in-place-to-say-i",
+          "requiresFacts": ["cause-justice.accused", "read-close", "name"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.reply-tell.you-re-right-i-ll-go-to-the-prosecutor-myself-before-anyone-in-place-has-to-drag",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "You're right. I'll go to the prosecutor myself before anyone in {place} has to drag it out of me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.follow-press.sorry-isn-t-enough-nothing-in-place-is-supposed-to-be-for-sale",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-i-d-rather-be-wrong-about-this-than-right-and-i-ll-tell-people-in-place-if",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. I'd rather be wrong about this than right, and I'll tell people in {place} if I was.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-ll-come-by-tomorrow-and-walk-you-through-every-dollar-anyone-in-place-can-ask",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.it-wasn-t-a-bribe-and-i-ll-walk-the-prosecutor-through-every-dollar-people-in-pl",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.then-i-ll-show-the-prosecutor-myself-what-that-money-was-for-and-people-in-place",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-took-more-courage-than-most-people-in-place-would-have-shown-i-ll-be-there",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That took more courage than most people in {place} would have shown. I'll be there when you do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.you-re-right-i-m-sorry-name-i-ll-tell-the-prosecutor-what-i-did",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-apologize.i-m-sorry-name-you-did-the-right-thing-and-i-ll-tell-the-prosecutor-the-rest-mys",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.you-re-right-i-ll-go-to-the-prosecutor-myself-before-anyone-in-place-has-to-drag",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-we-ll-both-tell-the-prosecutor-what-we-know-and-people-in-place-can-decide",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then we'll both tell the prosecutor what we know, and people in {place} can decide who to believe.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "conflict-accuse.friend",
+          "key": "threat",
+          "after": "scene-talk.reply-deny.then-you-told-them-something-that-isn-t-true-i-never-paid-or-took-a-bribe-and-pe",
+          "requiresFacts": ["cause-justice.accused", "read-close", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (accusation lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["someone-close-reports-a-bribe-and-says-so"]
     }
   ]
 }

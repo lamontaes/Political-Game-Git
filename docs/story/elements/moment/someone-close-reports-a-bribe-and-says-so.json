@@ -1,0 +1,41 @@
+{
+  "id": "someone-close-reports-a-bribe-and-says-so",
+  "kind": "moment",
+  "summary": "Someone close to the player has reported a bribe that names the player to the prosecutor, and comes to tell the player and ask for the truth before word gets around.",
+  "realLife": "In 2010 three North Providence, Rhode Island council members were indicted after a fellow council member cooperated with the FBI and recorded the scheme. People who report a colleague or friend this way often say they lose friends over it, even when others praise them. When the money is a campaign contribution, the line between a gift and a bribe is whether there was an explicit promise in return (McCormick v. United States, 1991), so an accused official's first defense is often that the money was a reported donation; in McCormick the payments were never reported as contributions or income.",
+  "sources": [
+    "https://whistleblowersblog.org/government-whistleblowers/rhode-island-council-member-blew-whistle-on-bribery-scheme/",
+    "https://case-law.vlex.com/vid/mccormick-v-united-states-888491452",
+    "docs/story/elements/move/report-an-offer-after-refusing-it.json"
+  ],
+  "inGame": "The justice engine's `justice.accused` record (a complaint to the prosecutor naming the accused, made by the one who reported it), staged as the accusation scene's `conflict-accuse.friend` variant when the accuser is close to the player (`read-close`). Played at Chapman, Kansas, Washington, D.C. and Greenwood, Delaware by dev mode's force. needs: the crime's facts (so a line can say what the money was, or point to a donation report when there is one), whether the player offered or took the money; the witness, hearsay and taken variants have no lines until a played world stages them.",
+  "fits": ["scenes"],
+  "slots": ["{name}", "{place}"],
+  "gates": [
+    "A complaint to the prosecutor names the player in a bribe.",
+    "The one who made it is close to the player."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "turns": [
+    {
+      "turn": "owned",
+      "what": "The player admits it and is told to say the same thing to the prosecutor.",
+      "pulledBy": "The player apologizes.",
+      "writesBack": "The scene ends owned up, or half owned when the accuser presses."
+    },
+    {
+      "turn": "disclosed",
+      "what": "The player says the money wasn't a bribe and offers to show what it was for, and the accuser asks to see it first.",
+      "pulledBy": "The player tells their side.",
+      "writesBack": "The scene ends disclosed when the accuser accepts it."
+    },
+    {
+      "turn": "denied",
+      "what": "The player denies paying or taking anything, and the accuser asks them to show the prosecutor where the money went.",
+      "pulledBy": "The player denies it.",
+      "writesBack": "The scene ends denied, with the tie strained."
+    }
+  ],
+  "issues": ["none"]
+}
