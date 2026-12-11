@@ -155,7 +155,11 @@ export interface OfficeInput {
 
 interface CountyScheduleRow {
   readonly stateUsps: string;
-  readonly body?: { readonly termYears?: number };
+  readonly body?: {
+    readonly termYears?: number;
+    /** Whether the state's county boards are elected under party labels. */
+    readonly partisan?: "partisan" | "nonpartisan";
+  };
   readonly status: string;
   readonly citation?: string;
 }
@@ -429,6 +433,10 @@ function boardOffices(
       termYears,
       ...(townTerm && !townTerm.staggered ? { staggered: false } : {}),
       elected: true,
+      // A county board whose state's law elects it under party labels.
+      ...(level === "county" && schedule?.body?.partisan === "partisan"
+        ? { byParty: true }
+        : {}),
       districted: level === "county",
       coversTown: true,
       source: [board.citation, board.url, townTerm?.citation, townTerm?.url]
