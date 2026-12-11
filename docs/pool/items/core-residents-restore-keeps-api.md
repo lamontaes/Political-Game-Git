@@ -5,8 +5,8 @@ area: core
 kind: bug
 priority: 2
 size: S
-status: open
-claimed-by:
+status: claimed
+claimed-by: claude/residents-restore-keeps-api
 pr:
 after:
 blocked-on:
@@ -16,6 +16,7 @@ standard: 2
 model: sonnet
 effort: low
 root: none
+claimed-at: 2026-12-11T16:41:44.039Z
 ---
 
 **What.** A world restored from a snapshot (`restoreWorld`) and then run into the first day of a new month throws "Cannot read properties of undefined (reading 'state')" in `savingClaim` (src/core2/counted-money.ts:117). The call comes from renewal's monthly counted step (`countedMonth`, through `applyCountedFlows` and `countedHouseholdCash`). Seen: Santa Rita, Guam, seed 1b2c3d4e5f607182 at 596dfad5, restored on Nov 30, 2025 and run to Dec 1 (the #9548 played-file script, which undoes a talk by restoring the day's snapshot).
