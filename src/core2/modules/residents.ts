@@ -342,6 +342,9 @@ const RESIDENTS_SNAPSHOT_PART: SnapshotPart = {
     const restored: ResidentsRuntime = {
       ...saved,
       input: rebuilt.input,
+      // The api is the engine's, not the save's: a month's first day reads the
+      // counted households' cash before the day opens and sets it again.
+      api: coreAPI(core),
       moneyCache: { serial: moneySerial ?? 0 },
       retirementLevel: saved.retirementLevel ?? new Map(),
       workingAgeEnds: saved.workingAgeEnds ?? new Map(),
