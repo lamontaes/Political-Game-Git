@@ -35,3 +35,5 @@ source: CTO, Nov 17, 19:46Z on #9747: paired-performance went red on the base be
 **Files.** scripts/core2-guard/paired.mjs, scripts/core2-guard/paired.node-test.mjs
 
 **Notes.** Filed by Speed, Nov 17, on the CTO's line (19:46Z). Related, not the same: `speed-paired-guard-draws-a-different-town-every-push` (which town is measured), `golden-path-drawn-key-with-no-player-throws` (the golden-path runner's draw).
+
+Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: scripts/core2-guard/paired.mjs line 78 sets `GOLDEN_PATH_PLACE_KEY` to the drawn place, so a place with nobody to play is passed over.
