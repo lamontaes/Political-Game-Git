@@ -1,0 +1,31 @@
+{
+  "id": "an-employer-promises-to-call-a-laid-off-worker-when-the-terms-are-sent",
+  "kind": "moment",
+  "summary": "A boss promises to call a laid-off worker personally the day the employer sends the severance paperwork.",
+  "realLife": "Severance agreements arrive as paperwork, and workers over 40 get 21 days, or 45 in a group layoff, to consider the offer.",
+  "sources": [
+    "https://www.shrm.org/in/topics-tools/employment-law-compliance/what-hr-should-know-about-separation-severance-agreements",
+    "https://www.eeoc.gov/node/130190"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{employer}"],
+  "gates": ["A layoff has been decided."],
+  "weights": ["Worker's age", "Group or single layoff"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a severance-terms record with a sent date.",
+  "turns": [
+    {
+      "turn": "calls",
+      "what": "The boss calls when the paperwork goes out.",
+      "pulledBy": "A decent relationship.",
+      "writesBack": "A call and the clock starts."
+    },
+    {
+      "turn": "paperwork-only",
+      "what": "Paperwork arrives with no call.",
+      "pulledBy": "A cold employer.",
+      "writesBack": "The worker reads it alone."
+    }
+  ]
+}

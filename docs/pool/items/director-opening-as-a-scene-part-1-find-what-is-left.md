@@ -23,7 +23,7 @@ branch: pool/director-opening-as-a-scene-part-1-find-what-is-left
 
 **What.** The opening still runs on its own path in `src/director/opening-story.ts`, but nobody has listed which of its stages, casts and pictures are private and which the director already serves. This item makes that list, with file and function for each, so the two build parts can be written against it. It builds nothing.
 
-**Cause.** Design: docs/reports/opening-root-cause-2026-10-27.md. Found in code: `src/director/opening-story.ts` is 1,228 lines with its own staging and a cutaway comment near line 870, while `src/bench/data/opening-pictures.json` and `castOf` are already deleted.
+**Cause.** Design: docs/reports/opening-root-cause-2026-10-27.md. Found in code: `src/director/opening-story.ts` is 1,228 lines with its own staging and a cutaway comment near line 870, while `src/bench/data/opening-pictures.json` (removed) and `castOf` are already deleted.
 
 **Fix.** Read the opening end to end and write down, with file and function, each place the opening still stages, casts or picks a picture on its own path instead of the director's. Write the list into this item's Notes. Rewrite parts 2 and 3 from the list, or mark one dropped if nothing remains for it.
 
@@ -39,7 +39,7 @@ branch: pool/director-opening-as-a-scene-part-1-find-what-is-left
 
 **Notes.** Claimed by next for muse-8740 (Muse Spark in Muse Code, tier mid) (2026-11-11 00:05 UTC) on branch pool/director-opening-as-a-scene-part-1-find-what-is-left.
 
-Read end to end (muse-8740, Nov 11): `src/director/opening-story.ts` (1,228 lines), `src/bench/opening.ts` (42), `src/director/data/opening-story.json` (15), `src/bench/montage.ts` + `src/bench/data/opening-montage.json`, `storyScene` in `src/bench/story.ts`, `sceneNow` in `src/bench/handler.ts`, `src/bench/world.ts` build, `src/director/yearly-address.ts`, root-cause report `docs/reports/opening-root-cause-2026-10-27.md` (live path; part 2/3 Causes cite the archive path, which lands when PR #8248 merges). Cause check: the three code claims hold with drift — the file is 1,228 lines of composition (not staging); the cutaway comment is the `people` block at lines 869-876 (`level: "people"`); `opening-pictures.json`, the opening's `castOf`, `opening-sequence.ts`, `newsStory`/`townStory`, `playOpening`/`holdOpening`/`pointOut`, and `composeOpeningSpeech` are all deleted (no hits in `src/`; stage system deleted in trim dcfc8aa74c).
+Read end to end (muse-8740, Nov 11): `src/director/opening-story.ts` (1,228 lines), `src/bench/opening.ts` (42), `src/director/data/opening-story.json` (15), `src/bench/montage.ts` + `src/bench/data/opening-montage.json`, `storyScene` in `src/bench/story.ts`, `sceneNow` in `src/bench/handler.ts`, `src/bench/world.ts` build, `src/director/opening-story.ts` (`tellFederalAddress`), root-cause report `docs/reports/opening-root-cause-2026-10-27.md` (live path; part 2/3 Causes cite the archive path, which lands when PR #8248 merges). Cause check: the three code claims hold with drift — the file is 1,228 lines of composition (not staging); the cutaway comment is the `people` block at lines 869-876 (`level: "people"`); `opening-pictures.json`, the opening's `castOf`, `opening-sequence.ts`, `newsStory`/`townStory`, `playOpening`/`holdOpening`/`pointOut`, and `composeOpeningSpeech` are all deleted (no hits in `src/`; stage system deleted in trim dcfc8aa74c).
 
 What is left, private against director-served (verified in current code):
 

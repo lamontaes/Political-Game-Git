@@ -13,7 +13,7 @@
  * bribe a little smaller than another is a little more of a gift.
  *
  * This is the one engine for every kind. A kind with no row in
- * `data/arc-variants.json` plays its purpose's single arc as before. The
+ * `src/director/data/arc-variants.json` plays its purpose's single arc as before. The
  * variant's arc (state, replies, follow, again, endings) is a row of the same
  * data; the words are the scene bank's, by the variant's own purpose id, and
  * the family's pieces serve where a variant has none of its own
@@ -25,12 +25,13 @@
  * cause's day), so the tree the player sees is the tree their reply is
  * matched against.
  */
+import { historyOf } from "../core2/past";
 import { P, parameter } from "../core2/parameters";
 import { closenessBetween } from "../core2/closeness";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { outletsHere } from "../core2/modules/press";
-import { careNeedOf } from "../core2/modules/health";
-import { votesOf } from "../core2/modules/people";
+import { careNeedOf } from "../core2/care-need";
+import { votesCast } from "../core2/modules/people";
 import {
   LEADERSHIP_MODULE_ID,
   LEGISLATURE_MODULE_ID,
@@ -43,9 +44,11 @@ import { partyTie } from "../core2/modules/elections";
 import { electorateSides, scandalStoriesOf } from "../core2/modules/voting";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { directorStopgap, WORDS_STOPGAP_HITS } from "./stopgaps";
+import { stopgap, WORDS_STOPGAP_HITS } from "../core2/stopgaps";
+import { isRefusal } from "./relation-facts";
 import variantFile from "./data/arc-variants.json" with { type: "json" };
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
+import { allLeadershipPosts } from "../core2/modules/bodies-reads";
 
 interface Tagged {
   value: number;
@@ -82,6 +85,8 @@ type ReadKind =
       exceptSameFact: string;
       /** Only records whose facts hold all of these values count (a scene reply that ended a donor's ask). */
       where?: Readonly<Record<string, string>>;
+      /** Only scene replies whose move is a refusal count (relation-facts.ts isRefusal): a no, whichever ending the scene reached. */
+      refused?: boolean;
       /** `asked`: a record that names only the asked person counts (a story printed about them); the default needs both people named. */
       named?: "both" | "asked";
       /** Only records this many days old or newer count: a story from last month is open, one from years ago is not. */
@@ -227,7 +232,7 @@ type ReadKind =
       is: string;
     };
 
-interface Term {
+export interface Term {
   read: string;
   weight: number;
   /** Use one minus the read: a small bribe is a bribe that is not large. */
@@ -321,7 +326,7 @@ export function favorsGiven(
     return cast ? cast.vote === "yes" : position > P.zero;
   };
   const seen = new Set<string>();
-  return votesOf(api, askerId)
+  return votesCast(api.state as CoreState, askerId)
     .filter((row) => {
       if (
         row.date >= before ||
@@ -403,8 +408,8 @@ function fieldOf(row: unknown, path: string): number | undefined {
   return typeof at === "number" && Number.isFinite(at) ? at : undefined;
 }
 
-/** The mean of the asker's values on the facets a variant lists, between -1 and 1. */
-function pullOf(
+/** The mean of the asker's values on the facets a variant (or a card, card-facts.ts) lists, between -1 and 1. */
+export function pullOf(
   core: Readonly<CoreState>,
   askerId: PersonId,
   facets: readonly string[],
@@ -439,9 +444,10 @@ function yearOf(core: Readonly<CoreState>, personId: PersonId): number {
 
 /**
  * One read, between 0 and 1, with the record ids it came from. A record the
- * records do not hold reads as nothing (0), never as a guess.
+ * records do not hold reads as nothing (0), never as a guess. Shared with the
+ * director's board (card-facts.ts cardWeight): one grammar for every weight.
  */
-function readOf(
+export function readOf(
   core: Readonly<CoreState>,
   spec: ReadSpec,
   input: VariantInput,
@@ -548,11 +554,9 @@ function readOf(
   }
   if (spec.kind === "holds-post") {
     if (!core.modules.has(LEADERSHIP_MODULE_ID)) return P.zero;
-    const post = coreAPI(core as CoreState)
-      .moduleState(LEADERSHIP_MODULE_ID)
-      .table("posts")
-      .rows()
-      .find((row) => (row as { holderId?: string }).holderId === input.askerId);
+    const post = allLeadershipPosts(coreAPI(core as CoreState)).find(
+      (row) => (row as { holderId?: string }).holderId === input.askerId,
+    );
     if (!post) return P.zero;
     recordIds.add(post.id);
     return P.one;
@@ -623,7 +627,7 @@ function readOf(
   if (spec.kind === "town-against") {
     const billId = input.cause.facts.billId;
     const vote = billId
-      ? votesOf(coreAPI(core as CoreState), input.askedId).find(
+      ? votesCast(core as CoreState, input.askedId).find(
           (row) => row.billId === billId,
         )
       : undefined;
@@ -657,8 +661,12 @@ function readOf(
     const own = input.cause.facts[spec.exceptSameFact];
     let count = P.zero;
     for (const kind of spec.events)
-      for (const id of core.logByKind.get(kind) ?? []) {
-        const event = core.durableLog.get(id);
+      for (const earlier of historyOf(
+        core as CoreState,
+        { nation: true },
+        { kinds: [kind], from: "played" },
+      )) {
+        const event = core.durableLog.get(earlier.id);
         if (!event || event.id === input.cause.id) continue;
         if (event.date >= input.cause.date) continue;
         if (
@@ -670,6 +678,7 @@ function readOf(
           continue;
         if (own !== undefined && event.facts?.[spec.exceptSameFact] === own)
           continue;
+        if (spec.refused && !isRefusal(event.facts?.move)) continue;
         if (
           spec.within &&
           daysBetweenText(event.date, input.cause.date) > spec.within.value
@@ -749,6 +758,23 @@ export function hasArcFor(
 /** The variant that plays a family's plain arc when the family keeps its own. */
 const PLAIN_VARIANT = "plain";
 
+/** A read by its name in arc-variants.json `reads`; an unknown name is an error. */
+export function readNamed(
+  core: Readonly<CoreState>,
+  name: string,
+  input: VariantInput,
+  recordIds: Set<string>,
+): number {
+  const spec = DATA.reads[name];
+  if (!spec) throw new Error(`Unknown read: ${name}`);
+  return readOf(core, spec, input, recordIds);
+}
+
+/** Whether a read of this name exists in arc-variants.json. */
+export function readExists(name: string): boolean {
+  return !!DATA.reads[name];
+}
+
 /**
  * Which variant of the scene's purpose the records give, or null when the
  * purpose has none (it plays its one arc).
@@ -773,11 +799,11 @@ export function chooseVariant(
     variantOpen(row, input.cause.facts),
   );
   if (!open.length) return null;
-  directorStopgap("SG-STORY-arc-variant-weights", WORDS_STOPGAP_HITS);
+  stopgap("SG-STORY-arc-variant-weights", { stopgapHits: WORDS_STOPGAP_HITS });
   const recordIds = new Set<string>();
   const reads: Record<string, number> = {};
   const read = (name: string) =>
-    (reads[name] ??= readOf(core, DATA.reads[name]!, input, recordIds));
+    (reads[name] ??= readNamed(core, name, input, recordIds));
   // Every read the family names is read, whichever variants are open: the
   // scene's facts cite them (`read-...`), and a closed variant's records are
   // still true of the asker.

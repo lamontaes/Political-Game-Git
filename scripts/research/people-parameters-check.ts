@@ -28,10 +28,6 @@ import renewalJson from "../../src/core2/data/renewal/parameters.json" with { ty
 import parametersJson from "../../src/core2/data/parameters.json" with { type: "json" };
 import kinJson from "../../src/core2/data/opening-kin.json" with { type: "json" };
 import {
-  TOWN_RENT_COUNTIES,
-  TOWN_RENT_TOWNS,
-} from "../../src/core2/reference/town-rent.generated";
-import {
   censusRegionOf,
   censusRegionStates,
 } from "../../src/core2/reference/census-regions";
@@ -145,50 +141,6 @@ expectRow(
     value: gestation.fromOvulation.medianDays,
     low: gestation.fromOvulation.p25Days,
     high: gestation.fromOvulation.p75Days,
-  },
-  0,
-);
-
-// Fallback median: twice the very low limit, population-weighted over every
-// HUD area a place can read (whole counties, and New England towns where
-// HUD publishes towns instead of the county).
-const CENTS = 100;
-const perLimit = renewal["renewalMedianPerVeryLowLimit"]!.value;
-const counties = new Set<string>();
-const hudAreas: { median: number; population: number }[] = [];
-const cells = (text: string) => text.split("/").map((cell) => Number(cell));
-for (const entry of TOWN_RENT_COUNTIES.split(";")) {
-  const [county, text] = entry.split(":") as [string, string];
-  counties.add(county);
-  const row = cells(text);
-  hudAreas.push({ median: row[5]! * perLimit, population: row[7]! });
-}
-for (const entry of TOWN_RENT_TOWNS.split(";")) {
-  const split = entry.lastIndexOf(":");
-  const county = entry.slice(0, split).split("|")[0]!;
-  const text = entry.slice(split + 1);
-  if (counties.has(county) || text.split("/")[5] === "") continue;
-  const row = cells(text);
-  hudAreas.push({ median: row[5]! * perLimit, population: row[7] || 0 });
-}
-hudAreas.sort((a, b) => a.median - b.median);
-const people = hudAreas.reduce((sum, row) => sum + row.population, 0);
-function weightedQuantile(q: number): number {
-  let seen = 0;
-  for (const row of hudAreas) {
-    seen += row.population;
-    if (seen >= q * people) return row.median;
-  }
-  return hudAreas.at(-1)!.median;
-}
-expectRow(
-  renewal,
-  "renewalMedianAnnualIncomeMinor",
-  {
-    tag: "ESTIMATED",
-    value: weightedQuantile(0.5) * CENTS,
-    low: weightedQuantile(0.25) * CENTS,
-    high: weightedQuantile(0.75) * CENTS,
   },
   0,
 );

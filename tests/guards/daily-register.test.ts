@@ -5,14 +5,16 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
-import { officeActKits } from "../../src/core2/office-day-registry";
 import { worldRecords } from "../../src/core2/snapshot";
+import { coreAPI } from "../../src/core2/state";
+import { ensureReachA } from "../../src/core2/law-reach/group-a-records";
+import { reachTable } from "../../src/core2/law-reach/group-b-store";
 import baseline from "./daily-register-baseline.json";
 
 /**
  * Not everything every day, and summaries are automatic (owner, Nov 10;
  * .agents/rules/cadence-and-summaries.md). Every daily step an engine runs
- * (a module's or an office kit's onDay or onAfterDay) and every table a world
+ * (a module's onDay or onAfterDay) and every table a world
  * keeps (each core field, module table and world part, as dev mode's records
  * proof sees them) has a line in docs/design/daily-register.md. A daily step,
  * or a table of kind `grows`, is approved by name by the coordinator or the
@@ -60,14 +62,19 @@ describe("the daily register", () => {
     placeKey: place.key,
   });
   const core = world.core;
+  // The law reach engines register the first time one of their laws acts in
+  // a world, and since each world's laws are its own (Dec 9, 2026) a drawn
+  // world may open with neither: their steps and tables are the game's all
+  // the same, so the guard registers them before it reads what is there.
+  ensureReachA(coreAPI(core));
+  reachTable(coreAPI(core), "people");
   const steps: string[] = [];
   for (const module of core.modules.values()) {
     if (module.onDay) steps.push(`${module.id}.onDay`);
     if (module.onAfterDay) steps.push(`${module.id}.onAfterDay`);
-  }
-  for (const kit of officeActKits()) {
-    if (kit.onDay) steps.push(`office-kit:${kit.id}.onDay`);
-    if (kit.onAfterDay) steps.push(`office-kit:${kit.id}.onAfterDay`);
+    // A level's steps inside the office day's day run by the office day.
+    if (module.onOfficeDay) steps.push(`${module.id}.onOfficeDay`);
+    if (module.onOfficeAfterDay) steps.push(`${module.id}.onOfficeAfterDay`);
   }
   const records = worldRecords(core);
   const tables = [

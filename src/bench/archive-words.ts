@@ -1,7 +1,9 @@
 import type { EntityId } from "../core2/kernel/brands";
+import { hasOutline, tell } from "../english/outline-planner";
 import { spokenDate } from "../core2/kernel/dates";
 import {
   followersOf,
+  setFollow,
   outletsHere,
   townOutlet,
   type OutletRow,
@@ -248,6 +250,36 @@ export function followsAnyOutlet(core: CoreState, personId: string): boolean {
   );
 }
 
+/**
+ * The press outlets a player can follow, each with whether they do: the
+ * press engine's followersOf, so News's Follow control and the paper the
+ * household reads are the one record.
+ */
+export function followChoices(
+  core: CoreState,
+  personId: string,
+): { id: string; follows: boolean }[] {
+  const api = coreAPI(core);
+  return outletsHere(api).map((row) => ({
+    id: row.organizationId,
+    follows: followersOf(api, row.id).includes(personId),
+  }));
+}
+
+/** The player follows an outlet, or stops (the press engine's setFollow). */
+export function followOutlet(
+  core: CoreState,
+  personId: string,
+  organizationId: string,
+  follows: boolean,
+): boolean {
+  const api = coreAPI(core);
+  const row = outletsHere(api).find((o) => o.organizationId === organizationId);
+  if (!row || !core.people.has(personId as EntityId)) return false;
+  setFollow(api, personId, row.id, follows);
+  return true;
+}
+
 type StoryFact = { text: string; sourceRecordIds: EntityId[] };
 
 /** One story worded by the English engine from its record's facts. */
@@ -274,6 +306,38 @@ function worded(
       sourceRecordIds: row.sourceRecordIds,
     })),
   };
+  // A kind with an outline row is told through the one outline planner: a
+  // headline, then a lede and a body (the Story lead, Nov 24; owner, Nov 23,
+  // P45: "These aren't stories").
+  if (hasOutline(`news-${kind}`)) {
+    const tellAs = (outline: string) =>
+      tell({
+        kind: outline,
+        facts,
+        momentKey: `archive-news:${storyId}`,
+        worldSeed: core.seed,
+        sourceRecordIds: [storyId as EntityId],
+        knower: speaker as EntityId,
+      });
+    const head = tellAs(`news-${kind}-headline`);
+    const body = tellAs(`news-${kind}`);
+    if (!head || !body) return null;
+    const lede = body.sentences[0]!.text;
+    return {
+      headline: head.paragraphs.join(" "),
+      lede,
+      ...(body.sentences.length > 1
+        ? { paragraphs: [...body.paragraphs] }
+        : {}),
+      sourceRecordIds: [
+        ...new Set(
+          [...head.sentences, ...body.sentences].flatMap(
+            (row) => row.sourceRecordIds,
+          ),
+        ),
+      ],
+    };
+  }
   const composed = composeNewsStory(packet, kind, turn);
   if (!composed.headline && !composed.lede) return null;
   // A headline or sentence opens with a capital, whatever fact starts it.
@@ -323,7 +387,27 @@ export function wordOwnResult(
         }
       : {}),
   };
-  const story = worded(core, record.id, "election", personId, facts);
+  // A win is told as the paper tells the same count (printed-words'
+  // election story): the votes to the runner-up, the seats of an at-large
+  // race and who took them, all read from the count's own record. The
+  // hand-built facts above (name, office, opponent) are what a loss keeps
+  // and what a count the paper cannot read falls back to.
+  const told = race.won
+    ? printedFacts(core, {
+        id: `own:${record.id}`,
+        kind: "press.printed",
+        date: core.date,
+        facts: {
+          sourceRecordId: record.id,
+          winnerId: personId,
+          subjectId: personId,
+        },
+      })
+    : null;
+  const story =
+    (told &&
+      worded(core, record.id, told.kind, personId, told.facts, told.turn)) ||
+    worded(core, record.id, "election", personId, facts);
   return (
     story && {
       id: record.id,

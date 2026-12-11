@@ -15,9 +15,10 @@
  * Counting is by batch and row: folding the same files again changes
  * nothing. After a fold, run `npm run words:rules` (scripts/words/run-rules.ts):
  * those two commands are the whole update. The first records what he graded;
- * the second runs every rule he has given over every line and writes the list
- * of lines the game does not play (data/english/pulled.json). There is no
- * map, reach table or odds file to rebuild: a line plays or it does not.
+ * the second runs every rule he has given over every line and fails while a
+ * line he graded bad, or one that breaks an enforced rule, is still in a bank
+ * (owner, Dec 2: "No, don't block. Remove. Change."). Nothing is filtered at
+ * play time: a line he failed is deleted from its bank or changed in place.
  *
  * A development tool. It never words anything.
  */
@@ -31,7 +32,7 @@ import type {
 import { readBankPieces } from "../words/run-rules";
 import {
   type AxisGradeCounts,
-  heldByGrades,
+  gradedBad,
   type OwnerGrade,
   type PartGradeCounts,
   type PartGradeLedger,
@@ -41,11 +42,11 @@ import {
 export const VOICE_VERDICT = 0.25;
 
 export const BATCH_DIR = "data/english/batches";
-export const GRADE_DIR = "data/english/grades";
+const GRADE_DIR = "data/english/grades";
 export const LEDGER_FILE = "data/english/part-grades.json";
 
 /** A variant a multi-axis batch shows beside a line, differing on one axis. */
-export interface BatchFileVariant {
+interface BatchFileVariant {
   /** Its number on the page, from 1. */
   readonly n: number;
   readonly axis: string;
@@ -53,7 +54,7 @@ export interface BatchFileVariant {
 }
 
 /** One line of a bench item with the features the calibration table folds. */
-export interface BatchFileLine {
+interface BatchFileLine {
   /** Its number in the item, from 1. */
   readonly n: number;
   readonly parts: readonly string[];
@@ -69,7 +70,7 @@ export interface BatchFileLine {
   readonly lie?: boolean;
 }
 
-export interface BatchFileItem {
+interface BatchFileItem {
   readonly i: number;
   readonly parts: readonly string[];
   /** A bench item's lines, each graded on its own. */
@@ -84,7 +85,7 @@ export interface BatchFile {
   readonly items: readonly BatchFileItem[];
 }
 
-export interface GradeFileRow {
+interface GradeFileRow {
   readonly i?: number;
   readonly n?: number;
   readonly grade?: string;
@@ -102,7 +103,7 @@ export interface GradeFileRow {
   readonly parts?: readonly string[];
 }
 
-export interface GradeFile {
+interface GradeFile {
   readonly batch?: string;
   readonly grades?: readonly GradeFileRow[];
   readonly items?: readonly GradeFileRow[];
@@ -139,7 +140,7 @@ function rowsOf(grades: unknown): readonly GradeFileRow[] {
   );
 }
 
-export function ownerGrade(row: GradeFileRow, where: string): OwnerGrade {
+function ownerGrade(row: GradeFileRow, where: string): OwnerGrade {
   const word = (row.grade ?? row.verdict ?? "").trim().toLowerCase();
   const grade = GRADE_WORDS[word];
   if (grade) return grade;
@@ -217,7 +218,7 @@ function foldAxes(
 }
 
 /** A grade in the bench shape: numeric axes on one line of an item. */
-export function isBenchGrade(row: GradeFileRow): boolean {
+function isBenchGrade(row: GradeFileRow): boolean {
   return (
     row.axes !== undefined &&
     Object.values(row.axes).some((value) => typeof value === "number")
@@ -288,7 +289,7 @@ export function foldGrades(graded: readonly GradedBatch[]): PartGradeLedger {
   return { schema: "english-part-grades/1", batches, parts: sorted };
 }
 
-export const CALIBRATION_FILE = "data/english/calibration.json";
+const CALIBRATION_FILE = "data/english/calibration.json";
 
 const addRunning = (
   table: Record<string, RunningGrade>,
@@ -314,7 +315,7 @@ const clamp = (value: number, low: number, high: number) =>
  * naturalness moves the move pair. Pure; returns a new table. Weights only,
  * and none of them is a grade of a line.
  */
-export function foldCalibration(
+function foldCalibration(
   graded: readonly GradedBatch[],
   base: CalibrationTable,
 ): CalibrationTable {
@@ -419,14 +420,14 @@ export function foldCalibration(
   return { ...base, folded, traits, registers, movePairs };
 }
 
-export const COVERAGE_FILE = "data/english/coverage.json";
+const COVERAGE_FILE = "data/english/coverage.json";
 
 /** How many graded items each axis has in each kind of text (CTO 2:23 p.m. Oct 8). */
 export type GradedCoverage = Readonly<
   Record<string, Readonly<Record<string, number>>>
 >;
 
-export interface CoverageBatchItem extends BatchFileItem {
+interface CoverageBatchItem extends BatchFileItem {
   readonly axis?: string;
   readonly kind?: string;
 }
@@ -508,7 +509,7 @@ export function sumGradedCoverage(
  * ledger (`withVoiceGrades`); the ledger's fold of whole-line grades leaves
  * the file alone.
  */
-export function isSpanGradeFile(path: string): boolean {
+function isSpanGradeFile(path: string): boolean {
   const rows = rowsOf(JSON.parse(readFileSync(path, "utf8")));
   return (
     rows.length > 0 &&
@@ -812,20 +813,19 @@ function main() {
   writeFileSync(LEDGER_FILE, `${JSON.stringify(ledger, null, 2)}\n`);
   // A committed data file, written in the repository's JSON style.
   execSync(`npx prettier --write ${LEDGER_FILE}`, { stdio: "ignore" });
-  const held = Object.keys(ledger.parts).filter((key) =>
-    heldByGrades(key, ledger),
+  const failed = Object.keys(ledger.parts).filter((key) =>
+    gradedBad(key, ledger),
   );
   console.log(
-    `Wrote ${LEDGER_FILE}: ${ledger.batches.length} graded batches, ${Object.keys(ledger.parts).length} parts graded, ${held.length} held back.`,
+    `Wrote ${LEDGER_FILE}: ${ledger.batches.length} graded batches, ${Object.keys(ledger.parts).length} parts graded, ${failed.length} he failed.`,
   );
-  // The ledger and the rules are the only gates: a bank part plays unless the
-  // grades hold it or a rule pulled it (`npm run words:rules`).
+  // The ledger records what he said; it filters nothing. A line he failed is
+  // his bank writer's to delete or change, and the build fails while one is
+  // left in (`npm run words:rules`).
   const pieces = readBankPieces();
-  const heldInBanks = pieces.filter((piece) =>
-    heldByGrades(piece.key, ledger),
-  ).length;
+  const stillIn = pieces.filter((piece) => gradedBad(piece.key, ledger));
   console.log(
-    `Banks in ${PARTS_DIR}: ${pieces.length - heldInBanks} parts play, ${heldInBanks} held by the grades. Now run: npm run words:rules`,
+    `Banks in ${PARTS_DIR}: ${pieces.length} parts.${stillIn.length ? ` ${stillIn.length} he failed are still in a bank and fail the build: delete or change ${stillIn.map((piece) => piece.key).join(", ")}.` : ""} Now run: npm run words:rules`,
   );
 }
 

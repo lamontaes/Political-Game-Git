@@ -27,9 +27,8 @@ import {
   leanOf,
   memberKey,
   members,
-  registerCommitteeRosterProvider,
 } from "./legislature";
-import { partySide } from "../appointments";
+import { partySide } from "./offices";
 import {
   COMMITTEES,
   committeeTopics,
@@ -50,7 +49,8 @@ type Template =
   | "state-senate"
   | "unicameral"
   | "council-manager"
-  | "mayor-council";
+  | "mayor-council"
+  | "county-board";
 
 interface Post {
   readonly key: string;
@@ -138,17 +138,15 @@ export const LEADERSHIP_MODULE: CoreModule = {
       choices: {},
     },
   },
+  // The legislature seats a committee from the roster leadership kept.
+  committeeRoster: (api, chamber, committee) =>
+    committeeRoster(api, chamber, committee),
 };
 
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(LEADERSHIP_MODULE_ID).table(name);
 
 export function openLeadership(core: CoreState): void {
-  registerCommitteeRosterProvider((api, chamber, committee) =>
-    api.state.modules.has(LEADERSHIP_MODULE_ID)
-      ? committeeRoster(api, chamber, committee)
-      : null,
-  );
   if (!core.modules.has(LEADERSHIP_MODULE_ID))
     registerModule(core, LEADERSHIP_MODULE);
   void coreAPI(core);
@@ -180,9 +178,14 @@ function templateOf(api: CoreAPI, chamber: string): Template {
   if (office?.kind === "legislature-unicameral") return "unicameral";
   if (office?.kind === "legislature-upper") return "state-senate";
   if (office?.kind?.startsWith("legislature-")) return "state-house";
+  // A county or township board elects its own chair (A.R.S. § 11-216, read
+  // for every state until each state's statute is read). Where the county's
+  // executive chairs the body (a county judge, a county mayor), the board
+  // still elects one (stopgap SG-GOV-board-chair-beside-presiding-executive).
+  if (office?.kind === "county-board" || office?.kind === "township-board")
+    return "county-board";
   // A council beside an elected mayor organizes under its mayor; otherwise
-  // (and for county and township boards, an estimate) as a council-manager
-  // body elects its own president.
+  // as a council-manager body elects its own president.
   const mayor = (
     api
       .moduleState(OFFICES_MODULE_ID)
@@ -652,6 +655,7 @@ function assigner(
     holder("speaker") ??
     holder("president-pro-tempore") ??
     holder("council-president") ??
+    holder("chair") ??
     holder("mayor-pro-tem");
   const lead =
     authority === "speaker" ||
@@ -729,14 +733,14 @@ function assignCommittees(
     seatedAlready: ReadonlySet<string>,
   ): TermRow[] => {
     const authority = authorityId ? byKey.get(authorityId) : undefined;
+    // A member under the usual load is seated first. A side with fewer members than seats left (a
+    // narrow Senate's majority, one seat each across nine committees) then seats members past it, so
+    // the party ratio the chamber's rule gives a committee holds in every committee, the last too.
     const chosen = pool
-      .filter(
-        (t) =>
-          !seatedAlready.has(memberKey(t)) &&
-          (load.get(memberKey(t)) ?? 0) < cap,
-      )
+      .filter((t) => !seatedAlready.has(memberKey(t)))
       .map((t) => ({
         t,
+        over: (load.get(memberKey(t)) ?? 0) >= cap ? 1 : 0,
         r:
           (authority ? rating(api, authority, t, partisan) : 0) +
           campaignParameter("committeeInterestWeight") *
@@ -744,6 +748,10 @@ function assignCommittees(
       }))
       .sort(
         (a, b) =>
+          a.over - b.over ||
+          (a.over
+            ? (load.get(memberKey(a.t)) ?? 0) - (load.get(memberKey(b.t)) ?? 0)
+            : 0) ||
           b.r - a.r ||
           yearsServed(b.t, api.state.date) - yearsServed(a.t, api.state.date) ||
           memberKey(a.t).localeCompare(memberKey(b.t)),
@@ -860,6 +868,29 @@ export function committeeRoster(
 }
 
 /**
+ * The committees of a chamber a member sits on, in the committees' order, and
+ * whether they chair each: the same rows `committeeRoster` returns for each
+ * committee, with the chamber organized once for all of them.
+ */
+export function committeeSeatsOf(
+  api: CoreAPI,
+  body: string,
+  memberId: string,
+): readonly { committee: string; chair: boolean }[] {
+  const chamber = chamberOf(api, body);
+  organize(api, chamber);
+  const rows = table(api, "committees");
+  const out: { committee: string; chair: boolean }[] = [];
+  for (const committee of COMMITTEES) {
+    const row = rows.get(`${chamber}:${committee}`) as unknown as
+      CommitteeRow | undefined;
+    if (row?.memberIds.includes(memberId))
+      out.push({ committee, chair: row.chairId === memberId });
+  }
+  return out;
+}
+
+/**
  * A chamber's committees as leadership last seated them, without seating them
  * again: read by the sitting reader (`office-day-state.ts` ROOMS), which
  * leadership's own elections read through closeness, so organizing from it
@@ -915,6 +946,7 @@ export function presidingOfficer(api: CoreAPI, chamber: string): string | null {
     leaderOf(api, chamber, "speaker") ??
     leaderOf(api, chamber, "president-pro-tempore") ??
     leaderOf(api, chamber, "council-president") ??
+    leaderOf(api, chamber, "chair") ??
     leaderOf(api, chamber, "mayor-pro-tem")
   );
 }

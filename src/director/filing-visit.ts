@@ -19,11 +19,15 @@ import { applyCoreEvent } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import {
   composeSceneTalk,
+  replyRecordEnding,
+  saysAttributively,
+  shortAfterSaid,
   type PurposeType,
   type TreeNode,
 } from "./scene-talk";
 import { spoken, spokenDate, spokenWhen, stateInSentence } from "./words";
 import {
+  pieceText,
   wordSceneMove,
   type Fact,
   type SceneTalkStep,
@@ -70,6 +74,8 @@ export interface FilingContest {
     first?: { name: string; recordId: string; filedOn?: string };
     recordIds: readonly string[];
   };
+  /** The signatures the law's petition asks of a candidate here (zero where it asks none), from the elections engine. */
+  signatures?: number;
   sourceIds: readonly string[];
 }
 /** GOV's `FilingRequirements`. */
@@ -84,6 +90,8 @@ export interface FilingCheck {
   required: string;
   actual: string;
   source: string;
+  /** Which side of the filing window today is on, where the rule is the window (GOV's check). */
+  window?: "before-open" | "after-close";
 }
 
 export type FilingAction =
@@ -341,6 +349,9 @@ export function pickContest(
     const line = visitLine(core, visit, "clerk", `rule-${check.rule}`, {
       ...facts,
       required: { text: required, sourceRecordIds: ids },
+      ...(check.window
+        ? { [check.window]: { text: "yes", sourceRecordIds: ids } }
+        : {}),
       // Where the records put them is never said as a place: the player never
       // lives in another town (nothing moves them), so the clerk says "somewhere else".
       ...(check.rule === "residency"
@@ -478,7 +489,7 @@ function followReply(
   if (next?.end?.close) visit.lines.push(clerkSaid(next.end.close));
   const path = [...visit.picked!.path, index];
   visit.picked = { ...visit.picked!, path };
-  recordReply(core, visit, reply.line, path, next?.end?.ending, filingId);
+  recordReply(core, visit, reply.line, path, next, filingId);
   visit.choices = [];
   if (next && !next.end) offerReplies(visit, next);
   return visit;
@@ -488,11 +499,14 @@ function followReply(
 function recordReply(
   core: Readonly<CoreState>,
   visit: FilingVisit,
-  line: { move: string; text: string },
+  line: { move: string; text: string; beat?: string },
   path: readonly number[],
-  ending?: { id: string; keeps: string },
+  reached: TreeNode | null | undefined,
   filingId?: string,
 ): void {
+  // What the reply's record carries: the purpose's ending where it settled
+  // here, what a beat left where one ends here (scene-talk.ts).
+  const { ending, beat } = replyRecordEnding(reached);
   const contestId = visit.picked!.contestId;
   const player = core.people.get(visit.playerId);
   if (!player || !visit.clerkId) return;
@@ -507,10 +521,18 @@ function recordReply(
     facts: {
       typeKey: FILING_CLERK.key,
       causeId: contestId,
-      move: line.move,
+      ...(line.beat ? { beatMove: line.move } : { move: line.move }),
       line: line.text,
       ...(filingId ? { filingId } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      ...(beat
+        ? {
+            beat: beat.move,
+            leaves: beat.leaves,
+            beatTaken: beat.taken ? "yes" : "no",
+          }
+        : {}),
+      ...(line.beat ? { inBeat: line.beat } : {}),
     },
     source: {
       tag: "SOURCED",
@@ -672,28 +694,46 @@ function visitLine(
 ): { text: string; sourceRecordIds: readonly string[] } | null {
   const speakerId =
     speaker === "clerk" ? (visit.clerkId ?? visit.playerId) : visit.playerId;
-  const worded = wordSceneMove({
-    move: {
-      step,
-      move,
-      role:
-        step === "narrate"
-          ? "narrator"
-          : speaker === "clerk"
-            ? "asker"
-            : "asked",
-      purpose: "filing-clerk",
-      key: "routine",
-      ...(after ? { after } : {}),
-    },
+  // An office or seat said in full at the counter is said short after
+  // (scene-talk.ts shortAfterSaid), unless the piece names something longer
+  // with it ("the {seat} race").
+  const short = shortAfterSaid(
     facts,
-    seed: core.seed,
-    speakerId,
-    traits:
-      step === "narrate" ? {} : (core.people.get(speakerId)?.traits ?? {}),
-    momentKey,
-    said,
-  });
+    visit.lines.map((line) => line.text),
+  );
+  const wordWith = (known: Readonly<Record<string, Fact>>) =>
+    wordSceneMove({
+      move: {
+        step,
+        move,
+        role:
+          step === "narrate"
+            ? "narrator"
+            : speaker === "clerk"
+              ? "asker"
+              : "asked",
+        purpose: "filing-clerk",
+        key: "routine",
+        ...(after ? { after } : {}),
+      },
+      facts: known,
+      seed: core.seed,
+      speakerId,
+      traits:
+        step === "narrate" ? {} : (core.people.get(speakerId)?.traits ?? {}),
+      momentKey,
+      said,
+    });
+  let worded = wordWith(short);
+  if (
+    short !== facts &&
+    worded &&
+    "pieceKey" in worded &&
+    [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
+      saysAttributively(pieceText(key), short, facts),
+    )
+  )
+    worded = wordWith(facts);
   if (!worded || !("text" in worded)) return null;
   said.add(worded.pieceKey);
   return {
@@ -763,6 +803,16 @@ function raceFacts(
       };
   } else if (filed)
     facts["none-filed"] = { text: "yes", sourceRecordIds: [contest.id] };
+  // The petition the law asks of a candidate here: the count, or that it asks
+  // none (the clerk takes the filing at the counter).
+  if (contest.signatures !== undefined) {
+    if (contest.signatures > zero)
+      facts.signatures = {
+        text: String(contest.signatures),
+        sourceRecordIds: ids,
+      };
+    else facts["no-signatures"] = { text: "yes", sourceRecordIds: ids };
+  }
   return facts;
 }
 

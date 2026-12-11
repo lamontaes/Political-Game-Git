@@ -15,7 +15,7 @@ Each was one or two presses from the opening. Each would have been the first thi
 
 ## The walks
 
-They live in `scripts/play-walks/` and share `scripts/play-walks/lib.mjs`. Each takes a folder for its pictures and log, starts a new life through the one helper every browser check uses (`src/bench/start-life.mjs`), and prints the log at the end.
+They live in `scripts/play-walks/` and share `scripts/play-walks/lib.mjs`. Each takes a folder for its pictures and log, starts a new life through the one helper every browser check uses (`tests/support/start-life.mjs`), and prints the log at the end.
 
 | Walk           | What it plays                                                                                                                                                                                      | Run                                                     |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -38,7 +38,22 @@ A new life starts at 18 only; a walk never starts one at another age (Account le
 
 One bench and one walk at a time. A walk takes two to five minutes, most of it the world being built.
 
-Pictures and `lines.md` files copied into `docs/seen/` for a pull request go through prettier before the commit (`npx prettier --write docs/seen/<folder>/`): the walk writes `lines.md` unformatted, and CI's `repository` check runs prettier on every changed file (Nov 13: #8987 and #8957 failed on six and three `lines.md` files).
+A walk's pictures and `lines.md` stay out of Git: keep them under the ignored `test-results/proof/<item>/` and attach them to the pull request body or a comment, or link the PR's CI artifact (`AGENTS.md`, first line).
+
+## Playing scenes from a script, without the bench (Nov 15)
+
+A scene page for the owner (every scene, every reply, every wording) is played in a node script on the game's own functions, not through the browser. Learned building the owner's Scenes page at Salado, Texas:
+
+- **Run the player's own clock, not `advanceCore`.** The director reads a day's circumstance records (doors knocked, new coworkers, a school year's end) only for the person the player clock controls (`isExplicitlyControlledPersonV1`, `src/director/ledger.ts`). A campaign driven by `advanceCore` knocked doors on forty days and staged no door scene; on `advancePlayerV1` and `resumePlayerV1` the same race staged them.
+- **A stop must be answered, or the clock never moves.** Answer a scene that stops the day the way the character leans (the trait-led reply, `line.chosen`, through `replyInScene`), and leave a held meeting, desk or session day to the character with `leaveHoldsToCharacter` (`src/bench/office.ts`), as the bench's own control does.
+- **The Advanced start reaches in-office scenes in one run.** `officeholders(core)` (`src/bench/officeholders.ts`) gives the play-as people. A year as a council member staged constituent stops, office hours, floor debates, press interviews, vote asks and lobby scenes. A year as mayor added desk visits, doors, filing and budget cuts, because the character ran again.
+- **Bring a rare scene about through the game's own writers, never a hand-made moment.** Swearing in: `seatWinner` (`src/core2/modules/offices.ts`), the writer the count calls. A bribe to the player: dev mode's `forceBribe` with `answer` set, which makes the offer; the player's answer stays pending for the scene. The scandal: the player takes it through `replyInScene`, then the offerer, who knows, leaks it with `leakToReporter` (`src/core2/modules/press.ts`); the reporter and the outlet still decide whether it runs.
+- **A talk box changes the world as it goes.** To follow every reply, build the world again from the same seed and replay the path to that point; a reply followed in the same world reads what the last path left.
+- **Other wordings depend on the reply before them.** Which answers may follow is judged per pair of pieces (`src/english/reply-follows.ts`). When you list every wording at a spot, list the ones after each wording of the reply before it (`wordSceneMove` with `afterPiece`), or the page pairs lines the game never would. A pair the game itself allows is the game's fault, not the page's: "Off the record? Fine." followed by "Can I quote you on that?" is allowed today.
+- **Keep scene numbers stable across builds.** The owner quotes them aloud. A replayed scene keeps its number when its date, kind, cause record and the person who brings it match the last build. A new scene is numbered after the last one. A number whose scene the build no longer plays is retired and listed, never reused: on Nov 15 the same news story was brought up on the same day by a different person, and reusing O27 would have sent the owner's notes to the wrong scene.
+- **A page of every wording outgrows an artifact.** With traits, piece keys and wordings per reply on every line, 178 scenes came to 37 MB, against a 16 MB limit. Keep the calibration fields in the run files and publish only what the page plays (7 MB).
+- **Say which scenes the script answers when you report counts.** A scene the script leaves unanswered can come back: on Nov 15 a campaign that never answered endorsement asks showed 39 of them (84 on the build before), four candidates asking seven times each. Report the count with "left unanswered" so the owner of the scene can tell a flood from a script that never says no.
+- **Line numbers move when the wording pick changes; scene numbers need not.** A change to how the engine picks a wording (Nov 15, the stable pick read as a fraction, not a remainder) changes which line plays and how long a talk runs, so the numbers after the first changed line shift. A reader's stamp or the owner's grade holds for a line's words and pieces, never its number alone.
 
 ## What to read for
 
@@ -99,4 +114,4 @@ A new life offers no Call on day 1: calls need weeks of play, and the card's tie
 
 - **A talk's opening subject is on `talk.last.subject.kind`, not on the line's kind.** Before calling a talk reachable or unreachable, read the holds in conversation.ts (rule 52 asks "Where are you from?" only of two people from different places). A played town's people all live in it; the only full people living elsewhere are officials, and no screen puts a player in a talk with them.
 - **Stage a layoff with `layOffWorker(api, jobId)` (jobs.ts) and a closure with `closeBusinessByChoice`.** The closure moves the town's own rate more than the layoff (Marion OR: 1.6, 2.5, 3.3 percent), so the same town can read differently. Vitest sets the env var MODE; name your own switch something else.
-- **A walk waits for the box to change after a press.** A walk that rereads the talk box on a timer and presses the first reply again while the first answer is in flight sends the turn before and the bench refuses it ("Not an offered line: 1:yes", the Journal walk at New Haven, Vermont). `playTalk` in scripts/play-walks/lib.mjs waits until the box differs or closes; a double press in the real page is checked by src/bench/talk-double-press.browser.mjs (by hand).
+- **A walk waits for the box to change after a press.** A walk that rereads the talk box on a timer and presses the first reply again while the first answer is in flight sends the turn before and the bench refuses it ("Not an offered line: 1:yes", the Journal walk at New Haven, Vermont). `playTalk` in scripts/play-walks/lib.mjs waits until the box differs or closes; a double press in the real page is checked by tests/src/bench/talk-double-press.browser.mjs (by hand).

@@ -16,7 +16,6 @@
  */
 import { ageInYears } from "../kernel/dates";
 import { townLean } from "./campaigns";
-import measuresData from "../data/elections/ballot-measures.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import {
   decisionLean,
@@ -32,9 +31,12 @@ import { keptStateRightShare } from "../place-leans";
 import { viewOn } from "./views";
 import { enactLaw, lawChain } from "./laws";
 import { turnoutOn, VOTING_MODULE_ID } from "./voting";
-import { stateActEffectiveDate } from "../state-effective-date";
-
-export const BALLOT_MEASURES_MODULE_ID = "core2-ballot-measures-v1";
+import { stateActEffectiveDate } from "./laws";
+import { BALLOT_MEASURES_MODULE_ID, table } from "./ballot-measures-reads";
+export {
+  BALLOT_MEASURES_MODULE_ID,
+  measureVoteOf,
+} from "./ballot-measures-reads";
 
 export interface MeasureRow {
   readonly id: string;
@@ -81,39 +83,19 @@ export const BALLOT_MEASURES_MODULE: CoreModule = {
   onCalendarWork: (api, work) => countMeasure(api, work),
 };
 
-/** Register the module and put the state's real upcoming measures on its ballot. */
+/**
+ * Register the module. A measure on a ballot is counted where it stands: the
+ * town's own state with the town's people, another state by its lean bands
+ * alone (the rest-of-the-state count below), as a result. The ballot holds
+ * only what the world's own government and petitions put there.
+ */
 export function openBallotMeasures(core: CoreState): void {
   if (!core.modules.has(BALLOT_MEASURES_MODULE_ID))
     registerModule(core, BALLOT_MEASURES_MODULE);
   const api = coreAPI(core);
-  // Every state's real measures go on its ballot: the town's own state is
-  // counted with the town's people; another state is counted by its lean
-  // bands alone (the rest-of-the-state count below), as a result.
-  for (const m of realMeasures)
-    if (m.electionDate > core.date && !table(api, "measures").get(m.id))
-      putOnBallot(api, {
-        id: m.id,
-        stateKey: m.stateKey,
-        title: m.title,
-        kind: m.kind,
-        question: m.question,
-        yesMeans: m.yesMeans,
-        electionDate: m.electionDate,
-        passShare: m.passShare,
-        passRule: m.passRule,
-        enactsOnApproval: m.enactsOnApproval,
-        source: m.source,
-      });
+  // stopgapId: SG-GOV-century-ballot-measures
+  api.stopgap("SG-GOV-century-ballot-measures");
 }
-
-const realMeasures = (
-  measuresData as unknown as {
-    measures: (Omit<MeasureRow, "status"> & { matchNote: string | null })[];
-  }
-).measures;
-
-const table = (api: CoreAPI, name: string) =>
-  api.moduleState(BALLOT_MEASURES_MODULE_ID).table(name);
 
 /** Put a measure on the state's ballot for its election day. */
 export function putOnBallot(
@@ -334,17 +316,6 @@ export function measureResult(
   return (
     (table(api, "results").get(`measure-result:${measureId}`) as unknown as
       MeasureResult | undefined) ?? null
-  );
-}
-
-/** One voter's measure vote and its reasons. */
-export function measureVoteOf(
-  api: CoreAPI,
-  measureId: string,
-  personId: string,
-) {
-  return (
-    table(api, "votes").get(`measure-vote:${measureId}:${personId}`) ?? null
   );
 }
 

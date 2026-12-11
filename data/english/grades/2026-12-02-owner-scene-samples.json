@@ -1,0 +1,49 @@
+{
+  "batch": "2026-12-02-owner-scene-samples",
+  "note": "Four lines from the open Story PRs (#11171, #11238, #11187, #11214) the owner graded on Dec 2, 2026, verbatim, the calibration examples for the makes-sense judge and the ring's grades (CTO, #10703, 15:16 UTC). The CTO's reading: a person is named by who they are to the speaker, a speaker is clear the first time they talk, and a policy is said by what it does, never its catalog label.",
+  "grades": [
+    {
+      "i": 0,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, playing samples of the open Story PRs), recorded by the CTO on #10703 at 15:16 UTC",
+      "line": "Maybe you tell one small story about Sam Ortiz, and let the room supply the rest.",
+      "note": "It would be about Sam or Mr. Ortiz or Senator Ortiz or whatever, and let the room supply the rest? No. First of all, who's saying that? And let the room supply the rest? That's not how people talk.",
+      "parts": [
+        "scene-talk.continue-suggest.funeral-cause-maybe-you-tell-one-small-story-about-deceased-and-let-the-room-supply-the-rest"
+      ]
+    },
+    {
+      "i": 1,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, playing samples of the open Story PRs), recorded by the CTO on #10703 at 15:16 UTC",
+      "line": "After 8 months, I need one thing from you. Don't make me earn this room twice.",
+      "note": "That entire thing sucks. I don't even understand what that's supposed to mean.",
+      "parts": [
+        "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice"
+      ]
+    },
+    {
+      "i": 2,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, playing samples of the open Story PRs), recorded by the CTO on #10703 at 15:16 UTC",
+      "line": "I came hoping you'd say something closer to my side on right to work. Was it ever open for people in Washington? Or was it settled before you walked in?",
+      "note": "Again, just saying right to work or whatever. Like, that's not how people talk. I get what it's trying to say, but that doesn't make any sense.",
+      "parts": [
+        "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop"
+      ]
+    },
+    {
+      "i": 3,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, playing samples of the open Story PRs), recorded by the CTO on #10703 at 15:16 UTC",
+      "line": "I'd rather have lost by 80 votes with you than won without you.",
+      "note": "That one's fine.",
+      "parts": [],
+      "pendingPart": {
+        "key": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
+        "pr": 11214,
+        "why": "The piece is in open PR #11214, not yet on main; it moves to parts when #11214 merges (tests/guards/english/liked-lines-stay.test.ts reads main's banks)."
+      }
+    }
+  ]
+}

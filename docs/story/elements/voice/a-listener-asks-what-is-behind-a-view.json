@@ -1,0 +1,37 @@
+{
+  "id": "a-listener-asks-what-is-behind-a-view",
+  "kind": "voice",
+  "summary": "A listener asks what in {place} or in the person's own life lies behind their stand, and the answer is a story, not a claim.",
+  "realLife": "Deep canvassers are trained to ask sensitive questions, listen with real interest and ask more, and to invite a voter to recall a time they were treated unfairly and how it felt. A Berkeley summary of Kalla and Broockman's field studies found that the two-way exchange of personal stories shifted views for at least three months.",
+  "sources": [
+    "https://news.berkeley.edu/2020/06/26/want-to-persuade-an-opponent-try-listening-berkeley-scholar-says/"
+  ],
+  "fits": ["campaign", "home", "journal", "work-community"],
+  "slots": ["{place}", "{person}", "{experience}"],
+  "gates": [
+    "The listener has just heard the person's stand.",
+    "The listener is curious, not arguing."
+  ],
+  "weights": [
+    "The listener's traits for curiosity",
+    "How close the tie is",
+    "Whether the stand has a reason on record"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A person's stand with the reason on record (work, money, a place) carries it; the listener asks about the place or home that stands behind it.",
+  "turns": [
+    {
+      "turn": "answers-with-a-story",
+      "what": "The person tells what happened to them in {place} or at home.",
+      "pulledBy": "The reason on record is tied to their own work or money.",
+      "writesBack": "A told-reason note; the listener's regard rises."
+    },
+    {
+      "turn": "shuts-the-question",
+      "what": "The person says it is just what they think and moves on.",
+      "pulledBy": "They distrust the listener or the stand is not about them.",
+      "writesBack": "The reason stays unsaid; their tie cools slightly."
+    }
+  ]
+}

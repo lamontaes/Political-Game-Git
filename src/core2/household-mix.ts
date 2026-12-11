@@ -1,31 +1,29 @@
+/**
+ * What kinds of households a town has: the shapes its own people, as this
+ * world's century left them (town-century.ts), live in. The children need
+ * families, the old live alone more than the middle-aged, the young share a
+ * house, and the rest are couples. Never shown to the player.
+ */
 import { corePlaceByJurisdictionId } from "./place-lookup";
-import {
-  HOUSEHOLD_MIX_META,
-  HOUSEHOLD_MIX_ROWS,
-} from "./household-mix.generated";
 import type { EntityId } from "./kernel/brands";
+import type { HouseholdShape } from "./household-shape";
+import {
+  TOWN_CENTURY_SOURCE,
+  TOWN_HOUSEHOLD_SHAPES,
+  townCentury,
+} from "./town-century";
 
-export { HOUSEHOLD_MIX_META };
+/** Where the shares come from. */
+export const HOUSEHOLD_MIX_META = { source: TOWN_CENTURY_SOURCE.citation };
 
-/** The shapes a town's households are drawn in. */
-export type HouseholdShape =
-  | "alone"
-  | "couple"
-  | "couple-with-children"
-  | "parent-with-children"
-  | "housemates";
+export type { HouseholdShape };
 
-/** In the order the generated rows list them. */
-export const HOUSEHOLD_SHAPE_ORDER: readonly HouseholdShape[] = [
-  "alone",
-  "couple",
-  "couple-with-children",
-  "parent-with-children",
-  "housemates",
-];
+/** In the order the shares list them. */
+export const HOUSEHOLD_SHAPE_ORDER: readonly HouseholdShape[] =
+  TOWN_HOUSEHOLD_SHAPES;
 
-/** Which record the shares came from, so no fallback reads as the town's own. */
-export type HouseholdMixBasis = "place" | "state" | "national";
+/** Which record the shares came from: the town's own century, or a couple's household where no town is named. */
+export type HouseholdMixBasis = "place" | "none";
 
 export interface HouseholdMix {
   /** Share of households of each shape, in `HOUSEHOLD_SHAPE_ORDER`, summing to 1. */
@@ -33,52 +31,27 @@ export interface HouseholdMix {
   readonly basis: HouseholdMixBasis;
 }
 
-let table: ReadonlyMap<string, readonly number[]> | null = null;
-
-function rows(): ReadonlyMap<string, readonly number[]> {
-  if (table) return table;
-  const map = new Map<string, readonly number[]>();
-  for (const row of HOUSEHOLD_MIX_ROWS.split(";")) {
-    const colon = row.indexOf(":");
-    map.set(
-      row.slice(0, colon),
-      row
-        .slice(colon + 1)
-        .split(",")
-        .map(Number),
-    );
-  }
-  return (table = map);
-}
-
-function mixOf(counts: readonly number[], basis: HouseholdMixBasis) {
-  const total = counts.reduce((sum, n) => sum + n, 0);
-  return {
-    shares: HOUSEHOLD_SHAPE_ORDER.map(
-      (shape, index) => [shape, counts[index]! / total] as const,
-    ),
-    basis,
-  };
-}
-
-/**
- * What kinds of households a town has: the Census Bureau's 2020-2024
- * American Community Survey counts of households by shape (tables B11001 and
- * B11003), for the town itself, else its state, else the nation. Other
- * families with no children under 18 count as housemates. Never shown to the
- * player.
- */
+/** The town's household shapes in this world. A jurisdiction that is no town on the map reads the shapes of a town of no particular kind: every shape alike. */
 export function householdMixForJurisdiction(
   jurisdictionId: EntityId | null,
+  seed: string,
 ): HouseholdMix {
   const geoid = jurisdictionId
     ? (corePlaceByJurisdictionId(jurisdictionId)?.sourceGeoid ?? null)
     : null;
-  if (geoid) {
-    const place = rows().get(geoid);
-    if (place && geoid.length === 7) return mixOf(place, "place");
-    const state = rows().get(geoid.slice(0, 2));
-    if (state) return mixOf(state, "state");
+  if (geoid && geoid.length === 7) {
+    const shares = townCentury(geoid, seed).householdShares;
+    return {
+      shares: HOUSEHOLD_SHAPE_ORDER.map(
+        (shape, i) => [shape, shares[i]!] as const,
+      ),
+      basis: "place",
+    };
   }
-  return mixOf(rows().get("US")!, "national");
+  return {
+    shares: HOUSEHOLD_SHAPE_ORDER.map(
+      (shape) => [shape, 1 / HOUSEHOLD_SHAPE_ORDER.length] as const,
+    ),
+    basis: "none",
+  };
 }

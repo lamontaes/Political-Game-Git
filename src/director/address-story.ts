@@ -22,9 +22,9 @@
  * share a skeleton. The story with the highest weight times amount is the
  * address's; a tie goes by the story's name, and with none the address takes
  * the kind row's own order (`steady`). No roll. It holds no sentence: the
- * opening-speech bank's `story-open` and `story-turn` pieces of the story's
- * topic say it.
+ * outline planner's story pieces (data/english/parts/outline*.json) say it.
  */
+import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
 import type { MacroMonth } from "../core2/macro-model";
@@ -40,6 +40,7 @@ import { DISASTERS_MODULE_ID, townDisasters } from "../core2/modules/world";
 import { townSeats } from "../core2/modules/offices";
 import { SCANDAL_REPORTED } from "../core2/modules/justice";
 import { coreStateName } from "../core2/place-lookup";
+import { joinList } from "../english/bill-names";
 import { countSaid } from "../english/count-words";
 import addressData from "./data/opening-address.json" with { type: "json" };
 import type { GroundedEnglishFact } from "../english/grounded-english";
@@ -68,6 +69,7 @@ interface StoryData {
   readonly ownShare: Weight;
   readonly disasterDays: Weight;
   readonly disasterStatesMany: Weight;
+  readonly disasterStatesNamed: Weight;
   readonly howFacts: readonly string[];
   readonly rows: Readonly<Record<string, StoryRow>>;
 }
@@ -97,7 +99,10 @@ export interface StorySpeaker {
 }
 
 /** The whole years left in the speaker's term, in words ("four years"), where the record holds its end. */
-function termLeft(core: CoreState, speaker: StorySpeaker): Facts {
+export function termLeft(
+  core: CoreState,
+  speaker: Pick<StorySpeaker, "term">,
+): Facts {
   if (!speaker.term) return {};
   const years = Math.round(
     daysBetweenText(core.date, speaker.term.endDate) /
@@ -211,8 +216,29 @@ function disasterRun(
       "story-disaster": fact(last.incidentType.toLowerCase(), last.id),
     };
     const where = coreStateName(last.stateKey.replace(/^US-/, ""));
-    if (speaker.federal && where)
-      facts["disaster-where"] = fact(where, last.id);
+    if (where) facts["disaster-where"] = fact(where, last.id);
+    // The states the same kind of disaster struck this year, named (the
+    // owner, Nov 24, P26: "name the storms and places"), while they are few
+    // enough to name; and that each was a declared disaster, which is how
+    // federal help comes (the national events engine keeps declarations).
+    const kind = rows.filter((row) => row.incidentType === last.incidentType);
+    const named = [
+      ...new Set(
+        kind
+          .map((row) => coreStateName(row.stateKey.replace(/^US-/, "")))
+          .filter((name): name is string => !!name),
+      ),
+    ];
+    if (
+      speaker.federal &&
+      named.length > P.one &&
+      named.length <= STORIES.disasterStatesNamed.value
+    )
+      facts["disaster-states"] = fact(
+        joinList(named, "and"),
+        ...kind.map((row) => row.id),
+      );
+    facts["disaster-declared"] = fact("yes", last.id);
     if (speaker.federal && states.size >= STORIES.disasterStatesMany.value)
       facts["disaster-many"] = fact("yes", ...ids);
     return { facts, amount: recency(last.date) };
@@ -248,8 +274,12 @@ function scandalRun(
       .flatMap((row) => (row.holder?.personId ? [row.holder.personId] : [])),
   );
   const since = addDays(core.date as IsoDate, -STORIES.disasterDays.value);
-  const reported = [...(core.logByKind.get(SCANDAL_REPORTED) ?? [])]
-    .map((id) => core.durableLog.get(id))
+  const reported = historyOf(
+    core as CoreState,
+    { nation: true },
+    { kinds: [SCANDAL_REPORTED], from: "played" },
+  )
+    .map((row) => core.durableLog.get(row.id as never))
     .filter(
       (event) =>
         !!event &&

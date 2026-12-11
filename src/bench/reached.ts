@@ -1,15 +1,18 @@
+import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
 import { resultOf } from "../core2/modules/voting";
 import type { FilingRow } from "../core2/modules/elections";
 import type { BallotRow } from "../core2/modules/voting";
-import type { BillRow } from "../core2/modules/legislature";
+import { sponsoredBills, type BillRow } from "../core2/modules/legislature";
 import type { CoreState } from "../core2/types";
 import { LAWS_MODULE_ID } from "../core2/modules/laws";
 import { PRESS_MODULE_ID } from "../core2/modules/press";
-import { votesOf } from "../core2/modules/people";
+import { votesCast } from "../core2/modules/people";
 import { storyOfReadEvent } from "../core2/modules/news";
 import { changesKnownTo } from "../director/bring-it-up";
-import { reachedBy } from "../core2/law-reach/host";
+import { reachedBy } from "../core2/modules/laws";
+import { filingsOfPerson } from "../core2/modules/elections";
+import { lawRowById } from "../core2/modules/laws-reads";
 
 const has = (core: CoreState, id: string) => core.modules.has(id);
 
@@ -54,19 +57,14 @@ export function reachedSteps(
   const out: { step: number; recordIds: string[] }[] = [];
   // Whether a bill made a law: the law row carries the bill's id. A number
   // is no key, since two bodies each number their first bill of a year alike.
-  const laws = has(core, LAWS_MODULE_ID)
-    ? api.moduleState(LAWS_MODULE_ID).table("laws")
-    : null;
+  const hasLaws = has(core, LAWS_MODULE_ID);
   const madeBy = (lawId: string, billId: string) =>
     (
-      laws?.get(lawId) as unknown as
+      (hasLaws ? lawRowById(coreAPI(core), lawId) : undefined) as unknown as
         { terms?: { enactedByBill?: unknown } } | undefined
     )?.terms?.enactedByBill === billId;
   const everyFiling = has(core, "core2-elections-v1")
-    ? (api
-        .moduleState("core2-elections-v1")
-        .table("filings")
-        .query("byPerson", [personId]) as unknown as FilingRow[])
+    ? (filingsOfPerson(api, personId) as unknown as FilingRow[])
     : [];
   const filings = everyFiling.filter(
     (row) => row.filedWith !== "incumbent stands again",
@@ -104,14 +102,10 @@ export function reachedSteps(
     if (won.length) out.push({ step: 5, recordIds: won.map((r) => r!.id) });
   }
   if (has(core, "core2-legislature-v1")) {
+    // The bills they sponsored, as their history tells them.
     const bills = (
-      api
-        .moduleState("core2-legislature-v1")
-        .table("bills")
-        .rows() as unknown as BillRow[]
-    ).filter(
-      (b) => b.sponsorId === personId && (!since || b.introduced >= since),
-    );
+      sponsoredBills(core, personId) as unknown as BillRow[]
+    ).filter((b) => !since || b.introduced >= since);
     if (bills.length) out.push({ step: 6, recordIds: bills.map((b) => b.id) });
     const dealt = bills.filter((b) => b.deals.length);
     if (dealt.length) out.push({ step: 7, recordIds: dealt.map((b) => b.id) });
@@ -119,11 +113,15 @@ export function reachedSteps(
     if (decided.length)
       out.push({ step: 8, recordIds: decided.map((b) => b.id) });
     // A law the bill made has taken effect (steps 10 and 11 start here).
-    const tookEffectFacts = [...(core.logByKind.get("law-took-effect") ?? [])]
+    const tookEffectFacts = historyOf(
+      core,
+      { nation: true },
+      { kinds: ["law-took-effect"], from: "played" },
+    )
       .map(
-        (id) =>
+        ({ id }) =>
           (
-            core.durableLog.get(id) as {
+            core.durableLog.get(id as never) as {
               facts?: { lawId?: string; series?: string };
             }
           )?.facts,
@@ -185,10 +183,14 @@ export function reachedSteps(
     if (enacted.length && has(core, "core2-voting-v1")) {
       const ballots = api.moduleState("core2-voting-v1").table("ballots");
       const tookEffectOn = (b: BillRow) =>
-        [...(core.logByKind.get("law-took-effect") ?? [])]
+        historyOf(
+          core,
+          { nation: true },
+          { kinds: ["law-took-effect"], from: "played" },
+        )
           .map(
-            (id) =>
-              core.durableLog.get(id) as
+            ({ id }) =>
+              core.durableLog.get(id as never) as
                 { date: string; facts?: { lawId?: string } } | undefined,
           )
           .filter((e) => madeBy(e?.facts?.lawId ?? "", b.id))
@@ -198,7 +200,7 @@ export function reachedSteps(
         // The member's record rows for this bill, one per question it
         // spoke to; a ballot citing any of them gives the bill's vote.
         const items = new Set(
-          votesOf(api, personId)
+          votesCast(api.state as CoreState, personId)
             .filter((v) => v.billId === b.id)
             .map((v) => v.id),
         );

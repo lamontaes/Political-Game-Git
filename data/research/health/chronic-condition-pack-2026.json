@@ -1,6 +1,6 @@
 {
   "packKey": "chronic-conditions-2026",
-  "title": "Chronic conditions by age, and their weight on mortality strain (Ruling 38)",
+  "title": "Chronic conditions: their onset strengths and their weight on mortality strain (Ruling 38)",
   "retrieval": "2026-10-01",
   "sources": {
     "nchs-db557": {
@@ -48,302 +48,240 @@
       "note": "ESTIMATED FROM AVERAGE. Place used: England. The pack's 0.3% share is a conservative calibrated subset of the recorded 0.66% England average because the mortality model separately represents severity."
     },
     "samhsa-nsduh-2023": {
-      "publisher": "Substance Abuse and Mental Health Services Administration (SAMHSA)",
-      "title": "Highlights for the 2023 National Survey on Drug Use and Health",
-      "url": "https://www.samhsa.gov/data/sites/default/files/NSDUH%202023%20Annual%20Release/2023-nsduh-main-highlights.pdf",
-      "note": "Past-year substance use disorder (alcohol or drug) in 2023: 17.1% of people 12 or older; 8.5% at ages 12 to 17, 27.1% at 18 to 25, 16.6% at 26 or older. National figures; no state breakdown is used here."
+      "publisher": "Substance Abuse and Mental Health Services Administration",
+      "title": "2023 National Survey on Drug Use and Health, substance use disorder in the past year by age",
+      "note": "Used only to fit the onset strengths; its shares by age are a band check in tests."
     }
   },
-  "prevalenceNote": "Each row gives the share of people of an age band who already have the condition, at the band's middle age. Between middles the share slides in a straight line; below the first middle it slides to zero at the band's start, and above the last it holds. A band's share is the source's figure, not a modeled one.",
   "conditions": [
     {
       "key": "heart-disease",
       "label": "heart disease",
-      "prevalence": [
-        {
-          "fromAge": 18,
-          "toAge": 44,
-          "percent": 1.0,
-          "source": "estimated-us-younger-age-bands",
-          "note": "ESTIMATED FROM AVERAGE. Place used: United States. The 1.0% share is bounded below the 5.9% United States share at ages 45 to 64 recorded in this condition's next band."
-        },
-        {
-          "fromAge": 45,
-          "toAge": 64,
-          "percent": 5.9,
-          "source": "nchs-db557"
-        },
-        {
-          "fromAge": 65,
-          "toAge": 90,
-          "percent": 18.7,
-          "source": "nchs-db557"
-        }
-      ],
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Ruling 39 records an equal 1.0 relative weight before severity grade and age factor. The game's life-table check (src/core2/health.test.ts) calibrates the combined mortality totals."
       },
-      "onsetScale": {
-        "value": 0.4,
-        "status": "RECORDED GAME CALIBRATION",
-        "note": "Calibrated (Ruling 39). Multiplies the life table age hazard for this condition's own strain; at 0.4 an ordinary person begins the condition later than the table's median remaining life of their age."
+      "onset": {
+        "startAge": 18,
+        "strengthPerYear": {
+          "value": 0.0005132,
+          "status": "FITTED STRENGTH",
+          "note": "Yearly onset hazard at 18 for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0.0513,
+          "status": "FITTED STRENGTH",
+          "note": "How much onset climbs each year of age (a Gompertz shape, the shape chronic-disease incidence takes). Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.15,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
       }
     },
     {
       "key": "cancer",
       "label": "cancer",
-      "prevalence": [
-        {
-          "fromAge": 18,
-          "toAge": 44,
-          "percent": 2.0,
-          "source": "estimated-us-younger-age-bands",
-          "note": "ESTIMATED FROM AVERAGE. Place used: United States. The 2.0% share is bounded below the 10.3% United States share at ages 45 to 64 recorded in this condition's next band."
-        },
-        {
-          "fromAge": 45,
-          "toAge": 64,
-          "percent": 10.3,
-          "source": "nchs-db557"
-        },
-        {
-          "fromAge": 65,
-          "toAge": 90,
-          "percent": 26.9,
-          "source": "nchs-db557"
-        }
-      ],
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Ruling 39 records an equal 1.0 relative weight before severity grade and age factor. The game's life-table check (src/core2/health.test.ts) calibrates the combined mortality totals."
       },
-      "onsetScale": {
-        "value": 0.4,
-        "status": "RECORDED GAME CALIBRATION",
-        "note": "Calibrated (Ruling 39). Multiplies the life table age hazard for this condition's own strain; at 0.4 an ordinary person begins the condition later than the table's median remaining life of their age."
+      "onset": {
+        "startAge": 18,
+        "strengthPerYear": {
+          "value": 0.001131,
+          "status": "FITTED STRENGTH",
+          "note": "Yearly onset hazard at 18 for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0.04314,
+          "status": "FITTED STRENGTH",
+          "note": "How much onset climbs each year of age (a Gompertz shape, the shape chronic-disease incidence takes). Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.0,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
       }
     },
     {
       "key": "copd",
       "label": "chronic obstructive pulmonary disease",
-      "prevalence": [
-        {
-          "fromAge": 18,
-          "toAge": 24,
-          "percent": 0.4,
-          "source": "nchs-db529"
-        },
-        {
-          "fromAge": 25,
-          "toAge": 44,
-          "percent": 1.4,
-          "source": "nchs-db529"
-        },
-        {
-          "fromAge": 45,
-          "toAge": 54,
-          "percent": 2.9,
-          "source": "nchs-db529"
-        },
-        {
-          "fromAge": 55,
-          "toAge": 64,
-          "percent": 7.4,
-          "source": "nchs-db529"
-        },
-        {
-          "fromAge": 65,
-          "toAge": 74,
-          "percent": 8.9,
-          "source": "nchs-db529"
-        },
-        {
-          "fromAge": 75,
-          "toAge": 90,
-          "percent": 10.5,
-          "source": "nchs-db529"
-        }
-      ],
-      "bySex": {
-        "male": 0.89,
-        "female": 1.08,
-        "source": "nchs-db529",
-        "note": "Men 3.4% and women 4.1% against 3.8% for all adults."
-      },
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Ruling 39 records an equal 1.0 relative weight before severity grade and age factor. The game's life-table check (src/core2/health.test.ts) calibrates the combined mortality totals."
       },
-      "onsetScale": {
-        "value": 0.4,
-        "status": "RECORDED GAME CALIBRATION",
-        "note": "Calibrated (Ruling 39). Multiplies the life table age hazard for this condition's own strain; at 0.4 an ordinary person begins the condition later than the table's median remaining life of their age."
+      "onset": {
+        "startAge": 18,
+        "strengthPerYear": {
+          "value": 0.0006931,
+          "status": "FITTED STRENGTH",
+          "note": "Yearly onset hazard at 18 for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0.02141,
+          "status": "FITTED STRENGTH",
+          "note": "How much onset climbs each year of age (a Gompertz shape, the shape chronic-disease incidence takes). Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.25,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
       }
     },
     {
       "key": "stroke",
       "label": "a past stroke",
-      "prevalence": [
-        {
-          "fromAge": 18,
-          "toAge": 44,
-          "percent": 0.6,
-          "source": "estimated-us-younger-age-bands",
-          "note": "ESTIMATED FROM AVERAGE. Place used: United States. The 0.6% share is bounded below the 3.0% United States share at ages 45 to 64 recorded in this condition's next band."
-        },
-        {
-          "fromAge": 45,
-          "toAge": 64,
-          "percent": 3.0,
-          "source": "nchs-db557"
-        },
-        {
-          "fromAge": 65,
-          "toAge": 90,
-          "percent": 7.7,
-          "source": "nchs-db557"
-        }
-      ],
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Ruling 39 records an equal 1.0 relative weight before severity grade and age factor. The game's life-table check (src/core2/health.test.ts) calibrates the combined mortality totals."
       },
-      "onsetScale": {
-        "value": 0.4,
-        "status": "RECORDED GAME CALIBRATION",
-        "note": "Calibrated (Ruling 39). Multiplies the life table age hazard for this condition's own strain; at 0.4 an ordinary person begins the condition later than the table's median remaining life of their age."
+      "onset": {
+        "startAge": 18,
+        "strengthPerYear": {
+          "value": 0.000341,
+          "status": "FITTED STRENGTH",
+          "note": "Yearly onset hazard at 18 for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0.0385,
+          "status": "FITTED STRENGTH",
+          "note": "How much onset climbs each year of age (a Gompertz shape, the shape chronic-disease incidence takes). Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.15,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
       }
     },
     {
       "key": "diabetes",
       "label": "diabetes",
-      "prevalence": [
-        {
-          "fromAge": 18,
-          "toAge": 44,
-          "percent": 4.0,
-          "source": "cdc-ndsr-2017"
-        },
-        {
-          "fromAge": 45,
-          "toAge": 64,
-          "percent": 17.0,
-          "source": "cdc-ndsr-2017"
-        },
-        {
-          "fromAge": 65,
-          "toAge": 90,
-          "percent": 25.0,
-          "source": "cdc-ndsr-2017"
-        }
-      ],
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Ruling 39 records an equal 1.0 relative weight before severity grade and age factor. The game's life-table check (src/core2/health.test.ts) calibrates the combined mortality totals."
       },
-      "onsetScale": {
-        "value": 0.4,
-        "status": "RECORDED GAME CALIBRATION",
-        "note": "Calibrated (Ruling 39). Multiplies the life table age hazard for this condition's own strain; at 0.4 an ordinary person begins the condition later than the table's median remaining life of their age."
+      "onset": {
+        "startAge": 18,
+        "strengthPerYear": {
+          "value": 0.002798,
+          "status": "FITTED STRENGTH",
+          "note": "Yearly onset hazard at 18 for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0.01889,
+          "status": "FITTED STRENGTH",
+          "note": "How much onset climbs each year of age (a Gompertz shape, the shape chronic-disease incidence takes). Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.17,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
       }
     },
     {
       "key": "born-very-early",
       "label": "born very early",
       "infant": true,
-      "prevalence": [
-        {
-          "fromAge": 0,
-          "toAge": 0,
-          "percent": 0.6,
-          "source": "estimated-us-very-preterm-births",
-          "note": "ESTIMATED FROM AVERAGE. Place used: United States. Births before 28 weeks are recorded at 0.6%, a calibrated subset of the pack's 10.38% national preterm-birth average."
-        }
-      ],
       "mortalityWeight": {
         "value": 264,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Calibrated (Ruling 39) so births before 28 weeks carry the first year's strain; a condition of birth takes no severity grade or age factor."
       },
-      "onsetScale": null
+      "onset": {
+        "atBirth": {
+          "value": 0.00595,
+          "status": "FITTED STRENGTH",
+          "source": "nchs-births-2022",
+          "note": "The pull toward a birth before 28 weeks a middle-income birth carries, against the child's own line. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.06,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
+      }
     },
     {
       "key": "life-limiting-childhood",
       "label": "a life-limiting condition from childhood",
       "childhood": true,
-      "prevalence": [
-        {
-          "fromAge": 1,
-          "toAge": 17,
-          "percent": 0.3,
-          "source": "estimated-england-childhood-conditions",
-          "note": "Children are held at these ages only. ESTIMATED FROM AVERAGE. Place used: England. The pack records 0.3%, below Fraser et al.'s 0.66% average because most children in that broader group live many years and the mortality model separately represents severity."
-        }
-      ],
       "mortalityWeight": {
         "value": 1500.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Calibrated (Ruling 39) against the table's death rate at ages 1 to 14; carries no severity grade or age factor."
       },
-      "onsetScale": null
+      "onset": {
+        "startAge": 1,
+        "belowAge": 18,
+        "atStart": {
+          "value": 0.003,
+          "status": "FITTED STRENGTH",
+          "source": "fraser-2021",
+          "note": "The pull toward a life-limiting condition of childhood a child carries through ages 1 to 17, against their own line. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.0,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
+      }
     },
     {
       "key": "substance-use-disorder",
       "label": "a substance use disorder",
       "ungraded": true,
-      "prevalence": [
-        {
-          "fromAge": 12,
-          "toAge": 17,
-          "percent": 8.5,
-          "source": "samhsa-nsduh-2023"
-        },
-        {
-          "fromAge": 18,
-          "toAge": 25,
-          "percent": 27.1,
-          "source": "samhsa-nsduh-2023"
-        },
-        {
-          "fromAge": 26,
-          "toAge": 90,
-          "percent": 16.6,
-          "source": "samhsa-nsduh-2023",
-          "note": "One national band for everyone 26 or older; the survey's own older bands are not read here, so the share is carried across all older ages."
-        }
-      ],
       "mortalityWeight": {
         "value": 1.0,
         "status": "RECORDED GAME CALIBRATION",
         "note": "Calibrated neutral (Ruling 39 weights stay equal): no represented change to all-cause mortality: overdose and alcohol deaths have no producer yet, so the record multiplies strain by one and takes no severity grade or age factor. A missing link, not a claim that the condition is harmless."
       },
-      "onsetScale": null
+      "onset": {
+        "startAge": 12,
+        "strengthPerYear": {
+          "value": 0.02417,
+          "status": "FITTED STRENGTH",
+          "source": "samhsa-nsduh-2023",
+          "note": "Yearly onset hazard from 12 to the peak age, for a middle-income person of ordinary conscientiousness. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerYearOfAge": {
+          "value": 0,
+          "status": "FITTED STRENGTH",
+          "note": "Onset does not climb with age before the peak."
+        },
+        "peakAge": {
+          "value": 24.87,
+          "status": "FITTED STRENGTH",
+          "note": "The age after which onset falls. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logDeclinePerYearAfterPeak": {
+          "value": 0.02664,
+          "status": "FITTED STRENGTH",
+          "note": "How fast onset falls each year past the peak. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "episodeYears": {
+          "value": 12.34,
+          "status": "FITTED STRENGTH",
+          "note": "A disorder is held while an onset falls within this many years: the pull is counted over the window, so it can end. Fitted once (Dec 8, 2026, Nelder-Mead on log error) so a world of ordinary people, their income fifths spread evenly and their conscientiousness spread as the people engine draws it, holds about the share the source reports at each age band's middle; the source's shares are not stored here and are checked only as a band in tests/src/core2/condition-pack.test.ts."
+        },
+        "logPerIncomeFifth": {
+          "value": 0.05,
+          "status": "ESTIMATED",
+          "note": "Log onset hazard per income fifth below the world's middle household income. ESTIMATED: the order of the gap NHIS summary health statistics show between adults under the poverty line and those at four times it (about two to one for diabetes, heart disease and stroke, about three to one for COPD, close to even for cancer once age is held), spread over the four fifths between the lowest and the highest; not separately retrieved in this pass."
+        }
+      }
     }
   ],
-  "onsetCauses": {
-    "note": "Conditions that begin during life (Ruling 38, step 2): each condition's strain grows from the life table's age hazard times the condition's onset scale, times these recorded causes, and the condition begins when it crosses the same fixed threshold as mortality strain. Only causes the world stores today are read; smoking and occupation have no person-level fields and remain missing links. An infant row has no onset scale: it is a condition of birth, not one that begins later.",
-    "missingLinks": [
-      "smoking: no person record says whether someone smokes; it drives heart disease, cancer, COPD and stroke",
-      "occupation exposure: employment records name the job, but no record says what the work exposes a person to",
-      "substance use: the record is written for people who hold the condition when the model first exposes them (NSDUH 2023 by age); no onset from recorded causes (poverty, loss, trauma, access to drugs) begins one later in life yet, so a child who grows up after the world opens does not start one"
-    ],
-    "belowPovertyLine": {
-      "value": 2.0,
-      "status": "RECORDED GAME CALIBRATION",
-      "note": "Read from the person's latest coverage record: household income against the federal poverty line."
-    },
-    "uncovered": {
-      "value": 1.3,
-      "status": "RECORDED GAME CALIBRATION",
-      "note": "Read from the person's latest coverage record saying not covered."
-    }
-  },
   "severityGrades": {
     "status": "RECORDED GAME CALIBRATION",
     "note": "Ruling 39 records these grades against the SSA 2023 life table. A person holding a condition holds one grade, chosen once when the condition is recorded, among these shares.",
@@ -372,9 +310,5 @@
     "widthYears": 6.5,
     "note": "Calibrated (Ruling 39). A condition recorded young weighs more: its weight is multiplied by 1 + (youngFactor - 1) / (1 + e^((age - turnAge) / widthYears)), read once at the age it is recorded. Cohort studies find chronic-condition hazard ratios fall with age; the size here also stands in for the external causes of death at working ages that no producer writes yet."
   },
-  "baseRateScale": {
-    "value": 0.43,
-    "status": "RECORDED GAME CALIBRATION",
-    "note": "Calibrated (Ruling 39). The life table's hazard counts against the strain threshold at this scale, so a person whose records multiply nothing lives past the table's median: the table's average includes the people with conditions. Read only by the old engine's strain threshold; the game counts the table's hazard against each person's resilience line at the parameter resilienceBaseRateScale instead."
-  }
+  "onsetNote": "Each condition begins from causes (owner, Dec 7, 2026: no real figures in play): a yearly onset hazard from its start age, shaped by age, moved by the person's household income fifth and, for the conditions behavior drives, their conscientiousness (data/health.json behaviorConditions). A person holds a condition when the pull integrated over their own past years reaches their own seeded line for it (as past-justice.ts does for arrests); a condition counted over an episode window can end. How far the pull runs past the line sets the severity grade, so the people whose causes weigh most hold the severe grades. No published share is stored or read."
 }

@@ -13,7 +13,10 @@ import jobsData from "./data/jobs/jobs.json" with { type: "json" };
 import parameterRows from "./data/life/parameters.json" with { type: "json" };
 import table from "./data/life/remembered.json" with { type: "json" };
 import { moduleState } from "./module-state";
-import { preStartHistory } from "./past";
+import { preStartHistory } from "./pre-start-history";
+import { recordDate } from "./past-history";
+import { ageOfMajority } from "./age-of-majority";
+import { ageOnDate } from "./kernel/dates";
 import { stopgap } from "./stopgaps";
 import type {
   CoreEventInput,
@@ -88,6 +91,8 @@ interface HistoryRow {
   readonly kind: string;
   readonly life: string;
   readonly what: string;
+  /** Only the people the record names who were of age on its day remember it (a home bought: not a child, nor someone born after). */
+  readonly ofAge?: boolean;
 }
 const TABLE = table as unknown as {
   keeps: readonly string[];
@@ -211,6 +216,57 @@ export function whoRemembers(
   return [...out];
 }
 
+/** The jobs engine's change records' kinds (`job-change:<kind>`). */
+const JOB_CHANGE = "job-change:";
+
+/**
+ * How a person's own list words one record of the simulated past or of play
+ * (its `life` and `what`), the table's row as `lifeOf` tells it: so a read of
+ * that record by kind tells it in the same words as the person's whole life.
+ * A record of play is worded by the row that has this person remember it (a
+ * vote: won for one, lost for the rest), with the facts its row keeps. Null
+ * where the list words no such record for them.
+ */
+export function lifeWordsOf(
+  core: CoreState,
+  personId: PersonId,
+  record: Readonly<CoreEventInput>,
+  from: "past" | "played",
+): {
+  life: string;
+  what: string;
+  facts?: Readonly<Record<string, string>>;
+} | null {
+  if (from === "past") {
+    const row = HISTORY_ROWS.get(record.kind);
+    return row ? { life: row.life, what: row.what } : null;
+  }
+  // A change the jobs engine made, as the person's list tells it (`playedJobs`).
+  if (record.kind.startsWith(JOB_CHANGE)) {
+    const kind = record.kind.slice(JOB_CHANGE.length);
+    if (kind === "hire")
+      return {
+        life: "work",
+        what: "job-started",
+        facts: { startedAt: record.date },
+      };
+    if (kind === "layoff") return { life: "work", what: "job-lost" };
+    const ended = jobEnding(kind, String(record.facts?.reasonKey ?? ""));
+    return ended ? { life: "work", what: "job-ended", facts: { ended } } : null;
+  }
+  for (const row of EVENT_ROWS.get(record.kind) ?? [])
+    if (
+      rowApplies(record, row) &&
+      rememberers(core, record, row).includes(personId)
+    )
+      return {
+        life: row.life,
+        what: row.what,
+        facts: keptFacts(record, row),
+      };
+  return null;
+}
+
 /**
  * An engine recorded something a person remembers: it goes on the list of each
  * person the table says remembers it. Called for every such record as it is
@@ -225,12 +281,11 @@ export function rememberEvent(
   for (const row of rows) rememberRow(core, event, row);
 }
 
-function rememberRow(
-  core: CoreState,
+/** The facts a row of the table keeps of a record, in the table's own words (`facts`, `set`, `topicAs`). */
+function keptFacts(
   event: Readonly<CoreEventInput>,
   row: EventRow,
-): void {
-  if (!rowApplies(event, row)) return;
+): Record<string, string> {
   const kept: Record<string, string> = { ...row.set };
   for (const key of row.facts) {
     // Some writers key a fact by its event (`event:<id>:causeOfDeath`).
@@ -240,6 +295,16 @@ function rememberRow(
   }
   if (row.topicAs && event.topic && kept[row.topicAs] === undefined)
     kept[row.topicAs] = event.topic;
+  return kept;
+}
+
+function rememberRow(
+  core: CoreState,
+  event: Readonly<CoreEventInput>,
+  row: EventRow,
+): void {
+  if (!rowApplies(event, row)) return;
+  const kept = keptFacts(event, row);
   let counts: Record<string, number> = {};
   if (row.counts) {
     try {
@@ -274,6 +339,22 @@ function rememberRow(
     });
     fold(person);
   }
+}
+
+/**
+ * The records of play a person keeps on their own list, as history rows: the
+ * one store of what the log lets go, read by the history reader beside the log.
+ */
+export function keptEventsOf(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+): (LifeEvent & { personIds: readonly PersonId[] })[] {
+  const person = core.people.get(personId) as Rememberer | undefined;
+  return (person?.remembered ?? []).map((held) => ({
+    ...held,
+    personIds: [personId, ...held.withIds],
+    from: "played" as const,
+  }));
 }
 
 /** What a person keeps only as a count: by kind and decade, as `work:1990s`. */
@@ -393,6 +474,45 @@ function playedJobs(
 }
 
 /**
+ * The facts a person was made with (their family, their education, an office
+ * they held before), all of them or those of the asked kinds, in the order
+ * their record holds them, as events: what a read by kind of
+ * one person's history takes from their own record. Each carries the day it
+ * was set down, and the person it names, where it names one.
+ */
+export function builtFactsOf(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+  kinds?: readonly string[],
+): (LifeEvent & { personIds: readonly PersonId[] })[] {
+  const person = core.people.get(personId);
+  if (!person) return [];
+  return (person.pastFacts ?? [])
+    .filter((fact) => !kinds || kinds.includes(fact.kind))
+    .map((fact) => {
+      const other = fact.facts?.otherPersonId as PersonId | undefined;
+      const row = TABLE.past.find((entry) =>
+        fact.kind.startsWith(entry.kindPrefix),
+      );
+      const at = fact.kind.search(/[.:]/);
+      return {
+        id: fact.id,
+        date: fact.date,
+        life: row?.life ?? (at < 0 ? fact.kind : fact.kind.slice(0, at)),
+        what: row?.what ?? (at < 0 ? fact.kind : fact.kind.slice(at + 1)),
+        record: fact.kind,
+        withIds: other ? [other] : [],
+        personIds: other ? [personId, other] : [personId],
+        ...(fact.facts?.placeId
+          ? { placeId: fact.facts.placeId as PlaceId }
+          : {}),
+        ...(fact.facts ? { facts: fact.facts } : {}),
+        from: "built" as const,
+      };
+    });
+}
+
+/**
  * A person's life in order: what they were built with, what the simulated past
  * recorded of them and what happened to them in play, each once, each with the
  * record behind it. The one reader the journal, the person card and the You
@@ -428,12 +548,19 @@ export function lifeOf(
   for (const record of preStartHistory(core as CoreState, { personId })) {
     const row = HISTORY_ROWS.get(record.kind);
     if (!row) continue;
+    // The day the reader tells it on (a home bought before the run began).
+    const date = recordDate(record);
+    if (
+      row.ofAge &&
+      ageOnDate(person.birthDate, date) < ageOfMajority(person.placeId)
+    )
+      continue;
     const facts: Record<string, string> = {};
     for (const [key, value] of Object.entries(record.facts))
       facts[key] = String(value);
     out.push({
       id: record.id,
-      date: record.date,
+      date,
       life: row.life,
       what: row.what,
       record: record.kind,

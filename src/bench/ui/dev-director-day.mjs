@@ -7,6 +7,8 @@ import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { statusLine } from "./fields.mjs";
 import { traceBox } from "./dev-trace-box.mjs";
+import { datePicker } from "./date-picker.mjs";
+import { MONTH_NAMES } from "../../english/plain-words.mjs";
 
 function momentNode(row, labels, open) {
   const link = makeButton({
@@ -48,6 +50,39 @@ function momentNode(row, labels, open) {
         textContent: `${labels.closed}: ${row.closed}`,
       }),
     );
+  if (row.board) {
+    const board = row.board;
+    li.append(
+      el("div", {
+        className: "dev-director-board",
+        textContent: `${labels.board}: ${labels.score} ${board.score.toFixed(3)}${board.picked ? ` · ${labels.picked}` : ""}${board.cut ? ` · ${labels.cut}: ${labels.cuts[board.cut] ?? board.cut}` : ""}`,
+      }),
+    );
+    for (const card of board.candidates)
+      li.append(
+        el("div", {
+          className: "dev-director-candidate",
+          textContent: `${labels.candidates}: ${card.typeKey}${card.cut ? ` · ${labels.cut}: ${labels.cuts[card.cut] ?? card.cut}` : ""}`,
+        }),
+      );
+    for (const offer of board.offers) {
+      const open = makeButton({
+        className: "link small",
+        textContent: offer.causeId,
+      });
+      open.addEventListener("click", () => void open(offer.causeId));
+      li.append(
+        el(
+          "div",
+          { className: "dev-director-offer" },
+          el("span", {
+            textContent: `${labels.offered}: ${offer.typeKey} · ${labels.score} ${offer.score.toFixed(3)} · ${labels.cut}: ${labels.cuts[offer.cut] ?? offer.cut} · `,
+          }),
+          open,
+        ),
+      );
+    }
+  }
   if (row.firstLine?.piece)
     li.append(
       el("div", {
@@ -75,9 +110,19 @@ function countsNode(table, title, labelOf) {
 }
 
 export const slots = {
-  calendar: ({ labels, send }) => {
+  calendar: ({ labels, send, dateWords }) => {
     const trace = traceBox(labels.trace);
-    const date = el("input", { type: "date" });
+    const date = datePicker({
+      labels: dateWords,
+      monthNames: MONTH_NAMES,
+      empty: dateWords.pick,
+      // Any day of a run, from the first year the game simulates.
+      yearsFor: async () =>
+        Array.from({ length: 201 }, (_, i) => ({
+          year: 1925 + i,
+          label: String(1925 + i),
+        })),
+    });
     const show = makeButton({ textContent: labels.show });
     const result = statusLine();
     const list = el("div", { className: "dev-director-day-list" });
@@ -107,6 +152,11 @@ export const slots = {
                   day.byReason,
                   labels.byReason,
                   (key) => labels.reasons[key] ?? key,
+                ),
+                countsNode(
+                  day.byCut ?? {},
+                  labels.board,
+                  (key) => labels.cuts[key] ?? key,
                 ),
               ]
             : [el("p", { textContent: labels.nothing })]),

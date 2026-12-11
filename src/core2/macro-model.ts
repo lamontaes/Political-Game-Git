@@ -1,8 +1,26 @@
-/** The national month as the game reads it: the past from the published series, each month since from the sum of the states (country-model.ts). */
-import history from "./data/macro/history.json" with { type: "json" };
-import { worldOffsetUnit } from "./world-draw";
+/**
+ * The national month as the game reads it. Before the start, each world runs its own century
+ * from 1925 (owner, Nov 16: "Oh, 1925? ... Absolutely."; Dec 7: "no real figures in my game.
+ * Every number comes from the world's own simulation, run from 1925"): credit and stock swings,
+ * demand, prices, jobs, pay and the central bank's rate follow from one another, a month at a
+ * step. Each month since the start comes from the sum of the states (country-model.ts). Real
+ * series only set how strongly one thing moves another (the parameter table's citations); no
+ * published month is read.
+ */
+import regions from "./data/regional/regions.json" with { type: "json" };
+import { default as macroParameters } from "./data/macro/parameters.json";
+import { default as countryParameters } from "./data/country/parameters.json";
+import type { Parameter } from "./parameters";
+import { seededUnit } from "./seeded";
+import { bandBirths, bandDeaths } from "./country-vital";
 
 export type MacroParameter = (key: string) => number;
+
+/** The national economy's numbers: the central bank's and the published past's, and the country tier's (data/country). Kept here, beside the century they drive, so a reader that needs only the numbers loads no engine. */
+export const MACRO_PARAMETERS = {
+  ...macroParameters,
+  ...countryParameters,
+} as unknown as Readonly<Record<string, Parameter>>;
 
 export interface MacroMonth {
   id: string;
@@ -27,24 +45,14 @@ export interface MacroMonth {
   expectedInflationPct: number;
 }
 
-interface HistoryRow {
-  month: string;
-  unemploymentPct?: number;
-  priceIndex?: number;
-  payrollJobsThousands?: number;
-  hourlyEarnings?: number;
-  policyRatePct?: number;
-  treasury10Pct?: number;
-  mortgage30Pct?: number;
-}
-
-const ROWS = history.monthly as readonly HistoryRow[];
-const BY_MONTH = new Map(ROWS.map((row) => [row.month, row]));
-const QUARTERS = new Map(
-  history.quarterlyRealOutput.map((row) => [row.quarter, row.realOutput]),
-);
-export const MACRO_BANDS = history.bands;
-export const MACRO_HISTORY_SOURCE = history.source;
+/** Where the century's figures come from, for the records the history writes. */
+export const MACRO_CENTURY_SOURCE = {
+  tag: "ESTIMATED",
+  citation:
+    "This world's own economy, run a month at a step from January 1925 (macro-model.ts, centuryMonths); the strengths are the parameter table's (data/macro/parameters.json).",
+  estimatedFrom:
+    "A coarse national run: credit and inventory swings drive demand, demand moves unemployment (Okun) and prices (the country tier's price response), and the central bank sets its rate by its rule; the country tier steps the months after the start.",
+} as const;
 
 export function monthKey(date: string): string {
   return date.slice(0, "YYYY-MM".length);
@@ -64,314 +72,366 @@ export function quarterOf(month: string, p: MacroParameter): string {
   return `${year}-Q${quarter}`;
 }
 
-function field(
-  rows: ReadonlyMap<string, HistoryRow>,
-  month: string,
-  key: Exclude<keyof HistoryRow, "month">,
-  p: MacroParameter,
-): number {
-  // A month the agency did not publish keeps the last published figure.
-  for (let at = month; at >= ROWS[0]!.month;) {
-    const value = rows.get(at)?.[key];
-    if (value !== undefined) return value;
-    at = shiftMonth(at, -p("one"), p);
-  }
-  throw new Error(`No published ${key} at or before ${month}.`);
-}
-
-function mortgageAt(
-  rows: ReadonlyMap<string, HistoryRow>,
-  month: string,
-  p: MacroParameter,
-): number {
-  const published = rows.get(month)?.mortgage30Pct;
-  if (published !== undefined) return published;
-  // Past FHFA's published rate (its MIRS Transition Index, two months behind its release): the 10-year plus its measured spread.
-  return (
-    field(rows, month, "treasury10Pct", p) +
-    p("macroMortgageSpreadOverTreasuryPct")
-  );
-}
-
-function realOutputAt(month: string, p: MacroParameter): number {
-  for (let at = month; ; at = shiftMonth(at, -p("macroMonthsPerQuarter"), p)) {
-    const value = QUARTERS.get(quarterOf(at, p));
-    if (value !== undefined) return value;
-    if (at < ROWS[0]!.month)
-      throw new Error("No published real output before this month.");
-  }
-}
-
-/** The opening month: the last complete month before the start, or the last one published. */
+/** The opening month: the last complete month before the start. */
 function openingMonth(startedAt: string, p: MacroParameter): string {
-  const last = ROWS.at(-p("one"))!.month;
-  const opening = shiftMonth(monthKey(startedAt), -p("one"), p);
-  return opening > last ? last : opening;
+  return shiftMonth(monthKey(startedAt), -p("one"), p);
 }
+
+const AGE_BANDS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"] as const;
+
+/** The strengths the country tier's birth and death rates are made from (`country-vital.ts`). */
+const VITAL_KEYS = [
+  "countryBirthAgeCenter",
+  "countryBirthAgeSpread",
+  "countryBirthLogPerIncomeFifth",
+  "countryBirthStrength",
+  "countryDeathFloorPerYear",
+  "countryDeathAt30PerYear",
+  "countryDeathLogPerYearOfAge",
+  "countryDeathLogPerIncomeFifth",
+];
+
+/** Every number the century reads, so a changed strength runs a new century rather than reusing an old one. */
+const CENTURY_KEYS = [
+  "one",
+  "zero",
+  "macroMonthsPerYear",
+  "macroMonthsPerQuarter",
+  "macroHundred",
+  "macroThousand",
+  "macroCenturyFirstYear",
+  "macroCreditCycleYears",
+  "macroCreditCycleSpreadYears",
+  "macroStockCycleYears",
+  "macroStockCycleSpreadYears",
+  "macroCreditCycleSelfExcitation",
+  "macroStockCycleSelfExcitation",
+  "macroCreditCycleSwingPct",
+  "macroStockCycleSwingPct",
+  "macroCreditCycleDemandWeight",
+  "macroStockCycleDemandWeight",
+  "macroCreditRealRatePull",
+  "macroCycleOutputFeedback",
+  "macroOutputGapPersistenceMonths",
+  "macroRealRateDemandResponse",
+  "macroCenturyFirstHourlyEarnings",
+  "countryPriceBusyPerYear",
+  "countryProductivityGrowthYear",
+  "macroOkunOutputPerUnemploymentPoint",
+  "macroNaturalUnemploymentPct",
+  "macroNaturalHysteresisMonths",
+  "macroInflationExpectationMonths",
+  "macroNeutralRealRatePct",
+  "macroNeutralRateMonths",
+  "macroInflationGoalPct",
+  "macroCpiOverPceWedgePct",
+  "macroTaylorInflationResponse",
+  "macroTaylorGapResponse",
+  "macroSmoothingBase",
+  "macroPolicyLowerBoundPct",
+  "macroPolicyStepPct",
+  "macroPrimeSpreadPct",
+  "macroTreasuryIntercept",
+  "macroTreasuryPersistence",
+  "macroTreasuryPerPolicy",
+  "macroMortgageIntercept",
+  "macroMortgagePersistence",
+  "macroMortgagePerPolicy",
+  ...AGE_BANDS.flatMap((band) => [
+    `countryAdultShare${band}`,
+    `countryParticipation${band}`,
+  ]),
+  ...VITAL_KEYS,
+];
+
+/** The last few centuries run, by start, seed and strengths: every pass before the start reads the same one. */
+const centuries = new Map<string, readonly MacroMonth[]>();
+const CENTURIES_KEPT = 8;
 
 /**
- * The published opening month (the last complete month before the start) and
- * the months before it, as the agencies printed them. Calibration only: the
- * bands, the checks and each world's draw read it; play reads `historyMonths`.
+ * This world's century: every month from January of the first year to the opening month (the
+ * last complete month before the start). A pure read of the start date, the seed and the
+ * strengths, so every pass before the start and the first day read the same months.
+ *
+ * Seeded generation sets only what kind of economy the world has (how long its credit and
+ * inventory swings run and where each stood in 1925); every month after follows from the one
+ * before. Two swings that pull on each other and on demand never repeat exactly, so no
+ * downturn comes on a schedule: it comes when credit has run up and turns (register, Sept 21:
+ * crises from conditions, never periodic).
  */
-export function publishedMonths(
+export function centuryMonths(
   startedAt: string,
+  seed: string,
+  p: MacroParameter,
+): readonly MacroMonth[] {
+  const key = `${monthKey(startedAt)}|${seed}|${CENTURY_KEYS.map((name) => p(name)).join(",")}`;
+  const kept = centuries.get(key);
+  if (kept) return kept;
+  const months = runCentury(openingMonth(startedAt, p), seed, p);
+  if (centuries.size >= CENTURIES_KEPT)
+    centuries.delete(centuries.keys().next().value!);
+  centuries.set(key, months);
+  return months;
+}
+
+function runCentury(
+  opening: string,
+  seed: string,
   p: MacroParameter,
 ): MacroMonth[] {
-  const byMonth = new Map(ROWS.map((row) => [row.month, row]));
-  const opening = openingMonth(startedAt, p);
-  const months: MacroMonth[] = [];
-  // The coarse years before the start (M1-14): every real month since the latest full-data year, and at least the year before the opening.
+  const one = p("one"),
+    zero = p("zero"),
+    two = one + one,
+    hundred = p("macroHundred"),
+    perYear = p("macroMonthsPerYear");
+  const dt = one / perYear;
+  const unit = (name: string) =>
+    seededUnit(seed, `macro-century:${name}`) * two - one;
+  // The world's kind of economy: how long its swings run, and where each stood at the start.
+  const creditYears =
+    p("macroCreditCycleYears") +
+    p("macroCreditCycleSpreadYears") * unit("credit-years");
+  const stockYears =
+    p("macroStockCycleYears") +
+    p("macroStockCycleSpreadYears") * unit("stock-years");
+  const creditPace = (two * Math.PI) / creditYears,
+    stockPace = (two * Math.PI) / stockYears;
+  const creditSwing = p("macroCreditCycleSwingPct"),
+    stockSwing = p("macroStockCycleSwingPct");
+  let credit = creditSwing * unit("credit-at"),
+    creditMove = creditPace * creditSwing * unit("credit-moving");
+  let stock = stockSwing * unit("stock-at"),
+    stockMove = stockPace * stockSwing * unit("stock-moving");
+  // The labor force grows by births less deaths among adults, at the country tier's own rates
+  // from causes (each band's fifths are equal shares of it); output per worker by the tier's
+  // productivity growth.
+  const births = bandBirths(p),
+    deaths = bandDeaths(p);
+  const mean = (row: readonly number[]) =>
+    row.reduce((n, v) => n + v, zero) / row.length;
+  let adults = zero,
+    working = zero,
+    added = zero;
+  AGE_BANDS.forEach((band, index) => {
+    const share = p(`countryAdultShare${band}`);
+    adults += share;
+    working += share * p(`countryParticipation${band}`);
+    added += share * (mean(births[index]!) - mean(deaths[index]!));
+  });
+  const laborGrowth = adults > zero ? added / adults : zero;
+  const productivity = p("countryProductivityGrowthYear");
+  const firstYear = p("macroCenturyFirstYear");
+  const first = `${firstYear}-01`;
   const [openingYear, openingPart] = opening.split("-").map(Number) as [
     number,
     number,
   ];
-  const sinceCoarse =
-    (openingYear - p("macroHistoryFirstYear")) * p("macroMonthsPerYear") +
-    openingPart;
-  for (
-    let back = Math.max(p("macroHistoryMonths"), sinceCoarse) - p("one");
-    back >= p("zero");
-    back--
-  ) {
-    const month = shiftMonth(opening, -back, p);
-    const price = field(byMonth, month, "priceIndex", p);
-    const yearEarlier = field(
-      byMonth,
-      shiftMonth(month, -p("macroMonthsPerYear"), p),
-      "priceIndex",
-      p,
-    );
-    const unemployment = field(byMonth, month, "unemploymentPct", p);
-    const policy = field(byMonth, month, "policyRatePct", p);
-    const before = months.at(-p("one"));
-    const natural = drift(
-      before?.naturalUnemploymentPct,
-      before?.unemploymentPct,
-      p("macroNaturalUnemploymentPct"),
-      p("macroNaturalHysteresisMonths"),
-    );
-    const expected = drift(
-      before?.expectedInflationPct,
-      before?.inflationPct,
-      p("macroInflationAnchorPct"),
-      p("macroInflationExpectationMonths"),
-    );
-    const neutral = drift(
-      before?.neutralRealRatePct,
-      before ? before.treasury10Pct - before.inflationPct : undefined,
-      p("macroNeutralRealRatePct"),
-      p("macroNeutralRateMonths"),
-    );
-    const gapNow =
-      -p("macroOkunOutputPerUnemploymentPoint") * (unemployment - natural);
-    months.push({
+  const count = (openingYear - firstYear) * perYear + openingPart;
+  const spanYears = (count - one) / perYear;
+  // Payroll jobs: the country's people times the share at work, grown back from the opening by the labor force.
+  const peopleThousands = regions.nation.population / p("macroThousand");
+  const persistence = Math.exp(-one / p("macroOutputGapPersistenceMonths"));
+  const goal = p("macroInflationGoalPct") + p("macroCpiOverPceWedgePct");
+  const okun = p("macroOkunOutputPerUnemploymentPoint");
+  const priceResponse = p("countryPriceBusyPerYear");
+  const smoothing = p("macroSmoothingBase") / p("macroMonthsPerQuarter");
+  const floor = p("macroPolicyLowerBoundPct"),
+    step = p("macroPolicyStepPct");
+  // The bank's target moves in whole steps from the lowest range it sets; between meetings it holds.
+  const target = (rate: number) =>
+    Math.max(floor, floor + Math.round((rate - floor) / step) * step);
+  let gap = zero,
+    normal = p("macroNaturalUnemploymentPct"),
+    expected = goal,
+    neutral = p("macroNeutralRealRatePct"),
+    aimed = neutral + expected,
+    policy = target(aimed),
+    price = hundred;
+  // The long rates start where their own rules settle at the first policy rate.
+  let treasury =
+    (p("macroTreasuryIntercept") + p("macroTreasuryPerPolicy") * policy) /
+    (one - p("macroTreasuryPersistence"));
+  let mortgage =
+    (p("macroMortgageIntercept") + p("macroMortgagePerPolicy") * policy) /
+    (one - p("macroMortgagePersistence"));
+  const out: MacroMonth[] = [];
+  for (let index = zero; index < count; index++) {
+    const month = shiftMonth(first, index, p);
+    const realGap = policy - expected - neutral;
+    // The swings: each feeds on itself while small and tires when large; dear credit pulls the credit swing down, and demand feeds both.
+    creditMove +=
+      dt *
+      (p("macroCreditCycleSelfExcitation") *
+        (one - (credit / creditSwing) ** two) *
+        creditMove -
+        creditPace * creditPace * credit -
+        p("macroCreditRealRatePull") * realGap +
+        p("macroCycleOutputFeedback") * gap);
+    credit += dt * creditMove;
+    stockMove +=
+      dt *
+      (p("macroStockCycleSelfExcitation") *
+        (one - (stock / stockSwing) ** two) *
+        stockMove -
+        stockPace * stockPace * stock +
+        p("macroCycleOutputFeedback") * gap);
+    stock += dt * stockMove;
+    const demand =
+      p("macroCreditCycleDemandWeight") * creditMove +
+      p("macroStockCycleDemandWeight") * stockMove -
+      p("macroRealRateDemandResponse") * realGap;
+    gap = persistence * gap + (one - persistence) * demand;
+    // Unemployment by Okun's law around the rate people treat as normal; it never reaches zero.
+    const unemployment = normal * Math.exp(-gap / (okun * normal));
+    const inflation = expected + priceResponse * gap;
+    price *= (one + inflation / hundred) ** dt;
+    const yearEarlier = out[index - perYear];
+    const years = index / perYear;
+    const grown = Math.exp(productivity * years);
+    out.push({
       id: `macro-month:${month}`,
       month,
       kind: "history",
       unemploymentPct: unemployment,
       priceIndex: price,
-      inflationPct: (price / yearEarlier - p("one")) * p("macroHundred"),
-      payrollJobsThousands: field(byMonth, month, "payrollJobsThousands", p),
-      hourlyEarnings: field(byMonth, month, "hourlyEarnings", p),
-      realOutput: realOutputAt(month, p),
-      outputGapPct: gapNow,
-      naturalUnemploymentPct: natural,
+      inflationPct: yearEarlier
+        ? (price / yearEarlier.priceIndex - one) * hundred
+        : inflation,
+      payrollJobsThousands:
+        peopleThousands *
+        working *
+        Math.exp(laborGrowth * (years - spanYears)) *
+        (one - unemployment / hundred),
+      hourlyEarnings:
+        p("macroCenturyFirstHourlyEarnings") * (price / hundred) * grown,
+      realOutput:
+        hundred * grown * Math.exp(laborGrowth * years) * (one + gap / hundred),
+      outputGapPct: gap,
+      naturalUnemploymentPct: normal,
       neutralRealRatePct: neutral,
       expectedInflationPct: expected,
       policyRatePct: policy,
       primeRatePct: policy + p("macroPrimeSpreadPct"),
-      treasury10Pct: field(byMonth, month, "treasury10Pct", p),
-      mortgage30Pct: mortgageAt(byMonth, month, p),
+      treasury10Pct: treasury,
+      mortgage30Pct: mortgage,
     });
+    // What people treat as normal follows what they lived; the bank sets next month's rate by its rule.
+    normal = driftNormal(
+      normal,
+      unemployment,
+      p("macroNaturalHysteresisMonths"),
+    );
+    expected = drift(expected, inflation, p("macroInflationExpectationMonths"));
+    neutral = drift(neutral, treasury - inflation, p("macroNeutralRateMonths"));
+    const rule =
+      neutral +
+      expected +
+      p("macroTaylorInflationResponse") * (inflation - goal) +
+      p("macroTaylorGapResponse") * gap;
+    aimed += smoothing * (rule - aimed);
+    policy = target(aimed);
+    treasury =
+      p("macroTreasuryIntercept") +
+      p("macroTreasuryPersistence") * treasury +
+      p("macroTreasuryPerPolicy") * policy;
+    mortgage =
+      p("macroMortgageIntercept") +
+      p("macroMortgagePersistence") * mortgage +
+      p("macroMortgagePerPolicy") * policy;
   }
-  return months;
+  return out;
 }
 
 /**
- * A belief that follows experience: one month of the way from what it was
- * toward what was lived, over `months`. With nothing before it, it starts at
- * `opening` (the long-run figure the history begins from, not a place it
- * returns to).
- */
-function drift(
-  belief: number | undefined,
-  lived: number | undefined,
-  opening: number,
-  months: number,
-): number {
-  if (belief === undefined || lived === undefined) return opening;
-  return belief + (lived - belief) / months;
-}
-
-/** How far one world's past ran from the published series, drawn once from its seed at Start. */
-export interface MacroWorldOffsets {
-  unemploymentPoints: number;
-  inflationPoints: number;
-  jobsGrowthPoints: number;
-  wageGrowthPoints: number;
-  outputGrowthPoints: number;
-  policyRatePoints: number;
-  longRatePoints: number;
-  priceLevelShare: number;
-  jobsLevelShare: number;
-  wageLevelShare: number;
-  outputLevelShare: number;
-}
-
-export function macroWorldOffsets(
-  seed: string,
-  p: MacroParameter,
-): MacroWorldOffsets {
-  // The one world draw (world-draw.ts), times this table's spread row.
-  const at = (key: string, spread: string) =>
-    worldOffsetUnit(seed, `macro-world:${key}`) * p(spread);
-  return {
-    unemploymentPoints: at(
-      "unemployment",
-      "macroWorldUnemploymentSpreadPoints",
-    ),
-    inflationPoints: at("inflation", "macroWorldInflationSpreadPoints"),
-    jobsGrowthPoints: at("jobs-growth", "macroWorldJobsGrowthSpreadPoints"),
-    wageGrowthPoints: at("wage-growth", "macroWorldWageGrowthSpreadPoints"),
-    outputGrowthPoints: at(
-      "output-growth",
-      "macroWorldOutputGrowthSpreadPoints",
-    ),
-    policyRatePoints: at("policy-rate", "macroWorldPolicyRateSpreadPoints"),
-    longRatePoints: at("long-rate", "macroWorldLongRateSpreadPoints"),
-    priceLevelShare: at("price-level", "macroWorldLevelSpreadShare"),
-    jobsLevelShare: at("jobs-level", "macroWorldLevelSpreadShare"),
-    wageLevelShare: at("wage-level", "macroWorldLevelSpreadShare"),
-    outputLevelShare: at("output-level", "macroWorldLevelSpreadShare"),
-  };
-}
-
-/** The figures a world's offsets move, as a published month or a world's month carries them. */
-type MovedFigures = Partial<
-  Record<
-    | "unemploymentPct"
-    | "priceIndex"
-    | "payrollJobsThousands"
-    | "hourlyEarnings"
-    | "realOutput"
-    | "policyRatePct"
-    | "treasury10Pct"
-    | "mortgage30Pct",
-    number
-  >
->;
-
-/**
- * One published month moved by this world's offsets (owner, Oct 27:
- * "realistic, not real"; Nov 13: "it's simulated... things need to be
- * simulated in order to make your modern day make sense"). The published
- * figures set the base and the shape only. A rate offset moves every month
- * alike; a growth offset compounds from the opening month back, so every
- * month's 12-month change carries it, however far back the month is. The one
- * rule for the months play opens from (`historyMonths`) and the months the
- * history before them records (`worldPublishedMonth`), so the two agree on
- * every month both hold and nothing jumps on day one. Only the figures the
- * row has are moved.
- */
-function moveByWorld<Row extends MovedFigures & { month: string }>(
-  row: Row,
-  opening: string,
-  o: MacroWorldOffsets,
-  p: MacroParameter,
-): Row {
-  const months = p("macroMonthsPerYear"),
-    hundred = p("macroHundred"),
-    one = p("one");
-  const [y, m] = row.month.split("-").map(Number) as [number, number];
-  const [oy, om] = opening.split("-").map(Number) as [number, number];
-  const monthsFrom = (y - oy) * months + (m - om);
-  const grown = (level: number, growthPoints: number) =>
-    (one + level) * (one + growthPoints / hundred) ** (monthsFrom / months);
-  const floor = p("macroPolicyLowerBoundPct");
-  const moved: MovedFigures = {};
-  if (row.unemploymentPct !== undefined)
-    moved.unemploymentPct = Math.max(
-      p("macroWorldUnemploymentLowestPct"),
-      row.unemploymentPct + o.unemploymentPoints,
-    );
-  if (row.priceIndex !== undefined)
-    moved.priceIndex =
-      row.priceIndex * grown(o.priceLevelShare, o.inflationPoints);
-  if (row.payrollJobsThousands !== undefined)
-    moved.payrollJobsThousands =
-      row.payrollJobsThousands * grown(o.jobsLevelShare, o.jobsGrowthPoints);
-  if (row.hourlyEarnings !== undefined)
-    moved.hourlyEarnings =
-      row.hourlyEarnings * grown(o.wageLevelShare, o.wageGrowthPoints);
-  if (row.realOutput !== undefined)
-    moved.realOutput =
-      row.realOutput * grown(o.outputLevelShare, o.outputGrowthPoints);
-  if (row.policyRatePct !== undefined)
-    moved.policyRatePct = Math.max(
-      floor,
-      row.policyRatePct + o.policyRatePoints,
-    );
-  if (row.treasury10Pct !== undefined)
-    moved.treasury10Pct = Math.max(floor, row.treasury10Pct + o.longRatePoints);
-  if (row.mortgage30Pct !== undefined)
-    moved.mortgage30Pct = row.mortgage30Pct + o.longRatePoints;
-  return { ...row, ...moved };
-}
-
-/**
- * This world's opening month and the months before it: the published series
- * moved by the world's own offsets (`moveByWorld`; the published figures
- * calibrate the spread and are never copied).
+ * This world's opening month and the months before it that play keeps: the last years of its
+ * own century (at least the opening month and the twelve before it, so every first-year
+ * 12-month change has its base).
  */
 export function historyMonths(
   startedAt: string,
   seed: string,
   p: MacroParameter,
 ): MacroMonth[] {
-  const published = publishedMonths(startedAt, p);
-  const opening = published.at(-p("one"))!.month;
-  const o = macroWorldOffsets(seed, p);
-  const hundred = p("macroHundred"),
-    one = p("one");
-  return published.map((row) => {
-    const moved = moveByWorld(row, opening, o, p);
-    return {
-      ...moved,
-      // The 12-month change of the moved price index, exactly.
-      inflationPct:
-        ((one + row.inflationPct / hundred) *
-          (one + o.inflationPoints / hundred) -
-          one) *
-        hundred,
-      outputGapPct:
-        -p("macroOkunOutputPerUnemploymentPoint") *
-        (moved.unemploymentPct - row.naturalUnemploymentPct),
-      primeRatePct: moved.policyRatePct + p("macroPrimeSpreadPct"),
-    };
-  });
+  const months = centuryMonths(startedAt, seed, p);
+  const openingYear = Number(months.at(-p("one"))!.month.slice(0, 4));
+  const from = `${openingYear - p("macroHistoryKeptYears")}-01`;
+  const since = months.length - months.findIndex((row) => row.month >= from);
+  return months.slice(
+    -Math.min(months.length, Math.max(since, p("macroHistoryMonths"))),
+  );
 }
 
-/**
- * A past month in this world, as the history before the start records it:
- * the agencies' month (BLS, Fed H.15, FHFA) moved by the world's offsets, by
- * the same rule as the months play opens from. Undefined for a month nothing
- * was published for.
- */
-export function worldPublishedMonth(
+/** A past month of this world's century, or undefined for a month before its first or after its opening. */
+export function worldMonth(
   month: string,
   startedAt: string,
   seed: string,
   p: MacroParameter,
-): Readonly<HistoryRow> | undefined {
-  const row = BY_MONTH.get(month);
-  if (!row) return undefined;
-  return moveByWorld(
-    row,
-    openingMonth(startedAt, p),
-    macroWorldOffsets(seed, p),
-    p,
-  );
+): Readonly<MacroMonth> | undefined {
+  const index =
+    (Number(month.slice(0, 4)) - p("macroCenturyFirstYear")) *
+      p("macroMonthsPerYear") +
+    Number(month.slice(5, 7)) -
+    p("one");
+  if (index < p("zero")) return undefined;
+  return centuryMonths(startedAt, seed, p)[index];
+}
+
+/** A year's price index in this world's century (the mean of its months), or undefined for a year it did not run whole. */
+export function worldYearPriceIndex(
+  year: number,
+  startedAt: string,
+  seed: string,
+  p: MacroParameter,
+): number | undefined {
+  return yearPriceIndex(centuryMonths(startedAt, seed, p), year, p);
+}
+
+/** A year's price index in a run of months that starts in January of the century's first year, or undefined for a year it did not run whole. */
+export function yearPriceIndex(
+  months: readonly MacroMonth[],
+  year: number,
+  p: MacroParameter,
+): number | undefined {
+  const perYear = p("macroMonthsPerYear");
+  const first = (year - p("macroCenturyFirstYear")) * perYear;
+  if (first < p("zero") || first + perYear > months.length) return undefined;
+  let sum = p("zero");
+  for (let part = p("zero"); part < perYear; part++)
+    sum += months[first + part]!.priceIndex;
+  return sum / perYear;
+}
+
+/**
+ * The 30-year fixed mortgage rate in a past month of this world (its own century). Before the
+ * first month, the first month's rate; after the opening, the opening's. A pure read of the
+ * month, start date and seed, so a pass that runs before the economy's history (home values and
+ * mortgages made at generation) reads the same rate the history records.
+ */
+export function worldMortgageRate(
+  month: string,
+  startedAt: string,
+  seed: string,
+  p: MacroParameter,
+): number {
+  const months = centuryMonths(startedAt, seed, p);
+  const row =
+    worldMonth(month, startedAt, seed, p) ??
+    (month < months[0]!.month ? months[0]! : months.at(-p("one"))!);
+  return row.mortgage30Pct;
+}
+
+/**
+ * The unemployment rate people treat as normal follows the rate they lived at, by its ratio, so
+ * a spell above it and one as far below it (in Okun's sense) leave it where it was.
+ */
+function driftNormal(normal: number, lived: number, months: number): number {
+  return normal * Math.exp(Math.log(lived / normal) / months);
+}
+
+/** A belief that follows experience: one month of the way from what it was toward what was lived, over `months`. */
+function drift(belief: number, lived: number, months: number): number {
+  return belief + (lived - belief) / months;
 }
 
 /** What the sum of the states came to in a month, as the national row needs it (country-model.ts). */
@@ -428,22 +488,19 @@ export function countryMacroMonth(
       since(nation.realOutput, opening.nation.realOutput),
     // perception: nobody observes the gap; it is read as the opening month's reading plus how busy firms' staff have become since
     outputGapPct: opening.row.outputGapPct + nation.busy * hundred,
-    naturalUnemploymentPct: drift(
+    naturalUnemploymentPct: driftNormal(
       previous.naturalUnemploymentPct,
       previous.unemploymentPct,
-      previous.naturalUnemploymentPct,
       p("macroNaturalHysteresisMonths"),
     ),
     neutralRealRatePct: drift(
       previous.neutralRealRatePct,
       previous.treasury10Pct - previous.inflationPct,
-      previous.neutralRealRatePct,
       p("macroNeutralRateMonths"),
     ),
     expectedInflationPct: drift(
       previous.expectedInflationPct,
       previous.inflationPct,
-      previous.expectedInflationPct,
       p("macroInflationExpectationMonths"),
     ),
     policyRatePct,
@@ -457,131 +514,4 @@ export function countryMacroMonth(
       p("macroMortgagePersistence") * previous.mortgage30Pct +
       p("macroMortgagePerPolicy") * policyRatePct,
   };
-}
-
-export interface BandResult {
-  measure: string;
-  at: string;
-  value: number;
-  low: number;
-  high: number;
-  inside: boolean;
-  /** True when the 12-month base is a real month before the world started. */
-  baseIsHistory: boolean;
-}
-
-/** Each simulated month's 12-month changes and each simulated quarter's growth against the 1990-2026 bands. */
-export function checkBands(
-  months: readonly MacroMonth[],
-  p: MacroParameter,
-): BandResult[] {
-  const byMonth = new Map(months.map((row) => [row.month, row]));
-  const out: BandResult[] = [];
-  const bands = MACRO_BANDS;
-  const hundred = p("macroHundred"),
-    one = p("one");
-  const push = (
-    measure: string,
-    at: string,
-    value: number,
-    [low, high]: readonly number[],
-    baseIsHistory: boolean,
-  ) =>
-    out.push({
-      measure,
-      at,
-      value,
-      low: low!,
-      high: high!,
-      inside: value >= low! && value <= high!,
-      baseIsHistory,
-    });
-  for (const row of months) {
-    if (row.kind !== "simulated") continue;
-    const base = byMonth.get(
-      shiftMonth(row.month, -p("macroMonthsPerYear"), p),
-    );
-    if (!base) continue;
-    const fromHistory = base.kind === "history";
-    push(
-      "unemployment",
-      row.month,
-      row.unemploymentPct - base.unemploymentPct,
-      bands.unemployment12MonthChangePoints,
-      fromHistory,
-    );
-    push(
-      "prices",
-      row.month,
-      (row.priceIndex / base.priceIndex - one) * hundred,
-      bands.prices12MonthChangePct,
-      fromHistory,
-    );
-    push(
-      "payrollJobs",
-      row.month,
-      (row.payrollJobsThousands / base.payrollJobsThousands - one) * hundred,
-      bands.payrollJobs12MonthChangePct,
-      fromHistory,
-    );
-  }
-  // Quarterly output: the mean of each complete simulated quarter against the one before.
-  const quarters = new Map<string, MacroMonth[]>();
-  for (const row of months) {
-    const rows = quarters.get(quarterOf(row.month, p)) ?? [];
-    rows.push(row);
-    quarters.set(quarterOf(row.month, p), rows);
-  }
-  const complete = [...quarters].filter(
-    ([, rows]) => rows.length === p("macroMonthsPerQuarter"),
-  );
-  for (let i = 1; i < complete.length; i++) {
-    const [quarter, rows] = complete[i]!,
-      [, before] = complete[i - 1]!;
-    if (!rows.some((row) => row.kind === "simulated")) continue;
-    const mean = (list: readonly MacroMonth[]) =>
-      list.reduce((sum, row) => sum + row.realOutput, p("zero")) / list.length;
-    push(
-      "output",
-      quarter,
-      ((mean(rows) / mean(before)) ** p("macroQuartersPerYear") - one) *
-        hundred,
-      bands.outputAnnualizedQuarterlyGrowthPct,
-      before.some((row) => row.kind === "history"),
-    );
-  }
-  return out;
-}
-
-/** The 30-year fixed mortgage rate in a past month (FHFA MIRS; after 2019 the 10-year plus its spread). */
-export function historicalMortgageRate(
-  month: string,
-  p: MacroParameter,
-): number {
-  const first = ROWS[0]!.month;
-  return mortgageAt(BY_MONTH, month < first ? first : month, p);
-}
-
-/**
- * The 30-year fixed mortgage rate in a past month of this world: the
- * published rate (`historicalMortgageRate`) moved by the world's long-rate
- * offset, the rule `historyMonths` gives its mortgage rate. A pure read of the
- * month, start date and seed, so a pass that runs before the economy's
- * history (home values and mortgages made at generation) reads the same rate
- * the history records.
- */
-export function worldMortgageRate(
-  month: string,
-  startedAt: string,
-  seed: string,
-  p: MacroParameter,
-): number {
-  return (
-    moveByWorld(
-      { month, mortgage30Pct: historicalMortgageRate(month, p) },
-      openingMonth(startedAt, p),
-      macroWorldOffsets(seed, p),
-      p,
-    ).mortgage30Pct ?? historicalMortgageRate(month, p)
-  );
 }

@@ -9,7 +9,7 @@ import {
   ruleFlags,
   textBreaksRule,
   type LineRule,
-} from "../../../src/english/line-rules";
+} from "../../../scripts/english/line-rules";
 import { freshRun, roseMessage } from "../../../scripts/words/run-rules";
 import {
   REPLY_FOLLOWS_RUBRIC,
@@ -31,9 +31,10 @@ import {
  * The owner's notes as rules (`data/english/line-rules.json`, design in
  * `docs/design/words-machine.md`). Every rule is tested against the lines he
  * rejected and the lines he liked, and the rules run over every bank line.
- * A new bank line that breaks an enforced rule fails here by name until
- * `npm run words:rules` has pulled it; a rewrite that passes the rules does
- * not fail.
+ * A new bank line that breaks an enforced rule fails here by name until it is
+ * deleted from its bank or changed in place; a rewrite that passes the rules
+ * does not fail. Nothing filters a line at play time (owner, Dec 2: "No,
+ * don't block. Remove. Change. This is how we get bloat.").
  */
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -141,8 +142,12 @@ describe("line rules: each rule does what it says", () => {
         expect(["place", "judged"], rule.id).toContain(rule.test.kind);
       else if (rule.test.kind === "composed")
         // A composed rule reads whole texts, never a bank line: its checks are
-        // registered and fixture-tested in composed-rules.test.ts.
-        expect(rule.status, rule.id).not.toBe("enforced");
+        // registered and fixture-tested in composed-rules.test.ts. It is
+        // enforced only where a guard reads the reply sets the composer
+        // offers (composed-reply-sets.test.ts), which is named here.
+        expect(rule.status === "enforced" ? rule.id : "", rule.id).toBe(
+          rule.status === "enforced" ? "no-non-replies" : "",
+        );
       else if (rule.test.kind === "judged") {
         // A judged rule leaves awaiting-test with one line it must catch, one
         // it must leave alone, and its first verdicts folded.
@@ -163,27 +168,22 @@ describe("line rules: each rule does what it says", () => {
 });
 
 describe("line rules: the run over every bank line", () => {
-  it("data/english/pulled.json is a fresh run", () => {
+  // The build check that replaced the pulled list (owner, Dec 2). A line he
+  // failed, or one that breaks an enforced rule, has to leave its bank or be
+  // changed: naming it here is what makes that happen, because nothing
+  // filters it in play.
+  it("no bank line breaks an enforced rule, and no line he graded bad is left in a bank", () => {
+    expect(run.brokenLines).toEqual([]);
+  });
+
+  it("data/english/awaiting-verdicts.json is a fresh run", () => {
     const file = JSON.parse(
-      readFileSync(path.join(ROOT, "data/english/pulled.json"), "utf8"),
-    ) as typeof run.pulledFile;
-    const says = new Map(run.rules.map((rule) => [rule.id, rule.says]));
-    const message: string[] = [];
-    for (const group of ["pulled", "waiting", "sample"] as const)
-      for (const [key, ids] of Object.entries(run.pulledFile[group]))
-        if (JSON.stringify(file[group][key]) !== JSON.stringify(ids))
-          for (const id of ids)
-            message.push(
-              `${key} breaks rule ${id}: ${says.get(id)} (${group}; fix the line, or run npm run words:rules)`,
-            );
-    for (const group of ["pulled", "waiting", "sample"] as const)
-      for (const key of Object.keys(file[group]))
-        if (!run.pulledFile[group][key])
-          message.push(
-            `${key} is in pulled.json (${group}) but no rule flags it now; run npm run words:rules`,
-          );
-    expect(message).toEqual([]);
-    expect(file).toEqual(run.pulledFile);
+      readFileSync(
+        path.join(ROOT, "data/english/awaiting-verdicts.json"),
+        "utf8",
+      ),
+    ) as typeof run.awaitingFile;
+    expect(file).toEqual(run.awaitingFile);
   });
 
   it("no judged rule has more lines waiting for a verdict than committed", () => {
@@ -191,11 +191,13 @@ describe("line rules: the run over every bank line", () => {
     expect(run.rose.map(roseMessage)).toEqual([]);
   });
 
-  it("no spot is left with no playable line", () => {
-    expect(run.result.totals.spotsMadeSilent).toBe(0);
+  // A spot whose every line is broken needs a replacement written, not only a
+  // deletion, so the run names it apart from the lines themselves.
+  it("no spot has only broken lines", () => {
+    expect(run.result.totals.spotsAllBroken).toBe(0);
   });
 
-  it("no bank line breaks a rule that used to fail the build, pulled or not", () => {
+  it("no bank line breaks a rule that used to fail the build", () => {
     const hard = run.rules.filter((rule) => rule.failsBuild);
     expect(hard.length).toBeGreaterThan(0);
     const found = run.pieces.flatMap((piece) =>
@@ -271,10 +273,10 @@ describe("line rules: the saved verdicts", () => {
     }
   });
 
-  it("the run reports the reply rule and pulls nothing for it", () => {
+  it("the run reports the reply rule and holds no line against it", () => {
     const row = run.result.perRule[REPLY_RULE]!;
     const file = JSON.parse(read("reply-follows.json")) as JudgedFile;
-    expect(row.pulled + row.waiting + row.flagged).toBe(0);
+    expect(row.flagged + row.counted).toBe(0);
     expect(row.report!.judged).toBe(file.judged);
   });
 });

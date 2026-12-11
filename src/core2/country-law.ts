@@ -14,10 +14,11 @@ import type {
 } from "./country-model";
 import federalLines from "./data/country/federal-lines.json" with { type: "json" };
 import spending from "../../data/research/federal/federal-spending-by-state-fy2024.json" with { type: "json" };
-import { unemploymentTermsOf } from "./jobs-benefits";
+import { unemploymentTermsOf } from "./jobs-reads";
 import { withholdingFor } from "./budgets-treasury";
-import { resolveLawInForce, type LawInForceAnswer } from "./laws-in-force";
-import { stateOpeningLawRows } from "./modules/laws";
+import type { LawInForceAnswer } from "./laws-in-force";
+import { resolveLawInForce } from "./laws-resolve";
+import { stateOpeningLawRows } from "./modules/laws-reads";
 import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 
 /** The federal position whose law admits more immigrants (the moves research's own series). */
@@ -200,11 +201,12 @@ export function countryLaw(
 }
 
 /**
- * A state's law read from the research's starting law alone, by the same rule
+ * A state's law read from the law the world opened with alone, by the same rule
  * the laws module uses: for a world that has no laws module open (a model test,
  * a small world), where no act has changed anything.
  */
 export function startingLawReader(
+  seed: string,
   date: string,
   /** The world's first day: a series recorded only from a later date is in force from then. */
   startedAt: string = date,
@@ -225,7 +227,7 @@ export function startingLawReader(
         ],
       },
       date,
-      rows: stateOpeningLawRows(stateKey, startedAt).filter(
+      rows: stateOpeningLawRows(stateKey, startedAt, seed).filter(
         (row) => row.series === series,
       ),
     });

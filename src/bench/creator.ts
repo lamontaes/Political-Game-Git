@@ -1,7 +1,7 @@
 import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
 import { gameStartDate } from "../core2/game-start";
-import { ageOnDate, makeIsoDate } from "../core2/kernel/dates";
+import { ageOnDate, makeIsoDate, lastDayOfMonth } from "../core2/kernel/dates";
 import {
   getNameCorpus,
   givenNamePoolForStatedGender,
@@ -15,7 +15,7 @@ import { governmentUnitsForPlace } from "../core2/reference/government-units";
 import { placeCountyGeoids, placeStateKey } from "../core2/place-map";
 import { originForChosen } from "./whole-figures";
 import { PLAYER_MIN_AGE } from "./world";
-import { municipiosForPlace } from "../core2/gov-rules/county-governing-body-rules";
+import { municipiosForPlace } from "../core2/modules/executive";
 import { placeReferencePopulation } from "../core2/gov-rules/place-population";
 import { parameter } from "../core2/parameters";
 import { realLocalities } from "../core2/places";
@@ -23,6 +23,8 @@ import { SeededRng } from "../core2/kernel/rng";
 import { generatePersonIdentity } from "../core2/gov-rules/person-identity";
 import { hash, lookForGender, readRecipe, type LookRecipe } from "./appearance";
 import { selectBenchPlace } from "./place-selection.mjs";
+import { capitolPlaceFor } from "./backdrop-places";
+import { backdropFile } from "./scene";
 
 /**
  * The New game creator as the Oct 12 creator had it (src/player/SetupScreen,
@@ -123,11 +125,28 @@ export function birthYears(month: number, day: number) {
 /** A birthday drawn by seed and draw number, an adult as the old creator drew. */
 export function drawBirthday(seed: string, draw: number) {
   const month = 1 + (hash(`${seed}:month:${draw}`) % 12);
-  const length = new Date(Date.UTC(2001, month, 0)).getUTCDate();
+  const length = lastDayOfMonth(2001, month);
   const day = 1 + (hash(`${seed}:day:${draw}`) % length);
   const years = birthYears(month, day);
   const { year } = years[hash(`${seed}:year:${draw}`) % years.length]!;
   return { year, month, day };
+}
+
+/** Midday, in minutes after midnight: the light a capitol is shown in while loading. */
+const NOON = 12 * 60;
+
+/**
+ * The capitol painting of a state, D.C. or a territory, by its jurisdiction
+ * key ("US-TX"), in midday light: what the loading screen shows behind the
+ * world being built (owner, Nov 16: loading shows the player's state). A state
+ * with no capitol painting of its own gets the dome or tower the picture list
+ * (`capitolPlaceFor`) gives it.
+ */
+export function stateCapitolPicture(jurisdictionKey: string | null): string {
+  const usps = jurisdictionKey?.startsWith("US-")
+    ? jurisdictionKey.slice(3)
+    : null;
+  return backdropFile(capitolPlaceFor(usps), NOON).url;
 }
 
 /** The states with places to start in, by name. */
@@ -140,7 +159,11 @@ export function creatorStates() {
           scope: "locality",
         }).length > 0,
     )
-    .map((state) => ({ key: state.jurisdictionKey, name: state.name }));
+    .map((state) => ({
+      key: state.jurisdictionKey,
+      name: state.name,
+      capitol: stateCapitolPicture(state.jurisdictionKey),
+    }));
 }
 
 const TOWNS_BY_STATE = new Map<string, ReadonlyMap<string, string>>();
@@ -221,17 +244,106 @@ export function creatorTowns(stateKey: string, query: string, seed: string) {
   return searchCorePlaces(query, Infinity, {
     stateJurisdictionKey: stateKey,
     scope: "locality",
-  }).map((place) => {
-    const population = place.sourceGeoid
-      ? placeReferencePopulation(place.sourceGeoid, seed)
-      : null;
-    const county = apart.get(place.key);
+  }).map((place) => townEntry(place, apart.get(place.key), seed));
+}
+
+/** One town as the creator lists it: name, population, and the county where the name is repeated. */
+function townEntry(
+  place: ReturnType<typeof searchCorePlaces>[number],
+  county: string | undefined,
+  seed: string,
+) {
+  const population = place.sourceGeoid
+    ? placeReferencePopulation(place.sourceGeoid, seed)
+    : null;
+  return {
+    key: place.key,
+    name: place.displayName,
+    population: population ? population.value : parameter("targetPopulation"),
+    ...(population ? {} : { estimated: true }),
+    ...(county ? { county } : {}),
+  };
+}
+
+/** How many places the typed town field offers at once, so the list never needs to scroll. */
+export const PLACE_SUGGESTIONS = 6;
+
+/**
+ * Places matching what the player typed in the creator's one town field,
+ * from every state at once ("Marietta", "Marietta, Ohio" or "Ohio"), the
+ * best few only so the list fits and never scrolls. Each carries its state,
+ * so choosing one fills the state too. A name the state repeats carries its
+ * county, read only for the states the few results touch.
+ */
+export function creatorPlaceSearch(query: string, seed: string) {
+  // "Town, State": the town is searched, then only the states that begin as the rest reads. A town
+  // whose own name holds a comma ("Sinapalo, Rota") is searched whole when the rest names no state.
+  const comma = query.lastIndexOf(",");
+  const rest =
+    comma < 0
+      ? ""
+      : query
+          .slice(comma + 1)
+          .trim()
+          .toLowerCase();
+  const namesState =
+    rest !== "" &&
+    corePlaceStateIdentities().some(
+      (row) =>
+        row.name.toLowerCase().startsWith(rest) ||
+        row.jurisdictionKey.toLowerCase() === `us-${rest}`,
+    );
+  // "Springfield," (the comma typed, the state not yet) still searches the town.
+  const split = comma >= 0 && (namesState || rest === "");
+  const typed = (split ? query.slice(0, comma) : query)
+    .replace(/\s+/g, " ")
+    .trim();
+  const stateText = split ? rest : "";
+  if (typed.length === 0) return [];
+  const states = new Map(
+    corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row]),
+  );
+  const stateOf = (place: { stateJurisdictionKey?: string | null }) =>
+    states.get(place.stateJurisdictionKey ?? "");
+  const found = searchCorePlaces(
+    typed,
+    stateText ? Infinity : PLACE_SUGGESTIONS,
+    {
+      scope: "locality",
+    },
+  )
+    .filter(
+      (place) =>
+        !stateText ||
+        stateOf(place)?.name.toLowerCase().startsWith(stateText) ||
+        place.stateJurisdictionKey?.toLowerCase() === `us-${stateText}`,
+    )
+    .slice(0, PLACE_SUGGESTIONS);
+  // Where the same name shows twice in one state, the county tells them apart.
+  const repeated = new Set(
+    found
+      .filter(
+        (place, at) =>
+          found.findIndex(
+            (other) =>
+              other.displayName === place.displayName &&
+              other.stateJurisdictionKey === place.stateJurisdictionKey,
+          ) !== at,
+      )
+      .map((place) => place.stateJurisdictionKey ?? ""),
+  );
+  return found.map((place) => {
+    const stateKey = place.stateJurisdictionKey ?? "";
+    const county = repeated.has(stateKey)
+      ? stateTownFacts(stateKey).get(place.key)
+      : undefined;
     return {
-      key: place.key,
-      name: place.displayName,
-      population: population ? population.value : parameter("targetPopulation"),
-      ...(population ? {} : { estimated: true }),
-      ...(county ? { county } : {}),
+      ...townEntry(place, county, seed),
+      state: {
+        key: stateKey,
+        name: states.get(stateKey)?.name ?? stateKey,
+        capitol: stateCapitolPicture(stateKey || null),
+      },
     };
   });
 }
@@ -257,7 +369,13 @@ export function creatorRandomPlace(seed: string, draw: number) {
     (row) => row.key === place.key,
   );
   return {
-    state: { key: stateKey, name: state?.name ?? stateKey },
+    state: {
+      key: stateKey,
+      name: state?.name ?? stateKey,
+      // Random fills the creator like a picked state does: the loading card
+      // shows this state's capitol from the first frame, not the creator's.
+      capitol: stateCapitolPicture(stateKey || null),
+    },
     town: town ?? {
       key: place.key,
       name: place.displayName,
@@ -347,6 +465,7 @@ export function applyChosenPerson(
         chosen.recipe.person,
         core.people.get(id)?.looks?.origin,
         placeStateKey(core.placeMetadata?.placeKey ?? "") ?? "",
+        core.seed,
       )
     : undefined;
   // The chosen birthday moves the player's birthday only within their own age: a stand-in of

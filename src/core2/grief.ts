@@ -1,19 +1,18 @@
 /**
- * P15 part 4: grief after a death, and each person's own resilience line.
+ * P15 part 4: grief after a death, and how long each person carries it.
  *
  * Owner's ruling (October 10, 2026): each person carries their own emotional
- * resilience, generated once and keyed to them, and grief's pull toward rest
- * and family fades by it. Here the line is a grief half-life read at the
- * person's stable key from a log-normal spread. The spread is solved from
- * Bonanno et al. (2002): the share whose grief has fallen to "little" by 6
- * months (45.9%, the resilient pattern) and the share still above it at 18
- * months (15.6%, chronic grief). Nothing is rolled when someone dies: a
- * relative's grief is their closeness to the person who died, halving every
- * half-life of their own.
+ * resilience, and grief's pull toward rest and family fades by it. Here a
+ * relative's grief starts at their closeness to the person who died and
+ * halves every half-life of their own, and the half-life is read from them:
+ * longer for one who broods, shorter for one who is calm, and longer the
+ * closer they were to the one lost. Nothing is rolled when someone dies, and
+ * no published share of mourners is read: Bonanno et al.'s resilient and
+ * chronic patterns are a band the strengths are checked against in
+ * tests/src/core2/grief.test.ts.
  */
 import { daysBetweenText } from "./kernel/dates";
-import { stableHash, pairKey } from "./kernel/ids";
-import { inverseStandardNormal } from "./kernel/deterministic-math";
+import { pairKey } from "./kernel/ids";
 import { currentCloseness } from "./closeness";
 import data from "./data/grief.json" with { type: "json" };
 import { extendData } from "./data";
@@ -37,7 +36,6 @@ export interface Bereavement {
 }
 
 const bereavements = new WeakMap<object, Map<string, Bereavement[]>>();
-const halfLives = new WeakMap<object, Map<string, number>>();
 
 function byPerson<T>(store: WeakMap<object, Map<string, T>>, key: object) {
   let rows = store.get(key);
@@ -48,38 +46,37 @@ function byPerson<T>(store: WeakMap<object, Map<string, T>>, key: object) {
   return rows;
 }
 
-/**
- * The person's grief half-life in days. With f the share of the starting
- * grief that counts as little, grief is little by day t when the half-life is
- * at most t·ln2/ln(1/f); the log-normal's two quantiles at 6 and 18 months
- * give its center and spread.
- */
-export function griefHalfLifeDays(api: CoreAPI, personId: string): number {
-  const cache = byPerson(halfLives, api.state);
-  const known = cache.get(personId);
-  if (known !== undefined) return known;
-  const p = (key: string) => api.parameter(key);
-  api.stopgap(GRIEF.stopgapId);
-  const month = p("daysPerMeanYear") / p("monthsPerYear");
-  const scale = Math.LN2 / Math.log(p("one") / p("griefLittleFraction"));
-  const early = Math.log(p("griefEarlyCheckMonths") * month * scale);
-  const late = Math.log(p("griefLateCheckMonths") * month * scale);
-  const zEarly = inverseStandardNormal(p("griefResilientShare"));
-  const zLate = inverseStandardNormal(p("one") - p("griefChronicShare"));
-  const spread = (late - early) / (zLate - zEarly);
-  const center = early - spread * zEarly;
-  const digits = p("seedHashDigits");
-  const radix = p("seedPlaceHashRadix");
-  const hash = stableHash(
-    `${api.state.seed}:${GRIEF.resilienceKey}:${personId}`,
+/** A trait read on its two-sided scale, held in -1..1. */
+function facet(api: CoreAPI, person: Readonly<PersonState>, key: string) {
+  const value =
+    (person.traits[key] ?? api.parameter("zero")) / api.parameter("traitScale");
+  return Math.min(
+    api.parameter("one"),
+    Math.max(api.parameter("negativeOne"), value),
   );
-  const draw =
-    (Number.parseInt(hash.slice(p("zero"), digits), radix) +
-      p("one") / p("two")) /
-    radix ** digits;
-  const days = Math.exp(center + spread * inverseStandardNormal(draw));
-  cache.set(personId, days);
-  return days;
+}
+
+/**
+ * The person's grief half-life in days for a loss they were this close to:
+ * the center moved on the log scale by how much they brood, how calm they
+ * are and how close they were to the one who died.
+ */
+export function griefHalfLifeDays(
+  api: CoreAPI,
+  person: Readonly<PersonState>,
+  closeness: number,
+): number {
+  api.stopgap(GRIEF.stopgapId);
+  return (
+    api.parameter("griefHalfLifeCenterDays") *
+    Math.exp(
+      api.parameter("griefLogPerBrooding") *
+        facet(api, person, "personality-v1:facet-brooding") -
+        api.parameter("griefLogPerCalm") *
+          facet(api, person, "personality-v1:facet-calm") +
+        api.parameter("griefLogPerCloseness") * closeness,
+    )
+  );
 }
 
 /** A death reaches each relative who learns of it with grief equal to their closeness. */
@@ -116,13 +113,13 @@ export function griefToday(
 ): { grief: number; sourceIds: string[] } {
   const rows = bereavements.get(api.state)?.get(person.id);
   if (!rows?.length) return { grief: api.parameter("zero"), sourceIds: [] };
-  const halfLife = griefHalfLifeDays(api, person.id);
   let grief = api.parameter("zero");
   for (const row of rows)
     grief +=
       row.grief *
       api.parameter("two") **
-        (-daysBetweenText(row.date, api.state.date) / halfLife);
+        (-daysBetweenText(row.date, api.state.date) /
+          griefHalfLifeDays(api, person, row.grief));
   return {
     grief: Math.min(api.parameter("one"), grief),
     sourceIds: rows.map((row) => row.eventId),

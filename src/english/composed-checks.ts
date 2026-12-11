@@ -17,6 +17,7 @@
 import data from "../../data/english/composed-checks.json" with { type: "json" };
 import lineRules from "../../data/english/line-rules.json" with { type: "json" };
 import questionNames from "../../data/english/question-names.json" with { type: "json" };
+import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
 
 /** The composed checks' word lists, for readers outside the English engine. */
 export const COMPOSED_CHECKS_DATA = data;
@@ -90,7 +91,7 @@ function namedPeople(sample: ComposedSample): NamedPerson[] {
 // ---- person-said-by-role-pronoun-or-relationship ----
 
 /** A full name said more than once on one screen (lines and offered replies together). */
-export const fullNameOncePerScreen: ComposedCheck = (text, sample) => {
+const fullNameOncePerScreen: ComposedCheck = (text, sample) => {
   const found: ComposedBreak[] = [];
   const people = namedPeople(sample);
   screenTexts(text).forEach((said, screen) => {
@@ -121,7 +122,7 @@ const ROLE_BEFORE = new RegExp(
  * mention in the text, about someone the listener was not given: not the
  * speaker or listener, not in the room, not of the player's household.
  */
-export const noBareFullNameUnintroduced: ComposedCheck = (text, sample) => {
+const noBareFullNameUnintroduced: ComposedCheck = (text, sample) => {
   const known = new Set([
     ...text.presentIds,
     ...sample.householdIds,
@@ -205,7 +206,7 @@ function opensClause(segment: string): boolean {
 }
 
 /** Two full clauses joined by a comma alone. */
-export const noCommaSplice: ComposedCheck = (text) => {
+const noCommaSplice: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -251,7 +252,7 @@ const END_OF_DAY_SPARED = data.endOfDaySpared.map(
 );
 
 /** A line looking ahead to a part of the day already under way or over, or end-of-day talk in the morning. */
-export const noOverDaypart: ComposedCheck = (text) => {
+const noOverDaypart: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -317,7 +318,7 @@ function openerOf(text: ComposedText): ComposedLine | undefined {
  * The same opener from the same speaker to the same listener on `loopDays`
  * days within one `loopWindowDays` window (read at the text that makes it so).
  */
-export const noDailySubjectLoop: ComposedCheck = (text, sample) => {
+const noDailySubjectLoop: ComposedCheck = (text, sample) => {
   if (!TALK_KINDS.includes(text.kind) || !text.speakerId) return [];
   const opener = openerOf(text)?.sentences[zero];
   if (!opener) return [];
@@ -357,7 +358,7 @@ export const noDailySubjectLoop: ComposedCheck = (text, sample) => {
  * A sentence one speaker said that another speaker of the same household
  * already said the same day (names set aside).
  */
-export const noEchoBetweenSpeakers: ComposedCheck = (text, sample) => {
+const noEchoBetweenSpeakers: ComposedCheck = (text, sample) => {
   if (!TALK_KINDS.includes(text.kind)) return [];
   const household = new Set(sample.householdIds);
   const at = sample.texts.indexOf(text);
@@ -392,13 +393,120 @@ export const noEchoBetweenSpeakers: ComposedCheck = (text, sample) => {
   return found;
 };
 
+// ---- narration-not-opening-on-the-clock-or-date ----
+
+/**
+ * The words that open a line on a clock time or a date are the line rule's
+ * own patterns (`no-day-or-place-in-narration` in data/english/line-rules.json,
+ * the ones that are not a slot), so a bank line and a composed text are
+ * judged by one list.
+ */
+const OPENING_ON_TIME: RegExp[] = (
+  (
+    lineRules.rules.find((rule) => rule.id === "no-day-or-place-in-narration")
+      ?.test as { patterns?: string[] } | undefined
+  )?.patterns ?? []
+).map((source) => new RegExp(source, "i"));
+
+/**
+ * A line of narration that opens on a clock time or a date (owner, Nov 24:
+ * "shouldn't really say this because the date is in the bottom left"; "you
+ * already know what day and time it is"). Naming the occasion ("It's the
+ * evening of January 20.") is not listed.
+ */
+export const narrationNotOpeningOnTheClockOrDate: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    for (const line of screen.lines)
+      if (
+        !line.speakerId &&
+        OPENING_ON_TIME.some((pattern) => pattern.test(line.text.trim()))
+      )
+        found.push(
+          breakOf(
+            "narration-not-opening-on-the-clock-or-date",
+            text,
+            at,
+            "narration opens on a clock time or a date",
+            line.text,
+          ),
+        );
+  });
+  return found;
+};
+
+// ---- no-catalog-name-in-speech ----
+
+const CATALOG_NAMES: readonly string[] = (
+  billCatalogData as unknown as {
+    subjects: { topics: { policies: { name: string }[] }[] }[];
+  }
+).subjects.flatMap((subject) =>
+  subject.topics.flatMap((topic) =>
+    topic.policies.map((policy) => policy.name),
+  ),
+);
+
+/** The phrases a record names a policy by: the bill catalog's policy names and each question's `about` noun phrase. */
+const POLICY_PHRASES: readonly string[] = [
+  ...new Set(
+    [
+      ...CATALOG_NAMES,
+      ...Object.values(
+        (
+          questionNames as unknown as {
+            names: Record<string, { about?: string }>;
+          }
+        ).names,
+      ).map((row) => row.about ?? ""),
+    ]
+      .map((phrase) => plainSentence(plainQuotes(phrase)))
+      .filter((phrase) => phrase.split(" ").length >= 2),
+  ),
+];
+
+/**
+ * The policy phrase a spoken line holds, when its filled text names a policy
+ * by the bill catalog's policy name or by the question's `about` noun phrase
+ * (owner, Nov 24, on a mother's "So the President wants a higher top income
+ * tax rate": "No person would say that. They'd be like, finally, someone
+ * wants to tax the rich"; Nov 23: "random ass laws like ban the box public
+ * hiring. What does that mean?"). Null when the line names none.
+ */
+export function holdsCatalogName(text: string): string | null {
+  const plain = ` ${plainSentence(plainQuotes(text))} `;
+  return POLICY_PHRASES.find((phrase) => plain.includes(` ${phrase} `)) ?? null;
+}
+
+/** A spoken line whose filled text holds a policy's catalog name or its `about` wording. */
+const noCatalogNameInSpeech: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    for (const line of screen.lines) {
+      if (!line.speakerId) continue;
+      const phrase = holdsCatalogName(line.text);
+      if (phrase)
+        found.push(
+          breakOf(
+            "no-catalog-name-in-speech",
+            text,
+            at,
+            `a spoken line names a policy by the catalog's words ("${phrase}")`,
+            line.text,
+          ),
+        );
+    }
+  });
+  return found;
+};
+
 // ---- no-non-replies ----
 
 const ACKS = new Set(data.acknowledgments);
 const CHECK_IN = data.checkInClose.map((source) => new RegExp(source, "i"));
 
 /** Whether a line only acknowledges: a few words, each piece of it an acknowledgment. */
-function onlyAcknowledges(text: string): boolean {
+export function onlyAcknowledges(text: string): boolean {
   const all = words(text);
   if (!all.length || all.length > value("ackMostWords")) return false;
   return plainQuotes(text)
@@ -412,7 +520,7 @@ function onlyAcknowledges(text: string): boolean {
  * In a talk, an answer from the other person that only acknowledges what the
  * player said, or a talk that closes on a promise to talk again.
  */
-export const noNonReply: ComposedCheck = (text, sample) => {
+const noNonReply: ComposedCheck = (text, sample) => {
   if (!TALK_KINDS.includes(text.kind)) return [];
   const found: ComposedBreak[] = [];
   let playerSaid = false;
@@ -477,7 +585,7 @@ export const noNonReply: ComposedCheck = (text, sample) => {
 const ASK_AFTER = data.askAfter;
 
 /** A line asking after someone who is in the room. */
-export const notAskedAfterWhilePresent: ComposedCheck = (text, sample) => {
+const notAskedAfterWhilePresent: ComposedCheck = (text, sample) => {
   if (!TALK_KINDS.includes(text.kind)) return [];
   const present = sample.people.filter(
     (person) =>
@@ -519,7 +627,7 @@ const KNOWN_FACTS = data.knownFactQuestions.map(
 );
 
 /** A housemate asking the player what a household already knows: their work, their home, their name. */
-export const housemateDoesNotAskKnownFact: ComposedCheck = (text, sample) => {
+const housemateDoesNotAskKnownFact: ComposedCheck = (text, sample) => {
   if (!TALK_KINDS.includes(text.kind)) return [];
   const household = new Set(sample.householdIds);
   const found: ComposedBreak[] = [];
@@ -566,7 +674,7 @@ const SPEECH_KINDS: readonly ComposedKind[] = [
  * else in speech is matched only by the spelling the data gives for it
  * (`placeSaidOnlyAs` in data/english/composed-checks.json).
  */
-export const speechNamesNoStrayPlace: ComposedCheck = (text, sample) => {
+const speechNamesNoStrayPlace: ComposedCheck = (text, sample) => {
   if (!SPEECH_KINDS.includes(text.kind)) return [];
   const own = new Set(text.ownPlaces ?? []);
   const stray = [
@@ -633,7 +741,7 @@ const subjectWords = (sentence: string): string[] =>
     .map(stem);
 
 /** The same ask said twice in one speech (by its subject words). */
-export const askSaidOnce: ComposedCheck = (text) => {
+const askSaidOnce: ComposedCheck = (text) => {
   if (!SPEECH_KINDS.includes(text.kind)) return [];
   const asks: { words: Set<string>; sentence: string; screen: number }[] = [];
   const found: ComposedBreak[] = [];
@@ -667,9 +775,9 @@ export const askSaidOnce: ComposedCheck = (text) => {
 
 /**
  * The subject words of a sentence and how many times one speech may say
- * each: the same reader the composed check uses, so the one address writer
- * holds the rule as it composes (src/director/opening-story.ts
- * `composeBlocks`) and the check reads what it held.
+ * each: the same reader the composed check uses, so the speech planner
+ * holds the rule as it plans (src/director/speech-outline.ts) and the check
+ * reads what it held.
  */
 export const SUBJECT_WORDS = {
   of: (sentence: string): string[] => subjectWords(sentence),
@@ -678,7 +786,7 @@ export const SUBJECT_WORDS = {
 };
 
 /** A subject's word said more than `subjectBudget` times in one speech (names of people set aside). */
-export const subjectBudget: ComposedCheck = (text, sample) => {
+const subjectBudget: ComposedCheck = (text, sample) => {
   if (!SPEECH_KINDS.includes(text.kind)) return [];
   const nameWords = new Set(
     sample.people.flatMap((person) => words(person.full)),
@@ -726,7 +834,7 @@ const POINT_GROUPS: readonly { tag: string; texts: readonly string[] }[] =
   );
 
 /** One paragraph of a speech that makes one point twice: two wordings of one `points` group (the lead, Nov 12: "to people who know the work. Because I believe an officer should be judged by people who have done the job"). */
-export const pointMadeOnce: ComposedCheck = (text) => {
+const pointMadeOnce: ComposedCheck = (text) => {
   if (!SPEECH_KINDS.includes(text.kind)) return [];
   const found: ComposedBreak[] = [];
   screenTexts(text).forEach((screen, at) => {
@@ -755,7 +863,7 @@ const DOUBLED = new RegExp(data.doubledWord, "i");
 const NOTE_KINDS: readonly ComposedKind[] = ["journal:note", "news:toast"];
 
 /** A Journal note or news toast that leans on a sentence it is shown without, or doubles a word. */
-export const noteStandsAlone: ComposedCheck = (text) => {
+const noteStandsAlone: ComposedCheck = (text) => {
   if (!NOTE_KINDS.includes(text.kind)) return [];
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
@@ -790,7 +898,7 @@ const STAND_IN = new RegExp(data.actStandIn, "i");
  * with no act named before it in the same text (pre-grade of #8879, Nov 12:
  * "Do what? 'Do that'?").
  */
-export const actNamed: ComposedCheck = (text) => {
+const actNamed: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -819,7 +927,7 @@ const CONCESSION_BEFORE = new RegExp(data.concessionBefore, "i");
  * contrary said before it in the same line: the frame names what it
  * concedes or it is not said (words composer, Nov 12).
  */
-export const concessionNamesWhat: ComposedCheck = (text) => {
+const concessionNamesWhat: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -858,7 +966,7 @@ const FIGURE_PATTERNS: RegExp[] = (
 ).map((source) => new RegExp(source, "i"));
 
 /** A spoken line that quotes a rate, a percentage, an index or a statistic (owner, Nov 14: people say how it sits, not the figure). */
-export const noFigureInTalk: ComposedCheck = (text) => {
+const noFigureInTalk: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -890,7 +998,7 @@ const THEY_FORMS =
  * same sentence ("the Hansens", "your parents") can be listed wrongly; the rule
  * is a sample and lists, it pulls nothing.
  */
-export const pronounFitsThePerson: ComposedCheck = (text, sample) => {
+const pronounFitsThePerson: ComposedCheck = (text, sample) => {
   const found: ComposedBreak[] = [];
   const gendered = sample.people.filter(
     (person) => person.pronoun === "he" || person.pronoun === "she",
@@ -936,7 +1044,7 @@ const AGREEMENT_ONLY = data.agreementOnly.map(
  * do.") and nothing else: what the speaker expects, who they will tell or
  * what they will do is never left out (words composer, Nov 12).
  */
-export const answerAddsSomething: ComposedCheck = (text, sample) => {
+const answerAddsSomething: ComposedCheck = (text, sample) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines) {
@@ -990,7 +1098,7 @@ const DAYS_IN_YEAR = 366;
  * after the line is said (owner via the coordinator, Nov 12). A sample with
  * no calendar is read as holding none.
  */
-export const voteMonthOnCalendar: ComposedCheck = (text, sample) => {
+const voteMonthOnCalendar: ComposedCheck = (text, sample) => {
   const found: ComposedBreak[] = [];
   const said = Date.parse(`${text.date}T00:00:00Z`);
   const held = new Set(
@@ -1030,7 +1138,7 @@ const ORGANIZATION = new RegExp(
  * lines and the replies it offers): after the first naming it is said by the tie,
  * "work" or "school" (said-as ownPlace; owner via the coordinator, Nov 12).
  */
-export const organizationNamedOnce: ComposedCheck = (text) => {
+const organizationNamedOnce: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   // Said aloud only: a printed story names its subject as print does.
   if (!text.kind.startsWith("talk") && text.kind !== "scene") return found;
@@ -1070,7 +1178,7 @@ const PAY_QUESTIONS = Object.entries(
  * someone it would not touch). Own pay is a reason only for a raise, and only
  * at or under the proposal times payNear.
  */
-export const reasonFitsTheSide: ComposedCheck = (text) => {
+const reasonFitsTheSide: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   const said = screenTexts(text).join(" ");
   const plain = plainQuotes(said);
@@ -1104,7 +1212,7 @@ const PRESENCE_LEAD =
  * "With Vice President Sandra Solomon here, I'll tell you plainly... what
  * does that have to do with anything?").
  */
-export const nameCheckDoesWork: ComposedCheck = (text) => {
+const nameCheckDoesWork: ComposedCheck = (text) => {
   if (!SPEECH_KINDS.includes(text.kind)) return [];
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
@@ -1132,7 +1240,7 @@ export const nameCheckDoesWork: ComposedCheck = (text) => {
  * words with the screens before it, places, people and the close's own
  * frame words (`closeFrameWords`) set aside.
  */
-export const closeNamesTheBody: ComposedCheck = (text, sample) => {
+const closeNamesTheBody: ComposedCheck = (text, sample) => {
   if (!SPEECH_KINDS.includes(text.kind) || text.screens.length < 2) return [];
   const last = text.screens.at(-one)!;
   const close = last.lines.at(-one)?.text;
@@ -1174,7 +1282,7 @@ export const closeNamesTheBody: ComposedCheck = (text, sample) => {
  * family, Don't look for my name ..."; the Story lead's read of #9831, the
  * Alaska governor). The words are the composer's own list of them.
  */
-export const noCapitalAfterComma: ComposedCheck = (text) => {
+const noCapitalAfterComma: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
     for (const line of screen.lines)
@@ -1195,6 +1303,232 @@ export const noCapitalAfterComma: ComposedCheck = (text) => {
   return found;
 };
 
+/** What the read loop's road checks read (Dec 1 wave, Story lead item 3). */
+const SCENE_MATTERS = value("sceneMattersStakes");
+const SCENE_LEAST_REPLIES = value("sceneLeastReplies");
+const REPLY_LEAST_WORDS = value("replyLeastWords");
+const CLOSE_LEAST_WORDS = value("closeLeastWords");
+const ADDRESS_LEAST_PARTS = value("addressLeastParts");
+const ADDRESS_MOST_PARTS = value("addressMostParts");
+const BARE = new Set(data.bareAnswers);
+const CONNECT_BACK = new Set(data.connectBack);
+const CONNECT_OPENING_WORDS = value("connectOpeningWords");
+
+/**
+ * A scene that matters (its purpose's stakes) that can end after fewer
+ * replies than a scene that matters takes: some first reply ends it, so no
+ * beat follows (owner, Dec 1: "like the scenes aren't alive").
+ */
+export const sceneGoesOnWhenItMatters: ComposedCheck = (text) => {
+  const scene = text.scene;
+  if (
+    !scene ||
+    scene.stakes < SCENE_MATTERS ||
+    scene.fewestReplies >= SCENE_LEAST_REPLIES
+  )
+    return [];
+  return [
+    breakOf(
+      "scene-goes-on-when-it-matters",
+      text,
+      zero,
+      `a ${scene.purpose} scene (${scene.typeKey}, stakes ${scene.stakes}) can end after ${scene.fewestReplies} ${scene.fewestReplies === one ? "reply" : "replies"}`,
+      text.screens[0]?.lines.map((line) => line.text).join(" ") ?? "",
+    ),
+  ];
+};
+
+/**
+ * A reply offered to the player shorter than every reply the owner graded
+ * good, and a scene's close shorter than every close he graded good.
+ */
+export const replyAsLongAsGradedGood: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    for (const reply of screen.offered)
+      if (words(reply).length < REPLY_LEAST_WORDS)
+        found.push(
+          breakOf(
+            "reply-as-long-as-graded-good",
+            text,
+            at,
+            `a reply of ${words(reply).length} ${words(reply).length === one ? "word" : "words"}`,
+            reply,
+          ),
+        );
+  });
+  const close = text.scene?.close;
+  if (close && words(close).length < CLOSE_LEAST_WORDS)
+    found.push(
+      breakOf(
+        "reply-as-long-as-graded-good",
+        text,
+        text.screens.length - one,
+        `a close of ${words(close).length} words`,
+        close,
+      ),
+    );
+  return found;
+};
+
+/** A reply or a line that says only yes or no (`bareAnswers`), with nothing of the speaker's own. */
+export const noBareYesOrNo: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  const bare = (said: string) => BARE.has(words(said).join(" ").toLowerCase());
+  text.screens.forEach((screen, at) => {
+    for (const said of [
+      ...screen.offered,
+      ...screen.lines.map((line) => line.text),
+    ])
+      if (bare(said))
+        found.push(
+          breakOf("no-bare-yes-or-no", text, at, "says only yes or no", said),
+        );
+  });
+  return found;
+};
+
+/** The words of a sentence that carry its content, cut to a stem so "run" meets "running". */
+const contentStems = (sentence: string): Set<string> =>
+  new Set(
+    words(sentence)
+      .map((word) => word.toLowerCase())
+      .filter(
+        (word) =>
+          !STOP.has(word) && word.length >= value("connectWordLeastLetters"),
+      )
+      .map((word) => word.slice(zero, value("subjectWordLeastLetters"))),
+  );
+
+/**
+ * Whether a sentence ties back to the one before it: one of its first words
+ * reaches back (a pronoun, "then", "so", "but": `connectBack`), or it shares a
+ * content word with it. The one definition: the `sentence-connects` check
+ * reads it, and the outline planner reads it to bridge a jump into a new
+ * subject only where the opening does not already tie back.
+ */
+export const connectsBack = (sentence: string, before: string): boolean => {
+  const reaches = words(sentence)
+    .slice(zero, CONNECT_OPENING_WORDS)
+    .some((word) => CONNECT_BACK.has(word.toLowerCase()));
+  if (reaches) return true;
+  const stems = contentStems(before);
+  return [...contentStems(sentence)].some((stem) => stems.has(stem));
+};
+
+/**
+ * A sentence in a line that does not connect to the sentence before it in
+ * the same line: it shares no content word with it, and none of its first
+ * words reaches back (a pronoun, "then", "so", "but": `connectBack`). Only a
+ * speaker's line is read, and a sentence of `ackMostWords` words or fewer on
+ * either side is passed over. A heuristic: a sample rule that reports and
+ * ratchets, never one that pulls a line.
+ */
+export const sentenceConnects: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    // Narration sets a scene a sentence at a time; only a speaker's line is read.
+    for (const line of screen.lines.filter((row) => row.speakerId)) {
+      const sentences = line.sentences;
+      for (let i = one; i < sentences.length; i += 1) {
+        const before = sentences[i - one]!;
+        const after = sentences[i]!;
+        if (before.trim().endsWith("?")) continue;
+        // A greeting, an answer or a thanks ("No.", "Good. Thank you.") is
+        // not a thought the next sentence must reach back to, nor is one so
+        // short it carries none ("For what it's worth.").
+        if (
+          words(before).length <= value("ackMostWords") ||
+          words(after).length <= value("ackMostWords")
+        )
+          continue;
+        if (!connectsBack(after, before))
+          found.push(
+            breakOf(
+              "sentence-connects",
+              text,
+              at,
+              "shares no word with the sentence before and reaches no word back",
+              `${before} ${after}`,
+            ),
+          );
+      }
+    }
+  });
+  return found;
+};
+
+/** An address of fewer or more boxes than an address shows (the CTO's A, Dec 2: 10 to 15). */
+export const addressPartsInRange: ComposedCheck = (text) => {
+  const boxes = text.screens.length;
+  if (boxes >= ADDRESS_LEAST_PARTS && boxes <= ADDRESS_MOST_PARTS) return [];
+  return [
+    breakOf(
+      "address-parts-in-range",
+      text,
+      zero,
+      `${boxes} boxes`,
+      text.screens[0]?.lines[0]?.text ?? "",
+    ),
+  ];
+};
+
+const TIE_WORDS = new Set(data.tieWords);
+
+/**
+ * A scene's asker who speaks before anything says who they are: no narration
+ * before their first line (the scene's own narration text, just before it)
+ * names them by name, office or tie, and their own first line does not say
+ * their name (owner, Dec 2: "First of all, who's saying that?"). A heuristic:
+ * any tie word counts, whoever it is said of.
+ */
+export const speakerSaidFirst: ComposedCheck = (text, sample) => {
+  if (text.kind !== "scene" || !text.speakerId) return [];
+  const person = sample.people.find((row) => row.id === text.speakerId);
+  if (!person) return [];
+  const names = [
+    person.given,
+    person.full,
+    ...(person.role ? [person.role] : []),
+  ]
+    .filter(Boolean)
+    .map((word) => word.toLowerCase());
+  const says = (line: string) => {
+    const lower = line.toLowerCase();
+    return (
+      names.some((name) => lower.includes(name)) ||
+      words(line).some((word) => TIE_WORDS.has(word.toLowerCase()))
+    );
+  };
+  const at = sample.texts.indexOf(text);
+  const before = at > zero ? sample.texts[at - one] : undefined;
+  if (
+    before?.kind === "narration" &&
+    before.date === text.date &&
+    before.screens.some((screen) =>
+      screen.lines.some((line) => says(line.text)),
+    )
+  )
+    return [];
+  for (const [index, screen] of text.screens.entries())
+    for (const line of screen.lines) {
+      if (!line.speakerId && says(line.text)) return [];
+      if (line.speakerId === text.speakerId)
+        return names.some((name) => line.text.toLowerCase().includes(name))
+          ? []
+          : [
+              breakOf(
+                "speaker-said-first",
+                text,
+                index,
+                `speaker not said first: ${person.given}`,
+                line.text,
+              ),
+            ];
+    }
+  return [];
+};
+
 /** Every composed check by its name: the names a rule row's `check` may hold. */
 export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "full-name-once-per-screen": fullNameOncePerScreen,
@@ -1204,6 +1538,9 @@ export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "no-daily-subject-loop": noDailySubjectLoop,
   "no-echo-between-speakers": noEchoBetweenSpeakers,
   "no-non-reply": noNonReply,
+  "narration-not-opening-on-the-clock-or-date":
+    narrationNotOpeningOnTheClockOrDate,
+  "no-catalog-name-in-speech": noCatalogNameInSpeech,
   "not-asked-after-while-present": notAskedAfterWhilePresent,
   "housemate-does-not-ask-known-fact": housemateDoesNotAskKnownFact,
   "speech-names-no-stray-place": speechNamesNoStrayPlace,
@@ -1222,6 +1559,12 @@ export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "name-check-does-work": nameCheckDoesWork,
   "close-names-the-body": closeNamesTheBody,
   "no-capital-after-comma": noCapitalAfterComma,
+  "scene-goes-on-when-it-matters": sceneGoesOnWhenItMatters,
+  "reply-as-long-as-graded-good": replyAsLongAsGradedGood,
+  "no-bare-yes-or-no": noBareYesOrNo,
+  "sentence-connects": sentenceConnects,
+  "address-parts-in-range": addressPartsInRange,
+  "speaker-said-first": speakerSaidFirst,
 };
 
 /** A composed rule's checks, as a list. */

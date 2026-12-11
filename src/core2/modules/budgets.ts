@@ -5,12 +5,10 @@
  *
  * - Governments: federal, the state (or district or territory), the county,
  *   the city or township, each an organization with a cash account.
- * - Budgets: each government's revenue by source and spending by function,
- *   from the Census Bureau's state and local finances (fiscal 2022, carried to
- *   the opening year by NASBO's calibration; `public-budget-bases.json`) per
- *   resident times its residents, and the Treasury's fiscal 2025 statement for
- *   the federal government. Local spending divides between county and city
- *   by each function's real shares in the state (Census 2022). Each new fiscal year's
+ * - Budgets: each government's opening revenue by source and spending by
+ *   function, from the world's own tax base (`budget-world-base.ts`): the taxes
+ *   in force on the world's wage bill for its residents, every other line a
+ *   share of that wage bill. Each new fiscal year's
  *   budget is adopted on its start date by its council's or legislature's vote;
  *   where no body votes it, the year's amounts carry forward. A budget bill the legislature passes adds
  *   its line changes to the government's enacted lines, which every later
@@ -20,21 +18,23 @@
  *   each government's account through the journal on payday.
  */
 import { taxIndexOf } from "../tax-index";
-import { budgetPassThroughs } from "../budgets-line-payers";
 import type { GovernmentLevel } from "../government-level";
 import { corePlaceByKey } from "../place-lookup";
-import { placeLocalGovernmentUnits } from "../gov-rules/local-governments";
+import { placeLocalGovernmentUnits } from "./executive";
 import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import federalLines from "../data/country/federal-lines.json" with { type: "json" };
-import federal from "../../../data/research/money/federal-budget-fy2025.json" with { type: "json" };
 import openingCash from "../../../data/research/money/treasury-opening-cash.json" with { type: "json" };
 import localYears from "../data/budgets/local-fiscal-years.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
+import { roundExactProduct } from "../kernel/fixed-point";
 import { headsExecutive } from "../offices-executives";
-import priorGrowth from "../data/budgets/prior-year-growth.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import { keepsWhy } from "../why-kept";
-import { OFFICES_MODULE_ID } from "./offices";
+import {
+  officeSeats,
+  officesInJurisdiction,
+  servingTermsOnSeat,
+} from "./offices";
 import { lawApplied, TREASURY_ORGANIZATION_PREFIX } from "../law-reach/applied";
 import type {
   HistoryWriter,
@@ -49,6 +49,7 @@ import type { WorkPayrollJournalReceipt } from "../work-payroll-cash";
 import {
   countyGovernmentUnit,
   governmentUnitJurisdictionId,
+  islandMunicipalityResidents,
   type GovernmentUnitType,
 } from "../reference/government-units";
 import {
@@ -62,21 +63,17 @@ import { worldOffsetUnit } from "../world-draw";
 import lawParameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import salesTaxBase from "../data/laws/sales-tax-base.json" with { type: "json" };
 import propertyTaxCaps from "../data/laws/property-tax-caps.json" with { type: "json" };
-import {
-  PROPERTY_TAX_AVERAGE_SOURCE,
-  registerPropertyTax,
-  stateEffectiveRate,
-} from "../housing-property-tax";
+import { stateEffectiveRate } from "../housing-property-tax";
 import { placeStateKey } from "../place-map";
 import {
   lawChainForPlace,
   startingLawRows,
   type LawChain,
   type LawRowInput,
-} from "../laws-starting";
+} from "../laws-in-force";
 import { resolveLawInForce, type LawInForceAnswer } from "../laws-in-force";
 import { corePlaceByJurisdictionId } from "../place-lookup";
-import { outsideGovernment } from "../outside-governments";
+import { outsideGovernment } from "./executive";
 import { withholdingFor, type WithholdingLine } from "../tax-withholding";
 import { recordIncomeTaxApplied } from "../tax-applied";
 import {
@@ -93,9 +90,10 @@ import {
   treasuryMonthsOf,
   treasuryMonthsPerYear,
   notePublicPay,
-  outsideAccountOf,
+  openOutsideAccountOf,
   sameGovernment,
   landTaxChange,
+  grantPassThrough,
 } from "../budgets-treasury";
 import {
   federalJurisdictionId,
@@ -104,6 +102,25 @@ import {
 import { syncServiceCharges } from "../budgets-service-charges";
 export { chargedServicesOf } from "../budgets-service-charges";
 import { isFeeLevelSeries } from "../fee-levels";
+import { carriersOf, fieldsOf } from "../module-fields";
+import {
+  calibrationRows,
+  lawRowById,
+  stateLawInForce,
+  storedLawRowsOfSeries,
+} from "./laws-reads";
+import {
+  worldHourlyEarningsBefore,
+  worldOpeningScale,
+} from "../world-opening-scale";
+import {
+  WORLD_BUDGET_SOURCE,
+  WORLD_BUDGET_STOPGAPS,
+  worldBudgetLines,
+  type WorldBaseName,
+  type WorldBudgetLaws,
+  type WorldWages,
+} from "../budget-world-base";
 
 export {
   budgetInForce,
@@ -127,9 +144,6 @@ function sittingExecutiveOf(
   api: CoreAPI,
   gov: Pick<GovernmentRow, "id" | "organizationId" | "jurisdictionId">,
 ): string | null {
-  // A world without the offices module has no one to name.
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   // The offices name a local government by its unit (the treasury's
   // government key), a state by its key and the nation as "US".
   const keys = [
@@ -138,28 +152,18 @@ function sittingExecutiveOf(
     gov.id,
     gov.jurisdictionId,
   ];
+  // A world without the offices module has no one to name: the doors read none.
   let office: { id: string; kind: string } | undefined;
   for (const key of keys) {
     if (!key) continue;
-    office = (
-      offices.table("offices").query("byJurisdiction", [key]) as unknown as {
-        id: string;
-        kind: string;
-      }[]
-    ).find((o) => headsExecutive(o.kind));
+    office = officesInJurisdiction(api, key).find((o) =>
+      headsExecutive(o.kind),
+    );
     if (office) break;
   }
   if (!office) return null;
-  for (const seat of offices
-    .table("seats")
-    .query("byOffice", [office.id]) as unknown as { id: string }[]) {
-    const term = (
-      offices
-        .table("terms")
-        .query("bySeatStatus", [seat.id, "serving"]) as unknown as {
-        personId: string;
-      }[]
-    )[0];
+  for (const seat of officeSeats(api, office.id)) {
+    const term = servingTermsOnSeat(api, seat.id)[0];
     if (term?.personId) return term.personId;
   }
   return null;
@@ -199,8 +203,7 @@ export interface GovernmentRow {
   readonly fiscalYearStart: string;
   readonly residents: number;
   /**
-   * The government's base row (data/research/money/public-budget-bases.json
-   * `governments`, or the nation's statement): `county-whole` is a county-level
+   * The government's base row (`budget-world-base.ts`): `county-whole` is a county-level
    * government of a town with no city or township government of its own, which
    * carries the whole local share of every function.
    */
@@ -220,14 +223,7 @@ export interface GovernmentRow {
  */
 export interface BudgetAdoption {
   readonly kind:
-    | "base"
-    | "opening"
-    | "requests"
-    | "enacted"
-    | "published"
-    | "vote"
-    | "rule"
-    | "carried";
+    "base" | "opening" | "requests" | "enacted" | "vote" | "rule" | "carried";
   readonly body?: string;
   readonly tallies?: readonly {
     chamber: string;
@@ -308,6 +304,7 @@ function holdWithholdingSlot(api: CoreAPI, row: WithholdingRecord): void {
 /** The accounts of outside governments a withholding pays: the tax owed them is the due record. */
 const OUTSIDE_GOVERNMENT_ACCOUNT = /^cash:organization:outside-government:/;
 const WITHHOLDING_DUE_KIND = "budgets:withholding-due";
+const SALES_TAX_RESYNC = "budgets:sales-tax-resync";
 function slotOf(row: WithholdingRecord): CashJournalSourceSlot {
   const outside = [
     ...new Set(
@@ -376,8 +373,8 @@ function yearsEarlier(date: string, years: number): string {
  * Pre-start government pass (M1-14): a budget adopted between the window's
  * start and day one is entered in the history, from the budget's own record,
  * and so are its prior years' budgets, each the opening budget's lines taken
- * back by the level's published spending growth (prior-year-growth.json, an
- * estimate with its spread; the record names the growth and its source).
+ * back by the world's own pay that year against its pay at the opening (the
+ * record names the ratio).
  */
 function budgetHistory(
   api: CoreAPI,
@@ -412,14 +409,17 @@ function budgetHistory(
     });
     const gov = governmentsById.get(budget.governmentId);
     if (!gov) continue;
-    const growth =
-      gov.level === "federal"
-        ? priorGrowth.levels.federal
-        : priorGrowth.levels["state-and-local"];
     for (let back = 1; back <= PRIOR_BUDGET_YEARS; back += 1) {
       const adoptedOn = yearsEarlier(budget.adoptedOn, back);
       if (adoptedOn < window.from) break;
-      const divisor = (1 + growth.annualGrowth) ** back;
+      // A year earlier the world paid less (or more): its budgets were that much smaller.
+      const pay = worldHourlyEarningsBefore(
+        api.state.seed,
+        api.state.startedAt,
+        back,
+      );
+      const divisor =
+        worldHourlyEarningsBefore(api.state.seed, api.state.startedAt, 0) / pay;
       // Each line as a fact of its own (`spending.schools`), taken back.
       const scale = (
         kind: "spending" | "revenue",
@@ -443,9 +443,7 @@ function budgetHistory(
           adoptedBy: budget.adoptedBy.kind,
           openingBudgetId: budget.id,
           yearsBack: back,
-          annualGrowth: growth.annualGrowth,
-          growthLow: growth.spread.low,
-          growthHigh: growth.spread.high,
+          payRatio: divisor,
           ...scale("spending", budget.spendingMinor),
           ...scale("revenue", budget.revenueMinor),
         },
@@ -453,17 +451,21 @@ function budgetHistory(
         source: {
           tag: "ESTIMATED",
           asOf: api.state.date,
-          citation: growth.citation,
-          estimatedFrom: `The opening budget ${budget.id} taken back ${back} year${back === 1 ? "" : "s"} at ${(growth.annualGrowth * 100).toFixed(1)} percent growth a year (single years ran ${(growth.spread.low * 100).toFixed(1)} to ${(growth.spread.high * 100).toFixed(1)} percent).`,
+          citation: WORLD_BUDGET_SOURCE,
+          estimatedFrom: `The opening budget ${budget.id} taken back ${back} year${back === 1 ? "" : "s"} by this world's own pay then against its pay at the opening.`,
         },
       });
     }
   }
 }
 
-export const BUDGETS_MODULE: PreStartModule = {
+const BUDGETS_MODULE: PreStartModule = {
   id: BUDGETS_MODULE_ID,
+  // The property tax terms in force, from the law, for the housing engine's bills.
+  propertyTax: (api, placeId) => propertyTaxTerms(api, placeId),
   preStart: { phase: "government", run: budgetHistory },
+  // What a bill that moved a federal grant line adds to the line a state, county or town spends that grant on.
+  budgetPassThrough: grantPassThrough,
   state: {
     schemaVersion: 1,
     tables: {
@@ -526,6 +528,7 @@ export const BUDGETS_MODULE: PreStartModule = {
     closeMonth(api, work);
     if (work.kind === "outside-revenue" || work.kind === "budget-adoption")
       syncServiceCharges(api);
+    if (work.kind === SALES_TAX_RESYNC) syncSalesTax(api);
   },
   onWorkPayroll: withhold,
   eventKinds: ["law-took-effect", "budget-line-changed"],
@@ -565,8 +568,8 @@ export const BUDGETS_MODULE: PreStartModule = {
  */
 function lawMeasureOf(api: CoreAPI, id: string): string | null {
   if (!id.startsWith("law:")) return id;
-  const laws = api.moduleState(LAWS_MODULE_ID).table("laws");
-  const row = (laws.get(id) ?? laws.get(id.split("#")[0]!)) as unknown as
+  const row = (lawRowById(api, id) ??
+    lawRowById(api, id.split("#")[0]!)) as unknown as
     { terms?: { enactedBy?: unknown } } | undefined;
   const measure = row?.terms?.enactedBy;
   return measure ? String(measure) : null;
@@ -584,30 +587,9 @@ interface PlaceBases {
   islandAreaPopulation2020?: number;
   /** Puerto Rico's Census population estimate. */
   puertoRicoPopulation2025?: number;
-  /** An island area's all-funds government spending in the opening year, in millions, where published. */
-  territoryAllFundsSpendingFY2025Millions?: number | null;
-  state?: { revenue: Record<string, number>; spending: Record<string, number> };
-  /** One base row per government the place opens, by row name (the exporter's `add_government_rows`). */
-  governments: Partial<Record<BaseRowName, BaseRow>>;
-  /**
-   * Puerto Rico: each municipio's approved budget over its residents against the
-   * island's, by county code; its government's row is multiplied by it. A municipio
-   * not listed keeps the island's per resident.
-   */
-  municipioBudgetScale?: Record<string, number>;
 }
-type BaseRowName = "federal" | "state" | "county" | "county-whole" | "city";
-interface BaseRow {
-  readonly revenue: Readonly<Record<string, number>>;
-  readonly spending: Readonly<Record<string, number>>;
-  /** A row that is an estimate carries the stopgap that replaces it. */
-  readonly stopgapId?: string;
-  /** The nation's statement is whole dollars, not dollars a resident. */
-  readonly totalDollars?: boolean;
-  readonly source?: string;
-}
+type BaseRowName = WorldBaseName;
 const bases = budgetBases as unknown as {
-  calibration: { factor: number };
   places: Record<string, PlaceBases>;
   countyPopulation2024: Record<string, number>;
 };
@@ -696,9 +678,7 @@ function fundOpeningTreasury(
   if (!calibration)
     throw new Error(`No opening cash calibration for ${profile}`);
   const { id: governmentId, organizationId } = government;
-  const outside = outsideAccountOf(api);
-  if (!outside)
-    throw new Error(`No outside account for opening treasury ${governmentId}`);
+  const outside = openOutsideAccountOf(api);
   api.stopgap(calibration.stopgapId);
   const offset = worldOffsetUnit(
     api.state.seed,
@@ -751,9 +731,6 @@ function fundOpeningTreasury(
       : {}),
   };
 }
-
-const minor = (dollarsPerResident: number, residents: number, factor: number) =>
-  Math.round(dollarsPerResident * residents * factor * 100);
 
 /**
  * This world's factor on a published figure (owner, Oct 27: realistic, not
@@ -817,7 +794,8 @@ function budgetFor(
   date: string,
   adoptedBy: BudgetAdoption,
 ): BudgetRow {
-  const published = publishedBudgetFor(
+  const published = worldBaseBudgetFor(
+    api,
     gov,
     stateKey,
     fiscalYear,
@@ -839,61 +817,102 @@ function budgetFor(
   };
 }
 
-const BASES_SOURCE =
-  "data/research/money/public-budget-bases.json (Census state and local finances, fiscal 2022, calibrated to the opening year)";
-const FEDERAL_ROW: BaseRow = {
-  revenue: (federal as unknown as { receipts: Record<string, number> })
-    .receipts,
-  spending: (federal as unknown as { outlays: Record<string, number> }).outlays,
-  totalDollars: true,
-  source:
-    "U.S. Treasury, Monthly Treasury Statement, fiscal 2025 (data/research/money/federal-budget-fy2025.json)",
-};
-/** Every government's base row for a place, by row name: the nation's and the place's own. */
-function baseRowsOf(stateKey: string): Partial<Record<BaseRowName, BaseRow>> {
-  return { federal: FEDERAL_ROW, ...bases.places[stateKey]?.governments };
+/** Every resident of the nation's places, the count the world's payroll jobs are spread over. */
+const NATION_RESIDENTS = Object.values(bases.places).reduce(
+  (sum, place) => sum + residentsOfPlace(place),
+  0,
+);
+
+/** The world's pay in its opening month: every opening budget is written in its dollars. */
+function worldWagesOf(api: CoreAPI): WorldWages {
+  const scale = worldOpeningScale(api.state.seed, api.state.startedAt);
+  return {
+    annualPayPerWorker: scale.hourlyEarnings * scale.hoursPerYear,
+    workersPerResident: (scale.payrollJobsThousands * 1000) / NATION_RESIDENTS,
+  };
 }
 
-/** A government's year at the published bases (calibration; play reads `budgetFor`). */
-export function publishedBudgetFor(
+/** The taxes in force where a government collects, on a date: the state's and the nation's, and the town's own local levels. */
+function worldBudgetLawsOf(
+  api: CoreAPI,
+  stateKey: string,
+  date: string,
+): WorldBudgetLaws {
+  const read = (series: string) => stateLawInForce(api, stateKey, series, date);
+  const property = read("property-tax");
+  return {
+    incomeTax: read("income-tax"),
+    socialSecurity: read("social-security-tax"),
+    medicare: read("medicare-tax"),
+    salesTax: read("sales-tax"),
+    corporateIncomeTax: read("corporate-income-tax"),
+    propertyTaxPercent: property.value,
+    index: taxIndexOf(api),
+  };
+}
+
+/** The nation's opening revenue at the world's base, in minor units: what the world's federal debt is measured against. */
+export function worldFederalRevenueMinor(api: CoreAPI): number {
+  const lines = worldBudgetLines(
+    "federal",
+    NATION_RESIDENTS,
+    worldWagesOf(api),
+    worldBudgetLawsOf(api, lawChain(api).stateKey, api.state.startedAt),
+  );
+  return Object.values(lines.revenueMinor).reduce((n, v) => n + v, 0);
+}
+
+/** A level's year for one resident of a state at the world's base, in minor units: what a line costs a resident. */
+export function worldBaseLinesPerResident(
+  api: CoreAPI,
+  base: BaseRowName,
+  stateKey: string,
+): ReturnType<typeof worldBudgetLines> {
+  return worldBudgetLines(
+    base,
+    1,
+    worldWagesOf(api),
+    worldBudgetLawsOf(api, stateKey, api.state.startedAt),
+  );
+}
+
+/**
+ * A government's year at the world's own base (owner, Dec 7, 2026: "No real figures in my game";
+ * Nov 8: budgets move "from each state's own simulated economy and its own laws"): the taxes in
+ * force on the world's wage bill, and the level's other revenue and spending as shares of it
+ * (`budget-world-base.ts`). The nation's government is written for every resident of the nation.
+ */
+export function worldBaseBudgetFor(
+  api: CoreAPI,
   gov: GovernmentRow,
   stateKey: string,
   fiscalYear: number,
   date: string,
   adoptedBy: BudgetAdoption,
 ): BudgetRow {
-  const row = baseRowsOf(stateKey)[gov.base];
-  // A municipio's government (id `county:<code>`) is scaled to its own approved
-  // budget over its own residents, where the file has it.
-  const own =
-    gov.id.startsWith("county:") &&
-    (gov.base === "county" || gov.base === "county-whole")
-      ? (bases.places[stateKey]?.municipioBudgetScale?.[
-          gov.id.slice("county:".length)
-        ] ?? 1)
-      : 1;
-  // A row is dollars a resident in fiscal 2022 (the calibration carries it to
-  // the opening year), or the nation's statement in whole dollars.
-  const amount = (v: number) =>
-    row?.totalDollars
-      ? Math.round(v * 100)
-      : minor(v * own, gov.residents, bases.calibration.factor);
-  const lines = (side: Readonly<Record<string, number>> = {}) =>
-    Object.fromEntries(Object.entries(side).map(([k, v]) => [k, amount(v)]));
-  const revenue = lines(row?.revenue);
-  const spending = lines(row?.spending);
-  const source = row?.source ?? BASES_SOURCE;
-  const startsOn = `${fiscalYear}-${gov.fiscalYearStart}`;
+  // stopgapId: SG-GOV-budget-world-spending-mix
+  api.stopgap(WORLD_BUDGET_STOPGAPS.spendingMix);
+  if (gov.base === "federal")
+    // stopgapId: SG-GOV-budget-world-federal-deficit
+    api.stopgap(WORLD_BUDGET_STOPGAPS.federalDeficit);
+  const lines = worldBudgetLines(
+    gov.base,
+    gov.base === "federal" ? NATION_RESIDENTS : gov.residents,
+    worldWagesOf(api),
+    // The taxes the world opened with: a fiscal year that began before the world did is
+    // written under the law it opened on (the law tables hold no row before the start).
+    worldBudgetLawsOf(api, stateKey, api.state.startedAt),
+  );
   return {
     id: `budget:${gov.id}:${fiscalYear}`,
     governmentId: gov.id,
     fiscalYear,
-    startsOn,
+    startsOn: `${fiscalYear}-${gov.fiscalYearStart}`,
     adoptedOn: date,
     adoptedBy,
-    revenueMinor: revenue,
-    spendingMinor: spending,
-    source,
+    revenueMinor: lines.revenueMinor,
+    spendingMinor: lines.spendingMinor,
+    source: WORLD_BUDGET_SOURCE,
   };
 }
 
@@ -965,7 +984,12 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   // The town's own government: its city or village, or where the place has
   // none, the township that governs it.
   // (the same units the town's offices are seated for).
-  const local = placeLocalGovernmentUnits(corePlaceByKey(geoid));
+  // The town's own record names its units (a territory's key is not its Census
+  // code); a county-scope place stays looked up by the code its chain ends on.
+  const own = corePlaceByKey(chain.placeKey);
+  const local = placeLocalGovernmentUnits(
+    own?.scope === "locality" ? own : corePlaceByKey(geoid),
+  );
   const city = local.municipal[0] ?? local.townships[0];
   const county = chain.countyGeoids[0];
   const countyUnit = county ? countyGovernmentUnit(county) : null;
@@ -1030,7 +1054,9 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
             "municipal",
             townResidents,
           ),
-          residents: townResidents,
+          // An island municipality governs every village it covers; the town
+          // opened is one of them.
+          residents: islandMunicipalityResidents(city.id) ?? townResidents,
         },
         city.id,
         city.unitType,
@@ -1051,8 +1077,6 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   const calendar = api.moduleCalendar(BUDGETS_MODULE_ID);
   for (const gov of govs) {
     const fy = fiscalYearOf(core.date, gov.fiscalYearStart);
-    const stopgapId = baseRowsOf(chain.stateKey)[gov.base]?.stopgapId;
-    if (stopgapId) api.stopgap(stopgapId);
     const opening = budgetFor(
       api,
       gov,
@@ -1088,7 +1112,32 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
   syncSalesTax(api);
   syncServiceCharges(api);
   scheduleOutsideRevenue(api, core.date);
+  scheduleLocalSalesTaxResync(api, core.date);
   return govs;
+}
+
+/**
+ * A local sales-tax average is a calibration row, not an enacted law, so no
+ * law-took-effect fires when its next year's row starts; sellers re-read the
+ * sales tax on each such date all the same.
+ */
+function scheduleLocalSalesTaxResync(api: CoreAPI, after: string): void {
+  const calendar = api.moduleCalendar(BUDGETS_MODULE_ID);
+  for (const row of calibrationRows(api, "local-sales-tax-average")) {
+    if (row.effectiveDate <= after) continue;
+    calendar.schedule({
+      key: `sales-tax-resync:${row.id}`,
+      date: row.effectiveDate,
+      kind: SALES_TAX_RESYNC,
+      source: {
+        tag: "ESTIMATED",
+        citation: row.id,
+        asOf: after,
+        estimatedFrom: "The local sales-tax average row taking effect.",
+      },
+      sourceRecordIds: [row.id],
+    });
+  }
 }
 
 function scheduleOutsideRevenue(api: CoreAPI, after: string): void {
@@ -1101,8 +1150,7 @@ function scheduleOutsideRevenue(api: CoreAPI, after: string): void {
     kind: "outside-revenue",
     source: {
       tag: "ESTIMATED",
-      citation:
-        "Census per-resident revenue and spending (public-budget-bases.json); Treasury fiscal 2025 statement (federal-budget-fy2025.json)",
+      citation: "This world's opening budgets (src/core2/budget-world-base.ts)",
       asOf: api.state.date,
       estimatedFrom: "SG-GOV-outside-revenue-monthly",
     },
@@ -1114,11 +1162,10 @@ function scheduleOutsideRevenue(api: CoreAPI, after: string): void {
  * Laws that set a budget line's level (a dedicated levy, a share of one line
  * moved to another) are read by the treasury each month it closes and each
  * year a budget is adopted, so the line it pays is the line the law in force
- * sets. Law reach registers what runs them.
+ * sets. The law reach's module carries what runs them (`standingLineLaws`).
  */
-let standingLineLaws: ((api: CoreAPI) => void) | null = null;
-export function registerStandingLineLaws(run: (api: CoreAPI) => void): void {
-  standingLineLaws = run;
+function runStandingLineLaws(api: CoreAPI): void {
+  for (const run of fieldsOf(api.state, "standingLineLaws")) run(api);
 }
 
 /**
@@ -1130,22 +1177,15 @@ export function registerStandingLineLaws(run: (api: CoreAPI) => void): void {
 function closeMonth(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind !== "outside-revenue") return;
   remitPropertyTax(api, work.source);
-  standingLineLaws?.(api);
+  runStandingLineLaws(api);
   // stopgapId: SG-GOV-outside-revenue-monthly
   api.stopgap("SG-GOV-outside-revenue-monthly");
   closeTreasuries(api, work.source);
   // Standing programs a law has a treasury pay each month (a state's
-  // redistricting commission), registered by the engines that apply them.
-  for (const pay of monthlyPrograms) pay(api, work.source);
+  // redistricting commission), carried (`monthlyProgram`) by the modules of the engines that apply them.
+  for (const pay of fieldsOf(api.state, "monthlyProgram"))
+    pay(api, work.source);
   scheduleOutsideRevenue(api, api.state.date);
-}
-
-const monthlyPrograms: ((api: CoreAPI, source: Source) => void)[] = [];
-/** An engine registers a program its law has a treasury pay at each month's close. */
-export function registerMonthlyProgram(
-  pay: (api: CoreAPI, source: Source) => void,
-): void {
-  if (!monthlyPrograms.includes(pay)) monthlyPrograms.push(pay);
 }
 
 const GROCERY_EXEMPTION =
@@ -1182,7 +1222,6 @@ function baseExemptions(
  * are exempt where a grocery exemption is law. Re-run when a sales-tax law takes effect.
  */
 export function syncSalesTax(api: CoreAPI): void {
-  registerPropertyTax(propertyTaxTerms);
   taxCollector(api);
   if (!api.state.modules.has(BUDGETS_MODULE_ID)) return;
   const answer = lawInForce(api, "sales-tax");
@@ -1196,16 +1235,31 @@ export function syncSalesTax(api: CoreAPI): void {
         ? govs.find((g) => g.level === "county")
         : undefined) ?? govs.find((g) => g.level === "state");
   const rates = new Map<string, number>();
-  const rows = new Map<string, { key: string; lawId: string }[]>();
-  for (const l of answer.levels) {
-    if (!l.row || l.setAside || l.level === "federal") continue;
-    const gov = payee(l.level);
-    const value = l.row.value ?? 0;
-    if (!gov || !(value > 0)) continue;
-    rates.set(gov.id, (rates.get(gov.id) ?? 0) + value);
+  const rows = new Map<
+    string,
+    { key: string; lawId: string; beside?: string }[]
+  >();
+  const taxing = answer.levels.filter(
+    (l) =>
+      l.row &&
+      !l.setAside &&
+      l.level !== "federal" &&
+      payee(l.level) &&
+      (l.row.value ?? 0) > 0,
+  );
+  // The most local level's law is each buyer's and seller's own row; the levels above it are
+  // kept beside it, so a state's and a county's sales tax each name whom they reached.
+  const own = taxing.at(-1)?.level;
+  for (const l of taxing) {
+    const gov = payee(l.level)!;
+    rates.set(gov.id, (rates.get(gov.id) ?? 0) + l.row!.value!);
     rows.set(gov.id, [
       ...(rows.get(gov.id) ?? []),
-      { key: l.row.series, lawId: l.row.id },
+      {
+        key: l.row!.series,
+        lawId: l.row!.id,
+        ...(l.level === own ? {} : { beside: l.level }),
+      },
     ]);
   }
   const total = [...rates.values()].reduce((a, b) => a + b, 0);
@@ -1326,20 +1380,21 @@ export function propertyTaxTerms(api: CoreAPI, placeId?: string) {
 }
 
 /**
- * Property tax for a home in a place whose law rows are not kept: its state's
- * average effective rate (ACS, by state), paid to its place's outside account
- * (the payee is left to `billPropertyTax`), marked as an estimate with its
- * source. Never the played town's rate or collector.
+ * Property tax for a home in a place whose law rows are not kept: the world's
+ * opening rate for its state, paid to its place's outside account (the payee
+ * is left to `billPropertyTax`), marked as an estimate. Never the played
+ * town's rate or collector.
  */
 function otherPlacePropertyTax(api: CoreAPI, placeId: string) {
   const usps = placeStateKey(placeId)?.slice(3) ?? "";
   return {
-    rate: stateEffectiveRate(usps),
+    rate: stateEffectiveRate(api.state.seed, usps),
     source: {
       tag: "ESTIMATED" as const,
-      citation: PROPERTY_TAX_AVERAGE_SOURCE.citation,
+      citation:
+        "The world's opening tax on a home, drawn at game start (century-amounts.json openingLocalTaxes)",
       asOf: api.state.date,
-      estimatedFrom: `${usps || "national"} average effective property tax rate; no law row is kept for this place`,
+      estimatedFrom: `the world's opening property tax for ${usps || "the nation"}; no law row is kept for this place`,
     },
   };
 }
@@ -1594,17 +1649,19 @@ function lineGrowth(
   line: string,
   prior: BudgetRow,
   now: BudgetDrivers | undefined,
-  receipts: number,
-): number {
-  if (gov.level !== "federal") return receipts;
+  receipts: { over: number; under: number } | undefined,
+): { over: number[]; under: number[] } {
+  if (gov.level !== "federal")
+    return receipts
+      ? { over: [receipts.over], under: [receipts.under] }
+      : { over: [], under: [] };
   const then = prior.drivers;
-  if (!then || !now) return 1;
+  if (!then || !now) return { over: [], under: [] };
   if (line === "netInterest")
-    return (now.debt / then.debt) * (now.yield / then.yield);
-  const prices = now.prices / then.prices;
+    return { over: [now.debt, now.yield], under: [then.debt, then.yield] };
   return FEDERAL_DESTINATION[line] === "households"
-    ? (now.people / then.people) * prices
-    : prices;
+    ? { over: [now.people, now.prices], under: [then.people, then.prices] }
+    : { over: [now.prices], under: [then.prices] };
 }
 
 /**
@@ -1643,15 +1700,17 @@ function carriedLines(
     prior.fiscalYear === fy - 1 &&
     took !== undefined &&
     planned > 0
-      ? took / planned
-      : 1;
+      ? { over: took, under: planned }
+      : undefined;
   if (gov.level === "state" || gov.level === "county")
     api.stopgap("SG-GOV-spending-vote-state-county");
   const spending: Record<string, number> = {};
-  for (const [line, v] of Object.entries(prior.baseSpendingMinor!))
-    spending[line] = Math.round(
-      v * lineGrowth(gov, line, prior, drivers, receipts),
-    );
+  // Each line is last year's times its ratios, rounded once to the cent from
+  // the exact product (CTO, #9747 6991875920).
+  for (const [line, v] of Object.entries(prior.baseSpendingMinor!)) {
+    const growth = lineGrowth(gov, line, prior, drivers, receipts);
+    spending[line] = roundExactProduct(v, growth.over, growth.under);
+  }
   for (const [line, v] of Object.entries(published.spendingMinor))
     if (!(line in spending)) spending[line] = v;
   return { spending, drivers, collected, prior };
@@ -1664,7 +1723,7 @@ function passThroughOf(
   revenueMinor: Readonly<Record<string, number>>,
 ): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const through of budgetPassThroughs)
+  for (const through of fieldsOf(api.state, "budgetPassThrough"))
     for (const [line, delta] of Object.entries(through(api, gov, revenueMinor)))
       if (delta !== 0) out[line] = (out[line] ?? 0) + delta;
   return out;
@@ -1934,23 +1993,18 @@ export function putBudget(api: CoreAPI, budget: BudgetRow): void {
   table(api, "budgets").put(budget as unknown as ModuleRow);
 }
 
-let councilBudgetVote:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => BudgetRow | null) | null =
-  null;
-/** The legislature engine registers how a council votes its budget. */
-export function registerBudgetVote(
-  vote: (api: CoreAPI, gov: GovernmentRow, fy: number) => BudgetRow | null,
-): void {
-  councilBudgetVote = vote;
-}
-
-let councilBudgetHearing:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => void) | null = null;
-/** The legislature engine registers how a council holds its public hearing on the budget it will vote. */
-export function registerBudgetHearing(
-  hearing: (api: CoreAPI, gov: GovernmentRow, fy: number) => void,
-): void {
-  councilBudgetHearing = hearing;
+/** How a council votes its budget: the legislature's module carries it (`budgetVote`), the first carrier answers. */
+function councilBudgetVote(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+): BudgetRow | null {
+  const voted = carriersOf(api.state, "budgetVote")[0]?.budgetVote?.(
+    api,
+    gov,
+    fy,
+  );
+  return (voted as BudgetRow | null | undefined) ?? null;
 }
 
 /** The day a government's public hearing on its next budget falls: the hearing lead before the year starts. */
@@ -1989,20 +2043,12 @@ function holdBudgetHearing(
   const gov = table(api, "governments").get(
     work.sourceRecordIds[0]!,
   ) as unknown as GovernmentRow;
-  councilBudgetHearing?.(
+  // The legislature's module carries how a council holds its public hearing on the budget it will vote (`budgetHearing`).
+  carriersOf(api.state, "budgetHearing")[0]?.budgetHearing?.(
     api,
     gov,
     fiscalYearOf(api.state.date, gov.fiscalYearStart) + 1,
   );
-}
-
-let budgetVoteWaits:
-  ((api: CoreAPI, gov: GovernmentRow, fy: number) => boolean) | null = null;
-/** The legislature engine says when a body's meeting votes the year's budget instead of the calendar. */
-export function registerBudgetVoteWaits(
-  waits: (api: CoreAPI, gov: GovernmentRow, fy: number) => boolean,
-): void {
-  budgetVoteWaits = waits;
 }
 
 function adoptBudget(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
@@ -2012,7 +2058,11 @@ function adoptBudget(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   ) as unknown as GovernmentRow;
   const fy = fiscalYearOf(api.state.date, gov.fiscalYearStart);
   // A body that meets votes its budget at its meeting that day (or already has).
-  if (budgetVoteWaits?.(api, gov, fy)) return;
+  // The legislature's module says when a body's meeting votes the year's budget instead of the calendar (`budgetVoteWaits`).
+  if (
+    carriersOf(api.state, "budgetVoteWaits")[0]?.budgetVoteWaits?.(api, gov, fy)
+  )
+    return;
   adoptYear(api, gov, fy, work.source);
 }
 
@@ -2040,7 +2090,7 @@ function adoptYear(
 ): void {
   // The town's council votes its own budget where the legislature engine runs.
   const enactedBefore = { ...enactedBudgetChanges(api, gov.id) };
-  const voted = councilBudgetVote?.(api, gov, fy) ?? null;
+  const voted = councilBudgetVote(api, gov, fy);
   let budget: BudgetRow;
   if (voted) budget = voted;
   else {
@@ -2049,7 +2099,7 @@ function adoptYear(
     budget = carriedBudget(api, gov, fy, { kind: "rule" });
   }
   // The year's budget carries what the laws that set a line's level say.
-  standingLineLaws?.(api);
+  runStandingLineLaws(api);
   // The notice names who adopted it: the body's vote, or the carry-forward rule.
   api.emit({
     id: `budget-adopted:${budget.id}`,
@@ -2099,6 +2149,8 @@ function adoptYear(
           level: gov.level,
           line,
           deltaMinor: String(delta),
+          // The cut's share of the line it came from, which the director weighs the department head's visit by.
+          ...cutShareFact(budget.spendingMinor[line], delta),
           ...executiveFact(api, gov, delta),
           measureId: `budget:${gov.id}:${fy}`,
         },
@@ -2115,31 +2167,47 @@ function adoptYear(
   scheduleBudgetHearing(api, gov, fy + 1, api.state.date);
 }
 
-/** The government account a law row's jurisdiction pays into. */
+/** The share of a line a cut took, 0 to 1 (the line as adopted, after the cut, and the cut): none for a raise. */
+function cutShareFact(
+  adoptedMinor: number | undefined,
+  delta: number,
+): { share?: string } {
+  if (delta >= 0 || adoptedMinor === undefined) return {};
+  const cut = -delta;
+  const before = adoptedMinor + cut;
+  if (before <= 0) return {};
+  return { share: String(Math.min(1, cut / before)) };
+}
+
+/**
+ * The government account a law row's jurisdiction pays into: a township's law is filed under
+ * its unit, the government key its treasury carries (`governmentOfJurisdiction`).
+ */
 function accountFor(api: CoreAPI, jurisdiction: string): string | null {
-  const gov = table(api, "governments").get(jurisdiction) as unknown as
-    GovernmentRow | undefined;
+  const gov = governmentOfJurisdiction(api, jurisdiction);
   return gov ? `cash:${gov.organizationId}:residual` : null;
 }
 
-/** Residence law chains and their starting rows, by the residence's place id (static data). */
+/** Residence law chains and their opening rows, by world and the residence's place id. */
 const residenceLaw = new Map<
   string,
   { chain: LawChain; rows: readonly LawRowInput[] } | null
 >();
-function residenceLawFor(placeId: string) {
-  if (residenceLaw.has(placeId)) return residenceLaw.get(placeId)!;
+function residenceLawFor(seed: string, startedAt: string, placeId: string) {
+  const key = `${seed}|${startedAt}|${placeId}`;
+  if (residenceLaw.has(key)) return residenceLaw.get(key)!;
   let found: { chain: LawChain; rows: readonly LawRowInput[] } | null = null;
-  try {
-    const place = corePlaceByJurisdictionId(placeId as never);
-    if (place) {
-      const chain = lawChainForPlace(place.key);
-      found = { chain, rows: startingLawRows(chain) };
+  const place = corePlaceByJurisdictionId(placeId as never);
+  if (place) {
+    let chain: LawChain | null = null;
+    try {
+      chain = lawChainForPlace(place.key);
+    } catch {
+      chain = null;
     }
-  } catch {
-    found = null;
+    if (chain) found = { chain, rows: startingLawRows(chain, seed, startedAt) };
   }
-  residenceLaw.set(placeId, found);
+  residenceLaw.set(key, found);
   return found;
 }
 
@@ -2156,7 +2224,7 @@ function residentLaw(
 ): (series: string) => LawInForceAnswer {
   if (placeId === lawChain(api).townPlaceId)
     return (series) => lawInForceToday(api, series);
-  const own = residenceLawFor(placeId);
+  const own = residenceLawFor(api.state.seed, api.state.startedAt, placeId);
   const town = lawChain(api);
   const shared = new Set(town.levels.map((l) => l.jurisdiction));
   return (series) => {
@@ -2173,25 +2241,38 @@ function residentLaw(
     }
     // stopgapId: SG-WORLD-withholding-residence-law
     api.stopgap("SG-WORLD-withholding-residence-law");
-    const recorded = api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .query("bySeriesOnly", [series]) as unknown as readonly LawRowInput[];
-    const seen = new Set(recorded.map((r) => r.id));
-    return resolveLawInForce({
-      series,
-      chain: own.chain,
-      date: api.state.date,
-      rows: [
+    const rowsOf = (of: string) => {
+      const recorded = storedLawRowsOfSeries(api, of);
+      const seen = new Set(recorded.map((r) => r.id));
+      return [
         ...recorded,
         ...own.rows.filter(
           (r) =>
-            r.series === series &&
-            !shared.has(r.jurisdiction) &&
-            !seen.has(r.id),
+            r.series === of && !shared.has(r.jurisdiction) && !seen.has(r.id),
         ),
-      ],
-    });
+      ];
+    };
+    const resolve = (of: string): LawInForceAnswer =>
+      resolveLawInForce({
+        series: of,
+        chain: own.chain,
+        date: api.state.date,
+        rows: rowsOf(of),
+        // A town's income tax stands only while its state grants the power,
+        // for a resident of another place in it as for the town's own
+        // (`readLawInForce`): Dennis, Massachusetts, seed f090a903…: a
+        // federal official living in the township kept paying its tax after
+        // the state took the power away.
+        ...(of === "income-tax"
+          ? {
+              localTaxGrant:
+                resolve("local-income-tax-authority").levels.find(
+                  (l) => l.level === "state",
+                )?.row ?? null,
+            }
+          : {}),
+      });
+    return resolve(series);
   };
 }
 
@@ -2565,30 +2646,66 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
   // Against the last paycheck of the same kind (a job's payroll, a stipend):
   // a stipend taxed on other lines than a job's pay is not a law's change.
   const kind = (r: WithholdingRecord) => r.payrollReceiptId.split(":")[0];
-  const earlier = withholdingOf(api, record.personId)
+  const earlierOnes = withholdingOf(api, record.personId)
     .filter(
       (r) =>
         r.id !== record.id && r.date < record.date && kind(r) === kind(record),
     )
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const earlier = earlierOnes[0];
   if (!earlier || record.paidMinor <= 0 || earlier.paidMinor <= 0) return;
-  const rows = (r: WithholdingRecord) =>
-    new Map(r.lines.map((l) => [`${l.level}|${l.tax}`, l.lawId]));
-  const before = rows(earlier),
-    now = rows(record);
-  const changed = record.lines.find(
-    (l) => (before.get(`${l.level}|${l.tax}`) ?? "") !== l.lawId,
-  );
-  const dropped = earlier.lines.find((l) => !now.has(`${l.level}|${l.tax}`));
+  // A line is its government's tax: a worker can owe two cities' income taxes
+  // on one paycheck (where they live and where they work), so the level alone
+  // would read one city's line against the other's as a change of law
+  // (Aldora, Georgia, seed 35649d4b…: twelve state workers "felt" the city
+  // income tax land every payday).
+  const keyOf = (l: WithholdingLine) => `${l.level}|${l.jurisdiction}|${l.tax}`;
+  const now = new Set(record.lines.map(keyOf));
+  // A line comes and goes with the size of the pay: a short week under the
+  // withholding floor takes nothing at that level, and the next full week
+  // takes it again. That is no law's change. So a line is read against the
+  // last paycheck that carried it, and a line no earlier paycheck carried, or
+  // one that drops out, counts only when its law row began after the last
+  // paycheck or ended by this one (King William, Virginia, seed
+  // c201bbff-d974-43cf-8b16-058cbfc31d36: the federal income tax "landed" on
+  // the player 13 times in a year, each with a mood and stress impulse and a
+  // Journal line).
+  const lastWith = (key: string) => {
+    for (const r of earlierOnes) {
+      const line = r.lines.find((l) => keyOf(l) === key);
+      if (line) return { r, line };
+    }
+    return undefined;
+  };
+  const lawOf = (lawId: string) =>
+    lawRowById(api, lawId) ?? lawRowById(api, lawId.split("#")[0]!);
+  const began = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || row.effectiveDate > earlier.date;
+  };
+  const ended = (lawId: string) => {
+    const row = lawOf(lawId);
+    return !row || (row.endDate !== null && row.endDate <= record.date);
+  };
+  let from: WithholdingRecord = earlier;
+  const changed = record.lines.find((l) => {
+    const last = lastWith(keyOf(l));
+    if (!last) return began(l.lawId);
+    if (last.line.lawId === l.lawId) return false;
+    from = last.r;
+    return true;
+  });
+  const dropped = changed
+    ? undefined
+    : earlier.lines.find((l) => !now.has(keyOf(l)) && ended(l.lawId));
   const cause = changed ?? dropped;
   if (!cause) return;
   const take = (r: WithholdingRecord) =>
     1 - r.lines.reduce((n, l) => n + l.minor, 0) / r.paidMinor;
-  const was = take(earlier);
+  const was = take(from);
   if (!(was > 0)) return;
   const lineShare = (r: WithholdingRecord, of: WithholdingLine) =>
-    (r.lines.find((l) => l.level === of.level && l.tax === of.tax)?.minor ??
-      0) / r.paidMinor;
+    (r.lines.find((l) => keyOf(l) === keyOf(of))?.minor ?? 0) / r.paidMinor;
   landTaxChange(api, {
     personId: record.personId,
     obligationId: record.id,
@@ -2597,7 +2714,7 @@ function landWithholdingChange(api: CoreAPI, record: WithholdingRecord): void {
     // The law's own change: what its line took of pay then against now, never
     // a bigger or smaller take from the other lines (a graduated rate, a
     // different pay period).
-    share: (lineShare(earlier, cause) - lineShare(record, cause)) / was,
+    share: (lineShare(from, cause) - lineShare(record, cause)) / was,
   });
 }
 
@@ -2723,6 +2840,13 @@ export function amendBudget(
       line: input.line,
       deltaMinor: String(input.deltaMinor),
       ...(revenue ? {} : executiveFact(api, gov, input.deltaMinor)),
+      // The cut's share of the line it came from, which the director weighs the department head's visit by.
+      ...(revenue
+        ? {}
+        : cutShareFact(
+            (budget.spendingMinor[input.line] ?? 0) + input.deltaMinor,
+            input.deltaMinor,
+          )),
       measureId: input.measureId,
       carried: input.carry ? "yes" : "no",
       side: revenue ? "revenue" : "spending",

@@ -25,6 +25,7 @@ import {
   askToSign,
   campaignFor,
   doorsKnockedOf,
+  endorsementsOf,
   eveningMoneyMinor,
   townDoorCount,
   giftOf,
@@ -37,15 +38,16 @@ import {
   rentVenue,
   type CampaignRow,
   type CauseRow,
+  type PollRow,
+  raceContestIds,
 } from "./modules/campaigns";
+import type { ContestRow, FilingRow } from "./modules/elections";
 import {
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   campaigning,
-  type ContestRow,
   raceAhead,
-  type FilingRow,
-} from "./modules/elections";
+} from "./elections-reads";
 import { VOTING_MODULE_ID, resultOf } from "./modules/voting";
 import {
   answerInterview,
@@ -535,6 +537,8 @@ export interface CandidateStanding {
   readonly name: string;
   /** Whether this is the person asking. */
   readonly you: boolean;
+  /** Said they are running and has not filed yet: their window is still ahead. */
+  readonly announced: boolean;
   readonly acts: readonly {
     readonly act: string;
     readonly reached: number;
@@ -559,12 +563,18 @@ export function contestStanding(
   contestId: string,
   personId: string,
 ): readonly CandidateStanding[] {
-  const filings = (
-    api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("filings")
-      .query("byContest", [contestId]) as unknown as FilingRow[]
-  ).filter(campaigning);
+  // One race is its whole at-large group (`atLargeGroup`): a candidate who filed for another of the
+  // group's seats is standing in this race too, so the standing names them all.
+  const raceIds = raceContestIds(api, contestId);
+  const filings = raceIds
+    .flatMap(
+      (id) =>
+        api
+          .moduleState(ELECTIONS_MODULE_ID)
+          .table("filings")
+          .query("byContest", [id]) as unknown as FilingRow[],
+    )
+    .filter(campaigning);
   const electionDate = (
     api
       .moduleState(ELECTIONS_MODULE_ID)
@@ -634,12 +644,131 @@ export function contestStanding(
         ? `${person.givenName} ${person.familyName}`
         : filing.personId,
       you: filing.personId === personId,
+      announced: filing.status === "announced",
       acts: [...acts.values()].sort((a, b) => a.act.localeCompare(b.act)),
       reached: moved.size,
       warmer: [...moved.values()].filter((d) => d > 0).length,
       cooler: [...moved.values()].filter((d) => d < 0).length,
     };
   });
+}
+
+/** One day's one kind of act on the board's log, read from the records it left. */
+export interface CampaignLogEntry {
+  readonly date: string;
+  readonly act: string;
+  /** People the act reached or asked that day, each once. */
+  readonly reached: number;
+  /** An ask's yes answers (endorsements); absent for an act that reached people. */
+  readonly yes?: number;
+  readonly warmer: number;
+  readonly cooler: number;
+}
+
+/**
+ * Acts that are a voter's or a group's, not the candidate's own: a retelling
+ * passed along and a group's backing. The log lists what the campaign did.
+ */
+const NOT_THE_CAMPAIGNS_OWN = new Set([
+  "retold",
+  "group-endorsement",
+  "endorsement",
+]);
+
+/**
+ * The campaign board's log (owner, Dec 1: the board keeps a log of each action,
+ * its date and what it did): the acts this candidate's campaign took in this
+ * race, a line for each day and kind of act, newest first. Read from the
+ * records the campaign engine keeps: the cause rows (doors, speeches, ads,
+ * calls, an event: who they reached and how many came away warmer or cooler),
+ * the endorsement asks (who was asked and how many said yes) and the polls
+ * commissioned. An ask answered no that leaves no record (a volunteer ask) has
+ * no line. The race's own window, as `contestStanding` reads it; a closed
+ * race's rows are folded, so its log goes with the race.
+ */
+export function campaignLog(
+  api: CoreAPI,
+  filingId: string,
+): readonly CampaignLogEntry[] {
+  const filing = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("filings")
+    .get(filingId) as unknown as FilingRow | undefined;
+  if (!filing) return [];
+  const electionDate = (
+    api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .get(filing.contestId) as unknown as { electionDate: string } | undefined
+  )?.electionDate;
+  const from = filing.announcedOn ?? filing.filedOn;
+  const inWindow = (date: string) =>
+    date >= from && (!electionDate || date <= electionDate);
+  const days = new Map<
+    string,
+    { date: string; act: string; voters: Map<string, number> }
+  >();
+  for (const row of api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("causes")
+    .query("byCandidate", [filing.personId]) as unknown as CauseRow[]) {
+    if (!inWindow(row.date) || NOT_THE_CAMPAIGNS_OWN.has(row.act)) continue;
+    const key = `${row.date}:${row.act}`;
+    const day = days.get(key) ?? {
+      date: row.date,
+      act: row.act,
+      voters: new Map<string, number>(),
+    };
+    day.voters.set(
+      row.voterId,
+      (day.voters.get(row.voterId) ?? 0) + (row.warmthAfter - row.warmthBefore),
+    );
+    days.set(key, day);
+  }
+  const entries: CampaignLogEntry[] = [...days.values()].map(
+    ({ date, act, voters }) => ({
+      date,
+      act,
+      reached: voters.size,
+      warmer: [...voters.values()].filter((d) => d > 0).length,
+      cooler: [...voters.values()].filter((d) => d < 0).length,
+    }),
+  );
+  // The endorsement asks the candidate made: each person asked, and who said yes.
+  const asks = new Map<string, { asked: number; yes: number }>();
+  for (const row of endorsementsOf(api, filingId)) {
+    if (row.askerId !== filing.personId || !inWindow(row.date)) continue;
+    const day = asks.get(row.date) ?? { asked: 0, yes: 0 };
+    day.asked += 1;
+    if (row.answer === "yes" || row.answer === "withdrawn") day.yes += 1;
+    asks.set(row.date, day);
+  }
+  for (const [date, day] of asks)
+    entries.push({
+      date,
+      act: "endorsement-ask",
+      reached: day.asked,
+      yes: day.yes,
+      warmer: 0,
+      cooler: 0,
+    });
+  // The polls the campaign paid for: the people the poll reached.
+  const campaignId = campaignFor(api, filingId).id;
+  for (const poll of api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("polls")
+    .query("byContest", [filing.contestId]) as unknown as PollRow[])
+    if (poll.campaignId === campaignId && inWindow(poll.date))
+      entries.push({
+        date: poll.date,
+        act: "poll",
+        reached: poll.contacted,
+        warmer: 0,
+        cooler: 0,
+      });
+  return entries.sort(
+    (a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act),
+  );
 }
 
 export function campaignDayChoices(

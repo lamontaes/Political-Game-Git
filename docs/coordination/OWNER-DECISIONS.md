@@ -1,6 +1,444 @@
 # Owner decisions
 
-The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Per-area digests of the owner's earlier Drive rulings live in `docs/coordination/prior-rulings/`; every session reads its area's digest before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
+The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
+
+## Dec 7 to 10, 2026: no real figures in the game, delete the real tables, the CTO is back (owner; Dec 7 to 9 are his direct asks as the transitional CTO quoted them in pull request bodies, and whether he typed each one or picked it from offered answers isn't recorded; Dec 10 is verbatim, recorded by the CTO)
+
+- **No real figures in the game** (Dec 7; quoted in #11592, #11596 and #11597): "No real figures in my game. Every number comes from the world's own simulation, run from 1925."
+  - On towns (#11598): "population, households, race, citizenship and ages per town come from the century growing the towns, and simulated disasters replace the real FEMA ones."
+  - On the economy (#11606): "Real pay, jobs, rent and home values come from the world... Delete real tables, don't gate them"
+- **Delete only what is unused, with proof** (Dec 7, #11570): "Kill everything the game doesn't use... Only delete what is actually unused. Before you delete anything, prove it has no caller in the game"
+- **Before merging** (Dec 7, #11558): "make PRs pass typecheck and the golden path before merging, and fix the broken pool check"
+- **Delete the rest** (Dec 9, #11625): "Delete the rest"
+  - The smaller tables (Dec 9, #11619): "The smaller ones: real 2026 office pay, campaign ad prices, 2024 moving rates, veteran counts and 2024 poverty thresholds. Each comes from the world's own economy and population. Delete the real tables."
+- **The CTO is back, and Claude Duet keeps main green** (Dec 10): "you are back to CTO. there were many things waiting on you" and "my duet account will keep main green. you can do the merging and stuff".
+  - The same morning, on the real figures still in the game: "mainly removing ALL real world references so th world actually sims on its history - something you assured me multiple times of".
+  - The CTO's reading, not his words: real 2024 results and other published tables stayed in because `tests/src/core2/realistic-not-real.test.ts` checks only that a world's numbers differ from the real ones, never that the world made them.
+  - Claude Duet is assigned the rest in the CTO's prompt: the seven open real-figures drafts, the tables still read, and a guard that tests the rule in `AGENTS.md` line 80.
+- **Where a world's disaster risk comes from, saved for later** (Dec 10, about 3:44 p.m., answering the CTO's question): "save this for later this looks like too much".
+  - The CTO's reading, not his words: FEMA's county table (`hazard-history.json`) stays in play and is listed as still real. Nothing replaces it, and the question isn't asked again until he raises it.
+- **Conflicts flagged (CTO, Dec 10):**
+  - Disasters. Oct 16 evening, as recorded: both FEMA's records and the world's own conditions, and after the records end "The game obviously keeps making its own." Nov 16-17, as recorded: disasters come from each world's own risks. Dec 7 (#11598): "simulated disasters replace the real FEMA ones." The newest wins, so FEMA's county records are to go. His Dec 10 words above hold the how, so the table stays until then.
+  - Law. Oct 27, 5:40 to 6:15 PM: "IT GOES FOR EVERY STATISTIC UNLESS IT IS IN LAW", recorded as every statistic starting from its real value as the center of a per-world spread, with laws in force staying as the real starting law. Dec 7: "No real figures in my game. Every number comes from the world's own simulation, run from 1925." The newer wins for figures, so a real value is no longer the center of a spread. For law, the CTO's reading (Dec 10, about 3:25 p.m.): the rules, structure and procedure in law stay as the starting law; amounts of money that law sets (pay, fees, benefits) come from the world, as #11596 did on Dec 9.
+  - Sources for relationships. Nov 14, 19:25 UTC: "You don't need the file. You can just find, look, you don't need the actual figures. You're just trying to establish the relationship or the relationships and the effects. You don't need specific files. That's the only reason why I need you to look at sources." Sept 28: "the relationship and the degree needs to be correct for the simulation to actually produce incredible things." Dec 6: "I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration." Dec 7: "No real figures in my game. Every number comes from the world's own simulation, run from 1925." The newer wins.
+    - The CTO's reading, not his words (Dec 10, about 5 p.m.): a real figure moved into a game value (a factor, a "strength") stays listed as still real and is never counted as removed. The `docs/current.json` sentence "Real data sets only the strength of a relationship" (dated Dec 7 there) paraphrases the Nov 14 and Sept 28 rows above; it is not his Dec 7 words.
+  - Who exists and how many. Oct 14 to 19, as recorded: "a town opens at its real Census size; nothing pads it to 10,000." Oct 19, on county and state counts: "Straight from the census. It'll be variable again; it just depends on the simulation." Oct 24, as recorded: race comes from the place's Census shares when the world generates who exists. Dec 7 (#11598): "population, households, race, citizenship and ages per town come from the century growing the towns". The newest wins.
+    - The CTO's reading, not his words (Dec 10, about 5:10 p.m., #10703): state and county residents, birthplace, and brothers and sisters also come from the world, per Dec 7 ("No real figures in my game") and Dec 9 ("Delete the rest"). A place's fiscal year start and budget cycle stay as starting law (the 3:25 law reading).
+
+## Dec 6, 2026: a standalone game, rates from the game world, delete what isn't needed, a transitional CTO (owner, verbatim; recorded by the transitional CTO)
+
+- **Rates and values come from the game world; real data only calibrates** (about 1 p.m. ET, on a tax rate an outside agent reported as coming from 2022 California): "I've said multiple times that I want any rates or anything to come from the game world. The only thing real world stuff is used for is calibration. So first, I want that 2022 thing removed. I want the note removed, because first of all, why was the note even on there?" And: "It needs to come from the game. It needs to be generated, set, simulated, whatever the hell, when you start the game. I don't know how many times I have to say that." This restates the Nov 16 rule in `AGENTS.md` ("Everything comes from the simulation").
+- **This is a standalone game:** "There is no Unreal Engine. I was just saying Enzoy has a lot of this stuff already done, so I'm just putting it as a mod. So there is no Unreal stuff. This is a standalone game."
+- **A transitional CTO on this account:** "I'll use this account as more of a CTO. You'll be a transitional CTO while I transition from the local session that's on my laptop. So you need to get familiar." He asked for the record read word for word: "No summaries, read as much as you can verbatim."
+- **Delete what isn't needed** (about 2:15 p.m.): "Delete stuff. There's no need to keep stuff when it's not needed, and it just causes problems. I don't understand. There doesn't need to be logs of everything and stuff. Like, delete stuff. This creates way more work for every agent, and every single thing like this, it's just another point of entry for failure." On his word ("Merge the cleanup") #11554 deleted 1,420 stale docs and logs (85c57b54). On his yes ("Yes, gather the rulings") the rulings kept in other files were moved into this log and those files deleted (Dec 7).
+- **Look at GitHub before asking him** (about 9:50 p.m. ET, when three questions on real figures came to him that the record already answered): "And all 3 of those have been answered multiple times. Check decision registrars on GitHub, and those are already answered. Anytime you ask a question to me about this game, look at GitHub first."
+- **Every foundational document points here** (about 10:15 p.m. ET): "Good. Go ahead and put the rulings and all that stuff, like the ones that you just did. You can merge them or whatever, and then point the foundational document, so architecture or Agents MD or in skills, etc. Point them all to that, so that when any session is building, they have all of that to look at before they come to me with questions. Most design things have been answered already." #11555 merged (7e176625); `AGENTS.md`, `ARCHITECTURE.md`, the start pages for builders and mergers, every skill and every helper now send a session to this log and `docs/coordination/DECISION-REGISTER.md` before it asks him anything.
+- **The transitional CTO's reading, not his words: the real figures written into the code, sorted by rulings he already gave.** Of the real figures the code uses directly, 269 are replaced by values the world makes, 106 may stay and 24 are calls the CTO makes from the standing rules; none goes to him. Each group rests on a ruling: the laws in force on day one are what the history from 1925 produced (Nov 16; his words on #9747, Nov 17), so a real benefit or tax formula is replaced (the SNAP, TANF, Medicaid and SSI formulas, the Stafford and Social Security factors, instructional days, the health-plan load, the credit debt-to-income line, the filing lead and fallback estimates); government structure and chamber procedure start as the real rules and can be changed in game (`DECISION-REGISTER.md`, Sept 21 and Sept 28), so those stay as starting rows a law can change; who exists is seeded from the place's Census shares (Oct 24; "Seeded generation of who exists is allowed" in `AGENTS.md`); today's real officeholders are read only by the "Just like today" option (Nov 17), with a check that a world started in 1925 never reads them; and a town opens at its real Census size and then varies (Oct 14 and Oct 19).
+
+## Dec 4, 2026: the CTO is away; the deputy keeps everyone building and bridges with the simplest call (owner, verbatim; recorded by the transitional CTO from the wave queue and #10703)
+
+- **Overnight, about 1 a.m. ET, to the deputy:**
+  - "Alright, I'm going to bed, and the CTO is going to be gone overnight, so for any CTO rulings, just leave them. Do the simplest. There might be a protocol already for this, but for everything I say, just check it and see if there's already something. But just do the simplest possible bridge and leave it for the CTO in the morning. If it needs to go to me, leave it for the CTO. I just want you to keep everything moving. Just keep everybody building, everybody working. ... But no CTO overnight, and the 2 neon sessions, those are going to be gone overnight as well. I'll start those in the morning."
+  - "before you put a decision to overnight or anytime a decision needs to be made, etc., be sure the first thing you do is check the repo, see if or Google Drive, see if I've made any prior rulings. I likely have. If I haven't, that's when it goes to the CTO."
+  - "you keep a record of all your rulings that you made using that stuff, etc. So the CTO can go over everything. And be sure you use the advisor button a ton. ... That goes for every session. Use the advisor button. It costs me no usage, and use it a lot."
+- **The deputy may interrupt sessions:** "if you can send them messages, if you need to interrupt them, etc., go ahead." Direct messages to quiet sessions replace the restart lines.
+- **The deputy covers the Mac CTO until Monday** (11:26 a.m. ET, relayed by the Mac CTO on #10703, comment 7417426704): the deputy covers the Mac's test-change lines and CODEOWNERS merges until Monday, Dec. 7, about 2 a.m. ET. He chose "The deputy, until Monday", and "Only when the deputy flags me" for the Mac CTO's check-ins. Rulings on his words, and anything his rulings don't answer, stay with the Mac CTO.
+
+## Dec 3, 2026: Story's usage runs out; the Ultra account carries the work; a deputy CTO; every open PR at every check-in; Gemini sessions (owner, verbatim; recorded by the transitional CTO from the wave queue and the CTO skill)
+
+- **Story is out of usage** (about 2:55 p.m.): "story is essentially out of usage. i still have my usage on ultra." Four Ultra sessions finish Story's engine pieces until it's back. About 7:50 p.m. he added two Sonnet sessions on Ultra, Story A and Story B, for Story's most urgent items.
+- **A deputy CTO** (about 7:50 p.m. ET, to the CTO): "I'm also willing to do maybe an Opus Extra High session on that account... And that one can do most of the stuff you do, and you can lengthen your check-ins to about an hour or something." His answers to the CTO's plan: all new sessions run on the Ultra account, and the deputy may merge and close under the CTO's rules.
+- **Every open PR at every check-in** (the same evening): "not only do you need to check the communication thread, but you need to check all the PRs that were open, because I think you are, again, missing stuff and you miss it every single check-in. That's why things go quiet." And: "Be sure you're using the advisor button a ton." Skill `cto`, its check-in list.
+- **Old PRs** (7:47 p.m.): "Triage, then close." The CTO's check-in reads this yes as covering that backlog only, and stops closing once fewer than 150 PRs are open.
+- **Gemini sessions** (about 9:05 p.m. ET): "I want to start a couple sessions on Gemini... give me suggestions for assignments that won't overwrite." His picks, about 9:15 p.m.: two Gemini 4 Neon sessions in the cloud, each owning an engine no other session owns.
+
+## Dec 2, 2026: the Story batches and speed (owner, verbatim; recorded by the CTO)
+
+- **Lines that make no sense:** read samples of the open Story batches and said: "these seem trash" and "it's more like there was one thing like I will let the room say the rest and all that stuff near that one though it just didn't even make any sense." The line he meant: "Maybe you tell one small story about Sam Ortiz, and let the room supply the rest." Every line must be plain speech a person would say out loud and a listener would understand exactly. Figurative or riddle-like lines fail. This is the same rule as his Nov 12, Nov 23 and Nov 24 "what does that mean" grades. It's checked first in every grade.
+- **His grades of four lines** (about 10:10 a.m.):
+  - FAIL "Maybe you tell one small story about Sam Ortiz, and let the room supply the rest." His words: "It would be about Sam or Mr. Ortiz or Senator Ortiz or whatever, and let the room supply the rest? No. First of all, who's saying that? And let the room supply the rest? That's not how people talk."
+  - FAIL "After 8 months, I need one thing from you. Don't make me earn this room twice." His words: "That entire thing sucks. I don't even understand what that's supposed to mean."
+  - FAIL "I came hoping you'd say something closer to my side on right to work." His words: "Again, just saying right to work or whatever. Like, that's not how people talk." On "Was it ever open for people in Washington? Or was it settled before you walked in?": "I get what it's trying to say, but that doesn't make any sense."
+  - PASS "I'd rather have lost by 80 votes with you than won without you." His words: "That one's fine."
+  - What they rule: a name is said the way the speaker knows the person (first name, Mr., or title); who's speaking is always clear; a policy is said as what it does, never its catalog label.
+- **The this-or-that cards on the Scene Player** (about 10:50 a.m., data version 2 of https://claude.ai/artifact/6gq6Pysn4CcXUtqav41Qsh). Each card showed real lines from played scenes or addresses. His click, then his words:
+  - Q1, clicked "Neither sounds real". A: "A man who ran four times before he won once. He said the calls started the week after the first loss, and none of them were about the Wray City Council." B: "Then call the ones who matter most, and send word through the rest. Nobody from the Flagler Board of Trustees will care how it reached them." His words: "Neither sounds real. They're both really wordy and don't make a ton of sense... The second line, S1V1 line 28, sounds more real, but it's still not great. Then call the ones who matter most and send words to the rest. I assume that's responding to something, but that first sentence doesn't sound. Nobody on the Flagler board of trustees will care how it reached them. That's more natural, except reached. I don't like that."
+  - Q2, clicked A. A: "People ask me whether we should keep the law restricting abortion. I would, since every life deserves protection, born and unborn." His words: "People ask me whether we should keep the law restricting abortion. That's fine... The first sentence is good. The second one is almost good... The first part, I would, since every life deserves protection, that feels like a word or two off. I'm not sure if it's an addition or subtractions."
+  - Q3, clicked B. A: "Put plainly, here is how I see it: No worker can be made to pay union dues to keep a job. I'm for the right-to-work rules, and that doesn't change." B: "To the people who voted for the other party: the next four years are yours as much as mine. Find out who your member of the legislature is, and what committee they sit on." His words: "B A1V1 box 2 is definitely more natural, a little wordy on the second sentence."
+  - Q4, clicked "Neither sounds real". A: "Vice President Alex Jones, and all of you who came to this room tonight. Wages in this country have been climbing for four years. When I asked people what kept them up at night, they told me about what work pays." B: "Members of Congress, Vice President Johnny Gonzalez, and everyone watching at home. A good part of what went wrong in America this year is mine to own, and I own it. Most of what I have to say today is about wages." His words: "A2V2 box 1, terrible. Same thing with the second one. A good part of what went wrong in America is mine to own, and I own it, That is out of place. Most of what I have to say today is about wages. Why is it so specific?"
+  - Q5, say it your way: "That's what I needed to hear. Make the call to Sandra Henry, and then we'll go home." His words: "That's fine, but I've graded something like this 1,000 times, these concession calls... I don't have any... context. I've graded a sentence like this multiple times."
+  - Q6, say it your way: "Do it for the people who worked for you. Thank Annette Cabrera, then go be with them." His words: "I don't even understand what that's trying to say. There's no context."
+  - Q7, say it your way: "Neighbors and friends from across Kanawha County, welcome. Nothing took more of my time this year than the budget." His words: "First sentence, fine. I would say... neighbors and friends from across Kanawha County, welcome. This year as mayor, I spent my time on 3 main things. Infrastructure, the budget, infrastructure, social change, and most importantly, the budget... That's a way I would say that."
+  - Q8, say it your way: the Q1 A line. His words: "I don't even understand a man who ran 4 times before he won once. I can't answer this because I don't have any context. I don't understand what it's trying to say."
+  - Q9, no click, voice only. A: "For four years, everything on the shelf has cost a little more than it should, and families have felt it." B: "You cannot talk about America this year without talking about the disaster first. Here's the question in front of us: do we raise the federal minimum wage? I say no, and here's why: the states can set a wage that fits what living there costs." His words: "it cost a little more than it should. A little more. I don't like that. And families have felt it. I don't like that... What is the disaster?... Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that... No, I don't like the way that reads."
+  - Q10, clicked B. A: "In Spring City, Kaitlyn Lloyd earns the least of anyone in town, and still gets up and goes to work. I want to raise the federal minimum wage, because a full day's work ought to pay enough to live on." B: "You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I disagree, and here's why: the states can set a wage that fits what living there costs." His words: "number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part. Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement. But the second one definitely sounds more real."
+  - What they rule:
+    - "I say no, and here's why" and "I disagree, and here's why" are a stock turn he hates ("That keeps popping up"). A speaker gives the view and the reason without announcing them.
+    - Not a rule yet: "the disaster" and "a man who ran four times" confused him because the card showed them without the lines before them. The address's first box named the storms, and the man line answers "Who told you that?". Both return on the page with their context.
+    - An address doesn't jump topics. A disaster and then the minimum wage in one box confused him.
+    - A mayor's address can open by naming what the year went to (his Q7 version). That is a concept, not a line to paste.
+    - The same states-wage sentence played in two different addresses, which is sameness.
+    - Single-line dislikes for the Story lead to file as rules or notes: "reached", "a little more than it should", "and families have felt it", "living there", "is mine to own, and I own it", and an opening as specific as "Most of what I have to say today is about wages".
+    - Lines he passed or nearly passed: "People ask me whether we should keep the law restricting abortion" (fine); "To the people who voted for the other party: the next four years are yours as much as mine" (more natural, a little wordy); "You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage" (liked); "That's what I needed to hear. Make the call to Sandra Henry" (fine, but graded too often).
+    - Q5, Q6 and Q8 are not failures. He couldn't judge them without context, so they return on the page with the scene shown around them.
+- **The President's addresses on the Scene Player** (about 1:05 to 1:20 p.m.). His full notes, word for word with each box, are in `docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`.
+  - "Yes, we'll do background paintings and stuff once the dialogue is settled." Rooms and backdrops wait until the words are settled.
+  - On the State of the Union (Tumalo, March 2, 2026): "Okay, we keep flipping back and forth. I thought it was a presidential address, not a State of the Union... What is the timeline here?" Each occasion needs its own opening, and every address carries its occasion and date.
+  - On the inaugural (Tumalo, Jan. 20, 2025): "There needs to be some gravitas and some actual imagery with the words." What his notes rule:
+    - **Weight and pictures:** an inaugural says things with weight and imagery, not in memo words. "Block a cap on consumer loan interest" is "so specific and informal and not inaugural".
+    - **Every box follows from the one before.** A jump fails: the storms, then "Meet the people of the country on an ordinary day and you'll see why I'm optimistic", is "a jarring transition... why is he all of a sudden talking about optimism". So does an opener that only announces a topic ("Let's spend the first stretch of this term where the trouble is").
+    - **One stand for the whole speech.** The speaker was against more foreign aid in box 2, then said "there is more going right than wrong" on it in box 7: "I thought he was against foreign aid, and why is it coming back in a separate box?"
+    - **Name what happened.** "People the storms hit" got "What are the storms?" Say which storm or disaster it was.
+    - **The speaker's record, in their own voice.** "Ask anyone who's worked with me" doesn't sound right. His concept: "I've spent my entire life in public service prioritizing families."
+    - **No riddle lines.** "The oath I took covers the people... in exactly the same words": "that makes absolutely no sense." "That gives courage" is "a little dangling." "Pass it on to a neighbor who hasn't. That's the test?" fails.
+    - **A close that asks something of the people.** His concept: "I challenge the American people to pay it forward this year... Invest in your local businesses. Help your neighbors... renew your vows to your civic duties."
+    - His own lines are concepts, not lines to paste: "Don't take this literally."
+  - **His goals rule:** "I don't want to keep sending goal after goal after goal." Sessions get one goal that works a queue the CTO keeps filled, not a new goal for each item.
+- **The advisor, for Story** (about 1:35 p.m.): "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades and all that. It's very important." Every reading of his grades, every skill line, every ring grade and every batch marked ready goes through the advisor first. Grade entries and skills PR bodies carry "Advisor: <what it changed or confirmed>" (`story-writer`, `words-engine`, #11318).
+- **Failed lines are removed or changed, never blocked** (about 3:55 p.m.). The CTO had ordered verdicts and a check that block his failed lines. He said: "No, don't block. Remove. Change. This is how we get bloat." Then: "This has been a project-wide rule since day one." (See also Nov 5, "replaced means deleted".)
+  - A line that fails his grade, or a ring grade, is changed in place or deleted from its bank by that bank's writer. A replacement replaces it and is never added beside it. No pull rule, verdict or check keeps a dead line and filters it.
+  - **The CTO's error, corrected:** the Dec 1 assignments said "Never delete or edit a bank line (owner, Nov 25)". That misread Nov 25 ("IF IT'S WRONG IT'S AN ENGINE PROBLEM"), which asks that the cause be fixed in the engine, not that bad lines be kept. Both hold: fix the engine's fault, and remove or change the bad line. The assignments line is withdrawn.
+- **Speed and full people:** asked again whether big towns keep every resident as a full person, he said "i've answered this multiple times". The standing law stands (Oct 7: "It should only do stuff in their vicinity... simulate stuff when you click it"; Oct 8: "keep the result, not the reasoning"): full detail only in the player's circle, with the rest on its calendar and kept as results.
+- **Merges:** "You have my standing authority for merges." (Dec 1, 7:18 p.m.)
+
+## Dec 1, 2026: after playing v0.115.2 (owner, verbatim; recorded by the CTO)
+
+His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. The work these rulings start is `docs/coordination/wave-dec1/assignments.md`.
+
+**How we work (voice note, 3:32 p.m.):**
+
+- "For everything, I want you to ask me a question instead of making shit up."
+- "even if I didn't say something, I want you to look at every frame and make sure you get everything."
+- **Topic assignments:** "say that there's just one thing for... speeches. That session is going to do every reach-in related, every engine related, created, etc. So it's going to be responsive. So that way we don't have one session that's just working forever on reach-ins and stuff. We're just going to do it as needed, and once things function, we can remove the fat."
+- Money is deferred: "We'll get to this money shit later. I don't even want to deal with that right now. We're on to the politics stuff."
+
+**The creator:**
+
+- "Random, it should say randomize. And I should be able to like lock things that do or do not get randomized like you can in Enjoy." Desk Q1, A: a lock on every creator row. Randomize skips locked rows.
+- **A repeat:** "the native Apple UI menu, I don't know how many times I have to say, I don't want any of that, or the scroll wheels." Desk Q2, B: the birthday is one date picker in the game's look, and the town is typed. No native pop-ups or scrolling lists on any screen.
+
+**Loading** (a repeat):
+
+- "I don't want these basic loading things. I want them all to be the quips and stuff. And in Whitehall, just don't, I keep saying, don't say the location."
+- "Taking the census again, it should just say that."
+- Of the warm-up line: "I want this completely removed."
+- Desk Q3, B: the loading card keeps its place title. Every line under it is a quip, and none names the place.
+
+**Words:**
+
+- **Addresses** (Desk Q4, A): an address is 10 to 15 boxes. It makes 2 or 3 points, each a paragraph, modeled on real inaugurals. The governor's and the mayor's addresses work the same way.
+- **News:** "I want you to like look at real newspapers and take the stuff they do and just put it into a smaller form in the game." Desk Q5, A: other states' laws appear only in a short brief. National outlets lead with Congress, the President and the courts, and local outlets with the town.
+- **Letters:** "no one's sending goddamn letters."
+- **The Journal** (Desk Q6, A): chapters by life stage, each a page told as a story.
+- **Interviews** (Desk Q12, A): 8 to 15 exchanges, with follow-ups that push on his answers. Other talks scale with how much they matter.
+
+**Screens:**
+
+- **Travel:** "Don't say why it's listed. Again, I hate these subtexts." And: "it shouldn't say who's there. It should say like people of interest. And it should be small."
+- **The left rail** (Desk Q7, A, then inline about 4:20 p.m.): "Out of date". The round buttons are redone in the current menu look.
+- **The talk corner** (the Nov 24 layout question, A): "I couldn't see the people on the top right cause they're just pasted on there. They need to have some kind of box." Inline, about 4:20 p.m.: "Dark glass plate". One dark, see-through plate sits behind the group, the same as the menu panels.
+- **Disabled buttons** (5:23 p.m.): "put the reason on the disabled button itself. but in the way where you hover over it and then it tells you."
+
+**The campaign:**
+
+- **His platform** (Desk Q8, A): he says his views in a scene when he decides to run, and a Platform page in Campaign lets him change them later. Announce no longer fills in stands for him.
+- **A mentor** (Desk Q9, A), with his note: "yes, but not always I mean you could also get that information from the clerk".
+- **Time** (Desk Q10, B): an action's time shows once, on its box.
+- **A log** (Desk Q11, A): the campaign board keeps a log of each action, its date and what it did.
+
+**Grading:** "give them to me in an artifact like I've told you so many times and I've sent you screenshots of them".
+
+**The filing clerk's lines** (5:44 p.m.): the CTO asked whether the 183 clerk lines deleted Nov 17 could come back as a stand-in. He said: "no." New lines come through the batch gates.
+
+**Who runs what** (5:44 p.m.):
+
+- "i have a max and an ultra account. i am willing to use the max for story. so 3-5 sonnet sessions and an opus. and the ultra can get sonnet sessions."
+- "build in a reoccurring skill check. there is no session limit so no need for timer trigger. build in the cross-account comms and make sure they can all complete their assignments without a ton of stuff from you."
+- "i will allow them all 2 haiku subagents. one for monitoring comms and one for lookups. they are also allowed one sonnet agent for parallel work."
+- "they will all have fable advisor so tell them toa buse the button"
+
+**The story** (voice note, 6:08 p.m.):
+
+- "we're running into these same problems that I keep outlining, like the 3-word answers and the nothing and the no, like the scenes aren't alive. Like, again, we keep regressing and I don't know why."
+- "it needs to focus on everything that happens election night and before. Well, like, accepting it, like, winning the election and before."
+- "this stuff should affect the entire engine, but the specific lines and the responses, like, this will inform future stuff"
+- "it needs to be like a real game, like a web or like a tree with a ton of decisions. I've outlined this so many times before."
+
+**The road to election night** (voice note, 6:40 p.m.):
+
+- "this mentor thing, I specified that it shouldn't happen every time and only certain instances, but maybe, there should be multiple things, like maybe a party official... let's just say that they go to the clerk's office a lot to use RAN, and then a party or two reaches out to you and says, do you want to run for me... Because I never even thought about registering... So maybe, the clerk can be like, maybe you should check out the county Democrats or whatever."
+- "it's not just that, it's like the speeches too, the speech and the dialogue between people and things like that. So like there's multiple problems."
+- "when I said everything up to election night, I mean like once you click start game, like everything leading up to that. So conversations you have while you're filing, a bunch of different things that can happen while you're filing."
+- "A lot of these don't need new systems. It's just writing and outcomes. Or personalities or memories, etc."
+
+## Nov 29 and 30, 2026: no ruling from him found (recorded by the transitional CTO, Dec 7)
+
+- Searched on Dec 7: every issue comment and pull request body from Nov 18 to Dec 7, the commit messages from Nov 18 to Dec 1, the files deleted on Dec 6 and 7, the CTO's branch log on #10292 and his ChatGPT export. Nothing quotes him from these two days; sessions only say that items wait on him. "Delete the leave, deflect and stall moves. Every reply is a stance with its reason." was first quoted on Nov 30 as his Nov 24 order, but the Story session could not find his words for it, and it reads as the CTO's own order of Nov 24 (#9750, comment 7147721186). It is not his ruling. His Nov 24 words on those replies are under Nov 24 below.
+
+## Nov 28, 2026: fix the creator bug, then merge (owner's pick; recorded by the transitional CTO from #10377)
+
+- **About 2:58 p.m.:** "fix the creator bug, then merge". People fixes the creator's gender bug, then trains 2 and 3 land (#10377, comment 7245401360).
+- **About 2:20 p.m., in the CTO's words only:** "The owner's call, 2:20 p.m.: the CTO account is at 84% until Monday, so its builders stop." (#10377, comment 7244519758)
+
+## Nov 27, 2026: full ownership of the refactor, the last big refactor, liked lines come back, seed re-runs (owner, verbatim; recorded by the transitional CTO from #10377, PR bodies and the refactor pages on #10292's branch)
+
+- **Full ownership of the refactor** (about 12:08 a.m.): "go ahead with screens, and I'm giving you full permission... fully refactoring the game... If something needs to be completely removed from an engine and put into another one, if something, God forbid, needs its own new engine or whatever, I'm giving you full ownership of the repo." Screens, Elections, Offices, Lawmaking, Economy and World were then decided by the CTO under it. People had been approved at about 12:04 a.m.
+- **The last big refactor before early access:** "I'm expecting this to be the final big refactor / rewriting of the game before early access. So be sure everything plugs in and... is good to go for Opus tomorrow."
+- **The liked lines come back** (about 10:15, his pick on the CTO's question): "Bring them back". The 112 lines he liked that the Nov 17 cut removed return through the words gates; he chose it over "the cut stands" (#10377, comment 7221826190; #10837, #10839).
+- **Seed re-runs on GitHub's runners** (about 1:53 p.m., his pick): "Yes, build it" (#10875, `seed-reruns.yml`).
+- **The crew thread stays fluid:** the thread should be "something that's fluid", not written into each goal.
+- **In the CTO's words only, the same day:** "The owner asks every session for a skills check now, then carry on with your goal." (#10377, comment 7226076266) And: "The owner ruled at 1:53 p.m.: train nov27-a lands as soon as the last 5 of the 21 come back with nothing train-only." (#10377, comment 7225983780)
+
+## Nov 27, 2026, 8:06 p.m.: conflict flagged, the day and place in scene narration (CTO, by the most-recent rule)
+
+- **Nov 8** (the filing counter): "it says first thing on June 7th. You head to the clerk's office...". It's held by src/bench/filing-intro.test.ts, which required the date in every counter's opening.
+- **Nov 24** (the same wording in another scene, "Late in the morning on January 21st, you knock"): "no ... you already know what day and time it is. Like, it says it on your thing". That's rule `no-day-or-place-in-narration`.
+- **The Nov 24 ruling governs** (the most recent wins). Scene narration doesn't say the day or the place, because the player card shows both. filing-intro.test.ts now requires the clerk's name and title instead. Applied to W2, the filing counter (#10812).
+
+## Nov 27, 2026, about 5:30 p.m.: the loading card's step names vary too (owner; recorded by the CTO)
+
+- Shown the warm-up step's two texts, the original "Letting the country, the state and the town run two months on their own before your first evening." and Story split's "Giving the world a head start": **"Neither of those are good. They both suck."**
+- Asked what he pictures (inline question), he picked **"Names vary too"**: the step name itself comes from a bank, like the dry line under it, so neither line is the same text on every load. That makes two varied lines per step.
+  - **One rule for every step on the loading card**, not only the warm-up. Today each step has one fixed name in src/bench/data/controls.json and two pieces in data/english/parts/loading-steps.json.
+  - **Nothing is deleted** (his Nov 25 rule). The fixed names become pieces in the step-name bank. His grade "both bad" is recorded as grade rows, and the engine's grade filter (admittedParts) holds those two texts back.
+  - **Conflict flagged (Dec 7):** the line above misread Nov 25. His Dec 2 ruling governs: "No, don't block. Remove. Change. This is how we get bloat." A failed line is removed or changed, never held back by a filter.
+  - **Words:** his Nov 24 loading ruling holds. Short, sarcastic jokes about what the game really builds, mixed with plain ones, some in escalating series ("Printing money. Printing more money."), with no developer talk. Depth, not breadth: many versions per step for both lines. They land as one words batch through the sameness gate, the pre-grade and the three-place check.
+
+## Nov 26, 2026, night: the advisor, game logic only, dev mode is game, Story is one thing, the core, a real game's layout (owner, verbatim; recorded by the transitional CTO from #10377, PR bodies and the refactor pages on #10292's branch)
+
+- **Use the advisor liberally** (about 10:41 p.m.): "be liberal with your, Fable advisor button that you can press, because it does not use Fable usage. So that's a bonus essentially in my plan, and I want you to take full advantage of it." About 11:14 p.m.: "like abuse it" (#10377, comments 7209192958 and 7209633958; `AGENTS.md`).
+- **Game logic only in `src/`** (about 11:14 p.m.): "I only want game logic in these files. They all have to do something." (#10377, comment 7209633958; `AGENTS.md`)
+- **Dev mode is part of the game** (about 11:15 p.m., correcting the CTO's 11:14 line): "dev mode is a part of the game... when you click advanced... so that everything can be tested in-game by playing the game... it should use everything the same. It just has different permissions." (#10377, comment 7209651283)
+- **A big train** (about 9:30 p.m.): "you can start a big train if you want to" (#10682).
+- **Story is one thing** (about 10 to 10:40 p.m.):
+  - "for the last times I keep redoing this, help me refactor the story, see if it needs to be refactored, etc. Just check it all."
+  - "don't just look at top level stuff. Look at the code... the entire story engine and anything that's related to it... It should all be in the one engine, I think... I'm relying on you as the CTO."
+  - "read the pre-grader and the repeated word check and the screen code and the news and campaign text... the English engine or the story or scenes or director or words. It's all just going to be called story now."
+- **The core, for modders** (about 11 p.m.; the plan approved about 11:15 p.m.): "take everything that means core, not just stuff that's labeled core... You are translating my shit into technical speak." And: "the core is where engines plug in, and it can also be very friendly for modders."
+- **Lay it out like a real game:** "format this like a real game... I just want you to build this correctly". On the Opus finisher: "Opus will go through, run the tests, do the fixes, and then plug it into the core, and then it'll be done."
+- **The people engine audit** (about midnight): "do the full refactor thing... look at actual code, not summaries... look at patterns and other labels and effects... what changes, what deletes, what gets moved, and what the finished product will look like, how it interacts with the other assignments."
+
+## Nov 26, 2026, about 9:50 p.m.: words land in batches, again (owner, verbatim; recorded by the CTO)
+
+- Asked what should let a part of the story merge: "i've already ruled on this multiple times. I can't approve everything so this is why I need batches that affect a lot of stuff in their sentencing and the scenarios and stuff and then when I actually play I can I can see how this stuff works, but you can play and at least see how the sentences and stuff work I mean I don't understand why I have to keep ruling"
+  - **The standing rule** (Nov 8, Nov 9 "I'm also not gonna grade 6,000 individual lines", Nov 11 "merge in batches", Nov 24 "each batch counts only after the sameness gate and the pre-grader pass it"):
+    - Words land in batches. A part counts once it passes the sameness gate and pre-grade and plays right at three drawn places. Then it goes in one words PR onto main, with its scenes before and after, and the CTO trains it.
+    - He grades small batches by voice. A grade reaches every line that shares its pattern across the game, and he sees the rest when he plays.
+    - **Nothing waits for his approval line by line.** #10390's "nothing merges until he plays it in the installed game" was wrong, and is why the Story branch piled up. Never ask him this again.
+  - **"History, next":** History splits story/first-evening. Its engine half lands on main like any engine change; its words half becomes data only and lands in batches under this rule.
+
+## 2026-11-26, about 1:40 p.m. ET: just the game in the game folder; builders only
+
+- **"No tests, no notes, other than stopgaps... no attributions, nothing. Just straight game code. Like if I were to download a game online and I were to open the folder and look at all the files, it should just be the game stuff."** His pick: **game folder clean, workshop separate**, run after the builders finish.
+  - Tests move out of `src/` into `tests/`.
+  - Owner quotes, dates and attributions come out of code comments; stopgap markers stay, and rulings go to this file first.
+  - Docs, skills and CI stay outside the game folder.
+  - The shipped app holds only game files.
+  - A guard keeps it that way (`tests/guards/game-only.test.ts`).
+  - The spec, game-only-pass.md, is on #10292's branch, not on main. The cleanup session does it as its last step.
+- **12:45 p.m.:** "all of these need to be builders only. You can do the merging and all that shit. Stuff doesn't even need to be merged now... I'm not worried about landing stuff. I'm worried about stuff getting built and removed and changed and fixed." (#10377, comment 7199791503)
+- **12:20 p.m.:** "I give you standing approval for whatever you need. A part of being CTO is making decisions in my absence... just tell me what you approve." Auto-mode refusals still stand.
+
+## 2026-11-26, about 12:15 p.m. ET: row 14, branches, stale PRs (his picks on the CTO's inline questions)
+
+- **Row 14 (the century's laws): "Last few sessions."** The 1925 century keeps its own vote for its early years. The real bill engine runs only the played state's last few sessions, in a pre-day-one pass, so loading stays near today's time. Measured by Past and Day One on Nov 26: the whole century through the engine would add at least 250% to loading (about 58 s on a 12 s build). Built by Past and Day One; it changes the world, so it stays open for his review.
+- **Branches:** "Turn on auto-delete + I run it." He turns on GitHub's "Automatically delete head branches" setting and runs the CTO's branch-delete script (on the CTO's Mac) on the saved manifest of 6,704 merged-PR branches. Auto mode refused the bulk delete for the CTO.
+- **Stale PRs: "Close all 88."** That's 50 based on main and untouched for more than 7 days, plus 38 on bases that can never reach main (`train/nov17b`, `train/nov18`, `claude/story-cut-before-nov15`). Closed at 12:15 p.m. with a reason on each; their branches stay.
+- **Overnight, Nov 26, about 2:40 a.m.:** "Essentially what I'm asking you to do is refactor the GitHub or the work process or whatever ... whether it's a tool, literally the work process, whether it's removing a shit ton of files from main, or getting a plan to get only, like a shipped client, like what that would come with a game, like only those files, full deletion ... I want you to actually dig into the code ... You are me while I'm asleep. Just don't start any sessions unless you're replacing one of these cloud sessions that stop working." The CTO's decisions made in his name that night are in its Mac notes, not on GitHub.
+- **The same night, on the history reader** (about 2 a.m.): "the reader needs to be like the main, it needs to be in the core ... it needs to be a game-wide thing." (#10644) And: "make sure that this doesn't happen again ... future-proof this." (#10642)
+- **Combine and slim:** "What are other things like that, where there's a bunch of different files that are doing maybe a bunch of different things in a bunch of different places that can and should be combined or and slimmed down and deleted?"
+
+## Nov 25, 2026, about 1:28 p.m.: one history, read by everything (owner, verbatim; recorded by the CTO)
+
+- "WELL IT ALL NEEDS TO BE LINKED TO THE SAME THING WHICH IS WHAT I KEEP SAYING!!!!!!!!!! THE JOURNAL, DIRECTOR, PERSON CARDS, ETC ALL PULL FROM THE SAME HISTORY. STOP MAKING NEW SYSTEMS FOR NEW THINGS WHEN THEY ALL USE THE SAME THING!!!!!!!!!"
+  - Every reader pulls from the one history the world simulates: the Journal, the director, the person cards, the loading story, the news and the newscast. A reader may tell it differently. None of them keeps its own list of moments or its own sections.
+  - No new system for a new screen or kind of text. Extend the one history and its one telling instead.
+  - The 1:20 p.m. causes, read again under this ruling: the loading story's SECTION_YEAR, the Journal's own moment builders, and a news that holds no history are each a separate system over the same records. Fold them onto the one history; don't patch any one of them alone.
+- Later the same day (#10638): "make the history reader work game wide. so ALL systems are reading the same thing."
+
+## Nov 25, 2026, about 1:20 p.m.: a wrong line is an engine problem; stop deleting lines (owner, verbatim; recorded by the CTO)
+
+- "STOP DOING SHIT BY LINES SPECIFICALLY. IF IT'S WRONG IT'S AN ENGINE PROBLEM!!!!!!!!!!!!!!!!!!!!!!!"
+- "lines need to be stopped deleting when I say stuff is messed up. The problem isn't the lines themselves, it's how it's structured. Like, when they're wrong, you need to see why they're written like that and update the fucking code. This is why we keep fucking reverting, because they keep starting from zero."
+- "I hate when you edit specific fucking scenes or specific banks, because that leaves the problem in the entire engine. This is why every day for months I keep saying it needs to infect the entire engine. This should get exponentially better. It already should with all those goddamn rulings I have already on the GitHub."
+- "This is why everything needs to be different and be testing different things, so that way I can calibrate."
+- On the Journal: "You were born in 2007 under a Democratic president. That's not a story ... these are just lines of facts." On the news: "History doesn't even appear on news stations and stuff. You show me this shit on the news saying it's fixed, and it's still one line."
+- **What this means for every session:**
+  - When he faults a line, find why the engine wrote it or picked it, and change that code so the fix reaches every scene and bank. Lines are not deleted, rewritten or hand-edited to fix it.
+  - This replaces the bank-wide cuts of Nov 17 to 19 (#10063 deleted 13,596 lines by date, every line he had graded good among them). It also replaces this morning's line deletions.
+  - Each grading round tests different engine approaches side by side, so he can calibrate.
+  - **Conflict flagged (Dec 7):** the "not deleted" reading above is replaced by his Dec 2 ruling ("No, don't block. Remove. Change. This is how we get bloat."): fix the engine's fault, and remove or change the bad line. See Dec 2.
+- **The engine causes behind what he named, checked in the code at story/first-evening:**
+  1. The loading story and the Journal are built as one sentence per kind of record (`src/bench/loading.ts` SECTION_YEAR: born, school, moved, finished, college, job, lost, now; `src/director/journal.ts`: householdMoments, pastWorkMoments, "one sentence per person"). That guarantees a list of facts whatever the lines say.
+  2. The news never reads the simulated history (`src/bench/nation-news.ts` and `src/english/english-newscast.ts` hold no history records), and it words a story in one line.
+  3. The outline planner's only joining rule is `after`, a list of moves a sentence may follow. Nothing checks that a sentence follows from what was said before it.
+  4. The scene engine lost move kinds in the cut and the rebuild: 76 before Nov 18, 35 now. The press scene went from 24 steps and moves to 6. Nov 24's no-leave/deflect/stall order removed the moves themselves from the reply planner. The order should have made every reply carry its stance.
+  5. The loading card hands the town and state to every progress step.
+
+## Nov 25, 2026, about 1:00 p.m.: no town in the loading steps, no waiting asides, no agree-only replies (owner, verbatim; recorded by the CTO)
+
+- "sending reporters to the town hall on Evendale, they will wait. First of all, whatever that shit, like, they will wait, or someone is there with you, like, that type of shit, I hate that. Remove it all."
+- "Second, it's talking about Evendale. Stop. It should not be that specific. It's talking about the country at wide."
+  - The loading steps speak of the whole country being built and never name the player's town or state. This replaces the Story lead's Nov 24 note that each step names the build's town or state. The loading story of the player's own life still names their town.
+- "Third, there are replies like, I agree. Proudly so. Why are these coming back in? Look, oh my God, there was grading that was good. Why am I reverting to the beginning every single time?"
+  - No line only agrees, accepts or waits ("Proudly, yes.", "I'm with you.", "Count me in.", "I'll wait.").
+  - Lines he graded up stay in the banks. A batch that replaces a bank keeps his passed lines.
+- Done by the CTO on story/first-evening at 4054f490: the lines cut, and two rules that fail the build (`no-agreement-only-line`, `loading-steps-speak-of-the-country`). His full notes from that sitting are in the CTO's Mac notes, not on GitHub.
+
+## Nov 25, 2026, about 12:50 p.m.: campaign first (owner, verbatim; recorded by the CTO)
+
+- "Wait, what was done yesterday? Why are we still doing the president stuff and the stuff you're how? Why are we not doing campaign stuff?"
+  - Asked what the writers lead with when Neon or the builder account picks the work back up, he chose **"Campaign first"**: door knocking sessions, donors, volunteers, endorsements and the race, then election night. The opening stays as it is on the Story branch until it reaches main.
+  - He is also testing ChatGPT Pro on the door-knocking bank (prompt in the CTO's notes), judged blind, mixed in with the crew's lines.
+
+## Nov 23-24, 2026, about 11:05 p.m. to 12:20 a.m.: the story session (owner, verbatim; recorded by the CTO)
+
+- **Start the story session, and get it right this time:** "it doesnt look like anything is working. i do want to start the story session. how do you propose finally getting this right. take your time"
+  - The CTO's plan, approved at about 12:20 a.m.:
+    - stop adding one-line pieces;
+    - one stretch at a time, starting with the first evening;
+    - an outline built from real speeches, with many shapes and no forced context, stand, ask;
+    - the Journal and news told as stories;
+    - few pieces, written by the Story lead;
+    - his ear is the gate, and nothing merges until he passes it in a played game.
+  - The plan was posted on #9750. "One stretch at a time" was replaced at 8:45 a.m. (below), and "nothing merges until he passes it" on Nov 26 (words land in batches).
+- **Words are back in the builder account's work, through the Story lead:** "go ahead. and have the other account start it. i'm going to bed so have story work through the night. once the other builders finish then have them transition to story"
+  - This replaces Nov 23's "keep words out of the coordinator's work". The Coordinator opens the Story lead and sends it builders as their rows finish.
+  - The merger desk, the Replay and Red main keep their jobs.
+- **Story works on everything, and testers send the CTO screenshots:** "it needs to work on everything generally. most of it sucks. need playtestsrs to send you screenshots to review. no more replies from me tonight" (about 12:45 a.m.)
+  - Story's scope is every text a player reads. The engine comes first, then the first evening, then the rest in the order a new life meets it. His ear is still the gate.
+  - Every played check (the Player, the pre-grader, Story's packets, the Replay) posts screenshots for the CTO on the crew line. The CTO reviews them on the hour. Merges don't wait on that review; builds do.
+
+## Nov 24, 2026: the day's other rulings and grades (owner, verbatim; recorded by the transitional CTO from #10377, #9750, PR bodies and the skills that quote him)
+
+- **Stop everything** (about 8:31 a.m., to the Account lead's lanes only): "Stop everything." The record does not say when it was lifted; the CTO's Story orders from 8:32 a.m. went ahead (#10377, comment 7132961959).
+- **Keep working** (about 10:00 a.m., on a writer stopping for a merge): "It keeps stopping at every little step. It needs to keep working." (#9750, comment 7135158792)
+- **His grades of the morning packet (round 8),** each after the line he graded (`pre-grade/references/owner-grades.md`, `journal-writer`):
+  - "So the President wants a higher top income tax rate. I'm glad she said it out loud.": "No person would say that. They'd be like, finally, someone wants to tax the rich, or, you know, I can't believe he wants to tax people, or why is he going to tax people? It's just going to run people, all that kind of shit."
+  - "By 2012 the state had you in a classroom in Meadow. That's how the state says hello.": "What the hell does that mean? That's how the state says hello? What the hell does that mean?"
+  - "It's January 2025. Washington has a new President, Utah has its usual problems, and Meadow has saved you a seat.": "I don't understand that at all." On its opening, "It's January 2025.": "Okay, again, shouldn't really say this because the date is in the bottom left."
+  - The four work replies and the answer: "Don't ask me how work went today. Just a day at work. That's all. Work took. Those sound like shitty filler lines there. Glad work went easy on you. And again, all four of them are saying the same things. Oh my God."
+  - "Same here, Mom.": "I mean, I guess that works, but that context is weird."
+  - "I'd push back on her there.": "Again, I'd push back on her there. What?"
+  - The same opener in every life, "You were born in 2007, and nobody asked you first.": "Why is this still coming up? This should not happen. You were born in 2000 again."
+  - "It's the evening of January 20. The news replays President Simon's noon speech.": "That's fine." The address's last line, "God bless you.": "I mean, okay."
+  - On what to do with them (#9750, comment 7140453049): "This doesn't mean you need to immediately stop the presses... figure out why and then get me an up-to-date thing with things that are tagged, and then have story... direct the scenes... and then you make the artifact so I can... do my normal feedback."
+- **The sarcasm belongs on the loading screen** (about 1:22 p.m.): "It's not the lines. I'm talking about the loading screen is sarcastic. Oh my God." The dry voice goes in the loading screen's progress messages; the life story stays plain (#9750, comment 7140490160).
+- **The pre-grade:** "we're going against rules that I've had for months." The pre-grade had passed every line he failed that morning (`pre-grade`).
+- **Skills** (#10507): "And do a skill check and update, especially for the writer checker thing. But make writer skills too. Like, it's fine if it goes over 40, as long as they're being used."
+- **His grading page** (about 2:25 p.m.): "where's my grading page." His grading of it, about 3:30 p.m., is below, word for word.
+- **Remove the old stuff** (about 6:20 p.m., on his play-through page): "I don't understand why you're leaving the old stuff in there ... Well, remove the old stuff." (#9750, comment 7147582932)
+- **Choose the right lines; start from his words** (about 6:42 p.m.): "Okay, so there's no use doing it. I need completely new stuff ... It's not necessarily cutting lines, it's choosing the right lines. First of all, again, it's been a project rule for I don't know how long, those dumbass answers ... Every single time I start a writing thing ... I'm starting from scratch every time." And: "there are multiple things from build into the skills to look at the old like voice notes. There are lots of stuff about every part of speech, including replies and lies. Like there's so much shit to start from with there. Like I don't understand why I'm starting from scratch every single time." His reply to the CTO's plan ended: "Yes, send it. Do a skill check too." (#9750, comment 7147721186; #10593; `story-writer/references/his-words.md`)
+- **Jobs happen in the background** (about 8:45 p.m.): "God, remove all the dialogue shit for these jobs. Like, literally, they just need to happen in the background so your character can get money. Like, seriously, it's not that big of a deal. And well, nothing. Just remove them." (#10377, comment 7149991369)
+- **A normal work week** (about 8:50 p.m.): "Scenes can happen at work that are pertinent to the story, but not, okay, I want to work 11 hours and 36 and all that shit. You know, it should be 40 hours a week, 9 to 5. Like, what are we doing? Why is shit 36 hours?" The CTO applied it to the player's own job (#10377, comments 7150014652 and 7151024200; #11133).
+- **Merge what is held** (about 9:50 p.m.): "go ahead and start getting the merge train ready. Just go ahead and get it, everything merged and see where we're at." (#10377, comment 7151487132)
+- **Pre-approvals** (about 10:45 p.m.): "i approve you doing the pre approvals" (#10377, comment 7152254421).
+- **One late source only:** "they're just pasted on there. They need to have some kind of box", on the talk speaker's bust, is quoted as Nov 24 only in #11271 (opened Dec 2) and is not in the grading note below.
+
+### His grading of "Words Grading, Three Lives", about 3:30 p.m. (verbatim; recorded by the CTO)
+
+Page: https://claude.ai/artifact/MhAAeEjAKZx8G9Wr81M1wL (41 scenes from the Replay's three lives at 1ca359b2; packet branch claude/grading-2026-11-24-lives at c449c846).
+Sent about 3:30 p.m. Eastern (message timestamp 2026-11-24T20:31:40.802Z). One voice note, word for word:
+
+Okay, the first thing I see immediately is the people are all above the thing. Again, they're not in the top right. Writing Greeley to the rest of Colorado so one thing can affect another. What the hell does that mean? No. Instead of building the town, it should be, you know, something sarcastic like handing out government contracts, writing everyone's past. Something about, like, you know, how, like, personal privacy, like buying data from data brokers and... or something like that. Stuff that it's in the game. If there's no digital privacy law in the game, there needs to be. Opening the economy. You could do fudging some numbers. Moving a couple zeros. Starting the world. It could be writing the history books. You know? Fixing the school curriculum. Saluting the flag, you know, building fast food restaurants, things like that, sarcastic things. Deciding who owns office, checking the ballot boxes one more time. Taking away a few federal holidays. Oh, that's not a good one, but I think you get what I mean by that. Printing money. Printing more money. Printing even more money. Like, those could pop up consecutively. Adding zeros. Adding more zeros. Adding a few more zeros. Lobbying for better representatives. Bribing Congress. You know, there could be some regular ones mixed into that, but I do like that kind of sarcasm. I do like appointing the cabinet. See, so some of these are good, but everything like seating the lawmakers of Colorado, everybody has a desk and a view on the desk. A, that's dev talk leaking out. And B, you could just say like... something like filling Colorado's legislature, and then like I don't know. Again, letting the state, the country, and that's dev talk. These need to be short. Greenlee is running without you. It will remind you of that. That's dev talk. Everyone in Greeley is getting a head start on you. See, by that, you could say, like, falling behind. You know, something like that. Falling even further behind. Checking if it really was harder back in their day. Stuff like that. See, fellow citizens, I swore to protect this Constitution, and for 4 years, that comes before everything else on my list. Okay. Saying, and for 4 years, that comes before everything else on my list. That doesn't make sense. Everything else on my list, I think it's trying to say, like, that's my top priority, but that's a weird thing to say. Let me get right to what healthcare costs. Wait, so you just went from the Constitution to... healthcare. You just said how important the Constitution was and then immediately pivoted to healthcare. I'm going to make this up as I go and don't take it literally, but I would say something like, fellow citizens, you know, you've just watched me swear on the Constitution. Every day for the next 4 years, that will be the first thing I think of when I wake up and the last thing I think of before I go to bed. It's no secret that I care about healthcare. Or no. It's no secret that our healthcare system is broken. It's too expensive. Families go without, deciding to live, or something like deciding to eat, rationing their insulin, and getting extorted by the companies who are supposed to protect their health. You know, things like that. There's no build up or working of points. Again, I don't understand why you can't find things online. Like, you can find how to write a speech. Like, I don't understand. You can find speech writers talking about how they write speeches and stuff. Again, this is not how normal speeches sound. There has to be something on GitHub that helps you with this or something. That helps the writers with this. Okay, let's see. I've thought about Medicare negotiating drug prices, and I land on no, since the next cure comes from companies that can afford to look for it. All right, that is a ton of slop. Of everything on my list, healthcare is what I expect to be tested first. Okay, I'm going to say that in a more natural way based on what I think it was trying to communicate. Saying like, so following up on what I just said before, I'd be like, Republicans in Congress have constantly said, well, why don't we just let Medicare negotiate drug prices? Under my administration, we are an absolute no. Look, everybody, we're a free market economy. And for these companies to be able to solve these big problems, they're going to need a lot of money. They can't afford to cure cancer or leukemia or Lou Gehrig's disease with price locks or price caps, something like that. Now, I know the Republicans think my agenda is radical. But I do expect this to be the thing that divides, or not divides, something that, you could say something like, you know, healthcare isn't a battle won in a day, but it's a war that will win over the entire presidency. Something like that. Some of the... Okay, so now there's no context. Some of the damage from the storms will take a long time to repair. Like, there's zero context there. You just jump from healthcare. So you could say, I mean, we can see it now with the recent storms in New Orleans and Florida. Healthcare costs are soaring, and people are not able to afford what they need after this natural disaster. I want to make it known that we are currently in contact with the governors of both states, and that the full force of the federal government is available as needed for our fellow Americans who are suffering. And then he jumps back to Medicare. Whatever you think about whether to let Medicare negotiate drug prices, take a minute to learn what the other side is afraid of. I don't even understand what he's trying to say for that. God bless us. On whether to let Medicare negotiate drug prices, my first step is a meeting, not a speech, and it's tomorrow. No, I would say something like... And so his entire inaugural speech is about healthcare. This is what I mean by there's no substance, and they all follow the same pattern. Like, Rome wasn't built in a day. And so I intend to start first thing tomorrow, meeting with the leaders of both caucuses and both houses of Congress to begin to negotiate and find a solution to American healthcare once and for all. You know, God bless America, or God bless everybody watching, or, you know, I know Joe Biden always says, God bless troops. You can see how presidents end it. Okay, the journal's still very unnatural. I would say something like 2025 was my first election. I vividly remember watching President Cunningham's speech together. Most of what he said was about healthcare costs. That's all I really remember. At the time, you know, I didn't pay that much attention. Or something like, I always wondered what my neighbors thought of that. My parents seemed happy, or they didn't seem happy, or maybe, you know, if in 30 years you become a huge healthcare guy, then the journal entry could update. Little did I know how much this speech would drive the next 50 years of my lifelong quest to finish President Cunningham's vision. Something like that, you know, Cunningham care instead of Obama care, that kind of thing. Okay, so we ought to let Medicare negotiate drug prices, whatever the president says. Whatever the president says, that's weird. And second, maybe, I don't know, maybe there's nothing to say at all because this sounds unnatural. If you're a kid and you're with your parents or your family, it would sound more natural for your parents to be talking like, do you hear that clown? Or something like that. You'll come around, Samantha, or I will. I don't know. I'm with him on this one. I don't mind that reply. I do not like 3.1. You'll come around, Samantha, or I will. That doesn't make any sense. And then I said it before. Yeah, it's just so weird that these people randomly have just such strong stances. This first scene, you know, it can be, I guess, a little pre-written, I guess. I've mentioned this before, but this first scene can be a little, the pre-writing thing. This first scene can be that way, and where, you know, there's maybe 10 ways it could happen. So that way it can smoothly introduce you into the game, because this is something that they should do, but the writers do not seem capable of the middle part of talking, connecting the ideas through natural sentences and stuff like that. And obviously there are dev things leaking out and just like pasting the law name, etc. But that seems to be something that's really struggling with. You're right about that, Dad. I don't know. I'm with him on this one. Yeah, maybe you shouldn't even be able to reply to those, like, especially if you're with your parents. Okay, the journal, like the big W, this is not illustrated in any kind of way. Like, that's just a tiny little paragraph. It needs to be look like more like a game. Like, that's just a tiny little box. It needs to, the sizing isn't correct. This looks like more like a banner strip. See, again, number 5, the news. Why, oh my God, nothing is popping up before January 20th. Like, this happens in literally every single thing. These should already be populated, and they shouldn't load on click necessarily. Like, they should pop up instantly. Like, oh my God. Again, the people aren't in the correct spot. And the number 6, knock on doors. Late in the morning on January 21st, you knock, and Frederick, okay, no. No, you could be like, because you're, again, you already know what day and time it is. Like, it says it on your thing. You could be like, you know, this is on one of your door knocking sessions, because remember, you might get, let's just say you might get 50 signatures. You might not even have a scene. You might get 32 and have 2 scenes. You might get, you know, it's just variable. You could be like, this is the first person. You know, it's been 2 hours, or after 2 hours, you finally get, after 2 hours, you walk up to a, you know, creaky looking house, or what, you know, just descriptions, or after 2 hours, you come across a man mowing his lawn, you reach out and shake his hand, or you reach out and extend your hand. Hello, good morning, I'm Lamonte, and I'm out, good morning, I'm Lamonte. I'm running for city council in this district. What's your name? You know, something like that. He could be like, well, hi, I'm Frederick. I haven't been well. I can't think about the race for city council. What the hell? That's a weird-ass response. I don't even know how to... I would say something like, oh, really? Tell me about yourself, or are you now? Or maybe... I don't know what people say. Maybe I don't care. Again, this is where you use real life. How are you feeling? The race for city council can wait. And then he just repeats the same thing. And then, what? 6.6. What the hell? And again, this is not how I... Before, I could... all the scenes were in a little menu that I could pick. And then I picked it, and then I could click through the dialogue as if I were playing. I mean, I do like having the screenshots with it, but again... I should be able to click a button that says, you know, scene 1. And then I should be able to click one of the 4 responses, or the lies, if there's a lie in that scene. Yeah, sorry, busy now. Please, no. I need time. Oh, my God. See, now we're back to these shitty line questions. We've completely reverted again. This is enough for now.
+
+## Nov 24, 2026, about 1:25 p.m.: people in a scene go in the top-right corner (owner, verbatim; recorded by the CTO)
+
+- "the people are not supposed to be at the bottom. They're supposed to be at the top right... they were designed last week... Literally look at the files."
+  - The design is `docs/mocks/2026-11-16-speaker/`. His Nov 16, 5:43 p.m. pick: "the design of a but the people in the top tight like c". "Tight" was "right": mock C puts the quiet people in the top-right corner.
+  - The speaker's bust is on the dialogue card. Everyone else is small, in the top-right corner. No strip at the bottom of a room.
+  - **Correction:** this replaces "the others in a row at the top" in the Nov 23 Desk answer below, which followed the README's misreading.
+
+## Nov 24, 2026, about 1:00 p.m.: the game's laws and issues dictate what gets made (owner, verbatim; recorded by the CTO)
+
+- "A great place to, I guess, build exponentially would be, I mean, I mentioned this before, looking at all the laws and issues and, you know, putting things toward those. I'm not sure if those are all quote unquote mapped or if they can be mapped or related things being mapped. I'm not sure how that works, but generally what I'm trying to say is I think using what's in the game to help dictate what to be made will help immensely."
+  - Every element names the issues it touches (`issues`: bill-catalog policy ids or question keys, or "none").
+  - A coverage map of policy by kind of text by direction by level shows the holes, and writers fill them issue first, in both directions, at every level.
+  - Lines tagged with a policy play when that policy is live in the player's world.
+
+## Nov 24, 2026, about 8:55 to 9:50 a.m.: the element bank, every line tied to an element, and turns (owner, verbatim; recorded by the CTO)
+
+- **A shared element bank** (about 8:55 a.m.): "I want to start 2 more writers for, I guess, every other scene. And I will start those on Codex. But again, all of these shouldn't be necessarily written independently. Like when I had you do research, there's elements of each bit of research, because again, use real life for everything. This should not be that hard. That could be transferable to every part of the game. So again, they should not be doing this individually. There should be a place where they can all see, I guess, the elements and all that kind of stuff. You know what I'm talking about. So for instance, since the Codex writers are working on other stuff, it can do research and putting the elements in there, and you can check them, and other things can use them all at the same time, etc. Okay, send." The bank is `docs/story/elements/<kind>/<id>.json`. The CTO checks element PRs.
+- **The loop** (about 9:45 a.m.): "So now that there's a bunch of elements, it should somewhat speed this up, right? All they have to do is find like real life scenes and stuff, right? And look at what the code can do and make that, right? Look at all my examples and stuff like that where I've haphazardly thrown out situations or changes or variations in scenes, etc., right?" Elements name the game parts that carry them (`inGame`), or "needs: …", which becomes an owner question. His own examples become elements too.
+- **Every line and turns** (about 9:50 a.m.): "So it seems like every single line in the game right now needs to be go back and matched to an element or an element created if there's not one. And I guess by very nature, the opposite of most of these elements should also be possible as well, just like the laws. And so you could have a scene with 10 elements except for flipped, you know, to be negative or whatever, or neutral or whatever. I don't know. You can find it. You can figure it out."
+  - Every line in every bank is tied to an element. A line nothing real stands behind is deleted.
+  - Every element carries `turns` (opposite, neutral, partial), each with what pulls it and what it writes back. The director picks the turn from the world.
+  - A guard counts lines with no element and elements with no turns, against baselines that only shrink.
+
+## Nov 24, 2026, about 8:45 a.m.: the story engine as one system (owner, verbatim; recorded by the CTO)
+
+- "No. Oh my God. Don't work on the address. Work on speeches. Don't work on the first evening's entry. Work on the journal. Don't work at the talk at home. Work at home stuff. Don't work on the... Or yes, work on the news. Why are you doing these incremental little steps? This is why nothing is getting done. The story engine is supposed to work together. I don't understand why it takes so long."
+  - Story work is scoped by system: speeches (every kind), the Journal (the whole life story), home (everything at home) and the news (every kind).
+  - One planner, one telling and one sameness gate serve all text.
+  - The first evening is a test place, not the scope. This replaces "one stretch at a time" from the Nov 24, 12:20 a.m. plan.
+- **About 8:48 a.m., the scope is the whole life:** "Oh my! But you don't understand. There's literally everything. I don't understand how you don't understand. Like, there needs to be this stuff beforehand. So everything while you're campaigning and stuff. Like, I don't understand how you don't understand. After 2 months, how you don't understand how the story and English engine are supposed to work."
+  - The story and English engine cover every situation across a life: before the first evening, campaigning, office, home, work and community.
+  - That means all 89 scene types (only 9 composed in play on Nov 24) plus speeches, the Journal and the news, worked at once.
+  - Eight Sonnet writers are scoped by area of life under the Story lead.
+- **About 8:51 a.m., depth, not breadth:** "And it doesn't matter if they have no lines. I'm complaining about the same stuff every playthrough. There needs to be more variety. Like a million times more variety. Like, oh my God. Depth, not breadth."
+  - Variety goes into everything a life already plays, with hundreds of versions per slot. Each is multiplied by the person's own voice, inserts from the records, the planner's shape and the situation.
+  - Empty scene types wait. The 89-type count is not the measure; distinct lines per slot and the sameness gate across many drawn lives are.
+
+## Nov 24, 2026, about 8:30 a.m.: more Story sessions now (owner, verbatim; recorded by the CTO)
+
+- "The ad count is at 42% for the week. It needs to open multiple more Sonnet sessions for story. I'm sick of waiting." ("ad count" is his voice note for "account".)
+  - The builder account isn't near its limit. Its "allowed_warning" reading is not a reason to go lean.
+  - Five more Sonnet writers open under the Story lead: the address call and charge; the address stand and close, with the governor's and mayor's addresses; the diary; the talk at home; and the news.
+  - Helpers may now write lines. Each batch counts only after the sameness gate and the pre-grader pass it, and the Story lead signs it. This replaces "helpers never write lines".
+
+## Nov 23, 2026, about 5:35 p.m.: after playing v0.114.0 (owner, verbatim; recorded by the CTO)
+
+His whole voice note from the sitting is below. The rows the CTO built from it are on #10292's branch (`claude/cto-playtest-nov23`), not on main.
+
+- **This week is the playthrough:** "Let's hold on a lot of the pool now. Let's start this week by addressing things directly with the playthrough. And if there are things that, if there are pool items or whatever that, intersect or whatever with the playthrough, then you can just do those."
+  - Work comes from that sitting's rows. Pool items go ahead only where they touch a row.
+- **No box inside a box, enforced by a guard:** "a box around boxes for announce and sim. What is up with these box in the boxes? ... Whatever visual design principle this is, you need to find out what it is, find out why it keeps happening, and explicitly forbid it. Make it turn main red."
+  - The principle is nested containers: a border marks a common region, and nested regions compete. Group by spacing and alignment.
+  - The cause is `buttonTray()` (`src/bench/ui/button.mjs`) and `.tray, .record-actions` (`src/bench/play.css`), built from the Oct 29 "framed plates" answer that the Nov 5 "no boxes" replaced.
+  - Buttons sit on the panel. A guard fails main when a framed or filled box sits inside a framed panel.
+- **No scrollers in menus with room:** "I don't know how many times I have to fucking say none of these scrollers, especially when there's ample dead space in these menus." (a repeat)
+- **Notes line by line:** "you need to take this line by line, make sure nothing falls through the cracks ... I'll say a bunch of stuff and you'll answer 7 out of 10."
+- **Automatic releases paused** (about 6:20 p.m.): "Yes, pause automatic releases. I don't even know why they're there." `release-package.yml` is disabled. The CTO turns it on and publishes once a non-builder replay passes every row of the sitting on the final head. (v0.115.2 was published this way on Dec 1, and he played it; see Dec 1.)
+- **Words stay out of the Coordinator's work** (about 6:20 p.m.): "Yes, keep words out of the coordinator's work." Replaced at 12:20 a.m. (Nov 23-24 above).
+- **Carry over his earlier playthroughs** (about 6:20 p.m.): "Go through the last few playthroughs and look at everything I've said, and then look at everything that's been merged into the game since then. I want those going to the coordinator as well. Remember, nothing with English yet, though. You can keep those separate. But when you assign those stuff, look at the pool, look at open PRs, branches, abandoned stuff, etc. Be sure you take a full account." (#9747, comment 7116955527)
+- **Superseded PRs** (about 6:40 p.m.): "yes close those" (#9758, #9775 and #10160 closed; #9747, comment 7117412404).
+- **Answered on the Desk** (about 7:18 p.m.):
+  - **Jan 20:** "A. Keep the inaugural on Jan 20, with the montage back." The speech is an inaugural, staged as one, with the Oct 28 cutaways (the Oval Office window, the Resolute desk, America along a route, key people named as the camera passes). The greeting's wording belongs to Words.
+  - **Where people stand in a talk:** "it was something like the speaker on the voice box and people at the top." This matches his Nov 16 words: "Maybe the person speaking should be on the actual card, and then maybe they go back to the top when they're not speaking." The speaker's bust sits on the talk box, everyone else stands in a row at the top of the screen, and a person comes down to the box to speak and goes back up after. (Corrected Nov 24, 1:25 p.m.: the top-right corner.)
+  - **"No assignments" on Elections:** "i meant assignments as in random issues and stances with no reason why those are chosen. i dont want subtext or those subheading i HATE." A candidate shows only the stands they actually run on, chosen by their own record and what the office can do, with no subtext and no subheadings.
+
+### The sitting, his voice note (verbatim; recorded by the CTO)
+
+Build: installed v0.114.0 (5ffc246), released 2026-11-19. Played Mon Nov 23, 2026, about 5:20 to 5:32 p.m. Eastern (clock in the screenshots). New game: Samir Spence, cashier at Osborne's Market, Bloomsbury, New Jersey (Hunterdon County), male, formal look.
+Screenshots: cto-notes/playtest/2026-11-23-1/01.webp to 17.webp, in the order he sent them.
+Train #10279 (train/nov18) was still open, so none of it is in this build.
+
+#### The voice note (one message, sent after the screenshots)
+
+So I'm doing another playthrough, 0.114.0. Let's hold on a lot of the pool now. Let's start this week by addressing things directly with the playthrough. And if there are things that, if there are pool items or whatever that, intersect or whatever with the playthrough, then you can just do those. But let's start getting these changes, better or whatever. Okay, the builds menu is good, or the patch notes menu is good, except there's still, why are there 4 scroll wheel bars? Okay, so I'm going to click new game. Okay, when I click new game, the patch notes still stay on top of it. I'm going to click start a new life. I've realized that these people have changed since the last time I clicked. I've seen it's like randomly generating, I believe, at least with every new start or something. So I'm going to click mail, and then I'll randomize. And I'll be 50, no, not from the Virgin Islands. I'll be from Bloomsbury, New Jersey, mail. Okay, and then formal. All right, begin my life. Building the town, writing everyone's past, opening the economy, starting the world. I'm reading the... Okay, so letting the country, the state, and the town run 2 months on their own before your first evening. I've mentioned before, I'd like it if it was a little sarcastic. The, countdown or whatever is still just a list of facts. It's still not written as a story. It says it's the evening of January 20th. You sit down at the kitchen table. Speaker Stephen Morales, distinguished guests, and my fellow citizens. Again, why are we just singling out random people? I thought this was supposed to be like not a fireside chat, but I thought he was supposed to be in the Oval Office. Why is this still not working? And I can't click on any of these people. Vice President Sarah Soto. And why is Stephen Morales not in the right clothes? Come to do this work with our eyes open. That makes no sense. For 4 years, paychecks have grown faster than prices, and I mean to keep it that way. Again, this is all following the same grammatical pattern as that I've been complaining about for a month now. With 4 years ahead, the job is to make it last and to reach people it has not reached yet. It. What is it? There is no national... And matter of fact, I thought I approved a different UI to where these people were on the top. There is no national cap on the interest a lender can charge. Because I am convinced nobody should be charged a crushing rate on a loan, I ask Congress to cap the interest on consumer loans this year. This one's coherent, but it just reads like a shitty simulated sentence, which it is. There's no flavor to it. You know what I'm asking for on a cap on consumer loan interest, so hold me to it. Okay, well, here we go again. Again, it seems like no progress has been made. I do like the live up top, but then I click it to open. And then, first of all, there's a side-scrolling thing. Again, I don't know how many times I have to fucking say none of these scrollers, especially when there's ample dead space in these menus. All right, you see she's not even lined up. Again, random ass laws like ban the box public hiring. What does that mean? Oh my god. And again, there's just so much empty area here. Put some information about her life. Again, all you're doing is finding different ways to display the same information. She was laid up in the hospital in 2020. Look at her story. Why is this not? I just don't understand. And now I can't even click the X button out of this menu. It doesn't work. I have to press escape. It's probably because I'm in a scene. Then I click continue. It says it's the evening. You hang your coat by the door. I thought I was sitting at the kitchen table. And again, oh my god, this strip at the bottom that says here, and then it says 2 years after that. What is this random stuff popping up? There's no reason for this. Oh my god. So I go to politics, and everybody here, look at the tiny headshots. Their bodies are cut off. I can click on the recent votes, but it gives me no highlight thing or anything to indicate that it's a hyperlink, for lack of a better word. I just click it. And, why is... look at this Evan Schaefer. Also, it says he has held the position of mayor. Why is there no information about where? And why are things on a... First of all, it's running out of the box. Second, it's in different format than the president. What are we doing? There's no age. What are we doing? Where he's from, who he's married with, or who he's married to, if he's married. I can't click the X again. I don't know why. Have to press escape. Elections. Again, just random for and against. Why is this no assignments or anything? I need you to go through, do what I said before. Remember how I said you need to take this line by line, make sure nothing falls through the cracks, because sometimes that happens. I'll say a bunch of stuff and you'll answer 7 out of 10. I don't know why. Once I'm done, you can do a play test or a trace or whatever, but for now, you're just taking notes. Again, the Mary Velasquez last time, November 20. It's not even, UI principles aren't even being followed. Why is the 2021 on a different line? It's the same thing with the city and state on the loading screen. Oh my god, this is not my approved UI. I don't know how many times it's going to take for me. When it's time to... Oh my god, the UI is pissing me off. It's pissing me off. And again, a box around boxes for announce and sim. What is up with these box in the boxes? This is something... Whatever visual design principle this is, you need to find out what it is, find out why it keeps happening, and explicitly forbid it. Make it turn main red. Oh my god, I'm so sick of it. I'm gonna click announce. It says voters pick a winner November 4th and no one has heard of you. Why does it say no one has heard of you? The only other candidate is Mary Velasquez. These are just lists of facts. Again and again, a box for a box. Go out on a trail. This campaign screen is terrible. I'm going to say knock on doors. Not today. What? How long? 3 hours? I don't necessarily mind how this is laid out. I do. You know what? This is an improvement. Why does it say not today? Your petition. I'm going to click go. It says here, Riley Ferguson, Nora Hale. I can't do anything. I literally can't do anything. If I go the next day, okay. Early on January 22nd. Now the Governor Don Rosario State of the State address played on the TV in front of me. Members of the New Jersey legislature and folks watching at home. Families have more left at the end of the month now that pay has risen. Honestly, higher incomes pay a higher rate and working families pay less because I think folks... Here we go again. It's the same thing. Why is this happening? The journal is still a list of facts. None of my feedback is being taken. I don't understand what's going on. Literally makes no sense. Again, the UI principles and stuff I approve just aren't being put into the game. I don't know why. And look at these news stories. These aren't stories. And then there's other stuff where I try to click it and it says, you don't follow a paper or a station. Well, you don't give me one to follow. Oh my God. Oh my God. Again, now the calendar is completely blank. There's nothing coming up. Like, why is this happening again? Like John Spence son. I thought, am I not John Spence? Who is this? Like, oh my God. All right, let's try. Oh no, I'm not John Spence. Who am I? I'm Samir Spence. Again, a cashier at a market. What is going on with the jobs? Why is it just markets and stuff? Oh my God. Let me go to my campaign, go out on the trail. Let's ask for an interview. Okay. Nothing happened. I simulated a week. Nothing happened. No new news stories either. I mean, the only one that seems to be doing stuff is, I mean, still there's, this is where I'm going to leave it. I don't even know what else to say. So you can go ahead and start whatever questions, taking your notes, looking in the pool, etc. Figure out why things aren't happening. I just don't understand.
+
+## Nov 20 to 22, 2026: no ruling from him found (recorded by the transitional CTO, Dec 7)
+
+- The builder account ran out of usage at about 6:50 a.m. ET on Nov 19 and reset at 5 p.m. on Nov 23. No issue comment was posted on Nov 20 or 21, and nothing dated Nov 22 quotes him.
+
+## Nov 19, 2026: the newest story work in the train, the address first, one path for the PRs (owner, verbatim; recorded by the transitional CTO from #9750 and #9747)
+
+- **About 12:09 a.m.:** "So how many new scenes are in the train? Before it's merged, I want the most up-to-date story stuff. That's important for me to be able to play." (#9750, comment 7000346470)
+- **About 12:14 a.m.:** "Okay, but the president's address is one of the things that it should have been working on. I've been saying everything up to that, up to the first election. Like, tell story to get a helper on that, getting a bunch of lines and stuff like that." (#9750, comment 7000422733)
+- **About 1:30 a.m.:** "If there's some that need to be fixed and then merged, come up with like a path for all that to happen, and I'll just put one Astra fast session on it tomorrow." (#9747, comment 7001867341)
+- Train #10135 merged into main later that morning with his go-ahead (#9747, comment 7012782722).
+
+## Nov 18, 2026: lines from real lives for every scene, no fixed counts, fast checks plus lane proof (owner, verbatim; recorded by the transitional CTO from #9747, #9750 and PR bodies)
+
+- **About 8:00 a.m.:** "Pens has been working for like 2 days. How is it still not done?" ("Pens" is Pins, the lane lifting pinned numbers; #9747, comment 6979343094.)
+- **Who raises the address, and Sonnet writers** (about 8:15 a.m.): "Okay, let's make sure we make this right, like how you did that the other day after the real life research. So instead of maybe a relative talking about it, it could be a person who could be a relative, or maybe it could be someone else. Maybe you're out at a park or something like that. We need to build this back right. Now, since I am on 50% and counting on that account, I would like to start getting some lines in. You know, it can set up a Sonnet helper or two to start writing lines." And, on the first talk about it at home: "that doesn't always have to end in a question or be super deep, because that's just the intro." (#9750, comments 6979591192 and 6979657243)
+- **Every scene from real-life research** (about 8:30 a.m.): "Okay, so now look at all the lines that are written. They should all be, most of them should all be written after the presidential life research that you did, or I guess it wasn't all presidential political life research. So look through all that and check the same, I guess, format, and also do the same kind of research for, I guess, other previous scenes. I don't know if you can see a bank of scenes that it wants to do, if it's going to remake the current ones, but I don't know, make it a skill or a rule or a guard or whatever the hell." Then: "Okay, and again, you're just specifically focused on the president. All the scenes." (#9747, comment 6979867608; #9750, comment 6980357544; `scene-standard`, `docs/story/scene-patterns.json`)
+- **No fixed number of points** (about 8:45 a.m.): "Okay, so the president's speech should not be limited or forced to have 3 points. Again, this is what I mean. This is a hard code in for no reason." (#9747, comment 6980000695)
+- **Before office comes first** (about 8:47 a.m.): "Okay, and the stuff that was specifically before Office, is that on main? That should be the stuff I see up to running for Office should be the priority. Maybe you could put, so maybe two of them could be working on that, and one Sonnet worker could be working on stuff after that." And: "I wanted the other account to start those helpers. Remember, I told you I want this account saved for you and Duet." (#9750, comments 6980440977 and 6980624128)
+- **The train:** "Whatever to get this merging... getting all the dialogue changes in, that's very important." (#10135)
+- **The empty day-zero table** (about 1:20 p.m., in the project thread): "I go ahead with the empty table. I approve." (#10283)
+- **The merge rule** (about 1:35 p.m., his pick): "Fast checks + lane proof". A lane's pull request passes the fast checks; the whole-game plays run once per train (#9747, comment 6987878373). And: "There's only certain things that need to run the golden path and stuff. I don't understand why that's happening for literally every single one." (#9747, comment 6987902982)
+- **In the CTO's words only, the same day:** "pacing is lifted: the owner wants full speed." (#9873, comment 6984929736)
 
 ## Nov 17, 2026, afternoon: menus, the Desk, announcing (owner, verbatim; recorded by the CTO)
 
@@ -43,8 +481,8 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **Parties.** Parties come out of each world's history and can rise, fall, split, merge or rebrand; each carries its own founding, stances and notable people. "I don't mean it literally. Again, just conceptually."
 - **Appointments.** "No, you can only be appointed to council, like the playable offices." Boards exist in the background: "Other people can hold them and appoint them, but not the player." Keep them basic: "let it be on people's records."
 - **Every figure is traceable from dev mode.** "every figure should be traceable from dev mode to speed this up in the futute"
-- **The skills policy** ("Let's go ahead"): update an existing skill first; a new skill retires or merges an old one, under a cap of about 40; gotchas go in the job's skill; rules that must always hold become GitHub checks; unused skills are cut. Skills and docs merge straight to main, even in train mode.
-- **Scene patterns from real lives.** "That's exactly what I've been wanting when I've said use real lives." Roles and settings are slots: "You're a little too specific." The patterns are in docs/story/scene-patterns.*.
+- **The skills policy** ("Let's go ahead"): update an existing skill first; a new skill retires or merges an old one, under a cap of about 40 (conflict: Nov 24, "it's fine if it goes over 40, as long as they're being used"; the Nov 24 ruling is the newer and wins); gotchas go in the job's skill; rules that must always hold become GitHub checks; unused skills are cut. Skills and docs merge straight to main, even in train mode.
+- **Scene patterns from real lives.** "That's exactly what I've been wanting when I've said use real lives." Roles and settings are slots: "You're a little too specific." The patterns are in docs/story/scene-patterns.\*.
 
 ## Open
 
@@ -77,7 +515,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **The cutover waits; overnight is the second train (owner, typed to Fable B, about 05:30Z):** "Nothing from about dev is going to happen until probably at least around noon, so about 12 hours, so you can stop waiting for that. Overnight, not much needs to be done except for any acting CTO questions. And then just checking the merge train and messaging back, I guess. I'm not sure if it has anything watching. I'll tell it to check it every hour or so. Check the second train PR, but you can go ahead and do fixes. So when I'm ready to merge it and start a Mac build, then you can do that."
   - Train 2 is the draft #9554. It is merged, and a Mac build started, only on his word.
   - To the other account the same hour (relayed): "Also, the CTO will answer questions and also send fixes on the second train PR. So look at that about every hour."
-- **Rulings he gave on the other account, Nov 13 to 16.** The acting CTO cannot open that account's chat. Its lead posted his words on #9554 (comment 6915802083), and the whole relay is in `docs/coordination/prior-rulings/owner-words-2026-11-13-to-16.md`. What each decides:
+- **Rulings he gave on the other account, Nov 13 to 16.** The acting CTO cannot open that account's chat. Its lead posted his words on #9554 (comment 6915802083), and the whole relay is at the end of this section, under "The whole relay". What each decides:
   - **A new game's player is 18 or older (Nov 16, 05:02Z):** "Just do 18 and up right now. Life before 18 will come after early access." This changes the first step of the golden path: the player no longer turns 18 in play. With no birthday chosen, the player is one of the town's adults (`entrantOf`, `src/bench/world.ts`). The played-year check was brought to it (#9695). The golden path line in `AGENTS.md` and the README change when the train that carries the fold merges.
   - **The town, the state and the country are in motion on day one (Nov 14, 19:27Z):** "The town must be in motion on day one." and "And not just town, but country and state. Remember, it's all one simulation."
   - **Old material is deleted, not kept (Nov 15, 00:49Z):** "If there's old shit, this goes for everything, don't leave old shit in the files. Delete it. No need to keep a copy of everything. Just delete it. Treat it like a real game."
@@ -96,6 +534,160 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
   - **A release whose version commit main has already passed is skipped, never failed.** Main holds its work inside a later copy, and the next release carries it (#9620).
   - **Never merge `main` into a work branch after the cutover.** Main will hold the game without tests, so that merge deletes tests. The cutover edits remove the no-prompt permission for it and add a check that refuses such a branch (#9618).
   - **Three tests red on main today are accepted as known for the cutover:** `tests/guards/current-pointers.test.ts`, one case of `scripts/pool/next.test.ts`, and `scripts/claude-cloud-permissions.test.mjs`. Each is older than the cutover work and is owed its own fix.
+
+### The whole relay: The owner's words, Nov 13 to 16, 2026, as given on the other account
+
+Moved here word for word on Dec 7, 2026, from `docs/coordination/OWNER-DECISIONS.md` (Nov 16, the whole relay).
+
+This is the Account lead's relay, copied from its comment on pull request #9554 (comment 6915802083, Nov 16, 11:59Z). The acting CTO's session is on another account and cannot open that account's project chat, so these quotes were not read from the chat by the CTO. The comment is the source; if a word here and the comment differ, the comment stands. `OWNER-DECISIONS.md` (Nov 16, "rulings given on the other account") says what each one decides.
+
+The owner's own words, for the CTO's log (OWNER-DECISIONS.md), as you asked at 10:02Z. Nothing in this comment is an approval beyond what each quote says. Part A is the lead's file, unchanged; part B is verbatim Nov 16 messages; part C is partial quotes (labeled partial); part D is what is still not covered.
+
+#### A. Nov 13 to 15 (the lead's file owner-words-nov13-15.md, unchanged)
+
+#### The owner's own words for the Nov 13 to 15 rulings
+
+Written Nov 15, 2026, at 3:45 PM Eastern (20:45Z), for the acting CTO on the other account.
+
+**Where I looked:** every top-level message in this project's chat, read page by page from Nov 12 20:55Z to Nov 15 20:29Z. I also looked at the account file (account-nov15.md), this project's memory, and docs/coordination/OWNER-DECISIONS.md on main fa34439d.
+
+**What I did not look at:** I read the owner's replies inside threads only for the filing counter thread, and only part of it. Words he wrote inside other threads, or on the other account, are not covered here.
+
+**How to read it:**
+
+- Times are UTC, with Eastern in brackets.
+- Message ids all start with cmsg_01TQLdz583SA7sRfRB4dFowZ; only the end of each id is given.
+- Quotes are his exact words, typos included.
+- Some rulings were made by choosing an option on a decision card. For those, the question and options are the lead's words. He pressed the option; he did not type it. Each such entry says so.
+
+---
+
+##### 1. Stop me at every vote
+
+**This was a decision card. He chose the option; the wording is the lead's.**
+
+Card posted Nov 14 02:03:35Z (9:03 PM Nov 13 Eastern), id …QKCY5bRbeRZWhLKesqKSSQ. Question: "When your seat votes and you are not there, what should the record say?"
+
+He chose **"Stop me at every vote"** at 02:03:54Z. That option read: "Meetings, floor votes and the governor's desk stop for you by default. If you switch a stop off yourself, you are recorded absent and bills wait on your desk."
+
+**A related card (his choice, the lead's wording).** Card posted Nov 14 06:07:52Z (1:07 AM Eastern), id …R4AErxgQXGpnH4KU9ECsAM. Question: "You switch off the stop at your desk as mayor or governor, and a bill sits there past its signing deadline. What should happen to it?"
+
+He chose **"It becomes law unsigned"** at 06:08:54Z. That option read: "The real-life rule applies. Turning the stop off means bills can become law without you, and the Journal says so."
+
+An earlier card on Adjourn (Nov 13 23:47:40Z, id …6sQhg78tj9cUBp3sBTuKsc): he chose "Cast my position, else abstain" at 23:50:30Z.
+
+##### 2. Housing's past
+
+**His words.** Nov 13 23:51:39Z (6:51 PM Eastern), id …Mh8n4cDJodLhah11WMBxqW, in answer to a card that offered a real price index for last year's home value:
+
+> "Yes, again, metrics. The entire, like, it's simulated. Like, I keep ruling that. So things need to be simulated in order to make your modern day make sense. Like, it's not hard to figure out."
+
+Seconds earlier, at 23:50:52Z, he had pressed "Home value only" on that card (id …MwJiJhEW8LajECy9m5KAxf). The message above is what the lead then built on.
+
+**His follow-up question.** Nov 14 01:14:41Z (8:14 PM Nov 13 Eastern), id …CNcm1Qj744omLj1ePoCcyp:
+
+> "Should it be its own engine, or is there an engine it can work itself into?"
+
+##### 3. The running mate
+
+**These were decision cards. He chose each option; the wording is the lead's.**
+
+- **Build it now.** Card posted Nov 13 23:47:47Z, id …CrC6GWLB1rA72KveCWDNqb: "Build running mates for governor candidates now, or queue it?" He chose **"Build it now"** at 23:51:07Z.
+- **How you get your running mate.** Card posted Nov 14 00:05:25Z, id …EPxCHxBTcMA5WxkJ9vy4so: "When you run for governor in a state where the lieutenant governor is on your ticket, how do you get your running mate?" He chose **"I pick, or choose for me"** at 00:07:03Z. That option read: "At filing (or after the primary where state law sets it then) you choose from three or four people of your party, with a "Choose for me" button."
+- **Whether they can say no.** Card posted Nov 14 05:14:59Z, id …9dcmAQwqyq8TV6bDvxfCrQ: "When you ask someone to be your running mate, cabinet member or department head, can they turn you down?" He chose **"Yes, but ask again later"** at 05:17:27Z. That option read: "A no stands for now; you can ask again after time passes or something changes, like a promise or a win."
+
+##### 4. The filing fee, and "keeps trying"
+
+**Lead's summary; the owner's words were not found.** "A person who decided to run keeps trying through the filing window" is the lead's ruling 68 in account-nov15.md. The lead made it from the House-seats finding. I found no message from the owner saying it.
+
+**The fee is now removed.** The owner's ruling to the other account at 20:08Z Nov 15 is "Remove the filing fee for now". That text came to me through the lead; I did not see the message itself in this project.
+
+##### 5. Voter registration as a record
+
+**Lead's summary; the owner's words were not found.** The account file lists voter registration as a record (movers, same-day registration, turned away at the polls) as work done, under #9400 and #9450. I found no message from the owner in this project's chat that asks for it. Voter registration is also one of the ten builders the lead kept after his 06:01Z crew-trim message, but that message does not name it.
+
+##### 6. Day one in motion
+
+**His words.** Nov 14 19:27:23Z (2:27 PM Eastern), id …6a1Y8FaY151m9Jv9JnhkEV:
+
+> "The town must be in motion on day one. Yes, make that a skill, or I don't know, add it to, I don't know how you ensure that, but it needs to be the deal with everything else. What are the stopgaps looking like? I answered everything in the docket or whatever that you sent me. This should not take that long to build. Like, most of the stuff is already built. You should just be filling in gaps and reusing parts of engines and stuff like that. Now, a while ago, I had a Fable session go, and apparently most, if not all, laws can take effect. But apparently it was only local. See if federal and state laws take effect, and tell me which ones take effect, if not all of them. You know, this should be traceable in dev mode, or the advanced thing. That's advanced/dev mode. It's the same thing. Check and see the laws and all that, because that should be done. This should be a quick check."
+
+**His words.** Nov 14 19:27:37Z, id …G8vbcD4cqPPimsMVjdC6R4:
+
+> "And not just town, but country and state. Remember, it's all one simulation."
+
+##### 7. Old material deleted
+
+**His words.** Nov 15 00:49:38Z (7:49 PM Nov 14 Eastern), id …G8Y6tD7qEUss3EVHXS4gNE:
+
+> "If there's old shit, this goes for everything, don't leave old shit in the files. Delete it. No need to keep a copy of everything. Just delete it. Treat it like a real game."
+
+**His words.** Nov 15 02:27:17Z (9:27 PM Nov 14 Eastern), id …1PxqXT5zVbqydjKy7qFCGS. This is the relevant sentence from a longer message about scene depth:
+
+> "And remember, none of those old lines in the game. Delete them and update them."
+
+##### 8. Dev mode triggers every effect
+
+**His words.** Nov 14 22:13:43Z (5:13 PM Eastern), id …4DcF5qJMMkhLVLnb6Bc8Zx. He sent it again two seconds later, id …1GYLpXVYx6wgKUiH75QjUY, with "making it a skill" written as "making a skill":
+
+> "for the ones that you couldn’t track be sure that that’s added into Dev mode or advanced because every single one of those should be able to be triggered using the game code and advanced in order to see the effect and that goes for everything that should be a skill if it's not making it a skill and yes, go ahead and get all these laws working once and for all"
+
+**His words.** Nov 14 22:14:15Z, id …L18E9MWY9abp63A1sjVpmV:
+
+> "including all the partly ones"
+
+The 19:27:23Z message under section 6 is the earlier half: "this should be traceable in dev mode, or the advanced thing. That's advanced/dev mode. It's the same thing."
+
+##### 9. The raw source captures
+
+**This was a decision card. He chose the option; the wording is the lead's.**
+
+Card posted Nov 13 23:45:51Z (6:45 PM Eastern), id …F75dpqNnqPagTZGkzXxCxq. Question: "Put the first account's PR 8385 on the train? It deletes 138 MB of raw source data captures from the repo."
+
+He chose **"Fold it onto the train"** at 23:46:00Z. That option read: "The repo gets 138 MB lighter when the train merges; the originals remain only in git history."
+
+##### 10. Saving after each day and on quit (handler.ts saveLifeNow)
+
+**No words found.** Nothing the owner wrote in this project's chat from Nov 12 to Nov 15 asks for the game to save after each day or on quit.
+
+What I did find:
+
+- The standing rule in AGENTS.md: "Saves don't matter until early-access preparation, when a versioned save format is built." That file gives no date or message for it.
+- On Nov 14 00:03Z the lead's summary of the Train said "the played life is saved". Those are the lead's words, not the owner's.
+
+##### Also in his words, Nov 13 to 15, that the Train may cite
+
+- **Nov 14 00:50:35Z**, id …JnBmN3LvJzcAdu4hpye7vS: "It shouldn't say signatures the clerk would count at all. Like, that doesn't need to be known. All that should happen is when you're doing knocking on doors, you know, every now and then you might get 5 people or 20 people or no people, but there should be, you know, scenes every now and then, maybe sometimes no scenes. That's how gathering signatures work."
+- **Nov 14 00:51:43Z**, id …WfpCmjDma2gbCtCN9ofiN3: "None of those count lines or anything like that should pop up in dialogue. It should literally just be dialogue."
+- **Nov 14 19:25:42Z**, id …D47aKJuk3PRxNXnqmzqwEk: "You don't need the file. You can just find, look, you don't need the actual figures. You're just trying to establish the relationship or the relationships and the effects. You don't need specific files. That's the only reason why I need you to look at sources."
+- **Nov 15 06:01:37Z**, id …38GQJaxK2FPmZxoYh7tNz1: "allow everyone to keep working but open no new sessions. if any are queued snd waiting they are allowed. but trim the overnight building crew to about 10 sessions, not incouding story and the merge/fixers"
+- **Nov 15 17:20:39Z**, id …UVt3PUhV9XQEiu4Mc4MAo6, answering whether the Train may batch its check lists in its CI workflow file: "Yes, the train can."
+
+---
+
+#### B. Nov 16, verbatim and whole (copied by the lead from the project chat)
+
+- **Nov 16 05:02Z**, id …3hcjpKDTZZ37Z8N7fktbG9: "Just do 18 and up right now. Life before 18 will come after early access."
+- **Nov 16 05:03:06Z**: "Overnight, I want all this English stuff finally finished. So like when I wake up in the morning, all I want to be happening with the English engine is just writing new scenes and adding depth to current ones and stuff. So all these repairs should be done overnight, I believe. Having track of every single line, etc. How about you come to me with a work plan for a story overnight? Also, give me an update on everything else that is currently running."
+- **Nov 16 05:27:58Z**: "Well, the opening speech, if it's from the president, of course it's not going to mention the town."
+- **Nov 16 05:33:23Z**: "Let things finish naturally, but trim overnight down to 10 sessions. To make sure that you have enough usage to survive through the night. You're at like 76% right now. I don't know if you can check usage."
+- **Nov 16 05:37:16Z**, id …EZBUJix8UNc1B8w2wjCo3F: "Also, the CTO will answer questions and also send fixes on the second train PR. So look at that about every hour. Go ahead and do a skills check now. Do another skills check in 4 hours, and then do another skills check 4 hours after that."
+
+#### C. Partial quotes, from project memory (labeled partial; not whole messages)
+
+- Nov 16 02:37Z, id …5L9nTfkGtskLRb2WdpSGQy: track everything at open and eliminate random draws and fixed things (memory has the gist only; you quote the sentence "track everything at open so that way you can ... finally eliminate all of these random draws or fixed things").
+- Nov 16 01:58Z, id …3UgS4n8K2932PQhmyxdRRh: "This stuff can't exist independently. That goes for everything in this game"; "dev mode stuff should be built immediately".
+- Nov 16 04:21Z: dev mode must "trace and force every scene to play... see why every scene played and why dialogue options were chosen."
+- Nov 16 04:24Z: every line of dialogue or narration registered and traceable, "there can be no leftovers".
+- Nov 15, in a message about scenes: "anytime there are design questions... check the entire repo, because I've ruled on that before."
+
+#### D. Still not covered here
+
+The lead does not hold these verbatim: the Nov 16 approval that a profit tax is not weighed as a month's loss, the Nov 15 ruling that promises move into a core2 module, that saves need not load across versions, and the Nov 13 rulings other than the ones in part A. Nothing in this comment is an approval beyond what each quote says.
+
+---
+
+_Generated by [Claude Code](https://claude.ai/code)_
 
 ## Nov 16: the work branch is named `dev`; the settings wait for the owner's other account; main takes only the copy-over step (owner, typed to Fable B on the second account, about 02:05Z)
 
@@ -196,7 +788,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 - **Rules, checks and skills merge first (owner, about 8:50 a.m.):** "anytime there's a rule or a check or a skill, just have it merge it before anything else. So that way it takes effect on anything or anything that would take effect on anything else, like speed." A pull request that adds or changes a rule, a check (a test, a guard, a gate, a workflow), a skill, or something every other change runs through (speed, a shared engine) is gated and merged ahead of every other pull request. A pull request whose files that rule or check judges merges after it and passes it first. If such a pull request cannot merge (a conflict or a red check), its author brings it up to date ahead of other work. This refines Oct 27's "nothing waits": a pull request waits only for a rule, check or skill that judges it. Today it puts the words machine (#8114, #8117, #8124) ahead of the life record (#8115, #8123, #8139), whose new lines the rules then check.
 - **Staging waits for busts (owner, about 8:40 a.m.):** "I'm not necessarily worried about the staging code now because you're going to be making busts. I haven't decided how they're going to display yet." Full-body staging defects (who stands where, people blocking each other in a room) are not filed or reopened while busts are coming. How busts are shown is his call.
 - **The words machine reads every ruling, not only grade notes (owner, about 8:40 a.m.):** "I thought it was supposed to be checking all of that stuff while it was updating, applying grades and feedback from all of the batches." Seen on main: "Where are you from?" offered four replies that were one answer ("I'm from Grandville. And you?", "I grew up here.", "I'm from Grandville.", "Here in Grandville."), against Oct 14 ("Four dynamic choices, always"), Oct 15 ("The four replies each move the talk somewhere") and Oct 27 ("four replies are four different answers, never one reworded"). The rules are drawn from this file, the playtest blocks, `prior-rulings/` and LAW as well as the grade notes, and a rule reads the four replies together (CTO lines to Fable on #7365, Nov 10; pool item `play-replies-offer-three-as-often-as-four`).
-- **The Journal names no feelings (CTO, from a standing ruling):** `prior-rulings/people.md` section 24, the Sept 6 owner-locked verdicts: "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings." The journal bank's "names no feeling" test stays, and the memoir line "That made me glad." is rewritten from the records (Story).
+- **The Journal names no feelings (CTO, from a standing ruling):** `OWNER-DECISIONS.md` (earlier rulings: people) section 24, the Sept 6 owner-locked verdicts: "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings." The journal bank's "names no feeling" test stays, and the memoir line "That made me glad." is rewritten from the records (Story).
 
 - **Who does words work: split by role (owner, about 9:50 a.m., after Story and a Fable helper fixed the same journal line in #8151 and #8155):** "Split by role." Fable and its Sonnet helpers build the grading system: the rules, the checks, the run, the pulled list and the code that composes replies. Story writes every line in `data/english/parts/`. That covers rewrites of the lines the rules pull, the new reply moves that make four replies four different answers, and the saved meaning-and-tone verdicts. Story starts the rewrites once #8117 merges. A helper whose fix needs new or changed lines names them on its pull request, and Story writes them. One writer per bank file.
 
@@ -311,11 +903,1163 @@ Each call applies a standing rule; none adds a step to the player's life.
 - **Small fixes** move to a session on the second account once this account nears its weekly limit (10:06 a.m.); at 95% more work moves there.
 - **CTO calls the owner may overrule:** Story's endorsement-meeting check drops `line.includes(name)` and keeps the speaker check (the Lane 3 spoken-words rule). A county gets its own counted sample in the one store, weighted to its real count, built at the opening like the town's, not kin records weighted up and not a weight only candidacy reads; until then a read-time weight in candidacy is a registered stopgap.
 
+## Nov 8 night: the night crew's four sweeps of his rulings, checked against main
+
+Moved here word for word on Dec 7, 2026, from `docs/coordination/night-2026-11-08/`. Each pairs his words with what main did that night. The done, partly and not done marks are as checked on Nov 8, not now; his quotes are the rulings.
+
+### Screen rulings the menu look doesn't hold, checked against main (Nov 8, 2026)
+
+From `docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps).
+
+For the Fixer (approved menus), Legislation (bill screens), Dev Mode (dev controls on the game's screens) and Story (the talk box and scenes).
+
+Read first, not repeated here: `~/.claude/skills/menu-look/SKILL.md`, `cto-notes/menus/RULINGS-nov5.md` (items 1 to 59) and `cto-notes/menus/audit-nov7/AUDIT.md` (69 surfaces). This file holds every other screen ruling I found, plus a short list of skill rules that are still open on main after tonight's merges.
+
+- **Main checked:** `d0d870956d` (Nov 8, 07:05 UTC), read with `gh api` only. Since the audit, the Fixer merged You (#7357), the person card (#7358), Budgets (#7363), Government (#7364) and Saved games; Legislation merged a bill stage API (#7369, no screen yet).
+- **Quotes:** his words exactly, unless marked "recorded" (the CTO's wording of what he said).
+- **Sources:** OD = `docs/coordination/OWNER-DECISIONS.md` by line; LAW = `docs/play-first/LAW.md`; REG = `docs/coordination/DECISION-REGISTER.md`; PRS = `docs/coordination/OWNER-DECISIONS.md` (earlier rulings: screens) by entry; S26, S27, S28 = the Oct 26, 27 and 28 sittings in `docs/coordination/playtest/`; M = a memory file; FR = `cto-notes/menus/examples/front-record.md`.
+- **Code:** `play.mjs`, `play.css`, `play.html` and `ui/` are under `src/bench/`. Line numbers are on main at the commit above.
+
+---
+
+#### Tonight's two (do these first, every session)
+
+##### 1. No subtexts, anywhere. Everyone; the Fixer sweeps the shared words.
+
+- **Ruled:** "I see, again, I say remove all those subtexts... Remove all of those submenus. Kept. That's why she holds the tax at 35 mils... Fades about October too. Those, I already said I don't like those." (Nov 8, about 2:15 a.m., FR and M no-subtexts-nov8). Before that: "REMOVE. THE. MENU. SUBTITLES. DO NOT REPLACE THEM" (Oct 27, OD:449); "remove all those fucking subheadings. I hate them. I hate them all." (Oct 27, S27); "These subtitles need to fucking go." (Oct 27, on Travel cards, S27 log).
+- **On main, still there:**
+  - Saved games: "Your life is kept as you play. More saved lives, and saving to a slot of your own, arrive with early access." (`controls.json` saves.later; `play.mjs:3340`). It's also dev talk. The place sits under the name as a second line (`play.mjs:3317`).
+  - Travel: "You file here to run for office. The clerk takes your papers..." under "What you do here" (`controls.json` travel.filingDoes; `play.mjs:3488-3493`). Each card carries a reason line ("You work here", "You can...", "Where you serve") and an open line (`play.mjs:3447-3467`). See conflict C4.
+  - Parties: "Your recorded views against the party's platform: {fit}" (`controls.json:359`; `play.mjs:1321`). Dev talk too.
+  - Patch notes: a chip and the note's text under each title (`play.mjs:3239`, `3264-3266`).
+  - The player card: "Something needs you" over Day and Week, with a second Continue (`play.html:641-649`; `play.mjs:495-503`). See item 9.
+  - The creator: "You will be {age} on {date}, the day your life begins." (`play.mjs:4958`), and a disabled button that reads "Choose a gender to randomize a name" (`play.mjs:4982-4987`). The Nov 8 front mock drops both and flashes the field red instead (FR).
+- **Docs on main lag:** `docs/mocks/2026-11-07-approved/MENU-LOOK.md` has the Nov 7 subtitles line but not tonight's ruling or the glossary line. Its `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings) stops before items 57 to 59.
+- **Do:** delete each line above, don't reword it. A figure goes on the same line as its label or into the control. Check every new screen before merge.
+
+##### 2. The glossary's inline help. Fixer builds it in the shared parts; Legislation, Story and Dev Mode use it on their screens.
+
+- **Ruled:** "Also, I've never seen any of the inline helping stuff for the glossary." (Nov 8, 2:15 a.m., FR). Sept 29: "Clicking 'Got it' marks the term learned for this player. The underline then no longer appears anywhere, but the term stays in the glossary." (recorded, PRS 6); promised "a thousand times" (recorded, M glossary-underlines-radial-portrait). Oct 2 lock: "'Mark as learned' MUST ship." (recorded, PRS C5). Sept 29 hand-back: the Guide "can take the mark back"; the card opens after 250 ms and closes 180 ms after you leave (PRS 11). Oct 28: "Terms get the carbon-copy underline and show the guide text on hover; the Guide itself is a separate entry in the menu." and "'What is a trustee?' Hovering Trustee should explain what the office does" (recorded, S28 #23, #30). Register: "Normal click/focus opens a short plain-language explanation in place"; a keyboard route; "Provide a reset/restore-learned control" (register wording, REG OCD-UI-014, Sept).
+- **On main: partly.** The parts exist: the tip card and "Mark as learned" (`play.html:653-659`; `play.mjs:366-440`; `ui/term.mjs`). But:
+  - Only a whole label that equals a term gets underlined, "never a search through prose" (`play.mjs:421-424`). That means `row()` labels and big-chamber leader posts only (`play.mjs:144`, `3944-3950`). No talk box, narration, bill paper, news, journal, calendar, filing counter or office text is ever scanned. So he has never seen one.
+  - 38 terms (`data/research/glossary/terms.json`), all procedure. No offices (Trustee, Selectman, Council member, Commissioner, Alderman), so his Trustee example can't work.
+  - Mouse only (`ui/term.mjs:9`). No focus or keyboard route. No unlearn or reset in the Guide (`play.mjs:3133-3218`). The card opens at once, with no 250 ms rest.
+  - The card is a boxed panel with a hard edge (audit #15).
+- **Do:** one shared helper that underlines known terms inside any player text (first use per screen, never inside a name), used by the talk box, narration, the bill paper, news, the journal, the calendar and the filing counter. Add office terms from the offices data. Add focus, a reset in the Guide, and the 250 ms rest. Restyle the card to menu-look. Show him a real underline in a real scene.
+
+---
+
+#### Not done or partly done, most important first
+
+##### 3. Owner rulings since Nov 5 aren't in OWNER-DECISIONS.md. CTO (docs).
+
+- **On main:** the newest entry is "Nov 5, 12:49 p.m." (OD:10). None of the Nov 5 menu look, the Nov 7 approvals, or tonight's rulings are there. LAW.md says a ruling is added "only after it is in `docs/coordination/OWNER-DECISIONS.md`" (LAW:5), yet LAW.md already cites the Nov 5 to 7 rulings.
+- **Do:** add the Nov 5, Nov 7 and Nov 8 screen rulings to OWNER-DECISIONS.md, newest first, with the conflicts at the end of this file.
+
+##### 4. Stale lines on main that a session would build from. CTO (docs).
+
+- LAW:15 still describes Issues as "a marker between the two extremes". He ruled against that: "I don't want those sliders that's in the UI mockup, though. Those are too video game-like." (Nov 5, R 2).
+- `docs/ui/kit13/APPROVED-2026-10-04.md` still lists a slider, gold checkboxes, Continue and Back, and "brass corner mark only while activated". All were replaced Nov 5 (no sliders, no checkboxes, lit brass fill) and Oct 28 ("Remove every Continue and Back from every menu", recorded, S28 #22).
+- LAW:20 still says "the calendar is an opaque panel" (Oct 15). See conflict C5.
+- **Do:** fix those three lines with pointers to the Nov 5 rulings.
+
+##### 5. Four replies, with Say nothing beside them. Story.
+
+- **Ruled:** "Four dynamic choices, always. A conversation always offers four replies ranked by the engine, with "say nothing" as a smaller control beside them, never one of the four." (Oct 14, LAW:58). Restated Oct 27 (OD:453).
+- **On main: partly.** Say nothing is the smaller control (`play.html:599-601`). The box shows up to six replies (`play.mjs:1073`, `.slice(0, 6)`).
+- **Do:** cap at four, ranked; never pad to four with rewordings (Oct 27, recorded: "four replies are four different answers, never one reworded", OD:484).
+
+##### 6. The speaker's portrait in the talk box. Story, with the Fixer's bust part.
+
+- **Ruled:** he wants "the people's actual portraits in the top left" (Sept 27, recorded, M dialogue-box-and-lie-button). "Conversation box: serious and political; portraits top-left; numbered replies, no chevrons." (Oct 2, recorded, PRS 5). His pick: the small bust "cut out straight on the glass with the shoulders fading", 66 px, "no border and no background" (Oct 2, recorded, M ui-kit-picks-oct1).
+- **On main: partly.** Top left, yes. It's a 62 px round headshot (`play.css:295-306`; `ui/headshot.mjs:1-3`), which the audit calls a face in a ring (#65).
+- **Do:** use the bust part from `ui/strips.mjs` (fading bust) at talk-box size, lit evenly, per menu-look.
+
+##### 7. "Skip scene" or "Simulate scene" instead of Continue. Story.
+
+- **Ruled:** "'Continue' becomes 'Skip scene' or 'Simulate scene'" (Oct 26, recorded, OD:523; S26 #9, "his idea").
+- **On main: partly.** "Skip scene" shows only while a speech plays (`play.mjs:1766`; `play.html:592-598`). Other scenes have only Continue.
+- **Do:** offer Skip scene on every scene with replies; the director plays it out on its own path.
+
+##### 8. Talk history in the box. Story. See conflict C2.
+
+- **Ruled:** talk history set apart, "different color, separated" (Oct 26, recorded, OD:523). "There is not enough delineation between what the player said, what was said before, and what is being said now." (Oct 28, recorded, S28 #39).
+- **On main: done for Oct 28.** Three past lines sit above the current one, quieter and named (`ui/talk-box.mjs:40-56`; `play.css:1355-1385`). They are 13 px, under the 15 px floor.
+- **Do:** keep the three kinds apart inside the box, at 15 px or more, and never above the box or over the room (Nov 7).
+
+##### 9. Nothing on the card but the date and time. Fixer.
+
+- **Ruled:** "There doesn't need to be any indicator other than the time and date on the bottom... The game is played through scenes. That's what stops time" (Oct 27, OD:459). In that sitting, the card read "SOMETHING NEEDS YOU" with a Continue, and "Nothing explained what needed me" (recorded, S27 log).
+- **On main: not done.** The card still shows "Something needs you", "The meeting" or "Your desk" with its own Continue (`play.html:641-649`; `controls.json` endedBy).
+- **Do:** a stop opens its scene or screen directly. Drop the label and the card's Continue.
+
+##### 10. The rail: names on hover, a dot for anything unread. Fixer.
+
+- **Ruled:** "Bottom left: the player card, with the vertical icon rail above it (names on hover)... Alerts: a toast for news that just reached you, a dot on a rail icon for something unread, a scene when something needs you; no pop-up lists." (Oct 20, recorded, OD:632).
+- **On main: partly.** The names are the browser's own tooltip (`ui/rail.mjs:47`), not a styled name after about 250 ms. The dot exists for News only (`play.mjs:991-996`).
+- **Do:** a styled hover name, and unread dots for Journal, Calendar and People too.
+
+##### 11. Fewer pop-ups. Story (what pops), Fixer (the part).
+
+- **Ruled:** "Not every small world update needs a pop-up." (REG:752, Sept). "Same thing with a journal on the bottom right." (Oct 26, S26:34, on pop-ups he couldn't clear).
+- **On main: partly.** Pop-ups fade and close (`ui/toast.mjs`). But every newest journal line pops (`play.mjs:510-520`).
+- **Do:** pop a journal line only when it matters (a chapter turn, a first), and never during a scene.
+
+##### 12. Which stops interrupt you, by default and customizable. Dev Mode (owns Options tonight), with Legislation for office stops.
+
+- **Ruled:** "What stops you in office: your own bills, any vote where yours could decide it, your desk, and scenes, by default; you can customize it." (Oct 29, recorded, OD:258). See conflict C6.
+- **On main: not done.** The server has `/api/scene-filter`; no screen calls it (audit #9).
+- **Do:** one short Stops setting in Options with those defaults. Lit toggle buttons, never checkboxes.
+
+##### 13. Before a vote: what colleagues told you and your aide's estimate, no exact count. Legislation.
+
+- **Ruled:** "Before a vote you see what colleagues told you plus your aide's estimate, marked as an estimate that can be wrong. No exact count." (Oct 29, recorded, OD:257).
+- **On main: not done.** The bill shows exact for, against and undecided counts (`controls.json:272-273`; audit #42). The new bill stage API (#7369, `src/bench/bill-stage.ts`) has "told", but no screen reads it yet.
+- **Do:** the bill and floor screens show "told you yes/no" by name, plus one estimate line from the aide, marked as an estimate.
+
+##### 14. Dev controls on the game's own screens, driving the same path. Dev Mode.
+
+- **Ruled:** "It should be a fast track to prove whatever needs to be proved in the game... simulate X amount of days at a time, or until a certain thing has happened... force pass things and you could choose the margin" and "Making it happen should just trigger the code in the game that makes it happen... it has to be built out to where the player can get to it... you should be able to force a scene... See what people remember." (Nov 8, about 12:50 a.m., M dev-mode-proving-ground-nov8).
+- **On main: not done.** Options has a dev-only "Dev mode" button that opens the separate `/dev` page (`play.mjs:3376-3381`). The top-right gear toggles a hidden class and is labeled "Customize the world" (`play.html:660-672`; `play.mjs:4873-4877`).
+- **Do:** dev controls sit beside what they act on, in the menu look, and every one calls the player's or the world's own path. Dev screens follow tonight's subtext cuts (FR).
+
+##### 15. A face tells you who someone is; hovering links name and figure. Story, Fixer.
+
+- **Ruled:** "Hovering (or focusing) a name on the card puts a soft glow around that person in the scene, and hovering the person highlights their name." (Sept 29, recorded, PRS 9). "Introduce people before they speak. The narrator says who someone is and why they are here" (Oct 15, LAW:38).
+- **On main: not done.** The room makes people clickable (`ui/room.mjs:55-56`), with no glow tied to a name.
+- **Do:** in scenes with several people (the opening, meetings), hovering a name in the talk box lights that figure, and back.
+
+##### 16. People: the web he liked, faces lighting their lines, no boxes. Fixer.
+
+- **Ruled:** "Built on the old People web ... Clicking a face lights their lines and says in one sentence how you know them. No side info panel." (Oct 14, LAW:36). "There was a people map that had already been made that I had already really liked... It had different colors for different people" and "no black box around my guy or anyone else. It should be either a headshot or the people cut out" (Oct 27, OD:433-435). "there shouldn't be a separate family tab" (Oct 27, OD:434).
+- **On main: partly.** The web exists with filter tabs and List and Web views (`ui/people-web.mjs`; `controls.json` people). Faces are round crops in gold rings (audit #25). "Family" is a filter tab, which matches.
+- **Do:** busts or cut-outs without rings, and the one-sentence "how you know them" on click.
+
+##### 17. Overheard news on TV or radio. Story.
+
+- **Ruled:** "News you overhear: TV or radio speaks like anyone else: a small card in the conversation text style with a tiny radio/TV icon, the station, and the line." (Oct 14, LAW:81).
+- **On main: not done.** Nothing in `play.mjs` or `ui/` shows broadcast news in a room.
+- **Do:** the director stages a TV or radio line as a speaker in the talk box, the station named. A small icon is allowed here because he asked for it.
+
+##### 18. Public figures are known. Fixer (person card), Story (lines).
+
+- **Ruled:** "Public figures are known. Everyone knows what the public knows about the president, the vice president, their governor, their representative and their mayor ... "you have never met" is never the only line." (Oct 14, LAW:50).
+- **On main:** not checked in the new person card (#7358). Check that a public figure's card shows public record and what's said about them, even when you've never met.
+
+##### 19. Options gets real settings. Dev Mode or Fixer.
+
+- **Ruled:** "Options needs real settings (date format, profanity softening, reduced motion)." (Sept 27 UI brief, recorded, PRS 15). "Optional presentation filters may soften depiction without rewriting established saved facts." (REG OCD-UI-010).
+- **On main: not done.** Options has Version, Full screen, Dev mode and Quit to title (`play.mjs:3342-3392`).
+- **Do:** with color-blind and Stops (items 12 and the skill), add reduced motion and a softening filter. Lit toggles, no checkboxes.
+
+##### 20. Painted screens and posters become live surfaces. Story (art spots), Fixer (drawing).
+
+- **Ruled:** painted screens, blank posters, sticky notes, newspapers and brochures "should become dynamic like the room's TV and newspaper" (Sept 27, recorded, M title-screen-and-live-surfaces). The register agrees: "populate actual news, agendas, institution/store names, notices... from the same saved world" (REG:530).
+- **On main: not done** beyond the opening's news on the table.
+- **Do:** later. Mark surface spots when rooms are repainted.
+
+##### 21. Calendar events open their details. Fixer.
+
+- **Ruled:** "Calendar event selection opens details including what the event is, the recorded invitation/source, known attendees and supported travel/time information... Inspection never automatically attends." (REG OCD-UI-011, Sept). The player's own deadlines first; one worded line each; no "LAW TAKES EFFECT" rows that name no body (Oct 27, recorded, OD:477).
+- **On main: partly.** "Go to this day" and kinds you can hide exist (`controls.json` calendar). No attendees or source on an event (`ui/calendar.mjs` has none).
+- **Do:** build it into the approved Calendar (cal-strips) as each event's own view.
+
+##### 22. Things that need running the game to check. Whoever builds the screen.
+
+- "It shouldn't take 5 seconds after you open a menu for it to load. It should be there instantly." (Oct 29, OD:345). Faces on menus.
+- "Buttons are the same size." (Oct 24, recorded, OD:580).
+- "Travel always lists destinations, including at night" (Oct 27, recorded, OD:489).
+- Back on "where are you from" goes back to the states; no native scroller in the places list (Oct 28, recorded, S28 #5, #6). The CSS styles the scroller (`play.css:1074-1095`).
+- **Do:** check each in the running game when that screen is next touched.
+
+---
+
+#### Skill rules still open on main after tonight's merges
+
+These are held in menu-look or the audit. They're listed because a session might think tonight's merges closed them.
+
+- **"Ward" on Government.** City seats still read "Ward {n}" after the Government rebuild (`controls.json` politics.ward; `play.mjs:3800-3803`). He said: "take off, a word [ward]... Again, American English." (Nov 5, R 9). Fixer.
+- **Corner marks on pressed buttons.** The brass corner still shows on active buttons (`play.css:388-397`, `904-912`). Nov 5 replaced it with a lit brass fill (R 7). Fixer.
+- **Options.** Full screen is a checkbox (`play.mjs:3345-3366`; `ui/fields.mjs:66-67`). No color-blind setting exists in `play.mjs`, `play.css` or `ui/`. Dev Mode or Fixer.
+- **Plates with corners inside menus.** Plates still draw their own brass corners (`play.css:3924-3936`), and `ui/timeline.mjs` still exists. Nov 5 and Nov 7 replaced both. Fixer.
+- **The HUD in scenes.** Only meetings, election day, the ballot and election night hide the rail and card (`play.mjs:702-970`, the `cinema` class; `play.css:1937-1940`). Talks and story scenes keep them (R 35). Story, Fixer.
+- **Talk box size and type.** 680 px wide (`play.css:1347-1351`); replies 14.5 px (`play.css:412-418`). Nov 7 asked for a wider box with larger type. No scene name at top center. Story.
+- **Title.** Three monuments, no Washington Monument or Jefferson Memorial, no hero figure or passersby (`src/bench/title.ts:12-16`). The New game panel still has Back (`play.html:158-165`). Fixer.
+
+---
+
+#### Done on main (don't redo)
+
+- **Lie is the scales of justice, upper right, no word "Lie" anywhere.** "LIE = SCALES (his pick)"; "NO 'LIE' TEXT ANYWHERE"; locked at 34 px upper right (Oct 2, recorded, M dialogue-box-and-lie-button). Main: `play.html:564-582`; `play.css:1327-1340`, `592-690`; `play.mjs:1059-1062`, `1124-1128`.
+- **Plain numbered replies, no marks, no boxes; number keys answer.** He chose "PLAIN NUMBERS" (Oct 1, recorded, M ui-kit-picks-oct1). Main: `play.css:412-426`; `ui/talk-box.mjs` mountTalkKeys.
+- **Narration alone shows one Continue, bottom left; no Leave or Say nothing.** "WHEN IT IS JUST THE NARRATOR REMOVE THE LEAVE/SAY NOTHING! ... CONTINUE ON THE BOTTOM LEFT" (Oct 27, OD:453). Main: `ui/talk-box.mjs` fillTalk; `play.css:1404-1413`.
+- **No Say nothing when there's nothing left to say; Leave only where it's a real choice** (Oct 27, S27 #6, #7). Main: `ui/talk-box.mjs` talkControls; `play.mjs:1793`, `1823`.
+- **The narrator first, Continue, then the person** (Oct 28, recorded, S28 #36). Main: `play.mjs:1036-1047`.
+- **No line under the speaker's name** ("that needs work. I don't like the way that's displayed", Oct 27, S27 log). Main: `play.html:582` (`data-role="none"`).
+- **No Talk button; clicking a person starts the talk; nobody is clickable without dialogue.** "Remove the goddamn talk button." (Oct 27, OD:479). "If there's no dialogue, you shouldn't be able to click on the person." (Nov 1, OD:78). Main: `play.mjs:335-338`; `ui/room.mjs:55-56`.
+- **"Last talked" never shown** (Oct 27, recorded, OD:462). No reader on main.
+- **No meter of how someone feels about you.** "No scale like that." (Oct 29, OD:190). No closeness bar or dot on main.
+- **No initials in circles** (Oct 28, recorded, S28 #12). Main: `ui/face-grid.mjs:4`, `ui/list-row.mjs:32`, `ui/people-web.mjs:49`. (The Parties "R" badge is in the audit, #32.)
+- **Mark gap and line grades are dev-only** (Oct 24, recorded, LAW:99). Main: `play.mjs:1100-1118`; `ui/talk-box.mjs` gradeControl.
+- **One date and time, on the card, the time under the date** (Oct 1, M check-whole-screen-before-ui-merge). Main: `play.mjs` setClock.
+- **Day and Week move time; a future day on the calendar offers "Go to this day"** (Oct 15, OD:858). Main: `play.html:643-647`; `controls.json` calendar.advance.
+- **The rail: one column of round icons above the card, News on it, the Guide its own entry, Options on Esc** (Oct 14, Oct 20, Oct 28 #23). Main: `ui/rail.mjs`; `play.mjs:4719-4740`, `320-329`.
+- **Pop-ups fade and close** ("The news box fades or can be dismissed", Oct 24, recorded, OD:580). Main: `ui/toast.mjs`; `play.mjs:239-266`.
+- **Title menu words only, no subtitles** (Oct 27, OD:449). Patch notes in (Oct 28 #1). Saved games works (Nov 8, `58df6605cd`). Main: `play.html:73-139`.
+- **Title rotation with drift and crossfade, monuments only, never convention halls** (Oct 26, Oct 29, Nov 3). Main: `play.mjs:4769-4800`; `src/bench/title.ts:4-16`.
+- **No community-room painting** ("Stop using that community room reference picture", Oct 2, M no-community-room-art). The file is not in the repo tree.
+- **New game: Start a life first, Advanced beneath** (Oct 24, OD:568). Main: `play.html:141-157`.
+- **Creator:** the random name waits for a gender (Nov 1, OD:77; `play.mjs:4978-4987`); a missing field says what's missing (Oct 28 #3; `play.mjs:5049-5050`); a Random place (Oct 28 #4; `play.mjs:5149-5152`); everyday and work clothes chosen apart (Oct 29, OD:275; `play.mjs:5175`); the state field reads the state's name, not "Your state" (Oct 28 #15; `play.mjs:4154`).
+- **Budgets hidden until they're yours** (Oct 24, OD:566). Main: `play.mjs:4603-4609`.
+- **News: four paper looks, a drop cap never splits a number** (Oct 14, LAW:79; Nov 1, OD:83). Main: `ui/newspaper.mjs:44`, `316`.
+- **Fonts:** Cinzel for names and titles at 800, Fira Sans for controls and numbers, Andada Pro for narrative (Oct 2 and Oct 4, M logo-uses-game-font, Kit 13). Playfair Display and Courier Prime are loaded for You and Budgets (Nov 7). Main: `play.css:12-75`, `100-102`, `307-311`.
+- **The radial menu is gone** (see C8). Main uses the rail.
+
+---
+
+#### Conflicts (newer wins unless the older makes more sense)
+
+- **C1. A portrait on the player card.** Sept 29: "show the player character's current portrait" by the date and time (PRS 6). Oct 20: "Clicking your own portrait opens You" (recorded, OD:632). Oct 27, newer: "I'd rather have the date and time down there versus another picture for me" (OD:437). The menu-look skill's layout line says "portrait opens You; name, town". That line is the CTO's reading of Oct 20, not a newer ruling. Main follows Oct 27: date and time only, You on the rail (`play.css:1274-1286`). **Call:** keep Oct 27 unless he says otherwise. Fix the skill's line or ask him in talk mode.
+- **C2. Past lines in the talk box.** Oct 26 and Oct 28 want them shown and set apart. Nov 7, newer: "have the dialogue take center stage", with no earlier lines floating over the room (R 35). **Call:** both hold. Past lines stay inside the box, apart, never above it.
+- **C3. News as a paper.** Oct 14 (four paper looks, LAW:79), Oct 27 ("there is still no newspapers", S27) and Oct 28 ("must look like a real newspaper", recorded, S28 #25) want a newspaper. Nov 7, newer: no paper sheets on a panel; paper "still looks pasted on" (R 37, R 40). Nov 7 was said about Money and the paper options, not News. **Call:** ask him whether News is the exception. Until then, don't rebuild News either way.
+- **C4. Travel cards: who's there.** Oct 27, about 3:30 p.m.: the card lines "need to fucking go" (S27 log). Oct 27, 5 p.m., newer: "a list of places with a painting per place type and who is there now" ("I like number eight", OD:465). Nov 8: no subtexts. **Call:** keep who is there now as names, on the same line as the place. Drop "You work here", "You can..." and the filing sentence.
+- **C5. Calendar.** Oct 15: "the calendar is an opaque panel" (LAW:20). Nov 5, newer: one dark panel, 78% solid, for every menu. Nov 1: "just make them color code those things... And be able to hide them if you want." (OD:70). Nov 7, newer: "the events look too much like an iphone" (R 36). **Call:** Nov 5 panel. Kinds stay hideable, but no phone-style colored chips. Color goes in type or a small mark, from the color-blind setting.
+- **C6. Interrupt settings.** Oct 14: "Options must not need a dozen interrupt toggles; the director decides what interrupts." (recorded, OD:787). Oct 29, newer: stops "by default; you can customize it" (recorded, OD:258). **Call:** a short Stops list with those defaults (item 12), never a dozen toggles.
+- **C7. The version on the title.** Sept 8: "a consistent visible version number in the bottom-right" (PRS 22). Oct 14, newer: "no version string" on the front (recorded, OD:767). Main shows the version bottom right (`play.html:133-138`; `play.mjs:4801`). **Call:** low. Ask him, or keep it only in Options and Patch notes.
+- **C8. Radial menu.** Sept 27, Sept 29 and Oct 8 asked for the radial (M ui-and-art-decisions-sept27, PRS 1). Oct 14, newer: "The menu is a straight column of round icons, bottom left... No radial menu." (LAW:16). Oct 20 agrees. **Resolved:** the rail. Main matches.
+- **C9. Plates, timelines and tab rails.** Oct 29 asked for framed plates under every menu, a vertical timeline for histories, and a tab rail (OD:196). Nov 5 and Nov 7, newer: no boxes, no timelines ("again i said no timeline", R 38). **Call:** Nov wins. Main still draws plates with corners and has `ui/timeline.mjs`. The tab rail is fine if styled per menu-look.
+- **C10. Panel see-through.** Oct 24: "Panels keep the slight gold box permanently, not transparent." (recorded, OD:580). Nov 5, newer: 78% solid with a slim brass edge. **Resolved:** Nov 5.
+- **C11. Vote bars.** The memory menus-show-data-no-sliders-nov5 says "Vote bars and budget charts are data and stay" (Nov 5, 1 p.m., the CTO's reading). Later that day: "there's this green bar and stuff. No, I said that's not what I want" (R 15). **Resolved:** no bars. Fix that memory.
+- **C12. What a click on a glossary term does.** Sept 29: clicking "Got it" marks it learned (PRS 6). The register: a click or focus opens the short explanation; Shift-click toggles learned (REG OCD-UI-014). Main: hover shows it, a click opens the Guide, a button marks it learned. **Call:** hover or focus shows the card with Mark as learned; a click opens the Guide. That fits all three. Add focus.
+- **C13. The creator's portraits.** Oct 29: the creator "shows both portraits", everyday and work, standing (OD:275, OD:284). Nov 7, newer: "let's just do the busts... The full body, we keep coming with problems with that" (R 50). The front mock tonight shows busts (FR). **Call:** busts, unless he says the creator is the exception.
+- **C14. Six replies or four.** Oct 14: four, always (LAW:58). Main allows six (`play.mjs:1073`). **Call:** four (item 5).
+
+---
+
+#### Rules for anyone adding something new
+
+- **Sound:** "No AI-generated music. Other sound direction and controller support remain unresolved" (REG:1024). There's no audio on main. Ask before adding any.
+- **Every new player screen gets his look before it ships** ("UI is not done until the owner's build shows it", Oct 28, OD:429), and one UI package: "There needs to be one for every menu, and then a menu type, and then just insert it" (Oct 27, OD:428). Build from the shared parts in `ui/`, never a screen's own markup.
+- **Tutorials** are asked by a person in a scene, yes or no, the first time something happens, with figures from the place's records (Nov 1, OD:69). The first-choice glow on main (`play.mjs:292-318`) is not that tutorial.
+- **Nothing pops up because someone you know does something there** (Oct 28, recorded, S28 #27). Main honors this on Travel (`play.mjs:3442-3446`).
+
+### Legislation: the owner's rulings, checked against main (Nov 8, 2026)
+
+From `docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps).
+
+Written Sunday, Nov 8, 2026, about 2:20 a.m. Eastern, for the Legislation session (brief `docs/coordination/night-2026-11-08/legislation.md`). Read-only sweep. Main was `a1124e0e6` (07:05 UTC). That includes the session's own #7369, the bill stage view.
+
+This extends `docs/mocks/2026-11-08-legislation/legislation-record.md` (branch `docs/night-2026-11-08`). It does not repeat that record's quotes in full. Items marked **NEW** are rulings the record lacks.
+
+**How to read it.** A quote in "double quotes" is his exact words. "Recorded" means the CTO's or the register's record of his choice, not his own words. OD is `docs/coordination/OWNER-DECISIONS.md` on main, by line. REG is `DECISION-REGISTER.md`. S26 is the Oct 26 sitting log, `cto-notes/playtest/2026-10-26-1.md`. File and line refer to main unless noted. `legislature.ts` means `src/core2/modules/legislature.ts`.
+
+**Sources read.** OD in full, by section. REG lines 195-300, 384-420, 920-1036. `docs/play-first/LAW.md`. `docs/packages/M3-legislating.md` (removed) and `office-play.md`. `docs/coordination/OWNER-DECISIONS.md` (earlier rulings: laws-and-money) and `justice-officials-population.md`. Every file in `docs/coordination/voice-notes/` (main and the night branch). `docs/coordination/playtest/` (Oct 26 to 28). `OWNER-DECISIONS.md` (Nov 7 to 8). `cto-notes/menus/RULINGS-nov5.md`. The memory files that name bills, Congress, councils, governors, mayors or vetoes.
+
+**Code read.** `legislature.ts`, `executive.ts`, `leadership.ts`, `meetings.ts`, `world-legislating.ts`, `office-day.ts`, `src/core2/office-day-{calendar,state,federal,federal-president}.ts`, `state-session-calendar.ts`, `src/bench/{legislature,office,bill-stage,calendar,handler,dev-api}.ts`, `src/bench/play.mjs`, `src/bench/ui/{bill-paper,draft-card,meeting-item}.mjs`.
+
+---
+
+#### The short version
+
+- The engine already does most of a bill's life at every level: committees with chairs who hear or bury, witnesses, markup trades, poison pills, the sponsor's asks the night before, every member's reasons, tie rules, Senate cloture, the desk with real signing windows, line-item vetoes, overrides, pork, carrying a bill, outside states as results only.
+- What is missing is mostly what the player can reach and see. There are no state or Congress floor screens. The desk is three buttons. Drafting is one dropdown. The player shows exact whip numbers he ruled out. The player can't vote on an override or offer an amendment. No page follows a bill.
+- Three engine gaps matter most. (1) Nothing stops the player for a vote they could decide, so the character votes for them at the state and federal level. (2) An override happens the moment the veto lands, with one two-thirds share for every state. (3) The second chamber votes the same day as the first, with no conference.
+
+---
+
+#### 1. Not done (most important first)
+
+**N1. The player's own vote at the state legislature and in Congress.**
+
+- Oct 13 (OD:682, recorded with his words): "you should be able to cast your vote"; "the engine never votes for the player".
+- Oct 26 (S26): "Yeah, it says I voted for HR2. When? How? Who else?"
+- Oct 29 (OD:258, recorded): "What stops you in office: your own bills, any vote where yours could decide it, your desk, and scenes, by default; you can customize it."
+- **NEW** Oct 29 (OD:238): "Why not federal legislator and president? Again, these all use the same engine. It shouldn't be that hard."
+- **NEW** Oct 14 (OD:713, recorded): "Congress is in early access. Same engines as every other level."
+- **Main:** not done. `play.mjs:579-580` opens a screen only for `office-day.meeting` (town and county) and `office-day.desk`. Federal `floor-vote` and `whip-ask` stops default to off (`office-day-federal.ts:101-102`). A state floor session has no stop kind at all (`office-day-state.ts:502-510`). No stop kind exists for "a vote where yours could decide it" (`office-day.ts:87-92` has only own bill, every meeting, desk). With no stop, `ownVote` casts the character's vote (`office-day.ts:625-653`). So a state legislator or member of Congress still has votes cast for them, with no screen.
+- **Do:** add a "close vote" stop kind, on by default at every level. Give the state and federal floor holds the floor-vote mock screen (the same screen the council uses). The journal line names the bill, the day and how the body voted.
+
+**N2. No exact count before a vote: what members told you, plus an aide's estimate.**
+
+- Oct 29 (OD:257, recorded): "Before a vote you see what colleagues told you plus your aide's estimate, marked as an estimate that can be wrong. No exact count."
+- **Main:** not done. The bill paper and Your office print each chamber's exact count: "N for, N against, N undecided" (`play.mjs:2288-2291` and `2417-2421`). It comes from `whipCount` (`legislature.ts:5869`), which reads every member's true position. #7369 added `told` from learned stakes (`src/bench/bill-stage.ts:119`). No screen reads it yet, and there is no aide's estimate record.
+- **Do:** take the whip numbers off every player screen. Show `told` per member in words. Add an aide's estimate as a record, worked from what the aide could know and marked as an estimate.
+
+**N3. The override: its own vote, the player's vote in it, each state's real share.**
+
+- Sept 26 (memory `project-history-and-context`): the sequence hearing → amendment → passage → veto → override "feels like a real game".
+- Oct 14 (OD:685, recorded): the executive "signs or vetoes everywhere (owner: "all of them")".
+- **NEW** Sept 28 (prior-rulings `laws-and-money.md` item 17, recorded): "Sept 28 overrule: chamber procedure starts as each chamber's real rules and can be changed in game."
+- **Main:** not done for the player. `decideAtDesk` runs `overrideVote` in the same call as the veto, the same day (`legislature.ts:4884-4895`). The player abstains unless a choice keyed `billId|player|override` exists (`legislature.ts:5065-5075`). Nothing writes that key: `castMemberVote` writes only `billId|member` (`legislature.ts:5187-5198`). Every governor and Congress use one `vetoOverrideShare`. Only mayors read their state's rule (`mayor-veto-2026.json`). The 51-place research (`docs/research/veto-research-51.json`) is unused.
+- **Do:** put the override on the body's next sitting as its own item. Let the player cast it from the override mock. Read each state's override share from the research.
+
+**N4. Amendments the player offers and votes on, as strike and insert.**
+
+- Sept 21 (REG:420): "The same compatible policy components produce initial law, new proposals, amendments and repeal".
+- Oct 14 (OD:761, recorded): "a member may trade a vote for support of an amendment, add a poison-pill amendment, or ask a favor through the deals engine."
+- Oct 14 (OD:806, recorded): "a tense floor vote where the goal is to convince one member to vote no on the amendment".
+- **Main:** not done for the player. `floorAmendments` (`legislature.ts:4220`) adds sections for other members (trades and poison pills). It leaves the player out of the roll (`4229`). It only adds, never strikes or replaces. The amendment itself gets no roll call; it is adopted when it raises support. `reviseBill` (`2469`) can add, replace or strike, but only on a draft, and no screen calls it.
+- **Do:** make an amendment its own record: mover, strike and insert, its own estimate, its own vote by name. Any member may offer one, the player included.
+
+**N5. Writing the bill on paper, every term clickable.**
+
+- Sept 25 (REG:422), Oct 14 (OD:743, 763), Oct 26 (S26): already in the record.
+- **Main:** not done. Drafting is `draftCard` (`src/bench/ui/draft-card.mjs:13`): one dropdown, one amount box, one section per bill. Multi-section bills, phase-ins (`seatAct` takes `steps`) and `reviseBill` exist in the engine, but no screen reaches them.
+- **Do:** build the writing mock on `billForm`, `composeBill` and `reviseBill`. Each lit term opens only what that part can do.
+
+**N6. Following a bill at another level.**
+
+- Oct 26 (S26) "When? How? Who else?"; Nov 5 (OD:14); Oct 29 "they need to be tied to places": all in the record.
+- **NEW** Oct 12 (memory `political-process-is-the-systems-model`): "I'm not reinventing the wheel here. Look at the political process, the game, and I'm just adding more visually to it."
+- **Main:** not done. A bill shows up only after it is law: Issues, then the law, then "enacted by", then the bill paper (`play.mjs` around 4395-4420). No page shows a bill still moving in the player's state legislature or Congress. No line says how the player's own member voted.
+- **Do:** a follow page read from `billStage`, for the player's own state and Congress. Another state's bill gets the result, with detail built on demand (Nov 5).
+
+**N7. Every vote and name opens its card; no wall of names.**
+
+- **NEW** Nov 7, about 2:45 p.m. (R36, verbatim): "none of this stuff on here allows me to click and view information about the bill or the person." The CTO's note under it: "For the game: every person, bill and vote on any menu opens its card or page."
+- **NEW** Nov 7 (R55, Government): "These are acceptable." Approved: "every name and vote opening its card."
+- **Main:** not done on bill screens. The bill paper joins every roll call into one plain string (`play.mjs:2296`), 535 names for Congress.
+- **Do:** the result in numbers and words. Names grouped by vote, each opening its card (the floor-vote mock).
+
+**N8. Co-sponsors.**
+
+- Oct 29 (OD:260): in the record.
+- **Main:** not done. `BillRow` has no cosponsors (`legislature.ts:189-271`), and nothing in the bench mentions them.
+- **Do:** cosponsors as promises, firm or vague, that can be broken. They go on the bill and on the member's record.
+
+**N9. The governor's and mayor's budget stops the player by default.**
+
+- **NEW** Oct 29 (OD:245): "Your character sends the budget without you" (objecting). Recorded: "the budget is a desk stop by default."
+- **NEW** Oct 5 (prior-rulings `laws-and-money.md` item 8, snippet): "a governor 'priority' that only reorders budget options is not acceptable. It must drive what the desk opens or be deleted."
+- **Main:** done for the President (`budget-request` stops by default, `office-day-federal.ts:104`). Not done for a governor: the `budget-proposal` entry has no stop kind (`office-day-state.ts:502-510`, `809-830`), so the character proposes it. Not done for a mayor: `budgetDesk` returns null when the player holds the office. Its comment says "a desk for it is a separate piece of work."
+- **Do:** a budget stop, on by default, for governor and mayor, opening the approved Budgets screen.
+
+**N10. The second chamber on its own day, and the two chambers settling differences.**
+
+- **NEW** Oct 14 (OD:749, recorded): "Legislatures meet on their calendar. Bills are heard and voted across the session days the state's calendar gives (#4173), never all on one day."
+- **NEW** Oct 14 (OD:746, recorded): "Why, every time." A list of defects "until the record answers why," including "a legislature passing its whole year on one day".
+- **Main:** not done. A bill's later chamber votes the same floor day as the first (stopgap `SG-GOV-later-chamber-same-day`, `legislature.ts:575-580`). There is no conference or second-chamber committee day.
+- **Do:** send a passed bill to the other chamber's next floor week, with its own committee. A changed bill goes back (or to conference, where the body has one).
+
+**N11. Citations open the game's own page for that law.**
+
+- Oct 26 (S26, OD:522): in the record.
+- **Main:** not done. The estimate prints "amends <statute>" as plain text (`play.mjs:2199`).
+- **Do:** make the citation a link to the Issues law page for that series.
+
+**N12. Chamber rules a body can change by vote (the nuclear option).**
+
+- **NEW** Sept 28 (M3-legislating.md, recorded): "Real chamber rules, changeable in play, including the nuclear option (Sept 28)."
+- **Main:** not done. Cloture is one fixed share (`senateClotureShare`, `legislature.ts:4615-4622`). No vote changes a rule.
+- **Do:** file a pool item; this comes after the seven screens.
+
+**N13. Bill monikers.**
+
+- Oct 14 (OD:770) and Oct 15 (OD:867, 909): in the record.
+- **Main:** not done. No moniker field or reader exists.
+- **Do:** leave the name engine-written for now (see conflict C2). Words gives the press and scenes the moniker.
+
+---
+
+#### 2. Partly done
+
+**P1. Bodies meet when real bodies meet.**
+
+- Oct 26 (S26): "nor should any body only vote yearly unless that's what it specifically says." In the record.
+- **NEW** Oct 29 (OD:244, recorded): "The vote is not locked to 6 PM. Every town body meets at one tunable evening hour today (`office-day-calendar.ts` line 100); each body's real day and hour come from data."
+- **NEW** Sept 23 (prior-rulings item 20, read): "All 50 states send bills with the full chain of decisions, each on its own independent calendar."
+- **Main:** state sessions come from the table (`state-session-calendar.ts`). Congress comes from `congress-sessions.json`. The floor sits weekly through the session. Bills drafted after a session opens are taken up, the player's included (`world-legislating.ts:11-16`). That is the Oct 26 H.R. 1 bug, fixed in code but not proven in play. Town and county bodies get a real interval by size band. But every body meets on one weekday at one hour (`office-day-calendar.ts:97-100`). The second chamber votes the same day (N10).
+- **Do:** read a body's own day and hour where its records have them. Prove that a player's bill reaches a vote at a state legislature and in Congress (place, seed, dates).
+
+**P2. A fiscal note on every bill, at every level.**
+
+- Sept 26 (REG:243): in the record.
+- **NEW** Oct 6 (prior-rulings `laws-and-money.md` item 9, snippet): "Economy visibility scales with office." The same doc: "as a legislator, the state budget and the cost of every state bill".
+- **Main:** `costOf` (`legislature.ts:1626-1650`) costs only minimum-wage bills. Every other bill shows today against proposed (`play.mjs:2192-2226`) with no cost or revenue.
+- **Do:** estimate every section from what the law effects read (a tax is rate times base). The clerk or budget office signs it, and it recalculates as terms change.
+
+**P3. Committee: referral, hearing, markup, the vote by name.**
+
+- Oct 12 (M3) and Oct 14 (OD:743): in the record.
+- **NEW** Oct 20 (OD:627, recorded): "A new minority-party member's bill (#5141): it can reach the floor the normal way, if it gets through committee."
+- **NEW** Sept 17 rule, restated in M3 (recorded): "Committee seats, chairs and leadership are earned through relationships and seniority, not points."
+- **Main:** the engine does it. `committeeStage` (`legislature.ts:3921`) refers a bill by subject. The chair hears or buries it by position and temperament (`chairHearsBill`, `3626`). Witnesses carry their stakes. The committee votes by member. Markup trades are recorded (deal stage `committee`). Rosters come from `leadership.ts` (`organize`, `332`). #7369's `billStage` exposes all of it. No screen shows it, and members' questions to witnesses are not recorded.
+- **Do:** the committee mock screen. Add each member's question as a record so the minutes can show it.
+
+**P4. The executive's desk at every level.**
+
+- Oct 14 (OD:685, 696): in the record.
+- **NEW** the same line, OD:685 (recorded): "The executive proposes where the place's charter or constitution allows it (data)".
+- **Main:** `decideAtDesk` (`legislature.ts:4864`) covers a mayor, county executive, governor and President. It uses each state's signing window (Book of the States) and the President's ten days, Sundays excepted (`5657-5700`). A mayor's veto follows state law. `proposeAsExecutive` exists (`3353`), and so does the item veto (`executiveItemVeto`, `5221`, stopgap). The screen is the side panel's Sign, Veto and own-choice buttons (`play.mjs:722`). It has no reasons, no veto message and no item veto. There is no pocket veto: doing nothing always becomes law (`5663`).
+- **Do:** the desk mock. Record a veto message. Put the item veto on the governor's desk. Add the pocket veto where the law has it.
+
+**P5. Bargaining and asking before the roll.**
+
+- Oct 26 (S26), Oct 14 (OD:806), Sept 28 (no "you owe her" menu): in the record.
+- **NEW** Oct 19 (OD:904, recorded): "Say why. A plea gives its stake ... a bargain names the trade ("this is a two-way street", "I'll need your vote on my bill")".
+- **NEW** Oct 19 (OD:941, recorded): ""Why?" is always there when someone asks something of you (the floor switch had no "Why?")."
+- **NEW** Oct 19 (OD:1016, recorded): ""can't afford a yes" sounds like a bribe and should be a real trade from the district's interests (its industries, its employers)."
+- **Main:** in the engine. The sponsor asks the soft members the evening before (`askBeforeTheRoll`, `legislature.ts:552`). Members trade (`offerDeal`, `3399`). Replies in scenes move positions (`keepReply`, `405`). A yes the player gives becomes their vote until they change it (`438-447`). The player reaches only the town meeting and Your office's deal button. State and federal asks have no screen.
+- **Do:** "Talk to her" on the vote screens opens Story's ask scene. Story owns the words.
+
+**P6. Choosing what stops you, and voting one by one, in batches, or by standing instructions.**
+
+- Sept 22 (M3): in the record.
+- **NEW** Oct 14 (OD:754, recorded): "The player chooses what stops them; the important few stop by default, everything else runs in the background and still counts. Any act of office can be done or simulated".
+- **Main:** the engine keeps stop settings (`office-day.ts:87-104`). No route or screen sets them (none in `src/bench/handler.ts`). The meeting takes items one at a time, with an own-choice button.
+- **Do:** a small "What stops me" panel in Your office, then batch and standing votes later.
+
+**P7. Leadership, chairs, whips and party pressure.**
+
+- **NEW** Sept 23 (prior-rulings item 20, read): "Legislators, including in Congress, want laws for intrinsic reasons; a party does not decide for its members (D-093)."
+- **NEW** Oct 14 (`office-play.md`, the owner's package, recorded): the state day has "caucus and leadership"; the federal day has "committees and subcommittees; the whip".
+- **NEW** Oct 15 (OD:846, recorded): the opening's key people include "the most powerful person in each chamber".
+- **Main:** `leadership.ts` has each body elect its presiding officer and caucus leaders, and assigns committees by rating, with no points. Officials carry party, wing, ambition and press terms in their reasons (`legislature.ts:284-291`). The federal whip asks (`office-day-federal.ts:317-352`, its stop off by default). The player may stand for a post (`standForPost`, `leadership.ts:658`), but no screen offers it.
+- **Do:** name the chair, leaders and whip on the committee and floor screens. Standing for a post can wait.
+
+**P8. The player's Calendar shows their own body.**
+
+- Oct 26 (S26): "I've already made my gripes with the calendar known." In the record.
+- **NEW** Oct 27 (OD, screens rulings, recorded): "the player's own deadlines first".
+- **Main:** the Calendar lists only the town and county bodies' next meetings (`src/bench/calendar.ts:175-200`). It has no state or federal session days, no floor date for the player's bills and no committee days.
+- **Do:** add the player's own bodies' sittings and their bills' dates. The Calendar session owns the look.
+
+**P9. Executive acts beyond the desk.**
+
+- Oct 14 (OD:696): "appointments, the budget, vetoes, emergency decisions". In the record.
+- **NEW** Oct 14 (`office-play.md`, recorded): the governor's "appointments, executive orders, budget proposal, line-item veto where the state has it, emergencies and the Guard, clemency". The President's "cabinet and nominations with confirmation, executive orders, the budget request".
+- **Main:** engines exist: `appoint` (`executive.ts:563`), `issueOrder` (`1117`), `declareEmergency` (`1197`), clemency, and the President's day (`office-day-federal-president.ts`). On screen there are only town department heads (Your office) and the desk.
+- **Do:** Legislation owns the desk only. Flag executive orders, nominations and emergencies to the coordinator as a separate screen job.
+
+**P10. Real bill numbers.**
+
+- **NEW** Sept 27 (REG:197): bills "numbered as in real life, with the first bill of a session being HB 1 of 2026, "or whatever it's called in that jurisdiction."" Sept 27 (REG:1036): each state starts "at that recorded number".
+- **Main:** done for states and Congress (`numberAndForm`, `legislature.ts:1591`). Every town shares one national ordinance numbering (stopgap `SG-GOV-local-bill-numbering`, `1598`).
+- **Do:** low priority. Read local numbering where the place's records have it.
+
+**P11. Every law reversible, at every level.**
+
+- Nov 7 (memory `laws-reversible-nov7`): "And these should all be able to be reversed as well." In the record.
+- **Main:** the state and local tiers can repeal. The Nov 7 check found Congress can act on 1 policy question and about 10 money lines, so it can't repeal the federal Medicaid work requirement.
+- **Do:** Laws and effects owns which policies Congress has. Legislation makes sure the writing screen offers repeal wherever a law row exists.
+
+---
+
+#### 3. Done on main (keep; don't rebuild)
+
+- **The game never casts the player's ballot at the roll.** Oct 13 (OD:682). With no choice, the player abstains (`legislature.ts:3768-3779`; override `5070-5075`). But see C1: `ownVote` fills the choice first.
+- **Each member votes for their own reasons, no dice.** Sept 27 (prior-rulings item 18, read): "Legislators vote for reasons ... Never coin flips." See `MemberPosition` (`legislature.ts:273-312`).
+- **Every recorded vote keeps which sections were on the table.** **NEW** Sept 28 (prior-rulings item 17, recorded, D-5): "Every recorded vote keeps exactly which provisions were on the table." Vote rows hold the position and the trades, and `recordVote` runs per section (`legislature.ts:3796-3830`).
+- **No caps on how many bills pass.** **NEW** Oct 13 (memory `owner-rulings-oct13`): "State legislatures are only passing three bills? ... where are these dumbass caps?" `world-legislating.ts:24`: "No count of bills is set anywhere".
+- **Quorum is not a mechanic.** **NEW** Oct 29 (OD:247): "It should always make quorum... relatively irrelevant, aside from maybe some dialogue every now and then." There is no quorum code.
+- **Ties broken only as the law says.** **NEW** Oct 9 (M3, recorded): "Lotteries only where the law requires." See `tieBreaker` (`legislature.ts:2822`): the Vice President, or a lieutenant governor where state law gives the vote.
+- **One engine for every level.** **NEW** Sept 30 (memory `level-generic-engines`): "A legislative engine should work for all three levels of government. An executive engine should work for all three levels." Done: one `legislature.ts`, one `executive.ts`.
+- **The city attorney warns on disputed authority; a level can't pass what it has no power over.** **NEW** Sept 22 to 24 (M3, recorded): "the city attorney warns you when the authority is disputed." See `authorityFor` (`legislature.ts:1513`), `beyondPower`, `disputedWarning` (`src/bench/legislature.ts:328`).
+- **Carrying a bill only for someone who matters.** **NEW** Oct 16 (OD:989): "sure, I guess" and "only if they're important." See `askToCarry` (`legislature.ts:3163`).
+- **Pork and poison pills in the background.** Oct 26 (S26) and Sept 28: in the record. See `requestProject` (`2210`) and `movesPill` (`4412`).
+- **Other states keep only results; detail is built on demand.** Nov 5 (OD:14). See `openOutsideSession` (`world-legislating.ts:1079`), stopgap `SG-GOV-outside-session-result-only`.
+- **Laws work federally, and all 50 states sit.** **NEW** Oct 29 (OD:246): "No, laws need to work federally. Other states and towns never sit. No, all 50 states need to." States sit (#7290). Congress's policy list belongs to Laws and effects (P11).
+- **A bill reads as a real bill.** Oct 14 (OD:743, 763): `billForm`, `composeBill`, each body's enacting clause.
+- **The paper prints what a body did, not that it sat.** **NEW** Nov 1 (OD:123, a CTO ruling under his words): "a sitting prints as a story only when the body took something up (a bill, a vote, a hearing)". Done in `press.ts` (Words).
+
+---
+
+#### 4. New rulings the session should hold in mind (no code needed yet)
+
+- **NEW** Oct 29 (OD:197): "City council is, you know, whatever the equivalent is." The CTO's ruling under it: an unincorporated place's "city council" is the county board (OD:198). Name the body the way the place does. Nov 1 (OD:67): "What do you mean, whatever the board? Do you mean city council? ... I'm in Northampton, Massachusetts."
+- **NEW** Oct 29 (OD:239): "The player only runs for city council, state legislator, mayor, governor, Congress, and president." These are the seats the seven screens must serve.
+- **NEW** Oct 19 (OD:958, recorded): "a governor on the phone is "the governor", not "the executive"." Bill screens name the office ("the mayor's desk"), never "the executive".
+- **NEW** Oct 14 (OD:745, recorded): "A legislative vote shows each member's reasons" in dev mode. The positions are on every vote row, so Dev Mode can show them.
+- **NEW** Oct 14 (OD:731, recorded): "One elected seat and one appointed post at once: the law of the place decides".
+- **NEW** Sept 26 (REG:281, recorded): "Bills keep advancing and are negotiated, but the simulation resolves them from the members' saved positions, stakes and relationships instead of playing each member's day."
+- **NEW** Sept 22 (REG:992, recorded): the outside observer "learns what actually becomes public through news, announcements, published records". A follow page shows what is public, not a member's private lean.
+- **NEW** Sept 26 (REG:227): "As governor or president the player sets priorities and lives with the results, with advice from staff; going line by line, or anything in between, is optional depth."
+
+---
+
+#### 5. Conflicts, and which is newer
+
+**C1. Who casts the player's vote.**
+
+- Oct 13 (OD:682): "the engine never votes for the player."
+- Oct 14 (OD:754, newer): "Any act of office can be done or simulated."
+- Oct 26 (S26) complains the game cast his House vote. Oct 29 (OD:258, newest) sets what stops by default, including "any vote where yours could decide it."
+- The code does both. The player abstains at the roll, but `ownVote` casts the character's vote first when the player didn't stop.
+- **Reading:** the character may vote, but a close vote stops by default (N1), and the record says which vote, when and who else.
+
+**C2. The bill's name.**
+
+- Oct 14: the player edits only the terms.
+- Oct 26: "you can't change the bill name or anything."
+- Oct 15: "A bill has a real name, not a description."
+- The record and the mocks README already flag this. Newer is Oct 26, but the README says treat the name as engine-written until he rules.
+
+**C3. How a chamber's makeup shows.**
+
+- Oct 29, 22:10 (OD:221): "a half-circle seat chart of party-colored dots".
+- Nov 5 to 7 (LAW.md:14, newer): "no bars; data shows as numbers and words". Government approved Nov 7 with "seats as big party-color numbers".
+- **Newer wins:** numbers and words, no dot chart.
+
+**C4. "How they feel about you" on a member card.**
+
+- Oct 29, 22:10 (OD:222) offered it.
+- Oct 29, 23:00 (OD:190, newer): "No scale like that." It supersedes the 22:10 line.
+- **Reading:** "Who's with me" shows what a member told you, in words. Never a meter, dot or band.
+
+**C5. The override share.**
+
+- The code comment and the CTO's Oct 14 default: "two thirds" (`legislature.ts:4885-4886`, `5205`).
+- The owner's Sept 28 overrule: each chamber's "real rules."
+- **The owner's ruling wins** over the CTO's default (N3).
+
+**C6. How much detail other legislatures keep.**
+
+- Sept 23: "All 50 states send bills with the full chain of decisions".
+- Sept 26 (REG:281): other councils' members each vote "from their own saved record".
+- Nov 5 (OD:14, newest): "keep only the result ... no filing, per-member vote, event or reason rows; the player's own state and Congress keep full records."
+- **Newer wins.** The code follows it for other states.
+
+**C7. Party or principle in votes (open, the owner's call).**
+
+- D-093 (Sept 23): "a party does not decide for its members."
+- The CTO, Sept 29: calibrate party against real roll calls (prior-rulings, Conflict 1).
+- The code gives officials a party term among their reasons. Don't change it without the owner.
+
+---
+
+#### 6. Order for the session, from the above
+
+1. Engine pieces first: the close-vote stop (N1), the override as its own sitting with the player's vote and real shares (N3), amendments as records with their own vote (N4), the second chamber on its own day (N10), the aide's estimate (N2), cosponsors (N8).
+2. Then the screens, to the seven mocks: floor (N1, N2, N7), committee (P3), amendment (N4), desk (P4, N9), override (N3), writing (N5, N11, P2), following (N6).
+3. Prove each one at a town council, a county board, a state legislature and Congress, with place and seed, through Dev Mode as it lands.
+
+### Laws and effects: what the owner already ruled, checked against main
+
+From `docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps).
+
+Checked Nov 8, 2026, about 2:30 a.m. Eastern, against `main` on GitHub (no clone). For the Laws and effects session (brief: `docs/coordination/night-2026-11-08/laws-effects.md` on `docs/night-2026-11-08`).
+
+How to read this:
+
+- A quote in quotation marks is the owner's own words, with date and source.
+- "Recorded" means a CTO or session wrote it down in its own words; the owner approved it, but the words are not his.
+- Status: **done** (file and line or PR), **partly** (what is missing), **not done**.
+- "Do" is one line on what the session should do next.
+- Not-done and partly come first, most important first. Done items and conflicts are at the end.
+
+Sources read: `docs/coordination/OWNER-DECISIONS.md`, `docs/play-first/LAW.md`, `docs/coordination/DECISION-REGISTER.md`, the voice notes (including the Nov 8 note on the night branch), `OWNER-DECISIONS.md` (Nov 7 to 8), the playtest records, the 18 local memory files named in the task, and the code and data named below.
+
+---
+
+#### Part 1. Not done or partly done (most important first)
+
+##### 1. The consumer loan cap, finished
+
+- **Ruling.** "I definitely want that one law finished. I want the rest of the research finished." (Nov 8; recorded in the brief, not in the saved voice note file.)
+- **Earlier rulings it rests on.** Small-dollar lenders: yes, simulated in the background where state law allows them (owner, Oct 24; recorded, OWNER-DECISIONS "Oct 24: rulings"). Their records are background simulation: "Just go ahead and make them like a background process. That's one of those things that the player doesn't really need to see, but it needs to be simulated for laws and stuff like that." (Oct 29, 9:25 a.m.; OWNER-DECISIONS Oct 29 13:30 UTC).
+- **Status: partly.**
+  - Lenders exist and the cap binds them: #7000 (merged Nov 1).
+  - The law-wiring table still grades the cap "partly" (`docs/reports/law-wiring-table.md`, last regenerated Nov 1). The web link is not shown: the cap's effect lags 12 months, the checker's run is one year, and in the one checker place with a lender the legislature put the cap back seven months in.
+  - Pool `tests-loan-cap-case-red-by-draw` is open: in some drawn places no household quoted under the cap is lent to.
+  - Congress has no route to a federal cap. The powers catalog lists `us-federal-positions:monetary-financial.cap-consumer-loan-interest` (`data/research/powers-catalog/question-powers.json`), but the bill catalog offers the cap at state level only (`src/core2/data/legislature/bill-catalog.json`, Banking and credit), and no member has a stance on the federal question (see item 3).
+- **Do.** The Dev Mode session on the CTO's account is proving this law; don't duplicate it. Fix `tests-loan-cap-case-red-by-draw`, and post on the coordinator's channel what the dev-mode proof needs from your files (a hold on the law past the 12-month lag; the federal route if wanted).
+
+##### 2. Laws passed elsewhere do something there, and places drift apart
+
+- **Rulings.**
+  - "No, laws need to work federally. Other states and towns never sit. No, all 50 states need to." (Oct 29, about 5:40 p.m.; OWNER-DECISIONS Oct 29 21:40 UTC.)
+  - Every other city and county meets on its real schedule; "Laws they pass are real records with real effects." (Sept 26; recorded, DECISION-REGISTER "The world outside your area".)
+  - "Everything that I say I want my character to be able to do should be simulatable in the background. Remember, the world keeps living without my character. I am not the main character." (Oct 26 playtest; `docs/coordination/playtest/2026-10-26-1.md` line 25.)
+  - "Can people start moving to different states because they're desirable? Do other states change their laws?" (Nov 8 voice note, `2026-11-08-story-and-night.md`.)
+  - "just simulate based on the people there and then you can fill in the gaps based on what was simulated when things need to be generated. generate on demand" (Nov 5, 12:49 p.m.; OWNER-DECISIONS top.)
+- **Status: partly.**
+  - Done: every state, D.C. and territory legislature sits and passes laws, keeping only the result (#7290; `src/core2/modules/world-legislating.ts` lines 1068-1083, `openOutsideSession`, stopgap `SG-GOV-outside-session-result-only`).
+  - Not done: those laws move nothing in their own state.
+    - The outcome web reads law only for the player's town (`src/core2/modules/outcome-web.ts` line 319, `readsTownLaw`: "other places keep their own laws").
+    - Counted movers weigh the player's state's income tax in force but every other state's tax from the fixed 2026 table (`src/core2/modules/counted-moves.ts` line 493, and the import at line 20). If another state repeals its income tax in play, nobody moves because of it. The code's own header (line 3) cites the owner, Oct 14: "if California repealed its state income tax, people would flood in" (recorded in that code comment only).
+  - Not done: other states pass only yes-or-no policy questions (`world-legislating.ts` line 1111 loops `PLATFORM_QUESTIONS`), never amounts such as a wage or a tax rate.
+  - Not done: other towns' councils. Unit U4 of `docs/reports/world-governing-plan-2026-10-29.md` ("Other towns' councils sit") has no PR on main. Only the town's council and its county board meet (`world-legislating.ts` lines 206-226). The pool marks `gov-every-state-and-town-governs` done, but its done-when asks for "three other towns' councils" and #7290 itself says "Done when: not met."
+- **Do.** Make an outside law's result row count where it governs, at a coarse grain: the counted movers read each state's law in force; the web's state-level measures read that state's law. Keep only results (Nov 5). Then let outside sessions change amounts, through the same members' views.
+
+##### 3. Congress is a level for every question real federal law reaches
+
+- **Rulings.**
+  - "And these should all be able to be reversed as well." (Nov 7, about 2:30 p.m.; memory `laws-reversible-nov7.md`.) Brief: every law at every level, by the body that has the power.
+  - "Why not federal legislator and president? Again, these all use the same engine. It shouldn't be that hard." (Oct 29, about 5:40 p.m.; OWNER-DECISIONS Oct 29 21:40 UTC.)
+  - Congress is in early access, same engines as every other level (Oct 14; recorded, OWNER-DECISIONS Oct 14 overnight).
+  - Federal-only questions enter Congress's pool only once each has a standing answer, members' stances and an effect reader (acting CTO, Oct 20 night; recorded).
+  - Research depth: federal law exact (Oct 5; recorded, memory `research-depth-tiers.md`).
+- **Status: partly.**
+  - Done: Congress passes and repeals in play (#7326, Hamburg, New Jersey, replay `8d5e52aae98296b1`); income tax adoption (#7352), wages (#7334), cannabis (#7338), Social Security ages (#7324), work rules (#7322), federal amounts (#7328, #7329).
+  - Missing: 20 federal-only questions sit in the powers catalog (`question-powers.json`, the `us-federal-positions:` rows: debt limit, top income rate, loan interest cap, defense, foreign aid, tariffs, immigration, drug prices, retirement age, student loans, vouchers, rail, power-plant carbon, farm subsidies, disaster costs, mandatory minimums, the stock-trading ban, data privacy, D.C. statehood, and the federal wage). Only the wage reaches the bill paper.
+  - None of the 20 has a member stance axis (`data/research/campaigns/issue-axes-2026.json` has 54 axes, none federal-only), so no member can file one.
+  - The federal government's own opening answer exists for only 2 questions (`src/core2/data/legislature/federal-answers.json`). A federal question with no answer is read as "not law" (`world-legislating.ts` `needsChange`, line 284).
+  - Stopgap `SG-GOV-federal-proposal-coverage` still fires every Congress session (`world-legislating.ts` lines 968-970).
+  - Pool `gov-congress-passes-policy-laws` (p1) is still open, though #7326 looks like it meets its done-when.
+- **Do.** For each federal question, in order of what Congress really passes: a cited federal answer, a stance axis, a bill-catalog row at `federal`, an effect reader. Then close `gov-congress-passes-policy-laws` against #7326's records.
+
+##### 4. The unread effects reach people
+
+- **Rulings.**
+  - "the priority is to make the laws do something real." (Sept 27, 5:50 p.m.) "it's not just financial ... education, infrastructure, healthcare, social stuff ... Environment. Everything." (Sept 28, 8 a.m.) "I'm not worried about just the money ... Laws affect more things than money." (Sept 30, about 9:55 a.m.) (Memory `laws-must-do-something-real.md`.)
+  - "the relationship and the degree needs to be correct for the simulation to actually produce incredible things." (Sept 28; memory `outcome-web.md`.)
+  - "I assume everything in between needs to also be done as well" (Oct 29, about 5:40 p.m.; OWNER-DECISIONS Oct 29 21:40 UTC).
+  - "go ahead and do family batches for the links reaching people and traits, etc." (Oct 28, 4:15 p.m.; OWNER-DECISIONS Oct 28 20:20 UTC.)
+  - Records a law's outcome needs are background simulation, built through the engine that owns each record, never a new system beside it (Oct 29, 9:25 a.m., quoted in item 1; recorded rule).
+- **Status: partly.**
+  - 175 of 246 researched links reach people; 21 graded about zero; 50 unread (`docs/reports/law-wiring-table.md`, Nov 1). `src/core2/data/outcome-web/unwired.json` still lists the same 50 links today, so nothing has moved since Nov 1.
+  - Of the plan's ten families (`docs/reports/effects-web-plan-2026-10-29.md`): family 1, grades, is done (#7021); family 10, research sizes, is done (#6847); medical debt is in (#7036). Families 2 (treasury interest), 4 (voting relief), 5 (jobs pull to work), 6 (sentencing), 7 (place prices), 8 (child health) and 9 (births into credit) have no merged PR.
+  - Sixteen links wait on background records (weather and heat, child blood lead, adult mood, arrivals from abroad, school staffing, press trust, student loans, disaster job losses).
+- **Do.** Run the families in the plan's order, one PR each, proven in two random places. Build each missing record from research through its owning engine. Never invent a size the research does not give.
+
+##### 5. Proofs run several twin pairs
+
+- **Ruling.** "they should still drift because there are other circumstances. You know, someone may die earlier." Run several pairs. (Nov 8; `OWNER-DECISIONS.md` (Nov 7 to 8) item 11.)
+- **Status: partly.** The law checker and family proofs use twin worlds on two draws (effects-web plan, "The workflow for one family"). Nothing yet says "several pairs".
+- **Do.** Every effects proof runs several twin pairs per place and reports the spread, not one pair.
+
+##### 6. More of the bill menu can be enacted
+
+- **Rulings.**
+  - "this is the entire backbone of the game, and you narrowed it." (Sept 27; memory `never-narrow-legislation-backbone.md`.)
+  - The catalog is the 18-subject "Legislative Content Menus, Proposal V1", scoped by the real-bill research (Sept 25-26, restated Oct 14; recorded, OWNER-DECISIONS Oct 14).
+  - No effectless bill enters the normal docket: a subject offered to the player needs an operative consumer (Sept 24; recorded, DECISION-REGISTER).
+  - Fees set by bill: "yes", a council can set a fee level by bill where its powers allow; the fee is a law row the treasury reads (Oct 24; recorded, OWNER-DECISIONS Oct 24).
+  - "I really just want to make the game playable, so I'm not worried about the super detailed stuff, just make the systems work for now." (Nov 7, about 9 p.m.; `OWNER-DECISIONS.md` (Nov 7 to 8) item 1.)
+- **Status: partly.** Counted from `bill-catalog.json` today:
+  - 18 subjects, 133 topics, 45 topics with a policy, 149 policies.
+  - By level: state 140, city 32, county 31, federal 19.
+  - No policy in Immigration, Defense and Veterans, or Foreign Affairs and Trade.
+  - Parks has one budget line. The brief says Parks has none; it has one.
+  - "Dedicated parks funding" is filed under Rights, "Civil rights and equal treatment", which looks like a misfile.
+  - Empty topics include Debt and borrowing, Fees and charges, Water and wastewater, Flood control, Campaign finance, Criminal law and sentencing, and Marriage, divorce and custody.
+  - Fees by bill is not built: stopgap `SG-GOV-fee-level-by-bill` is still registered (`src/core2/data/stopgaps/gov.json`).
+- **Do.** Add the policies each level really passes most often, each with its real effects: bonds and borrowing, fees, water, flood control, campaign finance and sentencing first, then federal immigration, defense and trade. Sentencing also unlocks effects family 6. Move the parks-funding row to Parks.
+
+##### 7. Moving is a weighed decision, and people move toward what is desirable
+
+- **Rulings.**
+  - Moving is a weighed decision: ties to stay (family, friends, job, a partner's job, the kids' school, a home they own) against pressures to leave (costs, taxes, crime, no work, disaster), weighted by temperament; "No flat rate per tax point." (Sept 26; recorded, DECISION-REGISTER "How laws reach people".)
+  - The Nov 8 voice note's question, quoted in item 2.
+  - The player's own family does not leave the player before 1.0 (Oct 20; recorded).
+- **Status: partly.**
+  - Full people leave town from stage of life, ties, eviction, job loss and rent burden, plus the web's out-migration factor (`src/core2/modules/moves.ts` header and line 1160).
+  - Where full people go is a relative, else the county's most common IRS destination, else their own state (`moves.ts` line 750, `destinationFor`). They never compare places.
+  - The tax pull is a stopgap (`SG-WEB-moves-full-tax-pull`, `moves.ts` line 81).
+  - Counted people do compare every state on after-tax income, prices and unemployment (`counted-moves.ts` header), but on stale tax for other states (item 2) and not on rents.
+  - Pool `world-town-net-moving-negative` (p1) is open: a town's net moving should land within 1.5 percent of its state's.
+- **Do.** Read each state's law in force in the counted pull; consider rents where the research sizes them; let a full leaver's destination weigh the same pull. Keep the player's family hold.
+
+##### 8. States take up laws their neighbors passed
+
+- **Ruling.** "Do other states change their laws?" (Nov 8 voice note, quoted above.) Outside sessions are decided by "members' and governor's views and the chamber's makeup ... no chance, cap or rate" (Nov 5; recorded, OWNER-DECISIONS top).
+- **Status: not done.** Nothing in `world-legislating.ts` reads another state's law. Members file from their own reasons only.
+- **Do.** Research it first (the policy-diffusion literature exists; size it from the studies). If it holds up, build it through the views engine: news of a neighbor's law moves a member's stance by the existing heard-event amount, the same way the Oct 22 ruling lets news of conditions move stances. Never as a script or a rate.
+
+##### 9. A session's pace of law changes is real
+
+- **Ruling.** Take `laws-session-moves-too-many-questions` (real bill volume) as the ruled lever (CTO, Oct 29 22:40 UTC; recorded). No count of bills is set anywhere; volume follows the members' reasons (Sept 24; recorded).
+- **Status: not done.** The pool item is open: a session moves 10 to 19 of 58 questions in one sitting, against a real pace of a few a year. The outside session passes every question where a majority and the governor agree (`world-legislating.ts` lines 1111-1135). That makes states drift far faster than real ones.
+- **Do.** Find the real mechanism that limits volume (floor time, leadership, the cost of moving settled law) from research. Apply it to both the full and the result-only paths.
+
+##### 10. Reversals: the remaining holes
+
+- **Ruling.** "And these should all be able to be reversed as well." (Nov 7; quoted in item 3.) Repealing a fresh law follows the body's own rules from data; where there are none, a sliding reluctance from how recently and by how much it passed; no fixed cooldown (Oct 14; recorded).
+- **Status: partly.**
+  - Done: every active starting law has a reversal draft (#7330, `tests/src/core2/starting-law-repeal-routes.test.ts`); every bill-catalog policy has a reverse operation (enact and repeal, raise and lower, expand and restrict).
+  - Done: a state's bar on its towns is itself a law (#7314); a federal mandate governs and Congress can repeal it (#7316, #7322).
+  - Done: the state town-ban vote, on and off, was played: Hamburg, New Jersey, replay `8d5e52aae98296b1` (S3 bars local rent rules 117-0, S4 restores them 83-37, and the town's row returns) (#7323, merged Nov 7). But its report and screenshots stayed on the Astra branch. `docs/reports/law-levels-state-reversal-2026-11-07/` is not on main; only the Congress report is.
+  - Open: `law-levels-death-tax-zero-restoration` (estate and inheritance tax bills must restore their schedules after a zero). It is claimed by the stopped Astra session on `astra/death-tax-restoration`.
+  - Open: `laws-medicaid-repeal-coverage-reopens` (after a state repeals the expansion, a new coverage payment opens a month later).
+- **Do.** Take over the death-tax item and the Medicaid repeal bug. Land the state-reversal report on main. Redo both played proofs in dev mode when it merges.
+
+##### 11. An unread power is never a refusal
+
+- **Rulings.**
+  - "Nothing's unknown just use deviations of the averages and the game's engine should be able to figure that out." (Sept 28, about 10:06 p.m.; memory `estimate-not-unknown.md`.) Oct 2, about 8:05 a.m.: "don't leave shit blank" (same file). A missing rule is the most common rule among similar places in this game right now, marked as an estimate (Oct 2; recorded, same file).
+  - Missing exact real-law certification "must not disable otherwise approved gameplay" (Sept 21; recorded, DECISION-REGISTER "Nationwide government").
+  - Cities and counties have ordinary authority by default unless a state law or charter narrows it (Sept 24; recorded, DECISION-REGISTER).
+- **Status: partly.** `src/core2/policy-authority.ts` line 60 says "A recorded unknown blocks introduction". The `unsettled()` helper (line 94) refuses the bill and fires `SG-GOV-policy-power-unresolved`. That happens when a question has no catalog row, when a gate question has no state law, or when the state has no home-rule row.
+- **Do.** Replace each refusal with the most common rule among similar states in this game, marked ESTIMATED, and count how often it fired before and after.
+
+##### 12. Every place starts on its real current law, the federal level too
+
+- **Rulings.** "Yes, current real law, small parts can change, but for the most part, again, just be recognizable." (Sept 28, about 11:15 a.m.; memory `starting-law-real-current.md`.) Federal and state exact; below the state, a representative sample (Oct 5; recorded).
+- **Status: partly.**
+  - States and places: `src/core2/data/laws/starting-law.json` covers 317 jurisdictions.
+  - Federal: 11 rows in 8 amount series, and only 2 federal answers on policy questions (`federal-answers.json`). Real federal answers are missing, for example cannabis under the Controlled Substances Act and the federal data-privacy question.
+  - Open research: `law-levels-sanctuary-flags-from-state-code` (#7343 found the sanctuary question covers 287(g) only); `research-local-income-tax-authority-dc-territories`.
+- **Do.** Add a cited federal answer for every question in item 3. Finish the sanctuary flags from statute.
+
+##### 13. A bill's numbers are the sponsor's own
+
+- **Ruling.** "there's no reason to do a placeholder when you can just do it right the first time that doesn't make any sense to me." Also "bills also have staggered enactments." (Sept 28, 10:59 p.m.; memory `bills-carry-amounts.md`.)
+- **Status: partly.** Phased steps work: #7166 (a phased minimum wage's cost note counts every step). But pool `laws-income-tax-flatten-sponsor-rate` is open: repealing a graduated income tax writes one national rate, not the sponsor's own.
+- **Do.** Write the sponsor's flat rate from their views and place through the one terms record.
+
+##### 14. The rest of the research, finished
+
+- **Ruling.** "I want the rest of the research finished." (Nov 8; recorded in the brief.) Also: "Most of this is simulated in the background. Look it up and make it in the game. Don't hardcode it." (Oct 24; OWNER-DECISIONS Oct 24.) And the anchor must come from research covering all places, never one state's study (Sept 29, 8:57 p.m.; memory `estimate-not-unknown.md`).
+- **Status: partly.** Still open on main:
+  - the 16 background records (item 4);
+  - federal answers and stances (items 3 and 12);
+  - the sanctuary flags;
+  - New Hampshire's wage statute (RSA 279 could not be read; #7368 marks it an estimate);
+  - `laws-outcome-links-unresearched`, `research-outcome-link-age-verification`, `laws-groundwater-farm-use`, `laws-medicaid-expansion-federal-share-is-the-regular-match`;
+  - policy diffusion (item 8);
+  - rent's pull on moving (item 7).
+- **Do.** Run one research PR per family, the way the plan's family 10 did (one agent fetches and quotes, a second refetches and checks). Values are sourced, or estimated from the nearest study with its spread.
+
+##### 15. Pool items that look done but are still open
+
+- `gov-congress-passes-policy-laws`: #7326 shows Congress enacting and repealing, signed, in Hamburg, New Jersey. Check it against the done-when ("one named person in the town reached by it through law-reach") and close it.
+- `gov-bill-catalog-no-county-level`: #7318 and #7319 made counties their own level, and 31 policies list `county`. Check and close.
+- `play-stop-06-texas-shows-local-income-tax` (p1): #7331 and #7333 split statistical tax estimates from enacted law, which may fix it. Replay it in a Texas town and close it or fix it.
+- **Do.** Close each with the evidence, or fix what is left.
+
+---
+
+#### Part 2. Done on main (for the record)
+
+- **Wage lists fixed and cited.** Nevada, Vermont and New Hampshire: both lists now agree, citing NRS 268.003(1)(c), 24 V.S.A. 2291 and RSA 31:39, marked an estimate (Dillon's Rule) (#7368, merged Nov 8). Montana and North Dakota bars come from statute (#7342). State rates cite each labor department in `starting-law.json`: Nevada $12.00 (labor.nv.gov), Vermont $14.42 for 2026 (labor.vermont.gov), Montana $10.85 for 2026 (the 2026 poster). One loose end: New Hampshire's RSA 279.
+- **One law system, every level a parameter.** "why is there just one system for laws and one system for beliefs? I know there is." (Sept 30, 3:15 p.m.; memory `one-law-system.md`.) "A legislative engine should work for all three levels of government." (Sept 30, about 4:20 p.m.; memory `level-generic-engines.md`.) "I don't understand why it's so hard to have a local layer, a state layer, and a federal layer." (Nov 4; memory `layers-are-his-design-nov4.md`.) Done for the law chain: one resolver, `resolveLawInForce` (`src/core2/laws-in-force.ts` line 274), applies floor, additive and single rules. Federal preemption comes from data (`federalPreemption` in `question-powers.json`) and state bars from `statePreempts`. The law chain reads the one place map (#7276).
+- **The higher level governs where real law preempts.** The wage floor (#7312), town income tax ends when the state withdraws the power (#7310), state bars on towns (#7308, #7309, #7311), the federal mandate (#7316). Only two questions carry federal preemption data (the two work requirements); others gain it as item 3 adds them.
+- **Counties are a real level.** "we need county level stuff too. this has to get done. this is essential." (Oct 6, 6:40 p.m.; memory `county-essential.md`.) Counties are their own level on the bill paper and read their own law (#7317, #7318, #7319).
+- **Repealing a fresh law uses a sliding reluctance, no cooldown** (Oct 14; recorded). `src/core2/modules/legislature.ts` lines 2916-2945 and `world-legislating.ts` lines 386-421 (`reversalReluctance` times freshness and margin).
+- **A "no" on adopting an income tax leaves an existing one standing; repeal is its own bill** (CTO, Oct 25; recorded). Repeal and restore of an opening income tax: #7337; collection restored after a zero-rate bill: #7347.
+- **Every state legislature sits, keeping only results** (Sept 26 seating; Nov 5 results only). #7290; the roll call is built on demand (`world-legislating.ts` `rollCallOf`, line 1272).
+- **News tells the laws other states passed** (#7313, #7340).
+- **88 of 89 laws wired on all nine links**, with a working repeal on every one (law-wiring table, Nov 1). The one partly law is the loan cap (item 1).
+- **The six laws' background records** (Oct 29): small-dollar lenders (#7000) and medical bills and medical debt (#7036) are in. The others are covered by item 4.
+- **Effects-web grades and research sizes** (CTO rulings Oct 29 22:15 UTC): about-zero grades (#7021), verified sizes for ten links (#6847).
+- **No dice, emergent conditions.** "Not roll fewer dice, roll no dice." (Sept 29, about 1 a.m.; memory `zero-dice-and-alive-by-morning.md`.) "we do not create conditions. we create a simulation to create emergent, living conditions." (Sept 30, about 1:00 p.m.; memory `golden-rule-emergent-conditions.md`.) The outcome web says "Nothing here draws a level or limits a factor" (`src/core2/modules/outcome-web.ts` line 13). Outside sessions decide by members' stances, not chance (`world-legislating.ts` lines 1111-1135). Keep checking new PRs.
+- **No placeholders.** "there are no placeholder numbers or names or events being placed, right? That's still a gate." (Oct 2, about 11:00; memory `placeholder-gate.md`.) Standing gate: check code and data (starting-law terms, estimate rows) in every PR. Report counts, never "none" without measuring.
+
+---
+
+#### Part 3. Rulings that conflict, and which one wins
+
+1. **Unknown power: "unknown" versus "estimate".** Sept 22 (recorded): what a state preempts "stays unknown until sourced; unknown is neither permission nor refusal". Sept 28 morning (memory `starting-law-real-current.md`): "Unknown answers stay unknown, never 'no'." Then Sept 28 night and Oct 2, the owner: nothing is unknown, and a missing rule is the most common rule among similar places in this game, marked as an estimate. **The Oct 2 ruling is newer and wins.** The code's refusal (item 11) fits neither ruling.
+2. **Seating every legislature.** Sept 26 (recorded): all 50 legislatures seated from day one, with full people. Nov 5 (owner): other states' roughly 7,500 legislators are not built at the opening if nothing needs them; keep results; build detail on demand. **Nov 5 wins.** Main seats them as named officials on term rows (`src/core2/modules/officials.ts` header); the Nov 5 text says "named and built on demand". That's the State Sessions and Speed sessions' call, not this one's.
+3. **How effect sizes vary.** Sept 28 (memory `entire-world-changes.md`): link sizes drawn per world and place from research ranges (#880). Sept 30 (memory `golden-rule-emergent-conditions.md`): a per-world draw "still hands the world a number"; a place's effect comes from its own conditions, and studies only check the average. **Sept 30 wins.** Any new link should take its size from the place's conditions, not a draw.
+4. **One start date or two.** Sept 26, LQ-03 (owner): "one law has one start". Oct 14 (CTO ruling, pending the owner): a law with two effective dates (premiums from one date, benefits from another) carries both. The Oct 14 ruling is newer but was never confirmed by the owner. Keep two dates only where the real statute has two.
+5. **Speed bar.** Oct 29 22:40 UTC (CTO): a town's year under two minutes, and no change more than 20 percent slower. The night README (Nov 8): no change more than 5 percent slower, measured before and after on the same place. And Nov 8 (owner, `OWNER-DECISIONS.md` (Nov 7 to 8) item 15): a coarse fast-forward is fine "as long as it makes sense in the end". **The Nov 8 5 percent rule wins** for this session's PRs. Outside places should be computed coarse.
+6. **Brief versus code, not the owner.** The brief says Parks has no enactable policy; main has one budget line (item 6). The brief says the state ban vote was never played; it was played in #7323, but the record never reached main (item 10).
+
+---
+
+#### Part 4. Order for tonight
+
+1. Fix `tests-loan-cap-case-red-by-draw` and hand Dev Mode what the loan-cap proof needs (item 1).
+2. Make other states' laws count where they govern: the counted movers and the state-level web read each state's law in force (items 2 and 7).
+3. Take over the death-tax restoration and the Medicaid repeal bug; land the state-reversal report (item 10).
+4. Federal questions one by one: cited answer, stance, catalog row, reader (items 3 and 12).
+5. Effects-web families 2 and 4 to 9, several twin pairs each (items 4 and 5).
+6. Bill-menu breadth, starting with bonds, fees, water, flood control, campaign finance and sentencing (item 6).
+7. Research PRs for what is still unsized, then diffusion and session pace (items 8, 9 and 14).
+8. Close the three stale pool items with evidence (item 15).
+
+Every piece: name the place and seed, prove it in the running game (dev mode once it lands), and fix what breaks rather than report it ("when it finds these errors or finds that these laws don't pass, I want them fixed. I don't just want a report of everything that was broken." Nov 8, about 1:30 a.m.; voice note).
+
+### Rulings sweep: Dev Mode, Dev Tester, Speed
+
+From `docs/coordination/OWNER-DECISIONS.md` (Nov 8 night sweeps).
+
+Written Nov 8, 2026, about 2:15 a.m. Eastern (07:15 UTC), read-only. Code checked on main at `a1124e0e` (07:05 UTC). Night briefs read on branch `docs/night-2026-11-08` (PR #7366, open).
+
+How to read this:
+
+- A quote in "marks" is the owner's words, exact, unless the line says "recorded" or "CTO". Then it's the CTO's written record of his ruling, not his own words.
+- Status: **done** (file:line or PR), **partly** (what's missing), **not done**.
+- Each section lists not-done and partly first, then done.
+- Sources: OD = `docs/coordination/OWNER-DECISIONS.md` (line), LAW = `docs/play-first/LAW.md`, REG = `docs/coordination/DECISION-REGISTER.md`, mem = the CTO's memory notes on the Mac.
+
+#### Conflicts (newer wins unless noted)
+
+1. **Instant law vs. real path.** Oct 14 (recorded, OD:701): dev mode can "pass or repeal any law at any level instantly". Nov 8: "Making it happen should just trigger the code in the game that makes it happen." Nov 8 wins. `setLaw` (`src/bench/dev-mode.ts:376-431`) calls `enactLaw` directly, with no bill, sponsor, vote or signature. It must become a real bill and vote.
+2. **Dev screens out of the player build vs. dev controls on the game's screens.** Oct 9-10 (LAW:98): "Developer screens (LQ-10). Removed from the player build and kept in the developer route." Nov 8: dev controls sit on the game's own screens. Nov 8 wins. Both hold if dev mode is off by default and nothing dev shows when it's off.
+3. **Speed regression limit.** Sept 26 (REG:262, recorded): a Day must be at least as fast as main. Oct 29 and 30 (OD:204, OD:183): no change makes a year more than 20% slower. Nov 8 night README (CTO): "no change may make a game year more than 5 percent slower." The README is newest, so 5% holds tonight. But `scripts/speed-years/README.md:3` and `run.ts:18` still say 20%. The CTO should say which one stands and fix the other.
+4. **The bar vs. the tool.** The bar is 120 seconds a year (OD:183). `npm run speed:year` fails only past 300 seconds by default (`scripts/speed-years/run.ts:49`). Run with `--max-seconds 120`, or change the default.
+5. **Long runs.** Sept 26 (REG:262): the 100-year batch "is set aside for now". Oct 29 (OD:199): "I want simulations to be able to go hundreds of years." Oct 29 wins.
+6. **History before the start.** Oct 9 (mem): 2021 to 2026 before Begin. Oct 12 (mem): back to 2000. Oct 28 (OD:384): from the player's birth year. Oct 28 wins, and it's done (Speed section, S-done 1).
+7. **Random places vs. fixed towns.** Sept 28 and Oct 12: random places every time, never re-run the same towns. Nov 3 (OD:22-28, recorded): "Fixed towns are for lane finish lines only." Both stand. A fixed town is a measured baseline only (Montpelier, Upper Witter Gulch); every proof also runs on random places.
+8. **Fast-forward vs. keep-only-results.** Nov 8: a coarse 20-year run is fine "as long as it makes sense in the end". Nov 5: keep only results, build detail on demand. These fit together if the coarse run decides from people and aggregates with no dice, and detail built later agrees with it.
+9. **Merge checks.** Oct 28 (OD:400): branch protection requires validate and golden-path. Nov 3 rule 2 (recorded): one check, a new game opens and runs briefly. Nov 3 wins.
+10. **Outside officials on demand.** Pool item `gov-outside-officials-built-on-demand` says done (#7359). The PR body says it stays open for naming them only when asked (`seatAll` is still 5.9% of year 1). Speed should treat the naming part as open.
+
+Not a conflict:
+
+- Oct 14 (recorded, OD:697): "no skip-ahead control" for the player. Nov 8's "run X days or until" is a dev control. Oct 14 night (OD:797) also lets a player skip quiet days.
+- The twin checker requires twins with no change to match exactly (`tests/src/core2/outcome-web-twins.test.ts:7-9`). That's zero dice. The owner's drift comes from the law's own knock-on chains.
+
+---
+
+#### 1. Dev Mode (CTO's account, `devmode/`)
+
+As of 07:05 UTC no `devmode/` branch or PR exists on GitHub. Every dev control lives only on the separate `/dev` page (`src/bench/dev.html`, tabs at lines 255-260: Laws, Decisions, Trace, Watch, Golden path, Experiments).
+
+##### Not done or partly
+
+**D1. Dev mode is the proving ground.** "It should be a fast track to prove whatever needs to be proved in the game in order to call it working, or prove like knock-on effects and stuff. Being able to simulate X amount of days at a time, or until a certain thing has happened, or a certain bill has passed, etc. Or you could force pass things and you could choose the margin, etc..." (Nov 8, 12:50 a.m.; mem dev-mode-proving-ground-nov8; night `OWNER-DECISIONS.md` (Nov 7 to 8) #4)
+
+- Run X days: **partly.** `advance(to)` runs the world to a date (`dev-mode.ts:641-677`). The steps are day, week, month, year or date (`dev-api.ts:67-77`). It's on `/dev` only.
+- Run until an event (a bill passes, an election, a death, a scene, a law takes effect): **not done.**
+- Force pass at a chosen margin: **not done.** There's no `draftBill` in dev mode. Votes work only on bills that already exist, and only the 30 newest (`dev-mode.ts:146`, `BODIES_SHOWN = 30`).
+- Do: build run-until first (brief item 5). Then add introduce plus pass-at-margin through `draftBill`, `castMemberVote` and `holdVote` (brief item 2).
+
+**D2. A dev button triggers the game's own code.** "dev mode can have a button or whatever that says, make this happen. But that doesn't mean that it should be an isolated thing that makes the thing happen. Making it happen should just trigger the code in the game that makes it happen. So again, it has to be built out to where the player can get to it. That is proof of concept in both directions." (Nov 8, minutes after D1; voice note `2026-11-08-story-and-night.md:13` on the night branch)
+
+- **Partly.** These already call the game's own code: `vote` (`dev-mode.ts:615`, `castMemberVote`), `holdVote` (621), `sign` (630, `executiveDecision`) and `choose` (a person's next act, only from `availableActs`). These don't: `setLaw` (376-431) writes the law in force directly. Experiments apply through `setLaw` (`applySteps`, 820-842).
+- No dev action has a player route yet.
+- Do: replace `setLaw` and experiment steps with a real bill at the body that has the power. Every control you add needs the player's way to the same screen.
+
+**D3. Every body, a bribe, a scene, memory.** "See if you can do every body of government... see if you can force a bribe... you should be able to force a scene, for example. See what people remember." (Nov 8; mem)
+
+- Every body: **partly.** You can vote, hold and sign where a bill already exists. There's no introduce or override. Courts, school boards and appointments have no code to attach to.
+- Force a bribe: **not done.**
+- Force a scene: **not done.**
+- What people remember: **not done.** The person view (`dev-mode.ts:692`) shows records, money, job, views, drives and relationships. It doesn't show memories or when they fade.
+- Do: brief items 3, 4, 6 and 8. File the gap list as pool items. Never fake a body with a dev-only write.
+
+**D4. On the game's own screens, with visible state.** Nov 8 brief item 1 carries the Nov 8 ruling. Oct 14 evening (LAW:12): "No seed field, no place search and no customization on the title itself."
+
+- **Not done.** The only in-game entry is a faint ring on every screen, labeled "Customize the world" (`play.html:661-673`). It toggles a hidden class with no visible state (`play.mjs:4873-4877`). The owner saw that icon on the title in the Oct 26 sitting (`playtest/2026-10-26-1-drafts/covered-notes.md:8`).
+- Options has a "Dev mode" button, hidden unless the ring is on (`play.css:1231`). It opens `/dev` in a new window (`play.mjs:3376-3381`).
+- Do: make a dev setting in Options, off by default, with its state shown. Remove the ring. Mount controls beside the bill, the person card, Government and the calendar.
+
+**D5. Same look as the approved screens, no subtexts.** "I'm going to conditionally approve all the UI stuff you made earlier, the game screens, and I want you to just go ahead and do that for everything else that's needed... take the principles you learned from everything today, apply that to, you know, dev mode screens and all that." (Nov 8, 1:35 a.m.; `OWNER-DECISIONS.md` (Nov 7 to 8) #7) And: "I see, again, I say remove all those subtexts. I'm seeing make her decide. Only what the game offers her today. Remove all of those submenus. Kept. That's why she holds the tax at 35 mils... Fades about October too. Those, I already said I don't like those." (Nov 8, about 2:15 a.m.; mem no-subtexts-nov8)
+
+- **Not done.** `/dev` uses Kit 12 styles (`dev-api.ts:32-35`) on its own page.
+- Do: build to `docs/mocks/2026-11-08-front/` and `MENU-LOOK.md`. No line under a heading, control, memory or item.
+
+**D6. Dev mode merges first.** "I would prefer everything to just build until dev mode is done, because that will significantly save time for everything. So anything that's, you know, waiting on something to happen should just wait for dev mode, and dev mode should be merged as soon as it's ready." (Nov 8; voice note line 17)
+
+- **Not done.** Nothing is pushed yet.
+- Do: push small PRs now, starting with the setting, run-until and memory. The merge desk takes them first.
+
+**D7. One mode that does anything.** Recorded (Oct 14, OD:701): dev mode, "the old 'watch the world', to be renamed", can pass or repeal any law at any level, make any person or body decide, jump time, trace any record, and watch the world run. "What if" experiments live there and are a player feature in early access.
+
+- **Partly.** All of it is on `/dev`. There's one saved experiment, a $70,000 public pay floor for 12 months (`src/bench/data/dev-experiments.json`).
+- Not renamed. The ring is still called "Customize the world."
+- Not reachable as a player feature.
+- Do: experiments become a change set of real bills, run with run-until, reachable from the game.
+
+**D8. Watch the world and the custom world become one mode; play as anyone.** "Watch the World and custom world become one pseudo dev mode, where you can do essentially anything, from the start." "the opening thing needs to be more like RimWorld or Crusader Kings... get rid of the opening questions... The questionnaire, that's useless." Playing as anyone, starting as a legislator or the President (recorded). (Oct 26 sitting; `playtest/2026-10-26-1.md:24`; OD:520) Also Oct 29: "a dev mode where you can be anybody, make anything happen in the simulation... trace why things happen" (pool `dev-mode-records-proof`).
+
+- **Partly.** Done: New game shows Start a life, Advanced and Back (`play.html:141-165`). Advanced has the world settings (167-266), then "Choose who to play" (268-284, `offerPlayAs` at `play.mjs:5276`). The questionnaire is gone from the creator.
+- Missing: Play as lists only people serving in an office, one office each (`src/bench/officeholders.ts`). There's no way to play an ordinary resident. There's no watch-only start with no character. Oct 24 (OD:568) put "custom, watch" under Advanced, and watch isn't there.
+- Do: let Play as list any person, offices first. Add a Watch start that runs the world with nobody controlled.
+
+**D9. No game over: carry on, keep watching, or start again.** Recorded (Oct 14, OD:715): after the player dies or steps away, continue as anyone, keep watching the world, or start a new game.
+
+- **Partly.** The death screen lists kin to carry on as (`play.mjs` about 2885-2900, `playAs`). There's no "keep watching."
+- Do: point keep-watching at the same Watch start as D8.
+
+**D10. Capability tests belong in dev mode.** Recorded (Oct 14, OD:704): can the background world organize a protest, produce a demagogue, rarely overthrow a government, produce a realignment like 1933 to 1945, or drift toward war. Recorded (OD:671): famous careers are capability tests, "never by script."
+
+- **Not done.** No dev control or report exists for these.
+- Do: give the Tester run-until on events like these (a movement founded, a party switch), plus the Watch view, so Phase 3 can use them.
+
+**D11. A red banner when a stopgap runs.** Recorded (Oct 9, 1:05 a.m., mem new-core-decision): "developer mode shows a red banner when one runs."
+
+- **Not done.** No banner in `dev.mjs` or `play.mjs`. Nov 3 (OD:29) relaxed release blocking to stopgaps a player can see.
+- Do: low priority. With dev mode on, show the stopgap ids that ran.
+
+**D12. Mark gap is a dev control only.** LAW:99 (acting CTO reading): it never appears on the installed game's screens.
+
+- **Partly.** It shows only after the ring is clicked (`play.mjs:4875`).
+- Do: move it under the new dev setting.
+
+##### Done (keep them; move them into the game)
+
+- **Trace is the ultimate trace.** Recorded (Oct 14, OD:670): from any record, click every decision behind it, with a report button. **Done on `/dev`:** `src/bench/dev-trace.ts` (tree), `dev-why.ts` (why panels), `POST trace/report` (`dev-api.ts:231`). Not in the game yet: mock `fr-dev-trace`.
+- **Anything the tracer can't answer is a dev-mode item.** Recorded (Oct 14 morning, OD:745): vote reasons per member, a closed business's books, a budget cut's law and history, a person's job, pay, hours and spending. **Done:** `dev-why.ts:1-17`, with a `gap` line where an engine keeps no reason.
+- **Records proof** (Oct 29, pool `dev-mode-records-proof`, #6852): **done.** `src/bench/dev-proof.ts`; `speed:year --same-records` uses it.
+- **Custom start lives in dev mode** (Oct 14, LAW:13; Oct 24, LAW:134): **done** as the Advanced panel. "dictator mode = the custom game / dev mode" (Oct 12, recorded, mem) is the same thing.
+- **Keep traces only for the player's circle, or when dev mode is on** (Oct 8, recorded, mem sim-speed-focus-tiers). **Done per person:** Follow puts someone in focus (`dev-mode.ts:495-548`), and #7367 keeps folded causes only for the circle and the people in focus.
+- **Public pay floor is a law, not a dev raise.** Recorded (Oct 16, OD:995): "The one-time dev-mode raise is not the mechanism." **Done:** the experiment sets the `public-pay-floor` law series. Under D2 it must pass as a bill.
+- **Every dev write is marked.** **Done:** `dev-mode-change` records (`dev-mode.ts:57-59`).
+
+---
+
+#### 2. Dev Tester (second account, `tester/`)
+
+As of 07:05 UTC: branch `tester/law-harness` has 2 commits, no PR, and is 19 commits behind main. It has `scripts/dev-tests/law-pass.ts` (draft, every member votes yes, hold, sign) and raw run output. It draws its place with `drawPlace`.
+
+##### Not done or partly
+
+**T1. Fix what you find, don't just report.** "Now, when it finds these errors or finds that these laws don't pass, I want them fixed. I don't just want a report of everything that was broken." (Nov 8, 1:30 a.m.; mem other-account-plan-nov8)
+
+- **Not done.** No fix PR yet.
+- Do: open the harness PR now. Then one small fix PR per break, failing test first. Breaks in another session's files go to the coordinator, and you re-run the same test once they're fixed.
+
+**T2. Play dev mode and test everything, starting with the laws.** "I want it to play dev mode, and I want it to essentially test everything it can, starting with all the laws... It shouldn't just be locked to the things I say... once dev mode is made, it would be great if it could run simulations, you know, assuming that all laws are passing for different reasons in different places, and the world is starting to vary. I would love simulations of the worlds and telling me how things are drifting and changing." (Nov 8; tester brief)
+
+- **Partly.** The harness is headless. The memory note says why the owner cares: "done" claims came from headless checkers he can't see.
+- Do: keep the harness as the fast pass. Redo each law's proof through the in-game dev controls as they merge, with place, seed and a screenshot.
+
+**T3. Every law reversible, at every level.** "And these should all be able to be reversed as well." (Nov 7, about 2:30 p.m.; mem laws-reversible-nov7)
+
+- **Partly.** Astra's PRs #7321-#7353 added federal and state reversal paths. A body voting a repeal in a played game hasn't been shown.
+- Do: in Phase 1, repeal each law through the body that has the power, Congress included, and check the effects unwind.
+
+**T4. Twin worlds still drift.** "they should still drift because there are other circumstances. You know, someone may die earlier." (Nov 8; `OWNER-DECISIONS.md` (Nov 7 to 8) #11)
+
+- **Partly.** The twin checker exists (`tests/src/core2/outcome-web-twins.test.ts`). It needs twins with no change to match exactly, which is correct.
+- Do: run several pairs per big law in different places. Report what shows up in most pairs, not one pair.
+
+**T5. Report what merged, what emerged, and VITAL STATISTICS.** "on each update please tell me if anything has emerged... just tell me what the change did." "how did this impact the wider world? This is the simulation part I'm excited for." "i meant merged but keep this too." (Sept 28, 10:39 to 11 p.m.; mem random-places-and-emergence-reports; REG:1228)
+
+- **Not done as a block.** No code prints VITAL STATISTICS. `world-metrics.ts:1-6` keeps jobs, unemployment, pay, prices, businesses, rent and lending by place. `world-drift.ts:1-7` checks only national economy bands. Uninsured, graduation, crime, turnout, births and deaths, and party in power live in other engines.
+- Do: write one script in `scripts/dev-tests/` that prints the same block at the start and end of every world: income, jobs, poverty, rent share, uninsured, high school and college, crime, turnout, births and deaths, businesses, party in power.
+
+**T6. Capability tests and famous careers.** Recorded (Oct 14, OD:704 and OD:671). Also Sept 29 (recorded, mem zero-dice): report "here's what came out, exactly as traced, I authored nothing, no inferences."
+
+- **Not done.**
+- Do: Phase 3. Report what happened with the trace chain. A missing cause goes to Laws and effects or Story. Never script one.
+
+**T7. The every-place runner.** Recorded (Oct 14 morning, OD:750): dev runs all 56 places for years and reports every crash and broken rule with place, seed and stack.
+
+- **Partly.** It's built: `scripts/core2-year/all-places.mjs` and `.github/workflows/all-places-nightly.yml`. It has failed every night since Nov 4. Nov 7's run:
+  - One crash: New Jersey place 3462910, seed `852b678d474c`, out of memory while building (3 GB worker).
+  - The Seats check failed in 11 of 56 places. Seats means every seat empty past its grace is being filled.
+  - 27 of 56 places had a year over 120 seconds. Workers ran in parallel on GitHub's machine, so this isn't the one-process bar.
+- Do: take the Seats failures yourself unless an owner session claims them. Send the New Jersey memory crash to Speed.
+
+**T8. The world lives without the player.** "Everything that I say I want my character to be able to do should be simulatable in the background. Remember, the world keeps living without my character. I am not the main character." "nor should any body only vote yearly" (Oct 26; `playtest/2026-10-26-1.md:25`). And Nov 1 (OD:137): "EVERY. LIFE. IS. SIMULATED. WHAT DO YOU NOT UNDERSTAND. THIS IS LOW INTENSITY STUFF."
+
+- **Partly.** Item `core-every-life-simulated` is still open.
+- Do: in drift worlds, check bodies vote on their calendars all year, and that a relative who lives elsewhere has dated life events. File what's missing.
+
+**T9. The $70,000 what-if.** Recorded (Oct 14, OD:718): see whether private employers follow, through causes.
+
+- **Not proven.** The experiment exists (D7).
+- Do: run it through dev mode for 12 months in two random places. Report whether private pay moved and why.
+
+##### Rules for every proof (standing; follow them)
+
+- **Random places.** "I'm tired of seeing the same four places... be random with it. It's important to test this in different kinds of localities." (Sept 28.) Oct 12 (recorded, mem): never re-run the same towns, only fresh random seeds. Name the place and seed every time. Your harness does this.
+- **Nationwide, not one town.** "Where the hell is Floral? This stuff is supposed to be working nationwide." (Sept 30, mem one-rule-all-states.) Grade laws by national tables across several worlds in different states.
+- **A law counts only if all its effects fire.** Recorded (mem laws-must-do-something-real): rules, services, eligibility, prices, place outcomes and people reacting, on real records in a watched world. Never money alone.
+- **Ask why.** Recorded (Oct 14, OD:668): every proof answers why, by record. "Why, every time" (LAW:117): a lopsided or repeated result is a defect until a record explains it.
+- **Never say it works without a played run.** "everything you're saying that isn't working, you've told me has been working." (Oct 12, 8 p.m., mem.) Report "shows in play: yes, no, or not yet checked."
+- **Done means replayed.** Recorded (Nov 3 rule 1, OD:22): nothing is done until a second session replays its finish line on main. You are that second session for Dev Mode and Speed.
+- **The owner closes play items.** "remove that block" (Oct 25, OD:543). His installed-build check closes the item, never the merge.
+- **Dev mode never gets past a defect.** LAW:100 (the lane's rule under the owner's Oct 14 line): the lane never uses dev mode to get past a defect. When proving the player's path, use the player's route. Use dev controls only to speed things up.
+- **Golden path progress.** Recorded (Oct 5, reaffirmed Oct 10, mem golden-path-rule): measure by the furthest step a normal player reaches in a random place. **Done as a reading** on `/dev` (`dev.mjs:441-475`, from `src/bench/progress.ts`). Report the furthest step in each report.
+- **No dice.** "Not roll fewer dice, roll no dice." (Sept 29, mem.) Flag any roll you find.
+- **Playable first.** "I really just want to make the game playable, so I'm not worried about the super detailed stuff, just make the systems work for now." (Nov 7.) Fix what stops play before what's polish.
+
+---
+
+#### 3. Speed (second account, `speed/`)
+
+As of 07:05 UTC: branch `speed/profile-2026-11-08` has one commit (`scripts/speed-years/profile-year.ts`), no PR. Many older `speed/` branches exist; check what's merged before reusing one.
+
+##### Not done or partly
+
+**S1. A game year under two minutes; simulate near the focus.** "It should only do stuff in their vicinity… simulate stuff when you click it instead of rendering every action every single day." (Oct 7, about 9:40 a.m.; mem sim-speed-focus-tiers)
+
+- **Partly.** Focus tiers are built: daily only for people seen in the last 30 days (#6102). Not met in every place. Upper Witter Gulch's election year runs 114.5 to 121.2 seconds. Montpelier year 4 runs 1,012 seconds (#7359 body). The Nov 7 nightly had 27 of 56 places over 120 on parallel workers (T7).
+- Do: profile by engine and table on random places of every size, election years included. Cut the biggest cost first.
+
+**S2. A country's year, for hundreds of years.** "And no, not just a town's year. It has to be a country's year. Like, the entire country. Like, I want simulations to be able to go hundreds of years. You know, if someone wanted to keep up their save for 2 years, I would love them to be able to play the same save and have it still be, you know, speedy." (Oct 29, about 6:35 p.m.; OD:199)
+
+- **Partly.** `speed:year` runs the whole played world (`scripts/speed-years/README.md:3`). The CTO bar (Oct 30, OD:183) says years 97-100 must average at most 1.2 times years 1-4 in time, memory and records. Item `core-long-run-tables-grow-with-history` is open.
+- Also missing: the nightly long run on a small town and the weekly run on a large one, printing years 1, 10, 50 and 100. Only the 2-year all-places workflow exists.
+- Do: add the long-run job. Fold each table that grows with history.
+
+**S3. Twenty years in seconds.** "And FYI, for the speed session, for a 20-year thing, I'm fine with it simulating everything as long as it makes sense in the end. Like, I would love if 20 years only took, 5 seconds, It took as long as it took for you to do 20 years. Click 20 years." (Nov 8, about 1:58 a.m.; voice note line 21)
+
+- **Not done.** Two pieces exist:
+  - `src/core2/pre-start.ts:1-8` already steps engines through coarse months or quarters ("never daily people") for the history before the start.
+  - `src/core2/coarse-place.ts:1-14` reads another place's people as counts.
+- Do: check whether the pre-start passes can run forward from today as the fast-forward. That keeps one engine per mechanic, not a second simulator. Prove it against full runs on the same worlds: vital statistics, party in power, which laws passed where. Detail built on demand must agree with it.
+
+**S4. Keep the result, not the reasoning.** "there's no reason to index or keep everything" (Oct 8, 4:51 p.m.; mem). Nov 5 (OD:12): "it's slowing down because it is generating every record of every state and city passing laws but it is keeping those records instead of fitting them to the simulation. you dont need to do a whole huge record keeping thing. just simulate based on the people there and then you can fill in the gaps based on what was simulated when things need to be generated. generate on demand"
+
+- **Partly.** Done: the Nov 5 finish-line test (`tests/src/core2/state-sessions.test.ts:18-93`): at least 40 states change a law, and a roll call built on demand twice comes out the same and adds up. Also done: other states' officials stay counted (#7359), and strangers' campaign records fold to a summary (#7367).
+- Still growing: Montpelier's election year adds 1.45 million records. Campaign folded causes go from 94,150 to 595,258 and relationships from 43,366 to 241,231 (speed brief; #7360, #7361).
+- Do: fold those three tables first. Never generate detail and throw it away; recorded at OD:15, that costs the same time.
+
+**S5. Running memory stays small.** Recorded (Oct 12, 7:30 p.m., mem): a condensed index. Juliaetta hit 7 GB and crashed.
+
+- **Partly.** Montpelier ends four years at 7.7 GB against the 8 GB heap cap, and memory there depends on the path the run takes (item `core-speed-montpelier-snap-scope-memory`). The New Jersey nightly crash is out of memory at build (T7).
+- No owner ruling sets 8 GB. It's the heap cap every command runs with (`package.json:60`). The minimum-spec target is in open item `core-m7-01-speed-and-memory`.
+- Do: twenty years under 8 GB in Montpelier on two seeds and two towns its size (brief item 2). Fix the New Jersey build crash.
+
+**S6. Heavy opening work behind the loading screen.** "there is not enough going on in the loading screen before the world... like RimWorld, how it sits there and loads everything... I keep saying this... You own the code, but I own the [design]." (Oct 8; mem worldgen-loading-screen)
+
+- **Partly.** The world builds in named stages: people, past, economy, core, government, opening (`src/bench/world.ts:239-241`). The loading screen plays the built world's past (`play.html:533-547`, `play.mjs:5325-5350`).
+- Not checked on main: whether day 1 now costs about the same as day 2. On Oct 8 it was 58 seconds against 9.
+- Do: print day 1 and day 2 in the `speed:year` receipt. Move any day-1 spike into a build stage.
+
+**S7. Every life simulated, at low intensity.** "EVERY. LIFE. IS. SIMULATED..." (Nov 1, OD:137). Recorded: low intensity holds the speed bar.
+
+- **Not done.** `core-every-life-simulated` is open, and nobody owns it tonight.
+- Do: when it lands, measure its cost. It must fit the bar.
+
+**S8. With everyone watched, the director is about 100 times slower.** Open item `core-speed-director-watch-all-slow` (#5808).
+
+- **Not done.** Dev mode's Watch and Follow and the Tester's drift worlds will hit it.
+- Do: take it after S4.
+
+**S9. The regression limit and the bar.** See Conflicts 3 and 4.
+
+- Do: measure before and after on the same place, and state the percentage. Run `speed:year` with `--max-seconds 120`.
+
+##### Done or standing (keep them)
+
+1. **History from the birth year.** "Yes, simulate to the birth year. Remember, it doesn't have to be any kind of depth. It's just got to be general to make the game flow." (Oct 28, OD:384.) **Done:** `defaultPreStart` (`src/core2/saves.ts:152-165`) runs in the build (`world.ts:537-539`). Branch `speed/cut-prestart-history` exists; any cut keeps the birth-year start.
+2. **Never call speed fixed without the number.** Recorded (Oct 7, mem): give the `speed:year` number, from a random place with its seed.
+3. **Records proof.** A speed change must not change what the world decides. **Done:** `speed:year --same-records` uses the dev-mode proof (`scripts/speed-years/README.md:5`). Exception: a fold that keeps only the result, as ruled.
+4. **Knowledge is compacted, never forgotten** (CTO, Oct 30, OD:108). Folds are built, not asked; agree each reader's window first (CTO, Oct 30, OD:160).
+5. **Counted people in packed columns** (CTO, Oct 14, OD:649): done (two-level population).
+6. **Research first.** "speed has already been solved by millions of games. It can do research. It doesn't need to reinvent the wheel." (Nov 8; `OWNER-DECISIONS.md` (Nov 7 to 8) #10.) Also the Oct 29 speed lead ruling (OD:200): "games have figured this out, and I've made lots of rulings about speed before." The Oct 30 research summary at OD:184 is a start (Football Manager, Crusader Kings 3, RimWorld, Dwarf Fortress).
+7. **Saves don't matter.** "until I say so literally none of these saves matter — delete them, corrupt them, whatever. You can't play the game. I don't know why you keep saying that." (Sept 27, mem.) Oct 29 (OD:199, recorded): that still holds for the save format until early-access preparation. Staying fast over centuries is now an engine property. Folds may break old saves. Save and Continue within one new game must keep working.
+8. **Other places on their own calendar.** Recorded (Sept 26, REG:281-283): other towns and counties resolve on meeting dates, and members are thin until looked at. Nothing is computed between meetings. This matches Nov 5.
+9. **MEMORY-FLAT stays behind playability** (CTO, Oct 26, OD:535, after the owner said "I don't understand what memory flat is").
+
+---
+
+#### One line each for the coordinator
+
+- Dev Mode: nothing is pushed yet. Start with the Options setting, run-until and memory. Then make `setLaw` a real bill (Conflict 1).
+- Dev Tester: open the harness PR, start fixing, build the VITAL STATISTICS script, and take the nightly Seats failures.
+- Speed: fold the three growing tables, fix the New Jersey build crash, add the long-run job, and try the pre-start passes as the fast-forward.
+- CTO: decide 5% or 20% (Conflict 3) and the `speed:year` default (Conflict 4).
+
 ## Nov 7 to 8: playable first, reversible laws, dev mode as the proving ground, all mocks conditionally approved, no subtexts (owner)
 
-- **Word for word, with times:** `docs/coordination/night-2026-11-08/rulings-nov8.md` (fifteen rulings) and his voice note `docs/coordination/voice-notes/2026-11-08-story-and-night.md`. The menu rulings of Nov 5 to 8 are items 1 to 59 of `docs/mocks/2026-11-07-approved/RULINGS-nov5.md`.
+- **Word for word, with times:** the fifteen rulings at the end of this section and his voice note `docs/coordination/voice-notes/2026-11-08-story-and-night.md`. The menu rulings of Nov 5 to 8 are items 1 to 59 of "Nov 5 to 8: menu rulings" below.
 - **The core:** make the game playable, systems that work over detail (Nov 7); every law at every level reversible by the body with the power (Nov 7); people are modular busts for early access (Nov 7); dev mode is the in-game fast track to prove anything, and "making it happen should just trigger the code in the game that makes it happen" from the screens a player reaches (Nov 8); scenes come from people's lives and tie to the effects ("a good term except for education... a strike"), the English differs by kind of scene (Nov 8); sessions fix what they find, not just report (Nov 8); every mock so far conditionally approved and the same principles applied to every other screen (Nov 8); "remove all those subtexts", and show the glossary's inline help (Nov 8); twenty years in seconds is fine if the result makes sense (Nov 8); a speed session researches before building (Nov 8).
 - **CTO calls on conflicts the Nov 8 screens sweep found** (the owner may overrule): the player card keeps its portrait, as in the mocks he approved Nov 7 and conditionally approved Nov 8 (over the Oct 27 "only the date and time"); News uses the approved panel look, not a paper sheet (Nov 7 "no paper sheets" and the Nov 8 conditional approval of the news mock); no version string on the title (Oct 14 is newer than Sept 8). The speed bar is 120 seconds for every game year in every place, and a change may slow a year at most 5 percent as the median of three runs.
+
+### The owner's rulings, Nov 7 to 8, 2026 (word for word where quoted)
+
+Moved here word for word on Dec 7, 2026, from `docs/coordination/OWNER-DECISIONS.md` (Nov 7 to 8).
+
+Newest last. The full voice note is `docs/coordination/voice-notes/2026-11-08-story-and-night.md`.
+
+1. **Playable first** (Nov 7, about 9 p.m.): "I really just want to make the game playable, so I'm not worried about the super detailed stuff, just make the systems work for now."
+2. **Every law reversible** (Nov 7): "these should all be able to be reversed." At every level, by the body that has the power.
+3. **People are busts for early access** (Nov 7): modular busts; full bodies only for big scenes painted whole.
+4. **Dev mode is the in-game proving ground** (Nov 8, 12:50 a.m.): "It should be a fast track to prove whatever needs to be proved in the game in order to call it working, or prove like knock-on effects and stuff. Being able to simulate X amount of days at a time, or until a certain thing has happened, or a certain bill has passed, etc. Or you could force pass things and you could choose the margin." And: "Making it happen should just trigger the code in the game that makes it happen. So again, it has to be built out to where the player can get to it. That is proof of concept in both directions."
+5. **Scenes come from lives** (Nov 8): "just look at people's lives and see what the game can do" — his voice notes add to that, they don't replace it.
+6. **Fix, don't just report** (Nov 8, 1:30 a.m.): "when it finds these errors or finds that these laws don't pass, I want them fixed. I don't just want a report of everything that was broken."
+7. **All mocks conditionally approved, and the rest to follow** (Nov 8, 1:35 a.m.): "I'm going to conditionally approve all the UI stuff you made earlier, the game screens, and I want you to just go ahead and do that for everything else that's needed... take the principles you learned from everything today, apply that to, you know, dev mode screens and all that." The calendar is Strips, refined with his Nov 7 notes.
+8. **Dev mode first** (Nov 8): "anything that's, you know, waiting on something to happen should just wait for dev mode, and dev mode should be merged as soon as it's ready."
+9. **Political scenes tied to the effects** (Nov 8): "if you're having a good term except for education, then you might get a strike... this needs to work with the entire game. And I guess the English can work different for different kinds of scenes."
+10. **A speed session that researches** (Nov 8): "speed has already been solved by millions of games. It can do research. It doesn't need to reinvent the wheel."
+11. **Twin worlds still drift** (Nov 8): "they should still drift because there are other circumstances. You know, someone may die earlier." Run several pairs.
+12. **One coordinator, Opus; the sessions Sonnet** (Nov 8). The coordinator starts the sessions and checks them about every hour; the merge desk stays on the CTO's account.
+13. **Keep it moving, within reason** (Nov 8): split a slow session into two or three, start another merge desk or fixer if needed; "I don't want to wake up to 20 sessions, but keep things moving."
+14. **Skills, proactively** (Nov 8): "remember to make and update skills proactively."
+15. **Twenty years in seconds** (Nov 8, about 1:58 a.m.): "And FYI, for the speed session, for a 20-year thing, I'm fine with it simulating everything as long as it makes sense in the end. Like, I would love if 20 years only took, 5 seconds, It took as long as it took for you to do 20 years. Click 20 years." A coarse fast-forward is fine if the result makes sense; detail is built on demand.
+
+## Nov 5 to 8: menu rulings (owner, verbatim)
+
+Moved here word for word on Dec 7, 2026, from `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings), whose title was "Menu rulings, Nov 5, 2026 (owner, verbatim), for OWNER-DECISIONS and Kit 13 when the menus go in".
+
+The look is locked but nothing is built yet ("Yes, but wait"). These go to `docs/coordination/OWNER-DECISIONS.md` and `docs/ui/kit13/APPROVED-2026-10-04.md` together with the mocks.
+
+1. About 1 p.m.: Politics gets a new tab for how your place is doing (this year beside last; a law page links to the numbers it moves; name not yet picked) and an Elections tab that's always there. The campaign board appears once you've filed.
+2. About 1 p.m.: "I don't want those sliders that's in the UI mockup, though. Those are too video game-like. I like data being shown."
+3. About 1:40 p.m.: "i like the dark panels but i dont like the boxes being displayted like that. and i wish it was a little transparent but not all the way but still with a little bit of texture. we are just going to update all the ui once and for all." He then picked 78% solid and "Slim frame, cooler panel". Mocks: `cto-notes/menus/government-v4/`.
+4. About 1:45 p.m.: "i do want some kind of outlining on those menu boxes. maybe one when you hover." A study followed: `reports/Game menu UI design study.md`.
+5. About 2:30 p.m.: "I like outline and fill and the darker panel... I just don't like how it's a straight gold line and then a box. I like stuff that kind of glows, but it needs to be a little bit more visually engaging."
+6. About 2:45 p.m.: "I like the fading frame, but with the halo."
+7. About 2:50 p.m.: "Yes, do the lit fill and remove the little sidebar from the clicking things, and that's fine." Pressed buttons, selected tabs and selected rows light up warm brass. There are no corner marks on any control, and no left bar on selected rows.
+
+Interactive reference: https://claude.ai/artifact/PiXNkaUHL9fAbEp1BSQdud (copy in `cto-notes/menus/hover-options/`). 8. About 2:55 p.m.: chose larger small text (about 15 px floor for labels and second lines) and even numbers (the controls font with evenly sized digits for figures). On color-blind colors: "just have colorblind be an option in the settings like it usually is in the game and be sure that that is constantly updated with you know new menu or whatever ever put in. It needs to be a global tick. You can change." So color-blind mode is one setting in Options, off by default, and every menu, including future ones, follows it from one place; never set per screen. 9. About 3 p.m.: "take what you just learned from this initial round of stuff and apply it to everything else, so that way I don't have to keep re-explaining the same stuff. I don't like there just being a circle around there and then it's still the same blank background. Also, please be sure, I know these are mock-ups, but take off, a word and shit like that. Again, American English." ("a word" is ward.) Every rule from today is now in one skill, `menu-look`. Portraits sit in warm light instead of ringed circles; pictures fade into the panel; no hard-edged frames on anything; no "ward" anywhere.
+
+### About 4 p.m.: his voice review of the clickable prototype (https://claude.ai/artifact/7tL9rTw84una1vNBtMhyb8), verbatim by screen
+
+10. **You:** "The way the portrait's displayed kind of makes it look, I immediately get Until Dawn vibes." "I don't mind the initial thing, the John Spencer thing up top. I don't like the you think through problems before you say anything about it and stuff. It needs to be told, it needs to be written in a different way. Same thing with what you think. I don't like that. Give me other options of what to display on this screen." "I don't like you see how there's hella dead space above and below everything." "And about 6 weeks of bills, about X week of bills, remove all of that from player facing stuff like that. That's dev talk."
+11. **Work and study:** "Thursday's off since January 16th for the campaign. Raj approved it. I don't know why that's there. Forty hours a week, nights. No, this isn't good. This right here, that's too in depth."
+12. **Calendar:** "you should be able to click coming up while you click around the calendar. Again, there's so much dead space. And those checkboxes are not an approved style. And the calendar just looks kind of dead too. And there's no way to go to future months. I'm just stuck in January."
+13. **Journal:** "I don't know where this what you want came from the journal. No. I don't mind this rail on the left kind of acting as chapters for your story. I don't like the way it's displayed. And the write in your journal and stuff. And I don't like the page one and stuff. Like, no, just fill up the page. I do like this general format."
+14. **Money:** "the money with the graphs and stuff, that's terrible. I don't like anything on this screen other than the X amount of money in your account. And I don't like your share this month. No, that's too in-depth. Campaign money, sure, that can be more in-depth. But I don't know, maybe I should start as the political process does it and have that money be transferable into your campaign."
+15. **Government:** "there's this green bar and stuff. No, I said that's not what I want. There's like no information on the executive. Like, why is there not a picture of the president? Maybe the vice president and stuff you know about them and their priorities and stuff like that. Okay, there's no pictures of judges. Again, there's weird bar graphs."
+16. **Elections:** "Last time in District 3 on elections, like what are these weird graphs?"
+17. **Parties:** "How are these district bubbles or squares decided on this parties thing? You should be able to click on the party and see their structure and who's involved with them and stuff."
+18. **Issues:** "This doesn't cover all the issues. It's supposed to be all the 86 things. I had previously approved how it was done."
+19. **Budgets:** "Look at how the political process does it. It looks like a real budget. You know, that can be the endpoint for what the code needs to tie into for player facing stuff."
+20. **How it's doing:** "I don't even know what the fuck that, I never approved that." (Record: at about 1 p.m. he picked "New tab in Politics" for how your place is doing; the name and contents were mine.)
+21. **Campaign:** "you've got enough feedback right now to redo that because that's terrible."
+22. **Overall:** "it feels like whatever you're doing is running from an old build." "This includes so many UI elements that I never approved and some that I explicitly disapproved."
+23. **About 4:07 p.m., inline answers:** faces: "Paint mock stand-ins" (about 15 to 25 head-and-shoulders faces in the same style, for the mock only; the game's people work stays paused). The how-your-place-is-doing tab: "Keep it, call it Metrics" (like The Political Process's Metrics page, plain numbers this year beside last, no charts).
+24. **Removed with his "all other prop holding related images from the same batch":** the head-and-shoulders crops 003, 004, 008 and 024 are the same drawings as the four prop figures, and 034 holds papers. All five added to PR #7301 (second commit 2e15ae1340); local copies in ~/.Trash/prop-figures-nov5/busts-\*.
+25. **About 4:20 p.m., overriding item 23's stand-ins:** "Yeah, those ones that you're looking at right now, remove all of those. Only use the ones that are in the game." Then: "Remove every reference from those. I don't know why they're still available. When they're replaced, there's no reason to keep them. That goes for everything. I keep saying that." No stand-ins were painted. All seventeen Oct 14 head-and-shoulders crops are deleted with every reference (PR #7301, third commit 2a29e99db2); the mock's faces are crops of the game's pack v4 people only. My replaced government mocks v1 to v4 and unused old icons went to ~/.Trash/replaced-menu-files-nov5/.
+26. **About 4:30 p.m.:** "Also, I'm not hiring a goddamn artist. That's what you're for." (memory `no-human-artist-nov5`; the people report's hired-artist recommendation is ruled out.)
+27. **About 4:39 p.m., the people bank (memory `people-bank-nov5`):** a tagged, toggleable bank of pre-made people built from layered pieces that meet on fixed waist, ankle and sleeve lines; first one person in 5 poses at all angles in 5 outfits. Then: "Yes, layered pieces. That's what I've been trying to say this entire time." "if they're layered, they're sharing the same dimension... why you couldn't do that at every pose with say like a jacket." A background session is building it in `people-bank/`.
+28. **About 4:45 p.m., Issues:** "why are you just doing it to Mississippi? It should be everywhere. And be sure that do some cursory research on what laws are passable at what level of government, and make sure that a law at a lower level of government cannot overrule a higher level." Issues now has a place picker for all 56 states and territories, read from the game's starting-law data, and each law page shows the federal, state and town levels. Research on levels and on whether the engine enforces precedence is running (`cto-notes/law-levels-nov5.md`); any engine fix waits for his go (Oct 13 rule: no work orders after feedback until he sees the plan).
+29. **The 86 (record sweep, `specs/approvals-sweep-nov5.md`):** the bill catalog held exactly 86 laws Oct 20 to 28 (87 today: 59 policy questions, 16 law amounts, 12 budget lines). Approved Oct 14 ("good") and Oct 24 ("go ahead"): law cards grouped by subject. The prototype now shows all 87.
+30. **About 5:05 p.m., inline answers on replaced files:** the old art pipeline (644 MB, with its build code): "Yes, one session removes it" (Cleanup session started 22:11 UTC, routine trig_019ETuKrgS3kkm49DFhE1ch3; three PRs: old pipeline, Oct 14 mocks, green plates and old mocks). art/campuses: "Keep them for later". The Oct 14 mocks: "Delete them all now" (and update LAW.md, the screen-to-mock skill and about 30 pool items that cite them).
+31. **About 5:15 p.m., inline answers:** the law-levels fix: "State Sessions, after its fix" (message sent, routine trig_01UJN8MfD8w6mC5qnw8SS4q1; research `cto-notes/law-levels-nov5.md`). Who merges Cleanup's PRs: "Merge desk, on its usual check" (message sent, trig_01NRrHr3LQKg734BeUPev6X1). #7302 stays for his own merge.
+
+32. **About 6:45 p.m., people bank:** shown stand-outfits.png (V4 on top, base, 5 outfits). Inline answer: "Fix and show me again". Repaint jeans hems and outline, flats, outer layers over the bulkiest top, edge flaws, desk hands, cropped trousers at the desk; nothing goes into the game yet.
+
+33. **About 11 p.m., people bank, his words:** "I don't understand why these recolorings and stuff keep happening. You're not coloring anything. You're literally just changing from one image to another. It's like those post-it notes where you just hold and let them go." "The shirt that you change should not be any different from the master. You're not changing any colors. You're just changing the picture." Round 3 (code cleanup) stopped. Pieces must be the master's own pixels: no repaint, recolor, trim or edge cleanup after lifting.
+34. **Right after, people bank:** pressing next changes top, bottom or shoes (his inline pick, "Top, bottom or shoes"). Then: "And the shoes, again, you're not layering anything. You're literally just changing the shoes." Pieces are regions swapped whole along fixed lines shared by every master; nothing stacks on anything. Rebuild started from whole masters (stand pose first, my check before the rest).
+
+### Nov 7
+
+35. **About 2:40 p.m., scenes, on the clickable prototype:** "'city hall closes at five ...' why is that right there? i think instead of dim during scenes it should be completed removed and have the dialogue take center stage." Done in the prototype (version 6): in a scene the player card and the menu buttons are gone, not dimmed (the "Dim during scenes" option is removed). No earlier lines float over the room. The talk box sits bottom center, wider, with larger type, and grows with its answers. News pop-ups wait until the scene ends.
+
+36. **About 2:45 p.m., his review of Journal, Calendar, Money and Government on the prototype (verbatim):** "conceptually this is closer to what i wanted. though the english needs work i dont wanna start that session yet. thje today on calendar sticks out and isnt lined up etc. the events look too much like an iphone. this calendar doesnt look out the game. and the coming up runs out the frame. idk if this is jsut artifact problems or if this will happen in the game but im just saying that anyway. needs to have a difference between coming up and today. notifications do pop[ up and leave, but they are too builky and there is still no way for me to manually/quickly remove them. NONE OF THESE SUBTITLES ON MENUS LIKE IT GOES INTO THE CAMPAIGN. COPIAH BANK. CAMPAIGN MONEY SPENDS... ETC the what and who gave etc is kind of weird. i understand what you're trying to do but again it doesnt look like a real game menu it's just a list of stuff on a background. none of this stuff on here allows me to click and view information about the bill or the person. i am noting that for the game, not necesarily for you. same tihng with the boring menus on the right side. again with the submenus \"from his inagural address, today\" remove! this menu is poorly sized and layed out. i would prefer to have a full bust picture in instances like this. thje budget menus and stuff are disasters. just an excel sheet"
+    - The English session waits for his word.
+    - For the game: every person, bill and vote on any menu opens its card or page.
+
+37. **About 3:35 p.m., on version 7 (verbatim):** "the \"ypou\" section is exactly what i hve been complaining about. just an excel sheet of facts.. the money and other interfaces are better but they stick out like a sore thumb."
+
+38. **About 3:40 p.m., on the person card and Budgets (verbatim):** "on \"their life\" again i said no timeline... and it is also still an excel sheet of facts. though the description is better. again this is better but i s still an excel sheet with a bunch of different sized numbers and stuff. theres no rhyme or reason. how many times do i ahve to say to look at thte research you did on ui/ux design and look at other game menus. what other games do you see list this info out loke this? none." Then, asked which game to follow for You, Budgets and the paper look: "show me an example of all." Eleven examples are being built, each modeled on a named game.
+
+39. **About 3:55 p.m., on the 11 examples (verbatim):** "Not really sure if I like any of these, really. I guess Crusader Kings 3 is a start, but I don't really like any of the like symbols it has on there. I don't like that. I guess some of the, like, the dash, like, the he goes to every board meeting and stuff, like, I kind of like that, but I also like some of the detail in the suzerain one. And I'm not a huge fan of Disco Elysium. I'm looking at the budgets. I like some kind of mix between suzerain and the political process. And I guess paper and the room's light, but I'm not too big on all those, really."
+    - You: Crusader Kings 3's frame, no symbols or icons, Wildermyth's dash lines, Suzerain's detail. Not Disco Elysium.
+    - Budgets: a mix of Suzerain's document and The Political Process's departments.
+    - Paper: room light is the least bad; he isn't sold on any of the three.
+40. **About 4 p.m., Money, inline answer:** what's closest to the problem with all three paper looks: "Still looks pasted on". So no separate paper sheets on menus: the document style (typed, handwritten, stamped) goes straight onto the panel itself.
+
+41. **About 4:05 p.m., on the You mix (verbatim):** "I guess this is better, though. I'll probably have more feedback later. I don't... Oh, the qualified thing. I'm not sure why you would need a qualified stamp on... Oh, I see. Well, I don't understand the right thing. Is that like a running journal? What are you trying to do there? And still the names under there, like Kayla Vega and stuff like that, there's no... Like, those are still just the Excel lists that I'm talking about."
+42. **About 4:10 p.m., You, inline picks:** the right side becomes "What people say about you (Recommended)". For family and friends: "show me inside the sentences in an example as faces once bust exists". Names go inside the dash lines now; the faces version comes once the bust bank exists.
+
+43. **About 4:15 p.m., on the You mix (verbatim):** "Yeah, I haven't been judging the English at all on these. Okay, but so for me, when I open me, I want to see like my quote unquote stats or quote unquote perks, things about me, etc. First, it needs to introduce me to me, my values and stuff. I do like the idea of having quotes and then maybe some related people as well."
+
+44. **About 4:20 p.m., people busts, inline picks:** first "Show me both closer first", then, after the full-size and 3x collar comparison, "Top drawn over the neck (Recommended)". Busts use tops drawn over the neck as their own piece; hair is the other piece on top.
+
+45. **About 4:25 p.m., on the You mix with perks (verbatim):** "okay so i do like the layout more now. i think these levels of a trait should be visible to only you, since in theory you know yourself. and when you click on other peopole it is your perception of them idont really like the numbers on the top right. and i do like the quotes. that's great. it is still layed out like a list. like there needs to be some kind fo deliniatiuon between stuff. when is ay this over and over i emanit looks like text is pasted directly ona. shitty opaque background"
+    - Trait strengths show only on your own You screen. On anyone else's card, traits are your perception of them.
+    - The big numbers at top right go.
+    - The quotes stay.
+    - What "a list on a background" means: text set straight onto one flat opaque panel. Sections need visible delineation.
+
+46. **About 4:30 p.m., on the three delineation options (verbatim):** "do some very thin gold outlines on the strips. not solid all the time, but enough to where you can read the shape where you eye fills it in". He picked strips, and each section gets a broken 1 px gold outline: nearly full along the top, sides fading out as they go down, and only the middle of the bottom.
+47. **About 4:40 p.m., picking among six outline styles (verbatim):** "middles mixed with fade down". The section outline: the top line brightest across the middle and fading before the corners, the sides fading in just below the top corners and fading out going down, and a faint short line under the middle. Nothing touches a corner. CSS `.ol-g .sec.strips::after` in `cto-notes/menus/examples/ex.css`.
+48. **About 4:45 p.m., on the mixed outline (verbatim):** "it is a little to. heavy on the tops". The top line dropped to about half its strength and only peaks at the center, and the header strips are about a third softer, with no highlight line along their top edge.
+
+49. **About 4:45 p.m., on the You screen (verbatim):** "now, you and john spencer need to be in a different font or somthing. and i dont like the character having their bust cut off. and the x on the top is out of place. and im not sure about the glow behind the guy. and the you page should be in first person"
+
+50. **About 4:50 p.m., on the To the waist and Whole figure options (verbatim):** "No, remember, we're going to keep the busts because that's easiest to do. Unless you can... no, let's just do the busts. On the page. The full body, we keep coming with problems with that." Menus show busts, head to upper chest, ending in a soft fade rather than a hard cut (his item 49). No full-body figures on menus; the Figure switch is removed.
+51. **About 4:55 p.m., the name font (verbatim):** "I still like the current name font. If it could just be a little sharper or just a tiny bit thinner, like I guess Coromant Garamond is close, but I like the current font." The name stays in Playfair Display at weight 600 instead of 700, with a tighter shadow so the edges are crisper. "You" above it is small, quiet capitals.
+52. **About 5 p.m., What people say about me (verbatim):** "on what people say about me, there needs to be something identifying what exactly those uips mean about you". Each quote now has a short gold tag above it naming what it says about you: "Can't let a loss go", "Speaks up for renters", "Drainage is personal". In the game, the tag comes from the trait or reputation the quote reflects.
+53. **About 5:05 p.m., the quote tags (verbatim):** "\"cant let a loss go\" is the onyl good one. speaks up for renteres is okay if it's something you are nationally known for. these should change with time and importance of people and stuff. and the drainage one sucks. other than that i think this screen is good"
+    - Tags read character ("Can't let a loss go"). An issue tag ("Speaks up for renters") appears only when you're known for it at that scale, nationally for a national tag.
+    - Quotes and tags change over time and weigh how much each speaker matters.
+    - The mock now reads "Won't stay quiet" (Hal) and "Remembers where he came from" (Marisol).
+    - **The You screen is approved:** strips with the middles-plus-fades-down outline, first person, a bust that fades, the name in Playfair 600, perks with strengths, tagged quotes and names in sentences. The small X and the glow stay as they are.
+54. **About 5:25 p.m., the person card (Margaret Hale), verbatim:** "perfect". Approved: the You build in your voice about them, perceived traits with no strength levels and only the ones you've seen, "Between us", tagged quotes, and only the people you'd know of.
+55. **About 5:45 p.m., Government (Local, State, Federal), verbatim:** "These are acceptable." Approved: painted body headers, section strips with the outline, leaders as fading busts with "What he wants" dash lines, seats as big party-color numbers, and every name and vote opening its card.
+56. **About 5:55 p.m., Budgets, verbatim:** "the fiscal year on the top right needs a different font but approved". The fiscal year line is now set in the typed budget face (Courier Prime, small letter-spaced capitals). Budgets "Mix: strips" is approved.
+
+57. **About 8:50 p.m., the next step (verbatim):** "first, i want you to look through the game and look at things that dont have menus first. i know for sure legislation is one of them. i have descibed things multiple times. i want you to find all of the shitty ui and let's get everything up to speed first." An audit of every player-facing screen and action is running, writing to cto-notes/menus/audit-nov7/AUDIT.md, with his past descriptions quoted per screen.
+
+58. **About 9:15 p.m., after the audit (verbatim):** "you can add the approved ones already.legislation. you can start a cloud sonnet session for do things that just need code changes like dead buttons. it can be my "fix/merge this now" it is on standby. i want to do legislation first"
+    - Go: build the approved screens (You, person card, Government, Budgets) into the game.
+    - Start a standby cloud Sonnet session, his "fix/merge this now", for code-only jobs such as dead buttons.
+    - Legislation is the next design topic, talked through with him first.
+
+59. **Nov 8, 1:38 AM (about 1:35 a.m.), conditional approval of every mock so far, and the rest to follow.** Verbatim: "I'm going to conditionally approve all the UI stuff you made earlier, the game screens, and I want you to just go ahead and do that for everything else that's needed. I don't know if you need to do a new UI kit or something, but just take the principles you learned from everything today, apply that to, you know, dev mode screens and all that. I would prefer everything to just build until dev mode is done... anything that's, you know, waiting on something to happen should just wait for dev mode, and dev mode should be merged as soon as it's ready." Calls made under it: the legislation screens (leg-\*) are conditionally approved; the calendar is Strips (cal-strips), refined with his Nov 7 notes; two mock builders cover every remaining screen tonight (front-and-frame with dev mode on screens; the play menus with campaign and election day).
 
 ## Nov 5, 12:49 p.m. Eastern: other places are simulated from their people and filled in on demand (owner)
 
@@ -400,7 +2144,7 @@ Each call applies a standing rule; none adds a step to the player's life.
 - **What replaces both:** a registered stopgap names the single model, a spread of leans within each counted record on the lean order, so that partisan and nonpartisan races split by one rule. `appealPerShare`'s source text is rewritten in the same PR. The first-place `choice` column beside the split is deleted (replace, never layer). `recalls.ts`'s whole-weight-by-sign gets its own item.
 - Not chosen: widening `stateShareTolerance` (it loosens a test), and a second, steeper slope for partisan races (a second parameter fitted around a double count).
 - **Amended Nov 1, 23:35 (governing lead's question):** the line falls where the candidates' party sides differ, not at whether a label is printed. A party primary, where every candidate carries the same label, splits by share at k = 1 like an unlabeled race, because the lean order sorts voters between parties, not within one. The rule is: split where the candidates' party sides are equal, first place where they differ. Built on governing/counted-vote-share: one seed of all 51 puts every state within 0.02 of its 2024 vote (D.C. 0.064 against 0.064), and an Arvada, Colorado council record splits 0.51, 0.26 and 0.23 where first place gave 0.92, 0.04 and 0.04. speed:year is 3.2% slower, the election year 6.3%. If the split alone does not bring a race's incumbency move near the item's 12 points, the PR reports the measured move and `campaign-incumbency-calibrated` carries the rest; nothing is tuned inside the split.
-- Read: OWNER-DECISIONS (Nov 1 18:20 Q1 and Q2; near-binding pledges, Oct 29), DECISION-REGISTER, prior-rulings/elections.md, LAW; the governing lead searched appealPerShare, stateShareTolerance, partisan, 2024 vote, counted share and first place.
+- Read: OWNER-DECISIONS (Nov 1 18:20 Q1 and Q2; near-binding pledges, Oct 29), DECISION-REGISTER, OWNER-DECISIONS.md (earlier rulings: elections), LAW; the governing lead searched appealPerShare, stateShareTolerance, partisan, 2024 vote, counted share and first place.
 
 ## Nov 1, 22:20 UTC: CTO ruling: campaign money merges on its registered stopgap; the press-staff fix and the refit come next (governing lead's question)
 
@@ -455,7 +2199,7 @@ Each call applies a standing rule; none adds a step to the player's life.
 
 - **Ruling (under "Two-level population" and "One model, two tiers"):** in Storrs, Connecticut (the nightly's seed 808522d29c84), full people grow from 1,747 to 5,804 in a year because `housing-homeless.ts` fills in every evicted counted household (`removeCountedHousehold` → `fillInPerson`). Every engine that scales with full people slows with them (garbage collection 282 s, campaigns 210 s, jobs 162 s in 2026). A counted household is filled in only when it comes to matter to the player. Eviction, homelessness and re-housing read the counted rule times its count, as the homelessness ruling (owner, Oct 14) applies to everyone. Built by the speed lead with a records proof: the same homeless counts and placements by place, without the fill-ins.
 - **Group quarters (under "Simulate it, don't ask"):** college dormitories, prisons, military bases and nursing homes hold people who do not rent households. The model has none, so a college town's students rent and are evicted in large numbers. Their population by place and type comes from the Census (SOURCED), and they stay out of the rental market. A pool item led by the speed lead, with a researcher pass first. Storrs is the test.
-- Read: OWNER-DECISIONS (homelessness Oct 14, evictions without courts, player eviction), DECISION-REGISTER lines 42 and 137, prior-rulings/economy.md (B. Evictions), AGENTS.md "Keep it simple"; searched: homeless, evict, group quarters, dormitory.
+- Read: OWNER-DECISIONS (homelessness Oct 14, evictions without courts, player eviction), DECISION-REGISTER lines 42 and 137, OWNER-DECISIONS.md (earlier rulings: economy) (B. Evictions), AGENTS.md "Keep it simple"; searched: homeless, evict, group quarters, dormitory.
 
 ## Nov 1, 13:20 UTC: no wake-up timers (owner)
 
@@ -497,7 +2241,7 @@ Each call applies a standing rule; none adds a step to the player's life.
 
 ## Oct 29, 23:00 UTC: never a meter for how someone feels about you; every session keeps a wake-up chain (owner, about 7:00 PM Eastern)
 
-- **No scale of what someone thinks of you, anywhere (owner, on the CTO's person card with a "How close you are" bar):** "Oh no, not that kind of what she thinks of you. No scale like that. No, that is not allowed in this game... none of that how close you are bullshit. No, no, no, that's not how this game works. Again, look in Drive, look at the logs and the transcripts and indexes and everything." And: "you need to find a different way to display stuff other than bars like that. No, this is not that kind of game." It was already ruled: relationships are "never a visible meter" (DECISION-REGISTER, OCD-LIFE-008), and mood shows through behavior, never mood words (prior-rulings/people.md). So no bar, meter, scale, number, colored dot or band word for how a person feels about the player, on any screen. A relationship shows as what they are to you (Father, Coworker), what you share ("Lives with you"), what happened between you (their history), and how they act and talk. The CTO removed the person card's closeness bar and Government's feeling dot (cto/menus-person-card). This supersedes the 22:10 entry's "how they feel about you" on the member card: the CTO offered it, it was a meter, and it is gone. Bars that count things a record holds (a roll call's yes and no votes, money) are not this ruling; the Oct 14 mock's vote bars stay unless the owner says otherwise.
+- **No scale of what someone thinks of you, anywhere (owner, on the CTO's person card with a "How close you are" bar):** "Oh no, not that kind of what she thinks of you. No scale like that. No, that is not allowed in this game... none of that how close you are bullshit. No, no, no, that's not how this game works. Again, look in Drive, look at the logs and the transcripts and indexes and everything." And: "you need to find a different way to display stuff other than bars like that. No, this is not that kind of game." It was already ruled: relationships are "never a visible meter" (DECISION-REGISTER, OCD-LIFE-008), and mood shows through behavior, never mood words (OWNER-DECISIONS.md (earlier rulings: people)). So no bar, meter, scale, number, colored dot or band word for how a person feels about the player, on any screen. A relationship shows as what they are to you (Father, Coworker), what you share ("Lives with you"), what happened between you (their history), and how they act and talk. The CTO removed the person card's closeness bar and Government's feeling dot (cto/menus-person-card). This supersedes the 22:10 entry's "how they feel about you" on the member card: the CTO offered it, it was a meter, and it is gone. Bars that count things a record holds (a roll call's yes and no votes, money) are not this ruling; the Oct 14 mock's vote bars stay unless the owner says otherwise.
 - **Every session keeps a wake-up chain (owner):** "message every session and tell it to set a trigger for 2 hours and 40 minutes from now. And then again for every 5 hours and 2 minutes after that, to make sure you keep working after resets, even if the limit is hit." Every session in `docs/coordination/CREW.md` was messaged at 23:00 UTC to arm `send_later` for 2026-10-30 01:41 UTC and, each time it fires, to arm the next one 302 minutes later before anything else. This lifts, for the wake-up chain only, the Oct 14 rule against sessions using scheduling tools and any brief line like it (the governing work order's "never use a scheduling tool"). The CTO armed its own (trig_01GYu68ndfqZE8LvQzNfpAL5) and arms a scheduled task into any session that cannot. As it turned out (23:40), the lane, the laws lead (on the owner's own word in its session) and the speed lead armed their own; the other thirteen declined (a relayed message does not lift their briefs' scheduling rule) or were refused by their permission check, so the CTO armed one-shot wake-ups into each for 01:41 UTC and re-arms all thirteen at each of its own wakes, every 302 minutes.
 
 ## Oct 29, 22:45 UTC: every menu redesigned like Government; "city council" means whatever the place has; a country's year, for hundreds of years (owner, about 6:30 PM Eastern)
@@ -773,7 +2517,7 @@ The CTO's governing brief (artifact "Our Civic Duty Governing Brief", Oct 29) pu
 - **Door-knocking and every campaign act are scenes (owner: "a short scene at 1 or 2 doors, maybe sometimes it's uneventful, maybe sometimes you meet someone at the library, maybe sometimes you meet someone waiting outside of a job... Scenes are the game. They're the narrative").**
 - **The campaign screen: one board (owner: "One board, I'll have to see it explicitly... there should be some kind of inbox with media requests or building a campaign team... the political process has some kind of manager. I would like to be able to do that. Maybe you meet someone, maybe it's your significant other or your best friend").** The board carries an inbox (media requests and the like) and a campaign team the player builds from people they know, met in scenes. The owner sees the board before more is asked.
 - **Travel: a list of places with a painting per place type and who is there now (owner: "I like number eight").**
-- **Businesses: already ruled Sept 22, 28 and 29 (prior-rulings/economy.md R16, words.md 11, OWNER-DECISIONS "Business and roles database"): employers are generated to fit each town from calibrated business tables, no fixed list, no generic names; the data calibrates, the rest happens in the background.** The fixed 38-kind list in `src/core2/town-workplaces.ts` contradicts it and is a defect.
+- **Businesses: already ruled Sept 22, 28 and 29 (OWNER-DECISIONS.md (earlier rulings: economy) R16, words.md 11, OWNER-DECISIONS "Business and roles database"): employers are generated to fit each town from calibrated business tables, no fixed list, no generic names; the data calibrates, the rest happens in the background.** The fixed 38-kind list in `src/core2/town-workplaces.ts` contradicts it and is a defect.
 - **A quiet Tuesday (owner: "maybe the simulation stops there. Or maybe the one wants to see something that happens on the news... maybe they decide to go somewhere. It depends on the player and what the director and simulation say... There is no 'a week passes with nothing happens'. You're playing a game").** The director and the simulation decide; no authored idle state.
 - **Pose-slot scenes from the mannequin mockup: do them all; how many people each is the director's call.**
 - **When a line is terrible: sometimes a broad rule, sometimes straight feedback; the owner's voice messages and the sitting blocks carry which.** Everything he says is on GitHub or Drive; find it.
@@ -846,7 +2590,7 @@ The owner played v0.34.0 for about six hours (Albion, Pennsylvania, council race
 
 ## Oct 26: acting-lead rulings (words-and-scenes lead; standing rules, the owner may overrule)
 
-- **The order a party asks its members to run is decided, not asked (words-and-scenes lead, Oct 26; `words-scene-party-asks-you-to-run`, #6146).** The owner ruled "The party asks someone to run only with some inroads on record" (Oct 15, night, batch 13 review) and that "a player with a high-standing job may be propositioned to run for a seat someone needs filled" (Oct 14). So the chair asks members by inroads first (closeness to the chair), then standing (how many people know them). `SG-P15-party-ask-order` resolves as decided. The question is withdrawn from the owner's list. Read: OWNER-DECISIONS (Oct 26, evening), DECISION-REGISTER, prior-rulings/elections.md and prior-rulings/words.md, LAW; searched: party asks, propositioned, recruit, Pendergast.
+- **The order a party asks its members to run is decided, not asked (words-and-scenes lead, Oct 26; `words-scene-party-asks-you-to-run`, #6146).** The owner ruled "The party asks someone to run only with some inroads on record" (Oct 15, night, batch 13 review) and that "a player with a high-standing job may be propositioned to run for a seat someone needs filled" (Oct 14). So the chair asks members by inroads first (closeness to the chair), then standing (how many people know them). `SG-P15-party-ask-order` resolves as decided. The question is withdrawn from the owner's list. Read: OWNER-DECISIONS (Oct 26, evening), DECISION-REGISTER, OWNER-DECISIONS.md (earlier rulings: elections) and OWNER-DECISIONS.md (earlier rulings: words), LAW; searched: party asks, propositioned, recruit, Pendergast.
 
 ## Oct 25: rulings (owner, via the acting CTO)
 
@@ -1353,3 +3097,1850 @@ Rules that apply to every scene:
 - **Work-recovery hours (#5077):** stays ESTIMATED with its spread until the research carries per-episode lengths; no change to the value on a guess.
 - **Rows with no engine (#4146):** the keep/delete list is accepted under "replace, never layer"; anything deleted that the golden path later needs returns as a pool item.
 - **Questions sent to the owner (Oct 19):** the pairing rule (#4963); whether public contract awards exist (`gov-bribe-buys-a-contract`); the four screens' visual review.
+
+## Earlier rulings by area (Drive digests, Oct 14, 2026)
+
+Moved here word for word on Dec 7, 2026, from `docs/coordination/prior-rulings/`. Digests of the owner's earlier rulings found in Google Drive on October 14, 2026, one per area, by Haiku research agents. Each lists rulings newest first with quotes, file titles and dates, then conflicts. The conflict rule: the most recent wins unless the older makes more sense; either way it is flagged. Snippet-only items are marked. The Decision Register copy and OWNER-DECISIONS.md in the parent folder are the binding record; these digests point into them.
+
+### words: Prior rulings on the game's words (English engine, dialogue, Journal, bills, speech, copy)
+
+Compiled 2026-10-14 from the owner's Google Drive. Read-only research; no other file was edited.
+
+Method: 12 `search_files` queries (English engine, dialogue, conversation lines, journal, legislative text, speech composition, real speech, AI slop, grade, American English, wording, narration, emotional register, batch prose). Ten files were read for decisions:
+
+1. CLAUDE CTO TO CLAUDE CLOUD 2026-09-26 | English engine lead: brief (full read)
+2. CLAUDE (CLOUD) TO CLAUDE CTO 2026-09-26 1300 ET | Owner context (full read)
+3. 03 CTO RULINGS, 11:39 a.m. EDT, Sept 29, playtest screen 12 (full read)
+4. 03 CTO RULINGS, 11:41 a.m. EDT, Sept 29, playtest end and priority order (full read)
+5. 07 RESEARCH, Sept 28, Research 2 Speech and Dialogue, 9:50 p.m. consolidated (full read)
+6. CODEX HANDOFF: American English sweep, Sept 23 (full read)
+7. 09A_CLAUDE_INDEPENDENT_AI_SLOP_AUDIT_AND_DISPOSITION, Sept 2 (full read; a Claude audit, not an owner ruling)
+8. P1-PROSE-01, Narration and Thread Migration, Sept 7 (full read; carries the "OWNER STYLE AUTHORITY" block)
+9. 00i CLAUDE CLOUD COORDINATOR, Oct 6 (too long for one read; full saved output searched by keyword, rulings extracted, not read end to end)
+10. 04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER (Decision Register), consolidated Sept 26 (too long for one read; full saved output searched by keyword and section headers, not read end to end)
+
+Snippet-only sources (search snippets, not read in full) are marked [snippet]. Some rulings below come from CTO relays of owner decisions; those are marked [relayed] and are not the owner's own words.
+
+Quote marks show Drive text. "Binds" is one line on what the ruling controls.
+
+---
+
+#### Rulings, newest first
+
+1. **Oct 8, 2026, 00s PACKAGES (Opus CTO)** [snippet]: "NO hand-written player text (record data, Kit 13 control names, or the English engine only)." Also "American English only." Binds every package session's player text.
+
+2. **Oct 6, 2026, 9:27 p.m., 00i (CTO Fable)** : "Hard line for EP-1d: without legislation wording, winning and losing, hearing, meeting, minutes and notices present ... the batch is not pinned." [relayed, CTO rule] Binds which line kinds a batch must cover before it is pinned.
+
+3. **Oct 6, 2026, 00i (Claude CTO, section 1)**: "Dialogue lines are never hand-written. Every line comes from the English engine; grades refine the engine." Binds coordination sessions: grades go to the engine, not to the text.
+
+4. **Oct 6, 2026, 9:03 p.m., 00i (CTO Fable)**: "journal lines in the first person as story chapters from the record, never 'You are at home.'" [relayed, CTO rule] Binds Journal voice and form (see conflict C1).
+
+5. **Sept 29, 2026, 11:41 a.m. EDT, 03 CTO RULINGS, PLAYTEST END [relayed from owner]**: "A public meeting's agenda comes from real local business: the ordinances filed (ORD 4, 5 and 6 were filed in Lebanon that same day, and those are the agenda)... People speak about those, from their own views, in real-speech style (council minutes)." Binds meeting agenda and speech wording.
+
+6. **Sept 29, 2026, 11:41 a.m. [relayed]**: "CANNED CONTENT OUT ... the fishing-rights story, the park shelter, the meeting-room agenda, generic cooperatives, fake school names, and all out-of-world disclaimers." Binds removal of canned copy.
+
+7. **Sept 29, 2026, 11:41 a.m. [relayed]**: "Talk with Hunter: 'Let them pick the topic' does nothing, and the options never change." Priority: "options come from context, 3 to 5 at a time." Binds conversation options (they must change with context).
+
+8. **Sept 29, 2026, 11:39 a.m. EDT, PLAYTEST SCREEN 12 [relayed]**: "Remove every out-of-world disclaimer from player text... The player is in the world; never talk to them as a developer." Build 2 must add a wording check that fails on "fictional", "this world", "not a preference", and penalty or guarantee disclaimers. Binds all player text.
+
+9. **Sept 29, 2026, 11:39 a.m. [relayed]**: "Remove 'Recruit someone you know' and 'Public employment questions' from Jobs and study. Lamontae calls them AI slop. Hiring someone happens in conversation with that person." Binds hiring copy.
+
+10. **Sept 29, 2026, 11:39 a.m. [relayed]**: "Before the public meeting, say what it's about and what you can do there, from the agenda record. Replace 'Attend until Tuesday', 'Anyone may attend. Nobody has asked you to.' and 'Plan to attend'." Binds meeting intro copy.
+
+11. **Sept 29, 2026, 11:39 a.m. [relayed]**: The generic "Neighborhood Supply Cooperative / Community Records Cooperative / Community Skills Cooperative" employers come out; "job openings come from the real employers in town." Also: "Real jobs pay an hourly wage... on a weekly or biweekly payday." Also home-buying copy must use real terms (down payment 3.5% to 20%, debt-to-income, closing costs). Binds job and money copy.
+
+12. **Sept 29, 2026, 11:39 a.m. [relayed]**: "'The day in review' popped up unasked... Show it only when asked." "'Your choices here' is still showing... Remove it." "'Your roles: Sales clerk; Candidate.' ... Remove it; the role belongs on the portrait card." Binds screen chrome copy.
+
+13. **Sept 29, 2026, 11:39 a.m. [relayed]**: "'Around you' lists 'Hickory Ridge' and 'Foster Memorial Family Clinic'. Lebanon's real anchors keep their real names... Generated places get names that fit the town." Binds place naming.
+
+14. **Sept 29, 2026, 11:39 a.m. [relayed]**: "the fishing-rights story again, and the same news items duplicated across the News tabs. Show each story once." Binds News copy.
+
+15. **Sept 28, 2026, about 9:15 p.m., CTO rulings relaying owner note 1 [relayed]**: "no fixed percentages for behavior." Binds Research 2 counts: they are checks on the game's output, never dice.
+
+16. **Sept 28, 2026, about 8:40 p.m. [relayed from owner]**: The speech design (D-3) is approved and assigned to Build 23. Binds speech composition work as a whole.
+
+17. **Sept 28, 2026, 8:35 p.m., owner answers relayed by CTO** (quoted in the 9:50 p.m. consolidated Research 2):
+    - "Regional speech is word choice only (pop or soda, y'all, you guys), with no spelled-out accents." Binds accent and dialect.
+    - "Swearing in private rooms follows personality: crude characters swear freely in private, others rarely or never." Binds profanity.
+    - "Characters may quote real historical speeches, public-domain lines only, always correctly attributed." Binds quotation.
+    - "An heir starts with the family stories a child would know, as weaker secondhand knowledge... The heir inherits no friendships, spouse, job or office." Binds successor knowledge (see C2).
+
+18. **Sept 28, 2026, 8:00 p.m., CTO ruling, license rule** (approved for the Decision Register): "ship word-for-word text only from public-domain government sources; every other corpus is for patterns and counts only." Binds any real-source wording.
+
+19. **Sept 28, 2026, 8:00 p.m., CTO rulings**: "A speech shows its opening, the remembered line and the crowd's reaction, with the full text a tap away." And "Any public moment can become a legacy, not only a speech." Binds speech display and legacy.
+
+20. **Sept 28, 2026, 8:00 p.m., CTO rulings**: "contrasts and three-part lists are allowed only in public-address registers." Approved in principle; "wait for Lamontae." Binds the civic-prose contract (see C4).
+
+21. **Sept 26, 2026, late evening, owner answer relayed in the English-engine brief Replies**: "A character can bring up a public matter only if they read it (in News) or took part in it. Reinstate #688's read-first logic and its tests." Binds what a character raises in talk.
+
+22. **Sept 26, 2026 (English-engine brief, Lamontae's decisions)**: "No AI in the game, ever. Every line the player sees is written ahead of time, reviewed, and chosen by rules. AI (you and helper agents) is used during development to draft a wide variety of lines in bulk, which are then checked." Binds the whole engine: no runtime generated text (see C6).
+
+23. **Sept 26, 2026 (English-engine brief)**: "Lamontae owns the game and approves wording samples." And Step 5: "Lamontae approves a sample, and the round merges." Binds wording rounds: no round merges without his sample approval.
+
+24. **Sept 26, 2026 (English-engine brief)**: "Light regional word choice only (y'all, yinz and similar), never caricature." Binds dialect (matches ruling 17).
+
+25. **Sept 26, 2026 (English-engine brief)**: "Player options are unlocked by what the character knows and is good at, and they reward players who do the extra work." And "A small memory cue shows when an option or reply comes from something the character learned." The cue's look is still an open owner question. Binds option design.
+
+26. **Sept 26, 2026 (English-engine brief)**: "The engine must eventually cover everything in the game: conversations, legislation, the news." Lines come from "simulation reports" that Lamontae reads and feeds back. Binds scope of the engine.
+
+27. **Sept 26, 2026 (owner context, 12:34 to 12:57 p.m. session)**: "Lamontae's goal: stop most or all hard-coded lines, which he calls nonsensical. He wants an engine that builds text from modular pieces the way laws are built from parts." The compile-style direction is a proposal, not yet approved. Binds the long-run direction.
+
+28. **Sept 26, 2026, Decision Register, "Owner answers, September 26" (Day speed)**: "making the game make sense to play, including the grounded English engine, comes first." Binds priority of the engine over speed.
+
+29. **Sept 26, 2026, Decision Register, "Journal voice (September 22 and 24)"**: "The main chronicle is titled 'My life' and written in first person ('I')... Ordinary scene narration elsewhere remains second person ('you')." Also: "a feeling is never invented to make a sentence work." Binds Journal and scene voice (see C1).
+
+30. **Sept 26, 2026, Decision Register, cut list**: "Cut from the game: chores ('Waiting on you' errands such as groceries), favors, household evenings and shop shifts." Binds scope of life wording (see C3).
+
+31. **Sept 26, 2026, Decision Register, "Laws, people and story: composition, not a fixed scenario bank"**: bills are "assembled from typed parts... Text and effects come from one structured meaning." Binds legislative wording: text comes from the same structure as effects.
+
+32. **Sept 25, 2026, Decision Register, legislation drafting workflow (owner approval)**: "The bill itself is the workspace; editable phrases are clicked on the paper." "The owner specifically rejects the recent colored wheel treatment." Binds the bill-text screen.
+
+33. **Sept 23, 2026, Codex handoff, American English sweep (owner asks)**: "Lines name the actual event in plain words ('Lucia Moran filed to run for governor.', 'January 16, 2028'). A choice that takes no time carries no time label." "Money reads as '$' wherever a player sees it." "American English everywhere." Binds line form and money.
+
+34. **Sept 23, 2026, Codex handoff, "How deep are choices and dialogue" (ChatGPT dialogue review recorded owner decisions)**: "Instant choices carry no label, and 'No time passes' is dropped." "The blue-crayon scene is removed." "Plain American English." "Growing-up 'Remembered as' lines must not claim outcomes." Binds choice labels and childhood lines.
+
+35. **Sept 23, 2026, 1:10 a.m. ET, owner comment on PR #564 (quoted in the handoff)**: "the round-3 finding that 16 childhoods share one script is a blocker for #564. Withdraw the lost-pet cat unless a pet or flyer is recorded." Binds repetition in childhood scenes.
+
+36. **Sept 23, 2026, Codex handoff, "Running for office" [snippet]**: "No provenance or source wording on player screens." Binds source and developer text on screens.
+
+37. **Sept 22, 2026, Decision Register, "Childhood scenes and callbacks"**: "All eight earlier childhood follow-up drafts are rejected as game content." A replacement scene "needs Lamontae's" approval (the sentence was cut off in extraction, so confirm the rest). Binds childhood copy.
+
+38. **Sept 20, 2026, Decision Register, overnight expansion**: "Repair the intro questionnaire's actual assembled prose... Missing or suppressed facts are not zero." Binds intro-question wording.
+
+39. **Sept 19, 2026, Decision Register, Michigan follow-through**: "less source/debug boilerplate" and "remove the repeated explanatory no-time/no-power text." Binds source and debug text.
+
+40. **Sept 7, 2026, P1-PROSE-01, "OWNER STYLE AUTHORITY, DO NOT RE-DISCOVER"**: "Grounding outranks style." Second person. "No literary phrasing, metaphor, epigrams, or visibly composed/generated texture." "Prefer ordinary political, civic, family, school, work and institutional words." "Dialogue should sound spoken rather than authored." "Money is a concrete arrangement, not an abstract label." "Do not out-determine facts or explain what a situation 'means.'" "Reach the pressure and hand control back; do not add a concluding lesson sentence." "Dry institutional material may remain dry." Binds all narration and prose style (see C4).
+
+---
+
+#### Conflicts
+
+**C1. Journal person and voice.**
+
+- Decision Register, Sept 22 and 24 (ruling 29): "My life," first person ("I"); scene narration second person ("you").
+- Codex handoff, Sept 23 (ruling 34 context and Journal defect reports): the Journal printed second-person lines, e.g. "In July you said hello to your dad."
+- Owner context, Sept 26 (section 3): "The earlier second-person Journal ('In July you said hello to your dad') versus #688's first person is still unresolved."
+- 00i, Oct 6, 9:03 p.m. and 9:27 p.m. (rulings 4 and related): first person, set by CTO "pinned."
+- Resolution in force: the newest ruling (Oct 6, CTO) matches the Sept 22/24 register. It is a CTO pin, not an owner ruling. Flag: the owner has not been recorded as deciding this after Sept 26.
+
+**C2. Successor knowledge.**
+
+- Rule in the code and as cited by Research 2 (Sept 28, item 3 and step 9): "a successor inherits none of the predecessor's knowledge" (the Sept 22 rule).
+- Owner answer, Sept 28, 8:35 p.m. (ruling 17): an heir starts with family stories as weaker secondhand knowledge.
+- Research 3 (Sept 29) records this as "answered," and Research 3's question on heirs is recorded as "Decided."
+- Resolution in force: newer owner answer (Sept 28). Flag: the code rule still reflects Sept 22 until built.
+
+**C3. Favors.**
+
+- Decision Register, Sept 26 (ruling 30): "Cut from the game: ... favors."
+- Research 3, approved design D-2 (Sept 28 to 29): a favor record, debts that fade, and personal hires as favors. The owner approved D-2.
+- Resolution in force: newer approval (D-2). Flag: the cut list may refer to errand-style favors only. The owner should confirm the scope.
+
+**C4. Rules for rhetoric and register.**
+
+- P1-PROSE-01 (Sept 7, ruling 40): no epigrams, metaphor, or balanced clauses; "Dialogue should sound spoken rather than authored."
+- Research 2 (Sept 28, CTO ruling 20): contrasts and three-part lists allowed in public-address registers only, "approved in principle," which the consolidated Research 2 says is "ready to go into the civic-prose contract" once D-3 is approved.
+- Owner approved D-3 at about 8:40 p.m. (ruling 16). Flag: no owner text on the public-register exception is quoted in Drive. It is a CTO approval in principle plus the D-3 approval. Owner should confirm.
+
+**C5. What a character may raise in talk (resolved).**
+
+- CTO brief (Sept 26, before the owner answer): conversation topics need a recorded scene; main's rule is "30 days of public news."
+- Owner answer, Sept 26 late evening (ruling 21): read it in News or took part in it. The owner's answer resolved the conflict.
+
+**C6. Runtime text generation.**
+
+- 06D (Sept 2) lists an "AI SLOT / DYNAMIC model-generated wording" mode and a "constrained realizer" [snippet]. 09A (Sept 2, read) says "No text generator was built, and none is proposed here."
+- Owner, Sept 26 (ruling 22): "No AI in the game, ever."
+- Resolution in force: Sept 26 owner ruling. The 06D model is superseded. Flag: 06D itself was not read in full.
+
+---
+
+#### Prior grading (line-level judgments the owner made)
+
+**G1. Sept 29, 2026, playtest of screen 12 (owner's words relayed by CTO, 11:39 a.m. EDT).**
+
+- Graded as "AI slop" and "HTML shit": the screen as a whole (quote: "This is obviously progress," then "This screen is another garbled mess").
+- Graded as AI slop: the meeting agenda lines "I support opening this room one extra evening each week" and "What hours are proposed, and who would pay for them?"; "Recruit someone you know" and "Public employment questions."
+- Preferred: an agenda from real filed ordinances (ORD 4, 5 and 6 in Lebanon), spoken in council-minute style; hiring done in conversation.
+
+**G2. Sept 29, 2026, 11:41 a.m. [relayed].**
+
+- Graded as failing: "Let them pick the topic" does nothing, and the options never change.
+- Preferred: 3 to 5 options that change with context.
+
+**G3. Sept 28, 2026, 8:35 p.m. answers to Research 2 (owner).**
+
+- Preferred: word choice only for regional speech, no spelled-out accents (the recommended option).
+- Preferred: swearing by personality, not by setting (the recommendation was "rarely and only by characters it fits"; the answer is close but not identical).
+
+**G4. Sept 23, 2026, ChatGPT dialogue review (recorded owner decisions, via the Codex handoff).**
+
+- Preferred: instant choices with no time label; "No time passes" dropped; the blue-crayon scene removed; plain American English.
+
+**G5. Sept 23, 2026, 1:10 a.m. ET, owner comment on PR #564.**
+
+- Graded as a blocker: 16 childhoods sharing one script. Withdraw the lost-pet cat unless a pet or flyer is recorded.
+
+**G6. Sept 16, 2026, owner playtest transcript [snippet, iiiii_narration_verbatim.txt].**
+
+- Reacted to chat options: "Is this my mom or something? Like, is it a date?" and "Let them know you heard." Reacted to screens as "a complete failure." Mostly UI, earlier in the build.
+
+**G7. Approval status of line samples.**
+
+- The English-engine lead asked Lamontae to approve wording samples in PR #720 (Sept 27). No approval appears in the Drive files read. Treat the #720 samples as unapproved.
+
+**Not owner judgments (listed so they are not confused with his):**
+
+- 09A (Sept 2, Claude audit): the legislation projection copy is "the best player text in the project." Claude's judgment.
+- Sept 22 playtest (Claude): "The writing itself is good." Claude's judgment.
+
+---
+
+#### Count
+
+- Rulings found: **40** numbered (about 33 owner-decided or relayed owner decisions; the rest are CTO rules or Claude-era decisions that bind words, marked in each entry).
+- Conflicts: **6** (C1 to C6), each with both sides quoted and dated.
+- Prior grading entries: **7** (G1 to G7), plus 2 not-owner judgments.
+
+### opening: Prior rulings: the game's opening and intro
+
+Research only. Compiled 2026-10-14 from the owner's Google Drive. Searches run: "opening", "intro", "inaugural", "inauguration", "White House", "Ken Burns", "opening cards", "title screen", "new life", "tutorial", "first scene", "family card", "opening questions", "cinematic", "newspaper" (15 searches, pageSize 15, MEDIUM snippets). Ten files were read: eight in full, plus the Decision Register and the Team E brief, which were read by keyword search over their full text. Entries are newest first. Where a Drive document is a CTO brief or a build hand-back rather than an owner ruling, it is labeled as such.
+
+#### Dated rulings, newest first
+
+1. **October 2, 2026. UI and logo packet, "read me first"** (Drive doc 1-IP3d8hB1ewRM9ia-qeXcQp3LtpuMZnuKwn1QWjwr-w; the packet itself lives in the repo at docs/codex/ui-logo-packet/). Quote: "No navy in the game UI. Crusader Kings and Sims spirit; low-key, sleek menus that complement the art." Also: "Title screen: civic scene or the latest character's hero pose; never the community-meeting painting; no hard-coded version string." Also: "Verify with full-screen screenshots of every main screen before claiming done." Binds: the palette and title-screen art for every opening and title screen. It overrides the navy palette in the September 27 briefs (see Conflicts). The doc lists these as "locked decisions" but does not say which owner message locked them.
+
+2. **September 29, 2026, 12:50 a.m. (hand-back, Build 7, Opening Story).** Drive doc 1X8d3QGa_mN2d3nUI22OHcAMd5AJsjsgRitOt-jkFmak (snippet read only). Records PR #904, the eight-screen opening, merged at 12:22 a.m. The order it built: "the year, the White House, your state, its legislature by party with your own members, and Congress. Last come your town..., the parents or guardians who raised you, and your life so far." Also: "NEEDS LAMONTAE: Nothing." Binds: the order that is in the build now. It is a status record, not a ruling.
+
+3. **September 29, 2026, 6:55 a.m. (hand-back, Build 7, FINAL)** (Drive doc 1neV0eXu11a0L04i7Xmgrc1gKuiOg4ZfOHNIImzkGKnI, read in full). Asks one owner ruling: whether a second parent raised the child and how many brothers and sisters there are. Quote: "The CTO's 12:54 a.m. order says to take them from the game's own partnership and birth rules. But those rules ... are themselves chance rolls, and they are on my zero-dice list." Proposal: draw from Census shares, then walk the years before the start with decisions. Binds: nothing yet. It is an open question for the owner. It conflicts with the "no dice" rule (see Conflicts).
+
+4. **September 28, 2026, 8:35 p.m. (Lamontae's answer, as recorded in the HANDOFF doc)** (Drive doc 1EijEHjaS_CEL9TkJWX0Sj8mIo5svWM_B1uj8_jNKviA, read in full). Quote: "His 8:35 p.m. answer settled the world's past: the real economy and real shared events (9/11, the 2008 recession, COVID), with no real presidents named." Also, per the CTO: "Part C is now decided, so it's approved to build after part A. Part B (the growing-up choices) is still with Lamontae." Binds: the world before the start. Real economy and real shared events are in; no real presidents are named.
+
+5. **September 28, 2026, 3:30 p.m. (Decision Register, "Additions, Lamontae")** (Drive doc 1bZWrzjUgDql2CIo_k1ElcQ2GrBZOzC_xJs8D-JswKpE, read by keyword search). Quote: "The opening order is approved: the year and the world, then the White House, then your corner of the country (your state's governor, legislature and current fights; your county and town), then your story last. Your story includes your parents or guardians and your household (who they are, what they do), then choices about your upbringing. CLOUD E proposes it screen by screen before building." Binds: the order of the opening screens. This is the strongest current ruling on order. It also says the upbringing choices are part of the story, after the family.
+
+6. **September 28, 2026, 3:33 p.m. (doc "05 WRITTEN BUT NOT BUILT")** (Drive doc 1Js21F3cyRtIpwwz48ei92gyTCZGLIapt-RIIjhV0Mjs; snippet read only). Owner action asked: "decide whether the screens you already rejected come out now. The 'While you were away' recap, the 'Continue your life' button and the furnace question in the opening survey are all still in the game." Binds: nothing yet. It is an open owner decision. The furnace question, which the owner rejected, is still in the game.
+
+7. **September 28, 2026 (Upbringing research, 6:15 p.m. version, "07 RESEARCH FOR CTO REVIEW")** (Drive doc 1us6pT_1R5-swsPswP-i9grEjVDLQva4K3GO1lX61Td0, read in full). A proposal, not a ruling. It asks two owner questions: how real the world's past should be (options a, b, c), and how many growing-up choices an adult start gets (recommends five with a skip). It also says: "The choices never pick the parents, which the Register already rules out." Binds: nothing until answered. Answer 1 was given in item 4. Question 2 (growing-up choices) is still open in the record.
+
+8. **September 28, 2026 (Decision Register, "Default to realism")** (same Register doc as item 5). Quote: "Default to realism. When a choice is realistic versus faster, do the realistic one. Ask Lamontae only about the depth of realism." Binds: general build defaults, including how the opening treats the past and the family.
+
+9. **September 27, 2026. CTO brief, "WAVE · TEAM E · Interface structure and the opening"** (Drive doc 14iublUDPiFy9jIS2qeSL05Nq8LzENHhuGhtZXcxKjBU, read by keyword search). A CTO brief, not an owner ruling. It asks for the opening walkthrough: "The President stands full height on half the screen with the White House behind, their card beside them at full size. Next shows the Vice President, then the player's governor, then local officials. Then 'Your world'..." It also asks for: a loading screen with a progress bar; a title hero slot (default, night, moments such as an inauguration); and "Custom start: Next is always visible." Binds: superseded in part by item 5 (order) and item 1 (palette). The loading screen and the hero slots still stand.
+
+10. **September 27, 2026. Tour-card and room-screen image briefs** (Drive docs 1HZUOm7KxwVdAlTOSCV7YePq5MSiTpsdF and 1N-\_RItQRWdCANRdplnkRn-9AJFRbbCf7, read in part). Image-generation prompts, not rulings. Quote: "deep navy panels (#141C2B to #1E2838 range) with a thin brass or gold edge (#B8955A)". Also: "Scene first, dossier second, database third." Binds: nothing after item 1. The palette in them is out of date.
+
+11. **September 27, 2026. Placeholder scenes and hero images brief (Art)** (Drive doc 1ddll34dbv645GjgiwOJwNeyJwW3KKvt7wiO4gBjkEsU; snippet read only). Quote: "Match the approved White House title-screen image: clean ink linework with flat and watercolor color ... no text in the image." Hero list includes "an inauguration." Binds: title and home-screen art. Any placeholder must be marked as one.
+
+12. **September 22, 2026. Owner playtest, "Your first live playtest"** (Drive doc 1ljSva4z-BdgjVS94pa4YQjSa5bYol-wFPYq7ryA-Tqc, read in full). The owner's own words about the opening, with the fixes merged in PR #444 on September 22 at 7:47 p.m. Quotes: "You said the sequence should fill the screen and stand on the approved background for each place, with the officials in it (finding 4)." "You said there should be no motion here and the Pause motion button should go (finding 5)." "Moving from The White House to Maryland, both titles showed on top of each other ... you called it 'skippy' (finding 6)." Binds: the opening's card behavior. Full-window cards, no motion control, no overlapping titles, opaque layer.
+
+13. **September 22, 2026. OCD-LIFE-004, "Optional 'Who are you?' adaptive profile"** (Decision Register, section OCD-LIFE-004; the register says "Owner confirmed September 22, 2026"). Quote: "relevant setup answers may SUGGEST the new character's initial temperament. Show the suggested result and let the player confirm, change or skip it before it becomes that character's starting profile." Binds: the questionnaire. Skipping stays valid. Not built: the Who-are-you research doc measures that no answer writes a trait (see item 14).
+
+14. **September 22, 2026. Research request, "The 'Who are you?' questions still open on Dana's furnace"** (Drive doc 1FE_l6QOWc9FfqILYQgDt28XB6zEHCeQ6yrLbWz91Zno, read in full). Records the owner's words on September 22: "these still aren't fixed... these are still awful," and a request to send the report to ChatGPT. Also records: "On September 20, 2026, the owner called it 'a stupid question.'" Measured in the doc: "No answer sets the character's temperament or any trait." Binds: a research request, open. It sets the furnace question as the thing to replace.
+
+15. **September 20, 2026. Decision Register, "Owner intro background correction"** (Register, section "OWNER INTRO BACKGROUND CORRECTION — SEPTEMBER 20, 2026"). Quote, owner's words as recorded (spelling as in source): "that regional illustruation should take place in the intro as a background. i.e. after the white house your state specific region pic pops up with state info. there can be multiple cards for each region." Also: "States must display population and voter breakdowns ... Missing or suppressed facts are not zero." Binds: the state chapter after the White House, with population and voter context, and with explicit denominators.
+
+16. **September 20, 2026. Decision Register, "Calais playtest addition"** (Register, section "CURRENT OWNER FOLLOW-THROUGH — ART BENCH AND CALAIS PLAYTEST — SEPTEMBER 20, 2026"). Quote: "Lamontae reaffirms restoration of the White House Ken Burns movement, removal of the indicated dark/translucent setup backing ... Remove normal-play source/debug boilerplate, 'in this fictional world,' raw ISO dates, placeholder schools and the universal Neighborhood Market/demo-employment path in new lives." Also: "Combine state officials/population/voting information in a deliberate full-width regional composition." Binds: the White House Ken Burns motion (see Conflicts), the no-boilerplate rule, and the regional composition.
+
+17. **September 20, 2026. Decision Register, "Opening, consolidated September 20 owner direction"** (Register line on the opening, under "OWNER COMPLETION AND ASSET APPROVAL DIRECTION" block). Quote: "begin at the White House with BOTH the saved world's President and Vice President visibly composed as modular people ... Preserve the later explicit White House→home-state/region order ... followed by the distinct halls-of-Congress chapter, local context and relevant family/life-to-date before the actual starting location. Multiple regional cards remain allowed." Binds: President and Vice President both in the White House card; the state, then Congress, then local, then family, then starting place.
+
+18. **September 20, 2026. Decision Register, "Begin presentation sequence" (OCD-LIFE-002)** (Register section OCD-LIFE-002; the entry itself has no date line). Quote: "The requested world introduction is FULLSCREEN within the game canvas, not a modal containing an image over the character's home. A short dated opening such as 'In the year 2026…' may fade in ... Next/Back crossfade the complete scene." Binds: fullscreen opening; Next and Back crossfade the whole scene. Undated in the register; written in the September 20 batch.
+
+19. **September 20, 2026. Decision Register, "Theme design" clarification** (Register, "OWNER CLARIFICATION — THEME DESIGN AND PLAYABLE MODULAR PEOPLE — SEPTEMBER 20, 2026 EASTERN"). Quote: "Lamontae does not select any of the current Cinematic Stage / Civic Gazette / Living Desk UI redesigns ... The fullscreen opening/composition preference stays." Binds: fullscreen composition stays. The three named mockup families are not chosen.
+
+20. **Undated (Register block around OCD-LIFE-002, probably September 20 to 22). Owner's view of the fullscreen mockups.** Quote: "The owner likes the recent fullscreen mockup direction, especially the Missouri composition and a restrained Our Civic Duty title/header ... use one coherent master of typography, spacing, focus/hit areas and responsive layouts instead of more navy/gold modal slabs." Binds: the fullscreen direction and the title header. It conflicts with the navy palette of item 10 (see Conflicts).
+
+21. **September 16, 2026. White House introduction brief (Art)** (Drive doc 1rb_PaSSnOqjzFlNaaHRD_iyjP4DjF797, read in full). Quote: "Frame the complete recognizable residence ... with sufficient sky and lawn overscan for subtle Ken Burns movement." Also: "No people, baked-in president, presidential portrait, crowd, readable placard, fictional name, date, party label ... All changing information and portraits come from the saved game separately." Also: "The request target is a 16:9 title-plate, minimum width 4608." Binds: the White House plate is art only. People, names and dates are drawn live by the game. The Ken Burns overscan is part of the plate.
+
+#### Conflicts
+
+**A. White House motion: restore Ken Burns, or no motion?**
+
+- Older side, September 16 and September 20: the brief asks for overscan "for subtle Ken Burns movement" (item 21). The September 20 Calais addition says "Lamontae reaffirms restoration of the White House Ken Burns movement" (item 16).
+- Newer side, September 22: "You said there should be no motion here and the Pause motion button should go (finding 5)." The fix removed the slow drift and its button ("The slow camera drift and its button are removed; the scenes hold still"), and PR #444 merged that day (item 12).
+- The newer owner words are the most recent direct ruling, and they are implemented. But "no motion here" may refer to the card transitions or the Pause control, not the slow drift itself. The record does not say which. Flag for the owner. Recommend asking him before the drift is restored.
+
+**B. Does the President's card include the Vice President?**
+
+- Older side, September 20 (item 17): both President and Vice President visibly composed at the White House.
+- Newer CTO brief, September 27 (item 9): the President on the first card, then "Next shows the Vice President."
+- The September 28 order ruling (item 5) does not mention the Vice President. The built order (item 2) does not say either. Flag. The owner's September 20 text is the more specific owner ruling; the September 27 brief is a CTO plan. Recommend keeping both people on the White House card unless the owner says otherwise.
+
+**C. Order of the opening screens.**
+
+- Older side, September 27 CTO brief (item 9): President, Vice President, governor, local officials, then "Your world," with no mention of Congress or family in that order.
+- Newer side, September 28, 3:30 p.m. owner ruling (item 5): the year and the world, the White House, the state and then county and town, then the story (family, household, upbringing).
+- The built order (item 2) follows the owner ruling: year, White House, state, legislature, Congress, town, parents, life so far. The September 27 brief is superseded for order. Congress placement is not in the September 28 ruling, so the built position of Congress (after the legislature, before the town) is not owner-ruled; it comes from the September 20 order (item 17). Flag as a gap.
+
+**D. The palette: navy and brass, or no navy?**
+
+- Older side, undated Register block (item 20): "instead of more navy/gold modal slabs"; September 27 image briefs (item 10) and the CTO brief (item 9), which say to keep "today's colors" and to use "deep navy panels (#141C2B)."
+- Newer side, October 2, UI packet (item 1): "No navy in the game UI."
+- The October 2 packet is the newest and the most specific. It is also the only one that says "No navy" outright. Flag: the source of the October 2 lock is not named in the doc. Recommend the owner confirm it, since the September 27 image prompts are still in use for art.
+
+**E. Furnace question and "Who are you?" questions.**
+
+- Standing decision (item 13): setup answers may suggest temperament, the questionnaire is a varied route of 10 to 12 questions, and the Register says "several possible opening situations rather than three mandatory fixed opening questions" (September 20 refinement, in the same OCD-LIFE-004 entry).
+- Built state (item 14): every adult still opens on the same furnace scene. The research doc measures that no answer sets a trait. The September 28 hand-back (item 6) says the furnace question is still in the game although the owner rejected it.
+- This is not a conflict between two rulings. It is a ruling that is not built, plus an owner decision that is still open (item 6). Flag for the owner: remove the furnace question now, or keep it until the replacement is built.
+
+**F. Family draws: owner's "no dice," or a draw from Census shares?**
+
+- Standing rule (from AGENTS.md, not in Drive): no seeded roll or fixed percentage decides what a person does. Seeded generation of who exists is allowed.
+- Newer build report, September 29, 12:50 a.m. (item 2): the family draw was merged. Its own text calls it "a draw from measured shares at the start, before play, not a choice a person makes."
+- September 29, 6:55 a.m. (item 3): the same hand-back asks the owner to rule on the two family draws, and says the rules they would otherwise come from "are themselves chance rolls, and they are on my zero-dice list."
+- Flag. Either the owner accepts the start-up draw as seeded generation, or the family must be produced from the decision rules in item 3. The build status (12:50, "NEEDS LAMONTAE: Nothing") and the 6:55 proposal (which needs a yes or no) disagree on whether a ruling is still needed.
+
+**G. Build 7 upbringing choices (Part B).**
+
+- The September 28 handoff says Part B (growing-up choices) "is still with Lamontae... Do not build it until he approves." The September 29, 12:50 a.m. hand-back says "NEEDS LAMONTAE: Nothing" and lists only Part A as built. The September 28 research (item 7) asks two questions, one of which was answered (item 4). The second (how many choices) has no recorded answer.
+- Flag: no owner answer is on record for the number of growing-up choices. Part B should not be built until one is.
+
+#### Notes on what was not read
+
+- The Decision Register (about 254 KB) and the Team E brief (about 76 KB) were searched by keyword, not read end to end. Other opening rulings may sit in sections not matched by the keywords used.
+- Snippet-only documents: "05 WRITTEN BUT NOT BUILT," the 12:50 a.m. hand-back, the Art placeholder brief, and the 2026-09-21 Art Desk items. Their quoted lines come from the search snippets, not the full text.
+- The search results contain several superseded copies (for example, two "SUPERSEDED" versions of the Research 3 favors doc, and an older version of the Who-are-you doc). None was used as a ruling.
+
+Count: 21 dated or undated rulings and briefs above (items 1 to 21), 7 conflicts (A to G), 10 files used (8 read in full, 2 read by keyword search).
+
+### elections: Prior rulings: elections and campaigns
+
+Read-only research from the owner's Google Drive, Oct 14, 2026. 19 `fullText contains` searches (campaign, election, ballot, polling place, vote, voter, turnout, primary, debate, speech, donation, fundraising, filing, clerk, candidate, party, endorsement, yard sign, canvass); 10 files read in full or to truncation.
+
+Dates are the date written in the document, or the Drive modified date when the document gives none. "Owner" means Lamontae. Items marked **build report** or **research** are not owner rulings and bind only as far as the owner or CTO adopted them.
+
+---
+
+#### Rulings, newest first
+
+**R1. Redistricting: the player picks from ready-made plans.** Oct 6, 2026.
+
+> "Owner ruling (this round): the player picks from 3-4 ready-made plans and bargains over them, under Voting Rights Act rules. This closes the bank spec's open question 1 (option a)."
+> File: "b16 Redistricting and the Voting Rights Act" (id 1utSqoJsDEZ6npuwcfb1QtRZEP7wrN4WpGqm5F3afftw).
+> Binds: the map-choice screen. The player does not draw maps. It also applies VRA rules to choices.
+
+**R2. Election night is a played scene, precinct by precinct.** Oct 6, 2026.
+
+> "Owner answer (this round): election night is a played scene with your real people, precinct by precinct, crowd behind sized by turnout (Session 13 stays the one writer of counts)."
+> File: "b03-election-night-scene" (id 1NP-75apMhOlDN2tmY_MJ9iqJ3-MWcuI8whwiNymaiNo).
+> Binds: the night scene shows the player's own people, reports in precinct batches, and sizes the crowd by turnout. Session 13 is the only writer of counts. See conflict C1.
+
+**R3. Negotiation: everything is tradeable, and endorsements are not transactional by default.** Oct 6, 2026 (quoted owner decisions; the doc gives no separate date).
+
+> "Negotiation: everything tradeable: amend the bill, support their item, favors, endorsements, threats, public pressure."
+> "Endorsements are NOT transactional by default... Anyone wanting something wants it for their own reasons."
+> "Lies: recorded; found out by anyone with contradicting facts."
+> File: "b08-vote-bargaining" (id 14g_pz-7oo3otJ7_W4DpCWzC949s4IxjU_aMGYYrc3-U).
+> Binds: what a player can offer a member at the council table, and how promises are recorded. Talk never changes a bill. Only an adopted amendment does. See conflict C8.
+
+**R4. A campaign can become a standing group.** Oct 6, 2026.
+
+> "Owner (this round): a campaign can become a standing group at any time if people join (b04 builds the group; extend it here)."
+> File: "b20 Elder statesman and movement succession" (id 1WKf7QQSYVfyGHHwM9HzygvpvYmbxxVKK2KSPcZKe6Ms).
+> Binds: campaign-to-group conversion at any time, whether the candidate wins or loses.
+
+**R5. Petitions: a few played asks, the rest in background, where the place requires them.** Oct 6, 2026 (owner decisions quoted in doc; no separate date given).
+
+> "Signatures: a few played scenes, the rest background, where the place requires them."
+> "Files at the clerk's office (a conversation that teaches the campaign)."
+> Also: "nothing blank or unknown: estimate from similar places and mark it estimated."
+> File: "b01-petition-signatures" (id 1kh9klMJBaoI32Ku_xoLJjyBuCCpRQxW8OdPkAlw6fLg).
+> Binds: the petition path to filing, and the rule that unresearched places get estimated terms and are never refused for lack of research. See conflict C10.
+
+**R6. Campaign money scales with the place and comes from people you know.** Oct 6, 2026 (owner decision quoted in doc; no separate date given).
+
+> "Campaign money scales like real life with the place; raised from people you know. You usually start alone; recruit friends, family, volunteers; hire a manager only if you can afford it."
+> File: "b02-campaign-money-and-helpers" (id 1n8-B-nN4ML0IXrMD5qLijvlzCYyIuG2Y9E1OJWLsfTA).
+> Binds: no fixed target. Money is priced per unit against the place's own counts. Donors are people you know. Staff are hired only when the treasury can pay. See conflict C9.
+
+**R7. Election laws: laws-only one-hour order.** Sept 30, 2026, 10:45 a.m. (owner order, quoted in Team 2 doc).
+
+> "10:45 A.M. OWNER ORDER ... LAWS ONLY, DONE IN ONE HOUR."
+> Lists eight government and election laws: independent redistricting, photo ID, automatic voter registration, legislative term limits, lobbying ban after office, broaden local authority, council term limits, independent ward commission.
+> File: "TEAM 2 · The law-effects audit ... September 30 (today)" (id 13POv03W-fzAbwPVXrrbjX5NdF_s_yt-830hPlFPuAf0).
+> Binds: which election laws were in scope that day. Every law effect needs a stamped record and a sized link. No guessed numbers.
+
+**R8. Places that laws touch get pictures, and the owner approves each one.** Sept 30, 2026 (CTO assignment, approval rule).
+
+> "Nothing goes into the game without his side-by-side approval."
+> File: "TEAM 7 · Art for the places laws touch..." (id 1rJ4r7qL7a_33PuOYNSZdD5qgtvG1ZxrYp9H4IYUopTM). The polling place is one of ten places.
+> Binds: the polling-place picture is a candidate set awaiting owner approval. See conflict C6.
+
+**R9. Turnout, not presidential-year ballots, drives every count.** Sept 29, 2026, 11:06 a.m. CTO ruling (second-hand; quoted in Build 24 final and Research 3, not read directly).
+
+> "Turnout, not presidential-year ballots, for every count. This went to Build 5 in the 11:06 ruling."
+> Files: "03 HAND-BACK — Build 24 · FINAL (12:20 p.m. EDT, Sept 29)" (id 1mRvFynbgiCZ3p_SNBPdYd3EV2WfJJyAleyIBEQFygWI); "07 LAW EFFECT SIZES — Federal passenger rail ... city election turnout" (id 1ESoFuu2AiRghJOnAXdv8SWsRU2jyuYePjbE9kP_ncpg).
+> Binds: vote counts derive from turnout. Build 5 owns turnout by election type. See conflicts C3 and C4.
+
+**R10. Senate seating.** Sept 29, 2026, 12:20 p.m. (quoted owner position; build report).
+
+> "Lamontae's 99 senators is fixed: a new world seats all 100 and names any empty seat."
+> File: "03 HAND-BACK — Build 24 · FINAL (12:20 p.m. EDT, Sept 29)" (id 1mRvFynbgiCZ3p_SNBPdYd3EV2WfJJyAleyIBEQFygWI).
+> Binds: new worlds seat 100 senators or name the empty seat. The owner's number as quoted is 99. See conflict C5.
+
+**R11. Midterms move seats against the President's party.** Sept 29, 2026, 12:20 p.m. (build report).
+
+> "In a midterm, every congressional and state legislative seat shifts 3.6 points of the two-party vote against the President's party."
+> File: same as R10.
+> Binds: the midterm mood term. The build flags that the mood should later read approval and the economy. Not ruled.
+
+**R12. Speech design approved.** Sept 28, 2026, about 8:40 p.m. (D-3).
+
+> "Lamontae approved the speech design at about 8:40 p.m. (D-3)."
+> File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — Research 2 · Speech and Dialogue Corpus ... 9:50 p.m. CONSOLIDATED" (id 1vfnoQQcqyU35uS6PjX5DLpWrwU3HjjTOxj-16VVm_tQ).
+> Binds: campaign speech structure built from this research (Build 23). The speech follows counted patterns, not scripts.
+
+**R13. Speech text: public-domain government sources only.** Sept 28, 2026, 8:00 p.m. (CTO rule, approved for the Decision Register).
+
+> "License rule (Claude CTO, 8:00 p.m., approved for the Decision Register): ship word-for-word text only from public-domain government sources; every other corpus is for patterns and counts only."
+> Files: Research 2 consolidated (id 1vfnoQQcqyU35uS6PjX5DLpWrwU3HjjTOxj-16VVm_tQ); Research 2 part 2 (id 1jwRDjb5Xr3RCe74nuunV3CF4x-wbJe31vMcpa3Zzn4Y).
+> Binds: speeches and debate lines. Santa Barbara and CORAAL text is for patterns only.
+
+**R14. Speech counts have no UNKNOWN values, and no fixed percentages for behavior.** Sept 28, 2026, 9:15 p.m. and 10:32 p.m. (CTO addendum and owner note 1).
+
+> "Lamontae's note 1 in the 9:15 p.m. rulings, 'no fixed percentages for behavior', still holds: these ranges are checks on the game's totals, never dice."
+> "Claude CTO's 10:32 p.m. addendum, point 1 (no value shows UNKNOWN)."
+> File: "07 RESEARCH FOR CTO REVIEW ... 10:50 p.m. (averages and spreads for Build 23)" (id 1HJcdYiEQrXdG-7elOTDbAYIMV_x_BHoxkGsUAvoMytg).
+> Binds: every speech and campaign-talk count is an average with a spread, used as a check, never as a roll.
+
+**R15. Election night and town hall venues; the other four scenes held.** Sept 28, 2026, 8:00 p.m. (CTO rulings, quoted in Build 16 handoff; the ruling text itself is not read).
+
+> "Election night gets its own key, event and venue."
+> "A town hall uses the school gym when a school or civic group hosts it."
+> "Hold the other four scenes (convention hall, debate stage, rally stage, radio booth) until something in the game produces those events."
+> "Debates, rallies and conventions happen only when real actors (sponsors, parties, campaigns) set them up. The polling place is a real place. Claude CTO paints the polling place and the school board room. No team generates images."
+> File: "HANDOFF — Build 16 · Scenes Wired (Sonnet Medium)" (id 1DLRxsXA-INniT93KX6plM1VmGHJlKDPJ85CrxLyFg8A).
+> Binds: scene wiring. See conflicts C6 and C7.
+
+**R16. Debates and similar events need a rule or a sponsor.** Sept 28, 2026, about 6:08 p.m. (research R8, adopted by CTO at 8:00 p.m. per R15).
+
+> "A debate only when a debate rule or sponsor exists. UNKNOWN is not zero: a place with no rule gets no debate."
+> File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — R8 Places and Scenes" (id 172e0tikAgt4Rq9968Bl0yIhtvI8dIWsrQQkFRUXIDOA).
+> Binds: no fake debates or conventions in any place without a real producer.
+
+**R17. Redistricting uses Census neighborhood data and is never shown on a person.** Sept 28, 2026, owner item #8 (quoted in b16). Also D-6 approved, with "maybe pre-drawn plans to choose from."
+
+> "Redistricting: track neighborhoods' racial and language makeup from Census place data and use it the way courts do (Voting Rights Act). It's never a label shown on a person."
+> File: "b16 Redistricting and the Voting Rights Act" (id 1utSqoJsDEZ6npuwcfb1QtRZEP7wrN4WpGqm5F3afftw).
+> Binds: race and language exist only as neighborhood counts. See R1.
+
+**R18. Favors and promises go on the record; the Journal is the ledger.** Sept 28, 2026 (Favors v2, which Lamontae reviewed; Research 3 CTO decision at 8:00 p.m.).
+
+> "Anything a person says can bind them. There is no 'make a promise' button."
+> "The Journal keeps what was written down, because it is the character's written record."
+> Files: "Favors v2 — artifact text (for Research 3)" (id 1PvI4HpXLZnMNfciLmWoUwpr8xPMMTQw4EUyZNW4*vqY); "Research 3 · Favors, Commitments, Journal" (id 1DWCbZi6WPuIvQvmxsFLchd7rQbgmcoDWDJ7EjAF*-nw).
+> Binds: favors, endorsements, and promises. The Journal keeps only what was written down. See conflict C8.
+
+**R19. Favors cut from the game (errand chores only).** Sept 26, 2026 (owner cut); confirmed Sept 28 by CTO at 8:00 p.m.
+
+> "On September 26 Lamontae cut favors from the game. Claude CTO confirmed that the cut meant the errand chores (such as the family-picnic favor), not favors between people."
+> File: "Research 3 · Favors, Commitments, Journal" (id 1DWCbZi6WPuIvQvmxsFLchd7rQbgmcoDWDJ7EjAF\_-nw).
+> Binds: errand favors are out. Favors between people stay. See conflict C8.
+
+**R20. Successors and protégés are implicit.** Register entries, Sept 26 and Sept 28, quoted in b20 (Oct 6).
+
+> "A successor who is similar to the founder can inherit leadership of the movement... Successors have their own motives."
+> "Protégés that are implicit: people infer them from who brings you everywhere."
+> File: "b20 Elder statesman and movement succession" (id 1WKf7QQSYVfyGHHwM9HzygvpvYmbxxVKK2KSPcZKe6Ms).
+> Binds: who leads a movement after the founder. Successors have their own motives.
+
+**R21. Campaign hours and money are the currency.** Sept 27, 2026 (CTO direction citing Lamontae).
+
+> "Lamontae: the game must not be 'click, get a higher number'. Your hours in the day are the currency while campaigning, along with real money, and money buys time."
+> File: "WAVE · RESEARCH 2 · How campaigns and law-making really work" (id 1GlGKA-IlSJnfTm4NI3JB4F1RGIGqGXSm8STjWAAbb1E).
+> Binds: campaign time and money are real limits. No point-accumulation mini-games.
+
+**R22. Fundraising does not move support.** Sept 6, 2026 (PR #85 repair task); reconfirmed as a verification check Sept 7 (P85C task).
+
+> "Fundraising itself must not directly increase support."
+> "a fundraising action can raise committee funds but contributes zero direct canonical-support gain."
+> Files: "TASK_PR85_FUNDRAISING_SUPPORT_REPAIR — 2026-09-06" (id 15KGg2AuYGic6V19_gcgQP9atFxHJ56ESq34q4yzfIOA); "P85C — RUN NOW — PR85 FINAL EXACT-HEAD CAMPAIGN OWNER-LOOP TECHNICAL ACCEPTANCE AUDIT" (id 1aHtVe-zbqQwZJZPHMtuyushLjFlObTHNfGNRRqiZOLc).
+> Binds: fundraising raises committee money only. Outreach and advertising still move support.
+
+**R23. The owner does not choose every expense; the player picks at most a mix.** Sept 23, 2026 (Codex handoff, quoting owner).
+
+> "The owner does not want to choose every expense. Signs, postage and travel are implied. At most the player picks a mix such as TV versus print versus signs."
+> File: "CODEX HANDOFF: Campaign spending reports (own money and filings since merged, #572 and #663)" (id 1tJBoGQyrSbPR7ZAkbF7RjNbHEa9YKkXwzKrA6iINJmU).
+> Binds: spending is implied from the campaign. An advertising mix is a later choice. Provenance stays off player screens ("the owner does not want provenance shown").
+
+**R24. Kentucky-named tests: the owner forbids more than one.** Sept 23, 2026 (Codex handoff).
+
+> "Kentucky is used once, for the only real pack. Keep it to that one case, because the owner forbids Kentucky tests otherwise."
+> File: same as R23.
+> Binds: no state-named logic or tests beyond the one. See conflicts C11 and C12.
+
+**R25. Election night staff and the venue.** Sept 22, 2026 (defect report, not a ruling) and Oct 6 (b03 scope). Included for the scene only.
+File: "b03-election-night-scene" (id 1NP-75apMhOlDN2tmY_MJ9iqJ3-MWcuI8whwiNymaiNo).
+Binds: the player's own staff must still be in the room on the night (a current bug, step 1 of the build).
+
+**R26. Election results are unofficial until canvass and certification.** Sept 22, 2026 (election-results decision, quoted in b03).
+
+> "Sept 22 election-results decision: 'election night has a few skippable updates using aggregate reports'; results are unofficial until canvass/certification."
+> File: "b03-election-night-scene" (id 1NP-75apMhOlDN2tmY_MJ9iqJ3-MWcuI8whwiNymaiNo).
+> Binds: night updates are unofficial. Media calls have no legal effect. See conflict C1.
+
+**R27. Signing off campaign sessions: nine blanks awaiting owner answer.** Sept 22, 2026 (open item, no answer found in the files read).
+
+> "A one-line answer is enough: 'yes to all nine', or name the ones to change."
+> Covers journey keys, journey minutes and scene rows for campaign-doors, campaign-call-desk and campaign-office.
+> File: "What campaign sessions are missing, exactly" (id 1mU6d3fWn5S-50yZtV-X2ThC-dMYjXazpaVcTAIfR-ok).
+> Binds: campaign sessions cannot run until answered. Status: OPEN.
+
+---
+
+#### Conflicts
+
+Each conflict quotes both sides with dates. Rule applied: the most recent wins unless the older makes more sense. The flag says which side each reading favors.
+
+**C1. Election-night reporting: aggregate or precinct by precinct.**
+
+- Older, Sept 22, 2026: "election night has a few skippable updates using aggregate reports."
+- Newer, Oct 6, 2026 (owner answer): "election night is a played scene with your real people, precinct by precinct."
+- Most recent (Oct 6) wins. b03 keeps the older rule's skippable updates by capping beats at one per reporting batch, six at most. Flag: the "aggregate" half is gone; the owner should confirm the cap.
+
+**C2. Automatic voter registration size.**
+
+- Older, Sept 29, 9:45 a.m., Research 3 supplement: "Automatic voter registration raises turnout about 1.5%" (range 0.5% to 5.5%), "its link on main only needs that size," with the 1.1 and 3.3 paper figures explained.
+- Newer, Sept 29, 9:50 a.m., Build 5 hand-back: "eligible turnout about one point higher a year later," range "none to 2 points," described as provisional.
+- Most recent (Build 5) is what main now does. Flag: the older one states its unit (percent of level) and its range, so it arguably makes more sense; the two differ in both number and unit. Owner or CTO to pick one.
+
+**C3. Local turnout ratios.**
+
+- Older, Sept 29, 9:06 a.m., Research 5 turnout by type: midterm 0.70 (2022) to 0.77 (2018) of presidential; primary about 26%; "Municipal elections: not read yet."
+- Newer, Sept 29, 12:20 p.m., Build 24 final: cites Research 3's "local-election-turnout.json" at 0.91 presidential, 0.72 midterm, 0.39 off-cycle.
+- Most recent (Build 24) wins by date. Flag: the 0.39 off-cycle figure is not in any read file. The JSON cited was not read, so the source for it is unverified.
+
+**C4. Who owns the city turnout draw.**
+
+- Research 3, Sept 29, 12:11 p.m.: "Build 24 owns the city turnout draw, and Build 5 owns turnout by election type under the 11:06 a.m. ruling."
+- Build 24 final, Sept 29, 12:20 p.m.: "Turnout, not presidential-year ballots, for every count. This went to Build 5."
+- Most recent (12:20 p.m.) assigns it to Build 5. Flag: minor, but it leaves Build 24's city draw in code until settled.
+
+**C5. Senate seats: 99 or 100.**
+
+- Build 24 final, Sept 29, 12:20 p.m.: "Lamontae's 99 senators is fixed."
+- Same document: "a new world seats all 100 and names any empty seat," and the #1107 test "checks 100 senators, or a vacancy named on the card."
+- Flag for the owner: the quoted owner number is 99, but the shipped rule is 100 or a named vacancy. The owner must confirm which he meant.
+
+**C6. Who makes the polling-place picture, and whether a team may generate images.**
+
+- Older, Sept 28, 2026, 8:00 p.m. CTO ruling: "Claude CTO paints the polling place and the school board room. No team generates images."
+- Newer, Sept 30, 2026, Team 7 doc: "Places laws touch ... polling place ... Generate candidates ... one contact sheet ... Nothing goes into the game without his side-by-side approval."
+- Most recent (Sept 30) wins, and it is still owner-gated. Flag: the older line is a broad rule, and the newer one cuts across it. Owner to confirm.
+
+**C7. Debates, rallies, conventions and radio: hold, or paint now?**
+
+- Older, Sept 28, 2026, CTO ruling: "Hold the other four scenes (convention hall, debate stage, rally stage, radio booth) until something in the game produces those events."
+- Newer, Oct 6, 2026, b24 (owner, this round): "poses and places are built ALL AT ONCE, no ranked queue. 'Build all of them and more; they're all gonna be used.'" The list includes debate stage and polling place.
+- Most recent (Oct 6) wins for painting. Flag: this reconciles as "paint now, wire when a producer exists," which the older ruling's wording does not say. Owner to confirm.
+
+**C8. Favors: tradeable or cut.**
+
+- Older, Sept 26, 2026: owner cut favors from the game (CTO on Sept 28 confirmed: errand chores only, not favors between people).
+- Newer, Oct 6, 2026, b08 (owner decisions quoted): "everything tradeable: ... favors, endorsements, threats, public pressure."
+- Most recent (Oct 6) wins for favors between people. Flag: the older cut arguably makes more sense as applied to errands. Read together, they do not contradict.
+
+**C9. Placeholder for unresearched states: a stable draw, or the median of similar places.**
+
+- Older, Sept 23, 2026, Codex handoff: "an unresearched state gets a national-range placeholder, stable per state," using a stableHash draw.
+- Newer, Oct 6, 2026, b02 and b01: "estimate from similar states ... marked estimated ... never zero"; median of the same office family.
+- Most recent (Oct 6) wins. Flag: the older stableHash draw also breaks the no-dice rule, so the older method makes less sense.
+
+**C10. Unread places: refuse, or estimate.**
+
+- Older, Oct 5, 2026, Q1 brief (not read; quoted inside b01): "no researched claim: eligible false, refuse."
+- Newer, Oct 6, 2026, b01 owner rule: "never refuse for lack of research" and "estimate, never blank." b01 states that "the Q1 sentence must be replaced when this lands."
+- Most recent (Oct 6) wins. Flag: the Oct 5 brief itself was not read, so its exact text is unverified.
+
+**C11. Campaign finance: state-specific registries, or one rule for all places.**
+
+- Older, Sept 3, 2026, "Playable Campaign Content Bank": "Campaign treasuries ... plug directly into state-specific campaign finance registries."
+- Newer, Oct 6, 2026, b02: "one rule for all 50 states/D.C./territories"; and Sept 23 Codex: no state-named functions beyond the one case.
+- Most recent (Oct 6 and Sept 23) wins. The standing one-rule rule means the older text does not make sense.
+
+**C12. Kentucky as the acceptance route.**
+
+- Older, Sept 6 and 7, 2026 (PR #85 tasks): acceptance route uses "Lexington, Kentucky" as the owner replay.
+- Newer, Sept 23, 2026, Codex handoff: "the owner forbids Kentucky tests otherwise."
+- Most recent (Sept 23) wins. Flag: the older task is an acceptance test, not a rule. The owner may still want Kentucky for acceptance.
+
+**C13. Unknown values.**
+
+- Older, Sept 23, 2026, governor qualifications research: "UNKNOWN means this research did not establish that field."
+- Newer, Oct 6, 2026, b01: owner rule "nothing blank or unknown: estimate from similar places and mark it estimated."
+- Most recent (Oct 6) wins. Minor: the research file is a research note, not a player rule.
+
+---
+
+#### Other hits, not rulings on elections
+
+- Oct 2, 2026, UI and logo packet: "the ballot is BLANK wherever 'OUR CIVIC DUTY' is spelled out" (locked logo decision).
+- Sept 26, 2026, art assignment: "Only Lamontae approves pictures. Nothing here is approved until he says so." Also "People are gray masters only (Lamontae, September 26)."
+- Sept 28, 2026, Research 2: the owner answered four questions at 8:35 p.m. The answers are not quoted in any read file, so they are not counted here.
+
+#### Dated expectations in defect reports (not rulings)
+
+- Sept 23, 2026: a council race says "four weeks after you file" while the button says November 5, 2047. The defect says Seattle council races use a fixed November calendar (file "2026-09-23 0511 ET | Washington ...").
+- Sept 22 and 23, 2026: the race date should show before filing (San Antonio report, id 1AKl5rqrgnREHyd7gRs-\_QEcSQAOPpEGQeO_YF7yic6Y).
+- Sept 23, 2026: a lifelong resident is refused a legislative seat as "lived here 1 month." The defect says filing rechecks and must use the same residence date as the office list (id 1ViU77tXEqsWUQQamL5uZSUtmc58nlUoNMMj7ib67NRg).
+
+#### Open items (no owner answer in the files read)
+
+1. R27: nine campaign-session blanks (Sept 22).
+2. Heir inherits family favors or not (Research 3, Sept 28; owner decision requested).
+3. Automatic voter registration size: pick C2.
+4. Senate 99 or 100: pick C5.
+5. Research 2's five questions were answered at 8:35 p.m. Sept 28; answers are not quoted.
+
+#### Read and not read
+
+Read in full or to truncation (10): b02 (1n8-B-...), b03 (1NP-7...), b01 (1kh9kl...), Codex campaign spending handoff (1tJBoG...), campaign sessions missing (1mU6d3...), Law effect sizes elections (1F3s0L...), Research 3 supplement (12kieo...), Build 24 final (1mRvFy...), Build 16 handoff (1DLRxs...), PR85 fundraising repair (15KGg2...).
+
+Cited but not read: Q1 brief of Oct 5 (briefs-queued-2026-10-05.md); local-election-turnout.json (Research 3); the Oct 5 Q1 brief; the Build 5 hand-back, which was read only in search excerpt.
+
+Excluded: the external "Secure Our Vote & Internet state voting fights 2026" doc (owned by a third party, not an owner ruling); Build 29 member filing handoff (bills, not elections); the Sept 3 Gemini bank (kept only as C11).
+
+---
+
+Count: 27 rulings (R1 to R27), 13 conflicts (C1 to C13).
+
+### laws-and-money: Prior rulings: laws, legislating, budgets and treasuries
+
+Compiled Oct 14, 2026 from the owner's Google Drive (read-only).
+
+**Method.** 17 searches with `mcp__Google_Drive__search_files` (fullText contains): bill, legislation, ordinance, repeal, amendment, committee, veto, budget, treasury, tax, fiscal note, appropriation, federal treasury, windfall, debt limit, law in force, laws must visibly change. Ten files were read for this report: nine in full and one (Team G, Sept 27) through its saved result. Other entries come from search snippets and are marked "(snippet)". Repo standing rules from AGENTS.md and CLAUDE.md are included because they are newer than most Drive rulings; they are not Drive files.
+
+**Count.** 17 dated Drive rulings (entries 7 to 23), 6 repo rules (entries 1 to 6), and 8 conflicts.
+
+---
+
+#### Rulings, newest first
+
+##### Repo standing rules (AGENTS.md, not Drive)
+
+1. **Oct 14, 2026, repo AGENTS.md, "This is a game, not a spreadsheet (owner, Oct 14, 2026)."** "No one builds a mechanic because real life has it: a filing fee, a tax return, a petition, a form. A mechanic exists only when the golden path needs it, _The Political Process_ has it ..., or the owner asked for it by name." Binds: no new paperwork steps for the player, including taxes, unless one of the three exceptions applies. See Conflict 5.
+2. **Oct 13, 2026, repo AGENTS.md, "An effect is a read, not a record (owner, Oct 13, 2026)."** "A record written on a person, a table nobody else reads, or a handler whose mechanic is 'none' or 'records' is an unregistered placeholder, not a feature." Binds: a law counts as done only when another engine reads what it wrote.
+3. **Oct 13, 2026, repo AGENTS.md, "No dice."** No seeded roll or fixed percentage decides what a person, business, official or body does. Binds: every law and budget mechanic.
+4. **Oct 13, 2026, repo AGENTS.md, "Sliding scales and causes."** World events come from causes, never a monthly chance. Binds: laws and events alike.
+5. **Standing, repo AGENTS.md, "Estimate, never UNKNOWN."** A visible value starts from the real average and is marked as an estimate with its source. Binds: every unread legal rule.
+6. **Standing, repo AGENTS.md, "Research calibrates the simulation; it never adds a step to the player's life."** Binds: all research-driven law work.
+
+##### Drive rulings
+
+7. **Oct 13, 2026, "LAW-LINK: every law has an effect the game reads" (owner's package for Astra).** Quote: "A policy is linked when flipping it in a played world changes at least one of these. A dollar on a cash-journal entry. A price ... Who an engine marks eligible and then pays or serves. A decision's recorded reasons. A kept outcome measure ..." Also: "A handler whose mechanic is none or records is an unregistered placeholder and fails the guard." Binds: all 59 policies that can pass as law must link to a read by an engine or to a measure a view, budget, news item or the town panel reads. Done means a 90-day test per policy on two fresh seeds.
+
+8. **Oct 6, 2026 (ruling of Oct 5), b17 "Executive orders, regulations, enforcement" (snippet).** Quote: "OWNER RULING (Oct 5): a governor 'priority' that only reorders budget options is not acceptable. It must drive what the desk opens or be deleted." Also: "One law system: every law is a data row run by one engine; one executive engine for federal, state and local." Binds: governor priorities must change what happens; one law engine for all levels.
+
+9. **Oct 6, 2026, b22 "Economy by office and news from elsewhere" (snippet).** Quote: "as a legislator, the state budget and the cost of every state bill". Owner ruling: "Economy visibility scales with office." Binds: what each office sees about the budget and the cost of each bill.
+
+10. **Sept 30, 2026, 10:45 a.m. owner order, TEAM 1 "Make your laws take effect" (read in full).** Quote: "Make every law you own produce all of its effects in a watched world." Rule 1: effects are "EVERYTHING it changes, not just money". Sponsor terms: "the sponsor writes it from the law in force: the current value, the change their principles want, a start date and a phase-in." Rule 3: "No dice ... No stand-in amounts." Binds: all laws, all sponsors. Also in the order: "In one watched year in Floral, Arkansas, 56 laws passed and almost nothing they should change changed."
+
+11. **Sept 30, 2026, TEAM 2 "The law-effects audit" (snippet).** Quote: "Then fix Congress introducing zero bills." Binds: Congress must file bills. Conflicts with Sept 28 claim that Congress filing was restored. See Conflict 6.
+
+12. **Sept 29, 2026, 12:50 p.m., Build 12 hand-back (read).** Quote: "The governor then decides from their principles: save a gain in the reserve or spend it; cut programs or draw the reserve for a loss under a balanced-budget law; cut or run a deficit without one." Local rule: "I applied the most common real rule (#1112, validated), under the standing rule that unread legal rules take the most common real one." Also: "Only the played state passes state laws." Binds: budget reactions to laws are decided by the governor's principles; counties and cities must balance under the most common real rule (estimate). Still open: whether other states' legislatures are active.
+
+13. **Sept 29, 2026, 12:20 p.m., Build 9 FINAL hand-back (read).** Quote: "Federal money does not reach state budgets yet." Also: "No governor raises or cuts a tax as a budget reaction yet." And: "The debt limit is recorded ($41.1 trillion) but nothing happens when the debt reaches it." Binds: federal tax and spending laws now reach the federal treasury (#1116). Federal aid to states and the tax reaction are not wired yet.
+
+14. **Sept 29, 2026, 9:45 a.m., CTO rulings "law wiring: next assignments" (read).** Quotes: "Build a federal treasury. Federal tax laws, spending laws and the debt limit must reach it." "Each response is DECIDED from their principles, never automatic." "Why: a $1.16 billion a month windfall should not go unnoticed." Urgent: "an appropriation bill answers no policy question, so members with no view vote no. If that holds, no state budget passes in play." Ruling: "a budget bill is decided by members' views on spending and taxes, their party's budget position and the shutdown stakes; test that a budget passes." Vote realism: "Check how members' party and principles weigh tax bills, and calibrate against real roll calls." Binds: budget bills and federal treasury; budget reactions must come from principles; vote realism.
+
+15. **Sept 29, 2026, 7:55 a.m., CTO correction (read).** "TOP JOB FOR EVERY BUILD THAT TOUCHES LAWS: laws must visibly change the world." Measurement: "Of 104 federal laws passed, only 15 feed an outcome that acts in the world." Ask: "Report the count of wired laws before and after, from a world report in a random place." Also: "do not wrap up. Keep working through your usage." Binds: every law team. This ruling replaces the 7:45 a.m. "wrap up by 8" order.
+
+16. **Sept 29, 2026, 12:40 a.m., Build 4 hand-back (snippet).** Quote: "When Congress repeals a federal law, the effect it switched on ends the day the repeal takes effect, not a phase-in lag later." Approved by CTO ruling of Sept 28, 9:54 p.m. Binds: repeal ends a federal law's effect on the repeal day.
+
+17. **Sept 28, 2026, Research 6, rules table (snippet), with the Sept 28 owner decision D-5 (from the b09 doc, snippet).** Quotes: "Md. Const. art. III, sec. 52(6) says: 'When passed by both Houses, the Budget Bill shall be a law immediately without further action by the Governor.'" D-5: "Every recorded vote keeps exactly which provisions were on the table." "Sept 28 overrule: chamber procedure starts as each chamber's real rules and can be changed in game." Fixed rules: "zero dice". Binds: each chamber's real procedure; Maryland has no governor veto over the budget bill.
+
+18. **Sept 27, 2026, 2:15 a.m., Team G "Legislation that matters" (read through the saved result).** Owner quote: "I want the legislation wired, and the modular legislation ... Wire them so they actually make sense and affect people, and people think about them and vote." Build rule 1: "money (appropriations, taxes, fees), rules ..., services ..., and authority". Rule 5: "Legislators vote for reasons ... Never coin flips." Binds: every bill section must have an effect writer. Stand-in amounts are placeholders.
+
+19. **Sept 27, 2026, Team A and Research 2 (snippet).** Owner: "Lamontae: no stand-ins, no 'two state legislatures': every state, D.C., the territories and the localities." Owner: "the game must not be 'click, get a higher number'." Defect noted: "Congress passed 20 of 29 bills, one per chamber per month, flip-flopping." Binds: realistic bill rates; every state and locality.
+
+20. **Sept 23, 2026, 1:45 a.m., CODEX HANDOFF "Legislation and the 66 positions" (read).** Owner asks: "Bills pass at rates that are realistic for real life and fit the simulation." "Money must be appropriated." "All 50 states send bills with the full chain of decisions." Quote: "Legislators, including in Congress, want laws for intrinsic reasons; a party does not decide for its members (D-093)." Note in the same doc: "Agenda bills carry no appropriation." Binds: appropriation must be in every bill; party does not decide votes.
+
+21. **Sept 23, 2026, federal appropriation audit (read).** "Federal clauses therefore produce no spending-authority record; the readback marks those clauses as not modeled." Note (inference): "Article I, Section 9 limits Treasury withdrawals to appropriations made by law." Binds: federal appropriations need a spending-authority record and a payment consumer, designed together. Open.
+
+22. **Sept 23, 2026, CODEX HANDOFF "Taxes people and businesses pay" (snippet).** Quote: "Nobody is taxed for existing. An UNKNOWN rule is never zero and never copied from another state." Owner end goal (Sept 22, 11:46 p.m.): "taxes across the whole nation, at different rates for different things and localities." Binds: tax liability only where a rule exists; payroll withholding already modeled in an open PR.
+
+23. **Sept 22, 2026, owner decision "Tax assessment and payment" (read).** Quotes: "Assess everyone; zero can be lawful." "Yes, debt persists under local rules." Implementation note: "Do not charge every adult a fixed tax simply for existing." Binds: liability and payment recorded separately; unpaid balance persists under that place's law. The owner decision names taxes directly. See Conflict 5.
+
+---
+
+#### Conflicts
+
+**Conflict 1. Party or principle in votes.**
+
+- Older: Sept 23 Codex handoff, citing D-093: "a party does not decide for its members." The same doc says the principle draw is "independent of party, so roll calls do not split on party lines yet. Do not read that as a finding."
+- Newer: Sept 29 CTO 9:45 a.m.: "Check how members' party and principles weigh tax bills, and calibrate against real roll calls." Sept 29 Build 9 (12:20 p.m.): Congress passes laws "by 350 or more votes each, and the President signs every one because the sponsor shares his party."
+- Read: the Sept 29 observations show party-driven signing, which D-093 says should not happen. The CTO asked for calibration rather than overruling D-093. Owner call needed. Most recent wins on the CTO's order, but D-093 is an owner decision and the CTO does not change it alone.
+
+**Conflict 2. Budget as a bill or as a store entry.**
+
+- Sept 29, 9:45 a.m. CTO ruling: "a budget bill is decided by members' views on spending and taxes ... test that a budget passes." This is the newer ruling.
+- Sept 29, 5:50 a.m. Build 3 (snippet): "The game adopts each state's yearly budget in the public-budgets store, not as a bill ... Please say whether to keep that stand-in or wait for Build 12's budget bill."
+- Sept 29, 12:50 p.m. Build 12 (read): budget adoption still runs in the public budgets store, with governor decisions on what it does with new money.
+- Read: the CTO's 9:45 ruling is newest and asks for a bill route. Build 12 has not confirmed the bill route. Unresolved in these files.
+
+**Conflict 3. Congress flip-flopping: defect or realism.**
+
+- Sept 27 Team A (snippet) listed Congress repealing and re-passing laws, "incoherent titles", and one bill per chamber per month as defects.
+- Sept 29 Build 9 (read) reports repeal-and-re-pass within months as a finding: "This is the third run showing it." It was not flagged as a defect.
+- Sept 29 CTO 9:45 a.m. asks for vote realism against real roll calls.
+- Read: the Sept 27 defect and the Sept 29 acceptance disagree. The most recent ruling (CTO, Sept 29) points to realism, so repeat-and-repeal should be checked against real roll calls. Owner call if the behavior is intended.
+
+**Conflict 4. Local balanced-budget rule: read it or estimate it.**
+
+- Sept 29, 4:20 a.m. Build 12 asked: "should research read each state's rule, or whether the most common rule should apply as an estimate."
+- Sept 29, 12:50 p.m. Build 12 applied the most common rule (#1112, validated) under a "standing rule that unread legal rules take the most common real one."
+- Sept 23 Codex tax handoff (snippet): "An UNKNOWN rule is never zero and never copied from another state." Repo AGENTS.md: "Estimate, never UNKNOWN."
+- Read: no conflict with AGENTS.md. The "standing rule" Build 12 cites is not quoted in any Drive file read here. Confirm the standing rule and say whether each state's own rule should be read later.
+
+**Conflict 5. Taxes that the owner asked for vs. the Oct 14 "no real-life paperwork" rule.**
+
+- Sept 22 owner decision: "Assess everyone; zero can be lawful" and "Yes, debt persists under local rules." Sept 23 tax work adds payroll withholding and per-person liability.
+- Oct 14 AGENTS.md (newest, repo): "No one builds a mechanic because real life has it: a filing fee, a tax return, a petition, a form." Exceptions: golden path, Political Process baseline, or "the owner asked for it by name."
+- Read: the Oct 14 rule is newer and general. The Sept 22 decision names taxes directly, so it falls under the "asked by name" exception. Both are valid; the owner should say whether the liability and payment records are a mechanic the player sees, or only a record.
+
+**Conflict 6. Congress filing: restored or still zero.**
+
+- Sept 28, 8:20 p.m. Build 8 (snippet): "Congress filing restored (PR #907, 71b5f11e3)."
+- Sept 28, 7:57 p.m. Coordinator (snippet, quoted in Build 8): "never narrow legislation breadth, so Congress must keep filing on questions without a mapped effect."
+- Sept 30 TEAM 2 (snippet): "Then fix Congress introducing zero bills."
+- Read: the newest Drive file says Congress still files zero bills. The restore claim from Sept 28 is not confirmed. Also open: Build 8 narrowed state and county member agendas the same way, and asks the CTO for a ruling. The coordinator's "never narrow" rule (Sept 28) appears to cover that case.
+
+**Conflict 7. Seeded draws vs. "zero dice".**
+
+- Sept 28 Research 6 quotes owner rules: "zero dice; nothing blank or placeholder."
+- Sept 29 Build 27 (snippet): the statewide vote on a state amendment "is still a seeded share ... The voters should decid[e]."
+- Sept 29 Build 25 (snippet): senators' principles come from "a seeded draw ... labeled PLACEHOLDER."
+- Read: the owner's no-dice rule (Sept 28, restated Oct 13 in AGENTS.md) is newer than these placeholder draws. The placeholders violate it and need registered replacement. Clear conflict; the no-dice rule applies.
+
+**Conflict 8. All 50 states vs. only the played state.**
+
+- Sept 23 owner goal (read): "All 50 states send bills with the full chain of decisions, each on its own independent calendar."
+- Sept 29 Build 12 (read): "Only the played state passes state laws. In both runs the other 55 legislatures passed nothing in five years." Build 12 asks for an owner.
+- Sept 23 Codex (read): the Colorado-home test does not show other states passing bills.
+- Read: this is a gap against a standing goal, not a ruling that reverses it. Owner should name an owner for other states' legislatures.
+
+---
+
+**Files read in full:** LAW-LINK (Oct 13); TEAM 1 (Sept 30); CTO 7:55 a.m. (Sept 29); CTO 9:45 a.m. (Sept 29); Build 12, 12:50 p.m. (Sept 29); Build 9, 12:20 p.m. (Sept 29); Codex legislation handoff (Sept 23); federal appropriation audit (Sept 23); owner tax decision (Sept 22).
+**Read through the saved result:** TEAM G (Sept 27), first section only.
+**Snippet only:** all other entries.
+
+Report path: /tmp/claude-0/-home-user-Political-Game-Git/583cec5f-3e12-5a06-8185-61e53eb81604/scratchpad/OWNER-DECISIONS.md (earlier rulings: laws-and-money)
+
+### press: Prior rulings: the press and news
+
+Read-only research from the owner's Google Drive, run 2026-10-14. Searches: 15 `fullText contains` queries (press, news, newspaper, reporter, journalist, interview, outlet, headline, canned news, recap, bias, media, Bezos, Suzerain, TV), each pageSize 15, MEDIUM snippets. Files read in full or truncated: 10 (marked READ). Other entries come from search snippets (marked SNIPPET) and are less certain.
+
+Rule applied: most recent wins unless the older one makes more sense. Each entry says whether it is an owner ruling, a CTO ruling, a research memo, or a finding.
+
+Gaps: the "Decision Register" (04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER, id 1bZWrzjUgDql2CIo_k1ElcQ2GrBZOzC_xJs8D-JswKpE, modified Oct 6) is the binding register for decisions. It was not read, only its title and bill-numbering snippet came back. Read it before relying on this file for anything the register might have changed.
+
+---
+
+#### Rulings, newest first
+
+**1. Oct 5 owner answer, recorded in a spec dated Oct 6. Election night is precinct by precinct.** (OWNER, via b03 spec, READ)
+
+> "Owner answer (this round): election night is a played scene with your real people, precinct by precinct, crowd behind sized by turnout (Session 13 stays the one writer of counts)."
+> File: "b03-election-night-scene" (id 1NP-75apMhOlDN2tmY_MJ9iqJ3-MWcuI8whwiNymaiNo), modified Oct 6.
+> Binds: the election-night scene reports by precinct, with the crowd sized by real turnout. Session 13 is the only writer of counts. Supersedes the Sept 22 "aggregate reports" rule (entry 21).
+
+**2. Oct 5 owner ruling. Personal-life scandals are in; the fixed penalty is deleted.** (OWNER, via b26 spec, READ)
+
+> "Owner ruling Oct 5: personal-life scandals are IN from the start, from real recorded events, with presentation settings to soften them. The fixed 300/150 basis-point scandal penalty is DELETED."
+> File: "b26-scandals-and-press-record" (id 10X0zvfR4Afg8S0sJhe2tvpS3T6GklxMR9GdPRtWqpr4), modified Oct 6.
+> Binds: a reporter calls the player for a response with five choices (deny, apologize, attack the source, go quiet, resign). Lying is always an option and is recorded. Views move by provability, reporter, and relationship. No scandal store or fixed support loss. The setting `personalLifeDepiction` changes wording only. See the Conflicts section.
+
+**3. Oct 5 owner decision. Corruption is caught only by investigation, leak, record, or a turned witness; lies are found by contradicting facts.** (OWNER, via b15 spec, SNIPPET)
+
+> "Oct 5: corruption 'caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll.' Lies 'found out by anyone with contradicting facts; damage by who and their personality.'"
+> File: "b15 Investigations and opposition research" (id 1eXs8KBoZj2M7JLF7qkYtxlyXcMmV0Uzrgqr-zZv2_Oo), modified Oct 6.
+> Binds: detection of misconduct and lies. No detection roll.
+
+**4. Owner settings, "this round" (undated in the spec). Difficulty settings include press standards.** (OWNER, via b25 spec, SNIPPET)
+
+> "pick a gentler or tougher press corps (stricter or looser standards before they print an allegation, more or less dogged reporters)." Also: "Votes, elections, prices and people's decisions are never tilted by a setting."
+> File: "b25 Optional difficulty settings" (id 1WGXJWeFoGW4coc-X50NzrrDdFcpP5AcSpF77s3Ri9HM), modified Oct 6.
+> Binds: press strictness and reporter dogedness can be set as options, after the 1.0 core. Conflicts with entry 2 (see Conflicts, item 1).
+
+**5. Owner's Sept 26 register, quoted in a spec dated Oct 6. News reaches you like real life; each person has a news habit.** (OWNER, via b22 spec, READ)
+
+> "Register, world outside (Sept 26): 'news from other towns arrives with natural lags'; 'Ordinary readers. Each person has a news habit shaped by age, interests and temperament.'"
+> "Economy visibility scales with office. Other places' politics reaches you through the news (national big stories, your state in more detail)."
+> File: "b22 Economy by office and news from elsewhere" (id 1Fq7Y0hbKunYb87DuYBU4ghANfq4wU1VEeZPRUviCYqI), modified Oct 6.
+> Binds: national outlets carry big stories from anywhere. Your state's paper covers your state. Your town paper covers your town. Other towns' small news stays out unless it grows or touches you. Outlets are added as the player takes office or travels, not for all 56 places at once.
+
+**6. Sept 29, 11:37 a.m. CTO ruling. The paper gets a news history on day one.** (CTO, via "03 CTO RULINGS" doc, READ)
+
+> "The News front pages show only the two canned stories and nothing before January 5, so the world has no news history. On day one the paper carries the real recent news of this world: the November 2025 results; laws that took effect January 1; the council's recent votes; local business openings and closings; deaths and obituaries from the records. ... It comes after the canned-news removal."
+> File: "03 CTO RULINGS — 11:37 a.m. EDT, Sept 29 — PLAYTEST SCREEN 11" (id 194-xEItKhD1NDsk2b0YagXyDCNuVYU6gzuvJBLBTyMo).
+> Binds: the first paper of a new life comes from the world's own pre-day-one history. It must come after entry 8.
+
+**7. Sept 29, 11:31 a.m. CTO ruling. The TV news animation fits the TV in the scene.** (CTO, READ)
+
+> "Personal: the animated TV news is flat and doesn't fit the TV screen in the art. Map the animation to the TV's screen area in each backdrop (a live surface with its own corner points), with perspective, so it sits in the set."
+> File: "03 CTO RULINGS — 11:31 a.m. EDT, Sept 29 — PLAYTEST SCREEN 9" (id 16NZgly25UCBwXzZPhTrGQctUkW2an9bFvphX1FLtZt8).
+> Binds: how the TV news is drawn in the room. Presentation only. Also says the People portraits must load at once (not press).
+
+**8. Sept 29, 11:07 a.m. CTO ruling after Lamontae found canned news in play. Remove canned news.** (CTO, READ; the owner's complaint is quoted)
+
+> Lamontae: "something about fishing rights in shared waters is hardcoded into the news."
+> "Delete INTERNATIONAL_SUBJECTS and the international family entirely ... No fake international news. International news appears only when something real in the world produces it ... If nothing happened, the paper doesn't invent it." "Delete LOCAL_SUBJECTS. Local 'matters open for comment' come only from real local records: a council's filed ordinances and votes (Build 25), budget hearings, zoning cases." "Delete DEVELOPMENT_DISPUTES and the crisis draw keyed to them ... A pressure crisis may start only from real friction the world records, with a recorded cause and no roll."
+> File: "03 CTO RULINGS — 11:07 a.m. EDT, Sept 29 — REMOVE CANNED NEWS" (id 1RZxAp8gLj8eJjUf1pjyV4OatgpxgERKb5JaluOzSKXc).
+> Binds: no ready-made news sentences. Every story comes from a record. Adds a guard test that fails if either canned sentence returns. Build 23 owns this.
+
+**9. Sept 29, 10:02 a.m. CTO ruling (quoted in Research 2). A sourced near-zero law still makes news.** (CTO, quoted, SNIPPET)
+
+> "Claude CTO's rulings of 10:02 a.m. EDT on September 29, 2026 said a sourced near-zero effect counts as wired, and that such a law, for example local control of library materials, should still make news."
+> File: "07 LAW EFFECT SIZES — The press (Build 23) — Research 2 — 10:20 a.m." (id 1c8bc7GNHFdEi1E2WQIidOrgL8BzjhQzRk6IeZ6AQ5qk), Sept 29. READ.
+> Binds: laws with near-zero effects still make news when they pass. Whether a year-later story runs is not settled (see Conflicts, item 4).
+
+**10. Sept 29 Build 23 hand-back (FINAL, 12:15 p.m.). Open questions for the CTO.** (HAND-BACK, not a ruling; READ)
+
+> "Readership, waiting on Claude CTO. Today a law story reaches only readers with a recorded reason ... Pick (a) a household subscribes ... or (b) leave readership unmodeled ... I recommend (a)."
+> "Still waiting on Claude CTO: the scale of the campaign-finance fine, the news owners' 14 rows and the 2 reporter ages."
+> "Remove the canned news ... Old saves don't matter (10:02 a.m. ruling), so drop the old records."
+> File: "03 HAND-BACK — Build 23 · FINAL (12:15 p.m. EDT, Sept 29)" (id 11bpGHUrlt6DmrkmbIKmTtjB3yUoE3UDKcdUlDbqhCkU).
+> Binds: nothing decided yet. Open: readership (household subscription vs unmodeled), birth-rate reporting, news owners, reporter ages. Also states that the 11:50 hand-back is superseded.
+
+**11. Sept 29, 4:05 a.m. (superseded) Build 23 hand-back. Open questions on owners and reporter ages.** (HAND-BACK, SNIPPET)
+
+> "Still open ... the news owners, (a) park or (b) build a newsroom money record; and the two reporter ages, (a) generated people or (b) keep on the inventory. I recommend (a) for both."
+> File: "03 HAND-BACK — Build 23 · Speeches Remembered (Opus High) — 4:05 a.m. EDT, Sept 29 (superseded)" (id 1fe4b7yhSc0Hwma_MTD6dBOmFzUROVSY55JzT9VGvftI).
+> Binds: nothing decided. Recommends parking the news owners and generating the reporters' people.
+
+**12. Sept 29, superseded 11:50 a.m. Build 23 hand-back. Law news design.** (HAND-BACK, SNIPPET)
+
+> "Build 23's job is to make every law that changes something produce news in the places it touches." "Today a law story reaches only people with a recorded reason to read it ... Pick (a) a household subscribes ... I recommend (a)." "Pick (a) report births counted in the town the year before and after; or (b) leave it. I recommend (a)."
+> File: "03 HAND-BACK — Build 23 · The press: laws make news (Opus High) — 11:50 a.m., Sept 29 (superseded)" (id 1OgMBSfCIVpQuJqF-3-w3ExJTZIvVRMFo_YOCUjqLl6c).
+> Binds: nothing decided. Its readership and birth-rate recommendations carry into entry 10.
+
+**13. Sept 29 research (not a ruling). Law news sizes, link by link.** (RESEARCH, READ)
+
+> Outlets: "206 counties ... have no outlet ... and 1,561 have one." Coverage: "least to most coverage: 28% more likely (relative) to recall the member's name." Turnout: "+0.3 percentage points" per added daily paper. Closure: "+5.5 to 10.6 basis points" on borrowing cost over three years.
+> File: "07 LAW EFFECT SIZES — The press (Build 23) — Research 2 — 10:20 a.m." (id 1c8bc7GNHFdEi1E2WQIidOrgL8BzjhQzRk6IeZ6AQ5qk).
+> Binds: nothing decided. The owner's "one rule for all places" and "no UNKNOWN" apply to the outlet estimate. The suggested first wire is the knowledge row.
+
+**14. Sept 28 research (not a ruling). Places and scenes.** (RESEARCH, SNIPPET)
+
+> "Recommended build: wire the two that have real producers today (election night, town hall) and hold the other four until a producer exists. Do not add fake events to fill the pictures."
+> File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — R8 Places and Scenes" (id 172e0tikAgt4Rq9968Bl0yIhtvI8dIWsrQQkFRUXIDOA).
+> Binds: nothing decided. Gives a rule against decorative press events.
+
+**15. Sept 28 owner decision, via a checkpoint doc. Investigations should take place.** (OWNER, via b15 spec, SNIPPET)
+
+> "Sept 28 #6: 'Investigations: federal, state, congressional and local investigations should take place.' D-5 approved. 'Investigations are mostly delegated.'"
+> File: "Investigations and opposition research: design checkpoint (CLOUD H, Sept 28)" (id 1sItECooLfquHWO73JeL5SiprF8i2vEZ4pKTMQMHJ-2Q) and the b15 spec.
+> Binds: a reporter may dig, and a rival may dig. Each digger reaches only what its authority reaches. Stays in b15, not press.
+
+**16. Sept 27 CTO walkthrough (SNIPPET). Reuse the existing recap.** (CTO, SNIPPET)
+
+> "Pressing Day changes the date and nothing visible happens. No summary. (Watch the World already has a 'While you were away' summary. Reuse it.)"
+> File: "WAVE · TEAM D · Flow, time and being there" (id 1EqcKF8YK0rX1xJnsX88Vx0i1vrLlMNFz1RA5xAiu8pc), Sept 27.
+> Binds: the recap screen reuses the existing "While you were away" summary.
+
+**17. Sept 22 owner decision (media owners). Editors and staff can resist an owner directive.** (OWNER, READ)
+
+> "Owner decision received 2026-09-22: editors and staff can resist an owner directive, with consequences. The exact forms of resistance and employment consequences still need bounded design and source support."
+> File: "OCD MEDIA OWNERS COORDINATING OUTLETS — OWNERSHIP AND ACTIONS — 2026-09-22.md" (id 1FZzxbAEfP0sTi6JvOcLo64NxxAAdVoe\_). The companion file "Our Civic Duty - media owner practices evidence gaps - September 22 2026.md" (id 1E6Wq23bc-zn34QVlAWoGUZO7smBZ2api) repeats it.
+> Binds: owner directives reach outlets as separate actors. Outlets can refuse, with consequences. Group action is kept apart from the truth of a story.
+
+**18. Sept 22 owner decision on election results. Skippable updates from aggregate reports.** (OWNER, quoted in b03, SNIPPET)
+
+> "Sept 22 election-results decision: 'election night has a few skippable updates using aggregate reports'; results are unofficial until canvass/certification."
+> File: "b03-election-night-scene" (id 1NP-75apMhOlDN2tmY_MJ9iqJ3-MWcuI8whwiNymaiNo).
+> Binds: results are unofficial until certification. Superseded for the scene's structure by entry 1 (precinct by precinct). The skip control remains.
+
+**19. Sept 22 finding (not a ruling). The front page duplicates one sentence across three outlets.** (FINDING, READ)
+
+> "Three papers printing the identical sentence is not [right]." "Ten of the twelve stories under the lead are one of three sentences." "The headline is the event's internal summary field, which exists to identify a record, printed at a reader."
+> File: "What the front page actually prints" (id 1U-M-gEHTEH1imJGipU9El5dQQPudAaiX\_-EsBFAk5-M).
+> Binds: nothing decided; it sets the basis for entry 8 and the headline-writing rule (prose process, civic-prose).
+
+**20. Sept 22 finding (not a ruling). Canned sentences appear on every screen.** (FINDING, SNIPPET)
+
+> "one line about fishing rights sits on top of every screen there is." "None of the three is a missing feature ... All three are words on a surface."
+> File: "A morning's play, on main at 453b6893" (id 1todYfNfL2W0kJWMIP5IpGwpLNw-ebmYXJx5_CKb3EfA), Sept 22.
+> Binds: nothing decided. Background for entry 8.
+
+**21. Sept 22–23 findings (not rulings). Same five stories repeat for ten years; same news in every town.** (FINDING, SNIPPET)
+
+> "The same five news stories repeat for ten years, in both towns." "Every world reports 'Shipping delays were reported along a busy international trade route.' ... Every town's council cycles through the same three items."
+> Files: "2026-09-23 0140 ET | Michigan and Mississippi ... The same five news stories repeat for ten years" (id 16oEj9S0zu2TMFz9HWThpPuaFNa-Wc-cRn_n4Abh-RVg); "2026-09-23 0405 ET | Six Southern states ... Same news, jobs and scenes in every town" (id 1DDEAIXBSM0vzFO_2PLIWbTGF0n1bTq9JKepi9xirscg).
+> Binds: nothing decided. Evidence for entry 8.
+
+**22. Sept 23 Codex handoff (snippet). Owner outlets run one another's stories with credit.** (HANDOFF, SNIPPET)
+
+> "Newsrooms that lose reporters now cover less, and an owner's outlets can run one another's stories with credit."
+> File: "CODEX HANDOFF: Media ownership" (id 1CNifIdg98FZmE-JlYpWW2E-GQomVpUW47pxL4SF1xd8).
+> Binds: a Codex-built media-ownership lane. Waits on a news-writing change tied to issue #510. Not a ruling.
+
+**23. Sept 15 handshake (snippet, design not ruling). A recap of at most three changes since the last visit.** (DESIGN, SNIPPET)
+
+> "a compact 'While you were away' note in the HUD lists at most 3 meaningful public or known changes since the recorded frontier ... Secondhand accounts are attributed."
+> File: "ALIVE43 ROLE L — increment 1 READY FOR RECEIVING REVIEW — 2026-09-15" (id 1aUHEr8SQSESHKdJZlzJw7VAUUaoRZyk-VHuOA1K0pPU).
+> Binds: nothing set by the owner. A session's design. Superseded where the CTO asked for reuse (entry 16).
+
+**24. Undated owner standing rules (quoted in b26 and b22). Opinion and standards.** (OWNER, quoted, SNIPPET / READ)
+
+> "Opinion: word of mouth and local paper at council; real polls higher up." "Local reporter knows you, calls for quotes, digs into your record, remembers how you treated them." "OCD-PRESS-003: familiarity affects willingness to talk 'without guaranteeing favorable reporting'; 'off the record' is not a magic privacy button." Constitution #17: scandals "causally grounded rather than arbitrary spectacle."
+> Files: b26 (id 10X0zvfR4Afg8S0sJhe2tvpS3T6GklxMR9GdPRtWqpr4), b22 (id 1Fq7Y0hbKunYb87DuYBU4ghANfq4wU1VEeZPRUviCYqI).
+> Binds: opinion reaches people by word of mouth and the local paper. Polls are only for higher offices. Familiarity does not buy favorable coverage. Off the record is not private.
+
+---
+
+#### Conflicts
+
+**1. Press-corps settings (b25, Oct 6) against the depiction setting (b26, Oct 5 ruling).** Both are dated Oct 6.
+
+- Older side and newer side: entry 2 says `personalLifeDepiction` "never changes what the world knows or how people judge" and changes only wording. Entry 4 (b25) lets the player pick "stricter or looser standards before they print an allegation, more or less dogged reporters", which changes what gets printed, and so changes what people learn.
+- Which wins: b26 is the owner ruling of Oct 5 and is the more specific rule for scandals. b25 is a spec that says "owner (this round)" but does not give a date. It also says "Votes ... never tilted by a setting", which a stricter press contradicts. My reading is that the press-corps setting cannot be built as written, since it changes what people see. Flag for the owner. Either limit b25's press setting to standards and dogged-ness applied only before publication (and not to what becomes public), or confirm the owner wants it to change coverage.
+
+**2. Readership: household subscriptions (Build 23, Sept 29) against "others reached as groups" (b22, Oct 6).**
+
+- Entries 10 and 12 recommend that each household subscribe to its town's paper from its own traits and money (option a).
+- b22 (Oct 6, newer) says knowledge is written only for people the player sees person by person, and "Everyone else is reached as modeled groups at their next scheduled update." It also sets each reader's news habit from age, interests and temperament.
+- The AGENTS.md two-level population rule (Oct 11) says full individuals exist only where they matter. Option (a) would make a full household subscription for every town household.
+- Which wins: b22 is newer and carries the two-level rule. Build 23's (a) is still a recommendation with no ruling. Flag as open. Recommend the owner rule on it, with b22 as the baseline.
+
+**3. Election night: precinct by precinct (Oct 5) against skippable aggregate updates (Sept 22) and batches (b03 itself).**
+
+- Entry 1 (Oct 5) says precinct by precinct. Entry 18 (Sept 22) says aggregate reports. b03 groups precincts into reporting batches, "one beat per reporting batch ... capped at 6", with a setting `electionNightBeatCount`.
+- Which wins: Oct 5 controls. The batch cap is a setting the owner has not confirmed. Flag the cap and default as open. It may read as "not precinct by precinct" to the owner, who should confirm.
+
+**4. Near-zero laws and news (10:02 a.m. ruling, Sept 29) against the "year later" story (Build 23 FINAL, Sept 29).**
+
+- Entry 9 says a sourced near-zero law "should still make news." The 12:15 p.m. FINAL hand-back says it makes news when it passes, but a year on "it gets no story, because a near-zero effect changes no figure."
+- Which wins: the 10:02 ruling is the owner-level rule. The FINAL is a team's implementation, and it is the later document. Flag: the owner's ruling says news, the implementation says news on passage only. Confirm which he means.
+
+**5. Canned news: removal (11:07 a.m.) against the existing paper's "international news" (Sept 22 finding and Build 23 step 1).**
+
+- Entry 8 says no international news unless a real law or trade change produces it. The Sept 22 finding and the Sept 29 hand-back both treat the shipping and fishing stories as the canned content to delete.
+- Which wins: no conflict in the rules, because entry 8 is newer and the FINAL follows it. Noted for completeness: the Sept 22 record "The same five news stories repeat" is out of date.
+
+**6. Off-Drive owner rule that binds the press (not from Drive, for completeness).** AGENTS.md "An effect is a read, not a record (Oct 13)" and "This is a game, not a spreadsheet (Oct 14)" say depth comes from people, money and places reacting, not from more paperwork, and that a mechanic is built only when the golden path needs it or the owner asked for it by name. Entry 10's question on a "campaign-finance fine" and entry 11's question on "news owners' 14 rows" are both paperwork-like and may need that test before a decision.
+
+---
+
+#### Counts
+
+- Drive searches: 15 (required 12).
+- Files read in full or truncated: 10.
+- Dated rulings and quoted decisions listed above: 24 (7 owner, 4 CTO, 2 of them via quotes; the rest are hand-backs, research, findings and designs, each labeled).
+- Conflicts: 6.
+
+### people: Prior rulings on people (Google Drive, read-only)
+
+Scope: relationships, family, marriage, children, dynasty, heirs, movements, health, faith, personality, traits, emotions, mood, lying, scales, dossiers, heredity, names.
+Method: 18 Drive searches (fullText contains: relationships, family, marriage, children, dynasty, heirs, RFK, Indianapolis, movement, health, faith, personality, traits, emotions, scales, dossier, heredity, names). Ten files read in full. Other items cite search snippets and are marked "(snippet)". Nothing was edited in Drive or the repo.
+
+Who rules: "Owner" means a decision Lamontae made or approved. "CTO" means a Claude CTO ruling, which the owner's note says binds the lanes but is not his decision. "Register" means the Decision Register as quoted in other docs. "Hand-back" means a lane's own report of what it merged, not a ruling.
+
+---
+
+#### Rulings, newest first
+
+##### 1. 2026-10-06 (12:20 a.m.), owner: romance pace
+
+- Quote: "The random 'ask this person on a date' prompt is WRONG and is deleted. Romance progresses naturally from time spent together (shared places, repeated meetings, conversations), with the engine calibrating pace from the two people's records; no prompt, no dice."
+- File: "b21-family-partner-and-kids" (id 16LC20UGPQ9R5JjJTtYSMZMcdSvnJ92sBsk68QJ_N6rs), modified 2026-10-06. Read in full.
+- Binds: no ask-out prompt. Pace comes from shared time and the two records. Must NOT build: a romance-options list, compatibility percentage, attraction score, best-spouse ranking, any fixed number of dates or years before marriage or kids' moments, or a random roll on an answer. A workplace romance is allowed and recorded; the switch is one function, workplaceRomanceWeighs, default "allowed, recorded, the character's principles weigh against it" (owner question still open).
+
+##### 2. 2026-10-05, owner: names of places and businesses
+
+- Quote: "Owner ruling Oct 5: private companies get GENERATED names from the town's own records (family names, streets); real names only for public bodies, hospitals, colleges and banks; no national chains."
+- File: "b23-real-local-names" (id 1szzz2wYImFzNSy6mHTACVfgexo_GGR1gorNhq6G7iZk), modified 2026-10-06. (snippet)
+- Binds: any generated business name in a town. Public bodies, hospitals, colleges and banks keep real names; no chains.
+
+##### 3. 2026-10-05, owner standing rule (quoted in b21)
+
+- Quote: "NEVER STOP WORK WAITING ON THE OWNER. When a decision is open, build everything that does not depend on the answer, plus the switch for it: a data row, a setting, or one function with the options stubbed. Log the question in the docket and keep building."
+- File: "b21-family-partner-and-kids" (above). Read in full.
+- Binds: how open people questions are handled. Build with a switch, log the question, keep going.
+
+##### 4. 2026-10-02, locked UI decisions: the lie
+
+- Quote: "Lie = scales of justice, 34px, upper right of the conversation box; tips and glows red when lying; the word 'Lie' never appears." Also: "Glossary underlines with 'Mark as learned' MUST ship."
+- File: "UI AND LOGO PACKET — read me first (Oct 2)" (id 1-IP3d8hB1ewRM9ia-qeXcQp3LtpuMZnuKwn1QWjwr-w). (snippet)
+- Binds: how a lie is shown on the conversation screen. The word "Lie" never appears on screen.
+
+##### 5. 2026-09-29, 11:15 a.m., CTO ruling after Lamontae's playtest (White House screen)
+
+- Quote: "Lamontae wants to know about her, so show what the world records: the office stated plainly at the top; age, home state, party; career before office; family; positions on the big questions; approval; what she has signed or vetoed in office. Estimate from averages where a value isn't read (no UNKNOWN). The same applies to every officeholder's dossier." Also: "One appearance per person per day, read from the same record by every view." Also: "Every figure in a scene must be drawn from that person's own appearance record."
+- File: "03 CTO RULINGS — 11:15 a.m. EDT, Sept 29 — LAMONTAE PLAYTEST, SCREEN 3" (id 1HBIh2_hKAdF6i7Z785ATvl0nTBxHqJYDg2jpIIN2Oao). Read in full.
+- Binds: every officeholder's dossier (estimate, never UNKNOWN); figures in a scene must match the person named on the card; pose by role; outfit fits the setting.
+
+##### 6. 2026-09-29, Build 22 final hand-back (12:20 p.m.): favors, principles, law and households
+
+- Quote: "help that changed someone's life is still owed years later" (#986, merged); "townspeople's principles form from their own lives, not a draw" (#976, merged); "a couple feels a law as a household" (#1016, open at that time); "a friend's or partner's law story weighs by the tie" (#1016).
+- File: "03 HAND-BACK — Build 22 · FINAL (12:20 p.m.)" (id 1CTm8VdsiSBujd0-2QidjJtfilNpBNmI7T3ERAUI-y9A). Read in full.
+- Binds: favor debts persist; principles come from life; friend and partner law stories weigh by closeness. This is a lane report of merged work, not an owner ruling. The 6:50 a.m. version (snippet) set the closeness shares by hand at 1/2, 1/4 and 1/8. Those are unregistered numbers, which the project's parameter-table rule would require to be tagged.
+
+##### 7. 2026-09-29, playtest rulings relayed in Build 7's final hand-back (heredity, surnames, death wording)
+
+- Quote: "Playtest item 1, heredity. Relatives' looks are drawn one by one... Make each relative inherit from their own parents' appearance records." "Playtest item 3, surnames... A child takes a parent's surname, a married couple shares one, and a mother's parents carry her birth surname." "Your great-grandmother Maria Hudson, your grandfather's mother, died in <year>." Also: "Draw a given name only" for relatives.
+- File: "03 HAND-BACK — Build 7 · FINAL (12:15 p.m. ET 9/29)" (id 1TOd8MwLhj0Vk992o2u0pcOo8dTQaI8oX1cw_GEvimTk). Read in full. The 11:26 a.m. ruling it cites was not read.
+- Binds: relatives' looks, surnames and death wording. Old saves get a version gate (recommendation, not yet ruled).
+
+##### 8. 2026-09-29, Build 21 hand-back (12:10 p.m.): Medicaid reaches named people
+
+- Quote: "a covered person aged 55 to 64 has 9.4% lower risk of dying (Miller, Johnson and Wherry 2021)"; the work requirement "moves named people's coverage from their own work hours."
+- File: "03 HAND-BACK — Build 21 · Health and Human Services — 12:10 p.m. update, Sept 29" (id 1X9g7XNhe1tzxe4r_ubrrpx96TYx7nzEKZftIeHieXvM). (snippet)
+- Binds: health and coverage effects on named people. Consistent with the Sept 28 rule that named people you know get sick.
+
+##### 9. 2026-09-28, about 8:40 p.m., owner: speech design approved (D-3)
+
+- Quote: "Lamontae approved the speech design at about 8:40 p.m. (D-3), and Build 23 builds it from this document."
+- File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — Research 2 · Speech and Dialogue Corpus — 9:50 p.m. CONSOLIDATED" (id 1vfnoQQcqyU35uS6PjX5DLpWrwU3HjjTOxj-16VVm_tQ). (snippet)
+- Binds: speech design (Build 23). Lamontae's answers on how much the player reads (Q3) and whether any public moment can become a legacy (Q4) are not in any file I read.
+
+##### 10. 2026-09-28, 8:35 p.m., owner: heirs (answer 7)
+
+- Quote: "Heirs (R2, R3): the heir starts with the family stories a child would know, as weaker secondhand knowledge. People who knew the parent treat the heir by the parent's favors and grudges. This replaces the September 22 rule for knowledge and standing only; a successor still does not inherit the parent's friendships, spouse, job or office."
+- File: "03 CTO RULINGS — Sept 28, 8:35 p.m. EDT (includes Lamontae's answers)" (id 18UFN7zA4mM8NmfwjcqznAhc_1_MCNitW3g4MWS-\_lJc). Read in full.
+- Binds: heir knowledge and standing (kin). Research 2 says the code currently gives a successor none of the predecessor's knowledge (measured at main 4196f90 in that doc).
+
+##### 11. 2026-09-28, 8:35 p.m., owner: other answers that bind people
+
+- Quotes: (1) "Epidemics before the full health model (R1): named people you know get sick, and officials decide whether schools close and sessions are canceled." (2) "Swearing in private rooms (R2): between 'rarely' and 'as much as real life,' always by personality. Crude characters swear freely in private; others rarely or never." (3) "Quoting real historical speeches (R2): yes. Public-domain lines only, always correctly attributed." (4) "Race and language data (R4): yes... It's place data, never a label shown on a person." (5) "Regional speech (R2): regional word choice only... No spelled-out accents."
+- Also: "The other designs (favors and the Journal; speeches; careers; votes, ads and investigations; pardons and redistricting; courts and the Senate; growing-up choices) are still with him. Don't build them yet."
+- File: same as #10. Read in full.
+- Binds: epidemics on named people, swearing by personality, quoting public-domain speech only, race and language data kept as place data.
+
+##### 12. 2026-09-28, 8:35 p.m., CTO: wedding ring and other people-look rules
+
+- Quote: "Rings: a wedding ring follows marital status. A married person wears one at a researched share (file the question). Until then use a labeled PLACEHOLDER share among married people only; unmarried people wear none." "Beards: use the British survey as a labeled stand-in (PLACEHOLDER)." "Watches: keep as a PLACEHOLDER with a research question."
+- File: same as #10. Read in full.
+- Binds: Build 6 appearance. Later hand-backs (9/28 9:20 p.m., 9/29) say the 80% share is a labeled placeholder pending research.
+
+##### 13. 2026-09-28, 8:00 p.m., CTO: careers rulings (quoted in a later hand-back)
+
+- Quote: "Family costs are realistic, with no plot armor, and any violence stays offscreen as already ruled." "Officials age in office and decline gradually." "The revolving door is in, within real cooling-off law, and corruption is already valid gameplay." "Family succession happens where vacancy law and a party's choice allow it."
+- File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — Research 5 · Careers Over a Lifetime — 8:20 p.m. ET" (id 1MieDSxghDZael3Yn1NaZvGucC1fb8TmI0q_xQ-jYANs). (snippet)
+- Binds: design direction only. The 8:35 p.m. ruling says the careers design is still with Lamontae and must not be built yet. Lamontae's own careers questions (family cost limits, aging in office, cooling-off, a widow or child taking a seat) have no answer in any file I read.
+
+##### 14. 2026-09-28, CTO: speech license rule
+
+- Quote: "ship word-for-word text only from public-domain government sources; every other corpus is for patterns and counts only."
+- File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — Research 2 · Speech and Dialogue Corpus (Opus Medium)" (id 1j_AacK6acQQ6E_08_X0ixZtywQKC3_WxvoC6Uz9k2AY). Read in full. The approval is in the 9:50 p.m. consolidated hand-back (snippet).
+- Binds: any quoted speech line; Santa Barbara, CORAAL, CANDOR and MeetingBank give patterns only.
+
+##### 15. 2026-09-28, Decision Register (quoted in Research 1 and in the 9/28 hand-backs): closing principles
+
+- Quote: "Crises are never periodic." "Assassinations, scandals, recessions and deaths may happen to anyone, with no plot armor (OCD-SIM-003)." "Corruption is valid gameplay with consequences." "Historical cases validate generic systems and never script outcomes (OCD-HIST-001)." "build systems that can PRODUCE political bosses, great speeches, crises and cascades. Never author the events."
+- File: "07 RESEARCH FOR CTO REVIEW, Sept 28 — Research 1 · Emergence Building Blocks" (id 11qr868WqjLJnTlO_h5RWNSLsnL98U2prqNs5lrscDmg). (snippet). Also the "06 SHARED WORK QUEUE" (id 1r-zhlEfKc2TMSuPBm-Rn2pgaUkQ-5zMcu0V8X8MUfxw) quotes "History supplies test cases, not scripts (Register, Sept 28)."
+- Binds: deaths and violence happen to anyone, with no scripted outcome.
+
+##### 16. 2026-09-28, Register (quoted in b20 and the Research 5 docs): successors and protégés
+
+- Quote: "A successor who is similar to the founder can inherit leadership of the movement... Successors have their own motives." "Even if you fail your son can ride the wave of your movement." "Protégés that are implicit: people infer them from who brings you everywhere." "Post-career life as an elder statesman."
+- File: "b20 Elder statesman and movement succession" (id 1WKf7QQSYVfyGHHwM9HzygvpvYmbxxVKK2KSPcZKe6Ms), modified 2026-10-06. Read in full. These lines are quoted secondhand; the Register itself was not opened.
+- Binds: leadership of a movement passes by its members' vote (b20 step 2). Protégés are inferred, never labeled. Open switch: a retired leader keeps leading (default yes, owner has not ruled).
+
+##### 17. 2026-09-26, late evening, owner: approval of the upbringing-to-trait table (with five answers)
+
+- Quote: "design list 1 (upbringing to trait tendencies) is approved as drafted... (1) a protective caregiver is an explicit counterweight; (2) first-job tendencies start with work scope unless supported elsewhere; (3) trouble with the law keeps allegation, adjudicated conduct and treatment by authorities separate; (4) nonexclusive contradictory adaptations may coexist in different parts of life; (5) family money is stored as broad childhood periods." Correction: "replace 'Anxious comparison through Envious' with 'Envious'."
+- File: "CLAUDE TO CODEX CLOUD 2026-09-26 | Traits lead: brief" (id 1DMdXJffoZl0h9D0oxqjOBgD0zy0UaznwETdLz7LLqhA). Read in full.
+- Binds: upbringing table and its five rules.
+
+##### 18. 2026-09-26, evening, owner: the trait system
+
+- Quote: "One list of 97 traits. It is the 98 researched qualities plus the five core traits, minus six changes" (Calm absorbs Even-tempered; Mischievous absorbs Cheeky; Daydreaming absorbs Distractible; Reserved cut; Gregarious versus Solitude-seeking cut; Responsible folds into the core "follows through"). "Five traits everyone has at some level... The other 92 are recorded only when notable. Unrecorded means unknown, not the opposite." "1 to 3 inborn traits purely at random, strongly held one time in eight." "Adults usually hold 3 to 5 notable traits." "A trait is one reason among many in a decision." "Opposite ends never pair." "The player picks 2 or 3 traits in the intro survey or at creation."
+- File: same as #17. Read in full.
+- Binds: one trait registry; every trait must be read by at least one decision (a build check); change over a life records its cause; no timed fading.
+
+##### 19. 2026-09-26, English engine brief (snippet)
+
+- Quote: "No AI in the game, ever. Every line the player sees is written ahead of time, reviewed, and chosen by rules." "Player options are unlocked by what the character knows and is good at." "Light regional word choice only (y'all, yinz and similar), never caricature."
+- File: "CLAUDE CTO TO CLAUDE CLOUD 2026-09-26 | English engine lead: brief" (id 1ZzZ0SZsoVpZzU0Opeb3hkSN8wRTfBQHjWGdYLFrCZ1E). (snippet)
+- Binds: all player-visible dialogue, and how options unlock.
+
+##### 20. 2026-09-23, owner's relationship asks (in a Codex handoff, snippet)
+
+- Quote: "Couples go all the way: dating, living together, and marriage. One-night stands also exist." "Make sure questions are being written down. I don't want depth to be invented."
+- File: "CODEX HANDOFF: Relationships that actually move" (id 1A5VBBIrj4CpVpa9kyhqpXSIQKA6WDoFO9sBVsejpWlI). (snippet)
+- Binds: scope of relationships. Partly superseded on pace by #1 (Oct 6).
+
+##### 21. 2026-09-23, owner question on movements (in a Codex handoff, snippet; not a ruling)
+
+- Quote: "The owner asked on September 23, 2026, at 12:19 a.m. ET whether civil rights is in the game, whether a leader with no office, like Martin Luther King Jr., can lead and be targeted, and whether the player can take part."
+- File: "CODEX HANDOFF: Civil rights and protest movements" (id 1FInU9H070PTzva8xcUP7kQduxC9PJsoDvE72QQxIkgg). (snippet). The branch is unmerged. It built: "The leader is a living adult who lives in the state. People with prominent offices are passed over unless nobody else lives there."
+- Binds: nothing yet. The owner's answer is not in Drive. The branch default is an open design.
+
+##### 22. 2026-09-23, owner requests quoted in findings (snippets)
+
+- Quote: "The owner asked that these lives play to a natural death." (Maryland finding, George Norris, 31, a death with no shown cause.) "lamontae asked for this to be sent to you." (Five-year-old finding, which quotes the Sept 22 setup brief: "Who are you?" is optional calibration... "it must not assume people or facts that don't exist.")
+- Files: "2026-09-23 0715 ET | Maryland | George Norris, 31" (id 1Ddi5dZ_aOeHbeJhpkTdQi5UqqcGPAuanFbtc-0vEgqE); "FINDING-2026-09-23 12:45 a.m. ET - five-year-olds get adult personality questions" (id 10AcdO5qcNZWQZGFzwJGlFCOXdkOTwofPhOfO60UQjow). (snippets)
+- Binds: deaths should have a visible cause; creator questions must suit the starting age. ChatGPT's answer on age bands is not in Drive.
+
+##### 23. 2026-09-22, owner: successor, greeting and invitations
+
+- Quote: "A successor is not a blank extension of the prior character." "They may know of or know the previous character, but do not inherit that person's friendships, trust, spouse, job, or social knowledge by default." "Greeting — corrected owner decision: it is a dated contact and can preserve familiarity and some existing trust... The earlier 'familiarity only, never trust' statement is superseded." "ignoring every invitation must not produce one automatic trust penalty." "Do not invent a spouse, job or picnic proofreading scene for a successor whose facts do not support it. The owner previously rejected those examples."
+- File: "OCD PEOPLE RELATIONSHIPS SUCCESSOR — OWNER DECISIONS — 2026-09-22.md" (id 1qKPrPPOXzdCV43duKTbj_dK-DEZV35nm). Read in full.
+- Binds: successor selection, greetings and invitations. Partly superseded by #10 for heirs.
+
+##### 24. 2026-09-06, owner-locked verdicts (reserve round, snippet)
+
+- Quote: "Imply relationship tension through ordinary concrete behavior/dialogue rather than narrating feelings." "Do not restate implications the scene already makes clear." "Interpersonal scenes should usually feel like actual communication, not task-card copy."
+- File: "RESERVE_ROUND_OWNER_LOCKED_VERDICTS — 2026-09-06" (id 1OfEqXrv0ompHVT2Xe6G2ZaXye-ny0OPrUY7-3ICBSG0). (snippet)
+- Binds: how emotions and mood appear in prose. No mood words; show them through behavior.
+
+##### 25. 2026-09-03, product vision invariants (recovered, snippet)
+
+- Quote: "The country, jurisdictions, institutions, people, economy, politics, movements, media, relationships, elections, courts, crises, and ordinary life continue whether or not the player is participating in them."
+- File: "05_OUR_CIVIC_DUTY_ORIGINAL_PRODUCT_VISION_INVARIANTS" (id 1zA2EsXpUsvY7mQf6f_z26dYkeN2Huk-wrK9uUvlubPI). (snippet)
+- Binds: the world's people and relationships run without the player. This is the base rule the later items sit on.
+
+---
+
+#### Conflicts
+
+Owner's rule: the most recent ruling wins unless the older one makes more sense. Each conflict below says which side is newer, and whether the older one may still make more sense.
+
+##### C1. Heirs and successors: what they inherit
+
+- Older, 2026-09-22 (owner, file 1qKP...): "do not inherit that person's friendships, trust, spouse, job, or social knowledge by default."
+- Newer, 2026-09-28 8:35 p.m. (owner, file 18UF...): "the heir starts with the family stories a child would know, as weaker secondhand knowledge. People who knew the parent treat the heir by the parent's favors and grudges. This replaces the September 22 rule for knowledge and standing only."
+- Verdict: the newer one wins for heirs. Flag: it is not clear whether it also covers a non-kin successor picked from the world. The older rule may still make more sense there, because a stranger has no family stories to inherit. The owner should say which.
+
+##### C2. Greeting trust (inside one document)
+
+- Older, 2026-09-22 (file 1qKP...): "familiarity only, never trust."
+- Newer, same document, marked "corrected owner decision": "it... can preserve familiarity and some existing trust... there is no universal trust bonus."
+- Verdict: the newer one wins. No conflict in practice.
+
+##### C3. Romance pace and dating prompts
+
+- Older, 2026-09-23 (Codex handoff, snippet, and b21 says the code has it): "Dates are for adults only... Calibration: DATES_BEFORE_ASKING = 2." The Contacts panel has "Ask out" and "Ask to be a couple" buttons.
+- Newer, 2026-10-06 00:20 a.m. (owner, file 16LC...): "The random 'ask this person on a date' prompt is WRONG and is deleted... no prompt, no dice." Must NOT build "any fixed number of dates."
+- Verdict: the newer one wins. The placeholder of two dates is still in the code (per b21). The older design (adult-only dating) still holds.
+
+##### C4. Surnames and the two-surname convention
+
+- Older, 2026-09-23 (Codex handoff "Names that match the person", snippet, PR #570): "Every person gets a given name plus two surnames. Parents carry the surname they passed on." Measured from Puerto Rico's school-named people.
+- Newer, 2026-09-29 (Build 7 playtest rule, file 1TOd...): "A child takes a parent's surname, a married couple shares one."
+- Verdict: the newer one wins by the rule as written. Flag: for Puerto Rico, the older two-surname convention probably makes more sense, since it matches real practice there. The newer rule should be read as the default for other places, or the owner should confirm. Note that PR #570 is not merged per the snippet.
+
+##### C5. "Unknown" for traits not recorded, versus "no UNKNOWN"
+
+- Older, 2026-09-26 (owner, file 1DMd...): "The other 92 are recorded only when notable. Unrecorded means unknown, not the opposite."
+- Newer, 2026-09-29 (CTO, file 1HBI...): "Estimate from averages where a value isn't read (no UNKNOWN)." The repo's standing rule (AGENTS.md, Oct 2026) says "Estimate, never UNKNOWN."
+- Verdict: probably compatible. The older rule covers the absence of a trait, and the newer one covers values a player sees. Flag for the owner: the word "unknown" in the trait rule should be checked against the newer rule before the trait screens are built. For traits, "not recorded" may be the older rule's better sense.
+
+##### C6. Faith as a trait
+
+- Older, 2026-09-26 (owner, file 1DMd...): the 97-trait list has no faith trait. The brief lists privacy, connection and learning in the mind catalog (per Build 22's read), not faith.
+- Newer question, 2026-09-29 6:20 a.m. (Build 22, file 1B-t8..., superseded; the question is still open in file 1CTm... at 12:20 p.m.): "may I add faith to the approved faith record as the person's own trait?" The 12:20 hand-back says the CTO's 11:26 a.m. congregations design "names 'the approved faith record'", so the question may already be answered.
+- Verdict: unresolved in the files I read. The 11:26 a.m. ruling was not read. The owner's 9/26 trait list does not include faith, so an answer that adds it would be a new decision and needs the owner's sign-off.
+
+##### C7. Careers: build now, or wait
+
+- Older, 2026-09-28 8:00 p.m. (CTO, snippet, file 1MieD...): "Claude CTO decided all four of my open questions at 8:00 p.m." Build steps unblocked: "Part 2 steps 1 and 5, Part 3 steps 2 and 3, and Part 4..."
+- Newer, 2026-09-28 8:35 p.m. (CTO, file 18UF...): "The other designs (... careers ...) are still with him. Don't build them yet." And the careers design "must not be built yet."
+- Verdict: the newer one wins: do not build careers. The 8:00 p.m. decisions remain as design direction only.
+
+##### C8. Movement leaders: do they hold office?
+
+- Older, 2026-09-23 (Codex branch, unmerged, snippet, file 1FIn...): "People with prominent offices are passed over unless nobody else lives there." Built as a default.
+- Newer, 2026-10-06 (b20, file 1WKf...): leadership passes "by the members' own decision," with no office rule given. b20 keeps an open switch: "a retired-but-living leader keeps leading... (default true)."
+- Verdict: no ruling exists on whether leaders must lack office. The owner asked the question on Sept 23 and the answer is not in Drive. The branch rule is an unapproved default. The owner should rule.
+
+##### C9. Officeholders' principles: random draw or from their lives (resolved)
+
+- Older, 2026-09-26 (CTO brief, file 1DMd...): "Officeholders' political principles are a random draw (governing/officeholder-principles.ts:26-69)." The brief says this should be replaced.
+- Newer, 2026-09-29 (Build 22, file 1CTm...): "townspeople's principles form from their own lives, not a draw" (#976, merged).
+- Verdict: resolved in favor of the newer one. Not a live conflict.
+
+##### C10. Trait sheet against trait brief (not a ruling)
+
+- The sheet "Personality qualities — all 98, for Lamontae's decisions (Sept 26)" (id 1-vVvRt36KEruor2Ni_ABHgy4Am1Iad5t5IEJ9VP3iL4) has an empty "Your decision" column. It still lists Reserved (#60) and Gregarious (#63), which the brief cuts. The sample in the sheet numbers only 1 to 94, not 98.
+- Verdict: the brief is the decision record. The sheet should not be used as the decision record.
+
+---
+
+#### Open items (no ruling in any file read)
+
+- Lamontae's speech questions Q3 (how much of a speech the player reads) and Q4 (can any public moment become a legacy). The 9:50 p.m. approval may cover them, but the text was not read.
+- Lamontae's careers questions: family cost limits, aging in office, cooling-off, and a widow or child taking a seat. The Sept 28 CTO answers were given at 8:00 p.m. for some of them.
+- Retired leader keeps leading (b20 switch).
+- Five-year-old question bank: ChatGPT's answer on age bands is not in Drive.
+- Faith trait (C6).
+- Whether a non-kin successor inherits any knowledge (C1).
+- Basis for the George Norris death draw (defect finding; research question on base rates).
+
+#### Notes on sources
+
+- Full reads (10): 1qKP (9/22), 18UF (9/28 8:35), 16LC (10/6 b21), 1WKf (10/6 b20), 1DMd (9/26 traits brief), 1-vV (9/26 sheet), 1CTm (9/29 Build 22 final), 1TOd (9/29 Build 7 final), 1j_A (9/28 speech research), 1HBI (9/29 11:15 CTO).
+- Snippet-only citations are marked "(snippet)". Read these in full before relying on them: 1vfn, 1MieD, 1X9g, 1szz, 1-IP3, 1ZzZ, 1FIn, 1A5V, 1Ddi, 10Ac, 1OfE, 1zA2, 11qr.
+- Not read at all: the 11:26 a.m. and 11:41 a.m. CTO rulings (9/29), the 9:15 p.m. speech ruling (9/28), the 9:45 a.m. Build 21 ruling (9/29).
+- Count: 18 searches; 25 rulings; 10 conflicts (C1 to C8 open, C9 resolved, C10 is a source note); 10 files read in full.
+
+### economy: Prior rulings: economy and the player's money
+
+Compiled 2026-10-14 from the owner's Google Drive. Searches: 20 terms (business, businesses, owner, chain, rich, wealth, oligarch, jobs, wage, rent, mortgage, roommate, money, debt, college, inflation, unemployment, bank, loan, price, electricity, housing). Files read in full: 9. Files read in part: 1 (04 SYSTEM SPECS, about 16% of text plus its headings and owner-rule lines). Other entries come from search snippets only and are marked "snippet".
+
+Rule for reading this file: newest ruling wins unless the older one makes more sense. Where the two sides are not settled, see the Conflicts section.
+
+---
+
+#### Rulings, newest first
+
+##### R1. 2026-10-13. LAW-LINK package (owner package, read in full)
+
+> "A record written on a person is not an effect."
+> "A policy is linked when flipping it in a played world changes at least one of these. A dollar on a cash-journal entry. A price the place-prices engine sets. Who an engine marks eligible and then pays or serves. A decision's recorded reasons. A kept outcome measure that a voter group, a budget line, the news or the town panel reads."
+
+Binds: every economic law must change a journal entry, a price, an eligibility or a kept measure that another engine reads. A handler whose mechanic is "none" or "records" counts as an unregistered placeholder.
+
+##### R2. 2026-10-05 ruling, recorded in the 2026-10-06 doc "b23-real-local-names" (read in full)
+
+> "Owner ruling Oct 5: private companies get GENERATED names from the town's own records (family names, streets); real names only for public bodies, hospitals, colleges and banks; no national chains."
+> Standing rule (owner, Oct 5): "NEVER STOP WORK WAITING ON THE OWNER. When a decision is open, build everything that does not depend on the answer, plus the switch for it."
+
+Binds: names of private businesses in every town come from that town's own families, streets and county, with no chain names. Real names apply only to public bodies, hospitals, colleges and banks. Also a process rule: build around open questions and log them.
+
+##### R3. Undated owner decision, quoted in the 2026-10-06 doc "b02-campaign-money-and-helpers" (read in full)
+
+> "Campaign money scales like real life with the place; raised from people you know. You usually start alone; recruit friends, family, volunteers; hire a manager only if you can afford it."
+
+Binds: campaign money comes from people the player knows, scales with the place, and a manager is hired only when affordable. No aggregate donor pool and no fixed share of people who give.
+
+##### R4. 2026-09-30, 9:49 a.m. "10:45 A.M. OWNER ORDER" in the TEAM 3 and TEAM 5/6 docs (snippet)
+
+> "10:45 A.M. OWNER ORDER, REPLACES EVERYTHING BELOW UNTIL 11:45: LAWS ONLY, DONE IN ONE HOUR. Evictions and the unions/business designs pause."
+
+Binds: eviction and union and business design work paused for the day of Sept 30. Newer than the Build 10 rent handoff (R9).
+
+##### R5. 2026-10-02, CTO coordinator doc "00g WAVE COORDINATOR" relaying the owner (snippet)
+
+> "OWNER: starting laws must WORK at game start. Measured: starting-law-2026.json has 1,317 places where a law is in force ('yes') across 56 questions, and only 36 carry their terms."
+
+Binds: every "yes" starting law needs its required terms, with a test that fails if one is missing.
+
+##### R6. 2026-09-29, 11:36 a.m. CTO rulings, "03 CTO RULINGS" (read in full)
+
+> "Territories' electricity price and emissions show as unknown. No ruling needed: estimate never UNKNOWN is standing law. Start them from the national average, adjusted where a territory figure exists ... marked ESTIMATED FROM AVERAGE."
+> "Electricity price should reach household bills and business costs. BUILD 15."
+
+Binds: a value a player can see starts from an estimate, not UNKNOWN. Electricity prices feed household utility bills and business costs.
+
+##### R7. 2026-09-29, 1:24 a.m. CTO ruling, relayed in the Build 19 hand-back of 1:50 a.m. (read in full)
+
+> "all sixteen rolls go" (recessions and closings).
+> "Recession calibration: 'length, frequency and depth match the real record, the whole distribution.'"
+> "'No value shows UNKNOWN.' ... 'Model the real committee: 12 votes.'"
+
+Binds: recessions and business closings come from conditions, not from rolls. The Fed rate committee is 12 voters: 7 governors, the New York president and 4 rotating regional presidents.
+
+##### R8. 2026-09-28, 10:32 p.m. Lamontae's corrections, relayed in the Build 20 hand-back (read in full)
+
+> "no value may show as unknown; an unread legal rule starts from the most common real rule; only recognizable things must be exact."
+
+Binds: a legal rule that has not been read starts from the most common real rule. Recognizable things (names, dates, amounts a player knows) must be exact.
+
+##### R9. 2026-09-28, 8:00 p.m. CTO rulings, quoted in the Build 10 and Build 11 handoffs (read in full)
+
+> Build 11: "On a minimum-wage law's effective date, every job paid below the new floor gets new pay terms at the floor. The floor is the highest of the federal, state and local minimum where the job is." "A teen's first job starts at the state minimum wage for that date."
+> Build 10: "Renter households pay rent every month to a real landlord: a person, a business or a public housing body." "Rent is set by county and bedroom count from HUD Fair Market Rents ... This replaces the flat $900."
+
+Binds: wages (Build 11) and rent (Build 10). Rent is paid monthly to a real landlord, using HUD Fair Market Rents.
+
+##### R10. 2026-09-27 to 09-28 night, "04 SYSTEM SPECS" by Claude CTO, after Lamontae approved the plan (read in part)
+
+> "one rule for all 50 states, D.C. and the territories; real data calibrates, and the game generates its own values; unknown is UNKNOWN, never zero; no effectless bill; never narrow legislation breadth; ... Day speed within 10% of main."
+> "Taxes: assess everyone; zero can be lawful" (quoting the Register). "Businesses close when cash runs out, or when the owner retires with no successor."
+> Placeholders: "Where no research exists, UNKNOWN, never a copy of a state."
+
+Binds: the standing money and tax rules. Note that the last line conflicts with R6 (see Conflicts A).
+
+##### R11. 2026-09-26, late evening, CTO answers in "CLAUDE TO CODEX 2026-09-26 | Assignments 3 (revised)" (read in full)
+
+> "If the payer has no recorded balance, cannot cover the payment and has no shortfall rule implemented yet, or a tax that applies has no known amount, return an explicit unresolved result, transfer nothing ... Unknown is never zero, and there is no fallback."
+> "Every government transfer must cite the saved record that authorizes it." "Benefits stay unresolved until Step 6 writes an eligibility or award record."
+
+Binds: how the shared money settlement behaves when something is missing. It transfers nothing and records the attempt. Conflicts with R6 and R10 (see Conflicts A).
+
+##### R12. 2026-09-26, evening, Lamontae's decisions for the money spine (read in full)
+
+> "One money system; the books balance by construction. Money only moves from one account to another. Only recorded federal borrowing and trade with the rest of the world bring money in or send it out."
+> "Households budget monthly and are paid on their employer's real schedule." "Debt: mortgages and student loans only, with interest." "Businesses can lay people off and close." "Economic figures are released monthly ... Laws, and the actions of governors and mayors, move the economy." "A state's or town's difference from the nation comes from local causes, not from a gap that fades on its own." "A stock market is simulated as a national index. The player cannot invest yet."
+
+Binds: money architecture (one ledger, balanced), pay schedules, debt scope (mortgages and student loans only), business closures, and local differences from the national economy. Supersedes the older weekly-pay and fixed-revenue behavior in the code.
+
+##### R13. 2026-09-26, evening, Lamontae's five answers, confirmed by him as "Owner confirmation" in the same doc (read in full)
+
+> "state unemployment benefits now, with each state's real duration, varied by the seed."
+> "a person who runs out of money can lose their home and become homeless. Record it now."
+> "Local income tax follows each state's real rule (where the person works, where they live, or both)."
+> "student loan payments pause while a person is unemployed, and interest keeps adding up."
+> "new businesses open when a kind of business is short."
+
+Binds: unemployment benefits, housing loss, local income tax location, the student-loan pause, and business entry.
+
+##### R14. 2026-09-27, OVERNIGHT WAVE "Research 2" and "TEAM F" docs, relaying Lamontae (snippet)
+
+> "the game must not be 'click, get a higher number'. Your hours in the day are the currency while campaigning, along with real money. Money buys time."
+
+Binds: campaigns use time and money as the currency, with real people and places as choices. Consistent with R3.
+
+##### R15. 2026-09-23, Codex handoff "Taxes people and businesses pay," quoting the owner's 2026-09-22 11:46 p.m. goal (snippet)
+
+> "The owner's end goal (September 22, 11:46 p.m. Eastern): taxes across the whole nation, at different rates for different things and localities."
+> "Nobody is taxed for existing. An UNKNOWN rule is never zero and never copied from another state."
+
+Binds: taxes across the nation at different rates, with no rule copied from another state.
+
+##### R16. 2026-09-23, Codex handoff "Jobs in your town," quoting the owner's answers of 2026-09-22 (snippet)
+
+> "Employers are generated to fit each town. A real public body is named only when verified." "Listings show actual pay and hours." "The player can apply or get a job through someone they know, and can be turned down." "After a missed start, the employer follows up or withdraws."
+> Owner goal, 2026-09-22 11:46 p.m.: "a real variety of jobs ... jobs that react to events. For example, a move off coal should hurt West Virginia."
+
+Binds: job listings and the job market. Consistent with R2 on names.
+
+##### R17. 2026-09-23, Codex handoff "Campaign spending reports" (snippet)
+
+> "The owner does not want to choose every expense. Signs, postage and travel are implied. At most the player picks a mix such as TV versus print versus signs."
+
+Binds: the player makes strategic choices, not line-item expense entries. Superseded in part by R14 (concrete choices with real people).
+
+##### R18. 2026-09-22, OWNER RECORD index, A4, quoting the project chat (read in full)
+
+> 03:47 UTC: "what should happen for non researched areas it should be an average." Superseded at 03:57 UTC: "not the middle or an average. sorry. a realistic range. it just needs to resemble real life. just make the corrosponding legislation mirrior that."
+> 04:13 UTC: asked whether the range is national or regional: "national."
+
+Binds: a place with no research gets a realistic national range for rules. A rule is sourced, generated (a labeled game profile drawn from the range) or unknown.
+
+##### R19. 2026-09-21, CTO quoted in the OWNER RECORD (read in full)
+
+> "the rules jurisdictionally do not need to be perfect. They just need to be realistic and resemble modern day ... the laws and conditions will randomly generate within a bounded area within today."
+
+Binds: the same generated-range principle as R18.
+
+##### R20. 2026-09-22, OWNER RECORD B and the project chat, relaying a standing rule on routing (read in full)
+
+> "A judgment about how the world should feel ... A research brief for ChatGPT, which comes back to him. Not to him from us."
+
+Binds: questions about how the economy should feel go to research, not to the owner directly.
+
+##### R21. 2026-09-17, overnight priority ranking, in the OWNER RECORD section C (read in full)
+
+> "Economy that changes. ... and world events, etc." "Ordinary life, that's still pretty low for me." "Financial scandals." "Health, death, succession, disasters, and crisis. This is pretty high up there."
+
+Binds: priority. The economy that changes ranks high. Ordinary life ranks low. Financial scandals sit close to the press work.
+
+##### R22. 2026-09-15, overnight export, quoted in the OWNER RECORD (read in full)
+
+> "it's not just the economic data that doesn't need to be specific, but pretty much everything ... all this stuff should be at least pretty recognizable to today."
+
+Binds: the national-range principle covers everything, not only the economy.
+
+##### R23. 2026-09-15, "Merge 263" export, quoted in the OWNER RECORD (read in full)
+
+> "Missing observations remain missing. They do not become zero, an invented estimate or a graph line that conceals the gap."
+
+Binds: observed data stays missing (not zero, not invented). This is the older side of Conflicts A.
+
+##### R24. 2026-09-29, Lamontae's standing no-dice rule, "03 SKILLS — standing owner rules (Sept 29)" (snippet)
+
+> "A person's, business's, official's or body's decision comes from the actor's traits, principles, relationships, money, health, the law currently in force and the place's conditions — never from a seeded random draw checked against a chance, and never from a fixed percentage."
+
+Binds: every economic decision by a person, business, official or body. Applies to the eviction roll (Conflicts B) and to the random flat wage tax (Conflicts E).
+
+##### R25. 2026-09-28, 12:54 a.m. CTO ruling, quoted in the Build 20 hand-back of 2:20 a.m. Sept 29 (read in full)
+
+> "an appointment on the merits writes no debt."
+
+Binds: appointments that are not personal favors create no debt.
+
+---
+
+#### Conflicts
+
+##### A. Missing values: "estimate, never UNKNOWN" versus "missing stays missing" and "unresolved, transfer nothing"
+
+- Older, 2026-09-15 (R23): "Missing observations remain missing. They do not become zero, an invented estimate or a graph line that conceals the gap."
+- Older, 2026-09-26 (R11): "Unknown is never zero, and there is no fallback." For a payment with no recorded balance or an unknown tax amount, return an explicit unresolved result and transfer nothing.
+- Newer, 2026-09-28 (R8): "no value may show as unknown; an unread legal rule starts from the most common real rule."
+- Newer, 2026-09-29 (R6): "estimate never UNKNOWN is standing law."
+- Also 2026-09-28 (R10), 04 SYSTEM SPECS: "Where no research exists, UNKNOWN, never a copy of a state." This is a conflict within the same doc and with R6 and R8.
+
+Verdict under the owner's rule: the newest rulings (R6, R8, September 28 and 29) win for values a player sees. For money settlement, R11 (September 26) is specific to payments and still the only rule covering what the code does when a payer has no balance, and it may still stand. The owner should confirm which applies to money transfers.
+
+Note: The older rule is the only one that clearly makes sense for observed data (a real count that nobody measured). The newer rule makes sense for estimates. Both could hold if the rule were split: observed data stays missing, and displayed estimates start from the average. The owner has not said this.
+
+##### B. Evictions
+
+- 2026-09-28 (Build 10 handoff, read in full): evictions are set at 50% without a lawyer and 16% with one. These are marked PLACEHOLDER. The player's household always settles.
+- 2026-09-29, 5:45 a.m. (Research 1, read as a title and summary): the eviction roll "breaks Rule 0." The CTO was asked to order Build 10 to fix it. No reply found.
+- 2026-09-30, 9:49 a.m. (R4, snippet): "Evictions and the unions/business designs pause."
+
+Verdict: R4 is the newest and pauses the work. The roll conflicts with R24 (no dice) and needs redesign before it returns. The owner must also decide whether the player faces eviction like everyone else (open question in the Build 10 handoff).
+
+##### C. Public jobs, favors and patronage
+
+- 2026-09-29, 3:02 a.m. (Build 20 hand-back, read in part): the default is that a public hire writes no favor. The default cites Rutan v. Republican Party of Illinois (1990). Not ruled by the CTO.
+- 2026-09-28, 9:35 p.m. (quoted in the same doc): Lamontae's note names "public jobs and contracts as a source of power."
+
+Verdict: open. The CTO's default is no, but the owner's note points the other way. This needs the owner's ruling.
+
+##### D. Business names
+
+- 2026-09-23 (Codex jobs handoffs, snippets): businesses named "Neighborhood Supply Cooperative (fictional)" and "Neighborhood grocery," with the same jobs in every town.
+- 2026-09-22 (R16): "Employers are generated to fit each town."
+- 2026-10-05 (R2): private names from the town's own families, streets and county; no chain names.
+
+Verdict: the October 5 ruling wins. Not an active conflict.
+
+##### E. A random flat state wage tax (unmerged PR #803)
+
+- 2026-09-28 (R10, 04 SYSTEM SPECS): PR #803 would give "every state a fictional flat 4%, 4.5% or 5% 'wage tax', picked at random."
+- 2026-09-23 (R15): "Nobody is taxed for existing. An UNKNOWN rule is never zero and never copied from another state."
+- 2026-09-29 (R24): no dice in any economic decision.
+
+Verdict: the random, fictional tax conflicts with R15 and R24. No ruling found that accepts it. Treat as not approved.
+
+##### F. Pay schedule
+
+- 2026-09-23 (Build 11 and code notes): weekly job pay, settled through the job-market path.
+- 2026-09-26 (R12): "Households budget monthly and are paid on their employer's real schedule."
+
+Verdict: R12 wins. Not an active conflict; the code is still on the old schedule.
+
+##### G. Campaign spending detail
+
+- 2026-09-23 (R17): the owner does not want the player to choose every expense.
+- 2026-09-27 (R14): the player makes concrete choices with real people, time and money.
+
+Verdict: R14 wins. Both agree that the player does not pick line items.
+
+---
+
+#### Open questions the owner has not answered (from the sources above)
+
+1. Does the player's own household face eviction like everyone else? (Build 10 handoff, 2026-09-29.)
+2. May public jobs be handed out as favors? The CTO default is no, and the owner's 2026-09-28 note points the other way. (Build 20 hand-back, 2026-09-29.)
+3. Should the Federal Reserve survey set every townsperson's opening savings, or only households the player meets? (Build 12, 2026-09-29, CTO question still open.)
+4. Should Build 14 keep its statehood Medicaid rule that requires five years of money in hand? (Build 14, 2026-09-29, CTO question. Build 14 recommends its option A.)
+
+#### Files
+
+- Output: /tmp/claude-0/-home-user-Political-Game-Git/583cec5f-3e12-5a06-8185-61e53eb81604/scratchpad/OWNER-DECISIONS.md (earlier rulings: economy)
+- Source documents: Google Drive, Political Game folders (CTO rulings, hand-backs, the money spine, the owner record, the system specs, and the law-link package).
+
+### screens: Prior rulings: screens, UI and dev mode
+
+Compiled Oct 14, 2026 from the owner's Google Drive. Read-only; no other files were edited.
+
+#### Method and coverage
+
+- Searches: 20 `fullText contains` queries, pageSize 15, snippetVerbosity MEDIUM: "UI", "kit", "radial", "menu", "HUD", "dossier", "glossary", "pin rail", "watch the world", "dev mode", "god mode", "custom start", "trace", "settings", "save", "saves", "screenshot", "Steam", "logo", "navy".
+- Files read in depth (the 10 most relevant):
+  1. `UI AND LOGO PACKET — read me first (Oct 2)` (1-IP3d8hB1ewRM9ia-qeXcQp3LtpuMZnuKwn1QWjwr-w). Full text.
+  2. `03 OVERNIGHT ORDERS — UI, Sept 29, 1:35 a.m.` (1cy5gNh4WF9PD5ccJbnabLstPV4PJp6YKcwct5uuG4kA). Full text.
+  3. `03 OVERNIGHT ORDERS — UI 2, Sept 29, 1:45 a.m.` (1rbiYLi-THecBRsWSz7Oyyy1Ch9Q4QSFbJ3q-3A4Fiho). Full text.
+  4. `03 CTO RULINGS — 11:28 a.m. EDT, Sept 29 — PLAYTEST SCREEN 8` (17x0WcrcWgdTg0Fd-Su3ZoKY_EmHDf8dv2MJCrEEumSc). Full text.
+  5. `03 CTO RULINGS — 11:15 a.m. EDT, Sept 29 — PLAYTEST SCREEN 3` (1HBIh2_hKAdF6i7Z785ATvl0nTBxHqJYDg2jpIIN2Oao). Full text.
+  6. `00 UI brief for Gemini (Google Doc)` (1tbbsG8q2Gsl-zdTKEXTcG-NNeTHHDiYC865lAesmwYk). Full text.
+  7. `UI-PROTOTYPE-01 — Clickable whole-game shell and menu visual prototype` (1T7xu8eJWmsJ6h1ed93yceSOztMbD121iLyfk3QoX_98). About 60 KB; read by keyword extraction, not end to end.
+  8. `WAVE · TEAM E · Interface structure and the opening` (14iublUDPiFy9jIS2qeSL05Nq8LzENHhuGhtZXcxKjBU). About 76 KB; read by keyword extraction plus the key orders, not end to end.
+  9. `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER` (1bZWrzjUgDql2CIo_k1ElcQ2GrBZOzC_xJs8D-JswKpE). About 250 KB; read by keyword extraction plus the UI sections, not end to end.
+  10. `00s PACKAGES — big assignments (Oct 8)` (16PfU1AVhbXYtMJ-DKXk8U4vYRDIjz0GulISsxT6zGLw). About 76 KB; read by keyword extraction, not end to end.
+- Snippet-only (search result text, not opened): `03 HAND-BACK` Sept 29 files (Build 17 final, 4:50 a.m., 5:50 a.m., 2:50 a.m.), `03 OVERNIGHT` Sept 27 Watch the World wave, `PATCHNOTES-VERSION1`, `77_CLAUDE_PR87` (title/creator), `AX-PIN1`, `2026-09-23 Title save list` docs, `b25` and `b26` specs, the `00h WAVE COORDINATOR` doc, and the Oct 7 `session-46-mr13` patch. Snippets are quoted only where the text was in the snippet.
+- Full texts saved in this folder for audit: `_1bZWrz.txt`, `_14iubl.txt`, `_16PfU1.txt`, `_1T7x.txt`, `_dr_ui.txt` (Decision Register lines tagged by nearest heading).
+- Not in Drive, so not read: `docs/ui/kit13/APPROVED-2026-10-04.md` (cited by the Oct 7 patch), `docs/codex/ui-logo-packet/` (in repo), and `AGENTS.md`. AGENTS.md is quoted where a ruling conflicts with a Drive ruling.
+
+Dates are the Drive document's creation or modification time in UTC unless the document states its own time (then that time is given, in ET). Where a Decision Register entry carries no date in the extract, it is marked undated.
+
+---
+
+#### Rulings, newest first
+
+1. **Oct 8, 2026 (doc modified Oct 10): look, title and dossier.** Quote: "Owner design record: Ink & Scene LOOK with Capitol Ledger FUNCTION (Canva kits 2 and 3); dossier layout (mockup 22) in the clear-glass style (mockup 18); radial menu, no labeled bar, no navy anywhere; Crusader Kings / Sims spirit; title screen = recognizable national scenes (White House at night, Lincoln Memorial, rally, convention) with people posed in them, NOT state capitols and never the community-room painting".
+   File: `00s PACKAGES — big assignments (Oct 8)`.
+   Binds: the current look (Ink & Scene), the radial menu with no labeled bar, no navy, and the title scene rule. This is the newest statement of the look.
+
+2. **Oct 9 to 10, 2026: developer bench, God mode, "why" traces.** Quotes: "A throwaway developer test bench, not a game screen; the real screens get redesigned with the owner one at a time. It shows records, control names and click-anything 'why' traces. It has no hand-written player text, no art and no styling work beyond readability." Also, owner, Oct 9 about 12:40 a.m.: "with a God mode that can control any decision, to see whether the engine coherently makes such lives".
+   File: `00s PACKAGES — big assignments (Oct 8)`.
+   Binds: dev mode and God mode are developer tools (bench and tests). The bench shows "why" traces on click. Player screens get no developer text.
+
+3. **Oct 7, 2026 (patch file dated Oct 7): four screens stripped to record data.** Quote (MR-10 to MR-13, Campaign, News, Places, Transit): "Strip every authored sentence, helper line, explanation and developer word from the [screen]; keep record data and Kit 13 control names; rebuild layout to the owner's picks; before/after screenshot from a played new game." Cites `docs/ui/kit13/APPROVED-2026-10-04.md`.
+   File: `SKIP status-only — session-46-mr13-pool-closeout.patch` (snippet).
+   Binds: News, Places, Transit and Campaign screens. Kit 13 is the current kit (approved Oct 4, per the citation). Screenshots must come from a played new game.
+
+4. **Oct 6, 2026: custom start and saves.** Quotes: "Custom Start keeps premises deliberate; the world becomes canonical at Begin." And from the Register: "Do not impose mandatory Ironman or prohibit earlier-save loading" (one-save only as an option).
+   File: `b25 Optional difficulty settings` (snippet), with the Register quote from the same spec.
+   Binds: custom start flow and the save options. No forced one-save mode.
+
+5. **Oct 2, 2026 (doc created 22:35 UTC): locked decisions, the packet summary.** Quotes: "No navy in the game UI. Crusader Kings and Sims spirit; low-key, sleek menus that complement the art." / "Conversation box: serious and political; portraits top-left; numbered replies, no chevrons." / "Lie = scales of justice, 34px, upper right of the conversation box; tips and glows red when lying; the word 'Lie' never appears." / "Radial menu restyled; portrait next to the clock; date and time only on the player card." / "Glossary underlines with 'Mark as learned' MUST ship." / "Title screen: civic scene or the latest character's hero pose; never the community-meeting painting; no hard-coded version string." / "Logo: navy ballot box, brass corners..." / "Steam: option C (full comic collage fading to navy, title along the bottom)." / "Verify with full-screen screenshots of every main screen before claiming done."
+   File: `UI AND LOGO PACKET — read me first (Oct 2)`.
+   Binds: a summary of the locked decisions, pointing at repo `docs/codex/ui-logo-packet/`. Its kit (kit12) is superseded by Kit 13 (ruling 3). Its logo and Steam navy and its title rule are still in force unless ruling 1 changes them.
+
+6. **Sept 29, 2026, 1:45 a.m. EDT: glossary, radial, portrait.** Quotes: "Clicking 'Got it' marks the term learned for this player. The underline then no longer appears anywhere, but the term stays in the glossary." / "Remove the bottom taskbar and restore the radial menu as the main menu, restyled in the new UI style... with no labeled bar." / "Next to the date and time, show the player character's current portrait, so the player always sees how old they look." / "About 30 UI mockups in genuinely different styles, for Lamontae to choose from... tabs and menus, and the radial menu; the talk menu; the dossier."
+   File: `03 OVERNIGHT ORDERS — UI 2, Sept 29, 1:45 a.m. EDT`.
+   Binds: radial menu return, portrait by the clock, glossary underline and "Got it" (label since changed in ruling 5), the 30-mockup choice.
+
+7. **Sept 29, 2026, 1:35 a.m. EDT: no navy, Steam-ready.** Quotes: "I don't like the Navy stuff… games I like their UI in… Crusader Kings… The Sims… let's get rid of that shitty UI. So tomorrow there should be no remnants of this shitty era of the game." / "Palette direction: warm off-white paper, deep ink brown or charcoal text, brass and gold accents; oxblood and forest green as the two party-neutral accent colors; no navy surfaces anywhere." / "Search for navy hex values and navy in src/player, src/ui and src/styles.css... The count at the end must be zero." / "Screenshots: before and after of every main screen, at 1280×720 and 1920×1080."
+   File: `03 OVERNIGHT ORDERS — UI, Sept 29, 1:35 a.m. EDT`.
+   Binds: the palette and the navy ban, on every player screen, title, dialog and tooltip. Screenshots at both sizes.
+
+8. **Sept 29, 2026, 11:28 a.m. EDT: radial ring, stops, time text.** Quotes: "Make it a true ring around a center point with even spacing and room to breathe, and keep it inside the viewport. It must never cover the portrait or the clock. Brass and ink style, no navy." / "STOPS panel: remove 'a skip always stops for these, not a preference'. Show only the real choices, in plain words: your own election day, invitations, and things you might go to." / "The small time-status text at the bottom ('Clear: Tuesday…') shows through and overlaps the controls. Give it a home or remove it."
+   File: `03 CTO RULINGS — 11:28 a.m. EDT, Sept 29 — PLAYTEST SCREEN 8`.
+   Binds: radial geometry, the Stops wording and the time-status line.
+
+9. **Sept 29, 2026, 11:15 a.m. EDT: opening cards, dossier, figures, version.** Quotes: "Every figure in a scene must be drawn from that person's own appearance record." / "Hovering (or focusing) a name on the card puts a soft glow around that person in the scene, and hovering the person highlights their name." / "The President's dossier is nearly empty... show what the world records... Estimate from averages where a value isn't read (no UNKNOWN). The same applies to every officeholder's dossier." / "The version still reads v0.4.0 on the title and every screen... so the version moves with each release."
+   File: `03 CTO RULINGS — 11:15 a.m. EDT, Sept 29 — LAMONTAE PLAYTEST, SCREEN 3`.
+   Binds: card-to-scene hover, the officeholder dossier contents, the version display.
+
+10. **Sept 29, 2026, 5:50 a.m. EDT (hand-back): radial restored, portrait by clock.** Decided: "the radial menu is the September 26 design, restored from the code before the bar replaced it (commit 20d9209d0)." Also: "the portrait by the clock was already in place... It stays with the radial menu."
+    File: `03 HAND-BACK — Build 17 · UI Overhaul (5:50 a.m. EDT, Sept 29)` (snippet).
+    Binds: the radial menu's September 26 design is the baseline. Rings and angles are fixed values (ShellNav.tsx FAN_RINGS).
+
+11. **Sept 29, 2026, 4:50 a.m. EDT (hand-back): glossary rules.** Decided: "'primary' is underlined only as an election" and "once 'Got it' is pressed, the word is plain text everywhere. The Guide still lists it, and the Guide can take the mark back." Also: the card opens after 250 ms of rest and closes 180 ms after leaving (hand-set).
+    File: `03 HAND-BACK — Build 17 · UI Overhaul (4:50 a.m. EDT, Sept 29)` (snippet).
+    Binds: the glossary marking rule, the election-only "primary", and the Guide's reversal.
+
+12. **Sept 29, 2026, 2:50 a.m. EDT (hand-back): room colors.** Decided: "printed things inside the room keep their real-world blue" (a campaign poster, a whiteboard marker and one newspaper rule line); "the room's television screen is dark charcoal, not navy"; "red and green colors that carry a meaning stay."
+    File: `03 HAND-BACK — Build 17 · UI Overhaul (2:50 a.m. EDT, Sept 29)` (snippet).
+    Binds: the exceptions to the no-navy rule (printed objects, TV screen), and the meaning colors (warnings, lie toggle).
+
+13. **Sept 29, 2026, 7:45 a.m. EDT (Build 17 final hand-back, snippet).** The 7:45 a.m. hand-back reports the paper and brass theme and the glossary underline and radial menu on main. Its "NEEDS LAMONTAE: Nothing." It records that "Clicking a person to talk is the one order not done."
+    File: `03 HAND-BACK — Build 17 · UI Overhaul (7:45 a.m. EDT, Sept 29) — FINAL` (snippet).
+    Binds: nothing new; it marks the talk-from-a-clicked-person order as still open.
+
+14. **Sept 27, 2026 (05:49 UTC): labeled bar, shared controls, custom start (Team E order).** Quotes: "A labeled menu bar replaces the wheel: Calendar, People, Politics, News, Journal, Personal, Travel. Save, Options, Guide and Return to title go in a corner menu." / "Custom start: Next is always visible, primary buttons look primary, and Back never overlaps." / "A loading screen with a progress bar and plain stages for new game and Continue." / "The blue HTML removed and stylized better, all over the game."
+    File: `WAVE · TEAM E · Interface structure and the opening`.
+    Binds: superseded for the menu by rulings 6 and 1 (radial, no labeled bar). Still in force: Save, Options, Guide and Return in a corner menu (not restated later), the custom-start layout, and the loading screen. Team E's shared-control rule is in ruling 17.
+
+15. **Sept 27, 2026 (18:30 UTC): UI brief for mockups.** Quotes: "Never developer or record language. Forbidden: 'on the record', 'reported', 'tentative hold'... 'a skip', 'lapses', 'supported', 'this save's'..." / "Options needs real settings (date format, profanity softening, reduced motion)." / "Show today's date and time once, clearly. A time button says where it goes." / "Pins run down the right edge as small separate tabs... tiny, normal and expanded. There's no shared backing panel behind them and no 'PINS' heading." / "Clicking a person in the scene opens a small menu anchored to that person. A small card shows first, and a full card only when asked."
+    File: `00 UI brief for Gemini (Google Doc)`.
+    Binds: the words rules (still in force, since they are about screen text), the pin rail, the person card, Options settings and the date/time line. Its navy palette and its bottom-left nav cluster are superseded by rulings 7 and 6.
+
+16. **Sept 26, 2026 (register entry, "The game's vision and scope, in Lamontae's answers"): cuts.** Quote: "Cut from the game: chores ('Waiting on you' errands such as groceries), favors, household evenings and shop shifts. Jobs remain as income, not as clicking work." Also "Childhood is optional flavor... over in a few clicks."
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`.
+    Binds: no chore or shift screens as clicking work. See conflict 7.
+
+17. **Sept 25, 2026 (register entry, bill drafting): the bill is the workspace.** Quote: "The current preferred workflow is a physical bill/working-document interface rather than a dashboard or gamified builder... The owner specifically rejects the recent colored wheel treatment." Also: "Once a subject/current policy is selected, the bill itself becomes the primary workspace."
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`.
+    Binds: the drafting screen (the paper, phrase-select, small editors). No colored wheel for subjects; a plain index is allowed for navigation.
+
+18. **Sept 20, 2026 (register, OCD-UI-013 and the keyboard clarification): shared controls.** Quotes: "Generic time progression must have one coherent primary home and shared behavior, not repeated Move on/Continue/Simulate blocks." / "Reading, navigating or selecting a pin never silently advances time." / "Use the game's shared visual language for buttons, fields, selectors, open picker surfaces, tabs and dialogs... unstyled operating-system-looking presentation is not the requested finish." / "Escape dismisses the top applicable transient context and restores focus; when none is open, it opens the session menu." (owner clarification, September 20)
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`, entry OCD-UI-013 (entry undated in extract; the register was consolidated Sept 26 and last modified Oct 6).
+    Binds: one time control home; no OS-styled controls; Escape rules; a pin never moves time.
+
+19. **Sept 20, 2026 (register, Calais playtest addition): setup screens.** Quotes: "removal of the indicated dark/translucent setup backing, continuous alphabetical state-place scrolling without More places... genuinely game-styled controls." / "Remove normal-play source/debug boilerplate, 'in this fictional world,' raw ISO dates, placeholder schools and the universal Neighborhood Market/demo-employment path in new lives."
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`, entry "CURRENT OWNER FOLLOW-THROUGH — ART BENCH AND CALAIS PLAYTEST — SEPTEMBER 20, 2026".
+    Binds: the New Game and setup screens; no debug text on player screens.
+
+20. **Sept 19, 2026 (register, playtest65 ratification): creator and cards.** Quotes: "Appearance selection uses direct arrows/gallery and color swatches, with immediate safe preview for a new unsaved character. Small person cards use headshots; full records show the same saved full-body person in a suitable stable pose." / "Retain the game's restrained illustrated style while lifting overly dreary backgrounds into readable natural light."
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`, entry "CURRENT OWNER RATIFICATION — PLAYTEST65 / CODEX DELIVERY — SEPTEMBER 19, 2026".
+    Binds: the appearance pickers (arrows, swatches), headshot cards, full-body records.
+
+21. **Sept 28, 2026, 3:30 p.m. (register, "Decided" additions): opening order.** Quote: "The opening order is approved: the year and the world, then the White House, then your corner of the country (your state's governor, legislature and current fights; your county and town), then your story last." Also on the same date: "Career-aware scenes and one tag system" (not approved to build).
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER`, entry "OWNER IDEAS AND DIRECTION, SEPTEMBER 28, 2026" (the 3:30 p.m. additions are marked Decided).
+    Binds: the opening sequence and its order.
+
+22. **Sept 8, 2026 (PATCHNOTES-VERSION1, snippet): patch notes and version.** Quote: "The main/title menu needs a Patch Notes button. It opens human-readable notes... The game also needs a consistent visible version number in the bottom-right of the title/main-menu composition."
+    File: `PATCHNOTES-VERSION1 — Steam-Style Patch Notes and Canonical Build Version UI — 2026-09-08` (snippet).
+    Binds: a Patch Notes button on title, a visible version. Source is package.json. See conflict 11.
+
+23. **Sept 7, 2026 (UI-PROTOTYPE-01): title, pins, navigation rules.** Quotes: "NO opaque blue/navy slab behind the title/menu." / "Avoid a Capitol-dome logo or other symbol that implies the game is primarily Washington/federal politics." / "pins independent from who is physically present." / "Inspect opens a narrow contextual/adaptive quick dossier near the selected person where space permits." / "No localStorage unless a specific review flow clearly benefits; session-local state is sufficient."
+    File: `UI-PROTOTYPE-01 — Clickable whole-game shell and menu visual prototype`.
+    Binds: pins are references, not presence; quick dossier near the person; no Capitol-dome logo (not re-ruled since). Its navy wording is superseded by ruling 7.
+
+24. **Sept 4, 2026 (PR87 title repair, snippet): title and New Game.** Quotes: "The intended home composition is a scene-first tableau with a compact menu at the right side of the screen." / "New Game currently breaks to a blank standalone form... Lexington is never a canonical default." / "Character creation should behave as progressive states of one continuous first-session screen."
+    File: `77_CLAUDE_PR87_SECOND_HUMAN_PLAY_FAIL_TITLE_CREATOR_NARRATIVE_PRESENTATION_REPAIR` (snippet).
+    Binds: title layout (compact menu) and the one-screen creator. Title menu placement is not re-ruled since; see conflict 9.
+
+25. **Undated register entry: developer screens.** Quote: "Developer screens (LQ-10). Removed from the player build and kept in the developer route."
+    File: `04_CURRENT_DECISION_CHANGE_AND_TRACEABILITY_REGISTER` (undated in extract).
+    Binds: dev screens and tools never ship to the player build. Consistent with ruling 2.
+
+Repo ruling (not in Drive, quoted because it binds the trace question): AGENTS.md, "Keep it simple (owner, Oct 11, 2026)": "Bookkeeping is a debug switch. Read tracing, validation, copying and freezing run in tests and the bench, not in play. Save 'why' reasons only for the player and the people they deal with."
+
+---
+
+#### Conflicts
+
+Rule applied: the most recent ruling wins unless the older one makes more sense. Each item says which side is newer and whether the older side may make more sense. Nothing here is decided by this file; the owner should choose where flagged.
+
+**C1. Navy: banned for UI, kept for logo, Steam and printed objects.**
+
+- Old side (Sept 14 and Sept 27, and Sept 7): navy panels and "navy-and-brass" are the approved look. The Sept 27 UI brief: "deep navy panels (#141C2B to #1E2838 range)". The Sept 7 prototype: "Restrained deep navy/charcoal/slate". The Sept 14 approved crops are labeled "the navy-and-brass style".
+- New side (Sept 29, 1:35 a.m.): "no navy surfaces anywhere", "the count at the end must be zero". Repeated Oct 2: "No navy in the game UI." Oct 8: "no navy anywhere".
+- Still navy in the newest docs: Oct 2 logo "navy ballot box" and Steam "option C... fading to navy". Sept 29 2:50 a.m. hand-back keeps printed campaign-poster blue and a whiteboard marker.
+- Verdict: no-navy governs the UI (newest and explicit). It makes sense, since the owner's words reject the navy look directly. The logo and Steam navy are not UI, so they stand unless the owner rules otherwise. Owner to confirm that logo and Steam are exempt.
+
+**C2. Which kit and fonts.**
+
+- Oct 2: kit12, Cinzel 800 titles (gold #d6bd84), Andada Pro speech, Fira Sans UI, brass #9c8350, iron #1c1a18, text #f6f1e8.
+- Sept 27 (Team E concept 01, "Civic Brass"): deep green #13241c, brass #b89556, cream #f3ecda, fonts Libre Caslon Display, Libre Franklin, Newsreader.
+- Oct 7 patch rows: "Kit 13 control names", citing `docs/ui/kit13/APPROVED-2026-10-04.md`.
+- Oct 8: "Ink & Scene LOOK with Capitol Ledger FUNCTION (Canva kits 2 and 3)".
+- Verdict: Kit 13 (Oct 4) is newest and governs, but its palette and fonts are not in the Drive text I read. The Kit 13 file is in the repo, not Drive. Owner to confirm whether Ink & Scene is Kit 13 and whether Cinzel/Andada/Fira still stand. Kit12 fonts are probably superseded.
+
+**C3. Radial menu versus labeled bar, and the bottom-left cluster.**
+
+- Sept 27 Team E: "A labeled menu bar replaces the wheel."
+- Sept 27 UI brief: "Navigation is a compact cluster in the bottom-left corner... an upward stack of main menus."
+- Sept 29 1:35 and 1:45 and Oct 8: radial menu, "no labeled bar". Sept 29 11:28: must be a true ring.
+- Verdict: radial menu governs (newest, and it was the owner's explicit reversal on Sept 27 and again Sept 29). It makes sense. The bottom-left cluster from the Sept 27 brief is not re-ruled either way. Owner to confirm whether the cluster still exists.
+
+**C4. Where the date and time live.**
+
+- Sept 27 UI brief: bottom-left cluster shows the time and place ("10:05 a.m. · Tue., Jan. 6", "HOME · PUEBLO").
+- Sept 29 hand-back: the corner shows the portrait beside the name, date and place.
+- Oct 2: "date and time only on the player card."
+- Verdict: Oct 2 governs (newest). It is ambiguous whether "player card" is the corner card or the bottom-left cluster. Owner to confirm.
+
+**C5. Glossary button label and behavior.**
+
+- Sept 27 UI brief: "Shift-click marks it learned."
+- Sept 29 1:45: "Clicking 'Got it' marks the term learned."
+- Sept 29 4:50 (shipped): a "Got it" button, and the Guide can take the mark back.
+- Oct 2 (locked): "'Mark as learned' MUST ship."
+- Verdict: Oct 2 governs the label (newest). It makes sense as the locked wording. The "Got it" label is in the shipped build and must change if Oct 2 governs. Owner to confirm the label.
+
+**C6. Time-control labels.**
+
+- Sept 27 Team E: "Day, Week, Continue."
+- Sept 27 UI brief: "Day, Week, 'Until something needs me'."
+- Sept 29 hand-back: "Until needed."
+- Later Team D work (undated in this read): "quiet stretch."
+- Sept 20 (OCD-UI-013): "Labels must disclose the actual destination or interval."
+- Verdict: no single label is ruled. The newest label seen is "quiet stretch" in the Team D work. This is unresolved. Owner to pick one label. It must say the destination, per OCD-UI-013.
+
+**C7. Chores and shop shifts.**
+
+- Sept 26 register: "Cut from the game: chores... shop shifts... Jobs remain as income, not as clicking work."
+- Sept 29 Build 7 (hand-back): "A shop shift pays $72 for four hours... the player works shop shifts." The Team E route (Oct) also runs "Shop assistant shifts" as a player step.
+- Verdict: the Sept 26 cut governs (it is the register decision) unless the owner has since ruled shifts back in. The newer work treats shifts as pay that happens, which could be read as income, not clicking. It is unclear. Owner to confirm whether a shift is a clickable action or an automatic pay record.
+
+**C8. "Why" traces: click anything, or player-only.**
+
+- Oct 9 (owner, through the Oct 8 packages doc): the bench shows "click-anything 'why' traces"; the Oct 10 design calls them developer tools.
+- AGENTS.md, Oct 11 (repo): "Save 'why' reasons only for the player and the people they deal with," and read tracing runs in tests and the bench, not in play.
+- Verdict: AGENTS.md (Oct 11) governs the saved and play side (newest, and it is the bookkeeping rule). It makes sense that "click anything" applies only to the developer bench. Both can hold if the trace is a dev tool only. Owner to confirm that "click anything" means the bench, not the player.
+
+**C9. Title scene.**
+
+- Sept 4 (PR87): "scene-first tableau with a compact menu at the right side."
+- Oct 2: "civic scene or the latest character's hero pose; never the community-meeting painting."
+- Oct 8 (newer): "recognizable national scenes (White House at night, Lincoln Memorial, rally, convention) with people posed in them, NOT state capitols."
+- Verdict: Oct 8 governs (newest, and narrower: national scenes, not hero poses). The "latest character's hero pose" from Oct 2 is no longer listed. Owner to confirm whether hero poses are still allowed.
+
+**C10. Capitol-dome logo.**
+
+- Sept 7 (UI-PROTOTYPE-01): "Avoid a Capitol-dome logo or other symbol that implies the game is primarily Washington/federal politics."
+- Oct 2 logo rules: no mention of a dome. Oct 8: title scenes are national (White House, Lincoln Memorial).
+- Verdict: no newer ruling on the logo dome. The Sept 7 rule still stands by default. It makes sense. Owner to confirm.
+
+**C11. Version display.**
+
+- Sept 8 (PATCHNOTES-VERSION1): "a consistent visible version number in the bottom-right of the title/main-menu composition."
+- Oct 2: "no hard-coded version string."
+- Sept 29 11:15: the version must move with each release.
+- Verdict: compatible, not a true conflict. The version should be visible and read from the build, not typed into the UI. The bottom-right position is from Sept 8 and not re-ruled. Owner to confirm.
+
+---
+
+#### Notes for the next reader
+
+- The Decision Register extract is in `_dr_ui.txt` with each line tagged by its nearest heading. The full register is about 250 KB, so only the UI sections were pulled.
+- The Kit 13 approval file is not in Drive. The Oct 7 patch only cites it.
+- Snippet-only sources were not opened, so their wording may be truncated. Each one is marked "(snippet)".
+- Ruling count: 25 numbered entries, all from Drive (entry 25 is undated), plus 1 repo rule quoted at the end. Conflicts: 11.
+
+### justice-officials-population: Prior rulings: justice, corruption, officials and the wider population
+
+Research only. Searched the owner's Google Drive (23 `fullText contains` searches, pageSize 15) and read the 10 most relevant files in full or in part. Entries marked **[snippet]** come from a Drive search snippet, not a full read. The repository rule `AGENTS.md` (owner, Oct 11, 2026) is included because it governs the same questions; it is not a Drive file.
+
+Searches run: court, courts, judge, trial, prison, sentencing, bail, corruption, bribe, scandal, ethics, staff, aide, appointment, cabinet, official, population, counted, two-level, registered voters, generated, simulated, husk.
+
+---
+
+#### Rulings, newest first
+
+**1. 2026-10-13 · MEMORY-FLAT: a town costs tens of megabytes, not a gigabyte (Drive, read)**
+
+> "The residents runtime keeps the seed, the counts, the household records it already derives, and which households were filled in. It does not keep input. Fill-in of a counted household regenerates it from the seed … and the regenerated person must match the records (the two-level rule)."
+
+Binds: population. Counted residents are not kept as stored rows or as a generated opening. A person filled in later is regenerated from the seed, matches the records, and comes back the same on a second fill-in. Counted voters vote as voter groups, not per-person rows. Says "Keep the generated opening anywhere, under any name" is forbidden. The doc counts "291 full people, 1,270 husks" in the town.
+
+**2. 2026-10-11 · Keep it simple (owner), in `AGENTS.md` (repository, read in context)**
+
+> "Full individual people exist only where they matter … Everyone else is the modeled wider population (counts by place, age, job and household, plus voter groups), filled in as a full person the moment the player meets or clicks them, seeded from the world so the same person comes back every time."
+
+Binds: the two-level population rule. Bookkeeping, validation and copying run in tests and the bench, not in play. Save "why" reasons only for the player and the people they deal with. A filled-in person must match the records.
+
+**3. 2026-10-08 · 00s PACKAGES — big assignments (Drive, modified Oct 10) [snippet]**
+
+> "every fix covers all 56 places … through ONE shared path; NO hand-written player text … nothing hardcoded … never block on missing data … no dice; American English only; saves don't matter."
+
+Binds: every package session. One rule for all 56 places; no hand-written player text; no dice; missing data is estimated, not blocking.
+
+**4. 2026-10-06 · b13 Judge play (Drive, read)**
+
+> "Judge play: cases as scenes, rule within law and philosophy, appealed, reported, remembered." Fixed: "zero dice; nothing blank or placeholder (estimate from similar places, mark it); one rule for all 50 states, D.C. and territories."
+
+Binds: the player on a bench decides their own rulings. Build step 1 says "if the judge is the controlled person, do not evaluate: leave the case pending on the docket" and "Must not auto-sentence a seated player." Judges' outlooks come from recorded rulings and life events, not a timer. `REVIEW_YEARS = 3` is a placeholder marked "owner-banned, must go." No appeal odds or fixed reversal rate.
+
+**5. 2026-10-06 · b14 Corruption (Drive, read)**
+
+> "Corruption: anything real (bribes, kickbacks, steering contracts, cronies); caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll."
+
+Binds: no detection roll, audit chance or "percent caught." Knowers decide whether to talk; prosecutors decide with the shared decision evaluator, not the fixed `regulatorRefers` rule. Must not build a corruption score or a fixed share of corrupt officials.
+
+**6. 2026-10-06 (owner ruling of Oct 5) · b26 Scandals and your press record (Drive) [snippet]**
+
+> "Owner ruling Oct 5: personal-life scandals are IN from the start … The fixed 300/150 basis-point scandal penalty is DELETED."
+
+Binds: scandal consequences come from what is provable and who hears it, not a fixed vote penalty.
+
+**7. 2026-10-06 (owner ruling of Oct 5) · b15 Investigations and opposition research (Drive) [snippet]**
+
+> "Oct 5: corruption 'caught ONLY via investigations, leaks, records, or people who turn on you. No detection roll.' Lies 'found out by anyone with contradicting facts; damage by who and their personality.'"
+
+Binds: same as item 5, plus lies are found out by contradicting facts and damage depends on who hears them.
+
+**8. 2026-09-29, 11:49 a.m. · 03 CTO RULINGS: CORRECTION FROM LAMONTAE, starting numbers and registration (Drive, read)**
+
+> "Registered voters come from the game's own population … The registration share starts from the real average as a moving anchor … and the world moves it … No hard-coded state total. The same rule applies for turnout."
+> "Realism means the world OPERATES realistically (real rules, real mechanisms, real calendars). It does not mean matching today's real numbers."
+
+Binds: registered and voted counts come from the world's own people and move with laws, moves, aging, deaths, purges and registration drives. This replaces item 4 of the 11:46 a.m. rulings (text not in the files read). The Kentucky December start date stands.
+
+**9. 2026-09-29, 12:15 p.m. · 03 HAND-BACK, Build 27 FINAL: courts can now strike down laws (Drive, read)**
+
+> "HARDWIRED: a majority of sitting justices strikes a law, and an even split leaves it standing." "DECIDED: each justice's vote on a challenged law, through the shared decision evaluator with no roll." "A sitting member of Congress can no longer be named Chief Justice."
+
+Binds: an implementation report, not an owner ruling. Court review of challenged laws is built (PR 1080, draft, not merged). The reviewing court is the state's highest court. A court reads only rulings decided by its own date. Remaining dice to remove: the voters' share draw on a state amendment and the rest in `presidential-turnover.ts`.
+
+**10. 2026-09-29, 7:50 a.m. · 03 HAND-BACK, Build 20 FINAL: appointments and patronage [snippet]**
+
+> "Appointers now choose from people they know, and a council vacancy goes to someone a council member or the mayor knows. Employers list work when it comes open and hire the best-placed applicant."
+
+Binds: implementation report. Appointments and hires follow the record of who knows whom. Town jobs turn over at the measured national rate, chosen by the record.
+
+**11. 2026-09-28, 11:54 p.m. · Claude CTO rule on public jobs (Build 20 hand-back, Drive, read at 10:50 p.m.; 11:54 p.m. ruling [snippet])**
+
+> "Rutan v. Republican Party of Illinois, 497 U.S. 62, decided June 21, 1990 … It bars hiring, promoting, transferring or recalling public workers for their party or political support, in every state."
+> "rule 5, passing on Lamontae's note: a hire is not automatically a favor."
+
+Binds: lawful town jobs (police, clerks) write no favor. Appointments to policymaking posts write favors. Under Rutan, handing out public jobs for politics is not a game mechanic, so the code does not build it. The owner's 9:35 p.m. note (not read) named public jobs as a source of power; see Conflicts.
+
+**12. 2026-09-28, 10:32 p.m. · 03 CTO RULINGS, ADDENDUM: Lamontae's corrections (Drive, read)**
+
+> "No value shows UNKNOWN … Nothing's unknown, just use deviations of the averages and the game's engine should be able to figure that out. Remember the simulation decides stuff, not coding."
+> "Exact only where it's recognizable." "One rule for every place. Never single out a state in a rule."
+
+Binds: every team. A value not read for a place starts from the real average for similar places with a realistic spread, marked ESTIMATED FROM AVERAGE. Never zero, never a blank. An unread legal rule starts from the most common real rule. A pending amendment in any place starts not in force. Build 12's pension share is overruled to a national average with spread.
+
+**13. 2026-09-28, 8:35 p.m. · Research 4 ruling on pardons and redistricting, CTO recording Lamontae's decision (Drive, 8:44 p.m. update) [snippet]**
+
+> "Decided by Lamontae, recorded by the CTO at 8:35 p.m.: track race and language from Census data for places and use it the way courts do, as place data and never a label shown on a person."
+> "Decided: pardons start with people the game convicts."
+
+Binds: pardon requests start with people the game already convicts. Race and language are place data only. The design waits for Lamontae's approval and is not to be built yet.
+
+**14. 2026-09-28, 3:21 p.m. · Investigations and opposition research: design checkpoint (Drive, read; proposal only)**
+
+> Owner decisions it cites: "Investigations: federal, state, congressional and local investigations should take place." "Investigations are mostly delegated." "Opposition research: it depends on who finds something and whether they care."
+
+Binds: proposal, not built. "Nothing is built before approval." Open owner questions: impeachment and expulsion in the first build; whether a published story costs votes before any finding; whether the player can lie under oath; whether investigator play (reporter, prosecutor, committee chair) comes first or later.
+
+**15. 2026-09-27 · WAVE · TEAM B · Judiciary, step 1 (Drive) [snippet]**
+
+> "courts everywhere, seated judges who are real people, the five philosophy dimensions, and court size, terms and retirement ages as law-changeable rule fields."
+
+Binds: the shared court model. Unsourced numbers are marked placeholders. Judges show as people.
+
+**16. 2026-09-27 · WAVE · TEAM C · People are people (Drive) [snippet]**
+
+> "For every adult life that opens, and for the people around the player … in full; everyone else stays compact until contact."
+
+Binds: at the time, full lives for every adult that opens. Superseded in part by item 2 (Oct 11, two-level rule); see Conflicts.
+
+**17. 2026-09-23 · CODEX HANDOFF: Consequences for corruption and laws (Drive, read)**
+
+> "The owner said on 2026-09-23 that jail must not be 'caught twice means jail'. It must depend on evidence, the prosecutor and any plea, with jail as one outcome among several."
+
+Binds: criminal referral and jail depend on evidence, the prosecutor and any plea. A case ends as dismissed, acquitted, plea or convicted. A jail sentence removes the person from every office they hold. A jailed candidate stays on the ballot but cannot campaign. The handoff's "referral is a chance based on standing findings" is superseded by item 5 (no detection roll).
+
+**18. 2026-09-23 · CODEX HANDOFF: Committees, staff and appointments (Drive, read)**
+
+> "The transition should be a real transition. The player meets people and decides whom to hire, and hiring involves picking the right people, weighing potential against experience, and playing politics."
+
+Binds: the player hires staff from people met during the transition. Appointments list is not to be offered until research comes back (superseded in part by item 10).
+
+**19. 2026-09-22 · "Local Elementary School" — what a generated childhood is named (Drive) [snippet]**
+
+> "I am completely fine with the generated schools. You can do a county one … As long as they're realistic."
+
+Binds: generated school and county names are allowed when realistic.
+
+**20. 2026-09-22 · OCD ETHICS FINDING ELECTORAL MAGNITUDES (Drive) [snippet; older]**
+
+> "Keep the current 300-basis-point, 150-basis-point, and six-year effects marked unverified; do not present them as researched magnitudes."
+
+Binds (at the time): the finding penalty is unverified. Superseded by item 6 (deleted Oct 5); see Conflicts.
+
+---
+
+#### Conflicts
+
+**C1. Finding and scandal vote penalty.**
+
+- Older, 2026-09-22 (item 20): "Keep the current 300-basis-point, 150-basis-point, and six-year effects marked unverified."
+- Newer, 2026-09-28 (item 14): "The existing finding penalty stays and adds to it."
+- Newest, 2026-10-05/06 (item 6): "The fixed 300/150 basis-point scandal penalty is DELETED."
+- Winner by rule: Oct 5 deletion. The Sept 28 checkpoint predates it, so its "stays" line is stale. Flag: confirm the investigations design is revised before any build.
+
+**C2. Detection and referral chance versus no-dice rule.**
+
+- Older, 2026-09-23 (item 17): "Referral is a chance based on standing findings."
+- Newer, 2026-10-05/06 (items 5 and 7): "No detection roll." And the no-dice rule (item 4, item 3).
+- Winner by rule: no roll. Flag: the Sept 23 code, as described, still rolls for referral. This is a defect against the owner rule.
+
+**C3. Unknown values.**
+
+- Older, 2026-09-23 (item 17): "Every magnitude that has not been researched is a marked UNRESEARCHED placeholder."
+- Older, 2026-09-28 investigations checkpoint (item 14): "the number of local officials is UNKNOWN."
+- Newer, 2026-09-28 10:32 p.m. (item 12): "No value shows UNKNOWN." And 2026-10-06 (items 4 to 7): "estimate from similar places, mark it."
+- Winner by rule: the addendum and the Oct 6 rule. Flag: the UNRESEARCHED wording still in the Sept 23 handoff and the UNKNOWN in the Sept 28 checkpoint are stale.
+
+**C4. Public jobs and appointments.**
+
+- Older, 2026-09-23 (item 18): "Appointments: nothing is built. Wait for ChatGPT's answer before offering any list of offices."
+- Older, 2026-09-28 9:35 p.m. (owner note, not read): names "public jobs and contracts as a source of power."
+- CTO default, 2026-09-28 10:50 p.m. (item 11): public jobs are not favors, under Rutan.
+- Newest, 2026-09-28 11:54 p.m. (item 11): "a hire is not automatically a favor." Relayed by the CTO, passing on Lamontae's note.
+- Winner by rule: the Sept 28 11:54 p.m. rule and the Sept 29 Build 20 build (item 10). Flag either way: the owner's own 9:35 p.m. note, which wanted public jobs as a power source, was not in the files read. The Rutan default is a CTO reading of law, not an owner ruling. Confirm with the owner that the Rutan default is his call.
+
+**C5. Full lives versus the two-level population.**
+
+- Older, 2026-09-27 (item 16): "For every adult life that opens … in full."
+- Newer, 2026-10-11 (item 2): "Full individual people exist only where they matter … filled in as a full person the moment the player meets or clicks them."
+- Newer still, 2026-10-13 (item 1): "Keep the generated opening anywhere, under any name" is forbidden.
+- Winner by rule: Oct 11 and Oct 13. Flag: the Sept 27 Team C instruction builds the opposite; treat it as superseded.
+
+**C6. Is there an electorate at all?**
+
+- Older, 2026-09-22 "What reaches what" (superseded in its own title): "A few hundred simulated people are the entire cast … An election is computed from neither … with no electorate anywhere in the game."
+- Newer, 2026-10-13 (item 1): counted voters, voter groups and "40,000 generated people" in the opening.
+- Newer, 2026-09-29 (item 8): registered and voted counts come from the world's own population.
+- Winner by rule: the newer population model. The Sept 22 entry is superseded.
+
+**C7. Court review of laws (Research 9 question versus Build 27).**
+
+- Research 9 (2026-09-28, Drive) recommended that Supreme Court rulings be simulated "in a later step" and asked the owner to decide. No owner answer was found in the files read.
+- Newer, 2026-09-29 (item 9): Build 27 built court review of challenged laws.
+- Winner by rule: the newer build. Flag: no owner ruling found; the build went ahead before the question was answered.
+
+**C8. Voter registration (replaced ruling).**
+
+- Older, 2026-09-29 11:46 a.m.: item 4 on voter registration (text not in the files read; it is named as replaced).
+- Newer, 2026-09-29 11:49 a.m. (item 8): registration from the game's own population, no hard-coded state total.
+- Winner by rule: 11:49 a.m. Flag: the 11:46 text should be read before the rule is cited again.
+
+---
+
+Method: 23 Drive searches, 10 files read (items 1, 4, 5, 8, 9, 11, 12, 14, 17, 18), the rest from search snippets and marked as such. Dates are the dates written inside each document where given, otherwise the Drive date. Nothing was edited outside this file.

@@ -22,9 +22,29 @@ export interface GroundedEnglishFact {
    * with its own comma ("{name}, the police chief, asks"), so nothing is said twice (rule 136).
    */
   readonly bare?: string;
+  /**
+   * The phrases a slot said again drops where they end a sentence, or says
+   * otherwise (said-as.json `slotAgain.tails`: "on the seat." is ".", "in
+   * Millbrook." is "here."): the words before the slot, then the mark.
+   */
+  /** What a second use of the slot in one line says ("a higher minimum wage" once, then "it"). */
+  readonly repeat?: string;
+  readonly tails?: readonly {
+    readonly after: readonly string[];
+    readonly say: string;
+  }[];
+  /**
+   * The phrases a slot said again is said by wherever they stand
+   * (said-as.json `slotAgain.phrases`: "the {slot} Party" is "the party"),
+   * the first letter kept as the line has it.
+   */
+  readonly phrases?: readonly {
+    readonly for: readonly string[];
+    readonly say: string;
+  }[];
 }
 
-export interface GroundedEnglishPerson {
+interface GroundedEnglishPerson {
   readonly personId: EntityId;
   /** Recorded personality cues may affect voice, never establish a new fact. */
   readonly traits: Readonly<Record<string, GroundedEnglishFact | undefined>>;
@@ -64,14 +84,14 @@ export interface GroundedEnglishPacket {
   };
 }
 
-export type EnglishHolder = "speaker" | "viewer";
+type EnglishHolder = "speaker" | "viewer";
 
-export interface EnglishKnowledgeRequirement {
+interface EnglishKnowledgeRequirement {
   readonly holder: EnglishHolder;
   readonly factKey: string;
 }
 
-export interface EnglishTraitRequirement {
+interface EnglishTraitRequirement {
   readonly holder: EnglishHolder;
   readonly traitKey: string;
 }
@@ -127,6 +147,73 @@ export type GroundedEnglishResult =
     };
 
 const SLOT = /\{\{([a-z][a-z0-9-]*)\}\}/g;
+/** Marks a slot's words that a line's "a" stands before and that open on a vowel sound. */
+const AN_MARK = "\u0001";
+
+/**
+ * A slot's words, marked when the line's own "a" stands just before them and
+ * they open on a vowel sound (the CTO, Dec 2: "I came into a America"); every
+ * slot fill calls it with the template and the slot's place in it, and
+ * `saidArticles` then says the marked "a" as "an".
+ */
+export function articleMarked(
+  template: string,
+  at: number,
+  said: string,
+): string {
+  return /(?:^|\s)[Aa]\s$/.test(template.slice(Math.max(0, at - 3), at)) &&
+    /^[aeiou]/i.test(said) &&
+    !/^(?:u[nst]|use|uni|one|once|eu)/i.test(said)
+    ? `${AN_MARK}${said}`
+    : said;
+}
+
+/** A filled line with each "a" that `articleMarked` marked said as "an". */
+export function saidArticles(text: string): string {
+  return text
+    .replace(new RegExp(`\\b([Aa]) ${AN_MARK}`, "g"), "$1n ")
+    .replaceAll(AN_MARK, "");
+}
+
+/**
+ * A template with each phrase that ends a sentence on a slot said again
+ * dropped, or said as its fact's tail row gives (`GroundedEnglishFact.tails`;
+ * the CTO, Dec 2: "a slot said again in a tail phrase drops the phrase").
+ */
+function withoutTails(
+  template: string,
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+): string {
+  let out = template;
+  for (const [key, fact] of Object.entries(facts))
+    for (const tail of fact?.tails ?? [])
+      out = out.replace(
+        new RegExp(
+          // A line that already says what the row says before the phrase
+          // ("right here in {{place}}") says it once.
+          `\\s+${tail.say ? `(?:${tail.say}\\s+)?` : ""}(?:${tail.after.join("|")})\\s+(?:the\\s+)?\\{\\{${key}\\}\\}(?=\\s*(?:[.!?,;:)"\u201d]|$))`,
+          "gi",
+        ),
+        tail.say ? ` ${tail.say}` : "",
+      );
+  for (const [key, fact] of Object.entries(facts))
+    for (const phrase of fact?.phrases ?? [])
+      for (const words of phrase.for)
+        out = out.replace(
+          new RegExp(
+            `(?<![A-Za-z])${words
+              .split("{slot}")
+              .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join(`\\{\\{${key}\\}\\}`)}(?![A-Za-z])`,
+            "gi",
+          ),
+          (found) =>
+            /^[A-Z]/.test(found)
+              ? phrase.say.charAt(0).toUpperCase() + phrase.say.slice(1)
+              : phrase.say,
+        );
+  return out;
+}
 
 /**
  * Variant selection changes wording only. Semantic effects belong to the
@@ -180,20 +267,40 @@ export function renderGroundedEnglish(
   // sentence by the joiner (`framedByAge`): it keeps it.
   // A slot the line itself follows with a comma or a possessive ("{{name}}'s
   // name") takes the bare name: no appositive inside a possessive.
-  const text = (
-    variant.kind === "verbatim"
+  const seen = new Set<string>();
+  const text = saidArticles(
+    (variant.kind === "verbatim"
       ? packet.facts[variant.factKey]!.text
-      : variant.text.replace(
+      : withoutTails(variant.text, packet.facts).replace(
           SLOT,
           (slot, key: string, at: number, whole: string) => {
             const fact = packet.facts[key]!;
-            return fact.bare !== undefined &&
+            // A slot the line names twice says its short form the second time.
+            const again =
+              fact.repeat !== undefined && seen.has(key) ? fact.repeat : null;
+            seen.add(key);
+            const named =
+              fact.bare !== undefined &&
               /[,'\u2019]/.test(whole.charAt(at + slot.length))
-              ? fact.bare
-              : fact.text;
+                ? fact.bare
+                : fact.text;
+            const plain = again ?? named;
+            // A slot that opens a sentence takes its capital ("It", "The race").
+            const said = /(?:^|[.!?]["\u201d\u2019]?\s+)$/.test(
+              whole.slice(0, at),
+            )
+              ? plain.charAt(0).toUpperCase() + plain.slice(1)
+              : plain;
+            // The line's own "the" before a slot whose words already open on
+            // one is said once ("about the {{seat}} race" with "the Bradford
+            // Township Board of Supervisors"; Story Campaign, Dec 2).
+            if (/\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at)))
+              return said.replace(/^the\s+/i, "");
+            return articleMarked(whole, at, said);
           },
         )
-  ).replace(/,+(?=[.!?;:,)"\u201d])/g, "");
+    ).replace(/,+(?=[.!?;:,)"\u201d])/g, ""),
+  );
 
   const sourceRecordIds = new Set<EntityId>(packet.sourceRecordIds);
   for (const key of factKeys)

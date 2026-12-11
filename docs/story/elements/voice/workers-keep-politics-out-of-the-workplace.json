@@ -1,0 +1,36 @@
+{
+  "id": "workers-keep-politics-out-of-the-workplace",
+  "kind": "voice",
+  "summary": "A worker says they keep party and politics away from the job.",
+  "realLife": "A 2025 survey found nearly seven in ten workers not comfortable discussing politics at work. Gallup found a small share said political talk made them feel included, and others reported it did harm.",
+  "sources": [
+    "https://www.monster.com/career-advice/research/politics-in-the-workplace-poll-2024",
+    "https://www.gallup.com/workplace/648581/talking-politics-work-double-edged-sword.aspx",
+    "https://www.cpapracticeadvisor.com/2025/10/20/survey-7-in-10-employees-say-theyre-uncomfortable-talking-politics-at-work/171315/"
+  ],
+  "fits": ["work-community"],
+  "slots": ["{employer}", "{party}"],
+  "gates": ["A political topic comes up at work."],
+  "weights": [
+    "The worker's role",
+    "Whether the boss holds office",
+    "Coworker mix"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Work-community ties and the worker's traits carry it.",
+  "turns": [
+    {
+      "turn": "keeps-it-private",
+      "what": "The worker declines to say which side they are on.",
+      "pulledBy": "A mixed workplace and a boss to answer to.",
+      "writesBack": "No political stance is shared."
+    },
+    {
+      "turn": "opens-up-to-a-friend",
+      "what": "The worker tells one trusted coworker later.",
+      "pulledBy": "A close tie.",
+      "writesBack": "A political tie between the two."
+    }
+  ]
+}

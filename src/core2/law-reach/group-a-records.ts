@@ -5,13 +5,19 @@
  * matches (from their own records: age, work, household, employer, seat)
  * gets a legal reach record; counted groups get one row
  * with their count. A repeal ends every open row the same day.
+ *
+ * Why there are two reach stores (group-b-store.ts is the other; host.ts's
+ * `reachOn` reads both): this store keeps the legal reach, a sentence of what
+ * the law means for the one it reaches, with who enforces it and the penalty,
+ * chosen from JSON selectors. Group B keeps the numeric reach (an effect, its
+ * terms and the share each law is credited) for the benefits and taxes that
+ * pay or price something. They share no field that means the same thing and no
+ * policy key (measured in a played year at Twin Lakes, California: 4 keys here,
+ * 3 there, none in common), so one store would be a union of two shapes.
  */
-import { ageInYears } from "../kernel/dates";
-import reach from "../data/laws/reach-group-a.json" with { type: "json" };
-import parameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
+import { ageInYears, addDays, makeIsoDate } from "../kernel/dates";
 import publicPayFloor from "../data/laws/public-pay-floor.json" with { type: "json" };
 import { registerModule } from "../state";
-import { parameter } from "../parameters";
 import type {
   CoreAPI,
   CoreModule,
@@ -22,22 +28,14 @@ import type {
 import type { ModuleRow } from "../module-data";
 import type { CashJournalSourceSlot } from "../journal-state";
 import { reachOf } from "../counted-reach";
-import { isNoncitizen } from "../citizenship";
-import { citizenShareOf } from "../electorate-places";
-import {
-  firearmOwnershipRate,
-  householdOwnsFirearm,
-} from "../firearm-ownership";
-import { lawChain, yesLevels } from "../modules/laws";
-import { residentsRuntime } from "../modules/residents";
-import { countedJobHeads } from "../residents-economy";
-import {
-  isOutsideOffice,
-  OFFICES_MODULE_ID,
-  type TermRow,
-} from "../modules/offices";
-
-export const REACH_A_MODULE_ID = "core2-law-reach-a-v1";
+import { isNoncitizen } from "../modules/people";
+import { citizenShareOf } from "../modules/voting";
+import { countedFirearmShare, householdOwnsFirearm } from "../firearm-reads";
+import { lawChain, yesLevels } from "../modules/laws-reads";
+import { residentsRuntime } from "../residents-reads";
+import { countedJobHeads } from "../counted-job-heads";
+import type { TermRow } from "../modules/offices";
+import { isOutsideOffice, OFFICES_MODULE_ID } from "../offices-reads";
 export const PREMIUM_KIND = "law-reach-a:leave-premium";
 
 export type ReachTarget =
@@ -61,7 +59,7 @@ export interface ReachSpec {
     readonly withChildBelow?: string;
     /** Only people who are not citizens (see `isNoncitizen`). */
     readonly noncitizen?: boolean;
-    /** Only households that keep a firearm (a drawn fact, `firearm-ownership.ts`). */
+    /** Only households that keep a firearm (their own pull against their own line, `firearm-ownership.ts`). */
     readonly firearmHousehold?: boolean;
     readonly group?: string;
     readonly employing?: boolean;
@@ -116,30 +114,7 @@ export interface MechanicRow {
   readonly facts: Readonly<Record<string, string | number>>;
 }
 
-const data = reach as unknown as {
-  selectors: Record<string, readonly string[]>;
-  extraSelectors: Record<string, readonly string[]>;
-  staffing: Record<string, { employers: string; levels: readonly string[] }>;
-  policies: Record<string, PolicySpec>;
-};
-export const POLICIES = data.policies;
 export const STAFFING = data.staffing;
-const params = (
-  parameters as unknown as {
-    parameters: Record<string, { value: number }>;
-  }
-).parameters;
-
-/**
- * A number from the group A parameter table. The voting age is the elections
- * data's one row (`votingAge`, the Twenty-Sixth Amendment), never a copy here.
- */
-export function reachParameter(key: string): number {
-  if (key === "votingAge") return parameter(key);
-  const row = params[key];
-  if (!row) throw new Error(`No law-reach parameter: ${key}`);
-  return row.value;
-}
 
 const PUBLIC_EMPLOYERS: readonly string[] = Object.keys(
   publicPayFloor.employerLevels,
@@ -158,6 +133,15 @@ import {
   runReachCalendar,
   runReachPayroll,
 } from "./reach-workers";
+import { REACH_A_MODULE_ID } from "./group-a-records-constants";
+import { POLICIES, data, reachParameter, reachTable } from "./group-a-reads";
+export {
+  POLICIES,
+  mechanicRow,
+  reachParameter,
+  reachTable,
+} from "./group-a-reads";
+export { REACH_A_MODULE_ID };
 
 interface PremiumRecord {
   readonly id: string;
@@ -232,17 +216,6 @@ export function ensureReachA(api: CoreAPI): void {
     registerModule(core, REACH_A_MODULE);
 }
 
-export function reachTable(api: CoreAPI, name: string) {
-  return api.moduleState(REACH_A_MODULE_ID).table(name);
-}
-
-export function mechanicRow(api: CoreAPI, id: string): MechanicRow | null {
-  if (!api.state.modules.has(REACH_A_MODULE_ID)) return null;
-  return (
-    (reachTable(api, "mechanics").get(id) as unknown as
-      MechanicRow | undefined) ?? null
-  );
-}
 export function putMechanic(api: CoreAPI, row: MechanicRow): void {
   reachTable(api, "mechanics").put(row as unknown as ModuleRow);
 }
@@ -252,10 +225,7 @@ export function putMechanic(api: CoreAPI, row: MechanicRow): void {
 const ageOn = (birthDate: string, date: string) => ageInYears(birthDate, date);
 export { ageOn };
 
-export const tomorrow = (date: string) =>
-  new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000)
-    .toISOString()
-    .slice(0, 10);
+export const tomorrow = (date: string) => addDays(makeIsoDate(date), 1);
 
 export function townPeople(api: CoreAPI): readonly PersonState[] {
   const town = lawChain(api).townPlaceId;
@@ -348,10 +318,7 @@ function personMatches(
     });
     if (!hasChild) return false;
   }
-  if (
-    select.firearmHousehold &&
-    !householdOwnsFirearm(api, person.householdId, lawChain(api).stateKey)
-  )
+  if (select.firearmHousehold && !householdOwnsFirearm(api, person.householdId))
     return false;
   return true;
 }
@@ -388,9 +355,9 @@ function countedReach(
       ? { withChildBelow: p(select.withChildBelow)! }
       : {}),
   });
-  // Counted households keep a firearm at their state's rate, as a group.
+  // Counted households keep a firearm in the share their own records give.
   const share = select.firearmHousehold
-    ? firearmOwnershipRate(lawChain(api).stateKey)
+    ? countedFirearmShare(api, lawChain(api).townPlaceId)
     : 1;
   return Math.round(reach.counted.people * share);
 }

@@ -22,20 +22,20 @@ import countyVotes from "./data/county-presidential-2024.json" with { type: "jso
 import { centuryRace, centurySeatRace } from "./modules/elections";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import territoryBallots from "../../data/research/elections/territory-ballots.json" with { type: "json" };
-import { partySide } from "./appointments";
-import { questionAxis } from "./campaign-views";
-import { novemberGeneralElectionDay } from "./gov-rules/town-election-calendar";
+import { novemberGeneralElectionDay, partySide } from "./modules/offices";
+import { countedResidents, questionAxis } from "./modules/campaigns";
 import { CAMPAIGNS_MODULE_ID, type PromiseRow } from "./modules/campaigns";
 import { leanOf } from "./modules/legislature";
 import {
   CORPUS,
-  OFFICES_MODULE_ID,
-  realResult,
   worldWinnerShare,
   type TermRow,
+  recordTermElection,
+  servingTermsOnSeat,
+  officeSeats,
 } from "./modules/offices";
 import { officialOf } from "./modules/officials";
-import { POLICY_QUESTIONS } from "./policy-answers";
+import { POLICY_QUESTIONS } from "./modules/laws-reads";
 import type { ModuleRow } from "./module-data";
 import {
   pastIdentityName,
@@ -54,9 +54,8 @@ import {
   type PastElectionRow,
 } from "./past-module";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
-import { countedResidents } from "./electorate";
-import { cpsAgeBand, cpsTurnout } from "./electorate-places";
-import { viewOf } from "./modules/views";
+import { cpsAgeBand, cpsTurnout } from "./modules/elections";
+import { viewOf } from "./modules/views-reads";
 import { worldLevel } from "./world-draw";
 import viewsData from "./data/views/views.json" with { type: "json" };
 import type { CoreAPI, CoreState, PersonId } from "./types";
@@ -66,8 +65,6 @@ const viewsLeanMax = (): number =>
   (viewsData as unknown as { parameters: Record<string, { value: number }> })
     .parameters.leanMax!.value;
 
-const CORPUS_CITATION =
-  "Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024, and of November 8, 2022 and November 3, 2020 (data/source/electoral-calibration-2024/corpus.json)";
 const COUNTY = countyVotes as unknown as {
   byStateCounty: Readonly<Record<string, readonly [number, number]>>;
   citation: string;
@@ -77,17 +74,11 @@ const TENURE = (
 ).parameters;
 
 function terms(api: CoreAPI, seatId: string): readonly TermRow[] {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [seatId, "serving"]) as unknown as TermRow[];
+  return servingTermsOnSeat(api, seatId) as unknown as TermRow[];
 }
 
 function seatsOf(api: CoreAPI, officeId: string) {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("seats")
-    .query("byOffice", [officeId]) as unknown as {
+  return officeSeats(api, officeId) as unknown as {
     id: string;
     district: string | null;
     coversTown: boolean;
@@ -404,6 +395,9 @@ function pastChallenger(
   return fits[0]?.id ?? null;
 }
 
+/** How the past names a race it held before day one: `prior-election:<seat id>:<day>`. */
+export const PRIOR_ELECTION = "prior-election:";
+
 /** The record kind of a race lost before the game began, told on the loser's own list (src/core2/data/life/remembered.json). */
 export const PAST_RACE_LOST = "election.lost-before-start";
 
@@ -447,10 +441,10 @@ export function buildPriorElections(
               : null
             : null);
         if (!date || date >= town.opening) continue;
-        const id = `prior-election:${seat.id}:${date}`;
+        const id = `${PRIOR_ELECTION}${seat.id}:${date}`;
         const key = `${seat.id}:${date}`;
         // The presidency's and Congress's races are the century's (electorate-century.ts): its
-        // share and votes cast are the count's, with no drift; "today" reads the real result.
+        // share and votes cast are the count's, with no drift.
         const century:
           { id: string; winnerShare: number; votes: number } | undefined =
           office.kind === "president" || office.kind === "vice-president"
@@ -461,37 +455,25 @@ export function buildPriorElections(
                 seat,
                 Number(date.slice(0, 4)),
               );
-        const real = century
-          ? { share: century.winnerShare, total: century.votes }
-          : realResult({
-              officeKind: office.kind,
-              seatId: seat.id,
-              usps: town.usps,
-              party: term.party,
-              date,
-            });
         // The share the offices engine recorded when it seated the holder is
         // the one record of how the race went (wire-opening line 31: one
-        // past-elections writer); only a term with no such record (the
-        // federal executive's) is sized here, around the real result.
-        const drift = pastParameter(api, "pastRealShareDrift");
+        // past-elections writer); only a term with no such record and no
+        // century count is sized here, around the office's typical share.
         const spread = pastParameter(api, "pastWinnerShareSpread");
-        const base = real?.share ?? averageShare(office);
         const share =
           term.elected?.share ??
           century?.winnerShare ??
           worldWinnerShare(
             town.seed,
             { seatId: seat.id, date },
-            base,
-            real ? drift : spread,
-            real?.total,
+            averageShare(office),
+            spread,
           );
         const ratio = turnoutRatio(date);
         // This world's votes cast (realistic, not real; owner, Oct 27): the
         // recorded or estimated total moved once by the world's offset.
         const center =
-          real?.total ??
+          century?.votes ??
           electorateBallots(api, town, office, seat, date) * ratio;
         // A race the century counted keeps its own votes cast.
         const total = Math.round(
@@ -564,13 +546,7 @@ export function buildPriorElections(
         // federal executive's) keeps this one, so the race's share is read
         // from the term like every other seat's (offices.ts pastElections).
         if (!term.elected)
-          api
-            .moduleState(OFFICES_MODULE_ID)
-            .table("terms")
-            .put({
-              ...term,
-              elected: { date, share: winnerShare },
-            } as unknown as ModuleRow);
+          recordTermElection(api, term, { date, share: winnerShare });
         const candidates: PastCandidate[] = [
           {
             personId: winnerId,
@@ -620,16 +596,11 @@ export function buildPriorElections(
                 tag: "ESTIMATED",
                 citation: `The century's count of the ${date.slice(0, 4)} race, ${century.id} (src/core2/electorate-century.ts)`,
               }
-            : real
-              ? {
-                  tag: "SOURCED",
-                  citation: `${CORPUS_CITATION}; drifted within pastRealShareDrift`,
-                }
-              : {
-                  tag: "ESTIMATED",
-                  citation:
-                    "src/core2/data/offices/tenure.json winner shares within pastWinnerShareSpread; ballots from the state's or county's 2024 presidential total or the town's voter groups, scaled by pastMidtermTurnoutRatio or pastLocalTurnoutRatio",
-                },
+            : {
+                tag: "ESTIMATED",
+                citation:
+                  "src/core2/data/offices/tenure.json winner shares within pastWinnerShareSpread; ballots from the state's or county's 2024 presidential total or the town's voter groups, scaled by pastMidtermTurnoutRatio or pastLocalTurnoutRatio",
+              },
         };
         out.push(row);
         // The race the challenger lost, on their own past: the life record

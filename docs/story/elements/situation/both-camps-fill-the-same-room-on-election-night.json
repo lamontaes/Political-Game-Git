@@ -1,0 +1,33 @@
+{
+  "id": "both-camps-fill-the-same-room-on-election-night",
+  "kind": "situation",
+  "summary": "Candidates, families and supporters of both sides wait in one room for the count, and each side watches what the other says.",
+  "realLife": "On election night candidates, family members, supporters and officeholders gathered at a county courthouse while officials counted ballots. In a Mississippi courthouse, tension was high as candidates waited together for runoff results.",
+  "sources": [
+    "https://www.irontontribune.com/?p=128932",
+    "https://magnoliatribune.com/2007/08/30/moak_boone_reeves_porter_claim_runoff_victories/"
+  ],
+  "fits": ["campaign", "news", "journal"],
+  "slots": ["{opponent}", "{place}"],
+  "gates": [
+    "A count is still open and both candidates' people are in one place."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a venue where both camps wait and the count's status.",
+  "turns": [
+    {
+      "turn": "civil-night",
+      "what": "The two camps keep to themselves and wait.",
+      "pulledBy": "The count is slow and the room is tired.",
+      "writesBack": "The night ends with handshakes."
+    },
+    {
+      "turn": "sharp-night",
+      "what": "A remark crosses the room and tempers rise.",
+      "pulledBy": "The result is close.",
+      "writesBack": "The remark is retold and the next campaign hears of it."
+    }
+  ]
+}

@@ -13,6 +13,7 @@
  * Views come from a stand-in until OPUS-PEOPLE's views engine lands
  * (`campaign-views.ts`, SG-GOV-views-stand-in).
  */
+import { carriersOf } from "../module-fields";
 import { shareValue } from "../shares";
 import { lawApplied } from "../law-reach/applied";
 import { outsideMarketAccount, townOutsideOf } from "../opening-outside-market";
@@ -22,7 +23,7 @@ import {
   customPolitics,
   registerElectorate,
 } from "../electorate";
-import { partySide } from "../appointments";
+import { partySide, termById, officeById } from "./offices";
 import { residentsRuntime } from "./residents";
 import { registerDerivedCache } from "../snapshot";
 import { discretionaryHours } from "./work";
@@ -40,9 +41,7 @@ import {
   termOfLean,
 } from "../trait-decisions";
 import { campaignDayOpen, takeCampaignDayChoice } from "../campaign-day";
-import limits from "../../../data/research/campaign-reality/campaign-contribution-limits.json" with { type: "json" };
 import unitPrices from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
-import finance from "../../../data/research/campaigns/campaign-finance-2026.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import type {
   CoreAPI,
@@ -62,16 +61,16 @@ import {
   makeIsoDate,
   daysBetweenText as daysBetween,
 } from "../kernel/dates";
-import { townDistrict } from "../offices-state";
+import { townDistrict } from "./offices";
 import { worldLevel } from "../world-draw";
 import { basePlaces, wideElectorate } from "../race-places";
 import { logistic } from "../kernel/deterministic-math";
 import { OPENING_CARRY } from "../turnout";
-import { transferCash } from "../world-transfer";
+import { transferCash } from "../budgets-treasury";
 import { notifySalesReceipt } from "./finance";
 import { filingClerkFor } from "./filing-clerk";
-import { medianTransactionBalance } from "../starting-cash";
-import { districtLean, groupAgreement, personLean } from "../campaign-views";
+import { medianTransactionBalance } from "./budgets";
+import { groupAgreement, personLean } from "../campaign-views";
 import {
   campaignParameter,
   PLATFORM_QUESTIONS,
@@ -116,7 +115,7 @@ import {
   settleObligation,
   type BillRow,
 } from "./legislature";
-import { promisesOf, recordAppeal, votesOf } from "./record";
+import { promisesOf, recordAppeal, votesCastCountOf } from "./record";
 import { withholdingOnPay } from "./budgets";
 import {
   areasAnswered,
@@ -132,6 +131,7 @@ import {
   REFUSING_MOVES,
   answerInterview,
   candidateAnswers,
+  newsroomHere,
   PRESS_MODULE_ID,
 } from "./press";
 import { newsKey } from "./news";
@@ -140,18 +140,54 @@ import type { GroupQuartersType } from "../group-quarters-types";
 import {
   atLargeGroup,
   ballot,
+  campaigning,
+  centurySignedLean,
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   petitionOf,
   petitionSigners,
+  raceAhead,
+  setFilingPlatform,
   signOutside,
   signPetition,
   standing,
   type ContestRow,
   type FilingRow,
   type PetitionSigner,
-  worldSwing,
 } from "./elections";
+export {
+  STANCE_LOADINGS,
+  groupStance,
+  personLean,
+  popularity,
+} from "../campaign-views";
+export type { StanceProfile } from "../campaign-views";
+export { filingClerkFor } from "./filing-clerk";
+export { choosesPresident } from "../electorate-places";
+export {
+  joinParty,
+  nextPartyMeeting,
+  openParties,
+  partyAgreement,
+  partyMemberIds,
+  partyStands,
+} from "./parties";
+export { campaignDayChoices } from "../campaign-day";
+export { enrichCivicInputs } from "../civic-inputs";
+export { openInterestGroups } from "./interest-groups";
+export { openBallotMeasures } from "./ballot-measures";
+export { openRecalls } from "./recalls";
+export {
+  NATIONAL_ENGAGEMENT,
+  countedResidents,
+  countedResidentsOf,
+  engagementOf,
+} from "../electorate";
+export { StanceReader, candidateStance } from "../campaign-stances";
+export { publicOffset, questionAxis } from "../campaign-views";
+export { withMembershipDues } from "../membership-dues";
+export { refreshOfficeStaff } from "../civic-inputs";
+export { electionsParameter } from "../elections-calendar";
 
 export { candidatePlatform } from "../campaign-stances";
 export { contestPositions } from "../contest-positions";
@@ -712,21 +748,23 @@ export function openCampaigns(core: CoreState): void {
   );
   // stopgapId: SG-GOV-views-stand-in
   api.stopgap("SG-GOV-views-stand-in");
+  // The town stands where the century left its House district (else its state).
+  const seed = api.state.seed;
+  const lean =
+    centurySignedLean(
+      seed,
+      town.stateKey,
+      district
+        ? { usps: town.stateKey.slice(3), houseCode: district.districtCode }
+        : undefined,
+    ) ??
+    centurySignedLean(seed, town.stateKey) ??
+    0;
   table(api, "town").put({
     id: "town",
     ...town,
     // A custom world's politics setting shifts where the town stands.
-    lean: Math.max(
-      -1,
-      Math.min(
-        1,
-        districtLean(
-          district?.geoid ?? null,
-          town.stateKey,
-          worldSwing(api.state.seed, town.stateKey.slice(3)),
-        ) + customPolitics(core).leanShift,
-      ),
-    ),
+    lean: Math.max(-1, Math.min(1, lean + customPolitics(core).leanShift)),
   });
   scheduleTurn(api);
 }
@@ -821,20 +859,23 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
     contestId: filing.contestId,
     candidateId: filing.personId,
     // A filing with no stated platform (a standing candidate, an official)
-    // campaigns on what the candidate and their party stand for.
+    // campaigns on what the candidate and their party stand for. The player's
+    // stands are the player's own to set (`setPlatformStand`): none filled in.
     platform: filing.platform.length
       ? parsePlatform(filing.platform)
-      : candidatePlatform(
-          api,
-          filing.personId,
-          filing.party ?? null,
-          contestPositions(
+      : filing.personId === (api.state as CoreState).playerId
+        ? []
+        : candidatePlatform(
             api,
-            elections(api, "contests").get(
-              filing.contestId,
-            ) as unknown as ContestRow,
+            filing.personId,
+            filing.party ?? null,
+            contestPositions(
+              api,
+              elections(api, "contests").get(
+                filing.contestId,
+              ) as unknown as ContestRow,
+            ),
           ),
-        ),
     organizationId,
     volunteerIds: [],
     staffIds: [],
@@ -853,6 +894,62 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
   };
   table(api, "campaigns").put(opened as unknown as ModuleRow);
   return opened;
+}
+
+/**
+ * The one door that sets or clears a stand on a candidate's platform (owner,
+ * Dec 1: "Announce stops filling in stands. A Platform page lets him set and
+ * change them"): `position` is for (1), against (-1) or none (0, the stand
+ * is taken off). The question must be one the seat can run on
+ * (`contestStands`). The campaign's stands and their shares and the filing's
+ * stands and their reasons change together, so every reader of either sees
+ * the same platform.
+ */
+export function setPlatformStand(
+  api: CoreAPI,
+  filingId: string,
+  question: string,
+  position: -1 | 0 | 1,
+): CampaignRow {
+  const filing = elections(api, "filings").get(filingId) as unknown as
+    FilingRow | undefined;
+  if (!filing || filing.status === "withdrawn")
+    throw new Error(`No filing ${filingId}`);
+  const contest = elections(api, "contests").get(
+    filing.contestId,
+  ) as unknown as ContestRow;
+  if (!contestPositions(api, contest).includes(question))
+    throw new Error(`The seat does not take up ${question}`);
+  const campaign = campaignFor(api, filingId);
+  const platform: Stance[] = [
+    ...campaign.platform.filter((stand) => stand.question !== question),
+    ...(position === 0 ? [] : [{ question, position }]),
+  ];
+  // Keep the order the seat's questions are listed in, then any other stand.
+  const order = contestPositions(api, contest);
+  platform.sort(
+    (a, b) =>
+      (order.indexOf(a.question) + 1 || order.length + 1) -
+        (order.indexOf(b.question) + 1 || order.length + 1) ||
+      a.question.localeCompare(b.question),
+  );
+  setFilingPlatform(
+    api,
+    filingId,
+    platform.map((stand) => `${stand.question}=${stand.position}`),
+  );
+  const next: CampaignRow = {
+    ...campaign,
+    platform,
+    platformShares: recordTilted(
+      api,
+      filingId,
+      platform,
+      platformShares(api, platform),
+    ),
+  };
+  save(api, next);
+  return next;
 }
 
 /**
@@ -883,11 +980,9 @@ function recordTilted(
     : undefined;
   if (!filing || !contest?.incumbentTermId) return shares;
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return shares;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const term = offices
-    .table("terms")
-    .get(contest.incumbentTermId) as unknown as TermRow | undefined;
-  const office = offices.table("offices").get(contest.officeId) as unknown as
+  const term = termById(api, contest.incumbentTermId) as unknown as
+    TermRow | undefined;
+  const office = officeById(api, contest.officeId) as unknown as
     { jurisdiction?: string } | undefined;
   if (!term || !office?.jurisdiction) return shares;
   // A state's or the country's office is read where it serves; a town's, a
@@ -980,18 +1075,17 @@ export interface DoorVisit {
  * Who a voter would vote for in a contest today, by the ballot's own appeal
  * rule (their earlier word at a door included, and a counted resident's visit
  * just now), or null for nobody or a voter who can't vote in it; undefined
- * where the world counts no ballots. The voting engine registers it when it
- * opens (it reads this module, so this module cannot import it).
+ * where the world counts no ballots. The voting module carries it as
+ * `doorChoice` (it reads this module, so this module cannot import it).
  */
-type DoorChoice = (
+function doorChoiceOf(
   api: CoreAPI,
   voterId: string,
   contestId: string,
   visit?: DoorVisit,
-) => string | null | undefined;
-let doorChoice: DoorChoice | null = null;
-export function registerDoorChoice(choice: DoorChoice): void {
-  doorChoice = choice;
+): string | null | undefined {
+  const carrier = carriersOf(api.state, "doorChoice")[0];
+  return carrier?.doorChoice!(api, voterId, contestId, visit);
 }
 
 /**
@@ -1018,7 +1112,7 @@ function answerAtDoor(
   // for now, after the visit (their own appeal, an earlier word at a door
   // included, so a resident who gave a rival their word tells this one no);
   // without the voting engine, when the visit left them warm.
-  const choice = doorChoice?.(api, voterId, campaign.contestId, visit);
+  const choice = doorChoiceOf(api, voterId, campaign.contestId, visit);
   const yes =
     choice === undefined ? warmth > 0 : choice === campaign.candidateId;
   if (!yes) return;
@@ -1838,6 +1932,7 @@ export function knockDoors(
       kind: CANVASS_MESSAGE_KIND,
       id: `${CANVASS_MESSAGE_KIND}:${campaign.id}:${api.state.date}:${campaign.doorsKnockedCount ?? 0}`,
       witnessIds: met.map((c) => c.voterId),
+      countedWitnesses: walk.counted,
     });
   return met;
 }
@@ -2097,6 +2192,22 @@ function minutesAtWork(
 }
 
 /**
+ * The contests that make one race with `contestId`: the at-large seats up the same day are one race
+ * (`atLargeGroup`), any other contest is its own. The one read the campaign day's standing, the
+ * rival check and the ask lists share.
+ */
+export function raceContestIds(
+  api: CoreAPI,
+  contestId: string,
+): readonly string[] {
+  const contest = elections(api, "contests").get(contestId) as
+    ContestRow | undefined;
+  return contest
+    ? atLargeGroup(api, contest).map((row) => row.id)
+    : [contestId];
+}
+
+/**
  * A rival's own filing in a campaign's race: the person's filing standing in
  * the same contest, or another seat of the same at-large race (on its
  * ballot, or with its petition out) when they are
@@ -2114,12 +2225,7 @@ export function rivalFiling(
   if (personId === campaign.candidateId) return null;
   // The at-large seats up that day are one race (`atLargeGroup`): a filing
   // for any of its seats runs against every candidate in it.
-  const contest = elections(api, "contests").get(campaign.contestId) as
-    ContestRow | undefined;
-  const contestIds = contest
-    ? atLargeGroup(api, contest).map((row) => row.id)
-    : [campaign.contestId];
-  for (const contestId of contestIds) {
+  for (const contestId of raceContestIds(api, campaign.contestId)) {
     const own = ballot(api, contestId).find((f) => f.personId === personId);
     if (own) return own;
   }
@@ -2677,6 +2783,12 @@ export interface MessageRow {
   /** Which side of the topic the message argued: above zero for the change, below for keeping things as they are. */
   readonly position?: number;
   readonly witnessIds: readonly string[];
+  /**
+   * How many counted residents (the two-level population's records, not full
+   * people) were there to hear it, a count like their other reach: the
+   * wider population hears a message as a group, never as a named witness.
+   */
+  readonly countedWitnesses?: number;
 }
 
 /**
@@ -3413,7 +3525,7 @@ export function volunteerShifts(
   return shifts;
 }
 
-/** The law series holding each office class's limit, where the research gives a state a number. */
+/** The law series holding each office class's limit in a state's law. */
 const STATE_CONTRIBUTION_SERIES: Readonly<Record<string, string>> = {
   governor: "state-contribution-limit-governor",
   stateSenate: "state-contribution-limit-state-senate",
@@ -3421,7 +3533,12 @@ const STATE_CONTRIBUTION_SERIES: Readonly<Record<string, string>> = {
   local: "state-contribution-limit-local",
 };
 
-/** The individual contribution limit for this contest, in minor units (null: no limit), and its source. */
+/**
+ * The individual contribution limit for this contest, in minor units (null: no limit), and its
+ * source: the law in force, federal for a race for Congress and the state's for every other.
+ * Where the law sets none (the world's history left no limit, or the world has no laws engine)
+ * a person may give any amount.
+ */
 export function contributionLimit(
   api: CoreAPI,
   contestId: string,
@@ -3435,90 +3552,37 @@ export function contributionLimit(
   const contest = elections(api, "contests").get(
     contestId,
   ) as unknown as ContestRow;
-  const research = finance as unknown as {
-    federal: {
-      individualToCandidate: { usd: number; source: string; sourceUrl: string };
-    };
-    limits: Record<
-      string,
-      Record<
-        string,
-        | {
-            usd: number | string;
-            source: string;
-            sourceUrl?: string;
-            estimate?: boolean;
-          }
-        | string
-      >
-    >;
-  };
-  if (contest.family === "usHouse" || contest.officeId.endsWith(":us-senate")) {
-    // The limit is federal law in force (Congress can raise or lower it);
-    // the research's figure stays the fallback where no law row is open.
-    const federal = research.federal.individualToCandidate;
-    const law = (api.state as CoreState).modules.has(LAWS_MODULE_ID)
-      ? lawInForce(api, "federal-campaign-contribution-limit")
-      : null;
-    const fromLaw =
-      law && law.value !== null && law.governing ? law.value : null;
-    return {
-      minor: (fromLaw ?? federal.usd) * 100,
-      source:
-        fromLaw !== null && law?.governing
-          ? `${String(law.governing.source)}`
-          : `${federal.source} ${federal.sourceUrl}`,
-      estimate: false,
-      ...(fromLaw !== null && law?.governing
-        ? {
-            law: {
-              key: "federal-campaign-contribution-limit",
-              id: law.governing.id,
-            },
-          }
-        : {}),
-    };
-  }
-  const key =
-    contest.family === "statewideExecutive"
+  const federal =
+    contest.family === "usHouse" || contest.officeId.endsWith(":us-senate");
+  const key = federal
+    ? "federal"
+    : contest.family === "statewideExecutive"
       ? "governor"
       : contest.family === "stateLegislative"
         ? contest.officeId.endsWith("legislature-upper")
           ? "stateSenate"
           : "stateHouse"
         : "local";
-  // The state's law in force on the limit, where the research gives it a number.
-  const series = STATE_CONTRIBUTION_SERIES[key];
-  if (series && (api.state as CoreState).modules.has(LAWS_MODULE_ID)) {
-    const law = lawInForce(api, series);
-    const stateRow = law.levels.find(
-      (level) => level.level === "state" && !level.setAside,
-    )?.row;
-    if (stateRow && typeof stateRow.value === "number")
-      return {
-        minor: stateRow.value * 100,
-        source: String(stateRow.source),
-        estimate: stateRow.estimate === true,
-        law: { key: series, id: stateRow.id },
-      };
-  }
-  const row = research.limits[townRow(api).stateKey]?.[key];
-  if (row && typeof row === "object") {
-    const source = [row.source, row.sourceUrl].filter(Boolean).join(" ");
-    if (row.usd === "unlimited")
-      return { minor: null, source, estimate: row.estimate ?? false };
-    if (typeof row.usd === "number")
-      return { minor: row.usd * 100, source, estimate: row.estimate ?? false };
-  }
-  const fallback = (
-    limits as unknown as {
-      fallback: { amountMinorUnits: number; source: string };
-    }
-  ).fallback;
+  const series = federal
+    ? "federal-campaign-contribution-limit"
+    : STATE_CONTRIBUTION_SERIES[key]!;
+  const none = {
+    minor: null,
+    source: `No law in force limits a gift to this campaign (${series}).`,
+    estimate: false,
+  };
+  if (!(api.state as CoreState).modules.has(LAWS_MODULE_ID)) return none;
+  // Congress can raise or lower the federal limit; the state's law sets the rest.
+  const row = lawInForce(api, series).levels.find(
+    (level) =>
+      level.level === (federal ? "federal" : "state") && !level.setAside,
+  )?.row;
+  if (!row || typeof row.value !== "number") return none;
   return {
-    minor: fallback.amountMinorUnits,
-    source: fallback.source,
-    estimate: true,
+    minor: row.value * api.parameter("minorPerDollar"),
+    source: String(row.source),
+    estimate: row.estimate === true,
+    law: { key: series, id: row.id },
   };
 }
 
@@ -3577,13 +3641,14 @@ export function signReason(
 
 /**
  * Whether a person is on the count's roll today (the roll the clerk checks a
- * petition against). The voting engine registers it when it opens (it reads
+ * petition against). The voting module carries it as `petitionRoll` (it reads
  * this module, so this module cannot import it).
  */
-type PetitionRoll = (api: CoreAPI, personId: string) => boolean;
-let onPetitionRoll: PetitionRoll | null = null;
-export function registerPetitionRoll(roll: PetitionRoll): void {
-  onPetitionRoll = roll;
+function petitionRollOf(
+  api: CoreAPI,
+): ((api: CoreAPI, personId: string) => boolean) | undefined {
+  const carrier = carriersOf(api.state, "petitionRoll")[0];
+  return carrier && ((a, id) => carrier.petitionRoll!(a, id));
 }
 
 /**
@@ -3597,10 +3662,11 @@ export function registerPetitionRoll(roll: PetitionRoll): void {
  */
 export function signaturesToGather(api: CoreAPI, filingId: string): number {
   const needed = petitionOf(api, filingId)?.needed ?? 0;
-  if (!needed || !onPetitionRoll) return needed;
+  const onRoll = petitionRollOf(api);
+  if (!needed || !onRoll) return needed;
   let off = 0;
   for (const signer of petitionSigners(api, filingId))
-    if (!onPetitionRoll(api, signer.personId)) off += 1;
+    if (!onRoll(api, signer.personId)) off += 1;
   return needed + off;
 }
 
@@ -3613,9 +3679,7 @@ export function signaturesToGather(api: CoreAPI, filingId: string): number {
 export function petitionAsksAtDoors(api: CoreAPI, filingId: string): boolean {
   if (!petitionCirculating(api, filingId)) return false;
   const petition = petitionOf(api, filingId);
-  return (
-    !petition?.needed || petition.signed < signaturesToGather(api, filingId)
-  );
+  return !!petition && petition.signed < signaturesToGather(api, filingId);
 }
 
 /**
@@ -3830,28 +3894,50 @@ export function circulatorShift(
   const openness = Math.min(1, campaignParameter("petitionSignOpenness"));
   const outsideEligible = reach.outside.reduce((n, p) => n + p.eligible, 0);
   const held = petition.outsideSigned ?? {};
-  const got: [string, number][] = [];
-  let total = 0;
-  for (const place of reach.outside) {
+  // Each place's whole share of what was paid for, then the signatures its
+  // fraction left over go to the places with the largest fractions that
+  // still have voters who would sign, so a shift brings in every signature
+  // its money bought, not one short for each place it reaches.
+  const shares = reach.outside.map((place) => {
     const aligned =
       side > 0
         ? place.rightShare
         : side < 0
           ? 1 - place.rightShare
           : shareValue("evenSplit");
-    const willing = Math.floor(
-      place.eligible * (1 - (1 - aligned) * (1 - openness)) -
-        (held[place.id] ?? 0),
+    const willing = Math.max(
+      0,
+      Math.floor(
+        place.eligible * (1 - (1 - aligned) * (1 - openness)) -
+          (held[place.id] ?? 0),
+      ),
     );
-    const n = Math.min(
-      Math.max(0, willing),
-      Math.floor((want * place.eligible) / outsideEligible),
-    );
-    if (n > 0) {
-      got.push([place.id, n]);
-      total += n;
+    const exact = (want * place.eligible) / outsideEligible;
+    return {
+      id: place.id,
+      willing,
+      left: exact - Math.floor(exact),
+      n: Math.min(willing, Math.floor(exact)),
+    };
+  });
+  let total = shares.reduce((sum, s) => sum + s.n, 0);
+  const byFraction = [...shares].sort(
+    (a, b) => b.left - a.left || a.id.localeCompare(b.id),
+  );
+  while (total < want) {
+    let added = 0;
+    for (const s of byFraction) {
+      if (total >= want) break;
+      if (s.n >= s.willing) continue;
+      s.n += 1;
+      total += 1;
+      added += 1;
     }
+    if (!added) break;
   }
+  const got: [string, number][] = shares
+    .filter((s) => s.n > 0)
+    .map((s) => [s.id, s.n]);
   if (total <= 0) return 0;
   spend(api, filingId, {
     kind: "circulators",
@@ -4512,10 +4598,10 @@ export function askOutsideDonors(api: CoreAPI, filingId: string): number {
   const limit = contributionLimit(api, campaign.contestId);
   const minorPerDollar = api.parameter("minorPerDollar");
   const spare =
-    medianTransactionBalance(
-      campaignParameter("outsideDonorIncomeUsd"),
-      api.state.seed,
-    ) * minorPerDollar;
+    medianTransactionBalance(campaignParameter("outsideDonorIncomeUsd"), {
+      seed: api.state.seed,
+      startedAt: api.state.startedAt,
+    }) * minorPerDollar;
   let total = 0;
   for (const place of places) {
     // The share of the place's adults on the candidate's side of the lean
@@ -4825,10 +4911,13 @@ export function reachablePeople(
   api: CoreAPI,
   campaign: CampaignRow,
 ): readonly string[] {
+  // The list closes with the race: once its election day is past nobody is asked for anything.
+  const filing = filingOf(api, campaign.filingId);
+  if (!filing || !raceAhead(api, filing)) return [];
   const ids = new Set<string>(campaign.volunteerIds);
   const candidate = api.state.people.get(campaign.candidateId);
   if (candidate) for (const id of circleOf(api, candidate)) ids.add(id);
-  const label = filingOf(api, campaign.filingId)?.party ?? null;
+  const label = filing.party ?? null;
   if (label && api.state.modules.has(PARTIES_MODULE_ID)) {
     const party = partiesHere(api).find(
       (p) => p.name.toLowerCase() === label.toLowerCase(),
@@ -4844,6 +4933,8 @@ export function reachablePeople(
     campaign.candidateId,
   ]) as unknown as ImpressionRow[])
     if (row.heardOf) ids.add(row.voterId);
+  // The people the candidate told they would run (`announceCandidacy`) know it, so they can be asked.
+  for (const id of filing.toldIds ?? []) ids.add(id);
   ids.delete(campaign.candidateId);
   // Someone standing in the same race campaigns for themselves
   // (`rivalFiling`), so no campaign's list reaches them, nor the people they
@@ -4856,7 +4947,11 @@ export function reachablePeople(
   for (const seat of contest
     ? atLargeGroup(api, contest)
     : [{ id: campaign.contestId }])
-    for (const f of ballot(api, seat.id)) {
+    for (const f of (
+      elections(api, "filings").query("byContest", [
+        seat.id,
+      ]) as unknown as FilingRow[]
+    ).filter(campaigning)) {
       if (f.personId === campaign.candidateId) continue;
       ids.delete(f.personId);
       const home = api.state.people.get(f.personId)?.householdId;
@@ -4864,6 +4959,8 @@ export function reachablePeople(
         for (const member of api.state.households.get(home)?.memberIds ?? [])
           ids.delete(member);
     }
+  // The people who write the town's news are not asked either.
+  for (const id of newsroomHere(api)) ids.delete(id);
   return [...ids].sort();
 }
 
@@ -5481,16 +5578,11 @@ export function statementSpeechPrefix(
   return `speech:${candidateId}:${date}:`;
 }
 
-/** Where an ad is bought: an outlet and its followers (the press registers it). */
-let adOutlet:
-  | ((api: CoreAPI) => {
-      organizationId: string;
-      followerIds: readonly string[];
-      countedFollowers: number;
-    } | null)
-  | null = null;
-export function registerAdOutlet(fn: typeof adOutlet): void {
-  adOutlet = fn;
+/** Where an ad is bought: the outlet and its followers, from the press module that carries `adOutlet` (the first one installed in this world). */
+function adOutlet(api: CoreAPI) {
+  return (
+    carriersOf(api.state as CoreState, "adOutlet")[0]?.adOutlet?.(api) ?? null
+  );
 }
 
 /**
@@ -5507,7 +5599,7 @@ export function adAudience(
   /** Counted adults the ad reaches, by the same rule times their count. */
   readonly countedViewers: number;
 } | null {
-  const outlet = adOutlet?.(api) ?? null;
+  const outlet = adOutlet(api);
   if (!outlet) return null;
   const contacts = Math.floor(
     (amount / 1000) * campaignParameter("adContactsPerThousandMinor"),
@@ -5535,7 +5627,7 @@ export function adTimeForSale(api: CoreAPI): boolean {
   return (
     (api.state as CoreState).modules.has(CAMPAIGNS_MODULE_ID) &&
     table(api, "town").get("town") !== undefined &&
-    (adOutlet?.(api) ?? null) !== null
+    adOutlet(api) !== null
   );
 }
 
@@ -5744,12 +5836,15 @@ function emitMessage(
     readonly kind: string;
     readonly id: string;
     readonly witnessIds: readonly string[];
+    /** Counted residents who heard it, kept as a count beside the named witnesses. */
+    readonly countedWitnesses?: number;
   },
 ): void {
   const witnessIds = [...new Set(input.witnessIds)].filter(
     (id) => id !== campaign.candidateId && api.state.people.has(id),
   );
-  if (!witnessIds.length) return;
+  const counted = input.countedWitnesses ?? 0;
+  if (!witnessIds.length && counted <= 0) return;
   const lead = nextTopic(api, campaign, input.kind);
   if (!lead) return;
   const messages = table(api, "messages");
@@ -5763,6 +5858,7 @@ function emitMessage(
     topic: lead.question,
     position: lead.position,
     witnessIds,
+    ...(counted > 0 ? { countedWitnesses: counted } : {}),
   } as unknown as ModuleRow);
   // The contest's latest message date moves with the row
   // (`latestMessageDates`); one that no longer matches the table is dropped,
@@ -5978,7 +6074,7 @@ function attackTarget(
   for (const row of raceCampaigns(api, campaign.contestId)) {
     if (row.candidateId === campaign.candidateId) continue;
     const items =
-      votesOf(api, row.candidateId).length +
+      votesCastCountOf(api, row.candidateId) +
       promisesOf(api, row.candidateId).length;
     if (items > 0 && (!best || items > best.items)) best = { row, items };
   }
@@ -7526,6 +7622,7 @@ export function askForSupport(api: CoreAPI, filingId: string): void {
           (id) =>
             id !== candidate.id &&
             !asked.has(id) &&
+            reachable.includes(id) &&
             !!api.state.people.get(id)?.alive,
         )
         .map((id) => ({
@@ -8222,10 +8319,8 @@ function holdsTheSeat(
     : undefined;
   if (!contest?.incumbentTermId || !api.state.modules.has(OFFICES_MODULE_ID))
     return false;
-  const term = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .get(contest.incumbentTermId) as unknown as TermRow | undefined;
+  const term = termById(api, contest.incumbentTermId) as unknown as
+    TermRow | undefined;
   return term?.status === "serving" && term.personId === personId;
 }
 

@@ -20,11 +20,7 @@ import {
   placeEarningsOf,
   townHouseholdSkeleton,
 } from "./modules/people";
-import {
-  countySectorEmployment,
-  nationalMedianAnnualWage,
-  residentEmploymentRate,
-} from "./modules/jobs";
+import { countySectorEmployment, residentEmploymentRate } from "./modules/jobs";
 import { householdOpeningCash } from "./modules/budgets";
 import { householdBalanceDraw } from "./modules/residents";
 import { citizenShareOf } from "./modules/voting";
@@ -32,7 +28,7 @@ import { parameter as p } from "./parameters";
 import { stopgap } from "./stopgaps";
 import type { CoreInput, HouseholdInput, PersonInput, Source } from "./types";
 
-export const COUNTY_SAMPLE_STOPGAP = "SG-LIVES-county-sample-employers";
+const COUNTY_SAMPLE_STOPGAP = "SG-LIVES-county-sample-employers";
 
 export interface CountySample {
   input: CoreInput;
@@ -164,7 +160,7 @@ export function withCountySample(
   const bandOf = new Map<string, PersonInput[]>();
   for (const row of adults) {
     const age = Math.floor(ageInYears(row.birthDate, start));
-    const rate = residentEmploymentRate(age, county.geoid, input.seed);
+    const rate = residentEmploymentRate(age, world);
     if (!rate) continue;
     const list = bandOf.get(rate.ageId) ?? [];
     list.push(row);
@@ -174,14 +170,13 @@ export function withCountySample(
   for (const [, list] of [...bandOf].sort((a, b) => a[0].localeCompare(b[0]))) {
     const rate = residentEmploymentRate(
       Math.floor(ageInYears(list[0]!.birthDate, start)),
-      county.geoid,
-      input.seed,
+      world,
     )!.rate;
     workers.push(...list.slice(0, Math.floor(list.length * rate)));
   }
   workers.sort((a, b) => a.id.localeCompare(b.id));
-  const sectors = [...countySectorEmployment(county.geoid)].sort((a, b) =>
-    a[0].localeCompare(b[0]),
+  const sectors = [...countySectorEmployment(county.geoid, input)].sort(
+    (a, b) => a[0].localeCompare(b[0]),
   );
   const total = sectors.reduce((n, [, jobs]) => n + jobs, 0);
   const employment = new Map<
@@ -243,10 +238,11 @@ export function withCountySample(
   // Cash: what a household at its pay keeps in its accounts in this world
   // (the median transaction balance), shared among its adults; a household
   // with no worker keeps that of one median earner.
-  const earnings =
-    placeEarningsOf(county.placeKey, input.seed) ??
-    nationalMedianAnnualWage("occupation:customer-service", input.seed) ??
-    p("zero");
+  const earnings = placeEarningsOf(
+    county.placeKey,
+    input.seed,
+    input.startedAt,
+  );
   for (const home of households) {
     const adultsHere = home.memberIds
       .map((id) => byId.get(id)!)
@@ -256,6 +252,7 @@ export function withCountySample(
       employment.get(home.id)?.length ?? p("zero"),
       adultsHere.length,
       input.seed,
+      start,
       householdBalanceDraw(input.seed, home.id),
       // The head is the household's oldest adult.
       Math.max(...adultsHere.map((row) => ageInYears(row.birthDate, start))),

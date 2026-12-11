@@ -1,11 +1,11 @@
-import { CUSTOM_ECONOMY_KEY } from "./modules/macro";
+import { CUSTOM_ECONOMY_KEY } from "./modules/macro-constants";
 import type { CoreInput } from "./types";
 
 /** Population, past, civic records, the player's peers and circle, then the economy. */
 /**
- * Custom-world settings (M6-04). A new game uses real data unless the player
- * changes something; every setting is recorded on the world so engines and
- * screens can show it as the player's choice, not as real data.
+ * Custom-world settings (M6-04). A new game's world makes its own values;
+ * these settings move them, and every setting is recorded on the world so
+ * engines and screens can show it as the player's choice.
  */
 export interface WorldSettings {
   /** Residents generated (at least), default from targetPopulation. */
@@ -22,12 +22,6 @@ export interface WorldSettings {
     inflationPct?: number;
     policyRatePct?: number;
   };
-  /**
-   * Where day one comes from (owner, Nov 17, 2026, CTO line 6935086070 on #9747, point 5: "'Just
-   * like today' is the same engine with a new-game or dev-mode option that forces today's real
-   * record"): the century run from 1925 (the default), or today's real record.
-   */
-  history?: "century" | "today";
   /** Recorded for PEOPLE's views and GOV's elections to read. */
   politics?: {
     /** -1 (left) to +1 (right), added to residents' lean. */
@@ -75,12 +69,6 @@ export function checkSettings(settings: WorldSettings): void {
     settings.politics?.partyStrength ?? {},
   ))
     multiplier(value, `party strength (${party})`);
-  if (
-    settings.history !== undefined &&
-    settings.history !== "century" &&
-    settings.history !== "today"
-  )
-    throw new Error('World history must be "century" or "today".');
   const shift = settings.politics?.leanShift;
   if (shift !== undefined && !(shift >= -1 && shift <= 1))
     throw new Error("World lean shift must be between -1 and 1.");
@@ -120,7 +108,7 @@ export function applyOpeningSettings(
         ? input.gaps
         : [
             ...input.gaps,
-            `Custom world: the player changed real data (${Object.keys(settings).join(", ")}); see placeMetadata.worldSettings.`,
+            `Custom world: the player changed the world's settings (${Object.keys(settings).join(", ")}); see placeMetadata.worldSettings.`,
           ],
     people:
       cash === 1

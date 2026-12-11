@@ -5,7 +5,7 @@
  * when the world isn't alive.
  *
  * Each assertion comes from one of the 20 breaks in
- * docs/reports/sim-stories-2026-10-12.md (branch cto/sim-stories-1905) and
+ * docs/reports/sim-stories-2026-10-12.md (removed) (branch cto/sim-stories-1905) and
  * names the module responsible. An assertion that fails today is listed in
  * FAILING_TODAY with the session fixing it and is checked the other way round
  * (like `it.fails`): the check stays green while it is broken, and when the
@@ -32,6 +32,7 @@ import { buildBenchWorld, PLAYER_MIN_AGE } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { drawPlace } from "../../scripts/core2-year/place";
 import { advanceCore } from "../../src/core2/life";
+import { countedResidents } from "../../src/core2/electorate";
 import { coreAPI } from "../../src/core2/state";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import NATALITY from "../../data/research/renewal/natality-2024.json" with { type: "json" };
@@ -66,7 +67,7 @@ import { expectedRenterHouseholds } from "../../src/core2/modules/housing";
 import type { CoreModule, CoreState } from "../../src/core2/types";
 import policies from "../../scripts/core2-guard/policies.json" with { type: "json" };
 
-/** The bench's opening day (src/bench/m0-check.ts). */
+/** The bench's opening day (scripts/bench/m0-check.ts). */
 const OPENING_DATE = gameStartDate();
 const nightly = process.env.GOLDEN_PATH_MODE === "nightly";
 /** The runner's own draw for its first world, so its receipt names the place that ran. */
@@ -117,7 +118,7 @@ const ROUTINE_ACTS = new Set(["rest", "contact-known-person"]);
 
 /**
  * Modules that wait for a cause an ordinary year may not raise (M0-13, CTO
- * ruling Nov 8). Each is listed only because `src/core2/forced-causes.test.ts`
+ * ruling Nov 8). Each is listed only because `tests/src/core2/forced-causes.test.ts`
  * forces its cause in a played world and shows the module acting on it. Such a
  * module idle in the year reads "unobserved", not broken. Every other module
  * idle or unchanged is still broken; add a module here only with its forced test.
@@ -126,14 +127,14 @@ const CAUSE_GATED: Record<string, string> = {
   "core2-ballot-measures-v1": "a measure placed on a ballot",
   "core2-estates-v1": "a person of means dying",
   "core2-executive-v1": "an appointed post losing its holder",
-  // Forced by src/core2/recalls.test.ts (an ordinance starts a recall).
+  // Forced by tests/src/core2/recalls.test.ts (an ordinance starts a recall).
   "core2-recalls-v1":
     "an ordinance that aggrieves enough residents to petition",
-  // Forced in a played world by src/core2/succession.test.ts (the president dies).
+  // Forced in a played world by tests/src/core2/succession.test.ts (the president dies).
   "core2-succession-v1": "a president or vice president dying",
-  // Forced by src/core2/office-day-federal.test.ts (a federal office day).
+  // Forced by tests/src/core2/office-day-federal.test.ts (a federal office day).
   "core2-office-day-federal-v1": "a federal officeholder's working day",
-  // Forced by src/bench/dev-bribe.test.ts (dev mode's forced bribe).
+  // Forced by tests/src/bench/dev-bribe.test.ts (dev mode's forced bribe).
   corruption: "an official offered a bribe",
 };
 
@@ -611,7 +612,7 @@ function playWorld(seed: string) {
   verdicts["taxes are withheld after January 1"] = federalWithheld
     ? pass(`withheld after ${nextJanuary}: ${[...taxes].join(", ")}`)
     : fail(
-        `After ${nextJanuary}, ${withheldPaychecks} paychecks withheld only ${[...taxes].join(", ") || "nothing"}: federal income tax and Social Security stopped. The laws module's starting tax rows (src/core2/data/laws/starting-law.json, read by src/core2/modules/budgets.ts withhold) must carry forward until a law changes them.`,
+        `After ${nextJanuary}, ${withheldPaychecks} paychecks withheld only ${[...taxes].join(", ") || "nothing"}: federal income tax and Social Security stopped. The world's opening tax rows (src/core2/laws-starting.ts startingLawRows, read by src/core2/modules/budgets.ts withhold) must carry forward until a law changes them.`,
       );
 
   // Break 6: a passed budget changes the adopted spending.
@@ -788,17 +789,48 @@ function playWorld(seed: string) {
           f.status === "on-ballot",
       ),
   );
-  const wantedToRun = decidedToRun.filter((d) => !diedOnBallot.includes(d));
+  // A decider who died before the clerk decided their filing never reached
+  // the ballot: the death withdraws it and refuses the decision
+  // (src/core2/modules/candidacy.ts, `endRunsOfTheDead`), as in Mokuleia,
+  // Hawaii, where the one challenger for board seat 0 filed and died while
+  // gathering signatures.
+  // A decider who was a counted adult when they decided and had left the
+  // town's counts by the day filing opened (died or moved away: the counts
+  // keep no record of which) is refused the same way, as in Crocker,
+  // Washington, where a counted adult who decided for board seat 0 on
+  // 2025-01-21 was no longer counted when filing opened on 2025-03-10
+  // (src/core2/modules/candidacy.ts, `fileRunners`: only those still in the
+  // town's counts weigh the seat). One still counted and refused fails.
+  const stillCounted = new Set(countedResidents(core).map((v) => v.id));
+  const diedBeforeBallot = decidedToRun.filter((d) => {
+    const filing = d.filing as
+      { status?: string; unmet?: readonly string[] } | undefined;
+    const person = core.people.get(String(d.personId));
+    return (
+      filing?.status === "refused" &&
+      (person
+        ? person.alive === false
+        : filing.unmet?.includes("not-available") &&
+          !stillCounted.has(String(d.personId)))
+    );
+  });
+  const wantedToRun = decidedToRun.filter(
+    (d) => !diedOnBallot.includes(d) && !diedBeforeBallot.includes(d),
+  );
   // A challenger who filed and lost a primary ran too: the primary marks the
   // losing filing withdrawn (src/core2/modules/voting.ts, its `lose`), as in
   // Crosspointe, Virginia, where the one challenger lost the Democratic
-  // primary for attorney general to the incumbent.
+  // primary for attorney general to the incumbent. A filing a death withdrew
+  // is not a primary's.
   const primaryLosers = rowsOf(core, "core2-elections-v1", "filings").filter(
     (f) =>
       f.status === "withdrawn" &&
       heldIds.has(String(f.contestId)) &&
       !incumbentIds.has(String(f.personId)) &&
-      core.people.has(String(f.personId)),
+      core.people.has(String(f.personId)) &&
+      !diedBeforeBallot.some(
+        (d) => d.personId === f.personId && d.contestId === f.contestId,
+      ),
   );
   verdicts["a named challenger runs"] = !held.length
     ? unobserved("no race was decided in the run")
@@ -812,29 +844,33 @@ function playWorld(seed: string) {
           ? pass(
               `${diedOnBallot.length} named challengers reached the ballot and died before the end of the run in ${held.length} races (${String(diedOnBallot[0]!.id)})`,
             )
-          : !wantedToRun.length
+          : !wantedToRun.length && diedBeforeBallot.length
             ? unobserved(
-                `${held.length} races decided and no adult other than an incumbent chose to run (the stay-out pull held)`,
+                `${diedBeforeBallot.length} adults other than the incumbent chose to run in the ${held.length} races decided and died or left the town's counts before reaching the ballot (${String(diedBeforeBallot[0]!.id)})`,
               )
-            : fail(
-                `${wantedToRun.length} adults other than the incumbent chose to run in the ${held.length} races decided, and none was on the ballot (${wantedToRun
-                  .slice(0, 3)
-                  .map((d) => {
-                    const f = filings.find(
-                      (r) =>
-                        r.personId === d.personId &&
-                        r.contestId === d.contestId,
-                    );
-                    const filing = (d.filing ?? {}) as {
-                      status?: string;
-                      unmet?: string[];
-                    };
-                    return `${String(d.id)} decided ${String(d.date)}, ${core.people.get(String(d.personId))?.alive === false ? "dead" : core.people.has(String(d.personId)) ? "living" : "counted"}, decision filing ${filing.status ?? "none"}${filing.unmet?.length ? ` (${filing.unmet.join(", ")})` : ""}, filing row ${f ? `${String(f.id)} ${String(f.status)}` : "none"}`;
-                  })
-                  .join(
-                    "; ",
-                  )}). Who runs (src/core2/modules/candidacy.ts, filing) must put a decision to run on the ballot.`,
-              );
+            : !wantedToRun.length
+              ? unobserved(
+                  `${held.length} races decided and no adult other than an incumbent chose to run (the stay-out pull held)`,
+                )
+              : fail(
+                  `${wantedToRun.length} adults other than the incumbent chose to run in the ${held.length} races decided, and none was on the ballot (${wantedToRun
+                    .slice(0, 3)
+                    .map((d) => {
+                      const f = filings.find(
+                        (r) =>
+                          r.personId === d.personId &&
+                          r.contestId === d.contestId,
+                      );
+                      const filing = (d.filing ?? {}) as {
+                        status?: string;
+                        unmet?: string[];
+                      };
+                      return `${String(d.id)} decided ${String(d.date)}, ${core.people.get(String(d.personId))?.alive === false ? "dead" : core.people.has(String(d.personId)) ? "living" : "counted"}, decision filing ${filing.status ?? "none"}${filing.unmet?.length ? ` (${filing.unmet.join(", ")})` : ""}, filing row ${f ? `${String(f.id)} ${String(f.status)}` : "none"}`;
+                    })
+                    .join(
+                      "; ",
+                    )}). Who runs (src/core2/modules/candidacy.ts, filing) must put a decision to run on the ballot.`,
+                );
 
   // Break 10: the counted population votes in local races.
   const local = held.filter(

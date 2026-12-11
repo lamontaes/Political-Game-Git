@@ -33,12 +33,7 @@ import { lastContact, relationFacts } from "./relation-facts";
 import { seriousIllnessOf } from "../core2/modules/health";
 import { familyFactsOf, meetInTalk } from "../core2/modules/people";
 import { jobTitleByKind } from "../core2/person-work";
-import {
-  PERSON_MOVED_IN,
-  heldSinceRecord,
-  preStartHistory,
-  schoolsAttended,
-} from "../core2/past";
+import { PERSON_MOVED_IN, historyOf, schoolsAttended } from "../core2/past";
 import {
   addDays,
   ageOnDate,
@@ -51,13 +46,9 @@ import {
   addressPoints,
   type AddressPoint,
 } from "./opening-facts";
-import { OPENING_ADDRESS_EVENT, macroMonths } from "./opening-story";
+import { isPresidentAddress, macroMonths } from "./opening-story";
 import { stableHash } from "../core2/kernel/ids";
-import {
-  CALIBRATION,
-  movePairFactor,
-  type CalibrationTable,
-} from "../english/calibration";
+import { CALIBRATION, type CalibrationTable } from "../english/calibration";
 import {
   corePlaceByJurisdictionId,
   coreStateJurisdiction,
@@ -74,6 +65,7 @@ import {
   acceptSubjects,
   belongsToPair,
   storyTie,
+  type ActMemo,
   type SubjectTie,
 } from "./subject-tie";
 import {
@@ -93,13 +85,12 @@ import {
   outletTelling,
   outletsHere,
 } from "../core2/modules/press";
-import { decisionLean, hardshipStress } from "../core2/trait-decisions";
+import { hardshipStress } from "../core2/trait-decisions";
 import { believesClaim } from "../core2/heard-claims";
 import type {
   CoreAPI,
   CoreModule,
   CoreState,
-  KnownFact,
   OrganizationInput,
   PersonId,
   PersonState,
@@ -110,8 +101,20 @@ import {
   bringItUp,
   changesKnownTo,
   resultsKnownTo,
+  tellStorySaid,
 } from "./bring-it-up";
 import { raceMargin } from "./race-margin";
+import {
+  HEARD_FIGURE,
+  HEARD_PREFIX,
+  HEARD_QUESTION,
+  HEARD_SUBJECT,
+  HEARD_BY,
+  hear,
+  heardNow,
+  heardRows,
+  withHeard,
+} from "./talk-heard";
 import { DEFAULT_DIRECTOR_DATA, type Director } from "./ledger";
 import { SITUATION_LIBRARY } from "./scheduling";
 import type { Moment } from "./types";
@@ -128,6 +131,8 @@ import { questionSubject } from "../english/policy-names";
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionNumber,
+  questionPlainWords,
   questionSaid,
   questionSide,
   questionTo,
@@ -137,13 +142,10 @@ import { lawInForce } from "../core2/modules/laws";
 import { LEGISLATURE_MODULE_ID } from "../core2/modules/legislature";
 import {
   asksQuestion,
-  composeConversationLine,
   composedConversationBank,
   conversationHas,
   conversationMoves,
   CONVERSATION_WORDS,
-  SAID_ONCE_FACTS,
-  piecesSaidOnce,
   joinedReply,
   wordConversationMove,
   type ConversationPart,
@@ -166,7 +168,56 @@ import {
   bribeRoleOf,
 } from "../core2/modules/justice";
 import rulesFile from "./data/conversation-rules.json" with { type: "json" };
-import { answerInTalk } from "./scene-talk";
+import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
+import {
+  answerBack,
+  answerInTalk,
+  answerLeavesOutTold,
+  answerOwnView,
+  isNewsSubject,
+  openingOrder,
+  firstWorded,
+  fillMenu,
+  replyVerdict,
+  shapeReply,
+  factsAlreadySaid,
+  factsNotYetSaid,
+  nameOnceFacts,
+  youUnlessSaid,
+  composedHomeLine,
+  greetsFirst,
+  talkSaidNothing,
+  goodbyeSaid,
+  raiseComposedSubject,
+  raiseFacts,
+  scalesSet,
+  scalesShow,
+  replyAvailable,
+  replyCandidates,
+  replyStep,
+  greetingTurns,
+  topicsStillHeld,
+  firstUnsaid,
+  replyTarget,
+  replyHasMatter,
+  replyAnswersAsk,
+  replyReach,
+  shapeMenu,
+  replyMoveAnswerable,
+  replyMoveOf,
+  asksGiveBack,
+  giveBackCovers,
+  giveBackLine,
+  giveBackStage,
+  plainAnswersOf,
+  newsAnswerTellsStand,
+  newsBackSubject,
+  newsLine,
+  newsSaidFacts,
+  newsTakesSide,
+  ownViewTakes,
+  ownViewWhy,
+} from "./scene-talk";
 import {
   declineInSitting,
   openSitting,
@@ -176,19 +227,17 @@ import {
 } from "./sitting";
 import WEEKDAYS from "./data/weekdays.json" with { type: "json" };
 import { workSpansOnDateV1 } from "../core2/work-spans-v1";
-import { directorStopgap, WORDS_STOPGAP_HITS } from "./stopgaps";
+import { stopgap, WORDS_STOPGAP_HITS } from "../core2/stopgaps";
 import {
-  clockSaid,
   daysSaid,
   countSaid,
-  hoursSaid,
   lateSaid,
   lengthSaid,
   moneySaid,
   monthsOfRentDays,
 } from "../english/count-words";
 import { sinceMonthSaid } from "../english/day-words";
-import { ILLNESS_EVENT } from "./life-news";
+import { ILLNESS_EVENT, jobHeldSince } from "./life-news";
 import { RELATIVE_NEWS_WORDS } from "../english/relative-news-words";
 import type { FinanceContractInput } from "../core2/modules/finance";
 import { SCHOOL_MODULE_ID, schoolDayOf } from "../core2/modules/people";
@@ -198,6 +247,8 @@ import { budgetPurposeSaid } from "../english/bill-names";
 import {
   organizationName,
   businessNameSaid,
+  employerWords,
+  isOutsideMarket,
   properName,
   spoken,
   spokenDate,
@@ -208,7 +259,6 @@ import {
 import { dayParts, sceneMinute } from "./day-part";
 import { employerInTalk } from "./employer-in-talk";
 import {
-  employerSaidAs,
   officeWords,
   personSlot,
   nameOnceThen,
@@ -228,13 +278,9 @@ import {
   promiseSaid,
   promiseSubject,
 } from "./promise-talk";
+import { answerVeto, vetoOfRaised, vetoSubject } from "./veto-talk";
 import {
-  VETO_SUBJECT,
-  answerVeto,
-  vetoOfRaised,
-  vetoSubject,
-} from "./veto-talk";
-import {
+  learnFromStory,
   learnView,
   learnViewQuestion,
   stanceRecordId,
@@ -301,7 +347,19 @@ export interface ConversationData {
   subjects: Readonly<Record<string, SubjectBank>>;
 }
 /** The mined words, read by default. */
-export const CONVERSATION_DATA: ConversationData = CONVERSATION_WORDS;
+/**
+ * The data a conversation is handed: the mined words, with the replies a home
+ * talk offers (the arcs file's `home.menu`: what answers a question, what a
+ * reply may go on to raise, what is told when the player asks for more, what
+ * is named once on a screen, what a topic leads on to).
+ */
+export const CONVERSATION_DATA: ConversationData = {
+  ...CONVERSATION_WORDS,
+  ...(arcsFile.home.menu as unknown as Pick<
+    ConversationData,
+    "answersTo" | "follows" | "tells" | "namesOnce" | "related"
+  >),
+};
 /** The rules a conversation runs by, holding no sentence text. */
 export const CONVERSATION_RULES = rulesFile as unknown as Omit<
   ConversationData,
@@ -310,32 +368,9 @@ export const CONVERSATION_RULES = rulesFile as unknown as Omit<
 
 type Facts = Record<string, Fact>;
 
-/** What move each answer the player gives makes, for the scene engine's `talk` answer (conversation-rules.json). */
-const REPLY_MOVES = (
-  rulesFile as unknown as {
-    replyMoves: {
-      default: string;
-      answerable: readonly string[];
-      notes: readonly string[];
-    } & Readonly<Record<string, unknown>>;
-  }
-).replyMoves;
-
-/**
- * The move the player's answer to a line of this kind makes: "note" for one
- * that only takes the line in ("Oh, okay."), which the talk does not answer.
- */
-export function replyMoveOf(kind: string, choice: string): string {
-  if (
-    REPLY_MOVES.notes.some(
-      (note) => choice === note || choice.startsWith(`${note}:`),
-    )
-  )
-    return "note";
-  const own = REPLY_MOVES[kind.replace(/-new$/, "")] as
-    Readonly<Record<string, string>> | undefined;
-  return own?.[choice] ?? REPLY_MOVES.default;
-}
+export { replyMoveOf };
+export { composedHomeLine as composedLine };
+export { withOnceSaid } from "./talk-words";
 
 /** Something real to talk about, from the speaker's records. */
 export interface Subject {
@@ -501,21 +536,6 @@ function jobOf(core: Readonly<CoreState>, person: Readonly<PersonState>) {
     : null;
 }
 
-/**
- * An employer as the one said-as reader says it, from its record: a
- * government's payroll as the government, a business by its name, and never
- * the outside market that stands in for work out of town (null).
- */
-function employerWords(org: Readonly<OrganizationInput>): string | null {
-  return employerSaidAs({
-    name: businessNameSaid(org),
-    kind: org.kind,
-    outside: !!org.outsideFlow,
-    ...(org.classification ? { classification: org.classification } : {}),
-    ...(org.governmentFacts ? { governmentFacts: org.governmentFacts } : {}),
-  });
-}
-
 /** A person's job and its employer as said, when the employer can be named. */
 function sayJob(core: Readonly<CoreState>, person: Readonly<PersonState>) {
   const held = jobOf(core, person);
@@ -615,8 +635,8 @@ function startedOf(
   core: Readonly<CoreState>,
   person: Readonly<PersonState>,
 ): { date: string; factId: string } | null {
-  const held = heldSinceRecord(core as CoreState, person.id, person.jobId);
-  return held ? { date: String(held.facts.startedAt), factId: held.id } : null;
+  const held = jobHeldSince(core, person.id, person.jobId);
+  return held ? { date: String(held.facts?.startedAt), factId: held.id } : null;
 }
 
 /** How far back a recorded event still makes something to talk about. */
@@ -658,9 +678,18 @@ function recordedMoments(
   since: string,
 ): Moment[] {
   const out: Moment[] = [];
-  for (const id of core.logByPerson.get(personId) ?? []) {
-    const row = core.durableLog.get(id as never);
-    if (!row || row.date <= since || row.date > core.date) continue;
+  for (const event of historyOf(
+    core as CoreState,
+    { person: personId },
+    { from: "played", through: core.date },
+  )) {
+    if (event.date <= since) continue;
+    const row = {
+      id: event.id,
+      date: event.date,
+      kind: event.record,
+      personIds: event.personIds,
+    };
     // Only what happened to them (the owner's Q7 happenings): a speech they
     // heard or a vote they cast is not their news.
     const label = `feeling:event:${row.kind}`;
@@ -1289,6 +1318,11 @@ function victimizationSubjects(
       kind: "victimization",
       aboutId: moment.causeId,
       stage: type,
+      // The speaker's own moment of this crime is the record the subject
+      // rests on: the crime record itself is kept in the log only for those
+      // the player's circle names (retainLog), so a victim outside it has the
+      // moment in their book and no log row to tie the subject to.
+      tie: { kind: "record" as const, recordIds: [moment.causeId] },
       facts: {
         victimized: { text: "", sourceRecordIds: [moment.causeId] },
         when: {
@@ -1451,9 +1485,9 @@ function jobLost(
     ? withArticle(ended.title)
     : undefined;
   if (position) facts.position = fact(position, [ended.id]);
-  const held = heldSinceRecord(core as CoreState, speaker.id, ended.id);
+  const held = jobHeldSince(core, speaker.id, ended.id);
   const years = tenureYears(
-    held ? { date: String(held.facts.startedAt), factId: held.id } : null,
+    held ? { date: String(held.facts?.startedAt), factId: held.id } : null,
     lost.date,
   );
   if (years)
@@ -1471,6 +1505,7 @@ function jobLost(
     id: `job-lost:${lost.causeId}`,
     kind: "job-lost",
     aboutId: lost.causeId,
+    weight: lost.impact,
     facts,
   };
 }
@@ -1597,90 +1632,6 @@ function quietDay(
 }
 
 /**
- * The speaker's own work day, told to someone they live with (words composer,
- * talk on ordinary days; owner, Nov 12: "the game says nothing at home"): the
- * work-spans engine's shift for today, before it starts (when they are on and
- * when they are done), after it ends (how long it ran), or none on a day off
- * from a job they hold. Each fact cites the job; the hourly pay cites it too,
- * for an answer about the day. Nothing at all without a clock, without a job,
- * or while the shift is under way (they are not home).
- */
-function workDay(
-  core: Readonly<CoreState>,
-  speaker: Readonly<PersonState>,
-  minuteOfDay: number | undefined,
-): Subject | null {
-  if (minuteOfDay === undefined || !speaker.jobId) return null;
-  const mine = sayJob(core, speaker);
-  if (!mine) return null;
-  let owner;
-  try {
-    owner = workSpansOnDateV1(coreAPI(core as CoreState), {
-      controlledPersonId: speaker.id,
-      date: core.date,
-    }).owners.find((row) => row.job.id === mine.job.id);
-  } catch {
-    // Work terms that cannot be read for the date are no work day to tell.
-    return null;
-  }
-  const cites = [mine.job.id, mine.org.id];
-  const mark = (key: string): Facts => ({
-    [key]: { text: "yes", sourceRecordIds: cites },
-  });
-  const spans = owner?.spans ?? [];
-  // The shift just worked is its own subject: the day ahead and the day
-  // that was are two things to tell.
-  let done = false;
-  const facts: Facts = {
-    employer: { text: mine.employer, sourceRecordIds: cites },
-  };
-  // A day off from a job they hold is no news by itself (a calendar fact).
-  if (!owner || owner.plannedMinutes <= zero || !spans.length) return null;
-  {
-    const start = Math.min(...spans.map((span) => span.startMinute));
-    const end = Math.max(...spans.map((span) => span.endMinute));
-    facts.start = { text: clockSaid(start), sourceRecordIds: cites };
-    facts.end = { text: clockSaid(end), sourceRecordIds: cites };
-    facts.hours = {
-      text: hoursSaid(owner.plannedMinutes),
-      sourceRecordIds: cites,
-    };
-    if (minuteOfDay < start) {
-      // The day ahead is news only when it is not the usual day: longer or
-      // shorter than the job's usual hours (owner, Nov 12: a schedule line
-      // that repeats daily tells nothing).
-      const usual = usualShift(core, speaker.id, mine.job.id);
-      if (usual === undefined) return null;
-      const change = owner.plannedMinutes - usual;
-      if (Math.abs(change) < DAY_TALK.unusualShiftMinutes.value) return null;
-      Object.assign(facts, mark("shift-ahead"));
-      Object.assign(facts, mark(change > zero ? "longer" : "shorter"));
-      facts.usual = { text: hoursSaid(usual), sourceRecordIds: cites };
-    } else if (minuteOfDay >= end) {
-      // The shift just worked is news only when it was not the usual day
-      // (lead, Nov 12: "Done at work for the day, finally." / "Same as
-      // ever." is filler): longer or shorter than the job's usual hours.
-      const usual = usualShift(core, speaker.id, mine.job.id);
-      if (usual === undefined) return null;
-      const change = owner.plannedMinutes - usual;
-      if (Math.abs(change) < DAY_TALK.unusualShiftMinutes.value) return null;
-      Object.assign(facts, mark(change > zero ? "longer" : "shorter"));
-      facts.usual = { text: hoursSaid(usual), sourceRecordIds: cites };
-      done = true;
-    } else return null;
-  }
-  const hourly =
-    mine.job.hourlyMinor ??
-    (mine.job.hoursDaily > zero
-      ? mine.job.wageDailyMinor / mine.job.hoursDaily
-      : undefined);
-  if (hourly && hourly > zero)
-    facts.wage = { text: moneySaid(hourly), sourceRecordIds: [mine.job.id] };
-  const kind = done ? "work-done" : "work-day";
-  return { id: `${kind}:${speaker.id}`, kind, facts };
-}
-
-/**
  * The rent coming due, told by someone who pays it to someone they live with
  * (words composer, talk on ordinary days): the household's lease from the
  * finance engine (its amount and its next due date), in the days before it
@@ -1694,7 +1645,9 @@ function rentDue(
 ): Subject | null {
   // The lease a household signed when the world was made, by its id; one
   // signed after a move is not read (a registered stopgap).
-  directorStopgap("SG-DIRECTOR-rent-talk-first-lease", WORDS_STOPGAP_HITS);
+  stopgap("SG-DIRECTOR-rent-talk-first-lease", {
+    stopgapHits: WORDS_STOPGAP_HITS,
+  });
   const lease = core.finance.contracts.get(`lease:${speaker.householdId}`) as
     (FinanceContractInput & { endedAt?: string }) | undefined;
   if (!lease || lease.endedAt || !lease.payerIds.includes(speaker.id))
@@ -1870,44 +1823,6 @@ function schoolDay(
       [day.today ? "school-today" : "no-school-today"]: fact("yes"),
     },
   };
-}
-
-const usualShifts = new WeakMap<object, Map<string, number | undefined>>();
-/**
- * A job's usual working day, in minutes: the length its work days most often
- * run over the coming week, from the work-spans engine's own terms (the job
- * record's daily hours are a calendar average, days off included). Undefined
- * when the week holds no work day. Kept per job and date.
- */
-function usualShift(
-  core: Readonly<CoreState>,
-  personId: PersonId,
-  jobId: string,
-): number | undefined {
-  const byKey = usualShifts.get(core) ?? new Map<string, number | undefined>();
-  usualShifts.set(core, byKey);
-  const key = `${jobId}:${core.date}`;
-  if (byKey.has(key)) return byKey.get(key);
-  const counts = new Map<number, number>();
-  const api = coreAPI(core as CoreState);
-  for (let ahead = one; ahead <= DAY_TALK.usualWeekDays.value; ahead += one) {
-    try {
-      const minutes = workSpansOnDateV1(api, {
-        controlledPersonId: personId,
-        date: addDays(makeIsoDate(core.date), ahead),
-      }).owners.find((row) => row.job.id === jobId)?.plannedMinutes;
-      if (minutes && minutes > zero)
-        counts.set(minutes, (counts.get(minutes) ?? zero) + one);
-    } catch {
-      // A day whose terms cannot be read is left out of the week.
-    }
-  }
-  const usual = [...counts]
-    .map(([minutes, days]) => ({ minutes, days }))
-    .sort((a, b) => b.days - a.days || b.minutes - a.minutes)
-    .at(zero)?.minutes;
-  byKey.set(key, usual);
-  return usual;
 }
 
 /** A job's hourly pay as people round it, from the job record, as a `wage` fact; none without a rate. */
@@ -2240,18 +2155,21 @@ function governmentNews(
   const lean = core.modules.has(VIEWS_MODULE_ID)
     ? viewOf(api, speaker.id)?.lean
     : undefined;
-  const ids = [...(core.logByPerson.get(speaker.id) ?? [])];
-  for (let at = ids.length - one; at >= zero; at -= one) {
-    const row = core.durableLog.get(ids[at] as never) as
-      | {
-          id: string;
-          kind: string;
-          date: string;
-          personIds?: readonly string[];
-          facts?: Readonly<Record<string, string>>;
-        }
-      | undefined;
-    if (!row || row.date <= since || row.date > core.date) continue;
+  const played = historyOf(
+    core as CoreState,
+    { person: speaker.id },
+    { from: "played", through: core.date },
+  );
+  for (let at = played.length - one; at >= zero; at -= one) {
+    const event = played[at]!;
+    const row = {
+      id: event.id,
+      kind: event.record,
+      date: event.date,
+      personIds: event.personIds,
+      facts: event.facts,
+    };
+    if (row.date <= since) continue;
     const facts = row.facts ?? {};
     const cites = [row.id];
     const fact = (text: string, ids = cites): Fact => ({
@@ -2350,7 +2268,9 @@ function governmentNews(
     }`;
     if (heardRows.some((heard) => heard.key === `${HEARD_SUBJECT}${id}`))
       continue;
-    directorStopgap("SG-DIRECTOR-town-change-reach-unread", WORDS_STOPGAP_HITS);
+    stopgap("SG-DIRECTOR-town-change-reach-unread", {
+      stopgapHits: WORDS_STOPGAP_HITS,
+    });
     return {
       id,
       kind: "government-news",
@@ -2446,6 +2366,8 @@ function printedHeard(
 ): Subject | null {
   if (!director?.storyWords || !core.modules.has(NEWS_MODULE_ID)) return null;
   const since = addDays(makeIsoDate(core.date), -recentDays());
+  // The two people's recorded acts are read once for the stories walked here.
+  const acts: ActMemo = new Map();
   for (const story of storiesHeard(coreAPI(core), speakerId, since)) {
     const subject = printedSubject(
       core,
@@ -2453,6 +2375,8 @@ function printedHeard(
       director,
       speakerId,
       listenerId,
+      refused,
+      acts,
     );
     if (!subject) continue;
     // A story with no tie to the pair is passed over for the next one.
@@ -2542,15 +2466,16 @@ function printedSubject(
   director: Director | undefined,
   tellerId: PersonId,
   listenerId: PersonId,
+  // Told each subject the tie rule refused; the story's words are written for
+  // it too, so the trace's row cites what they cite.
+  refused?: (subject: Subject) => void,
+  // The tie rule's reads of the two people, kept across the stories one talk walks.
+  acts?: ActMemo,
 ): Subject | null {
   if (story.kind !== PRINTED_STORY) return null;
   // A child tells no policy story with a side (stands, conversation-rules.json).
   if (!takesStands(core, tellerId)) return null;
   {
-    // Told by its question, never by its headline: the story's words are
-    // only cited when the paper has them.
-    const said = director?.storyWords?.(core as CoreState, story);
-    const cited = [story.id, ...(said?.sourceRecordIds ?? [])];
     const outlet = story.outletId
       ? core.organizations.get(story.outletId as EntityId)
       : undefined;
@@ -2593,8 +2518,17 @@ function printedSubject(
     const stake = newsStake(core, tellerId, { news });
     if (stake.reason !== "stance") return null;
     // Raised only where the story is tied to the speaker or the hearer.
-    const tie = storyTie(core, story, tellerId, listenerId);
+    const tie = storyTie(core, story, tellerId, listenerId, acts);
     const sponsor = storySponsor(core, story);
+    // Told by its question, never by its headline: the story's words are
+    // only cited when the paper has them. Writing them is the costly step, so
+    // it is done only for a subject that is kept (tied) or handed to the
+    // refusal trace; an untied one nobody reads is never worded.
+    const said =
+      tie || refused
+        ? director?.storyWords?.(core as CoreState, story)
+        : undefined;
+    const cited = [story.id, ...(said?.sourceRecordIds ?? [])];
     return {
       id: `news:${story.id}`,
       kind: "news",
@@ -2682,15 +2616,15 @@ function actBetween(
   a: PersonId,
   b: PersonId,
 ): { id: string; what: string; byA: boolean } | null {
-  const ofA = core.logByPerson.get(a);
-  const ofB = core.logByPerson.get(b);
-  if (!ofA || !ofB) return null;
-  const [few, many] = ofA.size <= ofB.size ? [ofA, ofB] : [ofB, ofA];
   let best: { id: string; what: string; byA: boolean; date: string } | null =
     null;
-  for (const id of few) {
-    if (!many.has(id)) continue;
-    const record = core.durableLog.get(id);
+  // What the two of them did together in play, from their history.
+  for (const together of historyOf(
+    core as CoreState,
+    { person: a },
+    { from: "played", with: b },
+  )) {
+    const record = core.durableLog.get(together.id);
     const rule = record && KNOWN_BY_ACT.kinds[record.kind];
     if (!record || !rule) continue;
     const what = rule.said
@@ -2699,7 +2633,7 @@ function actBetween(
     if (!what) continue;
     if (best && record.date <= best.date) continue;
     best = {
-      id,
+      id: together.id,
       what,
       byA: record.facts?.[rule.doer] === a,
       date: record.date,
@@ -2800,6 +2734,8 @@ export function subjectsBetween(
     byPhone?: boolean;
     /** Told each subject the tie rule refused (the dev trace and the counts read it). */
     refused?: (subject: Subject) => void;
+    /** The address's points this talk already made: another may follow in the same talk (CTO, Nov 19). */
+    pointed?: readonly string[];
   } = {},
 ): Subject[] {
   const speaker = core.people.get(speakerId)!;
@@ -2963,7 +2899,10 @@ export function subjectsBetween(
       ...(listener.jobId
         ? { tie: { kind: "record" as const, recordIds: [listener.jobId] } }
         : {}),
-      facts: {},
+      // Asked of them by name: the asking line says who it asks.
+      facts: {
+        name: { text: listener.givenName, sourceRecordIds: [listenerId] },
+      },
     });
   // Asked only right after they name their work.
   if (theirs && tenureYears(startedOf(core, listener), core.date))
@@ -2971,7 +2910,9 @@ export function subjectsBetween(
       id: `their-tenure:${listenerId}`,
       kind: "their-tenure",
       tie: { kind: "record" as const, recordIds: [theirs.job.id] },
-      facts: {},
+      facts: {
+        name: { text: listener.givenName, sourceRecordIds: [listenerId] },
+      },
     });
   // What they do there, asked right after they name their work: answered
   // from the job record's title.
@@ -3343,8 +3284,14 @@ export function subjectsBetween(
     : null;
   const givenOn =
     address?.value.match(/\d{4}-\d{2}-\d{2}$/)?.[zero] ?? address?.learnedAt;
+  // Only someone who saw or heard the same address can be told about it: the
+  // listener's own record of it, never the date (CTO, Nov 19 05:06Z on #9750).
+  const listenerKnows =
+    core.knowledgeByPerson.get(listenerId)?.get(ADDRESS_FACT.event)?.value ===
+    address?.value;
   if (
     address &&
+    listenerKnows &&
     quoted &&
     givenOn &&
     givenOn >
@@ -3381,10 +3328,14 @@ export function subjectsBetween(
     const raisedToday = [...heardNow].some((key) =>
       key.startsWith(`${HEARD_SUBJECT}${POINT}:`),
     );
+    // After a point this talk made, the talk may go on to another point of
+    // the same address (CTO, Nov 19 10:48Z on #9750: the first evening's talk
+    // goes on), never one this talk already made.
+    const pointedHere = room.pointed ?? [];
     const point =
       opening?.id === address.value &&
       takesStands(core, speakerId) &&
-      !raisedToday
+      (!raisedToday || pointedHere.length > zero)
         ? addressPointFor(
             core,
             speakerId,
@@ -3394,7 +3345,9 @@ export function subjectsBetween(
             // they still make theirs (lead, Nov 13: two people in one house
             // agreeing or disagreeing on the same question is the scene).
             fresher(
-              addressPoints(opening),
+              addressPoints(opening).filter(
+                (row) => !pointedHere.includes(row.question),
+              ),
               (row) => !heardNow.has(`${HEARD_QUESTION}${row.question}`),
             ),
             listenerId,
@@ -3419,8 +3372,16 @@ export function subjectsBetween(
   // A stand is the speaker's own, given once: a question a housemate named
   // today is still theirs to stand on (lead, Nov 13: a fact is told once in
   // the house a day, a stand is not blocked by another's).
+  // Right after an address point, the stand they give is on that point (CTO,
+  // Nov 19 10:48Z on #9750: the listener's own view on that point comes first).
+  const onPoint = room.pointed ?? [];
   const stand = takesStands(core, speakerId)
-    ? viewSubjectOf(core, speakerId, listenerId)
+    ? viewSubjectOf(
+        core,
+        speakerId,
+        listenerId,
+        onPoint.length ? (question) => !onPoint.includes(question) : undefined,
+      )
     : null;
   if (stand) {
     // The question they care most about, the side they are on and why, from
@@ -3443,6 +3404,17 @@ export function subjectsBetween(
                 text: questionSaid(top.question) ?? top.about,
                 sourceRecordIds: [top.recordId],
               },
+              // Each side's own reason in plain words, so a housemate's
+              // stand need not say the record's name (the CTO, 18:49Z,
+              // 7141204837 on #10377; questionPlainWords).
+              ...Object.fromEntries(
+                Object.entries(questionPlainWords(top.question))
+                  .filter(([key]) => key.startsWith("reason-"))
+                  .map(([key, text]) => [
+                    key,
+                    { text, sourceRecordIds: [top.recordId] },
+                  ]),
+              ),
               [`side-${top.side}`]: {
                 text: "yes",
                 sourceRecordIds: [top.recordId],
@@ -3515,19 +3487,10 @@ export function subjectsBetween(
       },
     });
   }
-  // At home, the day itself: the weekday, the last time the two spent
-  // together and a work day, from records. Raised last, when
+  // At home, the day itself: the weekday and the last time the two spent
+  // together, from records. Raised last, when
   // nothing else opens the talk.
   if (listener.householdId === speaker.householdId) {
-    // Their own work day, from the shift on record: what people who live
-    // together tell each other every morning and evening.
-    // One thing of their own day a day: a person who told the player about
-    // their morning does not tell the evening too (the next day it is theirs).
-    const toldToday = DAY_TALK.comesBack.some((kind) =>
-      heardNow.has(`${HEARD_SUBJECT}${kind}:${speaker.id}`),
-    );
-    const shift = toldToday ? null : workDay(core, speaker, room.minuteOfDay);
-    if (shift) out.push(shift);
     const rent = rentDue(core, speaker);
     if (rent) out.push(rent);
     const touching = storyTouching(core, speaker);
@@ -3693,7 +3656,7 @@ function pointArea(point: AddressPoint): "work" | "money" | null {
 }
 
 /** The knowledge key a person keeps of what the player said to them on one of the address's questions. */
-const pointKey = (playerId: PersonId, question: string) =>
+export const pointKey = (playerId: PersonId, question: string) =>
   `talk:${playerId}:address-point:${question}`;
 
 /** An employer as a person says it, through the said-as reader: never the market outside the town, a treasury as its government. */
@@ -3830,7 +3793,7 @@ export function addressPointFor(
   const follows =
     !!view &&
     view.engagement >
-      (viewCell(speaker, core.startedAt, core.seed).cell.engagement ??
+      (viewCell(core, speaker, core.startedAt, core.seed).cell.engagement ??
         VIEWS_KEYS.national.engagement!);
   const lived = open.find(
     (row) => row.kind === "year" && yearStand(row) !== "unsure",
@@ -3921,6 +3884,16 @@ function pointSubject(
   const who = [eventId, ...president.sourceRecordIds];
   const facts: Facts = {
     about: { text: pick.point.about, sourceRecordIds: said },
+    // Whether the question's name is one thing or several, for a verb that
+    // agrees with {about}.
+    ...(pick.point.question
+      ? {
+          [`about-${questionNumber(pick.point.question)}`]: {
+            text: "yes",
+            sourceRecordIds: [`question:${pick.point.question}`],
+          },
+        }
+      : {}),
     said: {
       text:
         (pick.point.kind === "policy"
@@ -3928,6 +3901,16 @@ function pointSubject(
           : null) ?? pick.point.about,
       sourceRecordIds: said,
     },
+    // The question's plain words beside its name: what the side for it
+    // would do and each side's own reason, for a reaction said in feeling
+    // and plain words (the owner, Nov 24; questionPlainWords).
+    ...(pick.point.kind === "policy" && pick.point.question
+      ? Object.fromEntries(
+          Object.entries(questionPlainWords(pick.point.question))
+            .filter(([key]) => key !== "said" && key !== "to")
+            .map(([key, text]) => [key, { text, sourceRecordIds: said }]),
+        )
+      : {}),
     president: {
       text: personSlot(president.id, "subject"),
       sourceRecordIds: who,
@@ -3972,6 +3955,10 @@ function pointSubject(
   facts.decider = { text: saidAsData.deciders.federal, sourceRecordIds: said };
   mark(`${pick.point.kind}-point`, said);
   if (pick.point.stance) mark(`president-${pick.point.stance}`, said);
+  // A law already in force is kept or undone, never passed (pre-grade, Nov
+  // 24: the speech defended the higher minimum wage and the housemate said
+  // it was about time somebody tried to raise it).
+  if (pick.point.inForce) mark("law-in-force", said);
   mark(`stand-${pick.stand}`, [...said, ...pick.reasonIds, speakerId]);
   if (pick.reason === "work") {
     mark("why-work", pick.reasonIds);
@@ -4084,87 +4071,10 @@ function pointSubject(
   };
 }
 
-/**
- * A line the English engine composes from parts (opener, core, reason,
- * closer), for a subject whose lines are made that way: the hearer's point of
- * the address and their answer to the player's reply. Null when no core can
- * be said from the facts given.
- */
-export function composedLine(
-  core: Readonly<CoreState>,
-  speakerId: PersonId,
-  subject: string,
-  facts: Facts,
-  stage: string,
-  momentKey: string,
-  recentPartKeys: readonly string[] = [],
-): Said | null {
-  // What is said once in a talk (how long they have held a stand; being
-  // glad to hear the player's voice) is not said again in it (lead, Nov 13;
-  // Words lead, Nov 14).
-  const onceSaid = SAID_ONCE_FACTS.filter((fact) =>
-    recentPartKeys.some((key) => piecesSaidOnce(fact).has(key)),
-  );
-  const line = composeConversationLine({
-    seed: core.seed,
-    subject,
-    speakerId,
-    traits: core.people.get(speakerId)?.traits ?? {},
-    facts: onceSaid.length
-      ? {
-          ...facts,
-          ...Object.fromEntries(
-            onceSaid.map((fact) => [
-              fact,
-              { text: "yes", sourceRecordIds: [speakerId] },
-            ]),
-          ),
-        }
-      : facts,
-    stage,
-    momentKey,
-    // Oldest first: what the player heard on earlier days, then today, then
-    // this talk, so a wording heard longest ago is the one said again.
-    said: [...heardOrderFor(speakerId), ...heardNow, ...recentPartKeys],
-  });
-  if (!line) return null;
-  const { asks, afterPlain, ...said } = line;
-  void asks;
-  void afterPlain;
-  return { ...said, text: sentenceStarts(shortAfterFirst(said.text, facts)) };
-}
-
 /** A question said again once the talk has named it, while it is the only one on the table (said-as questionAgain.it). */
 const QUESTION_AGAIN_WORD: string = (
   saidAsData as unknown as { questionAgain: { it: string } }
 ).questionAgain.it;
-
-/** The short forms of a question's act once the line has named it (said-as questionAgain). */
-const QUESTION_AGAIN = (
-  saidAsData as unknown as {
-    questionAgain: Readonly<Record<"against" | "to", string>>;
-  }
-).questionAgain;
-
-/**
- * A question named once in a line is said short after (lead, Nov 12: "say no
- * to raising the debt limit only with spending cuts to match" right after the
- * opener named it): where the question's own words (`about`) come first, a
- * later act in full (`against`, `to`) becomes its short form.
- */
-function shortAfterFirst(text: string, facts: Facts): string {
-  const about = facts.about?.text;
-  const at = about ? text.indexOf(about) : -one;
-  if (at < zero) return text;
-  const from = at + about!.length;
-  let rest = text.slice(from);
-  for (const key of ["against", "to"] as const) {
-    const full = facts[key]?.text;
-    if (full && rest.includes(full))
-      rest = rest.replace(full, QUESTION_AGAIN[key]);
-  }
-  return text.slice(zero, from) + rest;
-}
 
 /** The parts this speaker said earlier in the talk, so the next composed line says the point in other words. */
 const saidParts = (conversation: Conversation, speakerId: PersonId) =>
@@ -4355,13 +4265,11 @@ function youIn(
   speakerId: PersonId,
   playerId: PersonId,
 ): { you?: Fact } {
-  const you = calledBy(core, speakerId, playerId);
-  const said = conversation.lines.some(
-    (line) =>
-      line.speakerId === speakerId &&
-      new RegExp(`\\b${you.text}\\b`, "i").test(line.text),
-  );
-  return said ? {} : { you };
+  return youUnlessSaid({
+    lines: conversation.lines,
+    speakerId,
+    you: calledBy(core, speakerId, playerId),
+  });
 }
 
 /**
@@ -4377,11 +4285,11 @@ function nameOnce(
   playerId: PersonId,
   facts: Facts,
 ): Facts {
-  if (!facts.you || youIn(core, conversation, speakerId, playerId).you)
-    return facts;
-  const rest = { ...facts };
-  delete rest.you;
-  return rest;
+  return nameOnceFacts(facts, {
+    lines: conversation.lines,
+    speakerId,
+    you: calledBy(core, speakerId, playerId),
+  });
 }
 
 /** The facts the talk has not said yet: each one whose words and record an earlier line (either speaker) does not carry. */
@@ -4389,11 +4297,7 @@ function unsaidFacts(
   conversation: Pick<Conversation, "lines">,
   facts: Readonly<Record<string, Fact>>,
 ): Facts {
-  return Object.fromEntries(
-    Object.entries(facts).filter(
-      ([, fact]) => !alreadyAnswered(conversation, { fact }),
-    ),
-  );
+  return factsNotYetSaid(conversation.lines, facts);
 }
 
 /** A subject with the facts the talk already said taken out, or null when none is left. */
@@ -4417,17 +4321,7 @@ function alreadyAnswered(
   conversation: Pick<Conversation, "lines">,
   asked: Readonly<Record<string, Fact>>,
 ): boolean {
-  const facts = Object.values(asked);
-  return (
-    facts.length > zero &&
-    facts.every((fact) =>
-      conversation.lines.some(
-        (line) =>
-          line.text.includes(fact.text) &&
-          fact.sourceRecordIds.some((id) => line.sourceRecordIds.includes(id)),
-      ),
-    )
-  );
+  return factsAlreadySaid(conversation.lines, asked);
 }
 
 /** What the other person said since the player last spoke. */
@@ -4484,13 +4378,30 @@ function playerFacts(
   // Where they stand: whether the player's own view on the same question is
   // on the same side, the other side, or none.
   if (last.kind === "own-view" && last.subject.news?.question) {
-    const mine = newsStake(core, playerId, last.subject);
-    const theirs = last.subject.facts["side-for"] ? "for" : "against";
-    if (mine.reason === "stance")
-      facts[mine.side === theirs ? "my-same" : "my-other"] = {
+    // What the player just said to them on this very question comes before
+    // the player's seeded stance: after an address point answered "Same here"
+    // or "I'd take her side", the replies to where they stand follow that,
+    // never only the side the player's record holds (Story lead, Nov 24, on
+    // #9750: the first evening's trapped replies).
+    const said = otherId
+      ? core.knowledgeByPerson
+          .get(otherId)
+          ?.get(pointKey(playerId, last.subject.news.question))
+      : undefined;
+    if (said?.value === "agree" || said?.value === "disagree")
+      facts[said.value === "agree" ? "my-same" : "my-other"] = {
         text: "yes",
-        sourceRecordIds: mine.recordIds,
+        sourceRecordIds: [said.sourceId],
       };
+    else {
+      const mine = newsStake(core, playerId, last.subject);
+      const theirs = last.subject.facts["side-for"] ? "for" : "against";
+      if (mine.reason === "stance")
+        facts[mine.side === theirs ? "my-same" : "my-other"] = {
+          text: "yes",
+          sourceRecordIds: mine.recordIds,
+        };
+    }
   }
   if (last.kind === "news") {
     const stake = newsStake(core, playerId, last.subject);
@@ -4525,19 +4436,22 @@ function playerFacts(
   if (last.kind === "home" || last.kind === "home-new") {
     // The move the run of the years before the start recorded, and where
     // the player was born, from the run's birth record (or the opening's).
-    const moved = preStartHistory(core as CoreState, {
-      kind: PERSON_MOVED_IN,
-      personId: player.id,
-    })[zero];
+    const moved = historyOf(
+      core as CoreState,
+      { person: player.id },
+      { kinds: [PERSON_MOVED_IN], from: "past" },
+    )[zero];
     const born =
-      preStartHistory(core as CoreState, {
-        kind: "person.birth",
-        personId: player.id,
-      }).find((row) => row.placeId === player.placeId) ??
-      (player.pastFacts ?? []).find(
-        (row) =>
-          row.kind === "birthplace" && row.facts?.placeId === player.placeId,
-      );
+      historyOf(
+        core as CoreState,
+        { person: player.id },
+        { kinds: ["person.birth"], from: "past" },
+      ).find((row) => row.placeId === player.placeId) ??
+      historyOf(
+        core as CoreState,
+        { person: player.id },
+        { kinds: ["birthplace"], from: "built" },
+      ).find((row) => row.facts?.placeId === player.placeId);
     if (moved) {
       facts.years = {
         text: String(
@@ -4704,27 +4618,6 @@ function askedKind(
 }
 
 /** The other person asks about one of the player's subjects. */
-/** The small questions whose asker gives their own answer back after the player's (conversation-rules.json givesBack). */
-const GIVES_BACK: readonly string[] = (
-  CONVERSATION_RULES as unknown as { givesBack: { kinds: string[] } }
-).givesBack.kinds;
-
-/** The player's moves a give-back answers as well as a plain answer, and its stage for each, by the asked kind (conversation-rules.json givesBack.answers): asked back "Why do you ask?", the asker says why. */
-const GIVES_ANSWER: Readonly<Record<string, Readonly<Record<string, string>>>> =
-  (() => {
-    const answers = {
-      ...((
-        CONVERSATION_RULES as unknown as {
-          givesBack: {
-            answers?: Record<string, Record<string, string> | string>;
-          };
-        }
-      ).givesBack.answers ?? {}),
-    };
-    delete answers.about;
-    return answers as Record<string, Record<string, string>>;
-  })();
-
 /**
  * Whether the asker last saw the person when the player says they did, so
  * their give-back would only say the player's own words again ("I saw him a
@@ -4745,32 +4638,6 @@ function sameWhen(
     spokenWhen(mine.date, core.date) === spokenWhen(seen.date, core.date)
   );
 }
-
-/** The moves that are the plain answer to a question, where it has no move named plain, by the asked kind (conversation-rules.json givesBack.plain). */
-const PLAIN_ANSWERS: Readonly<Record<string, readonly string[]>> = (() => {
-  const plain = {
-    ...((
-      CONVERSATION_RULES as unknown as {
-        givesBack: { plain?: Record<string, string[] | string> };
-      }
-    ).givesBack.plain ?? {}),
-  };
-  delete plain.about;
-  return plain as Record<string, string[]>;
-})();
-
-/** The raised kinds a give-back already told, by the asked kind (conversation-rules.json givesBack.covers). */
-const GIVES_COVER: Readonly<Record<string, readonly string[]>> = (() => {
-  const covers = {
-    ...(
-      CONVERSATION_RULES as unknown as {
-        givesBack: { covers: Record<string, string[] | string> };
-      }
-    ).givesBack.covers,
-  };
-  delete covers.about;
-  return covers as Record<string, string[]>;
-})();
 
 /**
  * What the asker of a small question gives back after the player's answer,
@@ -4898,7 +4765,7 @@ function giveBack(
       // the player's move names in the rules).
       stage: sameWhen(core, playerId, aboutId, seen, move)
         ? "same"
-        : (GIVES_ANSWER[kind]?.[move ?? ""] ?? "saw"),
+        : (giveBackStage(kind, move ?? "") ?? "saw"),
       learned: {},
     };
   }
@@ -4913,7 +4780,7 @@ function giveBack(
     if (!years || said.includes("years")) return null;
     return {
       facts: { you, years },
-      stage: GIVES_ANSWER[kind]?.[move ?? ""] ?? "years",
+      stage: giveBackStage(kind, move ?? "") ?? "years",
       learned: {},
     };
   }
@@ -4978,7 +4845,7 @@ function canGiveBack(
   if (kind !== "school") return !!back;
   return (
     !!back &&
-    !!composedLine(
+    !!composedHomeLine(
       core,
       otherId,
       `${kind}-give`,
@@ -5017,15 +4884,14 @@ function sayGiveBack(
     move,
   );
   const line = back
-    ? composedLine(
-        core,
-        otherId,
-        `${last.kind}-give`,
-        nameOnce(core, conversation, otherId, playerId, back.facts),
-        back.stage,
-        `${eventId}:give`,
-        saidParts(conversation, otherId),
-      )
+    ? giveBackLine(core, {
+        kind: last.kind,
+        stage: back.stage,
+        speakerId: otherId,
+        facts: nameOnce(core, conversation, otherId, playerId, back.facts),
+        momentKey: `${eventId}:give`,
+        saidParts: saidParts(conversation, otherId),
+      })
     : null;
   if (!back || !line) return false;
   conversation.lines.push({
@@ -5125,7 +4991,7 @@ function askSubject(
   // A small question is asked only when the asker has their own answer to
   // give back (lead, Nov 13).
   if (
-    GIVES_BACK.includes(kind) &&
+    asksGiveBack(kind) &&
     !canGiveBack(core, playerId, otherId, kind, subject)
   ) {
     conversation.used.push(subject.id);
@@ -5134,7 +5000,7 @@ function askSubject(
   const momentKey = `${playerId}:${otherId}:${core.date}:${conversation.lines.length}:${subject.id}:ask`;
   // A question the engine composes, where the subject has one (news: "What
   // do you make of {topic} closing?"), else a wording of the bank's.
-  const composedAsk = composedLine(
+  const composedAsk = composedHomeLine(
     core,
     otherId,
     `${kind}-ask`,
@@ -5255,7 +5121,7 @@ function raiseSubject(
   // give back (lead, Nov 13): a relative with neither work nor a home on
   // record is not asked about.
   if (
-    GIVES_BACK.includes(then.kind) &&
+    asksGiveBack(then.kind) &&
     !canGiveBack(core, playerId, otherId, then.kind, subject)
   )
     return false;
@@ -5280,15 +5146,13 @@ function raiseSubject(
       subject.stage ?? "default",
       subject,
     );
-  const composedRaise =
-    subject.kind === POINT
-      ? POINT
-      : // A printed story, told by its reader: what it is about and their stand.
-        subject.kind === "news" && subject.facts.story && !asksFirst
-        ? "news-ask"
-        : composedConversationBank(`${subject.kind}-say`)
-          ? `${subject.kind}-say`
-          : null;
+  const composedRaise = raiseComposedSubject({
+    kind: subject.kind,
+    pointKind: POINT,
+    hasStory: !!subject.facts.story,
+    asksFirst,
+    hasSayBank: (name) => !!composedConversationBank(name),
+  });
   // A question the talk already named is said again as "it" (questionOnce):
   // a frame that puts the name after "is" or "than" plays only as its first
   // naming ("The one I'd fight hardest is it."; lead, Nov 13).
@@ -5301,32 +5165,16 @@ function raiseSubject(
   const theyOpened = !!conversation.topics[zero]?.startsWith(`${otherId}>`);
   const composed =
     !said && composedRaise
-      ? composedLine(
+      ? composedHomeLine(
           core,
           otherId,
           composedRaise,
           named || theyOpened
-            ? {
-                ...subject.facts,
-                ...(named
-                  ? {
-                      "about-named": {
-                        text: "yes",
-                        sourceRecordIds: subject.facts.about!.sourceRecordIds,
-                      },
-                    }
-                  : {}),
-                // They raised the talk's subject themselves, so a line that
-                // invites the player to ask them is not said (Words lead).
-                ...(theyOpened
-                  ? {
-                      "they-opened": {
-                        text: "yes",
-                        sourceRecordIds: [otherId],
-                      },
-                    }
-                  : {}),
-              }
+            ? raiseFacts(subject.facts, {
+                named,
+                theyOpened,
+                speakerId: otherId,
+              })
             : subject.facts,
           subject.stage ?? "default",
           momentKey,
@@ -5496,7 +5344,7 @@ function tellable(
       !conversation.used.includes(`${otherId}>${row.id}`) &&
       !!data.otherRaises[row.kind] &&
       !!(row.kind === "here" || row.kind === "player-day"
-        ? composedLine(
+        ? composedHomeLine(
             core,
             otherId,
             `${row.kind}-say`,
@@ -5505,7 +5353,7 @@ function tellable(
             `${playerId}:${otherId}:${core.date}:${conversation.lines.length}:${row.id}:theirs`,
           )
         : row.kind === POINT
-          ? composedLine(
+          ? composedHomeLine(
               core,
               otherId,
               POINT,
@@ -5592,11 +5440,14 @@ function ownViewComesUp(
   row: Pick<Subject, "weight" | "news">,
 ): boolean {
   const question = row.news?.question;
+  // Right after an address point, the listener's own view on that very point
+  // is the first related subject (CTO, Nov 19 10:48Z on #9750).
+  const afterPoint = subjectKindOf(conversation.topics[zero] ?? "") === POINT;
   return (
     !!(row.weight ?? zero) &&
     !!question &&
     (conversation.questions ?? []).includes(question) &&
-    !(conversation.pointed ?? []).includes(question)
+    (afterPoint || !(conversation.pointed ?? []).includes(question))
   );
 }
 
@@ -5638,38 +5489,6 @@ function otherRaises(
     if (raiseSubject(core, conversation, data, subject)) return true;
   return false;
 }
-
-/**
- * What the place and the occasion open with when no recorded event leads:
- * what they share, then the player's work or home, then the day's news, the
- * President's address while it is recent (at home, where relatives don't
- * talk about work or home, the address is what the evening gives), and last
- * the quiet day itself.
- */
-const OPENING_ORDER = [
-  // A stranger says who they are first.
-  "here",
-  "shared-school",
-  "shared-work",
-  "own-work",
-  "home",
-  // A relative the listener has not met, by name, with their town or work
-  // (owner, Nov 11: "This introduces people to their world").
-  "kin",
-  "address",
-  // What the player did today, from its record, asked by someone at home.
-  "player-day",
-  // Their own day, from its record (the shift, the rent coming due),
-  // before the day itself; the player's own news first of these.
-  "player-news",
-  "government-news",
-  "rent-due",
-  "news-touch",
-  "work-done",
-  "work-day",
-  "school-missed",
-  "quiet",
-];
 
 /** The prefix of a federal policy question's id (the bill catalog's federal positions). */
 const FEDERAL_QUESTION = "us-federal-positions:";
@@ -5721,14 +5540,10 @@ const DAY_TALK = (
       figures: readonly string[];
       figureAgainDays: { value: number };
       rentDaysBefore: { value: number };
-      unusualShiftMinutes: { value: number };
-      usualWeekDays: { value: number };
       rentCoveredMonths: { value: number };
       evictionJobLostDays: { value: number };
-      backOmitsTold: readonly string[];
       /** Kinds that may still be asked about, whose telling is answered back. */
       answersBack: readonly string[];
-      toldFigures: readonly string[];
     };
   }
 ).dayTalk;
@@ -5754,25 +5569,6 @@ const SHARED_KINDS = ["shared-school", "shared-work"];
 const talkedKeyPrefix = (playerId: PersonId) => `talk:${playerId}:topic:`;
 const talkedKey = (playerId: PersonId, topic: string) =>
   `${talkedKeyPrefix(playerId)}${topic}`;
-
-/** The subjects a person tells as news of their own life; a reaction to one is never answered with small talk. */
-const NEWS_SUBJECTS: ReadonlySet<string> = new Set([
-  "job-lost",
-  "eviction",
-  "victimization",
-  "death-news",
-  "illness-news",
-  "prison-news",
-  "job-new",
-  "job-new-detail",
-  "job-new-told",
-  // A promise made to them, kept or broken, between the two of them
-  // (promise-talk.ts): told before the day's news, until it is said.
-  "promise-kept",
-  "promise-broken",
-  // A veto of a bill they sponsored, said by the sponsor (veto-talk.ts).
-  VETO_SUBJECT,
-]);
 
 /** The reply pieces that ask who is behind a story (conversation-rules.json askedWho). */
 const ASKED_WHO: ReadonlySet<string> = new Set(
@@ -5801,7 +5597,7 @@ function carryOn(
   const main = conversation.topics[zero];
   const related = main ? (data.related[subjectKindOf(main)] ?? []) : [];
   // Asked to sit a while, they bring up what they have, as a talk opens.
-  const next = options.quietly && !related.length ? OPENING_ORDER : related;
+  const next = options.quietly && !related.length ? openingOrder() : related;
   if (
     conversation.topics.length > one ||
     !otherAsks(core, conversation, data, next)
@@ -5897,7 +5693,7 @@ function mainTopic(
       storiesHeard(coreAPI(core as CoreState), holderId).some(
         (row) =>
           row.id === subject.aboutId &&
-          row.facts.recordKind === OPENING_ADDRESS_EVENT,
+          isPresidentAddress(row.facts.recordKind),
       )
     )
       return;
@@ -5979,7 +5775,7 @@ function mainTopic(
     // weighs only the book's floor and a story with a stand weighs more).
     // A talk a scene opens keeps to its occasion.
     const hard =
-      !occasion && !asks && NEWS_SUBJECTS.has(subject.kind) && weight > zero;
+      !occasion && !asks && isNewsSubject(subject.kind) && weight > zero;
     if (
       weight > zero &&
       (!best ||
@@ -6061,8 +5857,7 @@ function raiseBroughtNews(
     !!toldStory &&
     watchedTogether(core, playerId, otherId) &&
     storiesHeard(coreAPI(core), otherId).some(
-      (row) =>
-        row.id === toldStory && row.facts.recordKind === OPENING_ADDRESS_EVENT,
+      (row) => row.id === toldStory && isPresidentAddress(row.facts.recordKind),
     );
   // The speaker's own hard news (an eviction, a lost job, a death) leads
   // their talk, so the newest change they know of is not brought up ahead of
@@ -6072,7 +5867,7 @@ function raiseBroughtNews(
     !!told &&
     subjectsBetween(core, otherId, playerId, conversation.director).some(
       (row) =>
-        NEWS_SUBJECTS.has(row.kind) &&
+        isNewsSubject(row.kind) &&
         !!data.otherRaises[row.kind] &&
         !talked.has(row.id) &&
         !talked.has(`${otherId}>${row.id}`) &&
@@ -6238,68 +6033,32 @@ function openConversationNow(
     core.people.get(otherId)?.householdId === player.householdId;
   // A call opens as a call even to someone in the player's own house: the
   // person answering says hello first (Words lead, Nov 14).
-  const greeting =
-    housemate && !options.byPhone
-      ? null
-      : greetingLine(core, data, playerId, otherId, !!knows, !!options.byPhone);
-  if (greeting) {
-    // The hello is its own short turn, as people say it ("Hi." then "Back
-    // again?"): a composed greeting's opener is said first, the rest after.
-    const parts = greeting.wording?.parts ?? [];
-    const split =
-      parts.length > one && parts[zero]!.includes(".greet-open-")
-        ? /^(?<hello>.*?[.!?]) (?<rest>.+)$/s.exec(greeting.text)?.groups
-        : undefined;
-    const said =
-      split?.hello && split.rest && greeting.wording
-        ? [
-            {
-              ...greeting,
-              text: split.hello,
-              wording: {
-                ...greeting.wording,
-                parts: [parts[zero]!],
-                facts: [],
-              },
-            },
-            {
-              ...greeting,
-              text: split.rest,
-              wording: { ...greeting.wording, parts: parts.slice(one) },
-            },
-          ]
-        : [greeting];
-    // On a call the other person answers, the player says who it is, and the
-    // other person goes on: the player's own words, from the same facts.
-    const self =
-      options.byPhone && said.length > one
-        ? composedLine(
-            core,
-            playerId,
-            GREET_AND_PART.phoneSelf,
-            phoneFacts(core, playerId, otherId),
-            "default",
-            `${playerId}:${otherId}:${core.date}:greet-self`,
-          )
-        : null;
-    said.forEach((line, at) => {
+  const greeting = greetsFirst({
+    housemates: housemate,
+    byPhone: !!options.byPhone,
+  })
+    ? greetingLine(core, data, playerId, otherId, !!knows, !!options.byPhone)
+    : null;
+  if (greeting)
+    for (const turn of greetingTurns(greeting, {
+      byPhone: !!options.byPhone,
+      self: () =>
+        composedHomeLine(
+          core,
+          playerId,
+          GREET_AND_PART.phoneSelf,
+          phoneFacts(core, playerId, otherId),
+          "default",
+          `${playerId}:${otherId}:${core.date}:greet-self`,
+        ),
+    }))
       conversation.lines.push({
-        speakerId: otherId,
+        speakerId: turn.who === "other" ? otherId : playerId,
         subjectId: `greet:${otherId}`,
         kind: "greet",
         act: "tell",
-        ...line,
+        ...turn.line,
       });
-      if (at === zero && self)
-        conversation.lines.push({
-          speakerId: playerId,
-          subjectId: `greet:${otherId}`,
-          kind: "greet",
-          act: "tell",
-          ...self,
-        });
-    });
-  }
   // At home, a scene with the household's hard news opens by asking for the player's attention
   // ("We need to talk.") instead of a greeting (owner, Oct 14, 2026, night: a
   // mother asking the player to sit down).
@@ -6326,7 +6085,7 @@ function openConversationNow(
       conversation,
     ).some(
       (subject) =>
-        NEWS_SUBJECTS.has(subject.kind) &&
+        isNewsSubject(subject.kind) &&
         subject.id === `${subject.kind}:${occasion!.causeId}` &&
         !!data.otherRaises[subject.kind],
     );
@@ -6364,15 +6123,17 @@ function openConversationNow(
       conversation.used.push(key.slice(HEARD_SUBJECT.length));
   // Small talk is kept a week, and a day's own subject (a shift) a few days,
   // not for ever: past its wait it may come back with the day's new facts.
-  for (const [key, fact] of core.knowledgeByPerson.get(otherId) ?? []) {
-    if (!key.startsWith(talkedKeyPrefix(playerId))) continue;
-    const wait = againAfterDays(fact.value);
-    if (
-      wait === undefined ||
-      daysBetween(makeIsoDate(fact.learnedAt), makeIsoDate(core.date)) < wait
-    )
-      conversation.used.push(fact.value);
-  }
+  conversation.used.push(
+    ...topicsStillHeld(
+      [...(core.knowledgeByPerson.get(otherId) ?? [])]
+        .filter(([key]) => key.startsWith(talkedKeyPrefix(playerId)))
+        .map(([, fact]) => ({ value: fact.value, learnedAt: fact.learnedAt })),
+      {
+        waitOf: againAfterDays,
+        daysSince: (at) => daysBetween(makeIsoDate(at), makeIsoDate(core.date)),
+      },
+    ),
+  );
   const main = raisedBrought ? null : mainTopic(core, conversation, data);
   const open = (topic: { subject: Subject; asks: boolean }) =>
     topic.asks
@@ -6381,21 +6142,41 @@ function openConversationNow(
   // The leading subject first; when it cannot be said (no wording fits its
   // facts), where they stand, if they would say it, rather than nothing.
   const opened = raisedBrought || (main ? open(main) : false);
+  // A printed story the talk opened on is told to the player as news said, as the newest change is
+  // (the story's own record, no blame). A room only looked at tells nothing.
+  if (
+    opened &&
+    main &&
+    !raisedBrought &&
+    !conversation.look &&
+    main.subject.kind === "news" &&
+    main.subject.id.startsWith("news:")
+  ) {
+    const said = conversation.lines.some(
+      (line) =>
+        line.speakerId === otherId && line.subjectId.endsWith(main.subject.id),
+    );
+    const toldEventId = said
+      ? tellStorySaid(
+          core as CoreState,
+          otherId,
+          playerId,
+          main.subject.id.slice("news:".length),
+        )
+      : null;
+    if (toldEventId) conversation.recorded.push(toldEventId);
+  }
   // A scene's talk keeps to its occasion: if nothing can be said about it,
   // the talk doesn't turn to small talk instead.
   if (
     !opened &&
-    (occasion || !otherAsks(core, conversation, data, OPENING_ORDER))
+    (occasion || !otherAsks(core, conversation, data, openingOrder()))
   ) {
     // Hello and goodbye with nothing between is not a talk (owner, Oct 24:
     // "that should be going to the hi, have a good day. That makes no
     // sense."): with nothing on record to say, nothing is said.
     // The same for a hard-news opener with nothing after it.
-    if (
-      conversation.lines.every(
-        (line) => line.kind === "greet" || line.kind === "family-open",
-      )
-    ) {
+    if (talkSaidNothing(conversation.lines.map((line) => line.kind))) {
       conversation.lines = [];
       conversation.choices = [];
       conversation.lies = [];
@@ -6406,82 +6187,17 @@ function openConversationNow(
   return conversation;
 }
 
-/**
- * What the player already heard today from anyone in the household (the
- * telling's "said today"): the wording pieces, kept as the player's own
- * knowledge, one key per piece, learned on the day. A wording heard today is
- * not picked again that day, so two housemates never give the same sentence
- * (owner, Nov 12: "basically saying the same thing").
- */
-const HEARD_PREFIX = "talk:heard:";
 /** The rows that pass, or all of them when none does. */
 function fresher<T>(rows: readonly T[], keep: (row: T) => boolean): T[] {
   const kept = rows.filter(keep);
   return kept.length ? kept : [...rows];
 }
 
-/** A town or state figure told today. */
-const HEARD_FIGURE = "figure:";
-/** A policy question named today, by anyone in the house. */
-const HEARD_QUESTION = "question:";
-/** Lines that tell a stand without asking, whose replies are still the rules' own (`answersTo`). */
-const STANDS_TOLD: ReadonlySet<string> = new Set(["news-ask-core"]);
 /** A state whose bare name means the federal capital in speech (shared with the composed checks). */
 const PLACE_SAID_ONLY_AS: Readonly<Record<string, string>> =
   composedChecksData.placeSaidOnlyAs.names;
 /** How people say the federal government: by its capital, or plainly where that name is the state's. */
 const FEDERAL_WORDS = saidAsData.federal;
-/** A subject heard today, kept beside the pieces: news one housemate told is not told again by the next. */
-const HEARD_SUBJECT = "subject:";
-let heardNow: ReadonlySet<string> = new Set();
-/** A piece heard from one speaker, kept beside the piece itself: each speaker's own wordings come round least recently used. */
-const HEARD_BY = "by:";
-/** Every piece the player has heard at home, with the day it was last heard and from whom (when kept). */
-let heardRows: readonly { key: string; at: string; by?: string }[] = [];
-
-/** The pieces the player heard, with the day each was last heard (the record keeps the last day) and the speaker, oldest first. */
-function heardByDay(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-): { key: string; at: string; by?: string }[] {
-  const rows: { key: string; at: string; by?: string }[] = [];
-  for (const [key, fact] of core.knowledgeByPerson.get(playerId) ?? []) {
-    if (!key.startsWith(HEARD_PREFIX)) continue;
-    const rest = key.slice(HEARD_PREFIX.length);
-    const by = rest.startsWith(HEARD_BY)
-      ? /^by:(?<speaker>[^:]+):(?<piece>.+)$/.exec(rest)?.groups
-      : undefined;
-    rows.push(
-      by?.speaker && by.piece
-        ? { key: by.piece, at: fact.learnedAt, by: by.speaker }
-        : { key: rest, at: fact.learnedAt },
-    );
-  }
-  return rows.sort((a, b) => a.at.localeCompare(b.at));
-}
-
-/**
- * The pieces heard, oldest first, for one speaker: what the house said, then
- * what this speaker said, so a wording this speaker used comes back last and
- * one they used longest ago first (least recently used, no dice).
- */
-function heardOrderFor(speakerId: PersonId): string[] {
-  return [
-    ...heardRows.filter((row) => !row.by).map((row) => row.key),
-    ...heardRows.filter((row) => row.by === speakerId).map((row) => row.key),
-  ];
-}
-
-function heardToday(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-): Set<string> {
-  const out = new Set<string>();
-  for (const [key, fact] of core.knowledgeByPerson.get(playerId) ?? [])
-    if (key.startsWith(HEARD_PREFIX) && fact.learnedAt === core.date)
-      out.add(key.slice(HEARD_PREFIX.length));
-  return out;
-}
 
 /**
  * Keeps every piece the other person said in this talk as heard today by the
@@ -6531,19 +6247,6 @@ export function noteHeard(core: CoreState, conversation: Conversation): void {
         sourceId: `conversation:${conversation.playerId}:${conversation.otherId}:${core.date}`,
         access: "perceived",
       });
-}
-
-/**
- * Keeps a piece as heard now. The player's record holds its pieces in the
- * order last heard, so a piece heard again moves after the rest: the least
- * recently used wording is read from that order (`heardToday`,
- * `heardByDay`), and a piece kept where it was first heard would be the
- * "oldest" every time once a day had heard them all (conversation.test,
- * Jackson Center, Ohio: one hello, "Hey.", in nearly every greeting).
- */
-function hear(core: CoreState, playerId: PersonId, fact: KnownFact): void {
-  core.knowledgeByPerson.get(playerId)?.delete(fact.key);
-  coreAPI(core).observe(playerId, fact);
 }
 
 /** The speaker's own figures a line said, as heard keys: their hourly pay, from their job record. */
@@ -6613,24 +6316,6 @@ export function noteSceneHeard(
       sourceId: `scene:${momentId}:${core.date}`,
       access: "perceived",
     });
-}
-
-/** Runs a step of the talk with what the player heard today held back from the picks. */
-function withHeard<T>(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-  run: () => T,
-): T {
-  const before = heardNow;
-  const order = heardRows;
-  heardNow = heardToday(core, playerId);
-  heardRows = heardByDay(core, playerId);
-  try {
-    return run();
-  } finally {
-    heardNow = before;
-    heardRows = order;
-  }
 }
 
 /**
@@ -6935,7 +6620,7 @@ function lieClaims(
     const nearby = [...(core.peopleByPlace.get(player.placeId) ?? [])]
       .map((id) => jobOf(core, core.people.get(id)!)?.org)
       // The market's stand-in for work out of town is no employer to claim.
-      .filter((org) => org && org.id !== own.value && !org.outsideFlow);
+      .filter((org) => org && org.id !== own.value && !isOutsideMarket(org));
     const other = nearby.sort((a, b) =>
       stableHash(`${key}:${a!.id}`).localeCompare(
         stableHash(`${key}:${b!.id}`),
@@ -7075,15 +6760,55 @@ function offerChoicesOrClose(
     endConversation(core, conversation, data);
 }
 
-function offerChoices(
+/**
+ * What the replies to a line are drawn from: the facts they are worded with,
+ * the moves the bank has for the line, the subjects between the two that a
+ * reply may turn to, and what the replies already offered have taken.
+ */
+interface Menu {
+  core: Readonly<CoreState>;
+  conversation: Conversation;
+  data: ConversationData;
+  last: LastLine;
+  facts: Facts;
+  stage: string;
+  turn: number;
+  between: readonly Subject[];
+  /** The subjects an earlier reply on this menu already raises. */
+  taken: Set<string>;
+  /** The texts and pieces already offered, on any pass. */
+  seen: Set<string>;
+  /** A question was put to the player: it is answered before anything is asked back. */
+  putQuestion: boolean;
+  /** The question's own move, from the bank piece that asked it. */
+  askedMove: string | undefined;
+  /** The replies the rules name as answering that question. */
+  fitting: readonly string[] | undefined;
+  /** The subject a reply that raises one turns to, if any is left. */
+  target: (raises: string) => Subject | undefined;
+  /** One choice per move, worded from every mined wording of it. */
+  groups: Map<string, MenuGroup>;
+  answerBank: string;
+}
+
+type MenuGroup = { key: string; raises?: string; from?: WordingPick["from"] };
+
+/** One reply as the engine's reply step takes it: its words, and the choice it offers. */
+type Offered = {
+  text: string;
+  parts: readonly string[];
+  subject: Subject | undefined;
+  choice: ConversationChoice;
+};
+
+/** What the replies to the line before them are drawn from. */
+function menuFor(
   core: Readonly<CoreState>,
   conversation: Conversation,
   data: ConversationData,
-): void {
+): Menu {
   const { playerId, otherId } = conversation;
   const last = conversation.last!;
-  conversation.choices = [];
-  conversation.lies = [];
   const own = playerFacts(
     core,
     playerId,
@@ -7103,7 +6828,7 @@ function offerChoices(
     // News of their own life: each fact the telling just said is marked
     // `told-<fact>`, so a reply that would ask it again ("How?" after "It
     // was a car crash.") is held back (`excludesFacts`; W1's strict review).
-    ...(DAY_TALK.backOmitsTold.includes(last.kind)
+    ...(answerLeavesOutTold(last.kind)
       ? Object.fromEntries(
           (conversation.lines.at(-one)?.wording?.facts ?? []).map((key) => [
             `told-${key}`,
@@ -7119,20 +6844,7 @@ function offerChoices(
     // Their workplace once it has been named, as people say it: "there"
     // (round 11, rule 74: never "worked at work?").
     there: { text: "there", sourceRecordIds: [otherId] },
-    // News of their own life: each fact the telling just said is marked
-    // `told-<fact>`, so a reply that would ask it again ("How?" after "It
-    // was a car crash.") is held back (`excludesFacts`; W1's strict review).
-    ...(DAY_TALK.backOmitsTold.includes(last.kind)
-      ? Object.fromEntries(
-          (conversation.lines.at(-one)?.wording?.facts ?? []).map((key) => [
-            `told-${key}`,
-            { text: "yes", sourceRecordIds: [otherId] },
-          ]),
-        )
-      : {}),
   };
-  const stage = own.stage ?? last.stage;
-  const turn = conversation.lines.length;
   const between = subjectsBetween(
     core,
     playerId,
@@ -7152,171 +6864,207 @@ function offerChoices(
   // A question put to the player is answered before anything is asked back
   // (owner, Oct 29): no reply to it opens with a question of its own.
   const said = conversation.lines.at(-one);
-  const putQuestion = !!said && asksQuestion(said);
-  // The question's own move, from the bank piece that asked it, and the
-  // replies that answer it, where the rules name them.
   const askedMove = said?.wording?.parts.at(-one)?.split(".")[one];
-  const fitting = askedMove ? data.answersTo?.[askedMove] : undefined;
   // A reply's second move follows from its first (owner, batch 6): turning
   // the same question back ("I'm from here. And you?"), or asking about their
   // work after naming yours. Never an unrelated subject tacked on.
   const follows = data.follows[last.kind.replace(/-new$/, "")] ?? [];
-  const target = (raises: string): Subject | undefined => {
-    if (!follows.includes(raises)) return undefined;
-    if (raises === last.subject.kind) return last.subject;
-    return unused.find((row) => row.kind === raises && !taken.has(row.id));
-  };
-  // One choice per move, worded from every mined wording of it.
-  type Group = { key: string; raises?: string; from?: WordingPick["from"] };
   // To a promise brought up, only the answers its kind and the player's
   // traits offer (promise-talk.ts promiseAnswers).
   const promise = promiseOfRaised(last.subject);
   const promised = promise && promiseAnswers(core, promise, playerId);
-  const groups = new Map<string, Group>(
-    conversationMoves(last.kind, "answers", data)
-      .filter((move) => !promised || promised.includes(move.key))
-      .map((move) => [move.key, move]),
+  return {
+    core,
+    conversation,
+    data,
+    last,
+    facts,
+    stage: own.stage ?? last.stage,
+    turn: conversation.lines.length,
+    between,
+    taken,
+    seen: new Set<string>(),
+    putQuestion: !!said && asksQuestion(said),
+    askedMove,
+    fitting: askedMove ? data.answersTo?.[askedMove] : undefined,
+    target: (raises) =>
+      replyTarget({ raises, follows, last: last.subject, unused, taken }),
+    groups: new Map<string, MenuGroup>(
+      conversationMoves(last.kind, "answers", data)
+        .filter((move) => !promised || promised.includes(move.key))
+        .map((move) => [move.key, move]),
+    ),
+    answerBank: `conversation:${last.kind}:answers`,
+  };
+}
+
+/** One reply for a move, said with the bank's wording of the move. */
+function answerWith(
+  menu: Menu,
+  group: MenuGroup,
+  momentKey: string,
+  statementsOnly = false,
+) {
+  const { core, data, conversation, last, facts, stage, turn } = menu;
+  return worded(
+    core,
+    data,
+    conversation.playerId,
+    last.kind,
+    "answers",
+    {
+      keys: [group.key],
+      ...(group.from ? { from: group.from } : {}),
+      ...(statementsOnly ? { statementsOnly } : {}),
+    },
+    facts,
+    `${conversation.playerId}:${conversation.otherId}:${turn}:${momentKey}`,
+    stage,
+    last.subject,
   );
-  const seen = new Set<string>();
-  const answerBank = `conversation:${last.kind}:answers`;
-  const answerWith = (
-    group: Group,
-    momentKey: string,
-    statementsOnly = false,
-  ) =>
-    worded(
-      core,
-      data,
-      playerId,
-      last.kind,
-      "answers",
-      {
-        keys: [group.key],
-        ...(group.from ? { from: group.from } : {}),
-        ...(statementsOnly ? { statementsOnly } : {}),
-      },
-      facts,
-      `${playerId}:${otherId}:${turn}:${momentKey}`,
-      stage,
-      last.subject,
-    );
-  const add = (
-    choiceKey: string,
-    group: Group,
-    raised?: Subject,
-    bank = answerBank,
-    // A further wording of the same move (when a first one said what another did).
-    again = "",
-    statementsOnly = false,
-  ): void => {
-    // Each raised subject has its own moment, so brief answers vary.
-    const answer = answerWith(
-      group,
-      raised ? `${choiceKey}:${raised.id}${again}` : `${choiceKey}${again}`,
-      statementsOnly,
-    );
-    if (!answer) return;
-    let head: Said = answer;
-    let tail: Said | null = null;
-    if (answer.afterPlain) {
-      // The plain answer: the move named plain, or the one the rules name
-      // for the question (asked about someone both know: when the player saw
-      // them, or that they have not).
-      const plain = [...(PLAIN_ANSWERS[last.kind] ?? []), "plain"]
-        .map((key) => groups.get(key) && answerWith(groups.get(key)!, key))
-        .find(Boolean);
-      if (plain && !plain.asks) {
-        head = plain;
-        tail = answer;
-      }
-    }
-    // The replies the rules name for a line's move are its only replies:
-    // after a question, and after news told with the teller's stand, which
-    // is answered by agreeing, disagreeing or asking why, never a bare
-    // "Wow." or "Really?" (owner, Nov 12: "the just non-replies").
-    if (
-      (putQuestion || STANDS_TOLD.has(askedMove ?? "")) &&
-      fitting &&
-      !fitting.includes(choiceKey)
-    )
-      return;
-    // Never asked what the talk already said, by either of them: a question
-    // whose answer is in an earlier line (its record cited and its words
-    // said) is not offered ("McKenzie's Kitchen for me, 18 years now." then
-    // "How long have you worked there?"; item
-    // words-everyday-talk-asks-the-same-question).
-    if (
-      raised &&
-      alreadyAnswered(
-        conversation,
-        replyFacts(core, otherId, raised)?.facts ?? {},
-      )
-    )
-      return;
-    // A question the other person has no answer to on record is not offered
-    // (a pressed question is always answered).
-    if (raised && raised !== last.subject && !replyFacts(core, otherId, raised))
-      return;
-    // Turning the question back asks it; nothing more is said.
-    if (raised === last.subject && !answer.asks) return;
-    // A move that turns the question back says nothing without its subject.
-    if (!raised && group.raises && answer.asks) return;
-    if (raised && raised !== last.subject) {
-      const line = words(
-        core,
-        data,
-        playerId,
-        raised.kind,
-        "raise",
-        ALL,
-        raised.facts,
-        `${playerId}:${otherId}:${turn}:${raised.id}:raise`,
-        "default",
-        raised,
-      );
-      if (!line) return;
-      // A turned-back question ("And you?") already asks; it carries no second line.
-      if (!answer.asks) tail = line;
-    }
-    // A reply that ends on a question is offered only where the other person
-    // can answer it (owner, Oct 29: "Did you see the President's address?"
-    // answered "Oh, okay. What about you?"): it raises a subject they have,
-    // asks them to tell more, or makes a move the talk answers (a request, a
-    // plea to be left alone, a reaction). Else a wording that asks nothing
-    // stands in, or the reply is not offered.
-    const asksLast = tail ? asksQuestion(tail) : answer.asks;
-    const heard =
-      NEWS_SUBJECTS.has(last.subject.kind) ||
-      // What say() reads: the raised subject between them, and the other
-      // person's own words for it.
-      (!!raised &&
-        between.some((row) => row.id === raised.id) &&
-        !!replyFacts(core, otherId, raised)) ||
-      !!data.tells?.[last.kind]?.[choiceKey] ||
-      // Every reply to the address's point is answered, in composed words,
-      // and so is asking someone why they stand where they do.
-      (last.kind === POINT && pointAnswerable(last.facts, choiceKey)) ||
-      (last.kind === "own-view" && choiceKey === OWN_VIEW_WHY) ||
-      // A day's own subject answers every reply, in composed words.
-      dayBack(last.kind) ||
-      // A question turned back the asker's give-back answers ("Why do you
-      // ask?" "Just wondering. I saw her last week.").
-      !!GIVES_ANSWER[last.kind]?.[choiceKey] ||
-      REPLY_MOVES.answerable.includes(replyMoveOf(last.kind, choiceKey));
-    // A slot that opens a sentence is said with a capital, as every line is.
-    const text = sentenceStarts(joinedReply(head, tail));
-    const opensAsking = asksQuestion({
-      text: text.match(/^[^.?!]*[.?!]/)?.[zero] ?? text,
-    });
-    if ((asksLast && !heard) || (putQuestion && opensAsking)) {
-      if (!statementsOnly && !raised)
-        add(choiceKey, group, raised, bank, again, true);
-      return;
-    }
-    if (seen.has(text)) return;
-    seen.add(text);
-    if (raised) taken.add(raised.id);
-    conversation.choices.push({
+}
+
+/**
+ * One reply for a move, worded from the bank: what it is made of, the choice
+ * it offers, or null where it is not offered. The engine's reply step takes
+ * it from there (dedupe, the order, what a taken subject leaves).
+ */
+function wordChoice(
+  menu: Menu,
+  choiceKey: string,
+  group: MenuGroup,
+  raised?: Subject,
+  bank = menu.answerBank,
+  // A further wording of the same move (when a first one said what another did).
+  again = "",
+  statementsOnly = false,
+): Offered | null {
+  const {
+    core,
+    data,
+    conversation,
+    last,
+    stage,
+    turn,
+    between,
+    putQuestion,
+    askedMove,
+    fitting,
+    groups,
+  } = menu;
+  const { playerId, otherId } = conversation;
+  // Each raised subject has its own moment, so brief answers vary.
+  const answer = answerWith(
+    menu,
+    group,
+    raised ? `${choiceKey}:${raised.id}${again}` : `${choiceKey}${again}`,
+    statementsOnly,
+  );
+  if (!answer) return null;
+  // The replies the rules name for a line's move are its only replies:
+  // after a question, and after news told with the teller's stand, which
+  // is answered by agreeing, disagreeing or asking why, never a bare
+  // "Wow." or "Really?" (owner, Nov 12: "the just non-replies").
+  if (!replyAnswersAsk({ putQuestion, askedMove, fitting, choiceKey }))
+    return null;
+  // What the reply raises is only offered where it has something to say
+  // (the engine's rule).
+  const theirs = raised ? replyFacts(core, otherId, raised) : undefined;
+  if (
+    !replyHasMatter({
+      raised: !raised
+        ? "none"
+        : raised === last.subject
+          ? "turned-back"
+          : "other",
+      alreadyAnswered:
+        !!raised && alreadyAnswered(conversation, theirs?.facts ?? {}),
+      otherHasAnswer: !!theirs,
+      asks: answer.asks,
+      raisesAsMove: !!group.raises,
+    })
+  )
+    return null;
+  // What the reply is made of: the answer, the plain answer it is said
+  // after (the move named plain, or the one the rules name for the
+  // question: asked about someone both know, when the player saw them, or
+  // that they have not), and the line that raises another subject.
+  const plain = answer.afterPlain
+    ? ([...plainAnswersOf(last.kind), "plain"]
+        .map(
+          (key) => groups.get(key) && answerWith(menu, groups.get(key)!, key),
+        )
+        .find(Boolean) ?? null)
+    : null;
+  const raisedLine =
+    raised && raised !== last.subject
+      ? words(
+          core,
+          data,
+          playerId,
+          raised.kind,
+          "raise",
+          ALL,
+          raised.facts,
+          `${playerId}:${otherId}:${turn}:${raised.id}:raise`,
+          "default",
+          raised,
+        )
+      : undefined;
+  const shaped = shapeReply<WordedLine, Said>({
+    answer,
+    afterPlain: answer.afterPlain,
+    plain,
+    ...(raisedLine !== undefined ? { raised: { line: raisedLine } } : {}),
+  });
+  if (!shaped) return null;
+  const { head, tail } = shaped;
+  // A reply that ends on a question is offered only where the other person
+  // can answer it (owner, Oct 29: "Did you see the President's address?"
+  // answered "Oh, okay. What about you?"): it raises a subject they have,
+  // asks them to tell more, or makes a move the talk answers (a request, a
+  // plea to be left alone, a reaction). Else a wording that asks nothing
+  // stands in, or the reply is not offered.
+  const asksLast = tail ? asksQuestion(tail) : answer.asks;
+  const answerable =
+    isNewsSubject(last.subject.kind) ||
+    // What say() reads: the raised subject between them, and the other
+    // person's own words for it.
+    (!!raised &&
+      between.some((row) => row.id === raised.id) &&
+      !!replyFacts(core, otherId, raised)) ||
+    !!data.tells?.[last.kind]?.[choiceKey] ||
+    // Every reply to the address's point is answered, in composed words,
+    // and so is asking someone why they stand where they do.
+    (last.kind === POINT && pointAnswerable(last.facts, choiceKey)) ||
+    (last.kind === "own-view" && ownViewWhy(choiceKey)) ||
+    // A day's own subject answers every reply, in composed words.
+    dayBack(last.kind) ||
+    // A question turned back the asker's give-back answers ("Why do you
+    // ask?" "Just wondering. I saw her last week.").
+    !!giveBackStage(last.kind, choiceKey) ||
+    replyMoveAnswerable(replyMoveOf(last.kind, choiceKey));
+  // A slot that opens a sentence is said with a capital, as every line is.
+  const text = sentenceStarts(joinedReply(head, tail));
+  const opensAsking = asksQuestion({
+    text: text.match(/^[^.?!]*[.?!]/)?.[zero] ?? text,
+  });
+  const verdict = replyVerdict({
+    asksLast,
+    answerable,
+    putQuestion,
+    opensAsking,
+    statementsOnly,
+    raisesSubject: !!raised,
+  });
+  if (verdict === "retry-as-statement")
+    return wordChoice(menu, choiceKey, group, raised, bank, again, true);
+  if (verdict !== "offer") return null;
+  return {
+    text,
+    parts: head.wording.parts,
+    subject: raised,
+    choice: {
       key: `${turn}:${choiceKey}${raised ? `:${raised.id}` : ""}${again}`,
       move: choiceKey,
       text,
@@ -7343,194 +7091,142 @@ function offerChoices(
             },
           }
         : {}),
-    });
+    },
   };
-  // Every reply the bank words for this line: each move said plainly, and
-  // carried on to the subject it leads to, and each way of taking it in
-  // ("Okay.", "Right."). What the player already told is not offered again.
+}
+
+/**
+ * The replies a pass offers: the engine's reply step takes what a candidate
+ * words; a line offered already, on any pass, is not offered again, and the
+ * subject a reply took is not taken by the next.
+ */
+function offerSome<C extends { choiceKey: string }>(
+  menu: Menu,
+  candidates: Iterable<C>,
+  word: (next: C) => Offered | null,
+): void {
+  for (const reply of replyStep({
+    candidates,
+    limit: Infinity,
+    word,
+    seen: menu.seen,
+    onOffered: (line) => {
+      if (line.subject) menu.taken.add(line.subject.id);
+    },
+  })) {
+    menu.seen.add(reply.text);
+    if (reply.parts[zero]) menu.seen.add(reply.parts[zero]!);
+    menu.conversation.choices.push(reply.choice);
+  }
+}
+
+/**
+ * Every reply the bank words for this line: each move said plainly, and
+ * carried on to the subject it leads to (a pass, then up to three more in
+ * other wordings while the menu is short). What the player already told is not
+ * offered again.
+ */
+function offerWorded(menu: Menu): void {
+  const { core, data, conversation, last } = menu;
+  const { playerId } = conversation;
   const told = OWN_OF[last.kind];
   const wanted = DEFAULT_DIRECTOR_DATA.parameters.directorChoicesPerTurn!.value;
-  const offer = (again: string) => {
-    for (const [choiceKey, group] of groups) {
-      if (
-        choiceKey === "own" &&
-        told &&
-        conversation.used.includes(`${told}:${playerId}`)
-      )
-        continue;
-      // Asking for more ("What happened?") only when the other person has it
-      // on record and in words; a question nobody can answer is not offered.
-      if (
-        data.tells?.[last.kind]?.[choiceKey] &&
-        !tellable(core, conversation, data, data.tells[last.kind]![choiceKey]!)
-      )
-        continue;
-      const raises = group.raises;
-      const subject = raises ? target(raises) : undefined;
-      if (subject && !again) add(choiceKey, group, subject);
-      add(choiceKey, group, undefined, answerBank, again);
-    }
-  };
-  offer("");
-  // Four replies that each answer the line: where a move's wordings collided
-  // ("Of course." said twice), another wording of a move stands in for it,
-  // never an acknowledgment.
-  for (
-    let again = one;
-    again <= P.two + one && conversation.choices.length < wanted;
-    again += one
-  )
-    offer(`:more${again}`);
-  // "Okay." and "All right." take in a statement; they are not an answer to a
-  // question ("How's Keanu?"), and each reply moves the talk.
+  fillMenu({
+    wanted,
+    count: () => conversation.choices.length,
+    offerPass: (again) =>
+      offerSome(
+        menu,
+        replyCandidates(
+          menu.groups,
+          again,
+          (choiceKey) =>
+            replyAvailable({
+              choiceKey,
+              alreadyTold:
+                !!told && conversation.used.includes(`${told}:${playerId}`),
+              tellKind: data.tells?.[last.kind]?.[choiceKey],
+              tellable: (kind) => !!tellable(core, conversation, data, kind),
+            }),
+          menu.target,
+        ),
+        (next) =>
+          wordChoice(
+            menu,
+            next.choiceKey,
+            next.group,
+            next.subject,
+            menu.answerBank,
+            again,
+          ),
+      ),
+  });
+}
+
+/**
+ * Each way of taking a statement in ("Okay.", "Right."): not an answer to a
+ * question ("How's Keanu?"), and each reply moves the talk. A bare "Okay."
+ * never answers bad news either, nor the address's point: each reply there is
+ * a move about what was said.
+ */
+function offerTakingIn(menu: Menu): void {
+  const { data, conversation, last } = menu;
   const question = conversation.lines.at(-one);
-  // A bare "Okay." never answers bad news either: it does not continue the talk.
-  // Nor the address's point: each reply there is a move about what was said.
   if (
-    question?.act !== "ask" &&
-    !(question && asksQuestion(question)) &&
-    !NEWS_SUBJECTS.has(last.subject.kind) &&
-    last.kind !== POINT
-  ) {
-    for (const move of conversationMoves("ack", "reply", data))
-      add(
-        `ack:${move.key}`,
-        { ...move, from: { subject: "ack", part: "reply" } },
+    question?.act === "ask" ||
+    (question && asksQuestion(question)) ||
+    isNewsSubject(last.subject.kind) ||
+    last.kind === POINT
+  )
+    return;
+  offerSome(
+    menu,
+    conversationMoves("ack", "reply", data).map((move) => ({
+      choiceKey: `ack:${move.key}`,
+      group: { ...move, from: { subject: "ack", part: "reply" } } as MenuGroup,
+    })),
+    (next) =>
+      wordChoice(
+        menu,
+        next.choiceKey,
+        next.group,
         undefined,
         "conversation:ack:reply",
-      );
-  }
+      ),
+  );
+}
+
+function offerChoices(
+  core: Readonly<CoreState>,
+  conversation: Conversation,
+  data: ConversationData,
+): void {
+  const { playerId, otherId } = conversation;
+  conversation.choices = [];
+  conversation.lies = [];
+  const menu = menuFor(core, conversation, data);
+  const { last, facts, turn } = menu;
+  offerWorded(menu);
+  offerTakingIn(menu);
   // The other person's last line, by the move it made: a question asks.
   const before = conversation.lines.at(-one);
-  conversation.choices = rankChoices(core, playerId, conversation.choices, {
+  conversation.choices = shapeMenu(core, playerId, conversation.choices, {
     kind: last.kind,
     ...(before ? { previous: asksQuestion(before) ? "ask" : before.act } : {}),
     table: data.calibration ?? CALIBRATION,
+    namesOnceKinds: data.namesOnce?.kinds,
+    facts,
   });
-  // One screen names a thing once (lead, Nov 11): of the replies that would
-  // say the same record's words, one stays: a reply that carries the talk on
-  // (turns the question back, asks more) before one that only answers, then
-  // by rank.
-  if (data.namesOnce?.kinds.includes(last.kind)) {
-    const named = new Set<string>();
-    const kept = new Set<ConversationChoice>();
-    const ranked = conversation.choices;
-    for (const choice of [
-      ...ranked.filter((row) => row.raises),
-      ...ranked.filter((row) => !row.raises),
-    ]) {
-      const said = (choice.wording?.facts ?? [])
-        .map((key) => facts[key]?.text)
-        .filter((text): text is string => !!text);
-      if (said.some((text) => named.has(text))) continue;
-      for (const text of said) named.add(text);
-      kept.add(choice);
-    }
-    conversation.choices = ranked.filter((row) => kept.has(row));
-  }
-  // A stand is answered by agreeing, disagreeing or asking why (owner, Nov
-  // 12: "Good to know." is not a reply to a stand).
-  if (last.kind === "own-view")
-    conversation.choices = conversation.choices.filter(
-      (row) => OWN_VIEW_TAKES.includes(row.move) || row.move === OWN_VIEW_WHY,
-    );
-  // A reply that only takes the line in ("Oh, I see.", "Alright.") says
-  // nothing and gets nothing back: it is not offered (owner, Nov 12: "the
-  // just non-replies"). With nothing else to say, the talk ends on their line.
-  conversation.choices = conversation.choices.filter(
-    (row) => replyMoveOf(last.kind, row.move) !== "note",
-  );
   // The scales: a question about the player's own record they could deny.
   const asked = conversation.lines.at(-one);
   if (
-    last.subject.own &&
-    asked?.speakerId === otherId &&
-    asked.act === "ask" &&
-    !knowsTruth(core, otherId, playerId, last.subject.own)
+    scalesShow({
+      ownRecordAsked: !!last.subject.own,
+      askedByOther: asked?.speakerId === otherId && asked.act === "ask",
+      knowsTruth: () => knowsTruth(core, otherId, playerId, last.subject.own!),
+    })
   )
     conversation.lies = lieChoices(core, conversation, data, turn, facts);
-}
-
-/**
- * How far the player's replies reach: above zero for someone who carries a
- * talk on, below it for someone who keeps it short. The trait engine decides
- * it (`conversation.reply-reach`); the calibration table reaches each reply's
- * wording through its voice (`words`), so the same traits are not counted
- * twice. The sitting orders its answers by it too.
- */
-function replyReach(core: Readonly<CoreState>, playerId: PersonId): number {
-  const player = core.people.get(playerId);
-  return player
-    ? decisionLean(
-        core,
-        player,
-        "conversation.reply-reach",
-        "carry-on",
-        "keep-short",
-      )
-    : zero;
-}
-
-/**
- * The four replies a turn offers, ranked by the player's traits: someone who carries talk on sees
- * the replies that raise or ask first, someone who keeps it short sees plain
- * answers and acknowledgments first. Each is a different move: a second
- * wording of a move offered is never one of them. "Say nothing" is a control beside them
- * (`sayNothing`), never one of the four.
- */
-function rankChoices(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-  pool: readonly ConversationChoice[],
-  after: { kind: string; previous?: string; table: CalibrationTable },
-): ConversationChoice[] {
-  // The owner's grade of each reply's move after the other person's line
-  // (`movePairs`, "ask>note"): a pair graded unnatural is offered after the
-  // ones that read right, one graded natural before them (owner, Oct 29:
-  // calibration reaches every line). Ungraded, every factor is 1 and the
-  // order is the reach order below.
-  const pair = (row: ConversationChoice) =>
-    movePairFactor(
-      after.previous,
-      replyMoveOf(after.kind, row.move),
-      after.table,
-    );
-  const reach = replyReach(core, playerId);
-  const carries = (row: ConversationChoice) =>
-    !!row.raises || !!row.tail || asksQuestion(row);
-  const brief = (row: ConversationChoice) => row.move.startsWith("ack:");
-  const place = (row: ConversationChoice) =>
-    reach >= zero
-      ? carries(row)
-        ? zero
-        : brief(row)
-          ? P.two
-          : one
-      : carries(row)
-        ? P.two
-        : brief(row)
-          ? one
-          : zero;
-  const ranked = pool
-    .map((row, at) => ({ row, at }))
-    .sort(
-      (a, b) =>
-        pair(b.row) - pair(a.row) || place(a.row) - place(b.row) || a.at - b.at,
-    )
-    .map(({ row }) => row);
-  const count = DEFAULT_DIRECTOR_DATA.parameters.directorChoicesPerTurn!.value;
-  // Four replies are four answers, never one reworded (owner, Oct 27, 4 PM
-  // Eastern: "four replies are four different answers"): a second wording of
-  // a move already offered is not offered.
-  const moves = new Set<string>();
-  return ranked
-    .filter((row) => {
-      const move = row.move.startsWith("ack:") ? "ack" : row.move;
-      if (moves.has(move)) return false;
-      moves.add(move);
-      return true;
-    })
-    .slice(zero, count);
 }
 
 /**
@@ -7574,86 +7270,80 @@ function lieChoices(
   const own = last.subject.own!;
   const bases = lieClaims(core, conversation, last.subject).flatMap((claim) => {
     const momentKey = `${playerId}:${otherId}:${turn}:lie:${claim.stage}`;
-    let said = words(
-      core,
-      data,
-      playerId,
-      last.kind,
-      "lie",
-      ALL,
-      { ...last.facts, ...claim.facts },
-      momentKey,
-      claim.stage,
-    );
     // No mined lie for this question: a false alternative is the plain
     // answer with the false fact in it ("I'm at {claimed}."), and a denial is
     // what someone without that record says ("Not right now.").
     const claimed = claim.facts.claimed;
-    if (!said && claimed)
-      said = words(
-        core,
-        data,
-        playerId,
-        last.kind,
-        "answers",
-        { keys: ["plain"] },
-        Object.fromEntries(
-          Object.entries(facts).map(([key, fact]) => [
-            key,
-            OWN_SLOTS.includes(key) ? claimed : fact,
-          ]),
+    const said = firstWorded([
+      () =>
+        words(
+          core,
+          data,
+          playerId,
+          last.kind,
+          "lie",
+          ALL,
+          { ...last.facts, ...claim.facts },
+          momentKey,
+          claim.stage,
         ),
-        momentKey,
-      );
-    if (!said && claim.stage === "none" && last.kind.startsWith("own-work"))
-      said = words(
-        core,
-        data,
-        playerId,
-        "other-work",
-        "reply",
-        ALL,
-        {},
-        momentKey,
-        "none",
-      );
+      () =>
+        claimed
+          ? words(
+              core,
+              data,
+              playerId,
+              last.kind,
+              "answers",
+              { keys: ["plain"] },
+              Object.fromEntries(
+                Object.entries(facts).map(([key, fact]) => [
+                  key,
+                  OWN_SLOTS.includes(key) ? claimed : fact,
+                ]),
+              ),
+              momentKey,
+            )
+          : null,
+      () =>
+        claim.stage === "none" && last.kind.startsWith("own-work")
+          ? words(
+              core,
+              data,
+              playerId,
+              "other-work",
+              "reply",
+              ALL,
+              {},
+              momentKey,
+              "none",
+            )
+          : null,
+    ]);
     return said ? [{ claim, said }] : [];
   });
   if (!bases.length) return [];
-  const out: ConversationChoice[] = [];
-  const seen = new Set<string>();
-  const sources = conversation.choices.length
-    ? conversation.choices
-    : [undefined];
-  sources.forEach((choice, index) => {
-    for (let step = zero; step < bases.length; step += one) {
-      const { claim, said } = bases[(index + step) % bases.length]!;
-      const text = joinedReply(said, choice?.tail);
-      if (seen.has(text)) continue;
-      seen.add(text);
-      out.push({
-        key: `${turn}:lie:${claim.stage}:${choice?.key ?? "plain"}`,
-        move: `lie-${claim.stage}${choice?.tail ? `+${choice.move}` : ""}`,
-        text,
-        answers: last.subject.id,
-        ...(choice?.tail && choice.raises ? { raises: choice.raises } : {}),
-        lie: true,
-        claim: { key: own.key, value: claim.value },
-        sourceRecordIds: [
-          ...new Set([
-            ...said.sourceRecordIds,
-            ...(choice?.tail?.sourceRecordIds ?? []),
-          ]),
-        ],
-        wording: {
-          ...said.wording,
-          parts: [...said.wording.parts, ...(choice?.tail?.parts ?? [])],
-        },
-      });
-      break;
-    }
-  });
-  return out;
+  return scalesSet(conversation.choices, bases, ({ said }, choice) =>
+    joinedReply(said, choice?.tail),
+  ).map(({ reply: choice, answer: { claim, said } }) => ({
+    key: `${turn}:lie:${claim.stage}:${choice?.key ?? "plain"}`,
+    move: `lie-${claim.stage}${choice?.tail ? `+${choice.move}` : ""}`,
+    text: joinedReply(said, choice?.tail),
+    answers: last.subject.id,
+    ...(choice?.tail && choice.raises ? { raises: choice.raises } : {}),
+    lie: true,
+    claim: { key: own.key, value: claim.value },
+    sourceRecordIds: [
+      ...new Set([
+        ...said.sourceRecordIds,
+        ...(choice?.tail?.sourceRecordIds ?? []),
+      ]),
+    ],
+    wording: {
+      ...said.wording,
+      parts: [...said.wording.parts, ...(choice?.tail?.parts ?? [])],
+    },
+  }));
 }
 
 /** The player's own subject an "own" answer tells, by the subject it answers. */
@@ -7798,7 +7488,7 @@ function greetingLine(
       text: "yes",
       sourceRecordIds: facts.name.sourceRecordIds,
     };
-  const composed = composedLine(
+  const composed = composedHomeLine(
     core,
     otherId,
     GREET_AND_PART.greet,
@@ -7964,7 +7654,7 @@ function partingLine(
   // Someone of the player's they know, when the talk named nothing else.
   if (family && !found) facts.name = family;
   if (!Object.keys(facts).length) return null;
-  const line = composedLine(
+  const line = composedHomeLine(
     core,
     speakerId,
     GREET_AND_PART.farewell,
@@ -7985,41 +7675,25 @@ function endConversation(
   conversation.choices = [];
   conversation.lies = [];
   const { playerId, otherId } = conversation;
-  if (conversation.lines.at(-one)?.kind === "farewell") return;
-  // Nobody says goodbye right after their own question was answered
-  // ("Do you remember the school?" "Yes." "Okay, bye." is not a talk): the
-  // answer is where it stops, or the asker has gone on to something else.
   const lastFromOther = [...conversation.lines]
     .reverse()
     .find((line) => line.speakerId === otherId && line.kind !== "ack");
-  // A call is the exception: it is closed by the person called, or it hangs.
-  if (
-    !conversation.byPhone &&
-    lastFromOther &&
-    asksQuestion(lastFromOther) &&
-    conversation.lines.indexOf(lastFromOther) < conversation.lines.length - one
-  )
-    return;
-  // People who live together close a talk as housemates do: never "Come
-  // back soon." at home, and no hello passed on to their own family.
-  // A call is ended as a call, even between people who live together: the
-  // goodbye is the phone's own (Words lead, Nov 14: calls ended with none).
   const housemate =
     !conversation.byPhone &&
     core.people.get(otherId)?.householdId ===
       core.people.get(playerId)?.householdId;
-  // A talk between people who live together ends on its last line that says
-  // something: nobody at home announces where they will be or that they will
-  // check in (owner, Nov 12: "the same bullshit ... with the just
-  // non-replies").
-  if (housemate) return;
-  // Nor does a talk about hard news of their own life (put out of their home,
-  // a job lost, a death): it ends on their last answer, never "Come back
-  // soon." or "Say hello to Mom." to someone who just lost their home (W1's
-  // strict review, Nov 12).
   if (
-    !conversation.byPhone &&
-    NEWS_SUBJECTS.has(subjectKindOf(conversation.topics[zero] ?? ""))
+    !goodbyeSaid({
+      byPhone: !!conversation.byPhone,
+      lastWasGoodbye: conversation.lines.at(-one)?.kind === "farewell",
+      theirQuestionAnswered:
+        !!lastFromOther &&
+        asksQuestion(lastFromOther) &&
+        conversation.lines.indexOf(lastFromOther) <
+          conversation.lines.length - one,
+      housemates: housemate,
+      hardNews: isNewsSubject(subjectKindOf(conversation.topics[zero] ?? "")),
+    })
   )
     return;
   // "Say hello to {name}." only for someone in the player's family they know.
@@ -8059,12 +7733,11 @@ function endConversation(
   // A parting word is not one already said in this talk ("Nice to see you."
   // opening and closing it): a further wording of the same move stands in.
   const said = new Set(conversation.lines.map((row) => row.text));
-  let line: ReturnType<typeof words> = null;
-  for (let attempt = zero; attempt < farewellWordings(); attempt += one) {
+  const line = firstUnsaid(farewellWordings(), said, (attempt) => {
     const momentKey = `${playerId}:${otherId}:${core.date}:${conversation.lines.length}:farewell${attempt ? `:${attempt}` : ""}`;
     // Composed first: what the talk was about, someone of the player's they
     // know, or the hour at home; a short goodbye only when none is on record.
-    const next =
+    return (
       partingLine(
         core,
         conversation,
@@ -8086,11 +7759,9 @@ function endConversation(
         },
         momentKey,
         housemate ? "home" : "default",
-      );
-    if (!next) break;
-    line = next;
-    if (!said.has(next.text)) break;
-  }
+      )
+    );
+  });
   if (line)
     conversation.lines.push({
       speakerId: otherId,
@@ -8114,6 +7785,30 @@ export function doubtsClaim(
   return !believesClaim(core, hearer, tellerId ? { tellerId } : {});
 }
 
+/**
+ * What a reply the player says carries to every step that answers it: the
+ * talk, the choice, the line it answered, the record the reply writes, who
+ * heard it, and whether the listener doubts it.
+ */
+interface PlayerReply {
+  core: CoreState;
+  conversation: Conversation;
+  data: ConversationData;
+  choice: ConversationChoice;
+  last: LastLine;
+  eventId: string;
+  hearers: readonly PersonId[];
+  doubted: boolean;
+  /** Tell everyone present a fact of the player's own, as a recorded event. */
+  tell: (id: string, own: { key: string; value: string }) => void;
+  /** What the other person says back: their line, its records and the record this reply wrote. */
+  otherTells: (
+    kind: string,
+    line: Pick<ConversationLine, "text" | "sourceRecordIds" | "wording">,
+    recordId: string,
+  ) => void;
+}
+
 /** The player says a choice: it is recorded, and the other person replies. */
 function sayNow(
   core: CoreState,
@@ -8128,30 +7823,96 @@ function sayNow(
     conversation.lies.find((row) => row.key === choiceKey);
   if (!choice) throw new Error(`Not an offered line: ${choiceKey}`);
   const { playerId, otherId } = conversation;
-  const api = coreAPI(core);
   const player = core.people.get(playerId)!;
-  const last = conversation.last!;
   const hearers = [otherId, ...conversation.presentIds];
   const source: Source = {
     tag: "SOURCED",
     citation: "Recorded conversation: the line the player chose to say.",
     asOf: core.date,
   };
-  const eventId = `conversation:${playerId}:${otherId}:${core.date}:${conversation.lines.length}:${choice.key}`;
-  const tell = (id: string, own: { key: string; value: string }) => {
-    applyCoreEvent(core, {
-      id,
-      date: core.date,
-      kind: data.toldEvent,
-      personIds: hearers,
-      witnessIds: [playerId],
-      placeId: player.placeId,
-      facts: { [own.key]: own.value },
-      source,
-    });
-    conversation.recorded.push(id);
+  const said: PlayerReply = {
+    core,
+    conversation,
+    data,
+    choice,
+    last: conversation.last!,
+    eventId: `conversation:${playerId}:${otherId}:${core.date}:${conversation.lines.length}:${choice.key}`,
+    hearers,
+    doubted: false,
+    tell: (id, own) => {
+      applyCoreEvent(core, {
+        id,
+        date: core.date,
+        kind: data.toldEvent,
+        personIds: hearers,
+        witnessIds: [playerId],
+        placeId: player.placeId,
+        facts: { [own.key]: own.value },
+        source,
+      });
+      conversation.recorded.push(id);
+    },
+    otherTells: (kind, line, recordId) =>
+      conversation.lines.push({
+        speakerId: otherId,
+        subjectId: choice.answers,
+        kind,
+        act: "tell",
+        ...line,
+        sourceRecordIds: [...new Set([...line.sourceRecordIds, recordId])],
+      }),
   };
-  let doubted = false;
+  recordAnswer(said, source);
+  saysAnswer(said);
+  // The player's answer to a promise brought up counts (promise-talk.ts).
+  const { last } = said;
+  const promise =
+    !choice.lie && conversation.director ? promiseOfRaised(last.subject) : null;
+  if (promise) answerPromise(core, promise, playerId, choice.move);
+  // The families that answer a reply, in order, the first to take it ending
+  // the turn: a veto, where they stand (why, then a take), the address's
+  // point, news, a day's own subject.
+  if (answersVeto(said)) return conversation;
+  doubtsAnswer(said);
+  recordContact(said);
+  if (answersOwnView(said)) return conversation;
+  if (answersPoint(said)) return conversation;
+  if (answersNews(said)) return conversation;
+  if (answersDay(said)) return conversation;
+  // The reply asks for more, or raises a subject of the other person's own:
+  // they tell it from their own records.
+  if (asksForMore(said)) return conversation;
+  const raised = subjectsBetween(
+    core,
+    playerId,
+    otherId,
+    conversation.director,
+    conversation,
+  ).find((row) => row.id === choice.raises);
+  const gave = givesBackAnswer(said);
+  // A raised answer the give-back already told (where they live, said as the
+  // give-back) is not told again (lead, Nov 14, rule 53: one fact, once).
+  const covered = gave && !!raised && giveBackCovers(last.kind, raised.kind);
+  if (gave && (!raised || covered)) {
+    carryOn(core, conversation, data);
+    return conversation;
+  }
+  if (!raised && closesOnNews(said)) return conversation;
+  if (!raised) return takesIn(said);
+  return answersRaised(said, raised, gave);
+}
+
+/**
+ * What a reply writes: a lie is recorded as the exact claim and who heard it,
+ * and each hearer believes it unless their traits lean toward doubt; a true
+ * answer tells everyone present the fact. Sets `doubted` where the listener
+ * doubts the lie.
+ */
+function recordAnswer(said: PlayerReply, source: Source): void {
+  const { core, conversation, data, choice, last, eventId, hearers } = said;
+  const { playerId, otherId } = conversation;
+  const api = coreAPI(core);
+  const player = core.people.get(playerId)!;
   if (choice.lie && choice.claim) {
     const claim = choice.claim;
     // The exact claim and who heard it; the director keeps it as a lie.
@@ -8174,7 +7935,7 @@ function sayNow(
     for (const hearerId of hearers) {
       const hearer = core.people.get(hearerId);
       if (hearer && doubtsClaim(core, hearer, playerId)) {
-        if (hearerId === otherId) doubted = true;
+        if (hearerId === otherId) said.doubted = true;
         continue;
       }
       api.observe(hearerId, {
@@ -8198,12 +7959,17 @@ function sayNow(
     }
   } else if (last.subject.own && conversation.lines.at(-one)?.act === "ask") {
     // A true answer tells everyone present the fact.
-    tell(eventId, last.subject.own);
+    said.tell(eventId, last.subject.own);
     for (const also of saidOwn(last.subject, choice.wording))
-      tell(`${eventId}:${also.key}`, also);
+      said.tell(`${eventId}:${also.key}`, also);
   }
+}
+
+/** The player's reply goes into the talk as a line of theirs. */
+function saysAnswer(said: PlayerReply): void {
+  const { conversation, choice, last } = said;
   conversation.lines.push({
-    speakerId: playerId,
+    speakerId: conversation.playerId,
     subjectId: choice.raises ?? choice.answers,
     kind: last.kind,
     act: choice.lie ? "lie" : "answer",
@@ -8211,68 +7977,64 @@ function sayNow(
     sourceRecordIds: choice.sourceRecordIds,
     ...(choice.wording ? { wording: choice.wording } : {}),
   });
-  // The player's answer to a promise brought up counts (promise-talk.ts).
-  const promise =
-    !choice.lie && conversation.director ? promiseOfRaised(last.subject) : null;
-  if (promise) answerPromise(core, promise, playerId, choice.move);
-  // The player's reply to a veto brought up moves the tie through the
-  // writer the veto used (veto-talk.ts); the sponsor answers it, and the
-  // talk ends there: on their answer, or on the player's leaving.
+}
+
+/**
+ * The player's reply to a veto brought up moves the tie through the writer
+ * the veto used (veto-talk.ts); the sponsor answers it, and the talk ends
+ * there: on their answer, or on the player's leaving.
+ */
+function answersVeto(said: PlayerReply): boolean {
+  const { core, conversation, choice, last, eventId } = said;
+  const { playerId, otherId } = conversation;
   const veto = !choice.lie ? vetoOfRaised(last.subject) : null;
-  if (veto) {
-    const answered = answerVeto(
-      core,
-      veto.actId,
-      playerId,
-      otherId,
-      choice.move,
-    );
-    const back = composedLine(
-      core,
-      otherId,
-      `${last.kind}-back`,
-      last.facts,
-      choice.move,
-      `${eventId}:back`,
-      saidParts(conversation, otherId),
-    );
-    if (back)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: `${last.kind}-back`,
-        act: "tell",
-        ...back,
-        sourceRecordIds: [
-          ...new Set([...back.sourceRecordIds, answered ?? eventId]),
-        ],
-      });
-    conversation.choices = [];
-    conversation.lies = [];
-    return conversation;
-  }
-  // A listener who doubts the lie says so; the conversation carries on.
-  if (doubted) {
-    const doubt = words(
-      core,
-      data,
-      otherId,
-      "lie",
-      "reply",
-      ALL,
-      {},
-      `${eventId}:doubt`,
-    );
-    if (doubt)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: "lie-doubt",
-        act: "ask",
-        ...doubt,
-      });
-  }
-  // Talking is time together, recorded through the core's own writer.
+  if (!veto) return false;
+  const answered = answerVeto(core, veto.actId, playerId, otherId, choice.move);
+  const back = answerBack(core, {
+    kind: last.kind,
+    replyMove: choice.move,
+    speakerId: otherId,
+    momentKey: `${eventId}:back`,
+    facts: last.facts,
+    told: new Set<string>(),
+    shape: (facts) => facts,
+    saidParts: saidParts(conversation, otherId),
+  });
+  if (back) said.otherTells(`${last.kind}-back`, back, answered ?? eventId);
+  conversation.choices = [];
+  conversation.lies = [];
+  return true;
+}
+
+/** A listener who doubts the lie says so; the conversation carries on. */
+function doubtsAnswer(said: PlayerReply): void {
+  const { core, conversation, data, choice, eventId } = said;
+  if (!said.doubted) return;
+  const doubt = words(
+    core,
+    data,
+    conversation.otherId,
+    "lie",
+    "reply",
+    ALL,
+    {},
+    `${eventId}:doubt`,
+  );
+  if (doubt)
+    conversation.lines.push({
+      speakerId: conversation.otherId,
+      subjectId: choice.answers,
+      kind: "lie-doubt",
+      act: "ask",
+      ...doubt,
+    });
+}
+
+/** Talking is time together, recorded through the core's own writer; the listener remembers what the talk was about. */
+function recordContact(said: PlayerReply): void {
+  const { core, conversation, data, eventId, hearers } = said;
+  const { playerId, otherId } = conversation;
+  const api = coreAPI(core);
   for (const hearerId of hearers)
     api.relationship(
       playerId,
@@ -8285,7 +8047,6 @@ function sayNow(
         sourceId: eventId,
       },
     );
-  // The listener remembers what this talk was about.
   if (conversation.topics[zero])
     api.observe(otherId, {
       key: talkedKey(playerId, conversation.topics[zero]),
@@ -8294,39 +8055,42 @@ function sayNow(
       sourceId: eventId,
       access: "told",
     });
-  // Asked why they stand where they do, they answer from the reason on
-  // record (their work, or money in their town), in composed words.
-  if (last.kind === "own-view" && !choice.lie && choice.move === OWN_VIEW_WHY) {
-    const back = composedLine(
-      core,
-      otherId,
-      OWN_VIEW_BACK,
-      { ...last.facts, ...youIn(core, conversation, otherId, playerId) },
-      "default",
-      `${eventId}:back`,
-      saidParts(conversation, otherId),
-    );
-    if (back)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: OWN_VIEW_BACK,
-        act: "tell",
-        ...back,
-        sourceRecordIds: [...new Set([...back.sourceRecordIds, eventId])],
-      });
+}
+
+/**
+ * A reply to where they stand. Asked why, they answer from the reason on
+ * record (their work, or money in their town), in composed words. A reply
+ * that agrees or disagrees tells them where the player stands on the same
+ * question: they learn it (the views engine's stance record), and answer from
+ * the same reason on record, what they will do or expect, never only that the
+ * two agree (words composer, Nov 12). The talk carries on after.
+ */
+function answersOwnView(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last, eventId, hearers } = said;
+  const { playerId, otherId } = conversation;
+  if (last.kind !== "own-view" || choice.lie) return false;
+  const api = coreAPI(core);
+  const answerFrom = (momentKey: string, held: Facts | undefined) =>
+    answerOwnView(core, {
+      replyMove: choice.move,
+      speakerId: otherId,
+      momentKey,
+      facts: last.facts,
+      held,
+      shape: (facts) => ({
+        ...facts,
+        ...youIn(core, conversation, otherId, playerId),
+      }),
+      saidParts: saidParts(conversation, otherId),
+    });
+  if (ownViewWhy(choice.move)) {
+    const back = answerFrom(`${eventId}:back`, undefined);
+    if (back) said.otherTells(back.subject, back.line, eventId);
     carryOn(core, conversation, data);
-    return conversation;
+    return true;
   }
-  // A reply to where they stand that agrees or disagrees tells them where
-  // the player stands on the same question: they learn it (the views
-  // engine's stance record), as the player learned theirs.
-  if (
-    last.kind === "own-view" &&
-    !choice.lie &&
-    last.subject.news?.question &&
-    OWN_VIEW_TAKES.includes(choice.move)
-  ) {
+  if (!ownViewTakes(choice.move)) return false;
+  if (last.subject.news?.question) {
     const question = last.subject.news.question;
     for (const hearerId of hearers) {
       learnView(
@@ -8339,161 +8103,126 @@ function sayNow(
       learnViewQuestion(api, hearerId, playerId, question, eventId);
     }
   }
-  // Agreed or disagreed with, they answer from the same reason on record
-  // (their work, their money): what they will do or expect, never only
-  // that the two agree (words composer, Nov 12). Composed under
-  // `own-view-take` by the reply's move; the talk carries on after.
-  if (
-    last.kind === "own-view" &&
-    !choice.lie &&
-    OWN_VIEW_TAKES.includes(choice.move)
-  ) {
-    const back = composedLine(
-      core,
-      otherId,
-      OWN_VIEW_TAKE,
-      {
-        ...last.facts,
-        ...youIn(core, conversation, otherId, playerId),
-        // The story the talk opened on already says how it came out: no
-        // reply that waits to see.
-        ...(conversation.topicFacts?.["story-decided"]
-          ? { "story-decided": conversation.topicFacts["story-decided"] }
-          : {}),
-      },
-      choice.move,
-      `${eventId}:take`,
-      saidParts(conversation, otherId),
-    );
-    if (back)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: OWN_VIEW_TAKE,
-        act: "tell",
-        ...back,
-        sourceRecordIds: [...new Set([...back.sourceRecordIds, eventId])],
-      });
-    // A story that already says how it came out leaves nothing to wait to
-    // see: with no take that fits, the talk carries on with no filler line.
-    if (back || conversation.topicFacts?.["story-decided"]) {
-      carryOn(core, conversation, data);
-      return conversation;
-    }
-  }
-  // A reply to the address's point: the other person keeps what the player
-  // said on that question, and answers it in words the engine composes.
-  if (last.kind === POINT && last.subject.point && !choice.lie) {
-    tell(eventId, {
-      key: pointKey(playerId, last.subject.point.question),
-      value: choice.move,
-    });
-    answerPoint(core, conversation, data, choice, eventId);
-    return conversation;
-  }
-  // A reply to news: a stand on the story's question is learned by everyone
-  // who heard it (the views engine's stance record), and the other person
-  // answers in words the engine composes, from their own stake in it.
-  if (
-    last.kind === "news" &&
-    !choice.lie &&
-    composedConversationBank(NEWS_BACK)
-  ) {
-    answerNews(core, conversation, data, choice, eventId, hearers, last);
-    return conversation;
-  }
-  // A reply on a day's own subject (their shift): they answer it from the
-  // same record, by the reply's move, and the talk carries on.
-  if (dayBack(last.kind) && !choice.lie) {
-    // For news of their own life, the answer back never says again a figure
-    // the telling just said ("I owed about $1,000." "...about $1,000 still
-    // doesn't seem real."): those facts are left out of it, so it says
-    // what comes next instead (W1's strict review, Nov 12).
-    const told = DAY_TALK.backOmitsTold.includes(last.kind)
-      ? new Set(
-          [...conversation.lines]
-            .reverse()
-            .find(
-              (line) =>
-                line.speakerId === otherId &&
-                (line.subjectId === choice.answers ||
-                  line.subjectId.endsWith(`>${choice.answers}`)),
-            )?.wording?.facts ?? [],
-        )
-      : new Set<string>();
-    const omitted = (key: string) =>
-      told.has(key) && DAY_TALK.toldFigures.includes(key);
-    // What was left out is marked told, so an answer can lean on it ("I go
-    // in soon.") without saying it again.
-    const backFacts = Object.fromEntries(
-      Object.entries(last.facts).flatMap(([key, value]) =>
-        omitted(key) ? [[`told-${key}`, value]] : [[key, value]],
-      ),
-    );
-    const back = composedLine(
-      core,
-      otherId,
-      `${last.kind}-back`,
-      {
-        ...nameOnce(core, conversation, otherId, playerId, backFacts),
-        ...youIn(core, conversation, otherId, playerId),
-      },
-      choice.move,
-      `${eventId}:back`,
-      saidParts(conversation, otherId),
-    );
-    if (last.kind === "here") conversation.nameGiven = true;
-    if (back)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: `${last.kind}-back`,
-        act: "tell",
-        ...back,
-        sourceRecordIds: [...new Set([...back.sourceRecordIds, eventId])],
-      });
-    // Now they have met, the news they came with is told (Words lead, Nov 14).
-    if (last.kind === "here") {
-      if (raiseBroughtNews(core, conversation, data)) return conversation;
-      const main = mainTopic(core, conversation, data);
-      if (
-        main &&
-        (main.asks
-          ? askSubject(core, conversation, data, main.subject)
-          : raiseSubject(core, conversation, data, main.subject))
-      )
-        return conversation;
-    }
+  const back = answerFrom(`${eventId}:take`, conversation.topicFacts);
+  if (back) said.otherTells(back.subject, back.line, eventId);
+  // A story that already says how it came out leaves nothing to wait to
+  // see: with no take that fits, the talk carries on with no filler line.
+  if (back || conversation.topicFacts?.["story-decided"]) {
     carryOn(core, conversation, data);
-    return conversation;
+    return true;
   }
-  // A choice that asks the other person to say more ("What happened?"):
-  // they tell it from their own records, on the same topic.
+  return false;
+}
+
+/**
+ * A reply to the address's point: the other person keeps what the player said
+ * on that question, and answers it in words the engine composes.
+ */
+function answersPoint(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last, eventId } = said;
+  if (last.kind !== POINT || !last.subject.point || choice.lie) return false;
+  said.tell(eventId, {
+    key: pointKey(conversation.playerId, last.subject.point.question),
+    value: choice.move,
+  });
+  answerPoint(core, conversation, data, choice, eventId);
+  return true;
+}
+
+/**
+ * A reply to news: a stand on the story's question is learned by everyone who
+ * heard it (the views engine's stance record), and the other person answers
+ * in words the engine composes, from their own stake in it.
+ */
+function answersNews(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last, eventId, hearers } = said;
+  if (
+    last.kind !== "news" ||
+    choice.lie ||
+    !composedConversationBank(newsBackSubject())
+  )
+    return false;
+  answerNews(core, conversation, data, choice, eventId, hearers, last);
+  return true;
+}
+
+/**
+ * A reply on a day's own subject (their shift): they answer it from the same
+ * record, by the reply's move, and the talk carries on. For news of their own
+ * life the answer back never says again a figure the telling just said (the
+ * engine's rule, the arcs file's `home.dayBack`).
+ */
+function answersDay(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last, eventId } = said;
+  const { playerId, otherId } = conversation;
+  if (!dayBack(last.kind) || choice.lie) return false;
+  const told = answerLeavesOutTold(last.kind)
+    ? new Set(
+        [...conversation.lines]
+          .reverse()
+          .find(
+            (line) =>
+              line.speakerId === otherId &&
+              (line.subjectId === choice.answers ||
+                line.subjectId.endsWith(`>${choice.answers}`)),
+          )?.wording?.facts ?? [],
+      )
+    : new Set<string>();
+  const back = answerBack(core, {
+    kind: last.kind,
+    replyMove: choice.move,
+    speakerId: otherId,
+    momentKey: `${eventId}:back`,
+    facts: last.facts,
+    told,
+    shape: (facts) => ({
+      ...nameOnce(core, conversation, otherId, playerId, facts),
+      ...youIn(core, conversation, otherId, playerId),
+    }),
+    saidParts: saidParts(conversation, otherId),
+  });
+  if (last.kind === "here") conversation.nameGiven = true;
+  if (back) said.otherTells(`${last.kind}-back`, back, eventId);
+  // Now they have met, the news they came with is told (Words lead, Nov 14).
+  if (last.kind === "here") {
+    if (raiseBroughtNews(core, conversation, data)) return true;
+    const main = mainTopic(core, conversation, data);
+    if (
+      main &&
+      (main.asks
+        ? askSubject(core, conversation, data, main.subject)
+        : raiseSubject(core, conversation, data, main.subject))
+    )
+      return true;
+  }
+  carryOn(core, conversation, data);
+  return true;
+}
+
+/** A choice that asks the other person to say more ("What happened?"): they tell it from their own records, on the same topic. */
+function asksForMore(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last } = said;
   const told = data.tells?.[last.kind]?.[choice.move];
   const theirs =
-    told && !doubted ? tellable(core, conversation, data, told) : undefined;
-  if (theirs && raiseSubject(core, conversation, data, theirs, true))
-    return conversation;
-  const raised = subjectsBetween(
-    core,
-    playerId,
-    otherId,
-    conversation.director,
-    conversation,
-  ).find((row) => row.id === choice.raises);
-  // Their own small question answered, they give their own answer back from
-  // their record: the talk's last word is theirs and says something, and the
-  // player learns it (lead, Nov 13). What the player's answer raised of their
-  // own is told first, as a raised answer tells it.
-  // Their own small question answered, they give their own answer back from
-  // their record: the talk's last word is theirs and says something, and the
-  // player learns it (lead, Nov 13). Where the player's answer raised
-  // something of their own, it is told and answered as a raised answer is,
-  // after the give-back.
-  const gave =
-    !doubted &&
+    told && !said.doubted
+      ? tellable(core, conversation, data, told)
+      : undefined;
+  return !!theirs && raiseSubject(core, conversation, data, theirs, true);
+}
+
+/**
+ * Their own small question answered, they give their own answer back from
+ * their record: the talk's last word is theirs and says something, and the
+ * player learns it (lead, Nov 13). Where the player's answer raised something
+ * of their own, it is told and answered as a raised answer is, after the
+ * give-back. True when the give-back was said.
+ */
+function givesBackAnswer(said: PlayerReply): boolean {
+  const { core, conversation, data, choice, last, eventId } = said;
+  return (
+    !said.doubted &&
     !choice.lie &&
-    GIVES_BACK.includes(last.kind) &&
+    asksGiveBack(last.kind) &&
     sayGiveBack(
       core,
       conversation,
@@ -8502,103 +8231,117 @@ function sayNow(
       choice.answers,
       eventId,
       choice.move,
-    );
-  // A raised answer the give-back already told (where they live, said as the
-  // give-back) is not told again (lead, Nov 14, rule 53: one fact, once).
-  const covered =
-    gave && !!raised && GIVES_COVER[last.kind]?.includes(raised.kind) === true;
-  if (gave && (!raised || covered)) {
-    carryOn(core, conversation, data);
-    return conversation;
-  }
-  if (
-    !raised &&
-    NEWS_SUBJECTS.has(subjectKindOf(conversation.topics[zero] ?? ""))
-  ) {
-    // Bad news told and reacted to (comfort, a reaction, a plain answer): the
-    // teller never answers with small-talk "Huh."; they carry on to the one
-    // related thing they have to say (a lost job: that they are looking; an
-    // eviction: where they go), else the talk ends.
-    const related =
-      data.related[subjectKindOf(conversation.topics[zero]!)] ?? [];
-    if (conversation.topics.length === one && !doubted)
-      for (const kind of related) {
-        const next = tellable(core, conversation, data, kind);
-        if (next && raiseSubject(core, conversation, data, next, true))
-          return conversation;
-      }
-    endConversation(core, conversation, data);
-    return conversation;
-  }
-  if (!raised) {
-    // Nothing new raised: the other person takes the answer in by the scene
-    // engine's rule for the move it made (owner, Oct 29: one engine for every
-    // line), in words written to answer it ("Sit with me a minute?" "Sure.",
-    // never "That's what I thought too."), then carries on; after a request
-    // or a plea to be left alone, their answer ends the talk. An answer that
-    // only takes their line in ("Oh, okay.") gets none: the talk has no
-    // answer to a note.
-    const answered = doubted
-      ? null
-      : answerInTalk(core, {
-          replyMove: replyMoveOf(last.kind, choice.move),
-          answered: `${last.kind.replace(/-new$/, "")}:${choice.move}`,
-          key: last.kind,
-          speakerId: otherId,
-          momentKey: `${playerId}:${otherId}:${conversation.lines.length}:take`,
-          heard: heardNow,
-        });
-    // An answer says something or is not said: a bare taking-in ("Okay.",
-    // "I see.") of an answer that asked nothing is a non-reply (owner, Nov
-    // 12: "a useless interaction"); the talk carries on from its records
-    // instead. Taking up a request ("Sit with me a minute?" "Sure.") stays.
-    const take =
-      answered?.move === "accept" &&
-      replyMoveOf(last.kind, choice.move) !== "request"
-        ? null
-        : answered;
-    if (take)
-      conversation.lines.push({
-        speakerId: otherId,
-        subjectId: choice.answers,
-        kind: "ack",
-        act: "tell",
-        text: take.text,
-        sourceRecordIds: [eventId],
-        wording: {
-          bank: "scene-talk",
-          parts: [take.pieceKey],
-          stage: "default",
-          facts: [],
-        },
-      });
-    // A yes never ends a talk (owner, Oct 15): after "Sit with me a minute?"
-    // "Of course." they carry on with what they have. Where the answer
-    // closes it ("Okay. I'll leave you be.", or they have nothing more),
-    // their answer is the last word: no goodbye follows it.
-    if (take?.closes) {
-      if (
-        take.move === "accept" &&
-        replyMoveOf(last.kind, choice.move) === "request"
-      )
-        carryOn(core, conversation, data, { quietly: true });
-      else {
-        conversation.choices = [];
-        conversation.lies = [];
-      }
-      return conversation;
+    )
+  );
+}
+
+/**
+ * Bad news told and reacted to (comfort, a reaction, a plain answer): the
+ * teller never answers with small-talk "Huh."; they carry on to the one
+ * related thing they have to say (a lost job: that they are looking; an
+ * eviction: where they go), else the talk ends. True when the talk was on
+ * such news (and so is answered here).
+ */
+function closesOnNews(said: PlayerReply): boolean {
+  const { core, conversation, data } = said;
+  if (!isNewsSubject(subjectKindOf(conversation.topics[zero] ?? "")))
+    return false;
+  const related = data.related[subjectKindOf(conversation.topics[zero]!)] ?? [];
+  if (conversation.topics.length === one && !said.doubted)
+    for (const kind of related) {
+      const next = tellable(core, conversation, data, kind);
+      if (next && raiseSubject(core, conversation, data, next, true))
+        return true;
     }
-    carryOn(core, conversation, data);
+  endConversation(core, conversation, data);
+  return true;
+}
+
+/**
+ * Nothing new raised: the other person takes the answer in by the scene
+ * engine's rule for the move it made (owner, Oct 29: one engine for every
+ * line), in words written to answer it ("Sit with me a minute?" "Sure.",
+ * never "That's what I thought too."), then carries on; after a request or a
+ * plea to be left alone, their answer ends the talk. An answer that only
+ * takes their line in ("Oh, okay.") gets none: the talk has no answer to a
+ * note.
+ */
+function takesIn(said: PlayerReply): Conversation {
+  const { core, conversation, data, choice, last, eventId } = said;
+  const { playerId, otherId } = conversation;
+  const answered = said.doubted
+    ? null
+    : answerInTalk(core, {
+        replyMove: replyMoveOf(last.kind, choice.move),
+        answered: `${last.kind.replace(/-new$/, "")}:${choice.move}`,
+        key: last.kind,
+        speakerId: otherId,
+        momentKey: `${playerId}:${otherId}:${conversation.lines.length}:take`,
+        heard: heardNow,
+      });
+  // An answer says something or is not said: a bare taking-in ("Okay.",
+  // "I see.") of an answer that asked nothing is a non-reply (owner, Nov
+  // 12: "a useless interaction"); the talk carries on from its records
+  // instead. Taking up a request ("Sit with me a minute?" "Sure.") stays.
+  const take =
+    answered?.move === "accept" &&
+    replyMoveOf(last.kind, choice.move) !== "request"
+      ? null
+      : answered;
+  if (take)
+    conversation.lines.push({
+      speakerId: otherId,
+      subjectId: choice.answers,
+      kind: "ack",
+      act: "tell",
+      text: take.text,
+      sourceRecordIds: [eventId],
+      wording: {
+        bank: "scene-talk",
+        parts: [take.pieceKey],
+        stage: "default",
+        facts: [],
+      },
+    });
+  // A yes never ends a talk (owner, Oct 15): after "Sit with me a minute?"
+  // "Of course." they carry on with what they have. Where the answer closes
+  // it ("Okay. I'll leave you be.", or they have nothing more), their answer
+  // is the last word: no goodbye follows it.
+  if (take?.closes) {
+    if (
+      take.move === "accept" &&
+      replyMoveOf(last.kind, choice.move) === "request"
+    )
+      carryOn(core, conversation, data, { quietly: true });
+    else {
+      conversation.choices = [];
+      conversation.lies = [];
+    }
     return conversation;
   }
+  carryOn(core, conversation, data);
+  return conversation;
+}
+
+/**
+ * The reply raised a subject of the other person's own: the player's own facts
+ * in it are told, and the other person answers it from their record, then the
+ * talk offers its next replies. What the give-back just told (where they work)
+ * is not told again by the answer: it says what is new, or the talk carries on
+ * when nothing is.
+ */
+function answersRaised(
+  said: PlayerReply,
+  raised: Subject,
+  gave: boolean,
+): Conversation {
+  const { core, conversation, data, choice, eventId } = said;
+  const { playerId, otherId } = conversation;
   conversation.used.push(raised.id);
-  if (raised.own) tell(`${eventId}:told`, raised.own);
+  if (raised.own) said.tell(`${eventId}:told`, raised.own);
   for (const also of saidOwn(raised, choice.wording))
-    tell(`${eventId}:told:${also.key}`, also);
+    said.tell(`${eventId}:told:${also.key}`, also);
   const replied = replyFacts(core, otherId, raised);
-  // What the give-back just told (where they work) is not told again by the
-  // answer to the question it turned back: the answer says what is new, or
-  // the talk carries on when nothing is.
   const fresh =
     gave && replied ? unsaidFacts(conversation, replied.facts) : null;
   if (replied && fresh && !Object.keys(fresh).length) {
@@ -8678,7 +8421,7 @@ function answerPoint(
 ): void {
   const { otherId } = conversation;
   const last = conversation.last!;
-  const back = composedLine(
+  const back = composedHomeLine(
     core,
     otherId,
     POINT_BACK,
@@ -8743,24 +8486,10 @@ function dayBack(kind: string): boolean {
   );
 }
 
-/** The player's replies to where someone stands that say where the player stands. */
-const OWN_VIEW_TAKES: readonly string[] = ["agree", "disagree"];
-/** The player's reply that asks them why, and the subject their answer is composed under. */
-const OWN_VIEW_WHY = "why";
-const OWN_VIEW_BACK = "own-view-back";
-/** The subject their answer to an agreeing or disagreeing reply on where they stand is composed under. */
-const OWN_VIEW_TAKE = "own-view-take";
-
-/** The subject the other person's answer to a reply on news is composed under. */
-const NEWS_BACK = "news-back";
-
 /** Whether the teller already said the question a printed story is about: its lines tell it by that question. */
 function aboutToldBy(facts: Facts): boolean {
   return !!facts.story && !!facts.about;
 }
-/** The player's replies on news that take a side on the story's question. */
-const NEWS_SIDES: readonly string[] = ["for", "against"];
-
 /**
  * The other person's answer to the player's reply on a story or a change in
  * town: composed from the pieces under `news-back`, by the reply's move, with
@@ -8780,7 +8509,7 @@ function answerNews(
 ): void {
   const { otherId, playerId } = conversation;
   const api = coreAPI(core);
-  if (NEWS_SIDES.includes(choice.move) && last.subject.news?.question) {
+  if (newsTakesSide(choice.move) && last.subject.news?.question) {
     const stance = stanceRow(api, playerId, last.subject.news.question);
     for (const hearerId of hearers)
       learnView(api, hearerId, playerId, [stance?.id ?? playerId], eventId);
@@ -8798,18 +8527,17 @@ function answerNews(
       : {}),
     // "Who's behind it?" is asked as a why but answered as a who (lead,
     // Nov 13): the pieces that ask it are named in the rules (askedWho).
-    [`said-${(choice.wording?.parts ?? []).some((part) => ASKED_WHO.has(part)) ? "who" : choice.move}`]:
-      { text: "yes", sourceRecordIds: [eventId] },
     // One screen names a thing once: where the teller already said the
     // question, the answer says "it" and gives what else the story holds.
-    [aboutToldBy(last.facts) ? "about-said" : "about-unsaid"]: {
-      text: "yes",
-      sourceRecordIds: [eventId],
-    },
-    // A stand either way, for the answers that fit both.
-    ...(NEWS_SIDES.includes(choice.move)
-      ? { "said-side": { text: "yes", sourceRecordIds: [eventId] } }
-      : {}),
+    // And a stand either way, for the answers that fit both.
+    ...newsSaidFacts({
+      replyMove: choice.move,
+      askedWho: (choice.wording?.parts ?? []).some((part) =>
+        ASKED_WHO.has(part),
+      ),
+      questionTold: aboutToldBy(last.facts),
+      recordId: eventId,
+    }),
   };
   // When they learned of it, said in passing, from their own record of it.
   const learned = last.subject.aboutId
@@ -8836,7 +8564,7 @@ function answerNews(
     last.facts.story &&
     theirLast &&
     asksQuestion(theirLast) &&
-    ["yes", "no", "react"].includes(choice.move)
+    newsAnswerTellsStand(choice.move)
   ) {
     let told = false;
     if (choice.move === "no") {
@@ -8845,26 +8573,24 @@ function answerNews(
           ([key]) => key !== "about-said" && key !== "about-unsaid",
         ),
       );
-      const what = composedLine(
-        core,
-        otherId,
-        NEWS_BACK,
-        {
+      const what = newsLine(core, {
+        which: "back",
+        speakerId: otherId,
+        facts: {
           ...plain,
           // What it was about, by the question's full name: the ask already
           // named it, so a bare "it" would say nothing.
           "ask-told": { text: "yes", sourceRecordIds: [eventId] },
         },
-        "default",
-        `${eventId}:what`,
-        saidParts(conversation, otherId),
-      );
+        momentKey: `${eventId}:what`,
+        saidParts: saidParts(conversation, otherId),
+      });
       told = !!what;
       if (what)
         conversation.lines.push({
           speakerId: otherId,
           subjectId: choice.answers,
-          kind: NEWS_BACK,
+          kind: newsBackSubject(),
           act: "tell",
           ...what,
           sourceRecordIds: [...new Set([...what.sourceRecordIds, eventId])],
@@ -8886,19 +8612,17 @@ function answerNews(
     );
     const stand = ownViewFollows
       ? null
-      : composedLine(
-          core,
-          otherId,
-          "news-ask",
-          {
+      : newsLine(core, {
+          which: "stand",
+          speakerId: otherId,
+          facts: {
             ...last.facts,
             ...stakeMarks(theirs, "their-"),
             "player-saw": { text: "yes", sourceRecordIds: [eventId] },
           },
-          "default",
-          `${eventId}:stand`,
-          saidParts(conversation, otherId),
-        );
+          momentKey: `${eventId}:stand`,
+          saidParts: saidParts(conversation, otherId),
+        });
     if (stand || ownViewFollows || told) {
       if (stand)
         conversation.lines.push({
@@ -8913,20 +8637,18 @@ function answerNews(
       return;
     }
   }
-  const back = composedLine(
-    core,
-    otherId,
-    NEWS_BACK,
+  const back = newsLine(core, {
+    which: "back",
+    speakerId: otherId,
     facts,
-    "default",
-    `${eventId}:back`,
-    saidParts(conversation, otherId),
-  );
+    momentKey: `${eventId}:back`,
+    saidParts: saidParts(conversation, otherId),
+  });
   if (back)
     conversation.lines.push({
       speakerId: otherId,
       subjectId: choice.answers,
-      kind: NEWS_BACK,
+      kind: newsBackSubject(),
       act: "tell",
       ...back,
       sourceRecordIds: [...new Set([...back.sourceRecordIds, eventId])],
@@ -8973,6 +8695,11 @@ export function beliefsOf(api: CoreAPI, personId: PersonId): Belief[] {
  */
 export const beliefsModule: CoreModule = {
   id: BELIEFS_MODULE_ID,
+  // A story the person heard in which someone took a public stand tells the
+  // player where that someone stands (view-learned.ts).
+  onStoryHeard(api, personId, story) {
+    learnFromStory(api, personId as PersonId, story as Story);
+  },
   state: {
     schemaVersion: one,
     tables: { beliefs: { indexes: { byHearer: { fields: ["hearerId"] } } } },

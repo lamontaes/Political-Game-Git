@@ -471,7 +471,7 @@
       "note": "Applied where the public-safety engine reads the law (src/core2/public-safety.ts); the engine records each application with lawApplied."
     },
     "us-policy-positions:labor-workforce.ban-the-box-public-hiring": {
-      "source": "State statutes and governors' executive orders on state-agency hiring (NELP Ban the Box guide, October 2021; data/research/executive/ban-the-box-public-hiring-2025-01.json).",
+      "source": "State statutes and governors' executive orders on state-agency hiring (NELP Ban the Box guide, October 2021).",
       "mechanic": "hiring-record",
       "reaches": [],
       "note": "Applied where the jobs engine ranks the applicants for a public employer's opening (src/core2/jobs-record-bias.ts); it records each hire made under the ban and each opening's ranking with lawApplied.",
@@ -530,6 +530,7 @@
     "us-policy-positions:civil-family-community.restrict-abortion": {
       "source": "State abortion restrictions after Dobbs v. Jackson Women's Health Organization, 597 U.S. 215 (2022) (Guttmacher Institute, State Policies on Abortion, 2024); reproductive age 15 to 44 (CDC).",
       "mechanic": "none",
+      "effectLevels": ["federal", "state"],
       "reaches": [
         {
           "id": "women",

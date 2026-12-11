@@ -16,36 +16,25 @@
  */
 import { coreAPI, personOrFillIn } from "../../core2/state";
 import { realLocalities } from "../../core2/places";
-import {
-  publishedPlaceReferencePopulation,
-  placeReferencePopulation,
-} from "../../core2/gov-rules/place-population";
+import { placeReferencePopulation } from "../../core2/gov-rules/place-population";
 import { townWorkplaceWeights } from "../../core2/modules/jobs";
 import type { EntrantPick } from "../world";
 import { worldOffsetUnit } from "../../core2/world-draw";
-import {
-  pastElections,
-  realResult,
-  townSeats,
-} from "../../core2/modules/offices";
+import { pastElections, townSeats } from "../../core2/modules/offices";
 import {
   latestApproval,
   presidentElection,
 } from "../../core2/modules/national-opinion";
 import {
-  centuryLegislatures,
-  centuryOf,
+  centurySeatKeys,
   partyKeyIssues,
-  centuryPresidency,
-  centuryRace,
-  centurySeatRace,
-  historyMode,
   PARTIES_MODULE_ID,
   statePlaces,
   stateRightShare,
   type TieRow,
 } from "../../core2/modules/elections";
 import { healthReport } from "../../core2/modules/health";
+import { historyOf, recordOf, type HistoryEvent } from "../../core2/past";
 import { openingRentals } from "../../core2/modules/housing";
 import { allOfficials, partySide } from "../../core2/modules/officials";
 import type { CoreState, PersonId, Source } from "../../core2/types";
@@ -62,6 +51,70 @@ import {
   type BuildRecipe,
 } from "../world";
 import SOURCES from "./opening-sources.json" with { type: "json" };
+
+/** The century's presidencies, oldest first, as the nation's history tells them. */
+function centuryPresidencies(core: CoreState): readonly HistoryEvent[] {
+  return historyOf(core, { nation: true }, { kinds: ["century.presidency"] });
+}
+
+/** A presidency's figure, as its record keeps it. */
+function fact(event: HistoryEvent, key: string): number {
+  return Number(event.facts?.[key] ?? 0);
+}
+
+/** The century's records of one kind, in the century's own order. */
+function told(core: CoreState, kind: string): readonly HistoryEvent[] {
+  return historyOf(core, { nation: true }, { kinds: [kind], from: "past" });
+}
+
+/** The century's parties, each with its stance year by year, from their records. */
+function partiesTold(core: CoreState) {
+  const parties = new Map<
+    string,
+    {
+      id: string;
+      name: string;
+      side: number;
+      founded: string | null;
+      positions: { year: number; position: number }[];
+    }
+  >();
+  for (const event of told(core, "century.party-stance")) {
+    const id = event.facts!.partyId!;
+    const party = parties.get(id) ?? {
+      id,
+      name: event.facts!.name!,
+      side: fact(event, "side"),
+      founded: event.facts?.founded ?? null,
+      positions: [],
+    };
+    party.positions.push({
+      year: fact(event, "year"),
+      position: fact(event, "position"),
+    });
+    parties.set(id, party);
+  }
+  return [...parties.values()];
+}
+
+/** A seat's race the century kept in a year, by the seat's key in the century (its first held). */
+function centurySeatRaceTold(
+  core: CoreState,
+  office: { readonly kind: string; readonly jurisdiction: string },
+  seat: { readonly id: string; readonly district?: string | null },
+  year: number,
+): HistoryEvent | undefined {
+  const held = new Set(
+    told(core, "century.seat-won").map((event) => event.facts?.seatKey),
+  );
+  const key = centurySeatKeys(office, seat).find((at) => held.has(at));
+  if (!key) return undefined;
+  return historyOf(
+    core,
+    { nation: true },
+    { kinds: ["century.seat-race"], about: key, from: "past" },
+  ).find((race) => race.facts?.year === String(year));
+}
 
 /** How the opening made a value (src/bench/dev-views/opening-sources.json). */
 interface Made {
@@ -157,24 +210,21 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
   const geoid = place?.sourceGeoid;
   const rows: OpeningRow[] = [];
   if (geoid) {
-    const published = publishedPlaceReferencePopulation(geoid);
     const world = placeReferencePopulation(geoid, core.seed);
     const key = `world-place-population:${geoid}`;
     rows.push(
       row(
         "town.population",
         "People in town",
-        world
-          ? `${shown(world.value)} (published ${shown(published?.value)})`
-          : "none",
+        world ? shown(world.value) : "none",
         {
-          source: published?.source,
+          source: world?.source,
           drawKey: `${key}: ${shown(worldOffsetUnit(core.seed, key))}`,
         },
       ),
     );
   }
-  const world = townWorkplaceWeights(placeId as never, core.seed);
+  const world = townWorkplaceWeights(placeId as never, core);
   const total = (weights: ReadonlyMap<string, number>) =>
     [...weights.values()].reduce((sum, w) => sum + w, 0) || 1;
   const wTotal = total(world);
@@ -182,9 +232,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6))
     rows.push(
-      row("town.jobsMix", `Share of jobs: ${part}`, percent(weight / wTotal), {
-        drawKey: `sector-mix:${placeId}:${part}: ${shown(worldOffsetUnit(core.seed, `sector-mix:${placeId}:${part}`))}`,
-      }),
+      row("town.jobsMix", `Share of jobs: ${part}`, percent(weight / wTotal)),
     );
   const byKind = new Map<string, number>();
   for (const organization of core.organizations.values())
@@ -234,96 +282,101 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
       election ? { recordId: election.termId } : {},
     ),
   );
-  // Who the century before day one elected (src/core2/electorate-century.ts), or today's real
-  // record when the world chose it; the President's term carries the race (Trace opens it).
-  const century = centuryOf(core.seed, core.startedAt);
-  const sitting = centuryPresidency(core.seed, core.startedAt);
+  // Who the century before day one elected (src/core2/electorate-century.ts); the President's
+  // term carries the race (Trace opens it).
+  // The century's parties, foundings and seats as the nation's history tells
+  // them, in the century's own order (a read of one source keeps its order).
+  const parties = partiesTold(core);
+  const foundings = told(core, "century.party-founded");
+  const seatsWon = told(core, "century.seat-won");
+  // The century's presidencies as the nation's history tells them (the one
+  // history reader).
+  const presidencies = centuryPresidencies(core);
+  const sitting = presidencies.at(-1);
   const pct = (share: number) => `${(share * 100).toFixed(1)}%`;
   rows.push(
     row(
       "town.president",
       "President on day one",
       sitting
-        ? `${sitting.winnerParty}: won ${sitting.year} with ${pct(sitting.winnerShare)} of the two-party vote and ${sitting.winnerSide > 0 ? sitting.electoral.republican : sitting.electoral.democratic} electors; the person's term ${sitting.personTerms}, the party's ${sitting.partyTerms} in a row (${sitting.id})`
-        : "today's real record (the world chose it)",
+        ? `${sitting.facts!.winnerParty}: won ${sitting.facts!.year} with ${pct(fact(sitting, "winnerShare"))} of the two-party vote and ${fact(sitting, "winnerSide") > 0 ? sitting.facts!.electorsRepublican : sitting.facts!.electorsDemocratic} electors; the person's term ${sitting.facts!.personTerms}, the party's ${sitting.facts!.partyTerms} in a row (${sitting.id})`
+        : "none",
       election ? { recordId: election.termId } : {},
     ),
     row(
       "town.century",
       "The century's presidential elections",
-      historyMode(core.seed) === "century"
-        ? century.presidencies
-            .map(
-              (p) =>
-                `${p.year} ${p.winnerSide > 0 ? "R" : "D"}${p.incumbentRan ? " (sitting President ran)" : ""} ${pct(p.republicanShare)} R, electors ${p.electoral.republican}-${p.electoral.democratic}${p.timeForChange.side ? `, time for a change cost the ${p.timeForChange.side > 0 ? "R" : "D"} ticket ${pct(p.timeForChange.share)}` : ""}`,
-            )
-            .join("; ")
-        : "none (today's real record)",
+      presidencies
+        .map(
+          (p) =>
+            `${p.facts!.year} ${fact(p, "winnerSide") > 0 ? "R" : "D"}${p.facts!.incumbentRan === "true" ? " (sitting President ran)" : ""} ${pct(fact(p, "republicanShare"))} R, electors ${p.facts!.electorsRepublican}-${p.facts!.electorsDemocratic}${fact(p, "timeForChangeSide") ? `, time for a change cost the ${fact(p, "timeForChangeSide") > 0 ? "R" : "D"} ticket ${pct(fact(p, "timeForChangeShare"))}` : ""}`,
+        )
+        .join("; "),
     ),
   );
-  // Congress on day one and every Congress of the century (electorate-century.ts).
-  const congress = century.congresses.at(-1);
-  const seated = (c: (typeof century.congresses)[number]) =>
-    `House ${c.house.republican} R, ${c.house.democratic} D; Senate ${c.senate.republican} R, ${c.senate.democratic} D`;
+  // Congress on day one and every Congress of the century, as the nation's history tells them.
+  const congresses = historyOf(
+    core,
+    { nation: true },
+    { kinds: ["century.congress"] },
+  );
+  const congress = congresses.at(-1);
+  const seated = (c: HistoryEvent) =>
+    `House ${c.facts!.houseRepublican} R, ${c.facts!.houseDemocratic} D; Senate ${c.facts!.senateRepublican} R, ${c.facts!.senateDemocratic} D`;
   rows.push(
     row(
       "town.congress",
       "Congress on day one",
-      historyMode(core.seed) === "century" && congress
-        ? `${seated(congress)}, after the ${congress.year} elections (${congress.id})`
-        : "today's real roster (the world chose it)",
+      congress
+        ? `${seated(congress)}, after the ${congress.facts!.year} elections (${congress.id})`
+        : "none",
     ),
     row(
       "town.governors",
       "Governors on day one",
-      historyMode(core.seed) === "century"
-        ? (() => {
-            const governors = [...century.seats.values()].filter(
-              (seat) =>
-                seat.chamber === "executive" && seat.rosterKey === "governor",
-            );
-            const r = governors.filter((seat) => seat.side > 0).length;
-            return `${r} R, ${governors.length - r} D, elected through the century`;
-          })()
-        : "today's real record (the world chose it)",
+      (() => {
+        const governors = seatsWon.filter(
+          (seat) =>
+            seat.facts?.chamber === "executive" &&
+            seat.facts.rosterKey === "governor",
+        );
+        const r = governors.filter((seat) => fact(seat, "side") > 0).length;
+        return `${r} R, ${governors.length - r} D, elected through the century`;
+      })(),
     ),
     row(
       "town.legislature",
       "The state legislature on day one",
-      historyMode(core.seed) === "century"
-        ? (() => {
-            // The town's state's chambers, counted seat by seat; every other state's chambers
-            // as results (electorate-century.ts congressElections).
-            const chambers = new Map<string, { r: number; d: number }>();
-            const control = { r: 0, d: 0 };
-            const all = new Map<string, { r: number; d: number }>();
-            for (const seat of centuryLegislatures(
-              core.seed,
-              core.startedAt,
-            ).values()) {
-              const key = `${seat.stateKey}:${seat.rosterChamber}`;
-              const count = all.get(key) ?? { r: 0, d: 0 };
-              if (seat.side > 0) count.r += 1;
-              else count.d += 1;
-              all.set(key, count);
-              if (seat.hidden) continue;
-              chambers.set(seat.rosterChamber ?? "legislature", count);
-            }
-            for (const count of all.values())
-              if (count.r > count.d) control.r += 1;
-              else if (count.d > count.r) control.d += 1;
-            const name = (chamber: string) =>
-              chamber === "upper"
-                ? "upper chamber"
-                : chamber === "lower"
-                  ? "lower chamber"
-                  : "one chamber";
-            const mine = [...chambers]
-              .map(([chamber, c]) => `${name(chamber)} ${c.r} R, ${c.d} D`)
-              .join("; ");
-            return `${mine || "not counted by the century (its members are not elected on the two national sides)"}; across the country the Republicans hold ${control.r} chambers and the Democrats ${control.d}, elected seat by seat through the century`;
-          })()
-        : "today's real roster (the world chose it)",
+      (() => {
+        // The town's state's chambers, counted seat by seat; every other state's chambers
+        // as results (electorate-century.ts congressElections).
+        const chambers = new Map<string, { r: number; d: number }>();
+        const control = { r: 0, d: 0 };
+        const all = new Map<string, { r: number; d: number }>();
+        for (const seat of seatsWon) {
+          if (seat.facts?.chamber !== "legislature") continue;
+          const key = `${seat.facts.stateKey}:${seat.facts.rosterChamber}`;
+          const count = all.get(key) ?? { r: 0, d: 0 };
+          if (fact(seat, "side") > 0) count.r += 1;
+          else count.d += 1;
+          all.set(key, count);
+          if (seat.facts.hidden) continue;
+          chambers.set(seat.facts.rosterChamber ?? "legislature", count);
+        }
+        for (const count of all.values())
+          if (count.r > count.d) control.r += 1;
+          else if (count.d > count.r) control.d += 1;
+        const name = (chamber: string) =>
+          chamber === "upper"
+            ? "upper chamber"
+            : chamber === "lower"
+              ? "lower chamber"
+              : "one chamber";
+        const mine = [...chambers]
+          .map(([chamber, c]) => `${name(chamber)} ${c.r} R, ${c.d} D`)
+          .join("; ");
+        return `${mine || "not counted by the century (its members are not elected on the two national sides)"}; across the country the Republicans hold ${control.r} chambers and the Democrats ${control.d}, elected seat by seat through the century`;
+      })(),
     ),
     row(
       "town.stateLean",
@@ -339,7 +392,7 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
         const places = statePlaces(usps, core.seed);
         return share === null
           ? "no counted places"
-          : `${pct(share)} Republican across its ${places.length} counted places (${historyMode(core.seed) === "century" ? "the century's last count in the state" : "its 2024 presidential vote and this world's swing"})`;
+          : `${pct(share)} Republican across its ${places.length} counted places (the century's last count in the state)`;
       })(),
     ),
     row(
@@ -423,59 +476,71 @@ function townView(core: CoreState, placeId: string): OpeningRow[] {
     row(
       "town.parties",
       "The parties",
-      historyMode(core.seed) === "century"
-        ? century.parties
-            .map((party) => {
-              const first = party.positions[0]?.position ?? 0;
-              const now = party.positions.at(-1)?.position ?? first;
-              const other =
-                century.parties
-                  .find((p) => p.side !== party.side)
-                  ?.positions.at(-1)?.position ?? 0;
-              const issues = partyKeyIssues(now, other, 3)
-                .map(
-                  (i) =>
-                    `${i.supports ? "for" : "against"} ${i.question.split(".").at(-1)}`,
-                )
-                .join(", ");
-              const won = century.presidencies
-                .filter((p) => p.winnerSide === party.side)
-                .map((p) => p.year);
-              // Its members of Congress as seated (officials-roster.ts drawOfficial).
-              const members = allOfficials(coreAPI(core)).filter(
-                (o) =>
-                  (o.bodyKind === "us-house" || o.bodyKind === "us-senate") &&
-                  !o.independent &&
-                  partySide(o.party) === party.side,
-              );
-              const seated = members.length
-                ? `; its ${members.length} members of Congress stand at ${(members.reduce((a, o) => a + o.ideal, 0) / members.length).toFixed(2)} on average`
-                : "";
-              return `${party.name} (${party.id}): ${party.founded ?? "before 1925"}; stands at ${now.toFixed(2)} (${first.toFixed(2)} in ${party.positions[0]?.year ?? ""})${seated}; ${issues}; won the presidency ${won.length} times${won.length ? ` (last ${won.at(-1)})` : ""}`;
-            })
-            .join("; ")
-        : "today's real parties (the world chose it)",
+      parties
+        .map((party) => {
+          const first = party.positions[0]?.position ?? 0;
+          const now = party.positions.at(-1)?.position ?? first;
+          const other =
+            parties.find((p) => p.side !== party.side)?.positions.at(-1)
+              ?.position ?? 0;
+          const issues = partyKeyIssues(now, other, 3)
+            .map(
+              (i) =>
+                `${i.supports ? "for" : "against"} ${i.question.split(".").at(-1)}`,
+            )
+            .join(", ");
+          const won = presidencies
+            .filter((p) => fact(p, "winnerSide") === party.side)
+            .map((p) => Number(p.facts!.year));
+          // Its members of Congress as seated (officials-roster.ts drawOfficial).
+          const members = allOfficials(coreAPI(core)).filter(
+            (o) =>
+              (o.bodyKind === "us-house" || o.bodyKind === "us-senate") &&
+              !o.independent &&
+              partySide(o.party) === party.side,
+          );
+          const seated = members.length
+            ? `; its ${members.length} members of Congress stand at ${(members.reduce((a, o) => a + o.ideal, 0) / members.length).toFixed(2)} on average`
+            : "";
+          return `${party.name} (${party.id}): ${party.founded ?? "before 1925"}; stands at ${now.toFixed(2)} (${first.toFixed(2)} in ${party.positions[0]?.year ?? ""})${seated}; ${issues}; won the presidency ${won.length} times${won.length ? ` (last ${won.at(-1)})` : ""}`;
+        })
+        .join("; "),
     ),
     row(
       "town.foundedParties",
       "Parties founded in the century",
-      historyMode(core.seed) === "century"
-        ? century.foundings.length
-          ? century.foundings
-              .map(
-                (f) =>
-                  `${f.id}: founded ${f.year} at ${f.position.toFixed(2)} on the members' scale (${f.side === 0 ? "between the two" : f.side < 0 ? "left" : "right"}), from the ${pct(f.unreachedShare)} of voters neither party reached that year, founding pressure ${f.pressure.toFixed(2)} against a cost of ${f.cost}`,
-              )
-              .join("; ")
-          : "none: the century's parties kept their voters close enough that no pressure outweighed the cost of a new one"
-        : "none (today's real parties)",
+      foundings.length
+        ? foundings
+            .map((event) => ({
+              id: event.id,
+              year: event.facts!.year,
+              position: fact(event, "position"),
+              side: fact(event, "side"),
+              unreachedShare: fact(event, "unreachedShare"),
+              pressure: fact(event, "pressure"),
+              cost: fact(event, "cost"),
+              endedYear: event.facts?.endedYear,
+              mergedInto: event.facts?.mergedInto,
+            }))
+            .map(
+              (f) =>
+                `${f.id}: founded ${f.year} at ${f.position.toFixed(2)} on the members' scale (${f.side === 0 ? "between the two" : f.side < 0 ? "left" : "right"}), from the ${pct(f.unreachedShare)} of voters neither party reached that year, founding pressure ${f.pressure.toFixed(2)} against a cost of ${f.cost}${(() => {
+                  const stood = presidencies.filter(
+                    (p) => p.facts?.foundedPartyId === f.id,
+                  );
+                  const last = stood.at(-1);
+                  return last
+                    ? `; it stood in ${stood.length} presidential races and took ${pct(fact(last, "foundedPartyShare"))} of every vote in ${last.facts!.year}${f.endedYear ? `; its share fell in each of the last races, so it merged into ${f.mergedInto} in ${f.endedYear}` : ""}`
+                    : "; it has not yet stood in a presidential race";
+                })()}`,
+            )
+            .join("; ")
+        : "none: the century's parties kept their voters close enough that no pressure outweighed the cost of a new one",
     ),
     row(
       "town.congresses",
       "The century's Congresses",
-      historyMode(core.seed) === "century"
-        ? century.congresses.map((c) => `${c.year}: ${seated(c)}`).join("; ")
-        : "none (today's real record)",
+      congresses.map((c) => `${c.facts!.year}: ${seated(c)}`).join("; "),
     ),
   );
   return rows;
@@ -537,7 +602,14 @@ function personView(core: CoreState, personId: string): OpeningRow[] {
         { source: cited(job.source), recordId: job.id },
       ),
     );
-  const birthplace = person.pastFacts?.find((f) => f.kind === "birthplace");
+  // The birthplace the person was made with, as their history tells it.
+  const born = historyOf(
+    core,
+    { person: person.id },
+    { from: "built", kinds: ["birthplace"] },
+  )[0];
+  const found = born ? recordOf(core, born.id, person.id) : undefined;
+  const birthplace = found?.from === "built" ? found.record : undefined;
   if (birthplace)
     rows.push(
       row("person.birthplace", "Birthplace", birthplace.summary, {
@@ -605,25 +677,6 @@ function businessView(core: CoreState, organizationId: string): OpeningRow[] {
   ];
 }
 
-/** Whether the research holds the real result of a seat's race. */
-function raceRecorded(
-  jurisdiction: string,
-  officeKind: string,
-  seatId: string,
-  race: { date: string; party: string | null },
-): boolean {
-  return (
-    jurisdiction.startsWith("US-") &&
-    realResult({
-      officeKind,
-      seatId,
-      usps: jurisdiction.split("-").at(-1)!,
-      party: race.party,
-      date: race.date,
-    }) !== null
-  );
-}
-
 function officeView(core: CoreState, seatId: string): OpeningRow[] {
   const api = coreAPI(core);
   const held = townSeats(api).find((s) => s.seat.id === seatId);
@@ -636,9 +689,11 @@ function officeView(core: CoreState, seatId: string): OpeningRow[] {
   const century = !last
     ? undefined
     : held.office.kind === "president" || held.office.kind === "vice-president"
-      ? centuryRace(core.seed, core.startedAt, year)
-      : centurySeatRace(
-          core.seed,
+      ? centuryPresidencies(core).find(
+          (race) => race.facts?.year === String(year),
+        )
+      : centurySeatRaceTold(
+          core,
           held.office,
           { id: seatId, district: held.seat.district ?? null },
           year,
@@ -671,8 +726,7 @@ function officeView(core: CoreState, seatId: string): OpeningRow[] {
         : "none",
     ),
     row("office.termsBefore", "Elections won before day one", elections.length),
-    // A race the century ran is its record; under "today", a race the research records reads
-    // its real result as this world drifts it; any other is drawn inside the office kind's band.
+    // A race the century ran is its record; any other is drawn inside the office kind's band.
     last && century
       ? row(
           "office.lastShareCentury",
@@ -680,26 +734,16 @@ function officeView(core: CoreState, seatId: string): OpeningRow[] {
           `${percent(last.share)} in ${last.date.slice(0, 4)}`,
           { recordId: century.id },
         )
-      : last &&
-          raceRecorded(held.office.jurisdiction, held.office.kind, seatId, last)
-        ? row(
-            "office.lastShareRecorded",
-            "Share of the vote last time",
-            `${percent(last.share)} in ${last.date.slice(0, 4)}`,
-            { drawKey: `${seatId}:${last.date}:share` },
-          )
-        : row(
-            "office.lastShare",
-            "Share of the vote last time",
-            last
-              ? `${percent(last.share)} in ${last.date.slice(0, 4)}`
-              : "none",
-            {
-              drawKey: last
-                ? "<seat seed>:<election day>:winner-share"
-                : undefined,
-            },
-          ),
+      : row(
+          "office.lastShare",
+          "Share of the vote last time",
+          last ? `${percent(last.share)} in ${last.date.slice(0, 4)}` : "none",
+          {
+            drawKey: last
+              ? "<seat seed>:<election day>:winner-share"
+              : undefined,
+          },
+        ),
   ];
 }
 

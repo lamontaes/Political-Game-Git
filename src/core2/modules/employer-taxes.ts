@@ -21,10 +21,10 @@ import { registerModule } from "../state";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import type { ModuleRow } from "../module-data";
 import type { CashJournalSourceSlot } from "../journal-state";
-import { lawChain, lawInForce, lawInForceToday } from "./laws";
+import { lawChain, lawInForce, lawInForceToday } from "./laws-reads";
 import { lawApplied } from "../law-reach/applied";
-import { residentFacts, residentsRuntime } from "./residents";
-import { businessScaleOf, countedHeadsOf } from "../residents-economy";
+import { residentFacts, residentsRuntime } from "../residents-reads";
+import { businessScaleOf, countedHeadsOf } from "../counted-job-heads";
 import { countedPayment, paydayLaw } from "../counted-money";
 import { withholdingFor } from "../tax-withholding";
 import {
@@ -615,14 +615,6 @@ export function profitTaxArrears(api: CoreAPI, businessId: string): number {
 /** What an employer still owes in payroll taxes, to every government. */
 export function employerArrears(api: CoreAPI, employerId: string): number {
   return arrearsOf(api, employerId) + arrearsOf(api, `${employerId}:state`);
-}
-
-export function employerShareOf(
-  api: CoreAPI,
-  receiptId: string,
-): EmployerTaxRecord | undefined {
-  return table(api, "shares").get(`employer-tax:${receiptId}`) as unknown as
-    EmployerTaxRecord | undefined;
 }
 
 /**

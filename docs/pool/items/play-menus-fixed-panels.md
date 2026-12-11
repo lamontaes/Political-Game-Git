@@ -18,7 +18,7 @@ source: owner, Oct 29 ("The main menu shouldn't really be scrolling. It should b
 
 **Rules.** Screen to mock: each menu follows the Nov 5 menu look and the shared parts, never a one-off renderer. Replace, never layer: the page-wide scroller for a menu is deleted when its panel is fixed. No hand-written player text: page and arrow labels come from the controls words.
 
-**Done when.** A browser check at 1440 by 900 and at 1280 by 720 in a drawn place, named with its seed, opens every menu in the order above and fails if any `#sheet-body` scrolls (its scrollHeight beyond its height), and screenshots of each menu land in `docs/play-first/shots/play-menus-fixed-panels/`.
+**Done when.** A browser check at 1440 by 900 and at 1280 by 720 in a drawn place, named with its seed, opens every menu in the order above and fails if any `#sheet-body` scrolls (its scrollHeight beyond its height), and screenshots of each menu land in `docs/play-first/shots/play-menus-fixed-panels/` (removed).
 
 **Time box.** 4 hours per two menus, Sonnet; one PR per menu or pair.
 

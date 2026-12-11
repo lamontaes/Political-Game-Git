@@ -1,0 +1,31 @@
+{
+  "id": "advocates-call-on-the-executive-while-a-passed-bill-waits-for-signature",
+  "kind": "moment",
+  "summary": "After the legislature passes a bill, backers and opponents press the executive in person while the bill waits on the desk for a signature or veto.",
+  "realLife": "A governor faced a union bill with labor leaders urging a signature and business groups urging a veto before a June deadline; if he did nothing it became law. Advocacy groups also sent letters to a governor urging him to sign a technology bill before the October deadline.",
+  "sources": [
+    "https://www.denver7.com/news/politics/polis-under-pressure-over-labor-bill-as-debate-over-workers-rights-heats-up",
+    "https://statescoop.com/advocacy-groups-urge-newsom-to-sign-californias-ai-bill/"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{the bill}", "{the visitor}"],
+  "gates": ["A bill has passed and awaits the executive's action."],
+  "weights": ["Days left to act", "Who backed the bill", "Who is hurt by it"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A bill record in its executive stage and the player as mayor or governor; the visitor is a stakeholder tied to the bill's record.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "Opponents come to urge a veto and say what it would cost them.",
+      "pulledBy": "A bill that hurts a visitor's group.",
+      "writesBack": "A veto-pressure line in the bill's trace."
+    },
+    {
+      "turn": "late",
+      "what": "The visitor comes on the last day and finds the decision already made.",
+      "pulledBy": "A late arrival.",
+      "writesBack": "A closed-bill note and the visitor's regard."
+    }
+  ]
+}

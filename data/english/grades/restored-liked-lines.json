@@ -176,6 +176,534 @@
         "scene-talk.follow-answer.short-ill-have-a-real-count-by-count-by"
       ],
       "restoredFrom": "scene-talk.follow-answer.short-i-ll-have-a-real-count-by-friday"
+    },
+    {
+      "i": 19,
+      "grade": "good",
+      "by": "owner (Nov 2026 grade of the old words); carried to this piece Nov 27, 2026 (the CTO, 9:06 a.m.: restoredFrom onto a piece that says the same thing)",
+      "line": "Done. My people will call yours.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-accept.done-my-people-will-call-yours-about-bill"
+      ],
+      "restoredFrom": "scene-talk.follow-accept.done-my-people-will-call-yours"
+    },
+    {
+      "i": 20,
+      "grade": "good",
+      "by": "owner (Nov 2026 grade of the old words); carried to this piece Nov 27, 2026 (the CTO, 9:06 a.m.: restoredFrom onto a piece that says the same thing)",
+      "line": "Fine. I'll send you a list tomorrow.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-accept.fine-i-ll-send-you-a-list-tomorrow-on-bill"
+      ],
+      "restoredFrom": "scene-talk.follow-accept.fine-i-ll-send-you-a-list-tomorrow"
+    },
+    {
+      "i": 21,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Is now a bad time?",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.open-greet.is-now-a-bad-time-to-talk-about-bill"],
+      "restoredFrom": "scene-talk.open-greet.is-now-a-bad-time"
+    },
+    {
+      "i": 22,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Sorry to bother you.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.open-greet.sorry-to-bother-you-about-bill"],
+      "restoredFrom": "scene-talk.open-greet.sorry-to-bother-you"
+    },
+    {
+      "i": 23,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I won't forget this.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.close-warn.i-won-t-forget-this-vote-on-bill"],
+      "restoredFrom": "scene-talk.close-warn.i-won-t-forget-this"
+    },
+    {
+      "i": 24,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "You'll need friends after this vote. I won't be one.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.close-warn.you-ll-need-friends-after-the-vote-on-bill-i-won-t-be-one"
+      ],
+      "restoredFrom": "scene-talk.close-warn.you-ll-need-friends-after-this-vote-i-won-t-be-one"
+    },
+    {
+      "i": 25,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I could lose my primary over this.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.follow-plea.i-could-lose-my-primary-over-bill"],
+      "restoredFrom": "scene-talk.follow-plea.i-could-lose-my-primary-over-this"
+    },
+    {
+      "i": 26,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "You know how this works.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.follow-threaten.you-know-how-this-works-on-bill"],
+      "restoredFrom": "scene-talk.follow-threaten.you-know-how-this-works"
+    },
+    {
+      "i": 27,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "People say a lot of things.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-deflect.people-say-a-lot-of-things-about-bill"
+      ],
+      "restoredFrom": "scene-talk.reply-deflect.people-say-a-lot-of-things"
+    },
+    {
+      "i": 28,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I know I told you yes, but I can't this time.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-withdraw.i-know-i-told-you-yes-on-bill-but-i-can-t-this-time"
+      ],
+      "restoredFrom": "scene-talk.reply-withdraw.i-know-i-told-you-yes-but-i-can-t-this-time"
+    },
+    {
+      "i": 29,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "We have it on the record. I'm just giving you a chance to respond.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-answer.we-have-it-on-the-record-at-outlet-i-m-just-giving-you-a-chance-to-respond"
+      ],
+      "restoredFrom": "scene-talk.follow-answer.we-have-it-on-the-record-i-m-just-giving-you-a-chance-to-respond"
+    },
+    {
+      "i": 30,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Your vote is public. Your reasons don't have to be a secret.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-press.your-vote-on-bill-is-public-your-reasons-don-t-have-to-be-a-secret"
+      ],
+      "restoredFrom": "scene-talk.follow-press.your-vote-is-public-your-reasons-don-t-have-to-be-a-secret"
+    },
+    {
+      "i": 31,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "That's all I needed. Thanks.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-thank.that-s-all-i-needed-for-outlet-thanks"
+      ],
+      "restoredFrom": "scene-talk.follow-thank.that-s-all-i-needed-thanks"
+    },
+    {
+      "i": 32,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Do you have a moment for a couple of questions?",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.open-greet.do-you-have-a-moment-for-a-couple-of-questions-about-bill"
+      ],
+      "restoredFrom": "scene-talk.open-greet.do-you-have-a-moment-for-a-couple-of-questions"
+    },
+    {
+      "i": 33,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Mind if I ask you a few things?",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.open-greet.mind-if-i-ask-you-a-few-things-about-bill"
+      ],
+      "restoredFrom": "scene-talk.open-greet.mind-if-i-ask-you-a-few-things"
+    },
+    {
+      "i": 34,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'd tell them I listened, and I still disagree.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-answer.i-d-tell-them-i-listened-on-bill-and-i-still-disagree"
+      ],
+      "restoredFrom": "scene-talk.reply-answer.i-d-tell-them-i-listened-and-i-still-disagree"
+    },
+    {
+      "i": 35,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'm voting for it, and you can quote me.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-answer.i-m-voting-for-bill-and-you-can-quote-me"
+      ],
+      "restoredFrom": "scene-talk.reply-answer.i-m-voting-for-it-and-you-can-quote-me"
+    },
+    {
+      "i": 36,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Read the bill before you judge it.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-answer.read-bill-before-you-judge-it"],
+      "restoredFrom": "scene-talk.reply-answer.read-the-bill-before-you-judge-it"
+    },
+    {
+      "i": 37,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Then let me answer it on the record.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-answer.then-let-me-answer-it-on-the-record-for-outlet"
+      ],
+      "restoredFrom": "scene-talk.reply-answer.then-let-me-answer-it-on-the-record"
+    },
+    {
+      "i": 38,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'll have something to say after the vote.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-deflect.i-ll-have-something-to-say-about-bill-after-the-vote"
+      ],
+      "restoredFrom": "scene-talk.reply-deflect.i-ll-have-something-to-say-after-the-vote"
+    },
+    {
+      "i": 39,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'm not doing this in a hallway.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-refuse.i-m-not-doing-this-in-a-hallway-for-outlet"
+      ],
+      "restoredFrom": "scene-talk.reply-refuse.i-m-not-doing-this-in-a-hallway"
+    },
+    {
+      "i": 40,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Can we close the door?",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.open-greet.can-we-close-the-door-it-s-about-bill"],
+      "restoredFrom": "scene-talk.open-greet.can-we-close-the-door"
+    },
+    {
+      "i": 41,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'll keep this short.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.open-greet.i-ll-keep-this-short-it-s-about-bill"],
+      "restoredFrom": "scene-talk.open-greet.i-ll-keep-this-short"
+    },
+    {
+      "i": 42,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I wanted to thank you in person.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.open-greet.i-wanted-to-thank-you-in-person-about-bill"
+      ],
+      "restoredFrom": "scene-talk.open-greet.i-wanted-to-thank-you-in-person"
+    },
+    {
+      "i": 43,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Don't make me chase you.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.close-accept.don-t-make-me-chase-you-about-office"],
+      "restoredFrom": "scene-talk.close-accept.don-t-make-me-chase-you"
+    },
+    {
+      "i": 44,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Tomorrow, then. Don't make me chase you.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.close-accept.tomorrow-then-don-t-make-me-chase-you-about-office"
+      ],
+      "restoredFrom": "scene-talk.close-accept.tomorrow-then-don-t-make-me-chase-you"
+    },
+    {
+      "i": 45,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "How could I say no?",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-agree.how-could-i-say-no-to-office"],
+      "restoredFrom": "scene-talk.reply-agree.how-could-i-say-no"
+    },
+    {
+      "i": 46,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "When you put it like that, yes.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-agree.when-you-put-it-like-that-yes-to-office"
+      ],
+      "restoredFrom": "scene-talk.reply-agree.when-you-put-it-like-that-yes"
+    },
+    {
+      "i": 47,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Why me? We've never met.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-ask.why-me-for-office-we-ve-never-met"],
+      "restoredFrom": "scene-talk.reply-ask.why-me-we-ve-never-met"
+    },
+    {
+      "i": 48,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Let me sleep on it. I'll call you Tuesday.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-leave.let-me-sleep-on-it-i-ll-call-you-about-office-tuesday"
+      ],
+      "restoredFrom": "scene-talk.reply-leave.let-me-sleep-on-it-i-ll-call-you-tuesday"
+    },
+    {
+      "i": 49,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Meet me halfway, and we have a deal.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.follow-bargain.meet-me-halfway-on-bill-and-we-have-a-deal"
+      ],
+      "restoredFrom": "scene-talk.follow-bargain.meet-me-halfway-and-we-have-a-deal"
+    },
+    {
+      "i": 50,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I wish I could, but I can't.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-decline.i-wish-i-could-on-bill-but-i-can-t"],
+      "restoredFrom": "scene-talk.reply-decline.i-wish-i-could-but-i-can-t"
+    },
+    {
+      "i": 51,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Alright. Put it on the calendar. I'd rather have the argument in the open.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-relent.alright-put-bill-on-the-calendar-i-d-rather-have-the-argument-in-the-open"
+      ],
+      "restoredFrom": "scene-talk.reply-relent.all-right-put-it-on-the-calendar-i-d-rather-have-the-argument-in-the-open"
+    },
+    {
+      "i": 52,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Alright, you've made your case. Put it on the calendar. I'd rather have this argument out in the open.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-relent.alright-you-ve-made-your-case-put-bill-on-the-calendar-i-d-rather-have-this-argu"
+      ],
+      "restoredFrom": "scene-talk.reply-relent.alright-youve-made-your-case-put-it-on-the-calendar-id-rather-have-thi"
+    },
+    {
+      "i": 53,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "You've worn me down. I'll set the date.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-relent.you-ve-worn-me-down-i-ll-set-the-date-for-bill"
+      ],
+      "restoredFrom": "scene-talk.reply-relent.you-ve-worn-me-down-i-ll-set-the-date"
+    },
+    {
+      "i": 54,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Thank you. That's all we ask.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.close-thank.thank-you-that-s-all-we-ask-on-bill"],
+      "restoredFrom": "scene-talk.close-thank.thank-you-that-s-all-we-ask"
+    },
+    {
+      "i": 55,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'll call you after I talk to the council chair.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-leave.i-ll-call-you-about-cut-after-i-talk-to-the-council-chair"
+      ],
+      "restoredFrom": "scene-talk.reply-leave.i-ll-call-you-after-i-talk-to-the-council-chair"
+    },
+    {
+      "i": 56,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Let me sleep on it before I answer.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-leave.let-me-sleep-on-it-before-i-answer-you-about-cut"
+      ],
+      "restoredFrom": "scene-talk.reply-leave.let-me-sleep-on-it-before-i-answer"
+    },
+    {
+      "i": 57,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "This is not the end.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-promise.this-is-not-the-end-for-office"],
+      "restoredFrom": "scene-talk.reply-promise.this-is-not-the-end"
+    },
+    {
+      "i": 58,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "We will be back.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-promise.we-will-be-back-for-office"],
+      "restoredFrom": "scene-talk.reply-promise.we-will-be-back"
+    },
+    {
+      "i": 59,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "We didn't win.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-tell.we-didn-t-win-office"],
+      "restoredFrom": "scene-talk.reply-tell.we-didnt-win"
+    },
+    {
+      "i": 60,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Thank you for everything.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.reply-thank.thank-you-for-everything-you-did-for-office"
+      ],
+      "restoredFrom": "scene-talk.reply-thank.thank-you-for-everything"
+    },
+    {
+      "i": 61,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "You came up short this time.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.narrate-returns-mine.you-came-up-short-this-time-against-winner"
+      ],
+      "restoredFrom": "scene-talk.narrate-returns-mine.you-came-up-short-this-time"
+    },
+    {
+      "i": 62,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I'm honored.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.reply-answer.i-m-honored-to-win-office"],
+      "restoredFrom": "scene-talk.reply-answer.im-honored"
+    },
+    {
+      "i": 63,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Alright.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["scene-talk.state-accept-terms.alright"],
+      "restoredFrom": "scene-talk.state-accept-terms.all-right"
+    },
+    {
+      "i": 64,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "They taped it to the door on a Thursday. I've read it nine times, and I still don't know who I'm supposed to call.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.state-request.they-taped-it-to-the-door-on-a-thursday-and-it-says-owed-i-ve-read-it-nine-times"
+      ],
+      "restoredFrom": "scene-talk.state-request.they-taped-it-to-the-door-on-a-thursday-i-ve-read-it-nine-times-and-i-still-don"
+    },
+    {
+      "i": 65,
+      "grade": "good",
+      "by": "owner (graded the old piece); carried to the live piece that says the same words, Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "I had no job after {lost_employer}.",
+      "note": "The bank already holds these words under another key; the grade moves to it.",
+      "parts": ["journal.memoir-hard.i-had-no-job-after-lost-employer"],
+      "restoredFrom": "journal.memoir-hard.that-was-tough"
+    },
+    {
+      "i": 66,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Understood. My door's open if you change your mind.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.close-accept.understood-my-door-s-open-if-you-change-your-mind-about-cause"
+      ],
+      "restoredFrom": "scene-talk.close-accept.understood-my-door-s-open-if-you-change-your-mind"
+    },
+    {
+      "i": 67,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "All right, thanks for listening.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": [
+        "scene-talk.close-accept.alright-thanks-for-listening-about-cause"
+      ],
+      "restoredFrom": "scene-talk.close-accept.all-right-thanks-for-listening"
+    },
+    {
+      "i": 68,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Thank you all for being here.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["outline-local.greeting.thank-you-all-for-being-here-in"],
+      "restoredFrom": "speech-stages.stage-opener.thank-you-all-for-being-here"
+    },
+    {
+      "i": 69,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Let's get to work.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["outline-local.send-off.let-s-get-to-work"],
+      "restoredFrom": "speech-stages.stage-closer.let-s-get-to-work"
+    },
+    {
+      "i": 70,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Nov 27, 2026 (the owner, 10:15 a.m.: bring them back)",
+      "line": "Thank you all.",
+      "note": "The old line had no insert; this piece says it with one.",
+      "parts": ["outline-local.send-off.thank-you-all-realm"],
+      "restoredFrom": "speech-stages.stage-closer.thank-you-all"
     }
   ]
 }

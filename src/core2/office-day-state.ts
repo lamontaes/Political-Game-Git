@@ -31,24 +31,18 @@ import perDiemRows from "./data/office-day/state-legislator-per-diem.json" with 
 import { sessionYear, type SessionWindow } from "./state-session-calendar";
 import { registerModule } from "./state";
 import { decisionLean, leanedTerm } from "./trait-decisions";
-import {
-  closenessBetween,
-  registerSittingCalendar,
-  type SittingCalendar,
-  type SittingDay,
-} from "./closeness";
+import { closenessBetween } from "./closeness";
+import { type SittingCalendar, type SittingDay } from "./sitting-closeness";
 import { roomTime } from "./modules/people";
-import {
-  chargeOfficeHours,
-  registerOfficeTime,
-  type OfficeTime,
-} from "./modules/work";
-import { personLean, personStance } from "./campaign-views";
+import { chargeOfficeHours, type OfficeTime } from "./modules/work";
+import { personLean } from "./modules/campaigns";
+import { memberChoiceOn } from "./modules/bodies-reads";
+import { personStance } from "./modules/elections";
 import { PLATFORM_QUESTIONS, campaignParameter } from "./campaign-data";
-import { lineForPost, registerLinePayments } from "./budgets-treasury";
+import { lineForPost } from "./budgets-treasury";
 import { outsideGovernment } from "./outside-governments";
 import { stableHash, pairKey } from "./kernel/ids";
-import { addDays, makeIsoDate } from "./kernel/dates";
+import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import {
   appointStatePost,
   statePostsToFill,
@@ -68,10 +62,17 @@ import { lawChain, LAWS_MODULE_ID } from "./modules/laws";
 import {
   isOutsideOffice,
   OFFICES_MODULE_ID,
+  officeById,
+  officeSeats,
+  officesInJurisdiction,
   seatTerm,
+  servingTerms,
+  servingTermsOf,
+  servingTermsOfOffice,
+  termOnSeat,
   type TermRow,
 } from "./modules/offices";
-import { holderOf } from "./modules/officials";
+import { holderOf, officialStance } from "./modules/officials";
 import {
   billOf,
   castMemberVote,
@@ -87,11 +88,12 @@ import {
   scheduleVote,
   voteKeyOf,
   LEGISLATURE_MODULE_ID,
+  type Provision,
 } from "./modules/legislature";
 import {
-  COMMITTEES,
   committeeAssignment,
   committeeRoster,
+  committeeSeatsOf,
   leaderOf,
   seatedCommittees,
   LEADERSHIP_MODULE_ID,
@@ -101,6 +103,7 @@ import {
   BUDGETS_MODULE_ID,
   governments,
   setBudgetPriorities,
+  type GovernmentRow,
 } from "./modules/budgets";
 import {
   CASES_MODULE_ID,
@@ -108,20 +111,19 @@ import {
   handleCase,
   ownCaseDecision,
 } from "./modules/constituent-cases";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./modules/speech";
-import {
-  registerBillIntroduced,
-  registerLeaderRefusalReader,
-} from "./modules/world-legislating";
+import { deliverSpeech, SPEECH_MODULE_ID } from "./modules/people";
+import {} from "./modules/world-legislating";
 import { followersOf, outletsHere } from "./modules/press";
 import type { ModuleRow } from "./module-data";
 import type {
   ActionDefinition,
   CoreAPI,
+  CoreData,
   CoreModule,
   CoreState,
   PersonState,
 } from "./types";
+import { extendData } from "./data";
 import type { ModuleCalendarWork } from "./module-calendar";
 
 export const OFFICE_DAY_STATE_MODULE_ID = "core2-office-day-state-v1";
@@ -131,24 +133,11 @@ import {
   stopsOf,
   officeHost,
 } from "./modules/office-day";
-import { registerOfficeActs, registerStopKinds } from "./office-day-registry";
 import { snapshotExplicitControlV1 } from "./player-control-state-v1";
 
 const controlled = (api: CoreAPI) =>
   snapshotExplicitControlV1(api.state).personId ??
   (api.state as CoreState).playerId;
-registerStopKinds([
-  { kind: "own-hearing", byDefault: true },
-  { kind: "state-of-the-state", byDefault: true },
-  // A vote on the floor of the player's own chamber: the engine never votes for the player.
-  { kind: "state-floor-vote", byDefault: true },
-  // An order the governor's staff brings for signature: issued or set aside by the player, not the character.
-  { kind: "executive-order", byDefault: true },
-  // A cabinet post that stands open: the governor the player plays names who fills it.
-  { kind: "appointment", byDefault: true },
-  // The state budget the governor sends the legislature: the player writes the lines, the character does not.
-  { kind: "budget-proposal", byDefault: true },
-]);
 
 // ---------------------------------------------------------------- data
 
@@ -267,13 +256,8 @@ export function stateOfficeOf(
   // (sitting-closeness.ts), so a small world is asked too, as
   // `servingTermsOf` allows for.
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const terms = (
-    offices.table("terms").query("byPerson", [personId]) as unknown as TermRow[]
-  ).filter((t) => t.status === "serving");
-  for (const term of terms) {
-    const office = offices.table("offices").get(term.officeId) as unknown as
-      OfficeRow | undefined;
+  for (const term of servingTermsOf(api, personId)) {
+    const office = officeById(api, term.officeId);
     if (!office || office.level !== "state") continue;
     const role: StateRole | null = LEGISLATURE_KINDS.has(office.kind)
       ? "legislator"
@@ -324,7 +308,7 @@ export interface StateDayEntry {
   };
 }
 
-const weekday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay(); // 0 Sunday .. 6 Saturday
+const weekday = (date: string) => weekdayOf(date); // 0 Sunday .. 6 Saturday
 
 function windowsOf(stateKey: string, year: number) {
   const row = sessionYear(stateKey, year);
@@ -375,12 +359,7 @@ export function committeesOf(
   memberId: string,
 ): readonly { committee: string; chair: boolean }[] {
   if (!api.state.modules.has(LEADERSHIP_MODULE_ID)) return [];
-  return COMMITTEES.flatMap((committee) => {
-    const roster = committeeRoster(api, chamber, committee);
-    return roster?.memberIds.includes(memberId)
-      ? [{ committee, chair: roster.chairId === memberId }]
-      : [];
-  });
+  return committeeSeatsOf(api, chamber, memberId);
 }
 
 /**
@@ -448,10 +427,7 @@ const roomId = (chamber: string, kind: "committee" | "caucus", key: string) =>
 
 /** The state a chamber sits in. */
 function chamberState(api: CoreAPI, chamber: string): string | null {
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(chamber) as unknown as OfficeRow | undefined;
+  const office = officeById(api, chamber);
   return office?.level === "state" ? office.jurisdiction : null;
 }
 
@@ -519,6 +495,8 @@ const ROOMS: SittingCalendar = {
     stateDayParameter("meetingHours") * api.parameter("sittingContactShare"),
   absences(api, personId) {
     const out = new Map<string, string[]>();
+    // The calendars are one list for every world in the process: a world without this engine has none.
+    if (!api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID)) return out;
     const office = stateOfficeOf(api, personId);
     if (office?.role !== "legislator") return out;
     for (const result of table(api, "results").query("byHolder", [
@@ -763,6 +741,30 @@ export type StateChoice =
       readonly byRule?: boolean;
     };
 
+/** Short engine key for a state act's detail (never JSON or typed English); full choice and reasons live in `results`. */
+function stateActDetail(chosen: StateChoice): string {
+  switch (chosen.kind) {
+    case "attend":
+      return chosen.attend ? "attend:yes" : "attend:no";
+    case "office-hours":
+      return chosen.hold ? "office-hours:yes" : "office-hours:no";
+    case "clemency":
+      return chosen.grant ? "clemency:yes" : "clemency:no";
+    case "order":
+      return chosen.issue === false
+        ? "order:no"
+        : chosen.revoke
+          ? "order:revoke"
+          : "order:yes";
+    case "appointment":
+      return chosen.leave ? "appointment:no" : "appointment:yes";
+    case "address":
+      return "address";
+    case "budget":
+      return "budget";
+  }
+}
+
 /** What an entry came to: who chose, what, and the records it wrote. */
 export interface StateEntryResult {
   readonly id: string;
@@ -889,6 +891,268 @@ function stateTreasury(api: CoreAPI, stateKey: string): string {
   return outsideGovernment(api, stateKey);
 }
 
+/** What one state-day entry runs with: the world, the entry, its holder, the player's choice if there is one, and the records and reasons the entry adds to. */
+interface EntryRun {
+  readonly api: CoreAPI;
+  readonly entry: StateDayEntry;
+  readonly office: StateOffice;
+  readonly person: PersonState;
+  readonly choice: StateChoice | undefined;
+  readonly recordIds: string[];
+  readonly reasons: Record<string, number | string>;
+}
+
+/** The floor-session, committee, interim-committee, caucus entries of a state day: the choice made (the player's, else the character's own) and what it did. */
+function sittingEntry({
+  api,
+  entry,
+  office,
+  person,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const own = ownAttendance(api, person, stateDayParameter("attendanceDuty"));
+  const chosen: StateChoice = choice ?? { kind: "attend", attend: own.attend };
+  if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
+  if (chosen.kind !== "attend") throw new Error("Choose to attend or not.");
+  // A member at their committee learns where they sit, and what it heard
+  // that day, from the records that seated and convened it.
+  if (
+    chosen.attend &&
+    (entry.kind === "committee" || entry.kind === "interim-committee")
+  )
+    recordIds.push(...committeeSitting(api, entry, reasons));
+  if (entry.kind === "floor-session")
+    table(api, "attendance").put({
+      id: `${entry.holderId}:${entry.date}`,
+      personId: entry.holderId,
+      stateKey: office.stateKey,
+      date: entry.date,
+      attended: chosen.attend,
+    } as unknown as ModuleRow);
+  if (entry.kind === "caucus") {
+    const leader = caucusLeader(api, office);
+    if (leader) reasons["leader"] = leader;
+  }
+  return chosen;
+}
+
+/** The district-office entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function districtOfficeEntry({
+  api,
+  entry,
+  person,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const own = ownAttendance(api, person, stateDayParameter("officeHoursDuty"));
+  const chosen: StateChoice = choice ?? {
+    kind: "office-hours",
+    hold: own.attend,
+  };
+  if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
+  if (chosen.kind !== "office-hours")
+    throw new Error("Choose whether to hold office hours.");
+  if (chosen.hold && api.state.modules.has(CASES_MODULE_ID))
+    for (const row of casesFor(api, entry.holderId)) {
+      if (row.status !== "open") continue;
+      const own = chosen.cases?.[row.id]
+        ? null
+        : ownCaseDecision(api, entry.holderId, row);
+      const done = handleCase(
+        api,
+        row.id,
+        chosen.cases?.[row.id] ?? own!.decision,
+        own?.duty ?? null,
+      );
+      if (done) recordIds.push(done.id);
+    }
+  return chosen;
+}
+
+/** The appointment entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function appointmentEntry({
+  api,
+  entry,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const chosen: StateChoice = choice ?? { kind: "appointment" };
+  if (chosen.kind !== "appointment")
+    throw new Error("Choose who fills the post.");
+  const row = chosen.leave
+    ? null
+    : appointStatePost(api, {
+        executiveId: entry.holderId,
+        post: entry.subject,
+        ...(chosen.personId ? { personId: chosen.personId } : {}),
+      });
+  if (row) recordIds.push(row.id);
+  reasons["authority"] = "state-cabinet-appointment";
+  return chosen;
+}
+
+/** The executive-order entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function executiveOrderEntry({
+  api,
+  entry,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const own = pendingGovernorOrders(api, entry.holderId).find(
+    (row) => row.order === entry.subject,
+  );
+  const chosen: StateChoice = choice ?? {
+    kind: "order",
+    revoke: own?.revoke ?? false,
+  };
+  if (chosen.kind !== "order")
+    throw new Error("Choose whether to revoke the order.");
+  if ((choice && chosen.issue !== false) || (!choice && own))
+    recordIds.push(
+      issueOrder(api, {
+        executiveId: entry.holderId,
+        order: entry.subject,
+        revoke: chosen.revoke,
+      }).lawId,
+    );
+  reasons["authority"] = entry.subject;
+  reasons["rule"] = "governor-views-and-law-in-force";
+  return chosen;
+}
+
+/** The clemency entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function clemencyEntry({
+  api,
+  entry,
+  office,
+  person,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const custody = prisonersServing(api, office.stateKey).find(
+    (row) => row.id === entry.subject,
+  );
+  const served = custody ? servedShare(custody, entry.date) : 0;
+  const lean = decisionLean(
+    api.state,
+    person,
+    CLEMENCY_DECISION,
+    "grant",
+    "deny",
+  );
+  const bar = stateDayParameter("clemencyBar");
+  // The governor weighs how much of the term is served and their own temperament, against the bar.
+  const grant = api.parameter("traitDecisionWeight") * lean + served - bar > 0;
+  const chosen: StateChoice = choice ?? { kind: "clemency", grant };
+  if (chosen.kind !== "clemency")
+    throw new Error("Choose to grant clemency or not.");
+  if (!choice) Object.assign(reasons, { served, lean, bar });
+  if (chosen.grant && custody) {
+    const row = grantClemency(api, {
+      custodyId: custody.id,
+      grantedBy: entry.holderId,
+      stateKey: office.stateKey,
+      reasons: { served, lean, bar },
+    });
+    if (row) recordIds.push(row.id, row.sentenceId);
+  }
+  reasons["authority"] = clemencyAuthority(office.stateKey) ?? "governor-alone";
+  return chosen;
+}
+
+/** The state-of-the-state entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function stateOfTheStateEntry({
+  api,
+  entry,
+  office,
+  person,
+  choice,
+  recordIds,
+}: EntryRun): StateChoice {
+  const chosen: StateChoice = choice ?? {
+    kind: "address",
+    stances: ownPriorities(api, person),
+  };
+  if (chosen.kind !== "address") throw new Error("Choose what to say.");
+  // Another state's governor keeps only the result (owner, Nov 5, 12:49
+  // p.m. Eastern, OWNER-DECISIONS.md: for a government outside the
+  // player's own chain, simulate from the people there and keep the
+  // result): the address and the stances said stay on this entry's
+  // result row, and no speech is delivered to a full audience. The
+  // player's own state's governor is in the chain and speaks to it.
+  if (office.stateKey === lawChain(api).stateKey)
+    recordIds.push(...stateOfTheState(api, office, entry, chosen.stances));
+  return chosen;
+}
+
+/** The budget-proposal entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function budgetProposalEntry({
+  api,
+  entry,
+  office,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const gov = api.state.modules.has(BUDGETS_MODULE_ID)
+    ? governments(api).find(
+        (g) => g.level === "state" && g.id === office.stateKey,
+      )
+    : undefined;
+  // The character proposes by the budgets engine's own rule for an
+  // executive (their lean on each line's direction), which the
+  // legislature reads when no priorities are set; the player writes
+  // their own.
+  const chosen: StateChoice = choice ?? { kind: "budget", changes: {} };
+  if (chosen.kind !== "budget") throw new Error("Choose budget changes.");
+  if (gov && choice && !chosen.byRule) {
+    setBudgetPriorities(api, {
+      governmentId: gov.id,
+      setBy: entry.holderId,
+      changes: chosen.changes,
+    });
+    recordIds.push(`priorities:${gov.id}`);
+  } else if (gov) {
+    reasons["rule"] = "executive-priorities";
+    reasons["lean"] = leanOf(api, entry.holderId);
+    recordIds.push(`priorities:${gov.id}:executive-rule`);
+  }
+  return chosen;
+}
+
+/** The legislative-leaders entry of a state day: the choice made (the player's, else the character's own) and what it did. */
+function legislativeLeadersEntry({
+  api,
+  entry,
+  office,
+  person,
+  choice,
+  recordIds,
+  reasons,
+}: EntryRun): StateChoice {
+  const own = ownAttendance(api, person, stateDayParameter("attendanceDuty"));
+  const chosen: StateChoice = choice ?? { kind: "attend", attend: own.attend };
+  if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
+  if (chosen.kind !== "attend") throw new Error("Choose to meet or not.");
+  if (chosen.attend)
+    recordIds.push(
+      ...spendTime(
+        api,
+        entry.holderId,
+        office.officeId,
+        legislativeLeaders(api, office.stateKey),
+        `office-day:${entry.id}`,
+      ),
+    );
+  return chosen;
+}
+
 /** Do (the player's choice) or simulate (the character's) one entry. */
 export function actOn(
   api: CoreAPI,
@@ -906,196 +1170,43 @@ export function actOn(
   const recordIds: string[] = [];
   const reasons: Record<string, number | string> = {};
   let chosen: StateChoice;
+  const run: EntryRun = {
+    api,
+    entry,
+    office,
+    person,
+    choice,
+    recordIds,
+    reasons,
+  };
   switch (entry.kind) {
     case "floor-session":
     case "committee":
     case "interim-committee":
-    case "caucus": {
-      const own = ownAttendance(
-        api,
-        person,
-        stateDayParameter("attendanceDuty"),
-      );
-      chosen = choice ?? { kind: "attend", attend: own.attend };
-      if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
-      if (chosen.kind !== "attend") throw new Error("Choose to attend or not.");
-      // A member at their committee learns where they sit, and what it heard
-      // that day, from the records that seated and convened it.
-      if (
-        chosen.attend &&
-        (entry.kind === "committee" || entry.kind === "interim-committee")
-      )
-        recordIds.push(...committeeSitting(api, entry, reasons));
-      if (entry.kind === "floor-session")
-        table(api, "attendance").put({
-          id: `${entry.holderId}:${entry.date}`,
-          personId: entry.holderId,
-          stateKey: office.stateKey,
-          date: entry.date,
-          attended: chosen.attend,
-        } as unknown as ModuleRow);
-      if (entry.kind === "caucus") {
-        const leader = caucusLeader(api, office);
-        if (leader) reasons["leader"] = leader;
-      }
+    case "caucus":
+      chosen = sittingEntry(run);
       break;
-    }
-    case "district-office": {
-      const own = ownAttendance(
-        api,
-        person,
-        stateDayParameter("officeHoursDuty"),
-      );
-      chosen = choice ?? { kind: "office-hours", hold: own.attend };
-      if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
-      if (chosen.kind !== "office-hours")
-        throw new Error("Choose whether to hold office hours.");
-      if (chosen.hold && api.state.modules.has(CASES_MODULE_ID))
-        for (const row of casesFor(api, entry.holderId)) {
-          if (row.status !== "open") continue;
-          const own = chosen.cases?.[row.id]
-            ? null
-            : ownCaseDecision(api, entry.holderId, row);
-          const done = handleCase(
-            api,
-            row.id,
-            chosen.cases?.[row.id] ?? own!.decision,
-            own?.duty ?? null,
-          );
-          if (done) recordIds.push(done.id);
-        }
+    case "district-office":
+      chosen = districtOfficeEntry(run);
       break;
-    }
-    case "appointment": {
-      chosen = choice ?? { kind: "appointment" };
-      if (chosen.kind !== "appointment")
-        throw new Error("Choose who fills the post.");
-      const row = chosen.leave
-        ? null
-        : appointStatePost(api, {
-            executiveId: entry.holderId,
-            post: entry.subject,
-            ...(chosen.personId ? { personId: chosen.personId } : {}),
-          });
-      if (row) recordIds.push(row.id);
-      reasons["authority"] = "state-cabinet-appointment";
+    case "appointment":
+      chosen = appointmentEntry(run);
       break;
-    }
-    case "executive-order": {
-      const own = pendingGovernorOrders(api, entry.holderId).find(
-        (row) => row.order === entry.subject,
-      );
-      chosen = choice ?? { kind: "order", revoke: own?.revoke ?? false };
-      if (chosen.kind !== "order")
-        throw new Error("Choose whether to revoke the order.");
-      if ((choice && chosen.issue !== false) || (!choice && own))
-        recordIds.push(
-          issueOrder(api, {
-            executiveId: entry.holderId,
-            order: entry.subject,
-            revoke: chosen.revoke,
-          }).lawId,
-        );
-      reasons["authority"] = entry.subject;
-      reasons["rule"] = "governor-views-and-law-in-force";
+    case "executive-order":
+      chosen = executiveOrderEntry(run);
       break;
-    }
-    case "clemency": {
-      const custody = prisonersServing(api, office.stateKey).find(
-        (row) => row.id === entry.subject,
-      );
-      const served = custody ? servedShare(custody, entry.date) : 0;
-      const lean = decisionLean(
-        api.state,
-        person,
-        CLEMENCY_DECISION,
-        "grant",
-        "deny",
-      );
-      const bar = stateDayParameter("clemencyBar");
-      // The governor weighs how much of the term is served and their own temperament, against the bar.
-      const grant =
-        api.parameter("traitDecisionWeight") * lean + served - bar > 0;
-      chosen = choice ?? { kind: "clemency", grant };
-      if (chosen.kind !== "clemency")
-        throw new Error("Choose to grant clemency or not.");
-      if (!choice) Object.assign(reasons, { served, lean, bar });
-      if (chosen.grant && custody) {
-        const row = grantClemency(api, {
-          custodyId: custody.id,
-          grantedBy: entry.holderId,
-          stateKey: office.stateKey,
-          reasons: { served, lean, bar },
-        });
-        if (row) recordIds.push(row.id, row.sentenceId);
-      }
-      reasons["authority"] =
-        clemencyAuthority(office.stateKey) ?? "governor-alone";
+    case "clemency":
+      chosen = clemencyEntry(run);
       break;
-    }
-    case "state-of-the-state": {
-      chosen = choice ?? {
-        kind: "address",
-        stances: ownPriorities(api, person),
-      };
-      if (chosen.kind !== "address") throw new Error("Choose what to say.");
-      // Another state's governor keeps only the result (owner, Nov 5, 12:49
-      // p.m. Eastern, OWNER-DECISIONS.md: for a government outside the
-      // player's own chain, simulate from the people there and keep the
-      // result): the address and the stances said stay on this entry's
-      // result row, and no speech is delivered to a full audience. The
-      // player's own state's governor is in the chain and speaks to it.
-      if (office.stateKey === lawChain(api).stateKey)
-        recordIds.push(...stateOfTheState(api, office, entry, chosen.stances));
+    case "state-of-the-state":
+      chosen = stateOfTheStateEntry(run);
       break;
-    }
-    case "budget-proposal": {
-      const gov = api.state.modules.has(BUDGETS_MODULE_ID)
-        ? governments(api).find(
-            (g) => g.level === "state" && g.id === office.stateKey,
-          )
-        : undefined;
-      // The character proposes by the budgets engine's own rule for an
-      // executive (their lean on each line's direction), which the
-      // legislature reads when no priorities are set; the player writes
-      // their own.
-      chosen = choice ?? { kind: "budget", changes: {} };
-      if (chosen.kind !== "budget") throw new Error("Choose budget changes.");
-      if (gov && choice && !chosen.byRule) {
-        setBudgetPriorities(api, {
-          governmentId: gov.id,
-          setBy: entry.holderId,
-          changes: chosen.changes,
-        });
-        recordIds.push(`priorities:${gov.id}`);
-      } else if (gov) {
-        reasons["rule"] = "executive-priorities";
-        reasons["lean"] = leanOf(api, entry.holderId);
-        recordIds.push(`priorities:${gov.id}:executive-rule`);
-      }
+    case "budget-proposal":
+      chosen = budgetProposalEntry(run);
       break;
-    }
-    case "legislative-leaders": {
-      const own = ownAttendance(
-        api,
-        person,
-        stateDayParameter("attendanceDuty"),
-      );
-      chosen = choice ?? { kind: "attend", attend: own.attend };
-      if (!choice) Object.assign(reasons, { duty: own.duty, traits: own.lean });
-      if (chosen.kind !== "attend") throw new Error("Choose to meet or not.");
-      if (chosen.attend)
-        recordIds.push(
-          ...spendTime(
-            api,
-            entry.holderId,
-            office.officeId,
-            legislativeLeaders(api, office.stateKey),
-            `office-day:${entry.id}`,
-          ),
-        );
+    case "legislative-leaders":
+      chosen = legislativeLeadersEntry(run);
       break;
-    }
   }
   // The time the entry took, on the holder's day, when they were there
   // (office-hours-never-fill-an-officials-day).
@@ -1131,7 +1242,7 @@ export function actOn(
     how: choice ? "did" : "own-choice",
     recordId: entry.id,
     position: null,
-    detail: JSON.stringify({ choice: chosen, recordIds, reasons }),
+    detail: stateActDetail(chosen),
   });
   releaseHold(api, entry.id);
   table(api, "entries").remove(entry.id);
@@ -1181,12 +1292,9 @@ export function legislativeLeaders(
   stateKey: string,
 ): readonly string[] {
   if (!api.state.modules.has(LEADERSHIP_MODULE_ID)) return [];
-  const chambers = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .query("byJurisdiction", [stateKey]) as unknown as OfficeRow[]
-  ).filter((o) => LEGISLATURE_KINDS.has(o.kind));
+  const chambers = officesInJurisdiction(api, stateKey).filter((o) =>
+    LEGISLATURE_KINDS.has(o.kind),
+  );
   const out = new Set<string>();
   for (const chamber of chambers.sort((a, b) => a.id.localeCompare(b.id)))
     for (const id of [
@@ -1231,12 +1339,9 @@ function stateOfTheState(
   stances: readonly { question: string; position: number }[],
 ): string[] {
   if (!api.state.modules.has(SPEECH_MODULE_ID)) return [];
-  const chambers = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .query("byJurisdiction", [office.stateKey]) as unknown as OfficeRow[]
-  ).filter((o) => LEGISLATURE_KINDS.has(o.kind));
+  const chambers = officesInJurisdiction(api, office.stateKey).filter((o) =>
+    LEGISLATURE_KINDS.has(o.kind),
+  );
   const legislators = chambers.flatMap((c) =>
     members(api, c.id).map(memberKey),
   );
@@ -1307,12 +1412,9 @@ function payPerDiem(api: CoreAPI): Record<string, number> {
       w >= 1 && w <= 5 && stateWeek(stateKey).sessionWeek[w - 1] === "floor"
     );
   });
-  const chambers = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .query("byJurisdiction", [stateKey]) as unknown as OfficeRow[]
-  ).filter((o) => LEGISLATURE_KINDS.has(o.kind));
+  const chambers = officesInJurisdiction(api, stateKey).filter((o) =>
+    LEGISLATURE_KINDS.has(o.kind),
+  );
   const payer = stateTreasury(api, stateKey);
   const accounts = api.accounts();
   for (const chamber of chambers)
@@ -1507,30 +1609,26 @@ function holdsPost(api: CoreAPI, personId: string): boolean {
  */
 function stateOfficeHoursToday(api: CoreAPI): ReadonlyMap<string, OfficeTime> {
   const out = new Map<string, OfficeTime>();
-  // The office-time readers are one list for every world in the process
-  // (work.ts): a small world with no laws or offices has no state office.
+  // The office-time readers are shared across worlds in the process. A
+  // world contributes state-office time only if it opened the state office day.
   if (
+    !api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID) ||
     !api.state.modules.has(LAWS_MODULE_ID) ||
     !api.state.modules.has(OFFICES_MODULE_ID)
   )
     return out;
   const stateKey = lawChain(api).stateKey;
   if (!stateKey) return out;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const date = api.state.date;
   const day = weekday(date);
   const workday = day >= 1 && day <= 5;
-  for (const row of offices
-    .table("offices")
-    .query("byJurisdiction", [stateKey]) as unknown as OfficeRow[]) {
+  for (const row of officesInJurisdiction(api, stateKey)) {
     if (
       row.level !== "state" ||
       !(LEGISLATURE_KINDS.has(row.kind) || row.kind === "governor")
     )
       continue;
-    for (const term of offices
-      .table("terms")
-      .query("byOfficeStatus", [row.id, "serving"]) as unknown as TermRow[]) {
+    for (const term of servingTermsOfOffice(api, row.id)) {
       const personId = term.personId;
       if (!personId || !api.state.people.get(personId)?.alive) continue;
       const office = stateOfficeOf(api, personId);
@@ -1613,19 +1711,14 @@ function computerGovernorsDay(api: CoreAPI): void {
 /** The governors the player does not control, in order, as every engine reads a seat's holder. */
 function worldGovernors(api: CoreAPI): string[] {
   const playerId = controlled(api);
-  const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
   const governors = new Set<string>();
-  for (const term of api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("byStatus", ["serving"]) as unknown as TermRow[]) {
+  for (const term of servingTerms(api)) {
     // A governor seated after the opening (a successor in line, a race's
     // winner) is a person from the first day the office acts: their seat is
     // read here, as every other engine reads a seat's holder. Another
     // place's governor stays a named official on the term until the player
     // meets or opens them.
-    const office = offices.get(term.officeId) as unknown as
-      { kind?: string; level?: string; jurisdiction?: string } | undefined;
+    const office = officeById(api, term.officeId);
     if (office?.kind !== "governor") continue;
     const held =
       term.personId || isOutsideOffice(api, office)
@@ -1742,7 +1835,6 @@ function holdForFloorVotes(api: CoreAPI): void {
     for (const chamber of chambersOf(api, bill))
       if (members(api, chamber).some((term) => memberKey(term) === playerId))
         holdFloorDebate(api, bill.id, chamber);
-  const choices = api.moduleState(LEGISLATURE_MODULE_ID).table("choices");
   for (const bill of floorAgendaOn(api, tomorrow)) {
     const sits = chambersOf(api, bill).some((chamber) =>
       members(api, chamber).some((term) => memberKey(term) === playerId),
@@ -1751,7 +1843,7 @@ function holdForFloorVotes(api: CoreAPI): void {
     if (
       !sits ||
       table(api, "floorHolds").get(id) ||
-      choices.get(`${bill.id}|${playerId}`)
+      memberChoiceOn(api, bill.id, playerId)
     )
       continue;
     const held = holdPlayerAt(api, {
@@ -1813,35 +1905,16 @@ export function voteOnStateFloor(
   table(api, "floorHolds").remove(row.id);
 }
 
-export const OFFICE_DAY_STATE_MODULE: CoreModule = {
-  id: OFFICE_DAY_STATE_MODULE_ID,
-  state: {
-    schemaVersion: 1,
-    tables: {
-      entries: { indexes: { byHolder: { fields: ["holderId"] } } },
-      results: { indexes: { byHolder: { fields: ["holderId"] } } },
-      attendance: {},
-      /** A bill on tomorrow's floor that holds the player for their own vote. */
-      floorHolds: {},
-      leaderRequests: { indexes: { byBill: { fields: ["billId"] } } },
-      perDiem: { indexes: { byPerson: { fields: ["personId"] } } },
-    },
-  },
-  // The shared office-day engine drives the lifecycle below; a world governor's address comes on its calendar day.
-  onCalendarWork: governorAddressDay,
-};
-
-// The treasury pays these obligations after revenue arrives and before residual spending.
-registerLinePayments((api, gov) =>
-  api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID) &&
-  gov.level === "state" &&
-  gov.id === lawChain(api).stateKey
-    ? payPerDiem(api)
-    : {},
-);
-
-registerOfficeActs({
-  id: "state-calendar",
+/** What the state day adds to the office day: its acts and their hours, offers, effects and daily and monthly steps. */
+const STATE_LEVEL: {
+  readonly acts: readonly ActionDefinition[];
+  readonly parameters: CoreData["parameters"];
+  readonly providers: NonNullable<CoreModule["offerProviders"]>;
+  readonly handlers: NonNullable<CoreModule["effectHandlers"]>;
+  readonly onDay: (api: CoreAPI) => void;
+  readonly onAfterDay: (api: CoreAPI) => void;
+  readonly onMonth: (api: CoreAPI) => void;
+} = {
   acts: ["state-office-entry", "governor-appointment"].map(
     (id) =>
       ({
@@ -1917,11 +1990,72 @@ registerOfficeActs({
   },
   onAfterDay: startStateDay,
   onMonth: scheduleGovernorAddresses,
-});
+};
+
+export const OFFICE_DAY_STATE_MODULE: CoreModule = {
+  id: OFFICE_DAY_STATE_MODULE_ID,
+  // What the state day adds to what may stop the player.
+  stopKinds: [
+    { kind: "own-hearing", byDefault: true },
+    { kind: "state-of-the-state", byDefault: true },
+    // A vote on the floor of the player's own chamber: the engine never votes for the player.
+    { kind: "state-floor-vote", byDefault: true },
+    // An order the governor's staff brings for signature: issued or set aside by the player, not the character.
+    { kind: "executive-order", byDefault: true },
+    // A cabinet post that stands open: the governor the player plays names who fills it.
+    { kind: "appointment", byDefault: true },
+    // The state budget the governor sends the legislature: the player writes the lines, the character does not.
+    { kind: "budget-proposal", byDefault: true },
+  ],
+  // The state level's acts: offers and effects, the office day's, the month's and the after-day's steps, and the acts' rows in the core's data.
+  offerProviders: STATE_LEVEL.providers,
+  effectHandlers: STATE_LEVEL.handlers,
+  onOfficeDay: STATE_LEVEL.onDay,
+  onOfficeAfterDay: STATE_LEVEL.onAfterDay,
+  onMonth: STATE_LEVEL.onMonth,
+  dataFor: (data) =>
+    extendData(data, {
+      actions: STATE_LEVEL.acts,
+      parameters: STATE_LEVEL.parameters,
+    }),
+  // A chamber's committees and caucuses sit on the chamber's own days.
+  sittingCalendar: ROOMS,
+  // The per diem a state legislator is owed, which the treasury pays at its close (`linePayments`).
+  linePayments: perDiemLinePayments,
+  // The hours a state legislator's session, committee and caucus days take from their day.
+  officeTime: stateOfficeHoursToday,
+  state: {
+    schemaVersion: 1,
+    tables: {
+      entries: { indexes: { byHolder: { fields: ["holderId"] } } },
+      results: { indexes: { byHolder: { fields: ["holderId"] } } },
+      attendance: {},
+      /** A bill on tomorrow's floor that holds the player for their own vote. */
+      floorHolds: {},
+      leaderRequests: { indexes: { byBill: { fields: ["billId"] } } },
+      perDiem: { indexes: { byPerson: { fields: ["personId"] } } },
+    },
+  },
+  // The shared office-day engine drives the lifecycle below; a world governor's address comes on its calendar day.
+  onCalendarWork: governorAddressDay,
+  // What the world's legislating asks the office day: a leader's hearing for a new bill, and whether a leader refused one.
+  billIntroduced: leaderHearingAsked,
+  leaderRefusalReader: leaderRefused,
+};
+
+// The treasury pays these obligations after revenue arrives and before residual spending.
+function perDiemLinePayments(
+  api: CoreAPI,
+  gov: GovernmentRow,
+): Record<string, number> {
+  return api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID) &&
+    gov.level === "state" &&
+    gov.id === lawChain(api).stateKey
+    ? payPerDiem(api)
+    : {};
+}
 
 export function openOfficeDayState(core: CoreState): void {
-  registerSittingCalendar(ROOMS);
-  registerOfficeTime(stateOfficeHoursToday);
   if (!core.modules.has(OFFICE_DAY_STATE_MODULE_ID))
     registerModule(core, OFFICE_DAY_STATE_MODULE);
 }
@@ -1937,29 +2071,17 @@ export function seatCoveringTown(
   role: StateRole,
   chamberKind?: string,
 ): { office: OfficeRow; seat: { id: string } } | null {
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const kinds =
     role === "governor"
       ? ["governor"]
       : chamberKind
         ? [chamberKind]
         : ["legislature-lower", "legislature-unicameral", "legislature-upper"];
-  const chambers = (
-    offices
-      .table("offices")
-      .query("byJurisdiction", [
-        lawChain(api).stateKey,
-      ]) as unknown as OfficeRow[]
-  )
+  const chambers = officesInJurisdiction(api, lawChain(api).stateKey)
     .filter((o) => kinds.includes(o.kind))
     .sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
   for (const office of chambers) {
-    const seat = (
-      offices.table("seats").query("byOffice", [office.id]) as unknown as {
-        id: string;
-        coversTown?: boolean;
-      }[]
-    )
+    const seat = officeSeats(api, office.id)
       .filter((s) => s.coversTown)
       .sort((a, b) => a.id.localeCompare(b.id))[0];
     if (seat) return { office, seat };
@@ -1986,18 +2108,13 @@ export function seatPlayerInStateOffice(
 ): StateOffice {
   const person = api.state.people.get(input.personId);
   if (!person?.alive) throw new Error(`No living person ${input.personId}.`);
-  const offices = api.moduleState(OFFICES_MODULE_ID);
   const stateKey = lawChain(api).stateKey;
   const found = seatCoveringTown(api, input.role, input.chamberKind);
   if (!found)
     throw new Error(`No ${input.role} seat in ${stateKey} covers the town.`);
   const { office, seat } = found;
   const date = api.state.date;
-  const previous = (
-    offices
-      .table("terms")
-      .query("bySeatStatus", [seat.id, "serving"]) as unknown as TermRow[]
-  )[0];
+  const previous = termOnSeat(api, seat.id);
   seatTerm(api, {
     seatId: seat.id,
     officeId: office.id,
@@ -2064,7 +2181,7 @@ const LEADER_DECISION = "office-day-state.leader-request";
  * party, their tie to the member and their own traits. Registered with the
  * legislating engine, which calls it as each filed change becomes a bill.
  */
-registerBillIntroduced((api, billId) => {
+function leaderHearingAsked(api: CoreAPI, billId: string): void {
   if (!api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID)) return;
   const bill = billOf(api, billId);
   if (!bill || bill.status !== "drafted") return;
@@ -2083,7 +2200,29 @@ registerBillIntroduced((api, billId) => {
   )
     return;
   askLeaderForHearing(api, bill.sponsorId, billId, { schedule: false });
-});
+}
+
+/**
+ * How far a bill runs against the person's own position, 0 to 1: the
+ * strongest opposition on any question it moves (their stance, on the scale
+ * members vote by, against the way the bill moves it); 0 for a bill with no
+ * question in it or none they oppose.
+ */
+function crossesLeader(
+  api: CoreAPI,
+  leaderId: string,
+  bill: { readonly provisions: readonly Provision[] },
+): number {
+  let worst = 0;
+  for (const p of bill.provisions) {
+    if (p.kind !== "policy-question" || !p.question) continue;
+    const stance =
+      officialStance(api, leaderId, p.question) ??
+      personStance(leanOf(api, leaderId), p.question);
+    worst = Math.max(worst, -Math.sign(p.value) * stance);
+  }
+  return Math.min(1, worst);
+}
 
 /** A member's request to the floor leader to schedule their bill, and the leader's answer with the reasons. */
 export interface LeaderRequestRow {
@@ -2166,14 +2305,16 @@ export function askLeaderForHearing(
       )
     : 0;
   const bare = reasons.party + reasons.tie + offered;
-  const traits = leanedTerm(
-    api.state,
-    leader,
-    LEADER_DECISION,
-    "grant",
-    "refuse",
-    bare,
-  );
+  // A party carries its own members' bills: the leader's temperament weighs
+  // on one only as far as that bill runs against the leader's own position
+  // on its questions (0 where it does not, 1 at their full opposite), so a
+  // stubborn leader cannot shut the floor to their own side wholesale. A
+  // bill from the other side meets the temperament whole.
+  const crossing =
+    leaderParty === office.party ? crossesLeader(api, leaderId, bill) : 1;
+  const traits =
+    crossing *
+    leanedTerm(api.state, leader, LEADER_DECISION, "grant", "refuse", bare);
   const granted = bare + traits > 0;
   const schedule = options?.schedule ?? true;
   const already = schedule
@@ -2207,15 +2348,16 @@ export function askLeaderForHearing(
 }
 
 // The leader's refused answer keeps the bill off the floor's own order.
-registerLeaderRefusalReader(
-  (api, billId) =>
+function leaderRefused(api: CoreAPI, billId: string): boolean {
+  return (
     api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID) &&
     (
       table(api, "leaderRequests").get(
         `leader-request:${billId}`,
       ) as unknown as LeaderRequestRow | undefined
-    )?.granted === false,
-);
+    )?.granted === false
+  );
+}
 
 /**
  * The member has just offered a deal on a bill whose request the leader

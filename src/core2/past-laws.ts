@@ -22,19 +22,22 @@
 import type { GovernmentLevel } from "./government-level";
 import provisionQuestions from "../../data/research/legislature/provision-questions.json" with { type: "json" };
 import catalog from "./data/legislature/bill-catalog.json" with { type: "json" };
-import { POLICY_QUESTIONS } from "./policy-answers";
 import { questionAxis } from "./campaign-views";
-import { memberSupportAt } from "./officials-roster";
-import { LAWS_MODULE_ID } from "./modules/laws";
+import { memberSupportAt } from "./officials-identity";
+import {
+  policyAuthority,
+  POLICY_QUESTIONS,
+  type LawRowInput,
+  type PolicyLevel,
+} from "./modules/laws";
 import { centuryLaw } from "./modules/elections";
 import { members } from "./modules/legislature";
 import {
   RECORD_MODULE_ID,
   voteRecordId,
+  recordPastVote,
   type VoteRecordRow,
-} from "./modules/record";
-import type { LawRowInput } from "./laws-starting";
-import type { ModuleRow } from "./module-data";
+} from "./modules/record-writes";
 import type { TermRow } from "./modules/offices";
 import {
   CHAMBER_KINDS,
@@ -56,12 +59,14 @@ import {
   seededUnit,
   shiftDays,
   type LawHistoryRow,
+  type PastBillRecord,
   type PastBillRow,
   type PastElectionRow,
   type RollCall,
 } from "./past-module";
 import { daysBetweenText } from "./kernel/dates";
 import type { CoreAPI } from "./types";
+import { allLawRows } from "./modules/laws-reads";
 
 const SERIES_QUESTION = (
   provisionQuestions as unknown as {
@@ -112,14 +117,14 @@ function serviceStart(term: TermRow): string {
   return term.serviceStart ?? term.startDate;
 }
 
-interface Chamber {
+export interface Chamber {
   readonly office: PastOffice;
   readonly body: string;
   readonly members: readonly TermRow[];
   readonly seats: number;
 }
 
-function chambersOf(api: CoreAPI): readonly Chamber[] {
+export function chambersOf(api: CoreAPI): readonly Chamber[] {
   const out: Chamber[] = [];
   const seen = new Set<string>();
   for (const office of townOffices(api)) {
@@ -215,7 +220,6 @@ function recordVotes(
   passed: boolean,
 ): number {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return 0;
-  const votes = api.moduleState(RECORD_MODULE_ID).table("votes");
   let count = 0;
   for (const [ids, way] of [
     [call.yesIds, 1],
@@ -233,7 +237,7 @@ function recordVotes(
         question,
         passed,
       };
-      votes.put(row as unknown as ModuleRow);
+      recordPastVote(api, row);
       count += 1;
     }
   return count;
@@ -283,7 +287,19 @@ export function buildPriorTerms(
     // Questions the members ran on, then the catalog's, in a seeded order.
     // Only questions this chamber's level can decide: a county board never
     // voted on raising the federal minimum wage, whatever its members ran on.
-    const askable = CATALOG_QUESTIONS[catalogLevel(chamber.office.level)];
+    // The one authority for what a level may enact is the powers catalog
+    // through `policyAuthority` (the check the live bill catalog applies),
+    // not the bill catalog's own level lists: an amount's series speaks to
+    // the question of the state's tax code, so a borough's prior term must
+    // not vote on it.
+    const level =
+      chamber.office.level === "township" ? "city" : chamber.office.level;
+    const askable = CATALOG_QUESTIONS[
+      catalogLevel(chamber.office.level)
+    ].filter(
+      (question) =>
+        policyAuthority(api, question, level as PolicyLevel).allowed,
+    );
     const own = chamber.members
       .flatMap((term) => promised.get(term.personId!) ?? [])
       .filter((question) => askable.includes(question));
@@ -347,6 +363,17 @@ export function buildPriorTerms(
         lawIds: [],
       };
       bills.push(bill);
+      putPast(api, "bills", {
+        id: `${id}|${chamber.office.id}`,
+        billId: id,
+        officeId: chamber.office.id,
+        date,
+        question,
+        position,
+        passed: call.passes,
+        yes: call.yes,
+        no: call.no,
+      } satisfies PastBillRecord);
       votes += recordVotes(
         api,
         id,
@@ -406,12 +433,9 @@ export function buildLawHistories(
 ): { histories: readonly LawHistoryRow[]; votes: number } {
   // A starting answer of no means the place has no such law: nothing passed,
   // so there is no enactment, roll call or signer to record.
-  const laws = (
-    api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as LawRowInput[]
-  ).filter((row) => !noSuchLaw(row));
+  const laws = (allLawRows(api) as unknown as LawRowInput[]).filter(
+    (row) => !noSuchLaw(row),
+  );
   const chambers = chambersOf(api);
   const offices = townOffices(api);
   const chambersFor = (level: string): readonly Chamber[] =>
@@ -422,7 +446,7 @@ export function buildLawHistories(
           ? c.office.level === "state"
           : level === "county"
             ? c.office.kind === "county-board"
-            : c.office.kind === "council",
+            : c.office.kind === "council" || c.office.kind === "township-board",
     );
   const signerOf = (level: string): TermRow | undefined => {
     const kind = SIGNER_KINDS[level];
@@ -662,6 +686,17 @@ export function buildLawHistories(
       histories.push(history);
       if (stance && !century)
         rollCalls.forEach((call, i) => {
+          putPast(api, "bills", {
+            id: `${id}|${lawChambers[i]!.office.id}`,
+            billId: id,
+            officeId: lawChambers[i]!.office.id,
+            date: enactedOn,
+            question: stance.question,
+            position: stance.position,
+            passed: true,
+            yes: call.yes,
+            no: call.no,
+          } satisfies PastBillRecord);
           votes += recordVotes(
             api,
             id,

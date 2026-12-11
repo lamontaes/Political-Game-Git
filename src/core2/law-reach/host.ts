@@ -20,9 +20,22 @@ import {
 } from "../modules/laws";
 import type { LawRowInput } from "../laws-starting";
 import { inForceOn } from "../laws-in-force";
-import { registerLawReach } from "./index";
-import { REACH_A_MODULE_ID } from "./group-a-records";
-import { REACH_B_MODULE_ID, STANDING_BENEFIT_PROGRAMS } from "./group-b-store";
+import {
+  reachMonthlyPrograms,
+  reassertStandingLineLaws,
+  registerLawReach,
+  reviewFiscalRules,
+} from "./index";
+import { benefitLinePayments } from "./group-b-money";
+import { reachALineAdditions } from "./group-a-money";
+import {
+  LINE_ADDITION_KEYS,
+  REACH_A_MODULE_ID,
+} from "./group-a-records-constants";
+import {
+  REACH_B_MODULE_ID,
+  STANDING_BENEFIT_PROGRAMS,
+} from "./group-b-store-constants";
 import {
   appliedTo,
   endApplied,
@@ -41,6 +54,22 @@ export const LAW_REACH_HOST: CoreModule = {
   state: { schemaVersion: 1, tables: LAW_APPLIED_STATE },
   eventKinds: ["law-took-effect", "budget-line-changed"],
   onEvent: (api, event) => runHandlers(api, event),
+  // The laws that set a budget line's level, which the treasury reads at each close.
+  standingLineLaws: reassertStandingLineLaws,
+  // What the law reach has a treasury pay each month, the fiscal rules it reads before it pays, and the lines its benefits pay in town.
+  monthlyProgram: reachMonthlyPrograms,
+  treasuryRule: reviewFiscalRules,
+  linePayments: benefitLinePayments,
+  // The laws that raised a line by their own amount, so the treasury can record whom their share of the line pays.
+  // A plain field: the keys are literals, and the money file is read when the treasury asks, because group-a-money.ts may still be loading when this file runs.
+  lineAdditions: {
+    keys: LINE_ADDITION_KEYS,
+    additions: (api, gov) =>
+      reachALineAdditions.additions(
+        api,
+        gov as Parameters<typeof reachALineAdditions.additions>[1],
+      ),
+  },
 };
 
 export function openLawReach(core: CoreState): void {
@@ -159,7 +188,12 @@ function runHandlers(api: CoreAPI, event: Readonly<CoreEventInput>): void {
       : key.includes(":")
         ? yesLevels(api, key).length > 0
         : true;
-  if (event.kind === "law-took-effect") endReplaced(api, key, inForce);
+  if (event.kind === "law-took-effect") {
+    endReplaced(api, key, inForce);
+    // A state's grant changing sets its places' own taxes aside or back.
+    const granted = GRANTED_BY[key];
+    if (granted) endReplaced(api, granted, true);
+  }
   const list = handlers.get(key);
   if (!list) return;
   for (const handler of list)
@@ -214,11 +248,17 @@ export function reassertStandingLaws(
     }
 }
 
+/** A state's grant of a power, and the series its places levy under it. */
+const GRANTED_BY: Readonly<Record<string, string>> = {
+  "local-income-tax-authority": "income-tax",
+};
+
 /**
  * A law taking effect ends the applied rows it replaces: every row on the key
  * when the policy is no longer law here; for an amount, the rows citing a row
- * no level holds in force any more (the engines record the new one the next
- * time they apply it). A policy question enacted again at another level while it
+ * no level holds in force any more, or one set aside (a town's income tax once
+ * its state withdraws the power); the engines record the new one the next
+ * time they apply it. A policy question enacted again at another level while it
  * is already law replaces nothing.
  */
 function endReplaced(api: CoreAPI, key: string, inForce: boolean): void {
@@ -230,7 +270,8 @@ function endReplaced(api: CoreAPI, key: string, inForce: boolean): void {
   if (key.includes(":")) return;
   const inForceRows = new Set(
     lawInForce(api, key)
-      .levels.map((l) => l.row?.id)
+      .levels.filter((l) => !l.setAside)
+      .map((l) => l.row?.id)
       .filter((id): id is string => id !== undefined),
   );
   const table = api.moduleState(LAW_REACH_HOST_ID).table(LAW_APPLIED_TABLE);

@@ -10,10 +10,16 @@
 import type { CoreState } from "../core2/types";
 import { coreAPI } from "../core2/state";
 import { officesOfState } from "../core2/modules/offices";
-import { LAWS_MODULE_ID, type LawRowInput } from "../core2/modules/laws";
+import {
+  LAW_ENACTED,
+  LAWS_MODULE_ID,
+  type LawRowInput,
+} from "../core2/modules/laws";
+import { historyOf } from "../core2/past";
 import { rollCallOf } from "../core2/modules/world-panels";
 import { bodyOf } from "../core2/modules/legislature";
 import { personName } from "./legislature";
+import { lawRowById } from "../core2/modules/laws-reads";
 
 /** A chamber's name, from its body record, else its office title. */
 function chamberName(core: CoreState, officeId: string): string {
@@ -37,12 +43,17 @@ export function chamberChanges(core: CoreState, officeId: string) {
   const api = coreAPI(core);
   const stateKey = officeId.split(":")[1] ?? "";
   if (!core.modules.has(LAWS_MODULE_ID)) return [];
-  return (
-    api
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as LawRowInput[]
+  // The laws the state's sessions passed, as the nation's history tells them.
+  return historyOf(
+    core,
+    { nation: true },
+    { kinds: [LAW_ENACTED], about: stateKey },
   )
+    .map(
+      (event) =>
+        lawRowById(api, event.id) as unknown as LawRowInput | undefined,
+    )
+    .filter((row): row is LawRowInput => !!row)
     .filter(
       (row) =>
         row.jurisdiction === stateKey && typeof row.terms?.session === "string",
@@ -73,8 +84,7 @@ export function chamberChanges(core: CoreState, officeId: string) {
 /** A change's roll call in each chamber, with the sponsor; built on open, the same every time. */
 export function stateRollCall(core: CoreState, lawId: string) {
   const api = coreAPI(core);
-  const row = api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as
-    LawRowInput | undefined;
+  const row = lawRowById(api, lawId) as LawRowInput | undefined;
   if (!row || typeof row.terms?.session !== "string") return null;
   const count = String(row.terms.chambers ?? "").split("/").length;
   const name = (key: string) => personName(core, key);

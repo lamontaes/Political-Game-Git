@@ -1,8 +1,8 @@
 /**
  * The register of every bank line (owner, Nov 16: every line of dialogue or narration is registered
  * and traceable, so there are no leftovers). Computed from the banks in `data/english/parts/` and
- * the engines' own data, with no second list: each piece with its bank, move, tie class, whether
- * the grades or a rule hold it, the scene purposes that use it and whether an engine can place it.
+ * the engines' own data, with no second list: each piece with its bank, move, tie class, the scene
+ * purposes that use it and whether an engine can place it.
  * The code and data-file scans and the baseline are in scripts/words/line-register.ts; the dev scene
  * view (src/bench/dev-views/scene-trace.ts) reads this. A bank file added under data/english/parts
  * is added to BANKS here, and tests/guards/english/line-register.test.ts fails until it is.
@@ -12,7 +12,6 @@ import {
   CONVERSATION_BANK,
   MINED_CONVERSATION,
 } from "./mined/conversation-bank";
-import { playable } from "./bank-parts";
 import billPaperJson from "../../data/english/parts/bill-paper.json" with { type: "json" };
 import bringItUpJson from "../../data/english/parts/bring-it-up.json" with { type: "json" };
 import calendarJson from "../../data/english/parts/calendar.json" with { type: "json" };
@@ -25,11 +24,19 @@ import meetingJson from "../../data/english/parts/meeting.json" with { type: "js
 import newsJson from "../../data/english/parts/news.json" with { type: "json" };
 import newscastJson from "../../data/english/parts/newscast.json" with { type: "json" };
 import noticeJson from "../../data/english/parts/notice.json" with { type: "json" };
-import openingSpeechJson from "../../data/english/parts/opening-speech.json" with { type: "json" };
+import outlineJson from "../../data/english/parts/outline.json" with { type: "json" };
+import loadingStepsJson from "../../data/english/parts/loading-steps.json" with { type: "json" };
+import outlineLoadingJson from "../../data/english/parts/outline-loading.json" with { type: "json" };
+import outlineCallJson from "../../data/english/parts/outline-call.json" with { type: "json" };
+import outlineLocalJson from "../../data/english/parts/outline-local.json" with { type: "json" };
+import outlineThemeJson from "../../data/english/parts/outline-theme.json" with { type: "json" };
+import outlineDiaryJson from "../../data/english/parts/outline-diary.json" with { type: "json" };
+import outlineTalkJson from "../../data/english/parts/outline-talk.json" with { type: "json" };
+import outlineNewsJson from "../../data/english/parts/outline-news.json" with { type: "json" };
+import outlineJournalJson from "../../data/english/parts/outline-journal.json" with { type: "json" };
 import personHistoryJson from "../../data/english/parts/person-history.json" with { type: "json" };
 import sceneTalkJson from "../../data/english/parts/scene-talk.json" with { type: "json" };
 import sceneWordsJson from "../../data/english/parts/scene-words.json" with { type: "json" };
-import speechStagesJson from "../../data/english/parts/speech-stages.json" with { type: "json" };
 
 const BANKS: Record<
   string,
@@ -83,7 +90,43 @@ const BANKS: Record<
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
-  "opening-speech": openingSpeechJson as unknown as {
+  outline: outlineJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "loading-steps": loadingStepsJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-loading": outlineLoadingJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-call": outlineCallJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-theme": outlineThemeJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-local": outlineLocalJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-diary": outlineDiaryJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-talk": outlineTalkJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-news": outlineNewsJson as unknown as {
+    parts: RawPiece[];
+    slots?: Record<string, string>;
+  },
+  "outline-journal": outlineJournalJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -96,10 +139,6 @@ const BANKS: Record<
     slots?: Record<string, string>;
   },
   "scene-words": sceneWordsJson as unknown as {
-    parts: RawPiece[];
-    slots?: Record<string, string>;
-  },
-  "speech-stages": speechStagesJson as unknown as {
     parts: RawPiece[];
     slots?: Record<string, string>;
   },
@@ -148,8 +187,6 @@ export interface RegisteredLine {
   uses: number;
   /** What in the records the line is tied to; see `Tie`. */
   tie: Tie;
-  /** The grades or a rule hold it back. */
-  held: boolean;
   /** A conversation reply that says nothing of its own: no slot, no fact it needs and three words or fewer ("Oh, my."). */
   empty: boolean;
   /** The scene purposes (situation types' `purpose`) that use it, for scene-talk lines. */
@@ -158,12 +195,15 @@ export interface RegisteredLine {
   requires: string[];
   /** Whether an engine can offer it: conversation lines are checked against the engine's own data; other banks are read as a whole by their consumer. */
   reach: Reach;
+  /** The ids of the story elements (docs/story/elements) the piece draws on; empty until it is matched to one (owner, Nov 24: every line needs matching to an element). */
+  elements: string[];
 }
 
 interface RawPiece {
   key: string;
   move?: string;
   text: string;
+  elements?: string[];
   uses?: {
     requiresFacts?: string[];
     onlyWhen?: string[];
@@ -206,7 +246,7 @@ const FRAME_SUBJECTS = new Set([
 ]);
 
 /** The conversation pieces the two conversation paths place (the engine's data and the composed banks). */
-export function reachedConversationKeys(): Set<string> {
+function reachedConversationKeys(): Set<string> {
   const seen = new Set<string>();
   const walkData = (value: unknown): void => {
     if (!value || typeof value !== "object") return;
@@ -319,7 +359,6 @@ function readBankLines(): RegisteredLine[] {
             ]),
           ),
         ],
-        held: !playable(piece),
         empty: saysNothing(piece, bank),
         reach:
           bank !== "conversation"
@@ -327,6 +366,9 @@ function readBankLines(): RegisteredLine[] {
             : reached.has(piece.key)
               ? "reached"
               : "unreached",
+        elements: Array.isArray(piece.elements)
+          ? piece.elements.filter((id) => typeof id === "string" && id)
+          : [],
       });
   }
   return lines;

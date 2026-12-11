@@ -9,27 +9,20 @@
  * (budgets-treasury.ts), and the town pays its schools line from it, which
  * the school engine reads (school-outcomes.ts, school-budget-line.ts).
  */
-import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import regions from "../data/regional/regions.json" with { type: "json" };
 import {
   lineWithoutBills,
   governments,
+  worldBaseLinesPerResident,
   type GovernmentRow,
 } from "../modules/budgets";
 import { budgetInForce } from "../budgets-treasury";
-import { lawChain } from "../modules/laws";
+import { lawChain } from "../modules/laws-reads";
 import { regionOfPlace } from "../modules/regional";
 import type { CoreAPI, CoreState } from "../types";
 import { moveBudget } from "./group-b-money";
-import { reachParameter } from "./group-b-people";
+import { reachParameter } from "./reach-parameters";
 
-const bases = budgetBases as unknown as {
-  calibration: { factor: number };
-  places: Record<
-    string,
-    { local?: { spending?: Record<string, number> } } | undefined
-  >;
-};
 const regionData = regions as unknown as {
   regions: {
     id: string;
@@ -62,19 +55,17 @@ export function schoolAidNeed(stateKey: string, regionId?: string): number {
 
 /**
  * The pool per resident of the state, in minor units: the researched share
- * of what the state's local governments spend on schools a resident (Census
- * base), 0 where the state or the figure is not in the world.
+ * of what the state's local governments spend on schools a resident at the
+ * world's base (the local schools line of a county that carries the whole
+ * local share), 0 where the state is not in the world.
  */
 function poolPerResident(api: CoreAPI): number {
-  const local = bases.places[lawChain(api).stateKey]?.local?.spending?.schools;
   const state = governments(api).find((g) => g.level === "state");
-  if (!local || !state?.residents) return 0;
-  return (
-    reachParameter("equalizedFundingSpendingShare") *
-    local *
-    bases.calibration.factor *
-    reachParameter("centsPerDollar")
-  );
+  if (!state?.residents) return 0;
+  const local =
+    worldBaseLinesPerResident(api, "county-whole", lawChain(api).stateKey)
+      .spendingMinor["schools"] ?? 0;
+  return reachParameter("equalizedFundingSpendingShare") * local;
 }
 
 /**

@@ -11,7 +11,6 @@ import { orgPlace } from "./scene";
 import { originShares } from "../core2/opening-origin";
 import {
   colorParts,
-  figureUrl,
   lookKey,
   packFigures,
   packPerson,
@@ -98,13 +97,14 @@ export function originForChosen(
   personId: string,
   drawn: string | undefined,
   stateKey: string,
+  seed: string,
 ): string | undefined {
   const person = bustPerson(personId);
   if (!person) return undefined;
   const tone = toneOf(person);
   if (drawn && ORIGIN_TONES[drawn]?.includes(tone)) return drawn;
   return (
-    [...originShares(stateKey)]
+    [...originShares(stateKey, seed)]
       .filter(([origin]) => ORIGIN_TONES[origin]?.includes(tone))
       .sort((a, b) => b[1] - a[1])[0]?.[0] ??
     Object.keys(ORIGIN_TONES).find((origin) =>
@@ -206,14 +206,6 @@ export function bustOf(
     older,
   );
 }
-/** Whether a figure is in the dress someone wears here first, not a fallback. */
-export const dressedForPlace = (
-  core: CoreState,
-  who: FigurePerson,
-  place: string,
-  figure: PackFigure,
-) => figure.dress === dressesFor(core, who, place)[0];
-
 /**
  * The person's figure in a pose: each dress in turn, and in a dress their
  * own look (set once from their seed); among
@@ -254,7 +246,7 @@ function figureIn(
  * A figure holding something is drawn only where that thing belongs (owner,
  * Oct 29: phones at a rally or on the street, paper at a hearing or the
  * address desk, pen and paper at a desk; never at home), read from
- * data/whole-figures.json `propPlaces`; one holding nothing goes anywhere.
+ * src/bench/data/whole-figures.json `propPlaces`; one holding nothing goes anywhere.
  */
 const PROP_PLACES: Readonly<Record<string, readonly string[]>> =
   rules.propPlaces;
@@ -326,16 +318,6 @@ export function colorsFor(
       return [part, names[mixed(`${seed}:${part}`) % names.length]!];
     }),
   );
-}
-
-/** The figure's picture in the person's colors. */
-export function drawnUrl(
-  figure: PackFigure,
-  who: FigurePerson,
-  band: AgeBand,
-): string {
-  const person = packPerson(figure.person)!;
-  return figureUrl(figure, colorsFor(who, person, band));
 }
 
 /** A soft contact shadow on the floor, in percent of the picture. */

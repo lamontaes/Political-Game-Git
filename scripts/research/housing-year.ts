@@ -25,12 +25,14 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { coreAPI } from "../../src/core2/state";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { foreclosureSteps } from "../../src/core2/housing-foreclosure";
-import {
-  housingStatusCounts,
-  shelterBeds,
-} from "../../src/core2/housing-homeless";
+import { housingStatusCounts } from "../../src/core2/housing-homeless";
+import { shelterBeds } from "../../src/core2/housing-shelter-beds";
 import { publishedHomePriceRatio } from "./home-price-fit";
-import { HOUSING_MODULE_ID, ownedHomes } from "../../src/core2/modules/housing";
+import {
+  EVICTION_STEPS,
+  HOUSING_MODULE_ID,
+  ownedHomes,
+} from "../../src/core2/modules/housing";
 import housing from "../../src/core2/data/housing/housing.json" with { type: "json" };
 import evictionReads from "../../data/research/world/eviction-statute-reads-2026.json" with { type: "json" };
 import foreclosureReads from "../../data/research/world/foreclosure-reads-2026.json" with { type: "json" };
@@ -75,7 +77,7 @@ const days = (a?: string, b?: string) =>
 // Eviction steps.
 {
   const law = (
-    housing.eviction as unknown as Record<
+    EVICTION_STEPS as unknown as Record<
       string,
       {
         noticeDays: number;
@@ -193,7 +195,7 @@ const days = (a?: string, b?: string) =>
 
 // Shelter beds.
 {
-  const beds = shelterBeds(api, world.placeId, usps);
+  const beds = shelterBeds(api, world.placeId);
   const counts = housingStatusCounts(api, world.placeId);
   const name = (world.place.displayName.split(",")[0] ?? "").toLowerCase();
   const state = (
@@ -204,7 +206,7 @@ const days = (a?: string, b?: string) =>
   )[usps];
   const city = state?.cities?.find(([c]) => c.toLowerCase() === name);
   console.log(
-    `\nshelter: ${beds} beds read by the eviction path (state rate times people); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
+    `\nshelter: ${beds} beds read by the eviction path (grown from the town's own homelessness since 1925); HIC lists ${city ? `${city[2]} year-round beds in ${city[0]}` : `no project in ${name || "the town"}`} (state total ${state?.yearRoundBeds ?? "none"})`,
   );
   console.log(
     `  statuses at year end: ${JSON.stringify({ doubledUp: counts["doubled-up"], sheltered: counts.sheltered, unsheltered: counts.unsheltered })}`,

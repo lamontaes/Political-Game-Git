@@ -100,6 +100,7 @@ export function journalDataFromBank(
     ...(rows.metRelations ? { metRelations: rows.metRelations } : {}),
     countWords: rows.countWords,
     manyTimes: rows.manyTimes,
+    ...(rows.seasonWords ? { seasonWords: rows.seasonWords } : {}),
     ...(rows.billForms ? { billForms: rows.billForms } : {}),
     firstTitle: rows.firstTitle,
     ...(rows.lookBacks ? { lookBacks: rows.lookBacks } : {}),

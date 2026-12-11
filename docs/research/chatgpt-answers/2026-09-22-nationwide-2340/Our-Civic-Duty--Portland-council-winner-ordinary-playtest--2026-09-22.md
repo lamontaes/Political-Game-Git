@@ -19,7 +19,7 @@ An isolated ordinary-player run reached Portland candidacy and a council win: Sa
 
 ## Stop boundary and assessment
 
-The runner next queried test ID office-section and timed out after 30 seconds with “waiting for getByTestId('office-section')”. The rendered office state exposes this seat as town-seat in `src/player/PlayerGame.tsx`; office-section is used by a different branch. The timeout output already contained the office seat text above. This is a test-harness mismatch, not evidence that the game failed to show the seat. The server/browser were cleaned up by the runner; no second launch was made.
+The runner next queried test ID office-section and timed out after 30 seconds with “waiting for getByTestId('office-section')”. The rendered office state exposes this seat as town-seat in `src/player/PlayerGame.tsx` (removed); office-section is used by a different branch. The timeout output already contained the office seat text above. This is a test-harness mismatch, not evidence that the game failed to show the seat. The server/browser were cleaned up by the runner; no second launch was made.
 
 The established neighboring E2E journey checks candidacy and campaign result, then the `town-seat` office view and (for a compiled-city fixture) municipal standing. See `tests/e2e/town-governing-body.spec.ts`; it was not executed for Portland. Portland-specific source inspection records that the municipal rule pack is incomplete because the passage threshold is missing (`src/simulation/municipal-place-identity.test.ts`). This does not establish what the player sees or can do in Portland's municipal screen.
 

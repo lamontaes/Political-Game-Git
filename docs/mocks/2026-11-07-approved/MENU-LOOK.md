@@ -68,7 +68,7 @@ He chose every item here on Nov 5 while hovering mocks. The live reference is ht
 
 "how many times do i ahve to say to look at thte research you did on ui/ux design and look at other game menus. what other games do you see list this info out loke this? none." Before designing any screen, open the named games' real screens (Game UI Database, dev diaries) and the study in `reports/Game menu UI design study.md`, and say which game each screen follows. Never invent a layout. **No timelines** on person cards or You (he has said it twice).
 
-## Nov 7 review (his words in RULINGS-nov5.md item 36)
+## Nov 7 review (his words in docs/coordination/OWNER-DECISIONS.md (Nov 5 to 8: menu rulings) item 36)
 
 - **No subtitles anywhere:** no explaining or flavor line under an item, number or heading ("It goes into the campaign...", "in your account at Copiah Bank", "Campaign money stays apart...", "From his inaugural address, today"). Facts only: name, party, role, date, amount.
 - **A real game menu, never "a list of stuff on a background":** every screen needs structure and pictures that belong to the game. Plain stacked lists and spreadsheet tables fail ("just an excel sheet").

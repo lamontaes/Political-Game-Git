@@ -7,19 +7,14 @@
  * conserving credit writer. Bank books are recorded monthly.
  */
 import { placeStateKey } from "../place-map";
-import countyRows from "../../../data/tables/local-business-counts.json" with { type: "json" };
-import depositRows from "../../../data/tables/town-deposits.json" with { type: "json" };
-import regions from "../data/regional/regions.json" with { type: "json" };
-import { placeCountyPopulationShares } from "../place-map";
-import { corePlaceByKey } from "../place-lookup";
 import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import creditData from "../data/credit/credit.json" with { type: "json" };
-import territoryData from "../data/credit/territories.json" with { type: "json" };
 import creditParameters from "../data/credit/parameters.json" with { type: "json" };
 import smallDollarData from "../data/credit/small-dollar.json" with { type: "json" };
 import type { Parameter } from "../parameters";
 import { stopgap } from "../stopgaps";
-import { worldLevel } from "../world-draw";
+import { RESIDENTS_KIND } from "../residents";
+import { dollarsOfPayHours } from "../world-opening-scale";
 import type {
   Affect,
   CoreAPI,
@@ -30,7 +25,7 @@ import type {
   PersonInput,
 } from "../types";
 import { linkCreditLineToPrime, quotedLineRate } from "./macro";
-import { countedPayment } from "../counted-money";
+import { countedPayment } from "./health";
 import {
   residentsRuntime,
   householdCash,
@@ -44,18 +39,19 @@ import {
   leanedByKinds,
 } from "../trait-decisions";
 import { DEFAULT_HEALTH_DATA, severityImpulse } from "./health";
-import { transferCash } from "../world-transfer";
+import { allMortgageRows } from "../housing-reads";
+import { transferCash } from "../budgets-treasury";
 import { strongestPulls } from "./jobs";
 import type { ActOffer } from "../types";
-import { bankDepositLiability } from "../accounts";
+import { bankDepositLiability } from "../budgets-treasury";
 import { reviewBankDeposits } from "../credit-deposits";
-import { weightedPayrollMinor } from "../residents-economy";
+import { weightedPayrollMinor } from "./health";
 
 import {
   LAWS_MODULE_ID,
   lawChain,
   lawInForce,
-  POLICY_QUESTIONS,
+  openingQuestionLaw,
   webReach,
   yesLevels,
 } from "./laws";
@@ -70,110 +66,53 @@ export const CREDIT_PARAMETERS = creditParameters as unknown as Readonly<
 >;
 const p0 = (key: string) => CREDIT_PARAMETERS[key]!.value;
 
-function table(text: string): Map<string, string> {
-  return new Map(
-    text.split(";").map((row) => {
-      const at = row.indexOf(":");
-      return [row.slice(0, at), row.slice(at + 1)];
-    }),
-  );
-}
-const COUNTY_POPULATION = table(countyRows.COUNTY_BUSINESS_ROWS);
-const COUNTY_DEPOSITS = table(depositRows.FDIC_COUNTY_DEPOSITS);
-const TERRITORY_FIPS: ReadonlyMap<string, string> = new Map(
-  territoryData.territories.map((row) => [
-    row.stateJurisdictionKey,
-    row.stateFips,
-  ]),
-);
-const TERRITORY_PEOPLE = new Map(
-  (regions.regions as { stateFips: string; kind: string; population: number }[])
-    .filter((row) => row.kind === "territory")
-    .map((row) => [row.stateFips, row.population]),
-);
-/** Deposits a place's people hold where no county table covers it: its territory's FDIC deposits per resident, else the nation's. */
-function fallbackDeposits(usps: string | undefined): number | undefined {
-  const fips = usps ? TERRITORY_FIPS.get(usps) : undefined;
-  const sum = (filter: (county: string) => boolean) => {
-    let total = 0;
-    for (const [county, value] of COUNTY_DEPOSITS)
-      if (filter(county)) total += Number(value) || 0;
-    return total;
-  };
-  const people = fips ? TERRITORY_PEOPLE.get(fips) : undefined;
-  const own = fips ? sum((county) => county.startsWith(fips)) : 0;
-  if (own > 0 && people) return own / people;
-  let nationPeople = 0;
-  for (const [county, row] of COUNTY_POPULATION)
-    if (COUNTY_DEPOSITS.has(county))
-      nationPeople += Number(row.split(",")[0]) || 0;
-  return nationPeople > 0 ? sum(() => true) / nationPeople : undefined;
-}
-
 export interface TownBank {
   organizationId: string;
   placeId: string;
-  county: string;
   depositsMinor: number;
   openingEquityMinor: number;
 }
 
-/** The town's community bank: the town's population share of its county's FDIC deposits, holding its own equity as cash. */
+/**
+ * The cash the world's own households and businesses hold in a place on day one: its full
+ * people's, its counted households' pooled account (already the sum of the households it stands
+ * for) and its businesses'.
+ */
+function placeCashMinor(input: CoreInput, placeId: string): number {
+  const businesses = new Set(
+    (input.finance?.businesses ?? []).map((book) => book.organizationId),
+  );
+  let total = 0;
+  for (const person of input.people)
+    if (person.placeId === placeId) total += Math.max(0, person.liquidMinor);
+  for (const row of input.organizations)
+    if (
+      row.placeId === placeId &&
+      (row.kind === RESIDENTS_KIND || businesses.has(row.id))
+    )
+      total += Math.max(0, row.liquidMinor);
+  return total;
+}
+
+/**
+ * The town's community bank, in the place with the most organizations: its deposits are the share
+ * of the cash the world's own households and businesses hold there that sits in a bank
+ * (`creditDepositShareOfCash`), never a county's published deposits (owner, Dec 7, 2026: "No real
+ * figures in my game"), and it holds its own equity as cash.
+ */
 export function townBankFor(input: CoreInput): TownBank | undefined {
-  const key = input.placeMetadata?.placeKey;
-  const place = key ? corePlaceByKey(key) : null;
-  const geoid = place?.sourceGeoid ?? "";
-  const county =
-    geoid.length === "SSPPPPP".length
-      ? [...placeCountyPopulationShares(geoid)].sort(
-          (a, b) => (b[1] ?? 0) - (a[1] ?? 0),
-        )[0]?.[0]
-      : geoid;
-  let deposits = county ? Number(COUNTY_DEPOSITS.get(county)) : NaN;
-  let countyPeople = county
-    ? Number(COUNTY_POPULATION.get(county)?.split(",")[0])
-    : NaN;
-  // The town's recorded population, else the people the opening generated for it.
-  const recorded = Number(input.placeMetadata?.referencePopulation);
-  const townPeople =
-    recorded > 0
-      ? recorded
-      : input.people.length +
-        (input.residents?.households ?? []).reduce(
-          (n, row) => n + row.people.length,
-          0,
-        );
-  if (!(townPeople > 0)) return undefined;
-  if (!(deposits > 0) || !(countyPeople > 0)) {
-    // No county deposit row for this place (American Samoa has no FDIC branch): deposits per resident, estimated.
-    stopgap("SG-WORLD-credit-island-deposits");
-    const perPerson = fallbackDeposits(placeStateKey(key) ?? undefined);
-    if (!perPerson) return undefined;
-    deposits = perPerson * townPeople;
-    countyPeople = townPeople;
-  }
   const counts = new Map<string, number>();
   for (const row of input.organizations)
     counts.set(row.placeId, (counts.get(row.placeId) ?? 0) + 1);
   const placeId = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (!placeId) return undefined;
-  // The county's published deposits are the center; this world's banks hold a
-  // level drawn from its seed (realistic, not real; owner, Oct 27).
   const depositsMinor = Math.round(
-    worldLevel(
-      deposits,
-      input.seed,
-      "world-deposits-level",
-      "worldDepositsSpreadShare",
-    ) *
-      p0("creditDepositsInThousands") *
-      p0("creditMinorPerDollar") *
-      (Math.min(townPeople, countyPeople) / countyPeople),
+    placeCashMinor(input, placeId) * p0("creditDepositShareOfCash"),
   );
+  if (!(depositsMinor > 0)) return undefined;
   return {
     organizationId: `organization:bank:${placeId}`,
     placeId,
-    county: county ?? placeStateKey(placeId) ?? "",
     depositsMinor,
     openingEquityMinor: Math.round(
       depositsMinor * p0("creditBankEquityShareOfDeposits"),
@@ -182,15 +121,6 @@ export function townBankFor(input: CoreInput): TownBank | undefined {
 }
 
 type SmallDollarProduct = "payday" | "installment";
-interface SmallDollarRow {
-  apr: number;
-  product: SmallDollarProduct;
-  source: string;
-}
-const SMALL_DOLLAR_SOURCES = smallDollarData.sources as Record<
-  string,
-  { tag: "SOURCED" | "ESTIMATED"; citation: string }
->;
 
 /** What a state's law and the sourced table say of a small-dollar lender in it. */
 export interface SmallDollarTerms {
@@ -198,37 +128,24 @@ export interface SmallDollarTerms {
   product: SmallDollarProduct;
   /** The annual rate (a ratio) the product's fee schedule works out to. */
   annualRate: number;
-  /** The table's source key (crl, nclc), or fallback for a state it prints no rate for. */
+  /** Where the rate comes from: the product's typical rate (fallback). */
   source: string;
   tag: "SOURCED" | "ESTIMATED";
 }
 
 /**
- * A small-dollar lender operates in a state only where the state's starting
- * answer to the consumer-loan cap question is no (a 36 percent cap ends
- * payday lending): the one record of which states allow them is the starting
- * law (data/research/laws/starting-law-2026). Its rate is the table's for the
- * state, else the national typical rate as an estimate. Undefined where the
- * state's law ends the product.
+ * A small-dollar lender operates in a state only where the state's law does
+ * not cap consumer loan rates (a 36 percent cap ends payday lending): the law
+ * the world's own century left the state, never a real state's. It charges
+ * the product's typical rate, an estimate. Undefined where the law ends it.
  */
 export function smallDollarTerms(
+  seed: string,
   stateKey: string | undefined,
 ): SmallDollarTerms | undefined {
   if (!stateKey) return undefined;
-  const answer =
-    POLICY_QUESTIONS[smallDollarData.question]?.answers[stateKey]?.answer;
-  if (answer !== smallDollarData.allowedWhenStartingAnswer) return undefined;
-  const row = (smallDollarData.states as Record<string, SmallDollarRow>)[
-    stateKey
-  ];
-  if (row)
-    return {
-      stateKey,
-      product: row.product,
-      annualRate: row.apr,
-      source: row.source,
-      tag: SMALL_DOLLAR_SOURCES[row.source]!.tag,
-    };
+  if (openingQuestionLaw(seed, stateKey, smallDollarData.question) === 1)
+    return undefined;
   return {
     stateKey,
     product: "payday",
@@ -246,7 +163,7 @@ export interface SmallDollarLender extends SmallDollarTerms {
   households: number;
   /** Households that borrow in a year, from the sourced share. */
   borrowers: number;
-  /** The year's loans written, drawn from the world's seed around the sourced volume. */
+  /** The year's loans written: borrowers times loans a year times each loan's hours of this world's pay. */
   annualVolumeMinor: number;
   /** The cash the lender lends from: the year's volume over the turns of its cash. */
   capitalMinor: number;
@@ -265,16 +182,16 @@ function townHouseholds(input: CoreInput, placeId: string): number {
  * The town's small-dollar lender, or nothing where its state's law ends them.
  * Its yearly volume is the households that borrow (the FDIC's share of
  * households using a payday loan in a year, scaled to where lenders operate
- * by Pew) times the loans and dollars a borrower takes (Pew), moved by a
- * level drawn from the world's seed so no two worlds open on the same figure
- * (owner, Oct 27). Its cash is that volume over the turns a year gives it.
+ * by Pew) times the loans a borrower takes and each loan's size, hours of
+ * this world's own opening pay (Pew's average loan over the nation's average
+ * hourly earnings). Its cash is that volume over the turns a year gives it.
  */
 export function smallDollarLenderFor(
   input: CoreInput,
   bank: TownBank,
 ): SmallDollarLender | undefined {
   const key = input.placeMetadata?.placeKey;
-  const terms = smallDollarTerms(placeStateKey(key) ?? undefined);
+  const terms = smallDollarTerms(input.seed, placeStateKey(key) ?? undefined);
   if (!terms) return undefined;
   const households = townHouseholds(input, bank.placeId);
   const borrowers =
@@ -282,15 +199,14 @@ export function smallDollarLenderFor(
     p0("smallDollarBorrowerHouseholdShare") *
     p0("smallDollarAllowedUseRatio");
   const annualVolumeMinor = Math.round(
-    worldLevel(
-      borrowers *
-        p0("smallDollarLoansPerBorrowerYear") *
-        p0("smallDollarLoanDollars") *
-        p0("creditMinorPerDollar"),
-      input.seed,
-      "world-small-dollar-volume",
-      "worldSmallDollarVolumeSpreadShare",
-    ),
+    borrowers *
+      p0("smallDollarLoansPerBorrowerYear") *
+      dollarsOfPayHours(
+        p0("smallDollarLoanPayHours"),
+        input.seed,
+        input.startedAt,
+      ) *
+      p0("creditMinorPerDollar"),
   );
   const capitalMinor = Math.round(
     annualVolumeMinor / p0("smallDollarCapitalTurnsPerYear"),
@@ -300,7 +216,12 @@ export function smallDollarLenderFor(
   // have no high-cost lender at all; they would borrow at the nearest place's.
   if (
     capitalMinor <
-    p0("smallDollarMinimumLoanDollars") * p0("creditMinorPerDollar")
+    dollarsOfPayHours(
+      p0("smallDollarMinimumLoanPayHours"),
+      input.seed,
+      input.startedAt,
+    ) *
+      p0("creditMinorPerDollar")
   ) {
     stopgap("SG-WORLD-small-dollar-no-storefront-town");
     return undefined;
@@ -325,7 +246,7 @@ export function withTownBank(input: CoreInput): CoreInput {
     tag: "ESTIMATED",
     asOf: input.startedAt,
     citation: creditData.source.citation,
-    estimatedFrom: `The town's population share of county ${bank.county}'s deposits, times the median small bank's equity share.`,
+    estimatedFrom: `${(p0("creditDepositShareOfCash") * 100).toFixed(0)} percent of the cash the place's households and businesses hold, banked, times the median small bank's equity share.`,
   };
   return {
     ...input,
@@ -358,7 +279,7 @@ export function withTownBank(input: CoreInput): CoreInput {
                 asOf: input.startedAt,
                 citation:
                   "FDIC 2023 National Survey of Unbanked and Underbanked Households (Table 5.2); Pew, Payday Lending in America (2012); CFPB, Payday Loans and Deposit Advance Products (2013).",
-                estimatedFrom: `${Math.round(lender.households)} households times the ${(p0("smallDollarBorrowerHouseholdShare") * 100).toFixed(1)} percent that borrow (FDIC) scaled by ${p0("smallDollarAllowedUseRatio")} where lenders operate (Pew), ${p0("smallDollarLoansPerBorrowerYear")} loans of $${p0("smallDollarLoanDollars")} each a year (Pew), moved by this world's level, over ${p0("smallDollarCapitalTurnsPerYear")} turns of its cash a year.`,
+                estimatedFrom: `${Math.round(lender.households)} households times the ${(p0("smallDollarBorrowerHouseholdShare") * 100).toFixed(1)} percent that borrow (FDIC) scaled by ${p0("smallDollarAllowedUseRatio")} where lenders operate (Pew), ${p0("smallDollarLoansPerBorrowerYear")} loans a year (Pew) of ${p0("smallDollarLoanPayHours")} hours of this world's average pay each, over ${p0("smallDollarCapitalTurnsPerYear")} turns of its cash a year.`,
               },
             },
           ]
@@ -470,14 +391,7 @@ export function heldMortgages(api: CoreAPI, bankId: string) {
     if (counted) openingHeld.set(c, opening);
   }
   let now = 0;
-  const rows = api
-    .moduleState("housing")
-    .table("mortgages")
-    .rows() as unknown as {
-    holderId: string;
-    householdId: string;
-    balanceMinor: number;
-  }[];
+  const rows = allMortgageRows(api);
   // Before housing opens its table, the opening balances stand.
   if (!rows.length) return { now: opening, opening };
   for (const row of rows)
@@ -997,6 +911,7 @@ export const CREDIT_MODULE: CoreModule = {
       (row) => row.kind === smallDollarData.lenderKind,
     );
     const terms = smallDollarTerms(
+      api.state.seed,
       placeStateKey(core(api).placeMetadata?.placeKey) ?? undefined,
     );
     if (small && terms)
@@ -1643,13 +1558,72 @@ function householdApplications(
   appetite: number,
   room: number,
 ): number {
+  const run = openApplications(api, bankId, appetite, room);
+  if (!run) return room;
+  // The town's bank and its storefront lender serve the town's households:
+  // a household that lives elsewhere (an official at the capital, an aide in
+  // Washington) borrows where it lives, not here.
+  for (const household of borrowingHouseholds(
+    api,
+    run.c.organizations.get(bankId)!.placeId,
+  )) {
+    const quote = quoteShortfall(run, household);
+    if (!quote) continue;
+    // The bank answers first; the storefront lender only when the bank wrote no loan.
+    const lent = askBank(run, quote);
+    if (lent > 0 || !run.lender || run.lenderRoom <= 0) continue;
+    askStorefront(run, quote);
+  }
+  return run.room;
+}
+
+/** What one run of the month's household applications holds: the market, the loans on the books, and the room each lender has left. */
+interface ApplicationRun {
+  api: CoreAPI;
+  c: CoreState;
+  p: (key: string) => number;
+  bankId: string;
+  appetite: number;
+  marketRate: number;
+  cap: ReturnType<typeof lawInForce> | undefined;
+  federalCap: ReturnType<typeof lawInForce> | undefined;
+  town: string | undefined;
+  owing: Set<string>;
+  reported: Set<string>;
+  defaulted: Map<string, string>;
+  lender: ReturnType<typeof smallLender>;
+  room: number;
+  lenderRoom: number;
+}
+
+/** A household with a real shortfall, and the rate and law the quote it would get answers to. */
+interface ShortfallQuote {
+  household: BorrowingHousehold;
+  head: BorrowingHousehold["members"][number];
+  costs: number;
+  income: number;
+  amount: number;
+  need: number;
+  rate: number;
+  ceiling: number | null;
+  lawId: string | null;
+  governing: { key: string; lawId: string } | null;
+}
+
+/** The month's market and the loans on the books: the rate a household would be quoted, who owes, whose charge-off is reported, and each lender's room. */
+function openApplications(
+  api: CoreAPI,
+  bankId: string,
+  appetite: number,
+  room: number,
+): ApplicationRun | null {
   const c = core(api),
     p = (key: string) => api.parameter(key);
   const prime = (
     api.moduleState("macro").table("state").get("macro:state") as
       { policyRatePct: number } | undefined
   )?.policyRatePct;
-  if (prime === undefined) return room;
+  if (prime === undefined) return null;
   const marketRate =
     (prime + p("macroPrimeSpreadPct") + p("creditPersonalSpreadPct")) /
     p("macroHundred");
@@ -1711,294 +1685,334 @@ function householdApplications(
       .map((row): [string, string] => [row.householdId, row.id]),
   );
   const lender = smallLender(api);
-  let lenderRoom = lender?.roomMinor ?? 0;
-  // The town's bank and its storefront lender serve the town's households:
-  // a household that lives elsewhere (an official at the capital, an aide in
-  // Washington) borrows where it lives, not here.
-  for (const household of borrowingHouseholds(
+  const lenderRoom = lender?.roomMinor ?? 0;
+  return {
     api,
-    c.organizations.get(bankId)!.placeId,
-  )) {
-    // stopgapId: SG-WORLD-small-dollar-one-open-loan — a household with any
-    // open loan, the bank's or the storefront's, asks neither lender.
-    if (owing.has(household.id)) {
-      if (lender) api.stopgap("SG-WORLD-small-dollar-one-open-loan");
-      continue;
-    }
-    if (room <= 0 && lenderRoom <= 0) continue;
-    // stopgapId: SG-GOV-REACH-A-consumer-credit — product-specific caps,
-    // fees and counted attendance still need records. This is the catalog ceiling.
-    // The state's cap governs where the town's chain does; Congress's binds
-    // every household in the country, at the same ceiling.
-    const governing =
-      cap?.value === 1 && cap.governing && household.placeId === town
-        ? { key: CAP_LOAN_RATES, lawId: cap.governing.id }
-        : federalCap?.value === 1 && federalCap.governing
-          ? { key: FEDERAL_LOAN_CAP, lawId: federalCap.governing.id }
-          : null;
-    if (governing) api.stopgap("SG-GOV-REACH-A-consumer-credit");
-    const ceiling = governing
-      ? lawParameters.parameters.consumerLoanRateCap.value
-      : null;
-    const rate = ceiling === null ? marketRate : Math.min(marketRate, ceiling);
-    const lawId = governing?.lawId ?? null;
-    // Whom the cap governed at the quote: every household quoted under it, and whether it held the rate below the market.
-    if (governing && room > 0)
-      lawApplied(api, {
-        key: governing.key,
-        lawId: governing.lawId,
-        targetId: household.id,
-        target: household.weight > 1 ? "group" : "household",
-        count: household.weight,
-        engine: "credit",
-        what: rate < marketRate ? "quote-capped" : "quote-within-cap",
-      });
-    const members = household.members;
-    const head = [...members].sort(
-      (a, b) =>
-        a!.birthDate.localeCompare(b!.birthDate) || a!.id.localeCompare(b!.id),
-    )[0];
-    if (!head) continue;
-    const cash = household.cash;
-    const costs =
-      members.reduce((s, row) => s + row!.livingCostDailyMinor, 0) *
-      p("businessDaysPerMonth");
-    if (costs <= 0) continue;
-    // Only a real shortfall pulls toward borrowing: cash below a month of costs, by how far below.
-    if (cash >= costs) continue;
-    const income = household.income();
-    const amount = costs * p("creditPersonalMonthsOfCosts");
-    // Only a real shortfall pulls toward borrowing: cash below a month of costs, by how far below.
-    const need = Math.max(0, 1 - cash / costs);
-    if (need <= 0) continue;
-    let lent = 0;
-    bank: if (room > 0) {
-      const payment = amortizedPayment(
-        amount,
-        rate,
-        p("creditPersonalTermMonths"),
-        p,
-      );
-      const burden = income > 0 ? payment / income : Number.POSITIVE_INFINITY;
-      const choice = personalBorrowingDecision(api, head, need, burden);
-      if (!choice.borrow) break bank;
-      // The bank's yes falls smoothly as payments pass the federal 43 percent debt-to-income reference.
-      const dti =
-        income > 0
-          ? (p("macroHundred") * payment) / income
-          : Number.POSITIVE_INFINITY;
-      // And as what is left after the household's costs and the payment falls below nothing (residual income).
-      const residualPct =
-        income > 0
-          ? (p("macroHundred") * (income - costs - payment)) / income
-          : -p("macroHundred");
-      const history = reported.has(household.id)
-        ? p("creditChargedOffYesShare")
-        : 1;
-      const yes = Number.isFinite(dti)
-        ? (history * appetite) /
-          (1 +
-            Math.exp(
-              p("creditDtiSlope") * (dti - p("creditDtiReferencePct")),
-            )) /
-          (1 + Math.exp(-p("creditDtiSlope") * residualPct))
-        : 0;
-      // Below the smallest loan the bank writes, there is no loan.
-      const offered = Math.floor(Math.min(amount * yes, room));
-      const principal = offered >= p("creditMinimumLoanMinor") ? offered : 0;
-      store(api)
-        .table("applications")
-        .put({
-          id: `application:${c.date}:${household.id}`,
-          householdId: household.id,
-          organizationId: null,
-          borrowerId: head.id,
-          date: c.date,
-          requestedMinor: Math.round(amount),
-          monthlyIncomeMinor: Math.round(income),
-          debtToIncomePct: Number.isFinite(dti) ? dti : null,
-          residualIncomePct: residualPct,
-          appetite,
-          approvedShare: yes,
-          limitMinor: principal,
-          approved: principal > 0,
-          kind: "personal",
-          ...(c.observer ||
-          c.focusPersonIds.has(head.id) ||
-          head.id === c.playerId
-            ? { choice }
-            : {}),
-          marketAnnualRate: marketRate,
-          annualRate: rate,
-          ceilingAnnualRate: ceiling,
-          lawId,
-        });
-      if (principal <= 0) break bank;
-      lent = personalLoanTransfer(
-        api,
-        `loan:${household.id}:${c.date}`,
-        head.id,
-        bankId,
-        principal,
-        true,
-        {
-          tag: "ESTIMATED",
-          asOf: c.date,
-          citation: creditData.source.citation,
-          estimatedFrom: `A personal loan quoted at ${rate}, from market rate ${marketRate}${lawId ? ` under ${lawId}` : ""}, sized from the household's costs and debt-to-income.`,
-        },
-      );
-      if (lent <= 0) break bank;
-      store(api)
-        .table("loans")
-        .put({
-          id: `loan:${household.id}:${c.date}`,
-          isLoan: true,
-          open: true,
-          householdId: household.id,
-          borrowerId: head.id,
-          lenderId: bankId,
-          kind: "personal",
-          principalMinor: lent,
-          balanceMinor: lent,
-          annualRate: rate,
-          marketAnnualRate: marketRate,
-          rateLawId: lawId,
-          paymentMinor: Math.round(
-            amortizedPayment(lent, rate, p("creditPersonalTermMonths"), p),
-          ),
-          openedAt: c.date,
-          pastDueMinor: 0,
-          standing: "current",
-        });
-      room -= lent;
-    }
-    // The storefront is in the bank's town, whose households alone apply here.
-    if (lent > 0 || !lender || lenderRoom <= 0) continue;
-    // stopgapId: SG-WORLD-small-dollar-one-lender — one record stands for the
-    // town's storefront, title and online high-cost lenders.
-    api.stopgap("SG-WORLD-small-dollar-one-lender");
-    // The bank wrote no loan: the household asks the storefront lender, on the
-    // lender's own terms. Its rate is the product's, under the same cap.
-    const product = smallDollarData.products[lender.product];
-    const termMonths = p(product.termMonthsParameter);
-    const quoted =
-      ceiling === null
-        ? lender.annualRate
-        : Math.min(lender.annualRate, ceiling);
-    // A storefront lends a share of documented monthly pay, never more than the shortfall's loan, so no income is no loan.
-    const ask = Math.min(
+    c,
+    p,
+    bankId,
+    appetite,
+    marketRate,
+    cap,
+    federalCap,
+    town,
+    owing,
+    reported,
+    defaulted,
+    lender,
+    room,
+    lenderRoom,
+  };
+}
+
+/** Whether a household is short of money and what the quote it would get answers to; none when it owes already, is out of reach or is not short. */
+function quoteShortfall(
+  run: ApplicationRun,
+  household: BorrowingHousehold,
+): ShortfallQuote | null {
+  const { api, p, marketRate, cap, federalCap, town, owing, lender } = run;
+  // stopgapId: SG-WORLD-small-dollar-one-open-loan — a household with any
+  // open loan, the bank's or the storefront's, asks neither lender.
+  if (owing.has(household.id)) {
+    if (lender) api.stopgap("SG-WORLD-small-dollar-one-open-loan");
+    return null;
+  }
+  if (run.room <= 0 && run.lenderRoom <= 0) return null;
+  // stopgapId: SG-GOV-REACH-A-consumer-credit — product-specific caps,
+  // fees and counted attendance still need records. This is the catalog ceiling.
+  // The state's cap governs where the town's chain does; Congress's binds
+  // every household in the country, at the same ceiling.
+  const governing =
+    cap?.value === 1 && cap.governing && household.placeId === town
+      ? { key: CAP_LOAN_RATES, lawId: cap.governing.id }
+      : federalCap?.value === 1 && federalCap.governing
+        ? { key: FEDERAL_LOAN_CAP, lawId: federalCap.governing.id }
+        : null;
+  if (governing) api.stopgap("SG-GOV-REACH-A-consumer-credit");
+  const ceiling = governing
+    ? lawParameters.parameters.consumerLoanRateCap.value
+    : null;
+  const rate = ceiling === null ? marketRate : Math.min(marketRate, ceiling);
+  const lawId = governing?.lawId ?? null;
+  // Whom the cap governed at the quote: every household quoted under it, and whether it held the rate below the market.
+  if (governing && run.room > 0)
+    lawApplied(api, {
+      key: governing.key,
+      lawId: governing.lawId,
+      targetId: household.id,
+      target: household.weight > 1 ? "group" : "household",
+      count: household.weight,
+      engine: "credit",
+      what: rate < marketRate ? "quote-capped" : "quote-within-cap",
+    });
+  const members = household.members;
+  const head = [...members].sort(
+    (a, b) =>
+      a!.birthDate.localeCompare(b!.birthDate) || a!.id.localeCompare(b!.id),
+  )[0];
+  if (!head) return null;
+  const cash = household.cash;
+  const costs =
+    members.reduce((s, row) => s + row!.livingCostDailyMinor, 0) *
+    p("businessDaysPerMonth");
+  if (costs <= 0) return null;
+  // Only a real shortfall pulls toward borrowing: cash below a month of costs, by how far below.
+  if (cash >= costs) return null;
+  const income = household.income();
+  const amount = costs * p("creditPersonalMonthsOfCosts");
+  // Only a real shortfall pulls toward borrowing: cash below a month of costs, by how far below.
+  const need = Math.max(0, 1 - cash / costs);
+  if (need <= 0) return null;
+  return {
+    household,
+    head,
+    costs,
+    income,
+    amount,
+    need,
+    rate,
+    ceiling,
+    lawId,
+    governing,
+  };
+}
+
+/** The bank's answer to a household's shortfall: its application, and the loan when it writes one. Returns what it lent. */
+function askBank(run: ApplicationRun, quote: ShortfallQuote): number {
+  const { api, c, p, bankId, appetite, marketRate, reported } = run;
+  const { household, head, costs, income, amount, need, rate, ceiling, lawId } =
+    quote;
+  let lent = 0;
+  bank: if (run.room > 0) {
+    const payment = amortizedPayment(
       amount,
-      p("smallDollarLoanToMonthlyIncome") * Math.max(0, income),
+      rate,
+      p("creditPersonalTermMonths"),
+      p,
     );
-    if (!(ask > 0)) continue;
-    // The household weighs the loan it asks for at the quoted rate: the cap's
-    // price reaches the chooser here, and only here.
-    const payment = amortizedPayment(ask, quoted, termMonths, p);
-    const burden = payment / income;
+    const burden = income > 0 ? payment / income : Number.POSITIVE_INFINITY;
     const choice = personalBorrowingDecision(api, head, need, burden);
-    if (!choice.borrow) continue;
-    // The web's factor on high-cost lenders (the cap links' research: use
-    // falls where the law is in force) multiplies what the lender lends, not
-    // the payment the household weighed; the rate is the law's alone, read above.
-    const reach = webReach(api, household.placeId, "finance.high-cost-loans");
-    // A household the lender charged off within the look-back is not lent to.
-    const priorDefault = defaulted.get(household.id) ?? null;
-    // Counted households are the lender's customers times their count: it lends each of them the same loan out of its one cash.
-    const offered = priorDefault
-      ? 0
-      : Math.floor(Math.min(ask * reach.factor, lenderRoom / household.weight));
-    const minimum =
-      p("smallDollarMinimumLoanDollars") * p("creditMinorPerDollar");
-    const principal = offered >= minimum ? offered : 0;
-    const loanId = `loan:small-dollar:${household.id}:${c.date}`;
+    if (!choice.borrow) break bank;
+    // The bank's yes falls smoothly as payments pass the federal 43 percent debt-to-income reference.
+    const dti =
+      income > 0
+        ? (p("macroHundred") * payment) / income
+        : Number.POSITIVE_INFINITY;
+    // And as what is left after the household's costs and the payment falls below nothing (residual income).
+    const residualPct =
+      income > 0
+        ? (p("macroHundred") * (income - costs - payment)) / income
+        : -p("macroHundred");
+    const history = reported.has(household.id)
+      ? p("creditChargedOffYesShare")
+      : 1;
+    const yes = Number.isFinite(dti)
+      ? (history * appetite) /
+        (1 +
+          Math.exp(p("creditDtiSlope") * (dti - p("creditDtiReferencePct")))) /
+        (1 + Math.exp(-p("creditDtiSlope") * residualPct))
+      : 0;
+    // Below the smallest loan the bank writes, there is no loan.
+    const offered = Math.floor(Math.min(amount * yes, run.room));
+    const principal = offered >= p("creditMinimumLoanMinor") ? offered : 0;
     store(api)
       .table("applications")
       .put({
-        id: `application:${c.date}:${household.id}:${lender.id}`,
+        id: `application:${c.date}:${household.id}`,
         householdId: household.id,
         organizationId: null,
-        lenderId: lender.organizationId,
         borrowerId: head.id,
         date: c.date,
         requestedMinor: Math.round(amount),
-        askedMinor: Math.round(ask),
         monthlyIncomeMinor: Math.round(income),
-        debtToIncomePct: (p("macroHundred") * payment) / income,
+        debtToIncomePct: Number.isFinite(dti) ? dti : null,
+        residualIncomePct: residualPct,
+        appetite,
+        approvedShare: yes,
         limitMinor: principal,
         approved: principal > 0,
-        kind: "small-dollar",
+        kind: "personal",
         ...(c.observer ||
         c.focusPersonIds.has(head.id) ||
         head.id === c.playerId
           ? { choice }
           : {}),
-        marketAnnualRate: lender.annualRate,
-        annualRate: quoted,
+        marketAnnualRate: marketRate,
+        annualRate: rate,
         ceilingAnnualRate: ceiling,
         lawId,
-        webFactor: reach.factor,
-        webRecordId: reach.recordId,
-        webLinks: reach.parts.map((part) => part.link),
-        priorDefaultLoanId: priorDefault,
       });
-    if (principal <= 0) continue;
-    if (governing)
-      lawApplied(api, {
-        key: governing.key,
-        lawId: governing.lawId,
-        targetId: household.id,
-        target: household.weight > 1 ? "group" : "household",
-        count: household.weight,
-        engine: "credit",
-        what: quoted < lender.annualRate ? "quote-capped" : "quote-within-cap",
-      });
-    const moved = personalLoanTransfer(
+    if (principal <= 0) break bank;
+    lent = personalLoanTransfer(
       api,
-      loanId,
+      `loan:${household.id}:${c.date}`,
       head.id,
-      lender.organizationId,
+      bankId,
       principal,
       true,
       {
-        tag: lender.rateSource === "fallback" ? "ESTIMATED" : "SOURCED",
+        tag: "ESTIMATED",
         asOf: c.date,
-        citation: `${smallDollarData.sources[lender.rateSource as "crl" | "nclc"]?.citation ?? "CFPB, Payday Loans and Deposit Advance Products (2013)"}`,
-        estimatedFrom: `A ${lender.product} loan quoted at ${quoted}, from the lender's ${lender.annualRate}${lawId ? ` under ${lawId}` : ""}, a share of the household's documented monthly pay.`,
+        citation: creditData.source.citation,
+        estimatedFrom: `A personal loan quoted at ${rate}, from market rate ${marketRate}${lawId ? ` under ${lawId}` : ""}, sized from the household's costs and debt-to-income.`,
       },
     );
-    if (moved <= 0) continue;
+    if (lent <= 0) break bank;
     store(api)
       .table("loans")
       .put({
-        id: loanId,
+        id: `loan:${household.id}:${c.date}`,
         isLoan: true,
         open: true,
         householdId: household.id,
         borrowerId: head.id,
-        lenderId: lender.organizationId,
-        kind: "small-dollar",
-        product: lender.product,
-        principalMinor: moved,
-        balanceMinor: moved,
-        annualRate: quoted,
-        marketAnnualRate: lender.annualRate,
+        lenderId: bankId,
+        kind: "personal",
+        principalMinor: lent,
+        balanceMinor: lent,
+        annualRate: rate,
+        marketAnnualRate: marketRate,
         rateLawId: lawId,
-        // The web's factor that sized the loan, and the month row it stands on.
-        askedMinor: Math.round(ask),
-        webFactor: reach.factor,
-        webRecordId: reach.recordId,
-        webLinks: reach.parts.map((part) => part.link),
         paymentMinor: Math.round(
-          amortizedPayment(moved, quoted, termMonths, p),
+          amortizedPayment(lent, rate, p("creditPersonalTermMonths"), p),
         ),
         openedAt: c.date,
         pastDueMinor: 0,
         standing: "current",
       });
-    lenderRoom -= moved * household.weight;
+    run.room -= lent;
   }
-  return room;
+  return lent;
+}
+
+/** The storefront lender's answer to a household the bank did not lend to: its application, and the loan when it writes one. */
+function askStorefront(run: ApplicationRun, quote: ShortfallQuote): void {
+  const { api, c, p, defaulted } = run;
+  const lender = run.lender!;
+  const { household, head, income, amount, need, ceiling, lawId, governing } =
+    quote;
+  // stopgapId: SG-WORLD-small-dollar-one-lender — one record stands for the
+  // town's storefront, title and online high-cost lenders.
+  api.stopgap("SG-WORLD-small-dollar-one-lender");
+  // The bank wrote no loan: the household asks the storefront lender, on the
+  // lender's own terms. Its rate is the product's, under the same cap.
+  const product = smallDollarData.products[lender.product];
+  const termMonths = p(product.termMonthsParameter);
+  const quoted =
+    ceiling === null ? lender.annualRate : Math.min(lender.annualRate, ceiling);
+  // A storefront lends a share of documented monthly pay, never more than the shortfall's loan, so no income is no loan.
+  const ask = Math.min(
+    amount,
+    p("smallDollarLoanToMonthlyIncome") * Math.max(0, income),
+  );
+  if (!(ask > 0)) return;
+  // The household weighs the loan it asks for at the quoted rate: the cap's
+  // price reaches the chooser here, and only here.
+  const payment = amortizedPayment(ask, quoted, termMonths, p);
+  const burden = payment / income;
+  const choice = personalBorrowingDecision(api, head, need, burden);
+  if (!choice.borrow) return;
+  // The web's factor on high-cost lenders (the cap links' research: use
+  // falls where the law is in force) multiplies what the lender lends, not
+  // the payment the household weighed; the rate is the law's alone, read above.
+  const reach = webReach(api, household.placeId, "finance.high-cost-loans");
+  // A household the lender charged off within the look-back is not lent to.
+  const priorDefault = defaulted.get(household.id) ?? null;
+  // Counted households are the lender's customers times their count: it lends each of them the same loan out of its one cash.
+  const offered = priorDefault
+    ? 0
+    : Math.floor(
+        Math.min(ask * reach.factor, run.lenderRoom / household.weight),
+      );
+  const minimum =
+    dollarsOfPayHours(
+      p("smallDollarMinimumLoanPayHours"),
+      c.seed,
+      c.startedAt,
+    ) * p("creditMinorPerDollar");
+  const principal = offered >= minimum ? offered : 0;
+  const loanId = `loan:small-dollar:${household.id}:${c.date}`;
+  store(api)
+    .table("applications")
+    .put({
+      id: `application:${c.date}:${household.id}:${lender.id}`,
+      householdId: household.id,
+      organizationId: null,
+      lenderId: lender.organizationId,
+      borrowerId: head.id,
+      date: c.date,
+      requestedMinor: Math.round(amount),
+      askedMinor: Math.round(ask),
+      monthlyIncomeMinor: Math.round(income),
+      debtToIncomePct: (p("macroHundred") * payment) / income,
+      limitMinor: principal,
+      approved: principal > 0,
+      kind: "small-dollar",
+      ...(c.observer || c.focusPersonIds.has(head.id) || head.id === c.playerId
+        ? { choice }
+        : {}),
+      marketAnnualRate: lender.annualRate,
+      annualRate: quoted,
+      ceilingAnnualRate: ceiling,
+      lawId,
+      webFactor: reach.factor,
+      webRecordId: reach.recordId,
+      webLinks: reach.parts.map((part) => part.link),
+      priorDefaultLoanId: priorDefault,
+    });
+  if (principal <= 0) return;
+  if (governing)
+    lawApplied(api, {
+      key: governing.key,
+      lawId: governing.lawId,
+      targetId: household.id,
+      target: household.weight > 1 ? "group" : "household",
+      count: household.weight,
+      engine: "credit",
+      what: quoted < lender.annualRate ? "quote-capped" : "quote-within-cap",
+    });
+  const moved = personalLoanTransfer(
+    api,
+    loanId,
+    head.id,
+    lender.organizationId,
+    principal,
+    true,
+    {
+      tag: "ESTIMATED",
+      asOf: c.date,
+      citation: "CFPB, Payday Loans and Deposit Advance Products (2013)",
+      estimatedFrom: `A ${lender.product} loan quoted at ${quoted}, from the lender's ${lender.annualRate}${lawId ? ` under ${lawId}` : ""}, a share of the household's documented monthly pay.`,
+    },
+  );
+  if (moved <= 0) return;
+  store(api)
+    .table("loans")
+    .put({
+      id: loanId,
+      isLoan: true,
+      open: true,
+      householdId: household.id,
+      borrowerId: head.id,
+      lenderId: lender.organizationId,
+      kind: "small-dollar",
+      product: lender.product,
+      principalMinor: moved,
+      balanceMinor: moved,
+      annualRate: quoted,
+      marketAnnualRate: lender.annualRate,
+      rateLawId: lawId,
+      // The web's factor that sized the loan, and the month row it stands on.
+      askedMinor: Math.round(ask),
+      webFactor: reach.factor,
+      webRecordId: reach.recordId,
+      webLinks: reach.parts.map((part) => part.link),
+      paymentMinor: Math.round(amortizedPayment(moved, quoted, termMonths, p)),
+      openedAt: c.date,
+      pastDueMinor: 0,
+      standing: "current",
+    });
+  run.lenderRoom -= moved * household.weight;
 }
 
 function creditOffer(

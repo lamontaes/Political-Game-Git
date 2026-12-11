@@ -1,0 +1,31 @@
+{
+  "id": "a-hiring-manager-puts-a-verbal-offer-in-writing",
+  "kind": "detail",
+  "summary": "After a spoken job offer for {position}, the employer sends the offer in writing and mails the paperwork within days.",
+  "realLife": "A written offer typically follows a verbal one within about a week, and candidates are told to wait for it before resigning elsewhere.",
+  "sources": [
+    "https://leonstaff.com/blogs/verbal-offer-to-written-offer-timeline/",
+    "https://crummer.rollins.edu/resources/verbal-offer-but-no-written-offer-yet/"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{position}"],
+  "gates": ["A job offer has been spoken."],
+  "weights": ["Employer size", "Public or private"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a job-offer record with offered, written and accepted dates.",
+  "turns": [
+    {
+      "turn": "sent-on-time",
+      "what": "The letter and paperwork arrive within days.",
+      "pulledBy": "An organized employer.",
+      "writesBack": "The offer record shows written."
+    },
+    {
+      "turn": "delayed",
+      "what": "The letter is late or withdrawn.",
+      "pulledBy": "A slow signer or a changed budget.",
+      "writesBack": "The candidate follows up."
+    }
+  ]
+}

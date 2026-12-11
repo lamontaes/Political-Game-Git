@@ -116,14 +116,6 @@
       "kind": "here",
       "stage": "default"
     },
-    "player-day": {
-      "kind": "player-day",
-      "stage": "default"
-    },
-    "work-day": {
-      "kind": "work-day",
-      "stage": "default"
-    },
     "rent-due": {
       "kind": "rent-due",
       "stage": "default"
@@ -134,10 +126,6 @@
     },
     "promise-broken": {
       "kind": "promise-broken",
-      "stage": "default"
-    },
-    "work-done": {
-      "kind": "work-done",
       "stage": "default"
     },
     "school-missed": {
@@ -157,208 +145,11 @@
       "stage": "default"
     }
   },
-  "follows": {
-    "own-work": ["their-work"],
-    "heard-work": ["their-work"],
-    "shared-work": ["their-work"],
-    "other-work": ["their-tenure", "their-position"],
-    "home": ["home"],
-    "family": ["their-family"],
-    "address": ["address"]
-  },
-  "related": {
-    "about": "Owner, Oct 14, 2026, night: a talk has one main topic with side remarks, and one topic may lead to a related one. For each main topic, the topics it may lead on to, in order; after one of them the other person closes the talk.",
-    "here": ["shared-school", "shared-work", "own-work", "home", "school"],
-    "own-work": ["their-work", "their-tenure"],
-    "their-work": ["their-tenure", "own-work"],
-    "shared-work": ["their-work", "own-work"],
-    "shared-school": ["their-school", "school"],
-    "school": ["their-school"],
-    "their-school": ["school"],
-    "home": ["their-school", "school"],
-    "kin": ["family"],
-    "family": ["kin"],
-    "mutual": ["family"],
-    "news": ["own-view", "address"],
-    "address": ["news"],
-    "address-point": ["news", "own-view"]
-  },
   "topicOfLabel": {
     "about": "A recorded moment of the speaker's own (no one else in it) is talked about as this subject, by the moment's label: a new job is their work, a move is their home.",
     "money:job-started": "job-new",
     "money:job-changed": "own-work",
     "home:moved": "home"
-  },
-  "answersTo": {
-    "about": "The reply choices that answer a question, by the move of the bank piece that asked it (owner, Nov 1: questions get answers; Oct 29: a question is answered before anything else). A choice not listed is not offered after that question. Moves and choices only; no sentence.",
-    "news-ask-core": ["for", "against", "why"],
-    "shared-school-ask-together": ["plain", "brief", "years"]
-  },
-  "namesOnce": {
-    "about": "Lead, Nov 11, 2026, from the reviews of PR 8736 and PR 8750: one screen names a thing once. For these kinds of line, no two of the player's replies say the same record's words (the employer, the job, a name); the reply ranked first keeps it. Kinds only; no sentence.",
-    "kinds": [
-      "own-work",
-      "own-work-new",
-      "other-work",
-      "heard-work",
-      "shared-work",
-      "tenure-reply",
-      "position-reply",
-      "family",
-      "asked-kin",
-      "kin"
-    ]
-  },
-  "tells": {
-    "about": "Owner, Oct 14, 2026, night (Q10: one 'listen' and one 'ask more'): when the player answers the other person's line with a choice that asks for more, the other person tells this subject of their own, from their records, as a side remark on the same topic. By the line's kind, then the choice.",
-    "address": {
-      "agree": "address-point",
-      "doubt": "address-point",
-      "hope": "address-point",
-      "plain": "address-point",
-      "missed": "address-point",
-      "turn": "address-point"
-    },
-    "job-new-reply": {
-      "ask": "job-new-detail",
-      "brief": "job-new-detail"
-    }
-  },
-  "replyMoves": {
-    "about": "What move each answer the player gives makes, by the line's kind, then the choice: the scene engine's `talk` purpose (purpose-arcs.json) answers it by that move (owner, Oct 29: one engine for every line). A choice not listed is a plain answer. A choice that only takes their line in (`notes`: \"Oh, okay.\") gets no answer back; the talk carries on. A choice that asks a question is offered only where the other person can answer it: it raises a subject they have, asks them to tell more (`tells`), or makes a move the talk answers (a request, a plea to be left alone, a reaction).",
-    "default": "answer",
-    "answerable": ["request", "decline", "react"],
-    "notes": ["ack", "ack-none"],
-    "quiet": {
-      "tired": "tell",
-      "fine": "answer",
-      "talk": "request",
-      "alone": "decline",
-      "miss": "tell"
-    },
-    "address": {
-      "agree": "agree",
-      "doubt": "disagree"
-    },
-    "address-point": {
-      "agree": "agree",
-      "disagree": "disagree",
-      "here": "ask",
-      "instead": "ask"
-    },
-    "own-view": {
-      "agree": "agree",
-      "disagree": "disagree",
-      "hear": "answer",
-      "private": "answer"
-    },
-    "news": {
-      "react": "react",
-      "yes": "answer",
-      "no": "answer",
-      "opinion": "answer",
-      "for": "agree",
-      "against": "disagree",
-      "worked-there": "tell",
-      "why": "request"
-    },
-    "family": {
-      "ill": "tell",
-      "gone": "tell",
-      "well": "answer",
-      "thanks": "thank"
-    },
-    "charge": {
-      "confess": "confess",
-      "deflect": "deflect",
-      "refuse": "refuse",
-      "tell": "tell"
-    },
-    "conviction": {
-      "refuse": "refuse",
-      "tell": "tell",
-      "apologize": "apologize",
-      "confess": "confess"
-    },
-    "acquittal": {
-      "tell": "answer",
-      "refuse": "refuse",
-      "deflect": "deflect"
-    },
-    "veto-reply": {
-      "holds": "refuse",
-      "gives": "apologize",
-      "leave": "decline"
-    },
-    "work-day": {
-      "plan": "answer",
-      "wish": "answer",
-      "ask": "request",
-      "glad": "answer"
-    },
-    "rent-due": {
-      "ask": "request",
-      "help": "answer"
-    },
-    "here": {
-      "name": "answer"
-    },
-    "player-day": {
-      "good": "answer",
-      "bad": "answer",
-      "plain": "answer"
-    },
-    "work-done": {
-      "ask": "request",
-      "rest": "answer"
-    },
-    "school-missed": {
-      "ask": "request",
-      "today": "request",
-      "push": "answer"
-    },
-    "news-touch": {
-      "ask": "request",
-      "glad": "answer"
-    },
-    "player-news": {
-      "thanks": "answer",
-      "tell": "answer",
-      "ask": "request"
-    },
-    "government-news": {
-      "for": "agree",
-      "against": "disagree"
-    },
-    "death-news": {
-      "ask": "request",
-      "okay": "request",
-      "help": "answer",
-      "condole": "answer"
-    },
-    "illness-news": {
-      "ask": "request",
-      "help": "answer",
-      "comfort": "answer"
-    },
-    "prison-news": {
-      "ask": "request",
-      "what": "request",
-      "comfort": "answer"
-    },
-    "eviction": {
-      "ask": "request",
-      "where": "request",
-      "comfort": "answer",
-      "what": "request",
-      "owed": "request"
-    },
-    "job-lost": {
-      "ask": "request",
-      "hope": "request",
-      "help": "answer",
-      "comfort": "answer"
-    }
   },
   "addressPoint": {
     "about": "Owner, Nov 11, 2026: the relative raises a real thing the President said in the address and where they stand on it from their own life. Which of the address's points a hearer raises reads these lists: a point on work or pay (by the bill catalog's subject) for someone who lost a job this year or is looking for one, a point on prices, rent or housing (the catalog's subjects, and the questions about prices by name) for someone money is hard for. `back` is the subject the hearer's answer to the player's reply is composed under. Names only; no sentence.",
@@ -517,12 +308,9 @@
     }
   },
   "dayTalk": {
-    "about": "Words composer, talk on ordinary days (owner, Nov 12: \"the game says nothing at home, and what it says is the same sentence from everyone\"). Subjects of a person's own day, each from its engine's record (the work-spans engine's shift: the day ahead or a day off for work-day, the shift just worked for work-done): told to someone they live with, answered by the player's reply, and answered back in composed words under `<kind>-back` by the reply's move, so no talk ends on the player's line. Once told to a person, a day subject waits this many days before it is told to them again; the day's own facts (when the shift starts, how long it ran) are new each day. The rent coming due (rent-due) is told by a payer on the household's lease in the days before it is due, once for each due date, and answered from the household's cash against it. A school day missed (school-missed) is read the next morning from the school engine's closed day: a school day with no attendance row; a day they went is the usual day and no news. A morning shift is told only when it differs from the job's usual day (its hours by unusualShiftMinutes); a usual day or a day off is no news. A story in the paper that names the speaker's own employer or someone they know (news-touch) is told once, by the story's own record. A household put out of its home (eviction) is told once by an adult of it, from the housing engine's case and status: when, what was owed and how many months of rent that was, a job the teller lost before it, and where they went (a relative's, a shelter bed, nowhere); answered back by the reply's move from the same records. For the kinds in backOmitsTold, the answer back leaves out the figures (toldFigures) the telling just said, so it says what comes next, never the same figure again. A relative's death, serious illness or prison term (death-news, illness-news, prison-news) is told once by someone the player lives with, from the record it cites: when, the age at death and a cause said plainly, the illness's common name, the term's length. A housemate's charge, conviction or acquittal (charge, conviction, acquittal) is told through `<kind>-say` from the justice engine's case, pretrial and sentence records (the offense from the defendant's own side, a plea or the trial day, bail, the prison term, fine or probation); the kinds in answersBack (charge-reply, conviction-reply, acquittal-reply) are answered back in composed words from what the telling left out. A job lost (job-lost) is told once by the person who lost it, from the ended job's record, their working life's start, and the search record's reason and search; answered back by the reply's move from the same records.",
+    "about": "Words composer, talk on ordinary days (owner, Nov 12: \"the game says nothing at home, and what it says is the same sentence from everyone\"). Subjects of a person's own day, each from its engine's record: told to someone they live with, answered by the player's reply, and answered back in composed words under `<kind>-back` by the reply's move, so no talk ends on the player's line. Once told to a person, a day subject waits this many days before it is told to them again. The rent coming due (rent-due) is told by a payer on the household's lease in the days before it is due, once for each due date, and answered from the household's cash against it. A school day missed (school-missed) is read the next morning from the school engine's closed day: a school day with no attendance row; a day they went is the usual day and no news. A story in the paper that names the speaker's own employer or someone they know (news-touch) is told once, by the story's own record. A household put out of its home (eviction) is told once by an adult of it, from the housing engine's case and status: when, what was owed and how many months of rent that was, a job the teller lost before it, and where they went (a relative's, a shelter bed, nowhere); answered back by the reply's move from the same records. For the kinds the arcs file names under home.dayBack.omitsTold, the answer back leaves out the figures the telling just said, so it says what comes next, never the same figure again. A relative's death, serious illness or prison term (death-news, illness-news, prison-news) is told once by someone the player lives with, from the record it cites: when, the age at death and a cause said plainly, the illness's common name, the term's length. A housemate's charge, conviction or acquittal (charge, conviction, acquittal) is told through `<kind>-say` from the justice engine's case, pretrial and sentence records (the offense from the defendant's own side, a plea or the trial day, bail, the prison term, fine or probation); the kinds in answersBack (charge-reply, conviction-reply, acquittal-reply) are answered back in composed words from what the telling left out. A job lost (job-lost) is told once by the person who lost it, from the ended job's record, their working life's start, and the search record's reason and search; answered back by the reply's move from the same records.",
     "kinds": [
       "here",
-      "player-day",
-      "work-day",
-      "work-done",
       "school-missed",
       "rent-due",
       "news-touch",
@@ -538,9 +326,9 @@
       "value": 3,
       "tag": "TUNABLE",
       "spread": [2, 4],
-      "checkedAgainst": "Lead's brief, Nov 12: no subject repeats inside three days for the same pair; a housemate tells a work day about twice a week, not every morning (the owner's complaint, Nov 12, of the same 7:00 a.m. work talk every morning)."
+      "checkedAgainst": "Lead's brief, Nov 12: no subject repeats inside three days for the same pair (the owner's complaint, Nov 12, of the same 7:00 a.m. work talk every morning)."
     },
-    "comesBack": ["work-day", "work-done", "school-missed", "player-day"],
+    "comesBack": ["school-missed"],
     "rentDaysBefore": {
       "value": 5,
       "tag": "TUNABLE",
@@ -552,18 +340,6 @@
       "tag": "TUNABLE",
       "spread": [1, 3],
       "checkedAgainst": "Cash of two months' rent or more is spoken of as covered; one month to two as tight; under one month as short (Federal Reserve SHED 2023: 37% of adults could not cover a $400 emergency from cash, the scale at which a month's rent is tight)."
-    },
-    "unusualShiftMinutes": {
-      "value": 60,
-      "tag": "TUNABLE",
-      "spread": [30, 120],
-      "checkedAgainst": "Owner via the coordinator, Nov 12: a morning schedule line is filler; a shift is news when it runs longer or shorter than the job's usual work day (usualWeekDays). An hour either way is the smallest change people remark on (BLS American Time Use Survey: workers' daily hours vary by under an hour on most workdays)."
-    },
-    "usualWeekDays": {
-      "value": 7,
-      "tag": "TUNABLE",
-      "spread": [7, 14],
-      "checkedAgainst": "A job's usual day is the length its work days most often run over the coming week, the cycle most schedules repeat on (BLS: most workers keep a weekly schedule)."
     },
     "figures": ["wage"],
     "figureAgainDays": {
@@ -578,31 +354,6 @@
       "spread": [180, 730],
       "checkedAgainst": "A job lost within the year before an eviction is told as why the rent fell behind: most evicted renters fall behind after a loss of income in the months before (Desmond and Gershenson 2016, 'Housing and Employment Insecurity among the Working Poor'; Census Household Pulse Survey, renters behind by recent loss of employment income)."
     },
-    "backOmitsTold": [
-      "eviction",
-      "job-lost",
-      "death-news",
-      "illness-news",
-      "prison-news",
-      "charge-reply",
-      "conviction-reply",
-      "acquittal-reply"
-    ],
-    "toldFigures": [
-      "owed",
-      "behind",
-      "wage",
-      "years",
-      "when",
-      "age",
-      "cause",
-      "illness",
-      "term",
-      "offense",
-      "plea",
-      "trial",
-      "probation"
-    ],
     "answersBack": ["charge-reply", "conviction-reply", "acquittal-reply"]
   },
   "stands": {
@@ -823,37 +574,6 @@
   },
   "askedWho": {
     "about": "Lead, Nov 13, 2026 (\"Who's behind it?\" answered \"Not that I read.\"): the reply pieces that ask who is behind a story. They are offered as the why move but answered as a who: the answer reads `said-who` and names the bill's sponsor where the record has one.",
-    "pieces": [
-      "conversation.news-answer-why.who-s-behind-it-i-d-want-to-know-before-my-place-tries-it"
-    ]
-  },
-  "givesBack": {
-    "about": "Lead, Nov 13, 2026 (conversation.test, Jackson Center: every talk away from home ended on the player's answer): a person who asks the player a small question gives their own answer back after the player's, from their own record, and that closes the talk with something said; a question with nothing to give back is not asked. The asked kinds; their give-back lines are composed under `<kind>-give`.",
-    "kinds": [
-      "home-new",
-      "own-work-new",
-      "asked-kin",
-      "school",
-      "asked-mutual",
-      "shared-school"
-    ],
-    "covers": {
-      "about": "Lead, Nov 14, rule 53 (one fact, once): a give-back already said where the asker lives, so the player's own question about it (a raised `home`) is not answered a second time. The asked kind, then the raised kinds its give-back covers.",
-      "home-new": ["home"]
-    },
-    "answers": {
-      "about": "Coordinator for the account lead, Nov 15 (owner, Nov 14: replies must look like choices): asked about someone both know, the player may answer, or answer and ask back how the asker is or why they ask, never a no against the record; the asker's give-back answers each in its own stage. The asked kind, then each player's move its give-back answers and the give-back's stage for it. Asked whether they remember a school both went to, the asker says how long it has been, or agrees where the player's answer already said it (Cumming, Iowa, seed 7952d3f3e3253ee4, Nov 15).",
-      "asked-mutual": {
-        "turn": "saw",
-        "ask-why": "ask-why"
-      },
-      "shared-school": {
-        "years": "agree"
-      }
-    },
-    "plain": {
-      "about": "Coordinator for the account lead, Nov 15: the moves that are the plain answer a turned-back question (\"Have you?\", \"Why do you ask?\") follows, for an asked kind with no move named plain. The asked kind, then its plain moves in order.",
-      "asked-mutual": ["saw", "not"]
-    }
+    "pieces": ["conversation.news-answer-why.who-s-behind-about"]
   }
 }

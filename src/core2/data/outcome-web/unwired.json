@@ -14,6 +14,12 @@
       "stopgapId": "SG-WEB-crime-justice-links-unread"
     },
     {
+      "link": "speed-limit-to-traffic-deaths",
+      "outcome": "traffic.fatality-rate",
+      "reason": "the web does not run it: it waits on level:roads.rural-interstate-speed-limit",
+      "stopgapId": "SG-WEB-unread-traffic-fatality-rate"
+    },
+    {
       "link": "congestion-to-premature-births",
       "outcome": "health.premature-births",
       "reason": "no measure: the web does not keep health.premature-births and no engine produces it; its research gives no size the game can apply, so the web does not run it",
@@ -54,6 +60,12 @@
       "outcome": "gov.nondisaster-transfers",
       "reason": "no measure: the web does not keep gov.nondisaster-transfers and no engine produces it; no engine produces gov.nondisaster-transfers",
       "stopgapId": "SG-WEB-unread-gov-nondisaster-transfers"
+    },
+    {
+      "link": "disaster-to-home-values",
+      "outcome": "housing.home-value",
+      "reason": "engine doesn't read the factor: housing.home-value moves only in the web's monthly ledger; no engine multiplies its own rates by it",
+      "stopgapId": "SG-WEB-unread-housing-home-value"
     },
     {
       "link": "coverage-to-catastrophic-bills",
@@ -158,6 +170,12 @@
       "stopgapId": "SG-WEB-unread-labor-employment-rate"
     },
     {
+      "link": "broadband-to-married-women-work",
+      "outcome": "labor.married-women-participation",
+      "reason": "the web does not run it: it waits on level:broadband.home-access",
+      "stopgapId": "SG-WEB-unread-labor-married-women-participation"
+    },
+    {
       "link": "incentive-deal-to-industry-jobs",
       "outcome": "labor.deal-industry-jobs",
       "reason": "no measure: the web does not keep labor.deal-industry-jobs and no engine produces it; its research gives no size the game can apply, so the web does not run it",
@@ -178,7 +196,7 @@
     {
       "link": "marriage-equality-to-coverage",
       "outcome": "health.uninsured-pct",
-      "reason": "the web does not run it: it waits on law.marriage-equality; its cause, law.marriage-equality, is national law that no place differs on, so it cannot vary",
+      "reason": "engine doesn't read the factor: health.uninsured-pct moves only in the web's monthly ledger; no engine multiplies its own rates by it; its cause, law.marriage-equality, is national law that no place differs on, so it cannot vary",
       "stopgapId": "SG-WEB-unread-health-uninsured-pct"
     },
     {
@@ -230,6 +248,12 @@
       "stopgapId": "SG-WEB-unread-disaster-flood-damage"
     },
     {
+      "link": "unemployment-to-uninsured",
+      "outcome": "health.uninsured-pct",
+      "reason": "engine doesn't read the factor: health.uninsured-pct moves only in the web's monthly ledger; no engine multiplies its own rates by it",
+      "stopgapId": "SG-WEB-unread-health-uninsured-pct"
+    },
+    {
       "link": "mandatory-minimum-cut-to-federal-prisoners",
       "outcome": "justice.federal-incarcerated-per-100k",
       "reason": "engine doesn't read the factor: justice.federal-incarcerated-per-100k moves only in the web's monthly ledger; no engine multiplies its own rates by it; no engine produces justice.federal-incarcerated-per-100k",
@@ -248,6 +272,12 @@
       "stopgapId": "SG-WEB-unread-labor-workforce"
     },
     {
+      "link": "uninsured-to-graduation",
+      "outcome": "school.graduation-pct",
+      "reason": "the web does not run it: it waits on level:health.uninsured-pct",
+      "stopgapId": "SG-WEB-unread-school-graduation-pct"
+    },
+    {
       "link": "licensing-reform-to-poverty",
       "outcome": "household.poverty-pct",
       "reason": "engine doesn't read the factor: an engine records household.poverty-pct, but nothing multiplies its rates by the link's effect",
@@ -264,6 +294,24 @@
       "outcome": "farmland.value-per-acre",
       "reason": "engine doesn't read the factor: farmland.value-per-acre moves only in the web's monthly ledger; no engine multiplies its own rates by it",
       "stopgapId": "SG-WEB-unread-farmland-value-per-acre"
+    },
+    {
+      "link": "fix-it-first-to-poor-roads",
+      "outcome": "roads.poor-condition-pct",
+      "reason": "engine doesn't read the factor: roads.poor-condition-pct moves only in the web's monthly ledger; no engine multiplies its own rates by it",
+      "stopgapId": "SG-WEB-unread-roads-poor-condition-pct"
+    },
+    {
+      "link": "highways-spending-to-poor-roads",
+      "outcome": "roads.poor-condition-pct",
+      "reason": "engine doesn't read the factor: roads.poor-condition-pct moves only in the web's monthly ledger; no engine multiplies its own rates by it; nothing in the core records its cause, budget.highways-added-pct",
+      "stopgapId": "SG-GOV-REACH-B-road-condition"
+    },
+    {
+      "link": "poor-roads-to-prices",
+      "outcome": "household.prices",
+      "reason": "the web does not run it: it waits on level:roads.poor-condition-pct",
+      "stopgapId": "SG-WEB-unread-household-prices"
     },
     {
       "link": "federal-rail-expansion-to-riders",

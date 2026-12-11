@@ -481,6 +481,13 @@
   "amounts": {
     "income-tax": {
       "subject": "the local income tax rate",
+      "subjectAt": {
+        "federal": "the federal income tax rate",
+        "state": "the state income tax rate",
+        "county": "the county income tax rate",
+        "city": "the local income tax rate",
+        "township": "the township income tax rate"
+      },
       "purpose": "set the rate of the local income tax",
       "raise": "the local income tax rate shall be raised from {before} to {value}",
       "lower": "the local income tax rate shall be lowered from {before} to {value}",
@@ -489,6 +496,13 @@
     },
     "sales-tax": {
       "subject": "the local sales tax rate",
+      "subjectAt": {
+        "federal": "the federal sales tax rate",
+        "state": "the state sales tax rate",
+        "county": "the county sales tax rate",
+        "city": "the local sales tax rate",
+        "township": "the township sales tax rate"
+      },
       "purpose": "set the rate of the local sales tax",
       "raise": "the local sales tax rate shall be raised from {before} to {value}",
       "lower": "the local sales tax rate shall be lowered from {before} to {value}",
@@ -714,6 +728,38 @@
       "lower": "the public notice a regular meeting of a local body requires shall be lowered from {before} to {value}",
       "raiseTo": "the public notice a regular meeting of a local body requires shall be raised to {value}",
       "lowerTo": "the public notice a regular meeting of a local body requires shall be lowered to {value}"
+    },
+    "fee-level:parks-and-recreation": {
+      "subject": "the fees for parks and recreation programs",
+      "purpose": "set the fees for parks and recreation programs",
+      "raise": "the fees for parks and recreation programs shall be raised from {before} to {value}",
+      "lower": "the fees for parks and recreation programs shall be lowered from {before} to {value}",
+      "raiseTo": "the fees for parks and recreation programs shall be raised to {value}",
+      "lowerTo": "the fees for parks and recreation programs shall be lowered to {value}"
+    },
+    "fee-level:sewerage-and-solid-waste": {
+      "subject": "the fees for sewer and trash service",
+      "purpose": "set the fees for sewer and trash service",
+      "raise": "the fees for sewer and trash service shall be raised from {before} to {value}",
+      "lower": "the fees for sewer and trash service shall be lowered from {before} to {value}",
+      "raiseTo": "the fees for sewer and trash service shall be raised to {value}",
+      "lowerTo": "the fees for sewer and trash service shall be lowered to {value}"
+    },
+    "fee-level:hospitals": {
+      "subject": "the charges at public hospitals",
+      "purpose": "set the charges at public hospitals",
+      "raise": "the charges at public hospitals shall be raised from {before} to {value}",
+      "lower": "the charges at public hospitals shall be lowered from {before} to {value}",
+      "raiseTo": "the charges at public hospitals shall be raised to {value}",
+      "lowerTo": "the charges at public hospitals shall be lowered to {value}"
+    },
+    "fee-level:education": {
+      "subject": "tuition and school fees",
+      "purpose": "set tuition and school fees",
+      "raise": "tuition and school fees shall be raised from {before} to {value}",
+      "lower": "tuition and school fees shall be lowered from {before} to {value}",
+      "raiseTo": "tuition and school fees shall be raised to {value}",
+      "lowerTo": "tuition and school fees shall be lowered to {value}"
     }
   },
   "units": {

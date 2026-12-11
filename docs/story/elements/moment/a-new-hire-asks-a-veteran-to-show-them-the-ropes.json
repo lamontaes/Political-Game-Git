@@ -1,0 +1,34 @@
+{
+  "id": "a-new-hire-asks-a-veteran-to-show-them-the-ropes",
+  "kind": "moment",
+  "summary": "A newcomer asks a veteran coworker for a few answers or a walk around, and the veteran says yes, later or no.",
+  "realLife": "Employers pair new hires with a buddy, a peer who explains the unwritten norms and who the key people are. One company found that the more often a new hire met the buddy in the first 90 days, the faster they said they got up to speed.",
+  "sources": [
+    "https://www.shrm.org/topics-tools/news/organizational-employee-development/work-buddies-can-help-new-employees-transition-job-organizational-culture",
+    "https://techcommunity.microsoft.com/blog/viva_insights_blog/every-new-employee-needs-an-onboarding-buddy/3862435"
+  ],
+  "fits": ["work-community"],
+  "slots": ["{newcomer}", "{veteran}", "{employer}", "{workplace}"],
+  "gates": [
+    "One person is new at the workplace.",
+    "The other has been there a while."
+  ],
+  "weights": ["Veteran's workload", "How well the two get on", "Time of day"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A job record at the workplace, tenure and a coworker tie carry it; the ask writes a tie between the two.",
+  "turns": [
+    {
+      "turn": "shows-the-ropes",
+      "what": "The veteran takes the newcomer around until lunch.",
+      "pulledBy": "Time and goodwill.",
+      "writesBack": "A new coworker tie and a first-week note."
+    },
+    {
+      "turn": "too-busy",
+      "what": "The veteran says it is not their job and they are behind.",
+      "pulledBy": "A heavy day and no manager request.",
+      "writesBack": "A missed introduction and a thin first week."
+    }
+  ]
+}

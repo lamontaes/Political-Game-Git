@@ -1,20 +1,44 @@
 ---
 name: scenes-from-life
 description: >
-  Grows scenes and dialogue from real political lives: take one episode from a
-  real American's life in office, write it as a fact packet, ask whether the
-  director and English engine would produce it from a played world's records,
-  and turn each gap into a producer, a bank or a SMART item. Never ships the
-  real person's words or name. Use when the owner says there are not enough
-  scenes, a season or office is quiet in play, or in a words-and-scenes lead
-  pass.
+  Grows scenes, speeches, talk, the Journal and the news from real lives through
+  one shared element bank (docs/story/elements): research real moments into
+  elements with turns, tie every line to an element, pick lines by the most
+  specific match to the world, and turn each gap into a producer or a question.
+  Never ships a real person's words or name. Use when writing or researching any
+  line, adding elements, or when the owner says scenes repeat or a stretch is
+  quiet in play.
 ---
 
 # Scenes from real lives
 
+**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+
 **Look first:** run the `look-first` search before building, fixing, filing or asking; a found ruling is built and cited, never asked again.
 
 The owner, Oct 26 (recorded Oct 27 in `OWNER-DECISIONS.md`): "use real life people's as examples. It can be a known American, unknown American, president, congressman, mayor, city councilman, school member, anyone... It can be copyrighted material because, again, you're just using it as calibration, and take scenes from their life. See if the engine can produce it. If not, work the framework of the dialogue in, and that will affect other scenes." Real life is the calibration set for scenes, the way real rates calibrate the simulation (`research-habit`). Nothing from it ships: no real name, no quoted line, no copied text. What ships is a producer that fires from the game's own records and bank lines written for the game's people.
+
+## The element bank (owner, Nov 24, 2026)
+
+The owner, Nov 24: "all of these shouldn't be necessarily written independently... use real life for everything... There should be a place where they can all see, I guess, the elements." And: "every single line in the game right now needs to be go back and matched to an element or an element created if there's not one... the opposite of most of these elements should also be possible as well, just like the laws."
+
+- **The bank.** It lives in `docs/story/elements/<kind>/<id>.json`, one file per element, so many writers can add at once without clashing. The kinds are moment, move, voice, situation, detail and consequence.
+- **Fields.**
+  - `id`, `kind`, and a one-sentence `summary` with slots.
+  - `realLife`: what real people did or said, paraphrased, with no more than 15 words quoted.
+  - `sources`: real https pages, with our own research notes as extra lines only.
+  - `fits`: which systems can use it (speeches, journal, home, news, campaign, office, loading, work-community).
+  - `inGame`: the records and mechanics that carry it, or `"needs: …"`, which goes to the owner as a question and is never built on a hunch.
+  - `slots`, `gates`, `weights`, `usedBy`, and `turns`.
+- **Turns.** Every element can go other ways: the opposite, neutral, partial or late. Each turn names what pulls it (traits, records, the situation, who is watching) and what it writes back. The director picks the turn from the world, never from a roll.
+- **Every line cites its elements.**
+  - A line in any bank that matches no element gets one, from real life or from the owner's own ideas (`docs/story/owner-ideas/`, `docs/coordination/voice-notes/`), turned into the general pattern and never a script.
+  - A line nothing real stands behind is deleted, not reworded.
+  - A line PR whose lines cite no element is sent back.
+- **Picking: the most specific match wins** (Valve's dynamic dialogue, Elan Ruskin, GDC 2012). The director holds the facts a moment can test. The element, turn or line whose conditions match the most facts plays, with general ones as the fallback. A line just used is down-weighted.
+- **Depth, not breadth** (owner, Nov 24: "a million times more variety"). Aim for hundreds of whole versions per slot, multiplied by the speaker's voice, record inserts, turns and the situation. The sameness gate measures it across many drawn lives.
+- **Element PRs** are docs only, titled `elements: …`, with the JSON formatted by Prettier and no release declaration (element files need none since #10429; see the Nov 24 gotcha). The CTO checks the sources and merges them.
+- **Nobody waits** (owner, Nov 24: "It keeps stopping at every little step. It needs to keep working."). Cite an element that is still in review. If you are blocked, post it once and move to the next element, slot or turn.
 
 ## The scope (owner, Oct 27)
 
@@ -39,12 +63,12 @@ When the ask is breadth ("keep adding a bunch of scenes... use people's real liv
 - **Look for an engine that already does it for everyone but the player.** The cheapest scenes are acts the world already performs between people and skips for the player by name: on Nov 15 every candidate asked their closest people for an endorsement each turn, except the player (`campaigns.ts`, `id !== playerId`), and a favor the player owed was a stopgap. Search `playerId` exclusions and `SG-*-player-*` stopgaps in the engine you are reading.
 - **Look for traits nobody decides with.** A trait read only by wordings (`arc-variants.json`, `grading-profiles.json`) and by no decision is a missing mechanism (Nov 15: `truthfulness` decided nothing, so nobody could lie to the player).
 - **Look for causes the director already hears but no scene plays.** An `eventImpacts` row in `src/director/data/director.json` whose event kind no cause in `situation-types.json` matches is a scene with its record and moment already built. Check this before a brief says a step waits on another thread. On Nov 15 the plan said the clerk's signature scene waited on the voter roll thread, but the clerk's check against the roll was already on main (`checkPetition`, voting.ts) and emitted `petition-checked`, a cause moment with no scene.
-- **Design questions go through `look-first` across every area's prior-rulings digest** before they reach the lead; all three of the Nov 15 catalog's questions were already ruled.
+- **Design questions go through `look-first` across every area of the earlier rulings in `OWNER-DECISIONS.md`** before they reach the lead; all three of the Nov 15 catalog's questions were already ruled.
 - **Sources that worked from a cloud session (Nov 15):** WebFetch reaches the Miller Center's "Life Before the Presidency" pages, Wikipedia, History.com, the Encyclopedia of Arkansas, Flatland KC, Atlanta Magazine and BlackPast; `curl` from the container does not reach most of them. Ask the fetch for numbered episodes with who, trigger, choice and consequence.
 
 ## Many scenes inside one situation: arc variants (door scenes, Nov 14)
 
-When one situation (a knock at a door, a visit to office hours) needs many scenes, do not add situation types or a picker: add a family to `src/director/data/arc-variants.json`, one variant per scene, each scored from reads of the asker's own records (`person-rows`, `household-case`, `care-need`, `closeness`, `shared-party`; a new read kind in `arc-variant.ts` only where none fits). The highest score plays, a tie goes to the name first in the alphabet, the plain arc plays where no record beats its base, and a second meeting (`nextDown`) plays the next variant down only where it holds its own against the plain arc. A family whose purpose another situation also plays needs `onlyFor` on each variant (the door families read the knock's `petition` fact), or its arcs leak into the other situation. Lines go under the variant's purpose id; the family's pieces fill any spot the variant lacks. Every line of four words or more names a slot (`tests/guards/english/line-inserts.test.ts`): reach for `{place}`, `{office}`, `{self}` and the records' own slots, never a stock sentence. Prove it with a test over drawn places that checks each variant played against the record that caused it, apart from the engine's own read (`src/director/door-variants.test.ts`), and read the scenes whole through `purposeScene` (`scripts/dev-tests/door-scenes-played.ts`). Pictures are not built here: list each scene type's setting and wanted picture for the pictures line, and no scene waits on one (owner, Nov 14: "do not let pics hold it back").
+When one situation (a knock at a door, a visit to office hours) needs many scenes, do not add situation types or a picker: add a family to `src/director/data/arc-variants.json`, one variant per scene, each scored from reads of the asker's own records (`person-rows`, `household-case`, `care-need`, `closeness`, `shared-party`; a new read kind in `arc-variant.ts` only where none fits). The highest score plays, a tie goes to the name first in the alphabet, the plain arc plays where no record beats its base, and a second meeting (`nextDown`) plays the next variant down only where it holds its own against the plain arc. A family whose purpose another situation also plays needs `onlyFor` on each variant (the door families read the knock's `petition` fact), or its arcs leak into the other situation. Lines go under the variant's purpose id; the family's pieces fill any spot the variant lacks. Every line of four words or more names a slot (`tests/guards/english/line-inserts.test.ts`): reach for `{place}`, `{office}`, `{self}` and the records' own slots, never a stock sentence. Prove it with a test over drawn places that checks each variant played against the record that caused it, apart from the engine's own read (`tests/src/director/door-variants.test.ts`), and read the scenes whole through `purposeScene` (`scripts/dev-tests/door-scenes-played.ts`). Pictures are not built here: list each scene type's setting and wanted picture for the pictures line, and no scene waits on one (owner, Nov 14: "do not let pics hold it back").
 
 ## SMART shape of a scenes-from-life item (it also carries `standard: 2`)
 
@@ -70,3 +94,6 @@ When one situation (a knock at a door, a visit to office hours) needs many scene
 One line each: what happened, its cause, and what to do. From the crew threads (#9747, #9750) and the CTO's log.
 
 - Nov 17, 03:47Z: the owner found the real-lives scene bank "a little too specific" (dinner at home, the party's meeting room, a senator who comes to campaign). Cause: scenes tied to one place and one office. Write patterns with slots for the role ("a powerful officeholder") and the setting, and let a pattern feed or merge into others.
+- Nov 24: the first eight element PRs failed `repository` twice: once on Prettier, then on `release:check`, which counted element JSON as changed paths. Format the JSON in the first push. Since #10429 element files need no declaration, so an element-only PR carries no `docs/release/changes/` file: one file outside `docs/story/elements/` makes Audit scan, New game and Instruction checks run on it (Nov 24: 78 of 189 queued runs came from the 34 open element PRs, each with a declaration; the Coordinator, 7143409809 on #9750).
+- Nov 24: a Codex writer stopped work to wait for its elements to reach main. Cite elements from open PRs and keep writing; the owner called the stopping "why nothing is getting done".
+- Nov 24: the first Claude writers' elements cited only our own research notes as sources. Every element names the real speech, paper or record behind it.

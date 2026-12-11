@@ -16,7 +16,12 @@
  */
 import nomination from "../../data/research/elections/party-nomination-rules-2026.json" with { type: "json" };
 import { governmentUnit } from "./reference/government-units";
-import { addDays, makeIsoDate } from "./kernel/dates";
+import {
+  addDays,
+  makeIsoDate,
+  weekdayOf,
+  nthWeekdayOfMonth,
+} from "./kernel/dates";
 import { resolveMunicipalElectionTiming } from "./gov-rules/municipal-ballot-rules";
 import type { MunicipalElectionTiming } from "./gov-rules/municipal-election-rules";
 import { nextCountyElection } from "./gov-rules/county-election-calendar";
@@ -25,7 +30,7 @@ import {
   FILING_LEAD_SOURCE,
   novemberGeneralElectionDay,
 } from "./gov-rules/town-election-calendar";
-import type { OfficeInput } from "./offices-local";
+import type { OfficeInput } from "./modules/offices";
 
 /** The general election day in November, for the races every level holds on it. */
 export { novemberGeneralElectionDay };
@@ -102,15 +107,7 @@ function nthWeekday(
   weekday: number,
   nth: number,
 ): string {
-  if (nth > 0) {
-    const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
-    const day = 1 + ((weekday - first + 7) % 7) + 7 * (nth - 1);
-    return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
-  }
-  const last = new Date(Date.UTC(year, month, 0));
-  const back = (last.getUTCDay() - weekday + 7) % 7;
-  const day = last.getUTCDate() - back + 7 * (nth + 1);
-  return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+  return nthWeekdayOfMonth(year, month, weekday, nth);
 }
 
 function ruleDate(rule: DateRule, year: number): string {
@@ -174,7 +171,10 @@ function stateAndFederal(
 }
 
 /** The timings that run on a multi-year cycle; the state's own cycle years are data. */
-type CycleTiming = "quadrennial-summer-june" | "quadrennial-late-summer-august";
+type CycleTiming =
+  | "quadrennial-summer-june"
+  | "quadrennial-late-summer-august"
+  | "quadrennial-november-general";
 
 interface CycleRow {
   readonly timing: string;
@@ -370,9 +370,7 @@ export function municipalFilingDeadline(
       `${year}-${String(rule.month).padStart(2, "0")}-${String(rule.day).padStart(2, "0")}`,
     );
   else if (rule.kind === "weekday-before-election") {
-    const back =
-      (new Date(`${electionDate}T00:00:00Z`).getUTCDay() - rule.weekday! + 7) %
-        7 || 7;
+    const back = (weekdayOf(electionDate) - rule.weekday! + 7) % 7 || 7;
     date = addDays(makeIsoDate(electionDate), -(back + 7 * (rule.nth! - 1)));
   }
   if (!date || date >= electionDate) return null;
@@ -404,7 +402,10 @@ function municipal(
     const own = municipalFilingDeadline(stateKey, electionDate);
     const filingDeadline =
       own?.date ?? addDays(makeIsoDate(electionDate), -FILING_LEAD_DAYS);
-    if (filingDeadline < onDate) continue;
+    // A race whose filing has closed still happens: those who filed run, and
+    // the player is past its deadline, as on the state calendar. Skipping it
+    // put a four-year office two years off its cycle at the opening.
+    if (electionDate <= onDate) continue;
     return {
       electionDate,
       primaryDate: null,
@@ -509,8 +510,8 @@ export function electionInYear(input: {
 }
 
 /**
- * The next regular election for one office's seat, on or after `onDate` with
- * its filing still open where possible. A seat whose term ends is on the last
+ * The next regular election for one office's seat, after `onDate`, whether or
+ * not its filing has closed. A seat whose term ends is on the last
  * election its office's calendar holds before that end, so the winner is
  * chosen before the term runs out; with none left, the calendar's next one.
  */

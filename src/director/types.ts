@@ -52,9 +52,9 @@ export interface DirectorData {
   relationshipKinds: readonly string[];
   kinTies: readonly { relation: string; parameter: string }[];
   /** Recorded past facts that are personal moments, with the estimated impact parameter. */
+  /** Who a past moment is with, by the kind of record (its score is the reader's `mattered`). */
   pastFactMoments: readonly {
     kindPrefix: string;
-    parameter: string;
     counterpart?: string;
   }[];
   /**
@@ -74,6 +74,8 @@ export interface DirectorData {
      * this fact (a gift's share of what others have given a campaign).
      */
     scaleFact?: string;
+    /** The parameter that names the fact's value at which the event counts in full (a share of 0.2 counts as 1). */
+    scaleFullParameter?: string;
     /** The fact naming who the moment is about (the baby at a birth), when not the event's people. */
     counterpartFact?: string;
     /**
@@ -254,6 +256,12 @@ export interface PersonLedger {
   belowFloor: Map<string, number>;
   /** One outcome per stored moment: scene now, scene waiting or journal line. */
   schedule: ScheduleEntry[];
+  /**
+   * The days the director's board picked a scene whose cause was not the
+   * person's own record, over the trailing year (board.ts picksInYear). Kept
+   * apart from the schedule, which memory folds by count well inside a year.
+   */
+  boardPicks?: string[];
   /** Days on which nothing scored, and days observed. */
   quietDays: number;
   observedDays: number;

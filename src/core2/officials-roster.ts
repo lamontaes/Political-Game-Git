@@ -5,17 +5,21 @@
  * independent, whom they caucus with and why they're independent.
  *
  * All of it is who the person is, drawn once from the world's seed and the
- * seat (seeded generation of who exists); nothing here decides a vote. The
- * spreads are data (`data/officials/officials.json`): the parties' real
- * first-dimension spread in the 119th Congress (Voteview), pulled toward the
- * member's district as members really are.
+ * seat (seeded generation of who exists); nothing here decides a vote. Where
+ * each party stands and how widely its members spread come from the world's
+ * own history: the seats the century's party holds in Congress
+ * (`electorate-century-laws.ts` `standOf`). How strongly a member's district
+ * pulls them, and how state bodies and executives sit against Congress, are
+ * strengths in `data/officials/officials.json`.
  */
 import { recordDraw } from "./kernel/draw-recorder";
 import officialsData from "./data/officials/officials.json" with { type: "json" };
 import { stableHash } from "./kernel/ids";
-import { partySide } from "./appointments";
+import { partySide } from "./party-sides";
 import { personStance, publicOffset } from "./campaign-views";
 import { axisOf, PLATFORM_QUESTIONS } from "./campaign-data";
+import type { PartyPositions, PartyStand } from "./modules/elections";
+import centuryData from "./data/history/century.json" with { type: "json" };
 
 interface Spread {
   readonly mean: number;
@@ -27,7 +31,6 @@ interface Weight {
 
 export const OFFICIALS_DATA = officialsData as unknown as {
   ideology: {
-    parties: Record<PartyKey, Record<"us-house" | "us-senate", Spread>>;
     districtPull: Weight;
     stateMeanScale: Weight;
     executiveSpreadScale: Weight;
@@ -36,10 +39,6 @@ export const OFFICIALS_DATA = officialsData as unknown as {
   wings: { cut: number; names: Record<PartyKey, readonly string[]> };
   signatureIssues: { count: Weight; tiltSd: Weight };
   independents: {
-    caucus: Record<
-      string,
-      { caucus: string; formerParty?: string; leftPartyOn?: string }
-    >;
     betweenBand: Weight;
   };
   traits: { keys: Record<string, Spread>; levelSd: Weight };
@@ -102,32 +101,46 @@ export function seededNormal(key: string): number {
   );
 }
 
-/** The party's spread for a kind of body, from the data. */
-export function partySpread(
-  party: PartyKey,
-  body: BodyKind,
-  /** Where each side's party stands in Congress when a world's own history sets it (the century's parties), by side. */
-  positions?: Readonly<Record<number, number>>,
-): Spread {
-  const rows = OFFICIALS_DATA.ideology.parties[party];
+/**
+ * Where a party's members in a kind of body sit and how widely: around where the party stands in
+ * Congress (its `stand`, from the seats it holds), a state legislature's party scaled toward the
+ * center (`stateMeanScale`) and an executive spread like Congress's (`executiveSpreadScale`).
+ */
+export function partySpread(body: BodyKind, stand: PartyStand): Spread {
   const ideology = OFFICIALS_DATA.ideology;
-  const side = party === "democratic" ? -1 : party === "republican" ? 1 : 0;
-  const position = side ? positions?.[side] : undefined;
-  if (position !== undefined) {
-    // The party's spread around where its own history put it.
-    const spread = partySpread(party, body);
-    return { mean: partyMeanAt(body, position), sd: spread.sd };
-  }
-  if (body === "us-house" || body === "us-senate") return rows[body];
   if (body === "executive")
     return {
-      mean: rows["us-senate"].mean,
-      sd: rows["us-senate"].sd * ideology.executiveSpreadScale.value,
+      mean: stand.position,
+      sd: stand.spread * ideology.executiveSpreadScale.value,
     };
-  return {
-    mean: rows["us-house"].mean * ideology.stateMeanScale.value,
-    sd: rows["us-house"].sd,
-  };
+  return { mean: partyMeanAt(body, stand.position), sd: stand.spread };
+}
+
+const PARTY_LEAN_SCALE = (
+  centuryData as unknown as {
+    parameters: Record<string, { value: number }>;
+  }
+).parameters["centuryPartyLeanScale"]!.value;
+
+/**
+ * Where an independent sits: where their seat leans, put on the members' scale the way a party's
+ * seats are (`centuryPartyLeanScale`), spread as widely as the two parties' members spread.
+ */
+function independentSpread(
+  body: BodyKind,
+  districtLean: number,
+  stands: PartyPositions,
+): Spread {
+  const sides = [stands[-1], stands[1]].filter(
+    (s): s is PartyStand => s !== undefined,
+  );
+  const spread = sides.length
+    ? sides.reduce((a, s) => a + s.spread, 0) / sides.length
+    : 0;
+  return partySpread(body, {
+    position: Math.max(-1, Math.min(1, districtLean * PARTY_LEAN_SCALE)),
+    spread,
+  });
 }
 
 export interface SignatureIssue {
@@ -139,7 +152,6 @@ export interface SignatureIssue {
 export interface IndependentRecord {
   /** The party they caucus with, or null for a truly independent member. */
   readonly caucus: string | null;
-  readonly caucusSource: "roster" | "own views";
   /** Why they're independent, read from their views. */
   readonly reason:
     | "between the parties"
@@ -147,7 +159,6 @@ export interface IndependentRecord {
     | "breaks with their side's party on their own issues";
   /** The questions behind that reason (their own issues that break with the party). */
   readonly reasonQuestions: readonly string[];
-  readonly formerParty?: string;
 }
 
 export interface OfficialDraw {
@@ -204,12 +215,10 @@ export function drawOfficial(input: {
   readonly districtZ: number;
   readonly districtLean: number;
   readonly leader: boolean;
-  /** The roster's caucus record for an independent, where it has one. */
-  readonly caucus?: { caucus: string; formerParty?: string };
   /** Their level on every trait from the residents' temperament model (opening-personality.ts). */
   readonly temperament: Readonly<Record<string, number>>;
-  /** Where each side's party stands, by side, in a world whose history sets it (the century's parties). */
-  readonly partyPositions?: Readonly<Record<number, number>>;
+  /** Where each side's party stands, by side: the century's parties on the day. */
+  readonly partyPositions: PartyPositions;
 }): OfficialDraw {
   const data = OFFICIALS_DATA;
   const at = (what: string) => `${input.seed}:official:${input.key}:${what}`;
@@ -218,25 +227,14 @@ export function drawOfficial(input: {
   const z =
     pull * Math.max(-3, Math.min(3, input.districtZ)) +
     Math.sqrt(1 - pull * pull) * seededNormal(at("ideal"));
-  // An independent's side is their seat's: the caucus they keep, or the way
-  // their district leans.
-  // An independent who caucuses with a party sits within its range (each of
-  // the 119th Congress's independents does, Voteview); one who caucuses with
-  // no one sits where their seat leans.
-  const caucusKey = input.caucus ? partyKey(input.caucus.caucus) : null;
-  const spread =
-    caucusKey && caucusKey !== "other"
-      ? partySpread(caucusKey, input.body, input.partyPositions)
-      : party === "other"
-        ? {
-            ...partySpread("other", input.body),
-            mean:
-              partySpread("other", input.body).mean +
-              input.districtLean * partySpread("other", input.body).sd,
-          }
-        : partySpread(party, input.body, input.partyPositions);
+  // An independent sits where their seat leans; a party's member around their party.
+  const side = party === "democratic" ? -1 : party === "republican" ? 1 : 0;
+  const stand = side ? input.partyPositions[side] : undefined;
+  const spread = stand
+    ? partySpread(input.body, stand)
+    : independentSpread(input.body, input.districtLean, input.partyPositions);
   const ideal = Math.max(-1, Math.min(1, spread.mean + spread.sd * z));
-  const within = (ideal - spread.mean) / spread.sd;
+  const within = spread.sd > 0 ? (ideal - spread.mean) / spread.sd : 0;
   const names = data.wings.names[party];
   const wing =
     within < -data.wings.cut
@@ -281,7 +279,7 @@ export function drawOfficial(input: {
     ambition,
     independent:
       party === "other"
-        ? independentRecord(input.body, ideal, signature, input.caucus)
+        ? independentRecord(input.body, ideal, signature, input.partyPositions)
         : null,
   };
 }
@@ -317,12 +315,6 @@ export function memberSupportAt(lean: number, question: string): number {
   );
 }
 
-/**
- * Where a member of a party stands, at the party's typical draw (`drawOfficial` without the
- * member's own normal draw): their party's mean in the body, moved by how far their seat stands
- * from their party's other seats (`districtZ`, scaled by `districtPull`). The century's members,
- * who are results until someone opens them, stand here.
- */
 /** A body's party mean when the party stands at `position` in Congress: a legislature's is scaled to the states'. */
 function partyMeanAt(body: BodyKind, position: number): number {
   return body === "legislature"
@@ -330,22 +322,26 @@ function partyMeanAt(body: BodyKind, position: number): number {
     : position;
 }
 
+/**
+ * Where a member of a party stands, at the party's typical draw (`drawOfficial` without the
+ * member's own normal draw): their party's mean in the body, moved by how far their seat stands
+ * from their party's other seats (`districtZ`, scaled by `districtPull`). The century's members,
+ * who are results until someone opens them, stand here.
+ */
 export function expectedIdeal(
-  party: PartyKey,
   body: BodyKind,
   districtZ: number,
-  /** Where the party stands in Congress when a world's own history sets it (the century's parties); the 119th Congress's otherwise. */
-  partyPosition?: number,
+  /** Where the party stands in Congress and how widely its members spread (the century's parties). */
+  stand: PartyStand,
 ): number {
-  const spread = partySpread(party, body);
+  const spread = partySpread(body, stand);
   const pull = OFFICIALS_DATA.ideology.districtPull.value;
-  const mean =
-    partyPosition === undefined
-      ? spread.mean
-      : partyMeanAt(body, partyPosition);
   return Math.max(
     -1,
-    Math.min(1, mean + spread.sd * pull * Math.max(-3, Math.min(3, districtZ))),
+    Math.min(
+      1,
+      spread.mean + spread.sd * pull * Math.max(-3, Math.min(3, districtZ)),
+    ),
   );
 }
 
@@ -374,17 +370,18 @@ export function ownStance(
 
 /**
  * Whom an independent caucuses with and why they're independent, read from
- * their own views: the roster's caucus where it records one; otherwise the
- * party closest to them, unless they sit between the parties.
+ * their own views: the party closest to them, unless they sit between the
+ * parties.
  */
 export function independentRecord(
   body: BodyKind,
   ideal: number,
   signature: readonly SignatureIssue[],
-  roster?: { caucus: string; formerParty?: string },
+  stands: PartyPositions,
 ): IndependentRecord {
-  const left = partySpread("democratic", body);
-  const right = partySpread("republican", body);
+  const zero = { position: 0, spread: 0 };
+  const left = partySpread(body, stands[-1] ?? zero);
+  const right = partySpread(body, stands[1] ?? zero);
   const mid = (left.mean + right.mean) / 2;
   const band =
     OFFICIALS_DATA.independents.betweenBand.value * (right.mean - left.mean);
@@ -401,13 +398,11 @@ export function independentRecord(
       ? "further out than their side's party"
       : "breaks with their side's party on their own issues";
   return {
-    caucus: roster ? roster.caucus : between ? null : nearestName,
-    caucusSource: roster ? "roster" : "own views",
+    caucus: between ? null : nearestName,
     reason,
     reasonQuestions:
       reason === "breaks with their side's party on their own issues"
         ? breaks
         : signature.map((s) => s.question),
-    ...(roster?.formerParty ? { formerParty: roster.formerParty } : {}),
   };
 }

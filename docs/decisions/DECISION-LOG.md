@@ -193,7 +193,7 @@ Consequence: the system supports unusual and internally tense political combinat
 - Status: ACCEPTED
 - Supersedes: none
 
-Maintain `docs/ROADMAP.md` as the authoritative record of completed-stage reconciliation, future sequencing, and long-range integration intent. Maintain `docs/SYSTEM-DEPENDENCIES.md` as the required ownership/reference/API/persistence checklist for new persistent concepts. These documents remain below the Constitution, accepted decisions, architecture, and implemented system contracts; a future roadmap entry is not permission to invent that system's detailed mechanics early.
+Maintain `docs/ROADMAP.md` as the authoritative record of completed-stage reconciliation, future sequencing, and long-range integration intent. Maintain `docs/SYSTEM-DEPENDENCIES.md` (removed) as the required ownership/reference/API/persistence checklist for new persistent concepts. These documents remain below the Constitution, accepted decisions, architecture, and implemented system contracts; a future roadmap entry is not permission to invent that system's detailed mechanics early.
 
 Consequence: later stages must consume existing stable IDs, append-oriented history, provenance, sparse queries, serialization boundaries, and imperfect-information contracts deliberately. Stage completion is recorded only after implementation, validation, tests, and affected authoritative documents agree.
 
@@ -648,7 +648,7 @@ D scope, or Stage 7 feature.
 Represent the first player-facing legislative work as one presentation-owned
 office working document, not a canonical bill, statute, chamber action,
 appropriation, or procedure record family. Deterministic document, provision,
-variant, annotation, and selection identities live in `src/presentation/`.
+variant, annotation, and selection identities live in `src/presentation/` (removed).
 Each quantitative variant stores explicit canonical links to an existing Stage
 6 `PolicyAlternativeRecord`, `PolicyOperationRecord`, and
 `PolicyEstimateRecord`; rendered legal prose is never parsed to infer
@@ -964,7 +964,7 @@ them.
 
 - Date: 2026-09-01 (amended 2026-09-02 after independent audit)
 - Status: ACCEPTED
-- Supersedes: the `docs/systems/legislation.md` statement that legislation is
+- Supersedes: the `docs/systems/legislation.md` (removed) statement that legislation is
   not implemented, for the bounded scope built here only; no Stage 6 policy,
   election, time, or presentation decision is superseded
 
@@ -1098,7 +1098,7 @@ that way until one does.
   is touched.
 
 `EnvironmentSceneSpec` is the one scene contract, and the runtime now consumes
-it. `src/presentation/scene-registry.ts` validates a spec and projects it into
+it. `src/presentation/scene-registry.ts` (removed) validates a spec and projects it into
 what the compositor draws; the office fixture's camera, safe areas, anchors and
 occluder are read from that spec rather than from a hand-written constant. A
 second scene schema was available and was not created: the researched spec
@@ -2843,7 +2843,7 @@ different files, or in different hunks of the same file.
 **The instances.**
 
 - `#283` against `main` at `1c4a2d85`: main added
-  `src/presentation/legislation-bundle-docket.ts` in `bcee3aed`, which imports
+  `src/presentation/legislation-bundle-docket.ts` (removed) in `bcee3aed`, which imports
   `designationPrefix`; the branch removed that export from
   `src/simulation/legislation-drafting.ts`, having relocated the prefix onto
   the chamber record. Neither file conflicts. `npm run typecheck` fails with
@@ -2918,7 +2918,7 @@ checked against the file until the fourth reading. One said the label is
 screen-reader-only. The second — written into an earlier version of this
 entry — said the string does not exist, on the strength of a
 `git grep "Skip to Monday"` that returned nothing. The string is composed:
-`skipToLabel` at `src/presentation/time-target-label.ts:18` returns
+`skipToLabel` at `src/presentation/time-target-label.ts:18` (removed) returns
 `` `Skip to ${describeTimeTarget(moment)}` ``, so a literal search cannot find
 it however often it reaches the screen. That is the fourth instance above,
 committed while writing the list of instances.
@@ -2985,7 +2985,7 @@ from the outside distinguishes it from a busy queue.
 
 1. `docs/prose-inventory/README.md` and `docs/prose-inventory/coverage-report.md`
    are generated output that is also committed, and the repository requires any
-   branch touching `src/` to regenerate them. `docs/dehardwire/census.json` is
+   branch touching `src/` to regenerate them. `docs/dehardwire/census.json` (removed) is
    the same shape.
 2. `main` therefore rewrites those files on essentially every source merge. So
    does every branch. Two branches that touch no common source file still
