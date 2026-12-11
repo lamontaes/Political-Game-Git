@@ -34,6 +34,7 @@ import {
 } from "../../../src/core2/modules/budgets";
 import { enactLaw, lawInForce } from "../../../src/core2/modules/laws";
 import { lawChain } from "../../../src/core2/modules/laws-reads";
+import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -125,6 +126,32 @@ describe("a town's plan reads what its law raised", () => {
           const gov = governments(a).find((g) => g.id === town.id)!;
           return budgetsOf(a, gov.id).find((b) => b.fiscalYear === firstWhole);
         };
+        // The town's own income taxes (a city's, a township's) were taken only from the town's own workers: a
+        // counted group elsewhere in the county pays its county, state and nation, never the town's treasury.
+        const chain = lawChain(leftApi);
+        const local = new Set(
+          chain.levels
+            .filter((l) => l.level === "city" || l.level === "township")
+            .map((l) => l.jurisdiction),
+        );
+        const rt = residentsRuntime(left);
+        const placeOfGroup = new Map(
+          (rt?.store.groups ?? []).map((g) => [g.id, g.placeId] as const),
+        );
+        const fromOutside = [...(rt?.withheld ?? [])].filter(([key, minor]) => {
+          const [group, , jurisdiction] = key.split("|");
+          return (
+            minor > 0 &&
+            local.has(jurisdiction!) &&
+            placeOfGroup.get(group!) !== chain.townPlaceId
+          );
+        });
+        expect(
+          fromOutside
+            .slice(0, 3)
+            .map(([key, minor]) => `${key}: $${(minor / 100).toFixed(2)}`),
+          `${where}: the town's own income tax withheld from counted workers outside it`,
+        ).toEqual([]);
         const plan = planOf(raised);
         const twin = planOf(left);
         if (!plan || !twin) {
