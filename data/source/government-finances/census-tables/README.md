@@ -28,9 +28,10 @@ thousands of dollars. It sits in the 2022 individual unit file archive.
 documentation, with the item codes and their descriptions.
 
 - Source: https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip
-- Retrieved: 2026-10-15, from the cloud session that built `scripts/research/export-service-charges-2022.py`
+- Retrieved: 2026-10-15, from a cloud session (its export script was deleted Dec 11, 2026)
 - SHA-256 of `22statetypepu.txt`: c6b7e9dbbe6db22b946ee5d278d62e56950073856a550eb9b7f862f515cebd26
 
-It tells what current charges and miscellaneous general revenue are for
-(`data/research/money/service-charges-2022.json`). The unit-level files in the
+It calibrated how strongly each service's spending brings in charges
+(`src/core2/data/budgets/charges-by-service.json`); the per-state table taken
+from it was deleted (owner, Dec 7, 2026: "No real figures in my game"). The unit-level files in the
 same archive (45 MB and 13 MB) are not kept here.

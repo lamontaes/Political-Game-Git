@@ -4791,6 +4791,24 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/service-charges-2022.json",
+      "now": "servicesOf in src/core2/budgets-service-charges.ts: each service's charges follow what the government's own budget spends on its lines, by the strengths in src/core2/data/budgets/charges-by-service.json",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real Census 2022 charges by service and state are deleted; what a government charges for comes from its own budget."
+    },
+    {
+      "old": "scripts/research/export-service-charges-2022.py",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-11",
+      "why": "It wrote only the deleted service charges table."
+    },
+    {
+      "old": "tests/src/core2/service-charges-data.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-11",
+      "why": "It checked only the deleted service charges table."
     }
   ]
 }

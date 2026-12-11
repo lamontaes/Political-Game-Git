@@ -28,7 +28,7 @@ import {
   governments,
 } from "../../../src/core2/modules/budgets";
 import { coreAPI } from "../../../src/core2/state";
-import charges from "../../../data/research/money/service-charges-2022.json" with { type: "json" };
+import chargesByService from "../../../src/core2/data/budgets/charges-by-service.json" with { type: "json" };
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 
@@ -55,16 +55,7 @@ it("moves the town's part of each government's charges from households' living c
         "household.outside-living-costs",
       );
       if (!living || living.paidMinor < living.requestedMinor * 0.85) continue;
-      const services = new Set(
-        Object.keys(
-          (
-            charges.places as unknown as Record<
-              string,
-              { local: { chargesAndFees: { shares: object } } }
-            >
-          )[draw.state]!.local.chargesAndFees.shares,
-        ),
-      );
+      const services = new Set(Object.keys(chargesByService.lines));
       for (const row of serviceChargeShares(api).filter((r) => r.share > 0)) {
         const months = serviceChargesPaidBy(api, row.governmentId);
         expect(months.length, `${where} ${row.governmentId}`).toBeGreaterThan(
@@ -108,7 +99,7 @@ it("moves the town's part of each government's charges from households' living c
             use.firms.size * row.sewerPerFirmMinor +
             rounding,
         );
-        // Every dollar is for a service, and the services are the place's.
+        // Every dollar is for a service, and the services are the ones a government charges for.
         const byService = Object.entries(full.byService);
         expect(
           byService.reduce((n, [, v]) => n + v, 0),
