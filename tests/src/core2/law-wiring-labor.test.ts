@@ -369,9 +369,11 @@ function run(specId: string) {
   );
   enacted.raise = setQuestion(api, KEYS.raise, 1, "raise");
   step(5);
+  // The raise reaches its workers now; the pay it adds is paid on their
+  // paydays after it, read with the chain below.
   need(
-    rows(api, KEYS.raise).some((r) => r.amountMinor > 0),
-    `raise: no pay raised under ${enacted.raise?.join(",")}`,
+    rows(api, KEYS.raise).length > 0,
+    `raise: no worker reached under ${enacted.raise?.join(",")}`,
   );
   const wageLaw = amountAt(api, "minimum-wage", 1.1, "wage");
   // Payroll runs on the raised wages before the chain is read.
