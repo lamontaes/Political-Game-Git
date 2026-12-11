@@ -6376,6 +6376,876 @@
       ]
     },
     {
+      "key": "outline-theme.stand.rent-in-a-city-costs-more-than-rent-in-the-countryside-local-gov",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Rent in a city costs more than rent in the countryside. Local governments in {realm-name} should be free to set a higher minimum wage where living costs demand it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-don-t-like-it-when-the-federal-government-overrules-realm-nam",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We don't like it when the federal government overrules {realm-name}. We shouldn't overrule our own cities when their voters choose a higher minimum wage.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-a-job-doesn-t-pay-enough-to-live-on-taxpayers-cover-the-res",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a job doesn't pay enough to live on, taxpayers cover the rest through public help. Where voters want a higher minimum wage, let local governments in {realm-name} set one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-raise-for-workers-gets-spent-at-shops-down-the-street-let-loca",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A raise for workers gets spent at shops down the street. Let local governments in {realm-name} set a higher minimum wage when their own voters want it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-one-city-raises-its-minimum-wage-some-employers-just-move-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When one city raises its minimum wage, some employers just move across the line to the town next door. I want one rule for everyone in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-patchwork-of-local-minimum-wages-across-realm-name-hits-the-sm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A patchwork of local minimum wages across {realm-name} hits the smallest employers hardest. The big chains have lawyers to sort it out; the corner store doesn't.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-small-loans-are-built-to-be-renewed-again-and-again-with-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some small loans are built to be renewed again and again, with a new fee each time. A cap on consumer loan rates in {realm-name} breaks that cycle.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-costliest-loans-go-to-the-people-with-the-fewest-choices-a-c",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The costliest loans go to the people with the fewest choices. A cap on consumer loan rates protects the families of {realm-name} who can least afford a bad loan.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.honest-lenders-in-realm-name-already-charge-fair-rates-a-cap-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Honest lenders in {realm-name} already charge fair rates. A cap on consumer loan rates holds the rest to the same standard.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.without-a-small-loan-people-in-realm-name-pay-overdraft-and-late",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Without a small loan, people in {realm-name} pay overdraft and late fees that often cost more. A cap on consumer loan rates doesn't make the need go away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.at-a-low-cap-a-small-short-loan-doesn-t-cover-the-cost-of-making",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "At a low cap, a small, short loan doesn't cover the cost of making it. Lenders would leave {realm-name}, and borrowers would turn to lenders nobody here regulates.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-low-cap-on-consumer-loan-rates-makes-lenders-turn-away-the-bor",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A low cap on consumer loan rates makes lenders turn away the borrowers they're least sure of. In {realm-name}, those are often the people who need a small loan most.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.adults-in-realm-name-can-read-what-a-loan-costs-and-decide-for-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Adults in {realm-name} can read what a loan costs and decide for themselves. They don't need government setting a cap on consumer loan rates for them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.sunlight-and-wind-don-t-send-a-bill-every-month-a-clean-electric",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Sunlight and wind don't send a bill every month. A clean electricity standard moves {realm-name} toward power that doesn't depend on what fuel costs next year.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.cleaner-power-means-cleaner-air-and-fewer-asthma-attacks-for-our",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Cleaner power means cleaner air and fewer asthma attacks for our children. That's why {realm-name} needs a clean electricity standard.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-clean-electricity-standard-creates-work-installing-solar-panel",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A clean electricity standard creates work installing solar panels and upgrading the grid, and I want people in {realm-name} doing that work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-power-plants-that-serve-realm-name-won-t-run-forever-a-clean",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The power plants that serve {realm-name} won't run forever. A clean electricity standard plans for what replaces them, instead of scrambling when they shut down.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-duty-bound"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.somebody-pays-for-a-clean-electricity-standard-and-it-s-the-fami",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Somebody pays for a clean electricity standard, and it's the family in {realm-name} opening the power bill every month. I won't sign them up for that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.keeping-the-lights-on-in-realm-name-comes-first-a-clean-electric",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Keeping the lights on in {realm-name} comes first. A clean electricity standard shouldn't push out power we can count on before we have something to replace it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-clean-electricity-standard-has-lawmakers-deciding-which-kinds",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A clean electricity standard has lawmakers deciding which kinds of power count. I'd rather {realm-name} get its power from whatever is reliable and cheapest.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
       "key": "outline-theme.stand.i-oppose-sweeping-bans-on-facial-recognition-because-investigato",
       "move": "stand",
       "kind": "spoken",

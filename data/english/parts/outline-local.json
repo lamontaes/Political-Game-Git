@@ -6234,6 +6234,432 @@
       ]
     },
     {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-letting-your-local-government-set-a-hi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back letting your local government set a higher minimum wage, because the cost of living isn't the same everywhere in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-a-city-in-realm-name-votes-for-a-higher-minimum-wage-lawmak",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a city in {realm-name} votes for a higher minimum wage, lawmakers shouldn't take that raise away from its workers.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-duty-bound"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-want-one-minimum-wage-for-all-of-realm-name-so-a-worker-and-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want one minimum wage for all of {realm-name}, so a worker and an employer know the rule wherever they go.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.lawmakers-for-all-of-realm-name-answer-to-every-worker-and-emplo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Lawmakers for all of {realm-name} answer to every worker and employer. I'd keep the minimum wage decision with them, not with each city council.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-higher-minimum-wage-in-one-city-just-sends-jobs-to-the-next-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A higher minimum wage in one city just sends jobs to the next one over. I want the same minimum wage across all of {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-for-a-cap-on-consumer-loan-rates-so-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll fight for a cap on consumer loan rates, so nobody in {realm-name} pays back a small loan many times over.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ve-heard-from-people-in-realm-name-who-borrowed-to-fix-a-car-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I've heard from people in {realm-name} who borrowed to fix a car and fell behind on rent paying it back. A cap on consumer loan rates would stop that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-puts-a-limit-in-writing-so-families",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A cap on consumer loan rates puts a limit in writing, so families in {realm-name} know the most a lender can charge them on a small loan.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-sounds-kind-but-it-would-leave-peop",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A cap on consumer loan rates sounds kind, but it would leave people in {realm-name} with nowhere to borrow when an emergency comes.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.set-the-cap-on-consumer-loan-rates-too-low-and-small-loan-lender",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Set the cap on consumer loan rates too low and small-loan lenders leave {realm-name}. Then people borrow online from lenders who answer to nobody here.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-a-clean-electricity-standard-so-the-po",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back a clean electricity standard, so the power we use in {realm-name} keeps getting cleaner every year.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-clean-electricity-standard-means-cleaner-air-for-your-kids-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A clean electricity standard means cleaner air for your kids and power whose price doesn't swing with fuel. That's a good deal for {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-informal", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.your-power-bill-in-realm-name-is-high-enough-i-won-t-back-a-clea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Your power bill in {realm-name} is high enough. I won't back a clean electricity standard that adds to it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-clean-power-but-a-clean-electricity-standard-with-deadli",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for clean power, but a clean electricity standard with deadlines set by lawmakers could leave {realm-name} short of power when we need it most.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
       "key": "outline-local.stand.i-back-restricting-government-facial-recognition-because-faulty",
       "move": "stand",
       "kind": "spoken",
