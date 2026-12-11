@@ -288,6 +288,17 @@ export function threatenedIncumbent() {
       sampleSize: 100,
     });
     const reading = raceReading(api, race.incumbent.id, holder, holder.placeId);
+    // A poll comes back all undecided when nobody who answers can be placed:
+    // `commissionPoll` reads a respondent's warmth only from their
+    // impressions, which full people keep, and otherwise their side's
+    // candidate by party, and this race's filings carry no party. A counted
+    // resident who told the challenger yes at the doors keeps it in the
+    // pledges and doors rows, which the poll does not read (Kingston, Nevada,
+    // 3238100, at seed 87e810eeb3330df0: all 100 who answered were counted
+    // residents, 6 of them had told the challenger yes, and all 100 came back
+    // undecided; at Bryant, Washington, 5308500, none of the 100 held an
+    // impression, and all came back undecided). That is the poll
+    // engine's to read, not this case's.
     if (!poll.contacted || !reading || reading.threat <= 0) {
       tried.push(
         `${w.where}: the incumbent's poll (${poll.contacted} answered, ${JSON.stringify(poll.answers)}) does not show the challenger ahead`,
