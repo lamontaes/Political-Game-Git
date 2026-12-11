@@ -5,13 +5,13 @@ area: laws
 kind: bug
 priority: 2
 size: S
-status: open
+status: claimed
 standard: 2
-claimed-by:
+claimed-by: claude/staffing-unstaffed-employer
 pr:
 blocked-on:
 source: added with npm run pool -- add
-claimed-at:
+claimed-at: 2026-12-11T00:49:28.471Z
 after:
 lead: laws-effects
 model: sonnet
