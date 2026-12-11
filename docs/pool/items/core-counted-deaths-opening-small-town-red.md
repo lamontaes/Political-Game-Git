@@ -48,3 +48,5 @@ Cause found (Nov 11, 2026, cause finder for Fable B): a probe built the test's C
 Claimed by next for opus-5234 (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 10:41 UTC) on branch claude/pool-core-counted-deaths-opening-small-town-red.
 
 Released by next (2026-11-13): no push to claude/pool-core-counted-deaths-opening-small-town-red since 2026-11-11 10:47 UTC, more than twice its 4-hour time box. Continue on branch claude/pool-core-counted-deaths-opening-small-town-red and pull request #8804.
+
+Dec 11 (Backlog, main at d97b8f43af): already fixed on main. src/core2/births-counted.ts line 881 books part of a heavy record (`if (take < whole) share = take;`). The test passes on main with GOLDEN_PATH_SEED=277237f6...320d: Centennial, Wyoming (5613440), 43.0 counted people died in four months against 73.4 expected (at least 18.5 needed); Whippoorwill, Oklahoma (4080675), 56.5 against 91.3 (at least 25.4), 127.0 ill at the opening.
