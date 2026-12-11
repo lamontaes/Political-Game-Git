@@ -770,6 +770,7 @@
 /tests/src/core2/views-lived-crime.test.ts @lamontaes
 /tests/src/core2/wage-floor-exempt.test.ts @lamontaes
 /tests/src/core2/wage-floor-levels.test.ts @lamontaes
+/tests/src/core2/wage-floor-reach-paid.test.ts @lamontaes
 /tests/src/core2/web-gov-measures.test.ts @lamontaes
 /tests/src/core2/web-price-trace.test.ts @lamontaes
 /tests/src/core2/withholding-nonresident-local.test.ts @lamontaes
