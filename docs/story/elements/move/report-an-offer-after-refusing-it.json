@@ -7,9 +7,9 @@
     "https://www.ctinsider.com/news/article/Our-view-This-time-bribe-to-state-lawmaker-was-11930878.php",
     "https://github.com/lamontaes/Political-Game-Git/blob/8c12d5e45bd5cbd9e3fa2916750c5a686557517f/docs/story/owner-ideas/owner-scene-feedback-nov14-16.md#L89"
   ],
-  "inGame": "needs: verify a report outcome before using it. The director has bribe-offer and bribe-pressed scenes.",
-  "fits": ["journal", "office", "news", "speeches"],
-  "slots": ["{member}", "{visitor}", "{offer}"],
+  "inGame": "Plays as the accusation scene's `conflict-accuse.witness` variant: the justice engine's `justice.accused` record made from a refused offer (`read-witnessed`), where the official who said no confronts the player the next day. Staged at Wintersville, Ohio, Northampton, Massachusetts and Carney, Oklahoma by dev mode's forceBribe with a refused answer. needs: the favor the offer was for, so a line can name it.",
+  "fits": ["journal", "office", "news", "speeches", "scenes"],
+  "slots": ["{member}", "{visitor}", "{offer}", "{name}", "{first}", "{place}"],
   "gates": ["An improper offer has been made."],
   "weights": [],
   "usedBy": [],
