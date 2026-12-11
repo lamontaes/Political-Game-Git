@@ -9,7 +9,7 @@
     "corporateIncomeTax": {
       "name": "Corporate income tax",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Corporate income; OMB receipts by source, Corporation income taxes",
-      "said": "what companies pay in tax"
+      "said": "the tax on company profits"
     },
     "generalSalesTax": {
       "name": "General sales tax",
@@ -29,17 +29,17 @@
     "vehicleAndOtherTaxes": {
       "name": "Motor vehicle license and other taxes",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Taxes, Motor vehicle license; Other taxes",
-      "said": "car license fees and other small taxes"
+      "said": "car registration fees and other taxes"
     },
     "chargesAndFees": {
       "name": "Fees and charges",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Current charges",
-      "said": "fees and charges"
+      "said": "the fees people pay for public services"
     },
     "miscellaneous": {
       "name": "Other revenue",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Miscellaneous general revenue",
-      "said": "the other money coming in"
+      "said": "the rest of what the government takes in"
     },
     "federalAid": {
       "name": "Aid from the federal government",
@@ -69,12 +69,12 @@
     "estateAndGiftTaxes": {
       "name": "Estate and gift taxes",
       "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Estate and gift taxes",
-      "said": "the tax on what people leave behind"
+      "said": "the tax on what people leave their heirs"
     },
     "miscellaneousReceipts": {
       "name": "Other receipts",
       "source": "Office of Management and Budget, Historical Tables (fiscal 2025): receipts by source, Miscellaneous receipts",
-      "said": "other money the government takes in"
+      "said": "the rest of what the government takes in"
     },
     "schools": {
       "name": "Elementary and secondary education",
@@ -94,7 +94,7 @@
     "healthAndHospitals": {
       "name": "Health and hospitals",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Hospitals; Health",
-      "said": "health care and the hospitals"
+      "said": "public hospitals and health care"
     },
     "highways": {
       "name": "Highways",
@@ -144,12 +144,12 @@
     "otherPrograms": {
       "name": "Other programs",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Other and unallocable; OMB outlays by function, remaining functions",
-      "said": "other programs"
+      "said": "the smaller programs the budget lumps together"
     },
     "localAid": {
       "name": "Aid to other governments",
       "source": "U.S. Census Bureau, State and Local Government Finances by Level of Government and by State: 2022, Table 1: Intergovernmental expenditure",
-      "said": "money sent to local governments"
+      "said": "money passed on to other governments"
     },
     "agriculture": {
       "name": "Agriculture",
