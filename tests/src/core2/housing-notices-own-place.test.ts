@@ -1,0 +1,156 @@
+// @vitest-environment node
+/**
+ * Each place's landlords weigh that place's own late leases: the played
+ * town's renters (counted and full) draw notices from the town's own pull,
+ * and the households that live elsewhere from theirs. A notice records why it
+ * was served (months owed, days late, its score and the month's pull of its
+ * place). A resident whose household holds a notice it cannot pay may bring
+ * it to office hours. The test draws places from all 56 until a town holds
+ * renters behind on rent, naming every place passed over; set
+ * GOLDEN_PATH_SEED to reproduce the draw.
+ */
+import { randomBytes } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { countedLate } from "../../../src/core2/housing-homeless";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { advanceCore } from "../../../src/core2/life";
+import { CASES_MODULE_ID } from "../../../src/core2/modules/constituent-cases";
+import { residentsRuntime } from "../../../src/core2/residents-reads";
+import { coreAPI } from "../../../src/core2/state";
+import type { CoreState } from "../../../src/core2/types";
+
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const DRAWS = 4;
+const MONTHS = 8;
+
+interface NoticeCase {
+  id: string;
+  householdId: string;
+  counted?: boolean;
+  noticeAt: string;
+  noticeReasons?: {
+    monthsOwed: number;
+    daysLate: number;
+    score: number;
+    placePull: number;
+    lateLeasesWeighed: number;
+  };
+}
+
+/** How many of the town's leases, counted and full, are behind on rent today. */
+function townLate(core: CoreState, town: string) {
+  let late = countedLate(coreAPI(core), town, () => false).length;
+  for (const [id, row] of core.finance.contracts)
+    if (
+      id.startsWith("lease:") &&
+      !row.endedAt &&
+      row.arrearsMinor > 0 &&
+      row.householdId &&
+      core.households.get(row.householdId)?.placeId === town
+    )
+      late++;
+  return late;
+}
+
+describe("rent notices are weighed among each place's own late leases", () => {
+  it("serves the town's renters from the town's own pull, says why, and lets a resident bring the notice to office hours", () => {
+    setBookkeeping(false);
+    const passed: string[] = [];
+    let found: string | undefined;
+    for (let draw = 0; draw < DRAWS && !found; draw++) {
+      const place = drawPlace(
+        draw === 0 ? seed : `${seed}:${draw}`,
+        "housing-notices-own-place",
+      );
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const core = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      }).core;
+      const api = coreAPI(core);
+      const town = core.placeMetadata?.housingTown;
+      if (!town) {
+        passed.push(`${where}: no played town`);
+        continue;
+      }
+      let lateMonths = 0;
+      for (let m = 0; m < MONTHS; m++) {
+        advanceCore(core, addDays(makeIsoDate(core.date), 30));
+        if (townLate(core, town) > 0) lateMonths++;
+      }
+      const cases = api
+        .moduleState("housing")
+        .table("cases")
+        .rows() as unknown as NoticeCase[];
+      const placeOf = (row: NoticeCase) =>
+        row.counted ? town : core.households.get(row.householdId)?.placeId;
+      // A place's notices on a day are drawn from that place's own pull.
+      const served = new Map<string, NoticeCase[]>();
+      for (const row of cases) {
+        expect(row.noticeReasons, `${where}: ${row.id}`).toBeDefined();
+        const key = `${placeOf(row)}|${row.noticeAt}`;
+        served.set(key, [...(served.get(key) ?? []), row]);
+      }
+      for (const [key, rows] of served) {
+        const pull = rows[0]!.noticeReasons!.placePull;
+        for (const row of rows)
+          expect(row.noticeReasons!.placePull, `${where}: ${row.id}`).toBe(
+            pull,
+          );
+        expect(
+          rows.length,
+          `${where}: ${key}, pull ${pull}`,
+        ).toBeLessThanOrEqual(Math.floor(pull));
+      }
+      if (lateMonths < 3) {
+        passed.push(
+          `${where}: the town's renters were behind in ${lateMonths} of ${MONTHS} months`,
+        );
+        continue;
+      }
+      const inTown = cases.filter((row) => placeOf(row) === town);
+      expect(
+        inTown.length,
+        `${where}: the town's renters were behind in ${lateMonths} of ${MONTHS} months, and ${cases.length} notices were served elsewhere`,
+      ).toBeGreaterThan(0);
+      // A brought notice names a notice on the bringer's own household.
+      const store = residentsRuntime(core)?.store;
+      const brought = (
+        api.moduleState(CASES_MODULE_ID).table("cases").rows() as unknown as {
+          id: string;
+          personId: string;
+          problem: string;
+          facts: { caseId?: string };
+        }[]
+      ).filter((row) => row.problem === "rent-notice");
+      expect(
+        brought.length,
+        `${where}: ${inTown.length} notices served in town, none brought to office hours`,
+      ).toBeGreaterThan(0);
+      const byId = new Map(cases.map((row) => [row.id, row]));
+      for (const row of brought) {
+        const notice = byId.get(String(row.facts.caseId));
+        const member = store?.countedMember(row.personId);
+        const household =
+          core.people.get(row.personId)?.householdId ??
+          (member === undefined
+            ? undefined
+            : store!.households[store!.household[member]!]!.id);
+        expect(notice?.householdId, `${where}: ${row.id}`).toBe(household);
+      }
+      const counted = inTown.filter((row) => row.counted).length;
+      found = `${where}: ${inTown.length} notices in town (${counted} counted, ${inTown.length - counted} full) and ${cases.length - inTown.length} elsewhere through ${core.date}; ${brought.length} brought to office hours`;
+    }
+    process.stdout.write(
+      `notices own place: ${found ?? "none found"}; passed over: ${passed.length ? passed.join("; ") : "none"}\n`,
+    );
+    expect(
+      found,
+      `no town held renters behind on rent; passed over: ${passed.join("; ")}`,
+    ).toBeDefined();
+  }, 1_800_000);
+});
